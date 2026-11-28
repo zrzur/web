@@ -367,3 +367,40 @@ describe("isCaptureBlocked", () => {
     expect(isCaptureBlocked("invalid state")).toBe(false);
   });
 });
+
+describe("probeSteadyShare", () => {
+  const fake = (accepts: boolean) =>
+    class {
+      addTransceiver() {
+        let preference: string | undefined;
+        return {
+          sender: {
+            getParameters: () => ({ degradationPreference: preference }),
+            setParameters: async (p: { degradationPreference?: string }) => {
+              if (!accepts) throw new TypeError("unknown enum value");
+              preference = p.degradationPreference;
+            },
+          },
+        };
+      }
+      close() {}
+    };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+  it("keeps size and frame rate where the browser can", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(true));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate-and-resolution");
+  });
+  it("keeps the frame rate where it cannot, instead of failing", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(false));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate");
+  });
+});

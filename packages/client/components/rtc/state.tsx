@@ -89,6 +89,7 @@ import {
   captureOptions,
   isCaptureBlocked,
   isShareCancelled,
+  probeSteadyShare,
   publishOptions,
   publishSafeQuality,
   republishCodec,
@@ -693,6 +694,8 @@ class Voice {
 
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
+      // settled before anyone shares (see probeSteadyShare)
+      void probeSteadyShare();
       if (previousSession) this.showNotice("reconnected");
       void this.enableMicrophone(room);
       this.#watchNetwork(room);

@@ -81,6 +81,41 @@ const LAYER_360: ScreenShareLayer = {
  * level allow 60 (ScreenShareLimits.framerate, see Voice.screenShareLimits).
  * Bitrate caps are the ones the client used before.
  */
+const STEADY = "maintain-framerate-and-resolution" as RTCDegradationPreference;
+let steadyPreference: RTCDegradationPreference = "maintain-framerate";
+let steadyProbe: Promise<void> | undefined;
+
+/**
+ * Find out once whether this browser keeps a share at the size and frame
+ * rate it was asked for ("maintain-framerate-and-resolution", Chromium and
+ * the desktop app): a viewer of "720p · 30 FPS" then gets 720p at 30 FPS,
+ * and only the sharpness drops when the sender is short of CPU or upload.
+ * A browser that does not know the value would refuse the whole share, so
+ * it is tried on a throwaway connection first (about 2 ms). Started when a
+ * call connects, so it is settled before anyone shares.
+ */
+export function probeSteadyShare(): Promise<void> {
+  steadyProbe ??= (async () => {
+    if (typeof RTCPeerConnection === "undefined") return;
+    const pc = new RTCPeerConnection();
+    try {
+      const sender = pc.addTransceiver("video", {
+        direction: "sendonly",
+      }).sender;
+      const parameters = sender.getParameters();
+      parameters.degradationPreference = STEADY;
+      await sender.setParameters(parameters);
+      if (sender.getParameters().degradationPreference === STEADY)
+        steadyPreference = STEADY;
+    } catch {
+      // the frame rate is kept, the size may drop
+    } finally {
+      pc.close();
+    }
+  })();
+  return steadyProbe;
+}
+
 export function screenShareQualities(
   limits: ScreenShareLimits,
   content: ScreenShareContent = "motion",
@@ -91,11 +126,12 @@ export function screenShareQualities(
     (maxW === 0 || maxW >= 1920) && (maxH === 0 || maxH >= 1080);
   const base = {
     contentHint: content,
-    // Short of CPU or bandwidth, the encoder lowers the size and keeps the
-    // frame rate. "maintain-resolution" (the old choice for sharp shares)
-    // dropped frames instead, so a share fell well below 30 FPS whenever
-    // the sender was busy; the "detail" hint still keeps text crisp.
-    degradationPreference: "maintain-framerate" as RTCDegradationPreference,
+    // The chosen size and frame rate are kept: short of CPU or bandwidth
+    // only the sharpness gives way (see `probeSteadyShare`). Where the
+    // browser cannot do that, the frame rate is kept and the size lowered;
+    // "maintain-resolution" (the old choice for sharp shares) dropped frames
+    // instead, so a share fell well below 30 FPS whenever the sender was busy.
+    degradationPreference: steadyPreference,
   };
 
   const qualities: Partial<Record<ScreenShareQualityName, ScreenShareQuality>> =
