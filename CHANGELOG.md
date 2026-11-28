@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 26.3.2 (2026-11-28)
+
+- AI noise suppression (DeepFilterNet 3, on the device) beside the enhanced filter, and a microphone test in Settings › Voice that plays a take as it is and through each filter.
+- Screen share holds 720p at 30 FPS; on macOS Zrzur's own picker opens when screen access is allowed, and sound is offered on Windows only.
+- Plain words for the new caps on making servers and bots (per day and per week, with the date it frees), friends, invite links and categories, in the seven languages.
+- Each design tier (creator, Super Creator, the team) uploads with its own limits.
+- Warnings written in several lines show their lines; a console warning against self-XSS scams; rooms refresh after a reconnect.
+
 ## 26.3.1 (2026-11-26)
 
 The designs that were built into the app leave it (owner, 2026-11-26): only designs uploaded through Designs remain. The owner uploads the former built-in designs himself.
