@@ -8,6 +8,7 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useClient } from "@revolt/client";
+import { isPendingRequest } from "@revolt/client/shield";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { useTime } from "@revolt/i18n/dayjs";
 import { TextWithEmoji } from "@revolt/markdown";
@@ -24,6 +25,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
+import { MessageRequestsGroup } from "./MessageRequests";
 import { SidebarBase } from "./common";
 
 interface Props {
@@ -58,6 +60,15 @@ export function HomeSidebarPhone(props: Props) {
         textMatches(channel.recipient?.displayName ?? channel.name ?? "", q),
       );
   });
+
+  // Zrzur Shield: conversations someone who isn't a friend started wait
+  // apart, above the others
+  const messageRequests = createMemo(() =>
+    conversations().filter(isPendingRequest),
+  );
+  const accepted = createMemo(() =>
+    conversations().filter((channel) => !isPendingRequest(channel)),
+  );
 
   /** friends who are online, one tap from a message */
   const onlineFriends = createMemo(() =>
@@ -143,6 +154,17 @@ export function HomeSidebarPhone(props: Props) {
           <Trans>Conversations</Trans>
         </Section>
 
+        <MessageRequestsGroup count={messageRequests().length}>
+          <For each={messageRequests()}>
+            {(channel) => (
+              <Entry
+                channel={channel}
+                active={channel.id === props.channelId}
+              />
+            )}
+          </For>
+        </MessageRequestsGroup>
+
         <Show when={!conversations().length}>
           <Empty>
             <Show
@@ -160,7 +182,7 @@ export function HomeSidebarPhone(props: Props) {
         </Show>
 
         <div role="list">
-          <For each={conversations()}>
+          <For each={accepted()}>
             {(channel) => (
               <Entry
                 channel={channel}

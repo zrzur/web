@@ -1,7 +1,7 @@
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
-import { Match, Show, Switch, createMemo, splitProps } from "solid-js";
+import { For, Match, Show, Switch, createMemo, splitProps } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { VirtualContainer } from "@minht11/solid-virtual-container";
@@ -12,6 +12,7 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
 import { useCreatorAccess } from "@revolt/app/interface/settings/user/profile/creatorAccess";
 import { useClient } from "@revolt/client";
+import { isPendingRequest } from "@revolt/client/shield";
 import { useDevice } from "@revolt/common";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import Instance from "@revolt/instance/Instance";
@@ -41,6 +42,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
+import { MessageRequestsGroup } from "./MessageRequests";
 import { SidebarBase } from "./common";
 
 interface Props {
@@ -99,6 +101,15 @@ const HomeSidebarWide = (props: Props) => {
   const savedNotesChannelId = createMemo(() => props.openSavedNotes());
 
   let scrollTargetElement!: HTMLDivElement;
+
+  // Zrzur Shield: conversations someone who isn't a friend started wait
+  // apart, at the top
+  const messageRequests = createMemo(() =>
+    props.conversations().filter(isPendingRequest),
+  );
+  const conversations = createMemo(() =>
+    props.conversations().filter((channel) => !isPendingRequest(channel)),
+  );
 
   const pendingRequests = createMemo(() => {
     return client().users.filter((user) => user.relationship === "Incoming")
@@ -289,7 +300,20 @@ const HomeSidebarWide = (props: Props) => {
               </Symbol>
             </button>
           </Category>
-          <Show when={!props.conversations().length}>
+          <MessageRequestsGroup count={messageRequests().length}>
+            <For each={messageRequests()}>
+              {(channel) => (
+                <Entry
+                  // @ts-expect-error missing type on Entry
+                  role="listitem"
+                  channel={channel}
+                  active={channel.id === props.channelId}
+                  isMobile={isMobile}
+                />
+              )}
+            </For>
+          </MessageRequestsGroup>
+          <Show when={!conversations().length && !messageRequests().length}>
             <EmptyConversations>
               <Trans>
                 Your conversations will appear here. Start a group or find a
@@ -300,7 +324,7 @@ const HomeSidebarWide = (props: Props) => {
 
           <Deferred>
             <VirtualContainer
-              items={props.conversations()}
+              items={conversations()}
               scrollTarget={scrollTargetElement}
               itemSize={{ height: 48 }}
             >

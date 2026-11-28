@@ -34848,3 +34848,71 @@ msgstr "في هذا السيرفر {max} فئة، وهذا أقصى حد له."
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "في هذه الفئة {max} قناة. ضع القناة في فئة أخرى."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Message request"
+msgstr "طلب رسالة"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: message request"
+msgstr "درع زرزور: طلب رسالة"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "You and {0} aren't friends. Accept to move this conversation to your direct messages."
+msgstr "أنت و{0} لستما صديقين. اقبل لنقل هذه المحادثة إلى رسائلك المباشرة."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: you haven't talked with this person before"
+msgstr "درع زرزور: لم تتحدث مع هذا الشخص من قبل"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Be careful with links and never share personal information or photos."
+msgstr "كن حذرًا مع الروابط، ولا تشارك أبدًا معلوماتك الشخصية أو صورك."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Safety tips"
+msgstr "نصائح الأمان"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Media hidden by Zrzur Shield"
+msgstr "أخفى درع زرزور هذه الوسائط"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
+msgstr "طمس درع زرزور هذا لأنه من شخص ليس صديقك."
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Message requests"
+msgstr "طلبات الرسائل"
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
+msgstr "يحتفظ درع زرزور هنا بالرسائل الأولى من أشخاص ليسوا أصدقاءك حتى تقبلها."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Put messages from people who aren't my friends in Message requests"
+msgstr "ضع رسائل الأشخاص الذين ليسوا أصدقائي في طلبات الرسائل"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, Zrzur Shield always keeps them there until you accept."
+msgstr "لمن هم دون 18 عامًا، يُبقيها درع زرزور هناك دائمًا حتى تقبلها."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Zrzur Shield keeps them apart until you accept or reply."
+msgstr "يُبقيها درع زرزور منفصلة حتى تقبلها أو ترد عليها."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Blur media from people who aren't my friends"
+msgstr "طمس الوسائط من الأشخاص الذين ليسوا أصدقائي"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, Zrzur Shield always blurs or hides pictures and videos from people who aren't your friends in direct messages and groups."
+msgstr "لمن هم دون 18 عامًا، يطمس درع زرزور دائمًا أو يخفي الصور ومقاطع الفيديو من الأشخاص الذين ليسوا أصدقاءك في الرسائل المباشرة والمجموعات."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Pictures and videos in direct messages and groups. Kept on this device."
+msgstr "الصور ومقاطع الفيديو في الرسائل المباشرة والمجموعات. يُحفظ على هذا الجهاز."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Show as is"
+msgstr "إظهارها كما هي"

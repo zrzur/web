@@ -1,15 +1,27 @@
 import { For, Show, createSignal } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
-import type { Message } from "@zrzur/sdk/solid";
+import type { Message, MessageEmbed } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { mediaShieldFor } from "@revolt/client/shield";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { Embed, IconButton } from "@revolt/ui";
+import { ShieldedMedia } from "@revolt/ui/components/features/messaging/elements/ShieldedMedia";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./linkPreviews";
+
+/** A picture or video, alone or on a link card */
+function showsMedia(embed: MessageEmbed) {
+  const card = embed as { image?: unknown; video?: unknown };
+  return (
+    embed.type === "Image" ||
+    embed.type === "Video" ||
+    (embed.type === "Website" && !!(card.image || card.video))
+  );
+}
 
 /**
  * A message's embeds. Link previews get an X in the corner for the author and
@@ -40,37 +52,45 @@ export function MessageEmbeds(props: { message: Message }) {
         // press (or the X itself) hides it again (owner, 2026-11-20: "only
         // when I press on it")
         const [open, setOpen] = createSignal(false);
+        // Zrzur Shield: media from people who aren't friends, in direct
+        // messages and groups
+        const shield = () =>
+          showsMedia(embed) ? mediaShieldFor(props.message) : undefined;
         return (
-          <Show
-            when={embed.type !== "Text" && canRemoveLinkPreviews(props.message)}
-            fallback={<Embed embed={embed} />}
-          >
-            <Frame
-              data-link-preview
-              data-open={open() || undefined}
-              onClick={(event) => {
-                const target = event.target as HTMLElement;
-                if (target.closest("a, button, video, audio")) return;
-                setOpen(!open());
-              }}
+          <ShieldedMedia shield={shield()}>
+            <Show
+              when={
+                embed.type !== "Text" && canRemoveLinkPreviews(props.message)
+              }
+              fallback={<Embed embed={embed} />}
             >
-              <Embed embed={embed} />
-              <Corner data-preview-corner>
-                <IconButton
-                  variant="outlined"
-                  size="xs"
-                  aria-label={t`Remove link previews`}
-                  data-remove-previews
-                  onPress={(event) => {
-                    setOpen(false);
-                    remove(event);
-                  }}
-                >
-                  <Icon name="x" size={16} />
-                </IconButton>
-              </Corner>
-            </Frame>
-          </Show>
+              <Frame
+                data-link-preview
+                data-open={open() || undefined}
+                onClick={(event) => {
+                  const target = event.target as HTMLElement;
+                  if (target.closest("a, button, video, audio")) return;
+                  setOpen(!open());
+                }}
+              >
+                <Embed embed={embed} />
+                <Corner data-preview-corner>
+                  <IconButton
+                    variant="outlined"
+                    size="xs"
+                    aria-label={t`Remove link previews`}
+                    data-remove-previews
+                    onPress={(event) => {
+                      setOpen(false);
+                      remove(event);
+                    }}
+                  >
+                    <Icon name="x" size={16} />
+                  </IconButton>
+                </Corner>
+              </Frame>
+            </Show>
+          </ShieldedMedia>
         );
       }}
     </For>

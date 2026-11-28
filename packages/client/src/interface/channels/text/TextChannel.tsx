@@ -38,6 +38,7 @@ import {
 import { MotionPresence } from "@revolt/ui/motion";
 
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
+import { isPendingRequest } from "@revolt/client/shield";
 
 import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
@@ -87,6 +88,16 @@ const OfficialBanner = lazyRetry(
     import("@revolt/app/interface/support/OfficialBanner").then((m) => ({
       default: m.OfficialBanner,
     })),
+  () => null,
+);
+
+// Zrzur Shield's bar of a message request: loads there (the installed
+// shell has a size limit, scripts/precacheShell.mjs)
+const MessageRequestBar = lazyRetry(
+  () =>
+    import("@revolt/app/interface/channels/text/MessageRequestBanner").then(
+      (m) => ({ default: m.MessageRequestBar }),
+    ),
   () => null,
 );
 
@@ -447,6 +458,11 @@ export function TextChannel(props: ChannelPageProps) {
                   channel={props.channel}
                   onStart={() => jumpToBottomRef?.()}
                 />
+              </Show>
+              {/* Zrzur Shield: a conversation someone who isn't a friend
+                  started waits for Accept */}
+              <Show when={isPendingRequest(props.channel)}>
+                <MessageRequestBar channel={props.channel} />
               </Show>
               <Switch
                 fallback={

@@ -28660,3 +28660,75 @@ msgstr "На этом сервере уже {max} категорий, больш
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "В этой категории уже {max} каналов. Поместите канал в другую категорию."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Message request"
+msgstr "Запрос на переписку"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: message request"
+msgstr "Zrzur Shield: запрос на переписку"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "You and {0} aren't friends. Accept to move this conversation to your direct messages."
+msgstr "Вы с {0} не друзья. Примите запрос, чтобы перенести эту переписку в личные сообщения."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: you haven't talked with this person before"
+msgstr "Zrzur Shield: вы раньше не общались с этим человеком"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Be careful with links and never share personal information or photos."
+msgstr "Будьте осторожны со ссылками и никогда не делитесь личной информацией или фотографиями."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Block"
+msgstr "Заблокировать"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Safety tips"
+msgstr "Советы по безопасности"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Media hidden by Zrzur Shield"
+msgstr "Медиа скрыто Zrzur Shield"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
+msgstr "Zrzur Shield размыл это, потому что оно от человека, который не у вас в друзьях."
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Message requests"
+msgstr "Запросы на переписку"
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
+msgstr "Zrzur Shield держит здесь первые сообщения от людей, которые не у вас в друзьях, пока вы их не примете."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Put messages from people who aren't my friends in Message requests"
+msgstr "Помещать сообщения от людей, которые не у меня в друзьях, в запросы на переписку"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, Zrzur Shield always keeps them there until you accept."
+msgstr "Если вам меньше 18, Zrzur Shield всегда держит их там, пока вы их не примете."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Zrzur Shield keeps them apart until you accept or reply."
+msgstr "Zrzur Shield держит их отдельно, пока вы не примете их или не ответите."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Blur media from people who aren't my friends"
+msgstr "Размывать медиа от людей, которые не у меня в друзьях"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18, Zrzur Shield always blurs or hides pictures and videos from people who aren't your friends in direct messages and groups."
+msgstr "Если вам меньше 18, Zrzur Shield всегда размывает или скрывает фото и видео от людей, которые не у вас в друзьях, в личных сообщениях и группах."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Pictures and videos in direct messages and groups. Kept on this device."
+msgstr "Фото и видео в личных сообщениях и группах. Сохраняется на этом устройстве."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Show as is"
+msgstr "Показывать как есть"

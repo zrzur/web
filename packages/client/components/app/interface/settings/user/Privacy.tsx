@@ -10,6 +10,12 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { directMessagesFriendsOnly } from "@revolt/client/age";
+import {
+  type MediaShieldMode,
+  isUnder18,
+  mediaShieldMode,
+  setMediaShieldMode,
+} from "@revolt/client/shield";
 import { useModals } from "@revolt/modal";
 import {
   Button,
@@ -146,6 +152,68 @@ export function PrivacySection() {
               </MenuItem>
               <MenuItem value="Nobody">
                 <Trans>Nobody</Trans>
+              </MenuItem>
+            </FloatingSelect>
+          </SelectWidth>
+        )}
+      />
+      {/* Zrzur Shield: message requests are kept by the server; under 18
+          they can't be turned off */}
+      <SettingsRow
+        icon={<Icon name="shield-check" size={20} />}
+        title={t`Put messages from people who aren't my friends in Message requests`}
+        description={
+          isUnder18()
+            ? t`Under 18, Zrzur Shield always keeps them there until you accept.`
+            : t`Zrzur Shield keeps them apart until you accept or reply.`
+        }
+        disabled={unavailable() || isUnder18()}
+        onClick={() =>
+          !disabled() &&
+          !isUnder18() &&
+          change({ message_requests_off: !current().message_requests_off })
+        }
+        control={(ids) => (
+          <Toggle
+            checked={isUnder18() || !current().message_requests_off}
+            disabled={disabled() || isUnder18()}
+            onChange={() =>
+              change({ message_requests_off: !current().message_requests_off })
+            }
+            aria-labelledby={ids.labelId}
+            aria-describedby={ids.descriptionId}
+          />
+        )}
+      />
+      <SettingsRow
+        icon={<Icon name="eye-slash" size={20} />}
+        title={t`Blur media from people who aren't my friends`}
+        description={
+          isUnder18()
+            ? t`Under 18, Zrzur Shield always blurs or hides pictures and videos from people who aren't your friends in direct messages and groups.`
+            : t`Pictures and videos in direct messages and groups. Kept on this device.`
+        }
+        control={(ids) => (
+          <SelectWidth>
+            <FloatingSelect
+              aria-labelledby={ids.labelId}
+              aria-describedby={ids.descriptionId}
+              value={mediaShieldMode()}
+              onChange={(e) =>
+                setMediaShieldMode(e.currentTarget.value as MediaShieldMode)
+              }
+            >
+              {/* under 18 media from people who aren't friends is never shown as is */}
+              <Show when={!isUnder18()}>
+                <MenuItem value="off">
+                  <Trans>Show as is</Trans>
+                </MenuItem>
+              </Show>
+              <MenuItem value="blur">
+                <Trans>Blur</Trans>
+              </MenuItem>
+              <MenuItem value="block">
+                <Trans>Hide</Trans>
               </MenuItem>
             </FloatingSelect>
           </SelectWidth>
