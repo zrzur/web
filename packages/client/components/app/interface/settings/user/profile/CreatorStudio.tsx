@@ -186,8 +186,8 @@ export function CreatorStudio(props: {
     name: props.name,
     dialog: !props.page,
     onLeave: props.onClose,
-    // the ranks that run the project upload with the staff limits
-    unlimited: !!(access.perms() ?? props.perms)?.unlimited_designs,
+    // this person's file limits, by their tier (from the server)
+    limits: (access.perms() ?? props.perms)?.design_limits,
   });
 
   /** a design named in the address that the list does not hold */

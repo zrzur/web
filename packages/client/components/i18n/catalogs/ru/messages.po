@@ -28610,13 +28610,13 @@ msgid "The microphone could not be recorded. Check access to it."
 msgstr "Не удалось записать с микрофона. Проверьте доступ к нему."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "That file is too big. The staff limit is {size} MB."
-msgstr "Файл слишком большой. Лимит для команды — {size} МБ."
+msgid "That file is too big. The limit is {size} MB."
+msgstr "Файл слишком большой. Лимит — {size} МБ."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "This design is too long. The staff limit is 60 seconds."
-msgstr "Этот дизайн слишком длинный. Лимит для команды — 60 секунд."
+msgid "This design is too long. The limit is {seconds} seconds."
+msgstr "Этот дизайн слишком длинный. Лимит — {seconds} с."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "This design has too many frames. The staff limit is 1000."
-msgstr "В этом дизайне слишком много кадров. Лимит для команды — 1000."
+msgid "This design has too many frames. The limit is {frames}."
+msgstr "В этом дизайне слишком много кадров. Лимит — {frames}."

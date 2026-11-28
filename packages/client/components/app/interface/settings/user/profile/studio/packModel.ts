@@ -1,6 +1,7 @@
 import {
   type CommunityKind,
   type CommunityPermissions,
+  type DesignFileLimits,
   artFit,
   checkCommunityFile,
   designLimits,
@@ -154,15 +155,15 @@ export const kindOfItem = (item: PackItem, packKind: CommunityKind) =>
 export function packProblem(
   item: PackItem,
   kind: CommunityKind,
-  /** the ranks that run the project: the staff limits */
-  unlimited = false,
+  /** this person's limits (`design_limits`); without them the base ones */
+  limits?: DesignFileLimits | null,
 ): PackProblem | undefined {
   const name = item.name.trim();
   if (name.length < NAME_MIN || name.length > NAME_MAX) return "name";
   const file = checkCommunityFile(
     { type: item.type, size: item.entry.size },
     kind,
-    unlimited,
+    limits,
   );
   if (file) return file;
   if (item.width === 0 || item.height === 0) return "unreadable";
@@ -172,7 +173,7 @@ export function packProblem(
   if (fit === "tall") return "shape";
   if (
     kind !== "frames" &&
-    Math.max(item.width, item.height) > designLimits(unlimited).dimension
+    Math.max(item.width, item.height) > designLimits(limits).dimension
   )
     return "dimension";
   return undefined;

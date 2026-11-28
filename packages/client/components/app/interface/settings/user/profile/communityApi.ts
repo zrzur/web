@@ -111,6 +111,8 @@ export type CommunityPermissions =
      * design limit and no daily limit; absent on older servers
      */
     unlimited_designs?: boolean;
+    /** the file limits of this person's designs; absent on older servers */
+    design_limits?: DesignFileLimits | null;
     /** designs one may keep; absent when unlimited */
     max_designs?: number | null;
     /** new designs one may make in 24 hours; absent without a daily limit */
@@ -146,28 +148,34 @@ export const COMMUNITY_TYPES = [
 export const COMMUNITY_WEBM_MAX_BYTES = 8_000_000;
 
 /**
- * The staff limits for the ranks that run the project (`unlimited_designs`):
- * the media server's `design_limits` (owner, 2026-11-28)
+ * The file limits of someone's designs, by their tier (creator, Super
+ * Creator, the ranks that run the project): sent by the server with the
+ * permissions (owner, 2026-11-28), the same numbers the media server checks
  */
-export const STAFF_DESIGN_MAX_BYTES = 25_000_000;
-export const STAFF_DESIGN_WEBM_MAX_BYTES = 50_000_000;
-export const STAFF_DESIGN_MAX_DIMENSION = 2048;
+export type DesignFileLimits = {
+  tier: string;
+  max_bytes: number;
+  effect_max_bytes: number;
+  max_dimension: number;
+  max_frames: number;
+  max_duration_ms: number;
+  effect_max_duration_ms: number;
+};
 
-/** The file limits that apply to this person */
-export function designLimits(unlimited = false) {
-  return unlimited
-    ? {
-        bytes: STAFF_DESIGN_MAX_BYTES,
-        effectBytes: STAFF_DESIGN_MAX_BYTES,
-        webmBytes: STAFF_DESIGN_WEBM_MAX_BYTES,
-        dimension: STAFF_DESIGN_MAX_DIMENSION,
-      }
-    : {
-        bytes: COMMUNITY_MAX_BYTES,
-        effectBytes: EFFECT_MAX_BYTES,
-        webmBytes: COMMUNITY_WEBM_MAX_BYTES,
-        dimension: COMMUNITY_MAX_DIMENSION,
-      };
+/**
+ * The limits that apply: the server's for this person, else (an older
+ * server) the base ones
+ */
+export function designLimits(from?: DesignFileLimits | null) {
+  return {
+    tier: from?.tier ?? "creator",
+    bytes: from?.max_bytes ?? COMMUNITY_MAX_BYTES,
+    effectBytes: from?.effect_max_bytes ?? EFFECT_MAX_BYTES,
+    dimension: from?.max_dimension ?? COMMUNITY_MAX_DIMENSION,
+    frames: from?.max_frames,
+    seconds: (from?.max_duration_ms ?? 12_000) / 1000,
+    effectSeconds: (from?.effect_max_duration_ms ?? 4_000) / 1000,
+  };
 }
 
 /** Largest upload, matches the `decorations` limit on the media server */
@@ -322,10 +330,10 @@ export function studioBuckets(items: CommunityItem[]) {
 export function checkCommunityFile(
   file: { type: string; size: number },
   kind: CommunityKind = "decorations",
-  /** the ranks that run the project: the staff limits */
-  unlimited = false,
+  /** this person's limits (`design_limits`); without them the base ones */
+  from?: DesignFileLimits | null,
 ) {
-  const limits = designLimits(unlimited);
+  const limits = designLimits(from);
   if (!COMMUNITY_TYPES.includes(file.type)) return "type" as const;
   // a frame is a picture, still or moving: no WebM
   if (
@@ -334,7 +342,9 @@ export function checkCommunityFile(
   )
     return "type" as const;
   if (file.type === "video/webm")
-    return file.size > limits.webmBytes ? ("webm-size" as const) : undefined;
+    return file.size > COMMUNITY_WEBM_MAX_BYTES
+      ? ("webm-size" as const)
+      : undefined;
   const limit = kind === "effects" ? limits.effectBytes : limits.bytes;
   if (file.size > limit) return "size" as const;
   return undefined;
