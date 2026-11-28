@@ -4,7 +4,7 @@ import lnk from "lnk";
 import { lstat, readdir, readlink, rmdir, unlink } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { copyRnnoise } from "./rnnoiseAssets.mjs";
+import { copyDeepFilter, copyRnnoise } from "./rnnoiseAssets.mjs";
 
 const publicFolder = resolve("public");
 const path = resolve("public", "assets");
@@ -56,3 +56,4 @@ try {
 // the noise filter is served by the app itself: /assets/rnnoise/
 const assets = await createSymlink();
 console.info(`Noise filter files in ${copyRnnoise(assets)}.`);
+console.info(`DeepFilterNet files in ${copyDeepFilter(assets)}.`);

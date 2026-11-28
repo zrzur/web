@@ -45,7 +45,14 @@ export function VoiceProcessingOptions() {
         icon={<Icon name="waveform" size={20} />}
         title={<Trans>Noise suppression</Trans>}
         description={
-          <Trans>Enhanced filters keyboard and fan noise on your device.</Trans>
+          voice.noiseSupression === "deepfilter" ? (
+            <Trans>
+              AI removes noise, music and street sounds on your device. It uses
+              more of your processor; voices of other people stay.
+            </Trans>
+          ) : (
+            <Trans>Enhanced filters keyboard and fan noise on your device.</Trans>
+          )
         }
         control={(ids) => (
           <SelectWidth>
@@ -57,7 +64,8 @@ export function VoiceProcessingOptions() {
                 const v = e.currentTarget.value as
                   | "disabled"
                   | "browser"
-                  | "enhanced";
+                  | "enhanced"
+                  | "deepfilter";
                 if (v) voice.noiseSupression = v;
               }}
             >
@@ -70,17 +78,32 @@ export function VoiceProcessingOptions() {
               <MenuItem value="enhanced">
                 <Trans>Enhanced (RNNoise)</Trans>
               </MenuItem>
+              <MenuItem value="deepfilter">
+                <Trans>AI (DeepFilterNet 3)</Trans>
+              </MenuItem>
             </FloatingSelect>
           </SelectWidth>
         )}
       />
-      {/* how hard Enhanced works: only shown where it applies */}
-      <Show when={!music() && voice.noiseSupression === "enhanced"}>
+      {/* how hard the on-device filter works: only shown where it applies */}
+      <Show
+        when={
+          !music() &&
+          (voice.noiseSupression === "enhanced" ||
+            voice.noiseSupression === "deepfilter")
+        }
+      >
         <SettingsRow
           icon={<Icon name="funnel" size={20} />}
           title={<Trans>Suppression strength</Trans>}
           description={
-            voice.noiseStrength === "strong" ? (
+            voice.noiseSupression === "deepfilter" ? (
+              voice.noiseStrength === "strong" ? (
+                <Trans>Also turns down what is left between words.</Trans>
+              ) : (
+                <Trans>Removes noise, music and typing; keeps your voice.</Trans>
+              )
+            ) : voice.noiseStrength === "strong" ? (
               <Trans>
                 Also quietens typing, clicks and breathing between words.
               </Trans>

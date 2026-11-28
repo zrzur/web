@@ -28539,3 +28539,72 @@ msgstr ""
 #: components/rtc/messages.ts
 msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
 msgstr "无法捕获你的屏幕。在 Mac 上，请在“系统设置 › 隐私与安全性 › 录屏与系统录音”中允许此应用，然后重新打开它。"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "AI (DeepFilterNet 3)"
+msgstr "AI（DeepFilterNet 3）"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds on your device. It uses more of your processor; voices of other people stay."
+msgstr "AI 在你的设备上去除噪音、音乐和街道声音。它占用更多处理器资源；其他人的说话声会保留。"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also turns down what is left between words."
+msgstr "同时压低词语之间残留的声音。"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} ({1} dB quieter) · voice {2}"
+msgstr "背景 {0}（降低 {1} dB）· 人声 {2}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} · voice {1}"
+msgstr "背景 {0} · 人声 {1}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear what others hear"
+msgstr "听听别人听到的声音"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone test"
+msgstr "麦克风测试"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Original"
+msgstr "原声"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Play {0}"
+msgstr "播放 {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record again"
+msgstr "重新录制"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record"
+msgstr "录制"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back as it is and through each noise filter. It stays on this device."
+msgstr "录制 {MIC_TEST_SECONDS} 秒，然后分别按原样和经过每种降噪滤镜回放。录音只保存在本设备上。"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing; keeps your voice."
+msgstr "去除噪音、音乐和打字声；保留你的声音。"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Running the noise filters…"
+msgstr "正在运行降噪滤镜…"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Stop {0}"
+msgstr "停止 {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Talk normally, with the noise around you on. {0} s"
+msgstr "像平时一样说话，保留周围的噪音。{0} 秒"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be recorded. Check access to it."
+msgstr "无法录制麦克风。请检查麦克风访问权限。"

@@ -16,3 +16,27 @@ export function copyRnnoise(assets, vendor = resolve("vendor", "rnnoise")) {
     copyFileSync(resolve(vendor, file), resolve(target, file));
   return target;
 }
+
+/** DeepFilterNet's files (vendor/deepfilter/SOURCES.md), served at /assets/deepfilter/ */
+export const DEEPFILTER_FILES = [
+  "DeepFilterWorklet.js",
+  "DeepFilterWorker.js",
+  "shim.js",
+  "df.js",
+  "df_bg.wasm",
+  "DeepFilterNet3_onnx.bin",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+];
+
+/** Copy the vendored DeepFilterNet files into `<assets>/deepfilter/` */
+export function copyDeepFilter(
+  assets,
+  vendor = resolve("vendor", "deepfilter"),
+) {
+  const target = resolve(assets, "deepfilter");
+  mkdirSync(target, { recursive: true });
+  for (const file of DEEPFILTER_FILES)
+    copyFileSync(resolve(vendor, file), resolve(target, file));
+  return target;
+}

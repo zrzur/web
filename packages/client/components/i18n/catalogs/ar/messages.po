@@ -34727,3 +34727,72 @@ msgstr "خروج"
 #: components/rtc/messages.ts
 msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
 msgstr "تعذّر التقاط شاشتك. على جهاز Mac، اسمح لهذا التطبيق من إعدادات النظام › الخصوصية والأمن › تسجيل الشاشة وصوت النظام، ثم أعد فتحه."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "AI (DeepFilterNet 3)"
+msgstr "ذكاء اصطناعي (DeepFilterNet 3)"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds on your device. It uses more of your processor; voices of other people stay."
+msgstr "يزيل الذكاء الاصطناعي الضجيج والموسيقى وأصوات الشارع على جهازك. يستهلك من المعالج أكثر، وتبقى أصوات الأشخاص الآخرين."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also turns down what is left between words."
+msgstr "ويخفض أيضًا ما يبقى بين الكلمات."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} ({1} dB quieter) · voice {2}"
+msgstr "الخلفية {0} (أهدأ بمقدار {1} dB) · الصوت {2}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} · voice {1}"
+msgstr "الخلفية {0} · الصوت {1}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear what others hear"
+msgstr "اسمع ما يسمعه الآخرون"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone test"
+msgstr "اختبار الميكروفون"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Original"
+msgstr "الأصلي"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Play {0}"
+msgstr "تشغيل {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record again"
+msgstr "سجّل مجددًا"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record"
+msgstr "سجّل"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back as it is and through each noise filter. It stays on this device."
+msgstr "يسجّل {MIC_TEST_SECONDS} ثوانٍ، ثم يشغّلها كما هي وعبر كل فلتر للضجيج. يبقى التسجيل على هذا الجهاز."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing; keeps your voice."
+msgstr "يزيل الضجيج والموسيقى والكتابة على لوحة المفاتيح، ويُبقي صوتك."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Running the noise filters…"
+msgstr "جارٍ تشغيل فلاتر الضجيج…"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Stop {0}"
+msgstr "إيقاف {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Talk normally, with the noise around you on. {0} s"
+msgstr "تكلّم بشكل طبيعي والضجيج من حولك كما هو. {0} ث"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be recorded. Check access to it."
+msgstr "تعذّر التسجيل من الميكروفون. تحقق من صلاحية الوصول إليه."

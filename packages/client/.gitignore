@@ -15,3 +15,6 @@ node_modules/
 # the noise filter, copied from vendor/rnnoise by scripts/copyAssets.mjs
 scripts/assets_fallback/rnnoise/
 assets/rnnoise/
+# and DeepFilterNet, from vendor/deepfilter
+scripts/assets_fallback/deepfilter/
+assets/deepfilter/
