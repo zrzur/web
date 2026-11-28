@@ -106,10 +106,10 @@ export function warningCalls(language: string): [string, ...string[]][] {
     ],
     ...words.lines.map(
       (line, index) =>
-        [`%c${line}`, index === 1 ? `${body} font-weight: 700; color: #E0195F;` : body] as [
-          string,
-          string,
-        ],
+        [
+          `%c${line}`,
+          index === 1 ? `${body} font-weight: 700; color: #E0195F;` : body,
+        ] as [string, string],
     ),
     [`%c${words.more} ${CONSOLE_WARNING_LINK}`, `${body} font-size: 14px;`],
   ];

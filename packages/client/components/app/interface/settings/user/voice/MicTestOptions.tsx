@@ -76,10 +76,13 @@ export function MicTestOptions() {
       );
       clearInterval(ticker);
       setPhase("filtering");
-      const out: Version[] = [{ key: "original", samples: take, ...takeLevels(take) }];
+      const out: Version[] = [
+        { key: "original", samples: take, ...takeLevels(take) },
+      ];
       for (const key of ["rnnoise", "deepfilter"] as const) {
         const filtered = await filterTake(take, key, strong());
-        if (filtered) out.push({ key, samples: filtered, ...takeLevels(filtered) });
+        if (filtered)
+          out.push({ key, samples: filtered, ...takeLevels(filtered) });
       }
       setVersions(out);
       setPhase("ready");
@@ -124,16 +127,19 @@ export function MicTestOptions() {
         description={
           phase() === "recording" ? (
             <Trans>
-              Talk normally, with the noise around you on. {Math.max(0, Math.ceil(MIC_TEST_SECONDS - elapsed()))} s
+              Talk normally, with the noise around you on.{" "}
+              {Math.max(0, Math.ceil(MIC_TEST_SECONDS - elapsed()))} s
             </Trans>
           ) : phase() === "filtering" ? (
             <Trans>Running the noise filters…</Trans>
           ) : phase() === "failed" ? (
-            <Trans>The microphone could not be recorded. Check access to it.</Trans>
+            <Trans>
+              The microphone could not be recorded. Check access to it.
+            </Trans>
           ) : (
             <Trans>
-              Records {MIC_TEST_SECONDS} seconds, then plays it back as it is and
-              through each noise filter. It stays on this device.
+              Records {MIC_TEST_SECONDS} seconds, then plays it back as it is
+              and through each noise filter. It stays on this device.
             </Trans>
           )
         }
@@ -181,7 +187,9 @@ export function MicTestOptions() {
                   </Trans>
                 ) : (
                   <Trans>
-                    Background {db(version.noise)} ({Math.max(0, Math.round(original()!.noise - version.noise))} dB quieter) · voice {db(version.voice)}
+                    Background {db(version.noise)} (
+                    {Math.max(0, Math.round(original()!.noise - version.noise))}{" "}
+                    dB quieter) · voice {db(version.voice)}
                   </Trans>
                 )
               }

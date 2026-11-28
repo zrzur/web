@@ -199,7 +199,10 @@ export function isOwnDomain(href: string | URL): boolean {
   }
   if (url.protocol !== "https:" || url.username || url.password) return false;
   const host = url.hostname.toLowerCase();
-  return host === "zrzur.com" || host.endsWith(".zrzur.com") || host === "zrzur.cc";
+  // zrzur.cc is the invite domain: its invite and bot links are known
+  // (parseOwnLink) and open in the app; any other path there is not ours to
+  // vouch for, and keeps the warning
+  return host === "zrzur.com" || host.endsWith(".zrzur.com");
 }
 
 /**

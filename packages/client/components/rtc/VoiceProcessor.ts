@@ -210,7 +210,8 @@ export class VoiceProcessor implements TrackProcessor<
     // sent the raw microphone next to the filtered one
     this.sourceNode?.disconnect();
     this.compressorNode?.disconnect();
-    if (this.noiseFilter && this.noiseFilter !== filter) this.noiseFilter.dispose();
+    if (this.noiseFilter && this.noiseFilter !== filter)
+      this.noiseFilter.dispose();
     this.highpassNode?.disconnect();
 
     if (filter && context) {

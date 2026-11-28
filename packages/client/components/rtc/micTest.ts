@@ -140,7 +140,8 @@ export async function filterTake(
   if (!filter) return undefined;
 
   const buffer = context.createBuffer(1, take.length, RATE);
-  buffer.copyToChannel(take, 0);
+  // a copy on its own ArrayBuffer: copyToChannel takes no shared memory
+  buffer.copyToChannel(new Float32Array(take), 0);
   const source = context.createBufferSource();
   source.buffer = buffer;
 
@@ -211,7 +212,7 @@ export function playTake(
   if (outputDevice && sink.setSinkId)
     sink.setSinkId(outputDevice).catch(() => undefined);
   const buffer = context.createBuffer(1, samples.length, RATE);
-  buffer.copyToChannel(samples, 0);
+  buffer.copyToChannel(new Float32Array(samples), 0);
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.connect(context.destination);

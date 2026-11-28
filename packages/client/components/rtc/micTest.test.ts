@@ -9,8 +9,9 @@ import { filterDelay, levelDb, takeLevels } from "./micTest";
 
 const RATE = 48000;
 const tone = (seconds: number, amplitude: number) =>
-  Float32Array.from({ length: seconds * RATE }, (_, i) =>
-    amplitude * Math.sin((2 * Math.PI * 440 * i) / RATE),
+  Float32Array.from(
+    { length: seconds * RATE },
+    (_, i) => amplitude * Math.sin((2 * Math.PI * 440 * i) / RATE),
   );
 
 describe("mic test levels", () => {
@@ -31,7 +32,8 @@ describe("mic test levels", () => {
 
   it("finds how far a filter delays the take", () => {
     const original = new Float32Array(RATE);
-    for (let i = 0; i < original.length; i += 4800) original.fill(0.5, i, i + 960);
+    for (let i = 0; i < original.length; i += 4800)
+      original.fill(0.5, i, i + 960);
     const late = new Float32Array(RATE);
     late.set(original.subarray(0, RATE - 1440), 1440);
     expect(filterDelay(original, late)).toBe(1440);

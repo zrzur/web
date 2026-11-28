@@ -31,7 +31,10 @@ describe("console warning", () => {
 
   it("prints once, every line styled", () => {
     const printed: unknown[][] = [];
-    showConsoleWarning({ log: (...args: unknown[]) => printed.push(args) }, "en");
+    showConsoleWarning(
+      { log: (...args: unknown[]) => printed.push(args) },
+      "en",
+    );
     expect(printed).toHaveLength(5);
     expect(printed[0][0]).toBe("%cStop!");
   });
