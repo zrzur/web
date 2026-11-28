@@ -390,6 +390,9 @@ export function useError() {
           return t`This server's AutoMod blocked your message.`;
         return t`This server's AutoMod blocked your message: ${rule}`;
       }
+      if ((err.type as string) === "BlockedLink") {
+        return t`Zrzur Shield blocked this link: it is known for scams.`;
+      }
       if ((err.type as string) === "RulesNotAccepted") {
         return t`Accept the server rules before you write here.`;
       }
