@@ -6442,8 +6442,8 @@
     },
     {
       "path": "packages/client/components/rtc/speaking.ts",
-      "sha256": "be1d65fc7cd60cba1c7799160df5193d639d4ad57cf610fb088239c3815f1642",
-      "bytes": 7142,
+      "sha256": "4b3d015b7131809ce5a62b9a27a55cfe499de4a40fcdab48c3f5b0724c55d636",
+      "bytes": 7143,
       "category": "product-source-or-build-manifest"
     },
     {
