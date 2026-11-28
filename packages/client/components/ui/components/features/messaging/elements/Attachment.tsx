@@ -5,7 +5,6 @@ import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { MessageContextMenu, useMessage } from "@revolt/app";
-import { mediaShieldFor } from "@revolt/client/shield";
 import {
   isAnimatedPicture,
   pictureShown,
@@ -21,7 +20,6 @@ import { SizedContent, Spoiler } from "@revolt/ui/components/utils";
 import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./MediaPlayer";
-import { Shielded } from "./Shielded";
 import { TextFile } from "./TextFile";
 import { VoiceMessage } from "./VoiceMessage";
 import { isVoiceMessageName, playableVoiceSrc } from "./voice";
@@ -71,9 +69,6 @@ export function Attachment(props: { file: File; message?: Message }) {
   // a placeholder with the size where it does not; the picture on a tap
   const shown = () =>
     pictureShown(saveData(), smallPreviews(instance.mediaUrl), props.file);
-  // Zrzur Shield: pictures and videos from people who aren't friends, in
-  // direct messages and groups
-  const shield = () => mediaShieldFor(props.message);
 
   return (
     <Switch fallback={`Could not render ${props.file.metadata.type}!`}>
@@ -107,44 +102,42 @@ export function Attachment(props: { file: File; message?: Message }) {
           width={(props.file.metadata as ImageEmbed).width}
           height={(props.file.metadata as ImageEmbed).height}
         >
-          <Show when={props.file.isSpoiler && !shield()}>
+          <Show when={props.file.isSpoiler}>
             <Spoiler contentType="Image" />
           </Show>
-          <Shielded shield={shield()} fill>
-            <HeldMedia
-              held={shown() !== "full"}
-              kind={isAnimatedPicture(props.file) ? "gif" : "picture"}
-              id={props.file.id}
-              size={props.file.size}
-              preview={
-                shown() === "small"
-                  ? smallPreviewUrl(props.file.previewUrl)
-                  : undefined
+          <HeldMedia
+            held={shown() !== "full"}
+            kind={isAnimatedPicture(props.file) ? "gif" : "picture"}
+            id={props.file.id}
+            size={props.file.size}
+            preview={
+              shown() === "small"
+                ? smallPreviewUrl(props.file.previewUrl)
+                : undefined
+            }
+          >
+            <img
+              alt={props.file.filename ?? ""}
+              class={css({ cursor: "pointer" })}
+              onClick={() =>
+                openModal({
+                  type: "image_viewer",
+                  file: props.file,
+                })
               }
-            >
-              <img
-                alt={props.file.filename ?? ""}
-                class={css({ cursor: "pointer" })}
-                onClick={() =>
-                  openModal({
-                    type: "image_viewer",
-                    file: props.file,
-                  })
-                }
-                loading="lazy"
-                src={props.file.createFileURL()}
-                use:floating={{
-                  contextMenu: () => (
-                    <MessageContextMenu
-                      message={props.message}
-                      reactPicker={reactPicker}
-                      file={props.file}
-                    />
-                  ),
-                }}
-              />
-            </HeldMedia>
-          </Shielded>
+              loading="lazy"
+              src={props.file.createFileURL()}
+              use:floating={{
+                contextMenu: () => (
+                  <MessageContextMenu
+                    message={props.message}
+                    reactPicker={reactPicker}
+                    file={props.file}
+                  />
+                ),
+              }}
+            />
+          </HeldMedia>
         </SizedContent>
       </Match>
       <Match when={props.file.metadata.type === "Video"}>
@@ -152,22 +145,20 @@ export function Attachment(props: { file: File; message?: Message }) {
           width={(props.file.metadata as VideoEmbed).width}
           height={(props.file.metadata as VideoEmbed).height}
         >
-          <Show when={props.file.isSpoiler && !shield()}>
+          <Show when={props.file.isSpoiler}>
             <Spoiler contentType="Video" />
           </Show>
-          <Shielded shield={shield()} fill>
-            <MediaPlayer
-              kind="video"
-              src={props.file.originalUrl}
-              contextMenu={() => (
-                <MessageContextMenu
-                  message={props.message}
-                  reactPicker={reactPicker}
-                  file={props.file}
-                />
-              )}
-            />
-          </Shielded>
+          <MediaPlayer
+            kind="video"
+            src={props.file.originalUrl}
+            contextMenu={() => (
+              <MessageContextMenu
+                message={props.message}
+                reactPicker={reactPicker}
+                file={props.file}
+              />
+            )}
+          />
         </SizedContent>
       </Match>
       <Match when={props.file.metadata.type === "Audio"}>

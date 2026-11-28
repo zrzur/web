@@ -8,7 +8,6 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useClient } from "@revolt/client";
-import { isPendingRequest } from "@revolt/client/shield";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { useTime } from "@revolt/i18n/dayjs";
 import { TextWithEmoji } from "@revolt/markdown";
@@ -25,18 +24,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
-import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { SidebarBase } from "./common";
-
-// Zrzur Shield's Message requests: loads when there are some (the installed
-// shell has a size limit, scripts/precacheShell.mjs)
-const MessageRequestsGroup = lazyRetry(
-  () =>
-    import("./MessageRequests").then((m) => ({
-      default: m.MessageRequestsGroup,
-    })),
-  () => null,
-);
 
 interface Props {
   /** Ordered list of conversations */
@@ -70,15 +58,6 @@ export function HomeSidebarPhone(props: Props) {
         textMatches(channel.recipient?.displayName ?? channel.name ?? "", q),
       );
   });
-
-  // Zrzur Shield: conversations someone who isn't a friend started wait
-  // apart, above the others
-  const messageRequests = createMemo(() =>
-    conversations().filter(isPendingRequest),
-  );
-  const accepted = createMemo(() =>
-    conversations().filter((channel) => !isPendingRequest(channel)),
-  );
 
   /** friends who are online, one tap from a message */
   const onlineFriends = createMemo(() =>
@@ -164,19 +143,6 @@ export function HomeSidebarPhone(props: Props) {
           <Trans>Conversations</Trans>
         </Section>
 
-        <Show when={messageRequests().length}>
-          <MessageRequestsGroup count={messageRequests().length}>
-            <For each={messageRequests()}>
-              {(channel) => (
-                <Entry
-                  channel={channel}
-                  active={channel.id === props.channelId}
-                />
-              )}
-            </For>
-          </MessageRequestsGroup>
-        </Show>
-
         <Show when={!conversations().length}>
           <Empty>
             <Show
@@ -194,7 +160,7 @@ export function HomeSidebarPhone(props: Props) {
         </Show>
 
         <div role="list">
-          <For each={accepted()}>
+          <For each={conversations()}>
             {(channel) => (
               <Entry
                 channel={channel}
