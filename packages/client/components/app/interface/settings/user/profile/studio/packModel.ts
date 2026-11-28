@@ -3,7 +3,7 @@ import {
   type CommunityPermissions,
   artFit,
   checkCommunityFile,
-  COMMUNITY_MAX_DIMENSION,
+  designLimits,
 } from "../communityApi";
 
 import type { ZipEntry } from "./zip";
@@ -154,12 +154,15 @@ export const kindOfItem = (item: PackItem, packKind: CommunityKind) =>
 export function packProblem(
   item: PackItem,
   kind: CommunityKind,
+  /** the ranks that run the project: the staff limits */
+  unlimited = false,
 ): PackProblem | undefined {
   const name = item.name.trim();
   if (name.length < NAME_MIN || name.length > NAME_MAX) return "name";
   const file = checkCommunityFile(
     { type: item.type, size: item.entry.size },
     kind,
+    unlimited,
   );
   if (file) return file;
   if (item.width === 0 || item.height === 0) return "unreadable";
@@ -169,7 +172,7 @@ export function packProblem(
   if (fit === "tall") return "shape";
   if (
     kind !== "frames" &&
-    Math.max(item.width, item.height) > COMMUNITY_MAX_DIMENSION
+    Math.max(item.width, item.height) > designLimits(unlimited).dimension
   )
     return "dimension";
   return undefined;

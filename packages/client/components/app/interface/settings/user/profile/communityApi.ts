@@ -145,6 +145,31 @@ export const COMMUNITY_TYPES = [
 /** Largest WebM going in; the server makes an image of it */
 export const COMMUNITY_WEBM_MAX_BYTES = 8_000_000;
 
+/**
+ * The staff limits for the ranks that run the project (`unlimited_designs`):
+ * the media server's `design_limits` (owner, 2026-11-28)
+ */
+export const STAFF_DESIGN_MAX_BYTES = 25_000_000;
+export const STAFF_DESIGN_WEBM_MAX_BYTES = 50_000_000;
+export const STAFF_DESIGN_MAX_DIMENSION = 2048;
+
+/** The file limits that apply to this person */
+export function designLimits(unlimited = false) {
+  return unlimited
+    ? {
+        bytes: STAFF_DESIGN_MAX_BYTES,
+        effectBytes: STAFF_DESIGN_MAX_BYTES,
+        webmBytes: STAFF_DESIGN_WEBM_MAX_BYTES,
+        dimension: STAFF_DESIGN_MAX_DIMENSION,
+      }
+    : {
+        bytes: COMMUNITY_MAX_BYTES,
+        effectBytes: EFFECT_MAX_BYTES,
+        webmBytes: COMMUNITY_WEBM_MAX_BYTES,
+        dimension: COMMUNITY_MAX_DIMENSION,
+      };
+}
+
 /** Largest upload, matches the `decorations` limit on the media server */
 export const COMMUNITY_MAX_BYTES = 2_500_000;
 
@@ -297,7 +322,10 @@ export function studioBuckets(items: CommunityItem[]) {
 export function checkCommunityFile(
   file: { type: string; size: number },
   kind: CommunityKind = "decorations",
+  /** the ranks that run the project: the staff limits */
+  unlimited = false,
 ) {
+  const limits = designLimits(unlimited);
   if (!COMMUNITY_TYPES.includes(file.type)) return "type" as const;
   // a frame is a picture, still or moving: no WebM
   if (
@@ -306,10 +334,8 @@ export function checkCommunityFile(
   )
     return "type" as const;
   if (file.type === "video/webm")
-    return file.size > COMMUNITY_WEBM_MAX_BYTES
-      ? ("webm-size" as const)
-      : undefined;
-  const limit = kind === "effects" ? EFFECT_MAX_BYTES : COMMUNITY_MAX_BYTES;
+    return file.size > limits.webmBytes ? ("webm-size" as const) : undefined;
+  const limit = kind === "effects" ? limits.effectBytes : limits.bytes;
   if (file.size > limit) return "size" as const;
   return undefined;
 }

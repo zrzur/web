@@ -12,6 +12,7 @@ import {
   type CommunityItem,
   type CommunityKind,
   type CommunityPermissions,
+  designLimits,
   kindOf,
 } from "../communityApi";
 import { type TemplateWords, downloadTemplate } from "../studioTemplates";
@@ -513,7 +514,10 @@ export function StudioHome(props: {
                     </Button>
                   </Show>
                 </header>
-                <SpecFacts kind={entry} />
+                <SpecFacts
+                  kind={entry}
+                  unlimited={!!limits()?.unlimited_designs}
+                />
                 <Show when={entry === "frames" && props.onFrameGuide}>
                   <Button
                     variant="text"
@@ -537,13 +541,20 @@ export function StudioHome(props: {
 }
 
 /** What a type asks of its file, in numbers */
-export function SpecFacts(props: { kind: CommunityKind }) {
+export function SpecFacts(props: {
+  kind: CommunityKind;
+  /** the ranks that run the project: their staff limit */
+  unlimited?: boolean;
+}) {
   const { i18n } = useLingui();
   const spec = () => STUDIO_SPECS[props.kind];
   const megabytes = () =>
     new Intl.NumberFormat(i18n().locale, {
       maximumFractionDigits: 1,
-    }).format(spec().maxBytes / 1_000_000);
+    }).format(
+      (props.unlimited ? designLimits(true).bytes : spec().maxBytes) /
+        1_000_000,
+    );
   return (
     <SpecList>
       <div>

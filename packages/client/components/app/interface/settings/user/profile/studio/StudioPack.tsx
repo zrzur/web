@@ -31,10 +31,10 @@ import {
   type CommunityItem,
   type CommunityKind,
   type CommunityPermissions,
-  COMMUNITY_MAX_DIMENSION,
   CREATOR_TERMS_VERSION,
   communityApi,
   communityErrorType,
+  designLimits,
   isDailyLimit,
 } from "../communityApi";
 
@@ -167,7 +167,9 @@ export function StudioPack(props: {
 
   const kindOf = (row: Row) => kindOfItem(row, packKind());
   const problemOf = (row: Row): PackProblem | "closed" | undefined =>
-    kinds().includes(kindOf(row)) ? packProblem(row, kindOf(row)) : "closed";
+    kinds().includes(kindOf(row))
+      ? packProblem(row, kindOf(row), !!props.perms.unlimited_designs)
+      : "closed";
 
   // what was sent already is never sent twice
   const chosen = () => rows.filter((row) => row.include && row.sent !== "sent");
@@ -320,8 +322,12 @@ export function StudioPack(props: {
     if (made.length) props.onSent(made);
   }
 
-  const problemWords = (problem: PackProblem | "closed") =>
-    ({
+  const problemWords = (problem: PackProblem | "closed") => {
+    // the same words for everyone; the number is this person's limit
+    const COMMUNITY_MAX_DIMENSION = designLimits(
+      !!props.perms.unlimited_designs,
+    ).dimension;
+    return {
       name: t`Name needs 2 to 32 characters`,
       type: t`Format not allowed`,
       size: t`File too large`,
@@ -331,7 +337,8 @@ export function StudioPack(props: {
       "frame-size": t`Must be 800 × 1020 px`,
       unreadable: t`Can't be read`,
       closed: t`This type isn't open yet`,
-    })[problem];
+    }[problem];
+  };
 
   const kindWords = (kind: CommunityKind) => words.kind(kind);
 
