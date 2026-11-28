@@ -711,6 +711,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/channels/text/MessageRequestBanner.dom.test.tsx",
+      "sha256": "cd672376305d7b1b597702d85058295cea01b7e2e5ffa463bd039da8195ce3df",
+      "bytes": 3236,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/app/interface/channels/text/MessageRequestBanner.tsx",
+      "sha256": "4fc50c3925213f2222913901a85c33ecb76513590222e5684b18ea66cd8a61bb",
+      "bytes": 6395,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/app/interface/channels/text/MessageSelectOverlay.tsx",
       "sha256": "a564a60e62d9720c0016a7e09d63e76d74f21dd39b552051dff7f7a7fa4a41dd",
       "bytes": 3461,
@@ -3570,6 +3582,18 @@
       "path": "packages/client/components/client/resources.ts",
       "sha256": "06c8f7ff092b16e025e95977405583ce3283b0edc65718651e7a2a6a8cad59d0",
       "bytes": 1381,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/shield.test.ts",
+      "sha256": "cd7a74c86d8239b55eba3fb4e12a780e9a91f5d64845fb761b4a30229c4aac15",
+      "bytes": 4578,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/client/shield.ts",
+      "sha256": "7020bdb61c6854b2363b79b6c12b1427bfe8c7296ac29212c21f8f5f99dac37e",
+      "bytes": 3712,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7488,6 +7512,24 @@
       "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.tsx",
       "sha256": "1381db9a9b453db08ed62878d8a4ac8116c5e3a00dbd6652b00577c5a90e1840",
       "bytes": 10726,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/Shielded.tsx",
+      "sha256": "7e5eaea005270c77a3fc0ec8e4a71805b0d6130145bd9861b39650a7f18f80ef",
+      "bytes": 780,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/ShieldedMedia.dom.test.tsx",
+      "sha256": "eca12450c8af6ff67d936ffab2db64cfd1a725be87eda02c8a348c52b6bfa474",
+      "bytes": 3373,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/ShieldedMedia.tsx",
+      "sha256": "48ce9e1c3749a53387f876a287902bd403b87a9ca2cb1f27471bd9807f2ab63b",
+      "bytes": 4382,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38469,6 +38511,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/src/interface/navigation/channels/MessageRequests.tsx",
+      "sha256": "aa7c3f759d83103e9dc13440cea0996af5b12350d403c561bd69546b86df97b8",
+      "bytes": 2832,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/src/interface/navigation/channels/ServerPhoneTools.tsx",
       "sha256": "db24355843fd49e95a4fc4da6f19d67f6d552b96c768f42e8bcca6d9d8ba9a92",
       "bytes": 3653,
@@ -39546,7 +39594,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "224cce86f7bd4ac06e73af1bf438101e452cfb35"
+      "commit": "f25d5b540e01a370b4e36be591ef8e8461ed14ac"
     }
   ]
 }
