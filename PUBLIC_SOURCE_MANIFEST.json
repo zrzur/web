@@ -6436,14 +6436,14 @@
     },
     {
       "path": "packages/client/components/rtc/speaking.test.ts",
-      "sha256": "ae637f4617bec66b62d835f5930d1c72bfe67c348828ce623d98977b6029b2d7",
-      "bytes": 1482,
+      "sha256": "f0b9c80807f3beff7ba3e4cbc9cc11a66b5ca8ef29c02d07ec918b5b2dd67331",
+      "bytes": 2377,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/speaking.ts",
-      "sha256": "2fce72976a38f819edb951deb3b3d558feca686e8e2d26302e52974457fb14dc",
-      "bytes": 5260,
+      "sha256": "be1d65fc7cd60cba1c7799160df5193d639d4ad57cf610fb088239c3815f1642",
+      "bytes": 7142,
       "category": "product-source-or-build-manifest"
     },
     {
