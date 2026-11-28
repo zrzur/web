@@ -36514,8 +36514,8 @@
     },
     {
       "path": "packages/client/scripts/precacheShell.mjs",
-      "sha256": "7a129b9afe558d12eecdb1b70db7813326cdb503df0b6d317b6c20ae874c8fba",
-      "bytes": 3433,
+      "sha256": "86e83689d66d67d3818ff8f9153a7c95bb86aff7af34bbbbe90196167a1f35ca",
+      "bytes": 3697,
       "category": "product-source-or-build-manifest"
     },
     {
