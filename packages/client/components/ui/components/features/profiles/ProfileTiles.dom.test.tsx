@@ -177,3 +177,45 @@ describe("Wearing: wide designs and square ones", () => {
     expect(grid).toBeNull();
   });
 });
+
+describe("tiles built again from new objects", () => {
+  it("keep their buttons: only a changed name draws a tile again (no refresh)", async () => {
+    const { createSignal } = await import("solid-js");
+    const make = (names: string[], tag: string) =>
+      names.map((name) => ({
+        key: name,
+        name,
+        note: tag,
+        picture: <span data-pic={tag} />,
+        onPress: () => {},
+      }));
+    const [list, setList] = createSignal(make(["Moon", "Stars", "Egypt"], "a"));
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <ProfileSizeContext.Provider value={() => "full"}>
+            <ProfileWidthContext.Provider value={() => 428}>
+              <ProfileTiles tiles={list()} all />
+            </ProfileWidthContext.Provider>
+          </ProfileSizeContext.Provider>
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    const before = [...document.querySelectorAll("button")];
+    const pictures = [...document.querySelectorAll("[data-pic]")];
+    // the same designs, the list built again (details arrived)
+    setList(make(["Moon", "Stars", "Egypt"], "b"));
+    const after = [...document.querySelectorAll("button")];
+    expect(after).toHaveLength(3);
+    after.forEach((button, i) => expect(button).toBe(before[i]));
+    [...document.querySelectorAll("[data-pic]")].forEach((pic, i) =>
+      expect(pic).toBe(pictures[i]),
+    );
+    // a renamed design shows its new name; a new one gets its own tile
+    setList([...make(["Moon", "Stars"], "b"), ...make(["Egypt 2", "Nile"], "b")]);
+    const titles = [...document.querySelectorAll("button")].map((b) => b.title);
+    expect(titles).toEqual(["Moon", "Stars", "Egypt 2", "Nile"]);
+    expect(document.querySelectorAll("button")[0]).toBe(before[0]);
+  });
+});
