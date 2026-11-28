@@ -26,6 +26,8 @@ export function useVoiceError() {
         return t`You joined voice from another tab or device.`;
       case "VoiceRejoinRefused":
         return t`You were disconnected from voice.`;
+      case "ScreenCaptureBlocked":
+        return t`Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it.`;
       case "NotAllowedError":
         return t`Allow microphone or camera access in your browser settings.`;
       case "NotFoundError":

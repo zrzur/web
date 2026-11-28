@@ -69,9 +69,8 @@ import {
   callBitrate,
   watchAudioSettings,
 } from "./audioQuality";
+import { createCallTracks } from "./callFocus";
 import { deviceFallback } from "./callHealth";
-import { type NetworkLevel, weakNetworkSettings } from "./weakNetwork";
-import { watchWeakNetwork } from "./weakNetworkWatch";
 import { InRoom } from "./components/InRoom";
 import { desktopPushToTalk, latchPress } from "./desktopPushToTalk";
 import type { GameKeyAction, GameKeysStatus } from "./gameKeys";
@@ -88,7 +87,9 @@ import {
 import {
   applyQuality,
   captureOptions,
+  isCaptureBlocked,
   isShareCancelled,
+  probeSteadyShare,
   publishOptions,
   publishSafeQuality,
   republishCodec,
@@ -101,6 +102,8 @@ import {
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
 import type { VoiceProcessor } from "./VoiceProcessor";
+import { type NetworkLevel, weakNetworkSettings } from "./weakNetwork";
+import { watchWeakNetwork } from "./weakNetworkWatch";
 
 /** The call's audio, with LiveKit (loaded with the first call) */
 const RoomAudio = lazy(() => import("./components/RoomAudio"));
@@ -190,7 +193,10 @@ class Voice {
   room: Accessor<Room | undefined>;
   #setRoom: Setter<Room | undefined>;
 
+  /** Cameras and screen shares of the call: always the current room's */
   vidTracks: Accessor<TrackReferenceOrPlaceholder[]>;
+  /** The tracks and the focus (see callFocus.ts) */
+  #call = createCallTracks<TrackReferenceOrPlaceholder>((t) => this.trackId(t));
 
   state: Accessor<State>;
   #setState: Setter<State>;
@@ -259,8 +265,8 @@ class Voice {
   layout: Accessor<VoiceLayout>;
   #setLayout: Setter<VoiceLayout>;
 
+  /** The track shown large: only while it is still in the call */
   focusId: Accessor<string | undefined>;
-  #setFocus: Setter<string | undefined>;
 
   showBar: Accessor<boolean>;
   #setShowBar: Setter<boolean>;
@@ -273,6 +279,8 @@ class Voice {
   private device: Device;
 
   private openModal;
+  /** The desktop picker listener is registered and has not fired yet */
+  #pickerWaiting = false;
   /** Called with the room a room maker made for this user */
   onRoomMade?: (room: Channel) => void;
   private config;
@@ -309,7 +317,7 @@ class Voice {
     this.room = room;
     this.#setRoom = setRoom;
 
-    this.vidTracks = () => [];
+    this.vidTracks = this.#call.tracks;
 
     const [state, setState] = createSignal<State>("READY");
     this.state = state;
@@ -381,9 +389,9 @@ class Voice {
     this.layout = layout;
     this.#setLayout = setLayout;
 
-    const [focus, setFocus] = createSignal<string>();
-    this.focusId = focus;
-    this.#setFocus = setFocus;
+    // a share that ended, or a camera that left, is never the focus: the
+    // call goes back to everyone's tiles at once, in every view
+    this.focusId = this.#call.focus;
 
     const [showBar, setShowBar] = createSignal(true);
     this.showBar = showBar;
@@ -649,13 +657,15 @@ class Voice {
     this.#disposeTracks?.();
     createRoot((dispose) => {
       this.#disposeTracks = dispose;
-      this.vidTracks = lk.useTracks(
+      const tracks = lk.useTracks(
         [
           { source: TrackSource.Camera, withPlaceholder: true },
           { source: TrackSource.ScreenShare, withPlaceholder: false },
         ],
         { room, onlySubscribed: false },
       );
+      this.#call.setSource(tracks);
+      this.#call.forgetEnded(() => this.#setShowBar(true));
     });
 
     // a part of the app that fails to load during the call must not reload
@@ -671,8 +681,21 @@ class Voice {
       this.#setScreenshare(false);
     });
 
+    // the share ended without our buttons (the browser's Stop sharing,
+    // the shared window closed, LiveKit dropping it): say so at once, so
+    // the controls and everyone's view follow
+    room.addListener(
+      "localTrackUnpublished",
+      (publication: { source?: string }) => {
+        if (publication.source === TrackSource.ScreenShare)
+          this.#setScreenshare(false);
+      },
+    );
+
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
+      // settled before anyone shares (see probeSteadyShare)
+      void probeSteadyShare();
       if (previousSession) this.showNotice("reconnected");
       void this.enableMicrophone(room);
       this.#watchNetwork(room);
@@ -963,7 +986,9 @@ class Voice {
         this.#setRoom();
         this.#setChannel();
         this.#setLayout();
-        this.vidTracks = () => [];
+        this.#call.setSource(() => []);
+        this.#call.setFocus(undefined);
+        this.#setShowBar(true);
       });
       this.#disposeTracks?.();
       this.#disposeTracks = undefined;
@@ -1216,10 +1241,18 @@ class Voice {
       let screenPickerAudio: boolean | undefined;
       let screenPickerContent: ScreenShareContent | undefined;
       let screenPickerClosed = false;
+      // the desktop app's own picker was shown (Windows, Linux, older macOS);
+      // on macOS 15 and later the system's picker asks instead
+      let screenPickerShown = false;
 
-      // Register the modal on screen picker handler if it exists
-      if (window.native && window.native.onceScreenPicker) {
+      // Register the modal on screen picker handler if it exists (once:
+      // where the system's picker is used it never fires, and a second
+      // registration would open two pickers later)
+      if (window.native && window.native.onceScreenPicker && !this.#pickerWaiting) {
+        this.#pickerWaiting = true;
         window.native.onceScreenPicker((sources) => {
+          this.#pickerWaiting = false;
+          screenPickerShown = true;
           this.openModal({
             type: "screen_share_picker",
             onCancel: () => {
@@ -1282,7 +1315,9 @@ class Voice {
           // This catches the ending and disables screen sharing on our side. If this weren't here,
           // livekit would still share stream audio after closing the window being streamed.
           localTrack.on("ended", () => {
-            this.toggleScreenshare();
+            // stop, never toggle: LiveKit may have ended it already, and a
+            // toggle would then start a new share
+            if (this.screenshare()) void this.toggleScreenshare();
             const oldAudioTrack = room.localParticipant.getTrackPublication(
               TrackSource.ScreenShareAudio,
             );
@@ -1320,6 +1355,15 @@ class Voice {
               screenPickerQualityName,
               screenPickerAudio || false,
               screenPickerContent ?? this.#settings.screenShareContent,
+            );
+          } else if (window.native && !screenPickerShown) {
+            // the system's own picker already asked what to share: it is
+            // not asked again (people were asked twice); the saved choice
+            // applies, and Settings › Voice changes it
+            callback(
+              this.#settings.screenShareQuality,
+              this.#settings.screenShareAudio,
+              this.#settings.screenShareContent,
             );
           } else if (this.#settings.screenShareQualityAsk) {
             // the dialog also asks what is shared, so it opens even when
@@ -1368,7 +1412,9 @@ class Voice {
       } catch (e) {
         // closing the picker without choosing is not an error
         this.#setScreenshare(room.localParticipant.isScreenShareEnabled);
-        if (!isShareCancelled(e, screenPickerClosed)) this.onErr(e);
+        if (!screenPickerClosed && isCaptureBlocked(e))
+          this.onErr({ type: "ScreenCaptureBlocked" });
+        else if (!isShareCancelled(e, screenPickerClosed)) this.onErr(e);
       }
     }
   }
@@ -1387,7 +1433,7 @@ class Voice {
 
   toggleFocus(t?: TrackReferenceOrPlaceholder) {
     const id = t ? this.trackId(t) : undefined;
-    this.#setFocus(
+    this.#call.setFocus(
       this.focusId() === id || this.vidTracks().length < 2 ? undefined : id,
     );
   }

@@ -36,6 +36,7 @@ import {
   remarkSpoiler,
   spoilerHandler,
 } from "./plugins/spoiler";
+import { remarkSubtext, remarkUnderline } from "./plugins/textMarks";
 import {
   RenderTimestamp,
   remarkTimestamps,
@@ -89,6 +90,7 @@ const components = () => ({
   em: elements.emphasis,
   strong: elements.strong,
   del: elements.strikethrough,
+  u: elements.underline,
   h1: elements.heading1,
   h2: elements.heading2,
   h3: elements.heading3,
@@ -131,6 +133,7 @@ const changelogComponents = () => ({
   em: elements.emphasis,
   strong: elements.strong,
   del: elements.strikethrough,
+  u: elements.underline,
   h1: elements.heading1,
   h2: elements.heading2,
   h3: elements.heading3,
@@ -188,6 +191,7 @@ const replyComponents = () => ({
   em: elements.emphasis,
   code: elements.code,
   del: elements.strikethrough,
+  u: elements.underline,
 
   p: (props: { children: JSX.Element }) => <>{props.children}</>,
   h1: (props: { children: JSX.Element }) => <>{props.children}</>,
@@ -241,6 +245,8 @@ export const UNIFIED_PLUGINS = [
 ];
 
 const HTML_UNIFIED_PLUGINS = [
+  remarkUnderline,
+  remarkSubtext,
   remarkMentions,
   remarkTimestamps,
   remarkCommandMentions,
@@ -252,9 +258,11 @@ const HTML_UNIFIED_PLUGINS = [
   remarkHtmlToText,
 ];
 
-const htmlPipeline = HTML_UNIFIED_PLUGINS.reduce(
+const htmlPipeline = HTML_UNIFIED_PLUGINS.reduce<typeof unifiedPipeline>(
   (pipeline, plugin) =>
-    pipeline.use(plugin) as unknown as typeof unifiedPipeline,
+    pipeline.use(
+      plugin as typeof remarkLinkify,
+    ) as unknown as typeof unifiedPipeline,
   unifiedPipeline,
 )
   // @ts-expect-error non-standard elements not recognised by typing
@@ -280,29 +288,40 @@ let richLoading: Promise<void> | undefined;
  */
 function loadRichMarkdown() {
   richLoading ??= import("./richPlugins")
-    .then(({ common, rehypeHighlight, rehypeKatex, remarkMath }) => {
-      richPipeline = htmlPipeline
-        .copy()
-        // a parser extension: it takes effect at parse time whatever its place
-        .use(remarkMath, {
-          // TODO: fork for \[\] support
-          singleDollarTextMath: false,
-        })
-        .use(rehypeKatex, {
-          maxSize: 10,
-          maxExpand: 2,
-          trust: false,
-          strict: false,
-          output: "html",
-          errorColor: "var(--md-sys-color-error)",
-        })
-        .use(rehypeHighlight, {
-          // ~37 everyday languages instead of all ~190: "all" added 1.5 MB.
-          // Anything else still shows as a plain code block.
-          languages: common,
-        }) as unknown as typeof htmlPipeline;
-      setRichReady(true);
-    })
+    .then(
+      ({
+        common,
+        rehypeCodeTones,
+        rehypeHighlight,
+        rehypeKatex,
+        remarkMath,
+      }) => {
+        richPipeline = htmlPipeline
+          .copy()
+          // a parser extension: it takes effect at parse time whatever its place
+          .use(remarkMath, {
+            // TODO: fork for \[\] support
+            singleDollarTextMath: false,
+          })
+          .use(rehypeKatex, {
+            maxSize: 10,
+            maxExpand: 2,
+            trust: false,
+            strict: false,
+            output: "html",
+            errorColor: "var(--md-sys-color-error)",
+          })
+          // ansi and fix blocks are coloured here; the highlighter knows
+          // neither language and leaves them as they are
+          .use(rehypeCodeTones)
+          .use(rehypeHighlight, {
+            // ~37 everyday languages instead of all ~190: "all" added 1.5 MB.
+            // Anything else still shows as a plain code block.
+            languages: common,
+          }) as unknown as typeof htmlPipeline;
+        setRichReady(true);
+      },
+    )
     .catch(() => {
       // offline: shown without maths and highlighting, tried again later
       richLoading = undefined;
@@ -320,6 +339,8 @@ const replyPipeline = unified()
   .use(remarkCustomEmoji)
   .use(remarkSpoiler)
   .use(remarkLinkify)
+  .use(remarkUnderline)
+  .use(remarkSubtext)
   // @ts-expect-error non-standard elements not recognized by typing
   .use(remarkRehype, {
     handlers: {

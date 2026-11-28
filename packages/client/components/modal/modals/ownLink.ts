@@ -184,3 +184,48 @@ export function parseOwnLink(
   }
   return null;
 }
+
+/**
+ * One of Zrzur's own domains: zrzur.com and every subdomain (the app, the
+ * website, the CDN, the docs), and the short domain zrzur.cc. Only over
+ * https, and never with a user name or password in the link.
+ */
+export function isOwnDomain(href: string | URL): boolean {
+  let url: URL;
+  try {
+    url = typeof href === "string" ? new URL(href) : href;
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase();
+  // zrzur.cc is the invite domain: its invite and bot links are known
+  // (parseOwnLink) and open in the app; any other path there is not ours to
+  // vouch for, and keeps the warning
+  return host === "zrzur.com" || host.endsWith(".zrzur.com");
+}
+
+/**
+ * Where one of our links leads inside the app (a path of this app), or null
+ * when it isn't a page of the app (the website, a file on the CDN, another
+ * site). Invite and bot links in every form, and any page of the app's own
+ * origins, open here instead of in the browser.
+ */
+export function inAppPath(href: string | URL, options: OwnLinkOptions = {}): string | null {
+  const own = parseOwnLink(href, options);
+  if (own) return own.path;
+  let url: URL;
+  try {
+    url = typeof href === "string" ? new URL(href) : href;
+  } catch {
+    return null;
+  }
+  if (url.username || url.password) return null;
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const origins = [
+    ...APP_ORIGINS,
+    ...(options.appOrigins ?? (typeof window !== "undefined" ? [window.location.origin] : [])),
+  ].filter(Boolean);
+  if (!origins.includes(url.origin)) return null;
+  return `${url.pathname}${url.search}${url.hash}` || "/";
+}

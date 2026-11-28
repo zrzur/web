@@ -24,6 +24,9 @@ vi.mock("@revolt/common", () => ({
 
 import { VoiceProcessor } from "./VoiceProcessor";
 
+// the filters are audio worklets (noiseFilter.ts checks they can run)
+globalThis.AudioWorkletNode ??= class {} as unknown as typeof AudioWorkletNode;
+
 /** Audio nodes that remember what they are wired to */
 function node(kind: string) {
   return {
@@ -64,6 +67,9 @@ function setup(
     createBiquadFilter: () => make("highpass"),
     createDynamicsCompressor: () => make("compressor"),
     createMediaStreamDestination: () => make("destination"),
+    sampleRate: 48000,
+    state: "running",
+    audioWorklet: { addModule: async () => undefined },
     ...extra,
   };
   globalThis.MediaStream ??= class {
@@ -104,7 +110,7 @@ describe("VoiceProcessor wiring", () => {
       audioContext: context,
     } as unknown as Parameters<typeof processor.restart>[0]);
     settings.noiseSupression = "enhanced";
-    (processor as unknown as { rebuild(): void }).rebuild();
+    await (processor as unknown as { rebuild(): Promise<void> }).rebuild();
     expect(targets(source())).toEqual(["highpass"]);
   });
 
@@ -116,7 +122,7 @@ describe("VoiceProcessor wiring", () => {
     } as unknown as Parameters<typeof processor.restart>[0]);
     expect(targets(source())).toEqual(["highpass"]);
     settings.noiseSupression = "disabled";
-    (processor as unknown as { rebuild(): void }).rebuild();
+    await (processor as unknown as { rebuild(): Promise<void> }).rebuild();
     expect(targets(source())).toEqual(["gain"]);
   });
 
@@ -227,7 +233,7 @@ describe("VoiceProcessor input sensitivity gate", () => {
   });
 
   it("without audio worklets the microphone still reaches the call", async () => {
-    const { find } = await start({});
+    const { find } = await start({ audioWorklet: undefined });
     expect(targets(find("gain"))).toEqual(["destination"]);
   });
 

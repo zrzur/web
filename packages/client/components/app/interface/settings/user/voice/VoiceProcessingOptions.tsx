@@ -1,3 +1,5 @@
+import { Show } from "solid-js";
+
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -43,7 +45,14 @@ export function VoiceProcessingOptions() {
         icon={<Icon name="waveform" size={20} />}
         title={<Trans>Noise suppression</Trans>}
         description={
-          <Trans>Enhanced filters keyboard and fan noise on your device.</Trans>
+          voice.noiseSupression === "deepfilter" ? (
+            <Trans>
+              AI removes noise, music and street sounds on your device. It uses
+              more of your processor; voices of other people stay.
+            </Trans>
+          ) : (
+            <Trans>Enhanced filters keyboard and fan noise on your device.</Trans>
+          )
         }
         control={(ids) => (
           <SelectWidth>
@@ -55,7 +64,8 @@ export function VoiceProcessingOptions() {
                 const v = e.currentTarget.value as
                   | "disabled"
                   | "browser"
-                  | "enhanced";
+                  | "enhanced"
+                  | "deepfilter";
                 if (v) voice.noiseSupression = v;
               }}
             >
@@ -68,14 +78,63 @@ export function VoiceProcessingOptions() {
               <MenuItem value="enhanced">
                 <Trans>Enhanced (RNNoise)</Trans>
               </MenuItem>
+              <MenuItem value="deepfilter">
+                <Trans>AI (DeepFilterNet 3)</Trans>
+              </MenuItem>
             </FloatingSelect>
           </SelectWidth>
         )}
       />
+      {/* how hard the on-device filter works: only shown where it applies */}
+      <Show
+        when={
+          !music() &&
+          (voice.noiseSupression === "enhanced" ||
+            voice.noiseSupression === "deepfilter")
+        }
+      >
+        <SettingsRow
+          icon={<Icon name="funnel" size={20} />}
+          title={<Trans>Suppression strength</Trans>}
+          description={
+            voice.noiseSupression === "deepfilter" ? (
+              voice.noiseStrength === "strong" ? (
+                <Trans>Also turns down what is left between words.</Trans>
+              ) : (
+                <Trans>Removes noise, music and typing; keeps your voice.</Trans>
+              )
+            ) : voice.noiseStrength === "strong" ? (
+              <Trans>
+                Also quietens typing, clicks and breathing between words.
+              </Trans>
+            ) : (
+              <Trans>Removes steady noise such as fans and hum.</Trans>
+            )
+          }
+          control={(ids) => (
+            <SelectWidth>
+              <FloatingSelect
+                aria-labelledby={ids.labelId}
+                value={voice.noiseStrength}
+                onChange={(e) => {
+                  const v = e.currentTarget.value as "standard" | "strong";
+                  if (v) voice.noiseStrength = v;
+                }}
+              >
+                <MenuItem value="standard">
+                  <Trans>Standard</Trans>
+                </MenuItem>
+                <MenuItem value="strong">
+                  <Trans>Strong</Trans>
+                </MenuItem>
+              </FloatingSelect>
+            </SelectWidth>
+          )}
+        />
+      </Show>
       <SettingsRow
         icon={<Icon name="speaker-low" size={20} />}
         title={<Trans>Echo cancellation</Trans>}
-        description={t`Uses the browser's echo cancellation.`}
         disabled={music()}
         onClick={() => (voice.echoCancellation = !voice.echoCancellation)}
         control={(ids) => (
@@ -90,7 +149,6 @@ export function VoiceProcessingOptions() {
       <SettingsRow
         icon={<Icon name="sliders-horizontal" size={20} />}
         title={<Trans>Automatic gain control</Trans>}
-        description={t`Keeps your microphone at a steady level.`}
         disabled={music()}
         onClick={() => (voice.autoGainControl = !voice.autoGainControl)}
         control={(ids) => (

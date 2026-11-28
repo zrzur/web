@@ -23,6 +23,9 @@ export default defineConfig([
       // third-party code kept as published (licence and hashes in vendor/rnnoise/SOURCES.md),
       // and its copy made by scripts/copyAssets.mjs
       "**/vendor/rnnoise/**",
+      // DeepFilterNet: wasm-bindgen glue as built, and the worker and audio
+      // worklet that load it (no DOM globals there); vendor/deepfilter/SOURCES.md
+      "**/vendor/deepfilter/**",
       "**/scripts/assets_fallback/**",
 
       // submodules, linted in their own repositories

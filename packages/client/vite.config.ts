@@ -78,6 +78,14 @@ export default defineConfig(({ command }) => {
             files: ["LICENSE", "SOURCES.md"],
           },
           {
+            // served at /assets/deepfilter/, fetched only when chosen
+            name: "DeepFilterNet 3 noise suppression (WebAssembly and model)",
+            dir: resolve(__dirname, "vendor/deepfilter"),
+            license: "MIT OR Apache-2.0",
+            source: "https://github.com/Rikorose/DeepFilterNet",
+            files: ["LICENSE-MIT", "LICENSE-APACHE", "SOURCES.md"],
+          },
+          {
             name: "Phosphor Icons",
             dir: resolve(__dirname, "public/third-party/phosphor"),
             license: "MIT",
@@ -90,10 +98,10 @@ export default defineConfig(({ command }) => {
             source: "https://github.com/jdecked/twemoji",
           },
           {
-            name: "Fluent Emoji artwork",
-            dir: resolve(__dirname, "public/emoji/2.2.0"),
-            license: "MIT",
-            source: "https://github.com/MKAbuMattar/fluentui-emoji",
+            name: "Twemoji emoji (the Twitter emoji style)",
+            dir: resolve(__dirname, "public/emoji/twemoji-14.0.2"),
+            license: "CC-BY-4.0",
+            source: "https://github.com/twitter/twemoji",
           },
         ],
       }),

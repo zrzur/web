@@ -64,11 +64,15 @@ export const SCREEN_SHARE_QUALITY_NAMES: ScreenShareQualityName[] = [
   "1080p60",
 ];
 
-/** 360p at 15 FPS: the layer every share offers to weak connections */
+/**
+ * 360p at 30 FPS: the layer every share offers to weak connections. Viewers
+ * also get it for a small tile (adaptive stream picks the layer by the size
+ * shown), so at 15 FPS most of a call watched shares at half speed.
+ */
 const LAYER_360: ScreenShareLayer = {
   width: 640,
   height: 360,
-  encoding: { maxBitrate: 400_000, maxFramerate: 15 },
+  encoding: { maxBitrate: 600_000, maxFramerate: 30 },
 };
 
 /**
@@ -77,20 +81,57 @@ const LAYER_360: ScreenShareLayer = {
  * level allow 60 (ScreenShareLimits.framerate, see Voice.screenShareLimits).
  * Bitrate caps are the ones the client used before.
  */
+const STEADY = "maintain-framerate-and-resolution" as RTCDegradationPreference;
+let steadyPreference: RTCDegradationPreference = "maintain-framerate";
+let steadyProbe: Promise<void> | undefined;
+
+/**
+ * Find out once whether this browser keeps a share at the size and frame
+ * rate it was asked for ("maintain-framerate-and-resolution", Chromium and
+ * the desktop app): a viewer of "720p · 30 FPS" then gets 720p at 30 FPS,
+ * and only the sharpness drops when the sender is short of CPU or upload.
+ * A browser that does not know the value would refuse the whole share, so
+ * it is tried on a throwaway connection first (about 2 ms). Started when a
+ * call connects, so it is settled before anyone shares.
+ */
+export function probeSteadyShare(): Promise<void> {
+  steadyProbe ??= (async () => {
+    if (typeof RTCPeerConnection === "undefined") return;
+    const pc = new RTCPeerConnection();
+    try {
+      const sender = pc.addTransceiver("video", {
+        direction: "sendonly",
+      }).sender;
+      const parameters = sender.getParameters();
+      parameters.degradationPreference = STEADY;
+      await sender.setParameters(parameters);
+      if (sender.getParameters().degradationPreference === STEADY)
+        steadyPreference = STEADY;
+    } catch {
+      // the frame rate is kept, the size may drop
+    } finally {
+      pc.close();
+    }
+  })();
+  return steadyProbe;
+}
+
 export function screenShareQualities(
   limits: ScreenShareLimits,
-  content: ScreenShareContent = "detail",
+  content: ScreenShareContent = "motion",
 ): Partial<Record<ScreenShareQualityName, ScreenShareQuality>> {
   const [maxW, maxH] = limits.resolution;
   const fps60 = limits.framerate >= 60;
   const allows1080 =
     (maxW === 0 || maxW >= 1920) && (maxH === 0 || maxH >= 1080);
-  const sharp = content === "detail";
   const base = {
     contentHint: content,
-    degradationPreference: (sharp
-      ? "maintain-resolution"
-      : "balanced") as RTCDegradationPreference,
+    // The chosen size and frame rate are kept: short of CPU or bandwidth
+    // only the sharpness gives way (see `probeSteadyShare`). Where the
+    // browser cannot do that, the frame rate is kept and the size lowered;
+    // "maintain-resolution" (the old choice for sharp shares) dropped frames
+    // instead, so a share fell well below 30 FPS whenever the sender was busy.
+    degradationPreference: steadyPreference,
   };
 
   const qualities: Partial<Record<ScreenShareQualityName, ScreenShareQuality>> =
@@ -102,7 +143,9 @@ export function screenShareQualities(
         width: 1280,
         height: 720,
         frameRate: 30,
-        encoding: { maxBitrate: 2_000_000, maxFramerate: 30 },
+        // 720p at 30 FPS for everyone, held steady: room for motion
+        // without the encoder having to drop frames
+        encoding: { maxBitrate: 2_500_000, maxFramerate: 30 },
         layers: [LAYER_360],
       },
     };
@@ -395,15 +438,33 @@ export function liveStatsLabel(stats: ScreenShareLiveStats) {
  */
 export function isShareCancelled(error: unknown, pickerClosed = false) {
   if (pickerClosed) return true;
+  if (isCaptureBlocked(error)) return false;
+  const name = (error as { name?: unknown } | null)?.name;
+  // Chrome: "Permission denied" (picker closed); an AbortError the system
+  // did not cause is the picker going away too
+  return name === "AbortError" || name === "NotAllowedError";
+}
+
+/**
+ * Did the system keep the screen from being captured? On a Mac: the app
+ * may not record the screen (Privacy & Security), or was allowed but not
+ * reopened since. Chrome then says "Permission denied by system", or the
+ * capture never starts ("AbortError: Timeout starting video source"). The
+ * person chose what to share and nothing happened, so it is explained.
+ */
+export function isCaptureBlocked(error: unknown) {
   const name = (error as { name?: unknown } | null)?.name;
   const message = String(
     (error as { message?: unknown } | null)?.message ?? "",
   );
-  if (name === "AbortError") return true;
-  // Chrome: "Permission denied" (picker closed), "Permission denied by
-  // system" (the operating system refused); Firefox: "The request is not
-  // allowed by the user agent or the platform in the current context."
-  return name === "NotAllowedError" && !/by system|platform/i.test(message);
+  // Firefox: "The request is not allowed by the user agent or the platform
+  // in the current context."
+  if (name === "NotAllowedError") return /by system|platform/i.test(message);
+  if (name === "NotReadableError") return true;
+  return (
+    name === "AbortError" &&
+    /timeout|could not start|starting video source/i.test(message)
+  );
 }
 
 /**

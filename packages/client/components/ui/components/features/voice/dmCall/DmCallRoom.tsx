@@ -1,3 +1,4 @@
+import { useSpeaking } from "@revolt/rtc/speaking";
 import {
   type JSX,
   For,
@@ -14,7 +15,6 @@ import {
   TrackLoop,
   useEnsureParticipant,
   useIsMuted,
-  useIsSpeaking,
   useMediaDeviceSelect,
   useTrackRefContext,
 } from "solid-livekit-components";
@@ -115,6 +115,9 @@ function DesktopStage(props: { channel: Channel }) {
   const [viewHeight, setViewHeight] = createSignal(800);
   const [dragHeight, setDragHeight] = createSignal<number>();
   const [fullscreen, setFullscreen] = createSignal(false);
+  // where the browser does not give full screen to a page (an embedded
+  // browser that never answers, some webviews), the call fills the window
+  const [filled, setFilled] = createSignal(false);
   let stage: HTMLElement | undefined;
   let anchor: HTMLDivElement | undefined;
 
@@ -129,8 +132,17 @@ function DesktopStage(props: { channel: Channel }) {
   const onFullscreen = () =>
     setFullscreen(!!stage && document.fullscreenElement === stage);
   document.addEventListener("fullscreenchange", onFullscreen);
+  // Escape leaves the window-filling call as it leaves full screen
+  const onEscape = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && filled()) {
+      event.preventDefault();
+      setFilled(false);
+    }
+  };
+  document.addEventListener("keydown", onEscape);
   onCleanup(() => {
     document.removeEventListener("fullscreenchange", onFullscreen);
+    document.removeEventListener("keydown", onEscape);
     if (stage && document.fullscreenElement === stage)
       void document.exitFullscreen().catch(() => undefined);
   });
@@ -140,9 +152,24 @@ function DesktopStage(props: { channel: Channel }) {
 
   const toggleFullscreen = () => {
     if (!stage) return;
-    if (document.fullscreenElement === stage)
+    if (filled()) return setFilled(false);
+    if (document.fullscreenElement === stage) {
       void document.exitFullscreen().catch(() => undefined);
-    else void stage.requestFullscreen?.().catch(() => undefined);
+      return;
+    }
+    const fill = () => {
+      if (document.fullscreenElement !== stage) setFilled(true);
+    };
+    if (!document.fullscreenEnabled || !stage.requestFullscreen) return fill();
+    // a refusal fills the window at once; no answer at all, after a moment
+    const wait = setTimeout(fill, 500);
+    stage.requestFullscreen().then(
+      () => clearTimeout(wait),
+      () => {
+        clearTimeout(wait);
+        fill();
+      },
+    );
   };
 
   // drag the divider: the stage follows the pointer, saved when let go
@@ -192,13 +219,15 @@ function DesktopStage(props: { channel: Channel }) {
           ref={stage}
           class="z-dmcall-stage"
           data-dm-call="stage"
+          data-filled={filled() ? "" : undefined}
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
           <Tiles channel={props.channel} />
-          <DesktopControls
-            channel={props.channel}
-            fullscreen={fullscreen()}
+          {/* mic, camera, screen share and hang up are in the voice panel
+              of the sidebar: the stage keeps only what it alone does */}
+          <StageCorner
+            fullscreen={fullscreen() || filled()}
             toggleFullscreen={toggleFullscreen}
           />
         </section>
@@ -274,83 +303,41 @@ function FoldedBar(props: { channel: Channel }) {
   );
 }
 
-function DesktopControls(props: {
-  channel: Channel;
+/** Full screen and fold: two quiet buttons in the stage's corner, on hover */
+function StageCorner(props: {
   fullscreen: boolean;
   toggleFullscreen: () => void;
 }) {
   const { t } = useLingui();
-  const { limits } = useInstance();
-
   return (
-    <div
-      class="z-dmcall-controls"
-      data-voice-controls
-      data-dm-call-controls
-      role="toolbar"
-      aria-label={t`Call controls`}
-    >
-      <span class="z-dmcall-split">
-        <MicButton size="sm" />
-        <MenuChevron
-          label={t`Microphone and speaker`}
-          data-dm-call-devices="audio"
-          menu={() => (
-            <ContextMenu>
-              <DeviceList kind="audioinput" />
-              <ContextMenuDivider />
-              <DeviceList kind="audiooutput" />
-            </ContextMenu>
-          )}
-        />
-      </span>
-      <Show when={limits().video}>
-        <span class="z-dmcall-split">
-          <CameraButton size="sm" />
-          <MenuChevron
-            label={t`Camera`}
-            data-dm-call-devices="video"
-            menu={() => (
-              <ContextMenu>
-                <DeviceList kind="videoinput" />
-              </ContextMenu>
-            )}
-          />
-        </span>
+    <div class="z-dmcall-corner" data-dm-call-corner>
+      <button
+        type="button"
+        aria-label={props.fullscreen ? t`Exit full screen` : t`Full screen`}
+        data-dm-call-fullscreen
+        onClick={() => props.toggleFullscreen()}
+        use:floating={{
+          tooltip: {
+            placement: "bottom",
+            content: props.fullscreen ? t`Exit full screen` : t`Full screen`,
+          },
+        }}
+      >
+        <Icon name={props.fullscreen ? "arrows-in" : "arrows-out"} size={18} />
+      </button>
+      <Show when={!props.fullscreen}>
+        <button
+          type="button"
+          aria-label={t`Fold the call`}
+          data-dm-call-fold
+          onClick={() => setStageFolded(true)}
+          use:floating={{
+            tooltip: { placement: "bottom", content: t`Fold the call` },
+          }}
+        >
+          <Icon name="caret-up" size={18} />
+        </button>
       </Show>
-      <Show when={canShareScreen && limits().video}>
-        <ShareButton />
-      </Show>
-      <MoreButton
-        size="sm"
-        menu={() => (
-          <ContextMenu>
-            <DeafenItem />
-            <ContextMenuButton
-              icon={
-                <Icon
-                  name={props.fullscreen ? "arrows-in" : "arrows-out"}
-                  size={18}
-                />
-              }
-              onClick={props.toggleFullscreen}
-              data-dm-call-fullscreen
-            >
-              {props.fullscreen ? t`Exit full screen` : t`Full screen`}
-            </ContextMenuButton>
-            <ContextMenuButton
-              icon={<Icon name="caret-up" size={18} />}
-              onClick={() => setStageFolded(true)}
-              data-dm-call-fold
-            >
-              {t`Fold the call`}
-            </ContextMenuButton>
-            <ContextMenuDivider />
-            <VoiceSettingsItem />
-          </ContextMenu>
-        )}
-      />
-      <HangUp size="sm" />
     </div>
   );
 }
@@ -557,7 +544,10 @@ function Tiles(props: { channel: Channel; phone?: boolean }) {
 
   return (
     <Show
-      when={!alone()}
+      // someone to show beside you (the other side of a DM, or whoever is
+      // being rung): a tile of their own next to yours, "Ringing…" on it,
+      // not a small dimmed face under your tile with its name over yours
+      when={!alone() || waiting().length > 0}
       fallback={<AloneView channel={props.channel} tracks={tracks} />}
     >
       <div
@@ -686,7 +676,7 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
   const voice = useVoice();
   const participant = useEnsureParticipant();
   const user = useUser(participant.identity);
-  const speaking = useIsSpeaking(participant);
+  const speaking = useSpeaking(participant);
   const muted = useIsMuted({
     participant,
     source: Track.Source.Microphone,
@@ -848,28 +838,6 @@ function CameraButton(props: { size: Size }) {
   );
 }
 
-function ShareButton() {
-  const { t } = useLingui();
-  const voice = useVoice();
-
-  return (
-    <ControlButton
-      size="sm"
-      tone={voice.screenshare() ? "on" : "neutral"}
-      data-voice-control="screenshare"
-      aria-pressed={!!voice.screenshare()}
-      disabled={
-        voice.state() !== "CONNECTED" ||
-        (!voice.videoPermission && !voice.screenshare())
-      }
-      label={voice.screenshare() ? t`Stop sharing` : t`Share screen`}
-      onClick={() => voice.toggleScreenshare()}
-    >
-      <Icon name="monitor-arrow-up" size={22} />
-    </ControlButton>
-  );
-}
-
 function HangUp(props: { size: Size }) {
   const { t } = useLingui();
   const voice = useVoice();
@@ -912,34 +880,6 @@ function MoreButton(props: { size: Size; menu: () => JSX.Element }) {
       >
         <Icon name="dots-three" size={22} />
       </ControlButton>
-    </span>
-  );
-}
-
-/** The small arrow beside a control: which device it uses */
-function MenuChevron(props: {
-  label: string;
-  menu: () => JSX.Element;
-  [data: `data-${string}`]: unknown;
-}) {
-  return (
-    <span
-      style={{ display: "contents" }}
-      use:floating={{
-        contextMenu: props.menu,
-        contextMenuHandler: "click",
-        tooltip: { placement: "top", content: props.label },
-      }}
-    >
-      <button
-        type="button"
-        class="z-dmcall-chevron"
-        aria-label={props.label}
-        aria-haspopup="menu"
-        data-dm-call-devices={props["data-dm-call-devices"] as string}
-      >
-        <Icon name="caret-up" size={16} />
-      </button>
     </span>
   );
 }

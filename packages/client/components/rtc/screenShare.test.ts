@@ -5,6 +5,7 @@ import {
   applyQuality,
   captureOptions,
   clampDisplayMediaOptions,
+  isCaptureBlocked,
   isShareCancelled,
   publishOptions,
   publishSafeQuality,
@@ -47,10 +48,10 @@ describe("screenShareQualities", () => {
     ).toEqual(["720p30"]);
   });
 
-  it("keeps the existing bitrate caps", () => {
+  it("gives 720p room for 30 steady frames, keeps the others' caps", () => {
     const q = screenShareQualities(plus);
     expect(q["720p30"]!.encoding).toEqual({
-      maxBitrate: 2_000_000,
+      maxBitrate: 2_500_000,
       maxFramerate: 30,
     });
     expect(q["1080p30"]!.encoding.maxBitrate).toBe(5_000_000);
@@ -60,15 +61,16 @@ describe("screenShareQualities", () => {
     });
   });
 
-  it("text and slides stay sharp, video and games stay smooth", () => {
+  it("text and slides stay sharp, and every share keeps its frame rate", () => {
     const sharp = screenShareQualities(plus, "detail")["1080p60"]!;
     expect(sharp.contentHint).toBe("detail");
-    expect(sharp.degradationPreference).toBe("maintain-resolution");
+    expect(sharp.degradationPreference).toBe("maintain-framerate");
     const smooth = screenShareQualities(plus, "motion")["1080p60"]!;
     expect(smooth.contentHint).toBe("motion");
-    expect(smooth.degradationPreference).toBe("balanced");
-    // sharp is the default
-    expect(screenShareQualities(plus)["720p30"]!.contentHint).toBe("detail");
+    expect(smooth.degradationPreference).toBe("maintain-framerate");
+    // smooth is the default: Chrome's screencast mode ("detail") held
+    // shares at a few frames a second (owner, 2026-11-27)
+    expect(screenShareQualities(plus)["720p30"]!.contentHint).toBe("motion");
   });
 
   it("gives weak viewers smaller layers below every quality", () => {
@@ -117,7 +119,7 @@ describe("capture and publish options", () => {
     const high = screenShareQualities(plus)["1080p30"]!;
     expect(captureOptions(high, false)).toEqual({
       resolution: { width: 1920, height: 1080, frameRate: 30 },
-      contentHint: "detail",
+      contentHint: "motion",
       audio: false,
       selfBrowserSurface: "exclude",
       surfaceSwitching: "include",
@@ -126,7 +128,7 @@ describe("capture and publish options", () => {
       screenShareEncoding: { maxBitrate: 5_000_000, maxFramerate: 30 },
       simulcast: true,
       screenShareSimulcastLayers: high.layers,
-      degradationPreference: "maintain-resolution",
+      degradationPreference: "maintain-framerate",
     });
   });
 
@@ -222,7 +224,10 @@ describe("applyQuality", () => {
       { videoTrack: track } as unknown as Parameters<typeof applyQuality>[0],
       motion,
     );
-    expect(calls).toEqual(["apply dims=undefined", "degradation balanced"]);
+    expect(calls).toEqual([
+      "apply dims=undefined",
+      "degradation maintain-framerate",
+    ]);
     expect(track.applyScreenShareConstraints).toHaveBeenCalledWith(
       {
         resolution: { width: 1920, height: 1080, frameRate: 60 },
@@ -241,7 +246,7 @@ describe("applyQuality", () => {
         resolution: { width: 1280, height: 720, frameRate: 30 },
         contentHint: "detail",
       },
-      { maxBitrate: 2_000_000, maxFramerate: 30 },
+      { maxBitrate: 2_500_000, maxFramerate: 30 },
     );
   });
 });
@@ -337,5 +342,65 @@ describe("isShareCancelled", () => {
       false,
     );
     expect(isShareCancelled("invalid state")).toBe(false);
+  });
+});
+
+describe("isCaptureBlocked", () => {
+  const err = (name: string, message = "") =>
+    Object.assign(new Error(message), { name });
+  it("a Mac that may not record the screen is explained, not ignored", () => {
+    const timeout = err("AbortError", "Timeout starting video source");
+    expect(isCaptureBlocked(timeout)).toBe(true);
+    expect(isShareCancelled(timeout)).toBe(false);
+    expect(
+      isCaptureBlocked(err("NotAllowedError", "Permission denied by system")),
+    ).toBe(true);
+    expect(isCaptureBlocked(err("NotReadableError", "Could not start"))).toBe(
+      true,
+    );
+  });
+  it("closing the picker is not a blocked capture", () => {
+    expect(isCaptureBlocked(err("NotAllowedError", "Permission denied"))).toBe(
+      false,
+    );
+    expect(isCaptureBlocked(err("AbortError"))).toBe(false);
+    expect(isCaptureBlocked("invalid state")).toBe(false);
+  });
+});
+
+describe("probeSteadyShare", () => {
+  const fake = (accepts: boolean) =>
+    class {
+      addTransceiver() {
+        let preference: string | undefined;
+        return {
+          sender: {
+            getParameters: () => ({ degradationPreference: preference }),
+            setParameters: async (p: { degradationPreference?: string }) => {
+              if (!accepts) throw new TypeError("unknown enum value");
+              preference = p.degradationPreference;
+            },
+          },
+        };
+      }
+      close() {}
+    };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+  it("keeps size and frame rate where the browser can", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(true));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate-and-resolution");
+  });
+  it("keeps the frame rate where it cannot, instead of failing", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(false));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate");
   });
 });

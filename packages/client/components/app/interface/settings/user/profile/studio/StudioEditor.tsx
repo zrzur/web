@@ -34,11 +34,12 @@ import { CommunityImage, Field } from "../CommunityParts";
 import {
   type CommunityItem,
   type CommunityKind,
-  COMMUNITY_MAX_DIMENSION,
+  type DesignFileLimits,
   COMMUNITY_TYPES,
   CREATOR_TERMS_VERSION,
   checkCommunityFile,
   communityApi,
+  designLimits,
   effectProblem,
   isRankRefusal,
   kindOf,
@@ -129,6 +130,8 @@ export function StudioEditor(props: {
   /** sent or published */
   onDone: (item: CommunityItem) => void;
   onRankRefused: () => void;
+  /** this person's file limits, by their tier (`design_limits`) */
+  limits?: DesignFileLimits | null;
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
@@ -174,6 +177,12 @@ export function StudioEditor(props: {
   let uploaded: { key: string; id: string } | undefined;
 
   const isEffect = () => kind() === "effects";
+  /** this person's file limits: a creator's, or the staff ones */
+  const limits = () => designLimits(props.limits);
+  const megabytes = (bytes: number) =>
+    new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(
+      bytes / 1_000_000,
+    );
   /** a profile frame: a still or moving picture on a fixed template, never refitted */
   const isFrame = () => kind() === "frames";
   const isVideo = () => file()?.type === "video/webm";
@@ -325,13 +334,18 @@ export function StudioEditor(props: {
     setProblem(undefined);
     const type = kind();
     if (!picked || !type) return;
-    const issue = checkCommunityFile(picked, type);
+    const issue = checkCommunityFile(picked, type, props.limits);
     if (issue === "type") {
-      setProblem(
-        type === "frames"
-          ? t`Use a PNG, animated PNG, WebP or GIF file.`
-          : t`Use a PNG, animated PNG, GIF, WebP or WebM file.`,
+      // WebM is not taken: turning it into an image failed too often
+      setProblem(t`Use a PNG, animated PNG, WebP or GIF file.`);
+      return;
+    }
+    // this person's limit, by their tier (the server sends it)
+    if (props.limits && issue === "size") {
+      const size = megabytes(
+        isEffect() ? limits().effectBytes : limits().bytes,
       );
+      setProblem(t`That file is too big. The limit is ${size} MB.`);
       return;
     }
     if (issue === "webm-size") {
@@ -370,6 +384,8 @@ export function StudioEditor(props: {
     }
     const image = new Image();
     image.onload = async () => {
+      // the same words for everyone; the number is this person's limit
+      const COMMUNITY_MAX_DIMENSION = limits().dimension;
       if (
         image.naturalWidth > COMMUNITY_MAX_DIMENSION ||
         image.naturalHeight > COMMUNITY_MAX_DIMENSION
@@ -473,7 +489,20 @@ export function StudioEditor(props: {
 
   /** plain words for what the machine check found */
   const refusal = (failure: unknown) => {
-    switch (effectProblem(failure)) {
+    // the same words for everyone; the number is this person's limit
+    const COMMUNITY_MAX_DIMENSION = limits().dimension;
+    const problem = effectProblem(failure);
+    // past this person's limits (their tier, from the server)
+    if (props.limits && problem === "too_long") {
+      const seconds = isEffect() ? limits().effectSeconds : limits().seconds;
+      return t`This design is too long. The limit is ${seconds} seconds.`;
+    }
+    if (props.limits && problem === "too_many_frames" && !isFrame()) {
+      const frames = limits().frames;
+      if (frames)
+        return t`This design has too many frames. The limit is ${frames}.`;
+    }
+    switch (problem) {
       case "flashing":
         return t`This effect flashes too much to be safe for people with photosensitive epilepsy. Keep to 3 flashes a second or fewer, or make the flashing part smaller.`;
       case "too_solid":
@@ -977,7 +1006,7 @@ export function StudioEditor(props: {
                         </Match>
                       </Switch>
                     </p>
-                    <SpecFacts kind={entry} />
+                    <SpecFacts kind={entry} limits={props.limits} />
                     <Show when={entry === "frames" && props.onFrameGuide}>
                       <GuideLink
                         type="button"
@@ -1023,7 +1052,7 @@ export function StudioEditor(props: {
                 <h2>
                   <Trans>What this type needs</Trans>
                 </h2>
-                <SpecFacts kind={kind()!} />
+                <SpecFacts kind={kind()!} limits={props.limits} />
                 <Show when={isFrame()}>
                   <Actions>
                     <Show when={props.onFrameGuide}>
@@ -1833,7 +1862,7 @@ const Steps = styled("ol", {
   },
 });
 
-const Split = styled("div", {
+export const Split = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) 380px",
@@ -1843,11 +1872,11 @@ const Split = styled("div", {
   },
 });
 
-const Side = styled("div", {
+export const Side = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 },
 });
 
-const StageBox = styled("section", {
+export const StageBox = styled("section", {
   base: {
     display: "flex",
     flexDirection: "column",
@@ -1861,7 +1890,7 @@ const StageBox = styled("section", {
   },
 });
 
-const StageBar = styled("div", {
+export const StageBar = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
@@ -1874,7 +1903,7 @@ const StageBar = styled("div", {
   },
 });
 
-const StageFoot = styled("div", {
+export const StageFoot = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
@@ -1903,7 +1932,7 @@ const GuideSwitch = styled("div", {
   },
 });
 
-const Drop = styled("button", {
+export const Drop = styled("button", {
   base: {
     display: "flex",
     flexDirection: "column",
@@ -2047,7 +2076,7 @@ const Option = styled("div", {
   },
 });
 
-const Bar = styled("div", {
+export const Bar = styled("div", {
   base: {
     position: "sticky",
     bottom: "12px",
