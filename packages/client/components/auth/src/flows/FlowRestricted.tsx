@@ -3,7 +3,7 @@ import { Show } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { AuthButton, FlowActions, FlowText, FlowTitle } from "./Flow";
+import { AuthButton, FlowActions, FlowTitle } from "./Flow";
 
 /** What the server says about a closed account at sign-in */
 export type AccountRestriction = {
@@ -104,40 +104,42 @@ export function FlowRestricted(props: {
         </Show>
       </Card>
 
-      <FlowText>
-        <Show
-          when={props.restriction?.appealable !== false}
-          fallback={
-            <Trans>
-              Questions? Write to <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>.
-            </Trans>
-          }
-        >
+      <Help>
+        <span>
           <Show
-            when={props.restriction?.reference}
+            when={props.restriction?.appealable !== false}
             fallback={
               <Trans>
-                Think this is a mistake? Write to{" "}
-                <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>. A person reviews
-                every appeal.
+                Questions? Write to <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>.
               </Trans>
             }
           >
-            <Trans>
-              Think this is a mistake? Write to{" "}
-              <a
-                href={`mailto:${SUPPORT}?subject=${encodeURIComponent(`Appeal ${props.restriction?.reference ?? ""}`)}`}
-              >
-                {SUPPORT}
-              </a>{" "}
-              with the reference above. A person reviews every appeal.
-            </Trans>
+            <Show
+              when={props.restriction?.reference}
+              fallback={
+                <Trans>
+                  Think this is a mistake? Write to{" "}
+                  <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>. A person reviews
+                  every appeal.
+                </Trans>
+              }
+            >
+              <Trans>
+                Think this is a mistake? Write to{" "}
+                <a
+                  href={`mailto:${SUPPORT}?subject=${encodeURIComponent(`Appeal ${props.restriction?.reference ?? ""}`)}`}
+                >
+                  {SUPPORT}
+                </a>{" "}
+                with the reference above. A person reviews every appeal.
+              </Trans>
+            </Show>
           </Show>
-        </Show>{" "}
-        <a href={GUIDELINES} target="_blank" rel="noreferrer">
+        </span>
+        <a href={GUIDELINES} target="_blank" rel="noreferrer" data-guidelines>
           <Trans>Read the Community Guidelines</Trans>
         </a>
-      </FlowText>
+      </Help>
 
       <FlowActions>
         <AuthButton onPress={props.onBack}>
@@ -174,11 +176,37 @@ const Card = styled("dl", {
       overflowWrap: "anywhere",
     },
     "& code": {
-      fontFamily: "var(--fonts-monospace, ui-monospace, monospace)",
+      fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
       fontSize: "14px",
       padding: "2px 6px",
       borderRadius: "6px",
       background: "rgba(255,255,255,0.06)",
+    },
+  },
+});
+
+/** how to appeal: the address and the rules as real links */
+const Help = styled("p", {
+  base: {
+    margin: 0,
+    color: "var(--z-fg-muted)",
+    lineHeight: "1.55",
+    "& a": {
+      color: "var(--z-link, var(--z-accent, #ff6b9a))",
+      fontWeight: 600,
+      textDecoration: "underline",
+      textUnderlineOffset: "3px",
+      _hover: { textDecorationThickness: "2px" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+        borderRadius: "4px",
+      },
+    },
+    "& a[data-guidelines]": {
+      display: "block",
+      width: "fit-content",
+      marginTop: "12px",
     },
   },
 });
