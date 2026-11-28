@@ -28704,3 +28704,51 @@ msgstr "До 100 слов, каждое не длиннее 60 букв."
 #: components/i18n/errors.tsx
 msgid "Zrzur Shield blocked this link: it is known for scams."
 msgstr "Zrzur Shield заблокировал эту ссылку: она известна как мошенническая."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "Ваш аккаунт заблокирован"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "Ваш аккаунт приостановлен"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "Ваш аккаунт закрыт"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "Zrzur закрыл этот аккаунт за нарушение Правил сообщества."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "Вы не можете пользоваться Zrzur некоторое время."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "Вы сможете снова войти {0}."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "Этим аккаунтом сейчас нельзя пользоваться."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "Есть вопросы? Напишите на <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "Считаете это ошибкой? Напишите на <0>{SUPPORT}</0>. Каждую апелляцию рассматривает человек."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "Считаете это ошибкой? Напишите на <0>{SUPPORT}</0>, указав номер выше. Каждую апелляцию рассматривает человек."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "Прочитать Правила сообщества"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "Назад ко входу"

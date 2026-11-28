@@ -805,9 +805,11 @@ export default class ClientController {
     }
 
     if (session.result === "Disabled") {
-      // TODO
-      alert("Account is disabled, run special logic here.");
-      return false;
+      // Zrzur's own page says why (FlowRestricted), never a browser alert
+      throw {
+        type: "AccountRestricted",
+        restriction: (session as { restriction?: unknown }).restriction,
+      };
     }
 
     const createdSession = {
