@@ -767,3 +767,71 @@
     height: 44px;
   }
 }
+
+/* ---------- focus: one tile large, the others in a strip under it ---------- */
+
+/* as in a server voice room (callCard/CallFocus.tsx): a click on a tile
+   shows it large (a shared screen, most often); the others move to a strip
+   that the arrow above it hides or shows */
+.z-dmcall-focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.z-dmcall-tiles.z-dmcall-strip {
+  flex: 0 0 max(20%, 100px);
+  justify-content: safe center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.z-dmcall-tiles.z-dmcall-strip[data-hidden] {
+  display: none;
+}
+
+.z-dmcall-tiles.z-dmcall-strip > * {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+}
+
+.z-dmcall-tiles.z-dmcall-strip .vc_tile {
+  aspect-ratio: 16 / 9 !important;
+}
+
+.z-dmcall-tiles.z-dmcall-strip .z-dmcall-tile {
+  gap: 4px;
+  padding: 8px;
+}
+
+/* a person's tile shows them large on a click, as a camera's does */
+.z-dmcall-tile[data-focusable] {
+  cursor: pointer;
+}
+
+.z-dmcall-tile[data-focusable]:hover {
+  border-color: var(--z-border-strong);
+}
+
+.z-dmcall-phone .z-dmcall-focus {
+  padding: 8px 16px;
+}
+
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip,
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip[data-many] {
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+}
+
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip[data-hidden] {
+  display: none;
+}

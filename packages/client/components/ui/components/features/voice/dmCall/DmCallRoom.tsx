@@ -42,6 +42,11 @@ import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
+import {
+  FocusedParticipant,
+  OthersToggle,
+  watchCallSize,
+} from "../callCard/CallFocus";
 import { ParticipantTile } from "../callCard/ParticipantTile";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
 
@@ -438,7 +443,8 @@ function PhoneCall(props: { channel: Channel }) {
         </Show>
       </div>
 
-      <Tiles channel={props.channel} phone />
+      {/* under the chat sheet the call is a short strip: no focus there */}
+      <Tiles channel={props.channel} phone focus={view() === "full"} />
 
       <Switch>
         <Match when={view() === "full"}>
@@ -518,7 +524,7 @@ function PhoneControls(props: { onChat: () => void }) {
  * Everyone in the call (a face, a camera, a shared screen) and the people of
  * the conversation who are not in it yet ("Ringing…" while they are rung)
  */
-function Tiles(props: { channel: Channel; phone?: boolean }) {
+function Tiles(props: { channel: Channel; phone?: boolean; focus?: boolean }) {
   const voice = useVoice();
   const client = useClient();
 
@@ -544,24 +550,68 @@ function Tiles(props: { channel: Channel; phone?: boolean }) {
 
   return (
     <Show
-      // someone to show beside you (the other side of a DM, or whoever is
-      // being rung): a tile of their own next to yours, "Ringing…" on it,
-      // not a small dimmed face under your tile with its name over yours
-      when={!alone() || waiting().length > 0}
-      fallback={<AloneView channel={props.channel} tracks={tracks} />}
+      // a tile clicked shows large, as in a server voice room (CallFocus)
+      when={props.focus === false || !voice.focusTrack()}
+      fallback={<FocusView channel={props.channel} waiting={waiting} />}
     >
-      <div
-        class="z-dmcall-tiles"
-        data-many={tracks().length + waiting().length > 2 ? "" : undefined}
+      <Show
+        // someone to show beside you (the other side of a DM, or whoever is
+        // being rung): a tile of their own next to yours, "Ringing…" on it,
+        // not a small dimmed face under your tile with its name over yours
+        when={!alone() || waiting().length > 0}
+        fallback={<AloneView channel={props.channel} tracks={tracks} />}
       >
-        <TrackLoop tracks={tracks}>
+        <div
+          class="z-dmcall-tiles"
+          data-many={tracks().length + waiting().length > 2 ? "" : undefined}
+        >
+          <TrackLoop tracks={tracks}>
+            {() => <TrackTile channel={props.channel} />}
+          </TrackLoop>
+          <For each={waiting()}>
+            {(member) => (
+              <WaitingTile id={member.id} ringing={member.ringing} />
+            )}
+          </For>
+        </div>
+      </Show>
+    </Show>
+  );
+}
+
+/**
+ * One tile large (a shared screen, most often) and everyone else in a strip
+ * under it: the focus of a server voice room (callCard/CallFocus.tsx). A
+ * click on the large one, or on another, changes it; the button on a shared
+ * screen puts it alone on the whole screen (Escape leaves)
+ */
+function FocusView(props: {
+  channel: Channel;
+  waiting: () => { id: string; ringing: boolean }[];
+}) {
+  const voice = useVoice();
+  let ref: HTMLDivElement | undefined;
+  onMount(() => watchCallSize(ref));
+
+  return (
+    <div ref={ref} class="z-dmcall-focus" data-dm-call-focus>
+      <FocusedParticipant />
+      <OthersToggle />
+      <div
+        class="z-dmcall-tiles z-dmcall-strip"
+        data-dm-call-strip
+        data-hidden={voice.showBar() ? undefined : ""}
+      >
+        <TrackLoop
+          tracks={() => voice.vidTracks().filter((t) => !voice.isFocus(t))}
+        >
           {() => <TrackTile channel={props.channel} />}
         </TrackLoop>
-        <For each={waiting()}>
+        <For each={props.waiting()}>
           {(member) => <WaitingTile id={member.id} ringing={member.ringing} />}
         </For>
       </div>
-    </Show>
+    </div>
   );
 }
 
@@ -675,6 +725,7 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
   const { t } = useLingui();
   const voice = useVoice();
   const participant = useEnsureParticipant();
+  const track = useTrackRefContext();
   const user = useUser(participant.identity);
   const speaking = useSpeaking(participant);
   const muted = useIsMuted({
@@ -695,6 +746,9 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
       data-voice-participant={participant.identity}
       data-speaking={speaking() ? "" : undefined}
       data-muted={muted() ? "" : undefined}
+      data-focusable={props.small ? undefined : ""}
+      // as every tile of a call: a click shows the person large (CallFocus)
+      onClick={() => !props.small && voice.toggleFocus(track)}
       aria-label={
         speaking()
           ? t`${user().username}, speaking`
