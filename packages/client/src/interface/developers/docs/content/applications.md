@@ -4,7 +4,7 @@ Create a bot in the Developer Portal, change its settings and install it in a se
 
 ## You will need {#you-will-need}
 
-A Zrzur account. Sign up in the app if you have none. Bots have owners. An account can create 7 bots a week: each creation counts for 7 days, and deleting a bot does not give the creation back.
+A Zrzur account. Sign up in the app if you have none. Bots have owners. An account can own 10 bots (a new account, in its first 3 days: 1) and create 2 a day and 5 a week: each creation counts for that day and week, and deleting a bot does not give the creation back.
 
 ## Create an application {#create}
 
@@ -129,7 +129,7 @@ A refused request answers `FailedValidation` with `not_eligible:` and the codes 
 | `MissingPermission`    | You lack Manage Server or Manage Roles         | Ask the server's owner                                                           |
 | `BotNeedsVerification` | 100 servers reached                            | Ask for verification                                                             |
 | `ReachedMaximumBots`   | Your account owns too many bots                | Delete a bot you do not use                                                      |
-| `TooManyBotCreations`  | 7 bots created in the last 7 days              | Wait until `resets_at` (milliseconds). Reset the token of a bot you have instead |
+| `TooManyBotCreations`  | 2 bots in the last day, or 5 in the last 7 days (`days` says which) | Wait until `resets_at` (milliseconds). Reset the token of a bot you have instead |
 
 ## Next {#next}
 

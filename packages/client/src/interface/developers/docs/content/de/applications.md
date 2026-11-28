@@ -4,7 +4,7 @@ Erstelle im Entwicklerportal einen Bot, ändere seine Einstellungen und installi
 
 ## Das brauchst du {#you-will-need}
 
-Ein Zrzur-Konto. Registriere dich in der App, wenn du keins hast. Bots haben Eigentümer. Ein Konto kann 7 Bots pro Woche erstellen: Jede Erstellung zählt 7 Tage, und Löschen gibt keinen Versuch zurück.
+Ein Zrzur-Konto. Registriere dich in der App, wenn du keins hast. Bots haben Eigentümer. Ein Konto kann 10 Bots besitzen (ein neues Konto in den ersten 3 Tagen: 1) und 2 pro Tag und 5 pro Woche erstellen: Jede Erstellung zählt für diesen Tag und diese Woche, und Löschen gibt keinen Versuch zurück.
 
 ## Eine Anwendung erstellen {#create}
 
@@ -113,7 +113,7 @@ Eine abgelehnte Anfrage antwortet mit `FailedValidation` und `not_eligible:` sam
 | `MissingPermission`    | Dir fehlt „Server verwalten“ oder „Rollen verwalten“ | Frage den Servereigentümer                                                               |
 | `BotNeedsVerification` | 100 Server erreicht                                  | Verifizierung beantragen                                                                 |
 | `ReachedMaximumBots`   | Dein Konto besitzt zu viele Bots                     | Lösche einen ungenutzten Bot                                                             |
-| `TooManyBotCreations`  | 7 Bots in den letzten 7 Tagen erstellt               | Warte bis `resets_at` (Millisekunden), oder setze das Token eines vorhandenen Bots zurück |
+| `TooManyBotCreations`  | 2 Bots am letzten Tag oder 5 in den letzten 7 Tagen erstellt (`days` sagt welches) | Warte bis `resets_at` (Millisekunden), oder setze das Token eines vorhandenen Bots zurück |
 
 ## Weiter {#next}
 

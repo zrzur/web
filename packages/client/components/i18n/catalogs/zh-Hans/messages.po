@@ -28620,3 +28620,43 @@ msgstr "此设计太长。上限为 {seconds} 秒。"
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "This design has too many frames. The limit is {frames}."
 msgstr "此设计帧数太多。上限为 {frames}。"
+
+#: components/i18n/errors.tsx
+msgid "You've made {limit} bots today, the most for one day. Try again tomorrow."
+msgstr "你今天已创建 {limit} 个机器人，已达到每日上限。请明天再试。"
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
+msgstr "你今天已创建 {max} 个服务器，已达到每日上限。请明天再试。"
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. You can make another on {date}."
+msgstr "你本周已创建 {max} 个服务器，已达到每周上限。你可以在 {date} 再创建一个。"
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
+msgstr "你本周已创建 {max} 个服务器，已达到每周上限。请过几天再试。"
+
+#: components/i18n/errors.tsx
+msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
+msgstr "你拥有 {max} 个服务器，已达到个人上限。请先删除一个或转让给他人。"
+
+#: components/i18n/errors.tsx
+msgid "You have {max} friends, the most one person can have. Remove a friend first."
+msgstr "你有 {max} 位好友，已达到个人上限。请先移除一位好友。"
+
+#: components/i18n/errors.tsx
+msgid "They have {max} friends already, the most one person can have."
+msgstr "对方已有 {max} 位好友，已达到个人上限。"
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} invite links already. Delete an old one first."
+msgstr "此服务器已有 {max} 个邀请链接。请先删除一个旧链接。"
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} categories already, the most it can have."
+msgstr "此服务器已有 {max} 个分类，已达到上限。"
+
+#: components/i18n/errors.tsx
+msgid "This category has {max} channels already. Put the channel in another category."
+msgstr "此分类已有 {max} 个频道。请将频道放到其他分类中。"
