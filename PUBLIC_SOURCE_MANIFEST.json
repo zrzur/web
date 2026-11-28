@@ -39508,8 +39508,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "18c640401ac5742d7367d3109d34e4025986cf42344d86c421489b469a9b2be2",
-      "bytes": 511830,
+      "sha256": "95f8b8162f0059b722260fafd80f6b9cdfa5642dc53d6dfdb21b807d365bf9cd",
+      "bytes": 518240,
       "category": "product-source-or-build-manifest"
     },
     {
