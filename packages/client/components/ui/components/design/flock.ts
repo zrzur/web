@@ -87,11 +87,32 @@ export function skyPath(birds: Pick<SkyBird, "x" | "y" | "r">[]) {
     .join("");
 }
 
+/** The strength of grey a bird rests at (the still drawing's few steps) */
+export const restingOpacity = (o: number, steps = 5) => Math.round(o * steps) / steps;
+
+/**
+ * The flight in: each bird's own resting drawing (where it lands, facing as
+ * it will rest), the offset it starts from, and the grey it rests at. The
+ * flight only moves the drawing from that offset to none, so the last frame
+ * of the flight is exactly the still drawing.
+ */
+export function skyFlight(flock: SkyBird[], scattered: SkyBird[], steps = 5) {
+  return flock.map((bird, i) => {
+    const from = scattered[i] ?? bird;
+    return {
+      d: skyPath([bird]),
+      dx: round(from.x - bird.x),
+      dy: round(from.y - bird.y),
+      o: restingOpacity(bird.o, steps),
+    };
+  });
+}
+
 /** The flock at rest: one path for each of a few strengths of grey */
 export function skyLayers(birds: SkyBird[], steps = 5) {
   const layers = new Map<number, SkyBird[]>();
   for (const bird of birds) {
-    const opacity = Math.round(bird.o * steps) / steps;
+    const opacity = restingOpacity(bird.o, steps);
     layers.set(opacity, [...(layers.get(opacity) ?? []), bird]);
   }
   return [...layers.entries()].map(([opacity, list]) => ({
