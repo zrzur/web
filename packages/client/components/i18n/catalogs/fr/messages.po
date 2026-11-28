@@ -28660,3 +28660,47 @@ msgstr "Ce serveur a déjà {max} catégories, le maximum possible."
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "Cette catégorie a déjà {max} salons. Mets le salon dans une autre catégorie."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "Insultes et injures"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "Contenu sexuel"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "Grossièretés graves"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Insultes, injures et termes haineux visant des personnes."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "Mots et expressions à caractère sexuel."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "Les jurons les plus forts ; les gros mots légers restent permis."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "Mots fréquemment signalés"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Mots fréquemment signalés (Zrzur Shield)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Des listes de mots tenues par Zrzur Shield. Elles ne s'appliquent que dans les salons de ce serveur, jamais dans les messages privés, et ne font que ce que vous choisissez ici. Ensemble, elles comptent pour une règle."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "Jusqu'à 100 mots, de 60 lettres au plus chacun."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield a bloqué ce lien : il est connu pour des arnaques."

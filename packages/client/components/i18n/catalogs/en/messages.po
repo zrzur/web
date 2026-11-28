@@ -34851,3 +34851,47 @@ msgstr "This server has {max} categories already, the most it can have."
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "This category has {max} channels already. Put the channel in another category."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "Insults and slurs"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "Sexual content"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "Severe profanity"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Insults, slurs and hateful names for people."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "Sexual words and phrases."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "The strongest swear words; mild cursing is fine."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "Commonly flagged words"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Commonly flagged words (Zrzur Shield)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "Up to 100 words, each up to 60 letters."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield blocked this link: it is known for scams."
