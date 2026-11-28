@@ -61,6 +61,11 @@ vi.mock("@revolt/state", () => ({
     },
   }),
 }));
+// sound is offered on Windows only; each test picks the platform
+const platform = vi.hoisted(() => ({ name: "windows" }));
+vi.mock("@revolt/keybinds/active", () => ({
+  devicePlatform: () => platform.name,
+}));
 vi.mock("./ScreenShareSettings", () => ({
   ContentChoice: () => <div />,
   offeredQuality: (qualities: { name: string }[], wanted: string) =>
@@ -129,6 +134,7 @@ const tab = (kind: string) =>
 
 beforeEach(() => {
   i18n.loadAndActivate({ locale: "en", messages: {} });
+  platform.name = "windows";
   document.body.replaceChildren(document.createElement("div"));
   callback.mockClear();
   onCancel.mockClear();
@@ -219,6 +225,19 @@ describe("screen share picker", () => {
       new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
     );
     expect(callback).toHaveBeenCalledWith(2, "720p30", true, "motion");
+  });
+
+  it("off Windows, sound is not offered and not shared", () => {
+    platform.name = "mac";
+    mount();
+    expect(document.body.textContent).not.toContain("Share audio");
+    (document.querySelector('[data-testid="start"]') as HTMLElement).click();
+    expect(callback).toHaveBeenCalledWith(0, "720p30", false, "motion");
+  });
+
+  it("on Windows, sound is offered", () => {
+    mount();
+    expect(document.body.textContent).toContain("Share audio");
   });
 
   it("says so when nothing can be shared, and cannot start", () => {
