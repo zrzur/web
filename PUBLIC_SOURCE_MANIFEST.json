@@ -5716,8 +5716,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ScreenSharePicker.dom.test.tsx",
-      "sha256": "0b304c56b22d8f18d477766b8617cef9bd2090f85848bbf560ea2fab0e920df1",
-      "bytes": 7731,
+      "sha256": "3e009e0278438aa9a9ea36b78e331f85d483fec2f5592729a807f60dbed64148",
+      "bytes": 8432,
       "category": "synthetic-test-source-or-fixture"
     },
     {
