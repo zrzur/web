@@ -41,9 +41,19 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { eventsEnabled } from "../../events/EventsLink";
 
-import { HomeSidebarPhone } from "./HomeSidebarPhone";
-import { MessageRequestsGroup } from "./MessageRequests";
+import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { SidebarBase } from "./common";
+import { HomeSidebarPhone } from "./HomeSidebarPhone";
+
+// Zrzur Shield's Message requests: loads when there are some (the installed
+// shell has a size limit, scripts/precacheShell.mjs)
+const MessageRequestsGroup = lazyRetry(
+  () =>
+    import("./MessageRequests").then((m) => ({
+      default: m.MessageRequestsGroup,
+    })),
+  () => null,
+);
 
 interface Props {
   /**
@@ -300,19 +310,21 @@ const HomeSidebarWide = (props: Props) => {
               </Symbol>
             </button>
           </Category>
-          <MessageRequestsGroup count={messageRequests().length}>
-            <For each={messageRequests()}>
-              {(channel) => (
-                <Entry
-                  // @ts-expect-error missing type on Entry
-                  role="listitem"
-                  channel={channel}
-                  active={channel.id === props.channelId}
-                  isMobile={isMobile}
-                />
-              )}
-            </For>
-          </MessageRequestsGroup>
+          <Show when={messageRequests().length}>
+            <MessageRequestsGroup count={messageRequests().length}>
+              <For each={messageRequests()}>
+                {(channel) => (
+                  <Entry
+                    // @ts-expect-error missing type on Entry
+                    role="listitem"
+                    channel={channel}
+                    active={channel.id === props.channelId}
+                    isMobile={isMobile}
+                  />
+                )}
+              </For>
+            </MessageRequestsGroup>
+          </Show>
           <Show when={!conversations().length && !messageRequests().length}>
             <EmptyConversations>
               <Trans>

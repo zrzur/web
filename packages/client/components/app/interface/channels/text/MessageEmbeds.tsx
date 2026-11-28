@@ -8,7 +8,7 @@ import { mediaShieldFor } from "@revolt/client/shield";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { Embed, IconButton } from "@revolt/ui";
-import { ShieldedMedia } from "@revolt/ui/components/features/messaging/elements/ShieldedMedia";
+import { Shielded } from "@revolt/ui/components/features/messaging/elements/Shielded";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./linkPreviews";
@@ -57,7 +57,7 @@ export function MessageEmbeds(props: { message: Message }) {
         const shield = () =>
           showsMedia(embed) ? mediaShieldFor(props.message) : undefined;
         return (
-          <ShieldedMedia shield={shield()}>
+          <Shielded shield={shield()}>
             <Show
               when={
                 embed.type !== "Text" && canRemoveLinkPreviews(props.message)
@@ -90,7 +90,7 @@ export function MessageEmbeds(props: { message: Message }) {
                 </Corner>
               </Frame>
             </Show>
-          </ShieldedMedia>
+          </Shielded>
         );
       }}
     </For>

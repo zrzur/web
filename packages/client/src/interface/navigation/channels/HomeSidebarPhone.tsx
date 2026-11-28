@@ -25,8 +25,18 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
-import { MessageRequestsGroup } from "./MessageRequests";
+import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { SidebarBase } from "./common";
+
+// Zrzur Shield's Message requests: loads when there are some (the installed
+// shell has a size limit, scripts/precacheShell.mjs)
+const MessageRequestsGroup = lazyRetry(
+  () =>
+    import("./MessageRequests").then((m) => ({
+      default: m.MessageRequestsGroup,
+    })),
+  () => null,
+);
 
 interface Props {
   /** Ordered list of conversations */
@@ -154,16 +164,18 @@ export function HomeSidebarPhone(props: Props) {
           <Trans>Conversations</Trans>
         </Section>
 
-        <MessageRequestsGroup count={messageRequests().length}>
-          <For each={messageRequests()}>
-            {(channel) => (
-              <Entry
-                channel={channel}
-                active={channel.id === props.channelId}
-              />
-            )}
-          </For>
-        </MessageRequestsGroup>
+        <Show when={messageRequests().length}>
+          <MessageRequestsGroup count={messageRequests().length}>
+            <For each={messageRequests()}>
+              {(channel) => (
+                <Entry
+                  channel={channel}
+                  active={channel.id === props.channelId}
+                />
+              )}
+            </For>
+          </MessageRequestsGroup>
+        </Show>
 
         <Show when={!conversations().length}>
           <Empty>

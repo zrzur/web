@@ -21,7 +21,7 @@ import { SizedContent, Spoiler } from "@revolt/ui/components/utils";
 import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./MediaPlayer";
-import { ShieldedMedia } from "./ShieldedMedia";
+import { Shielded } from "./Shielded";
 import { TextFile } from "./TextFile";
 import { VoiceMessage } from "./VoiceMessage";
 import { isVoiceMessageName, playableVoiceSrc } from "./voice";
@@ -110,7 +110,7 @@ export function Attachment(props: { file: File; message?: Message }) {
           <Show when={props.file.isSpoiler && !shield()}>
             <Spoiler contentType="Image" />
           </Show>
-          <ShieldedMedia shield={shield()} fill>
+          <Shielded shield={shield()} fill>
             <HeldMedia
               held={shown() !== "full"}
               kind={isAnimatedPicture(props.file) ? "gif" : "picture"}
@@ -144,7 +144,7 @@ export function Attachment(props: { file: File; message?: Message }) {
                 }}
               />
             </HeldMedia>
-          </ShieldedMedia>
+          </Shielded>
         </SizedContent>
       </Match>
       <Match when={props.file.metadata.type === "Video"}>
@@ -155,7 +155,7 @@ export function Attachment(props: { file: File; message?: Message }) {
           <Show when={props.file.isSpoiler && !shield()}>
             <Spoiler contentType="Video" />
           </Show>
-          <ShieldedMedia shield={shield()} fill>
+          <Shielded shield={shield()} fill>
             <MediaPlayer
               kind="video"
               src={props.file.originalUrl}
@@ -167,7 +167,7 @@ export function Attachment(props: { file: File; message?: Message }) {
                 />
               )}
             />
-          </ShieldedMedia>
+          </Shielded>
         </SizedContent>
       </Match>
       <Match when={props.file.metadata.type === "Audio"}>
