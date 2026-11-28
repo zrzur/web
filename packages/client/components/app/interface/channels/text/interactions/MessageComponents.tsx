@@ -25,6 +25,8 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
+import { inAppPath, isOwnDomain } from "@revolt/modal/modals/ownLink";
+import { useNavigate } from "@solidjs/router";
 import { useState } from "@revolt/state";
 import { Attachment } from "@revolt/ui";
 
@@ -289,6 +291,13 @@ function ComponentView(props: {
   const state = useState();
   const { openModal } = useModals();
   const { t } = useLingui();
+  // drawn outside the app's router (a preview), our links open as links
+  let navigate: ((path: string) => void) | undefined;
+  try {
+    navigate = useNavigate();
+  } catch {
+    navigate = undefined;
+  }
 
   /** The bot limited this to some people or roles, and not this reader:
    * shown as not for them instead of failing after the click */
@@ -308,7 +317,11 @@ function ComponentView(props: {
   const notForYou = () =>
     allowed() ? undefined : t`Only some people can use this.`;
 
-  /** Sites the reader has not trusted yet open only after a warning */
+  /**
+   * Our own links open here, in the app; our own sites open without a
+   * warning; any other site the reader has not trusted yet opens only after
+   * a warning
+   */
   function warnBeforeLeaving(event: MouseEvent, href: string) {
     let url: URL;
     try {
@@ -317,7 +330,13 @@ function ComponentView(props: {
       event.preventDefault();
       return;
     }
-    if (state.linkSafety.isTrusted(url)) return;
+    const path = inAppPath(url);
+    if (path && navigate && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+      event.preventDefault();
+      navigate(path);
+      return;
+    }
+    if (isOwnDomain(url) || state.linkSafety.isTrusted(url)) return;
     event.preventDefault();
     openModal({ type: "link_warning", url, display: url.toString() });
   }
