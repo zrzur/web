@@ -11,11 +11,11 @@ Built on 2026-11-28 from upstream DeepFilterNet by Hendrik Schröter
 
 | File | What | SHA-256 |
 |---|---|---|
-| `df_bg.wasm` | libDF compiled to WebAssembly (SIMD) | `eb22a4b7fb16fbc031f7bc48a228a356ce82beac7c206ca9d79ef4da166d692f` |
-| `df.js` | its wasm-bindgen glue | `1898ac3825c33703f2eb2352464fbe915fcd23fedc41f77363208adcae60e653` |
+| `df_bg.wasm` | libDF compiled to WebAssembly (SIMD) | `13702e5309b8f94af2e9dd280c790496c7cdbbcbbd35c2e9b13f90fd6c4d238f` |
+| `df.js` | its wasm-bindgen glue | `753358fc0eb7b4c90a1de31fc21855064ea4a4e3979e581c3655b85bda4bace4` |
 | `DeepFilterNet3_onnx.bin` | upstream `models/DeepFilterNet3_onnx.tar.gz`, same bytes, renamed (a `.gz` name made web servers send it with `Content-Encoding: gzip`, so the browser unpacked it and the model failed to load) | `c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616` |
 | `LICENSE-MIT`, `LICENSE-APACHE` | upstream's licences | `24e6bb09c928af8d8e56268082f87413247ce36b39dd5d33add2f9893968065e`, `1eaee808c5fb6b4e895ba30425285a5cdc5dd25bba2cd230f264c2200c331aec` |
-| `libdf.patch` | our changes to upstream (below) | `5c0192f3b479a9f2e51ffd13bcdc090e19f8149ac3eb99d53992f548c77c9227` |
+| `libdf.patch` | our changes to upstream (below) | `1319c3654d3793619beecdde78825fd1cac67fdf4f5e151c446cac2969f386d7` |
 
 Ours (no upstream file): `DeepFilterWorklet.js` (audio thread),
 `DeepFilterWorker.js` (the model, off the audio thread), `shim.js`
@@ -30,16 +30,17 @@ Licence: MIT or Apache-2.0, at your option, for code and model weights.
   down. A `df_process_frame_into` that writes into a given buffer (no
   allocation per frame). Rust panics print their message.
 - `Cargo.toml`: the model is not built into the WebAssembly (it is fetched
-  as its own file and cached); `tract` 0.23.0 instead of 0.21 (2× faster
-  here: 5.4 s of audio in 0.52 s instead of 1.07 s), `ndarray` 0.17 to
-  match it, `getrandom` 0.4's browser backend.
-- `tract.rs`: the renamed `tract` 0.23 calls (`to_plain_array_view`,
-  `select_outputs_by_name`, `TypedSimpleState`, `symbols`).
-- `Cargo.lock`: the versions above.
+  as its own file and cached).
+- `Cargo.lock`: wasm-bindgen 0.2.130 (its glue takes `initSync({ module })`).
+
+`tract` stays at upstream's 0.21: 0.23 ran twice as fast but made a 15.4 MB
+file, over the 10 MB the publication guard accepts; this one is 9.0 MB. The
+model runs in a worker during calls, so the slower engine never reaches the
+audio thread.
 
 ## Build
 
-Rust 1.100.1, wasm-pack 0.15.1 (wasm-bindgen 0.2.118):
+Rust 1.100.1, wasm-pack 0.15.1 (wasm-bindgen 0.2.130):
 
 ```sh
 git clone https://github.com/Rikorose/DeepFilterNet && cd DeepFilterNet
@@ -51,10 +52,12 @@ RUSTFLAGS="-C target-feature=+simd128" wasm-pack build --target web --release \
 # pkg/df.js and pkg/df_bg.wasm are the two files above
 ```
 
-## Measured (Electron 44, this Mac)
+## Measured (Electron 44 and the browser pane, this Mac)
 
-- Noise only: −30 → −67 dB live; speech −0.8 dB. Music −29 → −78 dB,
+- Noise only: −30 → −67 dB; speech −0.8 dB. Music −29 → −78 dB,
   typing −40 → −115 dB (RNNoise: music unchanged, typing −68 dB).
 - Another person talking in the room is speech to it and stays.
-- Live: 0 audio dropouts in 8 s with the model in the worker (8 dropouts,
-  43 ms, when it ran on the audio thread); 46 ms added delay.
+- About a quarter of one core (5.4 s of audio in 1.4 s), on the worker.
+- Live: 0 audio dropouts and 0 silent gaps in 8 s with the model in the
+  worker (8 dropouts, 43 ms, when it ran on the audio thread); 46 ms added
+  delay.
