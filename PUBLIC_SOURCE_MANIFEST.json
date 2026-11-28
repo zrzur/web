@@ -3124,8 +3124,8 @@
     },
     {
       "path": "packages/client/components/app/menus/UserContextMenu.tsx",
-      "sha256": "6a938a44da5c0e01cbc8cdca028fd21d245c2423b42a9638df5febda88db91e5",
-      "bytes": 23830,
+      "sha256": "29a82129199052fce5e593bedca3112bf6b459c47a49bae0916ac781b9ac27ae",
+      "bytes": 24062,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -36874,8 +36874,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/MemberSidebar.tsx",
-      "sha256": "fdce5aa8a83b9e62cc6409b383fa80551697e58b8c9fb5a461111901d009c1e4",
-      "bytes": 16282,
+      "sha256": "d1ba62c050a54d8c3ae2096a9e9bc8807486969a1b2a7b8ed37ea563550aeb9c",
+      "bytes": 16279,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39528,7 +39528,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "121556306e196c6e1f9560c5986b1ddf427e6709"
+      "commit": "704c16f3009a8d0f17b79cb6feb5d6ec18d6fcf9"
     }
   ]
 }
