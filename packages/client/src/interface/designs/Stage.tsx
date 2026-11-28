@@ -380,6 +380,14 @@ const Tabs = styled("nav", {
       color: "var(--z-fg-primary)",
       "&::after": { background: HL },
     },
+    // a page too narrow for every name beside the search (a 1024 px window
+    // with the server list): the icons alone, never a name cut off under
+    // the search (owner, 2026-11-29). Their names stay as labels and tips.
+    "@container (max-width: 1099px)": {
+      "& button": { minWidth: "44px", paddingInline: "10px" },
+      "& button > span": { display: "none" },
+      "& button::after": { insetInline: "10px" },
+    },
     // narrow: icons on the same row as the name, so nothing stacks up
     "@media (max-width: 899px)": {
       order: 1,
