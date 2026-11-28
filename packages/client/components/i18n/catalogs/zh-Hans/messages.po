@@ -28608,3 +28608,15 @@ msgstr "像平时一样说话，保留周围的噪音。{0} 秒"
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "The microphone could not be recorded. Check access to it."
 msgstr "无法录制麦克风。请检查麦克风访问权限。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "That file is too big. The staff limit is {size} MB."
+msgstr "文件太大。团队上限为 {size} MB。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design is too long. The staff limit is 60 seconds."
+msgstr "此设计太长。团队上限为 60 秒。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design has too many frames. The staff limit is 1000."
+msgstr "此设计帧数太多。团队上限为 1000。"

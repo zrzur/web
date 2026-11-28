@@ -34796,3 +34796,15 @@ msgstr "تكلّم بشكل طبيعي والضجيج من حولك كما هو.
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "The microphone could not be recorded. Check access to it."
 msgstr "تعذّر التسجيل من الميكروفون. تحقق من صلاحية الوصول إليه."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "That file is too big. The staff limit is {size} MB."
+msgstr "هذا الملف كبير جدًا. الحد المسموح للطاقم {size} ميغابايت."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design is too long. The staff limit is 60 seconds."
+msgstr "هذا التصميم طويل جدًا. الحد المسموح للطاقم 60 ثانية."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design has too many frames. The staff limit is 1000."
+msgstr "في هذا التصميم إطارات كثيرة جدًا. الحد المسموح للطاقم 1000."

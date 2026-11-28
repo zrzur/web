@@ -28608,3 +28608,15 @@ msgstr "Parle normalement, avec le bruit autour de toi. {0} s"
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "The microphone could not be recorded. Check access to it."
 msgstr "Impossible d’enregistrer le micro. Vérifie l’accès au micro."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "That file is too big. The staff limit is {size} MB."
+msgstr "Ce fichier est trop lourd. La limite de l’équipe est de {size} Mo."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design is too long. The staff limit is 60 seconds."
+msgstr "Ce design est trop long. La limite de l’équipe est de 60 secondes."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "This design has too many frames. The staff limit is 1000."
+msgstr "Ce design a trop d’images. La limite de l’équipe est de 1000."
