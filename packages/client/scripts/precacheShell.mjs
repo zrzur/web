@@ -23,7 +23,10 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // built-in commands and @here; raised by 10 KB for this beta (owner's decision). The
 // measurement leaves out src/Interface.tsx (a dynamic entry with no facade chunk, about
 // 250 KB with its imports): counting it and setting the limit from the real size is open.
-const MAX_SHELL_BYTES = 2_060_000;
+// 26.3.3 (2026-11-28): Zrzur Shield (message requests, the media cover, the blocked-link
+// message, AutoMod's commonly flagged words) took it to 2,060,420 bytes in CI, spread thin
+// over the SDK, the errors and the messages; raised by 10 KB (owner's decision).
+const MAX_SHELL_BYTES = 2_070_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {

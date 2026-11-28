@@ -36514,14 +36514,14 @@
     },
     {
       "path": "packages/client/scripts/precacheShell.mjs",
-      "sha256": "7a129b9afe558d12eecdb1b70db7813326cdb503df0b6d317b6c20ae874c8fba",
-      "bytes": 3433,
+      "sha256": "86e83689d66d67d3818ff8f9153a7c95bb86aff7af34bbbbe90196167a1f35ca",
+      "bytes": 3697,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/scripts/precacheShell.test.ts",
-      "sha256": "7919f28462ab9366aa4068e5264a0afbb7d57135d63397162f40461b276833f7",
-      "bytes": 3872,
+      "sha256": "3bb09a2e78075d71e1cc2c9d04363adbd20843f800ff77bf03f1a331004183d6",
+      "bytes": 3884,
       "category": "synthetic-test-source-or-fixture"
     },
     {
