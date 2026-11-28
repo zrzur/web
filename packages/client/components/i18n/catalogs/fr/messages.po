@@ -28620,3 +28620,43 @@ msgstr "Ce design est trop long. La limite est de {seconds} secondes."
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "This design has too many frames. The limit is {frames}."
 msgstr "Ce design a trop d’images. La limite est de {frames}."
+
+#: components/i18n/errors.tsx
+msgid "You've made {limit} bots today, the most for one day. Try again tomorrow."
+msgstr "Tu as créé {limit} bots aujourd'hui, le maximum pour une journée. Réessaie demain."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
+msgstr "Tu as créé {max} serveurs aujourd'hui, le maximum pour une journée. Réessaie demain."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. You can make another on {date}."
+msgstr "Tu as créé {max} serveurs cette semaine, le maximum pour une semaine. Tu pourras en créer un autre le {date}."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
+msgstr "Tu as créé {max} serveurs cette semaine, le maximum pour une semaine. Réessaie dans quelques jours."
+
+#: components/i18n/errors.tsx
+msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
+msgstr "Tu possèdes {max} serveurs, le maximum pour une personne. Supprimes-en un ou transfère-le à quelqu'un d'autre d'abord."
+
+#: components/i18n/errors.tsx
+msgid "You have {max} friends, the most one person can have. Remove a friend first."
+msgstr "Tu as {max} amis, le maximum pour une personne. Retire d'abord un ami."
+
+#: components/i18n/errors.tsx
+msgid "They have {max} friends already, the most one person can have."
+msgstr "Cette personne a déjà {max} amis, le maximum pour une personne."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} invite links already. Delete an old one first."
+msgstr "Ce serveur a déjà {max} liens d'invitation. Supprime d'abord un ancien lien."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} categories already, the most it can have."
+msgstr "Ce serveur a déjà {max} catégories, le maximum possible."
+
+#: components/i18n/errors.tsx
+msgid "This category has {max} channels already. Put the channel in another category."
+msgstr "Cette catégorie a déjà {max} salons. Mets le salon dans une autre catégorie."

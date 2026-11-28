@@ -214,11 +214,16 @@ export function useError() {
 
       // Zrzur errors are not in the generated API types yet
       if ((err.type as string) === "TooManyBotCreations") {
-        const { max, resets_at } = err as unknown as {
+        const { max, resets_at, days } = err as unknown as {
           max?: number;
           resets_at?: number;
+          days?: number;
         };
-        const limit = max ?? 7;
+        if (days === 1) {
+          const limit = max ?? 2;
+          return t`You've made ${limit} bots today, the most for one day. Try again tomorrow.`;
+        }
+        const limit = max ?? 5;
         if (typeof resets_at === "number") {
           const date = new Date(resets_at).toLocaleDateString(i18n().locale, {
             dateStyle: "long",
@@ -226,6 +231,46 @@ export function useError() {
           return t`You've reached the limit of ${limit} new bots a week. You can make another on ${date}.`;
         }
         return t`You've reached the limit of ${limit} new bots a week. Each one counts for 7 days, then you can make another.`;
+      }
+      if ((err.type as string) === "TooManyServerCreations") {
+        const { max, days, resets_at } = err as unknown as {
+          max?: number;
+          days?: number;
+          resets_at?: number;
+        };
+        if (days === 1)
+          return t`You've made ${max} servers today, the most for one day. Try again tomorrow.`;
+        if (typeof resets_at === "number") {
+          const date = new Date(resets_at).toLocaleDateString(i18n().locale, {
+            dateStyle: "long",
+          });
+          return t`You've made ${max} servers this week, the most for one week. You can make another on ${date}.`;
+        }
+        return t`You've made ${max} servers this week, the most for one week. Try again in a few days.`;
+      }
+      if ((err.type as string) === "TooManyOwnedServers") {
+        const { max } = err as unknown as { max?: number };
+        return t`You own ${max} servers, the most one person can own. Delete one or give it to someone else first.`;
+      }
+      if ((err.type as string) === "TooManyFriends") {
+        const { max } = err as unknown as { max?: number };
+        return t`You have ${max} friends, the most one person can have. Remove a friend first.`;
+      }
+      if ((err.type as string) === "FriendHasTooManyFriends") {
+        const { max } = err as unknown as { max?: number };
+        return t`They have ${max} friends already, the most one person can have.`;
+      }
+      if ((err.type as string) === "TooManyInvites") {
+        const { max } = err as unknown as { max?: number };
+        return t`This server has ${max} invite links already. Delete an old one first.`;
+      }
+      if ((err.type as string) === "TooManyCategories") {
+        const { max } = err as unknown as { max?: number };
+        return t`This server has ${max} categories already, the most it can have.`;
+      }
+      if ((err.type as string) === "TooManyCategoryChannels") {
+        const { max } = err as unknown as { max?: number };
+        return t`This category has ${max} channels already. Put the channel in another category.`;
       }
       if ((err.type as string) === "TooManyReminders") {
         const { max } = err as unknown as { max?: number };

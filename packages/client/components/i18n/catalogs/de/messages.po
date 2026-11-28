@@ -34808,3 +34808,43 @@ msgstr "Dieses Design ist zu lang. Das Limit ist {seconds} Sekunden."
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "This design has too many frames. The limit is {frames}."
 msgstr "Dieses Design hat zu viele Bilder. Das Limit ist {frames}."
+
+#: components/i18n/errors.tsx
+msgid "You've made {limit} bots today, the most for one day. Try again tomorrow."
+msgstr "Du hast heute {limit} Bots erstellt, das Maximum für einen Tag. Versuch es morgen wieder."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
+msgstr "Du hast heute {max} Server erstellt, das Maximum für einen Tag. Versuch es morgen wieder."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. You can make another on {date}."
+msgstr "Du hast diese Woche {max} Server erstellt, das Maximum für eine Woche. Am {date} kannst du einen weiteren erstellen."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
+msgstr "Du hast diese Woche {max} Server erstellt, das Maximum für eine Woche. Versuch es in ein paar Tagen wieder."
+
+#: components/i18n/errors.tsx
+msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
+msgstr "Dir gehören {max} Server, mehr kann eine Person nicht besitzen. Lösche zuerst einen oder übertrage ihn an jemand anderen."
+
+#: components/i18n/errors.tsx
+msgid "You have {max} friends, the most one person can have. Remove a friend first."
+msgstr "Du hast {max} Freunde, mehr kann eine Person nicht haben. Entferne zuerst einen Freund."
+
+#: components/i18n/errors.tsx
+msgid "They have {max} friends already, the most one person can have."
+msgstr "Diese Person hat schon {max} Freunde, mehr kann eine Person nicht haben."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} invite links already. Delete an old one first."
+msgstr "Dieser Server hat schon {max} Einladungslinks. Lösche zuerst einen alten."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} categories already, the most it can have."
+msgstr "Dieser Server hat schon {max} Kategorien, mehr sind nicht möglich."
+
+#: components/i18n/errors.tsx
+msgid "This category has {max} channels already. Put the channel in another category."
+msgstr "Diese Kategorie hat schon {max} Kanäle. Leg den Kanal in eine andere Kategorie."

@@ -34808,3 +34808,43 @@ msgstr "هذا التصميم طويل جدًا. الحد المسموح {second
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "This design has too many frames. The limit is {frames}."
 msgstr "في هذا التصميم إطارات كثيرة جدًا. الحد المسموح {frames}."
+
+#: components/i18n/errors.tsx
+msgid "You've made {limit} bots today, the most for one day. Try again tomorrow."
+msgstr "أنشأت {limit} بوتات اليوم، وهذا أقصى حد في اليوم. جرّب مرة أخرى غدًا."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
+msgstr "أنشأت {max} سيرفرات اليوم، وهذا أقصى حد في اليوم. جرّب مرة أخرى غدًا."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. You can make another on {date}."
+msgstr "أنشأت {max} سيرفرات هذا الأسبوع، وهذا أقصى حد في الأسبوع. تستطيع إنشاء سيرفر آخر في {date}."
+
+#: components/i18n/errors.tsx
+msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
+msgstr "أنشأت {max} سيرفرات هذا الأسبوع، وهذا أقصى حد في الأسبوع. جرّب مرة أخرى بعد بضعة أيام."
+
+#: components/i18n/errors.tsx
+msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
+msgstr "تملك {max} سيرفرات، وهذا أقصى ما يملكه شخص واحد. احذف واحدًا أو انقل ملكيته لشخص آخر أولًا."
+
+#: components/i18n/errors.tsx
+msgid "You have {max} friends, the most one person can have. Remove a friend first."
+msgstr "لديك {max} صديق، وهذا أقصى حد لشخص واحد. أزل صديقًا أولًا."
+
+#: components/i18n/errors.tsx
+msgid "They have {max} friends already, the most one person can have."
+msgstr "لدى هذا الشخص {max} صديق، وهذا أقصى حد لشخص واحد."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} invite links already. Delete an old one first."
+msgstr "في هذا السيرفر {max} رابط دعوة. احذف رابطًا قديمًا أولًا."
+
+#: components/i18n/errors.tsx
+msgid "This server has {max} categories already, the most it can have."
+msgstr "في هذا السيرفر {max} فئة، وهذا أقصى حد له."
+
+#: components/i18n/errors.tsx
+msgid "This category has {max} channels already. Put the channel in another category."
+msgstr "في هذه الفئة {max} قناة. ضع القناة في فئة أخرى."
