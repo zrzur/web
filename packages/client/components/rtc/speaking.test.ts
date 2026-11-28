@@ -4,7 +4,13 @@ vi.mock("solid-livekit-components", () => ({
   useIsSpeaking: () => () => false,
 }));
 
-import { HOLD_MS, nextSpeaking, packetLevel } from "./speaking";
+import {
+  HOLD_MS,
+  freshLevel,
+  nextSpeaking,
+  packetLevel,
+  packetMemory,
+} from "./speaking";
 
 const receiver = (sources: Partial<RTCRtpSynchronizationSource>[]) => ({
   getSynchronizationSources: () => sources as RTCRtpSynchronizationSource[],
@@ -41,5 +47,27 @@ describe("speaking, measured here", () => {
     expect(state.speaking).toBe(true);
     state = nextSpeaking(state, false, 1000 + HOLD_MS + 10);
     expect(state.speaking).toBe(false);
+  });
+
+  it("a new packet is one whose RTP timestamp moved, whatever the clock says", () => {
+    const memory = packetMemory();
+    const from = (rtpTimestamp: number, audioLevel = 0.2) =>
+      receiver([{ source: 1, audioLevel, rtpTimestamp, timestamp: 123 }]);
+    expect(freshLevel(from(960), memory)).toBe(0.2);
+    // the same packet again: nothing new (DTX, the sender is silent)
+    expect(freshLevel(from(960), memory)).toBeUndefined();
+    expect(freshLevel(from(1920, 0.4), memory)).toBe(0.4);
+    expect(memory.levels).toBe(true);
+  });
+
+  it("knows when a receiver gives no levels at all (then the server decides)", () => {
+    const memory = packetMemory();
+    expect(
+      freshLevel(
+        receiver([{ source: 1, rtpTimestamp: 960, timestamp: 1 }]),
+        memory,
+      ),
+    ).toBeUndefined();
+    expect(memory.levels).toBe(false);
   });
 });
