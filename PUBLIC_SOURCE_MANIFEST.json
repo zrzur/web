@@ -2986,8 +2986,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/voice/MicTestOptions.tsx",
-      "sha256": "1d14734e30077462a5d4a3362ad6d24d303b4c01c6de9f4ac7e801a1ef09f445",
-      "bytes": 6929,
+      "sha256": "0565999af80c062de5cbfaf1e9a7297e81239a5a773b857c438006bc82b94a42",
+      "bytes": 7049,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5944,14 +5944,14 @@
     },
     {
       "path": "packages/client/components/modal/modals/ownLink.test.ts",
-      "sha256": "3fb6c7eabaa8c68a9deed2fbf464b62e9949c6a8a634f2a63c08feeffaaf2208",
-      "bytes": 9345,
+      "sha256": "50667957c0ae81e6b573435d853427dae6154b73051407483543997ab5a25bf0",
+      "bytes": 9521,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/modal/modals/ownLink.ts",
-      "sha256": "ca882b21e587e150ec8bd1cf5793bcf09421b2a8c59621714639a4025bb48f9c",
-      "bytes": 7152,
+      "sha256": "742ca3a0389b8ad99c7856fffc4a11cbe7bdcfc90a46ab332defedbce4d58110",
+      "bytes": 7315,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6124,8 +6124,8 @@
     },
     {
       "path": "packages/client/components/rtc/VoiceProcessor.ts",
-      "sha256": "12d346dafc6898f3104268316f1ef357cc48f6de07e5163a27cc4944e23fb7be",
-      "bytes": 11298,
+      "sha256": "183ff9ed426012d3f93b8cf823a3826b94257488733d0f8cf71480eee9b4db07",
+      "bytes": 11304,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6304,14 +6304,14 @@
     },
     {
       "path": "packages/client/components/rtc/micTest.test.ts",
-      "sha256": "db18a8293eb5892a62117fbc01ea38062f4bb2b0dbc4826db20dd4bdcbe4e07e",
-      "bytes": 1390,
+      "sha256": "a357e9e4ed83c844662114ff940e7962ff6daeba941c3460e811fadc700f0566",
+      "bytes": 1401,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/micTest.ts",
-      "sha256": "56c0e642ee7f75b23fdb5818e70360cd7e49c34143991bbb60a229b3b7c5dd78",
-      "bytes": 7444,
+      "sha256": "49246dd682795e901160c5e70a8222d024f08a29c5cd2dbb581a08de9f024dfd",
+      "bytes": 7553,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6328,8 +6328,8 @@
     },
     {
       "path": "packages/client/components/rtc/noiseFilter.ts",
-      "sha256": "4c94c77fedb726f968df83944ac39a4cb558eee4e0058756060735f7f8b9c248",
-      "bytes": 7854,
+      "sha256": "2bab43a58670bd0dc736bdf0f09f6b55ea3f701a10f6cb80270025ae95d84b5c",
+      "bytes": 8165,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -36663,6 +36663,18 @@
       "category": "synthetic-test-source-or-fixture"
     },
     {
+      "path": "packages/client/src/consoleWarning.test.ts",
+      "sha256": "8a0c5667899fcbe462ebe6616fce9538afa8979c207b44605a03c9bbafb27d5d",
+      "bytes": 1412,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/src/consoleWarning.ts",
+      "sha256": "a0aa67838e70ba5728bc14b140412ff35c01e14f4ac5fda2df5a4c4579fb21c0",
+      "bytes": 4831,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/src/docsRoute.test.ts",
       "sha256": "24a4382e0a55b5c0740ffb5940d044d3be00b408ff4131c996536ba41b24adb7",
       "bytes": 1785,
@@ -36676,8 +36688,8 @@
     },
     {
       "path": "packages/client/src/index.tsx",
-      "sha256": "9c9ee866f308999d2d7eceea56972a6766ce3e78f5c53312cef942f11f61c593",
-      "bytes": 4233,
+      "sha256": "3f35dcd46f984c2e95bcc11726447b264cba9ea615361462df6ede2fccc98d72",
+      "bytes": 4431,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39528,7 +39540,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "704c16f3009a8d0f17b79cb6feb5d6ec18d6fcf9"
+      "commit": "224cce86f7bd4ac06e73af1bf438101e452cfb35"
     }
   ]
 }

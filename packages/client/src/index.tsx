@@ -106,7 +106,12 @@ if (!escapeSelfEmbed()) {
   if (site) page = import("./sites");
   else page = import("./app");
   page.then(
-    () => bootLoaded(session()),
+    () => {
+      bootLoaded(session());
+      // the self-XSS warning, as Discord prints it (release builds only)
+      if (import.meta.env.PROD)
+        void import("./consoleWarning").then((m) => m.showConsoleWarning());
+    },
     () =>
       bootFailed({
         storage: session(),

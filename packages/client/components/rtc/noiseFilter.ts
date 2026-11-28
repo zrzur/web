@@ -58,7 +58,9 @@ export function deepFilterFolder(base: string, page: string): string {
 
 const pageUrl = () => globalThis.location?.href ?? "http://localhost/";
 
-let deepFilterFiles: Promise<{ module: WebAssembly.Module; model: ArrayBuffer }> | undefined;
+let deepFilterFiles:
+  | Promise<{ module: WebAssembly.Module; model: ArrayBuffer }>
+  | undefined;
 
 /** The compiled model engine and the model, fetched once per page */
 function loadDeepFilterFiles() {
@@ -82,7 +84,10 @@ function loadDeepFilterFiles() {
 }
 
 /** Contexts that already have a filter's worklet, by filter */
-const loaded = new WeakMap<BaseAudioContext, Map<NoiseFilterKind, Promise<boolean>>>();
+const loaded = new WeakMap<
+  BaseAudioContext,
+  Map<NoiseFilterKind, Promise<boolean>>
+>();
 
 /**
  * Make a filter ready in an audio context (its worklet and files). False
@@ -104,8 +109,9 @@ export function prepareNoiseFilter(
       if (context.sampleRate !== 48000) return false;
       try {
         if (kind === "rnnoise") {
+          // its typings ask for a live context; an offline one works too
           await RNNoiseNode.loadModule(
-            context,
+            context as AudioContext,
             rnnoiseFolder(
               CONFIGURATION.RNNOISE_WORKLET_CDN_URL,
               import.meta.env.BASE_URL,
@@ -160,7 +166,10 @@ export async function createNoiseFilter(
 
     // the microphone test renders faster than real time: the model runs in
     // the worklet itself there
-    if (typeof OfflineAudioContext !== "undefined" && context instanceof OfflineAudioContext) {
+    if (
+      typeof OfflineAudioContext !== "undefined" &&
+      context instanceof OfflineAudioContext
+    ) {
       const node = new AudioWorkletNode(context, DEEPFILTER_WORKLET, {
         ...DEEPFILTER_NODE,
         processorOptions: { module, model, attenLimDb: 100, postFilterBeta },
@@ -168,7 +177,9 @@ export async function createNoiseFilter(
       return {
         node,
         setStrong: (on) =>
-          node.port.postMessage({ postFilterBeta: on ? STRONG_POST_FILTER : 0 }),
+          node.port.postMessage({
+            postFilterBeta: on ? STRONG_POST_FILTER : 0,
+          }),
         dispose: () => node.disconnect(),
       };
     }
@@ -199,7 +210,9 @@ export async function createNoiseFilter(
         [channel.port2],
       );
     });
-    if (!frame || context.state === "closed") {
+    // the call may have ended while the model started (the state changes
+    // across the await, which the type narrowing above does not know)
+    if (!frame || (context.state as AudioContextState) === "closed") {
       worker.terminate();
       return undefined;
     }
