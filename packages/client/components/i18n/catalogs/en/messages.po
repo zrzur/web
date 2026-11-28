@@ -34726,3 +34726,7 @@ msgstr "Viewing as"
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Exit"
 msgstr "Exit"
+
+#: components/rtc/messages.ts
+msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
+msgstr "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."

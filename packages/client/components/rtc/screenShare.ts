@@ -402,15 +402,33 @@ export function liveStatsLabel(stats: ScreenShareLiveStats) {
  */
 export function isShareCancelled(error: unknown, pickerClosed = false) {
   if (pickerClosed) return true;
+  if (isCaptureBlocked(error)) return false;
+  const name = (error as { name?: unknown } | null)?.name;
+  // Chrome: "Permission denied" (picker closed); an AbortError the system
+  // did not cause is the picker going away too
+  return name === "AbortError" || name === "NotAllowedError";
+}
+
+/**
+ * Did the system keep the screen from being captured? On a Mac: the app
+ * may not record the screen (Privacy & Security), or was allowed but not
+ * reopened since. Chrome then says "Permission denied by system", or the
+ * capture never starts ("AbortError: Timeout starting video source"). The
+ * person chose what to share and nothing happened, so it is explained.
+ */
+export function isCaptureBlocked(error: unknown) {
   const name = (error as { name?: unknown } | null)?.name;
   const message = String(
     (error as { message?: unknown } | null)?.message ?? "",
   );
-  if (name === "AbortError") return true;
-  // Chrome: "Permission denied" (picker closed), "Permission denied by
-  // system" (the operating system refused); Firefox: "The request is not
-  // allowed by the user agent or the platform in the current context."
-  return name === "NotAllowedError" && !/by system|platform/i.test(message);
+  // Firefox: "The request is not allowed by the user agent or the platform
+  // in the current context."
+  if (name === "NotAllowedError") return /by system|platform/i.test(message);
+  if (name === "NotReadableError") return true;
+  return (
+    name === "AbortError" &&
+    /timeout|could not start|starting video source/i.test(message)
+  );
 }
 
 /**

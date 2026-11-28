@@ -5,6 +5,7 @@ import {
   applyQuality,
   captureOptions,
   clampDisplayMediaOptions,
+  isCaptureBlocked,
   isShareCancelled,
   publishOptions,
   publishSafeQuality,
@@ -341,5 +342,28 @@ describe("isShareCancelled", () => {
       false,
     );
     expect(isShareCancelled("invalid state")).toBe(false);
+  });
+});
+
+describe("isCaptureBlocked", () => {
+  const err = (name: string, message = "") =>
+    Object.assign(new Error(message), { name });
+  it("a Mac that may not record the screen is explained, not ignored", () => {
+    const timeout = err("AbortError", "Timeout starting video source");
+    expect(isCaptureBlocked(timeout)).toBe(true);
+    expect(isShareCancelled(timeout)).toBe(false);
+    expect(
+      isCaptureBlocked(err("NotAllowedError", "Permission denied by system")),
+    ).toBe(true);
+    expect(isCaptureBlocked(err("NotReadableError", "Could not start"))).toBe(
+      true,
+    );
+  });
+  it("closing the picker is not a blocked capture", () => {
+    expect(isCaptureBlocked(err("NotAllowedError", "Permission denied"))).toBe(
+      false,
+    );
+    expect(isCaptureBlocked(err("AbortError"))).toBe(false);
+    expect(isCaptureBlocked("invalid state")).toBe(false);
   });
 });

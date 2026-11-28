@@ -19,6 +19,8 @@ import {
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { devicePlatform } from "@revolt/keybinds/active";
+
 import { Modals } from "../types";
 
 import { ContentChoice, offeredQuality } from "./ScreenShareSettings";
@@ -61,6 +63,10 @@ export function ScreenSharePickerModal(
     voice.screenShareContent,
   );
   const audio = createFormControl(voice.screenShareAudio);
+  // the desktop app can send what the computer plays only on Windows
+  // (Electron's loopback): on a Mac or Linux the box promised sound that
+  // never came
+  const soundOffered = devicePlatform() === "windows";
 
   const label = (source: PickerSource) =>
     sourceKind(source) === "screen"
@@ -73,7 +79,12 @@ export function ScreenSharePickerModal(
   function start() {
     if (started || chosen() < 0) return;
     started = true;
-    props.callback(chosen(), quality(), audio.value, content.value);
+    props.callback(
+      chosen(),
+      quality(),
+      soundOffered && audio.value,
+      content.value,
+    );
     props.onClose();
   }
 
@@ -298,14 +309,16 @@ export function ScreenSharePickerModal(
             </Show>
           </Option>
           <ContentChoice control={content} />
-          <Column gap="sm">
-            <Form2.Checkbox control={audio}>
-              <Trans>Share audio</Trans>
-            </Form2.Checkbox>
-            <small>
-              <Trans>Others hear what plays on your computer.</Trans>
-            </small>
-          </Column>
+          <Show when={soundOffered}>
+            <Column gap="sm">
+              <Form2.Checkbox control={audio}>
+                <Trans>Share audio</Trans>
+              </Form2.Checkbox>
+              <small>
+                <Trans>Others hear what plays on your computer.</Trans>
+              </small>
+            </Column>
+          </Show>
         </Options>
       </Column>
     </Dialog>

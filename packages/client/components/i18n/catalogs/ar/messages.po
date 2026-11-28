@@ -34723,3 +34723,7 @@ msgstr "تعرض بدور"
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Exit"
 msgstr "خروج"
+
+#: components/rtc/messages.ts
+msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
+msgstr "تعذّر التقاط شاشتك. على جهاز Mac، اسمح لهذا التطبيق من إعدادات النظام › الخصوصية والأمن › تسجيل الشاشة وصوت النظام، ثم أعد فتحه."

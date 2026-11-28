@@ -87,6 +87,7 @@ import {
 import {
   applyQuality,
   captureOptions,
+  isCaptureBlocked,
   isShareCancelled,
   publishOptions,
   publishSafeQuality,
@@ -1408,7 +1409,9 @@ class Voice {
       } catch (e) {
         // closing the picker without choosing is not an error
         this.#setScreenshare(room.localParticipant.isScreenShareEnabled);
-        if (!isShareCancelled(e, screenPickerClosed)) this.onErr(e);
+        if (!screenPickerClosed && isCaptureBlocked(e))
+          this.onErr({ type: "ScreenCaptureBlocked" });
+        else if (!isShareCancelled(e, screenPickerClosed)) this.onErr(e);
       }
     }
   }

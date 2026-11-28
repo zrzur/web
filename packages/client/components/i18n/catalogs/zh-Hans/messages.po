@@ -28535,3 +28535,7 @@ msgstr ""
 #: components/app/interface/settings/user
 msgid "Questions about building on Zrzur? Ask in the <0>Zrzur Developers server</0>."
 msgstr ""
+
+#: components/rtc/messages.ts
+msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
+msgstr "无法捕获你的屏幕。在 Mac 上，请在“系统设置 › 隐私与安全性 › 录屏与系统录音”中允许此应用，然后重新打开它。"
