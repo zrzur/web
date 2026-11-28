@@ -277,6 +277,8 @@ class Voice {
   private device: Device;
 
   private openModal;
+  /** The desktop picker listener is registered and has not fired yet */
+  #pickerWaiting = false;
   /** Called with the room a room maker made for this user */
   onRoomMade?: (room: Channel) => void;
   private config;
@@ -1235,10 +1237,18 @@ class Voice {
       let screenPickerAudio: boolean | undefined;
       let screenPickerContent: ScreenShareContent | undefined;
       let screenPickerClosed = false;
+      // the desktop app's own picker was shown (Windows, Linux, older macOS);
+      // on macOS 15 and later the system's picker asks instead
+      let screenPickerShown = false;
 
-      // Register the modal on screen picker handler if it exists
-      if (window.native && window.native.onceScreenPicker) {
+      // Register the modal on screen picker handler if it exists (once:
+      // where the system's picker is used it never fires, and a second
+      // registration would open two pickers later)
+      if (window.native && window.native.onceScreenPicker && !this.#pickerWaiting) {
+        this.#pickerWaiting = true;
         window.native.onceScreenPicker((sources) => {
+          this.#pickerWaiting = false;
+          screenPickerShown = true;
           this.openModal({
             type: "screen_share_picker",
             onCancel: () => {
@@ -1341,6 +1351,15 @@ class Voice {
               screenPickerQualityName,
               screenPickerAudio || false,
               screenPickerContent ?? this.#settings.screenShareContent,
+            );
+          } else if (window.native && !screenPickerShown) {
+            // the system's own picker already asked what to share: it is
+            // not asked again (people were asked twice); the saved choice
+            // applies, and Settings › Voice changes it
+            callback(
+              this.#settings.screenShareQuality,
+              this.#settings.screenShareAudio,
+              this.#settings.screenShareContent,
             );
           } else if (this.#settings.screenShareQualityAsk) {
             // the dialog also asks what is shared, so it opens even when
