@@ -706,8 +706,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/MessageEmbeds.tsx",
-      "sha256": "8b3962ea23a515c4982913b157dc0edbdd30d2abd96e663e02f37bfc05d23a8c",
-      "bytes": 6069,
+      "sha256": "58bdf536d545f56327902746995d88cdbc1a5313cb5c46645cfe6bee186ac287",
+      "bytes": 6049,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7402,8 +7402,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Attachment.tsx",
-      "sha256": "281a63153a8501ff22c4c0a37269b68897bc199f9575dcbde46421fb84cf1886",
-      "bytes": 6775,
+      "sha256": "b3a038db2a02e6d162f1818695a7560a354916e607a19b8446dc100809210ef7",
+      "bytes": 6745,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7512,6 +7512,12 @@
       "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.tsx",
       "sha256": "1381db9a9b453db08ed62878d8a4ac8116c5e3a00dbd6652b00577c5a90e1840",
       "bytes": 10726,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/Shielded.tsx",
+      "sha256": "7e5eaea005270c77a3fc0ec8e4a71805b0d6130145bd9861b39650a7f18f80ef",
+      "bytes": 780,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38494,14 +38500,14 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/HomeSidebar.tsx",
-      "sha256": "a82776bca438f7d32c4dc69df11cf702a67fdfb32231d152fb3ad4b0e2401a54",
-      "bytes": 17709,
+      "sha256": "f6e557a97a03125fcaff2191c1f60b0df801ec20e6777d2236445bc2388307d4",
+      "bytes": 18103,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/navigation/channels/HomeSidebarPhone.tsx",
-      "sha256": "a53f4d6765141caa5e310a42328ffc04d5c6b07e4ab4dd41dd3a77102980d6ee",
-      "bytes": 17335,
+      "sha256": "3b00fe5ea286e596be8817236fc38056085880fbc091a666682de81754a11423",
+      "bytes": 17719,
       "category": "product-source-or-build-manifest"
     },
     {
