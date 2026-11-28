@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { batch, createSignal, onCleanup, onMount } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 
@@ -8,6 +8,7 @@ import {
   createTouchHold,
   isTouchLike,
 } from "@revolt/ui/components/utils/touchHold";
+import { floatingElements } from "@revolt/ui/directives/floating";
 
 // the rules for a finger live in touchHold, shared with the channel list
 export { TOUCH_HOLD_MS, TOUCH_MENU_MS };
@@ -56,7 +57,17 @@ export function edgeScrollStep(y: number, top: number, bottom: number) {
  * Portion of an entry, measured from its middle, which folds rather than
  * reorders when you drop on it
  */
-const FOLD_BAND = 0.5;
+const FOLD_BAND = 0.4;
+
+/**
+ * Length of the line that marks where a drop lands
+ */
+const LINE_WIDTH_PX = 40;
+
+/**
+ * How long entries take to glide into their new places after a drop
+ */
+const SETTLE_MS = 200;
 
 export type RailEntry = {
   id: string;
@@ -95,17 +106,45 @@ export type RailIntent =
     };
 
 /**
+ * What the rail draws to show where a drop lands, in viewport pixels: a line
+ * between two entries, or a ring around the entry a drop folds into
+ */
+export type RailMarker =
+  | { type: "line"; x: number; y: number; width: number }
+  | { type: "ring"; x: number; y: number; width: number; height: number };
+
+/**
+ * The two entries a reorder would land between: they step apart a little so
+ * the line has room
+ */
+export type RailParting = { above?: string; below?: string };
+
+type Box = {
+  entry: RailEntry;
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+/**
  * Drag handling for the server rail
  *
  * The rail deliberately does not rearrange itself while you drag: entries stay
  * where they are and an indicator shows where the drop will land. That is what
  * makes dropping *onto* an entry possible at all, since an entry which steps
- * out of the way as you approach can never be a target.
+ * out of the way as you approach can never be a target. Only the two
+ * neighbours of a reorder step apart a few pixels, and the boxes are measured
+ * once when the drag starts, so that small step never moves the target.
  */
 export function createRailDrag(options: {
   entries: () => RailEntry[];
   container: () => HTMLElement | undefined;
   disabled?: () => boolean;
+  /**
+   * Skip the glide into place after a drop
+   */
+  reducedMotion?: () => boolean;
   /**
    * Name to read out when announcing what is being moved
    */
@@ -126,6 +165,20 @@ export function createRailDrag(options: {
   const [status, setStatus] = createSignal("");
   const [intent, setIntent] = createSignal<RailIntent>();
   const [pointer, setPointer] = createSignal<{ x: number; y: number }>();
+  const [marker, setMarker] = createSignal<RailMarker>();
+  const [parting, setParting] = createSignal<RailParting>({});
+
+  /**
+   * Where the press landed inside the entry, and the entry's size, so the
+   * dragged copy stays under the pointer exactly where it was picked up
+   */
+  let grab = { x: 24, y: 24, width: 48, height: 48 };
+
+  /**
+   * Boxes measured when the drag started, and the scroll they were taken at
+   */
+  let layout: Map<string, Box> | undefined;
+  let layoutScroll = 0;
 
   const [lifted, setLifted] = createSignal<string>();
 
@@ -143,7 +196,7 @@ export function createRailDrag(options: {
   const hold = createTouchHold({
     menuTarget: () => (armed ? elements.get(armed.id) : undefined),
     onLift: () => armed && setLifted(armed.id),
-    onDragStart: () => armed && setDragging(armed.id),
+    onDragStart: () => armed && begin(armed.id),
     onEnd: (how, dragged) => {
       if (how === "release" && dragged) drop();
       else reset();
@@ -222,11 +275,7 @@ export function createRailDrag(options: {
 
     const source = options.entries().find((entry) => entry.id === held);
 
-    const boxes = options
-      .entries()
-      .map((entry) => ({ entry, el: elements.get(entry.id) }))
-      .filter((row): row is { entry: RailEntry; el: HTMLElement } => !!row.el)
-      .map((row) => ({ ...row, rect: row.el.getBoundingClientRect() }));
+    const boxes = measure();
 
     if (!boxes.length)
       return { type: "move", before: undefined, parent: undefined };
@@ -254,10 +303,13 @@ export function createRailDrag(options: {
       };
     };
 
-    for (const [index, { entry, rect }] of boxes.entries()) {
-      if (y < rect.top || y > rect.bottom) continue;
+    for (const [index, { entry, top, bottom }] of boxes.entries()) {
+      // in the gap above this entry (or above the first one): never the end
+      // of the list, which is where a drop in a gap used to land
+      if (y < top) return insertAt(index);
+      if (y > bottom) continue;
 
-      const offset = (y - rect.top) / rect.height;
+      const offset = (y - top) / (bottom - top || 1);
 
       // the middle of an entry folds, the edges insert either side of it;
       // servers already inside a folder are only ever reordered
@@ -273,35 +325,234 @@ export function createRailDrag(options: {
       return insertAt(offset >= 0.5 ? index + 1 : index);
     }
 
-    // above the first entry, or below the last
-    return y < boxes[0].rect.top
-      ? insertAt(0)
-      : { type: "move", before: undefined, parent: undefined };
+    // below the last entry
+    return { type: "move", before: undefined, parent: undefined };
+  }
+
+  /**
+   * Boxes of the entries on screen, in list order
+   *
+   * Taken from the measurement made when the drag started, moved by however
+   * far the rail has scrolled since, so the neighbours stepping apart (or the
+   * dragged entry fading) never moves what the pointer is aiming at.
+   */
+  function measure(): Box[] {
+    const drift = (scroller?.scrollTop ?? layoutScroll) - layoutScroll;
+
+    return options.entries().flatMap((entry) => {
+      const known = layout?.get(entry.id);
+      if (known) {
+        return [
+          {
+            ...known,
+            entry,
+            top: known.top - drift,
+            bottom: known.bottom - drift,
+          },
+        ];
+      }
+
+      const el = elements.get(entry.id);
+      if (!el) return [];
+      const { top, bottom, left, right } = el.getBoundingClientRect();
+      return [{ entry, top, bottom, left, right }];
+    });
+  }
+
+  /**
+   * Measure every entry once, as the drag starts
+   */
+  function snapshot() {
+    layout = undefined;
+    scroller = findScroller();
+    layoutScroll = scroller?.scrollTop ?? 0;
+    layout = new Map(measure().map((box) => [box.entry.id, box]));
+  }
+
+  /**
+   * Whether dropping with this intent would leave everything as it is
+   * @param held Entry being dragged
+   * @param landed What the drop would do
+   */
+  function isNoop(held: string, landed: RailIntent) {
+    if (landed.type === "fold") return landed.target === held;
+
+    const source = options.entries().find((entry) => entry.id === held);
+    return (
+      landed.parent === source?.parent &&
+      (landed.before === held || sitsBefore(held, landed.before))
+    );
+  }
+
+  /**
+   * Work out the line or ring for an intent, and which entries step apart
+   * @param held Entry being dragged
+   * @param landed What the drop would do
+   */
+  function show(held: string, landed: RailIntent | undefined) {
+    if (!landed || isNoop(held, landed)) {
+      setMarker(undefined);
+      setParting({});
+      return;
+    }
+
+    const boxes = measure();
+
+    if (landed.type === "fold") {
+      const box = boxes.find((row) => row.entry.id === landed.target);
+      setParting({});
+      if (!box) return setMarker(undefined);
+
+      const size = Math.min(48, box.bottom - box.top);
+      setMarker({
+        type: "ring",
+        x: (box.left + box.right - size) / 2,
+        y: (box.top + box.bottom - size) / 2,
+        width: size,
+        height: size,
+      });
+      return;
+    }
+
+    const at =
+      landed.before === undefined
+        ? boxes.length
+        : boxes.findIndex((row) => row.entry.id === landed.before);
+    const below = at === -1 ? undefined : boxes[at];
+    const above = at > 0 ? boxes[at - 1] : undefined;
+    const near = below ?? above;
+    if (!near) {
+      setMarker(undefined);
+      setParting({});
+      return;
+    }
+
+    // halfway across the gap; past either end, half a gap beyond the entry
+    const y =
+      below && above
+        ? (above.bottom + below.top) / 2
+        : below
+          ? below.top - 4
+          : above!.bottom + 4;
+
+    const centre = (near.left + near.right) / 2;
+    const width = Math.min(LINE_WIDTH_PX, near.right - near.left);
+
+    setMarker({ type: "line", x: centre - width / 2, y, width });
+    setParting({ above: above?.entry.id, below: below?.entry.id });
+  }
+
+  /**
+   * Turn a press into a drag
+   * @param id Entry being dragged
+   * @param pointerId Pointer to keep for the rest of the drag
+   */
+  function begin(id: string, pointerId?: number) {
+    snapshot();
+    setDragging(id);
+
+    // the tooltip opened by hovering the entry would sit on top of the drag
+    for (const element of floatingElements()) {
+      if (element.show()?.tooltip) element.hide();
+    }
+
+    // a mouse keeps the pointer to itself: no other entry's tooltip or hover
+    // lights up as the drag passes over it (a finger already works this way)
+    const el = elements.get(id);
+    if (pointerId !== undefined && el?.setPointerCapture) {
+      try {
+        el.setPointerCapture(pointerId);
+      } catch {
+        // the pointer has already gone
+      }
+    }
+  }
+
+  /**
+   * Where every entry is drawn right now
+   */
+  function positions() {
+    const out = new Map<string, DOMRect>();
+    for (const [id, el] of elements) out.set(id, el.getBoundingClientRect());
+    return out;
+  }
+
+  /**
+   * Glide entries from where they were drawn to where they are now, so the
+   * list never jumps when the order changes
+   * @param first Where each entry was drawn before
+   */
+  function settle(first: Map<string, DOMRect>) {
+    if (options.reducedMotion?.()) return;
+
+    for (const [id, el] of elements) {
+      const from = first.get(id);
+      if (!from || typeof el.animate !== "function") continue;
+
+      const to = el.getBoundingClientRect();
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      if (!dx && !dy) continue;
+
+      el.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px)` },
+          { transform: "translate(0, 0)" },
+        ],
+        { duration: SETTLE_MS, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+      );
+    }
+  }
+
+  /**
+   * Change the order, then let the entries glide to their new places
+   * @param change What to do
+   * @param from Where the moved entry starts from, when not its own place
+   */
+  function apply(change: () => void, from?: { id: string; rect: DOMRect }) {
+    const first = positions();
+    if (from) first.set(from.id, from.rect);
+
+    // one write to the settings, however many stores the move touches
+    batch(change);
+    settle(first);
   }
 
   function drop() {
     const held = dragging();
     const landed = intent();
+    const ghost = ghostBox();
 
     reset();
 
-    if (!held || !landed) return;
+    if (!held || !landed || isNoop(held, landed)) return;
+
+    // the dropped entry glides from under the pointer into its slot
+    const from = ghost && {
+      id: held,
+      rect: { left: ghost.x, top: ghost.y } as DOMRect,
+    };
 
     if (landed.type === "fold") {
-      if (landed.target !== held) options.onFold(landed.target, held);
+      apply(() => options.onFold(landed.target, held), from);
       return;
     }
 
-    const source = options.entries().find((entry) => entry.id === held);
+    apply(() => options.onMove(held, landed.before, landed.parent), from);
+  }
 
-    if (
-      landed.parent === source?.parent &&
-      (landed.before === held || sitsBefore(held, landed.before))
-    ) {
-      return;
-    }
-
-    options.onMove(held, landed.before, landed.parent);
+  /**
+   * Where the dragged copy of the entry is drawn
+   */
+  function ghostBox() {
+    const pos = pointer();
+    if (!pos || !dragging()) return undefined;
+    return {
+      x: pos.x - grab.x,
+      y: pos.y - grab.y,
+      width: grab.width,
+      height: grab.height,
+    };
   }
 
   function sitsBefore(id: string, before: string | undefined) {
@@ -356,7 +607,7 @@ export function createRailDrag(options: {
 
     const before = direction < 0 ? list[to].id : list[to + 1]?.id;
 
-    options.onMove(id, before, parent);
+    apply(() => options.onMove(id, before, parent));
     announce(t`${name(id)} moved to position ${to + 1} of ${list.length}`);
     refocus(id);
   }
@@ -366,11 +617,16 @@ export function createRailDrag(options: {
     if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
     scrollFrame = undefined;
     scroller = undefined;
+    layout = undefined;
     armed = undefined;
-    setLifted(undefined);
-    setDragging(undefined);
-    setIntent(undefined);
-    setPointer(undefined);
+    batch(() => {
+      setLifted(undefined);
+      setDragging(undefined);
+      setIntent(undefined);
+      setPointer(undefined);
+      setMarker(undefined);
+      setParting({});
+    });
   }
 
   function onPointerMove(e: PointerEvent) {
@@ -382,15 +638,14 @@ export function createRailDrag(options: {
       const moved = Math.hypot(e.clientX - armed.x, e.clientY - armed.y);
       if (moved < DRAG_THRESHOLD_PX) return;
 
-      setDragging(armed.id);
+      begin(armed.id, armed.pointerId);
     }
 
     const held = dragging();
     if (!held) return;
 
     e.preventDefault();
-    setPointer({ x: e.clientX, y: e.clientY });
-    setIntent(intentAt(e.clientX, e.clientY, held));
+    aim(held, e.clientX, e.clientY);
     startEdgeScroll();
   }
 
@@ -461,11 +716,23 @@ export function createRailDrag(options: {
     }
   }
 
+  /**
+   * Follow the pointer: where the copy is drawn and what a drop would do
+   */
+  function aim(held: string, x: number, y: number) {
+    const landed = intentAt(x, y, held);
+    batch(() => {
+      setPointer({ x, y });
+      setIntent(landed);
+      show(held, landed);
+    });
+  }
+
   function onScroll() {
     const held = dragging();
     const pos = pointer();
     if (!held || !pos) return;
-    setIntent(intentAt(pos.x, pos.y, held));
+    aim(held, pos.x, pos.y);
   }
 
   window.addEventListener("pointermove", onPointerMove);
@@ -571,9 +838,28 @@ export function createRailDrag(options: {
     intent,
 
     /**
-     * Where the dragged entry should be drawn
+     * Where the pointer is while dragging
      */
     pointer,
+
+    /**
+     * Box the dragged copy of the entry is drawn in, if dragging
+     */
+    ghost: ghostBox,
+
+    /**
+     * Line or ring showing where the drop lands, if it changes anything
+     */
+    marker,
+
+    /**
+     * Whether an entry steps up or down to make room for the line
+     * @param id Entry id
+     */
+    parted(id: string): "up" | "down" | undefined {
+      const { above, below } = parting();
+      return id === above ? "up" : id === below ? "down" : undefined;
+    },
 
     /**
      * Track an entry's element so it can be measured
@@ -582,7 +868,10 @@ export function createRailDrag(options: {
      */
     register(id: string, el: HTMLElement) {
       elements.set(id, el);
-      onCleanup(() => elements.delete(id));
+      // a redrawn entry may register its new element before the old one goes
+      onCleanup(() => {
+        if (elements.get(id) === el) elements.delete(id);
+      });
     },
 
     /**
@@ -596,6 +885,16 @@ export function createRailDrag(options: {
       reset();
       // a pen (an Apple Pencil) scrolls the rail like a finger: same hold
       const touch = isTouchLike(e);
+
+      const box = elements.get(id)?.getBoundingClientRect();
+      if (box) {
+        grab = {
+          x: e.clientX - box.left,
+          y: e.clientY - box.top,
+          width: box.width,
+          height: box.height,
+        };
+      }
       armed = {
         id,
         x: e.clientX,
