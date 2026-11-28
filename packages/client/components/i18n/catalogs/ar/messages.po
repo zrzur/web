@@ -34798,13 +34798,13 @@ msgid "The microphone could not be recorded. Check access to it."
 msgstr "تعذّر التسجيل من الميكروفون. تحقق من صلاحية الوصول إليه."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "That file is too big. The staff limit is {size} MB."
-msgstr "هذا الملف كبير جدًا. الحد المسموح للطاقم {size} ميغابايت."
+msgid "That file is too big. The limit is {size} MB."
+msgstr "هذا الملف كبير جدًا. الحد المسموح {size} ميغابايت."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "This design is too long. The staff limit is 60 seconds."
-msgstr "هذا التصميم طويل جدًا. الحد المسموح للطاقم 60 ثانية."
+msgid "This design is too long. The limit is {seconds} seconds."
+msgstr "هذا التصميم طويل جدًا. الحد المسموح {seconds} ثانية."
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
-msgid "This design has too many frames. The staff limit is 1000."
-msgstr "في هذا التصميم إطارات كثيرة جدًا. الحد المسموح للطاقم 1000."
+msgid "This design has too many frames. The limit is {frames}."
+msgstr "في هذا التصميم إطارات كثيرة جدًا. الحد المسموح {frames}."

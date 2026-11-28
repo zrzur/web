@@ -34,6 +34,7 @@ import { CommunityImage, Field } from "../CommunityParts";
 import {
   type CommunityItem,
   type CommunityKind,
+  type DesignFileLimits,
   COMMUNITY_TYPES,
   CREATOR_TERMS_VERSION,
   checkCommunityFile,
@@ -129,8 +130,8 @@ export function StudioEditor(props: {
   /** sent or published */
   onDone: (item: CommunityItem) => void;
   onRankRefused: () => void;
-  /** the ranks that run the project: the staff limits (designLimits) */
-  unlimited?: boolean;
+  /** this person's file limits, by their tier (`design_limits`) */
+  limits?: DesignFileLimits | null;
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
@@ -177,7 +178,7 @@ export function StudioEditor(props: {
 
   const isEffect = () => kind() === "effects";
   /** this person's file limits: a creator's, or the staff ones */
-  const limits = () => designLimits(props.unlimited);
+  const limits = () => designLimits(props.limits);
   const megabytes = (bytes: number) =>
     new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(
       bytes / 1_000_000,
@@ -333,17 +334,18 @@ export function StudioEditor(props: {
     setProblem(undefined);
     const type = kind();
     if (!picked || !type) return;
-    const issue = checkCommunityFile(picked, type, props.unlimited);
+    const issue = checkCommunityFile(picked, type, props.limits);
     if (issue === "type") {
       // WebM is not taken: turning it into an image failed too often
       setProblem(t`Use a PNG, animated PNG, WebP or GIF file.`);
       return;
     }
-    if (props.unlimited && (issue === "webm-size" || issue === "size")) {
+    // this person's limit, by their tier (the server sends it)
+    if (props.limits && issue === "size") {
       const size = megabytes(
-        issue === "webm-size" ? limits().webmBytes : limits().bytes,
+        isEffect() ? limits().effectBytes : limits().bytes,
       );
-      setProblem(t`That file is too big. The staff limit is ${size} MB.`);
+      setProblem(t`That file is too big. The limit is ${size} MB.`);
       return;
     }
     if (issue === "webm-size") {
@@ -490,11 +492,16 @@ export function StudioEditor(props: {
     // the same words for everyone; the number is this person's limit
     const COMMUNITY_MAX_DIMENSION = limits().dimension;
     const problem = effectProblem(failure);
-    // past the staff limits (60 s, 1000 frames on the media server)
-    if (props.unlimited && problem === "too_long")
-      return t`This design is too long. The staff limit is 60 seconds.`;
-    if (props.unlimited && problem === "too_many_frames" && !isFrame())
-      return t`This design has too many frames. The staff limit is 1000.`;
+    // past this person's limits (their tier, from the server)
+    if (props.limits && problem === "too_long") {
+      const seconds = isEffect() ? limits().effectSeconds : limits().seconds;
+      return t`This design is too long. The limit is ${seconds} seconds.`;
+    }
+    if (props.limits && problem === "too_many_frames" && !isFrame()) {
+      const frames = limits().frames;
+      if (frames)
+        return t`This design has too many frames. The limit is ${frames}.`;
+    }
     switch (problem) {
       case "flashing":
         return t`This effect flashes too much to be safe for people with photosensitive epilepsy. Keep to 3 flashes a second or fewer, or make the flashing part smaller.`;
@@ -999,7 +1006,7 @@ export function StudioEditor(props: {
                         </Match>
                       </Switch>
                     </p>
-                    <SpecFacts kind={entry} unlimited={props.unlimited} />
+                    <SpecFacts kind={entry} limits={props.limits} />
                     <Show when={entry === "frames" && props.onFrameGuide}>
                       <GuideLink
                         type="button"
@@ -1045,7 +1052,7 @@ export function StudioEditor(props: {
                 <h2>
                   <Trans>What this type needs</Trans>
                 </h2>
-                <SpecFacts kind={kind()!} unlimited={props.unlimited} />
+                <SpecFacts kind={kind()!} limits={props.limits} />
                 <Show when={isFrame()}>
                   <Actions>
                     <Show when={props.onFrameGuide}>

@@ -168,7 +168,7 @@ export function StudioPack(props: {
   const kindOf = (row: Row) => kindOfItem(row, packKind());
   const problemOf = (row: Row): PackProblem | "closed" | undefined =>
     kinds().includes(kindOf(row))
-      ? packProblem(row, kindOf(row), !!props.perms.unlimited_designs)
+      ? packProblem(row, kindOf(row), props.perms.design_limits)
       : "closed";
 
   // what was sent already is never sent twice
@@ -325,7 +325,7 @@ export function StudioPack(props: {
   const problemWords = (problem: PackProblem | "closed") => {
     // the same words for everyone; the number is this person's limit
     const COMMUNITY_MAX_DIMENSION = designLimits(
-      !!props.perms.unlimited_designs,
+      props.perms.design_limits,
     ).dimension;
     return {
       name: t`Name needs 2 to 32 characters`,

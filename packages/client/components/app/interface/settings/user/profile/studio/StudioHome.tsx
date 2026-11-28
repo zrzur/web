@@ -12,6 +12,7 @@ import {
   type CommunityItem,
   type CommunityKind,
   type CommunityPermissions,
+  type DesignFileLimits,
   designLimits,
   kindOf,
 } from "../communityApi";
@@ -514,10 +515,7 @@ export function StudioHome(props: {
                     </Button>
                   </Show>
                 </header>
-                <SpecFacts
-                  kind={entry}
-                  unlimited={!!limits()?.unlimited_designs}
-                />
+                <SpecFacts kind={entry} limits={limits()?.design_limits} />
                 <Show when={entry === "frames" && props.onFrameGuide}>
                   <Button
                     variant="text"
@@ -543,8 +541,8 @@ export function StudioHome(props: {
 /** What a type asks of its file, in numbers */
 export function SpecFacts(props: {
   kind: CommunityKind;
-  /** the ranks that run the project: their staff limit */
-  unlimited?: boolean;
+  /** this person's file limits (`design_limits`); without them the base ones */
+  limits?: DesignFileLimits | null;
 }) {
   const { i18n } = useLingui();
   const spec = () => STUDIO_SPECS[props.kind];
@@ -552,9 +550,19 @@ export function SpecFacts(props: {
     new Intl.NumberFormat(i18n().locale, {
       maximumFractionDigits: 1,
     }).format(
-      (props.unlimited ? designLimits(true).bytes : spec().maxBytes) /
-        1_000_000,
+      (props.limits
+        ? props.kind === "effects"
+          ? designLimits(props.limits).effectBytes
+          : designLimits(props.limits).bytes
+        : spec().maxBytes) / 1_000_000,
     );
+  /** how long an animation may last, in seconds, for this person */
+  const seconds = () =>
+    props.limits
+      ? props.kind === "effects"
+        ? designLimits(props.limits).effectSeconds
+        : designLimits(props.limits).seconds
+      : spec().maxSeconds;
   return (
     <SpecList>
       <div>
@@ -606,12 +614,10 @@ export function SpecFacts(props: {
               </Trans>
             </Match>
             <Match when={spec().mustMove}>
-              <Trans>
-                Plays once, up to {spec().maxSeconds} seconds, no flashing
-              </Trans>
+              <Trans>Plays once, up to {seconds()} seconds, no flashing</Trans>
             </Match>
             <Match when={true}>
-              <Trans>Optional, up to {spec().maxSeconds} seconds</Trans>
+              <Trans>Optional, up to {seconds()} seconds</Trans>
             </Match>
           </Switch>
         </dd>
