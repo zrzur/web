@@ -521,8 +521,11 @@ function Gallery() {
                   )}
                 </Match>
               </Switch>
+              {/* under the pages, in their column: beside them it took the
+                  column of "Your look", which fell under everything
+                  (owner, 2026-11-28) */}
+              <OfficialServerLink server="designs" />
             </Pages>
-            <OfficialServerLink server="designs" />
             <Show when={lookShown()}>
               <Dock />
             </Show>
@@ -960,6 +963,10 @@ const WithLook = styled("div", {
         "--dz-look-width": "clamp(440px, 30cqw, 520px)",
         gridTemplateColumns: "minmax(0, 1fr) var(--dz-look-width)",
         gap: "32px",
+        // the pages on the left and you on the right, whatever else the
+        // grid is given: nothing may push you under the pages again
+        "& > aside": { gridColumn: "2", gridRow: "1 / span 4" },
+        "& > :not(aside)": { gridColumn: "1" },
         // half the panel and its gap: what full-width banners in the pages
         // move by to stay on the page's middle
         "--dz-look-shift": "calc((var(--dz-look-width) + 32px) / 2)",

@@ -7816,14 +7816,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileTiles.dom.test.tsx",
-      "sha256": "552f948670d71e1a9c94ef988451d9b196f1b5bafba8906274ac7b8ddeac8eb3",
-      "bytes": 5468,
+      "sha256": "5bd21aef885f256e01366223c83556f662f622b646cf364f9f1a45882b6f9239",
+      "bytes": 7272,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileTiles.tsx",
-      "sha256": "6e426432b4978f1cd64e9ce39610b74ba529d515197be308f5fd45a488fdbd3f",
-      "bytes": 6032,
+      "sha256": "60809922710573f944484b47ea7913924c523b0a31eedfa2bc5f876ba0d96e3a",
+      "bytes": 7934,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -36748,8 +36748,8 @@
     },
     {
       "path": "packages/client/src/interface/Designs.tsx",
-      "sha256": "ae12e8c57794774ae5bd19c047ed0cbbb2585707f5a446557bfcf205317abbf7",
-      "bytes": 37909,
+      "sha256": "0a007a4678b9c36f82ad422ed335a68aa4134fe7351b3d34102686a4b33adbb7",
+      "bytes": 38353,
       "category": "product-source-or-build-manifest"
     },
     {
