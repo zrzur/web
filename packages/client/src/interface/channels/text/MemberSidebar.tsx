@@ -408,7 +408,7 @@ function Member(props: {
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       use:floating={floatingUserMenus(
-        (props.user ?? props.member?.user)!,
+        props.user ?? props.member?.user,
         props.member,
         (props.user ?? props.member?.user)?.bot,
         undefined,
