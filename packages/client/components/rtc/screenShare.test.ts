@@ -5,6 +5,7 @@ import {
   applyQuality,
   captureOptions,
   clampDisplayMediaOptions,
+  isCaptureBlocked,
   isShareCancelled,
   publishOptions,
   publishSafeQuality,
@@ -341,5 +342,65 @@ describe("isShareCancelled", () => {
       false,
     );
     expect(isShareCancelled("invalid state")).toBe(false);
+  });
+});
+
+describe("isCaptureBlocked", () => {
+  const err = (name: string, message = "") =>
+    Object.assign(new Error(message), { name });
+  it("a Mac that may not record the screen is explained, not ignored", () => {
+    const timeout = err("AbortError", "Timeout starting video source");
+    expect(isCaptureBlocked(timeout)).toBe(true);
+    expect(isShareCancelled(timeout)).toBe(false);
+    expect(
+      isCaptureBlocked(err("NotAllowedError", "Permission denied by system")),
+    ).toBe(true);
+    expect(isCaptureBlocked(err("NotReadableError", "Could not start"))).toBe(
+      true,
+    );
+  });
+  it("closing the picker is not a blocked capture", () => {
+    expect(isCaptureBlocked(err("NotAllowedError", "Permission denied"))).toBe(
+      false,
+    );
+    expect(isCaptureBlocked(err("AbortError"))).toBe(false);
+    expect(isCaptureBlocked("invalid state")).toBe(false);
+  });
+});
+
+describe("probeSteadyShare", () => {
+  const fake = (accepts: boolean) =>
+    class {
+      addTransceiver() {
+        let preference: string | undefined;
+        return {
+          sender: {
+            getParameters: () => ({ degradationPreference: preference }),
+            setParameters: async (p: { degradationPreference?: string }) => {
+              if (!accepts) throw new TypeError("unknown enum value");
+              preference = p.degradationPreference;
+            },
+          },
+        };
+      }
+      close() {}
+    };
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+  it("keeps size and frame rate where the browser can", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(true));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate-and-resolution");
+  });
+  it("keeps the frame rate where it cannot, instead of failing", async () => {
+    vi.stubGlobal("RTCPeerConnection", fake(false));
+    const m = await import("./screenShare");
+    await m.probeSteadyShare();
+    const q = m.screenShareQualities(free)["720p30"]!;
+    expect(q.degradationPreference).toBe("maintain-framerate");
   });
 });

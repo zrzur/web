@@ -78,6 +78,14 @@ export default defineConfig(({ command }) => {
             files: ["LICENSE", "SOURCES.md"],
           },
           {
+            // served at /assets/deepfilter/, fetched only when chosen
+            name: "DeepFilterNet 3 noise suppression (WebAssembly and model)",
+            dir: resolve(__dirname, "vendor/deepfilter"),
+            license: "MIT OR Apache-2.0",
+            source: "https://github.com/Rikorose/DeepFilterNet",
+            files: ["LICENSE-MIT", "LICENSE-APACHE", "SOURCES.md"],
+          },
+          {
             name: "Phosphor Icons",
             dir: resolve(__dirname, "public/third-party/phosphor"),
             license: "MIT",

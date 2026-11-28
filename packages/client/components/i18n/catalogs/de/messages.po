@@ -34723,3 +34723,76 @@ msgstr "Ansicht als"
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Exit"
 msgstr "Beenden"
+
+#: components/rtc/messages.ts
+msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
+msgstr "Dein Bildschirm konnte nicht aufgenommen werden. Erlaube auf einem Mac diese App unter Systemeinstellungen › Datenschutz & Sicherheit › Bildschirm- & Systemaudioaufnahme und öffne sie danach erneut."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "AI (DeepFilterNet 3)"
+msgstr "KI (DeepFilterNet 3)"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds on your device. It uses more of your processor; voices of other people stay."
+msgstr "KI entfernt Rauschen, Musik und Straßengeräusche direkt auf deinem Gerät. Sie braucht mehr Rechenleistung; Stimmen anderer Personen bleiben."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also turns down what is left between words."
+msgstr "Senkt außerdem, was zwischen den Wörtern übrig bleibt."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} ({1} dB quieter) · voice {2}"
+msgstr "Hintergrund {0} ({1} dB leiser) · Stimme {2}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} · voice {1}"
+msgstr "Hintergrund {0} · Stimme {1}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear what others hear"
+msgstr "Hör, was andere hören"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone test"
+msgstr "Mikrofontest"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Original"
+msgstr "Original"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Play {0}"
+msgstr "{0} abspielen"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record again"
+msgstr "Erneut aufnehmen"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record"
+msgstr "Aufnehmen"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back as it is and through each noise filter. It stays on this device."
+msgstr "Nimmt {MIC_TEST_SECONDS} Sekunden auf und spielt sie unverändert und durch jeden Rauschfilter ab. Die Aufnahme bleibt auf diesem Gerät."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing; keeps your voice."
+msgstr "Entfernt Rauschen, Musik und Tippen; deine Stimme bleibt."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Running the noise filters…"
+msgstr "Rauschfilter laufen…"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Stop {0}"
+msgstr "{0} stoppen"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Talk normally, with the noise around you on. {0} s"
+msgstr "Sprich ganz normal, mit den Geräuschen um dich herum. {0} s"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be recorded. Check access to it."
+msgstr "Das Mikrofon konnte nicht aufnehmen. Prüfe den Zugriff darauf."

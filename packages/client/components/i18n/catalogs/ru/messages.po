@@ -28535,3 +28535,76 @@ msgstr ""
 #: components/app/interface/settings/user
 msgid "Questions about building on Zrzur? Ask in the <0>Zrzur Developers server</0>."
 msgstr ""
+
+#: components/rtc/messages.ts
+msgid "Your screen could not be captured. On a Mac, allow this app in System Settings › Privacy & Security › Screen & System Audio Recording, then reopen it."
+msgstr "Не удалось захватить экран. На Mac разрешите этому приложению доступ в Системных настройках › Конфиденциальность и безопасность › Запись экрана и системного звука, затем откройте его снова."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "AI (DeepFilterNet 3)"
+msgstr "ИИ (DeepFilterNet 3)"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds on your device. It uses more of your processor; voices of other people stay."
+msgstr "ИИ убирает шум, музыку и уличные звуки прямо на устройстве. Нагружает процессор сильнее; голоса других людей остаются."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also turns down what is left between words."
+msgstr "Также приглушает то, что остаётся между словами."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} ({1} dB quieter) · voice {2}"
+msgstr "Фон {0} (тише на {1} дБ) · голос {2}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Background {0} · voice {1}"
+msgstr "Фон {0} · голос {1}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear what others hear"
+msgstr "Услышьте то, что слышат другие"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone test"
+msgstr "Проверка микрофона"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Original"
+msgstr "Оригинал"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Play {0}"
+msgstr "Воспроизвести: {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record again"
+msgstr "Записать снова"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record"
+msgstr "Записать"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back as it is and through each noise filter. It stays on this device."
+msgstr "Записывает {MIC_TEST_SECONDS} секунд и воспроизводит их как есть и через каждый шумоподавитель. Запись остаётся на этом устройстве."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing; keeps your voice."
+msgstr "Убирает шум, музыку и стук клавиш; ваш голос остаётся."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Running the noise filters…"
+msgstr "Применяем шумоподавление…"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Stop {0}"
+msgstr "Остановить: {0}"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Talk normally, with the noise around you on. {0} s"
+msgstr "Говорите как обычно, при обычном шуме вокруг. {0} с"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be recorded. Check access to it."
+msgstr "Не удалось записать с микрофона. Проверьте доступ к нему."

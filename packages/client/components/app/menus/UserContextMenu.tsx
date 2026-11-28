@@ -868,12 +868,16 @@ export function UserContextMenu(props: {
  * @param contextGroup Group
  */
 export function floatingUserMenus(
-  user: User,
+  user: User | undefined,
   member?: ServerMember,
   bot?: { owner?: string },
   contextMessage?: Message,
   contextGroup?: Channel,
 ): JSX.Directives["floating"] & object {
+  // a member whose account is not loaded yet (the member list shows
+  // members before their accounts arrive): nothing to open until it is;
+  // reading it threw and the row's card never opened
+  if (!user) return {};
   // official accounts are not people: no card and no menu to open
   if (user.official) return {};
   return {

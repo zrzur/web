@@ -219,3 +219,30 @@ describe("parseOwnLink reads every link the app makes", () => {
     }
   });
 });
+
+describe("our own links", () => {
+  it("knows our domains, and nothing that only looks like them", async () => {
+    const { isOwnDomain } = await import("./ownLink");
+    for (const ok of ["https://zrzur.com", "https://app.zrzur.com/x", "https://cdn.zrzur.com/a", "https://zrzur.cc/melzo"])
+      expect(isOwnDomain(ok), ok).toBe(true);
+    for (const no of [
+      "http://app.zrzur.com/x", "https://zrzur.com.evil.io", "https://evilzrzur.com", "https://user:pass@app.zrzur.com",
+      "https://zrzur.cc.example.com", "javascript:alert(1)", "not a link",
+    ])
+      expect(isOwnDomain(no), no).toBe(false);
+  });
+
+  it("opens the app's pages and our invite and bot links inside the app", async () => {
+    const { inAppPath } = await import("./ownLink");
+    const options = { appOrigins: [] };
+    expect(inAppPath("https://app.zrzur.com/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4", options))
+      .toBe("/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4");
+    expect(inAppPath("https://app.zrzur.com/discover/servers/01M801TVCKQS6WSR61GT4KD0MY", options)).toBe("/discover/servers/01M801TVCKQS6WSR61GT4KD0MY");
+    expect(inAppPath("https://zrzur.cc/melzo", options)).toBe("/invite/melzo");
+    // the website, the CDN and other sites are not pages of the app
+    expect(inAppPath("https://zrzur.com/blog", options)).toBeNull();
+    expect(inAppPath("https://cdn.zrzur.com/icons/x", options)).toBeNull();
+    expect(inAppPath("https://example.com/server/x", options)).toBeNull();
+    expect(inAppPath("https://a:b@app.zrzur.com/server/x", options)).toBeNull();
+  });
+});

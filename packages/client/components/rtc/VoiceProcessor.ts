@@ -1,12 +1,15 @@
 import { AudioProcessorOptions, Track, TrackProcessor } from "livekit-client";
-import { RNNoiseNode } from "livekit-rnnoise-processor";
 import { createEffect, createRoot, on } from "solid-js";
 
-import { CONFIGURATION } from "@revolt/common";
 import { Voice } from "@revolt/state/stores/Voice";
 
 import { setCallInputLevel } from "./inputLevel";
-import { rnnoiseFolder } from "./rnnoiseUrl";
+import {
+  type NoiseFilter,
+  type NoiseFilterKind,
+  createNoiseFilter,
+  prepareNoiseFilter,
+} from "./noiseFilter";
 import {
   type GateConfig,
   GATE_HOLD_MS,
@@ -40,11 +43,7 @@ function loadGate(context: BaseAudioContext): Promise<boolean> {
   return loading;
 }
 
-/**
- * Strong noise suppression: frames RNNoise rates below this as speech are
- * quietened. 0.6 keeps soft speech and cuts typing, clicks and breath.
- */
-export const STRONG_VAD_THRESHOLD = 0.6;
+export { STRONG_VAD_THRESHOLD } from "./noiseFilter";
 
 export class VoiceProcessor implements TrackProcessor<
   Track.Kind.Audio,
@@ -56,7 +55,9 @@ export class VoiceProcessor implements TrackProcessor<
   private audioContext?: AudioContext;
   private settings: Voice;
 
-  private noiseSuppressionNode?: RNNoiseNode;
+  private noiseFilter?: NoiseFilter;
+  /** the filter last asked for, so a slow load never wires an old one */
+  private wiring = 0;
   private sourceNode?: MediaStreamAudioSourceNode;
   private highpassNode?: BiquadFilterNode;
   private compressorNode?: DynamicsCompressorNode;
@@ -80,9 +81,9 @@ export class VoiceProcessor implements TrackProcessor<
       // On noise suppression setting change, toggle noise suppression
       createEffect(
         on(
-          () => this.enhanced(),
+          () => this.filterKind(),
           (newNoiseSuppresion, oldNoiseSuppression) => {
-            // Only rebuild when the RNNoise path turns on or off
+            // Only rebuild when the filter changes or turns on or off
             if (
               oldNoiseSuppression !== undefined &&
               oldNoiseSuppression !== newNoiseSuppresion
@@ -112,12 +113,16 @@ export class VoiceProcessor implements TrackProcessor<
     return this.settings;
   }
 
-  /** RNNoise runs for Enhanced, never for high quality audio (music) */
-  private enhanced(): boolean {
+  /**
+   * The on-device filter: RNNoise for Enhanced, DeepFilterNet for AI;
+   * none for high quality audio (music)
+   */
+  private filterKind(): NoiseFilterKind | "none" {
     const settings = this.getSettings();
-    return (
-      settings.noiseSupression === "enhanced" && !settings.highQualityAudio
-    );
+    if (settings.highQualityAudio) return "none";
+    if (settings.noiseSupression === "enhanced") return "rnnoise";
+    if (settings.noiseSupression === "deepfilter") return "deepfilter";
+    return "none";
   }
 
   /** What the gate should do with the current settings */
@@ -133,13 +138,9 @@ export class VoiceProcessor implements TrackProcessor<
     };
   }
 
-  /** RNNoise's speech score below which Strong quietens a frame */
+  /** Standard or Strong: how hard the filter works */
   private applyStrength() {
-    const strong = this.getSettings().noiseStrength === "strong";
-    this.noiseSuppressionNode?.port?.postMessage({
-      message: "SET_VAD_GATE",
-      threshold: strong ? STRONG_VAD_THRESHOLD : 0,
-    });
+    this.noiseFilter?.setStrong(this.getSettings().noiseStrength === "strong");
   }
 
   private setGain(newGain: number) {
@@ -148,24 +149,20 @@ export class VoiceProcessor implements TrackProcessor<
     }
   }
 
-  private rebuild() {
+  private rebuild(): Promise<void> {
     // the call may have ended: nothing is wired any more
-    if (!this.audioContext || !this.sourceNode || !this.gainNode) return;
-    this.updateNoiseSuppression(this.audioContext);
+    if (!this.audioContext || !this.sourceNode || !this.gainNode)
+      return Promise.resolve();
+    return this.updateNoiseSuppression(this.audioContext);
   }
 
   async init(opts: AudioProcessorOptions): Promise<void> {
+    const kind = this.filterKind();
     const [gateReady] = await Promise.all([
       opts.audioContext ? loadGate(opts.audioContext) : false,
-      RNNoiseNode.loadModule(
-        opts.audioContext,
-        rnnoiseFolder(
-          CONFIGURATION.RNNOISE_WORKLET_CDN_URL,
-          import.meta.env.BASE_URL,
-          // a page address always exists in the app; tests run without one
-          globalThis.location?.href ?? "http://localhost/",
-        ),
-      ),
+      opts.audioContext && kind !== "none"
+        ? prepareNoiseFilter(opts.audioContext, kind)
+        : false,
     ]);
     this.gateReady = gateReady;
     return this.build(opts);
@@ -182,57 +179,64 @@ export class VoiceProcessor implements TrackProcessor<
     return this.teardown();
   }
 
-  private updateNoiseSuppression(context: AudioContext) {
+  /**
+   * Wire the microphone to the volume: straight, or through the filter
+   * (highpass, filter, compressor). Until a filter that is still loading is
+   * ready the microphone goes straight, so the call never waits for it.
+   */
+  private async updateNoiseSuppression(context: AudioContext) {
+    const attempt = ++this.wiring;
+    const kind = this.filterKind();
+    const strong = this.getSettings().noiseStrength === "strong";
+    let filter: NoiseFilter | undefined;
+    if (kind !== "none" && context.state !== "closed") {
+      // straight through while the filter's files load
+      if (!this.noiseFilter) this.wire(undefined);
+      if (await prepareNoiseFilter(context, kind))
+        filter = await createNoiseFilter(context, kind, strong);
+      // the call ended or another setting won while this one loaded
+      if (attempt !== this.wiring || !this.sourceNode) {
+        filter?.dispose();
+        return;
+      }
+    }
+    this.wire(filter, context);
+  }
+
+  /** Connect source → (highpass → filter → compressor) → volume */
+  private wire(filter: NoiseFilter | undefined, context?: AudioContext) {
     // always unhook the microphone first: coming from "browser" or
     // "disabled" it is wired straight to the volume, and leaving that link
     // sent the raw microphone next to the filtered one
     this.sourceNode?.disconnect();
     this.compressorNode?.disconnect();
-    this.noiseSuppressionNode?.disconnect();
+    if (this.noiseFilter && this.noiseFilter !== filter) this.noiseFilter.dispose();
     this.highpassNode?.disconnect();
 
-    // the noise filter is an audio worklet: it cannot be made once the
-    // call's audio has gone (a quick hang-up); the microphone then goes
-    // straight to the volume instead of failing
-    let noiseNode: RNNoiseNode | undefined;
-    if (this.enhanced() && context.state !== "closed") {
-      try {
-        noiseNode = new RNNoiseNode(context);
-      } catch (error) {
-        console.warn("[rtc] noise filter unavailable", error);
-      }
-    }
-
-    if (noiseNode) {
-      // Create a new highpass filter
+    if (filter && context) {
       this.highpassNode = context.createBiquadFilter();
       this.highpassNode.type = "highpass";
       this.highpassNode.frequency.value = 50;
       this.highpassNode.Q.value = Math.SQRT1_2;
 
-      this.noiseSuppressionNode = noiseNode;
-      this.applyStrength();
-      this.highpassNode.connect(this.noiseSuppressionNode);
+      this.noiseFilter = filter;
+      this.highpassNode.connect(filter.node);
 
-      // Create a new dynamics compressor
       this.compressorNode = context.createDynamicsCompressor();
       this.compressorNode.threshold.value = -3;
       this.compressorNode.knee.value = 0;
       this.compressorNode.ratio.value = 20;
       this.compressorNode.attack.value = 0.003;
       this.compressorNode.release.value = 0.05;
-      this.noiseSuppressionNode.connect(this.compressorNode);
+      filter.node.connect(this.compressorNode);
 
-      // Connect the compressor to the output gain
       this.compressorNode.connect(this.gainNode!);
-      // Lastly, connect the source to the highpass node to complete loop
       this.sourceNode!.connect(this.highpassNode);
     } else {
-      // Bypass noise suppression and remove all unused nodes
       this.compressorNode = undefined;
-      this.noiseSuppressionNode = undefined;
+      this.noiseFilter = undefined;
       this.highpassNode = undefined;
-      this.sourceNode!.connect(this.gainNode!);
+      this.sourceNode?.connect(this.gainNode!);
     }
   }
 
@@ -258,7 +262,10 @@ export class VoiceProcessor implements TrackProcessor<
     this.gainNode = context.createGain();
     this.gainNode.gain.value = this.settings.inputVolume;
 
-    this.updateNoiseSuppression(context);
+    // the filter was loaded by init: this only makes its node
+    await this.updateNoiseSuppression(context);
+    // the call ended while it was made
+    if (!this.gainNode) return;
 
     // Create the destination node, connect the gain node (through the input
     // gate where the browser can run it) and send it off to livekit
@@ -308,7 +315,8 @@ export class VoiceProcessor implements TrackProcessor<
   private async teardown() {
     this.sourceNode?.disconnect();
     this.highpassNode?.disconnect();
-    this.noiseSuppressionNode?.disconnect();
+    this.wiring++;
+    this.noiseFilter?.dispose();
     this.compressorNode?.disconnect();
     this.gainNode?.disconnect();
     this.gateNode?.disconnect();
@@ -318,7 +326,7 @@ export class VoiceProcessor implements TrackProcessor<
     this.gateNode = undefined;
     this.sourceNode = undefined;
     this.highpassNode = undefined;
-    this.noiseSuppressionNode = undefined;
+    this.noiseFilter = undefined;
     this.compressorNode = undefined;
     this.gainNode = undefined;
     this.destinationNode = undefined;

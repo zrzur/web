@@ -7,7 +7,7 @@ import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useClient } from "@revolt/client";
 import { DefaultHost, useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { parseOwnLink } from "@revolt/modal/modals/ownLink";
+import { inAppPath, isOwnDomain, parseOwnLink } from "@revolt/modal/modals/ownLink";
 import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar, iconSize } from "@revolt/ui";
@@ -275,9 +275,22 @@ export function RenderAnchor(
       }
     }
 
+    // any other page of the app opens here
+    const appPath = inAppPath(url, { appOrigins: [instance.origin, window.location.origin] });
+    if (appPath)
+      return (
+        <LinkComponent
+          {...remoteProps}
+          class={link()}
+          disabled={localProps.disabled}
+          dest={localProps.href}
+          href={new URL(appPath, location.origin).toString()}
+        />
+      );
+
     return (
       <Show
-        when={state.linkSafety.isTrusted(url)}
+        when={isOwnDomain(url) || state.linkSafety.isTrusted(url)}
         fallback={
           <LinkComponent
             {...remoteProps}

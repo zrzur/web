@@ -13,6 +13,7 @@ import { styled } from "styled-system/jsx";
 import {
   SKY_HEIGHT,
   SKY_WIDTH,
+  skyFlight,
   skyFlock,
   skyLayers,
   skyPath,
@@ -23,6 +24,8 @@ const COUNT = 200;
 const FLOCK = skyFlock(COUNT);
 const SCATTERED = skyScattered(COUNT);
 const LAYERS = skyLayers(FLOCK);
+/** each bird for the flight in: its resting drawing, where it starts, how strong */
+const FLIGHT_PATHS = skyFlight(FLOCK, SCATTERED);
 
 /** how long the flight in takes, with the last bird's delay */
 const FLIGHT = 800;
@@ -56,7 +59,6 @@ export function Sky(props: { lit?: number }) {
     });
   });
 
-  const birds = createMemo(() => (settled() ? FLOCK : SCATTERED));
   const lit = () => Math.min(props.lit ?? 0, 24);
   // spread through the flock, not bunched at one end
   const isLit = (i: number) => (i * 7) % COUNT < lit();
@@ -78,14 +80,19 @@ export function Sky(props: { lit?: number }) {
         <Show
           when={drawn()}
           fallback={
-            <Index each={birds()}>
+            <Index each={FLIGHT_PATHS}>
               {(bird, i) => (
                 <path
                   data-flying
-                  d={skyPath([{ x: 0, y: 0, r: bird().r }])}
+                  // each bird is drawn where it lands, facing as it will
+                  // rest: only its place moves, so nothing turns, grows or
+                  // fades when the flight gives way to the still drawing
+                  d={bird().d}
                   style={{
-                    transform: `translate(${bird().x}px, ${bird().y}px)`,
-                    opacity: bird().o,
+                    transform: settled()
+                      ? "translate(0px, 0px)"
+                      : `translate(${bird().dx}px, ${bird().dy}px)`,
+                    opacity: settled() ? bird().o : 0,
                     "transition-delay": `${(i % 24) * 8}ms`,
                   }}
                 />

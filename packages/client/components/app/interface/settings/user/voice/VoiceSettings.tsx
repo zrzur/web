@@ -6,6 +6,7 @@ import { Column } from "@revolt/ui";
 
 import { GameKeysOptions } from "./GameKeysOptions";
 import { InputSensitivityOptions } from "./InputSensitivityOptions";
+import { MicTestOptions } from "./MicTestOptions";
 import { PushToTalkOptions } from "./PushToTalkOptions";
 import { ScreenShareOptions } from "./ScreenShareOptions";
 import { SoundboardOptions } from "./SoundboardOptions";
@@ -28,6 +29,7 @@ export function VoiceSettings() {
         <InputSensitivityOptions />
       </Show>
       <VoiceProcessingOptions />
+      <MicTestOptions />
       <SoundboardOptions />
       <Show when={limits().video}>
         <ScreenShareOptions />

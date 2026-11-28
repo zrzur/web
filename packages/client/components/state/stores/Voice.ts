@@ -17,7 +17,15 @@ const GAME_KEY_ACTIONS: GameKeyAction[] = [
   "toggleDeafen",
 ];
 
-export type NoiseSuppresionState = "disabled" | "browser" | "enhanced";
+/**
+ * "enhanced" is RNNoise on the device, "deepfilter" DeepFilterNet 3 on the
+ * device (see rtc/noiseFilter.ts), "browser" the browser's own.
+ */
+export type NoiseSuppresionState =
+  | "disabled"
+  | "browser"
+  | "enhanced"
+  | "deepfilter";
 
 /** How hard Enhanced noise suppression works */
 export type NoiseStrength = "standard" | "strong";
@@ -26,6 +34,7 @@ const NoiseSuppresionStates: NoiseSuppresionState[] = [
   "disabled",
   "browser",
   "enhanced",
+  "deepfilter",
 ];
 
 /**

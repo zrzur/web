@@ -46,3 +46,22 @@ describe("the flock at rest", () => {
     expect(skyPath([])).toBe("");
   });
 });
+
+describe("the flight in", () => {
+  it("ends exactly on the still drawing: same shape, same turn, same grey", async () => {
+    const { skyFlight, skyFlock, skyLayers, skyPath, skyScattered, restingOpacity } = await import("./flock");
+    const flock = skyFlock(200);
+    const flight = skyFlight(flock, skyScattered(200));
+    const still = skyLayers(flock);
+    flight.forEach((bird, i) => {
+      // its drawing is the resting one, at its resting place
+      expect(bird.d).toBe(skyPath([flock[i]]));
+      // its grey is one of the still drawing's layers, and that layer holds it
+      const layer = still.find((l) => l.opacity === bird.o);
+      expect(layer?.d.includes(bird.d)).toBe(true);
+      expect(bird.o).toBe(restingOpacity(flock[i].o));
+    });
+    // they start spread over the sky, not where they land
+    expect(flight.some((b) => Math.abs(b.dx) > 100)).toBe(true);
+  });
+});
