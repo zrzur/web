@@ -187,7 +187,7 @@ export function useSpeaking(participant: Participant): Accessor<boolean> {
   const [measured, setMeasured] = createSignal<boolean | undefined>();
   const memory = new WeakMap<Receiver, PacketMemory>();
 
-  const read = (now: number): boolean | undefined => {
+  const read = (_now: number): boolean | undefined => {
     if (participant.isLocal) {
       const input = callInputLevel();
       if (!input) return undefined;
