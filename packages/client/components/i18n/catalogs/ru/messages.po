@@ -28732,3 +28732,47 @@ msgstr "Фото и видео в личных сообщениях и груп�
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Show as is"
 msgstr "Показывать как есть"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "Оскорбления и оскорбительные прозвища"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "Сексуальный контент"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "Грубая нецензурная брань"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Оскорбления, бранные слова и унизительные прозвища для людей."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "Слова и выражения сексуального характера."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "Самые грубые ругательства; лёгкая брань допускается."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "Часто отмечаемые слова"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Часто отмечаемые слова (Zrzur Shield)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Списки слов, которые ведёт Zrzur Shield. Они проверяются только в каналах этого сервера, никогда в личных сообщениях, и делают только то, что вы выберете здесь. Вместе они считаются одним правилом."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "До 100 слов, каждое не длиннее 60 букв."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield заблокировал эту ссылку: она известна как мошенническая."

@@ -54,6 +54,7 @@
   "BotNeedsVerification": ["An unverified bot stops at 100 servers.", "Ask for verification."],
   "VerificationRequired": ["The server's verification level refuses this member for now. `requirement` says why.", "Wait, or ask the server's moderators."],
   "AutoModBlocked": ["The server's AutoMod rule `rule` refused the message.", "Change the text. Do not retry the same text."],
+  "BlockedLink": ["Zrzur Shield refused the message: it links to `domain`, a known scam or phishing site.", "Remove the link. Do not retry the same text."],
   "RulesNotAccepted": ["The member has not accepted the server's rules.", "Tell them to accept the rules."],
   "InvitesPaused": ["The server paused invites.", "Do not retry. A moderator lifts the pause."],
   "NotElevated": ["The target ranks at or above the bot, or the role is above the bot's top role.", "Move the bot's role higher."],

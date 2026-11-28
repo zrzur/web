@@ -28732,3 +28732,47 @@ msgstr "Fotos y vídeos en mensajes directos y grupos. Se guarda en este disposi
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Show as is"
 msgstr "Mostrar tal cual"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "Insultos e injurias"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "Contenido sexual"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "Groserías graves"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Insultos, injurias y apelativos de odio hacia las personas."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "Palabras y frases sexuales."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "Las palabrotas más fuertes; las groserías leves se permiten."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "Palabras señaladas con frecuencia"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Palabras señaladas con frecuencia (Zrzur Shield)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Listas de palabras que mantiene Zrzur Shield. Solo se revisan en los canales de este servidor, nunca en mensajes directos, y solo hacen lo que elijas aquí. Juntas cuentan como una regla."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "Hasta 100 palabras, de hasta 60 letras cada una."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield bloqueó este enlace: se sabe que se usa para estafas."
