@@ -78,6 +78,9 @@ export const ProfileCard = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "var(--profile-gap, 12px)",
+    // chips, small buttons and icons in a profile: 8 px corners, between
+    // the 10 px panels and tooltips and a box (owner, 2026-11-29)
+    "--z-radius-sm": "8px",
   },
 });
 

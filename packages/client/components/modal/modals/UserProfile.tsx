@@ -262,14 +262,17 @@ const Close = styled("button", {
     display: "grid",
     placeItems: "center",
     padding: 0,
-    border: "none",
     borderRadius: "var(--z-radius, 10px)",
     cursor: "pointer",
-    // sits over the banner: white on dark on any banner or theme
+    // sits over the banner: white on dark glass, as the card's corner
+    // buttons and the status on the banner's edge
     color: "white",
-    background: "rgba(10, 12, 16, 0.72)",
+    border: "1px solid rgb(255 255 255 / 18%)",
+    background: "color-mix(in srgb, #000 42%, transparent)",
+    backdropFilter: "blur(12px) saturate(1.4)",
+    WebkitBackdropFilter: "blur(12px) saturate(1.4)",
     "--z-icon-color": "currentColor",
-    _hover: { background: "rgba(10, 12, 16, 0.88)" },
+    _hover: { background: "color-mix(in srgb, #000 58%, transparent)" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

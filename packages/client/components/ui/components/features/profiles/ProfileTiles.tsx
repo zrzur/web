@@ -29,9 +29,11 @@ export type ProfileTile = {
   onPress: () => void;
   /**
    * A wide design (a nameplate): a row of its own at the full width, above
-   * the square ones, so it is seen at its real shape
+   * the square ones, so it is seen at its real shape (once all are shown)
    */
   wide?: boolean;
+  /** A wide design drawn in a square tile, among the first few */
+  squarePicture?: JSX.Element;
 };
 
 /**
@@ -100,7 +102,9 @@ export function ProfileTiles(props: { tiles: ProfileTile[]; all?: boolean }) {
       title={item().name}
       data-wide={isWide || undefined}
       onClick={() =>
-        ((item as { latest?: () => ProfileTile }).latest?.() ?? item()).onPress()
+        (
+          (item as { latest?: () => ProfileTile }).latest?.() ?? item()
+        ).onPress()
       }
     >
       <Show when={isWide} fallback={<Picture>{item().picture}</Picture>}>
@@ -112,24 +116,44 @@ export function ProfileTiles(props: { tiles: ProfileTile[]; all?: boolean }) {
       </span>
     </button>
   );
+  // before Show more: one row of equal square tiles, whatever kind, a
+  // nameplate too (owner, 2026-11-29: "only 3, all this size")
+  const first = keyedTiles(() =>
+    props.tiles.slice(0, perRow()).map((item) =>
+      item.wide
+        ? {
+            ...item,
+            wide: false,
+            picture: item.squarePicture ?? item.picture,
+          }
+        : item,
+    ),
+  );
+  const grid = (items: () => Accessor<ProfileTile>[]) => (
+    <Grid
+      style={{ "--tiles": perRow() }}
+      data-narrow={narrowProfile(size(), width()) || undefined}
+    >
+      <For each={items()}>{(item) => tile(item)}</For>
+    </Grid>
+  );
   return (
     <Tiles>
-      <For each={wide()}>{(item) => tile(item, true)}</For>
-      <Show when={square().length}>
-        <Grid
-          style={{ "--tiles": perRow() }}
-          data-narrow={narrowProfile(size(), width()) || undefined}
-        >
-          <For each={props.all ? square() : square().slice(0, perRow())}>
-            {(item) => tile(item)}
-          </For>
-        </Grid>
+      <Show when={props.all} fallback={grid(first)}>
+        <For each={wide()}>{(item) => tile(item, true)}</For>
+        <Show when={square().length}>{grid(square)}</Show>
       </Show>
     </Tiles>
   );
 }
 
-/** Show more on the title line, then Show less. Only with more than a row. */
+/** Whether a profile's tiles leave any out until Show more: one row shows */
+export const tilesLeftOut = (count: number, perRow: number) => count > perRow;
+
+/**
+ * Show more on the title line, then Show less. Only when something is left
+ * out: more tiles than a row.
+ */
 export function ProfileTilesMore(props: {
   count: number;
   open: boolean;
@@ -139,7 +163,7 @@ export function ProfileTilesMore(props: {
 }) {
   const perRow = useTilesShown();
   return (
-    <Show when={props.count > perRow()}>
+    <Show when={tilesLeftOut(props.count, perRow())}>
       <More
         type="button"
         aria-expanded={props.leaves ? undefined : props.open}
@@ -210,12 +234,16 @@ const Grid = styled("div", {
 const Picture = styled("span", {
   base: {
     display: "grid",
+    // one cell exactly the box's size: an auto row grew to a square image's
+    // own height, and the picture spilled onto the name below
+    gridTemplate: "minmax(0, 1fr) / minmax(0, 1fr)",
     placeItems: "center",
     width: "100%",
     height: "48px",
     "& img": {
       width: "100%",
       height: "100%",
+      minHeight: 0,
       objectFit: "contain",
     },
     // a design drawn as it really looks (WornPreviews) takes its own square

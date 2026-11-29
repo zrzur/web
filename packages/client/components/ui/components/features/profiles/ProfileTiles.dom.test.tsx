@@ -59,20 +59,20 @@ function mount(size: ProfileSize, width?: number) {
 }
 
 describe("Wearing and creations tiles", () => {
-  it("the full profile on a desktop keeps four in a row", () => {
+  it("the full profile on a desktop shows three too, with Show more", () => {
     expect(mount("full", 428)).toEqual({
-      perRow: "4",
-      shown: 4,
-      more: false,
+      perRow: "3",
+      shown: 3,
+      more: true,
       narrow: false,
     });
   });
 
-  it("the full profile on a phone without a frame keeps four", () => {
+  it("the full profile on a phone without a frame shows three", () => {
     expect(mount("full", 343)).toEqual({
-      perRow: "4",
-      shown: 4,
-      more: false,
+      perRow: "3",
+      shown: 3,
+      more: true,
       narrow: false,
     });
   });
@@ -109,9 +109,9 @@ describe("Wearing and creations tiles", () => {
 
   it("before the profile is measured, the size alone decides", () => {
     expect(mount("full")).toEqual({
-      perRow: "4",
-      shown: 4,
-      more: false,
+      perRow: "3",
+      shown: 3,
+      more: true,
       narrow: false,
     });
   });
@@ -145,8 +145,8 @@ describe("Wearing: wide designs and square ones", () => {
     return { buttons, grid };
   }
 
-  it("a nameplate takes a row of its own, first, outside the square row", () => {
-    const { buttons, grid } = mountWorn("full");
+  it("all shown: a nameplate takes a row of its own, first", () => {
+    const { buttons, grid } = mountWorn("full", undefined, true);
     expect(buttons[0].title).toBe("Aurora");
     expect(buttons[0].hasAttribute("data-wide")).toBe(true);
     // the plate is drawn whole, not squeezed into the 48 px picture box
@@ -154,27 +154,29 @@ describe("Wearing: wide designs and square ones", () => {
       true,
     );
     expect(grid!.contains(buttons[0])).toBe(false);
-    // four square designs side by side on the full profile
     expect(grid!.querySelectorAll("button")).toHaveLength(4);
   });
 
-  it("on the card the plate stays, and the squares keep their three", () => {
-    const { buttons, grid } = mountWorn("card");
-    expect(buttons.filter((b) => b.hasAttribute("data-wide"))).toHaveLength(1);
+  it("before Show more: one row of three equal tiles, the plate among them", () => {
+    const square = { ...plate, squarePicture: <span data-plate-tile /> };
+    const { buttons, grid } = mountWorn("card", [square, ...tiles]);
+    // owner, 2026-11-29: only three, all the same size
+    expect(buttons).toHaveLength(3);
+    expect(buttons.filter((b) => b.hasAttribute("data-wide"))).toHaveLength(0);
     expect(grid!.querySelectorAll("button")).toHaveLength(3);
+    expect(buttons[0].querySelector("[data-plate-tile]")).not.toBeNull();
   });
 
   it("each tile keeps its name and its kind", () => {
-    const { buttons } = mountWorn("full");
+    const { buttons } = mountWorn("full", undefined, true);
     expect(buttons[0].querySelector("bdi")!.textContent).toBe("Aurora");
     expect(buttons[0].textContent).toContain("Nameplate");
     expect(buttons[1].querySelector("bdi")!.textContent).toBe("Moon halo");
   });
 
-  it("only a nameplate: no empty square row", () => {
-    const { buttons, grid } = mountWorn("card", [plate]);
+  it("only a nameplate: a single tile", () => {
+    const { buttons } = mountWorn("card", [plate]);
     expect(buttons).toHaveLength(1);
-    expect(grid).toBeNull();
   });
 });
 
@@ -213,9 +215,20 @@ describe("tiles built again from new objects", () => {
       expect(pic).toBe(pictures[i]),
     );
     // a renamed design shows its new name; a new one gets its own tile
-    setList([...make(["Moon", "Stars"], "b"), ...make(["Egypt 2", "Nile"], "b")]);
+    setList([
+      ...make(["Moon", "Stars"], "b"),
+      ...make(["Egypt 2", "Nile"], "b"),
+    ]);
     const titles = [...document.querySelectorAll("button")].map((b) => b.title);
     expect(titles).toEqual(["Moon", "Stars", "Egypt 2", "Nile"]);
     expect(document.querySelectorAll("button")[0]).toBe(before[0]);
+  });
+});
+
+describe("what Show more leaves out", () => {
+  it("leaves out whatever is past one row", async () => {
+    const { tilesLeftOut } = await import("./ProfileTiles");
+    expect(tilesLeftOut(4, 3)).toBe(true);
+    expect(tilesLeftOut(3, 3)).toBe(false);
   });
 });

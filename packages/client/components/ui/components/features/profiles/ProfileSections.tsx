@@ -215,6 +215,11 @@ export function ProfileSections(props: {
             <Suspense>
               <CommunityCreations
                 userId={props.user.id}
+                wearer={{
+                  name: props.user.displayName ?? props.user.username,
+                  avatar: props.user.animatedAvatarURL,
+                }}
+                banner={props.profile?.animatedBannerURL}
                 onLeave={props.onClose}
               />
             </Suspense>

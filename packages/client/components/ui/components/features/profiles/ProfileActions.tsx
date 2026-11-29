@@ -367,9 +367,13 @@ const cornerButton = cva({
     height: "32px",
     borderRadius: "var(--z-radius, 10px)",
     color: "white",
-    background: "rgba(10, 12, 16, 0.72)",
-    _hover: { background: "rgba(10, 12, 16, 0.88)" },
-    _active: { background: "rgba(10, 12, 16, 0.96)" },
+    // the same dark glass as the status on the banner's edge
+    border: "1px solid rgb(255 255 255 / 18%)",
+    background: "color-mix(in srgb, #000 42%, transparent)",
+    backdropFilter: "blur(12px) saturate(1.4)",
+    WebkitBackdropFilter: "blur(12px) saturate(1.4)",
+    _hover: { background: "color-mix(in srgb, #000 58%, transparent)" },
+    _active: { background: "color-mix(in srgb, #000 70%, transparent)" },
     _phone: { width: "44px", height: "44px" },
   },
 });

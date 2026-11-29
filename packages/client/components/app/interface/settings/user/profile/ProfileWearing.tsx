@@ -17,11 +17,11 @@ import {
   WornFrame,
   WornName,
   WornPlate,
+  WornPlateTile,
   communityId,
   wearsNameStyle,
 } from "@revolt/ui/components/features/profiles/WornPreviews";
 import { useEffectLabels } from "@revolt/ui/components/features/profiles/labels";
-import { useTilesShown } from "@revolt/ui/components/features/profiles/profileSize";
 import { userStyleOf } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { useDesignName } from "./LookShelf";
@@ -47,7 +47,6 @@ export default function ProfileWearing(props: {
   const labels = useStyleLabels();
   const fontLabel = useNameFontLabel();
   const effect = useEffectLabels();
-  const perRow = useTilesShown();
 
   const style = () => userStyleOf(props.user);
   const decorationName = useDesignName(() => style()?.decoration);
@@ -81,6 +80,7 @@ export default function ProfileWearing(props: {
         path: designPage(current.nameplate),
         wide: true,
         picture: <WornPlate look={current} wearer={wearer()} />,
+        squarePicture: <WornPlateTile look={current} />,
       });
     }
     if (current.decoration) {
@@ -137,14 +137,12 @@ export default function ProfileWearing(props: {
       note: item.kind,
       wide: item.wide,
       picture: item.picture,
+      squarePicture: item.squarePicture,
       onPress: () => {
         navigate(item.path);
         props.onLeave?.();
       },
     }));
-
-  // Show more counts the square designs: a wide one always has its own row
-  const square = () => worn().filter((item) => !item.wide).length;
 
   return (
     <Show when={worn().length}>
@@ -152,13 +150,13 @@ export default function ProfileWearing(props: {
         title={<Trans>Wearing</Trans>}
         action={
           <ProfileTilesMore
-            count={square()}
+            count={worn().length}
             open={all()}
             onPress={() => setAll(!all())}
           />
         }
       >
-        <ProfileTiles tiles={tiles()} all={all() || square() <= perRow()} />
+        <ProfileTiles tiles={tiles()} all={all()} />
       </ProfileSection>
     </Show>
   );
