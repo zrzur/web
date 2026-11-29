@@ -931,15 +931,21 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
 const FOLDER_COLOUR = "var(--z-accent)";
 
 /**
- * An open folder: a filled folder in the folder's colour (owner, 2026-11-29,
- * design A). Drawn in the Avatar's 32-unit box, so 16 is 24px on the rail.
+ * An open folder: a folder in the folder's colour with its front flap tilted
+ * forward (owner, 2026-11-29: the filled closed folder did not read as
+ * open; design B). Drawn in the Avatar's 32-unit box, so 16 is 24px on the
+ * rail.
  */
 function FolderGlyph(props: { colour: string }) {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill={props.colour}
-        d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3h6.1A2.5 2.5 0 0 1 21 8.8v8.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"
+        d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3h6.1A2.5 2.5 0 0 1 21 8.8V9.5H8.2a3 3 0 0 0-2.8 1.94L3 17.9z"
+      />
+      <path
+        fill={props.colour}
+        d="M7.3 11.9A1.8 1.8 0 0 1 9 10.75h12.2a1.2 1.2 0 0 1 1.12 1.63l-2.6 6.75A2.2 2.2 0 0 1 17.67 20.5H4.3a.8.8 0 0 1-.75-1.08z"
       />
     </svg>
   );
