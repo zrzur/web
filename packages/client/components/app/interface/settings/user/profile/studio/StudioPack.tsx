@@ -25,6 +25,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "@revolt/ui";
+import { animationLengthOf } from "@revolt/ui/components/utils/animationLength";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -57,6 +58,7 @@ import {
   PageHead,
   useStudioWords,
 } from "./parts";
+import { useRefusalWords } from "./refusalWords";
 import { Bar } from "./StudioEditor";
 import { type RightsAnswers, emptyRights, rightsInput } from "./studioModel";
 import { ZipError, listZip, readZipEntry } from "./zip";
@@ -130,6 +132,7 @@ export function StudioPack(props: {
   const client = useClient();
   const instance = useInstance();
   const err = useError();
+  const refusalWords = useRefusalWords();
   const words = useStudioWords();
 
   const [archive, setArchive] = createSignal<File>();
@@ -226,7 +229,11 @@ export function StudioPack(props: {
           const blob = await readZipEntry(file, item.entry, item.type);
           if (read !== reads) return;
           const bitmap = await createImageBitmap(blob);
-          const size = { width: bitmap.width, height: bitmap.height };
+          const size = {
+            width: bitmap.width,
+            height: bitmap.height,
+            length: await animationLengthOf(blob),
+          };
           let shown: Blob = blob;
           if (kept + blob.size > PICTURE_BUDGET) {
             shown = await still(bitmap);
@@ -313,7 +320,9 @@ export function StudioPack(props: {
           stopped = true;
           setRows(index, { sent: "limit" });
         } else {
-          setRows(index, { sent: "failed", error: err(error) });
+          // the machine check's words, as the single design editor says them
+          const words = refusalWords(error, kind, props.perms.design_limits);
+          setRows(index, { sent: "failed", error: words ?? err(error) });
         }
       }
     }
@@ -322,11 +331,16 @@ export function StudioPack(props: {
     if (made.length) props.onSent(made);
   }
 
-  const problemWords = (problem: PackProblem | "closed") => {
+  const problemWords = (problem: PackProblem | "closed", row: Row) => {
     // the same words for everyone; the number is this person's limit
-    const COMMUNITY_MAX_DIMENSION = designLimits(
-      props.perms.design_limits,
-    ).dimension;
+    const limits = designLimits(props.perms.design_limits);
+    const COMMUNITY_MAX_DIMENSION = limits.dimension;
+    if (problem === "too-long") {
+      const seconds =
+        kindOf(row) === "effects" ? limits.effectSeconds : limits.seconds;
+      const plays = Math.round((row.length ?? 0) / 100) / 10;
+      return t`Plays ${plays} s, the limit is ${seconds} s`;
+    }
     return {
       name: t`Name needs 2 to 32 characters`,
       type: t`Format not allowed`,
@@ -656,7 +670,7 @@ export function StudioPack(props: {
                             >
                               {(problem) => (
                                 <span data-tone="bad">
-                                  {problemWords(problem())}
+                                  {problemWords(problem(), row)}
                                 </span>
                               )}
                             </Show>

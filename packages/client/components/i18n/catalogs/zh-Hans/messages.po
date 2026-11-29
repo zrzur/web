@@ -28824,3 +28824,7 @@ msgstr "{0} 个文件超过 {maxSizeFormatted}，未被添加。请缩小文件�
 #: components/rtc/state.tsx
 msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
 msgstr "你被移到了另一个语音频道，但无法打开它。请自行加入。"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "播放 {plays} 秒，上限为 {seconds} 秒"

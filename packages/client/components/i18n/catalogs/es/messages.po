@@ -28824,3 +28824,7 @@ msgstr "{0} archivos superan {maxSizeFormatted} y no se añadieron. Hazlos más 
 #: components/rtc/state.tsx
 msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
 msgstr "Te movieron a otro canal de voz, pero no se pudo abrir. Únete tú mismo."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "Dura {plays} s, el límite es {seconds} s"
