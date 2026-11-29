@@ -322,9 +322,10 @@ function toSolid(
     properties.siblingCount = getElementsBeforeCount(parent);
   }
 
-  if (!basic) {
-    properties.node = node;
-  }
+  // The hast node is not passed on: none of our components reads it, and
+  // the styled ones (paragraphs, bold, links) put every prop on the page,
+  // so each such element carried node="[object Object]" (owner,
+  // 2026-11-29: "[object Object]" on the profile page)
 
   return (
     <Dynamic component={component as any} {...properties}>
