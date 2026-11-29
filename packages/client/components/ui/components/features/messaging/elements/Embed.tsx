@@ -18,7 +18,7 @@ import { SizedContent } from "@revolt/ui/components/utils";
 
 import { MessageContextMenu } from "@revolt/app";
 import { HeldMedia } from "./HeldMedia";
-import { MediaPlayer } from "./MediaPlayer";
+import { MediaPlayer } from "./LazyMediaPlayer";
 import { SpecialEmbed } from "./SpecialEmbed";
 import { TextEmbed } from "./TextEmbed";
 import { isPlayerEmbed } from "./embedSettings";
