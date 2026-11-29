@@ -14,10 +14,8 @@ export const TooltipBase = styled("div", {
       size: "small",
     }),
 
-    // compact tooltip in dark glass, as the status on a profile: what is
-    // behind shows through, frosted (owner, 2026-11-29). Dark enough that
-    // its light text reads over anything, in a light theme too, so the
-    // colours inside it are its own, not the theme's
+    // compact tooltip on the shared popover surface, the site's own colour
+    // (owner, 2026-11-29: the glass did not match the site)
     maxWidth: "260px",
     // the same corners as the status bubble, with room round the words
     padding: "6px 10px",
@@ -25,15 +23,9 @@ export const TooltipBase = styled("div", {
     fontSize: "13px",
     fontWeight: 500,
     lineHeight: "20px",
-    "--z-fg-primary": "#ffffff",
-    "--z-fg-secondary": "rgb(255 255 255 / 78%)",
-    "--z-fg-muted": "rgb(255 255 255 / 66%)",
-    "--z-icon-color": "currentColor",
-    color: "#ffffff",
-    background: "color-mix(in srgb, #0b0c12 72%, transparent)",
-    backdropFilter: "blur(14px) saturate(1.4)",
-    WebkitBackdropFilter: "blur(14px) saturate(1.4)",
-    border: "1px solid rgb(255 255 255 / 14%)",
+    color: "var(--z-fg-primary, white)",
+    background: "var(--z-popover-bg)",
+    border: "1px solid var(--z-popover-border)",
     boxShadow: "var(--z-popover-lift)",
     pointerEvents: "none",
   },
