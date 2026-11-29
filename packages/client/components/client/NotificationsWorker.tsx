@@ -22,6 +22,7 @@ import {
   skipDesktopNotification,
 } from "./notificationRules";
 import { browserHost, showPageNotification } from "./pageNotification";
+import { isPendingRequest } from "./shield";
 
 /**
  * Process and display desktop notifications
@@ -65,6 +66,11 @@ export function NotificationsWorker() {
 
     // Ignore muted channels
     if (state.notifications.isMuted(channel)) return;
+
+    // a message request not accepted yet waits quietly in Message
+    // requests: no notification, no sound (it rang like a friend's
+    // message; the server sends no push for it either)
+    if (isPendingRequest(channel)) return;
 
     // a mention after the reader's suppress options (@everyone, roles)
     const mentioned = state.notifications.mentionsForNotification(
