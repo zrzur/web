@@ -240,21 +240,21 @@ export function NotificationsWorker() {
     // the service worker instead (pageNotification.ts)
     void showPageNotification(browserHost(), {
       title: title!,
+      // image and renotify are not in every TypeScript DOM library: the
+      // object says what it is instead of hiding errors per field
       options: {
         icon,
-        // @ts-expect-error this does exist on some platforms
         image: hidePreview ? undefined : image,
         body: hidePreview ? t`New message` : body,
         timestamp: message.createdAt,
         tag: message.channelId,
         // a second message in the same conversation shows again (with the
         // same tag it only replaced the first one, without a word)
-        // @ts-expect-error renotify is not in every TypeScript lib yet
         renotify: true,
         // the app may live under a path (BASE_PATH), not only at "/"
         badge: `${(import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/")}assets/web/zrzur-pwa-512.png`,
         silent: true,
-      },
+      } as NotificationOptions,
       path: message.path,
       onClick: () => {
         // the desktop app's window may be hidden in the tray or minimised:
