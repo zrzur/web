@@ -72,10 +72,9 @@ export function UserCard(
     openFull(event);
   }
 
-  // the person's chosen colours colour the whole card
+  // the person's chosen colours, or their banner's, colour the whole card
   const theme = createProfileTheme(
-    () =>
-      query.data?.bannerURL ?? props.member?.avatarURL ?? props.user.avatarURL,
+    () => query.data?.bannerURL,
     () => props.user.id,
     () => themeColours(userStyleOf(props.user)),
   );

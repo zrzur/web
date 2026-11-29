@@ -44,8 +44,7 @@ export function UserProfileModal(
 
   // the person's chosen colours colour the whole dialog
   const theme = createProfileTheme(
-    () =>
-      query.data?.bannerURL ?? props.member?.avatarURL ?? props.user.avatarURL,
+    () => query.data?.bannerURL,
     () => props.user.id,
     () => themeColours(userStyleOf(props.user)),
   );

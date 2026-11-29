@@ -1,4 +1,4 @@
-import { JSX } from "solid-js";
+import { JSX, createEffect, createSignal, on, onCleanup } from "solid-js";
 
 /**
  * A profile's own colours, taken from its banner (or avatar): the average
@@ -6,8 +6,6 @@ import { JSX } from "solid-js";
  * every profile its own gradient without storing anything extra.
  */
 export type ProfileTheme = { top: string; bottom: string };
-
-const cache = new Map<string, Promise<ProfileTheme | undefined>>();
 
 /** Keep colours rich but dark enough for white text on top */
 export function toneForSurface([r, g, b]: number[]) {
@@ -29,21 +27,6 @@ export function toneForSurface([r, g, b]: number[]) {
   return `hsl(${Math.round(hue)} ${s}% ${l}%)`;
 }
 
-function average(data: Uint8ClampedArray, from: number, to: number) {
-  let r = 0,
-    g = 0,
-    b = 0,
-    n = 0;
-  for (let i = from; i < to; i += 4) {
-    if (data[i + 3] < 128) continue; // skip transparent pixels
-    r += data[i];
-    g += data[i + 1];
-    b += data[i + 2];
-    n++;
-  }
-  return n ? [r / n, g / n, b / n] : undefined;
-}
-
 /** The same two colours for the same seed (a user id), never random */
 export function seededTheme(
   seed: string | undefined,
@@ -58,38 +41,72 @@ export function seededTheme(
   };
 }
 
-export function readProfileTheme(url: string | undefined) {
-  // default avatars come from the API without CORS, so their pixels can't be
-  // read; skip them instead of logging an error (the seeded colour is used)
-  if (
-    !url ||
-    typeof document === "undefined" ||
-    url.includes("/default_avatar")
-  )
+/**
+ * The banner's main colour: pixels are grouped by hue (greys apart), and the
+ * group covering most of the banner, weighted toward vivid pixels, is
+ * averaged. RGBA data, as a canvas gives it.
+ */
+export function mainColour(data: ArrayLike<number>): string | undefined {
+  const groups = Array.from({ length: 13 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+  for (let i = 0; i + 3 < data.length; i += 4) {
+    if (data[i + 3] < 128) continue; // skip transparent pixels
+    const r = data[i],
+      g = data[i + 1],
+      b = data[i + 2];
+    const max = Math.max(r, g, b) / 255;
+    const min = Math.min(r, g, b) / 255;
+    const delta = max - min;
+    const saturation = delta ? delta / (1 - Math.abs(max + min - 1)) : 0;
+    let hue = 0;
+    if (delta) {
+      if (max === r / 255) hue = ((g - b) / 255 / delta) % 6;
+      else if (max === g / 255) hue = (b - r) / 255 / delta + 2;
+      else hue = (r - g) / 255 / delta + 4;
+      hue = (hue * 60 + 360) % 360;
+    }
+    // greys still count, a little, so a grey banner gives a grey card
+    const group = groups[saturation < 0.12 ? 12 : Math.floor(hue / 30) % 12];
+    const weight = 0.15 + saturation;
+    group.w += weight;
+    group.r += r * weight;
+    group.g += g * weight;
+    group.b += b * weight;
+  }
+  const main = groups.reduce((best, group) =>
+    group.w > best.w ? group : best,
+  );
+  if (!main.w) return;
+  return hexOf([main.r / main.w, main.g / main.w, main.b / main.w]);
+}
+
+/** One colour down the whole card: the banner's, deepening toward the end */
+export const bannerTheme = (colour: string): ProfileTheme => ({
+  top: colour,
+  bottom: mixColours(colour, DEEPEN_TO, 0.45),
+});
+
+const banners = new Map<string, Promise<string | undefined>>();
+const known = new Map<string, string | undefined>();
+
+/** The main colour of a banner image, read once per address */
+export function readBannerColour(url: string | undefined) {
+  if (!url || typeof document === "undefined")
     return Promise.resolve(undefined);
-  let entry = cache.get(url);
+  let entry = banners.get(url);
   if (!entry) {
-    entry = new Promise<ProfileTheme | undefined>((resolve) => {
+    entry = new Promise<string | undefined>((resolve) => {
       const image = new Image();
       image.crossOrigin = "anonymous";
       image.decoding = "async";
       image.onload = () => {
         try {
-          const size = 16;
           const canvas = document.createElement("canvas");
-          canvas.width = canvas.height = size;
+          canvas.width = 48;
+          canvas.height = 16;
           const context = canvas.getContext("2d", { willReadFrequently: true });
           if (!context) return resolve(undefined);
-          context.drawImage(image, 0, 0, size, size);
-          const { data } = context.getImageData(0, 0, size, size);
-          const half = data.length / 2;
-          const top = average(data, 0, half);
-          const bottom = average(data, half, data.length) ?? top;
-          resolve(
-            top && bottom
-              ? { top: toneForSurface(top), bottom: toneForSurface(bottom) }
-              : undefined,
-          );
+          context.drawImage(image, 0, 0, 48, 16);
+          resolve(mainColour(context.getImageData(0, 0, 48, 16).data));
         } catch {
           // the media server didn't allow reading the pixels
           resolve(undefined);
@@ -97,26 +114,43 @@ export function readProfileTheme(url: string | undefined) {
       };
       image.onerror = () => resolve(undefined);
       image.src = url;
+    }).then((colour) => {
+      known.set(url, colour);
+      return colour;
     });
-    cache.set(url, entry);
+    banners.set(url, entry);
   }
   return entry;
 }
 
 /**
- * CSS variables for a profile surface in the colours the user picked.
- * Without a picked theme the profile keeps the site's own default look
- * (nothing is guessed from the avatar or banner).
+ * CSS variables for a profile surface: the colours the user picked, or else
+ * their banner's own colour running down the card. Without either the
+ * profile keeps the site's own default look.
  */
 export function createProfileTheme(
-  // kept for callers; profiles are no longer coloured from their images
-  _source: () => string | undefined,
+  /** the profile's banner image */
+  banner: () => string | undefined,
+  // kept for callers; nothing is seeded from the user id
   _seed?: () => string | undefined,
   /** colours the user picked themselves */
   chosen?: () => ProfileTheme | undefined,
 ) {
+  const [colour, setColour] = createSignal<string>();
+  createEffect(
+    on(banner, (url) => {
+      // a banner read before paints at once, without a flash of the default
+      setColour(url ? known.get(url) : undefined);
+      if (!url || known.has(url)) return;
+      let current = true;
+      onCleanup(() => (current = false));
+      readBannerColour(url).then((value) => current && setColour(value));
+    }),
+  );
+
   return (): JSX.CSSProperties => {
-    const picked = chosen?.();
+    const read = colour();
+    const picked = chosen?.() ?? (read ? bannerTheme(read) : undefined);
     if (!picked) return {};
     const theme = readableTheme(picked);
     const ink = (amount: number) => overlay(theme.ink, amount);

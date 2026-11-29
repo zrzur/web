@@ -65,7 +65,7 @@ export function ProfilePreview(props: {
       }) as User,
   );
   const theme = createProfileTheme(
-    () => profile()?.bannerURL ?? props.user.avatarURL,
+    () => profile()?.bannerURL,
     () => props.user.id,
     () => themeColours(props.style),
   );
