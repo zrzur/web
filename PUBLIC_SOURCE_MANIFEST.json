@@ -3424,8 +3424,8 @@
     },
     {
       "path": "packages/client/components/client/LiveProfiles.tsx",
-      "sha256": "20def62c04c76241cf8d2b3d15d9b36f2c4ca743d87f52706cf8c51781d6cf4a",
-      "bytes": 1615,
+      "sha256": "403e8b85f355bf4e990d3ed0ed4fd558f6d8569349364f531a20ab34c2cf77a0",
+      "bytes": 1958,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7959,6 +7959,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/profiles/bannerMemory.dom.test.tsx",
+      "sha256": "224ae5f661a7a08f266bfa8049f00a8c3e1e4cd29071ff8571c26f139d64e1ed",
+      "bytes": 1472,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/features/profiles/botAbout.test.ts",
       "sha256": "c4a35f88d70035d3f15249ca51b84815bfe29558e87408b4a5890ad1097166b5",
       "bytes": 2563,
@@ -8146,8 +8152,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/profileTheme.ts",
-      "sha256": "e457fb7f812a2c54e9f7663051970c61e1c1a2cc250d3a13c2eb76579c68ee14",
-      "bytes": 10658,
+      "sha256": "c2a1184d2ceba64ce8c8830d38f4db2272999ae8c54e56d4fca8b0ea6f47388b",
+      "bytes": 13118,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8202,6 +8208,12 @@
       "path": "packages/client/components/ui/components/features/profiles/userStyleExtras.ts",
       "sha256": "c01453ffd552ebdf0c0d45f1efc43b5990211380e18e059acac366360f736f8f",
       "bytes": 4104,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/profiles/warmProfile.ts",
+      "sha256": "e234bc46ff5ae1427097be458efd323e4e23949d2302e1c03877aac1c29318aa",
+      "bytes": 1333,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9034,8 +9046,8 @@
     },
     {
       "path": "packages/client/components/ui/directives/floating.ts",
-      "sha256": "e70daa027857a6622759ab6bef6b8a9ae84650cc576467164658230d55d6693b",
-      "bytes": 10626,
+      "sha256": "44e39c691d2d06ee39516fde746b835be7bcf590e5b322e231791de3b0bbe63e",
+      "bytes": 11545,
       "category": "product-source-or-build-manifest"
     },
     {
