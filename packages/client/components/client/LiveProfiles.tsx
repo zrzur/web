@@ -1,6 +1,11 @@
 import { useQueryClient } from "@tanstack/solid-query";
 import { createEffect, onCleanup } from "solid-js";
 
+import {
+  setProfileWarmer,
+  warmProfile,
+} from "@revolt/ui/components/features/profiles/warmProfile";
+
 import { useClient } from ".";
 
 /** A user change that shows on a profile: picture, banner, bio, names */
@@ -28,6 +33,13 @@ type UserUpdateEvent = {
 export function LiveProfiles() {
   const client = useClient();
   const queries = useQueryClient();
+
+  // a pointer resting on a name loads that card before the click
+  setProfileWarmer((user) => {
+    const current = client();
+    if (current) warmProfile(queries, current, user);
+  });
+  onCleanup(() => setProfileWarmer(undefined));
 
   createEffect(() => {
     // no client before sign-in: nothing to follow yet

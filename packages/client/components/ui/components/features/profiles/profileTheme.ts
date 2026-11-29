@@ -1,4 +1,11 @@
-import { JSX, createEffect, createSignal, on, onCleanup } from "solid-js";
+import {
+  JSX,
+  createEffect,
+  createSignal,
+  on,
+  onCleanup,
+  untrack,
+} from "solid-js";
 
 /**
  * A profile's own colours, taken from its banner (or avatar): the average
@@ -6,6 +13,26 @@ import { JSX, createEffect, createSignal, on, onCleanup } from "solid-js";
  * every profile its own gradient without storing anything extra.
  */
 export type ProfileTheme = { top: string; bottom: string };
+
+/**
+ * The gradient's two colours as real colours, so they can be animated. They
+ * start see-through, so a late colour fades in over the card's own surface,
+ * in any app theme.
+ */
+if (typeof CSS !== "undefined" && "registerProperty" in CSS) {
+  for (const name of ["--profile-top", "--profile-bottom"]) {
+    try {
+      CSS.registerProperty({
+        name,
+        syntax: "<color>",
+        inherits: true,
+        initialValue: "transparent",
+      });
+    } catch {
+      // already registered (a reload of this module)
+    }
+  }
+}
 
 /** Keep colours rich but dark enough for white text on top */
 export function toneForSurface([r, g, b]: number[]) {
@@ -86,12 +113,59 @@ export const bannerTheme = (colour: string): ProfileTheme => ({
 });
 
 const banners = new Map<string, Promise<string | undefined>>();
-const known = new Map<string, string | undefined>();
+
+/**
+ * Banner colours already read, kept in this browser so a banner seen once
+ * paints its colour at once, even after the app restarts. Keyed by the
+ * file's path: the same file has the same colour on any media host.
+ */
+const STORE = "zrzur:banner-colours";
+const STORE_LIMIT = 400;
+const keyOf = (url: string) => url.replace(/^[a-z]+:\/\/[^/]+/i, "");
+
+function loadKnown() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+    return new Map<string, string>(
+      Object.entries(saved).filter(
+        (entry): entry is [string, string] =>
+          typeof entry[1] === "string" && /^#[0-9a-f]{6}$/.test(entry[1]),
+      ),
+    );
+  } catch {
+    return new Map<string, string>();
+  }
+}
+
+let known: Map<string, string> | undefined;
+const knownColours = () => (known ??= loadKnown());
+
+function remember(url: string, colour: string | undefined) {
+  if (!colour) return;
+  const colours = knownColours();
+  colours.delete(keyOf(url));
+  colours.set(keyOf(url), colour);
+  // the oldest go first
+  while (colours.size > STORE_LIMIT) {
+    colours.delete(colours.keys().next().value!);
+  }
+  try {
+    localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(colours)));
+  } catch {
+    // storage full or blocked: the colour is still known for this session
+  }
+}
+
+/** A banner's colour if it was read before, without waiting */
+export const knownBannerColour = (url: string | undefined) =>
+  url ? knownColours().get(keyOf(url)) : undefined;
 
 /** The main colour of a banner image, read once per address */
 export function readBannerColour(url: string | undefined) {
   if (!url || typeof document === "undefined")
     return Promise.resolve(undefined);
+  const saved = knownBannerColour(url);
+  if (saved) return Promise.resolve(saved);
   let entry = banners.get(url);
   if (!entry) {
     entry = new Promise<string | undefined>((resolve) => {
@@ -115,7 +189,7 @@ export function readBannerColour(url: string | undefined) {
       image.onerror = () => resolve(undefined);
       image.src = url;
     }).then((colour) => {
-      known.set(url, colour);
+      remember(url, colour);
       return colour;
     });
     banners.set(url, entry);
@@ -136,12 +210,14 @@ export function createProfileTheme(
   /** colours the user picked themselves */
   chosen?: () => ProfileTheme | undefined,
 ) {
-  const [colour, setColour] = createSignal<string>();
+  // a colour read before is there for the first paint
+  const [colour, setColour] = createSignal(knownBannerColour(untrack(banner)));
   createEffect(
     on(banner, (url) => {
       // a banner read before paints at once, without a flash of the default
-      setColour(url ? known.get(url) : undefined);
-      if (!url || known.has(url)) return;
+      const saved = knownBannerColour(url);
+      setColour(saved);
+      if (!url || saved) return;
       let current = true;
       onCleanup(() => (current = false));
       readBannerColour(url).then((value) => current && setColour(value));
@@ -193,7 +269,12 @@ export function createProfileTheme(
         theme.away,
         theme.chipAmount * 1.5,
       ),
-      background: `linear-gradient(180deg, ${theme.top} 0%, ${theme.bottom} 100%)`,
+      // through the two colours, so a colour that arrives late fades in
+      // from the card's own instead of jumping
+      // an image over the card's own colour, which shows only while fading
+      "background-image":
+        "linear-gradient(180deg, var(--profile-top) 0%, var(--profile-bottom) 100%)",
+      transition: "--profile-top 0.35s ease, --profile-bottom 0.35s ease",
     };
   };
 }
