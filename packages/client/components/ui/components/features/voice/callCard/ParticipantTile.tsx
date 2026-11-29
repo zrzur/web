@@ -420,8 +420,9 @@ export const tile = cva({
     aspectRatio: "16/9",
     // only what is cheap to animate (all properties made every resize
     // and layout change of a call animate)
+    // the speaking ring lights at once and fades slowly when they stop
     transition:
-      "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease",
+      "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease, outline-color .3s ease",
     borderRadius: "var(--borderRadius-lg)",
     width: "var(--vc-tile-width)",
     maxWidth: "calc(var(--vc-h) * 16 / 9)",
@@ -461,6 +462,8 @@ export const tile = cva({
         outlineColor: "var(--z-presence-online)",
         boxShadow:
           "0 0 0 3px color-mix(in srgb, var(--z-presence-online) 25%, transparent)",
+        transition:
+          "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow 90ms ease, outline-color 90ms ease",
       },
     },
     focus: {

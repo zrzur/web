@@ -28796,3 +28796,15 @@ msgstr "通知已开启。新消息会这样显示。"
 #: components/client/NotificationsController.ts
 msgid "Push works: notifications reach you even while Zrzur is closed."
 msgstr "推送正常：即使 Zrzur 已关闭，你也会收到通知。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "没有任何动画。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "仅在性能强的设备上，此为默认设置。此设备性能不足，因此动画保持关闭。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "仅在性能强的设备上，此为默认设置。此设备性能足够，因此会播放动画。"

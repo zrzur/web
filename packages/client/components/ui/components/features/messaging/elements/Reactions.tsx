@@ -10,7 +10,7 @@ import { useUsers } from "@revolt/markdown/users";
 import { Tooltip } from "@revolt/ui/components/floating";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { RollingCount, bounceEmoji } from "./RollingCount";
+import { RollingCount, bounceEmoji } from "../../../design/RollingCount";
 
 interface Props {
   /**

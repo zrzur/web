@@ -10,19 +10,10 @@ import {
 
 import { styled } from "styled-system/jsx";
 
+import { playMicro as play } from "../../motion/micro";
+
 /** The owner asked for the count to move when it changes (2026-11-29) */
 const ROLL_MS = 260;
-const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
-
-const stillScreen = () =>
-  typeof matchMedia === "function" &&
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Run an animation where the browser can, and the person wants motion */
-function play(element: HTMLElement, frames: Keyframe[], duration: number) {
-  if (typeof element.animate !== "function" || stillScreen()) return;
-  element.animate(frames, { duration, easing: EASE, fill: "both" });
-}
 
 type Change = { now: string; was: string; up?: boolean };
 
@@ -140,11 +131,12 @@ const Count = styled("span", {
   base: {
     display: "inline-flex",
     minWidth: "1ch",
-    height: "18px",
+    // sized by the place it sits in: a reaction chip, or a small badge
+    height: "var(--roll-line, 18px)",
     // the rolling digits are cut at the line, as on a counter
     overflow: "hidden",
-    fontSize: "13px",
-    lineHeight: "18px",
+    fontSize: "var(--roll-size, 13px)",
+    lineHeight: "var(--roll-line, 18px)",
     fontWeight: 600,
     fontVariantNumeric: "tabular-nums",
     justifyContent: "center",
@@ -157,7 +149,7 @@ const Digit = styled("span", {
     display: "inline-block",
     // tabular digits are all one "0" wide
     width: "1ch",
-    height: "18px",
+    height: "var(--roll-line, 18px)",
     "&[data-gone]": { width: 0 },
   },
 });

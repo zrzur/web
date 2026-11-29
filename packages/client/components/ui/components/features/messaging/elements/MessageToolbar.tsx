@@ -165,7 +165,16 @@ const Base = styled("div", {
     gap: "2px",
     padding: "2px",
 
-    display: "none",
+    // hidden until the message is hovered, then it eases in (owner,
+    // 2026-11-29); hidden it can't be clicked or reached with Tab
+    display: "flex",
+    visibility: "hidden",
+    opacity: 0,
+    transform: "translateY(3px)",
+    pointerEvents: "none",
+    transition:
+      "opacity 110ms ease, transform 110ms cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 110ms",
+    _motionReduce: { transition: "none", transform: "none" },
     borderRadius: "var(--z-radius-sm, 6px)",
     boxShadow: "var(--z-popover-lift)",
     border: "1px solid var(--z-popover-border)",

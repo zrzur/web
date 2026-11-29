@@ -306,18 +306,18 @@ export function AnimationSettings() {
         description={
           <Switch>
             <Match when={state.motion.mode === "off"}>
-              <Trans>Nothing moves. This is the default.</Trans>
+              <Trans>Nothing moves.</Trans>
             </Match>
             <Match when={state.motion.mode === "auto" && state.motion.lowPower}>
               <Trans>
-                Only on strong devices. This device is not strong enough, so
-                animations stay off.
+                Only on strong devices, the default. This device is not strong
+                enough, so animations stay off.
               </Trans>
             </Match>
             <Match when={state.motion.mode === "auto"}>
               <Trans>
-                Only on strong devices. This device is strong enough, so
-                animations play.
+                Only on strong devices, the default. This device is strong
+                enough, so animations play.
               </Trans>
             </Match>
             <Match when={state.motion.mode === "on"}>

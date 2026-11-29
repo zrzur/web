@@ -28796,3 +28796,15 @@ msgstr "Las notificaciones están activadas. Así se verá un mensaje nuevo."
 #: components/client/NotificationsController.ts
 msgid "Push works: notifications reach you even while Zrzur is closed."
 msgstr "Push funciona: las notificaciones te llegan incluso con Zrzur cerrado."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "Nada se mueve."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "Solo en dispositivos potentes, la opción predeterminada. Este dispositivo no es lo bastante potente, así que las animaciones siguen desactivadas."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "Solo en dispositivos potentes, la opción predeterminada. Este dispositivo es lo bastante potente, así que las animaciones se reproducen."

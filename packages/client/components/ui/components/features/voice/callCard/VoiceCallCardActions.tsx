@@ -247,6 +247,11 @@ const control = cva({
     "&:active:not([aria-disabled='true'])": {
       transform: "scale(.94)",
     },
+    // a new icon (muted, deafened) arrives with a small turn
+    "& > .z-icon": {
+      animation: "zIconSwap 240ms cubic-bezier(0.3, 1.45, 0.55, 1) both",
+      _motionReduce: { animation: "none" },
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

@@ -86,7 +86,7 @@ const OLDER_WAIT_MS = 500;
 const LANDING_MS = 1500;
 
 /** The animation that marks the message a jump landed on (panda.config.ts) */
-const HIGHLIGHT_ANIMATION = "highlightMessage";
+const HIGHLIGHT_ANIMATION = "zJumpFlash";
 
 /**
  * The scrolling of a message list: it measures where the reader is, asks for

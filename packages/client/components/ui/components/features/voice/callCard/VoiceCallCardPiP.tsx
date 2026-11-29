@@ -157,12 +157,16 @@ const UserIcon = styled("div", {
     width: "32px",
     height: "32px",
     borderRadius: "var(--borderRadius-circle)",
+    // the ring lights at once and fades slowly when they stop
+    outline: "2px solid transparent",
+    outlineOffset: "1px",
+    transition: "outline-color .3s ease",
   },
   variants: {
     speaking: {
       true: {
-        outlineOffset: "1px",
-        outline: "2px solid var(--z-presence-online)",
+        outlineColor: "var(--z-presence-online)",
+        transition: "outline-color 90ms ease",
       },
     },
   },

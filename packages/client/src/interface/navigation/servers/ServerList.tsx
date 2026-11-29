@@ -1076,7 +1076,9 @@ const entryContainer = cva({
       background: "var(--z-unread, var(--z-fg-primary))",
       transform: "translateY(-50%)",
       pointerEvents: "none",
-      transition: "height 120ms ease, background-color 120ms ease",
+      // the bar grows with a small overshoot, so a change of state reads
+      transition:
+        "height 220ms cubic-bezier(0.3, 1.45, 0.55, 1), background-color 160ms ease",
       _motionReduce: { transition: "none" },
     },
 
@@ -1090,7 +1092,15 @@ const entryContainer = cva({
     },
     "&[data-home]:hover img": { opacity: 1 },
     "&[data-home]:active img": { transform: "scale(0.94)" },
-    "& > a": { display: "grid", placeItems: "center", borderRadius: "14px" },
+    // a server gives under the press, and springs back
+    "& > a": {
+      display: "grid",
+      placeItems: "center",
+      borderRadius: "14px",
+      transition: "transform 100ms ease",
+      _motionReduce: { transition: "none" },
+    },
+    "& > a:active": { transform: "scale(0.94)" },
     "&:focus-visible, & > a:focus-visible": {
       outline: "2px solid var(--z-accent)",
       outlineOffset: "2px",
@@ -1216,7 +1226,7 @@ const HomeMark = styled("span", {
       height: "44px",
       objectFit: "contain",
       opacity: 0.9,
-      transition: "opacity 0.15s ease",
+      transition: "opacity 0.15s ease, transform 100ms ease",
     },
     "&:hover > img, &[data-selected='true'] > img": { opacity: 1 },
     _motionReduce: { transition: "none", "& > img": { transition: "none" } },

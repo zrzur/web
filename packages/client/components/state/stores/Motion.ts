@@ -21,9 +21,15 @@ import { AbstractStore } from ".";
 
 export type TypeMotion = {
   /**
-   * The whole system: off (default), automatic or on
+   * The whole system: off, automatic (default) or on
    */
   mode: MotionMode;
+
+  /**
+   * Whether the person picked the mode themselves. Motion used to start off,
+   * and a saved "off" nobody chose must not keep it off (owner, 2026-11-29)
+   */
+  chose: boolean;
 
   /**
    * Reduce motion: follow the device, always reduce, or never reduce
@@ -89,7 +95,8 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
    */
   default(): TypeMotion {
     return {
-      mode: "off",
+      mode: "auto",
+      chose: false,
       reduce: "system",
       advanced: false,
       areas: defaultAreas(),
@@ -100,10 +107,13 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
    * Validate the given data to see if it is compliant and return a compliant object
    */
   clean(input: Partial<TypeMotion>): TypeMotion {
+    const chose = input.chose === true;
     return {
-      mode: MOTION_MODES.includes(input.mode as MotionMode)
-        ? (input.mode as MotionMode)
-        : "off",
+      mode:
+        chose && MOTION_MODES.includes(input.mode as MotionMode)
+          ? (input.mode as MotionMode)
+          : "auto",
+      chose,
       reduce: REDUCE_VALUES.includes(input.reduce as ReduceMotion)
         ? (input.reduce as ReduceMotion)
         : "system",
@@ -118,6 +128,7 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
 
   setMode(value: MotionMode) {
     this.set("mode", value);
+    this.set("chose", true);
   }
 
   /**

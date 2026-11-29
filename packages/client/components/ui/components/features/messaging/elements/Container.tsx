@@ -163,7 +163,11 @@ const base = cva({
     // toolbar sat over the message above
     "@media (hover: hover)": {
       "&:hover .Toolbar": {
-        display: "flex",
+        visibility: "visible",
+        opacity: 1,
+        transform: "none",
+        pointerEvents: "auto",
+        transitionDelay: "0s",
       },
     },
     "&:has(.z-media-player--audio .z-media-volume:hover) > .Toolbar, &:has(.z-media-player--audio .z-media-volume :focus-visible) > .Toolbar":
@@ -191,9 +195,12 @@ const base = cva({
         borderInlineStartColor: "var(--z-mention-bar, var(--z-highlight))",
       },
     },
+    // a message you jumped to: an accent wash with a bar on its start edge
+    // (the right in Arabic), settling away; still screens keep a short tint
     highlight: {
       true: {
-        animation: "highlightMessage 3s",
+        animation: "zJumpFlash 1.6s cubic-bezier(0.2, 0, 0, 1)",
+        "[dir=rtl] &": { "--flash-edge": "-3px" },
       },
     },
     sendStatus: {

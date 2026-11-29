@@ -34984,3 +34984,15 @@ msgstr "الإشعارات مفعّلة. هكذا ستظهر الرسالة ال
 #: components/client/NotificationsController.ts
 msgid "Push works: notifications reach you even while Zrzur is closed."
 msgstr "الإشعارات الفورية تعمل: تصلك الإشعارات حتى عندما يكون Zrzur مغلقًا."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "لا شيء يتحرك."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد الافتراضي. هذا الجهاز ليس قويًا بما يكفي، لذا تبقى الحركات متوقفة."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد الافتراضي. هذا الجهاز قوي بما يكفي، لذا تعمل الحركات."
