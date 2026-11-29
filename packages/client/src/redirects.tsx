@@ -34,7 +34,7 @@ type Go = (path: string) => void;
 
 /** A dialog an address stands for */
 export type DialogAddress =
-  | { kind: "settings" }
+  | { kind: "settings"; page?: string }
   | { kind: "invite"; code: string }
   | { kind: "bot"; code: string; search: string }
   | { kind: "bot-start"; code: string; payload?: string };
@@ -47,6 +47,9 @@ export type DialogAddress =
 export function dialogAddress(to: string): DialogAddress | undefined {
   const [path, search = ""] = to.split("#")[0].split("?");
   if (path === "/settings") return { kind: "settings" };
+  // a settings page by name, as e-mails link to it (/settings/sessions)
+  const page = /^\/settings\/([a-z][a-z-]{0,39})\/?$/.exec(path);
+  if (page) return { kind: "settings", page: page[1] };
   const found = /^\/(invite|bot|b)\/([^/]+)\/?$/.exec(path);
   if (!found) return undefined;
   let code: string;
@@ -92,7 +95,11 @@ export function openDialogAt(
       if (/^\/(b|bot)\//.test(window.location.pathname)) go?.("/");
     };
     if (address.kind === "settings") {
-      openModal({ type: "settings", config: "user" });
+      openModal({
+        type: "settings",
+        config: "user",
+        ...(address.page ? { initialPage: address.page } : {}),
+      });
     } else if (address.kind === "bot-start") {
       // the conversation with the bot, Start waiting with the link's payload
       client()
@@ -153,7 +160,15 @@ export function PWARedirect() {
  * Open settings and redirect to last active path
  */
 export function SettingsRedirect() {
-  openDialogAt({ kind: "settings" }, useClient(), useModals());
+  // /settings/{page}: the page an e-mail's button names (Sessions, My data)
+  const params = useParams();
+  openDialogAt(
+    dialogAddress(params.page ? `/settings/${params.page}` : "/settings") ?? {
+      kind: "settings",
+    },
+    useClient(),
+    useModals(),
+  );
   return <PWARedirect />;
 }
 

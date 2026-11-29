@@ -121,6 +121,7 @@ const appRoutes = () => (
       />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
+      <Route path="/settings/:page" component={SettingsRedirect} />
       <Route path="/invite-dialog/:code" component={InviteRedirect} />
       <Route path="/bot/:code" component={BotRedirect} />
       {/* the short form, for a server whose short-link origin is the app itself */}
