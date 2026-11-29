@@ -5872,8 +5872,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/UserProfile.tsx",
-      "sha256": "898a022c3f5f77f2f37e42f7f3689406187cd1a12e4b0e7044bfaafe6dfea145",
-      "bytes": 9280,
+      "sha256": "6b47b5432dec12e020f33991c462b23f7ddf7209d968354e5b1e0f2a8957b871",
+      "bytes": 9226,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6268,8 +6268,8 @@
     },
     {
       "path": "packages/client/components/rtc/carryShare.test.ts",
-      "sha256": "bdc16a136ed60406f65cae409d2124ff43e7e59d505858213489ecba2d1f7a3f",
-      "bytes": 2848,
+      "sha256": "de88284d23c548f0c797ece8c00b90ffb353a24c49458a87922648087f0c0a9f",
+      "bytes": 2967,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -7768,8 +7768,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileActions.tsx",
-      "sha256": "55f0f440accf698a7491a0e45eb38a8c8d517d2f2c46816cbab65951c7822f52",
-      "bytes": 14647,
+      "sha256": "6484dcf23496aadcde16b72603c1c4b2fb92cacfd6a149b750f514876e4686bb",
+      "bytes": 14593,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7780,8 +7780,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBanner.tsx",
-      "sha256": "ac4b12e8a24a1643b5ec4105e4dbe6d15ea33286382fa57958061d31000121cd",
-      "bytes": 6913,
+      "sha256": "620a0ba2a4fb48c836d4958938f24453fe3146c58b78c23aaac06f8413e4ed19",
+      "bytes": 6859,
       "category": "product-source-or-build-manifest"
     },
     {
