@@ -36940,8 +36940,8 @@
     },
     {
       "path": "packages/client/src/interface/Designs.tsx",
-      "sha256": "3dc502bac365fedca776644f64405cae01adc7b5a04584a81fc91441d2f9a924",
-      "bytes": 38733,
+      "sha256": "f911ef56c3e7818f8e5d85da3931e83425a24a156a93f0edfdea69ba2c371dc7",
+      "bytes": 36425,
       "category": "product-source-or-build-manifest"
     },
     {
