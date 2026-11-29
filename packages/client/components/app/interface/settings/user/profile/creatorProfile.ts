@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/solid-query";
 
 import { useClient } from "@revolt/client";
 
-import { communityApi } from "./communityApi";
 import { loaded } from "@revolt/common/lib/loaded";
+import { communityApi } from "./communityApi";
 
 /**
  * Someone's public creator page. The server answers only for an active

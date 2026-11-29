@@ -15,9 +15,9 @@ import {
 import { communityStillUrl } from "@revolt/ui/components/features/profiles/userStyle";
 import { effectStillUrl } from "@revolt/ui/components/features/profiles/userStyleExtras";
 
+import { loaded } from "@revolt/common/lib/loaded";
 import { type CommunityItem, communityApi, hasOpenPage } from "./communityApi";
 import { useCreatorProfile } from "./creatorProfile";
-import { loaded } from "@revolt/common/lib/loaded";
 
 /**
  * "Their creations" on a profile: a row of equal tiles with the design's real

@@ -15,6 +15,7 @@ import { isCommunityRef } from "@revolt/ui/components/features/profiles/userStyl
 import { communityShownUrl } from "@revolt/ui/components/features/profiles/userStyleExtras";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { loaded } from "@revolt/common/lib/loaded";
 import {
   type CommunityCreator,
   type CommunityItem,
@@ -24,7 +25,6 @@ import {
   creatorName,
 } from "./communityApi";
 import { NameplateArt } from "./CommunityParts";
-import { loaded } from "@revolt/common/lib/loaded";
 
 /** The real name of a design (`c:<id>`), once it is known */
 export function useDesignName(ref: () => string | undefined) {

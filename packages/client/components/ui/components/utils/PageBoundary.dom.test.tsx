@@ -148,7 +148,9 @@ describe("a page still downloading", () => {
     );
     await tick();
     expect(document.querySelector('[data-testid="first-screen"]')).toBeNull();
-    expect(document.querySelector('[data-testid="server-list"]')).not.toBeNull();
+    expect(
+      document.querySelector('[data-testid="server-list"]'),
+    ).not.toBeNull();
     expect(document.querySelector('[data-testid="page"]')).toBeNull();
 
     finish!();
