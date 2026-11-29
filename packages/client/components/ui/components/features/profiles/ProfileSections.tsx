@@ -32,7 +32,7 @@ import {
   ProfileSizeContext,
   ProfileWidthContext,
 } from "./profileSize";
-import { visibleSections } from "./sections";
+import { showsJoined, visibleSections } from "./sections";
 
 // a bot's About, maker and commands: loaded when a bot's card first opens
 const ProfileBotAbout = lazy(() => import("./ProfileBotAbout"));
@@ -108,21 +108,12 @@ export function ProfileBody(props: {
               onClose={props.onClose}
             />
             <Show when={props.bot}>
-              {/* own boundaries: loading these never suspends the channel; the
-              placeholder keeps Roles below from jumping while they load */}
-              <Suspense fallback={<BotPlaceholder aria-hidden="true" />}>
-                <ProfileBotAbout
+              {/* own boundary: loading it never suspends the channel */}
+              <Suspense>
+                <ProfileCommands
                   botId={props.user.id}
-                  official={props.user.officialBot}
+                  serverId={props.member?.id.server}
                 />
-                <ProfileOwner botId={props.user.id} bot={props.bot!} />
-                {/* About and Created by never wait for the commands */}
-                <Suspense>
-                  <ProfileCommands
-                    botId={props.user.id}
-                    serverId={props.member?.id.server}
-                  />
-                </Suspense>
               </Suspense>
             </Show>
             <ProfileRoles member={props.member} full={props.full} />
@@ -138,6 +129,20 @@ export function ProfileBody(props: {
                   onClose={props.onClose}
                 />
               </Suspense>
+            </Show>
+            {/* the facts about the account go last (owner, 2026-11-29): what
+                a bot is and who made it, then since when they are here */}
+            <Show when={props.bot}>
+              <Suspense fallback={<BotPlaceholder aria-hidden="true" />}>
+                <ProfileBotAbout
+                  botId={props.user.id}
+                  official={props.user.officialBot}
+                />
+                <ProfileOwner botId={props.user.id} bot={props.bot!} />
+              </Suspense>
+            </Show>
+            <Show when={showsJoined(props.profile?.sections)}>
+              <ProfileJoined user={props.user} member={props.member} />
             </Show>
             {props.children}
           </ProfileCard>
@@ -199,9 +204,7 @@ export function ProfileSections(props: {
     <For each={visibleSections(props.profile?.sections)}>
       {(section) => (
         <Switch>
-          <Match when={section === "member_since"}>
-            <ProfileJoined user={props.user} member={props.member} />
-          </Match>
+          {/* "member_since" is drawn last of all, by ProfileBody */}
           <Match when={section === "about"}>
             <ProfileBio content={props.profile?.content} full={props.full} />
           </Match>

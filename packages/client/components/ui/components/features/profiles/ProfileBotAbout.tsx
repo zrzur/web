@@ -1,4 +1,4 @@
-import { Match, Show, Switch } from "solid-js";
+import { Show } from "solid-js";
 
 import { Plural, Trans } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -14,8 +14,8 @@ export const safeLink = (url?: string) =>
   url && /^https?:\/\//i.test(url) ? url : undefined;
 
 /**
- * About a bot, from its public page: whether Zrzur verified it, how many
- * servers it is in, and its privacy policy and terms. Nothing is shown for a
+ * About a bot, from its public page: how many servers it is in, its privacy
+ * policy and terms, and a warning when Zrzur has not verified it. Nothing is shown for a
  * private bot the reader cannot see.
  */
 export default function ProfileBotAbout(props: {
@@ -31,75 +31,65 @@ export default function ProfileBotAbout(props: {
     <Show
       when={bot()}
       fallback={
-        // the space it will take, so Roles below do not jump
+        // the space it will take, so what follows does not jump
         <Show when={bot.loading()}>
           <Waiting aria-hidden="true" />
         </Show>
       }
     >
       {(bot) => (
-        <ProfileSection title={<Trans>About this bot</Trans>}>
-          <Facts data-testid="bot-about">
-            <li
-              data-verified={bot().verified}
-              data-standing={botStanding(props.official, bot().verified)}
-            >
-              <Icon
-                name={
-                  (
-                    {
-                      official: "shield-check",
-                      verified: "seal-check",
-                      unverified: "info",
-                    } as const
-                  )[botStanding(props.official, bot().verified)]
+        <Show
+          // nothing left to say (a verified bot with no count or links):
+          // no empty heading
+          when={
+            botStanding(props.official, bot().verified) === "unverified" ||
+            bot().serverCount !== undefined ||
+            privacy() ||
+            terms()
+          }
+        >
+          <ProfileSection title={<Trans>About this bot</Trans>}>
+            <Facts data-testid="bot-about">
+              {/* verified and official bots carry their mark beside the name:
+                only a bot without one says so here (owner, 2026-11-29) */}
+              <Show
+                when={
+                  botStanding(props.official, bot().verified) === "unverified"
                 }
-                size={16}
-              />
-              <Switch fallback={<Trans>Not verified by Zrzur</Trans>}>
-                <Match
-                  when={
-                    botStanding(props.official, bot().verified) === "official"
-                  }
-                >
-                  <Trans>Run by the Zrzur team.</Trans>
-                </Match>
-                <Match
-                  when={
-                    botStanding(props.official, bot().verified) === "verified"
-                  }
-                >
-                  <Trans>Verified by Zrzur</Trans>
-                </Match>
-              </Switch>
-            </li>
-            <Show when={bot().serverCount !== undefined}>
-              <li>
-                <Icon name="users-three" size={16} />
-                <Plural
-                  value={bot().serverCount!}
-                  _0="Not in any servers yet"
-                  one="In # server"
-                  other="In # servers"
-                />
-              </li>
+              >
+                <li data-verified="false" data-standing="unverified">
+                  <Icon name="info" size={16} />
+                  <Trans>Not verified by Zrzur</Trans>
+                </li>
+              </Show>
+              <Show when={bot().serverCount !== undefined}>
+                <li>
+                  <Icon name="users-three" size={16} />
+                  <Plural
+                    value={bot().serverCount!}
+                    _0="Not in any servers yet"
+                    one="In # server"
+                    other="In # servers"
+                  />
+                </li>
+              </Show>
+            </Facts>
+            <Show when={privacy() || terms()}>
+              <Links>
+                <Show when={privacy()}>
+                  <a href={privacy()} target="_blank" rel="noopener noreferrer">
+                    <Trans>Privacy policy</Trans>
+                  </a>
+                </Show>
+                <Show when={terms()}>
+                  <a href={terms()} target="_blank" rel="noopener noreferrer">
+                    <Trans>Terms of service</Trans>
+                  </a>
+                </Show>
+              </Links>
             </Show>
-          </Facts>
-          <Show when={privacy() || terms()}>
-            <Links>
-              <Show when={privacy()}>
-                <a href={privacy()} target="_blank" rel="noopener noreferrer">
-                  <Trans>Privacy policy</Trans>
-                </a>
-              </Show>
-              <Show when={terms()}>
-                <a href={terms()} target="_blank" rel="noopener noreferrer">
-                  <Trans>Terms of service</Trans>
-                </a>
-              </Show>
-            </Links>
-          </Show>
-        </ProfileSection>
+          </ProfileSection>
+        </Show>
       )}
     </Show>
   );

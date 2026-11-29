@@ -92,6 +92,13 @@ export function visibleSections(sections?: string[]): ProfileSectionId[] {
 }
 
 /**
+ * Whether "Member since" shows. It is always the last thing on a profile,
+ * wherever it sits in the person's order; hiding it still hides it.
+ */
+export const showsJoined = (sections?: string[]) =>
+  visibleSections(sections).includes("member_since");
+
+/**
  * A saved link as a URL, or nothing if it isn't a plain https address. The
  * server refuses anything else on saving; this also covers old values, so a
  * bad one is skipped instead of throwing in the card.
