@@ -294,6 +294,37 @@ describe("file checks", () => {
     ).toMatchObject({ state: "warn", reason: "small" });
   });
 
+  // owner, 2026-11-29: say where an effect flashes, before it is sent
+  it("refuses a file that flashes over the limit, warns near it", () => {
+    const flash = (area: number) => ({
+      area,
+      limit: 21_824,
+      over: area >= 21_824,
+      percent: Math.round((area / 21_824 - 1) * 100),
+      region: "bottom" as const,
+      from: 1,
+      to: 7,
+      backdrop: "light" as const,
+    });
+    const effect = (area?: number) =>
+      fileChecks(
+        "effects",
+        facts({
+          width: 576,
+          height: 1024,
+          animated: true,
+          clear: 0.8,
+          flash: area === undefined ? undefined : flash(area),
+        }),
+      );
+    expect(states(effect()).flash).toBeUndefined();
+    expect(states(effect(1300)).flash).toBe("ok");
+    expect(states(effect(21_100)).flash).toBe("warn");
+    expect(states(effect(22_600)).flash).toBe("fail");
+    expect(fileRefused(effect(22_600))).toBe(true);
+    expect(fileRefused(effect(21_100))).toBe(false);
+  });
+
   it("refuses an effect that is still, the wrong shape or too solid", () => {
     const effect = (over: Partial<FileFacts>) =>
       fileChecks(

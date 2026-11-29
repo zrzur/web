@@ -28828,3 +28828,55 @@ msgstr "你被移到了另一个语音频道，但无法打开它。请自行加
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Plays {plays} s, the limit is {seconds} s"
 msgstr "播放 {plays} 秒，上限为 {seconds} 秒"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "闪烁过多"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "接近上限"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "安全"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "闪烁"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "在顶部"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "在中间"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "在底部"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "在整个画面"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "在浅色页面上"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "在深色页面上"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "{where}闪烁过多，第 {from} 到 {to} 秒{page}：超出安全上限 {percent}%。把这些变化放慢到每秒 3 次或更少，或缩小这部分。这能保护光敏性癫痫患者，因此对所有等级都一样。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "{where}的闪烁接近安全上限。可以通过，但再多一点就会被拒绝。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "{where}闪烁过多，{from}–{to} 秒"

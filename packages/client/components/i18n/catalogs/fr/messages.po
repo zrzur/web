@@ -28828,3 +28828,55 @@ msgstr "Tu as été déplacé vers un autre salon vocal, mais il n’a pas pu s�
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Plays {plays} s, the limit is {seconds} s"
 msgstr "Dure {plays} s, la limite est de {seconds} s"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "Clignote trop"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "Proche de la limite"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "Sûr"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "Clignotement"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "en haut"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "au milieu"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "en bas"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "sur toute l’image"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "sur fond clair"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "sur fond sombre"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "Ça clignote trop {where}, de {from} à {to} s {page} : {percent} % au-dessus de la limite de sécurité. Ralentis ces changements à 3 par seconde ou moins, ou réduis cette partie. Cela protège les personnes atteintes d’épilepsie photosensible, c’est donc pareil pour tous les rangs."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "Ça clignote près de la limite de sécurité {where}. Ça passe, mais un peu plus serait refusé."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "Clignote trop {where}, {from}–{to} s"

@@ -7,6 +7,7 @@ import {
   designLimits,
 } from "../communityApi";
 
+import type { FlashResult } from "./flashCheck";
 import type { ZipEntry } from "./zip";
 
 /**
@@ -48,6 +49,7 @@ export type PackProblem =
   | "frame-size"
   | "unreadable"
   | "too-long"
+  | "flashing"
   | "name";
 
 export type PackItem = {
@@ -65,6 +67,8 @@ export type PackItem = {
   height?: number;
   /** one play of an animated file, in ms; undefined for a still one */
   length?: number;
+  /** the media server's flash check, run here on an animated file */
+  flash?: FlashResult;
 };
 
 /** The image type of a path, by its extension; undefined: not a design */
@@ -187,6 +191,9 @@ export function packProblem(
     const most = (kind === "effects" ? effectSeconds : seconds) * 1000;
     if (item.length > most) return "too-long";
   }
+  // the same for every rank: it keeps people with photosensitive epilepsy
+  // safe (owner, 2026-11-29: say where it flashes, before sending)
+  if (item.flash?.over) return "flashing";
   return undefined;
 }
 

@@ -28828,3 +28828,55 @@ msgstr "Te movieron a otro canal de voz, pero no se pudo abrir. Únete tú mismo
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Plays {plays} s, the limit is {seconds} s"
 msgstr "Dura {plays} s, el límite es {seconds} s"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "Parpadea demasiado"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "Cerca del límite"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "Seguro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "Parpadeo"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "arriba"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "en el centro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "abajo"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "en toda la imagen"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "sobre fondo claro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "sobre fondo oscuro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "Parpadea demasiado {where}, de {from} a {to} s {page}: un {percent} % por encima del límite de seguridad. Haz esos cambios más lentos, 3 por segundo o menos, o esa parte más pequeña. Protege a las personas con epilepsia fotosensible, así que es igual para todos los rangos."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "Parpadea cerca del límite de seguridad {where}. Pasa, pero un poco más sería rechazado."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "Parpadea demasiado {where}, {from}–{to} s"

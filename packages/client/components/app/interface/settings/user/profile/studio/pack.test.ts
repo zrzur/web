@@ -225,6 +225,20 @@ describe("pack model", () => {
       effect_max_duration_ms: 60_000,
     };
     expect(packProblem(effect, "effects", staff)).toBeUndefined();
+    // flashing over the limit is refused for every rank
+    const flash = {
+      area: 22_600,
+      limit: 21_824,
+      over: true,
+      percent: 4,
+      region: "bottom" as const,
+      from: 1,
+      to: 7,
+      backdrop: "light" as const,
+    };
+    expect(
+      packProblem({ ...effect, length: 3000, flash }, "effects", staff),
+    ).toBe("flashing");
     // a profile frame may play as long as it likes
     expect(
       packProblem(
