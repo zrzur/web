@@ -395,7 +395,7 @@ export const ServerList = (props: Props) => {
                             servers={(item() as { servers: Server[] }).servers}
                             colour={
                               (item() as { folder: { colour?: string } }).folder
-                                .colour
+                                .colour || FOLDER_COLOUR
                             }
                           />
                         }
@@ -673,14 +673,14 @@ function FolderEntry(props: {
   const holdsSelected = () =>
     props.entry.servers.some((server) => server.id === props.selectedServer());
 
+  /** A folder with no colour of its own takes Zrzur's */
+  const colour = () => props.entry.folder.colour || FOLDER_COLOUR;
+
   return (
     <FolderGroup
       expanded={!collapsed()}
       style={{
-        background:
-          !collapsed() && props.entry.folder.colour
-            ? folderTint(props.entry.folder.colour, 18)
-            : undefined,
+        background: !collapsed() ? folderTint(colour(), 14) : undefined,
       }}
     >
       <Tooltip placement="right" content={folderName()} aria={folderName()}>
@@ -740,19 +740,15 @@ function FolderEntry(props: {
                   <Unreads.Graphic count={mentions()} unread />
                 </Show>
               }
-              fallbackBackground={collapsed() && !!props.entry.servers.length}
+              fallbackBackground={false}
               fallback={
                 <Show
                   when={collapsed() && props.entry.servers.length}
-                  fallback={
-                    <Symbol size={24} fill>
-                      folder_open
-                    </Symbol>
-                  }
+                  fallback={<FolderGlyph colour={colour()} />}
                 >
                   <FolderPreview
                     servers={props.entry.servers}
-                    colour={props.entry.folder.colour}
+                    colour={colour()}
                   />
                 </Show>
               }
@@ -914,7 +910,7 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
   return (
     <FolderPreviewBase
       style={{
-        background: props.colour ? folderTint(props.colour, 30) : undefined,
+        background: folderTint(props.colour ?? FOLDER_COLOUR, 28),
       }}
     >
       <For each={props.servers.slice(0, 4)}>
@@ -928,6 +924,24 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
         )}
       </For>
     </FolderPreviewBase>
+  );
+}
+
+/** Zrzur's colour, for a folder that has none of its own */
+const FOLDER_COLOUR = "var(--z-accent)";
+
+/**
+ * An open folder: a filled folder in the folder's colour (owner, 2026-11-29,
+ * design A). Drawn in the Avatar's 32-unit box, so 16 is 24px on the rail.
+ */
+function FolderGlyph(props: { colour: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill={props.colour}
+        d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3h6.1A2.5 2.5 0 0 1 21 8.8v8.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"
+      />
+    </svg>
   );
 }
 
