@@ -34940,3 +34940,7 @@ msgstr "Community-Richtlinien lesen"
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Back to sign in"
 msgstr "Zurück zur Anmeldung"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "Du kannst anrufen, sobald deine Nachricht angenommen wurde."

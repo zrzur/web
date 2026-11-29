@@ -34943,3 +34943,7 @@ msgstr "Read the Community Guidelines"
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Back to sign in"
 msgstr "Back to sign in"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "You can call once they accept your message."

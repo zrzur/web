@@ -22,6 +22,9 @@ export function useVoiceError() {
       case "NotAVoiceChannel":
       case "UnknownChannel":
         return t`That voice channel is no longer available.`;
+      // a message request they have not accepted: no calls yet
+      case "NotFriends":
+        return t`You can call once they accept your message.`;
       case "AlreadyConnected":
         return t`You joined voice from another tab or device.`;
       case "VoiceRejoinRefused":

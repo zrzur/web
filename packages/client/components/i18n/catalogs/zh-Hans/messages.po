@@ -28752,3 +28752,7 @@ msgstr "阅读社区准则"
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Back to sign in"
 msgstr "返回登录"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "对方接受你的消息后，你才能通话。"

@@ -28752,3 +28752,7 @@ msgstr "Leer las Normas de la comunidad"
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Back to sign in"
 msgstr "Volver a iniciar sesión"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "Podrás llamar cuando acepte tu mensaje."

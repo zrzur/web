@@ -28752,3 +28752,7 @@ msgstr "Прочитать Правила сообщества"
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Back to sign in"
 msgstr "Назад ко входу"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "Позвонить можно, когда ваше сообщение примут."
