@@ -39,6 +39,7 @@ import {
   isDailyLimit,
 } from "../communityApi";
 
+import { checkFlashing } from "./flashCheck";
 import { type PreviewPlace, LivePreview, PREVIEW_PLACES } from "./LivePreview";
 import {
   type PackItem,
@@ -248,6 +249,24 @@ export function StudioPack(props: {
           setRows(index, { width: 0, height: 0 });
         }
       }
+      // then the flash check of each animated design, as the server runs
+      // it: a few seconds each, so the list is shown first
+      for (const [index, row] of rows.entries()) {
+        if (read !== reads) return;
+        if (!row.length || !row.width) continue;
+        try {
+          const blob = await readZipEntry(file, row.entry, row.type);
+          const flash = await checkFlashing(
+            await blob.arrayBuffer(),
+            row.type,
+            kindOf(row),
+          );
+          if (read !== reads) return;
+          if (flash) setRows(index, { flash });
+        } catch {
+          // the server checks it on upload all the same
+        }
+      }
     } catch (error) {
       if (read !== reads) return;
       setArchive(undefined);
@@ -335,6 +354,17 @@ export function StudioPack(props: {
     // the same words for everyone; the number is this person's limit
     const limits = designLimits(props.perms.design_limits);
     const COMMUNITY_MAX_DIMENSION = limits.dimension;
+    if (problem === "flashing" && row.flash) {
+      const where = {
+        top: t`at the top`,
+        middle: t`in the middle`,
+        bottom: t`at the bottom`,
+        everywhere: t`across the picture`,
+      }[row.flash.region];
+      const from = row.flash.from;
+      const to = row.flash.to;
+      return t`Flashes too much ${where}, ${from}–${to} s`;
+    }
     if (problem === "too-long") {
       const seconds =
         kindOf(row) === "effects" ? limits.effectSeconds : limits.seconds;
@@ -350,6 +380,7 @@ export function StudioPack(props: {
       shape: t`Must be 9:16`,
       "frame-size": t`Must be 800 × 1020 px`,
       unreadable: t`Can't be read`,
+      flashing: t`Flashes too much`,
       closed: t`This type isn't open yet`,
     }[problem];
   };

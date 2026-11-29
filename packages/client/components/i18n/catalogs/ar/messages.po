@@ -35016,3 +35016,55 @@ msgstr "نُقلت إلى قناة صوتية أخرى، لكن تعذّر فت�
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Plays {plays} s, the limit is {seconds} s"
 msgstr "مدته {plays} ث، والحد المسموح {seconds} ث"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "يومض أكثر من اللازم"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "قريب من الحد"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "آمن"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "الوميض"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "في الأعلى"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "في المنتصف"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "في الأسفل"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "في كل الصورة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "على خلفية فاتحة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "على خلفية داكنة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "يومض أكثر من اللازم {where}، من الثانية {from} إلى {to} {page}: أعلى من حد الأمان بنسبة {percent}%. خفّف هذه التغيّرات إلى 3 في الثانية أو أقل، أو صغّر هذا الجزء. هذا يحمي المصابين بالصرع الضوئي، لذلك هو نفسه لكل الرتب."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "يومض قريبًا من حد الأمان {where}. مقبول، لكن أكثر بقليل سيُرفض."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "يومض أكثر من اللازم {where}، {from}–{to} ث"
