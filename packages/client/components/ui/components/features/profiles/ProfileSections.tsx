@@ -127,11 +127,17 @@ export function ProfileBody(props: {
             </Show>
             <ProfileRoles member={props.member} full={props.full} />
             <Show when={!props.user.self}>
-              <ProfileMutuals
-                user={props.user}
-                full={props.full}
-                onClose={props.onClose}
-              />
+              {/* each part that downloads on its own waits in its own place:
+                  without a Suspense here the wait went up to the page, and
+                  the Designs page went blank and came back (owner,
+                  2026-11-29: "it refreshes by itself") */}
+              <Suspense>
+                <ProfileMutuals
+                  user={props.user}
+                  full={props.full}
+                  onClose={props.onClose}
+                />
+              </Suspense>
             </Show>
             {props.children}
           </ProfileCard>
@@ -203,13 +209,17 @@ export function ProfileSections(props: {
             <ProfileLinks links={props.profile?.links} />
           </Match>
           <Match when={section === "creations" && props.profile?.creator}>
-            <CommunityCreations
-              userId={props.user.id}
-              onLeave={props.onClose}
-            />
+            <Suspense>
+              <CommunityCreations
+                userId={props.user.id}
+                onLeave={props.onClose}
+              />
+            </Suspense>
           </Match>
           <Match when={section === "wearing" && props.profile?.creator}>
-            <ProfileWearing user={props.user} onLeave={props.onClose} />
+            <Suspense>
+              <ProfileWearing user={props.user} onLeave={props.onClose} />
+            </Suspense>
           </Match>
           <Match when={section === interestsAt() && interests().length}>
             <ProfileInterests interests={interests()} />

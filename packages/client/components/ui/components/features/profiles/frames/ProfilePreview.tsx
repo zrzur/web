@@ -5,6 +5,7 @@ import type { User } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { loaded } from "@revolt/common/lib/loaded";
 
 import { Profile } from "..";
 import { fetchFullProfile } from "../linkedGames";
@@ -49,6 +50,11 @@ export function ProfilePreview(props: {
     queryKey: ["profile", props.user.id],
     queryFn: () => fetchFullProfile(client(), props.user),
   }));
+  // never `query.data` directly: a pending read suspends the page around
+  // the card, and the whole Designs page stayed blank until the profile
+  // arrived (owner, 2026-11-29: "it takes long to load"). The card shows
+  // at once and fills in its banner and details when they come.
+  const profile = () => loaded(query);
 
   // the same person with the style being shown
   const wearer = createMemo(
@@ -59,7 +65,7 @@ export function ProfilePreview(props: {
       }) as User,
   );
   const theme = createProfileTheme(
-    () => query.data?.bannerURL ?? props.user.avatarURL,
+    () => profile()?.bannerURL ?? props.user.avatarURL,
     () => props.user.id,
     () => themeColours(props.style),
   );
@@ -113,7 +119,7 @@ export function ProfilePreview(props: {
             <Profile.Banner
               size="card"
               user={wearer()}
-              bannerUrl={query.data?.animatedBannerURL}
+              bannerUrl={profile()?.animatedBannerURL}
               corner={
                 <Profile.CornerActions user={wearer()} onClose={() => {}} />
               }
@@ -122,7 +128,7 @@ export function ProfilePreview(props: {
               <Profile.Identity user={wearer()} size="card" />
               <Profile.Body
                 user={wearer()}
-                profile={query.data}
+                profile={profile()}
                 loading={query.isLoading}
                 failed={query.isError}
               />

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/solid-query";
 import { useClient } from "@revolt/client";
 
 import { communityApi } from "./communityApi";
+import { loaded } from "@revolt/common/lib/loaded";
 
 /**
  * Someone's public creator page. The server answers only for an active
@@ -18,5 +19,10 @@ export function useCreatorProfile(userId: () => string) {
   }));
 
   /** The page, if this person has the creator rank right now */
-  return () => (query.data?.creator.verified ? query.data : undefined);
+  // never `query.data`: a pending read suspends the page around the card
+  // (common/lib/loaded.ts)
+  return () => {
+    const page = loaded(query);
+    return page?.creator.verified ? page : undefined;
+  };
 }

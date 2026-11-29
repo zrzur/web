@@ -24,6 +24,7 @@ import {
   creatorName,
 } from "./communityApi";
 import { NameplateArt } from "./CommunityParts";
+import { loaded } from "@revolt/common/lib/loaded";
 
 /** The real name of a design (`c:<id>`), once it is known */
 export function useDesignName(ref: () => string | undefined) {
@@ -37,7 +38,8 @@ export function useDesignName(ref: () => string | undefined) {
         .then((details) => details.item.name)
         .catch(() => null),
   }));
-  return () => query.data ?? undefined;
+  // never `.data`: a pending read suspends the page (common/lib/loaded.ts)
+  return () => loaded(query) ?? undefined;
 }
 
 /** How many designs a row shows; the Designs page has the rest */
@@ -79,10 +81,10 @@ export function LookShelf(props: {
         communityParams("popular", "", 0, SHOWN),
       ),
   }));
-  const items = () => shelf.data?.items ?? [];
+  const items = () => loaded(shelf)?.items ?? [];
   const creators = () => {
     const byId: Record<string, CommunityCreator> = {};
-    for (const creator of shelf.data?.creators ?? [])
+    for (const creator of loaded(shelf)?.creators ?? [])
       byId[creator._id] = creator;
     return byId;
   };

@@ -17,6 +17,7 @@ import { effectStillUrl } from "@revolt/ui/components/features/profiles/userStyl
 
 import { type CommunityItem, communityApi, hasOpenPage } from "./communityApi";
 import { useCreatorProfile } from "./creatorProfile";
+import { loaded } from "@revolt/common/lib/loaded";
 
 /**
  * "Their creations" on a profile: a row of equal tiles with the design's real
@@ -39,7 +40,8 @@ export default function CommunityCreations(props: {
     queryFn: () =>
       communityApi.creations(client(), props.userId).catch(() => []),
   }));
-  const items = () => creations.data ?? [];
+  // never `.data`: a pending read suspends the page (common/lib/loaded.ts)
+  const items = () => loaded(creations) ?? [];
   const openPage = () => hasOpenPage(page()?.creator);
   const image = (id: string) => communityStillUrl(instance.mediaUrl, id);
   const [all, setAll] = createSignal(false);
