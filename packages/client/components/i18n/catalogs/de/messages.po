@@ -35012,3 +35012,7 @@ msgstr "{0} Dateien sind größer als {maxSizeFormatted} und wurden nicht hinzug
 #: components/rtc/state.tsx
 msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
 msgstr "Du wurdest in einen anderen Sprachkanal verschoben, aber er konnte nicht geöffnet werden. Tritt ihm selbst bei."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "Spielt {plays} s, das Limit ist {seconds} s"

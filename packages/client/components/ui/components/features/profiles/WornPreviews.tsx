@@ -9,7 +9,6 @@ import { Avatar } from "../../design";
 import { AvatarDecoration } from "./AvatarDecoration";
 import { useDesignMotion } from "./NameplateMotion";
 import { ProfileEffect } from "./effects/ProfileEffect";
-import { EFFECT_DURATION_MS } from "./effects/effectIds";
 import { FramedCard } from "./frames/ProfileFrame";
 import { frameRoomOf } from "./frames/frameRoom";
 import { profileNameStyle } from "./profileNameStyle";
@@ -163,20 +162,24 @@ export function WornEffect(props: { look: UserStyle }) {
   const [playing, setPlaying] = createSignal(false);
   const [play, setPlay] = createSignal(0);
   let stage!: HTMLSpanElement;
+  let resting = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const start = () => {
+    clearTimeout(timer);
+    setPlaying(true);
+    setPlay((n) => n + 1);
+  };
+  // one play, as long as the file plays, a breath, then again while someone
+  // rests on it
+  const ended = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (resting) start();
+      else setPlaying(false);
+    }, 600);
+  };
 
   onMount(() => {
-    let resting = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const start = () => {
-      clearTimeout(timer);
-      setPlaying(true);
-      setPlay((n) => n + 1);
-      // one play, a breath, then again while someone rests on it
-      timer = setTimeout(() => {
-        if (resting) start();
-        else setPlaying(false);
-      }, EFFECT_DURATION_MS + 600);
-    };
     const rest = () => {
       if (resting) return;
       resting = true;
@@ -240,6 +243,7 @@ export function WornEffect(props: { look: UserStyle }) {
         file={props.look.effect_file}
         play={play()}
         idle={still()}
+        onEnd={ended}
       />
     </Stage>
   );

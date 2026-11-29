@@ -47,6 +47,7 @@ export type PackProblem =
   | "shape"
   | "frame-size"
   | "unreadable"
+  | "too-long"
   | "name";
 
 export type PackItem = {
@@ -62,6 +63,8 @@ export type PackItem = {
   include: boolean;
   width?: number;
   height?: number;
+  /** one play of an animated file, in ms; undefined for a still one */
+  length?: number;
 };
 
 /** The image type of a path, by its extension; undefined: not a design */
@@ -176,6 +179,14 @@ export function packProblem(
     Math.max(item.width, item.height) > designLimits(limits).dimension
   )
     return "dimension";
+  // the media server refuses a longer one, by this person's rank (owner,
+  // 2026-11-29: an 8 s effect was sent and refused with no word); a profile
+  // frame may play as long as it likes
+  if (item.length !== undefined && kind !== "frames") {
+    const { seconds, effectSeconds } = designLimits(limits);
+    const most = (kind === "effects" ? effectSeconds : seconds) * 1000;
+    if (item.length > most) return "too-long";
+  }
   return undefined;
 }
 
