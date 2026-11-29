@@ -1,15 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  PROFILE_SECTIONS,
   linkDomain,
   linkName,
   linkProblem,
   moveRow,
-  PROFILE_SECTIONS,
   profileLinkUrl,
   rowsToProfile,
   safeProfileLinks,
   sectionRows,
+  showsJoined,
   siteAddress,
   visibleSections,
 } from "./sections";
@@ -159,5 +160,14 @@ describe("profile sections", () => {
   it("shows the real site, whatever the rest of the address says", () => {
     expect(siteAddress("https://example.com/paypal.com")).toBe("example.com");
     expect(siteAddress("https://xn--pypal-4ve.com/")).toBe("xn--pypal-4ve.com");
+  });
+});
+
+describe("member since", () => {
+  it("shows wherever it sits in the order, and only while it is shown", () => {
+    // drawn last of all by the profile; the order only says it is there
+    expect(showsJoined(undefined)).toBe(true);
+    expect(showsJoined(["member_since", "about"])).toBe(true);
+    expect(showsJoined(["about", "links"])).toBe(false);
   });
 });

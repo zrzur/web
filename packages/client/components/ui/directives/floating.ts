@@ -16,6 +16,10 @@ import {
   insertMention,
   isMentionClick,
 } from "@revolt/keybinds/mention";
+import {
+  WARM_AFTER_MS,
+  warmProfileOf,
+} from "../components/features/profiles/warmProfile";
 import { applyTooltipName } from "../components/floating/tooltipName";
 import { addLongPressListener } from "./longPress";
 
@@ -270,7 +274,26 @@ export function floating(element: HTMLElement, accessor: Accessor<Props>) {
           element.style.userSelect = "none";
           element.addEventListener("click", onClick);
 
-          onCleanup(() => element.removeEventListener("click", onClick));
+          // a pointer resting on the name: load the card before the click
+          let warming: ReturnType<typeof setTimeout> | undefined;
+          const warm = (event: PointerEvent) => {
+            if (event.pointerType === "touch") return;
+            clearTimeout(warming);
+            warming = setTimeout(() => {
+              const user = accessor().userCard?.user;
+              if (user) warmProfileOf(user);
+            }, WARM_AFTER_MS);
+          };
+          const cool = () => clearTimeout(warming);
+          element.addEventListener("pointerenter", warm);
+          element.addEventListener("pointerleave", cool);
+
+          onCleanup(() => {
+            clearTimeout(warming);
+            element.removeEventListener("click", onClick);
+            element.removeEventListener("pointerenter", warm);
+            element.removeEventListener("pointerleave", cool);
+          });
         }
       },
     ),

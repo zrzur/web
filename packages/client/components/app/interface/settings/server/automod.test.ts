@@ -2,12 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import {
   draftProblem,
+  findPresetRule,
   INSULT_WORDS,
   INSULTS_RULE_ID,
   insultsRule,
   newRule,
   parseList,
+  PRESET_RULE_ID,
+  presetTrigger,
+  togglePreset,
   upsertRule,
+  withPresetAllow,
 } from "./automod";
 
 describe("AutoMod drafts", () => {
@@ -65,5 +70,60 @@ describe("the optional insults list", () => {
       words: INSULT_WORDS,
       allow: [],
     });
+  });
+});
+
+describe("commonly flagged words (Zrzur Shield)", () => {
+  const other = { ...newRule("MentionSpam", []), name: "Mentions" };
+
+  it("keeps every chosen preset in one blocking rule", () => {
+    let rules = togglePreset([other], "SexualContent", "Flagged words");
+    expect(rules).toHaveLength(2);
+    const rule = findPresetRule(rules)!;
+    expect(rule.id).toBe(PRESET_RULE_ID);
+    expect(rule.name).toBe("Flagged words");
+    expect(rule.actions.block).toBe(true);
+    expect(draftProblem(rule)).toBeUndefined();
+
+    rules = togglePreset(rules, "InsultsAndSlurs", "ignored");
+    expect(rules).toHaveLength(2);
+    expect(rules[0]).toBe(other);
+    // in the server's order, whatever order they were switched on in
+    expect(presetTrigger(findPresetRule(rules)!)).toEqual({
+      type: "Preset",
+      presets: ["InsultsAndSlurs", "SexualContent"],
+      allow: [],
+    });
+  });
+
+  it("keeps the actions and the allow list, and goes with the last preset", () => {
+    let rules = togglePreset([], "SevereProfanity", "Flagged words");
+    rules = [
+      withPresetAllow(
+        { ...rules[0], actions: { alert_channel: "C1", timeout_minutes: 10 } },
+        ["fine", "fine", "x".repeat(61)],
+      ),
+    ];
+    rules = togglePreset(rules, "InsultsAndSlurs", "Flagged words");
+    const rule = findPresetRule(rules)!;
+    expect(rule.actions).toEqual({ alert_channel: "C1", timeout_minutes: 10 });
+    expect(presetTrigger(rule)!.allow).toEqual(["fine"]);
+
+    rules = togglePreset(rules, "InsultsAndSlurs", "Flagged words");
+    rules = togglePreset(rules, "SevereProfanity", "Flagged words");
+    expect(rules).toEqual([]);
+  });
+
+  it("cuts the allow list to what the server takes", () => {
+    const [rule] = togglePreset([], "SexualContent", "Flagged words");
+    const words = Array.from({ length: 150 }, (_, n) => `word${n}`);
+    expect(presetTrigger(withPresetAllow(rule, words))!.allow).toHaveLength(
+      100,
+    );
+  });
+
+  it("is not a preset rule when it is any other rule", () => {
+    expect(presetTrigger(other)).toBeUndefined();
+    expect(findPresetRule([other])).toBeUndefined();
   });
 });

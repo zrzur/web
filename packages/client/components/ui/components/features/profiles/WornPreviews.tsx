@@ -9,12 +9,13 @@ import { Avatar } from "../../design";
 import { AvatarDecoration } from "./AvatarDecoration";
 import { useDesignMotion } from "./NameplateMotion";
 import { ProfileEffect } from "./effects/ProfileEffect";
-import { EFFECT_DURATION_MS } from "./effects/effectIds";
 import { FramedCard } from "./frames/ProfileFrame";
 import { frameRoomOf } from "./frames/frameRoom";
 import { profileNameStyle } from "./profileNameStyle";
 import {
   type UserStyle,
+  communityFileUrl,
+  communityStillUrl,
   hasOwnNameColour,
   isCommunityRef,
   nameStyle,
@@ -90,6 +91,39 @@ export function WornPlate(props: { look: UserStyle; wearer: Wearer }) {
   );
 }
 
+/**
+ * A nameplate in a square tile, among the first few on a profile: the whole
+ * plate at its own shape, as wide as the tile, never cropped (owner,
+ * 2026-11-29: "show it at its full size")
+ */
+export function WornPlateTile(props: { look: UserStyle }) {
+  const instance = useInstance();
+  const motion = useDesignMotion();
+  const url = () =>
+    motion()
+      ? communityFileUrl(instance.mediaUrl, props.look.nameplate_file)
+      : communityStillUrl(instance.mediaUrl, props.look.nameplate_file);
+  // the same square as the other worn designs, so the names under a row of
+  // tiles line up
+  return (
+    <Stage data-worn="plate" aria-hidden="true">
+      <Show when={url()}>
+        <PlateImage src={url()} alt="" draggable={false} loading="lazy" />
+      </Show>
+    </Stage>
+  );
+}
+
+const PlateImage = styled("img", {
+  base: {
+    display: "block",
+    width: "100%",
+    height: "auto",
+    maxHeight: "100%",
+    objectFit: "contain",
+  },
+});
+
 /** The decoration on the person's own avatar, as big as the tile allows */
 export function WornDecoration(props: { look: UserStyle; wearer: Wearer }) {
   const [width, ref] = useWidth();
@@ -128,20 +162,24 @@ export function WornEffect(props: { look: UserStyle }) {
   const [playing, setPlaying] = createSignal(false);
   const [play, setPlay] = createSignal(0);
   let stage!: HTMLSpanElement;
+  let resting = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const start = () => {
+    clearTimeout(timer);
+    setPlaying(true);
+    setPlay((n) => n + 1);
+  };
+  // one play, as long as the file plays, a breath, then again while someone
+  // rests on it
+  const ended = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (resting) start();
+      else setPlaying(false);
+    }, 600);
+  };
 
   onMount(() => {
-    let resting = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const start = () => {
-      clearTimeout(timer);
-      setPlaying(true);
-      setPlay((n) => n + 1);
-      // one play, a breath, then again while someone rests on it
-      timer = setTimeout(() => {
-        if (resting) start();
-        else setPlaying(false);
-      }, EFFECT_DURATION_MS + 600);
-    };
     const rest = () => {
       if (resting) return;
       resting = true;
@@ -205,6 +243,7 @@ export function WornEffect(props: { look: UserStyle }) {
         file={props.look.effect_file}
         play={play()}
         idle={still()}
+        onEnd={ended}
       />
     </Stage>
   );
@@ -394,8 +433,11 @@ const MiniCard = styled("div", {
     width: `${MINI_CARD}px`,
     overflow: "hidden",
     color: "var(--profile-ink, var(--z-fg-primary))",
-    background: "var(--profile-surface, var(--z-popover-bg))",
-    border: "1px solid var(--z-popover-border)",
+    // on a themed profile, the tint its panels use and its own line colour
+    // (a see-through card with the app's navy edge looked out of place)
+    background:
+      "var(--profile-panel, var(--profile-surface, var(--z-popover-bg)))",
+    border: "1px solid var(--profile-line, var(--z-popover-border))",
     borderRadius: "10px",
   },
 });

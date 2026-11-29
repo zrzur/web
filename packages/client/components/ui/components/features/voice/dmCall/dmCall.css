@@ -93,8 +93,7 @@
   transition: opacity 120ms ease-out;
 }
 .z-dmcall-stage:hover .z-dmcall-corner,
-.z-dmcall-corner:focus-within,
-.z-dmcall-stage:fullscreen .z-dmcall-corner {
+.z-dmcall-corner:focus-within {
   opacity: 1;
 }
 .z-dmcall-corner button {
@@ -122,23 +121,6 @@
   .z-dmcall-corner {
     transition: none;
   }
-}
-
-.z-dmcall-stage:fullscreen {
-  height: 100% !important;
-  padding: 24px;
-}
-
-/* full screen the browser would not give: the call fills the window */
-.z-dmcall-stage[data-filled] {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  height: 100% !important;
-  padding: 24px;
-}
-.z-dmcall-stage[data-filled] .z-dmcall-corner {
-  opacity: 1;
 }
 
 .z-dmcall-tiles {
@@ -766,4 +748,103 @@
     width: 44px;
     height: 44px;
   }
+}
+
+/* ---------- focus: one tile large, the others in a strip under it ---------- */
+
+/* as in a server voice room (callCard/CallFocus.tsx): a click on a tile
+   shows it large (a shared screen, most often); the others move to a strip
+   that the arrow above it hides or shows */
+.z-dmcall-focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.z-dmcall-tiles.z-dmcall-strip {
+  flex: 0 0 max(20%, 100px);
+  justify-content: safe center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.z-dmcall-tiles.z-dmcall-strip[data-hidden] {
+  display: none;
+}
+
+.z-dmcall-tiles.z-dmcall-strip > * {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+}
+
+.z-dmcall-tiles.z-dmcall-strip .vc_tile {
+  aspect-ratio: 16 / 9 !important;
+}
+
+.z-dmcall-tiles.z-dmcall-strip .z-dmcall-tile {
+  gap: 4px;
+  padding: 8px;
+}
+
+/* a person's tile shows them large on a click, as a camera's does */
+.z-dmcall-tile[data-focusable] {
+  cursor: pointer;
+}
+
+.z-dmcall-tile[data-focusable]:hover {
+  border-color: var(--z-border-strong);
+}
+
+.z-dmcall-phone .z-dmcall-focus {
+  padding: 8px 16px;
+}
+
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip,
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip[data-many] {
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+}
+
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip[data-hidden] {
+  display: none;
+}
+
+/* a phone: under a shared screen the people are small faces, all in view
+   (16:9 tiles were wider than the screen and cut off; owner, 2026-11-29) */
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip {
+  flex: 0 0 64px;
+  justify-content: safe center;
+  gap: 8px;
+}
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip > * {
+  height: 64px;
+  aspect-ratio: 1 / 1;
+}
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .vc_tile {
+  aspect-ratio: 1 / 1 !important;
+}
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .z-dmcall-tile {
+  padding: 4px;
+  border-radius: 16px;
+}
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .z-dmcall-name {
+  display: none;
+}
+.z-dmcall-phone .z-dmcall-tiles.z-dmcall-strip .z-dmcall-face svg {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* the stream's size and frame rate are for a computer's hover, not a phone */
+.z-dmcall-phone [data-screenshare-quality] {
+  display: none;
 }

@@ -27,6 +27,11 @@ import {
   FlowTitle,
 } from "./Flow";
 import { type MfaAsk, FlowMfaStep } from "./FlowMfaStep";
+import {
+  type AccountRestriction,
+  FlowRestricted,
+  isRestrictedSignIn,
+} from "./FlowRestricted";
 import { Fields, Form, SubmitButton } from "./Form";
 import { asksForCaptcha, loginCredentials } from "./loginStepUp";
 
@@ -46,6 +51,10 @@ export default function FlowLogin() {
   const [stepUp, setStepUp] = createSignal(false);
   // the second step, asked in this card (not a dialog over it)
   const [mfa, setMfa] = createSignal<MfaAsk>();
+  // a banned or suspended account: why, in this card
+  const [restricted, setRestricted] = createSignal<
+    { restriction?: AccountRestriction } | undefined
+  >();
   const askCode = (
     methods: MfaAsk["methods"],
     submit: MfaAsk["submit"],
@@ -93,6 +102,10 @@ export default function FlowLogin() {
     } catch (error) {
       // went back from the code step: the password form, quietly
       if (error === "Cancelled") return false;
+      if (isRestrictedSignIn(error)) {
+        setRestricted({ restriction: error.restriction });
+        return false;
+      }
       if (asksForCaptcha(error) && config.features.captcha.enabled)
         setStepUp(true);
       throw error;
@@ -208,6 +221,14 @@ export default function FlowLogin() {
         </>
       }
     >
+      <Match when={restricted()}>
+        {(shown) => (
+          <FlowRestricted
+            restriction={shown().restriction}
+            onBack={() => setRestricted(undefined)}
+          />
+        )}
+      </Match>
       <Match when={refused()}>
         <FlowTitle subtitle={<AgeRefusedText />}>
           <Trans>Sorry, we can't create your account</Trans>

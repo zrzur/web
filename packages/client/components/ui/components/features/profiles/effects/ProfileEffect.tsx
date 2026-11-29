@@ -8,10 +8,23 @@ import { useDesignMotion } from "../NameplateMotion";
 import { isCommunityRef } from "../userStyle";
 import { effectFileUrl } from "../userStyleExtras";
 
-import { EFFECT_DURATION_MS } from "./effectIds";
+import { animationLengthOf } from "@revolt/ui/components/utils/animationLength";
+
+import { effectPlayMs } from "./effectIds";
 
 /** Files fetched this session, so a second play asks for nothing */
 const files = new Map<string, Promise<Blob | undefined>>();
+/** How long each of those files plays, read once */
+const lengths = new WeakMap<Blob, Promise<number>>();
+
+function playLength(blob: Blob) {
+  let length = lengths.get(blob);
+  if (!length) {
+    length = animationLengthOf(blob).then(effectPlayMs);
+    lengths.set(blob, length);
+  }
+  return length;
+}
 const FILES_KEPT = 16;
 
 /**
@@ -56,6 +69,8 @@ export function ProfileEffect(props: {
   play?: number;
   /** Shown when nothing is playing */
   idle?: JSX.Element;
+  /** Called when a play has ended, after the file's own length */
+  onEnd?: () => void;
 }) {
   const instance = useInstance();
   const uploaded = () =>
@@ -65,7 +80,14 @@ export function ProfileEffect(props: {
       : undefined);
   return (
     <Show when={uploaded()} fallback={props.idle}>
-      {(url) => <FileEffect url={url()} play={props.play} idle={props.idle} />}
+      {(url) => (
+        <FileEffect
+          url={url()}
+          play={props.play}
+          idle={props.idle}
+          onEnd={props.onEnd}
+        />
+      )}
     </Show>
   );
 }
@@ -73,10 +95,16 @@ export function ProfileEffect(props: {
 /**
  * An uploaded effect. Browsers share one animation per image address, and a
  * finished one stays on its last frame, so each play gets its own object URL
- * and starts from the first frame. It is removed after the longest time an
- * effect may play, whatever the file says.
+ * and starts from the first frame. It is removed when one play of the file
+ * is over (its frames added up), never later than the longest an effect may
+ * play.
  */
-function FileEffect(props: { url: string; play?: number; idle?: JSX.Element }) {
+function FileEffect(props: {
+  url: string;
+  play?: number;
+  idle?: JSX.Element;
+  onEnd?: () => void;
+}) {
   const allowed = useEffectsAllowed();
   const [running, setRunning] = createSignal<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -98,8 +126,13 @@ function FileEffect(props: { url: string; play?: number; idle?: JSX.Element }) {
           .catch(() => undefined)
       : await effectFile(url);
     if (!blob || ask !== asked) return;
+    const length = await playLength(blob);
+    if (ask !== asked) return;
     setRunning(URL.createObjectURL(blob));
-    timer = setTimeout(stop, EFFECT_DURATION_MS);
+    timer = setTimeout(() => {
+      stop();
+      props.onEnd?.();
+    }, length);
   }
 
   createEffect(

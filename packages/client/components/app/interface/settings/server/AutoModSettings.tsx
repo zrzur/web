@@ -20,17 +20,23 @@ import {
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import {
+  type AutoModPreset,
   type TriggerType,
+  INSULTS_RULE_ID,
   MAX_RULES,
+  PRESETS,
   TRIGGER_TYPES,
   defaultTrigger,
   draftProblem,
+  findPresetRule,
   formatList,
-  newRule,
-  INSULTS_RULE_ID,
   insultsRule,
+  newRule,
   parseList,
+  presetTrigger,
+  togglePreset,
   upsertRule,
+  withPresetAllow,
 } from "./automod";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { useSaved } from "./savedNotice";
@@ -40,6 +46,12 @@ const ICONS: Record<TriggerType, IconName> = {
   MentionSpam: "at",
   LinkSpam: "link",
   RepeatedMessages: "copy",
+};
+
+const PRESET_ICONS: Record<AutoModPreset, IconName> = {
+  InsultsAndSlurs: "warning-octagon",
+  SexualContent: "eye-slash",
+  SevereProfanity: "chat-circle",
 };
 
 /**
@@ -135,6 +147,38 @@ export function AutoModSettings(props: { server: Server }) {
   const textChannels = () =>
     props.server.channels.filter((channel) => channel.type === "TextChannel");
 
+  /** The rules listed one by one: all but the one that holds the presets */
+  const listed = () => rules.data?.filter((rule) => !presetTrigger(rule));
+  const presetRule = () => findPresetRule(rules.data ?? []);
+  const chosenPresets = () => {
+    const rule = presetRule();
+    return rule ? (presetTrigger(rule)?.presets ?? []) : [];
+  };
+  const presetName = (preset: AutoModPreset) =>
+    ({
+      InsultsAndSlurs: t`Insults and slurs`,
+      SexualContent: t`Sexual content`,
+      SevereProfanity: t`Severe profanity`,
+    })[preset];
+  const presetDescription = (preset: AutoModPreset) =>
+    ({
+      InsultsAndSlurs: t`Insults, slurs and hateful names for people.`,
+      SexualContent: t`Sexual words and phrases.`,
+      SevereProfanity: t`The strongest swear words; mild cursing is fine.`,
+    })[preset];
+
+  /** Save the preset rule after a change, when it still has an action */
+  function savePresetRule(change: (rule: AutoModRule) => AutoModRule) {
+    const current = presetRule();
+    if (!current) return;
+    const next = change(structuredClone(unwrap(current)));
+    if (draftProblem(next) === "action") {
+      setError(t`Choose at least one action.`);
+      return;
+    }
+    void save(upsertRule(rules.data!, next));
+  }
+
   return (
     <>
       <SettingsSection
@@ -166,7 +210,7 @@ export function AutoModSettings(props: { server: Server }) {
               title={<Trans>Rules couldn't be loaded</Trans>}
             />
           </Match>
-          <Match when={!rules.data?.length}>
+          <Match when={!listed()?.length}>
             <SettingsRow
               icon={<Icon name="shield-check" size={20} />}
               title={<Trans>No rules yet</Trans>}
@@ -178,8 +222,8 @@ export function AutoModSettings(props: { server: Server }) {
               }
             />
           </Match>
-          <Match when={rules.data}>
-            <For each={rules.data}>
+          <Match when={listed()}>
+            <For each={listed()}>
               {(rule) => (
                 <SettingsRow
                   icon={<Icon name={ICONS[rule.trigger.type]} size={20} />}
@@ -217,8 +261,8 @@ export function AutoModSettings(props: { server: Server }) {
             title={<Trans>Arabic insults</Trans>}
             description={
               <Trans>
-                An optional list that blocks common Arabic insults. Switch it
-                on and it becomes a rule you can edit.
+                An optional list that blocks common Arabic insults. Switch it on
+                and it becomes a rule you can edit.
               </Trans>
             }
             control={(ids) => (
@@ -238,6 +282,126 @@ export function AutoModSettings(props: { server: Server }) {
             icon={<Icon name="warning-circle" size={20} />}
             title={<span role="alert">{error()}</span>}
           />
+        </Show>
+      </SettingsSection>
+
+      <SettingsSection
+        title={<Trans>Commonly flagged words (Zrzur Shield)</Trans>}
+        description={
+          <Trans>
+            Word lists kept by Zrzur Shield. They are checked in this server's
+            channels only, never in direct messages, and do only what you choose
+            here. Together they count as one rule.
+          </Trans>
+        }
+      >
+        <For each={PRESETS}>
+          {(preset) => (
+            <SettingsRow
+              data-testid={`automod-preset-${preset}`}
+              icon={<Icon name={PRESET_ICONS[preset]} size={20} />}
+              title={presetName(preset)}
+              description={presetDescription(preset)}
+              control={(ids) => (
+                <Toggle
+                  checked={chosenPresets().includes(preset)}
+                  disabled={
+                    !rules.data ||
+                    saving() ||
+                    (!presetRule() && rules.data.length >= MAX_RULES)
+                  }
+                  aria-labelledby={ids.labelId}
+                  onChange={() =>
+                    void save(
+                      togglePreset(
+                        rules.data!,
+                        preset,
+                        t`Commonly flagged words`,
+                      ),
+                    )
+                  }
+                />
+              )}
+            />
+          )}
+        </For>
+        <Show when={presetRule()}>
+          {(rule) => (
+            <>
+              <SettingsRow
+                title={<Trans>Block the message</Trans>}
+                description={
+                  <Trans>The member sees the rule's name as the reason.</Trans>
+                }
+                control={(ids) => (
+                  <Toggle
+                    checked={!!rule().actions.block}
+                    disabled={saving()}
+                    aria-labelledby={ids.labelId}
+                    onChange={() =>
+                      savePresetRule((r) => {
+                        r.actions.block = !r.actions.block;
+                        return r;
+                      })
+                    }
+                  />
+                )}
+              />
+              <PresetFields>
+                <Row>
+                  <FloatingSelect
+                    label={t`Send an alert to`}
+                    value={rule().actions.alert_channel ?? ""}
+                    onChange={(e) => {
+                      const value = e.currentTarget.value;
+                      savePresetRule((r) => {
+                        r.actions.alert_channel = value || null;
+                        return r;
+                      });
+                    }}
+                  >
+                    <MenuItem value="">{t`Off`}</MenuItem>
+                    <For each={textChannels()}>
+                      {(channel) => (
+                        <MenuItem value={channel.id}>#{channel.name}</MenuItem>
+                      )}
+                    </For>
+                  </FloatingSelect>
+                  <FloatingSelect
+                    label={t`Time out for`}
+                    value={String(rule().actions.timeout_minutes ?? 0)}
+                    onChange={(e) => {
+                      const value = Number(e.currentTarget.value);
+                      savePresetRule((r) => {
+                        r.actions.timeout_minutes = value || null;
+                        return r;
+                      });
+                    }}
+                  >
+                    <MenuItem value="0">{t`Off`}</MenuItem>
+                    <MenuItem value="1">{t`1 minute`}</MenuItem>
+                    <MenuItem value="10">{t`10 minutes`}</MenuItem>
+                    <MenuItem value="60">{t`1 hour`}</MenuItem>
+                    <MenuItem value="1440">{t`1 day`}</MenuItem>
+                    <MenuItem value="10080">{t`7 days`}</MenuItem>
+                  </FloatingSelect>
+                </Row>
+                <TextField
+                  label={t`Always allowed`}
+                  placeholder={t`Words that are fine, one per line`}
+                  rows={3}
+                  value={formatList(presetTrigger(rule())?.allow)}
+                  onChange={(e) => {
+                    const words = parseList(e.currentTarget.value);
+                    savePresetRule((r) => withPresetAllow(r, words));
+                  }}
+                />
+                <Hint>
+                  <Trans>Up to 100 words, each up to 60 letters.</Trans>
+                </Hint>
+              </PresetFields>
+            </>
+          )}
         </Show>
       </SettingsSection>
 
@@ -570,9 +734,7 @@ export function AutoModSettings(props: { server: Server }) {
             }}
             onClose={() => setRemoving(undefined)}
           >
-            <Trans>
-              "{rule().name}" stops filtering messages right away.
-            </Trans>
+            <Trans>"{rule().name}" stops filtering messages right away.</Trans>
           </ConfirmDialog>
         )}
       </Show>
@@ -585,6 +747,16 @@ const Fields = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "12px",
+    minWidth: 0,
+  },
+});
+
+const PresetFields = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    padding: "12px 16px 16px",
     minWidth: 0,
   },
 });

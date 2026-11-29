@@ -32,11 +32,16 @@ export default function CallRinging() {
   // another device ends the ring through the server (Answered). The
   // channel's member list is not used here: it can still show this account
   // in the previous call for a moment, which hid a real ring.
+  // Only a call this device is really in counts: one that dropped and gave
+  // up, or that moved to another device, keeps its channel here, and a new
+  // ring in that conversation was hidden (no card, no ringtone).
+  const inCallHere = (channelId: string) =>
+    voice.channel()?.id === channelId &&
+    ["CONNECTED", "CONNECTING", "RECONNECTING"].includes(voice.state());
   const incoming = createMemo(() =>
     ringState().incoming.filter(
       (ring) =>
-        voice.channel()?.id !== ring.channelId &&
-        !!client().channels.get(ring.channelId),
+        !inCallHere(ring.channelId) && !!client().channels.get(ring.channelId),
     ),
   );
 

@@ -3,6 +3,7 @@ import { describe, expect, it, test } from "vitest";
 import {
   applyChannelOrdering,
   categoriesToSave,
+  keepUnchanged,
   moveCategories,
   moveChannel,
   orderedCategories,
@@ -192,5 +193,49 @@ describe("moveCategories", () => {
       "x",
       "y",
     ]);
+  });
+});
+
+describe("keepUnchanged", () => {
+  const a = { id: "a" },
+    b = { id: "b" },
+    c = { id: "c" };
+  const cat = (id: string, channels: object[], title = id) => ({
+    id,
+    title,
+    channels,
+  });
+
+  test("the list built again with nothing changed is the same list", () => {
+    const before = [cat("one", [a, b]), cat("two", [c])];
+    const after = [cat("one", [a, b]), cat("two", [c])];
+    expect(keepUnchanged(before, after)).toBe(before);
+  });
+
+  test("only the category that changed is a new object", () => {
+    const before = [cat("one", [a, b]), cat("two", [c])];
+    const after = [cat("one", [a, b]), cat("two", [c, a])];
+    const kept = keepUnchanged(before, after);
+    expect(kept[0]).toBe(before[0]);
+    expect(kept[1]).toBe(after[1]);
+  });
+
+  test("a new name, a new order or a moved category is seen", () => {
+    const before = [cat("one", [a, b]), cat("two", [c])];
+    expect(
+      keepUnchanged(before, [cat("one", [b, a]), cat("two", [c])])[0],
+    ).not.toBe(before[0]);
+    expect(
+      keepUnchanged(before, [cat("one", [a, b], "One"), cat("two", [c])])[0],
+    ).not.toBe(before[0]);
+    const moved = keepUnchanged(before, [cat("two", [c]), cat("one", [a, b])]);
+    expect(moved).not.toBe(before);
+    expect(moved).toEqual([before[1], before[0]]);
+    expect(moved[0]).toBe(before[1]);
+  });
+
+  test("the first build is kept as it is", () => {
+    const first = [cat("one", [a])];
+    expect(keepUnchanged(undefined, first)).toBe(first);
   });
 });

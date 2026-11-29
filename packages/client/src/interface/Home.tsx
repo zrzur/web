@@ -44,7 +44,7 @@ export function HomePage() {
   const { t } = useLingui();
 
   const theme = createProfileTheme(
-    () => user()?.avatarURL,
+    () => undefined,
     () => user()?.id,
     () => themeColours(userStyleOf(user())),
   );

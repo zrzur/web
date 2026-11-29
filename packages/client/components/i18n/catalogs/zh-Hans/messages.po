@@ -28660,3 +28660,223 @@ msgstr "此服务器已有 {max} 个分类，已达到上限。"
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "此分类已有 {max} 个频道。请将频道放到其他分类中。"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "侮辱与歧视性称呼"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "色情内容"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "严重脏话"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "侮辱、歧视性称呼以及针对他人的仇恨称谓。"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "带有性意味的词语和短语。"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "最粗俗的脏话；轻微的粗口不受影响。"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "常见违规词语"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "常见违规词语（Zrzur Shield）"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "由 Zrzur Shield 维护的词语列表。只在本服务器的频道中检查，绝不检查私信，并且只执行你在这里选择的操作。它们合起来算作一条规则。"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "最多 100 个词，每个最多 60 个字符。"
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield 已拦截此链接：它是已知的诈骗链接。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "你的账号已被封禁"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "你的账号已被暂停"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "你的账号已关闭"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "Zrzur 因违反社区准则关闭了此账号。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "你暂时无法使用 Zrzur。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "你可以在 {0} 再次登录。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "此账号目前无法使用。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "有疑问？请写信至 <0>{SUPPORT}</0>。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "认为这是误判？请写信至 <0>{SUPPORT}</0>。每份申诉都由人工审核。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "认为这是误判？请写信至 <0>{SUPPORT}</0> 并附上上方的编号。每份申诉都由人工审核。"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "阅读社区准则"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "返回登录"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "对方接受你的消息后，你才能通话。"
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "在 iPhone 和 iPad 上，一旦离开浏览器，屏幕共享就会停止：Apple 会暂停后台的网页。共享时请保持 Zrzur 处于打开状态。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "测试通知"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "立即向此设备发送一条。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "已发送。几秒后会收到一条推送通知并替换它。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "测试通知已发送。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Zrzur 的通知已被阻止。请在浏览器的网站设置（地址旁的图标）或系统设置中允许通知，然后重试。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "此浏览器无法显示通知。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "无法显示通知。请检查系统设置中是否已为此浏览器开启通知。"
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "通知已开启。新消息会这样显示。"
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "推送正常：即使 Zrzur 已关闭，你也会收到通知。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "没有任何动画。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "仅在性能强的设备上，此为默认设置。此设备性能不足，因此动画保持关闭。"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "仅在性能强的设备上，此为默认设置。此设备性能足够，因此会播放动画。"
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "正在上传 {0}"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "“{0}”大小为 {fileSize}。你可以发送不超过 {maxSizeFormatted} 的文件。请缩小文件或改为分享链接。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} 个文件超过 {maxSizeFormatted}，未被添加。请缩小文件或改为分享链接。"
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "你被移到了另一个语音频道，但无法打开它。请自行加入。"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "播放 {plays} 秒，上限为 {seconds} 秒"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "闪烁过多"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "接近上限"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "安全"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "闪烁"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "在顶部"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "在中间"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "在底部"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "在整个画面"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "在浅色页面上"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "在深色页面上"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "{where}闪烁过多，第 {from} 到 {to} 秒{page}：超出安全上限 {percent}%。把这些变化放慢到每秒 3 次或更少，或缩小这部分。这能保护光敏性癫痫患者，因此对所有等级都一样。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "{where}的闪烁接近安全上限。可以通过，但再多一点就会被拒绝。"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "{where}闪烁过多，{from}–{to} 秒"

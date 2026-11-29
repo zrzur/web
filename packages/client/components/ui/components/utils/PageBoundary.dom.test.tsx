@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/solid";
-import { type JSX, createSignal, ErrorBoundary } from "solid-js";
+import { type JSX, createSignal, ErrorBoundary, Suspense } from "solid-js";
 import { render } from "solid-js/web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -116,5 +116,48 @@ describe("a page that could not be downloaded", () => {
     await tick();
     expect(note()).toBeUndefined();
     expect(document.querySelector('[data-testid="other"]')).not.toBeNull();
+  });
+});
+
+describe("a page still downloading", () => {
+  it("waits inside the app: the app around it stays, no first screen", async () => {
+    let finish: (() => void) | undefined;
+    const Page = lazy(
+      () =>
+        new Promise<{ default: () => JSX.Element }>((resolve) => {
+          finish = () =>
+            resolve({ default: () => <main data-testid="page">Designs</main> });
+        }),
+    );
+    i18n.loadAndActivate({ locale: "en", messages: {} });
+    const root = document.createElement("div");
+    document.body.append(root);
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          {/* the app's first screen (mount.tsx) */}
+          <Suspense fallback={<b data-testid="first-screen" />}>
+            <nav data-testid="server-list" />
+            <PageBoundary>
+              <Page />
+            </PageBoundary>
+          </Suspense>
+        </I18nProvider>
+      ),
+      root,
+    );
+    await tick();
+    expect(document.querySelector('[data-testid="first-screen"]')).toBeNull();
+    expect(
+      document.querySelector('[data-testid="server-list"]'),
+    ).not.toBeNull();
+    expect(document.querySelector('[data-testid="page"]')).toBeNull();
+
+    finish!();
+    await tick();
+    expect(document.querySelector('[data-testid="page"]')?.textContent).toBe(
+      "Designs",
+    );
+    expect(document.querySelector('[data-testid="first-screen"]')).toBeNull();
   });
 });

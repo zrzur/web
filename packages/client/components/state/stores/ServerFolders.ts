@@ -179,7 +179,8 @@ export class ServerFolders extends AbstractSyncedStore<
         ...folder,
         servers: folder.servers.filter((sid) => !claimed.has(sid)),
       })),
-      { id, name, servers: [...serverIds] },
+      // a new folder opens, showing the servers just put in it
+      { id, name, servers: [...serverIds], collapsed: false },
     ]);
 
     return id;
@@ -227,9 +228,15 @@ export class ServerFolders extends AbstractSyncedStore<
     this.#write(
       this.list().map((folder) => {
         if (folder.id === folderId) {
+          // the folder opens: a server dropped into a closed one vanished
+          // into it, out of sight (owner, 2026-11-29)
           return folder.servers.includes(serverId)
-            ? folder
-            : { ...folder, servers: [...folder.servers, serverId] };
+            ? { ...folder, collapsed: false }
+            : {
+                ...folder,
+                collapsed: false,
+                servers: [...folder.servers, serverId],
+              };
         }
 
         return {
@@ -259,6 +266,8 @@ export class ServerFolders extends AbstractSyncedStore<
 
         return {
           ...folder,
+          // the folder opens to show where the server landed
+          collapsed: false,
           servers: [
             ...servers.slice(0, index),
             serverId,

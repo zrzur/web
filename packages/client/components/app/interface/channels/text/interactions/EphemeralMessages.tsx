@@ -122,50 +122,55 @@ export function EphemeralMessages(props: {
               </Match>
               <Match when={entry.kind === "ephemeral" && entry}>
                 {(item) => (
-                  <BotMessage
-                    botId={item().message.author}
-                    at={item().at}
-                    edited={item().message.edited}
-                    header={header(
-                      interactionState.labels[item().message.interaction_id],
-                      item().message.author,
-                    )}
-                  >
-                    <Show when={item().message.content}>
-                      <Body>
-                        <Markdown content={item().message.content!} />
-                      </Body>
-                    </Show>
-                    <For each={item().message.embeds ?? []}>
-                      {(embed) => (
-                        <Embed
-                          embed={MessageEmbed.from(client(), {
-                            type: "Text",
-                            ...(embed as Record<string, unknown>),
-                          } as API.Embed)}
-                        />
+                  <OnlyYou data-only-you>
+                    <BotMessage
+                      botId={item().message.author}
+                      at={item().at}
+                      edited={item().message.edited}
+                      header={header(
+                        interactionState.labels[item().message.interaction_id],
+                        item().message.author,
                       )}
-                    </For>
-                    <MessageComponents
-                      blocks={item().message.components}
-                      channelId={props.channelId}
-                      messageId={item().message._id}
-                      serverId={props.serverId}
-                    />
-                    <Private>
-                      <Symbol size={14}>visibility</Symbol>
-                      <span>{t`Only you can see this`}</span>
-                      <span aria-hidden="true">·</span>
-                      <Dismiss
-                        type="button"
-                        onClick={() =>
-                          dismissEphemeral(props.channelId, item().message._id)
-                        }
-                      >
-                        {t`Dismiss message`}
-                      </Dismiss>
-                    </Private>
-                  </BotMessage>
+                    >
+                      <Show when={item().message.content}>
+                        <Body>
+                          <Markdown content={item().message.content!} />
+                        </Body>
+                      </Show>
+                      <For each={item().message.embeds ?? []}>
+                        {(embed) => (
+                          <Embed
+                            embed={MessageEmbed.from(client(), {
+                              type: "Text",
+                              ...(embed as Record<string, unknown>),
+                            } as API.Embed)}
+                          />
+                        )}
+                      </For>
+                      <MessageComponents
+                        blocks={item().message.components}
+                        channelId={props.channelId}
+                        messageId={item().message._id}
+                        serverId={props.serverId}
+                      />
+                      <Private>
+                        <Symbol size={14}>visibility</Symbol>
+                        <span>{t`Only you can see this`}</span>
+                        <span aria-hidden="true">·</span>
+                        <Dismiss
+                          type="button"
+                          onClick={() =>
+                            dismissEphemeral(
+                              props.channelId,
+                              item().message._id,
+                            )
+                          }
+                        >
+                          {t`Dismiss message`}
+                        </Dismiss>
+                      </Private>
+                    </BotMessage>
+                  </OnlyYou>
                 )}
               </Match>
             </Switch>
@@ -260,13 +265,29 @@ const ErrorText = styled("div", {
   },
 });
 
+/**
+ * A message only this person sees, marked as such at a glance: a light tint
+ * of the app's colour and a strip at its start (owner, 2026-11-29: it looked
+ * like any message, with one small line under it)
+ */
+const OnlyYou = styled("div", {
+  base: {
+    background: "color-mix(in srgb, var(--z-accent) 7%, transparent)",
+    borderInlineStart: "3px solid var(--z-accent)",
+    borderStartEndRadius: "8px",
+    borderEndEndRadius: "8px",
+    marginBlock: "2px",
+  },
+});
+
 const Private = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
     gap: "4px",
     fontSize: "12px",
-    color: "var(--z-fg-muted)",
+    color: "color-mix(in srgb, var(--z-accent) 55%, var(--z-fg-primary))",
+    "--z-icon-color": "currentColor",
   },
 });
 

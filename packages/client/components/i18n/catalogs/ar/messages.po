@@ -34848,3 +34848,223 @@ msgstr "في هذا السيرفر {max} فئة، وهذا أقصى حد له."
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "في هذه الفئة {max} قناة. ضع القناة في فئة أخرى."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "الشتائم والإهانات العنصرية"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "محتوى جنسي"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "الألفاظ النابية الشديدة"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "الشتائم والإهانات والألقاب التي تحقّر الناس."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "كلمات وعبارات جنسية."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "أقسى الشتائم والألفاظ النابية؛ الألفاظ الخفيفة مسموحة."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "الكلمات الشائع الإبلاغ عنها"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "الكلمات الشائع الإبلاغ عنها (درع زرزور)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "قوائم كلمات يحفظها درع زرزور. تُفحص في قنوات هذا السيرفر فقط، ولا تُفحص في الرسائل الخاصة أبدًا، ولا تفعل إلا ما تختاره هنا. وتُحسب معًا قاعدة واحدة."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "حتى 100 كلمة، وكل كلمة حتى 60 حرفًا."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "حجب درع زرزور هذا الرابط: إنه معروف بالاحتيال."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "حسابك محظور"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "حسابك موقوف"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "حسابك مغلق"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "أغلقت زرزور هذا الحساب لمخالفته إرشادات المجتمع."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "لا يمكنك استخدام زرزور لفترة."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "يمكنك تسجيل الدخول من جديد في {0}."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "لا يمكن استخدام هذا الحساب الآن."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "لديك سؤال؟ اكتب إلى <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "تظن أن هذا خطأ؟ اكتب إلى <0>{SUPPORT}</0>. يراجع شخص كل اعتراض."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "تظن أن هذا خطأ؟ اكتب إلى <0>{SUPPORT}</0> مع المرجع أعلاه. يراجع شخص كل اعتراض."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "اقرأ إرشادات المجتمع"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "يمكنك الاتصال بعد أن يقبل رسالتك."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "على iPhone وiPad تتوقف مشاركة الشاشة بمجرد مغادرة المتصفح، لأن Apple توقف صفحات الويب في الخلفية. أبقِ Zrzur مفتوحًا أثناء المشاركة."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "إشعار تجريبي"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "أرسل إشعارًا إلى هذا الجهاز الآن."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "تم الإرسال. خلال ثوانٍ يصل إشعار فوري ويحل محله."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "تم إرسال الإشعار التجريبي."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "الإشعارات محظورة لـ Zrzur. اسمح بها من إعدادات الموقع في المتصفح (الأيقونة بجانب العنوان) أو من إعدادات النظام، ثم حاول مرة أخرى."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "هذا المتصفح لا يستطيع عرض الإشعارات."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "تعذّر عرض الإشعار. تأكد من تفعيل الإشعارات لهذا المتصفح في إعدادات النظام."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "الإشعارات مفعّلة. هكذا ستظهر الرسالة الجديدة."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "الإشعارات الفورية تعمل: تصلك الإشعارات حتى عندما يكون Zrzur مغلقًا."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "لا شيء يتحرك."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد الافتراضي. هذا الجهاز ليس قويًا بما يكفي، لذا تبقى الحركات متوقفة."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد الافتراضي. هذا الجهاز قوي بما يكفي، لذا تعمل الحركات."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "جارٍ رفع {0}"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "\"{0}\" حجمه {fileSize}. يمكنك إرسال ملفات حتى {maxSizeFormatted}. صغّر حجمه أو شارك رابطًا إليه بدلًا من ذلك."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "نُقلت إلى قناة صوتية أخرى، لكن تعذّر فتحها. انضم إليها بنفسك."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "مدته {plays} ث، والحد المسموح {seconds} ث"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "يومض أكثر من اللازم"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "قريب من الحد"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "آمن"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "الوميض"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "في الأعلى"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "في المنتصف"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "في الأسفل"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "في كل الصورة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "على خلفية فاتحة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "على خلفية داكنة"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "يومض أكثر من اللازم {where}، من الثانية {from} إلى {to} {page}: أعلى من حد الأمان بنسبة {percent}%. خفّف هذه التغيّرات إلى 3 في الثانية أو أقل، أو صغّر هذا الجزء. هذا يحمي المصابين بالصرع الضوئي، لذلك هو نفسه لكل الرتب."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "يومض قريبًا من حد الأمان {where}. مقبول، لكن أكثر بقليل سيُرفض."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "يومض أكثر من اللازم {where}، {from}–{to} ث"

@@ -1,5 +1,6 @@
 import { type CommunityKind, artFit } from "../communityApi";
 
+import { type FlashResult } from "./flashCheck";
 import { type FrameCover } from "./frameCheck";
 import { STUDIO_SPECS } from "./studioModel";
 
@@ -18,6 +19,8 @@ export type FileFacts = {
   overFace?: number;
   /** profile frames: what is drawn over the card's content */
   frameCover?: FrameCover;
+  /** the media server's flash check, run in the browser on a moving file */
+  flash?: FlashResult;
 };
 
 export type CheckState = "ok" | "warn" | "fail";
@@ -28,7 +31,8 @@ export type FileCheckId =
   | "weight"
   | "transparent"
   | "safe"
-  | "motion";
+  | "motion"
+  | "flash";
 
 export type FileCheck = {
   id: FileCheckId;
@@ -44,6 +48,9 @@ export type FileCheck = {
     | "too-solid"
     | "still"
     | "video"
+    // flashing: over the limit, or close to it
+    | "flashing"
+    | "flash-near"
     // profile frames
     | "frame-size"
     | "frame-moves"
@@ -51,6 +58,19 @@ export type FileCheck = {
     | "covers-name"
     | "covers-text";
 };
+
+/** A file flashing over this share of the limit is told it is close */
+export const FLASH_NEAR = 0.8;
+
+/** The flash row: every moving file the browser could check */
+function flashCheck(facts: FileFacts): FileCheck | undefined {
+  const flash = facts.flash;
+  if (!flash) return undefined;
+  if (flash.over) return { id: "flash", state: "fail", reason: "flashing" };
+  if (flash.area >= flash.limit * FLASH_NEAR)
+    return { id: "flash", state: "warn", reason: "flash-near" };
+  return { id: "flash", state: "ok" };
+}
 
 /** Art over this share of the avatar hides the face */
 export const FACE_COVER_LIMIT = 0.08;
@@ -125,6 +145,8 @@ export function fileChecks(kind: CommunityKind, facts: FileFacts): FileCheck[] {
       reason: still ? "still" : undefined,
     });
   }
+  const flash = flashCheck(facts);
+  if (flash) checks.push(flash);
   return checks;
 }
 
@@ -160,6 +182,8 @@ function frameChecks(facts: FileFacts): FileCheck[] {
     state: "ok",
     reason: facts.animated ? "frame-moves" : undefined,
   });
+  const flash = flashCheck(facts);
+  if (flash) checks.push(flash);
   return checks;
 }
 

@@ -36,8 +36,21 @@ const Base = styled("div", {
   },
   variants: {
     unread: {
-      // the one place the list uses the action colour: where you left off
-      true: { "--line": "var(--z-accent)" },
+      // the one place the list uses the action colour: where you left off;
+      // the line draws itself out from "New", and the word fades in
+      true: {
+        "--line": "var(--z-accent)",
+        "&::before": {
+          transformOrigin: "100% 50%",
+          animation: "zLineGrow 360ms cubic-bezier(0.2, 0, 0, 1) both",
+        },
+        "[dir=rtl] &::before": { transformOrigin: "0% 50%" },
+        "& > div": { animation: "zFadeIn 300ms 120ms ease-out both" },
+        _motionReduce: {
+          "&::before": { animation: "none" },
+          "& > div": { animation: "none" },
+        },
+      },
       false: {},
     },
   },

@@ -7,6 +7,7 @@ import {
   clampDisplayMediaOptions,
   isCaptureBlocked,
   isShareCancelled,
+  orientToFrame,
   publishOptions,
   publishSafeQuality,
   republishCodec,
@@ -402,5 +403,22 @@ describe("probeSteadyShare", () => {
     await m.probeSteadyShare();
     const q = m.screenShareQualities(free)["720p30"]!;
     expect(q.degradationPreference).toBe("maintain-framerate");
+  });
+});
+
+describe("a quality turned to the shared screen's shape", () => {
+  it("an upright screen (a phone) gets the box upright", () => {
+    expect(orientToFrame(1280, 720, { width: 332, height: 720 })).toEqual([
+      720, 1280,
+    ]);
+  });
+  it("a wide screen keeps it", () => {
+    expect(orientToFrame(1280, 720, { width: 1920, height: 1080 })).toEqual([
+      1280, 720,
+    ]);
+  });
+  it("the source's own size, or no size known, is left alone", () => {
+    expect(orientToFrame(0, 0, { width: 332, height: 720 })).toEqual([0, 0]);
+    expect(orientToFrame(1280, 720)).toEqual([1280, 720]);
   });
 });

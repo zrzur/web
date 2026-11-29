@@ -28660,3 +28660,223 @@ msgstr "Este servidor ya tiene {max} categorías, el máximo que puede tener."
 #: components/i18n/errors.tsx
 msgid "This category has {max} channels already. Put the channel in another category."
 msgstr "Esta categoría ya tiene {max} canales. Pon el canal en otra categoría."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults and slurs"
+msgstr "Insultos e injurias"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual content"
+msgstr "Contenido sexual"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Severe profanity"
+msgstr "Groserías graves"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Insultos, injurias y apelativos de odio hacia las personas."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Sexual words and phrases."
+msgstr "Palabras y frases sexuales."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "Las palabrotas más fuertes; las groserías leves se permiten."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words"
+msgstr "Palabras señaladas con frecuencia"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Palabras señaladas con frecuencia (Zrzur Shield)"
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Listas de palabras que mantiene Zrzur Shield. Solo se revisan en los canales de este servidor, nunca en mensajes directos, y solo hacen lo que elijas aquí. Juntas cuentan como una regla."
+
+#: components/app/interface/settings/server/AutoModSettings.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "Hasta 100 palabras, de hasta 60 letras cada una."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur Shield blocked this link: it is known for scams."
+msgstr "Zrzur Shield bloqueó este enlace: se sabe que se usa para estafas."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "Tu cuenta está bloqueada"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "Tu cuenta está suspendida"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "Tu cuenta está cerrada"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "Zrzur cerró esta cuenta por incumplir las Normas de la comunidad."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "No puedes usar Zrzur durante un tiempo."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "Podrás volver a iniciar sesión el {0}."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "Esta cuenta no se puede usar ahora mismo."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "¿Preguntas? Escribe a <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "¿Crees que es un error? Escribe a <0>{SUPPORT}</0>. Una persona revisa cada apelación."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "¿Crees que es un error? Escribe a <0>{SUPPORT}</0> con la referencia de arriba. Una persona revisa cada apelación."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "Leer las Normas de la comunidad"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "Volver a iniciar sesión"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "Podrás llamar cuando acepte tu mensaje."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "En iPhone y iPad, compartir pantalla se detiene en cuanto sales del navegador: Apple pausa las páginas web en segundo plano. Mantén Zrzur abierto mientras compartes."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "Notificación de prueba"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "Envía una a este dispositivo ahora."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "Enviada. En unos segundos llega una notificación push que la sustituye."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "Notificación de prueba enviada."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Las notificaciones están bloqueadas para Zrzur. Permítelas en los ajustes del sitio de tu navegador (el icono junto a la dirección) o en los ajustes de tu sistema e inténtalo de nuevo."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "Este navegador no puede mostrar notificaciones."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "No se pudo mostrar la notificación. Comprueba que las notificaciones de este navegador estén activadas en los ajustes de tu sistema."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "Las notificaciones están activadas. Así se verá un mensaje nuevo."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "Push funciona: las notificaciones te llegan incluso con Zrzur cerrado."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "Nada se mueve."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "Solo en dispositivos potentes, la opción predeterminada. Este dispositivo no es lo bastante potente, así que las animaciones siguen desactivadas."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "Solo en dispositivos potentes, la opción predeterminada. Este dispositivo es lo bastante potente, así que las animaciones se reproducen."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "Subiendo {0}"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "\"{0}\" ocupa {fileSize}. Puedes enviar archivos de hasta {maxSizeFormatted}. Hazlo más pequeño o comparte un enlace en su lugar."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} archivos superan {maxSizeFormatted} y no se añadieron. Hazlos más pequeños o comparte enlaces en su lugar."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "Te movieron a otro canal de voz, pero no se pudo abrir. Únete tú mismo."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Plays {plays} s, the limit is {seconds} s"
+msgstr "Dura {plays} s, el límite es {seconds} s"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much"
+msgstr "Parpadea demasiado"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Close to the limit"
+msgstr "Cerca del límite"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Safe"
+msgstr "Seguro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashing"
+msgstr "Parpadeo"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the top"
+msgstr "arriba"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "in the middle"
+msgstr "en el centro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "at the bottom"
+msgstr "abajo"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "across the picture"
+msgstr "en toda la imagen"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a light page"
+msgstr "sobre fondo claro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "on a dark page"
+msgstr "sobre fondo oscuro"
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes too much {where}, from {from} to {to} s {page}: {percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank."
+msgstr "Parpadea demasiado {where}, de {from} a {to} s {page}: un {percent} % por encima del límite de seguridad. Haz esos cambios más lentos, 3 por segundo o menos, o esa parte más pequeña. Protege a las personas con epilepsia fotosensible, así que es igual para todos los rangos."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "It flashes close to the safety limit {where}. It passes, but a little more would be refused."
+msgstr "Parpadea cerca del límite de seguridad {where}. Pasa, pero un poco más sería rechazado."
+
+#: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+msgid "Flashes too much {where}, {from}–{to} s"
+msgstr "Parpadea demasiado {where}, {from}–{to} s"

@@ -21,15 +21,34 @@ vi.mock("./AvatarDecoration", () => ({
 vi.mock("./frames/ProfileFrame", () => ({
   FramedCard: (props: { children: JSX.Element }) => <>{props.children}</>,
 }));
-// an animated file is not played in jsdom: the play is marked only
+// an animated file is not played in jsdom: the play is marked, and it ends
+// after `effectLength`, as the real one does after its file's own length
+let effectLength = 4000;
 vi.mock("./effects/ProfileEffect", async () => {
-  const { Show } = await import("solid-js");
+  const { Show, createEffect, on, onCleanup } = await import("solid-js");
   return {
-    ProfileEffect: (props: { effect?: string; idle?: unknown }) => (
-      <Show when={motion && props.effect} fallback={props.idle as never}>
-        <i data-testid="profile-effect" data-effect={props.effect} />
-      </Show>
-    ),
+    ProfileEffect: (props: {
+      effect?: string;
+      idle?: unknown;
+      play?: number;
+      onEnd?: () => void;
+    }) => {
+      createEffect(
+        on(
+          () => [props.effect, props.play] as const,
+          ([effect]) => {
+            if (!motion || !effect) return;
+            const timer = setTimeout(() => props.onEnd?.(), effectLength);
+            onCleanup(() => clearTimeout(timer));
+          },
+        ),
+      );
+      return (
+        <Show when={motion && props.effect} fallback={props.idle as never}>
+          <i data-testid="profile-effect" data-effect={props.effect} />
+        </Show>
+      );
+    },
   };
 });
 
@@ -38,6 +57,7 @@ let seen: ((entries: { isIntersecting: boolean }[]) => void) | undefined;
 
 beforeEach(() => {
   vi.useFakeTimers();
+  effectLength = 4000;
   motion = true;
   document.body.innerHTML = '<div id="root"></div>';
   seen = undefined;
@@ -97,6 +117,17 @@ describe("an effect in its Wearing tile", () => {
     expect(tile.playing()).toBe(true);
     tile.tile.dispatchEvent(new Event("pointerleave"));
     vi.advanceTimersByTime(4700);
+    expect(tile.playing()).toBe(false);
+  });
+
+  // owner, 2026-11-29: an 8 s effect was cut off after 4 s
+  it("plays an effect for as long as its file plays", () => {
+    effectLength = 8000;
+    const tile = mountEffect();
+    seen?.([{ isIntersecting: true }]);
+    vi.advanceTimersByTime(4700);
+    expect(tile.playing()).toBe(true);
+    vi.advanceTimersByTime(4000);
     expect(tile.playing()).toBe(false);
   });
 

@@ -234,7 +234,12 @@ const Layout = styled("div", {
 const Kinds = styled("nav", {
   base: {
     position: "sticky",
+    // under the page's top bar while that one stays at the top (Stage.tsx)
     top: "64px",
+    // below 900 px the top bar scrolls away with the page (Stage.tsx): the
+    // kinds kept 64 px from the top, and the designs showed through the
+    // gap above them (owner, 2026-11-29)
+    "@media (max-width: 899px)": { top: 0 },
     zIndex: 3,
     display: "flex",
     gap: "4px 24px",

@@ -41,8 +41,16 @@ vi.mock("@revolt/markdown/users", () => ({
   useUsers: (ids: () => string[]) => () =>
     ids().map((id) => ({ username: `name-${id}` })),
 }));
+// members' ranks on the fake server (lower is higher up)
+const ranks = new Map<string, number>();
 vi.mock("@revolt/client", () => ({
-  useClient: () => () => ({ user: { id: "me" } }),
+  useClient: () => () => ({
+    user: { id: "me" },
+    serverMembers: {
+      getByKey: ({ user }: { user: string }) =>
+        ranks.has(user) ? { ranking: ranks.get(user) } : undefined,
+    },
+  }),
 }));
 vi.mock("@revolt/i18n", () => ({
   useError: () => (err: unknown) => `plain: ${String(err)}`,
@@ -79,7 +87,10 @@ import StagePanel from "./StagePanel";
 
 type State = { topic?: string; speakers: string[]; hands: string[] };
 
-function fakeChannel(moderator: boolean) {
+function fakeChannel(
+  moderator: boolean,
+  permissions = ["MuteMembers", "MoveMembers"],
+) {
   const [stage, setStage] = createSignal<State>({ speakers: [], hands: [] });
   const participants = new ReactiveMap<string, unknown>([
     ["me", {}],
@@ -94,7 +105,8 @@ function fakeChannel(moderator: boolean) {
     id: "stage-1",
     stage,
     voiceParticipants: participants,
-    havePermission: (name: string) => moderator && name === "MuteMembers",
+    server: { id: "server-1", ownerId: "owner" },
+    havePermission: (name: string) => moderator && permissions.includes(name),
     raiseHand: vi.fn(async () =>
       setStage((s) => ({ ...s, hands: [...s.hands, "me"] })),
     ),
@@ -136,6 +148,7 @@ const action = (name: string) =>
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 beforeEach(() => {
+  ranks.clear();
   i18n.loadAndActivate({ locale: "en", messages: {} });
   document.body.replaceChildren(document.createElement("div"));
 });
@@ -201,6 +214,39 @@ describe("stage panel, moderator", () => {
     expect(
       document.querySelector('[data-stage-speaker="asker"]'),
     ).not.toBeNull();
+  });
+
+  it("offers no button the server would refuse for a higher rank", () => {
+    const { channel, setStage } = fakeChannel(true);
+    ranks.set("me", 5);
+    ranks.set("host", 1); // above me
+    ranks.set("asker", 2); // above me too
+    setStage({ speakers: ["host"], hands: ["asker"] });
+    mount(channel);
+    // still shown, so the moderator sees who asks and who speaks
+    const hand = document.querySelector('[data-stage-hand="asker"]')!;
+    expect(hand.textContent).toContain("name-asker");
+    expect(hand.querySelectorAll("button")).toHaveLength(0);
+    const speaker = document.querySelector('[data-stage-speaker="host"]')!;
+    expect(speaker.querySelectorAll("button")).toHaveLength(0);
+  });
+
+  it("acts on a lower rank", () => {
+    const { channel, setStage } = fakeChannel(true);
+    ranks.set("me", 1);
+    ranks.set("asker", 4);
+    setStage({ speakers: [], hands: ["asker"] });
+    mount(channel);
+    const hand = document.querySelector('[data-stage-hand="asker"]')!;
+    expect(hand.querySelectorAll("button")).toHaveLength(2);
+  });
+
+  it("has no Close the stage without Move Members", () => {
+    // closing takes everyone out of the call: the server wants both
+    const { channel } = fakeChannel(true, ["MuteMembers"]);
+    mount(channel);
+    expect(action("end")).toBeNull();
+    expect(action("speak")).not.toBeNull();
   });
 
   it("sets the topic", async () => {

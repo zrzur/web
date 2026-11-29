@@ -1,10 +1,11 @@
-import { Match, Show, Switch } from "solid-js";
+import { Match, Show, Suspense, Switch } from "solid-js";
 
 import { File, ImageEmbed, Message, VideoEmbed } from "@zrzur/sdk/solid";
 import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { MessageContextMenu, useMessage } from "@revolt/app";
+import { lazy } from "@revolt/common/lib/lazyPart";
 import {
   isAnimatedPicture,
   pictureShown,
@@ -19,10 +20,30 @@ import { SizedContent, Spoiler } from "@revolt/ui/components/utils";
 
 import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
-import { MediaPlayer } from "./MediaPlayer";
+import { MediaPlayer } from "./LazyMediaPlayer";
 import { TextFile } from "./TextFile";
-import { VoiceMessage } from "./VoiceMessage";
-import { isVoiceMessageName, playableVoiceSrc } from "./voice";
+import { isVoiceMessageName, playableVoiceSrc } from "./voiceName";
+
+/**
+ * The voice note and song player loads when one is on screen, not with the
+ * app: it took the app's first download over its limit for 26.3.3
+ */
+const VoiceMessage = lazy(() =>
+  import("./VoiceMessage").then((module) => ({
+    default: module.VoiceMessage,
+  })),
+);
+
+/** The player's own pill while its code arrives: nothing moves after */
+const VoicePlaceholder = styled("div", {
+  base: {
+    width: "min(320px, 100%)",
+    height: "48px",
+    borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle)",
+    background: "var(--z-bg-raised)",
+  },
+});
 
 /**
  * List of attachments
@@ -81,21 +102,23 @@ export function Attachment(props: { file: File; message?: Message }) {
             props.file.metadata.type === "File")
         }
       >
-        <VoiceMessage
-          // the AAC copy where the browser can't play the recording
-          src={playableVoiceSrc(props.file.originalUrl, {
-            contentType: props.file.contentType,
-            name: props.file.filename,
-          })}
-          channelId={props.message?.channelId}
-          contextMenu={() => (
-            <MessageContextMenu
-              message={props.message}
-              reactPicker={reactPicker}
-              file={props.file}
-            />
-          )}
-        />
+        <Suspense fallback={<VoicePlaceholder aria-hidden="true" />}>
+          <VoiceMessage
+            // the AAC copy where the browser can't play the recording
+            src={playableVoiceSrc(props.file.originalUrl, {
+              contentType: props.file.contentType,
+              name: props.file.filename,
+            })}
+            channelId={props.message?.channelId}
+            contextMenu={() => (
+              <MessageContextMenu
+                message={props.message}
+                reactPicker={reactPicker}
+                file={props.file}
+              />
+            )}
+          />
+        </Suspense>
       </Match>
       <Match when={props.file.metadata.type === "Image"}>
         <SizedContent
@@ -118,7 +141,15 @@ export function Attachment(props: { file: File; message?: Message }) {
           >
             <img
               alt={props.file.filename ?? ""}
-              class={css({ cursor: "pointer" })}
+              class={arrivingPicture}
+              // the picture fades in once it has arrived, from the grey of
+              // its place (owner, 2026-11-29); a failed one shows at once
+              onLoad={(event) =>
+                event.currentTarget.setAttribute("data-loaded", "")
+              }
+              onError={(event) =>
+                event.currentTarget.setAttribute("data-loaded", "")
+              }
               onClick={() =>
                 openModal({
                   type: "image_viewer",
@@ -163,23 +194,25 @@ export function Attachment(props: { file: File; message?: Message }) {
       </Match>
       <Match when={props.file.metadata.type === "Audio"}>
         {/* songs and other audio share the voice note's look */}
-        <VoiceMessage
-          src={props.file.originalUrl}
-          title={props.file.filename ?? ""}
-          detail={props.file.humanReadableSize}
-          download={props.file.originalUrl}
-          channelId={props.message?.channelId}
-          // a real waveform needs the whole file; skip it for big files,
-          // and for every file while saving data
-          decode={!saveData() && (props.file.size ?? 0) <= 15_000_000}
-          contextMenu={() => (
-            <MessageContextMenu
-              message={props.message}
-              reactPicker={reactPicker}
-              file={props.file}
-            />
-          )}
-        />
+        <Suspense fallback={<VoicePlaceholder aria-hidden="true" />}>
+          <VoiceMessage
+            src={props.file.originalUrl}
+            title={props.file.filename ?? ""}
+            detail={props.file.humanReadableSize}
+            download={props.file.originalUrl}
+            channelId={props.message?.channelId}
+            // a real waveform needs the whole file; skip it for big files,
+            // and for every file while saving data
+            decode={!saveData() && (props.file.size ?? 0) <= 15_000_000}
+            contextMenu={() => (
+              <MessageContextMenu
+                message={props.message}
+                reactPicker={reactPicker}
+                file={props.file}
+              />
+            )}
+          />
+        </Suspense>
       </Match>
       <Match when={props.file.metadata.type === "File"}>
         <AttachmentContainer dynamic="shrink">
@@ -195,3 +228,14 @@ export function Attachment(props: { file: File; message?: Message }) {
     </Switch>
   );
 }
+
+/** A picture in a message: hidden until it arrives, then fading in */
+const arrivingPicture = css({
+  cursor: "pointer",
+  opacity: 0,
+  "&[data-loaded]": {
+    opacity: 1,
+    animation: "zImageIn 280ms cubic-bezier(0.2, 0, 0, 1)",
+  },
+  _motionReduce: { "&[data-loaded]": { animation: "none" } },
+});

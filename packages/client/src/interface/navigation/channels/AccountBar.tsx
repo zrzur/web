@@ -966,7 +966,14 @@ const controlButton = cva({
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-icon-neutral)",
     cursor: "pointer",
-    transition: "background-color 0.12s ease, color 0.12s ease",
+    transition:
+      "background-color 0.12s ease, color 0.12s ease, transform 0.1s ease",
+    "&:active:not(:disabled)": { transform: "scale(0.92)" },
+    // a new icon (muted, deafened) arrives with a small turn
+    "& > .z-icon": {
+      animation: "zIconSwap 240ms cubic-bezier(0.3, 1.45, 0.55, 1) both",
+      _motionReduce: { animation: "none" },
+    },
 
     // colour only, no shape behind the icon
     _hover: {

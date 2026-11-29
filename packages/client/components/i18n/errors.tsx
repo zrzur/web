@@ -390,6 +390,9 @@ export function useError() {
           return t`This server's AutoMod blocked your message.`;
         return t`This server's AutoMod blocked your message: ${rule}`;
       }
+      if ((err.type as string) === "BlockedLink") {
+        return t`Zrzur Shield blocked this link: it is known for scams.`;
+      }
       if ((err.type as string) === "RulesNotAccepted") {
         return t`Accept the server rules before you write here.`;
       }
@@ -756,10 +759,21 @@ export function useError() {
  * @param error Anything thrown
  * @returns One or more lines, or undefined if there is nothing to add
  */
+/**
+ * The title of an error written in plain words with a name of its own
+ * (`error.name = t\`File too large\``), if it has one
+ */
+export function errorTitle(error: unknown): string | undefined {
+  if (!isTranslatedMessage(error)) return undefined;
+  const name = error.name?.trim();
+  return name && name !== "Error" ? name : undefined;
+}
+
 export function errorDetails(error: unknown): string | undefined {
   // plain words over a technical cause: the cause is the detail
-  if (isTranslatedMessage(error) && error.cause !== undefined) {
-    return errorDetails(error.cause);
+  if (isTranslatedMessage(error)) {
+    // plain words alone: nothing technical to add ("Details" repeated them)
+    return error.cause === undefined ? undefined : errorDetails(error.cause);
   }
   const clean = cleanError(error);
   if (typeof clean === "string") {

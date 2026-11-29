@@ -19,6 +19,13 @@ import { callInputLevel } from "./inputLevel";
  *
  * A short hold keeps the ring through the gaps between words. Where the
  * browser gives no level, the server's word is used, as before.
+ *
+ * 2026-11-28 (owner: "the other person never gets a ring"): a receiver
+ * whose packets carry no level, or whose packet times don't match this
+ * page's clock, was read as silence for good, and the server's word was
+ * never used. Now a packet is fresh when its RTP timestamp moved since the
+ * last read (no clock to compare), and a receiver that has never given a
+ * level falls back to the server.
  */
 
 /** How often the levels are read */
@@ -33,6 +40,47 @@ export const LOCAL_THRESHOLD_DB = -50;
 const FRESH_MS = 300;
 
 type Receiver = Pick<RTCRtpReceiver, "getSynchronizationSources">;
+
+/** What one receiver said at the last read */
+export type PacketMemory = {
+  /** RTP timestamp of each source at the last read, by source */
+  rtp: Map<number, number>;
+  /** The receiver has given a level at least once */
+  levels: boolean;
+};
+
+export const packetMemory = (): PacketMemory => ({
+  rtp: new Map(),
+  levels: false,
+});
+
+/**
+ * The level of the packets that arrived since the last read (the loudest
+ * source), or undefined when none did. A packet is new when its RTP
+ * timestamp moved: no clock of the page to agree with. `memory.levels`
+ * says whether this receiver gives levels at all.
+ */
+export function freshLevel(
+  receiver: Receiver,
+  memory: PacketMemory,
+): number | undefined {
+  let sources: RTCRtpSynchronizationSource[];
+  try {
+    sources = receiver.getSynchronizationSources();
+  } catch {
+    return undefined;
+  }
+  let best: number | undefined;
+  for (const source of sources) {
+    if (source.audioLevel === undefined) continue;
+    memory.levels = true;
+    const before = memory.rtp.get(source.source);
+    memory.rtp.set(source.source, source.rtpTimestamp);
+    if (before === source.rtpTimestamp) continue;
+    best = Math.max(best ?? 0, source.audioLevel);
+  }
+  return best;
+}
 
 /**
  * The newest level a receiver heard, or undefined when it has none or the
@@ -137,8 +185,9 @@ function micOn(participant: Participant) {
 export function useSpeaking(participant: Participant): Accessor<boolean> {
   const server = useIsSpeaking(participant);
   const [measured, setMeasured] = createSignal<boolean | undefined>();
+  const memory = new WeakMap<Receiver, PacketMemory>();
 
-  const read = (now: number): boolean | undefined => {
+  const read = (_now: number): boolean | undefined => {
     if (participant.isLocal) {
       const input = callInputLevel();
       if (!input) return undefined;
@@ -149,8 +198,12 @@ export function useSpeaking(participant: Participant): Accessor<boolean> {
     if (!micOn(participant)) return false;
     const receiver = micReceiver(participant);
     if (!receiver) return undefined;
-    const level = packetLevel(receiver, now);
-    // no fresh packet: silent (DTX) when the browser gives levels at all
+    let seen = memory.get(receiver);
+    if (!seen) memory.set(receiver, (seen = packetMemory()));
+    const level = freshLevel(receiver, seen);
+    // a receiver that gives no levels: the voice server's word
+    if (!seen.levels) return undefined;
+    // no new packet: silent (DTX: a silent sender sends nothing)
     return (level ?? 0) > REMOTE_THRESHOLD;
   };
 

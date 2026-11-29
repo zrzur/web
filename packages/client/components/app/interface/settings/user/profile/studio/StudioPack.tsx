@@ -25,6 +25,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "@revolt/ui";
+import { animationLengthOf } from "@revolt/ui/components/utils/animationLength";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -38,6 +39,7 @@ import {
   isDailyLimit,
 } from "../communityApi";
 
+import { checkFlashing } from "./flashCheck";
 import { type PreviewPlace, LivePreview, PREVIEW_PLACES } from "./LivePreview";
 import {
   type PackItem,
@@ -57,6 +59,7 @@ import {
   PageHead,
   useStudioWords,
 } from "./parts";
+import { useRefusalWords } from "./refusalWords";
 import { Bar } from "./StudioEditor";
 import { type RightsAnswers, emptyRights, rightsInput } from "./studioModel";
 import { ZipError, listZip, readZipEntry } from "./zip";
@@ -130,6 +133,7 @@ export function StudioPack(props: {
   const client = useClient();
   const instance = useInstance();
   const err = useError();
+  const refusalWords = useRefusalWords();
   const words = useStudioWords();
 
   const [archive, setArchive] = createSignal<File>();
@@ -226,7 +230,11 @@ export function StudioPack(props: {
           const blob = await readZipEntry(file, item.entry, item.type);
           if (read !== reads) return;
           const bitmap = await createImageBitmap(blob);
-          const size = { width: bitmap.width, height: bitmap.height };
+          const size = {
+            width: bitmap.width,
+            height: bitmap.height,
+            length: await animationLengthOf(blob),
+          };
           let shown: Blob = blob;
           if (kept + blob.size > PICTURE_BUDGET) {
             shown = await still(bitmap);
@@ -239,6 +247,24 @@ export function StudioPack(props: {
           setRows(index, { url, ...size });
         } catch {
           setRows(index, { width: 0, height: 0 });
+        }
+      }
+      // then the flash check of each animated design, as the server runs
+      // it: a few seconds each, so the list is shown first
+      for (const [index, row] of rows.entries()) {
+        if (read !== reads) return;
+        if (!row.length || !row.width) continue;
+        try {
+          const blob = await readZipEntry(file, row.entry, row.type);
+          const flash = await checkFlashing(
+            await blob.arrayBuffer(),
+            row.type,
+            kindOf(row),
+          );
+          if (read !== reads) return;
+          if (flash) setRows(index, { flash });
+        } catch {
+          // the server checks it on upload all the same
         }
       }
     } catch (error) {
@@ -313,7 +339,9 @@ export function StudioPack(props: {
           stopped = true;
           setRows(index, { sent: "limit" });
         } else {
-          setRows(index, { sent: "failed", error: err(error) });
+          // the machine check's words, as the single design editor says them
+          const words = refusalWords(error, kind, props.perms.design_limits);
+          setRows(index, { sent: "failed", error: words ?? err(error) });
         }
       }
     }
@@ -322,11 +350,27 @@ export function StudioPack(props: {
     if (made.length) props.onSent(made);
   }
 
-  const problemWords = (problem: PackProblem | "closed") => {
+  const problemWords = (problem: PackProblem | "closed", row: Row) => {
     // the same words for everyone; the number is this person's limit
-    const COMMUNITY_MAX_DIMENSION = designLimits(
-      props.perms.design_limits,
-    ).dimension;
+    const limits = designLimits(props.perms.design_limits);
+    const COMMUNITY_MAX_DIMENSION = limits.dimension;
+    if (problem === "flashing" && row.flash) {
+      const where = {
+        top: t`at the top`,
+        middle: t`in the middle`,
+        bottom: t`at the bottom`,
+        everywhere: t`across the picture`,
+      }[row.flash.region];
+      const from = row.flash.from;
+      const to = row.flash.to;
+      return t`Flashes too much ${where}, ${from}–${to} s`;
+    }
+    if (problem === "too-long") {
+      const seconds =
+        kindOf(row) === "effects" ? limits.effectSeconds : limits.seconds;
+      const plays = Math.round((row.length ?? 0) / 100) / 10;
+      return t`Plays ${plays} s, the limit is ${seconds} s`;
+    }
     return {
       name: t`Name needs 2 to 32 characters`,
       type: t`Format not allowed`,
@@ -336,6 +380,7 @@ export function StudioPack(props: {
       shape: t`Must be 9:16`,
       "frame-size": t`Must be 800 × 1020 px`,
       unreadable: t`Can't be read`,
+      flashing: t`Flashes too much`,
       closed: t`This type isn't open yet`,
     }[problem];
   };
@@ -656,7 +701,7 @@ export function StudioPack(props: {
                             >
                               {(problem) => (
                                 <span data-tone="bad">
-                                  {problemWords(problem())}
+                                  {problemWords(problem(), row)}
                                 </span>
                               )}
                             </Show>

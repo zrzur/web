@@ -41,6 +41,10 @@ import {
 import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 import { VoiceStatefulUserIcons } from "../VoiceStatefulUserIcons";
 import { keepVideoPlaying } from "./keepVideoPlaying";
+import {
+  toggleScreenFullscreen,
+  watchScreenFullscreen,
+} from "./screenFullscreen";
 
 type TileProps = {
   focus?: boolean;
@@ -65,6 +69,11 @@ export function ParticipantTile(props: TileProps) {
       : undefined;
 
   let videoRef: HTMLVideoElement | undefined;
+  let tileRef: HTMLDivElement | undefined;
+
+  // a shared screen can take the whole screen by itself (screenFullscreen.ts)
+  const [screenFull, setScreenFull] = createSignal(false);
+  onCleanup(watchScreenFullscreen(() => tileRef, setScreenFull));
 
   // connection quality as LiveKit measures it; the tile only points out a
   // weak or lost connection, so a good call stays uncluttered
@@ -176,7 +185,19 @@ export function ParticipantTile(props: TileProps) {
             ...props,
           }) + (isScreenShare() ? " vc_tile group" : " vc_tile")
         }
-        onClick={() => voice.toggleFocus(track)}
+        ref={tileRef}
+        data-screen-fullscreen={screenFull() ? "" : undefined}
+        data-screen-tile={isScreenShare() ? "" : undefined}
+        data-focused={voice.isFocus(track) ? "" : undefined}
+        onClick={() => {
+          // on the whole screen a click no longer moves the tile in the call
+          if (screenFull()) return;
+          // a shared screen already large: the next click puts it on the
+          // whole screen (owner, 2026-11-29: "click it, it opens full")
+          if (isScreenShare() && voice.isFocus(track) && tileRef)
+            return toggleScreenFullscreen(tileRef, videoRef);
+          voice.toggleFocus(track);
+        }}
         tabIndex={0}
         data-voice-participant={participant.identity}
         // Shift+click mentions the person in the message box (Ctrl+/)
@@ -308,37 +329,62 @@ export function ParticipantTile(props: TileProps) {
                 )}
               </Show>
               {isScreenShare() ? (
-                <Show when={!participant.isLocal && !isScreenShareAudioMuted()}>
-                  {/* the stream's sound (game audio): on by default */}
+                <>
+                  <Show
+                    when={!participant.isLocal && !isScreenShareAudioMuted()}
+                  >
+                    {/* the stream's sound (game audio): on by default */}
+                    <StreamSoundButton
+                      type="button"
+                      data-stream-sound={
+                        isScreenShareAudioUserMuted() ? "off" : "on"
+                      }
+                      aria-pressed={!!isScreenShareAudioUserMuted()}
+                      aria-label={
+                        isScreenShareAudioUserMuted()
+                          ? t`Unmute stream sound`
+                          : t`Mute stream sound`
+                      }
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        state.voice.setScreenShareMuted(
+                          participant.identity,
+                          !state.voice.getScreenShareMuted(
+                            participant.identity,
+                          ),
+                        );
+                      }}
+                    >
+                      <Icon
+                        size={18}
+                        name={
+                          isScreenShareAudioUserMuted()
+                            ? "speaker-slash"
+                            : "speaker-high"
+                        }
+                      />
+                    </StreamSoundButton>
+                  </Show>
+                  {/* only the shared screen on the whole screen (Escape leaves) */}
                   <StreamSoundButton
                     type="button"
-                    data-stream-sound={
-                      isScreenShareAudioUserMuted() ? "off" : "on"
-                    }
-                    aria-pressed={!!isScreenShareAudioUserMuted()}
+                    data-screen-fullscreen-toggle
+                    aria-pressed={screenFull()}
                     aria-label={
-                      isScreenShareAudioUserMuted()
-                        ? t`Unmute stream sound`
-                        : t`Mute stream sound`
+                      screenFull() ? t`Exit full screen` : t`Full screen`
                     }
+                    title={screenFull() ? t`Exit full screen` : t`Full screen`}
                     onClick={(event) => {
                       event.stopPropagation();
-                      state.voice.setScreenShareMuted(
-                        participant.identity,
-                        !state.voice.getScreenShareMuted(participant.identity),
-                      );
+                      if (tileRef) toggleScreenFullscreen(tileRef, videoRef);
                     }}
                   >
                     <Icon
                       size={18}
-                      name={
-                        isScreenShareAudioUserMuted()
-                          ? "speaker-slash"
-                          : "speaker-high"
-                      }
+                      name={screenFull() ? "arrows-in" : "arrows-out"}
                     />
                   </StreamSoundButton>
-                </Show>
+                </>
               ) : (
                 <VoiceStatefulUserIcons
                   userId={participant.identity}
@@ -374,8 +420,9 @@ export const tile = cva({
     aspectRatio: "16/9",
     // only what is cheap to animate (all properties made every resize
     // and layout change of a call animate)
+    // the speaking ring lights at once and fades slowly when they stop
     transition:
-      "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease",
+      "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease, outline-color .3s ease",
     borderRadius: "var(--borderRadius-lg)",
     width: "var(--vc-tile-width)",
     maxWidth: "calc(var(--vc-h) * 16 / 9)",
@@ -398,6 +445,16 @@ export const tile = cva({
     _focusVisible: {
       outlineColor: "var(--z-focus)",
     },
+    // a shared screen on the whole screen: the picture alone, edge to edge
+    // (the browser sizes it; these only drop the card look)
+    "&:fullscreen": {
+      borderRadius: 0,
+      border: "none",
+      outlineColor: "transparent",
+      boxShadow: "none",
+      background: "#000",
+      cursor: "default",
+    },
   },
   variants: {
     speaking: {
@@ -405,6 +462,8 @@ export const tile = cva({
         outlineColor: "var(--z-presence-online)",
         boxShadow:
           "0 0 0 3px color-mix(in srgb, var(--z-presence-online) 25%, transparent)",
+        transition:
+          "opacity .3s ease, transform .3s ease, border-color .3s ease, box-shadow 90ms ease, outline-color 90ms ease",
       },
     },
     focus: {

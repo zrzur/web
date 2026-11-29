@@ -40,7 +40,6 @@ import {
   checkCommunityFile,
   communityApi,
   designLimits,
-  effectProblem,
   isRankRefusal,
   kindOf,
   parseTags,
@@ -67,12 +66,8 @@ import {
   needsRedraw,
   renderFit,
 } from "./fit";
-import {
-  FRAME_MAX_FRAMES,
-  frameCover,
-  frameCoverOfFrames,
-  isFrameSize,
-} from "./frameCheck";
+import { checkFlashing } from "./flashCheck";
+import { frameCover, frameCoverOfFrames, isFrameSize } from "./frameCheck";
 import { downloadFrameKit } from "./frameKit";
 import { framePictures } from "./framePictures";
 import {
@@ -85,6 +80,7 @@ import {
   SpecList,
   useStudioWords,
 } from "./parts";
+import { useRefusalWords } from "./refusalWords";
 import {
   type RightsAnswers,
   type StepFacts,
@@ -415,6 +411,12 @@ export function StudioEditor(props: {
           : known,
       );
       if (fileRefused(checks())) setStep("file");
+      // a moving file: the server's flash check, here, so the creator sees
+      // where and when it flashes before sending (owner, 2026-11-29)
+      if (moves) {
+        moving = { file: picked, bytes };
+        void flashCheckFor(picked, bytes);
+      }
       // a moving frame: every picture keeps the card clear, not only the first
       if (
         moves &&
@@ -488,60 +490,9 @@ export function StudioEditor(props: {
   };
 
   /** plain words for what the machine check found */
-  const refusal = (failure: unknown) => {
-    // the same words for everyone; the number is this person's limit
-    const COMMUNITY_MAX_DIMENSION = limits().dimension;
-    const problem = effectProblem(failure);
-    // past this person's limits (their tier, from the server)
-    if (props.limits && problem === "too_long") {
-      const seconds = isEffect() ? limits().effectSeconds : limits().seconds;
-      return t`This design is too long. The limit is ${seconds} seconds.`;
-    }
-    if (props.limits && problem === "too_many_frames" && !isFrame()) {
-      const frames = limits().frames;
-      if (frames)
-        return t`This design has too many frames. The limit is ${frames}.`;
-    }
-    switch (problem) {
-      case "flashing":
-        return t`This effect flashes too much to be safe for people with photosensitive epilepsy. Keep to 3 flashes a second or fewer, or make the flashing part smaller.`;
-      case "too_solid":
-        return t`This effect covers too much of the profile. Keep at least half of each frame transparent so text stays readable.`;
-      case "blank":
-        return t`There's nothing to see in this file. Every frame is transparent.`;
-      case "unreadable":
-        return t`This file couldn't be checked, so it can't be used. Export it again and try once more.`;
-      case "not_animated":
-        return t`An effect has to move. This file has only one frame.`;
-      case "repeats":
-        return t`This file is set to repeat. Export it to play once.`;
-      case "too_fast":
-        return t`Some frames are too short. Each frame must show for at least 33 ms.`;
-      case "shape":
-        return t`An effect has the shape of a profile: 9 by 16, such as 576 × 1024 px.`;
-      case "too_many_frames":
-        return isFrame()
-          ? t`This frame has too many pictures. The limit is ${number(FRAME_MAX_FRAMES)}.`
-          : t`This effect has too many frames. The limit is 120.`;
-      case "too_long":
-        return t`This effect is too long. The limit is 4 seconds.`;
-      case "too_many_pixels":
-        return t`That image is too large. Keep it within ${COMMUNITY_MAX_DIMENSION} × ${COMMUNITY_MAX_DIMENSION} pixels.`;
-      case "webm":
-        return t`That WebM can't be read. Use VP8 or VP9, at most ${COMMUNITY_MAX_DIMENSION} px on each side, and export it again.`;
-      case "webm_slow":
-        return t`That WebM couldn't be turned into an image in time. Try a shorter one, or try again in a moment.`;
-      case "covers_content":
-        return t`The art covers the card's content. Keep the card clear 20 px in from its edge; only the crest window over the middle of the banner may be drawn on.`;
-      case "frame_size":
-        return t`A frame file is exactly 800 × 1020 px. Start from the template in the frame kit.`;
-      case "frame_still":
-        // a server from before moving frames were allowed
-        return t`Moving frames are not open yet. Export one picture as PNG or WebP.`;
-      default:
-        return undefined;
-    }
-  };
+  const refusalWords = useRefusalWords();
+  const refusal = (failure: unknown) =>
+    refusalWords(failure, kind() ?? "decorations", props.limits);
 
   /** the server's `rights: required`, whatever shape the error came in */
   const rightsRefused = (failure: unknown) => {
@@ -680,6 +631,28 @@ export function StudioEditor(props: {
     onCleanup(() => window.removeEventListener("keydown", onKey));
   });
 
+  /** the moving file the flash check last ran on */
+  let moving: { file: File; bytes: ArrayBuffer } | undefined;
+  async function flashCheckFor(picked: File, bytes: ArrayBuffer) {
+    const type = kind() ?? "decorations";
+    const flash = await checkFlashing(bytes, picked.type, type);
+    // another file or type picked meanwhile
+    if (file() !== picked || (kind() ?? "decorations") !== type) return;
+    setFacts((known) => (known ? { ...known, flash } : known));
+    if (fileRefused(checks())) setStep("file");
+  }
+  // an effect is tested on the profile's grid, a design on its own
+  createEffect(
+    on(
+      kind,
+      () => {
+        if (moving && moving.file === file())
+          void flashCheckFor(moving.file, moving.bytes);
+      },
+      { defer: true },
+    ),
+  );
+
   /** words beside a check that is not ok */
   const checkWords = (check: FileCheck): JSX.Element => {
     const known = facts()!;
@@ -725,6 +698,14 @@ export function StudioEditor(props: {
             </Match>
           </Switch>
         );
+      case "flash":
+        return check.state === "fail" ? (
+          <Trans>Flashes too much</Trans>
+        ) : check.state === "warn" ? (
+          <Trans>Close to the limit</Trans>
+        ) : (
+          <Trans>Safe</Trans>
+        );
       case "motion":
         return isFrame() ? (
           check.reason === "frame-moves" ? (
@@ -749,6 +730,7 @@ export function StudioEditor(props: {
       transparent: t`Transparent background`,
       safe: t`Safe area`,
       motion: t`Animation`,
+      flash: t`Flashing`,
     })[id];
   /** what to do about the first check that is not ok */
   const advice = () => {
@@ -774,6 +756,25 @@ export function StudioEditor(props: {
         return t`An effect has to move. This file has only one frame.`;
       case "frame-size":
         return t`A frame file is exactly 800 × 1020 px. Start from the template in the frame kit.`;
+      case "flashing":
+      case "flash-near": {
+        const flash = facts()?.flash;
+        if (!flash) return undefined;
+        const where = {
+          top: t`at the top`,
+          middle: t`in the middle`,
+          bottom: t`at the bottom`,
+          everywhere: t`across the picture`,
+        }[flash.region];
+        const from = flash.from;
+        const to = flash.to;
+        const percent = Math.max(1, flash.percent);
+        const page =
+          flash.backdrop === "light" ? t`on a light page` : t`on a dark page`;
+        return check.reason === "flashing"
+          ? t`It flashes too much ${where}, from ${from} to ${to} s ${page}: ${percent}% over the safety limit. Slow those changes to 3 a second or fewer, or make that part smaller. This keeps people with photosensitive epilepsy safe, so it is the same for every rank.`
+          : t`It flashes close to the safety limit ${where}. It passes, but a little more would be refused.`;
+      }
       case "frame-moves":
         return undefined;
       case "covers-banner":

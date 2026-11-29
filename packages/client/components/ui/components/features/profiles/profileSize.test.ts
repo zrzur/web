@@ -3,14 +3,14 @@ import { describe, expect, it } from "vitest";
 import { achievementsShown, narrowProfile, tilesShown } from "./profileSize";
 
 describe("profile sizes", () => {
-  it("the card keeps three tiles in a row, the full profile four", () => {
+  it("three tiles in a row, on the card and the full profile alike", () => {
     expect(tilesShown("card")).toBe(3);
-    expect(tilesShown("full")).toBe(4);
+    expect(tilesShown("full")).toBe(3);
   });
 
-  it("a full profile too narrow for four (a framed one on a phone) shows three", () => {
-    expect(tilesShown("full", 428)).toBe(4);
-    expect(tilesShown("full", 343)).toBe(4);
+  it("three at any width", () => {
+    expect(tilesShown("full", 428)).toBe(3);
+    expect(tilesShown("full", 343)).toBe(3);
     expect(tilesShown("full", 263)).toBe(3);
     expect(tilesShown("card", 428)).toBe(3);
   });

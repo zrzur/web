@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro";
+
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { saveData, voiceBitrateWhenSaving } from "@revolt/common/lib/saveData";
 import {
@@ -40,6 +42,7 @@ import {
   voiceBitrateFor,
 } from "@revolt/client/billing";
 import { assertAllowedServiceUrl } from "@revolt/common/lib/env";
+import { translatedError } from "@revolt/i18n/errors";
 import { useInstance } from "@revolt/instance";
 import { ModalController, useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
@@ -71,6 +74,12 @@ import {
 } from "./audioQuality";
 import { createCallTracks } from "./callFocus";
 import { deviceFallback } from "./callHealth";
+import {
+  type CarriedShare,
+  dropShare,
+  resumeShare,
+  takeShare,
+} from "./carryShare";
 import { InRoom } from "./components/InRoom";
 import { desktopPushToTalk, latchPress } from "./desktopPushToTalk";
 import type { GameKeyAction, GameKeysStatus } from "./gameKeys";
@@ -81,6 +90,7 @@ import { voiceErrorType } from "./moderation";
 import {
   clearOutgoingRing,
   followRinging,
+  restoreOutgoingRing,
   ringState,
   startOutgoingRing,
 } from "./ringing";
@@ -171,6 +181,10 @@ class Voice {
   #recentRemoval?: { channelId: string; at: number };
   #disconnecting: Promise<void> = Promise.resolve();
   #disposeTracks?: () => void;
+  /** The screen being shared, kept across a rejoin (carryShare.ts) */
+  #carried?: CarriedShare;
+  /** The quality the screen is shared at, for sharing it again after a rejoin */
+  #shareQuality?: ScreenShareQuality;
   /** Weak-connection steps of the current call (see weakNetwork.ts) */
   network: Accessor<NetworkLevel>;
   #setNetwork: Setter<NetworkLevel>;
@@ -585,8 +599,20 @@ class Voice {
       }
     }
 
+    // a rejoin after a network drop keeps what was on: the shared screen
+    // (the same capture, shared again) and the camera. It used to come back
+    // with both off, and the other side saw the share end at every blip.
+    const carried = previousSession
+      ? (takeShare(this.room()) ?? this.#takeCarried())
+      : undefined;
+    const cameraWasOn = !!previousSession && this.video();
+
+    const ringing = previousSession ? ringState().outgoing : undefined;
+
     // a rejoin after a network drop is not a leave: no leave sound
     this.disconnect(!!previousSession);
+    this.#carried = carried;
+    if (ringing?.channelId === channel.id) restoreOutgoingRing(ringing);
     const attempt = ++this.#connectionAttempt;
     this.#setError();
     this.#setCanRejoin(true);
@@ -699,7 +725,9 @@ class Voice {
       if (previousSession) this.showNotice("reconnected");
       void this.enableMicrophone(room);
       this.#watchNetwork(room);
-      if (options?.video) void this.toggleCamera();
+      if (options?.video || cameraWasOn) void this.toggleCamera();
+      const share = this.#takeCarried();
+      if (share) void this.#resumeShare(room, share);
       // a DM or group call nobody else is in yet rings the others (the
       // server rings them; this side plays the tone and ends the call when
       // nobody answers)
@@ -954,6 +982,8 @@ class Voice {
 
   disconnect(quiet = false) {
     this.#recentRemoval = undefined;
+    // a screen kept for a rejoin that did not happen is let go
+    dropShare(this.#takeCarried());
     this.#releaseReloadHold?.();
     this.#releaseReloadHold = undefined;
     clearOutgoingRing();
@@ -1248,7 +1278,11 @@ class Voice {
       // Register the modal on screen picker handler if it exists (once:
       // where the system's picker is used it never fires, and a second
       // registration would open two pickers later)
-      if (window.native && window.native.onceScreenPicker && !this.#pickerWaiting) {
+      if (
+        window.native &&
+        window.native.onceScreenPicker &&
+        !this.#pickerWaiting
+      ) {
         this.#pickerWaiting = true;
         window.native.onceScreenPicker((sources) => {
           this.#pickerWaiting = false;
@@ -1290,6 +1324,7 @@ class Voice {
           this.screenShareLimits().resolution,
         );
         setDisplayMediaCap(startQuality);
+        this.#shareQuality = startQuality;
         const localTrack = await room.localParticipant
           .setScreenShareEnabled(
             true,
@@ -1339,6 +1374,7 @@ class Voice {
             if (localTrack.videoTrack) {
               try {
                 await applyQuality(localTrack, quality);
+                this.#shareQuality = quality;
               } catch (error) {
                 // the capture keeps the size it started with
                 console.warn("[rtc] screen share quality not applied", error);
@@ -1416,6 +1452,47 @@ class Voice {
           this.onErr({ type: "ScreenCaptureBlocked" });
         else if (!isShareCancelled(e, screenPickerClosed)) this.onErr(e);
       }
+    }
+  }
+
+  /** The screen kept for a rejoin, once (the next one owns it) */
+  #takeCarried() {
+    const carried = this.#carried;
+    this.#carried = undefined;
+    return carried;
+  }
+
+  /** After a rejoin: the same screen, shared again in the new room */
+  async #resumeShare(room: Room, share: CarriedShare) {
+    try {
+      const quality =
+        this.#shareQuality ??
+        publishSafeQuality(
+          resolveQuality(
+            this.getEnabledScreenShareQualities(),
+            this.#settings.screenShareQuality,
+          ),
+          this.screenShareLimits().resolution,
+        );
+      const publication = await resumeShare(
+        room,
+        share,
+        publishOptions(quality, republishCodec(room)),
+      );
+      if (!publication) return;
+      if (this.room() !== room) {
+        void room.localParticipant.unpublishTrack(publication.track!);
+        return;
+      }
+      this.#setScreenshare(true);
+      // stopped from the browser's own bar: stop here too
+      publication.track?.on("ended", () => {
+        if (this.room() === room && this.screenshare())
+          void this.toggleScreenshare();
+      });
+    } catch (error) {
+      dropShare(share);
+      console.warn("[rtc] the shared screen could not be shared again", error);
     }
   }
 
@@ -1885,8 +1962,12 @@ export function VoiceContext(props: { children: JSX.Element }) {
         voice.disconnect();
         modals.openModal({
           type: "error2",
-          error: new Error(
-            "Voice move is missing a destination, node or new token. Rejoin the destination channel.",
+          // the reader's language: it was the only English error here
+          error: translatedError(
+            t`You were moved to another voice channel, but it couldn't be opened. Join it again yourself.`,
+            new Error(
+              "Voice move is missing a destination, node or new token.",
+            ),
           ),
         });
         return;

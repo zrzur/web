@@ -5,7 +5,7 @@ import { Dialog, DialogProps, iconSize } from "@revolt/ui";
 
 import { error as MdError } from "@revolt/ui/icons/legacy";
 
-import { TranslatedError } from "@revolt/i18n/errors";
+import { TranslatedError, errorTitle } from "@revolt/i18n/errors";
 import { Modals } from "../types";
 
 const Error = styled("div", {
@@ -20,7 +20,9 @@ export function Error2Modal(props: DialogProps & Modals & { type: "error2" }) {
       icon={<MdError {...iconSize(24)} />}
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>An error occurred.</Trans>}
+      // the problem by its name when the error has one ("File too large"),
+      // so people see at once what went wrong
+      title={errorTitle(props.error) ?? <Trans>An error occurred.</Trans>}
       actions={[{ text: <Trans>OK</Trans> }]}
     >
       <Error>

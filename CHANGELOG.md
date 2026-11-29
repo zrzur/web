@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+## 26.3.3 (2026-11-29)
+
+- Profile: the card takes its colour from the banner and opens in it at once; the account's facts go last; the status bubble is dark glass; creations show as they are worn, three tiles a row.
+- Motion across the app, right to left included: reaction counts roll, badges pop, new messages, dividers and pictures ease in, with a setting to turn it down.
+- Menus in one calm design in the site's own colours; tooltips with rounder corners.
+- Errors that say what happened in plain words.
+- Calls: a shared screen shows large and full screen in every call, a small pill on phones, and a word when the other person has not accepted your message request.
+- Server list: precise drag and drop, folders in their colour. Notifications: a test button and quiet message requests. Sign-in: a banned or suspended person sees why.
+- The voice and media players load when first shown, keeping the app's first download small.
+
+## 26.3.2 (2026-11-28)
+
+- AI noise suppression (DeepFilterNet 3, on the device) beside the enhanced filter, and a microphone test in Settings › Voice that plays a take as it is and through each filter.
+- Screen share holds 720p at 30 FPS; on macOS Zrzur's own picker opens when screen access is allowed, and sound is offered on Windows only.
+- Plain words for the new caps on making servers and bots (per day and per week, with the date it frees), friends, invite links and categories, in the seven languages.
+- Each design tier (creator, Super Creator, the team) uploads with its own limits.
+- Warnings written in several lines show their lines; a console warning against self-XSS scams; rooms refresh after a reconnect.
+
 ## 26.3.1 (2026-11-26)
 
 The designs that were built into the app leave it (owner, 2026-11-26): only designs uploaded through Designs remain. The owner uploads the former built-in designs himself.

@@ -192,6 +192,62 @@ describe("pack model", () => {
     expect(packProblem({ ...base, type: "video/webm" }, "frames")).toBe("type");
   });
 
+  // owner, 2026-11-29: an 8 s effect in a pack was sent, refused and gone
+  it("says before sending when an animation plays too long for the rank", () => {
+    const effect = {
+      id: "fx.webp",
+      entry: {
+        path: "fx.webp",
+        size: 800_000,
+        compressedSize: 800_000,
+        method: 0,
+        encrypted: false,
+        offset: 0,
+      },
+      type: "image/webp",
+      name: "Rift effect",
+      include: true,
+      width: 576,
+      height: 1024,
+      length: 8000,
+    };
+    // the base limit, 4 s
+    expect(packProblem(effect, "effects")).toBe("too-long");
+    expect(packProblem({ ...effect, length: 3900 }, "effects")).toBeUndefined();
+    // a rank that allows longer effects
+    const staff = {
+      tier: "staff",
+      max_bytes: 25_000_000,
+      effect_max_bytes: 25_000_000,
+      max_dimension: 2048,
+      max_frames: 1000,
+      max_duration_ms: 60_000,
+      effect_max_duration_ms: 60_000,
+    };
+    expect(packProblem(effect, "effects", staff)).toBeUndefined();
+    // flashing over the limit is refused for every rank
+    const flash = {
+      area: 22_600,
+      limit: 21_824,
+      over: true,
+      percent: 4,
+      region: "bottom" as const,
+      from: 1,
+      to: 7,
+      backdrop: "light" as const,
+    };
+    expect(
+      packProblem({ ...effect, length: 3000, flash }, "effects", staff),
+    ).toBe("flashing");
+    // a profile frame may play as long as it likes
+    expect(
+      packProblem(
+        { ...effect, width: 800, height: 1020, length: 90_000 },
+        "frames",
+      ),
+    ).toBeUndefined();
+  });
+
   it("counts the room left today and in total; top ranks have no limit", () => {
     const perms = { permissions: [] };
     expect(

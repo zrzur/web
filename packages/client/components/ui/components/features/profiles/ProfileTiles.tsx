@@ -1,4 +1,12 @@
-import { For, JSX, Show, useContext } from "solid-js";
+import {
+  type Accessor,
+  For,
+  JSX,
+  Show,
+  createMemo,
+  createSignal,
+  useContext,
+} from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { cva } from "styled-system/css";
@@ -21,9 +29,11 @@ export type ProfileTile = {
   onPress: () => void;
   /**
    * A wide design (a nameplate): a row of its own at the full width, above
-   * the square ones, so it is seen at its real shape
+   * the square ones, so it is seen at its real shape (once all are shown)
    */
   wide?: boolean;
+  /** A wide design drawn in a square tile, among the first few */
+  squarePicture?: JSX.Element;
 };
 
 /**
@@ -33,47 +43,117 @@ export type ProfileTile = {
  * under the other at the full width; the square ones share a row after them
  * (`useTilesShown` of them before Show more).
  */
+/**
+ * The same tile objects for the same keys, each with its newest data: new
+ * data for a tile updates it in place, a list built again from new objects
+ * (a design's details arriving, the profile loading) no longer draws every
+ * tile again (owner, 2026-11-28: the Designs page "refreshed" on entry)
+ */
+export function keyedTiles(list: () => ProfileTile[]) {
+  type Entry = {
+    /** the same function every time, so <For> keeps the tile */
+    tile: Accessor<ProfileTile> & { latest: () => ProfileTile };
+    get: Accessor<ProfileTile>;
+    set: (next: ProfileTile) => void;
+    /** the newest data, for the press, without drawing again */
+    latest: ProfileTile;
+  };
+  const known = new Map<string, Entry>();
+  return createMemo(() => {
+    const seen = new Set<string>();
+    const out: Accessor<ProfileTile>[] = [];
+    for (const item of list()) {
+      seen.add(item.key);
+      let entry = known.get(item.key);
+      if (!entry) {
+        const [get, set] = createSignal(item, { equals: false });
+        const made: Entry = {
+          tile: Object.assign(() => get(), { latest: () => made.latest }),
+          get,
+          set: (next) => set(() => next),
+          latest: item,
+        };
+        entry = made;
+        known.set(item.key, entry);
+      } else {
+        // a tile is the same design under the same key: its picture is
+        // drawn again only when what it shows changed (a new name), never
+        // because the list around it was built again
+        if (entry.latest.name !== item.name) entry.set(item);
+        entry.latest = item;
+      }
+      out.push(entry.tile);
+    }
+    for (const key of [...known.keys()]) if (!seen.has(key)) known.delete(key);
+    return out;
+  });
+}
+
 export function ProfileTiles(props: { tiles: ProfileTile[]; all?: boolean }) {
   const perRow = useTilesShown();
   const size = useProfileSize();
   const width = useContext(ProfileWidthContext);
-  const wide = () => props.tiles.filter((tile) => tile.wide);
-  const square = () => props.tiles.filter((tile) => !tile.wide);
-  const tile = (item: ProfileTile, isWide?: boolean) => (
+  const wide = keyedTiles(() => props.tiles.filter((tile) => tile.wide));
+  const square = keyedTiles(() => props.tiles.filter((tile) => !tile.wide));
+  const tile = (item: Accessor<ProfileTile>, isWide?: boolean) => (
     <button
       class={itemBox({ tile: true, press: true })}
       type="button"
-      title={item.name}
+      title={item().name}
       data-wide={isWide || undefined}
-      onClick={item.onPress}
+      onClick={() =>
+        (
+          (item as { latest?: () => ProfileTile }).latest?.() ?? item()
+        ).onPress()
+      }
     >
-      <Show when={isWide} fallback={<Picture>{item.picture}</Picture>}>
-        {item.picture}
+      <Show when={isWide} fallback={<Picture>{item().picture}</Picture>}>
+        {item().picture}
       </Show>
       <span class={caption({ wide: isWide })}>
-        <bdi>{item.name}</bdi>
-        <span>{item.note}</span>
+        <bdi>{item().name}</bdi>
+        <span>{item().note}</span>
       </span>
     </button>
   );
+  // before Show more: one row of equal square tiles, whatever kind, a
+  // nameplate too (owner, 2026-11-29: "only 3, all this size")
+  const first = keyedTiles(() =>
+    props.tiles.slice(0, perRow()).map((item) =>
+      item.wide
+        ? {
+            ...item,
+            wide: false,
+            picture: item.squarePicture ?? item.picture,
+          }
+        : item,
+    ),
+  );
+  const grid = (items: () => Accessor<ProfileTile>[]) => (
+    <Grid
+      style={{ "--tiles": perRow() }}
+      data-narrow={narrowProfile(size(), width()) || undefined}
+    >
+      <For each={items()}>{(item) => tile(item)}</For>
+    </Grid>
+  );
   return (
     <Tiles>
-      <For each={wide()}>{(item) => tile(item, true)}</For>
-      <Show when={square().length}>
-        <Grid
-          style={{ "--tiles": perRow() }}
-          data-narrow={narrowProfile(size(), width()) || undefined}
-        >
-          <For each={props.all ? square() : square().slice(0, perRow())}>
-            {(item) => tile(item)}
-          </For>
-        </Grid>
+      <Show when={props.all} fallback={grid(first)}>
+        <For each={wide()}>{(item) => tile(item, true)}</For>
+        <Show when={square().length}>{grid(square)}</Show>
       </Show>
     </Tiles>
   );
 }
 
-/** Show more on the title line, then Show less. Only with more than a row. */
+/** Whether a profile's tiles leave any out until Show more: one row shows */
+export const tilesLeftOut = (count: number, perRow: number) => count > perRow;
+
+/**
+ * Show more on the title line, then Show less. Only when something is left
+ * out: more tiles than a row.
+ */
 export function ProfileTilesMore(props: {
   count: number;
   open: boolean;
@@ -83,7 +163,7 @@ export function ProfileTilesMore(props: {
 }) {
   const perRow = useTilesShown();
   return (
-    <Show when={props.count > perRow()}>
+    <Show when={tilesLeftOut(props.count, perRow())}>
       <More
         type="button"
         aria-expanded={props.leaves ? undefined : props.open}
@@ -154,12 +234,16 @@ const Grid = styled("div", {
 const Picture = styled("span", {
   base: {
     display: "grid",
+    // one cell exactly the box's size: an auto row grew to a square image's
+    // own height, and the picture spilled onto the name below
+    gridTemplate: "minmax(0, 1fr) / minmax(0, 1fr)",
     placeItems: "center",
     width: "100%",
     height: "48px",
     "& img": {
       width: "100%",
       height: "100%",
+      minHeight: 0,
       objectFit: "contain",
     },
     // a design drawn as it really looks (WornPreviews) takes its own square
