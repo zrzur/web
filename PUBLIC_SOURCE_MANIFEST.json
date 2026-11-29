@@ -7768,8 +7768,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBanner.tsx",
-      "sha256": "ce611dee472b6ee0cc9a774e50a5d89140f95cb95b15163bb45f6ba282d66e01",
-      "bytes": 6606,
+      "sha256": "ac4b12e8a24a1643b5ec4105e4dbe6d15ea33286382fa57958061d31000121cd",
+      "bytes": 6913,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8176,8 +8176,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/profileTheme.ts",
-      "sha256": "c2a1184d2ceba64ce8c8830d38f4db2272999ae8c54e56d4fca8b0ea6f47388b",
-      "bytes": 13118,
+      "sha256": "12686816be7baa9e26a4ac15815a0ef5dde4090e3858bf0cc4d1bd9c6e2a6bd0",
+      "bytes": 13081,
       "category": "product-source-or-build-manifest"
     },
     {
