@@ -275,10 +275,12 @@ export function CreatorPage(props: {
   );
   const tiles = createMemo(() =>
     data()
-      ? toTiles(data()!.items, lookup()).map((tile, i) => ({
+      ? toTiles(data()!.items, lookup()).map((tile, i, all) => ({
           ...tile,
-          // the first work of a creator is always shown large
-          big: i % 5 === 0,
+          // every fifth work is shown large, the first among them, but only
+          // with enough after it to fill round it: a large last tile left a
+          // hole beside it (owner, 2026-11-29)
+          big: i % 5 === 0 && all.length - i >= 5,
         }))
       : [],
   );
@@ -323,7 +325,7 @@ export function CreatorPage(props: {
       <Match when={data()}>
         {(loaded) => (
           <>
-            <Sign>
+            <Sign data-creator-sign>
               <Show when={ranked()?.cover}>
                 {(item) => (
                   <CommunityImage item={item()}>
@@ -552,6 +554,7 @@ const Sign = styled("section", {
     height: "clamp(240px, 44vh, 400px)",
     overflow: "hidden",
     background: "var(--z-designs-surface)",
+    // beside "Your look" it keeps to its column: see WithLook (Designs.tsx)
     "& > img": {
       position: "absolute",
       inset: 0,
@@ -567,7 +570,7 @@ const SignWords = styled("div", {
   base: {
     position: "absolute",
     insetBlockEnd: 0,
-    insetInline: "max(16px, calc(50cqw - 560px))",
+    insetInline: "var(--sign-inset, max(16px, calc(50cqw - 560px)))",
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
