@@ -4,7 +4,7 @@ import { ApiError } from "@zrzur/sdk";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { errorDetails, translatedError, useError } from "./errors";
+import { errorDetails, errorTitle, translatedError, useError } from "./errors";
 
 let dispose: (() => void) | undefined;
 let translate: ReturnType<typeof useError>;
@@ -198,9 +198,20 @@ describe("a translated message with its cause", () => {
     expect(errorDetails(error)).toBe("InvalidToken");
   });
 
-  it("without a cause the details stay as they were", () => {
+  it("without a cause there are no details: they repeated the words", () => {
     const error = translatedError("Plain words.");
     expect(translate(error)).toBe("Plain words.");
-    expect(errorDetails(error)).toBe("Plain words.");
+    expect(errorDetails(error)).toBeUndefined();
+  });
+
+  it("a plain-words error with a name of its own gives the title", () => {
+    const error = translatedError("It is 22 MB. You can send up to 20 MB.");
+    error.name = "File too large";
+    expect(errorTitle(error)).toBe("File too large");
+    // no name of its own, or not plain words: the usual title
+    expect(errorTitle(translatedError("Plain words."))).toBeUndefined();
+    const raw = new Error("technical");
+    raw.name = "TypeError";
+    expect(errorTitle(raw)).toBeUndefined();
   });
 });

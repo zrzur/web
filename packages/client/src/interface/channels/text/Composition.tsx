@@ -400,8 +400,9 @@ export function MessageComposition(props: Props) {
       if (rejectedFiles.length === 1) {
         const file = rejectedFiles[0];
         const fileSize = humanFileSize(file.size);
+        // what happened and what to do, in plain words
         const error = translatedError(
-          t`The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`,
+          t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`,
         );
         error.name = t`File too large`;
         openModal({
@@ -410,7 +411,7 @@ export function MessageComposition(props: Props) {
         });
       } else {
         const error = translatedError(
-          t`${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`,
+          t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`,
         );
         error.name = t`Files too large`;
         openModal({

@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro";
+
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { saveData, voiceBitrateWhenSaving } from "@revolt/common/lib/saveData";
 import {
@@ -40,6 +42,7 @@ import {
   voiceBitrateFor,
 } from "@revolt/client/billing";
 import { assertAllowedServiceUrl } from "@revolt/common/lib/env";
+import { translatedError } from "@revolt/i18n/errors";
 import { useInstance } from "@revolt/instance";
 import { ModalController, useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
@@ -1959,8 +1962,12 @@ export function VoiceContext(props: { children: JSX.Element }) {
         voice.disconnect();
         modals.openModal({
           type: "error2",
-          error: new Error(
-            "Voice move is missing a destination, node or new token. Rejoin the destination channel.",
+          // the reader's language: it was the only English error here
+          error: translatedError(
+            t`You were moved to another voice channel, but it couldn't be opened. Join it again yourself.`,
+            new Error(
+              "Voice move is missing a destination, node or new token.",
+            ),
           ),
         });
         return;

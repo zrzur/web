@@ -34996,3 +34996,19 @@ msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Only on strong devices, the default. This device is strong enough, so animations play."
 msgstr "على الأجهزة القوية فقط، وهذا هو الإعداد الافتراضي. هذا الجهاز قوي بما يكفي، لذا تعمل الحركات."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "جارٍ رفع {0}"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "\"{0}\" حجمه {fileSize}. يمكنك إرسال ملفات حتى {maxSizeFormatted}. صغّر حجمه أو شارك رابطًا إليه بدلًا من ذلك."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "نُقلت إلى قناة صوتية أخرى، لكن تعذّر فتحها. انضم إليها بنفسك."

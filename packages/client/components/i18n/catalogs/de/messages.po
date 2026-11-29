@@ -3918,7 +3918,7 @@ msgstr "Mitglieder sperren"
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/BanNonMember.tsx
 msgid "Ban user"
-msgstr "Benutzer sperren"
+msgstr "Nutzer sperren"
 
 #: components/modal/modals/BanNonMember.tsx
 #~ msgid "Ban User"
@@ -20996,7 +20996,7 @@ msgstr "Dieses Plugin melden"
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/ReportContent.tsx
 msgid "Report user"
-msgstr "Benutzer melden"
+msgstr "Nutzer melden"
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/modal/modals/ReportContent.tsx
@@ -34996,3 +34996,19 @@ msgstr "Nur auf leistungsstarken Geräten, die Standardeinstellung. Dieses Gerä
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Only on strong devices, the default. This device is strong enough, so animations play."
 msgstr "Nur auf leistungsstarken Geräten, die Standardeinstellung. Dieses Gerät ist stark genug, daher laufen Animationen."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "{0} wird hochgeladen"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "„{0}“ ist {fileSize} groß. Du kannst Dateien bis {maxSizeFormatted} senden. Verkleinere die Datei oder teile stattdessen einen Link dazu."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} Dateien sind größer als {maxSizeFormatted} und wurden nicht hinzugefügt. Verkleinere sie oder teile stattdessen Links dazu."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "Du wurdest in einen anderen Sprachkanal verschoben, aber er konnte nicht geöffnet werden. Tritt ihm selbst bei."

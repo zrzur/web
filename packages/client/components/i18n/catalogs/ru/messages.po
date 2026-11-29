@@ -28808,3 +28808,19 @@ msgstr "Только на мощных устройствах, по умолча
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Only on strong devices, the default. This device is strong enough, so animations play."
 msgstr "Только на мощных устройствах, по умолчанию. Это устройство достаточно мощное, поэтому анимации воспроизводятся."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "Загрузка {0}"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "«{0}» весит {fileSize}. Можно отправлять файлы до {maxSizeFormatted}. Уменьшите файл или поделитесь ссылкой на него."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} файлов больше {maxSizeFormatted} и не были добавлены. Уменьшите их или поделитесь ссылками."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "Вас перенесли в другой голосовой канал, но открыть его не удалось. Присоединитесь к нему сами."
