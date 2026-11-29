@@ -8704,8 +8704,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/Tooltip.tsx",
-      "sha256": "0fcdf84a86faa5b42dbd1eae7c52abdb6e3f14b6f1b9fabc943aeb20ea7c7067",
-      "bytes": 1053,
+      "sha256": "e043da0381b4efdda4bb403932a88d2daa0e437b9ccf338cd79873bd8d37dbeb",
+      "bytes": 1531,
       "category": "product-source-or-build-manifest"
     },
     {
