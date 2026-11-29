@@ -245,7 +245,6 @@ export function createProfileTheme(
       // chips and fields: the darker see-through tint of the chosen colours
       "--profile-chip": away(theme.chipAmount),
       "--profile-chip-hover": away(theme.chipAmount * 1.5),
-      "--profile-bubble": chipSolid,
       // the panel of a linked service: the same tint, so its text reads as chips do
       "--profile-panel": away(theme.chipAmount),
       "--profile-banner-bg": ink(0.04),

@@ -204,11 +204,17 @@ const Bubble = styled("p", {
     paddingInline: "12px",
     overflow: "hidden",
     borderRadius: "var(--z-radius, 10px)",
-    border: "1px solid var(--profile-line, var(--z-border-subtle))",
-    background: "var(--profile-bubble, var(--z-bg-raised))",
+    // dark glass over the banner's edge: the banner and the card show
+    // through, frosted, instead of a block of another colour (owner,
+    // 2026-11-29); dark enough that white text reads on a pale banner
+    border: "1px solid rgb(255 255 255 / 18%)",
+    background: "color-mix(in srgb, #000 42%, transparent)",
+    backdropFilter: "blur(12px) saturate(1.4)",
+    WebkitBackdropFilter: "blur(12px) saturate(1.4)",
     fontSize: "12px",
     lineHeight: "16px",
-    color: "var(--profile-ink, var(--z-fg-primary))",
+    color: "#ffffff",
+    textShadow: "0 1px 2px rgb(0 0 0 / 35%)",
     userSelect: "text",
   },
 });
