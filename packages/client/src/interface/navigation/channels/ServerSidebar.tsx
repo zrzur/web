@@ -85,6 +85,7 @@ import { textMatches } from "@revolt/common/lib/arabicFold";
 import {
   OrderedCategory,
   categoriesToSave,
+  keepUnchanged,
   moveCategories,
   moveChannel,
   orderedCategories,
@@ -199,7 +200,11 @@ export const ServerSidebar = (props: Props) => {
     ),
   );
 
-  const categories = createMemo<CategoryData[]>(() => {
+  const categories = createMemo<CategoryData[]>((previous) =>
+    keepUnchanged(previous, buildCategories()),
+  );
+
+  function buildCategories(): CategoryData[] {
     const channels = new Map(
       props.server.channels.map((channel) => [channel.id, channel]),
     );
@@ -246,7 +251,7 @@ export const ServerSidebar = (props: Props) => {
             category.channels.length,
         )
     );
-  });
+  }
 
   /** Gets a list of channels that are currently not hidden inside a closed category */
   const visibleChannels = () =>
