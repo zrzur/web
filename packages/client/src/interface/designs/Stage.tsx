@@ -60,15 +60,19 @@ export function Stage(props: {
   // phones: the search opens from an icon
   const [open, setOpen] = createSignal(false);
   let bar: HTMLDivElement | undefined;
-  let topMark: HTMLDivElement | undefined;
-  // an observer: the app scrolls one box, the site another, and nothing runs
-  // while the page scrolls
+  // An observer on the bar itself, in the box that scrolls (the app scrolls
+  // one box, the site another; nothing runs while the page scrolls): held
+  // at the top of that box, a pixel of it is cut off. A mark at the top of
+  // the page was watched before; placed out of the flow in a box that
+  // scrolls with nothing, it never moved, the bar never turned solid, and
+  // the designs showed through it (owner, 2026-11-29).
   onMount(() => {
-    if (!topMark) return;
-    const observer = new IntersectionObserver((entries) =>
-      setStuck(!entries[entries.length - 1].isIntersecting),
+    if (!bar) return;
+    const observer = new IntersectionObserver(
+      (entries) => setStuck(entries[entries.length - 1].intersectionRatio < 1),
+      { root: scrollBox(bar), rootMargin: "-1px 0px 0px 0px", threshold: [1] },
     );
-    observer.observe(topMark);
+    observer.observe(bar);
     onCleanup(() => observer.disconnect());
   });
   // "/" anywhere on the page jumps into the search
@@ -93,12 +97,6 @@ export function Stage(props: {
 
   return (
     <StageBase data-compact={!props.hero}>
-      <div
-        ref={topMark}
-        aria-hidden="true"
-        // out of the flow: a child of the page column would add its gap
-        style={{ position: "absolute", width: "1px", height: "1px" }}
-      />
       <Bar
         ref={bar}
         data-stuck={stuck()}
@@ -283,6 +281,14 @@ export const ToolButton = styled("button", {
 
 // no box of its own: the bar and the hero sit in the page itself, so the
 // bar can stay at the top for the whole page
+/** The nearest box that scrolls, else the page */
+function scrollBox(element: HTMLElement): HTMLElement | null {
+  for (let box = element.parentElement; box; box = box.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(box).overflowY)) return box;
+  }
+  return null;
+}
+
 const StageBase = styled("section", {
   base: { display: "contents" },
 });
