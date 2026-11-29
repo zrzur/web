@@ -34948,3 +34948,39 @@ msgstr "يمكنك الاتصال بعد أن يقبل رسالتك."
 #: components/ui/components/features/voice/callCard/IosShareNote.tsx
 msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
 msgstr "على iPhone وiPad تتوقف مشاركة الشاشة بمجرد مغادرة المتصفح، لأن Apple توقف صفحات الويب في الخلفية. أبقِ Zrzur مفتوحًا أثناء المشاركة."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "إشعار تجريبي"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "أرسل إشعارًا إلى هذا الجهاز الآن."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "تم الإرسال. خلال ثوانٍ يصل إشعار فوري ويحل محله."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "تم إرسال الإشعار التجريبي."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "الإشعارات محظورة لـ Zrzur. اسمح بها من إعدادات الموقع في المتصفح (الأيقونة بجانب العنوان) أو من إعدادات النظام، ثم حاول مرة أخرى."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "هذا المتصفح لا يستطيع عرض الإشعارات."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "تعذّر عرض الإشعار. تأكد من تفعيل الإشعارات لهذا المتصفح في إعدادات النظام."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "الإشعارات مفعّلة. هكذا ستظهر الرسالة الجديدة."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "الإشعارات الفورية تعمل: تصلك الإشعارات حتى عندما يكون Zrzur مغلقًا."

@@ -34,7 +34,7 @@ export function NotificationsWorker() {
   const params = useSmartParams();
   const sound = useSound();
 
-  const { initNotifications } = useNotifications();
+  const { initNotifications, refreshPushSubscription } = useNotifications();
 
   /**
    * Handle incoming messages
@@ -247,11 +247,19 @@ export function NotificationsWorker() {
         body: hidePreview ? t`New message` : body,
         timestamp: message.createdAt,
         tag: message.channelId,
-        badge: "/assets/web/zrzur-pwa-512.png",
+        // a second message in the same conversation shows again (with the
+        // same tag it only replaced the first one, without a word)
+        // @ts-expect-error renotify is not in every TypeScript lib yet
+        renotify: true,
+        // the app may live under a path (BASE_PATH), not only at "/"
+        badge: `${(import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/")}assets/web/zrzur-pwa-512.png`,
         silent: true,
       },
       path: message.path,
       onClick: () => {
+        // the desktop app's window may be hidden in the tray or minimised:
+        // the page alone could not bring it back
+        window.native?.focusWindow?.();
         window.focus();
         navigate(message.path);
       },
@@ -291,6 +299,7 @@ export function NotificationsWorker() {
 
   onMount(() => {
     document.addEventListener("click", tryRequest);
+    void refreshPushSubscription();
   });
 
   onCleanup(() => document.removeEventListener("click", tryRequest));

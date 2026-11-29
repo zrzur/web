@@ -34951,3 +34951,39 @@ msgstr "You can call once they accept your message."
 #: components/ui/components/features/voice/callCard/IosShareNote.tsx
 msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
 msgstr "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "Test notification"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "Send one to this device now."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "Sent. A push follows in a few seconds and takes its place."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "Test notification sent."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "This browser can't show notifications."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "Notifications are on. A new message will look like this."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "Push works: notifications reach you even while Zrzur is closed."

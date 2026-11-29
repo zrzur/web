@@ -28760,3 +28760,39 @@ msgstr "对方接受你的消息后，你才能通话。"
 #: components/ui/components/features/voice/callCard/IosShareNote.tsx
 msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
 msgstr "在 iPhone 和 iPad 上，一旦离开浏览器，屏幕共享就会停止：Apple 会暂停后台的网页。共享时请保持 Zrzur 处于打开状态。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "测试通知"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "立即向此设备发送一条。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "已发送。几秒后会收到一条推送通知并替换它。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "测试通知已发送。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Zrzur 的通知已被阻止。请在浏览器的网站设置（地址旁的图标）或系统设置中允许通知，然后重试。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "此浏览器无法显示通知。"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "无法显示通知。请检查系统设置中是否已为此浏览器开启通知。"
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "通知已开启。新消息会这样显示。"
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "推送正常：即使 Zrzur 已关闭，你也会收到通知。"

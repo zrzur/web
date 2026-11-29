@@ -1,10 +1,18 @@
-import { Show } from "solid-js";
+import { Show, createSignal } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { useNotifications } from "@revolt/client";
+import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
-import { Column, SettingsRow, SettingsSection, Toggle } from "@revolt/ui";
+import {
+  Button,
+  Column,
+  SettingsRow,
+  SettingsSection,
+  Toggle,
+  useSnackbar,
+} from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import EventNotices from "./EventNotices";
@@ -16,8 +24,47 @@ import Sounds from "./Sounds";
 export default function Notifications(props: { isDesktop: boolean }) {
   const { settings } = useState();
 
-  const { toggleNotificationPermission, togglePushPermission } =
-    useNotifications();
+  const { t } = useLingui();
+  const snackbar = useSnackbar();
+  const { showError } = useModals();
+  const {
+    toggleNotificationPermission,
+    togglePushPermission,
+    sendTestNotification,
+  } = useNotifications();
+
+  const [testing, setTesting] = createSignal(false);
+  /** A test on this device, and what came of it in plain words */
+  async function test() {
+    if (testing()) return;
+    setTesting(true);
+    try {
+      switch (await sendTestNotification()) {
+        case "pushed":
+          snackbar.show({
+            message: t`Sent. A push follows in a few seconds and takes its place.`,
+          });
+          break;
+        case "shown":
+          snackbar.show({ message: t`Test notification sent.` });
+          break;
+        case "denied":
+          showError(
+            t`Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again.`,
+          );
+          break;
+        case "unsupported":
+          showError(t`This browser can't show notifications.`);
+          break;
+        default:
+          showError(
+            t`The notification could not be shown. Check that notifications are on for this browser in your system's settings.`,
+          );
+      }
+    } finally {
+      setTesting(false);
+    }
+  }
 
   return (
     <Column gap="xl">
@@ -65,6 +112,23 @@ export default function Notifications(props: { isDesktop: boolean }) {
               )}
             />
           </Show>
+
+          <SettingsRow
+            icon={<Icon name="bell-ringing" size={20} />}
+            title={<Trans>Test notification</Trans>}
+            description={<Trans>Send one to this device now.</Trans>}
+            control={() => (
+              <Button
+                size="sm"
+                variant="tonal"
+                isDisabled={testing()}
+                onPress={() => void test()}
+                data-test-notification
+              >
+                <Trans>Send</Trans>
+              </Button>
+            )}
+          />
         </SettingsSection>
       </Show>
 

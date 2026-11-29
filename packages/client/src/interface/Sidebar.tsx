@@ -4,8 +4,10 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createSignal,
+  on,
   onCleanup,
 } from "solid-js";
 import { styled } from "styled-system/jsx";
@@ -134,6 +136,37 @@ export const Sidebar = (props: {
     state.ordering
       .orderedConversations(client())
       .filter((channel) => channel.unread),
+  );
+
+  // The count on the app's icon (owner, 2026-11-29: there was none): the
+  // desktop app's dock, taskbar or launcher, and an installed web app's
+  // icon. Unread conversations, friend requests and mentions in servers;
+  // muted ones left out.
+  const badgeCount = createMemo(() => {
+    const conversations = unreadConversations().filter(
+      (channel) => !state.notifications.isMuted(channel),
+    ).length;
+    const requests = client().users.filter(
+      (user) => user.relationship === "Incoming",
+    ).length;
+    const mentions = client()
+      .channels.filter(
+        (channel) =>
+          !!channel.serverId && !state.notifications.isChannelMuted(channel),
+      )
+      .reduce((count, channel) => count + (channel.mentions?.size ?? 0), 0);
+    return conversations + requests + mentions;
+  });
+  createEffect(
+    on(badgeCount, (count) => {
+      window.native?.setBadgeCount?.(count);
+      const nav = navigator as Navigator & {
+        setAppBadge?(count?: number): Promise<void>;
+        clearAppBadge?(): Promise<void>;
+      };
+      if (count > 0) void nav.setAppBadge?.(count).catch(() => undefined);
+      else void nav.clearAppBadge?.().catch(() => undefined);
+    }),
   );
 
   return (

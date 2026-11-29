@@ -18,6 +18,7 @@ import {
   offlineLocale,
   offlinePage,
 } from "./offlinePage";
+import { readPush } from "./pushPayload";
 import {
   IMAGE_CACHE,
   IMAGE_CACHE_LIMIT,
@@ -44,21 +45,10 @@ declare let self: ServiceWorkerGlobalScope;
  */
 const OPEN_ANSWER_MS = 700;
 
-interface ChannelPartial {
-  channel_type: string;
-  name?: string;
-}
-
-interface StoatPushNotification {
-  title?: string;
-  author?: string;
-  body: string;
-  icon?: string;
-  channel?: ChannelPartial;
-  url?: string;
-  /** Usually the channel id */
-  tag?: string;
-}
+/** Zrzur's mark, when a push brings no picture of its own */
+const PUSH_ICON = "assets/web/zrzur-pwa-512.png";
+/** The small mark in a phone's status bar */
+const PUSH_BADGE = "assets/web/zrzur-pwa-512.png";
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
@@ -134,22 +124,11 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  if (!event.data) return;
-  const payload = event.data.text();
-
-  const notification: StoatPushNotification = JSON.parse(payload);
-
-  if (!notification.title) {
-    if (notification.channel) {
-      if (notification.channel.channel_type === "DirectMessage") {
-        notification.title = notification.author || "Zrzur";
-      } else {
-        notification.title = `${notification.author} in ${notification.channel.name}`;
-      }
-    } else {
-      notification.title = "Zrzur";
-    }
-  }
+  // every push shows something: a push that shows nothing makes the browser
+  // show its own line ("updated in the background"), and Safari stops
+  // sending pushes to a site that does it. An empty or broken one used to
+  // end here (owner, 2026-11-29).
+  const notification = readPush(event.data?.text());
 
   notification.url ||= self.registration.scope;
 
@@ -159,16 +138,23 @@ self.addEventListener("push", (event) => {
       .then((clients) => {
         // an open, visible page shows its own notification (and none for
         // the channel being read): a push on top would be a second one
-        if (pageHandlesPush(clients as WindowClient[])) return;
+        if (!notification.always && pageHandlesPush(clients as WindowClient[]))
+          return;
+        const scope = self.registration.scope;
         return self.registration.showNotification(
           notification.title || "Zrzur",
           {
-            icon: notification.icon,
+            icon: notification.icon || new URL(PUSH_ICON, scope).href,
+            badge: new URL(PUSH_BADGE, scope).href,
             body: notification.body,
+            image: notification.image,
+            timestamp: notification.timestamp,
             data: notification.url,
-            // one notification per channel: a newer one replaces it
+            // one notification per channel: a newer one replaces it, and
+            // shows again (it used to replace it without a word)
             tag: notification.tag,
-          },
+            renotify: !!notification.tag,
+          } as NotificationOptions,
         );
       }),
   );

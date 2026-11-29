@@ -28760,3 +28760,39 @@ msgstr "Vous pourrez appeler dès que votre message sera accepté."
 #: components/ui/components/features/voice/callCard/IosShareNote.tsx
 msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
 msgstr "Sur iPhone et iPad, le partage s'arrête dès que vous quittez le navigateur : Apple met en pause les pages web en arrière-plan. Gardez Zrzur ouvert pendant le partage."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "Notification de test"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "Envoyer une notification à cet appareil maintenant."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "Envoyée. Une notification push arrive dans quelques secondes et la remplace."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "Notification de test envoyée."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Les notifications sont bloquées pour Zrzur. Autorisez-les dans les paramètres du site de votre navigateur (l'icône à côté de l'adresse) ou dans les réglages de votre système, puis réessayez."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "Ce navigateur ne peut pas afficher de notifications."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "La notification n'a pas pu s'afficher. Vérifiez que les notifications de ce navigateur sont activées dans les réglages de votre système."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "Les notifications sont activées. Un nouveau message ressemblera à ceci."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "Le push fonctionne : les notifications vous parviennent même lorsque Zrzur est fermé."
