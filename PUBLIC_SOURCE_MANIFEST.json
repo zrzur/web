@@ -7492,8 +7492,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Attachment.tsx",
-      "sha256": "624ddb852e25185ab5810ac499f42d48dded7ed3725e48fafee1980578816d08",
-      "bytes": 6925,
+      "sha256": "3ff688b0c490682dd7cd57c299679ea597dd57e7e3347a22a70e1ca499e0c9c2",
+      "bytes": 7765,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7522,8 +7522,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Embed.tsx",
-      "sha256": "eb5b9fe0e78569df4b75a2c80694ed794c2e14405d6ad544e9ba9c386c558a31",
-      "bytes": 4606,
+      "sha256": "3c37d0e2fcf07a75913d00784f95829065e16b09789b20260b0c562d22fbe7dd",
+      "bytes": 4610,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7554,6 +7554,12 @@
       "path": "packages/client/components/ui/components/features/messaging/elements/Invite.tsx",
       "sha256": "17cda68bdb08deaff6e4e54527d46fbc82a2fdcee9bfbb3dbee7a03cdfa5a912",
       "bytes": 6971,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/LazyMediaPlayer.tsx",
+      "sha256": "19d160af5391a13ef7048b3d4cea182649b8b076e257224db18c8c80b8b49389",
+      "bytes": 697,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7654,8 +7660,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/TextEmbed.tsx",
-      "sha256": "dcbca0fa4c3d59fe4b4e6fe609315a5bfa32eaab8c33d9e894318e58abde3832",
-      "bytes": 16661,
+      "sha256": "7dc45898724101f4bc267a13873e70a2bf2fc15aed09f27b5c7ba4c96cbcd39a",
+      "bytes": 16665,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7714,8 +7720,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/voice.ts",
-      "sha256": "690f7d93aa9c6e096530687d7b6c81c2e2532df948058f04b2d90ac0d2cccb6f",
-      "bytes": 4359,
+      "sha256": "044681afe62b7f057aa1cab080ab0db0f2c84cbfbe545af7864f1ca84527a2a6",
+      "bytes": 3157,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/voiceName.ts",
+      "sha256": "45faf4b864e576e11f03bbeca86264ff84671ab44194fd00d5d5edbc237b4538",
+      "bytes": 1737,
       "category": "product-source-or-build-manifest"
     },
     {
