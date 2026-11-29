@@ -27,6 +27,7 @@ import {
   type CommunityItemDetails,
   communityApi,
   communityFramesOpen,
+  fetchPrivateImage,
   hasOpenPage,
   mayDeleteAny,
 } from "@revolt/app/interface/settings/user/profile/communityApi";
@@ -35,7 +36,6 @@ import { useClient, useClientLifecycle } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import {
   type UserStyle,
   userStyleOf,
@@ -255,6 +255,29 @@ export function DesignPage(props: {
       : undefined;
   };
 
+  // an effect not public yet (a draft, or waiting): the media server hands
+  // it only to its creator and reviewers, with the session, as the studio
+  // fetches it (owner, 2026-11-29: the page played nothing for one)
+  const [privateEffect] = createResource(
+    () => {
+      const item = design();
+      const found = item?.community?.item;
+      const url = item && effectUrl(item);
+      return url && found && found.status !== "Published" ? url : undefined;
+    },
+    (source) => fetchPrivateImage(client(), source).catch(() => undefined),
+  );
+  onCleanup(() => {
+    const url = privateEffect();
+    if (url) URL.revokeObjectURL(url);
+  });
+
+  /** a community design that is not public yet: only its maker sees it */
+  const unpublished = (item: Resolved) =>
+    !!item.community && item.community.item.status !== "Published";
+  const mine = (item: Resolved) =>
+    !!item.community && item.community.item.creator_id === client().user?.id;
+
   const pageUrl = (item: Resolved) =>
     `${props.site ? window.location.origin : designsUrl()}/${designSlug(item.ref)}`;
 
@@ -355,7 +378,15 @@ export function DesignPage(props: {
                   <Trans>Designs</Trans>
                 </a>
                 <Icon name="caret-right" size={14} data-mirror />
-                <span>{item().kind}</span>
+                <a
+                  href={`${props.base}/${item().tab}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    props.onRoom(item().tab);
+                  }}
+                >
+                  {item().kind}
+                </a>
                 <Icon name="caret-right" size={14} data-mirror />
                 <span aria-current="page" dir="auto">
                   {item().name}
@@ -364,31 +395,27 @@ export function DesignPage(props: {
 
               <Columns>
                 <Stage aria-label={t`Preview`}>
-                  <Show
-                    when={effectUrl(item())}
-                    fallback={
-                      <Mirror
-                        style={{
-                          ...item().style,
-                          ...communityFile(item()),
-                        }}
-                        place={placeOf({
-                          ...item().style,
-                          ...communityFile(item()),
-                        })}
-                      />
+                  {/* every design on the person's own profile, an effect
+                      too, playing over it (owner, 2026-11-29: an effect's
+                      page showed an empty card) */}
+                  <div
+                    onPointerEnter={() =>
+                      effectUrl(item()) && setReplay((n) => n + 1)
                     }
                   >
-                    {(url) => (
-                      <EffectStage
-                        data-testid="effect-stage"
-                        onPointerEnter={() => setReplay((n) => n + 1)}
-                      >
-                        <StyleCard style={{}} feature />
-                        <ProfileEffect url={url()} play={replay()} />
-                      </EffectStage>
-                    )}
-                  </Show>
+                    <Mirror
+                      style={{
+                        ...item().style,
+                        ...communityFile(item()),
+                      }}
+                      place={placeOf({
+                        ...item().style,
+                        ...communityFile(item()),
+                      })}
+                      effectPlay={effectUrl(item()) ? replay() : undefined}
+                      effectUrl={privateEffect()}
+                    />
+                  </div>
                   <Show when={effectUrl(item())}>
                     <Ghost
                       type="button"
@@ -426,42 +453,68 @@ export function DesignPage(props: {
                     </span>
                   </Price>
 
-                  <Actions aria-live="polite">
-                    <Show
-                      when={!worn()}
-                      fallback={
-                        <Done>
-                          <Icon name="check" size={18} />
-                          <Trans>On your profile now</Trans>
-                        </Done>
-                      }
-                    >
-                      <Primary
-                        type="button"
-                        disabled={busy()}
-                        data-busy={busy()}
-                        onClick={() => use(item())}
+                  <Show when={unpublished(item())}>
+                    <Notice role="status" data-testid="design-unpublished">
+                      <Icon name="eye-slash" size={18} />
+                      <div>
+                        <strong>
+                          <Trans>Not published yet</Trans>
+                        </strong>
+                        <span>
+                          <Trans>
+                            Only you can see this page. Publish it in the
+                            Creator Studio, and anyone can use it.
+                          </Trans>
+                        </span>
+                        <Show when={!props.site && mine(item())}>
+                          <a
+                            href={`${props.base}/studio/${item().community!.item._id}`}
+                          >
+                            <Trans>Open in the Creator Studio</Trans>
+                          </a>
+                        </Show>
+                      </div>
+                    </Notice>
+                  </Show>
+
+                  <Show when={!unpublished(item())}>
+                    <Actions aria-live="polite">
+                      <Show
+                        when={!worn()}
+                        fallback={
+                          <Done>
+                            <Icon name="check" size={18} />
+                            <Trans>On your profile now</Trans>
+                          </Done>
+                        }
                       >
-                        <Trans>Use this design</Trans>
-                      </Primary>
-                    </Show>
-                    <Show when={!props.site}>
-                      <Secondary type="button" onClick={() => tryOn(item())}>
-                        <Trans>Try it in the fitting room</Trans>
-                      </Secondary>
-                    </Show>
-                    <Show when={error()}>
-                      <ErrorText role="alert">{error()}</ErrorText>
-                    </Show>
-                    <Show when={!isLoggedIn()}>
-                      <small>
-                        <Trans>
-                          You need an account to use it. After you sign in, the
-                          app opens on this design.
-                        </Trans>
-                      </small>
-                    </Show>
-                  </Actions>
+                        <Primary
+                          type="button"
+                          disabled={busy()}
+                          data-busy={busy()}
+                          onClick={() => use(item())}
+                        >
+                          <Trans>Use this design</Trans>
+                        </Primary>
+                      </Show>
+                      <Show when={!props.site}>
+                        <Secondary type="button" onClick={() => tryOn(item())}>
+                          <Trans>Try it in the fitting room</Trans>
+                        </Secondary>
+                      </Show>
+                      <Show when={error()}>
+                        <ErrorText role="alert">{error()}</ErrorText>
+                      </Show>
+                      <Show when={!isLoggedIn()}>
+                        <small>
+                          <Trans>
+                            You need an account to use it. After you sign in,
+                            the app opens on this design.
+                          </Trans>
+                        </small>
+                      </Show>
+                    </Actions>
+                  </Show>
 
                   <Details>
                     <Show when={item().community?.creator}>
@@ -504,13 +557,20 @@ export function DesignPage(props: {
                     </dd>
                   </Details>
 
-                  <Ghost type="button" onClick={() => copyLink(item())}>
-                    <Icon name={copied() ? "check" : "link"} size={18} />
-                    <Show when={copied()} fallback={<Trans>Copy link</Trans>}>
-                      <Trans>Copied</Trans>
-                    </Show>
-                  </Ghost>
-                  <Show when={item().community}>
+                  <Show when={!unpublished(item())}>
+                    <Ghost type="button" onClick={() => copyLink(item())}>
+                      <Icon name={copied() ? "check" : "link"} size={18} />
+                      <Show when={copied()} fallback={<Trans>Copy link</Trans>}>
+                        <Trans>Copied</Trans>
+                      </Show>
+                    </Ghost>
+                  </Show>
+                  {/* nobody reports their own design, or one not out yet */}
+                  <Show
+                    when={
+                      item().community && !mine(item()) && !unpublished(item())
+                    }
+                  >
                     <Ghost
                       type="button"
                       data-design-report
@@ -577,16 +637,28 @@ export function DesignPage(props: {
   );
 }
 
-const EffectStage = styled("div", {
+/** what a design not public yet is, and where to publish it */
+const Notice = styled("div", {
   base: {
-    position: "relative",
-    width: "100%",
-    maxWidth: "360px",
-    marginInline: "auto",
-    aspectRatio: "9 / 16",
+    display: "flex",
+    gap: "10px",
+    alignItems: "flex-start",
+    padding: "12px 14px",
     borderRadius: "var(--z-radius, 10px)",
-    overflow: "hidden",
-    background: "var(--z-bg-app)",
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "14px",
+    lineHeight: 1.45,
+    "& > div": { display: "flex", flexDirection: "column", gap: "4px" },
+    "& strong": { color: "var(--z-fg-primary)", fontWeight: 600 },
+    "& a": {
+      color: "var(--z-accent, var(--z-fg-primary))",
+      fontWeight: 600,
+      textDecoration: "none",
+      marginTop: "4px",
+      "&:hover": { textDecoration: "underline" },
+    },
   },
 });
 
