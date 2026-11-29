@@ -7570,8 +7570,20 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.tsx",
-      "sha256": "1381db9a9b453db08ed62878d8a4ac8116c5e3a00dbd6652b00577c5a90e1840",
-      "bytes": 10726,
+      "sha256": "025fb720beb76822fe114c5b3a2f4fc39d1aff8e6f7a7ccb1c5561c1b107b369",
+      "bytes": 10728,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/RollingCount.dom.test.tsx",
+      "sha256": "5a2a965a471ca28b3754c44b38b091153da718352e6472be4d8ec7766696d024",
+      "bytes": 2978,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/RollingCount.tsx",
+      "sha256": "1ea93bbea91ce40058b2e3dffbc0b101ce364864fedbfefb7687f29d8fc49916",
+      "bytes": 4539,
       "category": "product-source-or-build-manifest"
     },
     {
