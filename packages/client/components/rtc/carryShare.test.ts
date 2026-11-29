@@ -60,7 +60,8 @@ describe("a shared screen across a rejoin", () => {
 
   it("shares nothing when the screen was stopped meanwhile", async () => {
     const share = takeShare(room(capture("video")) as never)!;
-    share.video.readyState = "ended";
+    // the browser ended the capture: a fake track, so set it as the browser would
+    Object.defineProperty(share.video, "readyState", { value: "ended" });
     const next = room();
     expect(await resumeShare(next as never, share, {})).toBeUndefined();
     expect(next.published).toHaveLength(0);

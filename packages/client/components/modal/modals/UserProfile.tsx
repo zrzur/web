@@ -270,7 +270,6 @@ const Close = styled("button", {
     border: "1px solid rgb(255 255 255 / 18%)",
     background: "color-mix(in srgb, #000 42%, transparent)",
     backdropFilter: "blur(12px) saturate(1.4)",
-    WebkitBackdropFilter: "blur(12px) saturate(1.4)",
     "--z-icon-color": "currentColor",
     _hover: { background: "color-mix(in srgb, #000 58%, transparent)" },
     _focusVisible: {
