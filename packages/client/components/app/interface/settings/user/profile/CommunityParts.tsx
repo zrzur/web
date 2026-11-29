@@ -511,11 +511,10 @@ const Plate = styled("div", {
       WebkitMaskImage:
         "linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 55%) 30%, #000 65%)",
     },
+    // right to left the same plate, mirrored whole, as everywhere
+    // (decorations.css): the art stays opposite the name
     "&:dir(rtl)::before": {
-      maskImage:
-        "linear-gradient(270deg, transparent 0%, rgb(0 0 0 / 55%) 30%, #000 65%)",
-      WebkitMaskImage:
-        "linear-gradient(270deg, transparent 0%, rgb(0 0 0 / 55%) 30%, #000 65%)",
+      transform: "scaleX(-1)",
     },
     "& strong": {
       overflow: "hidden",

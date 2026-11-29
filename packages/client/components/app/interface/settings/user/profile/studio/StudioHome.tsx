@@ -133,13 +133,10 @@ export function StudioHome(props: {
     around: t`Draw around the circle`,
     name: t`Name`,
     cropped: t`Cropped`,
-    ltrLanguages: t`Left-to-right languages`,
-    rtlLanguages: t`Right-to-left languages`,
     fullFromHere: t`Fully seen from here`,
-    fullUpToHere: t`Fully seen up to here`,
-    bothDirections: t`Seen in both directions, never fully`,
+    mirrored: t`Right-to-left languages show it mirrored`,
     effectText: t`Keep this readable: leave it mostly transparent`,
-    effectRules: t`4 seconds, one play, no flashing`,
+    effectRules: t`One play, no flashing`,
   });
   const direction = () =>
     document.documentElement.dir === "rtl" ? "rtl" : ("ltr" as const);
