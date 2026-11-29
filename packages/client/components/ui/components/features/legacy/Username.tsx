@@ -76,7 +76,13 @@ export function Username(props: Props) {
       >
         <span
           style={{
-            ...nameStyle(local.userStyle, { colour: false }),
+            ...nameStyle(local.userStyle, {
+              colour: false,
+              // a plain role colour: the effect sits on each letter
+              ink: local.colour!.includes("gradient")
+                ? undefined
+                : local.colour,
+            }),
             // the halo, edge or lift is drawn from this box's own colour: the
             // role's, not the ink round it. On a nameplate that ink is white,
             // and a white blur round a short name read as a grey box behind
