@@ -7948,8 +7948,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/badges/BadgeMark.tsx",
-      "sha256": "114037b274f579c6d068808d0ca662b621aa4d63e8ff0c83a193f5eb0a0faf22",
-      "bytes": 7904,
+      "sha256": "1839a334cdf71a647f878dd4b02d3e8d6285e8feeef7dc0de085c05f67598f40",
+      "bytes": 7950,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8704,8 +8704,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/Tooltip.tsx",
-      "sha256": "e043da0381b4efdda4bb403932a88d2daa0e437b9ccf338cd79873bd8d37dbeb",
-      "bytes": 1531,
+      "sha256": "5007fe3170424aebf70b40e2671a446753fa7c42ffdb1200580345f71645dc3f",
+      "bytes": 1605,
       "category": "product-source-or-build-manifest"
     },
     {
