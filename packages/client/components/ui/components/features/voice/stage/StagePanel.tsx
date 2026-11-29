@@ -21,7 +21,7 @@ import {
   stageOf,
 } from "@revolt/rtc/voiceExtrasStore";
 
-import { stageRoles } from "./stageRoles";
+import { mayActOn, stageRoles } from "./stageRoles";
 
 /**
  * Stage controls above the call: topic, who speaks, raised hands, and the
@@ -37,6 +37,19 @@ export default function StagePanel(props: { channel: Channel }) {
   /** An answer carries the whole state: show it at once */
   const keep = (state: StageState) => stage().set(state);
   const moderator = () => props.channel.havePermission("MuteMembers");
+  /** Closing takes everyone out of the call: the server wants both */
+  const mayClose = () =>
+    moderator() && props.channel.havePermission("MoveMembers");
+  /** Only people the server lets you act on get the buttons */
+  const mayAct = (id: string) => {
+    const server = props.channel.server;
+    return mayActOn(server?.ownerId, me(), id, (userId) =>
+      server
+        ? client().serverMembers?.getByKey({ server: server.id, user: userId })
+            ?.ranking
+        : undefined,
+    );
+  };
   const roles = createMemo(() =>
     stageRoles(
       stage().state(),
@@ -156,7 +169,7 @@ export default function StagePanel(props: { channel: Channel }) {
                   fallback={speakers()[index()]?.username}
                 />
                 <Name>{speakers()[index()]?.username}</Name>
-                <Show when={moderator() && id !== me()}>
+                <Show when={moderator() && id !== me() && mayAct(id)}>
                   <Button
                     size="xs"
                     variant="text"
@@ -188,27 +201,31 @@ export default function StagePanel(props: { channel: Channel }) {
                   fallback={hands()[index()]?.username}
                 />
                 <Name>{hands()[index()]?.username}</Name>
-                <Button
-                  size="xs"
-                  isDisabled={busy()}
-                  onPress={() =>
-                    act(() =>
-                      inviteToSpeak(client(), props.channel, id).then(keep),
-                    )
-                  }
-                >
-                  <Trans>Give the floor</Trans>
-                </Button>
-                <Button
-                  size="xs"
-                  variant="text"
-                  isDisabled={busy()}
-                  onPress={() =>
-                    act(() => lowerHand(client(), props.channel, id).then(keep))
-                  }
-                >
-                  <Trans>Put hand down</Trans>
-                </Button>
+                <Show when={mayAct(id)}>
+                  <Button
+                    size="xs"
+                    isDisabled={busy()}
+                    onPress={() =>
+                      act(() =>
+                        inviteToSpeak(client(), props.channel, id).then(keep),
+                      )
+                    }
+                  >
+                    <Trans>Give the floor</Trans>
+                  </Button>
+                  <Button
+                    size="xs"
+                    variant="text"
+                    isDisabled={busy()}
+                    onPress={() =>
+                      act(() =>
+                        lowerHand(client(), props.channel, id).then(keep),
+                      )
+                    }
+                  >
+                    <Trans>Put hand down</Trans>
+                  </Button>
+                </Show>
               </Hand>
             )}
           </For>
@@ -239,7 +256,7 @@ export default function StagePanel(props: { channel: Channel }) {
           fallback={
             <Actions>
               {/* away from the main button: it ends the stage for all */}
-              <Show when={moderator()}>
+              <Show when={mayClose()}>
                 <Button
                   size="sm"
                   variant="text"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { stageRoles } from "./stageRoles";
+import { mayActOn, stageRoles } from "./stageRoles";
 
 describe("stage roles", () => {
   it("splits the call into speakers, raised hands and the audience", () => {
@@ -42,5 +42,30 @@ describe("stage roles", () => {
       "a",
     );
     expect(roles.hands).toEqual(["b"]);
+  });
+});
+
+describe("who you may act on (the server's rule)", () => {
+  const ranks: Record<string, number> = { mod: 2, helper: 5, admin: 1 };
+  const rank = (id: string) => ranks[id];
+
+  it("only a lower rank", () => {
+    expect(mayActOn("owner", "mod", "helper", rank)).toBe(true);
+    expect(mayActOn("owner", "mod", "admin", rank)).toBe(false);
+    // the same rank is not lower
+    expect(
+      mayActOn("owner", "mod", "mod2", (id) => (id === "mod2" ? 2 : rank(id))),
+    ).toBe(false);
+  });
+
+  it("yourself always, the owner on anyone, nobody on the owner", () => {
+    expect(mayActOn("owner", "helper", "helper", rank)).toBe(true);
+    expect(mayActOn("owner", "owner", "admin", rank)).toBe(true);
+    expect(mayActOn("owner", "admin", "owner", rank)).toBe(false);
+  });
+
+  it("leaves a rank it does not know to the server", () => {
+    expect(mayActOn("owner", "mod", "stranger", rank)).toBe(true);
+    expect(mayActOn(undefined, "a", "b", () => undefined)).toBe(true);
   });
 });
