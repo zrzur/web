@@ -31,6 +31,7 @@ import { editorHooks } from "../../../texteditor/editorHooks";
 import { EmojiPicker } from "./EmojiPicker";
 import { mediaPickerTrigger } from "./mediaPickerTrigger";
 import "./picker.css";
+import { pickerOrigin } from "./pickerOrigin";
 
 // fetched when the GIF side is first opened: kept out of the files the app
 // installs up front (scripts/precacheShell.mjs)
@@ -276,6 +277,8 @@ function Picker(
       ref={setFloating}
       class="z-media-picker"
       data-picker-type={props.show()}
+      // it opens from its button once it has its place (picker.css)
+      data-placed={(!phone() && placed()) || undefined}
       classList={{ "z-media-picker--phone": phone() }}
       role="dialog"
       aria-label={
@@ -294,6 +297,10 @@ function Picker(
               left: `${position.x ?? 0}px`,
               // never flash at the corner before the first real position
               visibility: placed() ? undefined : "hidden",
+              // grows from the side its button is on
+              "transform-origin": pickerOrigin(
+                position.placement ?? props.placement,
+              ),
             }
       }
     >

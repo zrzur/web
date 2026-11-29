@@ -75,6 +75,26 @@ export default defineConfig({
           "0%": { transform: "scale(0.5) rotate(-20deg)", opacity: 0 },
           "100%": { transform: "none", opacity: 1 },
         },
+        // a bar under the header coming down into place
+        zDropIn: {
+          "0%": { transform: "translateY(-100%)", opacity: 0 },
+          "100%": { transform: "none", opacity: 1 },
+        },
+        // a line drawing itself out from one end
+        zLineGrow: {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
+        },
+        // a picture arriving: a fade, settling from a touch larger
+        zImageIn: {
+          "0%": { opacity: 0, transform: "scale(1.02)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
+        // a popover opening from its button: a touch smaller and lower
+        zPopIn: {
+          "0%": { opacity: 0, transform: "scale(0.96) translateY(6px)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
         // a small line (typing, a hint) rising into place
         zRiseIn: {
           "0%": { transform: "translateY(4px)", opacity: 0 },

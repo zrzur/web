@@ -168,6 +168,11 @@ const base = cva({
         transform: "none",
         pointerEvents: "auto",
         transitionDelay: "0s",
+        // an animation, not only the transition: the toolbar is first drawn
+        // when the pointer arrives, already hovered, and a transition does
+        // not run on an element's first style
+        animation: "zRiseIn 110ms cubic-bezier(0.2, 0, 0, 1)",
+        _motionReduce: { animation: "none" },
       },
     },
     "&:has(.z-media-player--audio .z-media-volume:hover) > .Toolbar, &:has(.z-media-player--audio .z-media-volume :focus-visible) > .Toolbar":

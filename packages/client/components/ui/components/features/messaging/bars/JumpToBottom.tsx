@@ -1,4 +1,4 @@
-import { Show } from "solid-js";
+import { Show, createEffect, on } from "solid-js";
 
 import { Plural, Trans } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
@@ -6,6 +6,9 @@ import { css } from "styled-system/css";
 import { iconSize } from "@revolt/ui";
 
 import { expand_more as MdExpandMore } from "@revolt/ui/icons/legacy";
+
+import { playMicro } from "../../../../motion/micro";
+import { RollingCount } from "../../../design/RollingCount";
 
 import { floatingIndicator } from "./FloatingIndicator";
 
@@ -116,6 +119,8 @@ const count = css({
     fontSize: "11px",
     fontWeight: 700,
     lineHeight: 1,
+    "--roll-size": "11px",
+    "--roll-line": "20px",
     color: "var(--z-on-mention-badge, #FFFFFF)",
     background: "var(--z-mention-badge, #C2337A)",
   },
@@ -127,6 +132,28 @@ const count = css({
  * meanwhile.
  */
 export function JumpToBottom(props: Props) {
+  // a new message arriving: the words give a small pop (the phone's count
+  // rolls instead)
+  let words: HTMLSpanElement | undefined;
+  createEffect(
+    on(
+      () => props.unseen,
+      (now, before) => {
+        if (!now || !before || now <= before) return;
+        playMicro(
+          words,
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.06)", offset: 0.4 },
+            { transform: "scale(1)" },
+          ],
+          240,
+        );
+      },
+      { defer: true },
+    ),
+  );
+
   return (
     <button
       type="button"
@@ -135,7 +162,7 @@ export function JumpToBottom(props: Props) {
       aria-busy={props.loading ? "true" : undefined}
       onClick={() => props.onClick()}
     >
-      <span class={grow} aria-live="polite">
+      <span ref={words} class={grow} aria-live="polite">
         <Show
           when={props.unseen}
           fallback={<Trans>Viewing older messages</Trans>}
@@ -153,7 +180,10 @@ export function JumpToBottom(props: Props) {
       <MdExpandMore {...iconSize(16)} />
       <Show when={props.unseen}>
         <span class={count} aria-hidden="true">
-          {props.unseen! > 99 ? "99+" : props.unseen}
+          {/* a new message rolls the count, as on a reaction */}
+          <Show when={props.unseen! <= 99} fallback="99+">
+            <RollingCount value={props.unseen!} />
+          </Show>
         </span>
       </Show>
     </button>

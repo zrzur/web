@@ -1,6 +1,6 @@
 import { For, Match, Show, Switch } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
@@ -16,7 +16,6 @@ import {
   MessageContainer,
   MessageReply,
   SizedContent,
-  Text,
   Username,
 } from "@revolt/ui";
 
@@ -40,6 +39,10 @@ interface Props {
  * Unsent message preview
  */
 export function DraftMessage(props: Props) {
+  const { t, i18n } = useLingui();
+  // in the reader's own numbers and sign (Arabic: ٤٢٪)
+  const percent = (part: number) =>
+    new Intl.NumberFormat(i18n().locale, { style: "percent" }).format(part);
   const user = useUser();
   const state = useState();
   const client = useClient();
@@ -134,10 +137,27 @@ export function DraftMessage(props: Props) {
 
           return (
             <>
-              <Text class="label">
-                Uploading file `{file.file.name}`...{" "}
-                {(file.uploadProgress[0]() * 100).toFixed()}%
-              </Text>
+              {/* the file's name and how far it is, with a bar that moves
+                  with it (it was English words only, in every language) */}
+              <Upload>
+                <UploadLine>
+                  <bdi dir="auto">{file.file.name}</bdi>
+                  <span>{percent(file.uploadProgress[0]())}</span>
+                </UploadLine>
+                <UploadTrack
+                  role="progressbar"
+                  aria-label={t`Uploading ${file.file.name}`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(file.uploadProgress[0]() * 100)}
+                >
+                  <i
+                    style={{
+                      width: `${Math.round(file.uploadProgress[0]() * 100)}%`,
+                    }}
+                  />
+                </UploadTrack>
+              </Upload>
               <Switch>
                 <Match when={file.dimensions}>
                   <SizedContent
@@ -260,5 +280,53 @@ const SpoilerLabel = styled("div", {
 
     color: "var(--md-sys-color-on-surface)",
     background: "var(--md-sys-color-surface)",
+  },
+});
+
+/** A file on its way: its name and how far, over a bar that fills */
+const Upload = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    maxWidth: "360px",
+    marginBlock: "4px",
+  },
+});
+
+const UploadLine = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: "12px",
+    fontSize: "13px",
+    lineHeight: "18px",
+    color: "var(--z-fg-secondary)",
+    fontVariantNumeric: "tabular-nums",
+    "& bdi": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& span": { flexShrink: 0 },
+  },
+});
+
+const UploadTrack = styled("div", {
+  base: {
+    height: "6px",
+    borderRadius: "999px",
+    overflow: "hidden",
+    background: "var(--z-border-subtle)",
+    // the fill starts at the reading start: the right in Arabic
+    "& i": {
+      display: "block",
+      height: "100%",
+      borderRadius: "inherit",
+      background: "var(--z-accent)",
+      transition: "width 0.25s linear",
+    },
+    _motionReduce: { "& i": { transition: "none" } },
   },
 });

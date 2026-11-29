@@ -118,7 +118,15 @@ export function Attachment(props: { file: File; message?: Message }) {
           >
             <img
               alt={props.file.filename ?? ""}
-              class={css({ cursor: "pointer" })}
+              class={arrivingPicture}
+              // the picture fades in once it has arrived, from the grey of
+              // its place (owner, 2026-11-29); a failed one shows at once
+              onLoad={(event) =>
+                event.currentTarget.setAttribute("data-loaded", "")
+              }
+              onError={(event) =>
+                event.currentTarget.setAttribute("data-loaded", "")
+              }
               onClick={() =>
                 openModal({
                   type: "image_viewer",
@@ -195,3 +203,14 @@ export function Attachment(props: { file: File; message?: Message }) {
     </Switch>
   );
 }
+
+/** A picture in a message: hidden until it arrives, then fading in */
+const arrivingPicture = css({
+  cursor: "pointer",
+  opacity: 0,
+  "&[data-loaded]": {
+    opacity: 1,
+    animation: "zImageIn 280ms cubic-bezier(0.2, 0, 0, 1)",
+  },
+  _motionReduce: { "&[data-loaded]": { animation: "none" } },
+});

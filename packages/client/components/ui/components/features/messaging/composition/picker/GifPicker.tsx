@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { useState } from "@revolt/state";
 import { loaded, useDevice } from "@revolt/common";
+import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { useInfiniteQuery, useQuery } from "@tanstack/solid-query";
 import {
@@ -23,8 +23,8 @@ import {
   klipyCategories,
   klipyEnabled,
   klipyGifs,
-  previewOf,
   mediaSrc,
+  previewOf,
   sendUrlOf,
   stillOf,
   videoOf,

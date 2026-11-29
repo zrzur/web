@@ -119,4 +119,3 @@ export const videoOf = (gif: KlipyGif) => gif.file.sm?.mp4;
 /** What gets sent: a medium GIF that embeds well in chat */
 export const sendUrlOf = (gif: KlipyGif) =>
   (gif.file.md?.gif ?? gif.file.hd?.gif ?? gif.file.sm?.gif)?.url;
-
