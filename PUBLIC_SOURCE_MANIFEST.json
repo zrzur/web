@@ -7378,14 +7378,26 @@
     },
     {
       "path": "packages/client/components/ui/components/features/legacy/Username.tsx",
-      "sha256": "4b1145d150980d4ce4434ae06f0f4807324ad30334beea6703ff21ca5e0ceeb7",
-      "bytes": 2465,
+      "sha256": "fea93fbd623ee95bc9e8a675ac669b20ad3c484dcfe3cb58358abc1b454eb5f2",
+      "bytes": 2849,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/ui/components/features/legacy/index.ts",
       "sha256": "360bb5a0f6115b626849a6c05a20923eb4276bf6bfe3431e9d927ce003b1683e",
       "bytes": 1201,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/legacy/roleInk.test.ts",
+      "sha256": "cf08169a9eaba5040811f60a713e5a9d3ca14c73592b9cf30a5466ea53adb250",
+      "bytes": 675,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/legacy/roleInk.ts",
+      "sha256": "5cc5dbadee0a69ff978825eb53af20758c4e3ea31599629e4de7ed19be48b18b",
+      "bytes": 401,
       "category": "product-source-or-build-manifest"
     },
     {
