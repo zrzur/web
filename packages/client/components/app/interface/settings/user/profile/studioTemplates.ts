@@ -105,11 +105,9 @@ export type TemplateWords = {
   around: string;
   name: string;
   cropped: string;
-  ltrLanguages: string;
-  rtlLanguages: string;
   fullFromHere: string;
-  fullUpToHere: string;
-  bothDirections: string;
+  /** a nameplate is mirrored right to left */
+  mirrored: string;
   effectText: string;
   effectRules: string;
 };
@@ -157,9 +155,10 @@ function hatch(ctx: CanvasRenderingContext2D, top: number, bottom: number) {
 }
 
 /**
- * The nameplate template. Top half of the shown band: how the art fades in
- * left-to-right languages; bottom half: right-to-left. The brighter the pink,
- * the more of the art shows.
+ * The nameplate template, one for every language: the avatar and the name
+ * at the start, the art coming in towards the end. Right to left the whole
+ * plate is mirrored (decorations.css), so the same file works there. The
+ * brighter the pink, the more of the art shows.
  */
 export function drawPlateTemplate(
   ctx: CanvasRenderingContext2D,
@@ -172,9 +171,7 @@ export function drawPlateTemplate(
 
   for (let x = 0; x < PLATE_WIDTH; x += 4) {
     ctx.fillStyle = `rgba(224, 25, 95, ${plateVisibility(x, "ltr") * 0.6})`;
-    ctx.fillRect(x, guide.top, 4, guide.middle - guide.top);
-    ctx.fillStyle = `rgba(224, 25, 95, ${plateVisibility(x, "rtl") * 0.6})`;
-    ctx.fillRect(x, guide.middle, 4, guide.bottom - guide.middle);
+    ctx.fillRect(x, guide.top, 4, guide.bottom - guide.top);
   }
 
   hatch(ctx, 0, guide.top);
@@ -189,27 +186,22 @@ export function drawPlateTemplate(
     ctx.stroke();
   }
 
+  // where the art is seen whole
   ctx.setLineDash([8, 6]);
-  // where each direction reaches full; the part between is never full in both
   ctx.beginPath();
   ctx.moveTo(guide.full.ltr, guide.top);
-  ctx.lineTo(guide.full.ltr, guide.middle);
-  ctx.moveTo(guide.full.rtl, guide.middle);
-  ctx.lineTo(guide.full.rtl, guide.bottom);
+  ctx.lineTo(guide.full.ltr, guide.bottom);
   ctx.stroke();
 
   ctx.setLineDash([12, 8]);
   ctx.lineWidth = 3;
   ctx.strokeStyle = INK;
-  for (const x of [guide.avatar.ltr, guide.avatar.rtl]) {
-    ctx.beginPath();
-    ctx.arc(x, guide.middle, guide.radius, 0, Math.PI * 2);
-    ctx.stroke();
-  }
+  ctx.beginPath();
+  ctx.arc(guide.avatar.ltr, guide.middle, guide.radius, 0, Math.PI * 2);
+  ctx.stroke();
   const nameTop = guide.middle - guide.name.height / 2;
-  for (const { from, to } of [guide.name.ltr, guide.name.rtl]) {
-    ctx.strokeRect(from, nameTop, to - from, guide.name.height);
-  }
+  const { from, to } = guide.name.ltr;
+  ctx.strokeRect(from, nameTop, to - from, guide.name.height);
   ctx.setLineDash([]);
 
   write(ctx, words.cropped, PLATE_WIDTH / 2, 9, "center", 12, 300);
@@ -222,64 +214,41 @@ export function drawPlateTemplate(
     12,
     300,
   );
-  for (const x of [guide.avatar.ltr, guide.avatar.rtl]) {
-    write(ctx, words.avatar, x, guide.middle, "center", 18, guide.radius * 1.7);
-  }
-  for (const { from, to } of [guide.name.ltr, guide.name.rtl]) {
-    write(
-      ctx,
-      words.name,
-      (from + to) / 2,
-      guide.middle,
-      "center",
-      22,
-      to - from,
-    );
-  }
   write(
     ctx,
-    words.bothDirections,
-    PLATE_WIDTH / 2,
-    guide.top + 18,
+    words.avatar,
+    guide.avatar.ltr,
+    guide.middle,
     "center",
-    15,
-    guide.full.ltr - guide.full.rtl - 16,
+    18,
+    guide.radius * 1.7,
   );
-  const room = 192;
   write(
     ctx,
-    words.ltrLanguages,
-    guide.full.ltr + 8,
-    guide.top + 12,
-    "left",
-    15,
-    room,
+    words.name,
+    (from + to) / 2,
+    guide.middle,
+    "center",
+    22,
+    to - from,
   );
+  const room = PLATE_WIDTH - guide.full.ltr - 16;
   write(
     ctx,
     words.fullFromHere,
     guide.full.ltr + 8,
-    guide.top + 30,
+    guide.top + 14,
     "left",
     15,
     room,
   );
   write(
     ctx,
-    words.rtlLanguages,
-    guide.full.rtl - 8,
-    guide.bottom - 30,
-    "right",
-    15,
-    room,
-  );
-  write(
-    ctx,
-    words.fullUpToHere,
-    guide.full.rtl - 8,
-    guide.bottom - 12,
-    "right",
-    15,
+    words.mirrored,
+    guide.full.ltr + 8,
+    guide.bottom - 14,
+    "left",
+    14,
     room,
   );
 }

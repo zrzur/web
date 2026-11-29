@@ -28880,3 +28880,23 @@ msgstr "Parpadea cerca del límite de seguridad {where}. Pasa, pero un poco más
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Flashes too much {where}, {from}–{to} s"
 msgstr "Parpadea demasiado {where}, {from}–{to} s"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Not published yet"
+msgstr "Aún no publicado"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
+msgstr "Solo tú ves esta página. Publícalo en el Creator Studio y cualquiera podrá usarlo."
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Open in the Creator Studio"
+msgstr "Abrir en el Creator Studio"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Right-to-left languages show it mirrored"
+msgstr "Los idiomas de derecha a izquierda lo muestran reflejado"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "One play, no flashing"
+msgstr "Una reproducción, sin destellos"

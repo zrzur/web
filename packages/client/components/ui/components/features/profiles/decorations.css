@@ -39,9 +39,17 @@
   --z-plate-angle: 90deg;
   --z-plate-ltr: 1;
 }
-:root[dir="rtl"] {
-  --z-plate-angle: 270deg;
-  --z-plate-ltr: 0;
+/*
+ * Right to left, a nameplate is the same plate turned over: laid out and
+ * faded as it is left to right, then mirrored whole, so its art always
+ * sits opposite the name and its fade always starts at the name (owner,
+ * 2026-11-29: art made "from the right" landed under the name in Arabic).
+ * The fade and the placing stay as left to right; the turn is on the art
+ * layer only, never on the row's words. `:dir()` follows the nearest
+ * direction, so a right-to-left sample on a left-to-right page turns too.
+ */
+.z-plate:dir(rtl)::before {
+  transform: scaleX(-1);
 }
 
 /*
@@ -96,6 +104,6 @@
   background-size: auto 100%;
   background-position: 100% 50%;
 }
-:root[dir="rtl"] .z-plate-tile::before {
-  background-position: 0% 50%;
+.z-plate-tile:dir(rtl)::before {
+  transform: scaleX(-1);
 }
