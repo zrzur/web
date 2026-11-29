@@ -8,6 +8,7 @@ import { useClient } from "@revolt/client";
 import { loaded } from "@revolt/common/lib/loaded";
 
 import { Profile } from "..";
+import { ProfileEffect } from "../effects/ProfileEffect";
 import { fetchFullProfile } from "../linkedGames";
 import { createProfileTheme } from "../profileTheme";
 import { type UserStyle, themeColours } from "../userStyle";
@@ -44,6 +45,15 @@ export function ProfilePreview(props: {
   frameUrl?: string;
   /** the frame template's guides over the card (Creator Studio) */
   guides?: boolean;
+  /**
+   * Play the effect in `style` over the card, as the real card does, and
+   * again each time this changes (owner, 2026-11-29: an effect's page showed
+   * an empty card, not the profile wearing it). Off where many cards sit
+   * side by side.
+   */
+  effectPlay?: number;
+  /** the effect's file when it isn't public yet: a local address */
+  effectUrl?: string;
 }) {
   const client = useClient();
   const query = useQuery(() => ({
@@ -116,6 +126,14 @@ export function ProfilePreview(props: {
           phone={false}
         >
           <Card style={theme()}>
+            <Show when={props.effectPlay !== undefined}>
+              <ProfileEffect
+                effect={props.style.effect}
+                file={props.style.effect_file}
+                url={props.effectUrl}
+                play={props.effectPlay}
+              />
+            </Show>
             <Profile.Banner
               size="card"
               user={wearer()}

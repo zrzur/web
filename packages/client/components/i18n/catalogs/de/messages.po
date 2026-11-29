@@ -35068,3 +35068,23 @@ msgstr "Es blinkt nah am Sicherheitslimit {where}. Es geht durch, aber etwas meh
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Flashes too much {where}, {from}–{to} s"
 msgstr "Blinkt zu stark {where}, {from}–{to} s"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Not published yet"
+msgstr "Noch nicht veröffentlicht"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
+msgstr "Nur du siehst diese Seite. Veröffentliche es im Creator-Studio, dann kann es jeder verwenden."
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Open in the Creator Studio"
+msgstr "Im Creator-Studio öffnen"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Right-to-left languages show it mirrored"
+msgstr "Rechts-nach-links-Sprachen zeigen es gespiegelt"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "One play, no flashing"
+msgstr "Einmal abspielen, kein Blitzen"

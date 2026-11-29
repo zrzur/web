@@ -28880,3 +28880,23 @@ msgstr "Ça clignote près de la limite de sécurité {where}. Ça passe, mais u
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Flashes too much {where}, {from}–{to} s"
 msgstr "Clignote trop {where}, {from}–{to} s"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Not published yet"
+msgstr "Pas encore publié"
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
+msgstr "Toi seul vois cette page. Publie-le dans le Creator Studio, et tout le monde pourra l’utiliser."
+
+#: src/interface/designs/DesignPage.tsx
+msgid "Open in the Creator Studio"
+msgstr "Ouvrir dans le Creator Studio"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Right-to-left languages show it mirrored"
+msgstr "Les langues de droite à gauche l’affichent en miroir"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "One play, no flashing"
+msgstr "Une seule lecture, sans clignotement"

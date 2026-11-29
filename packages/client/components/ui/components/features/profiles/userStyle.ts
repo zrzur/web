@@ -478,7 +478,9 @@ export function nameplateBackground(
     : communityStillUrl(mediaUrl, file);
   if (!url) return undefined;
   // the drawing itself fills the box: an empty margin around it is left out
-  const drawn = file ? plateDrawn(file, communityStillUrl(mediaUrl, file)!) : undefined;
+  const drawn = file
+    ? plateDrawn(file, communityStillUrl(mediaUrl, file)!)
+    : undefined;
   // a member row waits for the measure (a moment) rather than jump into place
   if (options.rowHeight && file && drawn === undefined) return undefined;
   const fit = drawn
@@ -508,9 +510,9 @@ export function fitRow(
   const px = (n: number) => `${Math.round(n * 100) / 100}px`;
   return {
     size: `${px(width * scale)} ${px(height * scale)}`,
-    // held to the row's end: the drawing's right edge on the row's right, or
-    // in right-to-left languages its left edge on the row's left
-    // (--z-plate-ltr is 1 or 0, set with the page's direction)
+    // held to the row's end: the drawing's right edge on the row's right.
+    // Right to left the whole plate is mirrored (decorations.css), so this
+    // holds there too and --z-plate-ltr stays 1; 0 would hold the left edge
     position: `calc(var(--z-plate-ltr, 1) * (100% + ${px((width - 1 - box.maxX) * scale)}) - (1 - var(--z-plate-ltr, 1)) * ${px(box.minX * scale)}) ${px(-box.minY * scale)}`,
   };
 }
@@ -545,7 +547,11 @@ export function fitDrawing(
 }
 
 /** The box of an image's visible pixels (alpha above a faint trace) */
-export function drawnBox(data: Uint8ClampedArray, width: number, height: number) {
+export function drawnBox(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+) {
   let minX = width;
   let minY = height;
   let maxX = -1;
@@ -583,7 +589,10 @@ const loading = new Map<string, HTMLImageElement>();
  * from its still, on a canvas; until then, and if the image can't be read,
  * the art is stretched whole as before.
  */
-export function plateDrawn(file: string, stillUrl: string): PlateDrawn | null | undefined {
+export function plateDrawn(
+  file: string,
+  stillUrl: string,
+): PlateDrawn | null | undefined {
   // undefined: being measured; null: can't be read (the art is shown whole)
   const known = plateDrawns().get(file);
   if (known !== undefined) return known;

@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { LineTabs } from "@revolt/ui";
+import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { ProfilePreview } from "@revolt/ui/components/features/profiles/frames/ProfilePreview";
 import type { UserStyle } from "@revolt/ui/components/features/profiles/userStyle";
 
@@ -29,6 +30,10 @@ export function Mirror(props: {
   whole?: boolean;
   /** the profile card at the size a server shows it, never shrunk */
   fullSize?: boolean;
+  /** an effect in `style` plays over the card, again when this changes */
+  effectPlay?: number;
+  /** the effect's file when it isn't public yet: a local address */
+  effectUrl?: string;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -49,13 +54,27 @@ export function Mirror(props: {
     // try on (a frame shows whole round it); a visitor sees the sample card
     <Show
       when={client().user}
-      fallback={<StyleCard style={props.style} feature />}
+      fallback={
+        <SampleStage>
+          <StyleCard style={props.style} feature />
+          <Show when={props.effectPlay !== undefined}>
+            <ProfileEffect
+              effect={props.style.effect}
+              file={props.style.effect_file}
+              url={props.effectUrl}
+              play={props.effectPlay}
+            />
+          </Show>
+        </SampleStage>
+      }
     >
       {(me) => (
         <ProfilePreview
           user={me()}
           style={props.style}
           minScale={props.fullSize ? 1 : undefined}
+          effectPlay={props.effectPlay}
+          effectUrl={props.effectUrl}
         />
       )}
     </Show>
@@ -145,4 +164,9 @@ const Well = styled("div", {
     "&[data-tight]": { minHeight: 0, padding: "4px 8px" },
     "&[data-fit]": { minHeight: 0 },
   },
+});
+
+/** the sample card with an effect laid over it, for a visitor */
+const SampleStage = styled("div", {
+  base: { position: "relative", overflow: "hidden", borderRadius: "14px" },
 });
