@@ -247,12 +247,7 @@ export function StudioDesign(props: {
               isDisabled={busy()}
               onPress={publish}
             >
-              <Show
-                when={props.item.kind === "Effect"}
-                fallback={<Trans>Publish</Trans>}
-              >
-                <Trans>Send for review</Trans>
-              </Show>
+              <Trans>Publish</Trans>
             </Button>
           </Show>
         </Actions>
