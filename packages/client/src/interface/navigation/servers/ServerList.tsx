@@ -904,7 +904,12 @@ const railGhost = css({
  * Collapsed folder preview icons
  */
 function FolderPreview(props: { servers: Server[]; colour?: string }) {
-  const size = () => (props.servers.length > 2 ? 14 : 17);
+  // The Avatar draws its content in a 32-unit box (an SVG viewBox) and
+  // scales it to 48px, so these sizes are in that box: 2 x 11 + a 2 gap +
+  // 2 x 4 padding = 32. They were sized for 48 (17 each), so two servers did
+  // not fit side by side, wrapped and stood on each other, cut off (owner,
+  // 2026-11-29). Up to four sit in a 2 x 2 grid, as Discord shows a folder.
+  const size = () => 11;
 
   return (
     <FolderPreviewBase
@@ -934,9 +939,12 @@ const FolderPreviewBase = styled("div", {
   base: {
     width: "100%",
     height: "100%",
+    boxSizing: "border-box",
+    padding: "4px",
 
-    display: "flex",
-    flexWrap: "wrap",
+    display: "grid",
+    gridTemplateColumns: "repeat(2, 11px)",
+    gridAutoRows: "11px",
     gap: "2px",
     alignContent: "center",
     justifyContent: "center",
