@@ -5,16 +5,20 @@ import { useNavigate } from "@solidjs/router";
 import { useQuery } from "@tanstack/solid-query";
 
 import { useClient } from "@revolt/client";
-import { useInstance } from "@revolt/instance";
 import { ProfileSection } from "@revolt/ui/components/features/profiles/ProfileCard";
 import {
   ProfileTiles,
   ProfileTilesMore,
-  TilePlate,
 } from "@revolt/ui/components/features/profiles/ProfileTiles";
-import { communityStillUrl } from "@revolt/ui/components/features/profiles/userStyle";
-import { effectStillUrl } from "@revolt/ui/components/features/profiles/userStyleExtras";
+import {
+  WornDecoration,
+  WornEffect,
+  WornFrame,
+  WornPlate,
+  WornPlateTile,
+} from "@revolt/ui/components/features/profiles/WornPreviews";
 
+import { loaded } from "@revolt/common/lib/loaded";
 import { type CommunityItem, communityApi, hasOpenPage } from "./communityApi";
 import { useCreatorProfile } from "./creatorProfile";
 
@@ -26,10 +30,13 @@ import { useCreatorProfile } from "./creatorProfile";
  */
 export default function CommunityCreations(props: {
   userId: string;
+  /** Who wears the designs in their pictures: the profile's own person */
+  wearer: { name: string; avatar?: string };
+  /** The profile's banner, for the small card a frame is drawn round */
+  banner?: string;
   /** Called when a link leaves the profile */
   onLeave?: () => void;
 }) {
-  const instance = useInstance();
   const navigate = useNavigate();
   const client = useClient();
 
@@ -39,10 +46,11 @@ export default function CommunityCreations(props: {
     queryFn: () =>
       communityApi.creations(client(), props.userId).catch(() => []),
   }));
-  const items = () => creations.data ?? [];
+  // never `.data`: a pending read suspends the page (common/lib/loaded.ts)
+  const items = () => loaded(creations) ?? [];
   const openPage = () => hasOpenPage(page()?.creator);
-  const image = (id: string) => communityStillUrl(instance.mediaUrl, id);
   const [all, setAll] = createSignal(false);
+  const wearer = () => props.wearer;
 
   function go(path: string) {
     navigate(path);
@@ -54,32 +62,42 @@ export default function CommunityCreations(props: {
     else setAll(!all());
   }
 
+  /**
+   * The design drawn as it looks when worn, by the person whose profile
+   * this is: a frame round a small copy of their card, a decoration on their
+   * avatar, a plate behind their name, an effect over their card. The same
+   * drawings as Wearing: a frame's or decoration's bare image showed its
+   * pieces scattered, or spilled out of its tile (owner, 2026-11-29).
+   */
   const picture = (item: CommunityItem) => {
-    if (item.kind === "Decoration")
-      return (
-        <img
-          src={image(item.file._id)}
-          alt=""
-          loading="lazy"
-          draggable={false}
-        />
-      );
-    if (item.kind === "Effect")
-      return (
-        <img
-          src={effectStillUrl(instance.mediaUrl, item.file._id)}
-          alt=""
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          draggable={false}
-        />
-      );
-    return (
-      <TilePlate
-        class="z-plate z-plate-tile"
-        style={{ "--plate": `url("${image(item.file._id)}") center / cover` }}
-      />
-    );
+    const ref = `c:${item._id}`;
+    const file = item.file._id;
+    switch (item.kind) {
+      case "Decoration":
+        return (
+          <WornDecoration
+            look={{ decoration: ref, decoration_file: file }}
+            wearer={wearer()}
+          />
+        );
+      case "Frame":
+        return (
+          <WornFrame
+            look={{ profile_frame: ref, profile_frame_file: file }}
+            wearer={wearer()}
+            banner={props.banner}
+          />
+        );
+      case "Effect":
+        return <WornEffect look={{ effect: ref, effect_file: file }} />;
+      default: // Nameplate
+        return (
+          <WornPlate
+            look={{ nameplate: ref, nameplate_file: file }}
+            wearer={wearer()}
+          />
+        );
+    }
   };
 
   const tiles = () =>
@@ -88,6 +106,14 @@ export default function CommunityCreations(props: {
       name: item.name,
       note: <Trans>Free</Trans>,
       onPress: () => go(`/designs/${item._id}`),
+      // a plate is as wide as a name: it takes the whole row, as in Wearing
+      wide: item.kind === "Nameplate",
+      squarePicture:
+        item.kind === "Nameplate" ? (
+          <WornPlateTile
+            look={{ nameplate: `c:${item._id}`, nameplate_file: item.file._id }}
+          />
+        ) : undefined,
       picture: picture(item),
     }));
 

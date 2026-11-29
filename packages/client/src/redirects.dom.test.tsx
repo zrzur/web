@@ -133,6 +133,17 @@ afterEach(() => dispose?.());
 describe("dialogAddress", () => {
   it("reads the dialog out of an in-app address", () => {
     expect(dialogAddress("/settings")).toEqual({ kind: "settings" });
+    // e-mails link to a settings page by name
+    expect(dialogAddress("/settings/sessions")).toEqual({
+      kind: "settings",
+      page: "sessions",
+    });
+    expect(dialogAddress("/settings/my-data/")).toEqual({
+      kind: "settings",
+      page: "my-data",
+    });
+    expect(dialogAddress("/settings/../x")).toBeUndefined();
+    expect(dialogAddress("/settings/Sessions")).toBeUndefined();
     expect(dialogAddress("/invite/Dm8w7T5p")).toEqual({
       kind: "invite",
       code: "Dm8w7T5p",
@@ -172,7 +183,8 @@ describe("dialogAddress", () => {
     for (const to of [
       "/",
       "/server/01M70R4TN68KPSV0TYV7GV6K6E",
-      "/settings/account",
+      "/settings/Account",
+      "/settings/account/x",
       "/invite",
       "/invite/a/b",
       "/invite/a%2Fb",

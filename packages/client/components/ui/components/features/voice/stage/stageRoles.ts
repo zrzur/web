@@ -28,3 +28,29 @@ export function stageRoles(state: StageState, inCall: string[], me: string) {
       : "audience";
   return { speakers, hands, audience, mine };
 }
+
+/**
+ * Whether you may act on someone on a stage (give them the floor, send them
+ * back, lower their hand): the server's own rule (stage.rs, assert_outranks),
+ * so the panel never offers a button the server refuses. Yourself always;
+ * the owner acts on anyone, nobody on the owner; else only someone of a
+ * lower rank. A rank not known here (member not loaded yet) is left to the
+ * server.
+ * @param ownerId The server's owner, none outside a server
+ * @param me Your id
+ * @param target Who you act on
+ * @param ranking A member's rank (lower is higher up), undefined if unknown
+ */
+export function mayActOn(
+  ownerId: string | undefined,
+  me: string,
+  target: string,
+  ranking: (id: string) => number | undefined,
+) {
+  if (target === me || ownerId === undefined || ownerId === me) return true;
+  if (ownerId === target) return false;
+  const ours = ranking(me);
+  const theirs = ranking(target);
+  if (ours === undefined || theirs === undefined) return true;
+  return theirs > ours;
+}

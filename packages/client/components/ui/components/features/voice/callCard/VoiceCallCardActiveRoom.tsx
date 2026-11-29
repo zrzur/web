@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/solid/macro";
-import { createResizeObserver } from "@solid-primitives/resize-observer";
 import { createEffect, createMemo, For, on, onMount, Show } from "solid-js";
 import { TrackLoop } from "solid-livekit-components";
 import { styled } from "styled-system/jsx";
@@ -9,7 +8,6 @@ import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { InRoom, useVoice } from "@revolt/rtc";
 import { IconButton } from "@revolt/ui/components/design";
-import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { scrollableStyles } from "@revolt/ui/directives";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -25,6 +23,8 @@ import { controlsRoom } from "../rooms/roomControlsOpen";
 
 import { WeakNetworkSign } from "../WeakNetworkSign";
 
+import { FocusedParticipant, OthersToggle, watchCallSize } from "./CallFocus";
+import { IosShareNote } from "./IosShareNote";
 import { ParticipantTile, tile } from "./ParticipantTile";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 import { VoiceCallCardStatus } from "./VoiceCallCardStatus";
@@ -134,6 +134,9 @@ export function VoiceCallCardActiveRoom() {
           {t`Room controls`}
         </RoomPill>
       </Show>
+      <Show when={!collapsed()}>
+        <IosShareNote />
+      </Show>
       <VoiceCallControls phone={layout() === "phone"}>
         <VoiceCallControlHolder left collapsed={collapsed()}>
           {/* the voice card already says "Connected" on desktop: here only
@@ -215,7 +218,6 @@ const TILE_MIN_WIDTH = "250px",
  */
 function Participants() {
   const voice = useVoice();
-  const { t } = useLingui();
 
   // Modify this value to get test tracks
   const testTrackCount = 0;
@@ -231,43 +233,13 @@ function Participants() {
 
   // a focus whose track left ends by itself (rtc/state.tsx: focusId)
 
-  onMount(() => {
-    createResizeObserver(callRef, ({ width, height }, el) => {
-      if (el === callRef) {
-        el.style.setProperty("--vc-w", `${width}px`);
-        el.style.setProperty("--vc-h", `${height}px`);
-      }
-    });
-  });
+  onMount(() => watchCallSize(callRef));
 
   return (
     <Call ref={callRef} class={voice.focusId() ? "" : scrollableStyles()}>
       <InRoom>
         <FocusedParticipant />
-        <Show when={voice.focusId()}>
-          <ShowBarButtonHolder>
-            <div style={{ "margin-bottom": "10px" }}>
-              <IconButton
-                size="xs"
-                variant={"tonal"}
-                onPress={() => voice.toggleShowBar()}
-                use:floating={{
-                  tooltip: {
-                    placement: "top",
-                    content: voice.showBar() ? t`Hide others` : t`Show others`,
-                  },
-                }}
-              >
-                <Show
-                  when={voice.showBar()}
-                  fallback={<Symbol>keyboard_arrow_up</Symbol>}
-                >
-                  <Symbol>keyboard_arrow_down</Symbol>
-                </Show>
-              </IconButton>
-            </div>
-          </ShowBarButtonHolder>
-        </Show>
+        <OthersToggle />
         <Grid
           focus={!!voice.focusId()}
           show={voice.showBar()}
@@ -292,22 +264,6 @@ function Participants() {
         </Grid>
       </InRoom>
     </Call>
-  );
-}
-
-function FocusedParticipant() {
-  const voice = useVoice();
-
-  return (
-    <Show when={voice.focusTrack()}>
-      <TrackLoop tracks={() => [voice.focusTrack()!]}>
-        {() => (
-          <FocusBox>
-            <ParticipantTile focus />
-          </FocusBox>
-        )}
-      </TrackLoop>
-    </Show>
   );
 }
 
@@ -392,16 +348,6 @@ const VoiceCallControlHolder = styled("div", {
   },
 });
 
-const ShowBarButtonHolder = styled("div", {
-  base: {
-    height: 0,
-    alignSelf: "center",
-    overflow: "visible",
-    display: "flex",
-    flexDirection: "column-reverse",
-  },
-});
-
 const Call = styled("div", {
   base: {
     position: "relative",
@@ -442,16 +388,5 @@ const Grid = styled("div", {
         height: 0,
       },
     },
-  },
-});
-
-const FocusBox = styled("div", {
-  base: {
-    height: 0,
-    flexGrow: 1,
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    margin: "0 auto",
   },
 });

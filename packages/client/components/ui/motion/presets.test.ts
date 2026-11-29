@@ -12,6 +12,7 @@ import {
   hiddenPose,
   isLowPowerDevice,
   motionActive,
+  readingOrigin,
   resolveMotion,
 } from "./presets";
 
@@ -136,5 +137,35 @@ describe("motion presets", () => {
     const [from, to] = buildKeyframes(motion, "enter", false);
     expect(from.filter).toBe("blur(10px)");
     expect(to.filter).toBe("blur(0px)");
+  });
+});
+
+describe("animations in Arabic (right to left)", () => {
+  it("mirrors the corner a menu grows from", () => {
+    expect(readingOrigin("0 0", true)).toBe("100% 0");
+    expect(readingOrigin("100% 0", true)).toBe("0 0");
+    expect(readingOrigin("0 100%", true)).toBe("100% 100%");
+    expect(readingOrigin("25% 0", true)).toBe("75% 0");
+    // centred stays centred, and left to right is untouched
+    expect(readingOrigin("50% 50%", true)).toBe("50% 50%");
+    expect(readingOrigin("0 0", false)).toBe("0 0");
+  });
+
+  it("builds a popout's frames from the mirrored corner", () => {
+    const motion = resolveMotion(
+      "popouts",
+      "enter",
+      defaultAreas().popouts,
+      false,
+    )!;
+    const [ltr] = buildKeyframes(motion, "enter", false);
+    const [rtl] = buildKeyframes(motion, "enter", true);
+    expect(ltr.transformOrigin).toBe("0 0");
+    expect(rtl.transformOrigin).toBe("100% 0");
+  });
+
+  it("slides toward the reading start in both directions", () => {
+    expect(hiddenPose("slide", "start", false).x).toBe(-24);
+    expect(hiddenPose("slide", "start", true).x).toBe(24);
   });
 });

@@ -260,6 +260,12 @@ export const InlineIcon = styled("div", {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    // the send button wakes up gently as you type, and gives under a press
+    transition: "opacity 140ms ease",
+    "& button": {
+      transition: "background-color 140ms ease, transform 100ms ease",
+    },
+    _motionReduce: { transition: "none", "& button": { transition: "none" } },
   },
   variants: {
     size: {
@@ -278,7 +284,10 @@ export const InlineIcon = styled("div", {
           background: "var(--z-accent-hover)",
           "--z-icon-color": "var(--z-on-accent) !important",
         },
-        "& button:active": { background: "var(--z-accent-pressed)" },
+        "& button:active": {
+          background: "var(--z-accent-pressed)",
+          transform: "scale(0.9)",
+        },
       },
       false: { opacity: 0.4 },
     },

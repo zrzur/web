@@ -244,6 +244,8 @@ const Art = styled("span", {
   base: {
     position: "relative",
     display: "block",
+    // the picture leans in within its own frame
+    overflow: "hidden",
     "& > span[data-wide]": { display: "flex" },
   },
 });
@@ -370,6 +372,9 @@ const Grid = styled("ul", {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 192px), 1fr))",
     gap: "12px",
+    // every card in a row as tall as the tallest: a game with an
+    // achievements bar made its row uneven
+    "& > li": { display: "flex" },
   },
 });
 
@@ -382,6 +387,7 @@ const Card = styled("button", {
     position: "relative",
     boxSizing: "border-box",
     width: "100%",
+    height: "100%",
     cursor: "pointer",
     display: "flex",
     flexDirection: "column",
@@ -389,9 +395,17 @@ const Card = styled("button", {
     borderRadius: "var(--z-radius-md)",
     border: "1px solid var(--z-float-divider, var(--z-border-subtle))",
     background: "var(--z-box-bg)",
-    transition: "background-color 0.12s ease",
+    transition: "background-color 0.12s ease, border-color 0.12s ease",
 
-    "&:hover": { background: "var(--z-float-hover, var(--z-nav-hover))" },
+    // the picture leans in a little under the pointer
+    "& img": { transition: "transform 0.2s cubic-bezier(0.2, 0, 0, 1)" },
+    "&:hover img": { transform: "scale(1.04)" },
+    _motionReduce: { "& img": { transition: "none" } },
+
+    "&:hover": {
+      background: "var(--z-float-hover, var(--z-nav-hover))",
+      borderColor: "var(--z-border-strong, var(--z-float-divider))",
+    },
     "&:active": { background: "var(--z-float-hover, var(--z-nav-selected))" },
     "&:focus-visible": {
       outline: "2px solid var(--z-focus)",
@@ -448,8 +462,11 @@ const CardText = styled("div", {
     display: "flex",
     flexDirection: "column",
     minWidth: 0,
+    flex: 1,
     padding: "12px",
     gap: "4px",
+    // the hours sit on the card's last line, whatever is above them
+    "& > :last-child": { marginBlockStart: "auto" },
   },
 });
 
@@ -482,9 +499,8 @@ const Small = styled("span", {
 
 const Achievements = styled("ul", {
   base: {
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    borderRadius: "var(--z-box-radius)",
+    // each achievement is its own box: a box round them put boxes in a box,
+    // touching its edge
     listStyle: "none",
     margin: 0,
     padding: 0,

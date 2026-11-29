@@ -5,10 +5,11 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createSignal,
-  onCleanup,
   onMount,
+  untrack,
 } from "solid-js";
 import {
   RoomContext,
@@ -41,9 +42,16 @@ import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
+import {
+  FocusedParticipant,
+  OthersToggle,
+  watchCallSize,
+} from "../callCard/CallFocus";
+import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
+import { toggleScreenFullscreen } from "../callCard/screenFullscreen";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
+import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 
 import { callStart, useNow } from "./DmCallStage";
 import {
@@ -112,12 +120,10 @@ function useCallStatus(channel: () => Channel) {
 
 function DesktopStage(props: { channel: Channel }) {
   const { t } = useLingui();
+  const voice = useVoice();
+  const client = useClient();
   const [viewHeight, setViewHeight] = createSignal(800);
   const [dragHeight, setDragHeight] = createSignal<number>();
-  const [fullscreen, setFullscreen] = createSignal(false);
-  // where the browser does not give full screen to a page (an embedded
-  // browser that never answers, some webviews), the call fills the window
-  const [filled, setFilled] = createSignal(false);
   let stage: HTMLElement | undefined;
   let anchor: HTMLDivElement | undefined;
 
@@ -129,47 +135,29 @@ function DesktopStage(props: { channel: Channel }) {
     createResizeObserver(view, () => setViewHeight(view.clientHeight));
   });
 
-  const onFullscreen = () =>
-    setFullscreen(!!stage && document.fullscreenElement === stage);
-  document.addEventListener("fullscreenchange", onFullscreen);
-  // Escape leaves the window-filling call as it leaves full screen
-  const onEscape = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && filled()) {
-      event.preventDefault();
-      setFilled(false);
-    }
-  };
-  document.addEventListener("keydown", onEscape);
-  onCleanup(() => {
-    document.removeEventListener("fullscreenchange", onFullscreen);
-    document.removeEventListener("keydown", onEscape);
-    if (stage && document.fullscreenElement === stage)
-      void document.exitFullscreen().catch(() => undefined);
-  });
-
   const height = () =>
     dragHeight() ?? clampStageHeight(stageHeight(), viewHeight());
 
-  const toggleFullscreen = () => {
-    if (!stage) return;
-    if (filled()) return setFilled(false);
-    if (document.fullscreenElement === stage) {
-      void document.exitFullscreen().catch(() => undefined);
-      return;
-    }
-    const fill = () => {
-      if (document.fullscreenElement !== stage) setFilled(true);
-    };
-    if (!document.fullscreenEnabled || !stage.requestFullscreen) return fill();
-    // a refusal fills the window at once; no answer at all, after a moment
-    const wait = setTimeout(fill, 500);
-    stage.requestFullscreen().then(
-      () => clearTimeout(wait),
-      () => {
-        clearTimeout(wait);
-        fill();
-      },
-    );
+  /**
+   * Full screen is for a shared screen: the button shows only while one is
+   * shared, and puts that screen alone on the whole screen, not the call
+   * with its faces (owner, 2026-11-29: the button did nothing useful)
+   */
+  const sharing = () =>
+    voice
+      .vidTracks()
+      .some((track) => track.source === Track.Source.ScreenShare);
+  const screenFullscreen = () => {
+    const tiles = [
+      ...(stage?.querySelectorAll<HTMLElement>("[data-screen-tile]") ?? []),
+    ];
+    const me = client().user?.id;
+    const tile =
+      tiles.find((tile) => tile.hasAttribute("data-focused")) ??
+      tiles.find((tile) => tile.dataset.voiceParticipant !== me) ??
+      tiles[0];
+    if (tile)
+      toggleScreenFullscreen(tile, tile.querySelector("video") ?? undefined);
   };
 
   // drag the divider: the stage follows the pointer, saved when let go
@@ -219,18 +207,16 @@ function DesktopStage(props: { channel: Channel }) {
           ref={stage}
           class="z-dmcall-stage"
           data-dm-call="stage"
-          data-filled={filled() ? "" : undefined}
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
           <Tiles channel={props.channel} />
           {/* mic, camera, screen share and hang up are in the voice panel
               of the sidebar: the stage keeps only what it alone does */}
-          <StageCorner
-            fullscreen={fullscreen() || filled()}
-            toggleFullscreen={toggleFullscreen}
-          />
+          <StageCorner sharing={sharing()} fullscreen={screenFullscreen} />
         </section>
+        {/* an iPad shows the call this way */}
+        <IosShareNote />
         <div
           class="z-dmcall-divider"
           role="separator"
@@ -303,41 +289,35 @@ function FoldedBar(props: { channel: Channel }) {
   );
 }
 
-/** Full screen and fold: two quiet buttons in the stage's corner, on hover */
-function StageCorner(props: {
-  fullscreen: boolean;
-  toggleFullscreen: () => void;
-}) {
+/** Full screen (while a screen is shared) and fold, in the stage's corner */
+function StageCorner(props: { sharing: boolean; fullscreen: () => void }) {
   const { t } = useLingui();
   return (
     <div class="z-dmcall-corner" data-dm-call-corner>
-      <button
-        type="button"
-        aria-label={props.fullscreen ? t`Exit full screen` : t`Full screen`}
-        data-dm-call-fullscreen
-        onClick={() => props.toggleFullscreen()}
-        use:floating={{
-          tooltip: {
-            placement: "bottom",
-            content: props.fullscreen ? t`Exit full screen` : t`Full screen`,
-          },
-        }}
-      >
-        <Icon name={props.fullscreen ? "arrows-in" : "arrows-out"} size={18} />
-      </button>
-      <Show when={!props.fullscreen}>
+      <Show when={props.sharing}>
         <button
           type="button"
-          aria-label={t`Fold the call`}
-          data-dm-call-fold
-          onClick={() => setStageFolded(true)}
+          aria-label={t`Full screen`}
+          data-dm-call-fullscreen
+          onClick={() => props.fullscreen()}
           use:floating={{
-            tooltip: { placement: "bottom", content: t`Fold the call` },
+            tooltip: { placement: "bottom", content: t`Full screen` },
           }}
         >
-          <Icon name="caret-up" size={18} />
+          <Icon name="arrows-out" size={18} />
         </button>
       </Show>
+      <button
+        type="button"
+        aria-label={t`Fold the call`}
+        data-dm-call-fold
+        onClick={() => setStageFolded(true)}
+        use:floating={{
+          tooltip: { placement: "bottom", content: t`Fold the call` },
+        }}
+      >
+        <Icon name="caret-up" size={18} />
+      </button>
     </div>
   );
 }
@@ -438,7 +418,10 @@ function PhoneCall(props: { channel: Channel }) {
         </Show>
       </div>
 
-      <Tiles channel={props.channel} phone />
+      {/* under the chat sheet the call is a short strip: no focus there */}
+      <Tiles channel={props.channel} phone focus={view() === "full"} />
+
+      <IosShareNote />
 
       <Switch>
         <Match when={view() === "full"}>
@@ -518,7 +501,7 @@ function PhoneControls(props: { onChat: () => void }) {
  * Everyone in the call (a face, a camera, a shared screen) and the people of
  * the conversation who are not in it yet ("Ringing…" while they are rung)
  */
-function Tiles(props: { channel: Channel; phone?: boolean }) {
+function Tiles(props: { channel: Channel; phone?: boolean; focus?: boolean }) {
   const voice = useVoice();
   const client = useClient();
 
@@ -535,6 +518,21 @@ function Tiles(props: { channel: Channel; phone?: boolean }) {
     ),
   );
 
+  // someone else starts sharing: their screen large, the faces in the strip
+  // under it (three equal tiles side by side made the screen small, and so
+  // blurry: the picture is sent at the size it is shown). Your own share
+  // stays a tile: you have the real screen in front of you.
+  let seen = new Set<string>();
+  createEffect(() => {
+    const shares = tracks().filter(
+      (track) =>
+        track.source === Track.Source.ScreenShare && !track.participant.isLocal,
+    );
+    const fresh = shares.find((track) => !seen.has(voice.trackId(track)));
+    seen = new Set(shares.map((track) => voice.trackId(track)));
+    if (fresh && !untrack(() => voice.focusTrack())) voice.toggleFocus(fresh);
+  });
+
   const alone = () =>
     aloneInCall(
       voice.state(),
@@ -544,24 +542,80 @@ function Tiles(props: { channel: Channel; phone?: boolean }) {
 
   return (
     <Show
-      // someone to show beside you (the other side of a DM, or whoever is
-      // being rung): a tile of their own next to yours, "Ringing…" on it,
-      // not a small dimmed face under your tile with its name over yours
-      when={!alone() || waiting().length > 0}
-      fallback={<AloneView channel={props.channel} tracks={tracks} />}
+      // a tile clicked shows large, as in a server voice room (CallFocus)
+      when={props.focus === false || !voice.focusTrack()}
+      fallback={
+        <FocusView
+          channel={props.channel}
+          waiting={waiting}
+          phone={props.phone}
+        />
+      }
     >
-      <div
-        class="z-dmcall-tiles"
-        data-many={tracks().length + waiting().length > 2 ? "" : undefined}
+      <Show
+        // someone to show beside you (the other side of a DM, or whoever is
+        // being rung): a tile of their own next to yours, "Ringing…" on it,
+        // not a small dimmed face under your tile with its name over yours
+        when={!alone() || waiting().length > 0}
+        fallback={<AloneView channel={props.channel} tracks={tracks} />}
       >
-        <TrackLoop tracks={tracks}>
+        <div
+          class="z-dmcall-tiles"
+          data-many={tracks().length + waiting().length > 2 ? "" : undefined}
+        >
+          <TrackLoop tracks={tracks}>
+            {() => <TrackTile channel={props.channel} />}
+          </TrackLoop>
+          <For each={waiting()}>
+            {(member) => (
+              <WaitingTile id={member.id} ringing={member.ringing} />
+            )}
+          </For>
+        </div>
+      </Show>
+    </Show>
+  );
+}
+
+/**
+ * One tile large (a shared screen, most often) and everyone else in a strip
+ * under it: the focus of a server voice room (callCard/CallFocus.tsx). A
+ * click on the large one, or on another, changes it; the button on a shared
+ * screen puts it alone on the whole screen (Escape leaves)
+ */
+function FocusView(props: {
+  channel: Channel;
+  waiting: () => { id: string; ringing: boolean }[];
+  phone?: boolean;
+}) {
+  const voice = useVoice();
+  let ref: HTMLDivElement | undefined;
+  onMount(() => watchCallSize(ref));
+
+  return (
+    <div ref={ref} class="z-dmcall-focus" data-dm-call-focus>
+      <FocusedParticipant />
+      {/* a phone keeps the faces in view, small: the button that hid them
+          made the call large and small again for nothing, over the screen
+          (owner, 2026-11-29) */}
+      <Show when={!props.phone}>
+        <OthersToggle />
+      </Show>
+      <div
+        class="z-dmcall-tiles z-dmcall-strip"
+        data-dm-call-strip
+        data-hidden={voice.showBar() || props.phone ? undefined : ""}
+      >
+        <TrackLoop
+          tracks={() => voice.vidTracks().filter((t) => !voice.isFocus(t))}
+        >
           {() => <TrackTile channel={props.channel} />}
         </TrackLoop>
-        <For each={waiting()}>
+        <For each={props.waiting()}>
           {(member) => <WaitingTile id={member.id} ringing={member.ringing} />}
         </For>
       </div>
-    </Show>
+    </div>
   );
 }
 
@@ -675,6 +729,7 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
   const { t } = useLingui();
   const voice = useVoice();
   const participant = useEnsureParticipant();
+  const track = useTrackRefContext();
   const user = useUser(participant.identity);
   const speaking = useSpeaking(participant);
   const muted = useIsMuted({
@@ -695,6 +750,9 @@ function PersonTile(props: { channel: Channel; small?: boolean }) {
       data-voice-participant={participant.identity}
       data-speaking={speaking() ? "" : undefined}
       data-muted={muted() ? "" : undefined}
+      data-focusable={props.small ? undefined : ""}
+      // as every tile of a call: a click shows the person large (CallFocus)
+      onClick={() => !props.small && voice.toggleFocus(track)}
       aria-label={
         speaking()
           ? t`${user().username}, speaking`

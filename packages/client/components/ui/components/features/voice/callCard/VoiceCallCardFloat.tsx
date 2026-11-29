@@ -27,11 +27,14 @@ import {
   type Size,
   type Visible,
   EDGE_GAP,
+  PILL_H,
+  PILL_W,
   clampToViewport,
   cornerAfterKey,
   cornerPosition,
   createDragGesture,
   isCorner,
+  isPill,
   nearestCorner,
 } from "./floatingDrag";
 import { voiceStripOnScreen } from "./voiceStrip";
@@ -89,6 +92,11 @@ function visible(): Visible | undefined {
 }
 
 function floatSize(view: Size): Size {
+  if (isPill(view.width))
+    return {
+      width: Math.max(0, Math.min(PILL_W, view.width - 2 * EDGE_GAP)),
+      height: PILL_H,
+    };
   return {
     width: Math.max(0, Math.min(FLOAT_W, view.width - 2 * EDGE_GAP)),
     height: Math.max(0, Math.min(FLOAT_H, view.height - 2 * EDGE_GAP)),
@@ -260,11 +268,14 @@ export default function VoiceCallCardFloat(props: {
   // screen underneath it: the app drawer says which of the two is shown.
   const stripShown = () =>
     voiceStripOnScreen() && state.appDrawer()?.state !== SlideState.SHOWN;
+  // a phone shows one thing for the call: with the strip on screen, no
+  // pill too (a shared screen does not fit in a pill anyway)
   const showPiP = () =>
     !stripShown() ||
-    voice
-      .vidTracks()
-      .some((track) => track.publication && !track.publication.isMuted);
+    (!isPill(viewport().width) &&
+      voice
+        .vidTracks()
+        .some((track) => track.publication && !track.publication.isMuted));
 
   function setFloat(float: Corner) {
     // the card is fixed to the screen, outside #root: it is placed in

@@ -150,3 +150,31 @@ export function moveCategories(
     ),
   ];
 }
+
+/**
+ * The list built again, with every category that did not change kept as the
+ * same object (and the same list when none changed). The sidebar's <For>
+ * tells categories apart by object: a new object for an unchanged category
+ * took its rows out of the page and put new ones in, the list was empty for
+ * a moment and the browser scrolled it back to the top (owner, 2026-11-29:
+ * opening a channel low in the list jumped the list up)
+ */
+export function keepUnchanged<
+  T extends { id: string; title: string; channels: readonly unknown[] },
+>(previous: readonly T[] | undefined, next: T[]): T[] {
+  if (!previous) return next;
+  const byId = new Map(previous.map((category) => [category.id, category]));
+  const kept = next.map((category) => {
+    const old = byId.get(category.id);
+    return old &&
+      old.title === category.title &&
+      old.channels.length === category.channels.length &&
+      old.channels.every((channel, i) => channel === category.channels[i])
+      ? old
+      : category;
+  });
+  return kept.length === previous.length &&
+    kept.every((category, i) => category === previous[i])
+    ? (previous as T[])
+    : kept;
+}

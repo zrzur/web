@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/solid-query";
 
 import { useClient } from "@revolt/client";
 
+import { loaded } from "@revolt/common/lib/loaded";
 import { communityApi } from "./communityApi";
 
 /**
@@ -18,5 +19,10 @@ export function useCreatorProfile(userId: () => string) {
   }));
 
   /** The page, if this person has the creator rank right now */
-  return () => (query.data?.creator.verified ? query.data : undefined);
+  // never `query.data`: a pending read suspends the page around the card
+  // (common/lib/loaded.ts)
+  return () => {
+    const page = loaded(query);
+    return page?.creator.verified ? page : undefined;
+  };
 }

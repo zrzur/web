@@ -276,7 +276,8 @@ const BadgeTip = styled("span", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
+    // the name and what it means read as one
+    gap: "2px",
     maxWidth: "240px",
     textAlign: "start",
     "& strong": { fontSize: "13px", fontWeight: 600 },

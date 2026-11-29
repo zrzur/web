@@ -139,7 +139,7 @@ function Body(props: { user: User }) {
   }));
 
   const theme = createProfileTheme(
-    () => query.data?.bannerURL ?? props.user.avatarURL,
+    () => query.data?.bannerURL,
     () => props.user.id,
     () => themeColours(userStyleOf(props.user)),
   );

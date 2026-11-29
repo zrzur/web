@@ -1,4 +1,4 @@
-import { type JSX, createEffect, ErrorBoundary, on } from "solid-js";
+import { type JSX, createEffect, ErrorBoundary, on, Suspense } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -15,6 +15,13 @@ import { EmptyState } from "../design/EmptyState";
  * once more (lazyPart forgot the failed download). In a window, the window
  * stays open and what was typed in it stays. Opening another page clears
  * the note. Any other error is a bug in the part: it goes up as before.
+ *
+ * A page whose code is still downloading waits here too, inside the app:
+ * without its own Suspense the wait went up to the app's first-screen
+ * Suspense (mount.tsx), and the whole app gave way to the logo screen as if
+ * it had reloaded (owner, 2026-11-29: opening Designs the first time
+ * "refreshed the whole app"). The server list and everything around the
+ * page stay.
  *
  * @param resetKey Changes when another page opens (the address, the page)
  */
@@ -45,7 +52,7 @@ export function PageBoundary(props: {
         );
       }}
     >
-      {props.children}
+      <Suspense>{props.children}</Suspense>
     </ErrorBoundary>
   );
 }

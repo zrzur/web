@@ -10,6 +10,8 @@ import { useUsers } from "@revolt/markdown/users";
 import { Tooltip } from "@revolt/ui/components/floating";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { RollingCount, bounceEmoji } from "../../../design/RollingCount";
+
 interface Props {
   /**
    * Reactions data
@@ -159,11 +161,15 @@ function Reaction(props: {
   /**
    * Handle toggling reaction
    */
+  let emoji: HTMLSpanElement | undefined;
+
   function onClick() {
     if (props.active) {
       props.removeReaction(props.reaction);
     } else {
       props.addReaction(props.reaction);
+      // your own reaction: the emoji gives a small pop
+      bounceEmoji(emoji);
     }
   }
 
@@ -215,10 +221,10 @@ function Reaction(props: {
         disabled={props.readOnly && !props.active}
         onClick={onClick}
       >
-        <EmojiBox aria-hidden="true">
+        <EmojiBox ref={emoji} aria-hidden="true">
           <Emoji emoji={props.reaction} />
         </EmojiBox>
-        <Count>{props.users?.size || 0}</Count>
+        <RollingCount value={props.users?.size || 0} />
       </Chip>
     </Tooltip>
   );
@@ -324,17 +330,6 @@ const EmojiBox = styled("span", {
       lineHeight: 1,
       whiteSpace: "nowrap",
     },
-  },
-});
-
-const Count = styled("span", {
-  base: {
-    minWidth: "1ch",
-    fontSize: "13px",
-    lineHeight: "18px",
-    fontWeight: 600,
-    fontVariantNumeric: "tabular-nums",
-    textAlign: "center",
   },
 });
 

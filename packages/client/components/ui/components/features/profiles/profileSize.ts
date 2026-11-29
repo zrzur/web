@@ -23,12 +23,11 @@ export const ProfileWidthContext = createContext<() => number | undefined>(
 export const FOUR_TILES_WIDTH = 336;
 
 /**
- * Tiles (creations, worn items) in one row before Show more: four on the
- * full profile, three on the card and on a full profile too narrow for four
- * (their names were cut short: "Moon h…")
+ * Tiles (creations, worn items) in one row before Show more: three, on the
+ * card and the full profile alike (owner, 2026-11-29: "only 3, even here").
+ * Four on the full profile cut their names short ("Voidly rift …").
  */
-export const tilesShown = (size: ProfileSize, width?: number) =>
-  size === "full" && (width === undefined || width >= FOUR_TILES_WIDTH) ? 4 : 3;
+export const tilesShown = (_size?: ProfileSize, _width?: number) => 3;
 
 /** The card's content width on a desktop (360 px less its 16 px sides) */
 export const CARD_CONTENT_WIDTH = 328;

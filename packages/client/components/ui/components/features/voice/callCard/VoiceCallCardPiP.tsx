@@ -20,9 +20,10 @@ import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design";
 import { Row } from "@revolt/ui/components/layout";
-import { Symbol } from "@revolt/ui/components/utils/Symbol";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { reopenPhoneCall } from "../dmCall/dmCallView";
+import { isPill } from "./floatingDrag";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 
 /**
@@ -59,9 +60,13 @@ export function VoiceCallCardPiP() {
     );
   };
 
+  // a phone-sized screen: the pill, the faces only (VoiceCallCardFloat.tsx)
+  const pill = () => isPill(window.innerWidth);
+
   return (
     <MiniCard
       data-voice-pip
+      pill={pill()}
       // the desktop app: the card can lie over the title bar, which would
       // take the press to move the window instead
       style={{ "-webkit-app-region": "no-drag" }}
@@ -77,7 +82,7 @@ export function VoiceCallCardPiP() {
         title={t`Return to voice channel`}
         onClick={backToCall}
       >
-        <Show when={!hasFocusVideo()} fallback={<MiniVideoTile />}>
+        <Show when={pill() || !hasFocusVideo()} fallback={<MiniVideoTile />}>
           <Row align justify grow wrap>
             <TrackLoop tracks={audTracks}>{() => <ConnectedUser />}</TrackLoop>
           </Row>
@@ -89,6 +94,7 @@ export function VoiceCallCardPiP() {
 }
 
 function ConnectedUser() {
+  const { t } = useLingui();
   const participant = useEnsureParticipant();
 
   const isMuted = useIsMuted({
@@ -102,8 +108,11 @@ function ConnectedUser() {
   return (
     <UserIcon speaking={isSpeaking()}>
       <Avatar size={32} src={user().avatar} fallback={user().username} />
+      {/* a small mark in the corner: the face stays visible */}
       <Show when={isMuted()}>
-        <Symbol background="rgba(0,0,0,.5)">mic_off</Symbol>
+        <MutedMark role="img" aria-label={t`Muted`}>
+          <Icon name="microphone-slash" size={10} />
+        </MutedMark>
       </Show>
     </UserIcon>
   );
@@ -142,24 +151,42 @@ function MiniVideo() {
 
 const UserIcon = styled("div", {
   base: {
+    position: "relative",
+    flexShrink: 0,
     display: "grid",
     width: "32px",
     height: "32px",
-    color: "#fffb",
-    overflow: "hidden",
     borderRadius: "var(--borderRadius-circle)",
-
-    "& *": {
-      gridArea: "1/1",
-    },
+    // the ring lights at once and fades slowly when they stop
+    outline: "2px solid transparent",
+    outlineOffset: "1px",
+    transition: "outline-color .3s ease",
   },
   variants: {
     speaking: {
       true: {
-        outlineOffset: "1px",
-        outline: "2px solid var(--z-presence-online)",
+        outlineColor: "var(--z-presence-online)",
+        transition: "outline-color 90ms ease",
       },
     },
+  },
+});
+
+/** Muted: a small red mark on the face's corner */
+const MutedMark = styled("span", {
+  base: {
+    position: "absolute",
+    right: "-3px",
+    bottom: "-3px",
+    display: "grid",
+    placeItems: "center",
+    width: "16px",
+    height: "16px",
+    borderRadius: "999px",
+    background: "var(--z-danger, #e5484d)",
+    boxShadow: "0 0 0 2px var(--z-card-solid, var(--z-bg-raised))",
+    color: "#fff",
+    "--z-icon-color": "#fff",
   },
 });
 
@@ -206,4 +233,35 @@ const MiniCard = styled("div", {
     border: "1px solid var(--z-btn-surface-border)",
     boxShadow: "var(--z-card-lift)",
   },
+  variants: {
+    pill: {
+      // one row: the faces, then the microphone and hang up
+      true: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        gap: "6px",
+        padding: "6px 6px 6px 10px",
+        borderRadius: "999px",
+        // solid: the page under it never shows through
+        background: "var(--z-card-solid, var(--z-bg-raised))",
+        // the buttons sit in the pill itself, not in a second one
+        "& [data-voice-controls]": {
+          background: "transparent",
+          border: "none",
+          boxShadow: "none",
+          padding: 0,
+        },
+        "& [data-pip-back]": {
+          minHeight: "40px",
+          justifyContent: "flex-start",
+        },
+        "& [data-pip-back] > *": {
+          flexWrap: "nowrap",
+          overflow: "hidden",
+        },
+      },
+      false: {},
+    },
+  },
+  defaultVariants: { pill: false },
 });

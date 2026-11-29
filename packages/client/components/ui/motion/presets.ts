@@ -473,6 +473,25 @@ export function poseToKeyframe(pose: MotionPose, origin: string): Keyframe {
 }
 
 /**
+ * An origin written for left-to-right, mirrored for right-to-left: a menu
+ * that grows from its top-left corner in English grows from its top-right
+ * in Arabic, where it opens the other way
+ */
+export function readingOrigin(origin: string, rtl: boolean) {
+  if (!rtl) return origin;
+  const [x, ...rest] = origin.split(" ");
+  const mirrored =
+    x === "0" || x === "0%"
+      ? "100%"
+      : x === "100%"
+        ? "0"
+        : x.endsWith("%")
+          ? `${100 - parseFloat(x)}%`
+          : x;
+  return [mirrored, ...rest].join(" ");
+}
+
+/**
  * Keyframes for one phase
  */
 export function buildKeyframes(
@@ -482,9 +501,10 @@ export function buildKeyframes(
 ): Keyframe[] {
   const hidden = hiddenPose(motion.style, motion.direction, rtl);
   const shown: MotionPose = hidden.blur !== undefined ? { blur: 0 } : {};
+  const origin = readingOrigin(motion.origin, rtl);
   const frames = [
-    poseToKeyframe(hidden, motion.origin),
-    poseToKeyframe(shown, motion.origin),
+    poseToKeyframe(hidden, origin),
+    poseToKeyframe(shown, origin),
   ];
   return phaseName === "enter" ? frames : frames.reverse();
 }

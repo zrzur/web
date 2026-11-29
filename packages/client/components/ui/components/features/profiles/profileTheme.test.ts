@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  bannerTheme,
   contrast,
   createProfileTheme,
+  mainColour,
   mixColours,
   readableName,
   readableTheme,
@@ -118,5 +120,65 @@ describe("the Interests panel on a chosen theme", () => {
 
   it("keeps the app's own panel when no theme is chosen", () => {
     expect(createProfileTheme(() => undefined)()).toEqual({});
+  });
+});
+
+/** RGBA pixels: `count` of each colour */
+const pixels = (...runs: [number[], number][]) =>
+  runs.flatMap(([rgba, count]) =>
+    Array.from({ length: count }, () => rgba).flat(),
+  );
+
+describe("colours from the banner", () => {
+  it("takes the colour covering most of the banner", () => {
+    // a pale green banner with a small red watermelon
+    const data = pixels([[207, 231, 128, 255], 90], [[239, 108, 86, 255], 10]);
+    expect(mainColour(data)).toBe("#cfe780");
+  });
+
+  it("lets vivid pixels outweigh a few more grey ones", () => {
+    const data = pixels([[128, 128, 128, 255], 50], [[30, 90, 230, 255], 40]);
+    expect(mainColour(data)).toBe("#1e5ae6");
+  });
+
+  it("keeps greys apart from reds", () => {
+    const data = pixels([[120, 120, 120, 255], 60], [[200, 30, 30, 255], 10]);
+    expect(mainColour(data)).toBe("#787878");
+  });
+
+  it("skips transparent pixels and gives nothing for an empty banner", () => {
+    expect(mainColour(pixels([[255, 0, 0, 0], 20]))).toBeUndefined();
+    expect(
+      mainColour(pixels([[255, 0, 0, 0], 20], [[0, 200, 0, 255], 1])),
+    ).toBe("#00c800");
+  });
+
+  it("runs one colour down the card, deepening toward the end", () => {
+    const theme = bannerTheme("#cfe780");
+    expect(theme.top).toBe("#cfe780");
+    expect(theme.bottom).toBe(mixColours("#cfe780", "#11121c", 0.45));
+  });
+
+  it("colours the card from the banner when nothing was picked", () => {
+    // no banner read yet: the app's own look
+    expect(createProfileTheme(() => "https://cdn/banner")()).toEqual({});
+  });
+
+  it("keeps every banner colour readable", () => {
+    for (const colour of [
+      "#ffffff",
+      "#cfe780",
+      "#ffee00",
+      "#000000",
+      "#e0195f",
+    ]) {
+      const theme = readableTheme(bannerTheme(colour));
+      for (let t = 0; t <= 1; t += 0.125) {
+        const surface = mixColours(theme.top, theme.bottom, t);
+        expect(
+          contrast(mixColours(surface, theme.ink, theme.mutedAmount), surface),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 });

@@ -126,7 +126,7 @@ export function ContextMenu(props: ComponentProps<typeof Base>) {
 const Divider = styled("div", {
   base: {
     height: "1px",
-    margin: "4px 8px",
+    margin: "5px 10px",
     background: "var(--z-float-divider, var(--z-border-subtle))",
   },
 });
@@ -143,15 +143,17 @@ export function ContextMenuDivider() {
 export const ContextMenuItem = styled("a", {
   base: {
     display: "flex",
-    gap: "8px",
+    gap: "12px",
     alignItems: "center",
     minHeight: "36px",
-    padding: "0 8px",
-    borderRadius: "6px",
+    padding: "0 10px",
+    // the same row in every menu (owner, 2026-11-29, design "calm"): words
+    // that read clearly, one icon size, a softly rounded row
+    borderRadius: "8px",
     fontSize: "15px",
     fontWeight: 500,
     lineHeight: "20px",
-    color: "var(--z-fg-secondary)",
+    color: "color-mix(in srgb, var(--z-fg-primary) 86%, var(--z-fg-secondary))",
     "--z-icon-color": "var(--z-icon-muted)",
     // the row answers at once; no fade to wait for
     _phone: { minHeight: "48px", gap: "12px", paddingInline: "12px" },
@@ -162,11 +164,22 @@ export const ContextMenuItem = styled("a", {
       width: "20px !important",
       justifyContent: "center",
     },
+    // one icon size in every menu: they were 16, 18 or 20 by menu
+    "& > .z-icon:first-child, & > :first-child .z-icon": {
+      width: "20px !important",
+      height: "20px !important",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    "& > .z-icon:first-child svg, & > :first-child .z-icon svg": {
+      width: "18px !important",
+      height: "18px !important",
+    },
 
     "&:hover, &:focus-visible": {
       outline: "none",
       color: "var(--z-fg-primary)",
-      "--z-icon-color": "var(--z-icon-hover)",
+      "--z-icon-color": "var(--z-fg-primary)",
       // one solid step within the floating family (owner palette 2026-11-01)
       background:
         "var(--z-float-hover, color-mix(in srgb, var(--z-fg-primary) 7%, transparent))",
@@ -216,7 +229,7 @@ export const ContextMenuItem = styled("a", {
         "&:hover, &:focus-visible": {
           color: "var(--z-danger, var(--md-sys-color-error))",
           "--z-icon-color": "var(--z-icon-danger)",
-          background: "color-mix(in srgb, var(--z-danger) 14%, transparent)",
+          background: "color-mix(in srgb, var(--z-danger) 16%, transparent)",
         },
       },
     },

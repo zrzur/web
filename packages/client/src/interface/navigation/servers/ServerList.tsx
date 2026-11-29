@@ -208,6 +208,7 @@ export const ServerList = (props: Props) => {
           : [{ id: entry.id, kind: "server" as const }],
       ),
     container: () => rail,
+    reducedMotion: () => state.motion.reduced,
     label: (id) => {
       for (const entry of props.orderedEntries) {
         if (entry.id === id)
@@ -231,7 +232,7 @@ export const ServerList = (props: Props) => {
    * Entry currently being dragged, if any
    */
   const heldEntry = () => {
-    if (!drag.pointer()) return undefined;
+    if (!drag.ghost()) return undefined;
 
     const id = drag.dragging();
     const top = props.orderedEntries.find((entry) => entry.id === id);
@@ -244,14 +245,6 @@ export const ServerList = (props: Props) => {
       const server = entry.servers.find((member) => member.id === id);
       if (server) return { type: "server", id, server } as ResolvedEntry;
     }
-  };
-
-  /**
-   * Whether the drop would land after every entry
-   */
-  const insertionAtEnd = () => {
-    const intent = drag.intent();
-    return intent?.type === "move" && intent.before === undefined;
   };
 
   return (
@@ -364,9 +357,6 @@ export const ServerList = (props: Props) => {
               </Switch>
             )}
           </For>
-          <Show when={insertionAtEnd()}>
-            <div class={railInsertion} style={{ position: "relative" }} />
-          </Show>
         </div>
         <div aria-live="polite" class={srOnly}>
           {drag.status()}
@@ -374,11 +364,14 @@ export const ServerList = (props: Props) => {
         <Show when={heldEntry()}>
           {(held) => (
             <Portal mount={document.getElementById("floating")!}>
+              {/* picked up where it was pressed, so it never jumps */}
               <div
                 class={railGhost}
+                data-folding={drag.marker()?.type === "ring" ? "" : undefined}
                 style={{
-                  left: `${(drag.pointer()?.x ?? 0) - 21}px`,
-                  top: `${(drag.pointer()?.y ?? 0) - 21}px`,
+                  width: `${drag.ghost()?.width ?? 48}px`,
+                  height: `${drag.ghost()?.height ?? 48}px`,
+                  transform: `translate3d(${drag.ghost()?.x ?? 0}px, ${drag.ghost()?.y ?? 0}px, 0)`,
                 }}
               >
                 <Switch>
@@ -402,7 +395,7 @@ export const ServerList = (props: Props) => {
                             servers={(item() as { servers: Server[] }).servers}
                             colour={
                               (item() as { folder: { colour?: string } }).folder
-                                .colour
+                                .colour || FOLDER_COLOUR
                             }
                           />
                         }
@@ -411,6 +404,24 @@ export const ServerList = (props: Props) => {
                   </Match>
                 </Switch>
               </div>
+              {/* drawn over the dragged icon, so it is never hidden by it */}
+              <Show when={drag.marker()}>
+                {(marker) => (
+                  <div
+                    class={
+                      marker().type === "ring" ? railFoldRing : railDropLine
+                    }
+                    style={{
+                      transform: `translate3d(${marker().x}px, ${marker().y}px, 0)`,
+                      width: `${marker().width}px`,
+                      height:
+                        marker().type === "ring"
+                          ? `${(marker() as { height: number }).height}px`
+                          : undefined,
+                    }}
+                  />
+                )}
+              </Show>
             </Portal>
           )}
         </Show>
@@ -538,10 +549,14 @@ function ServerEntry(props: {
                 : undefined,
         })}
         classList={{
-          [railFolding]: isFoldTarget(props.drag, props.server.id),
-          [railHeld]:
-            props.drag.dragging() === props.server.id ||
-            props.drag.carrying() === props.server.id,
+          [railParting]: true,
+          [railHeld]: props.drag.dragging() === props.server.id,
+          [railCarried]: props.drag.carrying() === props.server.id,
+        }}
+        data-parted={props.drag.parted(props.server.id)}
+        data-instant={props.drag.instant() ? "" : undefined}
+        style={{
+          "--rail-shift": `${props.drag.offset(props.server.id) ?? 0}px`,
         }}
         use:floating={props.menuGenerator(props.server)}
         data-server-unread={
@@ -552,9 +567,6 @@ function ServerEntry(props: {
         }
         data-mentions={mentions() || undefined}
       >
-        <Show when={isInsertionBefore(props.drag, props.server.id)}>
-          <div class={railInsertion} />
-        </Show>
         <a
           draggable="false"
           tabindex="0"
@@ -661,14 +673,14 @@ function FolderEntry(props: {
   const holdsSelected = () =>
     props.entry.servers.some((server) => server.id === props.selectedServer());
 
+  /** A folder with no colour of its own takes Zrzur's */
+  const colour = () => props.entry.folder.colour || FOLDER_COLOUR;
+
   return (
     <FolderGroup
       expanded={!collapsed()}
       style={{
-        background:
-          !collapsed() && props.entry.folder.colour
-            ? folderTint(props.entry.folder.colour, 18)
-            : undefined,
+        background: !collapsed() ? folderTint(colour(), 14) : undefined,
       }}
     >
       <Tooltip placement="right" content={folderName()} aria={folderName()}>
@@ -685,21 +697,22 @@ function FolderEntry(props: {
                   : undefined,
           })}
           classList={{
-            [railFolding]: isFoldTarget(props.drag, props.entry.id),
-            [railHeld]:
-              props.drag.dragging() === props.entry.id ||
-              props.drag.carrying() === props.entry.id,
+            [railParting]: true,
+            [railHeld]: props.drag.dragging() === props.entry.id,
+            [railCarried]: props.drag.carrying() === props.entry.id,
+          }}
+          data-parted={props.drag.parted(props.entry.id)}
+          data-instant={props.drag.instant() ? "" : undefined}
+          style={{
+            color: props.entry.folder.colour ?? undefined,
+            "--rail-shift": `${props.drag.offset(props.entry.id) ?? 0}px`,
           }}
           use:floating={{
             contextMenu: () => (
               <ServerFolderContextMenu folder={props.entry.folder} />
             ),
           }}
-          style={{ color: props.entry.folder.colour ?? undefined }}
         >
-          <Show when={isInsertionBefore(props.drag, props.entry.id)}>
-            <div class={railInsertion} />
-          </Show>
           <a
             role="button"
             tabindex="0"
@@ -727,19 +740,15 @@ function FolderEntry(props: {
                   <Unreads.Graphic count={mentions()} unread />
                 </Show>
               }
-              fallbackBackground={collapsed() && !!props.entry.servers.length}
+              fallbackBackground={false}
               fallback={
                 <Show
                   when={collapsed() && props.entry.servers.length}
-                  fallback={
-                    <Symbol size={24} fill>
-                      folder_open
-                    </Symbol>
-                  }
+                  fallback={<FolderGlyph colour={colour()} />}
                 >
                   <FolderPreview
                     servers={props.entry.servers}
-                    colour={props.entry.folder.colour}
+                    colour={colour()}
                   />
                 </Show>
               }
@@ -778,46 +787,43 @@ const srOnly = css({
 });
 
 /**
- * Whether dropping now would fold into this entry
- * @param drag Rail drag
- * @param id Entry id
+ * The two neighbours of a reorder step apart, so the line between them has
+ * room and never sits on an icon
  */
-function isFoldTarget(drag: RailDrag, id: string) {
-  const intent = drag.intent();
-  return intent?.type === "fold" && intent.target === id;
-}
-
-/**
- * Whether the drop would land immediately above this entry
- * @param drag Rail drag
- * @param id Entry id
- */
-function isInsertionBefore(drag: RailDrag, id: string) {
-  const intent = drag.intent();
-  return intent?.type === "move" && intent.before === id;
-}
-
-/**
- * Ring drawn around the entry a drop would fold into
- */
-const railFolding = css({
-  "&:after": {
-    content: "' '",
-    position: "absolute",
-    top: "1px",
-    left: "3px",
-    width: "48px",
-    height: "48px",
-    borderRadius: "16px",
-    outline: "2px solid var(--z-accent)",
-  },
+const railParting = css({
+  // the slot where a drop lands: entries glide aside by the dragged
+  // entry's height, as channels do (railDrag: offset). "translate", not
+  // "transform", so the glide after a drop (transform) adds to it
+  translate: "0 var(--rail-shift, 0px)",
+  transition:
+    "transform 150ms cubic-bezier(0.2, 0, 0, 1), translate 180ms cubic-bezier(0.2, 0, 0, 1)",
+  _motionReduce: { transition: "none" },
+  // the frame a drop lands: every entry is already where the new order
+  // puts it, so none glides back first
+  "&[data-instant]": { transition: "none" },
+  // with the 8px gap: a clear 24px lane for the line, never on an icon
+  "&[data-parted='up']": { transform: "translateY(-8px)" },
+  "&[data-parted='down']": { transform: "translateY(8px)" },
 });
 
 /**
- * The entry being dragged stays in place, faded, so the list never moves
+ * The entry being dragged leaves an empty slot behind; the slot moves to
+ * where the drop lands and there is only ever one copy of it on screen
  */
 const railHeld = css({
-  opacity: 0.35,
+  // its place stays open as an empty slot while the copy follows the hand
+  opacity: 0,
+});
+
+/**
+ * An entry picked up with the keyboard: ringed, so you can see what the
+ * arrow keys move
+ */
+const railCarried = css({
+  "& > a": {
+    outline: "2px solid var(--z-accent)",
+    outlineOffset: "2px",
+  },
 });
 
 /**
@@ -831,38 +837,80 @@ const railList = css({
 });
 
 /**
- * Line showing where a reorder would drop the entry
+ * Line showing where a reorder would drop the entry, in the gap between two
+ * entries; the frame-coloured edge keeps it readable over the dragged icon
  */
-const railInsertion = css({
-  position: "absolute",
+const railDropLine = css({
+  position: "fixed",
   top: "-2px",
-  left: "6px",
-  right: "6px",
+  left: 0,
   height: "4px",
   borderRadius: "2px",
   background: "var(--z-accent)",
+  boxShadow: "0 0 0 2px var(--z-bg-frame)",
+  pointerEvents: "none",
+  zIndex: 1001,
 });
 
 /**
- * The dragged entry, following the cursor
+ * Ring around the entry a drop would fold into (a new folder, or into the
+ * folder itself)
+ */
+const railFoldRing = css({
+  position: "fixed",
+  top: 0,
+  left: 0,
+  borderRadius: "16px",
+  boxShadow: "0 0 0 2px var(--z-accent), 0 0 0 4px var(--z-bg-frame)",
+  background: "color-mix(in srgb, var(--z-accent) 22%, transparent)",
+  pointerEvents: "none",
+  zIndex: 1001,
+});
+
+/**
+ * The dragged entry, following the pointer; over a folding target it shrinks
+ * as if going inside it
  */
 const railGhost = css({
   position: "fixed",
+  top: 0,
+  left: 0,
+  display: "grid",
+  placeItems: "center",
   pointerEvents: "none",
-  opacity: 0.85,
   zIndex: 1000,
+  willChange: "transform",
+  // lifted, as a dragged channel is: the list opens a slot for it, so it
+  // never sits on another icon; over a folding target it shrinks and lets
+  // the ring read through
+  "& > *": {
+    scale: "1.04",
+    opacity: 0.95,
+    filter: "drop-shadow(0 8px 16px rgb(0 0 0 / 0.4))",
+    transition: "scale 120ms ease, opacity 120ms ease",
+    _motionReduce: { transition: "none" },
+  },
+  "&[data-folding] > *": {
+    scale: "0.6",
+    opacity: 0.5,
+  },
 });
 
 /**
  * Collapsed folder preview icons
  */
 function FolderPreview(props: { servers: Server[]; colour?: string }) {
-  const size = () => (props.servers.length > 2 ? 14 : 17);
+  // The Avatar draws its content in a 32-unit box (an SVG viewBox) and
+  // scales it to 48px, so these sizes are in that box: 2 x 11 + a 2 gap +
+  // 2 x 4 padding = 32. They were sized for 48 (17 each), so two servers did
+  // not fit side by side, wrapped and stood on each other, cut off (owner,
+  // 2026-11-29). Up to four sit in a 2 x 2 grid, as Discord shows a folder.
+  const size = () => 11;
 
   return (
     <FolderPreviewBase
       style={{
-        background: props.colour ? folderTint(props.colour, 30) : undefined,
+        background: folderTint(props.colour ?? FOLDER_COLOUR, 28),
       }}
     >
       <For each={props.servers.slice(0, 4)}>
@@ -879,6 +927,30 @@ function FolderPreview(props: { servers: Server[]; colour?: string }) {
   );
 }
 
+/** Zrzur's colour, for a folder that has none of its own */
+const FOLDER_COLOUR = "var(--z-accent)";
+
+/**
+ * An open folder: a folder in the folder's colour with its front flap tilted
+ * forward (owner, 2026-11-29: the filled closed folder did not read as
+ * open; design B). Drawn in the Avatar's 32-unit box, so 16 is 24px on the
+ * rail.
+ */
+function FolderGlyph(props: { colour: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill={props.colour}
+        d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3h6.1A2.5 2.5 0 0 1 21 8.8V9.5H8.2a3 3 0 0 0-2.8 1.94L3 17.9z"
+      />
+      <path
+        fill={props.colour}
+        d="M7.3 11.9A1.8 1.8 0 0 1 9 10.75h12.2a1.2 1.2 0 0 1 1.12 1.63l-2.6 6.75A2.2 2.2 0 0 1 17.67 20.5H4.3a.8.8 0 0 1-.75-1.08z"
+      />
+    </svg>
+  );
+}
+
 function folderTint(colour: string, amount: number) {
   return `color-mix(in srgb, ${colour} ${amount}%, transparent)`;
 }
@@ -887,9 +959,12 @@ const FolderPreviewBase = styled("div", {
   base: {
     width: "100%",
     height: "100%",
+    boxSizing: "border-box",
+    padding: "4px",
 
-    display: "flex",
-    flexWrap: "wrap",
+    display: "grid",
+    gridTemplateColumns: "repeat(2, 11px)",
+    gridAutoRows: "11px",
     gap: "2px",
     alignContent: "center",
     justifyContent: "center",
@@ -1001,7 +1076,9 @@ const entryContainer = cva({
       background: "var(--z-unread, var(--z-fg-primary))",
       transform: "translateY(-50%)",
       pointerEvents: "none",
-      transition: "height 120ms ease, background-color 120ms ease",
+      // the bar grows with a small overshoot, so a change of state reads
+      transition:
+        "height 220ms cubic-bezier(0.3, 1.45, 0.55, 1), background-color 160ms ease",
       _motionReduce: { transition: "none" },
     },
 
@@ -1015,7 +1092,15 @@ const entryContainer = cva({
     },
     "&[data-home]:hover img": { opacity: 1 },
     "&[data-home]:active img": { transform: "scale(0.94)" },
-    "& > a": { display: "grid", placeItems: "center", borderRadius: "14px" },
+    // a server gives under the press, and springs back
+    "& > a": {
+      display: "grid",
+      placeItems: "center",
+      borderRadius: "14px",
+      transition: "transform 100ms ease",
+      _motionReduce: { transition: "none" },
+    },
+    "& > a:active": { transform: "scale(0.94)" },
     "&:focus-visible, & > a:focus-visible": {
       outline: "2px solid var(--z-accent)",
       outlineOffset: "2px",
@@ -1068,6 +1153,9 @@ const FolderGroup = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
+    // the servers of an open folder are spaced like the rest of the rail
+    // (railList); they touched (owner, 2026-11-29)
+    gap: "8px",
     flexShrink: 0,
   },
   variants: {
@@ -1138,7 +1226,7 @@ const HomeMark = styled("span", {
       height: "44px",
       objectFit: "contain",
       opacity: 0.9,
-      transition: "opacity 0.15s ease",
+      transition: "opacity 0.15s ease, transform 100ms ease",
     },
     "&:hover > img, &[data-selected='true'] > img": { opacity: 1 },
     _motionReduce: { transition: "none", "& > img": { transition: "none" } },

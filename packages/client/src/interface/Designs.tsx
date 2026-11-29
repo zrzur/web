@@ -970,6 +970,15 @@ const WithLook = styled("div", {
         // half the panel and its gap: what full-width banners in the pages
         // move by to stay on the page's middle
         "--dz-look-shift": "calc((var(--dz-look-width) + 32px) / 2)",
+        // a creator's banner keeps to the pages' column: at the full width
+        // it started off the screen (the name read "her") and ran under the
+        // panel (owner, 2026-11-29)
+        "& [data-creator-sign]": {
+          width: "100%",
+          marginInlineStart: 0,
+          borderRadius: "var(--z-shape-card, 14px)",
+          "--sign-inset": "16px",
+        },
       },
     },
   },

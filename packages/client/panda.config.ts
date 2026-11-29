@@ -65,6 +65,56 @@ export default defineConfig({
             backgroundRepeat: "no-repeat",
           },
         },
+        // a badge appearing, or its count changing: a small pop
+        zBadgePop: {
+          "0%": { transform: "scale(0.4)", opacity: 0 },
+          "100%": { transform: "scale(1)", opacity: 1 },
+        },
+        // a control's new icon (muted, deafened) arriving with a turn
+        zIconSwap: {
+          "0%": { transform: "scale(0.5) rotate(-20deg)", opacity: 0 },
+          "100%": { transform: "none", opacity: 1 },
+        },
+        // a bar under the header coming down into place
+        zDropIn: {
+          "0%": { transform: "translateY(-100%)", opacity: 0 },
+          "100%": { transform: "none", opacity: 1 },
+        },
+        // a line drawing itself out from one end
+        zLineGrow: {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
+        },
+        // a picture arriving: a fade, settling from a touch larger
+        zImageIn: {
+          "0%": { opacity: 0, transform: "scale(1.02)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
+        // a popover opening from its button: a touch smaller and lower
+        zPopIn: {
+          "0%": { opacity: 0, transform: "scale(0.96) translateY(6px)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
+        // a small line (typing, a hint) rising into place
+        zRiseIn: {
+          "0%": { transform: "translateY(4px)", opacity: 0 },
+          "100%": { transform: "none", opacity: 1 },
+        },
+        // a message you jumped to: a clear accent wash that settles away
+        zJumpFlash: {
+          "0%": {
+            background: "color-mix(in srgb, var(--z-accent) 22%, transparent)",
+            boxShadow: "inset var(--flash-edge, 3px) 0 0 var(--z-accent)",
+          },
+          "60%": {
+            background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+            boxShadow: "inset var(--flash-edge, 3px) 0 0 var(--z-accent)",
+          },
+          "100%": {
+            background: "transparent",
+            boxShadow: "inset var(--flash-edge, 3px) 0 0 transparent",
+          },
+        },
         // a bar of the app coming in: a short fade, as native apps do
         zFadeIn: {
           "0%": { opacity: 0 },
@@ -76,20 +126,6 @@ export default defineConfig({
           },
           "100%": {
             transform: "translateY(0px)",
-          },
-        },
-        highlightMessage: {
-          "0%": {
-            background: "transparent",
-          },
-          "5%": {
-            background: "var(--md-sys-color-primary-container)",
-          },
-          "95%": {
-            background: "var(--md-sys-color-primary-container)",
-          },
-          "100%": {
-            background: "transparent",
           },
         },
         skeletonShimmer: {

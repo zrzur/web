@@ -32,7 +32,7 @@ import {
 import { useInstance } from "@revolt/instance";
 import { Attachment } from "./Attachment";
 import { HeldMedia } from "./HeldMedia";
-import { MediaPlayer } from "./MediaPlayer";
+import { MediaPlayer } from "./LazyMediaPlayer";
 import { SpecialEmbed } from "./SpecialEmbed";
 import { isPlayerEmbed } from "./embedSettings";
 

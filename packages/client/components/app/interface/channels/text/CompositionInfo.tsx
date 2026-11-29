@@ -224,6 +224,9 @@ const Typing = styled("div", {
     alignItems: "center",
     gap: "8px",
     minWidth: 0,
+    // someone starts typing: the line rises into place
+    animation: "zRiseIn 160ms cubic-bezier(0.2, 0, 0, 1) both",
+    _motionReduce: { animation: "none" },
   },
 });
 

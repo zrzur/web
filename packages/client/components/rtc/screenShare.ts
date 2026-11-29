@@ -253,6 +253,25 @@ export function publishOptions(
  * Switch a live screen share to a quality: capture size and rate, content
  * hint, degradation preference and the sender's bitrate/frame rate caps.
  */
+/**
+ * A quality's box turned to the shape of what is shared: an upright screen
+ * (a phone) fits 720 × 1280, not 1280 × 720. The box was always landscape,
+ * and a phone's screen came out 332 × 720 (owner, 2026-11-29). The same
+ * area: the plan's pixel limit holds either way.
+ * @param width The quality's width (0: the source's)
+ * @param height The quality's height
+ * @param frame The size being captured now
+ */
+export function orientToFrame(
+  width: number,
+  height: number,
+  frame?: { width?: number; height?: number },
+): [number, number] {
+  const upright =
+    !!frame?.width && !!frame.height && frame.height > frame.width;
+  return upright && width > height ? [height, width] : [width, height];
+}
+
 export async function applyQuality(
   publication: LocalTrackPublication,
   quality: ScreenShareQuality,
@@ -267,11 +286,16 @@ export async function applyQuality(
   // source size: the patch ignores a 0×0 resolution, so ask for the largest
   // size the capture offers
   const capabilities = track.mediaStreamTrack.getCapabilities?.();
+  const [width, height] = orientToFrame(
+    quality.width,
+    quality.height,
+    track.mediaStreamTrack.getSettings?.(),
+  );
   await track.applyScreenShareConstraints(
     {
       resolution: {
-        width: quality.width || capabilities?.width?.max || 0,
-        height: quality.height || capabilities?.height?.max || 0,
+        width: width || capabilities?.width?.max || 0,
+        height: height || capabilities?.height?.max || 0,
         frameRate: quality.frameRate,
       },
       contentHint: quality.contentHint,

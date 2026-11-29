@@ -242,6 +242,13 @@ const previewUser = cva({
     borderRadius: "var(--borderRadius-md)",
     "&[draggable='true']": { cursor: "grab" },
     "&[data-dragging]": { opacity: 0.5 },
+    // the avatar's speaking ring lights at once and fades slowly
+    "& > svg": {
+      outlineOffset: "1px",
+      outline: "2px solid transparent",
+      borderRadius: "var(--borderRadius-circle)",
+      transition: "outline-color .3s ease",
+    },
   },
   variants: {
     speaking: {
@@ -251,9 +258,8 @@ const previewUser = cva({
         // the avatar only (it is the row's own svg): the status icons at
         // the end (screen share, camera, muted) stay as they are
         "& > svg": {
-          outlineOffset: "1px",
-          outline: "2px solid var(--md-sys-color-primary)",
-          borderRadius: "var(--borderRadius-circle)",
+          outlineColor: "var(--md-sys-color-primary)",
+          transition: "outline-color 90ms ease",
         },
       },
     },

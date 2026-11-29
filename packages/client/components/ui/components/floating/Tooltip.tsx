@@ -14,10 +14,12 @@ export const TooltipBase = styled("div", {
       size: "small",
     }),
 
-    // compact desktop tooltip on the shared popover surface
+    // compact tooltip on the shared popover surface, the site's own colour
+    // (owner, 2026-11-29: the glass did not match the site)
     maxWidth: "260px",
-    padding: "4px 8px",
-    borderRadius: "6px",
+    // the same corners as the status bubble, with room round the words
+    padding: "6px 10px",
+    borderRadius: "10px",
     fontSize: "13px",
     fontWeight: 500,
     lineHeight: "20px",
@@ -42,7 +44,5 @@ type Props = {
 export function Tooltip(props: Props) {
   const [local, remote] = splitProps(props, ["children"]);
 
-  return (
-    <div use:floating={{ tooltip: remote }}>{local.children}</div>
-  );
+  return <div use:floating={{ tooltip: remote }}>{local.children}</div>;
 }

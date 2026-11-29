@@ -196,6 +196,15 @@ export function startOutgoingRing(channelId: string, userIds: string[]) {
   });
 }
 
+/**
+ * A rejoin after a network drop is the same call: the caller's ring goes on
+ * (tone, "declined", "no answer"). It was cleared with the old room, and a
+ * caller whose connection blinked while ringing waited alone for good.
+ */
+export function restoreOutgoingRing(ring: RingState["outgoing"]) {
+  if (ring) update({ ...rings(), outgoing: ring });
+}
+
 /** The call was answered, left or ended: nothing is rung from here */
 export function clearOutgoingRing(channelId?: string) {
   const out = rings().outgoing;

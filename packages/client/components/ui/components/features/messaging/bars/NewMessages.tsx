@@ -47,7 +47,10 @@ const bar = css({
   borderRadius: "0 0 8px 8px !important",
   border: "none !important",
   boxShadow: "none !important",
-  animation: "none !important",
+  // it comes down from under the header (owner, 2026-11-29), not the
+  // floating bars' fade
+  animation: "zDropIn 220ms cubic-bezier(0.2, 0, 0, 1) both !important",
+  _motionReduce: { animation: "none !important" },
   background: "var(--z-accent-fill, var(--z-accent)) !important",
   color: "var(--z-on-accent, #FFFFFF) !important",
   fill: "var(--z-on-accent, #FFFFFF) !important",

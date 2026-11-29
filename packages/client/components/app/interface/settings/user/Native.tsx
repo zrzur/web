@@ -58,6 +58,10 @@ declare global {
       isWayland?(): boolean;
       /** A call rings: flash the taskbar (missing from older desktop apps) */
       callAttention?(on: boolean): void;
+      /** The unread count on the dock / taskbar / launcher (0: none) */
+      setBadgeCount?(count: number): void;
+      /** Bring the window back (hidden to the tray, minimised) and in front */
+      focusWindow?(): void;
     };
 
     desktopConfig: {

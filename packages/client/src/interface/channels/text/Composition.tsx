@@ -67,6 +67,7 @@ import { deviceMac, shortcutFor } from "@revolt/keybinds/active";
 import { ariaKeys } from "@revolt/keybinds/keyLabels";
 import type { ShortcutId } from "@revolt/keybinds/keymap";
 import { isMac } from "@revolt/keybinds/shortcuts";
+import { flySend } from "@revolt/ui/motion/micro";
 import type { AddChoice } from "./ComposerAddPanel";
 import { RulesGate } from "./RulesGate";
 
@@ -196,6 +197,9 @@ export function MessageComposition(props: Props) {
     );
 
   // Whether the send button should be active/clickable
+  /** The send arrow, when the send button is shown */
+  let sendArrow: HTMLSpanElement | undefined;
+
   const canSend = createMemo(() => {
     const draftContent = draft()?.content ?? "";
     const draftFiles = draft()?.files ?? [];
@@ -396,8 +400,9 @@ export function MessageComposition(props: Props) {
       if (rejectedFiles.length === 1) {
         const file = rejectedFiles[0];
         const fileSize = humanFileSize(file.size);
+        // what happened and what to do, in plain words
         const error = translatedError(
-          t`The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`,
+          t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`,
         );
         error.name = t`File too large`;
         openModal({
@@ -406,7 +411,7 @@ export function MessageComposition(props: Props) {
         });
       } else {
         const error = translatedError(
-          t`${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`,
+          t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`,
         );
         error.name = t`Files too large`;
         openModal({
@@ -756,7 +761,10 @@ export function MessageComposition(props: Props) {
         <MessageBox
           initialValue={initialValue()}
           nodeReplacement={nodeReplacement()}
-          onSendMessage={() => sendMessage()}
+          onSendMessage={() => {
+            if (canSend()) flySend(sendArrow);
+            void sendMessage();
+          }}
           onTyping={delayedStopTyping}
           onEditLastMessage={() => state.draft.setEditingMessage(true)}
           content={draft()?.content ?? ""}
@@ -1074,11 +1082,19 @@ export function MessageComposition(props: Props) {
               <MessageBox.InlineIcon ready={canSend()}>
                 <IconButton
                   aria-label={t`Send message`}
-                  onPress={() => canSend() && sendMessage()}
+                  onPress={() => {
+                    if (!canSend()) return;
+                    flySend(sendArrow);
+                    sendMessage();
+                  }}
                 >
-                  <Symbol type="outlined" size={22}>
-                    send
-                  </Symbol>
+                  {/* the arrow flies on a wrapper: the icon's own transform
+                    mirrors it in Arabic */}
+                  <span ref={sendArrow} style={{ display: "inline-flex" }}>
+                    <Symbol type="outlined" size={22}>
+                      send
+                    </Symbol>
+                  </span>
                 </IconButton>
               </MessageBox.InlineIcon>
             </Show>

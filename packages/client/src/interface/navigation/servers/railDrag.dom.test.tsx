@@ -385,3 +385,206 @@ describe("edge scrolling", () => {
     );
   });
 });
+
+describe("where a drop lands", () => {
+  /** Mouse drag of an entry to a spot, without letting go */
+  function hover(
+    drag: Drag,
+    el: HTMLElement,
+    id: string,
+    from: number,
+    y: number,
+  ) {
+    press(drag, el, id, 36, from, "mouse");
+    window.dispatchEvent(pointer("pointermove", 36, from + 10, "mouse"));
+    window.dispatchEvent(pointer("pointermove", 36, y, "mouse"));
+  }
+
+  it("the gap between two entries lands between them, not at the end", () => {
+    const { drag, rows, onMove } = mount();
+    hover(drag, rows.get("c")!, "c", 130, 52);
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: "b",
+      parent: undefined,
+    });
+
+    window.dispatchEvent(pointer("pointerup", 36, 52, "mouse"));
+    expect(onMove).toHaveBeenCalledTimes(1);
+    expect(onMove).toHaveBeenCalledWith("c", "b", undefined);
+  });
+
+  it("opens the slot: the entries in between glide aside, no line", () => {
+    const { drag, rows } = mount();
+    // c up into the gap between a and b: b glides down by c's height + gap
+    hover(drag, rows.get("c")!, "c", 130, 52);
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: "b",
+      parent: undefined,
+    });
+    expect(drag.marker()).toBeUndefined();
+    expect(drag.offset("b")).toBe(56);
+    expect(drag.offset("a")).toBeUndefined();
+    expect(drag.offset("c")).toBeUndefined();
+  });
+
+  it("moving down, the entries in between glide up into its place", () => {
+    const { drag, rows } = mount();
+    // a down past the middle of c: b and c move up one place
+    hover(drag, rows.get("a")!, "a", 24, 150);
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: undefined,
+      parent: undefined,
+    });
+    expect(drag.offset("b")).toBe(-56);
+    expect(drag.offset("c")).toBe(-56);
+    expect(drag.offset("a")).toBeUndefined();
+  });
+
+  it("shows nothing where the drop would change nothing", () => {
+    const { drag, rows, onMove } = mount();
+    // c's own place: just below b
+    hover(drag, rows.get("c")!, "c", 130, 108);
+
+    expect(drag.marker()).toBeUndefined();
+    expect(drag.offset("b")).toBeUndefined();
+
+    window.dispatchEvent(pointer("pointerup", 36, 108, "mouse"));
+    expect(onMove).not.toHaveBeenCalled();
+  });
+
+  it("the middle of another server rings it, and the drop folds", () => {
+    const { drag, rows, onFold } = mount();
+    hover(drag, rows.get("c")!, "c", 130, 24);
+
+    expect(drag.intent()).toEqual({ type: "fold", target: "a" });
+    expect(drag.marker()).toEqual({
+      type: "ring",
+      x: 12,
+      y: 0,
+      width: 48,
+      height: 48,
+    });
+    expect(drag.parted("a")).toBeUndefined();
+
+    window.dispatchEvent(pointer("pointerup", 36, 24, "mouse"));
+    expect(onFold).toHaveBeenCalledWith("a", "c");
+  });
+
+  it("aims at where entries were when the drag started, not where they step to", () => {
+    const { drag, rows } = mount();
+    hover(drag, rows.get("c")!, "c", 130, 52);
+
+    // b steps down 4px to make room: its box must not move the target
+    rows.get("b")!.getBoundingClientRect = () =>
+      ({ top: 60, bottom: 108, left: 12, right: 60, height: 48 }) as DOMRect;
+    window.dispatchEvent(pointer("pointermove", 36, 58, "mouse"));
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: "b",
+      parent: undefined,
+    });
+  });
+
+  it("the dragged copy keeps the spot it was picked up by", () => {
+    const { drag, rows } = mount();
+    // c is drawn from (12, 112): picked up 24px in and 18px down
+    hover(drag, rows.get("c")!, "c", 130, 4);
+
+    expect(drag.ghost()).toEqual({ x: 12, y: -14, width: 48, height: 48 });
+  });
+
+  it("follows the rail as it scrolls under a held drag", () => {
+    const scroller = document.createElement("div");
+    scroller.style.overflowY = "auto";
+    Object.defineProperty(scroller, "scrollHeight", { value: 1000 });
+    Object.defineProperty(scroller, "clientHeight", { value: 400 });
+    document.body.appendChild(scroller);
+
+    const { drag, rows } = mount();
+    const rail = rows.get("a")!.parentElement!;
+    scroller.appendChild(rail);
+
+    hover(drag, rows.get("c")!, "c", 130, 108);
+    expect(drag.marker()).toBeUndefined();
+
+    // the rail scrolls down 56px: the pointer is now over b's lower edge
+    scroller.scrollTop = 56;
+    scroller.dispatchEvent(new Event("scroll"));
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: undefined,
+      parent: undefined,
+    });
+  });
+
+  it("Escape puts the entry back without a drop", () => {
+    const { drag, rows, onMove } = mount();
+    hover(drag, rows.get("c")!, "c", 130, 52);
+
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(drag.dragging()).toBeUndefined();
+    expect(drag.marker()).toBeUndefined();
+
+    window.dispatchEvent(pointer("pointerup", 36, 52, "mouse"));
+    expect(onMove).not.toHaveBeenCalled();
+  });
+
+  it("on a drop only the dropped entry glides, from under the pointer", () => {
+    const { drag, rows, onMove } = mount();
+    const animate = vi.fn();
+    for (const row of rows.values())
+      (row as unknown as { animate: typeof animate }).animate = animate;
+
+    // the store reorders: c moves to the top, a and b down a place
+    onMove.mockImplementation(() => {
+      const top: Record<string, number> = { c: 0, a: 56, b: 112 };
+      for (const [id, row] of rows)
+        row.getBoundingClientRect = () =>
+          ({
+            top: top[id],
+            bottom: top[id] + 48,
+            left: 12,
+            right: 60,
+            height: 48,
+            width: 48,
+          }) as DOMRect;
+    });
+
+    hover(drag, rows.get("c")!, "c", 130, 4);
+    window.dispatchEvent(pointer("pointerup", 36, 4, "mouse"));
+
+    expect(onMove).toHaveBeenCalledWith("c", "a", undefined);
+    // a and b already stood a place lower while dragging: they do not glide
+    // back first; only c moves, from under the pointer, where its copy was
+    expect(animate).toHaveBeenCalledTimes(1);
+    const starts = animate.mock.calls.map(
+      ([frames]) => (frames as Keyframe[])[0].transform,
+    );
+    expect(starts).toEqual(["translate(0px, -14px)"]);
+  });
+});
+
+describe("rail drag with the keyboard", () => {
+  it("space picks up, arrows move one place at a time, space drops", () => {
+    const { drag, onMove } = mount();
+    const key = (k: string) =>
+      new KeyboardEvent("keydown", { key: k, cancelable: true });
+
+    drag.keys("b", key(" "));
+    expect(drag.carrying()).toBe("b");
+
+    drag.keys("b", key("ArrowUp"));
+    expect(onMove).toHaveBeenCalledWith("b", "a", undefined);
+
+    drag.keys("b", key(" "));
+    expect(drag.carrying()).toBeUndefined();
+  });
+});

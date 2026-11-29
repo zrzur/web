@@ -22,6 +22,7 @@ import {
   skipDesktopNotification,
 } from "./notificationRules";
 import { browserHost, showPageNotification } from "./pageNotification";
+import { isPendingRequest } from "./shield";
 
 /**
  * Process and display desktop notifications
@@ -34,7 +35,7 @@ export function NotificationsWorker() {
   const params = useSmartParams();
   const sound = useSound();
 
-  const { initNotifications } = useNotifications();
+  const { initNotifications, refreshPushSubscription } = useNotifications();
 
   /**
    * Handle incoming messages
@@ -65,6 +66,11 @@ export function NotificationsWorker() {
 
     // Ignore muted channels
     if (state.notifications.isMuted(channel)) return;
+
+    // a message request not accepted yet waits quietly in Message
+    // requests: no notification, no sound (it rang like a friend's
+    // message; the server sends no push for it either)
+    if (isPendingRequest(channel)) return;
 
     // a mention after the reader's suppress options (@everyone, roles)
     const mentioned = state.notifications.mentionsForNotification(
@@ -240,18 +246,26 @@ export function NotificationsWorker() {
     // the service worker instead (pageNotification.ts)
     void showPageNotification(browserHost(), {
       title: title!,
+      // image and renotify are not in every TypeScript DOM library: the
+      // object says what it is instead of hiding errors per field
       options: {
         icon,
-        // @ts-expect-error this does exist on some platforms
         image: hidePreview ? undefined : image,
         body: hidePreview ? t`New message` : body,
         timestamp: message.createdAt,
         tag: message.channelId,
-        badge: "/assets/web/zrzur-pwa-512.png",
+        // a second message in the same conversation shows again (with the
+        // same tag it only replaced the first one, without a word)
+        renotify: true,
+        // the app may live under a path (BASE_PATH), not only at "/"
+        badge: `${(import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/")}assets/web/zrzur-pwa-512.png`,
         silent: true,
-      },
+      } as NotificationOptions,
       path: message.path,
       onClick: () => {
+        // the desktop app's window may be hidden in the tray or minimised:
+        // the page alone could not bring it back
+        window.native?.focusWindow?.();
         window.focus();
         navigate(message.path);
       },
@@ -291,6 +305,7 @@ export function NotificationsWorker() {
 
   onMount(() => {
     document.addEventListener("click", tryRequest);
+    void refreshPushSubscription();
   });
 
   onCleanup(() => document.removeEventListener("click", tryRequest));

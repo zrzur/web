@@ -3918,7 +3918,7 @@ msgstr "Mitglieder sperren"
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/BanNonMember.tsx
 msgid "Ban user"
-msgstr "Benutzer sperren"
+msgstr "Nutzer sperren"
 
 #: components/modal/modals/BanNonMember.tsx
 #~ msgid "Ban User"
@@ -20996,7 +20996,7 @@ msgstr "Dieses Plugin melden"
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/ReportContent.tsx
 msgid "Report user"
-msgstr "Benutzer melden"
+msgstr "Nutzer melden"
 
 #: components/app/menus/MessageContextMenu.tsx
 #: components/modal/modals/ReportContent.tsx
@@ -34892,3 +34892,123 @@ msgstr "Bis zu 100 Wörter mit je bis zu 60 Zeichen."
 #: components/i18n/errors.tsx
 msgid "Zrzur Shield blocked this link: it is known for scams."
 msgstr "Zrzur Shield hat diesen Link blockiert: Er ist für Betrug bekannt."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "Dein Konto ist gesperrt"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "Dein Konto ist vorübergehend gesperrt"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "Dein Konto ist geschlossen"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "Zrzur hat dieses Konto wegen Verstößen gegen die Community-Richtlinien geschlossen."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "Du kannst Zrzur eine Zeit lang nicht nutzen."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "Du kannst dich am {0} wieder anmelden."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "Dieses Konto kann gerade nicht genutzt werden."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "Fragen? Schreib an <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "Hältst du das für einen Fehler? Schreib an <0>{SUPPORT}</0>. Jeder Einspruch wird von einem Menschen geprüft."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "Hältst du das für einen Fehler? Schreib an <0>{SUPPORT}</0> mit der Referenz oben. Jeder Einspruch wird von einem Menschen geprüft."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "Community-Richtlinien lesen"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "Zurück zur Anmeldung"
+
+#: components/rtc/messages.ts
+msgid "You can call once they accept your message."
+msgstr "Du kannst anrufen, sobald deine Nachricht angenommen wurde."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "Auf iPhone und iPad endet die Bildschirmübertragung, sobald du den Browser verlässt: Apple pausiert Webseiten im Hintergrund. Lass Zrzur geöffnet, während du teilst."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification"
+msgstr "Testbenachrichtigung"
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Send one to this device now."
+msgstr "Sende jetzt eine an dieses Gerät."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Sent. A push follows in a few seconds and takes its place."
+msgstr "Gesendet. In ein paar Sekunden folgt eine Push-Benachrichtigung und ersetzt sie."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Test notification sent."
+msgstr "Testbenachrichtigung gesendet."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again."
+msgstr "Benachrichtigungen sind für Zrzur blockiert. Erlaube sie in den Website-Einstellungen deines Browsers (das Symbol neben der Adresse) oder in den Einstellungen deines Systems und versuche es erneut."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "This browser can't show notifications."
+msgstr "Dieser Browser kann keine Benachrichtigungen anzeigen."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "The notification could not be shown. Check that notifications are on for this browser in your system's settings."
+msgstr "Die Benachrichtigung konnte nicht angezeigt werden. Prüfe, ob Benachrichtigungen für diesen Browser in den Einstellungen deines Systems aktiviert sind."
+
+#: components/client/NotificationsController.ts
+msgid "Notifications are on. A new message will look like this."
+msgstr "Benachrichtigungen sind an. So sieht eine neue Nachricht aus."
+
+#: components/client/NotificationsController.ts
+msgid "Push works: notifications reach you even while Zrzur is closed."
+msgstr "Push funktioniert: Benachrichtigungen erreichen dich, auch wenn Zrzur geschlossen ist."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Nothing moves."
+msgstr "Nichts bewegt sich."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is not strong enough, so animations stay off."
+msgstr "Nur auf leistungsstarken Geräten, die Standardeinstellung. Dieses Gerät ist nicht stark genug, daher bleiben Animationen aus."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices, the default. This device is strong enough, so animations play."
+msgstr "Nur auf leistungsstarken Geräten, die Standardeinstellung. Dieses Gerät ist stark genug, daher laufen Animationen."
+
+#: components/app/interface/channels/text/DraftMessage.tsx
+msgid "Uploading {0}"
+msgstr "{0} wird hochgeladen"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "„{0}“ ist {fileSize} groß. Du kannst Dateien bis {maxSizeFormatted} senden. Verkleinere die Datei oder teile stattdessen einen Link dazu."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} Dateien sind größer als {maxSizeFormatted} und wurden nicht hinzugefügt. Verkleinere sie oder teile stattdessen Links dazu."
+
+#: components/rtc/state.tsx
+msgid "You were moved to another voice channel, but it couldn't be opened. Join it again yourself."
+msgstr "Du wurdest in einen anderen Sprachkanal verschoben, aber er konnte nicht geöffnet werden. Tritt ihm selbst bei."
