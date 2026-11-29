@@ -46,6 +46,9 @@ export default function StagePanel(props: { channel: Channel }) {
   );
   const speakers = useUsers(() => roles().speakers);
   const hands = useUsers(() => roles().hands);
+  /** The first listeners, shown as faces; the rest as +n */
+  const AUDIENCE_FACES = 5;
+  const audience = useUsers(() => roles().audience.slice(0, AUDIENCE_FACES));
 
   const [error, setError] = createSignal<string>();
   const [busy, setBusy] = createSignal(false);
@@ -75,17 +78,31 @@ export default function StagePanel(props: { channel: Channel }) {
   return (
     <Panel data-stage-panel aria-label={t`Stage`}>
       <Head>
-        <Icon name="waveform" size={20} />
+        <Mark aria-hidden="true">
+          <Icon name="waveform" size={22} />
+        </Mark>
         <Show
           when={editing()}
           fallback={
-            <Topic data-stage-topic>
-              {stage().state().topic ?? (
-                <Muted>
-                  <Trans>No topic yet</Trans>
-                </Muted>
-              )}
-            </Topic>
+            <Title>
+              <Kicker>
+                <Live />
+                <Trans>Stage</Trans>
+                <Count data-stage-speaker-count>
+                  <Trans>Speakers: {roles().speakers.length}</Trans>
+                </Count>
+                <Count data-stage-audience-count>
+                  <Trans>Listening: {roles().audience.length}</Trans>
+                </Count>
+              </Kicker>
+              <Topic data-stage-topic>
+                {stage().state().topic ?? (
+                  <Muted>
+                    <Trans>No topic yet</Trans>
+                  </Muted>
+                )}
+              </Topic>
+            </Title>
           }
         >
           <form
@@ -117,26 +134,22 @@ export default function StagePanel(props: { channel: Channel }) {
           </form>
         </Show>
         <Show when={moderator() && !editing()}>
-          <Button size="sm" variant="text" onPress={startEdit}>
-            <Trans>Edit topic</Trans>
-          </Button>
+          <EditTopic>
+            <Button size="sm" variant="text" onPress={startEdit}>
+              <Icon name="pencil-simple" size={18} />
+              <Hidden>
+                <Trans>Edit topic</Trans>
+              </Hidden>
+            </Button>
+          </EditTopic>
         </Show>
       </Head>
 
-      <Counts>
-        <span data-stage-speaker-count>
-          <Trans>Speakers: {roles().speakers.length}</Trans>
-        </span>
-        <span data-stage-audience-count>
-          <Trans>Listening: {roles().audience.length}</Trans>
-        </span>
-      </Counts>
-
       <Show when={roles().speakers.length}>
-        <People aria-label={t`Speakers`}>
+        <Speakers aria-label={t`Speakers`}>
           <For each={roles().speakers}>
             {(id, index) => (
-              <Person data-stage-speaker={id}>
+              <Speaker data-stage-speaker={id}>
                 <Avatar
                   size={24}
                   src={speakers()[index()]?.avatar}
@@ -157,17 +170,17 @@ export default function StagePanel(props: { channel: Channel }) {
                     <Trans>Back to listeners</Trans>
                   </Button>
                 </Show>
-              </Person>
+              </Speaker>
             )}
           </For>
-        </People>
+        </Speakers>
       </Show>
 
       <Show when={moderator() && roles().hands.length}>
-        <People aria-label={t`Asking to speak`} data-stage-hands>
+        <Hands aria-label={t`Asking to speak`} data-stage-hands>
           <For each={roles().hands}>
             {(id, index) => (
-              <Person data-stage-hand={id}>
+              <Hand data-stage-hand={id}>
                 <Icon name="hand-waving" size={18} />
                 <Avatar
                   size={24}
@@ -196,112 +209,135 @@ export default function StagePanel(props: { channel: Channel }) {
                 >
                   <Trans>Put hand down</Trans>
                 </Button>
-              </Person>
+              </Hand>
             )}
           </For>
-        </People>
+        </Hands>
       </Show>
 
-      <Actions>
-        {/* a moderator takes the floor with Speak: no hand to raise */}
-        <Show when={roles().mine === "audience" && !moderator()}>
-          <Button
-            size="sm"
-            data-stage-action="raise-hand"
-            isDisabled={busy()}
-            onPress={() =>
-              act(() => raiseHand(client(), props.channel).then(keep))
-            }
-          >
-            <Icon name="hand-waving" size={18} />
-            <Trans>Ask to speak</Trans>
-          </Button>
+      <Foot>
+        <Show when={roles().audience.length}>
+          <Faces aria-hidden="true">
+            <For each={audience()}>
+              {(user) => (
+                <Face>
+                  <Avatar
+                    size={24}
+                    src={user?.avatar}
+                    fallback={user?.username}
+                  />
+                </Face>
+              )}
+            </For>
+            <Show when={roles().audience.length > AUDIENCE_FACES}>
+              <More>+{roles().audience.length - AUDIENCE_FACES}</More>
+            </Show>
+          </Faces>
         </Show>
-        <Show when={roles().mine === "hand"}>
-          <Button
-            size="sm"
-            variant="tonal"
-            data-stage-action="lower-hand"
-            isDisabled={busy()}
-            onPress={() =>
-              act(() => lowerHand(client(), props.channel).then(keep))
-            }
-          >
-            <Trans>Put hand down</Trans>
-          </Button>
+        <Show
+          when={confirmEnd()}
+          fallback={
+            <Actions>
+              {/* away from the main button: it ends the stage for all */}
+              <Show when={moderator()}>
+                <Button
+                  size="sm"
+                  variant="text"
+                  data-stage-action="end"
+                  onPress={() => setConfirmEnd(true)}
+                >
+                  <Trans>Close the stage</Trans>
+                </Button>
+                <Spacer />
+              </Show>
+              <Show when={roles().mine === "hand"}>
+                <Button
+                  size="sm"
+                  variant="tonal"
+                  data-stage-action="lower-hand"
+                  isDisabled={busy()}
+                  onPress={() =>
+                    act(() => lowerHand(client(), props.channel).then(keep))
+                  }
+                >
+                  <Trans>Put hand down</Trans>
+                </Button>
+              </Show>
+              <Show when={roles().mine === "speaker"}>
+                <Button
+                  size="sm"
+                  variant="tonal"
+                  data-stage-action="stop-speaking"
+                  isDisabled={busy()}
+                  onPress={() =>
+                    act(() =>
+                      moveToAudience(client(), props.channel).then(keep),
+                    )
+                  }
+                >
+                  <Trans>Back to listeners</Trans>
+                </Button>
+              </Show>
+              {/* a moderator takes the floor with Speak: no hand to raise */}
+              <Show when={roles().mine === "audience" && !moderator()}>
+                <Button
+                  size="sm"
+                  data-stage-action="raise-hand"
+                  isDisabled={busy()}
+                  onPress={() =>
+                    act(() => raiseHand(client(), props.channel).then(keep))
+                  }
+                >
+                  <Icon name="hand-waving" size={18} />
+                  <Trans>Ask to speak</Trans>
+                </Button>
+              </Show>
+              <Show when={moderator() && roles().mine !== "speaker"}>
+                <Button
+                  size="sm"
+                  data-stage-action="speak"
+                  isDisabled={busy()}
+                  onPress={() =>
+                    act(() =>
+                      inviteToSpeak(client(), props.channel, "@me").then(keep),
+                    )
+                  }
+                >
+                  <Icon name="microphone" size={18} />
+                  <Trans>Speak</Trans>
+                </Button>
+              </Show>
+            </Actions>
+          }
+        >
+          <Confirm role="group" aria-label={t`Close the stage`}>
+            <span>
+              <Trans>Everyone leaves the stage.</Trans>
+            </span>
+            <Button
+              size="sm"
+              variant="text"
+              onPress={() => setConfirmEnd(false)}
+            >
+              <Trans>Cancel</Trans>
+            </Button>
+            <Button
+              size="sm"
+              variant="_error"
+              data-stage-action="end-confirm"
+              isDisabled={busy()}
+              onPress={() =>
+                act(async () => {
+                  await endStage(client(), props.channel).then(keep);
+                  setConfirmEnd(false);
+                })
+              }
+            >
+              <Trans>Close the stage</Trans>
+            </Button>
+          </Confirm>
         </Show>
-        <Show when={roles().mine === "speaker"}>
-          <Button
-            size="sm"
-            variant="tonal"
-            data-stage-action="stop-speaking"
-            isDisabled={busy()}
-            onPress={() =>
-              act(() => moveToAudience(client(), props.channel).then(keep))
-            }
-          >
-            <Trans>Back to listeners</Trans>
-          </Button>
-        </Show>
-        <Show when={moderator() && roles().mine !== "speaker"}>
-          <Button
-            size="sm"
-            variant="tonal"
-            data-stage-action="speak"
-            isDisabled={busy()}
-            onPress={() =>
-              act(() =>
-                inviteToSpeak(client(), props.channel, "@me").then(keep),
-              )
-            }
-          >
-            <Icon name="microphone" size={18} />
-            <Trans>Speak</Trans>
-          </Button>
-        </Show>
-        <Show when={moderator()}>
-          <Show
-            when={confirmEnd()}
-            fallback={
-              <Button
-                size="sm"
-                variant="text"
-                data-stage-action="end"
-                onPress={() => setConfirmEnd(true)}
-              >
-                <Trans>Close the stage</Trans>
-              </Button>
-            }
-          >
-            <Confirm role="group" aria-label={t`Close the stage`}>
-              <span>
-                <Trans>Everyone leaves the stage.</Trans>
-              </span>
-              <Button
-                size="sm"
-                variant="_error"
-                data-stage-action="end-confirm"
-                isDisabled={busy()}
-                onPress={() =>
-                  act(async () => {
-                    await endStage(client(), props.channel).then(keep);
-                    setConfirmEnd(false);
-                  })
-                }
-              >
-                <Trans>Close the stage</Trans>
-              </Button>
-              <Button
-                size="sm"
-                variant="text"
-                onPress={() => setConfirmEnd(false)}
-              >
-                <Trans>Cancel</Trans>
-              </Button>
-            </Confirm>
-          </Show>
-        </Show>
-      </Actions>
+      </Foot>
 
       <Show when={error()}>
         <ErrorLine role="alert">{error()}</ErrorLine>
@@ -316,15 +352,15 @@ const Panel = styled("section", {
     _phone: { "& button": { minHeight: "44px" } },
     display: "flex",
     flexDirection: "column",
-    gap: "12px",
     flexShrink: 0,
-    padding: "12px 16px",
+    padding: "14px 16px 12px",
     borderRadius: "var(--z-box-radius)",
     border: "var(--z-box-border)",
     // the same surface as the call tiles below it (ParticipantTile)
     background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     "--z-icon-color": "var(--z-icon-muted)",
+    "& button": { gap: "6px" },
   },
 });
 
@@ -333,18 +369,59 @@ const Head = styled("div", {
     display: "flex",
     alignItems: "center",
     flexWrap: "wrap",
-    gap: "8px",
-    minHeight: "32px",
+    gap: "12px",
+    minHeight: "40px",
+  },
+});
+
+/** The stage's mark in the app's colour: a bare icon, as icons are everywhere else */
+const Mark = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "inline-flex",
+    alignSelf: "flex-start",
+    marginTop: "2px",
+    "--z-icon-color": "var(--z-accent)",
+  },
+});
+
+const Title = styled("div", {
+  base: {
+    flex: "1 1 0",
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+  },
+});
+
+const Kicker = styled("span", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "0 6px",
+    fontSize: "12px",
+    lineHeight: "16px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+/** The stage is on: the same dot as a live call */
+const Live = styled("span", {
+  base: {
+    width: "6px",
+    height: "6px",
+    borderRadius: "999px",
+    background: "var(--z-accent)",
   },
 });
 
 const Topic = styled("h2", {
   base: {
-    flex: "1 1 160px",
-    minWidth: 0,
     margin: 0,
     fontSize: "16px",
-    lineHeight: "24px",
+    lineHeight: "22px",
     fontWeight: 600,
     overflowWrap: "anywhere",
   },
@@ -355,38 +432,62 @@ const TopicField = styled("div", {
 });
 
 const Muted = styled("span", {
-  base: { color: "var(--z-fg-muted)", fontWeight: 400 },
+  base: { color: "var(--z-fg-muted)", fontWeight: 500 },
 });
 
-const Counts = styled("div", {
+const Speakers = styled("ul", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "16px",
-    fontSize: "13px",
-    lineHeight: "20px",
-    color: "var(--z-fg-secondary)",
-  },
-});
-
-const People = styled("ul", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-    margin: 0,
+    gap: "8px",
+    margin: "12px 0 0",
     padding: 0,
     listStyle: "none",
   },
 });
 
-const Person = styled("li", {
+const Speaker = styled("li", {
   base: {
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    minHeight: "36px",
-    "--z-icon-color": "var(--z-warning)",
+    minWidth: 0,
+    maxWidth: "100%",
+    minHeight: "32px",
+    paddingBlock: "4px",
+    paddingInline: "4px 12px",
+    borderRadius: "999px",
+    background: "var(--z-bg-raised)",
+    border: "1px solid var(--z-border-subtle)",
+    "& button": { marginInlineEnd: "-6px" },
+  },
+});
+
+const Hands = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    margin: "12px 0 0",
+    padding: 0,
+    listStyle: "none",
+  },
+});
+
+/** Someone asks to speak: the warning colour, quietly */
+const Hand = styled("li", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    minHeight: "40px",
+    paddingBlock: "4px",
+    paddingInline: "10px 6px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "color-mix(in srgb, var(--z-status-warning) 10%, transparent)",
+    border:
+      "1px solid color-mix(in srgb, var(--z-status-warning) 24%, transparent)",
+    "--z-icon-color": "var(--z-status-warning)",
   },
 });
 
@@ -395,20 +496,99 @@ const Name = styled("span", {
     flex: "1 1 auto",
     minWidth: 0,
     fontSize: "14px",
+    fontWeight: 500,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   },
 });
 
+const Foot = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "8px 16px",
+    marginTop: "12px",
+    paddingTop: "12px",
+    borderTop: "1px solid var(--z-border-subtle)",
+  },
+});
+
+/** "· Speakers: 2": the counts read on from the word Stage */
+const Count = styled("span", {
+  base: {
+    fontWeight: 500,
+    fontVariantNumeric: "tabular-nums",
+    "&::before": {
+      content: '"·"',
+      marginInlineEnd: "6px",
+      color: "var(--z-fg-muted)",
+    },
+  },
+});
+
+/** The pencil beside the topic, as round as the icon buttons */
+const EditTopic = styled("span", {
+  base: {
+    alignSelf: "flex-start",
+    "& button": { width: "36px", minWidth: "36px", paddingInline: 0 },
+  },
+});
+
+/** Read out, not shown */
+const Hidden = styled("span", {
+  base: {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    overflow: "hidden",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
+  },
+});
+
+/** Who is listening, as faces side by side, each over the last */
+const Faces = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    paddingInlineStart: "4px",
+  },
+});
+
+const Face = styled("span", {
+  base: {
+    display: "inline-flex",
+    marginInlineStart: "-6px",
+    borderRadius: "999px",
+    boxShadow: "0 0 0 2px var(--z-box-bg)",
+  },
+});
+
+const More = styled("span", {
+  base: {
+    marginInlineStart: "6px",
+    fontSize: "12px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
+const Spacer = styled("span", { base: { flex: "1 1 auto" } });
+
 const Actions = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
+    justifyContent: "flex-end",
     gap: "8px",
-    "& button": { gap: "8px" },
+    flex: "1 1 auto",
+    "&:empty": { display: "none" },
     _phone: {
+      flexBasis: "100%",
       "& > button": { flex: "1 1 auto", minHeight: "44px" },
     },
   },
@@ -419,7 +599,9 @@ const Confirm = styled("div", {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
+    justifyContent: "flex-end",
     gap: "8px",
+    marginInlineStart: "auto",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
   },
@@ -427,7 +609,7 @@ const Confirm = styled("div", {
 
 const ErrorLine = styled("p", {
   base: {
-    margin: 0,
+    margin: "8px 0 0",
     fontSize: "13px",
     lineHeight: "18px",
     color: "var(--z-danger)",
