@@ -415,15 +415,35 @@ describe("where a drop lands", () => {
     expect(onMove).toHaveBeenCalledWith("c", "b", undefined);
   });
 
-  it("draws the line halfway across the gap and parts the two neighbours", () => {
+  it("opens the slot: the entries in between glide aside, no line", () => {
     const { drag, rows } = mount();
+    // c up into the gap between a and b: b glides down by c's height + gap
     hover(drag, rows.get("c")!, "c", 130, 52);
 
-    // a ends at 48, b starts at 56
-    expect(drag.marker()).toEqual({ type: "line", x: 16, y: 52, width: 40 });
-    expect(drag.parted("a")).toBe("up");
-    expect(drag.parted("b")).toBe("down");
-    expect(drag.parted("c")).toBeUndefined();
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: "b",
+      parent: undefined,
+    });
+    expect(drag.marker()).toBeUndefined();
+    expect(drag.offset("b")).toBe(56);
+    expect(drag.offset("a")).toBeUndefined();
+    expect(drag.offset("c")).toBeUndefined();
+  });
+
+  it("moving down, the entries in between glide up into its place", () => {
+    const { drag, rows } = mount();
+    // a down past the middle of c: b and c move up one place
+    hover(drag, rows.get("a")!, "a", 24, 150);
+
+    expect(drag.intent()).toEqual({
+      type: "move",
+      before: undefined,
+      parent: undefined,
+    });
+    expect(drag.offset("b")).toBe(-56);
+    expect(drag.offset("c")).toBe(-56);
+    expect(drag.offset("a")).toBeUndefined();
   });
 
   it("shows nothing where the drop would change nothing", () => {
@@ -432,7 +452,7 @@ describe("where a drop lands", () => {
     hover(drag, rows.get("c")!, "c", 130, 108);
 
     expect(drag.marker()).toBeUndefined();
-    expect(drag.parted("b")).toBeUndefined();
+    expect(drag.offset("b")).toBeUndefined();
 
     window.dispatchEvent(pointer("pointerup", 36, 108, "mouse"));
     expect(onMove).not.toHaveBeenCalled();
@@ -517,7 +537,7 @@ describe("where a drop lands", () => {
     expect(onMove).not.toHaveBeenCalled();
   });
 
-  it("entries glide from where they were to their new places on a drop", () => {
+  it("on a drop only the dropped entry glides, from under the pointer", () => {
     const { drag, rows, onMove } = mount();
     const animate = vi.fn();
     for (const row of rows.values())
@@ -542,16 +562,13 @@ describe("where a drop lands", () => {
     window.dispatchEvent(pointer("pointerup", 36, 4, "mouse"));
 
     expect(onMove).toHaveBeenCalledWith("c", "a", undefined);
-    // a and b from a place higher; c from under the pointer, where its copy was
-    expect(animate).toHaveBeenCalledTimes(3);
+    // a and b already stood a place lower while dragging: they do not glide
+    // back first; only c moves, from under the pointer, where its copy was
+    expect(animate).toHaveBeenCalledTimes(1);
     const starts = animate.mock.calls.map(
       ([frames]) => (frames as Keyframe[])[0].transform,
     );
-    expect(starts).toEqual([
-      "translate(0px, -56px)",
-      "translate(0px, -56px)",
-      "translate(0px, -14px)",
-    ]);
+    expect(starts).toEqual(["translate(0px, -14px)"]);
   });
 });
 

@@ -554,6 +554,10 @@ function ServerEntry(props: {
           [railCarried]: props.drag.carrying() === props.server.id,
         }}
         data-parted={props.drag.parted(props.server.id)}
+        data-instant={props.drag.instant() ? "" : undefined}
+        style={{
+          "--rail-shift": `${props.drag.offset(props.server.id) ?? 0}px`,
+        }}
         use:floating={props.menuGenerator(props.server)}
         data-server-unread={
           (props.server.unread || forums().unread) &&
@@ -698,12 +702,16 @@ function FolderEntry(props: {
             [railCarried]: props.drag.carrying() === props.entry.id,
           }}
           data-parted={props.drag.parted(props.entry.id)}
+          data-instant={props.drag.instant() ? "" : undefined}
+          style={{
+            color: props.entry.folder.colour ?? undefined,
+            "--rail-shift": `${props.drag.offset(props.entry.id) ?? 0}px`,
+          }}
           use:floating={{
             contextMenu: () => (
               <ServerFolderContextMenu folder={props.entry.folder} />
             ),
           }}
-          style={{ color: props.entry.folder.colour ?? undefined }}
         >
           <a
             role="button"
@@ -787,20 +795,28 @@ const srOnly = css({
  * room and never sits on an icon
  */
 const railParting = css({
-  transition: "transform 150ms cubic-bezier(0.2, 0, 0, 1)",
+  // the slot where a drop lands: entries glide aside by the dragged
+  // entry's height, as channels do (railDrag: offset). "translate", not
+  // "transform", so the glide after a drop (transform) adds to it
+  translate: "0 var(--rail-shift, 0px)",
+  transition:
+    "transform 150ms cubic-bezier(0.2, 0, 0, 1), translate 180ms cubic-bezier(0.2, 0, 0, 1)",
   _motionReduce: { transition: "none" },
+  // the frame a drop lands: every entry is already where the new order
+  // puts it, so none glides back first
+  "&[data-instant]": { transition: "none" },
   // with the 8px gap: a clear 24px lane for the line, never on an icon
   "&[data-parted='up']": { transform: "translateY(-8px)" },
   "&[data-parted='down']": { transform: "translateY(8px)" },
 });
 
 /**
- * The entry being dragged leaves a faint place behind, so the list never
- * moves and there is only ever one solid copy of it
+ * The entry being dragged leaves an empty slot behind; the slot moves to
+ * where the drop lands and there is only ever one copy of it on screen
  */
 const railHeld = css({
-  opacity: 0.25,
-  filter: "grayscale(1)",
+  // its place stays open as an empty slot while the copy follows the hand
+  opacity: 0,
 });
 
 /**
@@ -868,13 +884,13 @@ const railGhost = css({
   pointerEvents: "none",
   zIndex: 1000,
   willChange: "transform",
-  // see-through and a little smaller, so the icons under it and the line
-  // or ring of the drop always read through it (owner, 2026-11-29: the
-  // dragged icon sat solid on top of the others)
+  // lifted, as a dragged channel is: the list opens a slot for it, so it
+  // never sits on another icon; over a folding target it shrinks and lets
+  // the ring read through
   "& > *": {
-    scale: "0.9",
-    opacity: 0.6,
-    filter: "drop-shadow(0 6px 12px rgb(0 0 0 / 0.35))",
+    scale: "1.04",
+    opacity: 0.95,
+    filter: "drop-shadow(0 8px 16px rgb(0 0 0 / 0.4))",
     transition: "scale 120ms ease, opacity 120ms ease",
     _motionReduce: { transition: "none" },
   },
@@ -1099,6 +1115,9 @@ const FolderGroup = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
+    // the servers of an open folder are spaced like the rest of the rail
+    // (railList); they touched (owner, 2026-11-29)
+    gap: "8px",
     flexShrink: 0,
   },
   variants: {

@@ -60,9 +60,9 @@ export function edgeScrollStep(y: number, top: number, bottom: number) {
 const FOLD_BAND = 0.4;
 
 /**
- * Length of the line that marks where a drop lands
+ * Space between two entries of the rail (railList's gap)
  */
-const LINE_WIDTH_PX = 40;
+export const RAIL_GAP_PX = 8;
 
 /**
  * How long entries take to glide into their new places after a drop
@@ -167,6 +167,17 @@ export function createRailDrag(options: {
   const [pointer, setPointer] = createSignal<{ x: number; y: number }>();
   const [marker, setMarker] = createSignal<RailMarker>();
   const [parting, setParting] = createSignal<RailParting>({});
+  /**
+   * How far each entry is moved to open the slot where the drop lands, as
+   * the channel list does: the entries between the dragged one's place and
+   * the slot glide aside by the dragged entry's height (owner, 2026-11-29:
+   * "move like the channels do")
+   */
+  const [shifts, setShifts] = createSignal<ReadonlyMap<string, number>>(
+    new Map(),
+  );
+  /** Set for the frame a drop lands in: entries take their place at once */
+  const [instant, setInstant] = createSignal(false);
 
   /**
    * Where the press landed inside the entry, and the entry's size, so the
@@ -393,6 +404,7 @@ export function createRailDrag(options: {
     if (!landed || isNoop(held, landed)) {
       setMarker(undefined);
       setParting({});
+      setShifts(new Map());
       return;
     }
 
@@ -401,6 +413,8 @@ export function createRailDrag(options: {
     if (landed.type === "fold") {
       const box = boxes.find((row) => row.entry.id === landed.target);
       setParting({});
+      // folding: the list stays as it is and only the target is ringed
+      setShifts(new Map());
       if (!box) return setMarker(undefined);
 
       const size = Math.min(48, box.bottom - box.top);
@@ -414,32 +428,39 @@ export function createRailDrag(options: {
       return;
     }
 
+    // the dragged entry, with the servers of an open folder it carries
+    const from = boxes.findIndex((row) => row.entry.id === held);
+    if (from === -1) {
+      setMarker(undefined);
+      setShifts(new Map());
+      return;
+    }
+    let to = from;
+    while (boxes[to + 1]?.entry.parent === held) to++;
+    const slot = boxes[to].bottom - boxes[from].top + RAIL_GAP_PX;
+
     const at =
       landed.before === undefined
         ? boxes.length
         : boxes.findIndex((row) => row.entry.id === landed.before);
-    const below = at === -1 ? undefined : boxes[at];
-    const above = at > 0 ? boxes[at - 1] : undefined;
-    const near = below ?? above;
-    if (!near) {
+    if (at === -1) {
       setMarker(undefined);
-      setParting({});
+      setShifts(new Map());
       return;
     }
 
-    // halfway across the gap; past either end, half a gap beyond the entry
-    const y =
-      below && above
-        ? (above.bottom + below.top) / 2
-        : below
-          ? below.top - 4
-          : above!.bottom + 4;
-
-    const centre = (near.left + near.right) / 2;
-    const width = Math.min(LINE_WIDTH_PX, near.right - near.left);
-
-    setMarker({ type: "line", x: centre - width / 2, y, width });
-    setParting({ above: above?.entry.id, below: below?.entry.id });
+    // no line: the slot itself shows where the drop lands
+    setMarker(undefined);
+    setParting({});
+    const next = new Map<string, number>();
+    if (at > to + 1) {
+      // moving down: everything between moves up into the dragged place
+      for (const row of boxes.slice(to + 1, at)) next.set(row.entry.id, -slot);
+    } else if (at < from) {
+      // moving up: everything between moves down to open the slot
+      for (const row of boxes.slice(at, from)) next.set(row.entry.id, slot);
+    }
+    setShifts(next);
   }
 
   /**
@@ -509,9 +530,16 @@ export function createRailDrag(options: {
    * @param change What to do
    * @param from Where the moved entry starts from, when not its own place
    */
-  function apply(change: () => void, from?: { id: string; rect: DOMRect }) {
+  function apply(
+    change: () => void,
+    from?: { id: string; rect: DOMRect },
+    only?: string,
+  ) {
     const first = positions();
     if (from) first.set(from.id, from.rect);
+    // a drag already showed the new order: only the dropped entry moves
+    if (only)
+      for (const id of [...first.keys()]) if (id !== only) first.delete(id);
 
     // one write to the settings, however many stores the move touches
     batch(change);
@@ -522,6 +550,12 @@ export function createRailDrag(options: {
     const held = dragging();
     const landed = intent();
     const ghost = ghostBox();
+
+    // the entries already stand where the new order puts them: they take
+    // their places without gliding back first, and only the dropped entry
+    // moves, from under the pointer into its slot
+    setInstant(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setInstant(false)));
 
     reset();
 
@@ -538,7 +572,7 @@ export function createRailDrag(options: {
       return;
     }
 
-    apply(() => options.onMove(held, landed.before, landed.parent), from);
+    apply(() => options.onMove(held, landed.before, landed.parent), from, held);
   }
 
   /**
@@ -626,6 +660,7 @@ export function createRailDrag(options: {
       setPointer(undefined);
       setMarker(undefined);
       setParting({});
+      setShifts(new Map());
     });
   }
 
@@ -860,6 +895,19 @@ export function createRailDrag(options: {
       const { above, below } = parting();
       return id === above ? "up" : id === below ? "down" : undefined;
     },
+
+    /**
+     * How many pixels an entry is moved to open the drop's slot, if any
+     * @param id Entry id
+     */
+    offset(id: string): number | undefined {
+      return shifts().get(id);
+    },
+
+    /**
+     * Whether entries take their places at once (the frame a drop lands)
+     */
+    instant,
 
     /**
      * Track an entry's element so it can be measured
