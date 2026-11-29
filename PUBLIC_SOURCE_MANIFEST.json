@@ -7780,8 +7780,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBotAbout.tsx",
-      "sha256": "8751348cd182b96b6e5ffd46cd7508b565c3bcac519ebf0f4a44a1a379c706ca",
-      "bytes": 4458,
+      "sha256": "b063e4447af822120230d9313e94747168520f4145b14aa6e68ea5187002c6f1",
+      "bytes": 4262,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7882,8 +7882,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileSections.tsx",
-      "sha256": "a4d63f479c0b6fdea86ef20c847ab62d29514eebfb3d4a814be07aedc87429bc",
-      "bytes": 8110,
+      "sha256": "ec5b82331ef14e4077c6788d3deb5ccd81465ae047f23f1a8df16bb9ef938857",
+      "bytes": 8249,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8200,14 +8200,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/sections.test.ts",
-      "sha256": "5b3245598e4a3476945a35a94cbab40275e8f3577901a9f8d1b58fb5b11f960e",
-      "bytes": 5676,
+      "sha256": "37c8a43217dc7783f6c4d372e325e0f5d0f8fde4a665dcabf0b7d83a43a59888",
+      "bytes": 6055,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/sections.ts",
-      "sha256": "3c526fcdfdefb3d70644c4e1b286d3c7e1cafd015f3c6c21e03de910d94317a2",
-      "bytes": 5559,
+      "sha256": "e1cbf3998ab65a44aa1c00c20ff543a1d8da19ec156a4a452df2c84b5790368f",
+      "bytes": 5818,
       "category": "product-source-or-build-manifest"
     },
     {
