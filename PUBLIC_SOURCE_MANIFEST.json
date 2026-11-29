@@ -3424,8 +3424,8 @@
     },
     {
       "path": "packages/client/components/client/LiveProfiles.tsx",
-      "sha256": "403e8b85f355bf4e990d3ed0ed4fd558f6d8569349364f531a20ab34c2cf77a0",
-      "bytes": 1958,
+      "sha256": "20def62c04c76241cf8d2b3d15d9b36f2c4ca743d87f52706cf8c51781d6cf4a",
+      "bytes": 1615,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3438,6 +3438,12 @@
       "path": "packages/client/components/client/NotificationsWorker.tsx",
       "sha256": "46a8a3d990843e534fabd0cd17951af0441ef3e032ae3c8625a385684446592a",
       "bytes": 10710,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/ProfileWarmer.tsx",
+      "sha256": "0569e52a43c12c1d3bddc0e46951673312a0b6c9aec568d7088043b17009910e",
+      "bytes": 727,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38782,8 +38788,8 @@
     },
     {
       "path": "packages/client/src/mount.tsx",
-      "sha256": "dbe112e746da455468b0cb2133176ef8a88597ec38434a5f37def0e0197c7c1a",
-      "bytes": 4790,
+      "sha256": "c1a8a1a9713462d3a3e2c71b2713117622227c3a23a29b7680aa288af237b6cc",
+      "bytes": 4889,
       "category": "product-source-or-build-manifest"
     },
     {
