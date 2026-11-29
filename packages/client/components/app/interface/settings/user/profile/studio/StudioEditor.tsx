@@ -857,13 +857,9 @@ export function StudioEditor(props: {
       sizes: t`All sizes`,
     })[id];
 
-  const sendsToReview = () => isEffect();
+  // every design goes live when sent, effects too (owner, 2026-11-29)
   const afterSending = () =>
-    sendsToReview() ? (
-      <Trans>
-        A reviewer looks at it first. It goes live when they approve it.
-      </Trans>
-    ) : props.item?.status === "Published" ? (
+    props.item?.status === "Published" ? (
       <Trans>
         It replaces the live version at once, also for people wearing it.
       </Trans>
@@ -1616,17 +1612,10 @@ export function StudioEditor(props: {
           >
             <Switch>
               <Match when={busy() === "send"}>
-                <Show
-                  when={sendsToReview()}
-                  fallback={<Trans>Publishing…</Trans>}
-                >
-                  <Trans>Checking and sending…</Trans>
-                </Show>
+                <Trans>Publishing…</Trans>
               </Match>
               <Match when={step() === "send"}>
-                <Show when={sendsToReview()} fallback={<Trans>Publish</Trans>}>
-                  <Trans>Send for review</Trans>
-                </Show>
+                <Trans>Publish</Trans>
               </Match>
               <Match when={true}>
                 <Trans>Next: {stepLabel(STUDIO_STEPS[index() + 1])}</Trans>
@@ -1753,12 +1742,7 @@ export function StudioEditor(props: {
               <Trans>After sending</Trans>
             </dt>
             <dd>
-              <Show
-                when={sendsToReview()}
-                fallback={<Trans>Goes live at once</Trans>}
-              >
-                <Trans>Waits for a reviewer</Trans>
-              </Show>
+              <Trans>Goes live at once</Trans>
             </dd>
           </div>
         </SpecList>
