@@ -1,7 +1,11 @@
 // Owner, 2026-11-29: in a direct message or group call the other person's
 // shared screen stayed a small tile; a click did nothing. It now works as in
-// a server voice room: a click shows the screen large, the people move to a
-// strip under it (hidden or shown by one button), another click goes back.
+// a server voice room: the screen shows large, the people move to a strip
+// under it (hidden or shown by one button).
+// Later the same day: a shared screen came out as one of three equal tiles
+// side by side (small, so blurry), and the Full screen button was there
+// with nothing to show. The other person's screen now shows large as soon
+// as it is shared, and Full screen is offered only while a screen is.
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/solid";
 import { ReactiveMap } from "@solid-primitives/map";
@@ -163,6 +167,7 @@ Object.assign(call, {
     tracks().some((track) => id(track) === focusId()) ? focusId() : undefined,
   focusTrack: () => tracks().find((track) => id(track) === focusId()),
   isFocus: (track: FakeTrack) => id(track) === focusId(),
+  trackId: id,
   toggleFocus: (track: FakeTrack) =>
     setFocusId((now) =>
       now === id(track) || tracks().length < 2 ? undefined : id(track),
@@ -217,25 +222,12 @@ beforeEach(() => {
 afterEach(() => dispose?.());
 
 describe("a shared screen in a direct message call", () => {
-  it("is one tile among the people until it is clicked", () => {
+  it("shows large as soon as the other person shares, the people under it", () => {
     mount();
-    expect($("[data-dm-call-focus]")).toBeNull();
-    expect(screen().dataset.focus).toBeUndefined();
-    expect(document.querySelectorAll("[data-voice-participant]")).toHaveLength(
-      2,
-    );
-  });
-
-  it("shows large on a click, the people in a strip under it", () => {
-    mount();
-    screen().click();
-    const focus = $("[data-dm-call-focus]")!;
-    expect(focus).not.toBeNull();
-    // the large one is the screen, through the voice room's own focus
+    expect($("[data-dm-call-focus]")).not.toBeNull();
     expect($("[data-call-focus] [data-tile='screen_share:sara']")).toBe(
       screen(),
     );
-    expect(screen().dataset.focus).toBe("");
     const strip = $("[data-dm-call-strip]")!;
     expect(
       [...strip.querySelectorAll("[data-voice-participant]")].map(
@@ -245,9 +237,26 @@ describe("a shared screen in a direct message call", () => {
     expect(strip.querySelector("[data-tile]")).toBeNull();
   });
 
+  it("shows large when the share starts during the call", () => {
+    setTracks(tracksOf(["camera", "me"], ["camera", "sara"]));
+    mount();
+    expect($("[data-dm-call-focus]")).toBeNull();
+    setTracks(
+      tracksOf(["camera", "me"], ["camera", "sara"], ["screen_share", "sara"]),
+    );
+    expect($("[data-dm-call-focus]")).not.toBeNull();
+  });
+
+  it("leaves your own share a tile: you have the screen in front of you", () => {
+    setTracks(
+      tracksOf(["camera", "me"], ["camera", "sara"], ["screen_share", "me"]),
+    );
+    mount();
+    expect($("[data-dm-call-focus]")).toBeNull();
+  });
+
   it("hides and shows the strip with one button", () => {
     mount();
-    screen().click();
     const toggle = $("button[aria-label='Hide others']")!;
     toggle.click();
     expect($("[data-dm-call-strip]")!.hasAttribute("data-hidden")).toBe(true);
@@ -255,13 +264,8 @@ describe("a shared screen in a direct message call", () => {
     expect($("[data-dm-call-strip]")!.hasAttribute("data-hidden")).toBe(false);
   });
 
-  it("goes back to everyone on a second click, or when the share ends", () => {
+  it("goes back to everyone when the share ends", () => {
     mount();
-    screen().click();
-    screen().click();
-    expect($("[data-dm-call-focus]")).toBeNull();
-
-    screen().click();
     expect($("[data-dm-call-focus]")).not.toBeNull();
     setTracks(tracksOf(["camera", "me"], ["camera", "sara"]));
     expect($("[data-dm-call-focus]")).toBeNull();
@@ -269,7 +273,6 @@ describe("a shared screen in a direct message call", () => {
 
   it("a person in the strip takes the large place on a click", () => {
     mount();
-    screen().click();
     $("[data-dm-call-strip] [data-voice-participant='sara']")!.click();
     expect($("[data-call-focus] [data-tile='camera:sara']")).not.toBeNull();
     expect($("[data-dm-call-strip] [data-tile='screen_share:sara']")).not.toBe(
@@ -277,9 +280,19 @@ describe("a shared screen in a direct message call", () => {
     );
   });
 
+  it("offers Full screen only while a screen is shared", () => {
+    setTracks(tracksOf(["camera", "me"], ["camera", "sara"]));
+    mount();
+    expect($("[data-dm-call-fullscreen]")).toBeNull();
+    expect($("[data-dm-call-fold]")).not.toBeNull();
+    setTracks(
+      tracksOf(["camera", "me"], ["camera", "sara"], ["screen_share", "sara"]),
+    );
+    expect($("[data-dm-call-fullscreen]")).not.toBeNull();
+  });
+
   it("on a phone: large on the call screen, not under the chat", () => {
     mount(true);
-    screen().click();
     expect($("[data-dm-call-focus]")).not.toBeNull();
     setPhoneCallView(room, "chat");
     expect($("[data-dm-call-focus]")).toBeNull();

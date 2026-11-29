@@ -93,8 +93,7 @@
   transition: opacity 120ms ease-out;
 }
 .z-dmcall-stage:hover .z-dmcall-corner,
-.z-dmcall-corner:focus-within,
-.z-dmcall-stage:fullscreen .z-dmcall-corner {
+.z-dmcall-corner:focus-within {
   opacity: 1;
 }
 .z-dmcall-corner button {
@@ -122,23 +121,6 @@
   .z-dmcall-corner {
     transition: none;
   }
-}
-
-.z-dmcall-stage:fullscreen {
-  height: 100% !important;
-  padding: 24px;
-}
-
-/* full screen the browser would not give: the call fills the window */
-.z-dmcall-stage[data-filled] {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  height: 100% !important;
-  padding: 24px;
-}
-.z-dmcall-stage[data-filled] .z-dmcall-corner {
-  opacity: 1;
 }
 
 .z-dmcall-tiles {

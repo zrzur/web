@@ -5,10 +5,11 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createSignal,
-  onCleanup,
   onMount,
+  untrack,
 } from "solid-js";
 import {
   RoomContext,
@@ -41,14 +42,15 @@ import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 import {
   FocusedParticipant,
   OthersToggle,
   watchCallSize,
 } from "../callCard/CallFocus";
 import { ParticipantTile } from "../callCard/ParticipantTile";
+import { toggleScreenFullscreen } from "../callCard/screenFullscreen";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
+import { VoiceParticipantContextMenu } from "../VoiceParticipantMenu";
 
 import { callStart, useNow } from "./DmCallStage";
 import {
@@ -117,12 +119,10 @@ function useCallStatus(channel: () => Channel) {
 
 function DesktopStage(props: { channel: Channel }) {
   const { t } = useLingui();
+  const voice = useVoice();
+  const client = useClient();
   const [viewHeight, setViewHeight] = createSignal(800);
   const [dragHeight, setDragHeight] = createSignal<number>();
-  const [fullscreen, setFullscreen] = createSignal(false);
-  // where the browser does not give full screen to a page (an embedded
-  // browser that never answers, some webviews), the call fills the window
-  const [filled, setFilled] = createSignal(false);
   let stage: HTMLElement | undefined;
   let anchor: HTMLDivElement | undefined;
 
@@ -134,47 +134,29 @@ function DesktopStage(props: { channel: Channel }) {
     createResizeObserver(view, () => setViewHeight(view.clientHeight));
   });
 
-  const onFullscreen = () =>
-    setFullscreen(!!stage && document.fullscreenElement === stage);
-  document.addEventListener("fullscreenchange", onFullscreen);
-  // Escape leaves the window-filling call as it leaves full screen
-  const onEscape = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && filled()) {
-      event.preventDefault();
-      setFilled(false);
-    }
-  };
-  document.addEventListener("keydown", onEscape);
-  onCleanup(() => {
-    document.removeEventListener("fullscreenchange", onFullscreen);
-    document.removeEventListener("keydown", onEscape);
-    if (stage && document.fullscreenElement === stage)
-      void document.exitFullscreen().catch(() => undefined);
-  });
-
   const height = () =>
     dragHeight() ?? clampStageHeight(stageHeight(), viewHeight());
 
-  const toggleFullscreen = () => {
-    if (!stage) return;
-    if (filled()) return setFilled(false);
-    if (document.fullscreenElement === stage) {
-      void document.exitFullscreen().catch(() => undefined);
-      return;
-    }
-    const fill = () => {
-      if (document.fullscreenElement !== stage) setFilled(true);
-    };
-    if (!document.fullscreenEnabled || !stage.requestFullscreen) return fill();
-    // a refusal fills the window at once; no answer at all, after a moment
-    const wait = setTimeout(fill, 500);
-    stage.requestFullscreen().then(
-      () => clearTimeout(wait),
-      () => {
-        clearTimeout(wait);
-        fill();
-      },
-    );
+  /**
+   * Full screen is for a shared screen: the button shows only while one is
+   * shared, and puts that screen alone on the whole screen, not the call
+   * with its faces (owner, 2026-11-29: the button did nothing useful)
+   */
+  const sharing = () =>
+    voice
+      .vidTracks()
+      .some((track) => track.source === Track.Source.ScreenShare);
+  const screenFullscreen = () => {
+    const tiles = [
+      ...(stage?.querySelectorAll<HTMLElement>("[data-screen-tile]") ?? []),
+    ];
+    const me = client().user?.id;
+    const tile =
+      tiles.find((tile) => tile.hasAttribute("data-focused")) ??
+      tiles.find((tile) => tile.dataset.voiceParticipant !== me) ??
+      tiles[0];
+    if (tile)
+      toggleScreenFullscreen(tile, tile.querySelector("video") ?? undefined);
   };
 
   // drag the divider: the stage follows the pointer, saved when let go
@@ -224,17 +206,13 @@ function DesktopStage(props: { channel: Channel }) {
           ref={stage}
           class="z-dmcall-stage"
           data-dm-call="stage"
-          data-filled={filled() ? "" : undefined}
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
           <Tiles channel={props.channel} />
           {/* mic, camera, screen share and hang up are in the voice panel
               of the sidebar: the stage keeps only what it alone does */}
-          <StageCorner
-            fullscreen={fullscreen() || filled()}
-            toggleFullscreen={toggleFullscreen}
-          />
+          <StageCorner sharing={sharing()} fullscreen={screenFullscreen} />
         </section>
         <div
           class="z-dmcall-divider"
@@ -308,41 +286,35 @@ function FoldedBar(props: { channel: Channel }) {
   );
 }
 
-/** Full screen and fold: two quiet buttons in the stage's corner, on hover */
-function StageCorner(props: {
-  fullscreen: boolean;
-  toggleFullscreen: () => void;
-}) {
+/** Full screen (while a screen is shared) and fold, in the stage's corner */
+function StageCorner(props: { sharing: boolean; fullscreen: () => void }) {
   const { t } = useLingui();
   return (
     <div class="z-dmcall-corner" data-dm-call-corner>
-      <button
-        type="button"
-        aria-label={props.fullscreen ? t`Exit full screen` : t`Full screen`}
-        data-dm-call-fullscreen
-        onClick={() => props.toggleFullscreen()}
-        use:floating={{
-          tooltip: {
-            placement: "bottom",
-            content: props.fullscreen ? t`Exit full screen` : t`Full screen`,
-          },
-        }}
-      >
-        <Icon name={props.fullscreen ? "arrows-in" : "arrows-out"} size={18} />
-      </button>
-      <Show when={!props.fullscreen}>
+      <Show when={props.sharing}>
         <button
           type="button"
-          aria-label={t`Fold the call`}
-          data-dm-call-fold
-          onClick={() => setStageFolded(true)}
+          aria-label={t`Full screen`}
+          data-dm-call-fullscreen
+          onClick={() => props.fullscreen()}
           use:floating={{
-            tooltip: { placement: "bottom", content: t`Fold the call` },
+            tooltip: { placement: "bottom", content: t`Full screen` },
           }}
         >
-          <Icon name="caret-up" size={18} />
+          <Icon name="arrows-out" size={18} />
         </button>
       </Show>
+      <button
+        type="button"
+        aria-label={t`Fold the call`}
+        data-dm-call-fold
+        onClick={() => setStageFolded(true)}
+        use:floating={{
+          tooltip: { placement: "bottom", content: t`Fold the call` },
+        }}
+      >
+        <Icon name="caret-up" size={18} />
+      </button>
     </div>
   );
 }
@@ -540,6 +512,21 @@ function Tiles(props: { channel: Channel; phone?: boolean; focus?: boolean }) {
       (member) => props.channel.type === "DirectMessage" || member.ringing,
     ),
   );
+
+  // someone else starts sharing: their screen large, the faces in the strip
+  // under it (three equal tiles side by side made the screen small, and so
+  // blurry: the picture is sent at the size it is shown). Your own share
+  // stays a tile: you have the real screen in front of you.
+  let seen = new Set<string>();
+  createEffect(() => {
+    const shares = tracks().filter(
+      (track) =>
+        track.source === Track.Source.ScreenShare && !track.participant.isLocal,
+    );
+    const fresh = shares.find((track) => !seen.has(voice.trackId(track)));
+    seen = new Set(shares.map((track) => voice.trackId(track)));
+    if (fresh && !untrack(() => voice.focusTrack())) voice.toggleFocus(fresh);
+  });
 
   const alone = () =>
     aloneInCall(

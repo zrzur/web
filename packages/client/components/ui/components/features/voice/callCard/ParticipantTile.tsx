@@ -187,8 +187,17 @@ export function ParticipantTile(props: TileProps) {
         }
         ref={tileRef}
         data-screen-fullscreen={screenFull() ? "" : undefined}
-        // on the whole screen a click no longer moves the tile in the call
-        onClick={() => !screenFull() && voice.toggleFocus(track)}
+        data-screen-tile={isScreenShare() ? "" : undefined}
+        data-focused={voice.isFocus(track) ? "" : undefined}
+        onClick={() => {
+          // on the whole screen a click no longer moves the tile in the call
+          if (screenFull()) return;
+          // a shared screen already large: the next click puts it on the
+          // whole screen (owner, 2026-11-29: "click it, it opens full")
+          if (isScreenShare() && voice.isFocus(track) && tileRef)
+            return toggleScreenFullscreen(tileRef, videoRef);
+          voice.toggleFocus(track);
+        }}
         tabIndex={0}
         data-voice-participant={participant.identity}
         // Shift+click mentions the person in the message box (Ctrl+/)
