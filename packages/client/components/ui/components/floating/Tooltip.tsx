@@ -19,8 +19,9 @@ export const TooltipBase = styled("div", {
     // its light text reads over anything, in a light theme too, so the
     // colours inside it are its own, not the theme's
     maxWidth: "260px",
-    padding: "4px 8px",
-    borderRadius: "6px",
+    // the same corners as the status bubble, with room round the words
+    padding: "6px 10px",
+    borderRadius: "10px",
     fontSize: "13px",
     fontWeight: 500,
     lineHeight: "20px",
