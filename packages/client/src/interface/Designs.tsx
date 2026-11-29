@@ -24,7 +24,6 @@ import {
 import {
   CreatorChip,
   useCommunityPermissions,
-  useDate,
   useWearDesign,
 } from "@revolt/app/interface/settings/user/profile/CommunityParts";
 import { StaffEraseDialog } from "@revolt/app/interface/settings/user/profile/StaffErase";
@@ -45,10 +44,7 @@ import { useError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { Dialog } from "@revolt/ui";
-import {
-  type UserStyle,
-  userStyleOf,
-} from "@revolt/ui/components/features/profiles/userStyle";
+import { userStyleOf } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 import {
@@ -62,7 +58,6 @@ import { DesignPage } from "./designs/DesignPage";
 import { Dock } from "./designs/Dock";
 import { DesignsHome, WornCard } from "./designs/Home";
 import { CreatorPage, CreatorsScene } from "./designs/Makers";
-import { Mirror } from "./designs/Mirror";
 import { Preview } from "./designs/Preview";
 import { useWearer } from "./designs/Scenes";
 import {
@@ -80,7 +75,6 @@ import {
 } from "./designs/Wall";
 import { isDesignSlug } from "./designs/designSlug";
 import type { WallFilter } from "./designs/gallery";
-import { placeOf } from "./designs/gallery";
 import { designsTokens } from "./designs/palette";
 import { LoadError, Notice } from "./designs/parts";
 import { mergePages as merge } from "./designs/rank";
@@ -647,7 +641,12 @@ function Favourites(props: {
   );
 }
 
-/** Large preview, details and Apply / Remove for one design */
+/**
+ * One design, briefly: its name, who made it, and what you can do with it
+ * (use it, save it, report it, or delete it as staff). No preview: the tile
+ * that opened it shows the design already (owner, 2026-11-29: "only who made
+ * it and the buttons, no picture, no profile").
+ */
 function DesignDialog(props: {
   item: CommunityItem;
   onClose: () => void;
@@ -663,7 +662,6 @@ function DesignDialog(props: {
   const { isLoggedIn } = useClientLifecycle();
   const { openModal } = useModals();
   const describeError = useError();
-  const date = useDate();
   const wear = useWearDesign();
   const signedIn = useAccountGate();
 
@@ -674,12 +672,6 @@ function DesignDialog(props: {
   const item = () => details()?.item ?? props.item;
   const field = () =>
     item().kind === "Decoration" ? "decoration" : "nameplate";
-  /** the design on the viewer's own profile, with what they wear already */
-  const worn = (): UserStyle => ({
-    ...userStyleOf(client().user),
-    [field()]: `c:${item()._id}`,
-    [`${field()}_file`]: item().file._id,
-  });
   const wearing = () =>
     userStyleOf(client().user)?.[field()] === `c:${item()._id}`;
   const [favourite, setFavourite] = createSignal<boolean>();
@@ -726,16 +718,10 @@ function DesignDialog(props: {
       show
       onClose={props.onClose}
       title={<bdi>{item().name}</bdi>}
-      size="lg"
+      size="sm"
       error={error()}
     >
-      <DetailBody>
-        {/* opens where this kind of design is seen */}
-        <Mirror
-          style={worn()}
-          place={placeOf({ [field()]: `c:${item()._id}` })}
-        />
-
+      <DetailBody style={designsTokens}>
         <Info>
           {/* a creator who is not public has no name and no page to open */}
           <Show when={details()?.creator}>
@@ -754,45 +740,6 @@ function DesignDialog(props: {
               </Show>
             )}
           </Show>
-          <Show when={item().description}>
-            <p dir="auto">{item().description}</p>
-          </Show>
-          <Show when={item().tags?.length}>
-            <Tags>
-              <For each={item().tags}>
-                {(tag) => (
-                  <span>
-                    <bdi>#{tag}</bdi>
-                  </span>
-                )}
-              </For>
-            </Tags>
-          </Show>
-          <Facts>
-            <span>
-              <Icon name="users-three" size={14} />
-              <Trans>Worn by {item().popularity}</Trans>
-            </span>
-            <Show when={item().published_at}>
-              <span>
-                <Icon name="clock" size={14} />
-                <Trans>Published {date(item().published_at)}</Trans>
-              </span>
-            </Show>
-            <span>
-              <Icon
-                name={
-                  item().kind === "Decoration"
-                    ? "user-circle"
-                    : "identification-card"
-                }
-                size={14}
-              />
-              {item().kind === "Decoration"
-                ? t`Avatar decoration`
-                : t`Nameplate`}
-            </span>
-          </Facts>
           <Buttons>
             <Show when={!isDesignsSite()}>
               <Show
@@ -996,13 +943,7 @@ const Pages = styled("div", {
 });
 
 const DetailBody = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
-    gap: "24px",
-    alignItems: "start",
-    "@media (max-width: 720px)": { gridTemplateColumns: "minmax(0, 1fr)" },
-  },
+  base: { display: "flex", flexDirection: "column", minWidth: 0 },
 });
 
 const Info = styled("div", {
@@ -1034,39 +975,6 @@ const Info = styled("div", {
       fontSize: "13px",
       color: "var(--z-fg-muted)",
       "--z-icon-color": "var(--z-designs-status-online)",
-    },
-  },
-});
-
-const Tags = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "6px",
-    "& span": {
-      height: "24px",
-      lineHeight: "24px",
-      paddingInline: "9px",
-      borderRadius: "var(--z-shape-chip, 6px)",
-      fontSize: "12px",
-      background: "var(--z-bg-input)",
-      color: "var(--z-fg-secondary)",
-    },
-  },
-});
-
-const Facts = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "14px",
-    fontSize: "13px",
-    color: "var(--z-fg-muted)",
-    "& span": {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "5px",
-      "--z-icon-color": "currentColor",
     },
   },
 });
