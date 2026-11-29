@@ -280,6 +280,9 @@ function loadNameFont(font: (typeof NAME_FONTS)[number]) {
  *
  * - `colour: false` keeps someone else's colour (a server role): the font and
  *   the effects that need no colour of their own (halo, edge, lifted) stay.
+ * - `ink` is that colour, when it is one plain colour: the effect is then
+ *   drawn round each letter in it (a text shadow), not round the whole name
+ *   as a filter (owner, 2026-11-29: "only on the letters").
  * - `moving` lets a spectrum flow and a sheen pass. Only single places ask for
  *   it (a profile, the editor); lists stay on one still frame, so a member
  *   list costs nothing to keep.
@@ -293,6 +296,7 @@ export function nameStyle(
     moving?: boolean;
     surface?: "light" | "dark";
     always?: boolean;
+    ink?: string;
   } = {},
 ): JSX.CSSProperties {
   if (!style) return {};
@@ -361,11 +365,17 @@ export function nameStyle(
   }
 
   // the effect on top; a clipped or borrowed fill takes it as a filter
-  const glow = own ? (list[0] ?? "currentColor") : "currentColor";
+  const glow = own
+    ? (list[0] ?? "currentColor")
+    : (options.ink ?? "currentColor");
   // a halo is light: on a light surface it comes from the bright colour as
   // chosen, not the darkened letters (a dark blur looks smudged there)
-  const shine = own ? (chosen[0] ?? "currentColor") : "currentColor";
-  const asFilter = clipped || !own;
+  const shine = own
+    ? (chosen[0] ?? "currentColor")
+    : (options.ink ?? "currentColor");
+  // a known plain colour draws round each letter; a gradient's letters are
+  // clipped, so its effect is a filter round the drawn letters instead
+  const asFilter = clipped || (!own && !options.ink);
   if (effect === "halo") {
     const near = `color-mix(in srgb, ${shine} ${light ? 60 : 70}%, transparent)`;
     const far = `color-mix(in srgb, ${shine} ${light ? 30 : 40}%, transparent)`;

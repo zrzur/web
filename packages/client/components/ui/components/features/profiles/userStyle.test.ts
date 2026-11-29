@@ -233,6 +233,19 @@ describe("name effects", () => {
     expect(css.filter).toContain("drop-shadow");
   });
 
+  // owner, 2026-11-29: Opero's glow made a box round his name in a role
+  // colour; it belongs on the letters
+  it("draws an effect round each letter in a plain role colour", () => {
+    setNameView(still);
+    const css = nameStyle(
+      { name_colour: ["#6dd5ed"], name_effect: "halo" },
+      { colour: false, ink: "#ec4899" },
+    );
+    expect(css.color).toBeUndefined();
+    expect(css.filter).toBeUndefined();
+    expect(css["text-shadow"]).toContain("#ec4899");
+  });
+
   it("stops moving under reduced motion", () => {
     setNameView({ ...still, still: true });
     const css = nameStyle(
