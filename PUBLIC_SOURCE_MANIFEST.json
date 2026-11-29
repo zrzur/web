@@ -2794,14 +2794,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioDesign.tsx",
-      "sha256": "eae663d0044255f1cd172f60fe486b0734176be0461ebd48873a22c7e6816d92",
-      "bytes": 23511,
+      "sha256": "13bdfd744513210d2e1d68c03deacd2955b87992c5ff0152a63e531c7872d7db",
+      "bytes": 23341,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioEditor.tsx",
-      "sha256": "24aed9fc9a37d34db71a74780ff1a9f953e7f1196897f84d2bb48ff08a155582",
-      "bytes": 69019,
+      "sha256": "e8e7896e096d2acfb0e410b2173d42e44e23a18c373fe7f46081c79f0557ffc8",
+      "bytes": 68467,
       "category": "product-source-or-build-manifest"
     },
     {
