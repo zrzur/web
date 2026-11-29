@@ -59,6 +59,8 @@ function LinkLanguage() {
 
 import { LiveProfiles } from "@revolt/client/LiveProfiles";
 
+import { ProfileWarmer } from "@revolt/client/ProfileWarmer";
+
 export function MountContext(props: { children?: JSX.Element }) {
   const client = new QueryClient();
 
@@ -79,6 +81,7 @@ export function MountContext(props: { children?: JSX.Element }) {
                   </Suspense>
                   <ModalRenderer />
                   <FloatingManager />
+                  <ProfileWarmer />
                   <Suspense>
                     <AndroidNag />
                   </Suspense>
