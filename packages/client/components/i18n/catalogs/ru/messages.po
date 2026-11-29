@@ -28756,3 +28756,7 @@ msgstr "Назад ко входу"
 #: components/rtc/messages.ts
 msgid "You can call once they accept your message."
 msgstr "Позвонить можно, когда ваше сообщение примут."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "На iPhone и iPad трансляция экрана останавливается, как только вы выходите из браузера: Apple приостанавливает веб-страницы в фоне. Не закрывайте Zrzur, пока делитесь экраном."

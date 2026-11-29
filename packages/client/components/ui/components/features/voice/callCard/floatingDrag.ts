@@ -27,7 +27,12 @@ export const TOP_GAP = 16 + 56;
 export const BOTTOM_GAP = 16 + 56;
 
 export type Size = { width: number; height: number };
-export type Insets = { top: number; right: number; bottom: number; left: number };
+export type Insets = {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+};
 export type Point = { x: number; y: number };
 
 const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -112,7 +117,10 @@ export function cornerPosition(
  * corners are), or nothing when the key is not an arrow or the card is
  * already on that side
  */
-export function cornerAfterKey(corner: Corner, key: string): Corner | undefined {
+export function cornerAfterKey(
+  corner: Corner,
+  key: string,
+): Corner | undefined {
   const [row, side] = [corner[0], corner[1]];
   const next =
     key === "ArrowUp"
@@ -128,7 +136,8 @@ export function cornerAfterKey(corner: Corner, key: string): Corner | undefined 
 }
 
 /** Controls a press may not start a drag from: their own press is theirs */
-const CONTROLS = "button, a, input, select, textarea, [role=button], [role=slider]";
+const CONTROLS =
+  "button, a, input, select, textarea, [role=button], [role=slider]";
 
 /**
  * Whether a press on this element may move the card: anywhere on it but its
@@ -251,3 +260,15 @@ export function createDragGesture(options: GestureOptions) {
     cancel: stop,
   };
 }
+
+/**
+ * A phone-sized screen: the floating call card is a small pill (the faces,
+ * the microphone, hang up). The 300 × 170 card took most of a phone's width
+ * over the app (owner, 2026-11-29).
+ */
+export const PILL_BELOW = 600;
+export const PILL_W = 216;
+export const PILL_H = 56;
+
+/** Whether a screen this wide gets the pill */
+export const isPill = (width: number) => width < PILL_BELOW;

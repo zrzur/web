@@ -111,6 +111,7 @@ vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
 vi.mock("../VoiceParticipantMenu", () => ({
   VoiceParticipantContextMenu: () => null,
 }));
+vi.mock("../callCard/IosShareNote", () => ({ IosShareNote: () => null }));
 vi.mock("../callCard/VoiceCallCardActions", () => ({
   ControlButton: () => <button type="button" />,
 }));
@@ -297,5 +298,14 @@ describe("a shared screen in a direct message call", () => {
     setPhoneCallView(room, "chat");
     expect($("[data-dm-call-focus]")).toBeNull();
     expect(screen()).not.toBeNull();
+  });
+
+  it("on a phone: no button to hide the faces, they stay in view", () => {
+    // owner, 2026-11-29: it made the call large and small again for
+    // nothing, over the shared screen
+    mount(true);
+    expect($("button[aria-label='Hide others']")).toBeNull();
+    setShowBar(false);
+    expect($("[data-dm-call-strip]")!.hasAttribute("data-hidden")).toBe(false);
   });
 });

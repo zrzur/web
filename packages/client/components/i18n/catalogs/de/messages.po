@@ -34944,3 +34944,7 @@ msgstr "Zurück zur Anmeldung"
 #: components/rtc/messages.ts
 msgid "You can call once they accept your message."
 msgstr "Du kannst anrufen, sobald deine Nachricht angenommen wurde."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "Auf iPhone und iPad endet die Bildschirmübertragung, sobald du den Browser verlässt: Apple pausiert Webseiten im Hintergrund. Lass Zrzur geöffnet, während du teilst."

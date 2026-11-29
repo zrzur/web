@@ -47,6 +47,7 @@ import {
   OthersToggle,
   watchCallSize,
 } from "../callCard/CallFocus";
+import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
 import { toggleScreenFullscreen } from "../callCard/screenFullscreen";
 import { ControlButton } from "../callCard/VoiceCallCardActions";
@@ -214,6 +215,8 @@ function DesktopStage(props: { channel: Channel }) {
               of the sidebar: the stage keeps only what it alone does */}
           <StageCorner sharing={sharing()} fullscreen={screenFullscreen} />
         </section>
+        {/* an iPad shows the call this way */}
+        <IosShareNote />
         <div
           class="z-dmcall-divider"
           role="separator"
@@ -418,6 +421,8 @@ function PhoneCall(props: { channel: Channel }) {
       {/* under the chat sheet the call is a short strip: no focus there */}
       <Tiles channel={props.channel} phone focus={view() === "full"} />
 
+      <IosShareNote />
+
       <Switch>
         <Match when={view() === "full"}>
           <div class="z-dmcall-dock">
@@ -539,7 +544,13 @@ function Tiles(props: { channel: Channel; phone?: boolean; focus?: boolean }) {
     <Show
       // a tile clicked shows large, as in a server voice room (CallFocus)
       when={props.focus === false || !voice.focusTrack()}
-      fallback={<FocusView channel={props.channel} waiting={waiting} />}
+      fallback={
+        <FocusView
+          channel={props.channel}
+          waiting={waiting}
+          phone={props.phone}
+        />
+      }
     >
       <Show
         // someone to show beside you (the other side of a DM, or whoever is
@@ -575,6 +586,7 @@ function Tiles(props: { channel: Channel; phone?: boolean; focus?: boolean }) {
 function FocusView(props: {
   channel: Channel;
   waiting: () => { id: string; ringing: boolean }[];
+  phone?: boolean;
 }) {
   const voice = useVoice();
   let ref: HTMLDivElement | undefined;
@@ -583,11 +595,16 @@ function FocusView(props: {
   return (
     <div ref={ref} class="z-dmcall-focus" data-dm-call-focus>
       <FocusedParticipant />
-      <OthersToggle />
+      {/* a phone keeps the faces in view, small: the button that hid them
+          made the call large and small again for nothing, over the screen
+          (owner, 2026-11-29) */}
+      <Show when={!props.phone}>
+        <OthersToggle />
+      </Show>
       <div
         class="z-dmcall-tiles z-dmcall-strip"
         data-dm-call-strip
-        data-hidden={voice.showBar() ? undefined : ""}
+        data-hidden={voice.showBar() || props.phone ? undefined : ""}
       >
         <TrackLoop
           tracks={() => voice.vidTracks().filter((t) => !voice.isFocus(t))}

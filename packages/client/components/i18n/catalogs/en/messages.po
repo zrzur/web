@@ -34947,3 +34947,7 @@ msgstr "Back to sign in"
 #: components/rtc/messages.ts
 msgid "You can call once they accept your message."
 msgstr "You can call once they accept your message."
+
+#: components/ui/components/features/voice/callCard/IosShareNote.tsx
+msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
+msgstr "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."

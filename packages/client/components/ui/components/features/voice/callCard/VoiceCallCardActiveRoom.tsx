@@ -24,6 +24,7 @@ import { controlsRoom } from "../rooms/roomControlsOpen";
 import { WeakNetworkSign } from "../WeakNetworkSign";
 
 import { FocusedParticipant, OthersToggle, watchCallSize } from "./CallFocus";
+import { IosShareNote } from "./IosShareNote";
 import { ParticipantTile, tile } from "./ParticipantTile";
 import { VoiceCallCardActions } from "./VoiceCallCardActions";
 import { VoiceCallCardStatus } from "./VoiceCallCardStatus";
@@ -132,6 +133,9 @@ export function VoiceCallCardActiveRoom() {
           />
           {t`Room controls`}
         </RoomPill>
+      </Show>
+      <Show when={!collapsed()}>
+        <IosShareNote />
       </Show>
       <VoiceCallControls phone={layout() === "phone"}>
         <VoiceCallControlHolder left collapsed={collapsed()}>
