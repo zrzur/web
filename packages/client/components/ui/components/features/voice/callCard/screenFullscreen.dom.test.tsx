@@ -23,6 +23,7 @@ function fakeDocument(enabled = true) {
     }),
     addEventListener: target.addEventListener.bind(target),
     removeEventListener: target.removeEventListener.bind(target),
+    dispatchEvent: target.dispatchEvent.bind(target),
   };
   const enter = (element: Element | null) => {
     current = element;
@@ -113,5 +114,66 @@ describe("a shared screen on the whole screen", () => {
     enter(tile);
     stop();
     expect(raw.exitFullscreen).toHaveBeenCalledOnce();
+  });
+
+  describe("where full screen is refused (an embedded browser, a webview)", () => {
+    // owner, 2026-11-29: "I click it and nothing happens"
+    const refuse = () => {
+      tile.requestFullscreen = vi.fn(async () => {
+        throw new TypeError("Permissions check failed");
+      });
+    };
+    const settle = () => new Promise((resolve) => setTimeout(resolve));
+
+    it("the screen fills the window instead", async () => {
+      const { doc } = fakeDocument();
+      refuse();
+      toggleScreenFullscreen(tile, video, doc);
+      await settle();
+      expect(tile.hasAttribute("data-screen-filled")).toBe(true);
+    });
+
+    it("and when the browser never answers, after a moment", () => {
+      vi.useFakeTimers();
+      const { doc } = fakeDocument();
+      tile.requestFullscreen = vi.fn(() => new Promise<void>(() => {}));
+      toggleScreenFullscreen(tile, video, doc);
+      expect(tile.hasAttribute("data-screen-filled")).toBe(false);
+      vi.advanceTimersByTime(500);
+      expect(tile.hasAttribute("data-screen-filled")).toBe(true);
+      toggleScreenFullscreen(tile, video, doc);
+      vi.useRealTimers();
+    });
+
+    it("Escape, or the same button, takes it back", async () => {
+      const { doc } = fakeDocument();
+      refuse();
+      toggleScreenFullscreen(tile, video, doc);
+      await settle();
+      doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      expect(tile.hasAttribute("data-screen-filled")).toBe(false);
+
+      toggleScreenFullscreen(tile, video, doc);
+      await settle();
+      expect(tile.hasAttribute("data-screen-filled")).toBe(true);
+      toggleScreenFullscreen(tile, video, doc);
+      expect(tile.hasAttribute("data-screen-filled")).toBe(false);
+    });
+
+    it("the tile knows, and a share that ends takes it back", async () => {
+      const { doc } = fakeDocument();
+      refuse();
+      const seen: boolean[] = [];
+      const stop = watchScreenFullscreen(
+        () => tile,
+        (on) => seen.push(on),
+        doc,
+      );
+      toggleScreenFullscreen(tile, video, doc);
+      await settle();
+      expect(seen).toEqual([true]);
+      stop();
+      expect(tile.hasAttribute("data-screen-filled")).toBe(false);
+    });
   });
 });
