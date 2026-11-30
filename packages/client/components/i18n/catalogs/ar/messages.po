@@ -35370,3 +35370,67 @@ msgstr "مرشّح المتصفح نفسه، وهو أخف."
 #: components/app/interface/settings/user/voice/VoiceSettings.tsx
 msgid "Your voice"
 msgstr "صوتك"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+msgstr "ملف ZIP تنزّله من هنا. تصلك رسالة بريد إلكتروني عندما يجهز، ويبقى متاحًا 7 أيام. مرة واحدة كل 24 ساعة."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App version:"
+msgstr "إصدار التطبيق:"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "Available until <0/>. Then the file is deleted."
+msgstr "متاح حتى <0/>. بعدها يُحذف الملف."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Server version:"
+msgstr "إصدار السيرفر:"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Suggest a feature"
+msgstr "اقترح ميزة"
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Suggest a feature or send feedback"
+msgstr "اقترح ميزة أو أرسل ملاحظاتك"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Two-factor setup cancelled."
+msgstr "أُلغي إعداد التحقق بخطوتين."
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "راسل فريق زرزور. يقرأ رسالتك أشخاص حقيقيون، وتصلك الإجابة في «التواصل مع الدعم»."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You can't sign in until support turns your account back on. Your data is kept."
+msgstr "لن تتمكن من تسجيل الدخول حتى يعيد الدعم تفعيل حسابك. وتبقى بياناتك محفوظة."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You own servers. Delete them or give them to someone else first, then you can delete your account."
+msgstr "أنت تملك سيرفرات. احذفها أو انقل ملكيتها إلى شخص آخر أولًا، ثم يمكنك حذف حسابك."
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+msgid "Your browser blocked playback. Tap or click the page once, then try again."
+msgstr "منع متصفحك التشغيل. انقر على الصفحة مرة واحدة ثم حاول مجددًا."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Alert sounds"
+msgstr "أصوات التنبيه"
+
+#: components/app/interface/settings/user/connections/Connections.tsx
+msgid "Games on your profile: {0} of {1}"
+msgstr "الألعاب في ملفك الشخصي: {0} من {1}"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Off. Turn it on in voice settings."
+msgstr "متوقف. فعّله من إعدادات الصوت."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "On. Change the key in voice settings."
+msgstr "مفعّل. غيّر المفتاح من إعدادات الصوت."
+
+#: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
+msgid "Show all ({0})"
+msgstr "عرض الكل ({0})"

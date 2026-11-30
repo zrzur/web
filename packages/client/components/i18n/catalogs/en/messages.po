@@ -35373,3 +35373,67 @@ msgstr "Your browser's own, lighter filter."
 #: components/app/interface/settings/user/voice/VoiceSettings.tsx
 msgid "Your voice"
 msgstr "Your voice"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+msgstr "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App version:"
+msgstr "App version:"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "Available until <0/>. Then the file is deleted."
+msgstr "Available until <0/>. Then the file is deleted."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Server version:"
+msgstr "Server version:"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Suggest a feature"
+msgstr "Suggest a feature"
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Suggest a feature or send feedback"
+msgstr "Suggest a feature or send feedback"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Two-factor setup cancelled."
+msgstr "Two-factor setup cancelled."
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You can't sign in until support turns your account back on. Your data is kept."
+msgstr "You can't sign in until support turns your account back on. Your data is kept."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You own servers. Delete them or give them to someone else first, then you can delete your account."
+msgstr "You own servers. Delete them or give them to someone else first, then you can delete your account."
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+msgid "Your browser blocked playback. Tap or click the page once, then try again."
+msgstr "Your browser blocked playback. Tap or click the page once, then try again."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Alert sounds"
+msgstr "Alert sounds"
+
+#: components/app/interface/settings/user/connections/Connections.tsx
+msgid "Games on your profile: {0} of {1}"
+msgstr "Games on your profile: {0} of {1}"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Off. Turn it on in voice settings."
+msgstr "Off. Turn it on in voice settings."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "On. Change the key in voice settings."
+msgstr "On. Change the key in voice settings."
+
+#: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
+msgid "Show all ({0})"
+msgstr "Show all ({0})"
