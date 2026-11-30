@@ -324,7 +324,7 @@ const Kinds = styled("nav", {
       },
       // a short word ("All") still gets a 44 px target, as on Discover
       _phone: {
-        fontSize: "17px",
+        fontSize: "18px",
         lineHeight: "24px",
         minWidth: "44px",
         justifyContent: "center",
