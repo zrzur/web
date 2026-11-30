@@ -3022,7 +3022,7 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/subscriptions/PlusPage.tsx",
-      "sha256": "162ecd96b91b939ddf5187fece023f6717dc13a3e3828e0d2a9addcae088ab76",
+      "sha256": "05e5a5e5d32aeeb0fd4a01edbd530b76d86d21a0a485096f2f871308ed883c77",
       "bytes": 24744,
       "category": "product-source-or-build-manifest"
     },
@@ -4042,8 +4042,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "4eb624a7fc0de8d79a727206de6c30240a3230fa36815287870c3e6156676d52",
-      "bytes": 1503788,
+      "sha256": "b732d7b64f317b301729d0c58f361eb463acb2172d043f0b7a1d80f5e6520f2a",
+      "bytes": 1503816,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5944,8 +5944,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "7738b379ed014d955fd86195337e262f533e32fb48962113d564ab144c3ed993",
-      "bytes": 34190,
+      "sha256": "9b6c9a4b84eefd2399b2e0b4e736807585b4565ccc3d8be03e431d9c84144ba5",
+      "bytes": 34188,
       "category": "product-source-or-build-manifest"
     },
     {
