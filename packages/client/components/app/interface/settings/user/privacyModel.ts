@@ -24,3 +24,25 @@ export type Privacy = UserPrivacy & {
    */
   private_account?: boolean;
 };
+
+/**
+ * The settings as the server applies them while the private account is on
+ * (`narrow_to_private` on the server), so the page shows them the moment the
+ * switch moves, before the server answers
+ * @param privacy Settings with the private account on
+ * @returns The narrowed settings
+ */
+export function narrowToPrivate(privacy: Privacy): Privacy {
+  const narrowed: Privacy = {
+    ...privacy,
+    direct_messages: "Friends",
+    message_requests_off: false,
+  };
+  if (privacy.group_invites === "Everyone") narrowed.group_invites = "Friends";
+  if (privacy.friend_requests === "Everyone") {
+    narrowed.friend_requests = "Mutual";
+  }
+  if (privacy.profile === "Mutual") narrowed.profile = "Friends";
+  if (privacy.mutuals === "Mutual") narrowed.mutuals = "Friends";
+  return narrowed;
+}
