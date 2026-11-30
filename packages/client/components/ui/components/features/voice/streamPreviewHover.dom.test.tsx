@@ -9,13 +9,18 @@ vi.mock("@revolt/rtc/voiceExtrasStore", () => ({
 import { clearPreviews } from "./streamPreviewCache";
 import { streamPreviewHover } from "./streamPreviewHover";
 
-function row(sharing = true) {
+function row(sharing = true, canJoin = true, inside = false) {
   const element = document.createElement("div");
   document.body.append(element);
   const hover = streamPreviewHover({
     sharing: () => sharing,
+    inside: () => inside,
     client: () => ({}) as never,
-    channel: () => ({ id: "vc" }) as never,
+    channel: () =>
+      ({
+        id: "vc",
+        havePermission: (name: string) => name !== "Connect" || canJoin,
+      }) as never,
     userId: () => "sharer",
     name: () => "Sharer",
   });
@@ -58,6 +63,28 @@ describe("stream preview on hover", () => {
     await flush();
     expect(element.querySelector("[data-stream-preview]")).toBeNull();
     expect(fetchStreamPreview).not.toHaveBeenCalled();
+  });
+
+  it("a locked room shows nothing of its screen to those outside, and asks for nothing", async () => {
+    // locked: Connect taken away from everyone not let in
+    const { element } = row(true, false);
+    element.dispatchEvent(new Event("pointerenter"));
+    await import("./StreamPreviewCard");
+    await flush();
+    expect(element.querySelector("[data-stream-preview]")).toBeNull();
+    expect(fetchStreamPreview).not.toHaveBeenCalled();
+  });
+
+  it("someone inside a locked room still sees the still", async () => {
+    const { element } = row(true, false, true);
+    element.dispatchEvent(new Event("pointerenter"));
+    await vi.waitFor(
+      () => {
+        if (!element.querySelector("[data-stream-preview] img"))
+          throw new Error("no card yet");
+      },
+      { timeout: 5000 },
+    );
   });
 
   it("a pointer that left before the card loaded leaves no card behind", async () => {

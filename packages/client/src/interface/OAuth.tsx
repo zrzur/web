@@ -20,6 +20,7 @@ import {
 import { useScopeText } from "@revolt/app/interface/settings/user/oauthScopes";
 import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
+import { Markdown } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import {
   Allow,
@@ -280,8 +281,15 @@ function Consent() {
                   </For>
                 </Allow>
 
+                {/* the app's own words, as it wrote them (bold, links), in a
+                    box of their own that scrolls: shown raw, its stars and
+                    links ran on as one block (owner, 2026-11-30) */}
                 <Show when={data().description}>
-                  <Hint>{data().description}</Hint>
+                  {(text) => (
+                    <About dir="auto">
+                      <Markdown content={text()} />
+                    </About>
+                  )}
                 </Show>
 
                 <Show when={installs()}>
@@ -376,21 +384,27 @@ function Consent() {
                   </li>
                   <li>
                     <Icon name="arrow-square-out" size={16} />
-                    <Trans>
-                      After you decide you will go to{" "}
-                      {new URL(data().redirect_uri).host}. You can revoke this
-                      at any time under Connected apps.
-                    </Trans>
+                    <span>
+                      <Trans>
+                        After you decide you will go to{" "}
+                        {new URL(data().redirect_uri).host}. You can revoke this
+                        at any time under Connected apps.
+                      </Trans>
+                    </span>
                   </li>
                   <li>
                     <Icon name="clock" size={16} />
-                    <Trans>
-                      Registered since{" "}
-                      <Time
-                        format="calendar"
-                        value={decodeTime(data().application._id)}
-                      />
-                    </Trans>
+                    {/* one sentence: as loose words in the row each took
+                        the row's gap ("Since   21.11.2026   registered") */}
+                    <span>
+                      <Trans>
+                        Registered since{" "}
+                        <Time
+                          format="calendar"
+                          value={decodeTime(data().application._id)}
+                        />
+                      </Trans>
+                    </span>
                   </li>
                 </Facts>
               </Panel>
@@ -434,5 +448,22 @@ const Base = styled("main", {
     justifyContent: "center",
     padding: "32px 16px",
     color: "var(--z-fg-primary)",
+  },
+});
+
+/** The app's description: its own formatting, in a box that scrolls */
+const About = styled("div", {
+  base: {
+    maxHeight: "112px",
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+    padding: "10px 12px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "var(--z-bg-raised)",
+    fontSize: "13px",
+    lineHeight: "18px",
+    color: "var(--z-fg-secondary)",
+    overflowWrap: "anywhere",
+    scrollbarWidth: "thin",
   },
 });

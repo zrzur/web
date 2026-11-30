@@ -1,4 +1,12 @@
-import { For, Match, Show, Switch, createMemo, onCleanup } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createMemo,
+  createSignal,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -71,6 +79,8 @@ export function LivePreview(props: {
     return loan.id;
   });
   const me = () => client().user;
+  /** an effect plays when shown, and again when the pointer comes back */
+  const [replay, setReplay] = createSignal(0);
   /** the person's own look (name font and colours, banner), wearing this */
   const wearing = (): UserStyle => {
     const own = { ...(userStyleOf(me()) ?? {}) };
@@ -181,11 +191,23 @@ export function LivePreview(props: {
         {/* your own profile card, as others open it, with the effect
             playing over it */}
         <Match when={props.kind === "effects" && me()}>
-          <RealCard data-place="profile">
-            <ProfilePreview user={me()!} style={wearing()} />
-            <EffectLayer>
-              <EffectArt url={props.url} label={props.name} />
-            </EffectLayer>
+          {/* the card plays the effect itself, over the card only, as a
+              real profile does: laid over the whole stage it sat off the
+              card, over the room kept for a frame (owner, 2026-11-30) */}
+          <RealCard
+            data-place="profile"
+            onPointerEnter={() => setReplay((n) => n + 1)}
+          >
+            <ProfilePreview
+              user={me()!}
+              style={{
+                ...wearing(),
+                effect: "c:preview",
+                effect_file: undefined,
+              }}
+              effectUrl={props.url}
+              effectPlay={replay()}
+            />
           </RealCard>
         </Match>
         <Match when={props.kind === "effects"}>
@@ -409,10 +431,13 @@ const RealCard = styled("div", {
   base: {
     position: "relative",
     width: "100%",
-    maxWidth: "360px",
+    // the whole card in view: as wide as its height lets it be on this
+    // screen (a 9 by 16 card under the studio's own bar and steps), never
+    // wider than the 360 px a profile is, never too small to read
+    maxWidth: "clamp(240px, calc((100dvh - 340px) * 0.5625), 360px)",
     marginInline: "auto",
-    // a picture of the card: nothing in it takes a click
-    pointerEvents: "none",
+    // the card itself takes no click; the pointer over it plays it again
+    "& > *": { pointerEvents: "none" },
   },
 });
 

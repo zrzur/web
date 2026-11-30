@@ -132,7 +132,8 @@ describe("pack model", () => {
     expect(kindOfShape(700, 300)).toBeUndefined();
   });
 
-  it("takes no WebM: only PNG, APNG, GIF and WebP", async () => {
+  // a video in a pack, as in a single design (owner, 2026-11-30)
+  it("takes WebM videos as well as PNG, APNG, GIF and WebP", async () => {
     const entries = await listZip(
       zip([
         { path: "a.webm", data: bytes("x") },
@@ -141,6 +142,7 @@ describe("pack model", () => {
       ]),
     );
     expect(packItems(entries).map((item) => item.type)).toEqual([
+      "video/webm",
       "image/apng",
       "image/gif",
     ]);

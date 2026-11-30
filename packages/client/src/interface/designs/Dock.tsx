@@ -81,11 +81,41 @@ function Side() {
     const later = () => {
       if (!frame) frame = requestAnimationFrame(fit);
     };
+    // the panel starts where the gallery beside it starts (its row of
+    // kinds), not up by the page's title (owner, 2026-11-30); a page with
+    // no gallery start (a design, a creator) has it at the top
+    const column = panel.parentElement;
+    let levelling = 0;
+    // at most once a frame, however much the pages change
+    const level = () => {
+      if (!levelling) levelling = requestAnimationFrame(levelNow);
+    };
+    const levelNow = () => {
+      levelling = 0;
+      const start = column?.querySelector<HTMLElement>("[data-designs-start]");
+      const offset =
+        start && column
+          ? start.getBoundingClientRect().top -
+            column.getBoundingClientRect().top
+          : 0;
+      const margin = `${Math.max(0, Math.round(offset))}px`;
+      if (panel!.style.marginTop !== margin) panel!.style.marginTop = margin;
+      later();
+    };
+    const levels = new ResizeObserver(level);
+    if (column) levels.observe(column);
+    // another page in the column: look for its start again
+    const pages = new MutationObserver(level);
+    if (column) pages.observe(column, { childList: true, subtree: true });
+    levelNow();
     fit();
     scroll.addEventListener("scroll", later, { passive: true });
     window.addEventListener("resize", later);
     onCleanup(() => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(levelling);
+      levels.disconnect();
+      pages.disconnect();
       scroll.removeEventListener("scroll", later);
       window.removeEventListener("resize", later);
     });
@@ -93,40 +123,63 @@ function Side() {
 
   return (
     <SidePanel ref={panel} aria-label={t`Your look`}>
+      {/* the head, the place tabs and Save stay; only the preview scrolls */}
       <SideHead>
-        <h2>
-          <Trans>Your look</Trans>
-        </h2>
+        <div>
+          <h2>
+            <Trans>Your look</Trans>
+          </h2>
+          <small>
+            <Show
+              when={tryOn.lastName()}
+              fallback={
+                <Show
+                  when={tryOn.changed()}
+                  fallback={<Trans>Tap any design to try it on</Trans>}
+                >
+                  <Trans>Not saved yet</Trans>
+                </Show>
+              }
+            >
+              <bdi>{tryOn.lastName()}</bdi>
+            </Show>
+          </small>
+        </div>
         <Show when={tryOn.changed()}>
           <button type="button" onClick={() => tryOn.reset()}>
+            <Icon name="arrow-counter-clockwise" size={14} />
             <Trans>Reset</Trans>
           </button>
         </Show>
       </SideHead>
 
-      <Mirror
-        style={tryOn.shown()}
-        place={tryOn.place()}
-        whole
-        fullSize
-        label={t`Where to preview`}
-      />
+      <SideBody>
+        <Mirror
+          style={tryOn.shown()}
+          place={tryOn.place()}
+          whole
+          fullSize
+          stickyTabs
+          label={t`Where to preview`}
+        />
+      </SideBody>
 
-      <Status />
-
-      <Show when={tryOn.changed()}>
-        <SaveBar>
-          <Button
-            size="lg"
-            variant="filled"
-            isDisabled={tryOn.saving()}
-            onPress={() => void tryOn.save()}
-          >
-            <Show when={tryOn.saving()} fallback={<Trans>Save</Trans>}>
-              <Trans>Saving…</Trans>
-            </Show>
-          </Button>
-        </SaveBar>
+      <Show when={tryOn.changed() || tryOn.error() || tryOn.saved()}>
+        <SideFoot>
+          <Status />
+          <Show when={tryOn.changed()}>
+            <Button
+              size="lg"
+              variant="filled"
+              isDisabled={tryOn.saving()}
+              onPress={() => void tryOn.save()}
+            >
+              <Show when={tryOn.saving()} fallback={<Trans>Save</Trans>}>
+                <Trans>Saving…</Trans>
+              </Show>
+            </Button>
+          </Show>
+        </SideFoot>
       </Show>
     </SidePanel>
   );
@@ -240,8 +293,9 @@ function Status() {
 }
 
 /**
- * Beside the gallery, it stays in view under the page's own bar and keeps
- * its own scroll when the preview is taller than the window
+ * Beside the gallery: one card that stays in view under the page's own bar.
+ * Its head and foot stay put; the preview between them scrolls on its own
+ * when it is taller than the window.
  */
 const SidePanel = styled("aside", {
   base: {
@@ -250,57 +304,97 @@ const SidePanel = styled("aside", {
     top: "calc(var(--dz-under, 0px) + 64px)",
     display: "flex",
     flexDirection: "column",
-    gap: "16px",
     // the page's own scrolling box, less the bar above and a margin below
     maxHeight: "calc(var(--dz-view-h, 100dvh) - var(--dz-under, 0px) - 80px)",
-    overflowY: "auto",
-    // the wheel over the panel never moves the gallery beside it
-    overscrollBehavior: "contain",
-    scrollbarWidth: "thin",
     minWidth: 0,
+    // on the page itself, no box round it (owner, 2026-11-30)
   },
 });
 
 const SideHead = styled("div", {
   base: {
+    flexShrink: 0,
     display: "flex",
-    alignItems: "baseline",
+    alignItems: "center",
     justifyContent: "space-between",
-    gap: "8px",
+    gap: "12px",
+    paddingBottom: "4px",
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
     "& h2": {
       margin: 0,
       fontSize: "16px",
-      lineHeight: "24px",
+      lineHeight: "22px",
       fontWeight: 700,
       color: "var(--z-fg-primary)",
     },
+    "& small": {
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "var(--z-fg-muted)",
+    },
     "& button": {
-      padding: 0,
-      border: "none",
-      background: "none",
+      flexShrink: 0,
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      height: "32px",
+      paddingInline: "10px",
+      border: "1px solid var(--z-designs-edge)",
+      borderRadius: "var(--z-shape-button, 10px)",
+      background: "var(--z-designs-button)",
       color: "var(--z-fg-secondary)",
       font: "inherit",
       fontSize: "13px",
       fontWeight: 600,
       cursor: "pointer",
-      _hover: { color: "var(--z-fg-primary)" },
+      "--z-icon-color": "currentColor",
+      transition: "background-color 120ms cubic-bezier(0.2, 0, 0, 1)",
+      _hover: {
+        color: "var(--z-fg-primary)",
+        background: "var(--z-designs-button-hover)",
+      },
       _focusVisible: {
         outline: "2px solid var(--z-focus)",
         outlineOffset: "2px",
-        borderRadius: "4px",
       },
     },
   },
 });
 
-/** Save, kept at the foot of the panel while it scrolls */
-const SaveBar = styled("div", {
+/** The preview: the one part of the card that scrolls */
+const SideBody = styled("div", {
   base: {
-    position: "sticky",
-    bottom: 0,
-    paddingBlock: "8px 0",
-    background: "var(--z-designs-page)",
+    flex: 1,
+    minHeight: 0,
+    overflowY: "auto",
+    // the wheel over the panel never moves the gallery beside it
+    overscrollBehavior: "contain",
+    scrollbarWidth: "thin",
+    paddingBottom: "16px",
+    // the tabs stay at the top of it on the page's own ground
+    "--dz-tabs-ground": "var(--z-designs-page)",
+  },
+});
+
+/** Save and how it went, at the foot of the card */
+const SideFoot = styled("div", {
+  base: {
+    flexShrink: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    paddingTop: "12px",
+    borderTop: "1px solid var(--z-designs-edge)",
     "& > button": { width: "100%" },
+    "& > div": { paddingInline: 0 },
   },
 });
 

@@ -30,6 +30,9 @@ const TYPES: Record<string, string> = {
   apng: "image/apng",
   gif: "image/gif",
   webp: "image/webp",
+  // the media server turns a WebM into the moving picture (an effect or a
+  // decoration; never a frame, checkCommunityFile says so)
+  webm: "video/webm",
 };
 
 /** Words in a folder name that say the type, checked in this order */
@@ -50,7 +53,13 @@ export type PackProblem =
   | "unreadable"
   | "too-long"
   | "flashing"
-  | "name";
+  | "name"
+  /** a video still being made into a picture */
+  | "converting"
+  /** a video that couldn't be made into a picture */
+  | "video"
+  /** a video that is too large even at the lowest quality */
+  | "video-size";
 
 export type PackItem = {
   /** stable key: the path in the archive */
@@ -69,6 +78,13 @@ export type PackItem = {
   length?: number;
   /** the media server's flash check, run here on an animated file */
   flash?: FlashResult;
+  /**
+   * The size of what is sent when it is not the file in the archive: a
+   * video is sent as the animated WebP made of it
+   */
+  bytes?: number;
+  /** a video: how making it into a picture went */
+  video?: "converting" | "ready" | "failed" | "too-big";
 };
 
 /** The image type of a path, by its extension; undefined: not a design */
@@ -167,11 +183,24 @@ export function packProblem(
 ): PackProblem | undefined {
   const name = item.name.trim();
   if (name.length < NAME_MIN || name.length > NAME_MAX) return "name";
-  const file = checkCommunityFile(
-    { type: item.type, size: item.entry.size },
-    kind,
-    limits,
-  );
+  // a video: too long is said at once, the rest once it is a picture
+  if (item.video && item.video !== "ready") {
+    if (item.width === 0 || item.height === 0) return "unreadable";
+    if (item.length !== undefined && kind !== "frames") {
+      const { seconds, effectSeconds } = designLimits(limits);
+      const most = (kind === "effects" ? effectSeconds : seconds) * 1000;
+      if (item.length > most) return "too-long";
+    }
+    if (item.video === "failed") return "video";
+    if (item.video === "too-big") return "video-size";
+    return "converting";
+  }
+  // a video made into a picture is sent as that picture
+  const sent =
+    item.video === "ready"
+      ? { type: "image/webp", size: item.bytes ?? item.entry.size }
+      : { type: item.type, size: item.bytes ?? item.entry.size };
+  const file = checkCommunityFile(sent, kind, limits);
   if (file) return file;
   if (item.width === 0 || item.height === 0) return "unreadable";
   if (item.width === undefined || item.height === undefined) return undefined;

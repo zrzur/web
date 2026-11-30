@@ -380,13 +380,15 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
                 </Show>
                 <li>
                   <Icon name="clock" size={16} />
-                  <Trans>
-                    Registered since{" "}
-                    <Time
-                      format="calendar"
-                      value={decodeTime(props.invite.id)}
-                    />
-                  </Trans>
+                  <span>
+                    <Trans>
+                      Registered since{" "}
+                      <Time
+                        format="calendar"
+                        value={decodeTime(props.invite.id)}
+                      />
+                    </Trans>
+                  </span>
                 </li>
               </Facts>
             </Panel>

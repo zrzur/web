@@ -35768,3 +35768,98 @@ msgstr "يجب أن يكون عمر المسؤول عن البوت الموثّ�
 #: components/i18n/errors.tsx
 msgid "Only people who declared they are 16 or over can be creators."
 msgstr "لا يمكن أن يكون مصممًا إلا من صرّح بأن عمره 16 عامًا أو أكثر."
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "{0}–{1} s"
+msgstr "{0}–{1} ث"
+
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "Flashes here, {0}"
+msgstr "يومض هنا، {0}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Checking for flashes: {0} of {1}"
+msgstr "فحص الوميض: {0} من {1}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Reading {0} of {1}…"
+msgstr "جارٍ قراءة {0} من {1}…"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "PNG, animated PNG, GIF, WebP or WebM (video)"
+msgstr "PNG أو PNG متحرك أو GIF أو WebP أو WebM (فيديو)"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "No designs in this ZIP. Use PNG, GIF, WebP or WebM files."
+msgstr "لا توجد تصاميم في ملف ZIP هذا. استخدم ملفات PNG أو GIF أو WebP أو WebM."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "What happens to these designs?"
+msgstr "ماذا سيحدث لهذه التصاميم؟"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Keep as drafts"
+msgstr "احفظها كمسودات"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Only you see them. Publish them later from the studio."
+msgstr "لا يراها غيرك. انشرها لاحقًا من الاستوديو."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "For everyone to use. You confirm your rights below."
+msgstr "ليستخدمها الجميع. تؤكد حقوقك في الأسفل."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Making videos into pictures: {0} of {1}"
+msgstr "تحويل الفيديوهات إلى صور: {0} من {1}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Making the video into a picture…"
+msgstr "جارٍ تحويل الفيديو إلى صورة…"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "This video can't be read. Export it again as a VP8 or VP9 WebM."
+msgstr "تعذّرت قراءة هذا الفيديو. صدّره مرة أخرى كملف WebM بترميز VP8 أو VP9."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Too large, even at a lower quality. Make it shorter or smaller."
+msgstr "كبير جدًا حتى بجودة أقل. اجعله أقصر أو أصغر."
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Clear selection"
+msgstr "إلغاء التحديد"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Delete for good"
+msgstr "احذف نهائيًا"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Select {0}"
+msgstr "حدّد {0}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}"
+msgstr "{0, plural, zero {لا شيء للحذف} one {حذف تصميم واحد نهائيًا؟} two {حذف تصميمين نهائيًا؟} few {حذف # تصاميم نهائيًا؟} many {حذف # تصميمًا نهائيًا؟} other {حذف # تصميم نهائيًا؟}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "They and their images are deleted for good. They leave Designs, and everyone wearing them loses them. This can't be undone."
+msgstr "ستُحذف هي وصورها نهائيًا. ستختفي من التصاميم، وسيفقدها كل من يرتديها. لا يمكن التراجع عن ذلك."
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {# person wears them now.} other {# people wear them now.}}"
+msgstr "{0, plural, zero {لا أحد يرتديها الآن.} one {شخص واحد يرتديها الآن.} two {شخصان يرتديانها الآن.} few {# أشخاص يرتدونها الآن.} many {# شخصًا يرتدونها الآن.} other {# شخص يرتدونها الآن.}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Deleting {0} of {1}…"
+msgstr "جارٍ حذف {0} من {1}…"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}"
+msgstr "{0, plural, zero {لم يفشل حذف أي تصميم.} one {تعذّر حذف تصميم واحد. حاول مرة أخرى.} two {تعذّر حذف تصميمين. حاول مرة أخرى.} few {تعذّر حذف # تصاميم. حاول مرة أخرى.} many {تعذّر حذف # تصميمًا. حاول مرة أخرى.} other {تعذّر حذف # تصميم. حاول مرة أخرى.}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "A shorter profile shows less here"
+msgstr "الملف الأقصر يُظهر هذا الجزء بشكل أقل"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Avatar right to left"
+msgstr "الصورة الرمزية من اليمين لليسار"

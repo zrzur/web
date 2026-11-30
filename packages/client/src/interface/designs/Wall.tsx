@@ -41,6 +41,7 @@ import {
   THEME_PRESETS,
   effectStillUrl,
 } from "@revolt/ui/components/features/profiles/userStyleExtras";
+import { Icon } from "@revolt/ui/icons/Icon";
 import type { DesignEvent } from "@zrzur/sdk";
 import { withoutNull } from "@zrzur/sdk/solid";
 
@@ -77,8 +78,8 @@ import {
   weave,
 } from "./gallery";
 import { appendPage, applyDesignEvent } from "./live";
+import { watchWall } from "./pack";
 import { LoadError, Notice } from "./parts";
-import { rankCreators } from "./rank";
 
 const PAGE = 48;
 
@@ -363,7 +364,9 @@ export function useBuiltInTiles() {
       [...NAME_SOLIDS.map((c) => [c]), ...NAME_GRADIENTS].map((colour, i) => ({
         key: `ink-${colour.join("-")}`,
         kind: "ink",
-        name: "",
+        // a name colour has no name of its own: say what it is, so the
+        // tile has a caption and its button says what it tries on
+        name: colour.length === 1 ? t`Colour` : t`Gradient`,
         wear: { name_colour: [...colour] },
         person: at(i + 2),
       })),
@@ -402,30 +405,32 @@ export function Wall(props: {
 
   return (
     <>
-      <Grid>
-        <For each={paged.shown()}>
-          {(tile) => (
-            <Switch>
-              <Match when={tile.kind === "paint"}>
-                <PaintBand />
-              </Match>
-              <Match when={tile.kind === "maker"}>
-                <MakerTile tile={tile} onMaker={props.onMaker} />
-              </Match>
-              <Match when={tile.kind === "mood"}>
-                <MoodTile mood={tile.mood!} onMood={props.onMood} />
-              </Match>
-              <Match when={true}>
-                <DesignTile
-                  tile={tile}
-                  onOpen={props.onOpen}
-                  onDesign={props.onDesign}
-                />
-              </Match>
-            </Switch>
-          )}
-        </For>
-      </Grid>
+      <WallBox>
+        <Grid ref={(el) => onCleanup(watchWall(el))}>
+          <For each={paged.shown()}>
+            {(tile) => (
+              <Switch>
+                <Match when={tile.kind === "paint"}>
+                  <PaintBand />
+                </Match>
+                <Match when={tile.kind === "maker"}>
+                  <MakerTile tile={tile} onMaker={props.onMaker} />
+                </Match>
+                <Match when={tile.kind === "mood"}>
+                  <MoodTile mood={tile.mood!} onMood={props.onMood} />
+                </Match>
+                <Match when={true}>
+                  <DesignTile
+                    tile={tile}
+                    onOpen={props.onOpen}
+                    onDesign={props.onDesign}
+                  />
+                </Match>
+              </Switch>
+            )}
+          </For>
+        </Grid>
+      </WallBox>
       <ShowMore state={paged.state()} onMore={paged.next} />
     </>
   );
@@ -540,8 +545,9 @@ function DesignTile(props: {
     <TileBase
       ref={(el) => {
         onCleanup(watchMotion(el));
-        onCleanup(fitRows(el));
       }}
+      // as tall as what is in it: watchWall gives it its rows
+      data-fit
       data-kind={props.tile.kind}
       data-big={props.tile.big}
       data-on={act.pressed()}
@@ -680,6 +686,13 @@ function DesignTile(props: {
           </Match>
         </Switch>
       </Art>
+      {/* the outline says it is on you; this says it in words */}
+      <Show when={act.pressed()}>
+        <Worn aria-hidden="true">
+          <Icon name="check" size={12} />
+          {t`You wear this`}
+        </Worn>
+      </Show>
       <Show when={props.tile.name}>
         <Caption
           tile={props.tile}
@@ -691,26 +704,27 @@ function DesignTile(props: {
   );
 }
 
-/** The wall's row step and gap (Grid spells them out for Panda) */
-const ROW_PX = 2;
-const GAP_PX = 8;
-
-/**
- * Give a tile the rows its content needs, and again whenever that changes
- * (a picture loads, a card is drawn): no tile is taller than what is in it
- * @returns stop watching
- */
-function fitRows(el: HTMLElement) {
-  const fit = () => {
-    const height = el.getBoundingClientRect().height;
-    if (!height) return;
-    const rows = Math.max(1, Math.ceil((height + GAP_PX) / (ROW_PX + GAP_PX)));
-    el.style.gridRowEnd = `span ${rows}`;
-  };
-  const observer = new ResizeObserver(fit);
-  observer.observe(el);
-  return () => observer.disconnect();
-}
+/** On a tile you wear: a small label in its corner, over the art */
+const Worn = styled("span", {
+  base: {
+    position: "absolute",
+    insetBlockStart: "8px",
+    insetInlineStart: "8px",
+    zIndex: 2,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    padding: "2px 8px 2px 6px",
+    borderRadius: "999px",
+    background: "var(--z-designs-fill)",
+    color: "var(--z-designs-on-pink)",
+    fontSize: "11px",
+    lineHeight: "18px",
+    fontWeight: 700,
+    pointerEvents: "none",
+    "--z-icon-color": "currentColor",
+  },
+});
 
 /** A look: your card and, for a set, your nameplate under it */
 const LookStack = styled("div", {
@@ -829,6 +843,7 @@ function MoodTile(props: { mood: string; onMood?: (mood: string) => void }) {
                 style={look.style}
                 person={cast.all()[i() + 4]}
                 compact
+                bare
               />
             </div>
           )}
@@ -906,20 +921,6 @@ export function useGalleryTiles(input: {
     const types = built.types().filter(has);
     const inks = built.inks();
     const paint: Tile = { key: "paint", kind: "paint", name: "" };
-    const makers = rankCreators({
-      items: input.community.items(),
-      creators: input.community.creators(),
-    }).map(
-      (entry, i): Tile => ({
-        key: `maker-${entry.creator._id}`,
-        kind: "maker",
-        name: creatorName(entry.creator),
-        makerId: entry.creator.open_page ? entry.creator._id : undefined,
-        avatar: avatar(entry.creator),
-        count: entry.designs,
-        person: cast.all()[i % cast.all().length],
-      }),
-    );
     const moods = VIBES.filter((vibe) => vibe.id !== "all").map(
       (vibe): Tile => ({
         key: `mood-${vibe.id}`,
@@ -970,7 +971,8 @@ export function useGalleryTiles(input: {
           ink: inks.slice(0, 4),
           paint: [paint],
           mood: moods,
-          maker: makers,
+          // no creators' tiles: the creators' pages are gone (owner,
+          // 2026-11-30)
           open: mine.length < 6 ? [openSlot()] : [],
         });
     }
@@ -990,11 +992,13 @@ function useOpenTile() {
 /** The wall while it is on its way: its own shapes, empty */
 export function WallHolders() {
   return (
-    <Grid aria-busy="true">
-      <For each={["big", "s", "s", "wide", "s", "s", "wide", "s"]}>
-        {(shape) => <Holder data-shape={shape} />}
-      </For>
-    </Grid>
+    <WallBox>
+      <Grid aria-busy="true">
+        <For each={["big", "s", "s", "wide", "s", "s", "wide", "s"]}>
+          {(shape) => <Holder data-shape={shape} />}
+        </For>
+      </Grid>
+    </WallBox>
   );
 }
 
@@ -1088,25 +1092,45 @@ const Maker = styled("button", {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
-    "@media (max-width: 899px)": { gridColumn: "span 3" },
-    "@media (max-width: 600px)": { gridColumn: "span 6" },
   },
 });
 
 const Grid = styled("div", {
   base: {
+    // the box watchWall places the wall's pieces in (pack.ts)
+    position: "relative",
+    // a piece not placed yet is never seen where the grid alone put it
+    "&[data-packed] > :not([data-placed])": { visibility: "hidden" },
     display: "grid",
-    gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
-    // fine steps: a design's tile takes exactly the height of what is in
-    // it (fitRows); a fixed piece spans whole steps of 10 px (2 + the gap)
-    gridAutoRows: "2px",
-    gridAutoFlow: "dense",
-    gap: "8px",
-    "@media (max-width: 899px)": {
+    // lanes of 3 columns each (a tile is one lane, a giant frame two), as
+    // many as the wall's own width holds at about 220 px a lane or more:
+    // the wall, not the window, decides, so the server bar and the panel
+    // beside it never squeeze four lanes into the room for two
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    "@container designs-wall (min-width: 440px)": {
       gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
-      gap: "8px",
     },
+    "@container designs-wall (min-width: 700px)": {
+      gridTemplateColumns: "repeat(9, minmax(0, 1fr))",
+    },
+    "@container designs-wall (min-width: 940px)": {
+      gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
+    },
+    // a very wide wall (a 4K screen) keeps tiles near their size
+    "@container designs-wall (min-width: 1500px)": {
+      gridTemplateColumns: "repeat(15, minmax(0, 1fr))",
+    },
+    // fine steps: a fixed piece spans whole steps of 10 px (2 + the gap);
+    // watchWall (pack.ts) places every piece where the wall is lowest, no
+    // holes, and the placeholders while it loads take these rows
+    gridAutoRows: "2px",
+    gap: "8px",
   },
+});
+
+/** The box the wall measures itself by (Grid's container queries) */
+const WallBox = styled("div", {
+  base: { containerType: "inline-size", containerName: "designs-wall" },
 });
 
 const TileBase = styled("div", {
@@ -1122,12 +1146,18 @@ const TileBase = styled("div", {
     outline: "2px solid transparent",
     outlineOffset: "-2px",
     transition: "outline-color 120ms cubic-bezier(0.2, 0, 0, 1)",
+    // far off screen the browser skips the tile altogether (its layout and
+    // paint), so a wall of thousands scrolls like a wall of twenty; it
+    // keeps the size it last had (`auto`), so the wall does not move. The
+    // tile already clips what is in it, as this does
+    contentVisibility: "auto",
+    containIntrinsicSize: "auto 320px",
     // off screen: not painted, and its animated decoration does not run
     "& .z-deco-ring": { animationPlayState: "paused !important" },
     "&[data-awake] .z-deco-ring": {
       animationPlayState: "running !important",
     },
-    // as tall as what is in it: fitRows gives it its rows
+    // as tall as what is in it: watchWall gives it its rows
     alignSelf: "start",
     gridColumn: "span 3",
     "&[data-on='true']": { outlineColor: "var(--z-focus)" },
@@ -1141,14 +1171,10 @@ const TileBase = styled("div", {
     "&[data-kind='plate']": { gridColumn: "span 3" },
     "&[data-kind='type']": { gridColumn: "span 3" },
     "&[data-kind='ink']": { gridColumn: "span 3" },
-    "@media (max-width: 899px)": {
-      "&[data-kind='frame'][data-big='true']": { gridColumn: "span 6" },
-    },
-    // Phones: every card is the width of the page, one under the other
-    // (owner, 2026-11-17: all the same size, as the search field is). Two
-    // sizes side by side left a single small card with a hole beside it.
-    "@media (max-width: 600px)": {
-      "&, &[data-kind]": { gridColumn: "span 6" },
+    // one or two lanes: the giant frame is one tile like every other (as
+    // wide as the wall, it left a hole beside the tile before it)
+    "@container designs-wall (max-width: 699px)": {
+      "&[data-kind='frame'][data-big='true']": { gridColumn: "span 3" },
     },
   },
 });
@@ -1419,5 +1445,8 @@ const Holder = styled("div", {
     _motionReduce: { animation: "none" },
     "&[data-shape='big']": { gridColumn: "span 6", gridRow: "span 40" },
     "&[data-shape='wide']": { gridColumn: "span 6", gridRow: "span 10" },
+    "@container designs-wall (max-width: 699px)": {
+      "&[data-shape='big'], &[data-shape='wide']": { gridColumn: "span 3" },
+    },
   },
 });

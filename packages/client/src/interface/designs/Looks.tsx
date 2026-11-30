@@ -258,6 +258,13 @@ export function StyleCard(props: {
   feature?: boolean;
   /** someone from the cast; the wearer when left out */
   person?: Person;
+  /**
+   * A miniature with no words: the shape of a profile (banner, avatar,
+   * soft lines where the name and the rest go) in the style's colours.
+   * For decks of samples, where a name repeated on every card is noise
+   * (owner, 2026-11-30).
+   */
+  bare?: boolean;
 }) {
   const instance = useInstance();
   const wearer = useWearer();
@@ -270,6 +277,7 @@ export function StyleCard(props: {
     <Card
       data-compact={props.compact ? "" : undefined}
       data-feature={props.feature ? "" : undefined}
+      data-bare={props.bare ? "" : undefined}
     >
       <Banner
         style={{
@@ -288,38 +296,60 @@ export function StyleCard(props: {
             person={props.person}
           />
         </AvatarSpot>
-        {/* the name as people see it; under it the username and the
-            pronouns, as the profile itself shows them */}
-        <Who>
-          <Name dir="auto" style={nameStyle(props.style)}>
-            {wearer.who(props.person).name}
-          </Name>
-          <small dir="auto">
-            <bdi>{wearer.who(props.person).handle}</bdi>
-            <Show when={wearer.real() && wearer.pronouns()}>
-              {(pronouns) => (
-                <>
-                  <span aria-hidden="true"> • </span>
-                  <bdi>{pronouns()}</bdi>
-                </>
-              )}
-            </Show>
-          </small>
-        </Who>
+        <Show
+          when={!props.bare}
+          fallback={
+            <Lines
+              aria-hidden="true"
+              style={{
+                "--ink": theme()[1] ?? theme()[0],
+                "--lead": theme()[0],
+              }}
+            >
+              <i />
+              <i />
+              <i />
+            </Lines>
+          }
+        >
+          {/* the name as people see it; under it the username and the
+              pronouns, as the profile itself shows them */}
+          <Who>
+            <Name dir="auto" style={nameStyle(props.style)}>
+              {wearer.who(props.person).name}
+            </Name>
+            <small dir="auto">
+              <bdi>{wearer.who(props.person).handle}</bdi>
+              <Show when={wearer.real() && wearer.pronouns()}>
+                {(pronouns) => (
+                  <>
+                    <span aria-hidden="true"> • </span>
+                    <bdi>{pronouns()}</bdi>
+                  </>
+                )}
+              </Show>
+            </small>
+          </Who>
+        </Show>
         <Show when={plate()}>
           <Plate
             class="z-plate"
             style={plate() ? { "--plate": plate() } : undefined}
           >
-            <Face
-              size={22}
-              name={wearer.who(props.person).name}
-              colour={wearer.who(props.person).colour}
-              src={wearer.who(props.person).avatar}
-            />
-            <span dir="auto" style={nameStyle(props.style, { colour: false })}>
-              {wearer.who(props.person).name}
-            </span>
+            <Show when={!props.bare}>
+              <Face
+                size={22}
+                name={wearer.who(props.person).name}
+                colour={wearer.who(props.person).colour}
+                src={wearer.who(props.person).avatar}
+              />
+              <span
+                dir="auto"
+                style={nameStyle(props.style, { colour: false })}
+              >
+                {wearer.who(props.person).name}
+              </span>
+            </Show>
           </Plate>
         </Show>
       </Body>
@@ -476,10 +506,36 @@ const Card = styled("div", {
     "&[data-feature] [data-spot]": { top: "-44px" },
     "&[data-compact] > div:first-child": { height: "48px" },
     "&[data-compact] > div:last-child": { padding: "40px 12px 12px" },
+    "&[data-bare] > div:last-child": { gap: "10px" },
   },
 });
 
 const Banner = styled("div", { base: { height: "64px" } });
+
+/** Where a bare card's name and details would be: three soft bars */
+const Lines = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    width: "100%",
+    "& > i": {
+      display: "block",
+      height: "8px",
+      borderRadius: "999px",
+      background: "color-mix(in srgb, var(--ink) 30%, rgb(255 255 255 / 0.16))",
+    },
+    // the name: wider, taller and in the style's own colour
+    "& > i:first-child": {
+      width: "62%",
+      height: "11px",
+      background:
+        "color-mix(in srgb, var(--lead) 70%, rgb(255 255 255 / 0.35))",
+    },
+    "& > i:nth-child(2)": { width: "40%" },
+    "& > i:nth-child(3)": { width: "78%", marginTop: "6px", opacity: 0.7 },
+  },
+});
 
 const Body = styled("div", {
   base: {

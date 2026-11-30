@@ -39,7 +39,7 @@ import {
   isDailyLimit,
 } from "../communityApi";
 
-import { checkFlashing } from "./flashCheck";
+import { checkFlashingAside, dropWaitingFlashChecks } from "./flashPool";
 import { type PreviewPlace, LivePreview, PREVIEW_PLACES } from "./LivePreview";
 import {
   type PackItem,
@@ -55,6 +55,7 @@ import {
   Actions,
   Callout,
   Crumbs,
+  FlashSpot,
   Page,
   PageHead,
   useStudioWords,
@@ -62,6 +63,7 @@ import {
 import { useRefusalWords } from "./refusalWords";
 import { Bar } from "./StudioEditor";
 import { type RightsAnswers, emptyRights, rightsInput } from "./studioModel";
+import { VideoError, videoToWebp } from "./videoToWebp";
 import { ZipError, listZip, readZipEntry } from "./zip";
 
 const CREATOR_TERMS_URL = "https://zrzur.com/legal/creator-terms";
@@ -109,6 +111,59 @@ async function patiently<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
+/** Files read out of the archive at once: a big pack is read in parallel */
+const READ_AT_ONCE = 6;
+/** Moving files waiting for their flash check at most (each held in memory) */
+const CHECKS_WAITING = 12;
+/** Videos made into pictures at once (each holds its frames in memory) */
+const VIDEOS_AT_ONCE = 1;
+/** Designs sent at once: the server takes a few side by side */
+const SEND_AT_ONCE = 3;
+
+/**
+ * Run `work` on every item, at most `limit` at a time, in list order
+ * (each worker takes the next one): a pack of hundreds reads in a fraction
+ * of the time one after another took
+ */
+async function atOnce<T>(
+  list: T[],
+  limit: number,
+  work: (item: T, index: number) => Promise<void>,
+) {
+  let next = 0;
+  const one = async () => {
+    for (let index = next++; index < list.length; index = next++)
+      await work(list[index], index);
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, list.length) }, one));
+}
+
+/** A WebM's size and length, from its metadata only (nothing is decoded) */
+function videoFacts(url: string) {
+  return new Promise<{ width: number; height: number; length?: number }>(
+    (done, fail) => {
+      const video = document.createElement("video");
+      video.preload = "metadata";
+      video.muted = true;
+      video.onloadedmetadata = () => {
+        const seconds = video.duration;
+        done({
+          width: video.videoWidth,
+          height: video.videoHeight,
+          length:
+            Number.isFinite(seconds) && seconds > 0
+              ? Math.round(seconds * 1000)
+              : undefined,
+        });
+        video.removeAttribute("src");
+        video.load();
+      };
+      video.onerror = () => fail(new Error("webm"));
+      video.src = url;
+    },
+  );
+}
+
 /**
  * A pack of ready designs from one ZIP: every image in it is listed with
  * its picture, a name to edit and its type, checked by the same rules as a
@@ -142,6 +197,18 @@ export function StudioPack(props: {
   const [failure, setFailure] = createSignal<string>();
   const [cut, setCut] = createSignal(false);
   const [reading, setReading] = createSignal(false);
+  /** files read out of the pack so far */
+  const [progress, setProgress] = createSignal({ done: 0, total: 0 });
+  /** videos made into pictures so far */
+  const [videoProgress, setVideoProgress] = createSignal({
+    done: 0,
+    total: 0,
+  });
+  /** moving designs checked for flashes so far */
+  const [flashProgress, setFlashProgress] = createSignal({
+    done: 0,
+    total: 0,
+  });
   const [sending, setSending] = createSignal<"drafts" | "publish">();
   const [finished, setFinished] = createSignal(false);
   const [publish, setPublish] = createSignal(false);
@@ -156,11 +223,18 @@ export function StudioPack(props: {
   let input: HTMLInputElement | undefined;
 
   const urls = new Set<string>();
+  /** the animated WebP made of each video, by its path in the archive */
+  const pictures = new Map<string, Blob>();
   const forget = () => {
     urls.forEach((url) => URL.revokeObjectURL(url));
     urls.clear();
+    pictures.clear();
   };
-  onCleanup(forget);
+  onCleanup(() => {
+    reads++;
+    dropWaitingFlashChecks();
+    forget();
+  });
 
   const kinds = createMemo(() => {
     const open: CommunityKind[] = ["decorations", "nameplates"];
@@ -197,8 +271,12 @@ export function StudioPack(props: {
   async function open(file: File | undefined) {
     if (!file || sending()) return;
     const read = ++reads;
+    dropWaitingFlashChecks();
     forget();
     setRows([]);
+    setProgress({ done: 0, total: 0 });
+    setVideoProgress({ done: 0, total: 0 });
+    setFlashProgress({ done: 0, total: 0 });
     setFailure(undefined);
     setFinished(false);
     setCut(false);
@@ -210,31 +288,75 @@ export function StudioPack(props: {
       const items = packItems(entries);
       setCut(packTooBig(entries));
       if (!items.length) {
-        setFailure(t`No designs in this ZIP. Use PNG, GIF or WebP files.`);
+        setFailure(
+          t`No designs in this ZIP. Use PNG, GIF, WebP or WebM files.`,
+        );
         return;
       }
       setRows(items);
-      // pictures and sizes, one file at a time: a big pack never sits in
-      // memory at once
-      // the first ~150 MB keep their own picture (it moves, as it will on
-      // a profile); after that a small still one, so a pack of any size
-      // stays light
+      setProgress({ done: 0, total: items.length });
+      // pictures and sizes, several files at a time; only those being read
+      // are held in memory, so a big pack never sits in memory at once.
+      // The first ~150 MB keep their own picture (it moves, as it will on a
+      // profile); after that a small still one, so a pack of any size stays
+      // light. A moving file's flash check starts as soon as it is read, in
+      // the workers, while the rest are still being read.
       let kept = 0;
-      for (const [index, item] of items.entries()) {
+      let measured = 0;
+      const checks: Promise<void>[] = [];
+      // reading waits while too many files wait for their check, so memory
+      // stays small whatever the pack holds
+      let waiting = 0;
+      const room: (() => void)[] = [];
+      /** the flash check of a moving picture, in the workers, not waited for */
+      const checkLater = async (blob: Blob, type: string, index: number) => {
+        setFlashProgress((now) => ({ ...now, total: now.total + 1 }));
+        while (waiting >= CHECKS_WAITING)
+          await new Promise<void>((done) => room.push(done));
         if (read !== reads) return;
-        if (item.entry.size > 8_000_000 || item.entry.encrypted) {
-          setRows(index, { width: 0, height: 0 });
-          continue;
-        }
+        waiting++;
+        checks.push(
+          blob
+            .arrayBuffer()
+            .then((bytes) =>
+              checkFlashingAside(bytes, type, kindOf(rows[index])),
+            )
+            .then((flash) => {
+              if (read !== reads) return;
+              if (flash) setRows(index, { flash });
+            })
+            // the server checks it on upload all the same
+            .catch(() => undefined)
+            .finally(() => {
+              waiting--;
+              room.shift()?.();
+              if (read === reads)
+                setFlashProgress((now) => ({ ...now, done: now.done + 1 }));
+            }),
+        );
+      };
+      await atOnce(items, READ_AT_ONCE, async (item, index) => {
+        if (read !== reads) return;
         try {
+          if (item.entry.size > 8_000_000 || item.entry.encrypted) {
+            setRows(index, { width: 0, height: 0 });
+            return;
+          }
           const blob = await readZipEntry(file, item.entry, item.type);
           if (read !== reads) return;
+          if (item.type === "video/webm") {
+            // the media server turns a WebM into the moving picture (and
+            // checks it for flashes): here only its size and length
+            const url = URL.createObjectURL(blob);
+            urls.add(url);
+            const facts = await videoFacts(url);
+            if (read !== reads) return;
+            setRows(index, { url, ...facts, video: "converting" });
+            return;
+          }
           const bitmap = await createImageBitmap(blob);
-          const size = {
-            width: bitmap.width,
-            height: bitmap.height,
-            length: await animationLengthOf(blob),
-          };
+          const length = await animationLengthOf(blob);
+          const size = { width: bitmap.width, height: bitmap.height, length };
           let shown: Blob = blob;
           if (kept + blob.size > PICTURE_BUDGET) {
             shown = await still(bitmap);
@@ -242,31 +364,66 @@ export function StudioPack(props: {
             kept += blob.size;
           }
           bitmap.close();
+          if (read !== reads) return;
           const url = URL.createObjectURL(shown);
           urls.add(url);
           setRows(index, { url, ...size });
+          if (length && size.width) await checkLater(blob, item.type, index);
         } catch {
           setRows(index, { width: 0, height: 0 });
+        } finally {
+          if (read === reads)
+            setProgress({ done: ++measured, total: items.length });
         }
-      }
-      // then the flash check of each animated design, as the server runs
-      // it: a few seconds each, so the list is shown first
-      for (const [index, row] of rows.entries()) {
+      });
+      // then the videos, made into animated WebP pictures one at a time
+      // (the slow part): the server takes a picture at once, and the flash
+      // check and the preview see what will be shown
+      const videos = rows
+        .map((row, index) => ({ row, index }))
+        .filter(
+          ({ row }) =>
+            row.video === "converting" && problemOf(row) === "converting",
+        );
+      setVideoProgress({ done: 0, total: videos.length });
+      await atOnce(videos, VIDEOS_AT_ONCE, async ({ row, index }) => {
         if (read !== reads) return;
-        if (!row.length || !row.width) continue;
+        const kind = kindOf(row);
+        const limits = designLimits(props.perms.design_limits);
         try {
-          const blob = await readZipEntry(file, row.entry, row.type);
-          const flash = await checkFlashing(
-            await blob.arrayBuffer(),
-            row.type,
-            kindOf(row),
-          );
+          const video = await readZipEntry(file, row.entry, row.type);
+          const picture = await videoToWebp(video, {
+            maxBytes: kind === "effects" ? limits.effectBytes : limits.bytes,
+            maxSeconds:
+              kind === "effects" ? limits.effectSeconds : limits.seconds,
+          });
           if (read !== reads) return;
-          if (flash) setRows(index, { flash });
-        } catch {
-          // the server checks it on upload all the same
+          pictures.set(row.id, picture.blob);
+          const url = URL.createObjectURL(picture.blob);
+          urls.add(url);
+          setRows(index, {
+            url,
+            width: picture.width,
+            height: picture.height,
+            length: picture.length,
+            bytes: picture.blob.size,
+            video: "ready",
+          });
+          await checkLater(picture.blob, "image/webp", index);
+        } catch (error) {
+          if (read !== reads) return;
+          setRows(index, {
+            video:
+              error instanceof VideoError && error.reason === "too-big"
+                ? "too-big"
+                : "failed",
+          });
+        } finally {
+          if (read === reads)
+            setVideoProgress((now) => ({ ...now, done: now.done + 1 }));
         }
-      }
+      });
+      await Promise.all(checks);
     } catch (error) {
       if (read !== reads) return;
       setArchive(undefined);
@@ -301,20 +458,26 @@ export function StudioPack(props: {
 
     const at = (id: string) => rows.findIndex((row) => row.id === id);
     let stopped = false;
-    for (const row of list) {
+    // in the pack's order, whichever finishes first
+    const done: (CommunityItem | undefined)[] = new Array(list.length);
+    // a few at a time: a pack of hundreds was sent one after another
+    await atOnce(list, SEND_AT_ONCE, async (row, order) => {
       const index = at(row.id);
       if (stopped) {
         setRows(index, "sent", "limit");
-        continue;
+        return;
       }
       setRows(index, "sent", "sending");
       const kind = kindOf(row);
       try {
-        const blob = await readZipEntry(file, row.entry, row.type);
+        // a video goes as the picture made of it
+        const picture = pictures.get(row.id);
+        const blob = picture ?? (await readZipEntry(file, row.entry, row.type));
+        const named = row.entry.path.split("/").pop() ?? "design";
         const upload = new File(
           [blob],
-          row.entry.path.split("/").pop() ?? "design",
-          { type: row.type },
+          picture ? named.replace(/\.[^.]+$/, "") + ".webp" : named,
+          { type: picture ? "image/webp" : row.type },
         );
         const fileId = await patiently(() =>
           client().uploadFile(
@@ -323,6 +486,12 @@ export function StudioPack(props: {
             instance.mediaUrl,
           ),
         );
+        // the limit was reached by another one meanwhile: this file is not
+        // made into a design
+        if (stopped) {
+          setRows(index, "sent", "limit");
+          return;
+        }
         const item = await patiently(() =>
           communityApi.create(client(), kind, {
             name: row.name.trim(),
@@ -331,7 +500,7 @@ export function StudioPack(props: {
             ...(publishing ? { rights: promise() } : {}),
           }),
         );
-        made.unshift(item);
+        done[order] = item;
         setRows(index, "sent", "sent");
       } catch (error) {
         const type = communityErrorType(error);
@@ -344,7 +513,9 @@ export function StudioPack(props: {
           setRows(index, { sent: "failed", error: words ?? err(error) });
         }
       }
-    }
+    });
+    // newest first, as one after another made them
+    for (const item of done) if (item) made.unshift(item);
     setSending(undefined);
     setFinished(true);
     if (made.length) props.onSent(made);
@@ -361,8 +532,11 @@ export function StudioPack(props: {
         bottom: t`at the bottom`,
         everywhere: t`across the picture`,
       }[row.flash.region];
-      const from = row.flash.from;
-      const to = row.flash.to;
+      const tenth = new Intl.NumberFormat(undefined, {
+        maximumFractionDigits: 1,
+      });
+      const from = tenth.format(row.flash.from);
+      const to = tenth.format(row.flash.to);
       return t`Flashes too much ${where}, ${from}–${to} s`;
     }
     if (problem === "too-long") {
@@ -381,6 +555,9 @@ export function StudioPack(props: {
       "frame-size": t`Must be 800 × 1020 px`,
       unreadable: t`Can't be read`,
       flashing: t`Flashes too much`,
+      converting: t`Making the video into a picture…`,
+      video: t`This video can't be read. Export it again as a VP8 or VP9 WebM.`,
+      "video-size": t`Too large, even at a lower quality. Make it shorter or smaller.`,
       closed: t`This type isn't open yet`,
     }[problem];
   };
@@ -499,12 +676,42 @@ export function StudioPack(props: {
                 </Show>
               }
               description={
-                <Show
-                  when={reading()}
-                  fallback={<Trans>PNG, animated PNG, GIF or WebP</Trans>}
+                <Switch
+                  fallback={
+                    <Trans>PNG, animated PNG, GIF, WebP or WebM (video)</Trans>
+                  }
                 >
-                  <Trans>Reading…</Trans>
-                </Show>
+                  <Match when={reading() && progress().done < progress().total}>
+                    <span data-testid="pack-reading">
+                      <Trans>
+                        Reading {progress().done} of {progress().total}…
+                      </Trans>
+                    </span>
+                  </Match>
+                  <Match
+                    when={
+                      reading() && videoProgress().done < videoProgress().total
+                    }
+                  >
+                    <span data-testid="pack-video-progress">
+                      <Trans>
+                        Making videos into pictures: {videoProgress().done} of{" "}
+                        {videoProgress().total}
+                      </Trans>
+                    </span>
+                  </Match>
+                  <Match when={reading() && flashProgress().total}>
+                    <span data-testid="pack-flash-progress">
+                      <Trans>
+                        Checking for flashes: {flashProgress().done} of{" "}
+                        {flashProgress().total}
+                      </Trans>
+                    </span>
+                  </Match>
+                  <Match when={reading()}>
+                    <Trans>Reading…</Trans>
+                  </Match>
+                </Switch>
               }
               control={() => (
                 <Button
@@ -543,21 +750,56 @@ export function StudioPack(props: {
                 </FloatingSelect>
               )}
             />
-            <SettingsRow
-              icon={<Icon name="paper-plane-tilt" size={20} />}
-              title={<Trans>Send as</Trans>}
-              control={(ids) => (
-                <Segmented
-                  aria-labelledby={ids.labelId}
-                  value={publish() ? "publish" : "drafts"}
-                  onChange={(value) => setPublish(value === "publish")}
-                  options={[
-                    { value: "drafts", label: t`Drafts` },
-                    { value: "publish", label: t`Publish` },
-                  ]}
-                />
-              )}
-            />
+            {/* two cards anyone can read at a glance: a switch of two
+                short words at the end of a row was missed (owner,
+                2026-11-30) */}
+            <SendAs>
+              <span id="pack-send-as">
+                <Trans>What happens to these designs?</Trans>
+              </span>
+              <div role="radiogroup" aria-labelledby="pack-send-as">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={!publish()}
+                  data-testid="pack-send-drafts"
+                  disabled={!!sending()}
+                  onClick={() => setPublish(false)}
+                >
+                  <Icon name="file-text" size={20} />
+                  <span>
+                    <strong>
+                      <Trans>Keep as drafts</Trans>
+                    </strong>
+                    <small>
+                      <Trans>
+                        Only you see them. Publish them later from the studio.
+                      </Trans>
+                    </small>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={publish()}
+                  data-testid="pack-send-publish"
+                  disabled={!!sending()}
+                  onClick={() => setPublish(true)}
+                >
+                  <Icon name="paper-plane-tilt" size={20} />
+                  <span>
+                    <strong>
+                      <Trans>Publish</Trans>
+                    </strong>
+                    <small>
+                      <Trans>
+                        For everyone to use. You confirm your rights below.
+                      </Trans>
+                    </small>
+                  </span>
+                </button>
+              </div>
+            </SendAs>
             <SettingsRow
               icon={<Icon name={unlimited() ? "crown" : "clock"} size={20} />}
               title={
@@ -594,6 +836,7 @@ export function StudioPack(props: {
                     {chosen().length + counts().sent} / {rows.length}
                   </Count>
                   <Checkbox
+                    box
                     data-testid="pack-all"
                     checked={allOn()}
                     indeterminate={someOn() && !allOn()}
@@ -611,7 +854,13 @@ export function StudioPack(props: {
                     <Card
                       role="listitem"
                       data-off={row.include ? undefined : ""}
-                      data-bad={row.include && problemOf(row) ? "" : undefined}
+                      data-bad={
+                        row.include &&
+                        problemOf(row) &&
+                        problemOf(row) !== "converting"
+                          ? ""
+                          : undefined
+                      }
                       data-sent={row.sent}
                     >
                       <Picture
@@ -632,13 +881,56 @@ export function StudioPack(props: {
                           when={row.url}
                           fallback={<Icon name="image" size={24} />}
                         >
-                          <img src={row.url} alt="" />
+                          {(url) => (
+                            <Show
+                              when={!(row.flash?.over && row.flash.box)}
+                              fallback={
+                                <FlashSpot
+                                  url={url()}
+                                  width={row.width ?? 1}
+                                  height={row.height ?? 1}
+                                  flash={row.flash!}
+                                />
+                              }
+                            >
+                              <Show
+                                when={row.video && row.video !== "ready"}
+                                fallback={
+                                  <img
+                                    src={url()}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                }
+                              >
+                                {/* plays while the pointer rests on it: a
+                                  pack of hundreds never plays all at once */}
+                                <video
+                                  src={url()}
+                                  muted
+                                  loop
+                                  playsinline
+                                  preload="metadata"
+                                  onPointerEnter={(event) =>
+                                    void event.currentTarget
+                                      .play()
+                                      .catch(() => undefined)
+                                  }
+                                  onPointerLeave={(event) =>
+                                    event.currentTarget.pause()
+                                  }
+                                />
+                              </Show>
+                            </Show>
+                          )}
                         </Show>
                         <Look aria-hidden="true">
                           <Icon name="eye" size={16} />
                         </Look>
                         <Pick onClick={(event) => event.stopPropagation()}>
                           <Checkbox
+                            box
                             aria-label={t`Include ${row.name}`}
                             checked={row.include}
                             disabled={!!sending() || row.sent === "sent"}
@@ -700,7 +992,13 @@ export function StudioPack(props: {
                               }
                             >
                               {(problem) => (
-                                <span data-tone="bad">
+                                <span
+                                  data-tone={
+                                    problem() === "converting"
+                                      ? undefined
+                                      : "bad"
+                                  }
+                                >
                                   {problemWords(problem(), row)}
                                 </span>
                               )}
@@ -842,6 +1140,7 @@ export function StudioPack(props: {
               </Show>
               <Confirm>
                 <Checkbox
+                  box
                   checked={rights().confirmed}
                   onChange={(event) =>
                     setRights((now) => ({
@@ -1012,6 +1311,7 @@ export function StudioPack(props: {
                       <LivePreview
                         kind={kindOf(row())}
                         url={row().url!}
+                        video={!!row().video && row().video !== "ready"}
                         place={placeOf(row())}
                         ground="dark"
                         avatar={props.avatar}
@@ -1211,6 +1511,10 @@ const Card = styled("div", {
     border: "1px solid var(--z-border-subtle)",
     background: "var(--z-bg-raised)",
     transition: "opacity 120ms, border-color 120ms",
+    // a pack of hundreds: the cards far off screen are not drawn at all
+    // (their moving pictures stop too); each keeps the size it had
+    contentVisibility: "auto",
+    containIntrinsicSize: "auto 280px",
     "&[data-off]": { opacity: 0.45 },
     "&[data-bad]": { borderColor: "var(--z-danger)" },
     "&[data-sent='sent']": { borderColor: "var(--z-status-success)" },
@@ -1229,6 +1533,67 @@ const Card = styled("div", {
       _focusVisible: { outline: "2px solid var(--z-focus)" },
     },
     "& > button, & > div > button": { width: "100%" },
+  },
+});
+
+/** Drafts or published, as two cards with what each one means */
+const SendAs = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    padding: "14px 16px 16px",
+    "& > span": {
+      fontSize: "14px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+    "& > div": {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+      gap: "8px",
+    },
+    "& button": {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "12px",
+      minWidth: 0,
+      padding: "12px 14px",
+      borderRadius: "var(--z-radius, 10px)",
+      border: "1px solid var(--z-border-subtle)",
+      background: "var(--z-bg-sidebar)",
+      color: "var(--z-fg-primary)",
+      font: "inherit",
+      textAlign: "start",
+      cursor: "pointer",
+      "--z-icon-color": "var(--z-fg-muted)",
+      transition: "border-color 120ms, background-color 120ms",
+      _hover: { borderColor: "var(--z-border-strong, var(--z-fg-muted))" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
+      _disabled: { opacity: 0.5, cursor: "not-allowed" },
+      _phone: { minHeight: "56px" },
+    },
+    "& button[aria-checked='true']": {
+      borderColor: "var(--z-accent-fill)",
+      background:
+        "color-mix(in srgb, var(--z-accent-fill) 12%, var(--z-bg-sidebar))",
+      "--z-icon-color": "var(--z-accent-fill)",
+    },
+    "& button > span": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
+    "& strong": { fontSize: "14px", lineHeight: "20px", fontWeight: 700 },
+    "& small": {
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
 
@@ -1252,7 +1617,7 @@ const Picture = styled("div", {
     backgroundImage:
       "conic-gradient(color-mix(in srgb, var(--z-fg-primary) 6%, transparent) 25%, transparent 0 50%, color-mix(in srgb, var(--z-fg-primary) 6%, transparent) 0 75%, transparent 0)",
     backgroundSize: "16px 16px",
-    "& img": {
+    "& img, & video": {
       maxWidth: "100%",
       maxHeight: "100%",
       objectFit: "contain",

@@ -81,7 +81,7 @@ function changes(
  * Most flashes in any one second, and the span of the seconds over the
  * limit: from the start of the first to the end of the last
  */
-function mostInASecond(list: [number, number][], times: number[]) {
+export function mostInASecond(list: [number, number][], times: number[]) {
   // a flash needs two opposing changes
   const flashes: number[] = [];
   let index = 1;
@@ -95,10 +95,18 @@ function mostInASecond(list: [number, number][], times: number[]) {
   let most = 0;
   let first = Infinity;
   let last = -Infinity;
-  for (const start of flashes) {
-    const count = flashes.filter(
-      (time) => time >= start && time < start + 1000,
-    ).length;
+  // the flashes come in time order: the ones in [start, start + 1 s) are a
+  // window that only moves forward (it was a count of all of them for each
+  // one, which made a long moving file take seconds per file)
+  let end = 0;
+  for (let at = 0; at < flashes.length; at++) {
+    const start = flashes[at];
+    if (end < at) end = at;
+    while (end < flashes.length && flashes[end] < start + 1000) end++;
+    // a flash at the same time as the one before is in this window too
+    let back = at;
+    while (back > 0 && flashes[back - 1] >= start) back--;
+    const count = end - back;
     most = Math.max(most, count);
     if (count > FLASH_LIMIT_PER_SECOND) {
       first = Math.min(first, start);
@@ -189,6 +197,11 @@ export type FlashResult = {
   to: number;
   /** on a light page (white) or a dark one (black) */
   backdrop: "light" | "dark";
+  /**
+   * The box round every flashing cell, as shares of the picture (0 to 1
+   * from its top left corner): what the studio marks on the art
+   */
+  box?: { x: number; y: number; width: number; height: number };
 };
 
 /**
@@ -241,19 +254,45 @@ export function flashResult(
     const thirds = new Set(rows.map(third));
     // within one play of the file (a loop repeats it)
     const inPlay = (time: number) => (playLength ? time % playLength : time);
+    // to a tenth of a second: "1.2 to 2.5 s" finds the moment in an editor
+    const tenths = (ms: number, round: (n: number) => number) =>
+      round(ms / 100) / 10;
     const from = failing.length
-      ? Math.floor(
-          Math.min(...failing.map(({ first }) => inPlay(first))) / 1000,
+      ? tenths(
+          Math.min(...failing.map(({ first }) => inPlay(first))),
+          Math.floor,
         )
       : 0;
     const to = failing.length
-      ? Math.ceil(
+      ? tenths(
           Math.min(
             playLength || Infinity,
             Math.max(...failing.map(({ last }) => last)),
-          ) / 1000,
+          ),
+          Math.ceil,
         )
       : 0;
+    let box: FlashResult["box"];
+    if (failing.length) {
+      let left = Infinity;
+      let top = Infinity;
+      let right = -Infinity;
+      let bottom = -Infinity;
+      for (const { cell } of failing) {
+        const column = cell % stage.columns;
+        const row = Math.floor(cell / stage.columns);
+        left = Math.min(left, column);
+        right = Math.max(right, column + 1);
+        top = Math.min(top, row);
+        bottom = Math.max(bottom, row + 1);
+      }
+      box = {
+        x: left / stage.columns,
+        y: top / stage.rows,
+        width: (right - left) / stage.columns,
+        height: (bottom - top) / stage.rows,
+      };
+    }
     best = {
       area,
       limit: FLASH_AREA_PX,
@@ -268,8 +307,9 @@ export function flashResult(
               : "everywhere"
           : (["top", "middle", "bottom"] as const)[[...thirds][0]],
       from,
-      to: Math.max(to, from + 1),
+      to: Math.max(to, Math.round((from + 0.1) * 10) / 10),
       backdrop: backdrop === "white" ? "light" : "dark",
+      box,
     };
   }
   return best;

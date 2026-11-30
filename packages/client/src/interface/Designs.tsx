@@ -33,7 +33,6 @@ import {
   communityApi,
   communityFramesOpen,
   creatorName,
-  hasOpenPage,
   mayDeleteAny,
   maySeeStudio,
 } from "@revolt/app/interface/settings/user/profile/communityApi";
@@ -56,8 +55,7 @@ import {
 import { OfficialServerLink } from "./OfficialServerLink";
 import { DesignPage } from "./designs/DesignPage";
 import { Dock } from "./designs/Dock";
-import { DesignsHome, WornCard } from "./designs/Home";
-import { CreatorPage, CreatorsScene } from "./designs/Makers";
+import { DesignsHome } from "./designs/Home";
 import { Preview } from "./designs/Preview";
 import { useWearer } from "./designs/Scenes";
 import {
@@ -111,8 +109,6 @@ const CreatorsAdmin = lazy(() =>
  *                            colours, name, community)
  *   /designs/studio          Creator Studio (creators only)
  *   /designs/favourites      the designs you saved
- *   /designs/creators        everyone who published something
- *   /designs/creator/:id     one creator and their work
  *   /designs/frame-guide     how to design a profile frame, and its kit
  */
 
@@ -121,8 +117,6 @@ type View =
   | { page: "wall"; filter: WallFilter }
   | { page: "studio"; path: string[] }
   | { page: "favourites" }
-  | { page: "creators" }
-  | { page: "creator"; id: string }
   | { page: "guide" }
   | { page: "design"; slug: string };
 
@@ -152,23 +146,22 @@ function Gallery() {
     const rest = base && path.startsWith(base) ? path.slice(base.length) : path;
     const [first, second, ...more] = rest.split("/").filter(Boolean);
     if (first && isDesignSlug(first)) return { page: "design", slug: first };
+    // Looks and Community are no kinds of their own any more (owner,
+    // 2026-11-30: every design comes from the community); an old link to
+    // them opens everything
     if (
-      first === "looks" ||
       first === "decorations" ||
       first === "nameplates" ||
       first === "effects" ||
       first === "frames" ||
       first === "colours" ||
-      first === "name" ||
-      first === "community"
+      first === "name"
     )
       return { page: "wall", filter: first };
     if (first === "favourites") return { page: "favourites" };
     if (first === "studio")
       return { page: "studio", path: second ? [second, ...more] : [] };
-    if (first === "creators") return { page: "creators" };
     if (first === "frame-guide") return { page: "guide" };
-    if (first === "creator" && second) return { page: "creator", id: second };
     return { page: "home" };
   });
 
@@ -244,20 +237,6 @@ function Gallery() {
       },
       go: () => go(""),
     },
-    creators: {
-      id: "creators",
-      icon: "paint-brush",
-      get label() {
-        return t`Creators`;
-      },
-      get hint() {
-        return t`The people who make them`;
-      },
-      get on() {
-        return active("creators") || active("creator");
-      },
-      go: () => go("/creators"),
-    },
     favourites: {
       id: "favourites",
       icon: "heart",
@@ -290,7 +269,6 @@ function Gallery() {
 
   const chapters = createMemo((): Chapter[] => [
     chapter.home,
-    chapter.creators,
     ...(isDesignsSite() ? [] : [chapter.favourites]),
     ...(creating() ? [chapter.studio] : []),
   ]);
@@ -307,7 +285,8 @@ function Gallery() {
               list.
             </Trans>
           ),
-          art: isLoggedIn() ? <WornCard /> : undefined,
+          // no picture of you beside it: the page shows what you saved, and
+          // the card floated apart from the title (owner, 2026-11-30)
         }
       : undefined;
 
@@ -318,9 +297,13 @@ function Gallery() {
     (can(perms(), "cosmetics.review") ||
       can(perms(), "cosmetics.manage_creators"));
 
-  /** you, wherever designs are on show */
+  /**
+   * You in what you try on: beside the gallery only. Favourites show only
+   * what was saved (owner, 2026-11-30), the studio and a design's page have
+   * their own previews.
+   */
   const lookShown = () =>
-    !isDesignsSite() && !active("studio") && !active("design");
+    !isDesignsSite() && (active("home") || active("wall"));
 
   return (
     <Base
@@ -389,139 +372,127 @@ function Gallery() {
               narrow one), you in what you try on */}
           <WithLook data-look={lookShown() ? "" : undefined}>
             <Pages>
-              <Switch>
-                <Match when={view().page === "home" || view().page === "wall"}>
-                  <DesignsHome
-                    filter={filter()}
-                    onFilter={(next) => go(next === "all" ? "" : `/${next}`)}
-                    query={query()}
-                    onQuery={setTyped}
-                    version={version()}
-                    onOpen={setOpen}
-                    onDesign={(slug) => go(`/${slug}`)}
-                    onMaker={(id) => go(`/creator/${id}`)}
-                  />
-                </Match>
-
-                <Match
-                  when={
-                    view().page === "studio" &&
-                    !isDesignsSite() &&
-                    permissions.failed()
-                  }
-                >
-                  <Notice
-                    role="alert"
-                    icon="warning-circle"
-                    title={<Trans>Creator Studio couldn't be opened</Trans>}
-                    action={{
-                      label: <Trans>Try again</Trans>,
-                      onClick: permissions.retry,
-                      disabled: permissions.retrying(),
-                    }}
+              {/* each part waits on its own: a part asking the server for
+                  something hid the whole page, its bar and tabs too, for a
+                  moment on every move between the pages (owner, 2026-11-30:
+                  "it refreshes the whole site") */}
+              <Suspense>
+                <Switch>
+                  <Match
+                    when={view().page === "home" || view().page === "wall"}
                   >
-                    <Trans>
-                      We couldn't check your creator rank. Try again in a
-                      moment.
-                    </Trans>
-                  </Notice>
-                </Match>
-
-                <Match
-                  when={
-                    view().page === "studio" && !isDesignsSite() && !perms()
-                  }
-                >
-                  <Notice role="status" title={<Trans>Loading…</Trans>} />
-                </Match>
-
-                <Match
-                  when={
-                    view().page === "studio" &&
-                    creating() &&
-                    maySeeStudio(perms())
-                  }
-                >
-                  {/* a workplace: no sky and no big title, the studio has its own */}
-                  <Suspense>
-                    <CreatorStudio
-                      page
-                      show
-                      onClose={() => go("")}
-                      perms={perms()!}
-                      avatar={wearer.avatar()}
-                      name={wearer.name()}
-                      path={(view() as { path: string[] }).path}
-                      onNavigate={(path) => go(`/studio${path}`)}
-                      onFrameGuide={() => go("/frame-guide")}
-                    />
-                  </Suspense>
-                </Match>
-
-                <Match when={view().page === "guide"}>
-                  <Suspense>
-                    <FrameGuide
-                      onBack={() => go("")}
-                      onUpload={
-                        creating() && !readOnly() && framesOpen()
-                          ? () => go("/studio/new/frames")
-                          : undefined
-                      }
-                    />
-                  </Suspense>
-                </Match>
-
-                <Match when={view().page === "favourites"}>
-                  <Favourites
-                    version={version()}
-                    onOpen={setOpen}
-                    onDesign={(slug) => go(`/${slug}`)}
-                    onBrowse={() => go("")}
-                    onSignIn={() => signedIn()}
-                  />
-                </Match>
-
-                <Match when={view().page === "creators"}>
-                  <CreatorsScene
-                    version={version()}
-                    onStudio={studio()}
-                    paused={readOnly()}
-                    onGallery={() => go("")}
-                    onCreator={(id) => go(`/creator/${id}`)}
-                  />
-                </Match>
-
-                <Match when={view().page === "creator" && view()}>
-                  {(current) => (
-                    <CreatorPage
-                      id={(current() as { id: string }).id}
+                    <DesignsHome
+                      filter={filter()}
+                      onFilter={(next) => go(next === "all" ? "" : `/${next}`)}
+                      query={query()}
+                      onQuery={setTyped}
                       version={version()}
                       onOpen={setOpen}
                       onDesign={(slug) => go(`/${slug}`)}
-                      onBack={() => go("/creators")}
                     />
-                  )}
-                </Match>
+                  </Match>
 
-                <Match when={view().page === "design" && view()}>
-                  {(current) => (
-                    <DesignPage
-                      slug={(current() as { slug: string }).slug}
-                      site={isDesignsSite()}
-                      base={base}
-                      onRoom={(tab) => go(`/${tab}`)}
-                      onCreator={(id) => go(`/creator/${id}`)}
+                  <Match
+                    when={
+                      view().page === "studio" &&
+                      !isDesignsSite() &&
+                      permissions.failed()
+                    }
+                  >
+                    <Notice
+                      role="alert"
+                      icon="warning-circle"
+                      title={<Trans>Creator Studio couldn't be opened</Trans>}
+                      action={{
+                        label: <Trans>Try again</Trans>,
+                        onClick: permissions.retry,
+                        disabled: permissions.retrying(),
+                      }}
+                    >
+                      <Trans>
+                        We couldn't check your creator rank. Try again in a
+                        moment.
+                      </Trans>
+                    </Notice>
+                  </Match>
+
+                  <Match
+                    when={
+                      view().page === "studio" && !isDesignsSite() && !perms()
+                    }
+                  >
+                    <Notice role="status" title={<Trans>Loading…</Trans>} />
+                  </Match>
+
+                  <Match
+                    when={
+                      view().page === "studio" &&
+                      creating() &&
+                      maySeeStudio(perms())
+                    }
+                  >
+                    {/* a workplace: no sky and no big title, the studio has its own */}
+                    <Suspense>
+                      <CreatorStudio
+                        page
+                        show
+                        onClose={() => go("")}
+                        perms={perms()!}
+                        avatar={wearer.avatar()}
+                        name={wearer.name()}
+                        path={(view() as { path: string[] }).path}
+                        onNavigate={(path) => go(`/studio${path}`)}
+                        onFrameGuide={() => go("/frame-guide")}
+                      />
+                    </Suspense>
+                  </Match>
+
+                  <Match when={view().page === "guide"}>
+                    <Suspense>
+                      <FrameGuide
+                        onBack={() => go("")}
+                        onUpload={
+                          creating() && !readOnly() && framesOpen()
+                            ? () => go("/studio/new/frames")
+                            : undefined
+                        }
+                      />
+                    </Suspense>
+                  </Match>
+
+                  <Match when={view().page === "favourites"}>
+                    <Favourites
+                      version={version()}
+                      onOpen={setOpen}
+                      onDesign={(slug) => go(`/${slug}`)}
+                      onBrowse={() => go("")}
+                      onSignIn={() => signedIn()}
                     />
-                  )}
-                </Match>
-              </Switch>
+                  </Match>
+
+                  <Match when={view().page === "design" && view()}>
+                    {(current) => (
+                      <DesignPage
+                        slug={(current() as { slug: string }).slug}
+                        site={isDesignsSite()}
+                        base={base}
+                        onRoom={(tab) => go(`/${tab}`)}
+                      />
+                    )}
+                  </Match>
+                </Switch>
+              </Suspense>
               {/* under the pages, in their column: beside them it took the
                   column of "Your look", which fell under everything
                   (owner, 2026-11-28) */}
               <OfficialServerLink server="designs" />
             </Pages>
             <Show when={lookShown()}>
-              <Dock />
+              {/* your profile card asks the server for your games and the
+                  rest: it waits here, never with the page round it */}
+              <Suspense>
+                <Dock />
+              </Suspense>
             </Show>
           </WithLook>
         </Content>
@@ -537,10 +508,6 @@ function Gallery() {
             onErased={() => {
               setOpen(undefined);
               setVersion((v) => v + 1);
-            }}
-            onCreator={(id) => {
-              setOpen(undefined);
-              go(`/creator/${id}`);
             }}
           />
         )}
@@ -651,7 +618,6 @@ function DesignDialog(props: {
   item: CommunityItem;
   onClose: () => void;
   onChanged: () => void;
-  onCreator: (id: string) => void;
   /** Zrzur staff delete anyone's design; the server checks again */
   mayErase?: boolean;
   onErased?: () => void;
@@ -665,9 +631,24 @@ function DesignDialog(props: {
   const wear = useWearDesign();
   const signedIn = useAccountGate();
 
-  const [details] = createResource(
-    () => props.item._id,
-    (id) => communityApi.details(client(), id),
+  // fetched outside Suspense: as a resource it suspended the page behind the
+  // dialog, which went blank and lost its scroll while this loaded
+  const [details, setDetails] =
+    createSignal<Awaited<ReturnType<typeof communityApi.details>>>();
+  // the design asked for last: an answer for an earlier one is dropped
+  let asked = "";
+  createEffect(
+    on(
+      () => props.item._id,
+      (id) => {
+        asked = id;
+        setDetails(undefined);
+        communityApi
+          .details(client(), id)
+          .then((found) => asked === id && setDetails(found))
+          .catch(() => undefined);
+      },
+    ),
   );
   const item = () => details()?.item ?? props.item;
   const field = () =>
@@ -722,78 +703,80 @@ function DesignDialog(props: {
       error={error()}
     >
       <DetailBody style={designsTokens}>
-        <Info>
-          {/* a creator who is not public has no name and no page to open */}
-          <Show when={details()?.creator}>
-            {(creator) => (
-              <Show
-                when={hasOpenPage(creator())}
-                fallback={<CreatorChip creator={creator()} size={22} verbose />}
-              >
-                <button
-                  type="button"
-                  class="creator"
-                  onClick={() => props.onCreator(item().creator_id)}
-                >
-                  <CreatorChip creator={creator()} size={22} verbose />
-                </button>
-              </Show>
-            )}
-          </Show>
+        {/* who made it: their name opens their profile; a creator who is
+            not public has no name */}
+        <Show when={details()?.creator}>
+          {(creator) => <CreatorChip creator={creator()} size={24} verbose />}
+        </Show>
+
+        {/* the two things people come here for, side by side, one width */}
+        <Show when={!isDesignsSite()}>
           <Buttons>
-            <Show when={!isDesignsSite()}>
-              <Show
-                when={wearing()}
-                fallback={
-                  <button
-                    type="button"
-                    data-primary
-                    disabled={busy()}
-                    onClick={() =>
-                      void run(() => wear(field(), `c:${item()._id}`))
-                    }
-                  >
-                    <Trans>Apply</Trans>
-                  </button>
-                }
-              >
+            <Show
+              when={wearing()}
+              fallback={
                 <button
                   type="button"
+                  data-primary
                   disabled={busy()}
-                  onClick={() => void run(() => wear(field(), undefined))}
+                  onClick={() =>
+                    void run(() => wear(field(), `c:${item()._id}`))
+                  }
                 >
-                  <Trans>Remove</Trans>
+                  <Icon name="sparkle" size={16} />
+                  <Trans>Apply</Trans>
                 </button>
-              </Show>
+              }
+            >
               <button
                 type="button"
-                aria-pressed={isFavourite()}
-                title={
-                  isFavourite()
-                    ? t`Remove from favourites`
-                    : t`Add to favourites`
-                }
-                onClick={() => {
-                  const on = !isFavourite();
-                  setFavourite(on);
-                  void run(() =>
-                    communityApi.favourite(client(), item()._id, on),
-                  ).then(() => error() && setFavourite(!on));
-                }}
+                disabled={busy()}
+                onClick={() => void run(() => wear(field(), undefined))}
               >
-                <Icon name="heart" size={16} filled={isFavourite()} />
-                <Show when={isFavourite()} fallback={<Trans>Save</Trans>}>
-                  <Trans>Saved</Trans>
-                </Show>
+                <Icon name="x" size={16} />
+                <Trans>Remove</Trans>
               </button>
             </Show>
+            <button
+              type="button"
+              aria-pressed={isFavourite()}
+              title={
+                isFavourite() ? t`Remove from favourites` : t`Add to favourites`
+              }
+              onClick={() => {
+                const on = !isFavourite();
+                setFavourite(on);
+                void run(() =>
+                  communityApi.favourite(client(), item()._id, on),
+                ).then(() => error() && setFavourite(!on));
+              }}
+            >
+              <Icon name="heart" size={16} filled={isFavourite()} />
+              <Show when={isFavourite()} fallback={<Trans>Save</Trans>}>
+                <Trans>Saved</Trans>
+              </Show>
+            </button>
+          </Buttons>
+          <Show when={wearing()}>
+            <Hint>
+              <Icon name="check" size={14} />
+              <Trans>
+                You're wearing this. Everyone sees it on your profile.
+              </Trans>
+            </Hint>
+          </Show>
+        </Show>
+
+        {/* the rarer things, small, on a line of their own under a rule */}
+        <Show
+          when={
+            item().creator_id !== client().user?.id ||
+            (props.mayErase && !isDesignsSite())
+          }
+        >
+          <Footer>
             <Show when={item().creator_id !== client().user?.id}>
-              <button
-                type="button"
-                data-quiet
-                data-design-report
-                onClick={report}
-              >
+              <button type="button" data-design-report onClick={report}>
                 <Icon name="flag" size={14} />
                 <Trans>Report</Trans>
               </button>
@@ -801,7 +784,6 @@ function DesignDialog(props: {
             <Show when={props.mayErase && !isDesignsSite()}>
               <button
                 type="button"
-                data-quiet
                 data-danger="true"
                 data-testid="staff-erase"
                 onClick={() => setErasing(true)}
@@ -823,16 +805,8 @@ function DesignDialog(props: {
                 }}
               />
             </Show>
-          </Buttons>
-          <Show when={wearing()}>
-            <small class="hint">
-              <Icon name="check" size={13} />
-              <Trans>
-                You're wearing this. Everyone sees it on your profile.
-              </Trans>
-            </small>
-          </Show>
-        </Info>
+          </Footer>
+        </Show>
       </DetailBody>
     </Dialog>
   );
@@ -886,6 +860,10 @@ const Content = styled("div", {
     // with you beside the pages, the page takes the room for both
     "@container (min-width: 1100px)": {
       "&:has(> [data-look])": { maxWidth: "1680px" },
+    },
+    // a very wide screen (1440p, 4K): more lanes of tiles, not wider margins
+    "@container (min-width: 2200px)": {
+      "&:has(> [data-look])": { maxWidth: "2240px" },
     },
     _phone: { padding: "8px 16px 24px", gap: "16px" },
   },
@@ -943,14 +921,11 @@ const Pages = styled("div", {
 });
 
 const DetailBody = styled("div", {
-  base: { display: "flex", flexDirection: "column", minWidth: 0 },
-});
-
-const Info = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "12px",
+    alignItems: "stretch",
+    gap: "16px",
     minWidth: 0,
     "& .creator": {
       alignSelf: "flex-start",
@@ -959,46 +934,50 @@ const Info = styled("div", {
       background: "none",
       font: "inherit",
       cursor: "pointer",
-    },
-    "& p": {
-      margin: 0,
-      fontSize: "14px",
-      lineHeight: "20px",
-      color: "var(--z-fg-secondary)",
-      textAlign: "start",
-      whiteSpace: "pre-wrap",
-    },
-    "& .hint": {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "8px",
-      fontSize: "13px",
-      color: "var(--z-fg-muted)",
-      "--z-icon-color": "var(--z-designs-status-online)",
+      borderRadius: "999px",
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
     },
   },
 });
 
-const Buttons = styled("div", {
+const Hint = styled("small", {
   base: {
     display: "flex",
-    flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
-    marginTop: "4px",
+    marginTop: "-6px",
+    fontSize: "13px",
+    lineHeight: "18px",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "var(--z-designs-status-online)",
+  },
+});
+
+/** Apply and Save: two buttons of one size filling the row */
+const Buttons = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))",
+    gap: "8px",
     "& button": {
       display: "inline-flex",
       alignItems: "center",
+      justifyContent: "center",
       gap: "8px",
-      height: "40px",
+      minWidth: 0,
+      height: "44px",
       paddingInline: "16px",
       border: "1px solid var(--z-designs-edge)",
       borderRadius: "var(--z-shape-button, 10px)",
       background: "var(--z-designs-button)",
       color: "var(--z-fg-primary)",
       font: "inherit",
-      fontSize: "14px",
+      fontSize: "15px",
       fontWeight: 600,
+      whiteSpace: "nowrap",
       cursor: "pointer",
       "--z-icon-color": "currentColor",
       transition: "background-color 120ms cubic-bezier(0.2, 0, 0, 1)",
@@ -1008,10 +987,9 @@ const Buttons = styled("div", {
         outline: "2px solid var(--z-focus)",
         outlineOffset: "2px",
       },
-      _phone: { height: "44px" },
     },
     "& button[data-primary]": {
-      border: "none",
+      borderColor: "transparent",
       color: "var(--z-designs-on-pink)",
       background: "var(--z-designs-fill)",
       _hover: { background: "var(--z-designs-fill-hover)" },
@@ -1020,14 +998,53 @@ const Buttons = styled("div", {
     "& button[aria-pressed='true']": {
       "--z-icon-color": "var(--z-designs-pink)",
     },
-    "& button[data-quiet]": {
+  },
+});
+
+/** Report and Delete for everyone: quiet links under a hairline */
+const Footer = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "4px 16px",
+    paddingTop: "12px",
+    borderTop: "1px solid var(--z-designs-edge)",
+    "& button": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      height: "32px",
+      marginInline: "-8px",
+      paddingInline: "8px",
       border: "none",
+      borderRadius: "8px",
       background: "transparent",
       color: "var(--z-fg-muted)",
-      paddingInline: "8px",
+      font: "inherit",
+      fontSize: "13px",
+      fontWeight: 600,
+      cursor: "pointer",
+      "--z-icon-color": "currentColor",
+      _hover: {
+        color: "var(--z-fg-primary)",
+        background: "var(--z-designs-button)",
+      },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
     },
-    "& button[data-danger='true']": { color: "var(--z-danger)" },
-    "& small": { fontSize: "13px", color: "var(--z-fg-muted)" },
+    // alone on its line it still keeps to the start
+    "& button:only-child": { marginInlineEnd: "auto" },
+    "& button[data-danger='true']": {
+      color: "var(--z-danger)",
+      _hover: {
+        color: "var(--z-danger)",
+        background: "color-mix(in srgb, var(--z-danger) 12%, transparent)",
+      },
+    },
   },
 });
 

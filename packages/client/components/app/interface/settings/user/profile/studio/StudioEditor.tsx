@@ -66,7 +66,7 @@ import {
   needsRedraw,
   renderFit,
 } from "./fit";
-import { checkFlashing } from "./flashCheck";
+import { checkFlashingAside } from "./flashPool";
 import { frameCover, frameCoverOfFrames, isFrameSize } from "./frameCheck";
 import { downloadFrameKit } from "./frameKit";
 import { framePictures } from "./framePictures";
@@ -74,6 +74,7 @@ import {
   Actions,
   Callout,
   Crumbs,
+  FlashSpot,
   Page,
   PageHead,
   Panel,
@@ -635,7 +636,9 @@ export function StudioEditor(props: {
   let moving: { file: File; bytes: ArrayBuffer } | undefined;
   async function flashCheckFor(picked: File, bytes: ArrayBuffer) {
     const type = kind() ?? "decorations";
-    const flash = await checkFlashing(bytes, picked.type, type);
+    // in a worker, so the editor stays smooth; a copy, as the bytes are
+    // kept to check again when the type changes
+    const flash = await checkFlashingAside(bytes.slice(0), picked.type, type);
     // another file or type picked meanwhile
     if (file() !== picked || (kind() ?? "decorations") !== type) return;
     setFacts((known) => (known ? { ...known, flash } : known));
@@ -1677,6 +1680,25 @@ export function StudioEditor(props: {
             )}
           </For>
         </SpecList>
+        {/* where and when it flashes, marked on the art itself */}
+        <Show
+          when={
+            facts()?.flash?.box &&
+            checks().some(
+              (check) => check.id === "flash" && check.state !== "ok",
+            ) &&
+            (fitted() ?? original())
+          }
+        >
+          <FlashBox>
+            <FlashSpot
+              url={(fitted() ?? original())!}
+              width={facts()!.width || 1}
+              height={facts()!.height || 1}
+              flash={facts()!.flash!}
+            />
+          </FlashBox>
+        </Show>
         <Show when={advice()}>
           <p data-testid="studio-advice">{advice()}</p>
         </Show>
@@ -2112,5 +2134,18 @@ const Keys = styled("div", {
       color: "var(--z-fg-secondary)",
     },
     _phone: { display: "none" },
+  },
+});
+
+/** The art with its flashing part marked, under the file check */
+const FlashBox = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    height: "220px",
+    marginTop: "12px",
+    padding: "8px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "var(--z-bg-sidebar)",
   },
 });
