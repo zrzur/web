@@ -1,4 +1,4 @@
-import { For, JSX, Show } from "solid-js";
+import { For, JSX, Show, createUniqueId } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -16,26 +16,12 @@ import { useModals } from "@revolt/modal";
 import { Button } from "@revolt/ui";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
-import { type IconName, Icon } from "@revolt/ui/icons/Icon";
+import { Icon } from "@revolt/ui/icons/Icon";
+import { type PerkArtName, PerkArt } from "@revolt/ui/icons/PerkArt";
 
 import { useSettingsNavigation } from "../../Settings";
 
 import { TestModeNotice, billingNoticeShown } from "./TestModeNotice";
-
-/** The colour of a perk's tile, from Zrzur's palette */
-function perkHue(icon: string, index: number) {
-  const byIcon: Record<string, string> = {
-    "text-aa": "#FF5BA8",
-    "upload-simple": "#64A9FF",
-    "monitor-arrow-up": "#A890FF",
-    "chats-circle": "#6FE0C4",
-    feather: "#E0A93A",
-    "seal-check": "#D92654",
-    "shield-check": "#3FB68B",
-  };
-  const fallback = ["#FF5BA8", "#64A9FF", "#A890FF", "#E0A93A", "#D92654"];
-  return byIcon[icon] ?? fallback[index % fallback.length];
-}
 
 /**
  * Zrzur Plus, the one member subscription: what it gives (every line
@@ -72,6 +58,8 @@ export function PlusPage() {
     tenure()
       .filter((step) => months() >= step.months)
       .at(-1)?.months;
+  const currentArt = () =>
+    tenure().find((step) => step.months === currentStep())?.art ?? "plus";
   const yearPrice = () =>
     formatPrice(plusYear()?.price ?? 0, plans().currency, locale());
   const mb = (bytes: number) => formatMegabytes(bytes, locale());
@@ -82,39 +70,47 @@ export function PlusPage() {
   const subscription = () => billingOverview()?.plus;
 
   const perks = (): {
-    icon: IconName | "feather";
+    icon: PerkArtName | "feather";
+    hue: string;
     title: string;
   }[] => [
     {
-      icon: "text-aa",
+      icon: "scroll",
+      hue: "#FF5BA8",
       title: t`${plans().plus.message_length} character messages`,
     },
     {
-      icon: "upload-simple",
+      icon: "plane",
+      hue: "#64A9FF",
       title: t`${mb(plans().plus.attachments)} uploads`,
     },
     {
-      icon: "monitor-arrow-up",
+      icon: "screen",
+      hue: "#A890FF",
       title: t`${stream(plans().plus)} screen share`,
     },
     ...(plans().hq_lounge
       ? [
           {
-            icon: "chats-circle" as IconName,
+            icon: "chats" as PerkArtName,
+            hue: "#6FE0C4",
             title: t`The Feather lounge in Zrzur HQ`,
           },
         ]
       : []),
     {
       icon: "feather",
+      hue: "#E0A93A",
       title: t`${plans().plus_free_supercharges} free Wing`,
     },
     {
-      icon: "seal-check",
+      icon: "seal",
+      hue: "#D92654",
       title: t`Feather badge`,
     },
     {
-      icon: "shield-check",
+      icon: "shield",
+      hue: "#3FB68B",
       title: t`Priority review`,
     },
   ];
@@ -170,8 +166,6 @@ export function PlusPage() {
       ),
     },
   ];
-
-
 
   const status = () => {
     const sub = subscription();
@@ -247,7 +241,7 @@ export function PlusPage() {
             }
           >
             <ActiveLine>
-              <Icon name="check-circle" size={18} />
+              <DrawnFeather art={currentArt()} size={30} />
               <span>
                 <Trans>You have Zrzur Feather</Trans>
               </span>
@@ -271,23 +265,22 @@ export function PlusPage() {
             </Actions>
           </Show>
         </HeroBottom>
+        <InkStroke />
       </Hero>
 
       <Perks>
         <For each={perks()}>
-          {(perk, index) => (
+          {(perk) => (
             <Perk>
               <PerkHead>
-                <PerkMark
-                  aria-hidden="true"
-                  data-feather={perk.icon === "feather"}
-                  style={{ "--hue": perkHue(perk.icon, index()) }}
-                >
+                <PerkMark aria-hidden="true" style={{ "--hue": perk.hue }}>
                   <Show
                     when={perk.icon === "feather"}
-                    fallback={<Icon name={perk.icon as IconName} size={18} />}
+                    fallback={
+                      <PerkArt name={perk.icon as PerkArtName} size={38} />
+                    }
                   >
-                    <DrawnFeather tone="gold" size={28} />
+                    <DrawnFeather tone="gold" size={38} />
                   </Show>
                 </PerkMark>
                 <PerkTitle>{perk.title}</PerkTitle>
@@ -307,6 +300,10 @@ export function PlusPage() {
               <li
                 data-reached={months() >= step.months}
                 data-current={currentStep() === step.months}
+                data-next={
+                  tenure().find((next) => next.months > months())?.months ===
+                  step.months
+                }
               >
                 <DrawnFeather art={step.art} size={44} />
                 <span>{step.label()}</span>
@@ -442,11 +439,54 @@ const Hero = styled("section", {
     display: "flex",
     flexDirection: "column",
     gap: "18px",
-    padding: "8px 4px 26px",
-    // one fine crimson line, fading out, between the top and the perks
-    borderBottom: "1px solid transparent",
-    borderImage:
-      "linear-gradient(90deg, var(--z-premium), transparent 70%) 1",
+    padding: "8px 4px 0",
+  },
+});
+
+/**
+ * One stroke of crimson ink under the top, as a quill leaves it: a drop
+ * where the nib lands, full in the middle, thinning out to nothing
+ */
+function InkStroke() {
+  const id = `ink${createUniqueId().replace(/[^A-Za-z0-9_-]/g, "")}`;
+  return (
+    <InkLine aria-hidden="true">
+      <svg viewBox="0 0 600 12" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF6B8E" />
+            <stop offset=".35" stop-color="#D92654" />
+            <stop offset="1" stop-color="#D92654" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M6 6.4C40 3.6 120 3.9 260 4.9C390 5.8 500 6.2 600 6.1C500 6.5 390 7 260 7.4C120 7.9 40 8.6 6 6.4Z"
+          fill={`url(#${id})`}
+        />
+      </svg>
+      <span />
+    </InkLine>
+  );
+}
+
+const InkLine = styled("div", {
+  base: {
+    position: "relative",
+    height: "12px",
+    marginTop: "4px",
+    "& svg": { display: "block", width: "100%", height: "12px" },
+    // the drop where the nib first touched
+    "& span": {
+      position: "absolute",
+      insetInlineStart: 0,
+      top: "3px",
+      width: "6px",
+      height: "6px",
+      borderRadius: "50%",
+      background:
+        "radial-gradient(circle at 35% 35%, #FF9AB0, #D92654 60%, #8A0F31)",
+    },
+    _rtl: { "& svg": { transform: "scaleX(-1)" } },
   },
 });
 
@@ -540,7 +580,10 @@ const ActiveLine = styled("div", {
     fontWeight: 600,
     color: "var(--z-fg-primary)",
     "--z-icon-color": "var(--z-premium-text)",
-    "& svg": { color: "var(--z-premium-text)" },
+    "& svg": {
+      filter:
+        "drop-shadow(0 3px 8px color-mix(in srgb, var(--z-premium) 40%, transparent))",
+    },
   },
 });
 
@@ -590,11 +633,14 @@ const Perks = styled("div", {
 
 const Perk = styled("div", {
   base: {
+    "&:hover svg": { transform: "rotate(-6deg) translateY(-2px)" },
+    "@media (prefers-reduced-motion: reduce)": {
+      "&:hover svg": { transform: "none" },
+    },
     display: "flex",
     flexDirection: "column",
     gap: "14px",
-    padding: "14px 0",
-    borderBottom: "1px solid var(--z-border-subtle)",
+    padding: "10px 0",
   },
 });
 
@@ -614,13 +660,13 @@ const PerkMark = styled("div", {
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: "28px",
-    height: "28px",
-    color: "var(--hue)",
-    "--z-icon-color": "var(--hue)",
-    "& svg": {
-      filter: "drop-shadow(0 0 10px color-mix(in srgb, var(--hue) 45%, transparent))",
-    },
+    width: "44px",
+    height: "44px",
+    // a soft glow of the perk's own colour behind its drawing
+    background:
+      "radial-gradient(closest-side, color-mix(in srgb, var(--hue) 22%, transparent), transparent)",
+    transition: "transform .25s ease",
+    "& svg": { transition: "transform .25s ease" },
   },
 });
 
@@ -670,16 +716,51 @@ const Journey = styled("section", {
       textAlign: "center",
     },
     "& li svg": {
-      filter: "grayscale(1) brightness(.7)",
-      opacity: 0.5,
+      position: "relative",
+      zIndex: 1,
       transition: "filter .3s ease, opacity .3s ease, transform .3s ease",
     },
+    // feathers not reached yet are only sketched in ink
+    "& li[data-reached=false] svg *": {
+      fill: "none !important",
+      stroke: "var(--z-fg-muted) !important",
+      strokeWidth: ".55px !important",
+      strokeOpacity: ".55 !important",
+      filter: "none !important",
+    },
+    "& li[data-reached=false] svg": { opacity: 0.75 },
+    "& li[data-next=true] svg *": { strokeOpacity: ".9 !important" },
+    // the ink trail from one feather to the next
+    "& li:not(:first-child)::before": {
+      content: '""',
+      position: "absolute",
+      top: "21px",
+      insetInlineEnd: "calc(50% + 26px)",
+      width: "calc(100% + 8px - 52px)",
+      borderTop:
+        "1.5px dashed color-mix(in srgb, var(--z-fg-muted) 50%, transparent)",
+    },
+    "& li[data-reached=true]:not(:first-child)::before": {
+      borderTop: "none",
+      height: "2px",
+      borderRadius: "2px",
+      background: "linear-gradient(90deg, #D92654, #FF6B8E)",
+    },
+    _rtl: {
+      "& li[data-reached=true]:not(:first-child)::before": {
+        background: "linear-gradient(270deg, #D92654, #FF6B8E)",
+      },
+    },
+    "@media (max-width: 600px)": {
+      "& li:nth-child(4)::before": { display: "none" },
+    },
     "& li[data-reached=true]": { color: "var(--z-fg-secondary)" },
-    "& li[data-reached=true] svg": { filter: "none", opacity: 1 },
+    "& li[data-next=true]": { color: "var(--z-fg-secondary)" },
     "& li[data-current=true]": { color: "var(--z-premium-text)" },
     "& li[data-current=true] svg": {
       transform: "translateY(-3px) scale(1.12)",
-      filter: "drop-shadow(0 6px 14px color-mix(in srgb, var(--z-premium) 45%, transparent))",
+      filter:
+        "drop-shadow(0 6px 14px color-mix(in srgb, var(--z-premium) 45%, transparent))",
     },
     "& li:hover svg": { transform: "translateY(-3px)" },
   },
