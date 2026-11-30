@@ -35088,3 +35088,309 @@ msgstr "اللغات من اليمين لليسار تعرضه معكوسًا"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "One play, no flashing"
 msgstr "يُعرض مرة واحدة، بلا وميض"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "A first message from someone who is not your friend always waits in your requests until you accept it."
+msgstr "أول رسالة من شخص ليس صديقك تنتظر دائمًا في طلبات المراسلة حتى تقبلها."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "A first message from someone who is not your friend waits in your requests until you accept it. Off: it goes straight to your conversations."
+msgstr "أول رسالة من شخص ليس صديقك تنتظر في طلبات المراسلة حتى تقبلها. عند الإيقاف: تصل مباشرة إلى محادثاتك."
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+msgstr "ملف ZIP تنزّله من هنا. تصلك رسالة بريد إلكتروني عندما يجهز، ويبقى متاحًا 7 أيام. مرة واحدة كل 24 ساعة."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "About, banner, links, interests, linked accounts and the other sections. Others see your name and picture only."
+msgstr "النبذة والغلاف والروابط والاهتمامات والحسابات المرتبطة وباقي الأقسام. يرى الآخرون اسمك وصورتك فقط."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Also sends the sound of what you share, where the browser allows it."
+msgstr "يرسل صوت ما تشاركه أيضًا، حيث يسمح المتصفح بذلك."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Animations play only on strong devices. This device is not strong enough, so they stay off."
+msgstr "تعمل الحركات على الأجهزة القوية فقط. هذا الجهاز ليس قويًا بما يكفي، فتبقى متوقفة."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Animations play only on strong devices. This device is strong enough, so they play."
+msgstr "تعمل الحركات على الأجهزة القوية فقط. هذا الجهاز قوي بما يكفي، فهي تعمل."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App version:"
+msgstr "إصدار التطبيق:"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Automatic volume"
+msgstr "ضبط مستوى الصوت تلقائيًا"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "Available until <0/>. Then the file is deleted."
+msgstr "متاح حتى <0/>. بعدها يُحذف الملف."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Because you are under 18 or have not given your age, some choices stay narrower than for adults. The server keeps them that way, whatever is saved."
+msgstr "لأن عمرك أقل من 18 عامًا أو لم تذكر عمرك، تبقى بعض الخيارات أضيق مما هي للبالغين. ويُبقيها زرزور كذلك مهما كان المحفوظ."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Before each share, choose the quality, what you share and the sound. Off: the choices above are used."
+msgstr "قبل كل مشاركة، اختر الجودة وما تشاركه والصوت. عند الإيقاف: تُستخدم الخيارات أعلاه."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Camera preview"
+msgstr "معاينة الكاميرا"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Camera test"
+msgstr "اختبار الكاميرا"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Check your camera"
+msgstr "افحص كاميرتك"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Compare the noise filters"
+msgstr "قارن بين مرشّحات الضوضاء"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Evens out your volume when you move closer to the microphone or away from it."
+msgstr "يوازن مستوى صوتك عندما تقترب من الميكروفون أو تبتعد عنه."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Filters keyboard, fan and other steady noise on your device."
+msgstr "يرشّح صوت لوحة المفاتيح والمروحة وغيرها من الضوضاء الثابتة على جهازك."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "For music or an instrument: your microphone is sent in stereo at 128 kbps or more, with noise suppression, echo cancellation, automatic volume and the input gate turned off. Leave it off for talking."
+msgstr "للموسيقى أو العزف على آلة: يُرسل صوت الميكروفون بصوت مجسّم بمعدل 128 كيلوبت/ث أو أكثر، مع إيقاف كتم الضوضاء وإلغاء الصدى وضبط الصوت التلقائي وبوابة الإدخال. اتركه متوقفًا للكلام."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends and people you share a server or group with see it. To look offline to everyone, set your status to Invisible."
+msgstr "يراه أصدقاؤك ومن تشاركهم سيرفرًا أو مجموعة. لتظهر غير متصل للجميع، اجعل حالتك «مخفي»."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear yourself"
+msgstr "اسمع صوتك"
+
+#: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+msgid "How loud everyone in a call sounds to you."
+msgstr "مدى ارتفاع صوت الجميع في المكالمة عندك."
+
+#: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+msgid "How loud your microphone is before it is sent. Above 100% boosts a quiet microphone."
+msgstr "مدى ارتفاع صوت ميكروفونك قبل إرساله. ما فوق 100% يقوّي الميكروفون الخافت."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Keeps others from hearing themselves when you use speakers instead of headphones."
+msgstr "يمنع الآخرين من سماع أصواتهم عندما تستخدم مكبرات الصوت بدل السماعات."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Make my account private"
+msgstr "اجعل حسابي خاصًا"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Make private"
+msgstr "اجعله خاصًا"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Media from other sites"
+msgstr "وسائط من مواقع أخرى"
+
+#: components/app/interface/settings/user/Privacy.tsx
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Message requests"
+msgstr "طلبات المراسلة"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone level"
+msgstr "مستوى الميكروفون"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Music mode"
+msgstr "وضع الموسيقى"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Not available on this server yet."
+msgstr "غير متاح بعد."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Not shared."
+msgstr "لا تتم مشاركته."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Off while music mode is on."
+msgstr "متوقف ما دام وضع الموسيقى مفعّلًا."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only friends and people you share a server or group with can see anything of you. These settings narrow that further."
+msgstr "لا يرى أي شيء منك إلا أصدقاؤك ومن تشاركهم سيرفرًا أو مجموعة. وهذه الإعدادات تضيّق ذلك أكثر."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only friends can message you or add you to groups and see your profile and what you have in common; only people you share a server or group with can send you a friend request; your activity is not shared. You can still change each setting below."
+msgstr "الأصدقاء فقط يستطيعون مراسلتك وإضافتك إلى المجموعات ورؤية ملفك الشخصي وما تشتركون فيه؛ ولا يرسل إليك طلب صداقة إلا من تشاركه سيرفرًا أو مجموعة؛ ولا يُشارك نشاطك. ويمكنك تغيير كل إعداد أدناه على حدة."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only friends can start a direct message with you. Anyone you write to first can reply."
+msgstr "الأصدقاء فقط يستطيعون بدء رسالة خاصة معك. ويستطيع الرد كل من تراسله أنت أولًا."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only people you share a server or group with, because you are under 18 or have not given your age."
+msgstr "فقط من تشاركهم سيرفرًا أو مجموعة، لأن عمرك أقل من 18 عامًا أو لم تذكر عمرك."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Plays your microphone back live, with the settings above, the way others hear you in a call. Use headphones, or your speakers will echo. Nothing is recorded or sent."
+msgstr "يُسمعك صوت ميكروفونك مباشرة بالإعدادات أعلاه، كما يسمعك الآخرون في المكالمة. استخدم سماعات، وإلا ستُحدث مكبرات الصوت صدى. لا يُسجَّل شيء ولا يُرسل."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Private account"
+msgstr "الحساب الخاص"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Server and group members"
+msgstr "أعضاء السيرفرات والمجموعات"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Server version:"
+msgstr "إصدار السيرفر:"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Share sound"
+msgstr "مشاركة الصوت"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared with friends and server members."
+msgstr "تتم مشاركته مع الأصدقاء وأعضاء السيرفرات."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared with your friends only."
+msgstr "تتم مشاركته مع أصدقائك فقط."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Shows the chosen camera as others see it in a call. Nothing is recorded or sent."
+msgstr "يعرض الكاميرا المختارة كما يراها الآخرون في المكالمة. لا يُسجَّل شيء ولا يُرسل."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Standard"
+msgstr "عادي"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Suggest a feature"
+msgstr "اقترح ميزة"
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Suggest a feature or send feedback"
+msgstr "اقترح ميزة أو أرسل ملاحظاتك"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+#: components/modal/modals/ScreenShareSettings.tsx
+msgid "Tells the video encoder what to favour: crisp letters and lines for text and slides, smooth movement for video and games."
+msgstr "يخبر مُرمّز الفيديو بما يجب أن يُفضّله: حروف وخطوط واضحة للنصوص والشرائح، وحركة سلسة للفيديو والألعاب."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The camera could not be opened. Check that the browser may use it and that no other app holds it."
+msgstr "تعذّر فتح الكاميرا. تأكد من أن المتصفح مسموح له باستخدامها وأن تطبيقًا آخر لا يستخدمها."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "The default. Menus, windows and pages appear at once. On a phone, sheets still slide up, so you can see where they came from."
+msgstr "الإعداد الافتراضي. تظهر القوائم والنوافذ والصفحات فورًا. وعلى الهاتف تبقى النوافذ السفلية تنزلق للأعلى لتعرف من أين جاءت."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "The friends, servers and groups you share with someone."
+msgstr "الأصدقاء والسيرفرات والمجموعات التي تشترك فيها مع شخص ما."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be opened. Check that the browser may use it."
+msgstr "تعذّر فتح الميكروفون. تأكد من أن المتصفح مسموح له باستخدامه."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "These settings aren't available right now."
+msgstr "هذه الإعدادات غير متاحة الآن."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "This is the picture others see in a call: {0}. Nothing is recorded or sent."
+msgstr "هذه هي الصورة التي يراها الآخرون في المكالمة: {0}. لا يُسجَّل شيء ولا يُرسل."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Two-factor setup cancelled."
+msgstr "أُلغي إعداد التحقق بخطوتين."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Up to {0}. Higher quality needs a faster upload."
+msgstr "حتى {0}. الجودة الأعلى تحتاج إلى سرعة رفع أكبر."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "What you are doing"
+msgstr "ما تفعله الآن"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "What you have in common"
+msgstr "ما تشتركون فيه"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Whether you are online"
+msgstr "ظهورك متصلًا"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can reach you"
+msgstr "من يستطيع الوصول إليك"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can see you"
+msgstr "من يستطيع رؤيتك"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can send you friend requests"
+msgstr "من يستطيع إرسال طلبات صداقة إليك"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can start a direct message with you. Anyone you write to first can always reply."
+msgstr "من يستطيع بدء رسالة خاصة معك. ويستطيع الرد دائمًا كل من تراسله أنت أولًا."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Without Feather you stream up to {0}; Zrzur Feather allows {1}. A server with enough Wings raises it for everyone in its calls, and you can choose that when you share."
+msgstr "بدون «ريشة» تبث حتى {0}؛ و«ريشة زرزور» تتيح {1}. والسيرفر الذي لديه ما يكفي من «الأجنحة» يرفعها للجميع في مكالماته، ويمكنك اختيار ذلك عند المشاركة."
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "راسل فريق زرزور. يقرأ رسالتك أشخاص حقيقيون، وتصلك الإجابة في «التواصل مع الدعم»."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "You can always send requests yourself, whatever you choose."
+msgstr "يمكنك دائمًا إرسال الطلبات بنفسك، أيًّا كان اختيارك."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You can't sign in until support turns your account back on. Your data is kept."
+msgstr "لن تتمكن من تسجيل الدخول حتى يعيد الدعم تفعيل حسابك. وتبقى بياناتك محفوظة."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You own servers. Delete them or give them to someone else first, then you can delete your account."
+msgstr "أنت تملك سيرفرات. احذفها أو انقل ملكيتها إلى شخص آخر أولًا، ثم يمكنك حذف حسابك."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your account is private"
+msgstr "حسابك خاص"
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+msgid "Your browser blocked playback. Tap or click the page once, then try again."
+msgstr "منع متصفحك التشغيل. انقر على الصفحة مرة واحدة ثم حاول مجددًا."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Your browser's own filter. Light, but how well it works depends on the browser."
+msgstr "مرشّح المتصفح نفسه. خفيف، لكن جودته تعتمد على المتصفح."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Your microphone is sent as it is."
+msgstr "يُرسل صوت ميكروفونك كما هو."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your profile"
+msgstr "ملفك الشخصي"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Zrzur Feather lets you stream up to {0}. Higher quality needs a faster upload."
+msgstr "«ريشة زرزور» تتيح لك البث حتى {0}. الجودة الأعلى تحتاج إلى سرعة رفع أكبر."
+
+#: components/i18n/errors.tsx
+msgid "This person's privacy settings don't let you send them a friend request."
+msgstr "إعدادات الخصوصية لدى هذا الشخص لا تسمح لك بإرسال طلب صداقة إليه."

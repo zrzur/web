@@ -152,7 +152,10 @@ export function MyData() {
           description={
             <Switch
               fallback={
-                <Trans>A ZIP file, sent by e-mail. Once every 24 hours.</Trans>
+                <Trans>
+                  A ZIP file you download here. An e-mail tells you when it is
+                  ready; it is kept for 7 days. Once every 24 hours.
+                </Trans>
               }
             >
               <Match when={info()?.status === "pending"}>
@@ -213,12 +216,11 @@ export function MyData() {
             icon={<Icon name="download-simple" size={20} />}
             title={<Trans>Your copy is ready</Trans>}
             description={
-              <>
-                <Trans>Available until</Trans>{" "}
-                <Time value={info()?.expires_at ?? ""} format="datetime" />
-                {". "}
-                <Trans>Then the file is deleted.</Trans>
-              </>
+              <Trans>
+                Available until{" "}
+                <Time value={info()?.expires_at ?? ""} format="datetime" />.
+                Then the file is deleted.
+              </Trans>
             }
             control={() => (
               <Button

@@ -366,6 +366,9 @@ export function useError() {
       if ((err.type as string) === "DirectMessagesRestricted") {
         return t`This person's privacy settings don't let you message them. Try sending a friend request.`;
       }
+      if ((err.type as string) === "FriendRequestsRestricted") {
+        return t`This person's privacy settings don't let you send them a friend request.`;
+      }
       if ((err.type as string) === "GroupInvitesRestricted") {
         return t`This person's privacy settings don't let you add them to group chats.`;
       }

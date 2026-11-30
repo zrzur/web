@@ -4,6 +4,7 @@ import { useInstance } from "@revolt/instance";
 import { useState } from "@revolt/state";
 import { Column } from "@revolt/ui";
 
+import { CameraTestOptions } from "./CameraTestOptions";
 import { GameKeysOptions } from "./GameKeysOptions";
 import { InputSensitivityOptions } from "./InputSensitivityOptions";
 import { MicTestOptions } from "./MicTestOptions";
@@ -30,6 +31,9 @@ export function VoiceSettings() {
       </Show>
       <VoiceProcessingOptions />
       <MicTestOptions />
+      <Show when={limits().video}>
+        <CameraTestOptions />
+      </Show>
       <SoundboardOptions />
       <Show when={limits().video}>
         <ScreenShareOptions />

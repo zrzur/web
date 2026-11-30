@@ -202,7 +202,7 @@ const What = styled("div", {
 const Test = styled("span", {
   base: {
     padding: "0 6px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     fontSize: "10px !important",
     fontWeight: 700,
     color: "var(--z-status-warning, #F3B96B) !important",

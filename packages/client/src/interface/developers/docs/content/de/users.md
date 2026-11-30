@@ -8,6 +8,7 @@ Ein Bot sieht, was Mitglieder desselben Servers sehen: Benutzernamen, Anzeigenam
 
 - `GET /users/{target}` liefert einen Benutzer, den der Bot sehen kann (gemeinsamer Server oder Direktnachricht).
 - `GET /users/{target}/profile` kann abgelehnt werden (`403`), wenn das Profil für den Bot nicht sichtbar ist.
+- Eine Person kann ihr Profil und ihre Gemeinsamkeiten mit anderen auf Freunde oder auf sich selbst beschränken. Dann antwortet `GET /users/{target}/profile` mit einem leeren Profil (alle Bereiche ausgeblendet) und `GET /users/{target}/mutual` mit leeren Listen. Bots sind nie Freunde, sie bekommen also die leere Antwort, sobald eine Person das eingeschränkt hat.
 - Freunde und Blockierungen sind nur für Menschen. Jeder dieser Endpunkte lehnt Bots mit `IsBot` ab.
 - `official` kennzeichnet ein Konto, das Zrzur betreibt, und `official_names` enthält seinen Namen pro Sprache (`ar`, `en`, `de`, mit `display_name` als Rückfall). `official_bot` kennzeichnet einen Bot, den Zrzur selbst betreibt. Antworten, Reaktionen, Anpinnen und Melden lehnt ein offizielles Konto mit `403 OfficialAccount` ab.
 

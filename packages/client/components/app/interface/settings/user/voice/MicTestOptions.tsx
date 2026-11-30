@@ -3,9 +3,12 @@ import { For, Show, createSignal, onCleanup } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { audioCaptureFor } from "@revolt/rtc/audioQuality";
 import {
   MIC_TEST_SECONDS,
+  captureConstraints,
   filterTake,
+  listenLive,
   playTake,
   recordMic,
   takeLevels,
@@ -22,13 +25,59 @@ type Version = {
 };
 
 /**
- * Microphone test: record a few seconds, then hear the take as it is and as
- * each on-device noise filter would send it in a call, with how much
- * quieter the background got. Nothing leaves the device.
+ * Microphone test. Hear yourself live, captured and filtered exactly as a
+ * call would send you, with a level meter; or record a few seconds and
+ * compare the take as it is with each on-device noise filter. Nothing
+ * leaves the device.
  */
 export function MicTestOptions() {
   const { voice } = useState();
   const { t } = useLingui();
+
+  // live check: what a call would send, played back right away
+  const [live, setLive] = createSignal<"off" | "starting" | "on" | "failed">(
+    "off",
+  );
+  const [liveLevel, setLiveLevel] = createSignal(-100);
+  let stopLive: (() => void) | undefined;
+  onCleanup(() => stopLive?.());
+
+  async function toggleLive() {
+    if (live() === "on" || live() === "starting") {
+      stopLive?.();
+      stopLive = undefined;
+      setLive("off");
+      setLiveLevel(-100);
+      return;
+    }
+    stopPlayback?.();
+    abort?.abort();
+    setLive("starting");
+    const music = voice.highQualityAudio;
+    try {
+      const stop = await listenLive({
+        constraints: captureConstraints(audioCaptureFor(voice, music)),
+        filter: music
+          ? "none"
+          : voice.noiseSupression === "enhanced"
+            ? "rnnoise"
+            : voice.noiseSupression === "deepfilter"
+              ? "deepfilter"
+              : "none",
+        strong: voice.noiseStrength === "strong",
+        inputVolume: voice.inputVolume,
+        outputDevice: voice.preferredAudioOutputDevice,
+        onLevel: setLiveLevel,
+      });
+      // stopped while the microphone was opening
+      if (live() !== "starting") return stop();
+      stopLive = stop;
+      setLive("on");
+    } catch (error) {
+      console.warn("[mic test]", error);
+      setLive("failed");
+    }
+  }
 
   const [phase, setPhase] = createSignal<
     "idle" | "recording" | "filtering" | "ready" | "failed"
@@ -50,6 +99,7 @@ export function MicTestOptions() {
   const strong = () => voice.noiseStrength === "strong";
 
   async function record() {
+    if (stopLive) void toggleLive();
     stopPlayback?.();
     abort?.abort();
     abort = new AbortController();
@@ -122,8 +172,38 @@ export function MicTestOptions() {
   return (
     <SettingsSection title={<Trans>Microphone test</Trans>}>
       <SettingsRow
+        icon={<Icon name="headphones" size={20} />}
+        title={<Trans>Hear yourself</Trans>}
+        description={
+          live() === "failed" ? (
+            <Trans>
+              The microphone could not be opened. Check that the browser may use
+              it.
+            </Trans>
+          ) : (
+            <Trans>
+              Plays your microphone back live, with the settings above, the way
+              others hear you in a call. Use headphones, or your speakers will
+              echo. Nothing is recorded or sent.
+            </Trans>
+          )
+        }
+        control={() => (
+          <Button
+            size="sm"
+            variant={live() === "on" ? "tonal" : "filled"}
+            onPress={() => void toggleLive()}
+          >
+            {live() === "on" || live() === "starting" ? t`Stop` : t`Start`}
+          </Button>
+        )}
+      />
+      <Show when={live() === "on"}>
+        <Meter level={liveLevel()} label={t`Microphone level`} />
+      </Show>
+      <SettingsRow
         icon={<Icon name="microphone" size={20} />}
-        title={<Trans>Hear what others hear</Trans>}
+        title={<Trans>Compare the noise filters</Trans>}
         description={
           phase() === "recording" ? (
             <Trans>
@@ -161,13 +241,7 @@ export function MicTestOptions() {
         )}
       />
       <Show when={phase() === "recording"}>
-        <LevelBar aria-hidden="true">
-          <span
-            style={{
-              width: `${Math.max(0, Math.min(100, ((level() + 60) / 60) * 100))}%`,
-            }}
-          />
-        </LevelBar>
+        <Meter level={level()} label={t`Microphone level`} />
       </Show>
       <Show when={phase() === "ready"}>
         <For each={versions()}>
@@ -215,11 +289,31 @@ export function MicTestOptions() {
   );
 }
 
+/**
+ * The microphone level from -60 dB (empty) to 0 dB (full). A meter for
+ * screen readers too; it is read out only when they ask for it.
+ */
+function Meter(props: { level: number; label: string }) {
+  const percent = () =>
+    Math.round(Math.max(0, Math.min(100, ((props.level + 60) / 60) * 100)));
+  return (
+    <LevelBar
+      role="meter"
+      aria-label={props.label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent()}
+    >
+      <span style={{ width: `${percent()}%` }} />
+    </LevelBar>
+  );
+}
+
 const LevelBar = styled("div", {
   base: {
     height: "6px",
     marginInline: "16px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     overflow: "hidden",
     background: "var(--z-bg-input, var(--md-sys-color-surface-container))",
     "& span": {

@@ -272,7 +272,7 @@ const MeterTrack = styled("div", {
   base: {
     position: "relative",
     height: "8px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     background: "var(--z-slate-2)",
     overflow: "hidden",
   },
@@ -284,7 +284,7 @@ const MeterFill = styled("div", {
     insetBlock: 0,
     insetInlineStart: 0,
     width: "var(--z-meter-pct)",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     background: "var(--z-fg-muted)",
     transition: "width 60ms linear",
     _motionReduce: { transition: "none" },

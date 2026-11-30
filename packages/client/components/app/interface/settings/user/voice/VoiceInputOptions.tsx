@@ -133,6 +133,12 @@ function VolumeSliders() {
       <SettingsRow
         icon={<Icon name="microphone" size={20} />}
         title={<Trans>Input volume</Trans>}
+        description={
+          <Trans>
+            How loud your microphone is before it is sent. Above 100% boosts a
+            quiet microphone.
+          </Trans>
+        }
         control={() => (
           <SliderWidth>
             <Slider
@@ -152,6 +158,7 @@ function VolumeSliders() {
       <SettingsRow
         icon={<Icon name="speaker-high" size={20} />}
         title={<Trans>Output volume</Trans>}
+        description={<Trans>How loud everyone in a call sounds to you.</Trans>}
         control={() => (
           <SliderWidth>
             <Slider

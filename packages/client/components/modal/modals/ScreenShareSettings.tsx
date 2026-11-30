@@ -40,7 +40,10 @@ export function ContentChoice(props: {
         ]}
       />
       <small>
-        <Trans>Text and slides stay sharp; video and games stay smooth.</Trans>
+        <Trans>
+          Tells the video encoder what to favour: crisp letters and lines for
+          text and slides, smooth movement for video and games.
+        </Trans>
       </small>
     </Column>
   );

@@ -587,7 +587,7 @@ const Meter = styled("div", {
     flexDirection: "column",
     gap: "10px",
     padding: "14px",
-    borderRadius: "14px",
+    borderRadius: "var(--z-shape-card)",
     background: "var(--z-bg-input)",
     "& ol": {
       margin: 0,
@@ -607,7 +607,7 @@ const Meter = styled("div", {
       _before: {
         content: '""',
         height: "6px",
-        borderRadius: "999px",
+        borderRadius: "var(--z-shape-pill)",
         background: "var(--z-border-subtle)",
       },
     },
@@ -643,7 +643,7 @@ const Facts = styled("dl", {
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background:
         "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",
@@ -671,12 +671,12 @@ const Row = styled("article", {
     flexDirection: "column",
     gap: "6px",
     padding: "12px 14px",
-    borderRadius: "12px",
+    borderRadius: "var(--z-shape-card)",
     // phones: the fill and corner of every settings group, no frame
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background:
         "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",
