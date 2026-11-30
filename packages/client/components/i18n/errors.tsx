@@ -161,6 +161,9 @@ export function useError() {
         return t`This image can't be used. Check its size, frames and length.`;
       case "adult":
         return t`Only people who declared they are 18 or over can be creators.`;
+      // the creator rank asks for 16 since 2026-11-30
+      case "age16":
+        return t`Only people who declared they are 16 or over can be creators.`;
       case "blocked":
         return t`This uses a name that isn't allowed: Zrzur's own, a staff title or another brand.`;
       default:

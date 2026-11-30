@@ -82,7 +82,7 @@ After installing, move the bot's role above the members it should moderate. See 
 
 An unverified bot can join 100 servers. After that installing fails with `BotNeedsVerification`. Past 100 servers it keeps only the privileged intents Zrzur approved.
 
-Any bot can ask to be verified, whatever its size. A request needs a description on the bot's profile, a privacy policy and terms of service on the bot, a confirmed e-mail address and an owner who is 18 or older. The **Verification** tab lists each of these with why it is needed, then the lines the Zrzur team weighs (the bot's age and its servers that count), which never stop a request. The privileged intents asked for are the ones switched on in the **Bot** tab.
+Any bot can ask to be verified, whatever its size. A request needs a description on the bot's profile, a privacy policy and terms of service on the bot, a confirmed e-mail address and an owner who is 16 or older. The **Verification** tab lists each of these with why it is needed, then the lines the Zrzur team weighs (the bot's age and its servers that count), which never stop a request. The privileged intents asked for are the ones switched on in the **Bot** tab.
 
 ### The bot's links {#links}
 

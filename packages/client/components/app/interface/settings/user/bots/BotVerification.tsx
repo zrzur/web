@@ -57,7 +57,7 @@ const APPEALS_URL = "https://zrzur.com/legal/enforcement-appeals";
  * request needs and why, a short form, and how verification works. The
  * bot's details stay editable in every state; only the request's own text
  * lives here. Any bot may ask, whatever its size; only the owner's own
- * lines (a confirmed e-mail, 18 or older) and the bot's details stop it.
+ * lines (a confirmed e-mail, 16 or older) and the bot's details stop it.
  *
  * `record` is undefined while the bot's intents and links are read.
  */
@@ -620,7 +620,7 @@ function Requirements(props: {
       privacy: t`A privacy policy`,
       terms: t`Terms of service`,
       email: t`A confirmed e-mail address`,
-      adult: t`You are 18 or older`,
+      adult: t`You are 16 or older`,
       owner: t`You own the bot`,
       bot_active: t`The bot is not suspended`,
     })[line.code];
@@ -630,7 +630,7 @@ function Requirements(props: {
       privacy: t`It tells people what data the bot keeps, why and for how long (GDPR).`,
       terms: t`The rules people agree to when they use the bot.`,
       email: t`So the team can reach you about the bot.`,
-      adult: t`The person responsible for a verified bot must be an adult.`,
+      adult: t`The person responsible for a verified bot must be 16 or older.`,
       owner: t`Only the owner can ask.`,
       bot_active: t`A suspended bot can't be verified.`,
     })[line.code];

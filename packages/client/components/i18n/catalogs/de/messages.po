@@ -35659,9 +35659,6 @@ msgstr "Der Bot ist wieder auf 100 Server begrenzt. Du kannst eine neue Anfrage 
 msgid "The mark shows next to the bot's name and it can join any number of servers. You can keep changing its details: changes go live at once, and the team is told about changed links or a new name so it can look again."
 msgstr "Das Zeichen steht neben dem Namen des Bots, und er kann beliebig vielen Servern beitreten. Du kannst seine Angaben weiter ändern: Änderungen gelten sofort, und das Team erfährt von geänderten Links oder einem neuen Namen, damit es noch einmal hinsehen kann."
 
-#: components/app/interface/settings/user/bots/BotVerification.tsx
-msgid "The person responsible for a verified bot must be an adult."
-msgstr "Wer für einen verifizierten Bot verantwortlich ist, muss volljährig sein."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The possible answers"
@@ -35754,3 +35751,16 @@ msgstr "Deine Anfrage wurde aktualisiert."
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Your request was withdrawn. You can send a new one at any time."
 msgstr "Deine Anfrage wurde zurückgezogen. Du kannst jederzeit eine neue senden."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "You are 16 or older"
+msgstr "Du bist 16 oder älter"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The person responsible for a verified bot must be 16 or older."
+msgstr "Wer für einen verifizierten Bot verantwortlich ist, muss 16 oder älter sein."
+
+#: components/i18n/errors.tsx
+msgid "Only people who declared they are 16 or over can be creators."
+msgstr "Designer können nur Personen sein, die ein Alter von mindestens 16 Jahren angegeben haben."

@@ -78,7 +78,7 @@ Setze die Rolle des Bots nach dem Installieren über die Mitglieder, die er mode
 
 Ein nicht verifizierter Bot kann 100 Servern beitreten. Danach schlägt die Installation mit `BotNeedsVerification` fehl. Ab 100 Servern behält er nur die privilegierten Intents, die Zrzur freigegeben hat.
 
-Jeder Bot kann die Verifizierung anfragen, egal wie groß er ist. Eine Anfrage braucht eine Beschreibung im Profil des Bots, eine Datenschutzerklärung und Nutzungsbedingungen am Bot, eine bestätigte E-Mail-Adresse und einen Eigentümer ab 18 Jahren. Der Tab **Verifizierung** zeigt jeden Punkt mit dem Grund dafür und danach, was das Zrzur-Team abwägt (das Alter des Bots und seine zählenden Server); das hält keine Anfrage auf. Angefragt werden die privilegierten Intents, die im Tab **Bot** eingeschaltet sind.
+Jeder Bot kann die Verifizierung anfragen, egal wie groß er ist. Eine Anfrage braucht eine Beschreibung im Profil des Bots, eine Datenschutzerklärung und Nutzungsbedingungen am Bot, eine bestätigte E-Mail-Adresse und einen Eigentümer ab 16 Jahren. Der Tab **Verifizierung** zeigt jeden Punkt mit dem Grund dafür und danach, was das Zrzur-Team abwägt (das Alter des Bots und seine zählenden Server); das hält keine Anfrage auf. Angefragt werden die privilegierten Intents, die im Tab **Bot** eingeschaltet sind.
 
 ### Die Links des Bots {#links}
 
