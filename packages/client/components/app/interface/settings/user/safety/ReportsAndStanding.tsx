@@ -662,6 +662,8 @@ const List = styled("div", {
 const MoreButton = styled("button", {
   base: {
     all: "unset",
+    // all: unset drops it; the tap area needs it (unsetTapArea.test.ts)
+    position: "relative",
     cursor: "pointer",
     padding: "12px 16px",
     fontSize: "13px",

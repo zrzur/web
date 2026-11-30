@@ -1234,6 +1234,8 @@ const LinkList = styled("ul", {
 const InlineLink = styled("button", {
   base: {
     all: "unset",
+    // all: unset drops it; the tap area needs it (unsetTapArea.test.ts)
+    position: "relative",
     cursor: "pointer",
     color: "var(--z-accent-text, var(--z-accent))",
     fontWeight: 600,
