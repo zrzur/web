@@ -7,7 +7,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { Server } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
-import { billingAvailable } from "@revolt/client/billing";
+import { levelShown } from "@revolt/client/billing";
 import { useModals } from "@revolt/modal";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
@@ -431,7 +431,7 @@ const Config: SettingsConfiguration<Server> = {
             manage() ||
             server.havePermission("KickMembers") ||
             server.havePermission("ManageWebhooks") ||
-            (billingAvailable() && manage())
+            (levelShown(server.supercharge?.level) && manage())
           ),
           title: <Trans context="settings-group">More</Trans>,
           entries: [
@@ -448,11 +448,12 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "wings",
-              "lightning",
+              "feather",
               <Trans context="server-settings">Wings</Trans>,
               <Trans>The server's level and its perks.</Trans>,
-              // paid items only appear where billing is on
-              !(billingAvailable() && manage()),
+              // paid items only appear where billing is on; with the store
+              // off, a level from Feathers given by Zrzur still shows
+              !(levelShown(server.supercharge?.level) && manage()),
             ),
           ],
         },

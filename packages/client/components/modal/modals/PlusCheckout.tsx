@@ -9,9 +9,11 @@ import {
   checkoutAvailable,
   formatPrice,
   newOrderKey,
+  type OrderProduct,
+  plusYear,
 } from "@revolt/client/billing";
 import { useTime } from "@revolt/i18n";
-import { Dialog, DialogProps } from "@revolt/ui";
+import { Dialog, DialogProps, Radio2 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Modals } from "../types";
@@ -45,13 +47,27 @@ export function PlusCheckoutModal(
       i18n().locale,
     );
   const renews = () => dayjs().add(30, "day").format("LL");
+  // monthly, or a year paid once (always the cheaper way)
+  const [plan, setPlan] = createSignal<"month" | "year">("month");
+  const year = () => (plan() === "year" ? plusYear() : undefined);
+  const yearPrice = () =>
+    formatPrice(plusYear()?.price ?? 0, plans()?.currency ?? "", i18n().locale);
+  const ends = () => dayjs().add(365, "day").format("LL");
 
   async function confirm() {
     if (!checkoutAvailable()) return;
     setPending(true);
     setError(undefined);
     try {
-      await startPurchase(client(), { type: "Plus" }, key, pay.method());
+      await startPurchase(
+        client(),
+        // the SDK doesn't know the yearly product yet
+        (year() ? { type: "PlusYear" } : { type: "Plus" }) as OrderProduct,
+        // one key per plan: switching plans never finds the other order
+        `${key}-${plan()}`,
+        pay.method(),
+        pay.consent(),
+      );
       props.onClose();
     } catch (err) {
       setError(describe(err));
@@ -90,19 +106,66 @@ export function PlusCheckoutModal(
         },
       ]}
     >
+      <Show when={plusYear()}>
+        <Plans>
+          <Radio2
+            value={plan()}
+            disabled={pending()}
+            onChange={(event) =>
+              setPlan(event.currentTarget.value as "month" | "year")
+            }
+          >
+            <Radio2.Option value="month">
+              <strong>{t`${price()}/month`}</strong>
+              <small>
+                <Trans>Monthly, cancel any time</Trans>
+              </small>
+            </Radio2.Option>
+            <Radio2.Option value="year">
+              <strong>
+                {t`${yearPrice()} a year`}
+                <Saving>−{plusYear()!.saving}%</Saving>
+              </strong>
+              <small>
+                <Trans>Paid once for a year, nothing renews</Trans>
+              </small>
+            </Radio2.Option>
+          </Radio2>
+        </Plans>
+      </Show>
       <Summary>
-        <Line>
-          <span>
-            <Trans>Zrzur Feather, monthly</Trans>
-          </span>
-          <bdi>{t`${price()}/month`}</bdi>
-        </Line>
-        <Line data-muted>
-          <span>
-            <Trans>Next renewal</Trans>
-          </span>
-          <span>{renews()}</span>
-        </Line>
+        <Show
+          when={year()}
+          fallback={
+            <>
+              <Line>
+                <span>
+                  <Trans>Zrzur Feather, monthly</Trans>
+                </span>
+                <bdi>{t`${price()}/month`}</bdi>
+              </Line>
+              <Line data-muted>
+                <span>
+                  <Trans>Next renewal</Trans>
+                </span>
+                <span>{renews()}</span>
+              </Line>
+            </>
+          }
+        >
+          <Line>
+            <span>
+              <Trans>Zrzur Plus, one year</Trans>
+            </span>
+            <bdi>{yearPrice()}</bdi>
+          </Line>
+          <Line data-muted>
+            <span>
+              <Trans>Ends on</Trans>
+            </span>
+            <span>{ends()}</span>
+          </Line>
+        </Show>
         <Show when={plans()?.plus_free_supercharges}>
           <Line data-muted>
             <span>
@@ -116,8 +179,12 @@ export function PlusCheckoutModal(
       <Notes>
         <For
           each={[
-            t`Renews automatically every month until you cancel.`,
-            t`Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for.`,
+            ...(year()
+              ? [t`Paid once. Nothing renews and nothing is charged again.`]
+              : [
+                  t`Renews automatically every month until you cancel.`,
+                  t`Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for.`,
+                ]),
             ...(!checkoutAvailable()
               ? [
                   t`Purchases aren't open yet. Nothing can be bought or charged right now.`,
@@ -187,5 +254,39 @@ export const Notes = styled("ul", {
     color: "var(--z-fg-secondary)",
     "& li": { display: "flex", gap: "8px", alignItems: "flex-start" },
     "& svg": { flexShrink: 0, marginTop: "3px", color: "var(--z-premium)" },
+  },
+});
+
+const Plans = styled("fieldset", {
+  base: {
+    border: 0,
+    padding: 0,
+    margin: "0 0 14px",
+    minWidth: 0,
+    "& [role=radiogroup] span": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
+    "& strong": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+    },
+    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
+  },
+});
+
+/** the year's saving, a small crimson mark */
+const Saving = styled("b", {
+  base: {
+    padding: "1px 7px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 800,
+    color: "#fff",
+    background: "var(--z-premium-gradient, #D92654)",
   },
 });

@@ -8,7 +8,7 @@ import dayjs from "dayjs";
 
 import { canOpenServerSettings } from "@revolt/app/interface/settings/server/access";
 import { useClient } from "@revolt/client";
-import { billingAvailable } from "@revolt/client/billing";
+import { billingAvailable, hasUnplacedGrants } from "@revolt/client/billing";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -27,7 +27,7 @@ import { QuickAction, QuickRow } from "./shared/QuickRow";
 import {
   alternate_email as MdAlternateEmail,
   badge as MdBadge,
-  bolt as MdBolt,
+  feather as MdFeather,
   campaign as MdCampaign,
   create_new_folder as MdCreateNewFolder,
   face as MdFace,
@@ -319,11 +319,13 @@ export function ServerContextMenu(props: {
         <ContextMenuDivider />
       </Show>
 
-      <Show when={billingAvailable()}>
-        <ContextMenuButton icon={MdBolt} onClick={supercharge}>
+      <Show when={billingAvailable() || hasUnplacedGrants()}>
+        <ContextMenuButton icon={MdFeather} onClick={supercharge}>
           <Trans>Give Wings</Trans>
         </ContextMenuButton>
-        <Show when={props.server.havePermission("ManageServer")}>
+        <Show
+          when={billingAvailable() && props.server.havePermission("ManageServer")}
+        >
           <ContextMenuButton
             icon={MdCampaign}
             onClick={() =>

@@ -58,7 +58,7 @@ export function MoveSuperchargeModal(
   return (
     <Dialog
       tone="premium"
-      iconName="lightning"
+      iconName="feather"
       show={props.show}
       onClose={props.onClose}
       size="sm"
@@ -119,7 +119,7 @@ export function MoveSuperchargeModal(
                 <span>{server.name}</span>
                 <Show when={server.supercharge?.level}>
                   <Level>
-                    <Icon name="lightning" size={12} />
+                    <Icon name="feather" size={12} />
                     {server.supercharge!.level}
                   </Level>
                 </Show>

@@ -6,7 +6,7 @@ import { css } from "styled-system/css";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { richPresenceEnabled } from "@revolt/client/ActivityWorker";
-import { billingAvailable } from "@revolt/client/billing";
+import { billingAvailable, hasGrantsOnly } from "@revolt/client/billing";
 import { CONFIGURATION } from "@revolt/common";
 import {
   SOURCE_CODE_URL,
@@ -200,6 +200,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <NewTicketPage category="feature" />;
       case "plus":
       case "subscriptions":
+        // store off: only what Zrzur gave you, nothing to buy
+        if (hasGrantsOnly()) return <Subscriptions />;
         return billingAvailable() ? (
           <SettingsTabs
             label={t`Zrzur Feather`}
@@ -431,12 +433,13 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         {
           // one job per section: subscriptions, building, help
           title: <Trans>Subscriptions</Trans>,
-          // only when the server offers Feather (test mode included)
-          hidden: !billingAvailable(),
+          // only when the server offers Feather (test mode included), or
+          // when Zrzur gave you something while the store is off
+          hidden: !billingAvailable() && !hasGrantsOnly(),
           entries: [
             {
               id: "plus",
-              hidden: !billingAvailable(),
+              hidden: !billingAvailable() && !hasGrantsOnly(),
               icon: <BadgeMark id="plus" />,
               title: <Trans>Zrzur Feather</Trans>,
             },

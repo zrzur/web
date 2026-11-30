@@ -49,7 +49,24 @@ export type PlusSubscription = WithoutNull__<APITypes__.PlusSubscription>;
 
 export type Supercharge = WithoutNull__<APITypes__.Supercharge>;
 
-export type BillingOverview = WithoutNull__<APITypes__.BillingOverview>;
+export type BillingOverview = WithoutNull__<APITypes__.BillingOverview> & {
+  /** Plus comes with the Zrzur Staff badge */
+  staff?: boolean;
+};
+
+/** What you may do right now, as the server works it out */
+export type Entitlements = {
+  plus: boolean;
+  plus_source?: "purchase" | "gift" | "grant" | "staff";
+  message_length: number;
+  attachments: number;
+  bots: number;
+  video_resolution: [number, number];
+  video_framerate: number;
+  voice_bitrate: number;
+  server_level: number;
+  server_emoji?: number;
+};
 
 export type ServerSuperchargeInfo = WithoutNull__<APITypes__.ServerSuperchargeInfo>;
 
@@ -158,6 +175,7 @@ export async function purchase(
   product: OrderProduct,
   key: string,
   provider?: PaymentMethod,
+  startNowConsent = false,
 ): Promise<PurchaseResult> {
   // one order per way of paying: trying PayPal after closing the card
   // page starts a PayPal order instead of finding the card one
@@ -166,6 +184,7 @@ export async function purchase(
     product,
     provider ? `${key}-${provider}` : key,
     provider,
+    startNowConsent,
   );
 
   if (order.provider !== "test") {
@@ -259,20 +278,43 @@ export function consumeReturnedOrder() {
   return id;
 }
 
+/** Routes newer than the SDK's route list */
+type RawApi = {
+  get(path: string): Promise<unknown>;
+  post(path: string, body?: object): Promise<unknown>;
+};
+const raw = (client: Client) => client.api as unknown as RawApi;
+
 export const billingApi = {
   createOrder: (
     client: Client,
     product: OrderProduct,
     key: string,
     provider?: PaymentMethod,
+    startNowConsent = false,
   ) =>
     client.api
       .post("/billing/orders", {
         product,
         idempotency_key: key,
         ...(provider ? { provider } : {}),
-      })
+        ...(startNowConsent ? { start_now_consent: true } : {}),
+      } as { product: OrderProduct; idempotency_key: string })
       .then(withoutNull),
+  /** Withdraw from a purchase within 14 days (the SDK has no route yet) */
+  withdraw: (client: Client, id: string) =>
+    raw(client)
+      .post(`/billing/orders/${encodeURIComponent(id)}/withdraw`)
+      .then((value) => value as Order),
+  /** What you may do right now (the SDK has no route yet) */
+  entitlements: (client: Client, server?: string) =>
+    raw(client)
+      .get(
+        server
+          ? `/billing/entitlements?server=${encodeURIComponent(server)}`
+          : "/billing/entitlements",
+      )
+      .then((value) => value as Entitlements),
   order: (client: Client, id: string, refresh = false) =>
     client.api
       .get(
@@ -313,6 +355,10 @@ export const billingApi = {
 
 const [plans, setPlans] = createSignal<BillingPlans>();
 const [overview, setOverview] = createSignal<BillingOverview>();
+const [entitlements, setEntitlements] = createSignal<Entitlements>();
+
+/** What you may do right now, from the server (undefined until loaded, or on older servers) */
+export const myEntitlements = entitlements;
 
 /** Prices and perks, once loaded (undefined until then) */
 export const billingPlans = plans;
@@ -324,6 +370,16 @@ export const billingOverview = overview;
 export const billingAvailable = () => !!plans()?.available;
 
 /**
+ * Whether perks can apply even with the store off: Plus and Feathers given
+ * by Zrzur staff work while nothing can be bought. Older servers don't
+ * send the field; there it follows `available`.
+ */
+export const perksAvailable = () => {
+  const current = plans() as (BillingPlans & { perks_available?: boolean }) | undefined;
+  return !!current?.available || !!current?.perks_available;
+};
+
+/**
  * Whether purchases can be started right now. Older servers don't send
  * the field; there it follows `available`.
  */
@@ -333,15 +389,47 @@ export const checkoutAvailable = () => {
   return current.checkout_available ?? true;
 };
 
-/** Whether you have Plus right now */
+/**
+ * Whether you have Plus right now. With the store off only Plus given by
+ * staff counts (the server decides the same way).
+ */
 export function plusActive() {
-  const end = overview()?.plus?.current_period_end;
-  return billingAvailable() && !!end && new Date(end).getTime() > Date.now();
+  // with the Zrzur Staff badge: free, in every mode
+  if (overview()?.staff) return true;
+  const plus = overview()?.plus;
+  const end = plus?.current_period_end;
+  if (!end || new Date(end).getTime() <= Date.now()) return false;
+  return billingAvailable() || (perksAvailable() && plus?.source.type === "Grant");
+}
+
+/** Whether you hold something given by staff while the store is off */
+export function hasGrantsOnly() {
+  if (billingAvailable() || !perksAvailable()) return false;
+  const current = overview();
+  return (
+    plusActive() ||
+    !!current?.supercharges.some((item) => (item.source as string) === "Grant")
+  );
 }
 
 /** Plus limits while you have Plus */
 export function activePlusLimits(): PlanLimits | undefined {
   return plusActive() ? plans()?.plus : undefined;
+}
+
+/** Whether you hold given Feathers that aren't on a server (store off) */
+export function hasUnplacedGrants() {
+  return (
+    perksAvailable() &&
+    !!overview()?.supercharges.some(
+      (item) => (item.source as string) === "Grant" && !item.server_id,
+    )
+  );
+}
+
+/** Whether a server's level page is worth showing: store on, or a level from given Feathers */
+export function levelShown(level: number | undefined) {
+  return billingAvailable() || (perksAvailable() && !!level);
 }
 
 /** Remember a fresh overview returned by a billing call */
@@ -351,18 +439,26 @@ export function storeOverview(next: BillingOverview) {
 
 let loading: Promise<void> | undefined;
 
-/** Load plans, then your overview if billing is available */
+/** Load plans, then your overview if perks can apply */
 export function refreshBilling(client: Client) {
   loading ??= (async () => {
     try {
       const next = await billingApi.plans(client);
       setPlans(next);
-      if (next.available) setOverview(await billingApi.overview(client));
+      const perks =
+        next.available ||
+        !!(next as BillingPlans & { perks_available?: boolean }).perks_available;
+      if (perks) setOverview(await billingApi.overview(client));
       else setOverview(undefined);
+      // the server's own numbers; older servers don't have the route
+      setEntitlements(
+        await billingApi.entitlements(client).catch(() => undefined),
+      );
     } catch {
       // older servers have no billing routes: treat as unavailable
       setPlans(undefined);
       setOverview(undefined);
+      setEntitlements(undefined);
     } finally {
       loading = undefined;
     }
@@ -374,6 +470,7 @@ export function refreshBilling(client: Client) {
 export function resetBilling() {
   setPlans(undefined);
   setOverview(undefined);
+  setEntitlements(undefined);
 }
 
 /** Voice bitrate of calls without a supercharge level (bits per second) */
@@ -398,6 +495,21 @@ export function vanityLevel() {
 /** Supercharges still needed for the next level (undefined at the top) */
 export function nextLevel(count: number) {
   return plans()?.levels.find((entry) => entry.supercharges > count);
+}
+
+/**
+ * A year of Plus, paid once: its price and how much it saves on twelve
+ * months (undefined while the server doesn't offer it)
+ */
+export function plusYear() {
+  const current = plans() as (BillingPlans & { plus_yearly_price?: number }) | undefined;
+  const yearly = current?.plus_yearly_price ?? 0;
+  const monthly = current?.plus_price ?? 0;
+  if (!yearly || !monthly || yearly >= monthly * 12) return undefined;
+  return {
+    price: yearly,
+    saving: Math.round((1 - yearly / (monthly * 12)) * 100),
+  };
 }
 
 /** Format minor units as a price, e.g. 499 → $4.99 */
