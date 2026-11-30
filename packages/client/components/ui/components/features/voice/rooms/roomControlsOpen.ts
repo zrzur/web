@@ -2,6 +2,8 @@ import { createRoot, createSignal } from "solid-js";
 
 import type { Channel } from "@zrzur/sdk/solid";
 
+import { roomRole } from "./roomAccess";
+
 /**
  * Whether the controls of the call's temporary room are open. Shared by the
  * call's button and the panel it opens above the call; closes when the call
@@ -12,16 +14,13 @@ export const [roomControlsOpen, setRoomControlsOpen] = createRoot(() =>
 );
 
 /**
- * Whether this user controls the room: the member it was made for, or
- * someone who manages permissions in it
+ * Whether this user controls the room: the member it belongs to now, or a
+ * moderator (someone who manages permissions in it). Nobody else, also not
+ * the people inside: the server refuses them every control.
  */
 export function controlsRoom(
   channel: Channel | undefined,
   userId: string | undefined,
 ): boolean {
-  return (
-    !!channel?.temporaryForId &&
-    (channel.temporaryForId === userId ||
-      channel.havePermission("ManagePermissions"))
-  );
+  return !!roomRole(channel, userId);
 }

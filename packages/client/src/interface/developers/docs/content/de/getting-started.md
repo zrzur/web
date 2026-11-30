@@ -26,7 +26,7 @@ Lege einen Ordner für deinen Bot an und installiere `@zrzur/sdk`, die offiziell
 
 @@0
 
-Sie hält die Gateway-Verbindung für dich und beantwortet Befehle. Die API ist einfaches HTTP und WebSocket, ein Bot läuft also auch ganz ohne Bibliothek: [Ohne Bibliothek](/developers/docs/raw-http). [Über die SDKs](/developers/docs/sdk)
+Sie hält die Gateway-Verbindung für dich und beantwortet Befehle. [Ein vollständiger Bot mit dem SDK](/developers/docs/tutorial-sdk-bot) zeigt alles davon. Die API ist einfaches HTTP und WebSocket, ein Bot läuft also auch ganz ohne Bibliothek: [Ohne Bibliothek](/developers/docs/raw-http). [Über die SDKs](/developers/docs/sdk)
 
 ## 5. Schreib deinen ersten Bot {#first-bot}
 

@@ -1,3 +1,4 @@
+import { canJoinVoice } from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import {
   Match,
   Show,
@@ -181,7 +182,7 @@ export function TextChannel(props: ChannelPageProps) {
   const highlightMessageId = () => params().messageId;
 
   const canConnect = () =>
-    props.channel.isVoice && props.channel.havePermission("Connect");
+    props.channel.isVoice && canJoinVoice(props.channel, client().user?.id);
 
   // direct messages and groups show their call above the conversation, in
   // the page flow (the floating card covered the chat)

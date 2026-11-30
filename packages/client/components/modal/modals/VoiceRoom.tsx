@@ -1,3 +1,5 @@
+import { useClient } from "@revolt/client";
+import { joinRefusal } from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import { For, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -41,12 +43,15 @@ export function VoiceRoomModal(
   const users = useUsers(ids);
   const count = () => ids().length;
 
+  const client = useClient();
   const refused = () =>
-    !props.channel.havePermission("Connect")
+    joinRefusal(props.channel, client().user?.id) === "permission"
       ? t`You don't have permission to join.`
-      : voiceOccupancy(props.channel).full
-        ? t`This voice channel is full.`
-        : undefined;
+      : joinRefusal(props.channel, client().user?.id) === "locked"
+        ? t`This room is locked. Its owner can let you in.`
+        : voiceOccupancy(props.channel).full
+          ? t`This voice channel is full.`
+          : undefined;
 
   const join = () => {
     navigate(`/server/${props.channel.serverId}/channel/${props.channel.id}`);

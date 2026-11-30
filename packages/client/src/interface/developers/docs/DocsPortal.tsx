@@ -151,6 +151,7 @@ export function DocsPortal(props: {
     security: t`Keeping tokens safe`,
     production: t`Running in production`,
     "tutorial-full-bot": t`Build a complete bot`,
+    "tutorial-sdk-bot": t`A complete bot with the SDK`,
     "tutorial-hello": t`Hello World`,
     "tutorial-commands": t`Commands with options`,
     "tutorial-events": t`Events`,

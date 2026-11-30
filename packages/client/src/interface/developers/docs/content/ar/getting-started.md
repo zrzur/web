@@ -26,7 +26,7 @@
 
 @@0
 
-تتولى المكتبة اتصال البوابة عنك وتجيب عن الأوامر. والواجهة مجرد HTTP وWebSocket، فيعمل البوت أيضًا دون أي مكتبة: [بلا مكتبة](/developers/docs/raw-http). [عن حزم التطوير](/developers/docs/sdk)
+تتولى المكتبة اتصال البوابة عنك وتجيب عن الأوامر. ويعرض [بوت كامل بالمكتبة](/developers/docs/tutorial-sdk-bot) ذلك كله. والواجهة مجرد HTTP وWebSocket، فيعمل البوت أيضًا دون أي مكتبة: [بلا مكتبة](/developers/docs/raw-http). [عن حزم التطوير](/developers/docs/sdk)
 
 ## 5. اكتب بوتك الأول {#first-bot}
 

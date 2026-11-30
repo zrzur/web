@@ -1,3 +1,8 @@
+import { useClient } from "@revolt/client";
+import {
+  canJoinVoice,
+  joinRefusal,
+} from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import { For, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -17,7 +22,9 @@ import { VoiceOccupancy } from "../VoiceOccupancy";
  */
 export function VoiceCallCardPreview(props: { channel: Channel }) {
   const voice = useVoice();
+  const client = useClient();
   const { t } = useLingui();
+  const canJoin = () => canJoinVoice(props.channel, client().user?.id);
 
   const ids = () => [...props.channel.voiceParticipants.keys()];
   const users = useUsers(ids);
@@ -41,15 +48,12 @@ export function VoiceCallCardPreview(props: { channel: Channel }) {
       role="button"
       data-voice-join={props.channel.id}
       tabIndex={0}
-      aria-disabled={!props.channel.havePermission("Connect")}
-      onClick={() =>
-        props.channel.havePermission("Connect") && voice.connect(props.channel)
-      }
+      aria-disabled={!canJoin()}
+      onClick={() => canJoin() && voice.connect(props.channel)}
       onKeyDown={(event: KeyboardEvent) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          if (props.channel.havePermission("Connect"))
-            void voice.connect(props.channel);
+          if (canJoin()) void voice.connect(props.channel);
         }
       }}
     >
@@ -78,9 +82,14 @@ export function VoiceCallCardPreview(props: { channel: Channel }) {
           <Trans>Room full. Admission is checked by the server.</Trans>
         </p>
       </Show>
-      <Show when={!props.channel.havePermission("Connect")}>
+      <Show when={!canJoin()}>
         <p>
-          <Trans>You don't have permission to join.</Trans>
+          <Show
+            when={joinRefusal(props.channel, client().user?.id) === "locked"}
+            fallback={<Trans>You don't have permission to join.</Trans>}
+          >
+            <Trans>This room is locked. Its owner can let you in.</Trans>
+          </Show>
         </p>
       </Show>
       <Show when={voice.error()}>

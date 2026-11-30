@@ -54,6 +54,7 @@ export const PAGE_ORDER: [PageGroup, string[]][] = [
     "tutorials",
     [
       "tutorial-full-bot",
+      "tutorial-sdk-bot",
       "tutorial-hello",
       "tutorial-commands",
       "tutorial-events",
