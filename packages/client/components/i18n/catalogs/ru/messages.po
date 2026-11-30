@@ -28900,3 +28900,35 @@ msgstr "В языках справа налево оно отражено"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "One play, no flashing"
 msgstr "Одно воспроизведение, без мигания"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "Вставленный текст добавлен как файл message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Ваше сообщение превращено в файл message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "Отправить файлом"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "Не удалось загрузить файл. Повторить"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "Развернуть"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "Свернуть"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "Скачайте файл, чтобы прочитать его целиком."

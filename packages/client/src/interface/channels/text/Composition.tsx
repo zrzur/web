@@ -29,13 +29,17 @@ import {
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import {
+  canBecomeFile,
   CompositionMediaPicker,
+  messageLength as countMessageLength,
   FileDropAnywhereCollector,
   FilePasteCollector,
   humanFileSize,
   IconButton,
+  longMessageFile,
   MessageBox,
   MessageReplyPreview,
+  pasteBecomesFile,
 } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { useSearchSpace } from "@revolt/ui/components/utils/autoComplete";
@@ -147,7 +151,9 @@ export function MessageComposition(props: Props) {
     return state.draft.getDraft(props.channel.id);
   }
 
-  const messageLength = () => draft().content?.length ?? 0;
+  // counted as the server counts (characters, not UTF-16 units: an emoji
+  // used to count twice here and once there)
+  const messageLength = () => countMessageLength(draft().content ?? "");
   const maxMessageLength = () => limits().message_length;
   const isAlmostTooLong = () => messageLength() > maxMessageLength() - 200;
   const wayTooLong = () => messageLength() > maxMessageLength() + 9999;
@@ -195,6 +201,46 @@ export function MessageComposition(props: Props) {
       limits().file_upload_size_limits.attachments ?? 0,
       levelPerks(props.channel.server?.supercharge?.level)?.attachments ?? 0,
     );
+
+  /** What decides whether text may become `message.txt` here */
+  const longMessageRules = () => ({
+    maxLength: maxMessageLength(),
+    canUpload: canUploadFiles(),
+    maxFileSize: uploadLimit(),
+    filesInDraft: draft().files?.length ?? 0,
+    maxFiles: limits().message_attachments,
+  });
+
+  /** The text too long to send can be sent as a file instead */
+  const canSendAsFile = () =>
+    canBecomeFile(draft().content ?? "", longMessageRules());
+
+  /**
+   * Pasted text that would make the message too long becomes `message.txt`,
+   * as on Discord; the text already in the box stays
+   */
+  function onPasteText(text: string, before: string, after: string) {
+    if (!pasteBecomesFile(text, before, after, longMessageRules()))
+      return false;
+    state.draft.addFile(props.channel.id, longMessageFile(text));
+    setTooLongSpoken(t`The pasted text was added as the file message.txt.`);
+    return true;
+  }
+
+  /**
+   * The whole message, too long to send, becomes `message.txt`; the box is
+   * emptied and the file waits to be sent (or removed) like any other
+   */
+  function sendAsFile() {
+    const content = draft().content ?? "";
+    if (!canBecomeFile(content, longMessageRules())) return false;
+    state.draft.addFile(props.channel.id, longMessageFile(content));
+    state.draft.setDraft(props.channel.id, { content: "" });
+    setInitialValue([""]);
+    setTooLongSpoken(t`Your message was turned into the file message.txt.`);
+    setNodeReplacement(["_focus"]);
+    return true;
+  }
 
   // Whether the send button should be active/clickable
   /** The send arrow, when the send button is shown */
@@ -322,6 +368,8 @@ export function MessageComposition(props: Props) {
   async function sendMessage(useContent?: unknown) {
     // a picked slash command runs instead of being sent as text
     if (typeof useContent !== "string" && runActiveCommand()) return;
+    // too long to send as a message: Enter turns it into message.txt first
+    if (typeof useContent !== "string" && isTooLong() && sendAsFile()) return;
     if (!canSend() && typeof useContent !== "string") {
       return;
     } else if (props.channel.userSlowmode()) {
@@ -745,6 +793,15 @@ export function MessageComposition(props: Props) {
         <TooLong data-composer-too-long>
           <Icon name="warning" size={18} />
           <TooLongText>{tooLongText()}</TooLongText>
+          <Show when={canSendAsFile()}>
+            <TooLongAction
+              type="button"
+              onClick={() => sendAsFile()}
+              data-composer-send-as-file
+            >
+              {t`Send as a file`}
+            </TooLongAction>
+          </Show>
         </TooLong>
       </Show>
       {/* a voice message is recorded in the message box's own place, not
@@ -769,6 +826,7 @@ export function MessageComposition(props: Props) {
           onEditLastMessage={() => state.draft.setEditingMessage(true)}
           content={draft()?.content ?? ""}
           setContent={setContent}
+          onPasteText={onPasteText}
           actionsStart={
             <Show
               when={
@@ -1136,6 +1194,27 @@ const TooLongText = styled("span", {
     fontSize: "14px",
     lineHeight: "20px",
     overflowWrap: "anywhere",
+  },
+});
+
+/** Turns the text into message.txt */
+const TooLongAction = styled("button", {
+  base: {
+    flexShrink: 0,
+    padding: "4px 10px",
+    borderRadius: "var(--z-radius, 8px)",
+    border: "1px solid currentColor",
+    background: "transparent",
+    color: "var(--z-fg-primary)",
+    fontSize: "13px",
+    fontWeight: 600,
+    lineHeight: "18px",
+    cursor: "pointer",
+    _hover: { background: "var(--z-bg-raised)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-accent)",
+      outlineOffset: "2px",
+    },
   },
 });
 

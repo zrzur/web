@@ -190,3 +190,87 @@ describe("TextEditor2 Enter in a quote or a list", () => {
     },
   );
 });
+
+/** A paste with this text on the clipboard (jsdom has no DataTransfer) */
+function paste(target: Element, text: string, files = false) {
+  const event = new Event("paste", { bubbles: true, cancelable: true });
+  Object.defineProperty(event, "clipboardData", {
+    value: {
+      items: files ? [{ kind: "file", type: "image/png" }] : [],
+      types: ["text/plain"],
+      getData: (type: string) => (type === "text/plain" ? text : ""),
+    },
+  });
+  target.dispatchEvent(event);
+  return event;
+}
+
+describe("TextEditor2 pasting text", () => {
+  it("lets the owner take pasted text: the box stays as it was", () => {
+    const onPasteText = vi.fn(() => true);
+    const content = mount(() => (
+      <TextEditor2
+        initialValue={["ab"]}
+        onChange={() => undefined}
+        onPasteText={onPasteText}
+      />
+    ));
+    const view = EditorView.findFromDOM(content as HTMLElement)!;
+    // the caret between "a" and "b": a paste in the middle of the text
+    view.dispatch({ selection: { anchor: 1 } });
+
+    const event = paste(content, "long text");
+
+    expect(onPasteText).toHaveBeenCalledWith("long text", "a", "b");
+    expect(event.defaultPrevented).toBe(true);
+    expect(view.state.doc.toString()).toBe("ab");
+  });
+
+  it("passes the text around a selection the paste replaces", () => {
+    const onPasteText = vi.fn(() => true);
+    const content = mount(() => (
+      <TextEditor2
+        initialValue={["one two three"]}
+        onChange={() => undefined}
+        onPasteText={onPasteText}
+      />
+    ));
+    const view = EditorView.findFromDOM(content as HTMLElement)!;
+    view.dispatch({ selection: { anchor: 4, head: 7 } });
+
+    paste(content, "X");
+
+    expect(onPasteText).toHaveBeenCalledWith("X", "one ", " three");
+  });
+
+  it("pastes as usual when the owner does not take it", () => {
+    const content = mount(() => (
+      <TextEditor2
+        initialValue={["ab"]}
+        onChange={() => undefined}
+        onPasteText={() => false}
+      />
+    ));
+    const view = EditorView.findFromDOM(content as HTMLElement)!;
+    view.dispatch({ selection: { anchor: 2 } });
+
+    paste(content, "c");
+
+    expect(view.state.doc.toString()).toBe("abc");
+  });
+
+  it("leaves a clipboard with files to the file paste collector", () => {
+    const onPasteText = vi.fn(() => true);
+    const content = mount(() => (
+      <TextEditor2
+        initialValue={[""]}
+        onChange={() => undefined}
+        onPasteText={onPasteText}
+      />
+    ));
+
+    paste(content, "picture.png", true);
+
+    expect(onPasteText).not.toHaveBeenCalled();
+  });
+});

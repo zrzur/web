@@ -72,6 +72,15 @@ interface Props {
   onPreviousContext?: () => void;
 
   /**
+   * Text is being pasted: return true to take it (the box stays as it was),
+   * as the composer does with text that makes a message too long
+   * @param text Pasted text
+   * @param before Text before the selection it replaces
+   * @param after Text after that selection
+   */
+  onPasteText?: (text: string, before: string, after: string) => boolean;
+
+  /**
    * Auto complete search space
    */
   autoCompleteSearchSpace?: Accessor<AutoCompleteSearchSpace>;
@@ -199,6 +208,28 @@ export function TextEditor2(props: Props) {
 
         /* Widgets */
         markdownTheme,
+
+        /* Pasted text the owner of the box takes (a long message becomes
+           a file); files on the clipboard are left to the paste collector */
+        EditorView.domEventHandlers({
+          paste(event, view) {
+            if (!props.onPasteText) return false;
+            const data = event.clipboardData;
+            if (!data) return false;
+            if ([...data.items].some((item) => item.kind === "file"))
+              return false;
+            const text = data.getData("text/plain");
+            if (!text) return false;
+            const { from, to } = view.state.selection.main;
+            const taken = props.onPasteText(
+              text,
+              view.state.doc.sliceString(0, from),
+              view.state.doc.sliceString(to),
+            );
+            if (taken) event.preventDefault();
+            return taken;
+          },
+        }),
 
         /* Handle change event */
         // eslint-disable-next-line solid/reactivity
