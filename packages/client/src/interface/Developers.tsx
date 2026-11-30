@@ -300,7 +300,12 @@ export function Developers() {
                         <OAuth2 bot={bot()} />
                       </Match>
                       <Match when={tab() === "verification"}>
-                        <BotVerificationTab bot={bot()} />
+                        <BotVerificationTab
+                          bot={bot()}
+                          onOpenTab={(id) =>
+                            navigate(`/developers/${bot().id}/${id}`)
+                          }
+                        />
                       </Match>
                       <Match when={tab() === "discover"}>
                         <Discoverable discoverable={bot()} />

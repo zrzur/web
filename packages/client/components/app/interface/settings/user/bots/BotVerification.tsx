@@ -1,354 +1,996 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { Bot, withoutNull } from "@zrzur/sdk/solid";
-import { createResource, createSignal, Match, Show, Switch } from "solid-js";
+import {
+  For,
+  JSX,
+  Match,
+  Show,
+  Switch,
+  createResource,
+  createSignal,
+} from "solid-js";
 
 import { useClient } from "@revolt/client";
 import { resourceValue } from "@revolt/common/lib/resource";
 import { useError } from "@revolt/i18n";
+import { useModals } from "@revolt/modal";
 import {
   Button,
+  Checkbox,
   Column,
   SettingsFormPanel,
   SettingsRow,
   SettingsSection,
+  SettingsStatus,
   TextField,
 } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { Icon, IconName } from "@revolt/ui/icons/Icon";
 import { styled } from "styled-system/jsx";
 
-import { ProgramChecklist } from "../badges/ProgramChecklist";
 import { failureCode } from "../badges/programsApi";
 import { useProgramText } from "../badges/useProgramText";
 import { useDate } from "../profile/CommunityParts";
 import { PRIVILEGED_INTENTS } from "./PrivilegedIntents";
-import { charCount, isHttpsLink } from "./verificationLinks";
+import type { BotRecord } from "./ViewBot";
+import { charCount } from "./verificationLinks";
+import {
+  Requirement,
+  STATEMENT_MAX,
+  STATEMENT_MIN,
+  Stage,
+  VerificationState,
+  canApplyNow,
+  isOpen,
+  missingIntents,
+  requirements,
+  stageOf,
+  teamLines,
+} from "./verificationModel";
 
-/** The server's limits (DataBotVerification) */
-const STATEMENT_MIN = 20;
-const STATEMENT_MAX = 1000;
-const LINK_MAX = 200;
-
-/** Lines of the checklist that stop a request: only the owner's own */
-const BLOCKING = ["owner", "bot_active", "email", "adult"];
+const DEVELOPER_TERMS_URL = "https://zrzur.com/legal/developer-terms";
+const GUIDELINES_URL = "https://zrzur.com/legal/community-guidelines";
+const APPEALS_URL = "https://zrzur.com/legal/enforcement-appeals";
 
 /**
- * Ask Zrzur to verify a bot, and see where the request stands. Any bot may
- * ask, whatever its size (owner, 2026-11-27); the checklist shows what the
- * team will look at, and only the owner's own lines (a confirmed e-mail,
- * 18 or older) stop the request. Unverified bots stop at 100 servers, and
- * past 100 servers privileged intents stay on only once they are approved:
- * the request asks for the ones switched on in the Bot tab.
+ * Verification from start to end, as Discord's Developer Portal does it
+ * (owner, 2026-11-30): where the bot stands and what happens next, what a
+ * request needs and why, a short form, and how verification works. The
+ * bot's details stay editable in every state; only the request's own text
+ * lives here. Any bot may ask, whatever its size; only the owner's own
+ * lines (a confirmed e-mail, 18 or older) and the bot's details stop it.
  *
- * `intents` is undefined while the saved intents are still loading.
+ * `record` is undefined while the bot's intents and links are read.
  */
-export function BotVerification(props: { bot: Bot; intents?: number }) {
+export function BotVerification(props: {
+  bot: Bot;
+  record?: BotRecord;
+  recordFailed?: boolean;
+  /** the bot's description (its profile text) */
+  description: string;
+  onOpenTab?: (tab: "overview" | "bot") => void;
+}) {
   const { t } = useLingui();
   const client = useClient();
   const describeError = useError();
   const words = useProgramText();
   const date = useDate();
+  const { openModal } = useModals();
 
   const [state, { mutate, refetch }] = createResource(() =>
-    client().api.get(`/bots/${props.bot.id}/verification`).then(withoutNull),
+    client()
+      .api.get(`/bots/${props.bot.id as ""}/verification`)
+      .then((value) => withoutNull(value) as unknown as VerificationState),
   );
-  const [statement, setStatement] = createSignal("");
-  const [website, setWebsite] = createSignal("");
-  const [support, setSupport] = createSignal("");
-  const [privacy, setPrivacy] = createSignal(props.bot.privacyPolicyUrl ?? "");
-  const [terms, setTerms] = createSignal(props.bot.termsOfServiceUrl ?? "");
-  const [checked, setChecked] = createSignal(false);
-  const [busy, setBusy] = createSignal(false);
-  const [error, setError] = createSignal<string>();
+  const current = () => resourceValue(state);
+  const stage = (): Stage | undefined => {
+    const s = current();
+    return s ? stageOf(s) : undefined;
+  };
 
-  const names = () =>
-    [
-      [PRIVILEGED_INTENTS.messageContent, t`Message content`],
-      [PRIVILEGED_INTENTS.serverMembers, t`Server members`],
-      [PRIVILEGED_INTENTS.presence, t`Presence`],
-    ] as const;
-  /** names of the privileged intents in a mask */
   const intentNames = (mask: number) =>
-    names()
+    (
+      [
+        [PRIVILEGED_INTENTS.messageContent, t`Message content`],
+        [PRIVILEGED_INTENTS.serverMembers, t`Server members`],
+        [PRIVILEGED_INTENTS.presence, t`Presence`],
+      ] as const
+    )
       .filter(([bit]) => (mask & bit) !== 0)
       .map(([, name]) => name)
       .join(", ");
 
-  /** what the team looks at, sent with the state (an older server sends none) */
-  const checks = () => resourceValue(state)?.checks ?? [];
-  const blocked = () =>
-    checks().some((line) => BLOCKING.includes(line.code) && line.met === false);
-  const canApply = () => {
-    const s = resourceValue(state);
-    return (
-      !!s && !s.verified && s.request?.status !== "Pending" && !s.can_apply_at
-    );
-  };
+  const enabled = () => props.record?.privileged_intents ?? 0;
+  const missing = () =>
+    missingIntents(enabled(), props.record?.approved_intents ?? 0);
+  /** what a new request asks for: a verified bot only the new ones */
+  const askedIntents = () => (current()?.verified ? missing() : enabled());
 
-  // each field says what is wrong once the first send was tried
+  const needs = () =>
+    requirements({
+      description: props.description,
+      privacy: props.record?.links.privacy_policy_url ?? "",
+      terms: props.record?.links.terms_of_service_url ?? "",
+      checks: current()?.checks ?? [],
+    });
+  const blocked = () => needs().some((line) => !line.met);
+
+  // the form: a new request, or the open one being changed
+  const [editing, setEditing] = createSignal(false);
+  const [statement, setStatement] = createSignal("");
+  const [agreed, setAgreed] = createSignal(false);
+  const [tried, setTried] = createSignal(false);
+  const [busy, setBusy] = createSignal<"send" | "withdraw">();
+  const [error, setError] = createSignal<string>();
+  const [notice, setNotice] = createSignal<string>();
+
+  const canApply = () => {
+    const s = current();
+    return !!s && canApplyNow(s, missing());
+  };
+  /** the form is on screen: a new request, a request sent back, or an edit */
+  const formOpen = () =>
+    (canApply() && (stage() !== "verified" || editing())) ||
+    stage() === "changes" ||
+    (stage() === "waiting" && editing());
+
   const statementError = () => {
-    if (!checked()) return undefined;
+    if (!tried()) return undefined;
     const n = charCount(statement());
     if (n < STATEMENT_MIN)
       return t`Write at least ${STATEMENT_MIN} characters.`;
     if (n > STATEMENT_MAX) return t`At most ${STATEMENT_MAX} characters.`;
     return undefined;
   };
-  const linkError = (value: string, required: boolean) => {
-    if (!checked()) return undefined;
-    if (!value.trim())
-      return required ? t`A link starting with https://` : undefined;
-    return isHttpsLink(value) ? undefined : t`A link starting with https://`;
-  };
 
-  async function apply() {
-    if (busy() || props.intents === undefined) return;
-    setChecked(true);
+  function startEdit() {
+    setStatement(current()?.request?.statement ?? "");
+    setTried(false);
     setError(undefined);
-    if (
-      statementError() ||
-      linkError(privacy(), true) ||
-      linkError(terms(), true) ||
-      linkError(website(), false) ||
-      linkError(support(), false)
-    )
-      return;
-    setBusy(true);
+    setEditing(true);
+  }
+
+  async function send() {
+    if (busy() || props.record === undefined) return;
+    const s = current();
+    if (!s) return;
+    setTried(true);
+    setError(undefined);
+    setNotice(undefined);
+    const open = isOpen(stageOf(s));
+    if (statementError() || (!open && !agreed())) return;
+    if (stageOf(s) !== "waiting" && blocked()) return;
+    setBusy("send");
     try {
-      mutate(
-        await client()
-          .api.post(`/bots/${props.bot.id}/verification`, {
-            statement: statement().trim(),
-            website: website().trim() || undefined,
-            support: support().trim() || undefined,
-            privacy_policy_url: privacy().trim(),
-            terms_of_service_url: terms().trim(),
-            intents: props.intents,
-          })
-          .then(withoutNull),
+      const body = { statement: statement().trim(), intents: askedIntents() };
+      const next = open
+        ? await client().api.patch(
+            `/bots/${props.bot.id as ""}/verification`,
+            // a request sent back goes into the queue again
+            { ...body, resubmit: stageOf(s) === "changes" } as never,
+          )
+        : await client().api.post(
+            `/bots/${props.bot.id as ""}/verification`,
+            body as never,
+          );
+      mutate(withoutNull(next) as unknown as VerificationState);
+      setNotice(
+        stageOf(s) === "waiting"
+          ? t`Your request was updated.`
+          : t`Your request was sent. A person on the Zrzur team will read it.`,
       );
-      setStatement("");
-      setChecked(false);
+      setEditing(false);
+      setTried(false);
+      setAgreed(false);
     } catch (failure) {
       const code = failureCode(failure);
       // the checklist changed meanwhile: show it as it is now
       if (code?.startsWith("not_eligible:")) void refetch();
       setError(words.failure(code) ?? describeError(failure));
     } finally {
-      setBusy(false);
+      setBusy(undefined);
     }
   }
 
+  async function withdraw() {
+    if (busy()) return;
+    setBusy("withdraw");
+    setError(undefined);
+    setNotice(undefined);
+    try {
+      const next = await client().api.delete(
+        `/bots/${props.bot.id as ""}/verification` as never,
+      );
+      mutate(withoutNull(next) as unknown as VerificationState);
+      setEditing(false);
+      setNotice(
+        t`Your request was withdrawn. You can send a new one at any time.`,
+      );
+    } catch (failure) {
+      setError(describeError(failure));
+    } finally {
+      setBusy(undefined);
+    }
+  }
+
+  const openAccount = () =>
+    openModal({ type: "settings", config: "user", initialPage: "account" });
+
   return (
-    <SettingsSection
-      title={<Trans>Verification</Trans>}
-      description={
-        <Trans>
-          Verified bots get a mark next to their name and can join more than 100
-          servers. Past 100 servers, privileged intents need approval.
-        </Trans>
-      }
-    >
+    <Column gap="xl">
       <Show
         when={!state.error}
         fallback={
-          <SettingsRow
-            icon={<Icon name="warning" size={20} />}
-            title={<Trans>Couldn't load the verification.</Trans>}
-            control={() => (
-              <Button size="sm" variant="tonal" onPress={() => void refetch()}>
-                <Trans>Try again</Trans>
-              </Button>
-            )}
-          />
+          <SettingsSection title={<Trans>Verification</Trans>}>
+            <SettingsRow
+              icon={<Icon name="warning" size={20} />}
+              title={<Trans>Couldn't load the verification.</Trans>}
+              control={() => (
+                <Button
+                  size="sm"
+                  variant="tonal"
+                  onPress={() => void refetch()}
+                >
+                  <Trans>Try again</Trans>
+                </Button>
+              )}
+            />
+          </SettingsSection>
         }
       >
-        <Show when={resourceValue(state)}>
+        <Show
+          when={current()}
+          fallback={
+            <Muted role="status">
+              <Trans>Loading…</Trans>
+            </Muted>
+          }
+        >
           {(s) => (
-            <Column gap="lg">
-              <Switch>
-                <Match when={s().verified}>
-                  <SettingsRow
-                    icon={<Icon name="seal-check" size={20} />}
-                    title={<Trans>Verified</Trans>}
-                    description={
-                      <Trans>This bot can join any number of servers.</Trans>
-                    }
-                  />
-                </Match>
-                <Match when={s().request?.status === "Pending"}>
-                  <SettingsRow
-                    icon={<Icon name="hourglass" size={20} />}
-                    title={<Trans>Request sent</Trans>}
-                    description={
-                      <>
-                        <Trans>
-                          Sent on {date(s().request!.created_at)}. The team will
-                          answer here.
-                        </Trans>
-                        <Show when={s().request?.intents}>
-                          <br />
-                          <Trans>
-                            Intents asked for:{" "}
-                            {intentNames(s().request!.intents ?? 0)}
-                          </Trans>
-                        </Show>
-                      </>
-                    }
-                  />
-                </Match>
-                <Match
-                  when={
-                    s().request?.status === "Denied" ||
-                    s().request?.status === "Revoked"
-                  }
-                >
-                  <SettingsRow
-                    icon={<Icon name="x-circle" size={20} />}
-                    title={
-                      s().request?.status === "Denied" ? (
-                        <Trans>Request declined</Trans>
-                      ) : (
-                        <Trans>The verified mark was removed</Trans>
-                      )
-                    }
-                    description={
-                      <>
-                        <Show when={s().request?.decision_note}>
-                          <q dir="auto">{s().request?.decision_note}</q>
-                          <br />
-                        </Show>
+            <>
+              <StatusCard
+                stage={stageOf(s())}
+                state={s()}
+                date={date}
+                intentNames={intentNames}
+                actions={
+                  <Switch>
+                    <Match when={stageOf(s()) === "waiting" && !editing()}>
+                      <Button size="sm" variant="tonal" onPress={startEdit}>
+                        <Icon name="pencil-simple" size={16} />
+                        <Trans>Edit request</Trans>
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="text"
+                        isDisabled={!!busy()}
+                        onPress={() => void withdraw()}
+                      >
                         <Show
-                          when={s().can_apply_at}
-                          fallback={
-                            <Trans>
-                              You can send a new request with more detail.
-                            </Trans>
-                          }
+                          when={busy() === "withdraw"}
+                          fallback={<Trans>Withdraw</Trans>}
                         >
-                          <Trans>
-                            You can apply again on {date(s().can_apply_at)}.
-                          </Trans>
+                          <Trans>Withdrawing…</Trans>
                         </Show>
-                      </>
-                    }
-                  />
-                </Match>
-              </Switch>
+                      </Button>
+                    </Match>
+                    <Match when={stageOf(s()) === "changes"}>
+                      <Button
+                        size="sm"
+                        variant="text"
+                        isDisabled={!!busy()}
+                        onPress={() => void withdraw()}
+                      >
+                        <Trans>Withdraw</Trans>
+                      </Button>
+                    </Match>
+                    <Match
+                      when={
+                        stageOf(s()) === "verified" &&
+                        missing() !== 0 &&
+                        canApply() &&
+                        !editing()
+                      }
+                    >
+                      <Button size="sm" variant="tonal" onPress={startEdit}>
+                        <Icon name="shield-check" size={16} />
+                        <Trans>Ask for the new intents</Trans>
+                      </Button>
+                    </Match>
+                  </Switch>
+                }
+              />
 
-              <Show when={canApply()}>
-                {/* what the team looks at; only your own lines stop you */}
-                <Show when={checks().length}>
-                  <ChecklistBox>
-                    <Heading>
-                      <Trans>What the team looks at</Trans>
-                    </Heading>
-                    <ProgramChecklist
-                      program="verified_bot"
-                      eligibility={{
-                        program: "verified_bot",
-                        target_id: props.bot.id,
-                        checks: checks().map((line) => ({
-                          code: line.code,
-                          met: line.met ?? undefined,
-                          value: line.value ?? undefined,
-                          needed: line.needed ?? undefined,
-                        })),
-                        can_apply: !blocked(),
-                      }}
-                    />
-                  </ChecklistBox>
-                </Show>
+              <Show when={notice()}>
+                <Notice role="status">
+                  <Icon name="check-circle" size={18} />
+                  {notice()}
+                </Notice>
+              </Show>
 
-                <SettingsRow
-                  icon={<Icon name="shield-check" size={20} />}
-                  title={<Trans>Privileged intents in this request</Trans>}
-                  description={
-                    props.intents === undefined
-                      ? t`Loading…`
-                      : intentNames(props.intents) ||
-                        t`None. Turn them on in the Bot tab first if your bot needs them.`
+              {/* what a request needs: before asking, and when the
+                  reviewer sent it back */}
+              <Show
+                when={
+                  (canApply() && stageOf(s()) !== "verified") ||
+                  stageOf(s()) === "changes"
+                }
+              >
+                <Requirements
+                  needs={needs()}
+                  team={teamLines(s().checks ?? [])}
+                  loading={props.record === undefined && !props.recordFailed}
+                  check={(line) => words.check(line, "verified_bot")}
+                  onFix={(line) =>
+                    line.fix === "account"
+                      ? openAccount()
+                      : props.onOpenTab?.("overview")
                   }
                 />
-
-                <SettingsFormPanel>
-                  <TextField
-                    label={t`About your bot`}
-                    placeholder={t`What it does, who uses it, and what data it keeps`}
-                    rows={4}
-                    maxlength={STATEMENT_MAX}
-                    counter
-                    dir="auto"
-                    value={statement()}
-                    onInput={(e) => setStatement(e.currentTarget.value)}
-                    error={statementError()}
-                  />
-                  <Pair>
-                    <TextField
-                      label={t`Privacy policy`}
-                      placeholder="https://"
-                      value={privacy()}
-                      maxlength={LINK_MAX}
-                      dir="ltr"
-                      required
-                      onInput={(e) => setPrivacy(e.currentTarget.value)}
-                      error={linkError(privacy(), true)}
-                    />
-                    <TextField
-                      label={t`Terms of service`}
-                      placeholder="https://"
-                      value={terms()}
-                      maxlength={LINK_MAX}
-                      dir="ltr"
-                      required
-                      onInput={(e) => setTerms(e.currentTarget.value)}
-                      error={linkError(terms(), true)}
-                    />
-                    <TextField
-                      label={t`Website (optional)`}
-                      placeholder="https://"
-                      value={website()}
-                      maxlength={LINK_MAX}
-                      dir="ltr"
-                      onInput={(e) => setWebsite(e.currentTarget.value)}
-                      error={linkError(website(), false)}
-                    />
-                    <TextField
-                      label={t`Support link (optional)`}
-                      placeholder="https://"
-                      value={support()}
-                      maxlength={LINK_MAX}
-                      dir="ltr"
-                      onInput={(e) => setSupport(e.currentTarget.value)}
-                      error={linkError(support(), false)}
-                    />
-                  </Pair>
-                  <Show when={error()}>
-                    <Refused role="alert">{error()}</Refused>
-                  </Show>
-                  <Submit>
-                    <Button
-                      isDisabled={
-                        busy() || blocked() || props.intents === undefined
-                      }
-                      onPress={() => void apply()}
-                    >
-                      <Show
-                        when={busy()}
-                        fallback={<Trans>Apply for verification</Trans>}
-                      >
-                        <Trans>Sending…</Trans>
-                      </Show>
-                    </Button>
-                  </Submit>
-                </SettingsFormPanel>
               </Show>
-            </Column>
+
+              <Show when={formOpen()}>
+                <RequestForm
+                  stage={stageOf(s())}
+                  statement={statement()}
+                  onStatement={setStatement}
+                  statementError={statementError()}
+                  intents={
+                    props.record === undefined
+                      ? undefined
+                      : intentNames(askedIntents())
+                  }
+                  links={props.record?.links}
+                  agreed={agreed()}
+                  onAgreed={setAgreed}
+                  agreeError={tried() && !agreed() && !isOpen(stageOf(s()))}
+                  blocked={stageOf(s()) !== "waiting" && blocked()}
+                  busy={busy() === "send"}
+                  error={error()}
+                  onSend={() => void send()}
+                  onCancel={
+                    editing()
+                      ? () => {
+                          setEditing(false);
+                          setError(undefined);
+                        }
+                      : undefined
+                  }
+                  onOpenTab={props.onOpenTab}
+                />
+              </Show>
+              <Show when={!formOpen() && error()}>
+                <Refused role="alert">{error()}</Refused>
+              </Show>
+
+              <HowItWorks />
+            </>
           )}
         </Show>
+      </Show>
+    </Column>
+  );
+}
+
+/** Each stage: its icon, tone and badge */
+const STAGE_LOOK: Record<
+  Stage,
+  { icon: IconName; tone: "neutral" | "success" | "warning" | "danger" }
+> = {
+  draft: { icon: "seal", tone: "neutral" },
+  waiting: { icon: "hourglass", tone: "warning" },
+  changes: { icon: "note-pencil", tone: "warning" },
+  verified: { icon: "seal-check", tone: "success" },
+  refused: { icon: "x-circle", tone: "danger" },
+  removed: { icon: "warning-octagon", tone: "danger" },
+  withdrawn: { icon: "arrow-counter-clockwise", tone: "neutral" },
+};
+
+/** Where the bot stands, the reviewer's words, and what happens next */
+function StatusCard(props: {
+  stage: Stage;
+  state: VerificationState;
+  date: (at?: number) => string;
+  intentNames: (mask: number) => string;
+  actions: JSX.Element;
+}) {
+  const request = () => props.state.request;
+  const look = () => STAGE_LOOK[props.stage];
+  const waitUntil = () =>
+    props.state.can_apply_at && props.state.can_apply_at > Date.now()
+      ? props.state.can_apply_at
+      : undefined;
+
+  return (
+    <SettingsSection
+      title={<Trans>Verification status</Trans>}
+      aside={
+        <SettingsStatus
+          tone={
+            look().tone === "danger" ? "warning" : (look().tone as "neutral")
+          }
+          data-stage={props.stage}
+        >
+          <StageName stage={props.stage} />
+        </SettingsStatus>
+      }
+    >
+      <Body data-testid="verification-status" data-stage={props.stage}>
+        <Head>
+          <Badge data-tone={look().tone} aria-hidden="true">
+            <Icon name={look().icon} size={22} />
+          </Badge>
+          <div>
+            <h3>
+              <Switch>
+                <Match when={props.stage === "draft"}>
+                  <Trans>Not verified yet</Trans>
+                </Match>
+                <Match when={props.stage === "waiting"}>
+                  <Trans>Waiting for review</Trans>
+                </Match>
+                <Match when={props.stage === "changes"}>
+                  <Trans>Changes requested</Trans>
+                </Match>
+                <Match when={props.stage === "verified"}>
+                  <Trans>Verified</Trans>
+                </Match>
+                <Match when={props.stage === "refused"}>
+                  <Trans>Not verified this time</Trans>
+                </Match>
+                <Match when={props.stage === "removed"}>
+                  <Trans>The verified mark was removed</Trans>
+                </Match>
+                <Match when={props.stage === "withdrawn"}>
+                  <Trans>Request withdrawn</Trans>
+                </Match>
+              </Switch>
+            </h3>
+            <p>
+              <Switch>
+                <Match when={props.stage === "draft"}>
+                  <Trans>
+                    Check what a request needs below, then send it. A person on
+                    the Zrzur team reads every request.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "waiting"}>
+                  <Trans>
+                    A person on the Zrzur team will read your request. You'll
+                    get a message from Zrzur when it is decided. Until then you
+                    can still change the bot and this request.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "changes"}>
+                  <Trans>
+                    The team needs a few changes before it can verify the bot.
+                    Make them, then send the request again. There's no waiting
+                    time.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "verified"}>
+                  <Trans>
+                    The mark shows next to the bot's name and it can join any
+                    number of servers. You can keep changing its details:
+                    changes go live at once, and the team is told about changed
+                    links or a new name so it can look again.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "refused" && waitUntil()}>
+                  <Trans>
+                    You can send a new request on {props.date(waitUntil())}.
+                    Until then you can improve the bot and its details.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "refused"}>
+                  <Trans>You can send a new request with more detail.</Trans>
+                </Match>
+                <Match when={props.stage === "removed" && waitUntil()}>
+                  <Trans>
+                    The bot is limited to 100 servers again. You can send a new
+                    request on {props.date(waitUntil())}.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "removed"}>
+                  <Trans>
+                    The bot is limited to 100 servers again. You can send a new
+                    request.
+                  </Trans>
+                </Match>
+                <Match when={props.stage === "withdrawn"}>
+                  <Trans>
+                    You can send a new request whenever you're ready.
+                  </Trans>
+                </Match>
+              </Switch>
+            </p>
+          </div>
+        </Head>
+
+        <Show
+          when={
+            request()?.decision_note &&
+            ["changes", "refused", "removed"].includes(props.stage)
+          }
+        >
+          <Note>
+            <span>
+              <Trans>The reviewer wrote</Trans>
+            </span>
+            <blockquote dir="auto">{request()!.decision_note}</blockquote>
+          </Note>
+        </Show>
+
+        <Show when={request() && props.stage !== "draft"}>
+          <Facts>
+            <div>
+              <dt>
+                <Trans>Sent on</Trans>
+              </dt>
+              <dd>{props.date(request()!.created_at)}</dd>
+            </div>
+            <Show when={request()!.updated_at}>
+              <div>
+                <dt>
+                  <Trans>Changed on</Trans>
+                </dt>
+                <dd>{props.date(request()!.updated_at)}</dd>
+              </div>
+            </Show>
+            <Show when={request()!.decided_at && !isOpen(props.stage)}>
+              <div>
+                <dt>
+                  <Trans>Decided on</Trans>
+                </dt>
+                <dd>{props.date(request()!.decided_at)}</dd>
+              </div>
+            </Show>
+            <Show when={isOpen(props.stage)}>
+              <div>
+                <dt>
+                  <Trans>Privileged intents asked for</Trans>
+                </dt>
+                <dd>
+                  {props.intentNames(request()!.intents ?? 0) || (
+                    <Trans>None</Trans>
+                  )}
+                </dd>
+              </div>
+            </Show>
+          </Facts>
+        </Show>
+
+        <Actions>{props.actions}</Actions>
+      </Body>
+    </SettingsSection>
+  );
+}
+
+/** The badge's word for a stage */
+function StageName(props: { stage: Stage }) {
+  return (
+    <Switch>
+      <Match when={props.stage === "draft"}>
+        <Trans>Not applied</Trans>
+      </Match>
+      <Match when={props.stage === "waiting"}>
+        <Trans>In review</Trans>
+      </Match>
+      <Match when={props.stage === "changes"}>
+        <Trans>Changes requested</Trans>
+      </Match>
+      <Match when={props.stage === "verified"}>
+        <Trans>Verified</Trans>
+      </Match>
+      <Match when={props.stage === "refused"}>
+        <Trans>Refused</Trans>
+      </Match>
+      <Match when={props.stage === "removed"}>
+        <Trans>Mark removed</Trans>
+      </Match>
+      <Match when={props.stage === "withdrawn"}>
+        <Trans>Withdrawn</Trans>
+      </Match>
+    </Switch>
+  );
+}
+
+/** What a request needs, each line with why, and where to fix it */
+function Requirements(props: {
+  needs: Requirement[];
+  team: { code: string; met?: boolean; value?: number; needed?: number }[];
+  loading: boolean;
+  check: (line: { code: string; value?: number; needed?: number }) => string;
+  onFix: (line: Requirement) => void;
+}) {
+  const { t } = useLingui();
+  const title = (line: Requirement) =>
+    ({
+      description: t`A description of the bot`,
+      privacy: t`A privacy policy`,
+      terms: t`Terms of service`,
+      email: t`A confirmed e-mail address`,
+      adult: t`You are 18 or older`,
+      owner: t`You own the bot`,
+      bot_active: t`The bot is not suspended`,
+    })[line.code];
+  const why = (line: Requirement) =>
+    ({
+      description: t`People and the team see what the bot does. Write it in the bot's profile on the General tab.`,
+      privacy: t`It tells people what data the bot keeps, why and for how long (GDPR).`,
+      terms: t`The rules people agree to when they use the bot.`,
+      email: t`So the team can reach you about the bot.`,
+      adult: t`The person responsible for a verified bot must be an adult.`,
+      owner: t`Only the owner can ask.`,
+      bot_active: t`A suspended bot can't be verified.`,
+    })[line.code];
+
+  return (
+    <SettingsSection
+      title={<Trans>What a request needs</Trans>}
+      description={
+        <Trans>
+          Everything here can be fixed and changed at any time, also while a
+          request waits.
+        </Trans>
+      }
+    >
+      <For each={props.needs}>
+        {(line) => (
+          <SettingsRow
+            data-testid={`need-${line.code}`}
+            icon={
+              <NeedIcon data-met={props.loading ? "loading" : String(line.met)}>
+                <Icon
+                  name={
+                    props.loading
+                      ? "circle"
+                      : line.met
+                        ? "check-circle"
+                        : "circle"
+                  }
+                  size={20}
+                />
+              </NeedIcon>
+            }
+            title={
+              <>
+                {title(line)}
+                <Show when={!props.loading}>
+                  <VisuallyHidden>
+                    {line.met ? t`(done)` : t`(missing)`}
+                  </VisuallyHidden>
+                </Show>
+              </>
+            }
+            description={why(line)}
+            control={
+              !props.loading && !line.met && line.fix
+                ? () => (
+                    <Button
+                      size="sm"
+                      variant="tonal"
+                      onPress={() => props.onFix(line)}
+                    >
+                      <Show
+                        when={line.fix === "account"}
+                        fallback={<Trans>Add</Trans>}
+                      >
+                        <Trans>Open account</Trans>
+                      </Show>
+                    </Button>
+                  )
+                : undefined
+            }
+          />
+        )}
+      </For>
+      <Show when={props.team.length}>
+        <TeamLines>
+          <h4>
+            <Trans>The team also looks at</Trans>
+          </h4>
+          <ul>
+            <For each={props.team}>
+              {(line) => (
+                <li data-check={line.code}>
+                  <Icon name="users" size={16} />
+                  <span>
+                    {props.check(line)}
+                    {" · "}
+                    <Trans>a person checks it, it never stops a request</Trans>
+                  </span>
+                </li>
+              )}
+            </For>
+          </ul>
+        </TeamLines>
       </Show>
     </SettingsSection>
   );
 }
+
+/** The request's own text and the confirmation */
+function RequestForm(props: {
+  stage: Stage;
+  statement: string;
+  onStatement: (value: string) => void;
+  statementError?: string;
+  /** names of the privileged intents asked for; undefined while read */
+  intents?: string;
+  links?: BotRecord["links"];
+  agreed: boolean;
+  onAgreed: (value: boolean) => void;
+  agreeError: boolean;
+  blocked: boolean;
+  busy: boolean;
+  error?: string;
+  onSend: () => void;
+  onCancel?: () => void;
+  onOpenTab?: (tab: "overview" | "bot") => void;
+}) {
+  const { t } = useLingui();
+  const open = () => isOpen(props.stage);
+  const linkLine = (value?: string) => value || t`Not set`;
+
+  return (
+    <SettingsSection
+      title={
+        <Switch fallback={<Trans>Your request</Trans>}>
+          <Match when={props.stage === "changes"}>
+            <Trans>Change your request</Trans>
+          </Match>
+          <Match when={props.stage === "waiting"}>
+            <Trans>Edit your request</Trans>
+          </Match>
+        </Switch>
+      }
+    >
+      <SettingsFormPanel>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            props.onSend();
+          }}
+        >
+          <Column gap="lg">
+            <TextField
+              label={t`About your bot`}
+              helper={t`What it does, who uses it, what data it keeps and for how long, and why it needs each privileged intent.`}
+              placeholder={t`What it does, who uses it, and what data it keeps`}
+              rows={5}
+              maxlength={STATEMENT_MAX}
+              counter
+              required
+              dir="auto"
+              value={props.statement}
+              onInput={(e) => props.onStatement(e.currentTarget.value)}
+              error={props.statementError}
+            />
+
+            <Summary>
+              <div>
+                <dt>
+                  <Icon name="shield-check" size={16} />
+                  <Trans>Privileged intents in this request</Trans>
+                </dt>
+                <dd>
+                  <Show
+                    when={props.intents !== undefined}
+                    fallback={t`Loading…`}
+                  >
+                    {props.intents || (
+                      <Trans>
+                        None. Turn them on in the Bot tab first if your bot
+                        needs them.
+                      </Trans>
+                    )}
+                  </Show>{" "}
+                  <InlineLink
+                    type="button"
+                    onClick={() => props.onOpenTab?.("bot")}
+                  >
+                    <Trans>Change in the Bot tab</Trans>
+                  </InlineLink>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icon name="link" size={16} />
+                  <Trans>Links sent with the request</Trans>
+                </dt>
+                <dd>
+                  <LinkList dir="ltr">
+                    <li>
+                      <span dir="auto">
+                        <Trans>Privacy policy</Trans>
+                      </span>
+                      {linkLine(props.links?.privacy_policy_url)}
+                    </li>
+                    <li>
+                      <span dir="auto">
+                        <Trans>Terms of service</Trans>
+                      </span>
+                      {linkLine(props.links?.terms_of_service_url)}
+                    </li>
+                    <Show when={props.links?.website_url}>
+                      <li>
+                        <span dir="auto">
+                          <Trans>Website</Trans>
+                        </span>
+                        {props.links!.website_url}
+                      </li>
+                    </Show>
+                    <Show when={props.links?.support_url}>
+                      <li>
+                        <span dir="auto">
+                          <Trans>Support</Trans>
+                        </span>
+                        {props.links!.support_url}
+                      </li>
+                    </Show>
+                  </LinkList>
+                  <InlineLink
+                    type="button"
+                    onClick={() => props.onOpenTab?.("overview")}
+                  >
+                    <Trans>Change on the General tab</Trans>
+                  </InlineLink>
+                </dd>
+              </div>
+            </Summary>
+
+            <Show when={!open()}>
+              <Agree data-error={props.agreeError}>
+                <Checkbox
+                  checked={props.agreed}
+                  onChange={(e) => props.onAgreed(e.currentTarget.checked)}
+                >
+                  <span>
+                    <Trans>
+                      I confirm that what I wrote is true, and that the bot
+                      follows the{" "}
+                      <a
+                        href={DEVELOPER_TERMS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Developer Terms
+                      </a>{" "}
+                      and the{" "}
+                      <a
+                        href={GUIDELINES_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Community Guidelines
+                      </a>
+                      .
+                    </Trans>
+                  </span>
+                </Checkbox>
+                <Show when={props.agreeError}>
+                  <Refused role="alert">
+                    <Trans>Tick the box to confirm.</Trans>
+                  </Refused>
+                </Show>
+              </Agree>
+            </Show>
+
+            <Show when={props.blocked}>
+              <Refused role="status">
+                <Trans>
+                  Something in "What a request needs" is still missing.
+                </Trans>
+              </Refused>
+            </Show>
+            <Show when={props.error}>
+              <Refused role="alert">{props.error}</Refused>
+            </Show>
+
+            <Submit>
+              <Show when={props.onCancel}>
+                <Button
+                  variant="text"
+                  isDisabled={props.busy}
+                  onPress={() => props.onCancel?.()}
+                >
+                  <Trans>Cancel</Trans>
+                </Button>
+              </Show>
+              <Button
+                type="submit"
+                isDisabled={
+                  props.busy || props.blocked || props.intents === undefined
+                }
+              >
+                <Show when={!props.busy} fallback={<Trans>Sending…</Trans>}>
+                  <Switch fallback={<Trans>Send request</Trans>}>
+                    <Match when={props.stage === "changes"}>
+                      <Trans>Send again</Trans>
+                    </Match>
+                    <Match when={props.stage === "waiting"}>
+                      <Trans>Save changes</Trans>
+                    </Match>
+                  </Switch>
+                </Show>
+              </Button>
+            </Submit>
+          </Column>
+        </form>
+      </SettingsFormPanel>
+    </SettingsSection>
+  );
+}
+
+/** What verification gives, how long it takes, and what can end it */
+function HowItWorks() {
+  return (
+    <SettingsSection title={<Trans>How verification works</Trans>}>
+      <SettingsRow
+        icon={<Icon name="seal-check" size={20} />}
+        title={<Trans>What it gives</Trans>}
+        description={
+          <Trans>
+            A verified mark next to the bot's name, no limit of 100 servers, and
+            the privileged intents the team approved, also past 100 servers.
+          </Trans>
+        }
+      />
+      <SettingsRow
+        icon={<Icon name="clock" size={20} />}
+        title={<Trans>How long it takes</Trans>}
+        description={
+          <Trans>
+            A person reads every request. There is no fixed time; Zrzur sends
+            you a message when it is decided.
+          </Trans>
+        }
+      />
+      <SettingsRow
+        icon={<Icon name="note-pencil" size={20} />}
+        title={<Trans>The possible answers</Trans>}
+        description={
+          <Trans>
+            Verified; changes requested (fix them and send again, no waiting);
+            or not verified (you can ask again after 7 days). Each answer other
+            than verified comes with the reviewer's reason.
+          </Trans>
+        }
+      />
+      <SettingsRow
+        icon={<Icon name="pencil-simple" size={20} />}
+        title={<Trans>Changing the bot later</Trans>}
+        description={
+          <Trans>
+            Nothing is locked. Its description, links and other details can be
+            changed in every state. On a verified bot, changes go live at once
+            and the team is told about changed links or a new name so it can
+            look again.
+          </Trans>
+        }
+      />
+      <SettingsRow
+        icon={<Icon name="warning" size={20} />}
+        title={<Trans>When the mark is removed</Trans>}
+        description={
+          <Trans>
+            If the bot breaks the Developer Terms or the Community Guidelines,
+            or its details no longer match what it does, the team can remove the
+            mark and says why. If you think a decision is wrong, you can{" "}
+            <a href={APPEALS_URL} target="_blank" rel="noopener noreferrer">
+              appeal it
+            </a>
+            .
+          </Trans>
+        }
+      />
+    </SettingsSection>
+  );
+}
+
+const Muted = styled("p", {
+  base: { margin: 0, color: "var(--z-fg-muted)", fontSize: "14px" },
+});
 
 const Refused = styled("p", {
   base: {
@@ -359,38 +1001,255 @@ const Refused = styled("p", {
   },
 });
 
-/** two fields side by side, one under the other on a phone */
-const Pair = styled("div", {
+const Notice = styled("p", {
   base: {
+    margin: 0,
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "14px",
+    lineHeight: "20px",
+    color: "var(--z-fg-primary)",
+    "& svg": { color: "var(--z-status-success)", flexShrink: 0 },
+  },
+});
+
+/** the status card's inside: one block in the section's panel */
+const Body = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "14px",
+    padding: "16px",
+  },
+});
+
+const Head = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "14px",
+    "& h3": {
+      margin: 0,
+      fontSize: "15px",
+      lineHeight: "22px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+    "& p": {
+      margin: "2px 0 0",
+      fontSize: "13px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+/** the stage's icon on a soft disc of its tone */
+const Badge = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    width: "40px",
+    height: "40px",
+    borderRadius: "50%",
+    color: "var(--z-fg-secondary)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+    "&[data-tone='success']": {
+      color: "var(--z-status-success)",
+      background:
+        "color-mix(in srgb, var(--z-status-success) 14%, transparent)",
+    },
+    "&[data-tone='warning']": {
+      color: "var(--z-status-warning)",
+      background:
+        "color-mix(in srgb, var(--z-status-warning) 14%, transparent)",
+    },
+    "&[data-tone='danger']": {
+      color: "var(--z-danger)",
+      background: "color-mix(in srgb, var(--z-danger) 12%, transparent)",
+    },
+  },
+});
+
+/** the reviewer's words, quoted */
+const Note = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    padding: "12px 14px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    borderInlineStart: "3px solid var(--z-status-warning)",
+    "& span": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& blockquote": {
+      margin: 0,
+      fontSize: "14px",
+      lineHeight: "21px",
+      color: "var(--z-fg-primary)",
+      whiteSpace: "pre-wrap",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+/** sent / changed / decided: small facts in a row, wrapping on a phone */
+const Facts = styled("dl", {
+  base: {
+    margin: 0,
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px 24px",
+    "& div": { minWidth: 0 },
+    "& dt": { fontSize: "12px", color: "var(--z-fg-muted)" },
+    "& dd": {
+      margin: 0,
+      fontSize: "13px",
+      color: "var(--z-fg-primary)",
+    },
+  },
+});
+
+const Actions = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px",
+    "&:empty": { display: "none" },
+  },
+});
+
+const NeedIcon = styled("span", {
+  base: {
+    display: "contents",
+    "&[data-met='true'] svg": { color: "var(--z-status-success)" },
+    "&[data-met='false'] svg": { color: "var(--z-fg-muted)" },
+    "&[data-met='loading'] svg": { opacity: 0.4 },
+  },
+});
+
+const VisuallyHidden = styled("span", {
+  base: {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    overflow: "hidden",
+    clip: "rect(0 0 0 0)",
+    whiteSpace: "nowrap",
+  },
+});
+
+const TeamLines = styled("div", {
+  base: {
+    padding: "12px 16px 14px",
+    borderTop: "1px solid var(--z-border-soft)",
+    "& h4": {
+      margin: "0 0 6px",
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& ul": {
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+      display: "flex",
+      flexDirection: "column",
+      gap: "6px",
+    },
+    "& li": {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "8px",
+      fontSize: "13px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+    },
+    "& li svg": { flexShrink: 0, marginTop: "2px" },
+  },
+});
+
+/** intents and links that go with the request */
+const Summary = styled("dl", {
+  base: {
+    margin: 0,
     display: "grid",
     gridTemplateColumns: "1fr 1fr",
     gap: "16px",
     _phone: { gridTemplateColumns: "1fr" },
+    "& dt": {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      fontSize: "13px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+      marginBottom: "4px",
+    },
+    "& dd": {
+      margin: 0,
+      fontSize: "13px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
 
-/** the request's one button, at the form's end */
-const Submit = styled("div", {
-  base: { display: "flex", justifyContent: "flex-end" },
-});
-
-/** the checklist's name, as a section title */
-const Heading = styled("h3", {
+const LinkList = styled("ul", {
   base: {
-    margin: 0,
-    paddingInline: "2px",
-    fontSize: "12px",
-    fontWeight: 600,
-    color: "var(--z-fg-muted)",
+    margin: "0 0 4px",
+    padding: 0,
+    listStyle: "none",
+    "& li": { overflowWrap: "anywhere" },
+    "& li span": {
+      color: "var(--z-fg-muted)",
+      marginInlineEnd: "6px",
+    },
+    "& li span::after": { content: "':'" },
   },
 });
 
-/** the checklist inside the section's card, with the rows' own inset */
-const ChecklistBox = styled("div", {
+const InlineLink = styled("button", {
+  base: {
+    all: "unset",
+    cursor: "pointer",
+    color: "var(--z-accent-text, var(--z-accent))",
+    fontWeight: 600,
+    _hover: { textDecoration: "underline" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+      borderRadius: "4px",
+    },
+  },
+});
+
+const Agree = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
+    gap: "6px",
+    fontSize: "14px",
+    lineHeight: "20px",
+    "& a": {
+      color: "var(--z-accent-text, var(--z-accent))",
+      fontWeight: 600,
+    },
+  },
+});
+
+/** the form's buttons, at its end */
+const Submit = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "flex-end",
     gap: "8px",
-    padding: "14px 16px 4px",
+    flexWrap: "wrap",
   },
 });

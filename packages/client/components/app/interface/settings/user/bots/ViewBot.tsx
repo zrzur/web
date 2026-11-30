@@ -1,8 +1,8 @@
 import { userHandle } from "@revolt/common/lib/userTag";
-import { Show, createSignal, onMount } from "solid-js";
+import { Show, createEffect, createResource, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import { IFormControl } from "solid-forms";
+import { IFormControl, IFormGroup } from "solid-forms";
 
 import { Bot } from "@zrzur/sdk/solid";
 
@@ -12,14 +12,26 @@ import { useModals } from "@revolt/modal";
 import {
   Button,
   Column,
+  SettingsFormPanel,
   SettingsRow,
   SettingsSection,
+  TextField,
   Toggle,
   useSnackbar,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { styled } from "styled-system/jsx";
 
 import { UserProfileEditor } from "../profile/UserProfileEditor";
+import {
+  BOT_LINKS,
+  BotLinkKey,
+  BotLinks,
+  LINK_MAX,
+  linkChanges,
+  linkProblem,
+  linksOf,
+} from "./botLinks";
 import { BotVerification } from "./BotVerification";
 import { PrivilegedIntents } from "./PrivilegedIntents";
 
@@ -50,6 +62,28 @@ function useIntentsApi(bot: Bot) {
   };
 }
 
+/** What the SDK's bot doesn't carry, read from `GET /bots/{id}` */
+export interface BotRecord {
+  privileged_intents: number;
+  approved_intents: number;
+  links: BotLinks;
+}
+
+/** The bot as the server keeps it; undefined until read */
+export function useBotRecord(bot: Bot) {
+  const client = useClient();
+  return createResource(async (): Promise<BotRecord> => {
+    const response = await client().api.get(`/bots/${bot.id as ""}`);
+    const record = response.bot as typeof response.bot &
+      Partial<Record<BotLinkKey, string>> & { approved_intents?: number };
+    return {
+      privileged_intents: record.privileged_intents ?? 0,
+      approved_intents: record.approved_intents ?? 0,
+      links: linksOf(record),
+    };
+  });
+}
+
 /** Copy a value and say so at the bottom of the screen */
 function useCopy() {
   const snackbar = useSnackbar();
@@ -59,12 +93,58 @@ function useCopy() {
   };
 }
 
-/** General: the bot's profile, its name and who may add it */
+/** General: the bot's profile, its name, its links and who may add it */
 export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
+  const { t } = useLingui();
   // `bot` will never change, so we don't care about reactivity here
   // eslint-disable-next-line solid/reactivity
   const profile = createProfileResource(props.bot.user!);
   const { openModal } = useModals();
+  // eslint-disable-next-line solid/reactivity
+  const [record] = useBotRecord(props.bot);
+
+  // the links as saved: the SDK knows two of them, the server all four
+  /* eslint-disable solid/reactivity -- the first values only; the server's
+     copy replaces them below */
+  const [saved, setSaved] = createSignal<BotLinks>(
+    linksOf({
+      privacy_policy_url: props.bot.privacyPolicyUrl,
+      terms_of_service_url: props.bot.termsOfServiceUrl,
+    }),
+  );
+  /* eslint-enable solid/reactivity */
+  createEffect(
+    on(
+      () => record()?.links,
+      (links) => links && setSaved(links),
+    ),
+  );
+
+  const linkLabels = (): Record<BotLinkKey, string> => ({
+    privacy_policy_url: t`Privacy policy`,
+    terms_of_service_url: t`Terms of service`,
+    website_url: t`Website`,
+    support_url: t`Support`,
+  });
+  const linkHelp = (): Record<BotLinkKey, string> => ({
+    privacy_policy_url: t`What data the bot keeps, why and for how long.`,
+    terms_of_service_url: t`The rules for using the bot.`,
+    website_url: t`A page or documentation about the bot.`,
+    support_url: t`Where people get help, e.g. a support server.`,
+  });
+  const problemText = (value: string) => {
+    const problem = linkProblem(value);
+    if (problem === "https") return t`A link starting with https://`;
+    if (problem === "long") return t`At most ${LINK_MAX} characters.`;
+    return undefined;
+  };
+
+  const linksIn = (g: IFormGroup) => {
+    const links = {} as BotLinks;
+    for (const { key } of BOT_LINKS)
+      links[key] = (g.controls[key] as IFormControl<string>).value ?? "";
+    return links;
+  };
 
   return (
     <Column gap="xl">
@@ -77,13 +157,29 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
         attach={[
           { name: "public", value: props.bot.public },
           { name: "showCreator", value: props.bot.showCreator },
+          ...BOT_LINKS.map(({ key }) => ({ name: key, value: saved()[key] })),
         ]}
-        onSubmit={(g) => {
-          props.bot.edit({
+        validate={(g) =>
+          Object.values(linksIn(g)).some((value) => linkProblem(value))
+            ? t`Check the links: each one starts with https://`
+            : undefined
+        }
+        onSubmit={async (g) => {
+          const next = linksIn(g);
+          const changes = linkChanges(saved(), next);
+          await props.bot.edit({
             public: (g.controls["public"] as IFormControl<boolean>).value,
             show_creator: (g.controls["showCreator"] as IFormControl<boolean>)
               .value,
-          });
+            ...(changes ?? {}),
+          } as Parameters<Bot["edit"]>[0]);
+          setSaved(
+            linksOf(
+              Object.fromEntries(
+                BOT_LINKS.map(({ key }) => [key, next[key].trim()]),
+              ),
+            ),
+          );
         }}
         onReset={(g) => {
           (g.controls["public"] as IFormControl<boolean>).setValue(
@@ -92,6 +188,8 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
           (g.controls["showCreator"] as IFormControl<boolean>).setValue(
             props.bot.showCreator,
           );
+          for (const { key } of BOT_LINKS)
+            (g.controls[key] as IFormControl<string>).setValue(saved()[key]);
         }}
       >
         {(g) => {
@@ -105,49 +203,104 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
             creator.setValue(!creator.value);
             creator.markDirty(true);
           };
+          // the server's links arrive after the form was made: fill the
+          // fields not touched yet
+          createEffect(
+            on(saved, (links) => {
+              for (const { key } of BOT_LINKS) {
+                const field = g.controls[key] as IFormControl<string>;
+                if (!field.isDirty) field.setValue(links[key]);
+              }
+            }),
+          );
 
           return (
-            <SettingsSection title={<Trans>Account</Trans>}>
-              <SettingsRow
-                icon={<Icon name="at" size={20} />}
-                title={<Trans>Username</Trans>}
-                description={<>{userHandle(props.bot.user)}</>}
-                onClick={() =>
-                  openModal({ type: "edit_bot_username", bot: props.bot })
-                }
-                navigational
-              />
-              <SettingsRow
-                icon={<Icon name="globe" size={20} />}
-                title={<Trans>Public bot</Trans>}
+            <>
+              <SettingsSection title={<Trans>Account</Trans>}>
+                <SettingsRow
+                  icon={<Icon name="at" size={20} />}
+                  title={<Trans>Username</Trans>}
+                  description={<>{userHandle(props.bot.user)}</>}
+                  onClick={() =>
+                    openModal({ type: "edit_bot_username", bot: props.bot })
+                  }
+                  navigational
+                />
+                <SettingsRow
+                  icon={<Icon name="globe" size={20} />}
+                  title={<Trans>Public bot</Trans>}
+                  description={
+                    <Trans>
+                      Anyone can add it to their servers. When off, only you
+                      can.
+                    </Trans>
+                  }
+                  onClick={toggle}
+                  control={(ids) => (
+                    <Toggle
+                      checked={!!control.value}
+                      onChange={toggle}
+                      aria-labelledby={ids.labelId}
+                      aria-describedby={ids.descriptionId}
+                    />
+                  )}
+                />
+                <SettingsRow
+                  icon={<Icon name="user" size={20} />}
+                  title={<Trans>Show your name on the bot's page</Trans>}
+                  onClick={toggleCreator}
+                  control={(ids) => (
+                    <Toggle
+                      checked={!!creator.value}
+                      onChange={toggleCreator}
+                      aria-labelledby={ids.labelId}
+                    />
+                  )}
+                />
+              </SettingsSection>
+
+              <SettingsSection
+                title={<Trans>Links</Trans>}
                 description={
                   <Trans>
-                    Anyone can add it to their servers. When off, only you can.
+                    Shown on the bot's page. You can change them at any time,
+                    also during and after verification. On a verified bot the
+                    team is told about changed links and may look again.
                   </Trans>
                 }
-                onClick={toggle}
-                control={(ids) => (
-                  <Toggle
-                    checked={!!control.value}
-                    onChange={toggle}
-                    aria-labelledby={ids.labelId}
-                    aria-describedby={ids.descriptionId}
-                  />
-                )}
-              />
-              <SettingsRow
-                icon={<Icon name="user" size={20} />}
-                title={<Trans>Show your name on the bot's page</Trans>}
-                onClick={toggleCreator}
-                control={(ids) => (
-                  <Toggle
-                    checked={!!creator.value}
-                    onChange={toggleCreator}
-                    aria-labelledby={ids.labelId}
-                  />
-                )}
-              />
-            </SettingsSection>
+              >
+                <SettingsFormPanel>
+                  <LinkGrid>
+                    <For each={BOT_LINKS}>
+                      {({ key }) => {
+                        const field = g.controls[key] as IFormControl<string>;
+                        return (
+                          <TextField
+                            label={linkLabels()[key]}
+                            helper={linkHelp()[key]}
+                            placeholder="https://"
+                            type="url"
+                            inputmode="url"
+                            autocomplete="url"
+                            dir="ltr"
+                            maxlength={LINK_MAX}
+                            value={field.value ?? ""}
+                            onInput={(e) => {
+                              field.setValue(e.currentTarget.value);
+                              field.markDirty(
+                                e.currentTarget.value.trim() !==
+                                  saved()[key].trim(),
+                              );
+                            }}
+                            error={problemText(field.value ?? "")}
+                          />
+                        );
+                      }}
+                    </For>
+                  </LinkGrid>
+                </SettingsFormPanel>
+              </SettingsSection>
+            </>
           );
         }}
       </UserProfileEditor>
@@ -178,6 +331,16 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
     </Column>
   );
 }
+
+/** two links side by side, one under the other on a phone */
+const LinkGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "16px",
+    _phone: { gridTemplateColumns: "1fr" },
+  },
+});
 
 /** Bot: how the code signs in and what it may receive */
 export function BotAccess(props: { bot: Bot }) {
@@ -262,13 +425,23 @@ export function BotAccess(props: { bot: Bot }) {
 
 /**
  * Verification: the request asks for the privileged intents saved in the
- * Bot tab, read here so the form sends what is on
+ * Bot tab; its links and description are the bot's own (General tab)
  */
-export function BotVerificationTab(props: { bot: Bot }) {
+export function BotVerificationTab(props: {
+  bot: Bot;
+  onOpenTab?: (tab: "overview" | "bot") => void;
+}) {
   // eslint-disable-next-line solid/reactivity
-  const intents = useIntentsApi(props.bot);
-  // undefined until read: a request never goes out with a guessed mask
-  const [saved, setSaved] = createSignal<number>();
-  onMount(() => void intents.load().then(setSaved, () => setSaved(0)));
-  return <BotVerification bot={props.bot} intents={saved()} />;
+  const [record] = useBotRecord(props.bot);
+  // eslint-disable-next-line solid/reactivity
+  const profile = createProfileResource(props.bot.user!);
+  return (
+    <BotVerification
+      bot={props.bot}
+      record={record()}
+      recordFailed={!!record.error}
+      description={profile.data?.content ?? ""}
+      onOpenTab={props.onOpenTab}
+    />
+  );
 }

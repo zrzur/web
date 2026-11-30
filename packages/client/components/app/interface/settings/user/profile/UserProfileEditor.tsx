@@ -62,8 +62,11 @@ interface Props {
   user: User;
   profile?: UserProfile;
   attach?: AttachedControl<unknown>[];
-  onSubmit?: (g: IFormGroup) => void;
+  /** Saves what the attached controls hold; waited for, a throw is shown */
+  onSubmit?: (g: IFormGroup) => void | Promise<void>;
   onReset?: (g: IFormGroup) => void;
+  /** Why the form can't be saved yet (checked before anything is sent) */
+  validate?: (g: IFormGroup) => string | undefined;
   /**
    * Extra sections rendered under "About" (e.g. bot visibility)
    */
@@ -254,13 +257,18 @@ export function UserProfileEditor(props: Props) {
     }
 
     if (props.onSubmit) {
-      props.onSubmit(editGroup);
+      await props.onSubmit(editGroup);
     }
   }
 
   async function save() {
     if (saving() || !editGroup.isDirty) return;
     setError(undefined);
+    const problem = props.validate?.(editGroup);
+    if (problem) {
+      setError(problem);
+      return;
+    }
     setSaving(true);
     // say so calmly instead of a silent wait
     const slow = setTimeout(() => setWaiting(true), 1500);
