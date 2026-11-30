@@ -4506,6 +4506,10 @@ msgid "Bugs and feedback"
 msgstr "الأخطاء والملاحظات"
 
 #: src/interface/developers/docs/DocsPortal.tsx
+msgid "A complete bot with the SDK"
+msgstr "بوت كامل بالمكتبة"
+
+#: src/interface/developers/docs/DocsPortal.tsx
 msgid "Build a complete bot"
 msgstr "ابنِ بوتًا كاملًا"
 
