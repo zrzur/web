@@ -35974,3 +35974,63 @@ msgstr "جودة الصوت"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
 msgstr "بدون ريش"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Servers you can join"
+msgstr "الخوادم التي يمكنك الانضمام إليها"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Voice clips a month"
+msgstr "مقاطع صوتية في الشهر"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Reminders at once"
+msgstr "تذكيرات في الوقت نفسه"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Hi! Zrzur is built by one person: me. I write the code, run the servers and keep everything working, as a volunteer, in my free time."
+msgstr "مرحباً! زرزور يبنيه شخص واحد: أنا. أكتب الكود، وأشغّل الخوادم، وأحافظ على كل شيء يعمل، بشكل تطوعي وفي وقت فراغي."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "So far I have paid for all of it out of my own pocket. Zrzur keeps growing, and every new person means more servers, more storage and more bandwidth. Plus is how Zrzur keeps up with it."
+msgstr "حتى الآن دفعتُ كل ذلك من مالي الخاص. زرزور يكبر باستمرار، وكل شخص جديد يعني خوادم أكثر ومساحة تخزين أكبر وسرعة نقل أعلى. Plus هو ما يجعل زرزور قادراً على مواكبة ذلك."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Where your Plus goes"
+msgstr "إلى أين يذهب اشتراكك"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Servers for messages, calls and streams"
+msgstr "خوادم للرسائل والمكالمات والبث"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Storage for the files, pictures and emoji you share"
+msgstr "مساحة للملفات والصور والإيموجي التي تشاركها"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Time to build new features and fix bugs"
+msgstr "وقت لبناء ميزات جديدة وإصلاح الأخطاء"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Keeping Zrzur safe for everyone"
+msgstr "إبقاء زرزور آمناً للجميع"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "What stays free"
+msgstr "ما يبقى مجانياً"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Chatting with friends and in servers"
+msgstr "الدردشة مع الأصدقاء وفي الخوادم"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Voice and video calls"
+msgstr "المكالمات الصوتية والمرئية"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Creating and running your own servers"
+msgstr "إنشاء خوادمك الخاصة وإدارتها"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Thank you for helping Zrzur grow."
+msgstr "شكراً لأنك تساعد زرزور على النمو."

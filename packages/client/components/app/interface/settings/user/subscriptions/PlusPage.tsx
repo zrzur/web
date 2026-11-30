@@ -67,6 +67,17 @@ export function PlusPage() {
   }) => `${limits.video_resolution[1]}p ${limits.video_framerate} fps`;
   const subscription = () => billingOverview()?.plus;
 
+  // older servers don't send these yet: their numbers then
+  const FALLBACK = {
+    servers: [100, 200],
+    voice_clips: [10, 100],
+    reminders: [0, 0],
+  } as const;
+  const limit = (key: keyof typeof FALLBACK, plus: boolean) =>
+    (
+      (plus ? plans().plus : plans().free) as Record<string, number | undefined>
+    )[key] || FALLBACK[key][plus ? 1 : 0];
+
   /** what Plus gives, against what everyone has for free */
   const rows = (): {
     icon: IconName;
@@ -96,6 +107,31 @@ export function PlusPage() {
       free: stream(plans().free),
       plus: stream(plans().plus),
     },
+    {
+      icon: "users-three",
+      hue: "#FF8A5B",
+      label: t`Servers you can join`,
+      free: String(limit("servers", false)),
+      plus: String(limit("servers", true)),
+    },
+    {
+      icon: "waveform",
+      hue: "#5BD0FF",
+      label: t`Voice clips a month`,
+      free: String(limit("voice_clips", false)),
+      plus: String(limit("voice_clips", true)),
+    },
+    ...(limit("reminders", true) > 0
+      ? [
+          {
+            icon: "bell-ringing" as IconName,
+            hue: "#F2C14E",
+            label: t`Reminders at once`,
+            free: String(limit("reminders", false)),
+            plus: String(limit("reminders", true)),
+          },
+        ]
+      : []),
     ...(plans().hq_lounge
       ? [
           {
@@ -305,20 +341,77 @@ export function PlusPage() {
         </Footer>
       </Show>
 
-      <Story>
-        <DrawnFeather art={currentArt()} size={28} />
-        <div>
-          <h3>
+      <Story aria-labelledby="why-plus">
+        <StoryHead>
+          <DrawnFeather art={currentArt()} size={30} />
+          <h3 id="why-plus">
             <Trans>Why Plus exists</Trans>
           </h3>
-          <p>
-            <Trans>
-              I build Zrzur on my own, as a volunteer, and so far I have paid
-              for it myself. More people join every day, and the servers have to
-              grow with them. Plus keeps Zrzur running.
-            </Trans>
-          </p>
-        </div>
+        </StoryHead>
+        <p>
+          <Trans>
+            Hi! Zrzur is built by one person: me. I write the code, run the
+            servers and keep everything working, as a volunteer, in my free
+            time.
+          </Trans>
+        </p>
+        <p>
+          <Trans>
+            So far I have paid for all of it out of my own pocket. Zrzur keeps
+            growing, and every new person means more servers, more storage and
+            more bandwidth. Plus is how Zrzur keeps up with it.
+          </Trans>
+        </p>
+        <StoryColumns>
+          <div>
+            <h4>
+              <Trans>Where your Plus goes</Trans>
+            </h4>
+            <ul>
+              <li>
+                <Icon name="cpu" size={16} />
+                <Trans>Servers for messages, calls and streams</Trans>
+              </li>
+              <li>
+                <Icon name="cloud" size={16} />
+                <Trans>
+                  Storage for the files, pictures and emoji you share
+                </Trans>
+              </li>
+              <li>
+                <Icon name="code" size={16} />
+                <Trans>Time to build new features and fix bugs</Trans>
+              </li>
+              <li>
+                <Icon name="shield-check" size={16} />
+                <Trans>Keeping Zrzur safe for everyone</Trans>
+              </li>
+            </ul>
+          </div>
+          <div data-free>
+            <h4>
+              <Trans>What stays free</Trans>
+            </h4>
+            <ul>
+              <li>
+                <Icon name="chats-circle" size={16} />
+                <Trans>Chatting with friends and in servers</Trans>
+              </li>
+              <li>
+                <Icon name="phone" size={16} />
+                <Trans>Voice and video calls</Trans>
+              </li>
+              <li>
+                <Icon name="house" size={16} />
+                <Trans>Creating and running your own servers</Trans>
+              </li>
+            </ul>
+          </div>
+        </StoryColumns>
+        <Thanks>
+          <Icon name="heart" size={16} />
+          <Trans>Thank you for helping Zrzur grow.</Trans>
+        </Thanks>
       </Story>
     </Page>
   );
@@ -698,30 +791,90 @@ const PlusValue = styled("span", {
 });
 
 /** why Plus exists, a short note from the person who makes Zrzur */
-const Story = styled("aside", {
+const Story = styled("section", {
   base: {
     display: "flex",
-    alignItems: "flex-start",
-    gap: "14px",
+    flexDirection: "column",
+    gap: "12px",
     marginTop: "8px",
-    padding: "20px 4px 0",
-    // the same quill line as under the top, fading the other way
+    padding: "22px 4px 0",
+    // the same quill line as under the top, fading out at both ends
     borderTop: "1px solid transparent",
     borderImage:
       "linear-gradient(90deg, transparent, color-mix(in srgb, var(--z-premium) 55%, transparent), transparent) 1",
-    "& svg": { marginTop: "2px" },
-    "& h3": {
+    "& > p": {
       margin: 0,
+      maxWidth: "64ch",
       fontSize: "14px",
-      fontWeight: 700,
-      color: "var(--z-premium-text)",
-    },
-    "& p": {
-      margin: "4px 0 0",
-      maxWidth: "62ch",
-      fontSize: "13px",
-      lineHeight: "1.65",
+      lineHeight: "1.7",
       color: "var(--z-fg-secondary)",
     },
+  },
+});
+
+const StoryHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    "& h3": {
+      margin: 0,
+      fontSize: "17px",
+      fontWeight: 800,
+      letterSpacing: "-0.01em",
+      color: "var(--z-premium-text)",
+    },
+  },
+});
+
+/** where the money goes, next to what never costs anything */
+const StoryColumns = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "24px",
+    marginTop: "6px",
+    "@media (max-width: 600px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+    "& h4": {
+      margin: "0 0 10px",
+      fontSize: "13px",
+      fontWeight: 700,
+      color: "var(--z-fg-primary)",
+    },
+    "& ul": {
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+      display: "flex",
+      flexDirection: "column",
+      gap: "9px",
+    },
+    "& li": {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "9px",
+      fontSize: "13px",
+      lineHeight: "1.5",
+      color: "var(--z-fg-secondary)",
+    },
+    "& li .z-icon": {
+      flexShrink: 0,
+      marginTop: "1px",
+      "--z-icon-color": "var(--z-premium-text)",
+    },
+    "& [data-free] li .z-icon": { "--z-icon-color": "#3FB68B" },
+  },
+});
+
+const Thanks = styled("p", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    margin: "6px 0 0",
+    fontSize: "14px",
+    fontWeight: 700,
+    color: "var(--z-fg-primary)",
+    "& .z-icon": { "--z-icon-color": "var(--z-premium)" },
   },
 });
