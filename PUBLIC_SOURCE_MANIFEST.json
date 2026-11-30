@@ -3976,8 +3976,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "c294b26ac859ee14ba9fb4a5747ef18a02411eb609d49891e98d6c01d7ea3732",
-      "bytes": 1458392,
+      "sha256": "5529f4c87bac83b53bf4f0cadc05ccb53dcbeb6ce9983ab077bed3145ceeb719",
+      "bytes": 1463649,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4120,8 +4120,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "b78f83dae808ad620cd8aa2bdaaf3c51bc5472a643a184b03d69399830253370",
-      "bytes": 1344379,
+      "sha256": "a09012ab258b4f4d9dce1c5215401344abe9d5ee65f4f4c941320bc0aa4b8e92",
+      "bytes": 1349282,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4156,8 +4156,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "6596d4ab393a7aa7c247d5c575b6db0d51d72e5945d0065ea7ab77223debe9ee",
-      "bytes": 1293463,
+      "sha256": "edccfc5d48bdddfab8ef476e60d079019f2f9b7f6e14f948f1eae0f3f07791c3",
+      "bytes": 1298109,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5788,8 +5788,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/RoomControls.tsx",
-      "sha256": "d2a8b63472a51b2780a54955044d28c2024cb7e5a19e02a34106a63ceb4a6e7c",
-      "bytes": 943,
+      "sha256": "f3c7c7e43ec337b84d702221708d3eb06011277ad144ff9ec4418836f35c69fe",
+      "bytes": 1709,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5914,8 +5914,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/VoiceRoom.tsx",
-      "sha256": "c4f72270dee98c7dc96bf98458db289c149c8bb72ca2c8210d9ff1dcd6befe07",
-      "bytes": 5489,
+      "sha256": "d60f3d4bb431cf47f35d7629e0387ad284f66d7445ab58a4bd4c154154dc5f68",
+      "bytes": 5803,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6412,14 +6412,14 @@
     },
     {
       "path": "packages/client/components/rtc/moderation.test.ts",
-      "sha256": "fb46f7c9a566cf68b6cb95b52c8ad62fe248fa957b0a4059f6244f224e0b421d",
-      "bytes": 7669,
+      "sha256": "3e9300dad2c9163238966c64dbb4d535bb28e2a075831ba533660a4fabeece54",
+      "bytes": 8468,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/moderation.ts",
-      "sha256": "1d51c4230847241ad9cd7bd45dcc8ae21b1233e659ef46ed4a28be2df7ad06de",
-      "bytes": 3721,
+      "sha256": "bd136bf56681825d38bb306266cb6e326557805f95ec16c76b1efff761423850",
+      "bytes": 3968,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8512,8 +8512,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/VoiceCallCardPreview.tsx",
-      "sha256": "75bfa165d7cd9caf5bc2cd912cdb39ba8772715b168adfcb7a517d57644a846c",
-      "bytes": 3430,
+      "sha256": "20ecfeac125deabfe5951fa6523d3ddeccda774e0641165883c821f16118fbb1",
+      "bytes": 3744,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8643,15 +8643,33 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/voice/rooms/RoomControlsPanel.dom.test.tsx",
+      "sha256": "ce533d3d0cbb2b8f53cc4c461ef28c0bb696df4e072f75063c2489b69c20c5e1",
+      "bytes": 6428,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/features/voice/rooms/RoomControlsPanel.tsx",
-      "sha256": "3bcf690e596c09677f9627b059cf5c2bd6289a765c2e5c0600f2266ea082ee3e",
-      "bytes": 15416,
+      "sha256": "081ec61602e040b8a063bcfe13feb57715ccc00d4b7bd7aa89172a22754d9e90",
+      "bytes": 27582,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/voice/rooms/roomAccess.test.ts",
+      "sha256": "d65b7b73b102b8de0ab0db40af594b56579c8c7cac478e60a7e826e91ec8ad21",
+      "bytes": 6102,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/voice/rooms/roomAccess.ts",
+      "sha256": "9a62dcaa21340f1eca25a3024eb51a3939e2d50490fd600c70344d0bbdffe482",
+      "bytes": 5186,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/ui/components/features/voice/rooms/roomControlsOpen.ts",
-      "sha256": "6603605dda74557247bf1a7c90ba406f39164e733139547206b83fe0b08bf3af",
-      "bytes": 746,
+      "sha256": "c30db7effafe2af9fad14087884b880ce69f2d49d38249fc46d31d2c91861e37",
+      "bytes": 784,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37156,8 +37174,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/TextChannel.tsx",
-      "sha256": "8d173106d6c34d193afccb4fca708f26c25893e0975cc3d4d6dd81443c1b057d",
-      "bytes": 22182,
+      "sha256": "d2bd3410878122fe9cdb3081efc60eac8960b9e78ab7e100b323e0e2672c9255",
+      "bytes": 22275,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37234,8 +37252,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/voice/VoiceChannel.tsx",
-      "sha256": "c5d0fc6c8f882da52684dd486981adda397bd12114d948ad6cfb3972e4df7f87",
-      "bytes": 14112,
+      "sha256": "c6d0548a0e032ea4715d8a32972a2053f53b38a8bf3ce570e0d1b36abca23265",
+      "bytes": 14463,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38716,8 +38734,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "3c6ba6f87c256ba2b18914be38994b20d05b3af3b57fa342a6d1b0182f6eda07",
-      "bytes": 46721,
+      "sha256": "7a5f5cd9d27f0bdb8ae2aa6d4f8da87e2cf71b89dc8db90a1e879c30730b74d0",
+      "bytes": 46890,
       "category": "product-source-or-build-manifest"
     },
     {
