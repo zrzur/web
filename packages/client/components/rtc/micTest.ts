@@ -1,3 +1,5 @@
+import type { AudioCaptureOptions } from "livekit-client";
+
 import {
   type NoiseFilterKind,
   createNoiseFilter,
@@ -231,4 +233,112 @@ export function playTake(
   source.onended = stop;
   source.start();
   return stop;
+}
+
+/** What the live check plays: the call's capture and its on-device filter */
+export type LiveListenOptions = {
+  /** getUserMedia audio constraints, as a call captures (audioCaptureFor) */
+  constraints: MediaTrackConstraints;
+  /** the on-device filter a call would use, or none */
+  filter: NoiseFilterKind | "none";
+  strong: boolean;
+  /** the input volume of Settings › Voice (1 = as is) */
+  inputVolume: number;
+  outputDevice?: string;
+  /** the level (dBFS) about ten times a second */
+  onLevel?: (db: number) => void;
+};
+
+/**
+ * Hear yourself live: the microphone, captured and filtered as a call does
+ * it, straight to the speakers. Nothing is recorded or sent. The returned
+ * function stops it and lets go of the microphone.
+ */
+export async function listenLive(
+  options: LiveListenOptions,
+): Promise<() => void> {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: options.constraints,
+  });
+  const context = new AudioContext({ sampleRate: RATE });
+  const sink = context as AudioContext & {
+    setSinkId?: (id: string) => Promise<void>;
+  };
+  let filter: Awaited<ReturnType<typeof createNoiseFilter>> | undefined;
+  let ticker: ReturnType<typeof setInterval> | undefined;
+  let stopped = false;
+  const stop = () => {
+    if (stopped) return;
+    stopped = true;
+    clearInterval(ticker);
+    for (const track of stream.getTracks()) track.stop();
+    filter?.dispose();
+    void context.close();
+  };
+
+  try {
+    if (options.outputDevice && sink.setSinkId)
+      await sink.setSinkId(options.outputDevice).catch(() => undefined);
+    await context.resume();
+
+    const source = context.createMediaStreamSource(stream);
+    const volume = context.createGain();
+    volume.gain.value = options.inputVolume;
+    const meter = context.createAnalyser();
+    meter.fftSize = 2048;
+    source.connect(volume);
+
+    let last: AudioNode = volume;
+    if (
+      options.filter !== "none" &&
+      (await prepareNoiseFilter(context, options.filter))
+    )
+      filter = await createNoiseFilter(context, options.filter, options.strong);
+    if (filter) {
+      // the call's own chain (VoiceProcessor.wire)
+      const highpass = context.createBiquadFilter();
+      highpass.type = "highpass";
+      highpass.frequency.value = 50;
+      highpass.Q.value = Math.SQRT1_2;
+      const compressor = context.createDynamicsCompressor();
+      compressor.threshold.value = -3;
+      compressor.knee.value = 0;
+      compressor.ratio.value = 20;
+      compressor.attack.value = 0.003;
+      compressor.release.value = 0.05;
+      volume.connect(highpass);
+      highpass.connect(filter.node);
+      filter.node.connect(compressor);
+      last = compressor;
+    }
+    last.connect(meter);
+    meter.connect(context.destination);
+
+    if (options.onLevel) {
+      const samples = new Float32Array(meter.fftSize);
+      ticker = setInterval(() => {
+        meter.getFloatTimeDomainData(samples);
+        options.onLevel?.(levelDb(samples));
+      }, 100);
+    }
+    return stop;
+  } catch (error) {
+    stop();
+    throw error;
+  }
+}
+
+/** The audio constraints of a call's capture, for getUserMedia */
+export function captureConstraints(
+  capture: AudioCaptureOptions,
+): MediaTrackConstraints {
+  const { deviceId, ...rest } = capture;
+  return {
+    ...(rest as MediaTrackConstraints),
+    deviceId:
+      typeof deviceId === "string" && deviceId && deviceId !== "default"
+        ? { exact: deviceId }
+        : undefined,
+    sampleRate: RATE,
+  };
 }

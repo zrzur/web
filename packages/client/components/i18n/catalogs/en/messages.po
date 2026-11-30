@@ -35092,6 +35092,352 @@ msgstr "Right-to-left languages show it mirrored"
 msgid "One play, no flashing"
 msgstr "One play, no flashing"
 
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Automatic volume"
+msgstr "Automatic volume"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Camera preview"
+msgstr "Camera preview"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Check your camera"
+msgstr "Check your camera"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Compare the noise filters"
+msgstr "Compare the noise filters"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Hear yourself"
+msgstr "Hear yourself"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Make my account private"
+msgstr "Make my account private"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Make private"
+msgstr "Make private"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Media from other sites"
+msgstr "Media from other sites"
+
+#: components/app/interface/settings/user/Privacy.tsx
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Message requests"
+msgstr "Message requests"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Microphone level"
+msgstr "Microphone level"
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Music mode"
+msgstr "Music mode"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Not available on this server yet."
+msgstr "Not available on this server yet."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Not shared."
+msgstr "Not shared."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Private account"
+msgstr "Private account"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Server and group members"
+msgstr "Server and group members"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Share sound"
+msgstr "Share sound"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared with friends and server members."
+msgstr "Shared with friends and server members."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared with your friends only."
+msgstr "Shared with your friends only."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Standard"
+msgstr "Standard"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The camera could not be opened. Check that the browser may use it and that no other app holds it."
+msgstr "The camera could not be opened. Check that the browser may use it and that no other app holds it."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "The microphone could not be opened. Check that the browser may use it."
+msgstr "The microphone could not be opened. Check that the browser may use it."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "These settings aren't available right now."
+msgstr "These settings aren't available right now."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "What you have in common"
+msgstr "What you have in common"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can reach you"
+msgstr "Who can reach you"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can see you"
+msgstr "Who can see you"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Your account is private"
+msgstr "Your account is private"
+
+#: components/i18n/errors.tsx
+msgid "This person's privacy settings don't let you send them a friend request."
+msgstr "This person's privacy settings don't let you send them a friend request."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "About, banner, links and sections."
+msgstr "About, banner, links and sections."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds."
+msgstr "AI removes noise, music and street sounds."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also quietens typing and breathing."
+msgstr "Also quietens typing and breathing."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also quietens what is left between words."
+msgstr "Also quietens what is left between words."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Anyone you write to first can always reply."
+msgstr "Anyone you write to first can always reply."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Automatic sensitivity"
+msgstr "Automatic sensitivity"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Choose these before each share."
+msgstr "Choose these before each share."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Evens out your volume."
+msgstr "Evens out your volume."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "First messages from non-friends wait for your OK."
+msgstr "First messages from non-friends wait for your OK."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "For music and instruments: stereo at 128 kbps, without voice processing."
+msgstr "For music and instruments: stereo at 128 kbps, without voice processing."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "For speakers instead of headphones."
+msgstr "For speakers instead of headphones."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends only for everything below. You can still change each setting."
+msgstr "Friends only for everything below. You can still change each setting."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Group chats"
+msgstr "Group chats"
+
+#: components/app/interface/settings/user/voice/VoiceSettings.tsx
+msgid "Keys in games"
+msgstr "Keys in games"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Live, as others hear you. Use headphones."
+msgstr "Live, as others hear you. Use headphones."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Nothing is recorded or sent."
+msgstr "Nothing is recorded or sent."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Off in music mode."
+msgstr "Off in music mode."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Online status"
+msgstr "Online status"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices. This one is not, so they stay off."
+msgstr "Only on strong devices. This one is not, so they stay off."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices. This one is, so they play."
+msgstr "Only on strong devices. This one is, so they play."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record {MIC_TEST_SECONDS} seconds and hear each noise filter."
+msgstr "Record {MIC_TEST_SECONDS} seconds and hear each noise filter."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes keyboard, fan and steady noise."
+msgstr "Removes keyboard, fan and steady noise."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing."
+msgstr "Removes noise, music and typing."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes steady noise such as fans."
+msgstr "Removes steady noise such as fans."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "See yourself as others do in a call."
+msgstr "See yourself as others do in a call."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Sent as it is."
+msgstr "Sent as it is."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared friends, servers and groups."
+msgstr "Shared friends, servers and groups."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Sharper text, or smoother movement."
+msgstr "Sharper text, or smoother movement."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Sounds quieter than your voice are not sent."
+msgstr "Sounds quieter than your voice are not sent."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Speak: green means others hear you."
+msgstr "Speak: green means others hear you."
+
+#: components/app/interface/settings/user/voice/PushToTalkOptions.tsx
+msgid "Talking"
+msgstr "Talking"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "The default. Menus and pages appear at once."
+msgstr "The default. Menus and pages appear at once."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "To look offline, set your status to Invisible."
+msgstr "To look offline, set your status to Invisible."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18 or without a stated age, some choices stay narrower."
+msgstr "Under 18 or without a stated age, some choices stay narrower."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: always on."
+msgstr "Under 18: always on."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: friends only."
+msgstr "Under 18: friends only."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: server and group members only."
+msgstr "Under 18: server and group members only."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Up to {0}."
+msgstr "Up to {0}."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Up to {0}. With Feather: {1}."
+msgstr "Up to {0}. With Feather: {1}."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "What others see in a call: {0}."
+msgstr "What others see in a call: {0}."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "With Feather: up to {0}."
+msgstr "With Feather: up to {0}."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Your browser's own, lighter filter."
+msgstr "Your browser's own, lighter filter."
+
+#: components/app/interface/settings/user/voice/VoiceSettings.tsx
+msgid "Your voice"
+msgstr "Your voice"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+msgstr "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App version:"
+msgstr "App version:"
+
+#: components/app/interface/settings/user/myData/MyData.tsx
+msgid "Available until <0/>. Then the file is deleted."
+msgstr "Available until <0/>. Then the file is deleted."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Server version:"
+msgstr "Server version:"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Suggest a feature"
+msgstr "Suggest a feature"
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Suggest a feature or send feedback"
+msgstr "Suggest a feature or send feedback"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Two-factor setup cancelled."
+msgstr "Two-factor setup cancelled."
+
+#: components/app/interface/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You can't sign in until support turns your account back on. Your data is kept."
+msgstr "You can't sign in until support turns your account back on. Your data is kept."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "You own servers. Delete them or give them to someone else first, then you can delete your account."
+msgstr "You own servers. Delete them or give them to someone else first, then you can delete your account."
+
+#: components/app/interface/settings/user/notifications/Sounds.tsx
+msgid "Your browser blocked playback. Tap or click the page once, then try again."
+msgstr "Your browser blocked playback. Tap or click the page once, then try again."
+
+#: components/app/interface/settings/user/notifications/Notifications.tsx
+msgid "Alert sounds"
+msgstr "Alert sounds"
+
+#: components/app/interface/settings/user/connections/Connections.tsx
+msgid "Games on your profile: {0} of {1}"
+msgstr "Games on your profile: {0} of {1}"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Off. Turn it on in voice settings."
+msgstr "Off. Turn it on in voice settings."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "On. Change the key in voice settings."
+msgstr "On. Change the key in voice settings."
+
+#: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
+msgid "Show all ({0})"
+msgstr "Show all ({0})"
+
 #: src/interface/channels/text/Composition.tsx
 msgid "The pasted text was added as the file message.txt."
 msgstr "The pasted text was added as the file message.txt."

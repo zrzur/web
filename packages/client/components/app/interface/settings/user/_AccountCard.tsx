@@ -86,7 +86,7 @@ const card = css({
   minHeight: "56px",
   paddingBlock: "8px",
   paddingInline: "8px",
-  borderRadius: "10px",
+  borderRadius: "var(--z-radius)",
   marginBottom: "4px",
 });
 

@@ -306,19 +306,15 @@ export function AnimationSettings() {
         description={
           <Switch>
             <Match when={state.motion.mode === "off"}>
-              <Trans>Nothing moves.</Trans>
+              <Trans>The default. Menus and pages appear at once.</Trans>
             </Match>
             <Match when={state.motion.mode === "auto" && state.motion.lowPower}>
               <Trans>
-                Only on strong devices, the default. This device is not strong
-                enough, so animations stay off.
+                Only on strong devices. This one is not, so they stay off.
               </Trans>
             </Match>
             <Match when={state.motion.mode === "auto"}>
-              <Trans>
-                Only on strong devices, the default. This device is strong
-                enough, so animations play.
-              </Trans>
+              <Trans>Only on strong devices. This one is, so they play.</Trans>
             </Match>
             <Match when={state.motion.mode === "on"}>
               <Trans>Animations always play, with the settings below.</Trans>
@@ -867,7 +863,7 @@ const Dot = styled("div", {
   base: {
     width: "26px",
     height: "26px",
-    borderRadius: "9px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-bg-raised)",
     "&[data-active]": { background: "var(--z-accent)" },
   },
@@ -887,7 +883,7 @@ const List = styled("div", {
 const Line = styled("div", {
   base: {
     height: "8px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     background: "var(--z-slate-3, var(--z-fg-disabled))",
     "&[data-active]": { background: "var(--z-accent)" },
   },
@@ -922,7 +918,7 @@ const MessageRow = styled("div", {
     gap: "10px",
     alignItems: "flex-start",
     padding: "6px",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     "&[data-highlight]": { background: "var(--z-hover)" },
   },
 });
@@ -964,7 +960,7 @@ const Popover = styled("div", {
 const MenuRow = styled("div", {
   base: {
     padding: "6px 8px",
-    borderRadius: "6px",
+    borderRadius: "var(--z-shape-chip)",
     "&[data-active]": { background: "var(--z-hover)" },
   },
 });
@@ -972,7 +968,7 @@ const MenuRow = styled("div", {
 const Bubble = styled("div", {
   base: {
     padding: "8px 10px",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-bg-floating, var(--z-bg-raised))",
     border: "1px solid var(--z-border-strong)",
   },
@@ -982,7 +978,7 @@ const IconShape = styled("div", {
   base: {
     width: "32px",
     height: "32px",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-bg-raised)",
     border: "1px solid var(--z-border-subtle)",
   },
@@ -1015,7 +1011,7 @@ const Button64 = styled("div", {
     alignSelf: "flex-end",
     width: "64px",
     height: "18px",
-    borderRadius: "6px",
+    borderRadius: "var(--z-shape-chip)",
     background: "var(--z-accent-fill, var(--z-accent))",
   },
 });

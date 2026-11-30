@@ -27,7 +27,7 @@ vi.mock("@revolt/state", () => ({ useState: () => ({ voice }) }));
 
 import { setCallInputLevel } from "@revolt/rtc/inputLevel";
 
-import { InputSensitivityOptions } from "./InputSensitivityOptions";
+import { InputSensitivityRows } from "./InputSensitivityOptions";
 
 let dispose: (() => void) | undefined;
 const getUserMedia = vi.fn(() => new Promise<MediaStream>(() => undefined));
@@ -55,7 +55,7 @@ function mount() {
   dispose = render(
     () => (
       <I18nProvider i18n={i18n}>
-        <InputSensitivityOptions />
+        <InputSensitivityRows />
       </I18nProvider>
     ),
     document.getElementById("root")!,

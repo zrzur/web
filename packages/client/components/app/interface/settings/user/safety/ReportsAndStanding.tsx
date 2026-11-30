@@ -58,7 +58,11 @@ export function formatDate(ms: number) {
  * reports you sent. Nothing here shows who reported you or reviewer notes:
  * the server never sends them.
  */
+/** Reports shown before "Show all": the latest, which are the ones that move */
+const REPORTS_SHOWN = 5;
+
 export function ReportsAndStanding() {
+  const [showAll, setShowAll] = createSignal(false);
   const { t } = useLingui();
   const client = useClient();
   const labels = useSafetyLabels();
@@ -169,7 +173,11 @@ export function ReportsAndStanding() {
           </Match>
           <Match when={reports()}>
             <List>
-              <For each={reports()}>
+              <For
+                each={
+                  showAll() ? reports() : reports()!.slice(0, REPORTS_SHOWN)
+                }
+              >
                 {(report) => (
                   <ReportRow
                     report={report}
@@ -177,6 +185,11 @@ export function ReportsAndStanding() {
                   />
                 )}
               </For>
+              <Show when={!showAll() && reports()!.length > REPORTS_SHOWN}>
+                <MoreButton type="button" onClick={() => setShowAll(true)}>
+                  <Trans>Show all ({reports()!.length})</Trans>
+                </MoreButton>
+              </Show>
             </List>
           </Match>
         </Switch>
@@ -493,16 +506,16 @@ function ReportRow(props: { report: SafetyReceipt; onReplied: () => void }) {
   return (
     <Row>
       <header>
-        <bdi dir="ltr">
-          <code>{props.report.reference}</code>
-        </bdi>
-        <Pill>{labels.kind[props.report.target_kind]}</Pill>
+        <div>
+          <p>{labels.category[props.report.category].name}</p>
+          <small>
+            {labels.kind[props.report.target_kind]} ·{" "}
+            <time>{formatDate(props.report.created_at)}</time> ·{" "}
+            <bdi dir="ltr">{props.report.reference}</bdi>
+          </small>
+        </div>
         <Pill data-tone={tone()}>{labels.receipt[props.report.status]}</Pill>
       </header>
-      <p>{labels.category[props.report.category].name}</p>
-      <small>
-        <time>{formatDate(props.report.created_at)}</time>
-      </small>
       <Show when={props.report.public_note}>
         {(note) => (
           <Notice>
@@ -587,7 +600,7 @@ const Meter = styled("div", {
     flexDirection: "column",
     gap: "10px",
     padding: "14px",
-    borderRadius: "14px",
+    borderRadius: "var(--z-shape-card)",
     background: "var(--z-bg-input)",
     "& ol": {
       margin: 0,
@@ -607,7 +620,7 @@ const Meter = styled("div", {
       _before: {
         content: '""',
         height: "6px",
-        borderRadius: "999px",
+        borderRadius: "var(--z-shape-pill)",
         background: "var(--z-border-subtle)",
       },
     },
@@ -627,8 +640,40 @@ const Meter = styled("div", {
   },
 });
 
+/** All reports in one box, a hairline between them, like a settings group */
 const List = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "8px" },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    overflow: "hidden",
+    _phone: {
+      border: "none",
+      borderRadius: "var(--z-shape-card)",
+      background:
+        "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",
+    },
+    "& > * + *": { borderTop: "1px solid var(--z-border-subtle)" },
+  },
+});
+
+const MoreButton = styled("button", {
+  base: {
+    all: "unset",
+    cursor: "pointer",
+    padding: "12px 16px",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-accent, var(--md-sys-color-primary))",
+    textAlign: "center",
+    _hover: { background: "var(--z-row-hover, rgba(255,255,255,0.03))" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
+    },
+  },
 });
 
 const Facts = styled("dl", {
@@ -643,7 +688,7 @@ const Facts = styled("dl", {
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background:
         "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",
@@ -669,26 +714,15 @@ const Row = styled("article", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "6px",
-    padding: "12px 14px",
-    borderRadius: "12px",
-    // phones: the fill and corner of every settings group, no frame
-    // (owner, 2026-11-17: one box look everywhere)
-    _phone: {
-      border: "none",
-      borderRadius: "14px",
-      boxShadow: "none",
-      background:
-        "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",
-    },
-    border: "1px solid var(--z-border-subtle)",
+    gap: "8px",
+    padding: "12px 16px",
     "& header": {
       display: "flex",
-      flexWrap: "wrap",
       alignItems: "center",
-      gap: "8px",
+      justifyContent: "space-between",
+      gap: "12px",
     },
-    "& code": { fontSize: "13px" },
+    "& header > div": { minWidth: 0 },
     "& p": { margin: 0, fontSize: "14px", overflowWrap: "anywhere" },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },

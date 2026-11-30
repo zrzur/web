@@ -1,3 +1,4 @@
+import { bindMicroMotion } from "@revolt/ui/motion/micro";
 import {
   type AreaSettings,
   type MotionArea,
@@ -21,13 +22,14 @@ import { AbstractStore } from ".";
 
 export type TypeMotion = {
   /**
-   * The whole system: off, automatic (default) or on
+   * The whole system: off (default), automatic or on
    */
   mode: MotionMode;
 
   /**
-   * Whether the person picked the mode themselves. Motion used to start off,
-   * and a saved "off" nobody chose must not keep it off (owner, 2026-11-29)
+   * Whether the person picked the mode themselves. Only a picked mode is
+   * kept: motion starts off (owner, 2026-11-30, reversing 2026-11-29's
+   * automatic default), so a saved "auto" nobody chose goes back to off
    */
   chose: boolean;
 
@@ -81,6 +83,9 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
     this.systemReduced = get;
     this.setSystemReduced = set;
     query?.addEventListener?.("change", (event) => set(event.matches));
+
+    // small one-off movements (send arrow, counts) follow the same setting
+    bindMicroMotion(() => this.active && !this.reduced);
   }
 
   /**
@@ -95,7 +100,7 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
    */
   default(): TypeMotion {
     return {
-      mode: "auto",
+      mode: "off",
       chose: false,
       reduce: "system",
       advanced: false,
@@ -112,7 +117,7 @@ export class Motion extends AbstractStore<"motion", TypeMotion> {
       mode:
         chose && MOTION_MODES.includes(input.mode as MotionMode)
           ? (input.mode as MotionMode)
-          : "auto",
+          : "off",
       chose,
       reduce: REDUCE_VALUES.includes(input.reduce as ReduceMotion)
         ? (input.reduce as ReduceMotion)

@@ -311,6 +311,10 @@ function SteamLinked(props: {
   account: LinkedAccount;
   onChange: (account?: LinkedAccount) => void;
 }) {
+  // the game list is long: open while it is a preview (the time to
+  // choose), closed once it is on the profile
+  // eslint-disable-next-line solid/reactivity
+  const [gamesOpen, setGamesOpen] = createSignal(!props.account.shown);
   const { t, i18n } = useLingui();
   const client = useClient();
   const queries = useQueryClient();
@@ -495,6 +499,20 @@ function SteamLinked(props: {
           </Note>
         </Show>
         <Show when={props.account.games.length}>
+          <GamesToggle
+            type="button"
+            aria-expanded={gamesOpen()}
+            onClick={() => setGamesOpen(!gamesOpen())}
+          >
+            <span>
+              {t`Games on your profile: ${number(
+                props.account.games.filter((g) => !hidden(g.appid)).length,
+              )} of ${number(props.account.games.length)}`}
+            </span>
+            <Icon name={gamesOpen() ? "caret-up" : "caret-down"} size={16} />
+          </GamesToggle>
+        </Show>
+        <Show when={props.account.games.length && gamesOpen()}>
           <Games aria-label={t`Most played games`}>
             <For each={props.account.games}>
               {(game) => (
@@ -618,7 +636,7 @@ const Consent = styled("div", {
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
     },
@@ -714,6 +732,26 @@ const Footer = styled("div", {
     paddingTop: "16px",
     borderTop: "1px solid var(--z-border-subtle)",
     "& > p": { flex: "1 1 220px", minWidth: 0 },
+  },
+});
+
+const GamesToggle = styled("button", {
+  base: {
+    all: "unset",
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    padding: "10px 12px",
+    borderRadius: "var(--z-radius)",
+    fontSize: "13px",
+    color: "var(--z-fg-secondary)",
+    _hover: { background: "var(--z-row-hover, rgba(255,255,255,0.03))" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
+    },
   },
 });
 

@@ -40,7 +40,7 @@ export function ContentChoice(props: {
         ]}
       />
       <small>
-        <Trans>Text and slides stay sharp; video and games stay smooth.</Trans>
+        <Trans>Sharper text, or smoother movement.</Trans>
       </small>
     </Column>
   );

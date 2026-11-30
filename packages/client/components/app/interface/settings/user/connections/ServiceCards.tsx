@@ -769,7 +769,7 @@ const Consent = styled("div", {
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
     },

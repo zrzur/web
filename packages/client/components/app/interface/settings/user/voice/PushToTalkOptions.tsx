@@ -1,4 +1,4 @@
-import { Show, createSignal, onCleanup } from "solid-js";
+import { type JSX, Show, createSignal, onCleanup } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -23,7 +23,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 /**
  * Voice activity or push to talk, and the key to hold
  */
-export function PushToTalkOptions() {
+export function PushToTalkOptions(props: { children?: JSX.Element }) {
   const { voice } = useState();
   const call = useVoice();
   const { t } = useLingui();
@@ -78,7 +78,7 @@ export function PushToTalkOptions() {
   });
 
   return (
-    <SettingsSection title={<Trans>Push to talk</Trans>}>
+    <SettingsSection title={<Trans>Talking</Trans>}>
       <SettingsRow
         icon={<Icon name="microphone" size={20} />}
         title={<Trans>Input mode</Trans>}
@@ -171,6 +171,7 @@ export function PushToTalkOptions() {
           )}
         />
       </Show>
+      {props.children}
     </SettingsSection>
   );
 }
@@ -204,7 +205,7 @@ const Cap = styled("kbd", {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-card-bg, var(--md-sys-color-surface-container-high))",
     border:
       "1px solid var(--z-border-subtle, var(--md-sys-color-outline-variant))",

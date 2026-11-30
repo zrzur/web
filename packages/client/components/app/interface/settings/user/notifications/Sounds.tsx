@@ -92,7 +92,7 @@ export default function Sounds() {
     const failure = () =>
       failed()?.key === entry.key
         ? failed()!.blocked
-          ? t`Your browser blocked playback. Click the page once, then try again.`
+          ? t`Your browser blocked playback. Tap or click the page once, then try again.`
           : t`This sound couldn't be played. Check your output device.`
         : undefined;
 
@@ -134,18 +134,20 @@ export default function Sounds() {
   };
 
   return (
-    <Show when={settings.desktopNotificationsState !== "unsupported"}>
-      <Column gap="xl">
+    <Column gap="xl">
+      {/* message sounds play with a notification, so only where the
+          browser has them; call and stream sounds play everywhere */}
+      <Show when={settings.desktopNotificationsState !== "unsupported"}>
         <SettingsSection title={<Trans>Message sounds</Trans>}>
           <For each={MESSAGE_SOUNDS}>{row}</For>
         </SettingsSection>
-        <SettingsSection title={<Trans>Voice and call sounds</Trans>}>
-          <For each={VOICE_SOUNDS}>{row}</For>
-        </SettingsSection>
-        <SettingsSection title={<Trans>Stream sounds</Trans>}>
-          <For each={STREAM_SOUNDS}>{row}</For>
-        </SettingsSection>
-      </Column>
-    </Show>
+      </Show>
+      <SettingsSection title={<Trans>Voice and call sounds</Trans>}>
+        <For each={VOICE_SOUNDS}>{row}</For>
+      </SettingsSection>
+      <SettingsSection title={<Trans>Stream sounds</Trans>}>
+        <For each={STREAM_SOUNDS}>{row}</For>
+      </SettingsSection>
+    </Column>
   );
 }

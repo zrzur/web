@@ -27,37 +27,27 @@ export function VoiceProcessingOptions() {
   return (
     <SettingsSection title={<Trans>Voice processing</Trans>}>
       <SettingsRow
-        icon={<Icon name="music-note" size={20} />}
-        title={<Trans>High quality audio</Trans>}
-        description={t`For music: 128 kbps stereo, with the processing below turned off.`}
-        onClick={toggleMusic}
-        control={(ids) => (
-          <Toggle
-            checked={music()}
-            onChange={toggleMusic}
-            aria-labelledby={ids.labelId}
-            aria-describedby={ids.descriptionId}
-          />
-        )}
-      />
-      <SettingsRow
         disabled={music()}
         icon={<Icon name="waveform" size={20} />}
         title={<Trans>Noise suppression</Trans>}
         description={
-          voice.noiseSupression === "deepfilter" ? (
-            <Trans>
-              AI removes noise, music and street sounds on your device. It uses
-              more of your processor; voices of other people stay.
-            </Trans>
+          music() ? (
+            <Trans>Off in music mode.</Trans>
+          ) : voice.noiseSupression === "deepfilter" ? (
+            <Trans>AI removes noise, music and street sounds.</Trans>
+          ) : voice.noiseSupression === "enhanced" ? (
+            <Trans>Removes keyboard, fan and steady noise.</Trans>
+          ) : voice.noiseSupression === "browser" ? (
+            <Trans>Your browser's own, lighter filter.</Trans>
           ) : (
-            <Trans>Enhanced filters keyboard and fan noise on your device.</Trans>
+            <Trans>Sent as it is.</Trans>
           )
         }
         control={(ids) => (
           <SelectWidth>
             <FloatingSelect
               aria-labelledby={ids.labelId}
+              aria-describedby={ids.descriptionId}
               disabled={music()}
               value={voice.noiseSupression}
               onChange={(e) => {
@@ -70,7 +60,7 @@ export function VoiceProcessingOptions() {
               }}
             >
               <MenuItem value="disabled">
-                <Trans>Disabled</Trans>
+                <Trans>Off</Trans>
               </MenuItem>
               <MenuItem value="browser">
                 <Trans>Browser</Trans>
@@ -99,16 +89,14 @@ export function VoiceProcessingOptions() {
           description={
             voice.noiseSupression === "deepfilter" ? (
               voice.noiseStrength === "strong" ? (
-                <Trans>Also turns down what is left between words.</Trans>
+                <Trans>Also quietens what is left between words.</Trans>
               ) : (
-                <Trans>Removes noise, music and typing; keeps your voice.</Trans>
+                <Trans>Removes noise, music and typing.</Trans>
               )
             ) : voice.noiseStrength === "strong" ? (
-              <Trans>
-                Also quietens typing, clicks and breathing between words.
-              </Trans>
+              <Trans>Also quietens typing and breathing.</Trans>
             ) : (
-              <Trans>Removes steady noise such as fans and hum.</Trans>
+              <Trans>Removes steady noise such as fans.</Trans>
             )
           }
           control={(ids) => (
@@ -135,6 +123,7 @@ export function VoiceProcessingOptions() {
       <SettingsRow
         icon={<Icon name="speaker-low" size={20} />}
         title={<Trans>Echo cancellation</Trans>}
+        description={<Trans>For speakers instead of headphones.</Trans>}
         disabled={music()}
         onClick={() => (voice.echoCancellation = !voice.echoCancellation)}
         control={(ids) => (
@@ -143,12 +132,14 @@ export function VoiceProcessingOptions() {
             checked={!!voice.echoCancellation}
             onChange={() => (voice.echoCancellation = !voice.echoCancellation)}
             aria-labelledby={ids.labelId}
+            aria-describedby={ids.descriptionId}
           />
         )}
       />
       <SettingsRow
         icon={<Icon name="sliders-horizontal" size={20} />}
-        title={<Trans>Automatic gain control</Trans>}
+        title={<Trans>Automatic volume</Trans>}
+        description={<Trans>Evens out your volume.</Trans>}
         disabled={music()}
         onClick={() => (voice.autoGainControl = !voice.autoGainControl)}
         control={(ids) => (
@@ -157,6 +148,21 @@ export function VoiceProcessingOptions() {
             checked={!!voice.autoGainControl}
             onChange={() => (voice.autoGainControl = !voice.autoGainControl)}
             aria-labelledby={ids.labelId}
+            aria-describedby={ids.descriptionId}
+          />
+        )}
+      />
+      <SettingsRow
+        icon={<Icon name="music-note" size={20} />}
+        title={<Trans>Music mode</Trans>}
+        description={t`For music and instruments: stereo at 128 kbps, without voice processing.`}
+        onClick={toggleMusic}
+        control={(ids) => (
+          <Toggle
+            checked={music()}
+            onChange={toggleMusic}
+            aria-labelledby={ids.labelId}
+            aria-describedby={ids.descriptionId}
           />
         )}
       />

@@ -4,7 +4,6 @@ import { useMediaDeviceSelect } from "solid-livekit-components";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { useInstance } from "@revolt/instance";
 import { stoatSinkName } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import {
@@ -21,23 +20,18 @@ import { Icon } from "@revolt/ui/icons/Icon";
  * [icon] [label / current device] ........ [select | slider]
  */
 export function VoiceInputOptions() {
-  const { limits } = useInstance();
-
   return (
     <>
       <SettingsSection title={<Trans>Devices</Trans>}>
         <SelectInput kind="audioinput" />
         <SelectInput kind="audiooutput" />
-        <Show when={limits().video}>
-          <SelectInput kind="videoinput" />
-        </Show>
       </SettingsSection>
       <VolumeSliders />
     </>
   );
 }
 
-function SelectInput(props: { kind: MediaDeviceKind }) {
+export function SelectInput(props: { kind: MediaDeviceKind }) {
   const state = useState();
   const { t } = useLingui();
   const media = createMemo(() => useMediaDeviceSelect({ kind: props.kind }));

@@ -527,14 +527,10 @@ export function KeybindsSettings() {
             </span>
           )}
         />
-      </SettingsSection>
-      <SettingsSection
-        title={<Trans>Your shortcuts</Trans>}
-        description={<Trans>Click a shortcut's keys to change them.</Trans>}
-      >
         <SettingsRow
           icon={<Icon name="arrow-u-up-left" size={20} />}
           title={<Trans>Reset all shortcuts</Trans>}
+          description={<Trans>Click a shortcut's keys to change them.</Trans>}
           control={() => (
             <Button
               size="sm"
@@ -547,14 +543,15 @@ export function KeybindsSettings() {
             </Button>
           )}
         />
-      </SettingsSection>
-      <SettingsSection title={<Trans>Push to talk</Trans>}>
         <SettingsRow
-          title={
-            voice.inputMode === "ptt" ? <Trans>On</Trans> : <Trans>Off</Trans>
-          }
+          icon={<Icon name="microphone" size={20} />}
+          title={<Trans>Push to talk</Trans>}
           description={
-            <Trans>Turn it on and choose the key in voice settings.</Trans>
+            voice.inputMode === "ptt" ? (
+              <Trans>On. Change the key in voice settings.</Trans>
+            ) : (
+              <Trans>Off. Turn it on in voice settings.</Trans>
+            )
           }
           navigational
           onClick={() => navigate("voice")}
@@ -960,7 +957,7 @@ const Cap = styled("kbd", {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-card-bg, var(--md-sys-color-surface-container-high))",
     border:
       "1px solid var(--z-border-subtle, var(--md-sys-color-outline-variant))",

@@ -15,11 +15,14 @@ import {
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { SettingsTabs } from "../../SettingsTabs";
+
 import EventNotices from "./EventNotices";
 import Sounds from "./Sounds";
 
 /**
- * Notifications page — flat desktop rows with switches
+ * Notifications page in two parts: the notices (this device, events) and
+ * the sounds
  */
 export default function Notifications(props: { isDesktop: boolean }) {
   const { settings } = useState();
@@ -66,7 +69,7 @@ export default function Notifications(props: { isDesktop: boolean }) {
     }
   }
 
-  return (
+  const notices = (
     <Column gap="xl">
       <Show when={settings.desktopNotificationsState !== "unsupported"}>
         <SettingsSection title={<Trans>Alerts</Trans>}>
@@ -133,8 +136,25 @@ export default function Notifications(props: { isDesktop: boolean }) {
       </Show>
 
       <EventNotices />
-
-      <Sounds />
     </Column>
+  );
+
+  return (
+    <SettingsTabs<"notices" | "sounds">
+      label={t`Notifications`}
+      initial="notices"
+      tabs={[
+        {
+          id: "notices",
+          label: <Trans>Notifications</Trans>,
+          render: () => notices,
+        },
+        {
+          id: "sounds",
+          label: <Trans>Alert sounds</Trans>,
+          render: () => <Sounds />,
+        },
+      ]}
+    />
   );
 }

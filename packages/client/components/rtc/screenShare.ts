@@ -19,9 +19,10 @@ import type {
 export type ScreenShareQualityName = "720p30" | "1080p30" | "1080p60";
 
 /**
- * What is shared, chosen by the person: text and slides stay sharp (the
- * encoder keeps the resolution and drops frames under pressure), video and
- * games stay smooth (it lowers the resolution instead)
+ * What is shared, chosen by the person. It sets the track's content hint:
+ * "detail" puts the encoder in screen-content mode (crisp letters and lines,
+ * no denoising), "motion" tunes it for movement. Under pressure both keep
+ * their size and frame rate the same way (see `probeSteadyShare`).
  */
 export type ScreenShareContent = "detail" | "motion";
 

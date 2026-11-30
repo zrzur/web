@@ -50,12 +50,18 @@ export function canViewMature() {
 }
 
 /**
- * Whether only friends can start a direct message with this account: people
- * aged 16 or 17 (and anyone below the minimum age). The server enforces it
+ * Whether this account gets the privacy kept for minors: people under 18,
+ * and anyone who has not given an age (fails closed, as the server does).
+ * Only friends can start a direct message with them and only people sharing
+ * a server or group can send a friend request. The server enforces it
  * whatever is saved (PR-9); the app only stops offering wider choices.
  */
 export function directMessagesFriendsOnly(age = accountAge()) {
-  return age?.band === "teen" || age?.band === "under_minimum";
+  return (
+    age?.band === "teen" ||
+    age?.band === "under_minimum" ||
+    age?.band === "unknown"
+  );
 }
 
 /**

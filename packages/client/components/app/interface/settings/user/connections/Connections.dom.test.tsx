@@ -314,6 +314,18 @@ describe("Connections", () => {
     });
   });
 
+  it("keeps the game list closed once it is on the profile", async () => {
+    api.list.mockResolvedValue({
+      steam: { available: true, account: linked({ shown: true }) },
+    });
+    mount();
+    await flush();
+    expect(document.querySelectorAll("input[type=checkbox]")).toHaveLength(0);
+    document.querySelector<HTMLButtonElement>("button[aria-expanded]")?.click();
+    await flush();
+    expect(document.querySelectorAll("input[type=checkbox]")).toHaveLength(2);
+  });
+
   it("disconnects in one press", async () => {
     api.list.mockResolvedValue({
       steam: { available: true, account: linked() },
