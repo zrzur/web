@@ -75,7 +75,10 @@ export function PlusPage() {
   } as const;
   const limit = (key: keyof typeof FALLBACK, plus: boolean) =>
     (
-      (plus ? plans().plus : plans().free) as Record<string, number | undefined>
+      (plus ? plans().plus : plans().free) as unknown as Record<
+        string,
+        number | undefined
+      >
     )[key] || FALLBACK[key][plus ? 1 : 0];
 
   /** what Plus gives, against what everyone has for free */
