@@ -27,7 +27,7 @@ import { QuickAction, QuickRow } from "./shared/QuickRow";
 import {
   alternate_email as MdAlternateEmail,
   badge as MdBadge,
-  bolt as MdBolt,
+  feather as MdFeather,
   campaign as MdCampaign,
   create_new_folder as MdCreateNewFolder,
   face as MdFace,
@@ -320,7 +320,7 @@ export function ServerContextMenu(props: {
       </Show>
 
       <Show when={billingAvailable() || hasUnplacedGrants()}>
-        <ContextMenuButton icon={MdBolt} onClick={supercharge}>
+        <ContextMenuButton icon={MdFeather} onClick={supercharge}>
           <Trans>Give Wings</Trans>
         </ContextMenuButton>
         <Show

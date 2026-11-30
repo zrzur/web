@@ -64,7 +64,7 @@ export function ChannelExtras(props: { server: Server }) {
     ["Members", "users", () => t`Members`],
     ["Channels", "hash", () => t`Channels`],
     ["Roles", "shield", () => t`Roles`],
-    ["Wings", "lightning", () => t`Wings`],
+    ["Wings", "feather", () => t`Wings`],
   ];
 
   const MESSAGES: Record<

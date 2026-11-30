@@ -448,7 +448,7 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "wings",
-              "lightning",
+              "feather",
               <Trans context="server-settings">Wings</Trans>,
               <Trans>The server's level and its perks.</Trans>,
               // paid items only appear where billing is on; with the store

@@ -169,7 +169,7 @@ export function SuperchargeServerModal(
   return (
     <Dialog
       tone="premium"
-      iconName="lightning"
+      iconName="feather"
       show={props.show}
       onClose={props.onClose}
       size="lg"
@@ -220,8 +220,10 @@ export function SuperchargeServerModal(
                   "inset-inline-start": `${(entry.supercharges / top()) * 100}%`,
                 }}
               >
-                <i>
-                  <DrawnFeather tone="white" size={24} />
+                <i data-count={entry.level}>
+                  <For each={Array.from({ length: entry.level })}>
+                    {() => <DrawnFeather tone="gold" size={38} />}
+                  </For>
                 </i>
                 <span>
                   <Trans>Level {entry.level}</Trans>
@@ -573,7 +575,7 @@ const Track = styled("div", {
     position: "relative",
     alignSelf: "stretch",
     height: "8px",
-    margin: "24px 40px 42px",
+    margin: "52px 48px 38px",
     borderRadius: "999px",
     background: "rgb(0 0 0 / 40%)",
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 35%)",
@@ -604,44 +606,44 @@ const TrackFill = styled("div", {
   },
 });
 
-/** a level stop: a coin sitting on the line, its feather in the middle */
+/**
+ * A level stop on the line: the level's feathers fanned out, as on the level
+ * cards below. Gold and lit once the level is reached, faded before.
+ */
 const Marker = styled("div", {
   base: {
     position: "absolute",
     zIndex: 1,
     top: "50%",
-    width: "38px",
-    height: "38px",
-    marginInlineStart: "-19px",
-    translate: "0 -50%",
-    borderRadius: "50%",
-    color: "rgb(255 255 255 / 55%)",
-    background: "var(--z-wings-deep)",
-    border: "2px solid rgb(255 255 255 / 45%)",
-    "--z-feather-cut": "rgb(0 0 0 / 80%)",
+    width: "0",
+    height: "0",
     "& > i": {
       position: "absolute",
-      inset: 0,
-      display: "grid",
-      placeItems: "center",
-      // the vane is heavier at the top right, so the eye's centre is lower left
-      translate: "-1px 1px",
-    },
-    "&[data-reached=true]": {
-      color: "var(--z-wings-deep)",
-      background: "var(--z-wings-gradient)",
-      borderColor: "#fff",
-      boxShadow:
-        "0 0 0 4px rgb(255 255 255 / 14%), 0 6px 16px color-mix(in srgb, var(--z-wings) 55%, transparent)",
-      "--z-feather-cut":
-        "color-mix(in srgb, var(--z-wings-deep) 60%, transparent)",
+      left: "50%",
+      bottom: "2px",
+      translate: "-50% 0",
+      display: "flex",
+      // drawn left to right in every language
+      direction: "ltr",
+      filter: "grayscale(1) brightness(.8) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
+      opacity: 0.55,
+      transition: "filter .4s ease, opacity .4s ease, transform .4s ease",
+      "& svg": { transformOrigin: "15% 85%" },
+      "& svg + svg": { marginInlineStart: "-26px" },
+      "&[data-count='2'] svg:nth-child(1)": { rotate: "-16deg" },
+      "&[data-count='2'] svg:nth-child(2)": { rotate: "10deg" },
+      "&[data-count='3'] svg:nth-child(1)": { rotate: "-26deg" },
+      "&[data-count='3'] svg:nth-child(3)": { rotate: "22deg" },
     },
     "&[data-reached=true] > i": {
-      filter: "drop-shadow(0 1px 0 rgb(255 255 255 / 55%))",
+      opacity: 1,
+      transform: "translateY(-2px)",
+      filter:
+        "drop-shadow(0 0 8px color-mix(in srgb, var(--z-wings) 70%, transparent)) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
     },
     "& > span": {
       position: "absolute",
-      top: "44px",
+      top: "18px",
       left: "50%",
       translate: "-50% 0",
       whiteSpace: "nowrap",

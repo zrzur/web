@@ -315,7 +315,7 @@ export function Subscriptions() {
           when={overview()?.supercharges.length}
           fallback={
             <SettingsRow
-              icon={<Icon name="lightning" size={20} />}
+              icon={<Icon name="feather" size={20} />}
               title={<Trans>No Wings yet</Trans>}
               description={
                 <Trans>
@@ -332,7 +332,7 @@ export function Subscriptions() {
                 icon={
                   <Show
                     when={serverOf(item)}
-                    fallback={<Icon name="lightning" size={20} />}
+                    fallback={<Icon name="feather" size={20} />}
                   >
                     <Avatar
                       src={serverOf(item)!.iconURL}

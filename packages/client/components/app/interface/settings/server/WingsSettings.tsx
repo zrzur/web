@@ -51,7 +51,7 @@ export function WingsSettings(props: { server: Server }) {
         }
         aside={
           <Button size="sm" shape="square" onPress={give}>
-            <Icon name="lightning" size={16} />
+            <Icon name="feather" size={16} />
             <Trans>Give Wings</Trans>
           </Button>
         }
