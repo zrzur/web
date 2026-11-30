@@ -35111,7 +35111,7 @@ msgstr "لا ينضم إلا أنت ومن سمحت لهم بالدخول. من 
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Anyone in the server who can see the room can join."
-msgstr "يمكن لأي شخص في الخادم يرى الغرفة أن ينضم إليها."
+msgstr "يمكن لأي شخص في السيرفر يرى الغرفة أن ينضم إليها."
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Only you and the people you let in can see the room."
@@ -35167,7 +35167,7 @@ msgstr "السماح لشخص بالدخول"
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Find a member of this server"
-msgstr "ابحث عن عضو في هذا الخادم"
+msgstr "ابحث عن عضو في هذا السيرفر"
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "The people you let in can join and see the room while it is locked or hidden."
@@ -35183,7 +35183,7 @@ msgstr "السماح بالدخول مجددًا"
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Nobody in this server by that name."
-msgstr "لا يوجد أحد بهذا الاسم في هذا الخادم."
+msgstr "لا يوجد أحد بهذا الاسم في هذا السيرفر."
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Take back {0}'s invitation"
@@ -35211,7 +35211,7 @@ msgstr "يمكنه الانضمام"
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "You can change this room because you moderate the server."
-msgstr "يمكنك تعديل هذه الغرفة لأنك مشرف على الخادم."
+msgstr "يمكنك تعديل هذه الغرفة لأنك مشرف على السيرفر."
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "This room is locked. Its owner can let you in."
