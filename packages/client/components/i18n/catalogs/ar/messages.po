@@ -35452,8 +35452,8 @@ msgid "Download the file to read all of it."
 msgstr "نزّل الملف لتقرأه كاملًا."
 
 #: components/app/interface/settings/user/Privacy.tsx
-msgid "Only friends see your profile, online status and activity. Others see your name and picture only."
-msgstr "الأصدقاء فقط يرون ملفك الشخصي وحالة اتصالك ونشاطك. ولا يرى الآخرون إلا اسمك وصورتك."
+msgid "Only friends see your profile, badges, look, online status and activity. Others see your name and picture only."
+msgstr "الأصدقاء فقط يرون ملفك الشخصي وشاراتك ومظهرك وحالة اتصالك ونشاطك. ولا يرى الآخرون إلا اسمك وصورتك."
 
 #: components/ui/components/features/profiles/ProfileSections.tsx
 msgid "Only their friends see more."

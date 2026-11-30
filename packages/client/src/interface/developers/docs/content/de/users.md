@@ -6,6 +6,8 @@ Ein **Benutzer** ist ein Zrzur-Konto, ein **Mitglied** ein Benutzer auf einem Se
 
 Ein Bot sieht, was Mitglieder desselben Servers sehen: Benutzernamen, Anzeigenamen, Avatar, Abzeichen, Status und das öffentliche Profil. Er sieht nie E-Mail-Adressen, Sitzungen, Einstellungen, Privatsphäre-Entscheidungen oder Freundschaften.
 
+Bei einem privaten Konto sieht ein Bot nur Benutzernamen, Anzeigenamen und Avatar: `badges` ist `0`, und `pronouns`, `style` und `status` fehlen, wie für alle, die nicht befreundet sind. Das Profil antwortet nur mit `private: true`.
+
 - `GET /users/{target}` liefert einen Benutzer, den der Bot sehen kann (gemeinsamer Server oder Direktnachricht).
 - `GET /users/{target}/profile` kann abgelehnt werden (`403`), wenn das Profil für den Bot nicht sichtbar ist.
 - Eine Person kann ihr Profil und ihre Gemeinsamkeiten mit anderen auf Freunde oder auf sich selbst beschränken. Dann antwortet `GET /users/{target}/profile` mit einem leeren Profil (alle Bereiche ausgeblendet) und `GET /users/{target}/mutual` mit leeren Listen. Bots sind nie Freunde, sie bekommen also die leere Antwort, sobald eine Person das eingeschränkt hat.
