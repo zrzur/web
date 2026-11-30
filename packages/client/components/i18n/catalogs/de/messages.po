@@ -35088,3 +35088,131 @@ msgstr "Rechts-nach-links-Sprachen zeigen es gespiegelt"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "One play, no flashing"
 msgstr "Einmal abspielen, kein Blitzen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Saved."
+msgstr "Gespeichert."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "{0} can join now."
+msgstr "{0} kann jetzt beitreten."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Moderate room"
+msgstr "Raum moderieren"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "You are moderating {0}'s room."
+msgstr "Du moderierst den Raum von {0}."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Only you and the people you let in can join. People already inside stay."
+msgstr "Nur du und die Personen, die du hereinlässt, können beitreten. Wer schon drin ist, bleibt."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Anyone in the server who can see the room can join."
+msgstr "Alle auf dem Server, die den Raum sehen, können beitreten."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Only you and the people you let in can see the room."
+msgstr "Nur du und die Personen, die du hereinlässt, sehen den Raum."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "The room shows in the channel list."
+msgstr "Der Raum wird in der Kanalliste angezeigt."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Muted here"
+msgstr "Hier stummgeschaltet"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Unmute {0} in this room"
+msgstr "Stummschaltung von {0} in diesem Raum aufheben"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Mute {0} in this room"
+msgstr "{0} in diesem Raum stummschalten"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Unmute in this room"
+msgstr "In diesem Raum Stummschaltung aufheben"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Mute in this room"
+msgstr "In diesem Raum stummschalten"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Remove {0} from the room"
+msgstr "{0} aus dem Raum entfernen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Remove from the room"
+msgstr "Aus dem Raum entfernen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "{0} was removed and can't come back until you let them in."
+msgstr "{0} wurde entfernt und kann erst zurück, wenn du die Person hereinlässt."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Hand the room over to {0}"
+msgstr "Den Raum an {0} übergeben"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Hand over"
+msgstr "Übergeben"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let someone in"
+msgstr "Jemanden hereinlassen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Find a member of this server"
+msgstr "Mitglied dieses Servers suchen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "The people you let in can join and see the room while it is locked or hidden."
+msgstr "Wen du hereinlässt, kann den Raum sehen und beitreten, auch wenn er gesperrt oder versteckt ist."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let {0} in"
+msgstr "{0} hereinlassen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let in again"
+msgstr "Wieder hereinlassen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Nobody in this server by that name."
+msgstr "Niemand auf diesem Server heißt so."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Take back {0}'s invitation"
+msgstr "Einladung von {0} zurücknehmen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Take back"
+msgstr "Zurücknehmen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Removed from the room"
+msgstr "Aus dem Raum entfernt"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let {0} in again"
+msgstr "{0} wieder hereinlassen"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "In {0}"
+msgstr "In {0}"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Can join"
+msgstr "Darf beitreten"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "You can change this room because you moderate the server."
+msgstr "Du kannst diesen Raum ändern, weil du den Server moderierst."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "This room is locked. Its owner can let you in."
+msgstr "Dieser Raum ist gesperrt. Die Person, der er gehört, kann dich hereinlassen."
