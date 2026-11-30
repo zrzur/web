@@ -312,7 +312,7 @@ export function PlusPage() {
           {(perk) => (
             <Perk>
               <PerkHead>
-                <PerkMark aria-hidden="true">
+                <PerkMark aria-hidden="true" data-feather={perk.icon === "feather"}>
                   <Show
                     when={perk.icon === "feather"}
                     fallback={<Icon name={perk.icon as IconName} size={22} />}
@@ -668,8 +668,16 @@ const HeroArt = styled("div", {
     height: "200px",
     pointerEvents: "none",
     transform: "rotate(14deg)",
+    transformOrigin: "30% 90%",
+    transition: "transform .9s cubic-bezier(.3, 1.4, .5, 1)",
     filter:
       "drop-shadow(0 12px 20px color-mix(in srgb, var(--z-premium) 15%, transparent))",
+    // a breath of air when the pointer comes near
+    "section:hover > div > &": { transform: "rotate(8deg) translateY(-4px)" },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      "section:hover > div > &": { transform: "rotate(14deg)" },
+    },
     "@media (max-width: 600px)": {
       width: "60px",
       height: "76px",
@@ -1024,6 +1032,11 @@ const PerkMark = styled("div", {
     height: "28px",
     color: "var(--z-premium-text)",
     "--z-icon-color": "var(--z-premium-text)",
+    // the Feather a server gets is gold, as everywhere Feathers show
+    "&[data-feather=true]": {
+      color: "var(--z-wings)",
+      "--z-icon-color": "var(--z-wings)",
+    },
   },
 });
 
@@ -1128,7 +1141,7 @@ const Rung = styled("div", {
       "--rung": "var(--z-premium-gradient)",
     },
     "&[data-kind=level]": {
-      "--rung": "var(--z-fg-secondary)",
+      "--rung": "var(--z-wings-gradient)",
     },
   },
 });
