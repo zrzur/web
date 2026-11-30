@@ -35969,3 +35969,11 @@ msgstr "Why Plus exists"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."
 msgstr "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Voice quality"
+msgstr "Voice quality"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Feathers"
+msgstr "Without Feathers"

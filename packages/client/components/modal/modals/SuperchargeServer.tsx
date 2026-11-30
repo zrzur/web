@@ -89,8 +89,10 @@ export function SuperchargeServerModal(
   const ring = () => {
     const goal = next()?.supercharges;
     if (!goal) return 100;
-    const from = levels().filter((entry) => entry.supercharges <= count()).at(-1)
-      ?.supercharges ?? 0;
+    const from =
+      levels()
+        .filter((entry) => entry.supercharges <= count())
+        .at(-1)?.supercharges ?? 0;
     return Math.round(((count() - from) / Math.max(1, goal - from)) * 100);
   };
 
@@ -163,6 +165,12 @@ export function SuperchargeServerModal(
     );
   };
 
+  // older servers don't send the soundboard size: 8 sounds, 8 more a level
+  const sounds = (entry: { level: number; soundboard_sounds?: number }) =>
+    entry.soundboard_sounds ?? 8 * (entry.level + 1);
+  const freeSounds = () =>
+    (plans() as { free_soundboard_sounds?: number } | undefined)
+      ?.free_soundboard_sounds || 8;
   const stream = (resolution: number[], fps: number) =>
     `${resolution[1]}p${fps}`;
 
@@ -172,12 +180,12 @@ export function SuperchargeServerModal(
       iconName="feather"
       show={props.show}
       onClose={props.onClose}
-      size="lg"
+      width={660}
       bare
     >
       <Hero data-level={level()}>
         <Glow aria-hidden="true" />
-        <FeatherField drift />
+        <FeatherField tone="gold" drift />
         <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
           <Icon name="x" size={18} />
         </Close>
@@ -276,34 +284,34 @@ export function SuperchargeServerModal(
           <Show when={flight()} keyed>
             {(_count) => <FeatherFlight />}
           </Show>
-        <GiveButton
-          type="button"
-          disabled={pending() || (!unplaced().length && !checkoutAvailable())}
-          title={
-            !unplaced().length && !checkoutAvailable()
-              ? t`Purchases aren't open yet.`
-              : undefined
-          }
-          onClick={() => void give()}
-        >
-          <FeatherIcon size={18} tone="plain" />
-          <Show
-            when={unplaced().length}
-            fallback={
-              <>
-                <span>
-                  <Trans>Give a Wing</Trans>
-                </span>
-                <Divider aria-hidden="true" />
-                <small>{t`${price()}/month`}</small>
-              </>
+          <GiveButton
+            type="button"
+            disabled={pending() || (!unplaced().length && !checkoutAvailable())}
+            title={
+              !unplaced().length && !checkoutAvailable()
+                ? t`Purchases aren't open yet.`
+                : undefined
             }
+            onClick={() => void give()}
           >
-            <span>
-              <Trans>Give your free Wing</Trans>
-            </span>
-          </Show>
-        </GiveButton>
+            <FeatherIcon size={18} tone="plain" />
+            <Show
+              when={unplaced().length}
+              fallback={
+                <>
+                  <span>
+                    <Trans>Give a Wing</Trans>
+                  </span>
+                  <Divider aria-hidden="true" />
+                  <small>{t`${price()}/month`}</small>
+                </>
+              }
+            >
+              <span>
+                <Trans>Give your free Wing</Trans>
+              </span>
+            </Show>
+          </GiveButton>
         </GiveWrap>
         <Show when={!unplaced().length}>
           <Note>
@@ -350,16 +358,70 @@ export function SuperchargeServerModal(
           </Upsell>
         </Show>
 
+        <FreeLine>
+          <span>
+            <Trans>Without Feathers</Trans>
+          </span>
+          <bdi>
+            {plans()?.free_server_emoji ?? 50} <Trans>Emoji</Trans>
+          </bdi>
+          <bdi>
+            {freeSounds()} <Trans>Sounds</Trans>
+          </bdi>
+          <Show when={plans()?.free}>
+            <bdi>{formatMegabytes(plans()!.free.attachments, locale())}</bdi>
+            <bdi>
+              {stream(
+                plans()!.free.video_resolution,
+                plans()!.free.video_framerate,
+              )}
+            </bdi>
+          </Show>
+        </FreeLine>
+
         <Levels>
           <For each={levels()}>
             {(entry) => {
               const unlocked = () => level() >= entry.level;
+              const perks = () => [
+                {
+                  icon: "smiley" as const,
+                  value: String(entry.server_emoji),
+                  label: t`Emoji`,
+                },
+                {
+                  icon: "music-note" as const,
+                  value: String(sounds(entry)),
+                  label: t`Sounds`,
+                },
+                {
+                  icon: "upload-simple" as const,
+                  value: formatMegabytes(entry.attachments, locale()),
+                  label: t`Uploads`,
+                },
+                {
+                  icon: "monitor-arrow-up" as const,
+                  value: stream(entry.video_resolution, entry.video_framerate),
+                  label: t`Screen share`,
+                },
+                {
+                  icon: "speaker-high" as const,
+                  value: `${Math.round(entry.voice_bitrate / 1000)} kbps`,
+                  label: t`Voice quality`,
+                },
+                {
+                  icon: "link" as const,
+                  value: entry.vanity_invite ? "zrzur.cc" : "–",
+                  label: t`Invite link`,
+                  off: !entry.vanity_invite,
+                },
+              ];
               return (
                 <LevelCard data-unlocked={unlocked()}>
                   <LevelHead>
                     <LevelFan aria-hidden="true" data-count={entry.level}>
                       <For each={Array.from({ length: entry.level })}>
-                        {() => <DrawnFeather tone="gold" size={30} />}
+                        {() => <DrawnFeather tone="gold" size={36} />}
                       </For>
                     </LevelFan>
                     <LevelName>
@@ -392,37 +454,28 @@ export function SuperchargeServerModal(
                         </em>
                       </Show>
                     </LevelName>
+                  </LevelHead>
+                  {/* the head is cut along the wave, so the card shows
+                      through below it; only the white line is drawn */}
+                  <WaveLine>
                     <WaveEdge
-                      fill="var(--z-bg-input)"
+                      fill="transparent"
                       height={12}
                       line={unlocked() ? 0.95 : 0.22}
                     />
-                  </LevelHead>
+                  </WaveLine>
                   <ul>
-                    <li title={t`${entry.server_emoji} emoji slots`}>
-                      <Icon name="smiley" size={14} />
-                      <bdi>{entry.server_emoji}</bdi>
-                    </li>
-                    <li
-                      title={t`${formatMegabytes(entry.attachments, locale())} uploads for everyone`}
-                    >
-                      <Icon name="upload-simple" size={14} />
-                      <bdi>{formatMegabytes(entry.attachments, locale())}</bdi>
-                    </li>
-                    <li
-                      title={t`${stream(entry.video_resolution, entry.video_framerate)} streams`}
-                    >
-                      <Icon name="monitor-arrow-up" size={14} />
-                      <bdi>
-                        {stream(entry.video_resolution, entry.video_framerate)}
-                      </bdi>
-                    </li>
-                    <Show when={entry.vanity_invite}>
-                      <li title={t`Custom invite link zrzur.cc/your-name`}>
-                        <Icon name="link" size={14} />
-                        <bdi>zrzur.cc</bdi>
-                      </li>
-                    </Show>
+                    <For each={perks()}>
+                      {(perk) => (
+                        <li data-off={!!perk.off}>
+                          <Icon name={perk.icon} size={18} />
+                          <div>
+                            <bdi>{perk.value}</bdi>
+                            <small>{perk.label}</small>
+                          </div>
+                        </li>
+                      )}
+                    </For>
                   </ul>
                 </LevelCard>
               );
@@ -625,7 +678,8 @@ const Marker = styled("div", {
       display: "flex",
       // drawn left to right in every language
       direction: "ltr",
-      filter: "grayscale(1) brightness(.8) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
+      filter:
+        "grayscale(1) brightness(.8) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
       opacity: 0.55,
       transition: "filter .4s ease, opacity .4s ease, transform .4s ease",
       "& svg": { transformOrigin: "15% 85%" },
@@ -721,7 +775,9 @@ const GiveButton = styled("button", {
     "& small": { fontSize: "13px", fontWeight: 700, opacity: 0.95 },
     "& > svg": { transition: "transform .25s ease" },
     "&:hover:not(:disabled)": { filter: "brightness(1.07)" },
-    "&:hover:not(:disabled) > svg": { transform: "translateY(-2px) rotate(-12deg)" },
+    "&:hover:not(:disabled) > svg": {
+      transform: "translateY(-2px) rotate(-12deg)",
+    },
     "@media (prefers-reduced-motion: reduce)": {
       "& > svg": { transition: "none" },
       "&:hover:not(:disabled) > svg": { transform: "none" },
@@ -805,13 +861,29 @@ const Upsell = styled("button", {
 const Levels = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-    gap: "10px",
-    marginTop: "4px",
+    // the three levels side by side; one under the other only on phones
+    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    gap: "8px",
+    "@media (max-width: 520px)": { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
 
-/** two tones: a coloured head, a plain body, a white hairline between */
+/** what a server has with no Feathers, before the levels */
+const FreeLine = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "4px 12px",
+    marginTop: "4px",
+    fontSize: "12px",
+    color: "var(--z-fg-muted)",
+    fontVariantNumeric: "tabular-nums",
+    "& span": { fontWeight: 700, color: "var(--z-fg-secondary)" },
+  },
+});
+
+/** two tones: a coloured head, a plain body, a white wave between */
 const LevelCard = styled("div", {
   base: {
     display: "flex",
@@ -822,44 +894,71 @@ const LevelCard = styled("div", {
     border: "var(--z-box-border)",
     "& ul": {
       margin: 0,
-      padding: "12px 12px 14px",
+      padding: "8px 16px 16px",
       listStyle: "none",
       display: "flex",
-      flexWrap: "wrap",
-      gap: "6px",
-      fontSize: "12px",
-      fontWeight: 700,
-      color: "var(--z-fg-secondary)",
+      flexDirection: "column",
+      gap: "12px",
     },
     "& li": {
       display: "flex",
       alignItems: "center",
-      gap: "5px",
-      padding: "4px 9px 4px 7px",
-      borderRadius: "999px",
-      background: "rgb(255 255 255 / 5%)",
+      gap: "11px",
       fontVariantNumeric: "tabular-nums",
     },
-    "& li svg": { flexShrink: 0, color: "var(--z-fg-muted)" },
+    "& li > div": { display: "flex", flexDirection: "column", minWidth: 0 },
+    "& li bdi": {
+      fontSize: "15px",
+      fontWeight: 700,
+      lineHeight: "19px",
+      color: "var(--z-fg-secondary)",
+      whiteSpace: "nowrap",
+    },
+    "& li small": {
+      fontSize: "12px",
+      lineHeight: "15px",
+      color: "var(--z-fg-muted)",
+      // long German words break with a hyphen, not cut off
+      hyphens: "auto",
+      overflowWrap: "anywhere",
+    },
+    "& li .z-icon": { flexShrink: 0, "--z-icon-color": "var(--z-fg-muted)" },
+    "& li[data-off=true]": { opacity: 0.45 },
     "&[data-unlocked=true]": {
       borderColor: "color-mix(in srgb, var(--z-wings) 55%, transparent)",
-      "& li": { color: "var(--z-fg-primary)" },
-      "& li svg": { color: WINGS },
+      "& li bdi": { color: "var(--z-fg-primary)" },
+      "& li .z-icon": { "--z-icon-color": WINGS },
     },
   },
 });
 
 /** the coloured top of a level card; ends in the same white wave as the hero */
+/** where the white wave line sits, over the cut edge of the head */
+const WaveLine = styled("div", {
+  base: {
+    position: "relative",
+    height: 0,
+    zIndex: 1,
+    "& > svg": { bottom: "-1px" },
+  },
+});
+
 const LevelHead = styled("div", {
   base: {
+    // cut along the same wave the line follows
+    maskImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C 90 4, 170 30, 260 18 S 430 2, 520 16 S 590 26, 600 20 L600 41 L0 41 Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000)`,
+    maskSize: "100% 12px, 100% 100%",
+    maskPosition: "bottom -1px left 0, 0 0",
+    maskRepeat: "no-repeat",
+    maskComposite: "exclude",
+    WebkitMaskComposite: "xor",
     position: "relative",
     isolation: "isolate",
     overflow: "hidden",
     display: "flex",
-    alignItems: "center",
-    minHeight: "88px",
-    padding: "14px 14px 24px",
-    paddingInlineEnd: "64px",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    padding: "62px 16px 24px",
     background:
       "radial-gradient(90% 120% at 100% 0%, rgb(255 255 255 / 6%), transparent 60%), var(--z-wings-hero)",
     color: "rgb(255 255 255 / 16%)",
@@ -874,14 +973,14 @@ const LevelHead = styled("div", {
       "& span": { color: "var(--z-wings-deep)" },
     },
     "& strong": {
-      fontSize: "16px",
+      fontSize: "18px",
       fontWeight: 800,
       color: "var(--z-fg-primary)",
     },
     "& span": {
-      fontSize: "12px",
+      fontSize: "12.5px",
+      lineHeight: "16px",
       color: "var(--z-fg-secondary)",
-      whiteSpace: "nowrap",
     },
     "& em": {
       display: "inline-flex",
@@ -899,15 +998,13 @@ const LevelFan = styled("div", {
   base: {
     position: "absolute",
     zIndex: -1,
-    // at the end of the card in either direction, leaning away from the text
-    insetInlineEnd: "12px",
+    // the level's feathers at the top of the card, fanned
+    insetInlineStart: "10px",
     _rtl: { scale: "-1 1" },
-    top: "50%",
-    translate: "0 -62%",
+    top: "10px",
     display: "flex",
     // drawn left to right in every language; only its side follows the page
     direction: "ltr",
-    "&:dir(rtl)": { right: "auto", left: "12px" },
     filter: "drop-shadow(0 3px 6px rgb(0 0 0 / 30%))",
     "& svg": { transformOrigin: "15% 85%" },
     "& svg + svg": { marginInlineStart: "-20px" },
@@ -920,7 +1017,7 @@ const LevelFan = styled("div", {
 
 const LevelName = styled("div", {
   base: {
-    flex: 1,
+    width: "100%",
     display: "flex",
     flexDirection: "column",
     gap: "3px",
@@ -998,10 +1095,7 @@ function FeatherFlight() {
     { x: -25, y: -130, r: -60, d: 140, size: 18 },
     { x: 35, y: -125, r: 70, d: 120, size: 18 },
   ];
-  const fly = (
-    element: HTMLElement,
-    flight: (typeof flights)[number],
-  ) =>
+  const fly = (element: HTMLElement, flight: (typeof flights)[number]) =>
     element.animate?.(
       [
         {

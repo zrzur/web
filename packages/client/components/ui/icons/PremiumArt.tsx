@@ -1,49 +1,49 @@
 import { For } from "solid-js";
 
-import { FEATHER_SHAFT, FEATHER_VANE } from "./FeatherIcon";
+import { type DrawnFeatherTone, DrawnFeather } from "./DrawnFeather";
 
 /**
- * Hand-drawn touches for the premium screens: outline feathers drifting
- * behind a header, and a wavy white line where two colours meet. Plain
- * strokes on purpose, so the screens read as drawn, not generated.
+ * Hand-drawn touches for the premium screens: Zrzur's own drawn feathers
+ * drifting behind a header, and a wavy white line where two colours meet.
  */
-
-/** one outline feather (vane + shaft + two barbs), 24 units tall */
-const FEATHER = `${FEATHER_VANE} ${FEATHER_SHAFT}`;
 
 /**
  * where the feathers float: x%, y%, size px, rotation, opacity. They keep
  * to the top and the outer edges, clear of titles and progress lines.
+ * Small ones are further away: softer and fainter, like depth of field.
  */
 const DRIFT: [number, number, number, number, number][] = [
-  [5, 12, 34, -18, 0.5],
-  [3, 46, 18, 24, 0.3],
-  [28, 6, 14, 60, 0.3],
-  [72, 8, 26, 12, 0.45],
-  [89, 30, 30, -32, 0.4],
-  [84, 4, 14, -60, 0.35],
-  [1, 74, 20, 40, 0.3],
-  [96, 88, 16, -70, 0.3],
+  [4, 10, 40, -12, 0.55],
+  [2, 50, 20, 30, 0.32],
+  [27, 5, 16, 70, 0.3],
+  [73, 7, 30, 16, 0.5],
+  [88, 30, 36, -28, 0.45],
+  [83, 2, 15, -55, 0.3],
+  [0, 76, 22, 44, 0.32],
+  [94, 84, 18, -68, 0.3],
 ];
 
 /**
- * Outline feathers scattered over a header (absolute, fills its parent)
+ * Drawn feathers scattered over a header (absolute, fills its parent)
  */
 export function FeatherField(props: {
-  color?: string;
+  /** which of the drawn feathers: white (default) or gold */
+  tone?: DrawnFeatherTone;
   /** keep to the right half, for headers whose text sits on the left */
   endOnly?: boolean;
   /** the feathers float slowly, as if on air (never with reduced motion) */
   drift?: boolean;
 }) {
-  const float = (element: SVGGElement, index: number) => {
+  const float = (element: HTMLDivElement, index: number) => {
     if (!props.drift) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const rise = 4 + (index % 3) * 2;
     element.animate?.(
       [
         { transform: "translate(0, 0) rotate(0deg)" },
-        { transform: `translate(${index % 2 ? 2 : -2}px, -${rise}px) rotate(${index % 2 ? 6 : -6}deg)` },
+        {
+          transform: `translate(${index % 2 ? 2 : -2}px, -${rise}px) rotate(${index % 2 ? 6 : -6}deg)`,
+        },
       ],
       {
         duration: 4200 + index * 650,
@@ -55,46 +55,36 @@ export function FeatherField(props: {
     );
   };
   return (
-    <svg
+    <div
       aria-hidden="true"
       style={{
         position: "absolute",
         inset: "0",
-        width: "100%",
-        height: "100%",
+        overflow: "hidden",
         "pointer-events": "none",
         "z-index": "-1",
       }}
     >
       <For each={props.endOnly ? DRIFT.filter(([x]) => x >= 45) : DRIFT}>
         {([x, y, size, rotate, opacity], index) => (
-          <svg
-            x={`${x}%`}
-            y={`${y}%`}
-            width={size}
-            height={size}
-            viewBox="0 0 24 24"
-            overflow="visible"
+          <div
+            style={{
+              position: "absolute",
+              left: `${x}%`,
+              top: `${y}%`,
+              opacity,
+              rotate: `${rotate}deg`,
+              // far feathers are a little out of focus
+              filter: size < 24 ? "blur(0.7px)" : "none",
+            }}
           >
-            <g
-              ref={(element) => float(element, index())}
-              style={{ "transform-box": "fill-box", "transform-origin": "center" }}
-            >
-            <path
-              d={FEATHER}
-              fill="none"
-              stroke={props.color ?? "#fff"}
-              stroke-width={1.1}
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              opacity={opacity}
-              transform={`rotate(${rotate} 12 12)`}
-            />
-            </g>
-          </svg>
+            <div ref={(element) => float(element, index())}>
+              <DrawnFeather tone={props.tone ?? "white"} size={size} />
+            </div>
+          </div>
         )}
       </For>
-    </svg>
+    </div>
   );
 }
 

@@ -35966,3 +35966,11 @@ msgstr "Warum es Plus gibt"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."
 msgstr "Ich baue Zrzur allein und ehrenamtlich und habe es bisher aus eigener Tasche bezahlt. Jeden Tag kommen mehr Menschen dazu, und die Server müssen mitwachsen. Plus hält Zrzur am Laufen."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Voice quality"
+msgstr "Sprachqualität"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Feathers"
+msgstr "Ohne Federn"
