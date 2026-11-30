@@ -25,6 +25,7 @@ import {
   storeOverview,
 } from "@revolt/client/billing";
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
+import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
@@ -213,7 +214,7 @@ export function SuperchargeServerModal(
                 }}
               >
                 <i>
-                  <FeatherIcon size={18} tone="plain" />
+                  <DrawnFeather tone="white" size={24} />
                 </i>
                 <span>
                   <Trans>Level {entry.level}</Trans>
@@ -309,7 +310,7 @@ export function SuperchargeServerModal(
 
         <Show when={mineHere().length}>
           <Mine>
-            <FeatherIcon size={16} />
+            <DrawnFeather tone="gold" size={20} />
             <span>
               <Trans>You gave this server ×{mineHere().length}</Trans>
             </span>
@@ -352,7 +353,7 @@ export function SuperchargeServerModal(
                   <LevelHead>
                     <LevelFan aria-hidden="true" data-count={entry.level}>
                       <For each={Array.from({ length: entry.level })}>
-                        {() => <FeatherIcon size={28} tone="plain" />}
+                        {() => <DrawnFeather tone="gold" size={30} />}
                       </For>
                     </LevelFan>
                     <LevelName>
@@ -402,10 +403,6 @@ export function SuperchargeServerModal(
                         {formatMegabytes(entry.attachments, locale())} uploads
                         for everyone
                       </Trans>
-                    </li>
-                    <li>
-                      <Icon name="microphone" size={14} />
-                      <Trans>{entry.voice_bitrate / 1000} kbps voice</Trans>
                     </li>
                     <li>
                       <Icon name="monitor-arrow-up" size={14} />
