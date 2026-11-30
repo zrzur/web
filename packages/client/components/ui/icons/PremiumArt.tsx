@@ -32,7 +32,27 @@ export function FeatherField(props: {
   color?: string;
   /** keep to the right half, for headers whose text sits on the left */
   endOnly?: boolean;
+  /** the feathers float slowly, as if on air (never with reduced motion) */
+  drift?: boolean;
 }) {
+  const float = (element: SVGGElement, index: number) => {
+    if (!props.drift) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const rise = 4 + (index % 3) * 2;
+    element.animate?.(
+      [
+        { transform: "translate(0, 0) rotate(0deg)" },
+        { transform: `translate(${index % 2 ? 2 : -2}px, -${rise}px) rotate(${index % 2 ? 6 : -6}deg)` },
+      ],
+      {
+        duration: 4200 + index * 650,
+        delay: index * 180,
+        direction: "alternate",
+        iterations: Infinity,
+        easing: "ease-in-out",
+      },
+    );
+  };
   return (
     <svg
       aria-hidden="true"
@@ -46,7 +66,7 @@ export function FeatherField(props: {
       }}
     >
       <For each={props.endOnly ? DRIFT.filter(([x]) => x >= 45) : DRIFT}>
-        {([x, y, size, rotate, opacity]) => (
+        {([x, y, size, rotate, opacity], index) => (
           <svg
             x={`${x}%`}
             y={`${y}%`}
@@ -55,6 +75,10 @@ export function FeatherField(props: {
             viewBox="0 0 24 24"
             overflow="visible"
           >
+            <g
+              ref={(element) => float(element, index())}
+              style={{ "transform-box": "fill-box", "transform-origin": "center" }}
+            >
             <path
               d={FEATHER}
               fill="none"
@@ -65,6 +89,7 @@ export function FeatherField(props: {
               opacity={opacity}
               transform={`rotate(${rotate} 12 12)`}
             />
+            </g>
           </svg>
         )}
       </For>

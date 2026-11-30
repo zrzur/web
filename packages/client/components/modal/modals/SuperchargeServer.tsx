@@ -4,6 +4,7 @@ import {
   createEffect,
   createResource,
   createSignal,
+  onMount,
 } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
@@ -84,6 +85,14 @@ export function SuperchargeServerModal(
   const level = () => props.server.supercharge?.level ?? info()?.level ?? 0;
   const top = () => levels().at(-1)?.supercharges ?? 1;
   const next = () => nextLevel(count());
+  // how far to the next level, for the ring round the server's icon
+  const ring = () => {
+    const goal = next()?.supercharges;
+    if (!goal) return 100;
+    const from = levels().filter((entry) => entry.supercharges <= count()).at(-1)
+      ?.supercharges ?? 0;
+    return Math.round(((count() - from) / Math.max(1, goal - from)) * 100);
+  };
 
   const mine = () => billingOverview()?.supercharges ?? [];
   const mineHere = () =>
@@ -103,16 +112,21 @@ export function SuperchargeServerModal(
     }
   }
 
+  // given: a few of Zrzur's feathers fly up from the button
+  const [flight, setFlight] = createSignal(0);
+  const celebrate = () => setFlight((n) => n + 1);
+
   // a free one (from Plus) is given; otherwise one is bought
   const give = () =>
     run(async () =>
       unplaced().length
-        ? storeOverview(
+        ? (storeOverview(
             await billingApi.supercharge(client(), {
               server: props.server.id,
               supercharge: unplaced()[0]._id,
             }),
-          )
+          ),
+          celebrate())
         : startPurchase(
             client(),
             { type: "Supercharge", server: props.server.id },
@@ -121,6 +135,7 @@ export function SuperchargeServerModal(
             pay.consent(),
           ).then((result) => {
             if (result === "checkout") props.onClose();
+            else celebrate();
           }),
     );
 
@@ -162,12 +177,12 @@ export function SuperchargeServerModal(
     >
       <Hero data-level={level()}>
         <Glow aria-hidden="true" />
-        <FeatherField />
+        <FeatherField drift />
         <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
           <Icon name="x" size={18} />
         </Close>
 
-        <IconFrame data-level={level()}>
+        <IconFrame data-level={level()} style={{ "--ring": `${ring()}%` }}>
           <Avatar
             size={60}
             src={props.server.iconURL}
@@ -185,19 +200,11 @@ export function SuperchargeServerModal(
         <HeroTitle>
           <Trans>Wings for {isolate(props.server.name)}</Trans>
         </HeroTitle>
-        <HeroSub>
-          <Show
-            when={level()}
-            fallback={
-              <Trans>
-                Every Wing lifts this server for everyone in it. Any member can
-                give one.
-              </Trans>
-            }
-          >
+        <Show when={level()}>
+          <HeroSub>
             <Trans>Level {level()} unlocked for everyone here</Trans>
-          </Show>
-        </HeroSub>
+          </HeroSub>
+        </Show>
 
         <Track>
           <TrackFill
@@ -263,6 +270,10 @@ export function SuperchargeServerModal(
         <Show when={!unplaced().length && checkoutAvailable()}>
           <PaymentMethodPicker choice={pay} disabled={pending()} />
         </Show>
+        <GiveWrap>
+          <Show when={flight()} keyed>
+            {(_count) => <FeatherFlight />}
+          </Show>
         <GiveButton
           type="button"
           disabled={pending() || (!unplaced().length && !checkoutAvailable())}
@@ -291,22 +302,15 @@ export function SuperchargeServerModal(
             </span>
           </Show>
         </GiveButton>
-        <Note>
-          <Show
-            when={unplaced().length}
-            fallback={
-              <Trans>
-                {price()} a month, renews automatically until you cancel. Cancel
-                any time in Settings, Subscriptions.
-              </Trans>
-            }
-          >
+        </GiveWrap>
+        <Show when={!unplaced().length}>
+          <Note>
             <Trans>
-              It comes with your Feather subscription. You can move it to
-              another server any time.
+              {price()} a month, renews automatically until you cancel. Cancel
+              any time in Settings, Subscriptions.
             </Trans>
-          </Show>
-        </Note>
+          </Note>
+        </Show>
 
         <Show when={mineHere().length}>
           <Mine>
@@ -393,28 +397,28 @@ export function SuperchargeServerModal(
                     />
                   </LevelHead>
                   <ul>
-                    <li>
+                    <li title={t`${entry.server_emoji} emoji slots`}>
                       <Icon name="smiley" size={14} />
-                      <Trans>{entry.server_emoji} emoji slots</Trans>
+                      <bdi>{entry.server_emoji}</bdi>
                     </li>
-                    <li>
+                    <li
+                      title={t`${formatMegabytes(entry.attachments, locale())} uploads for everyone`}
+                    >
                       <Icon name="upload-simple" size={14} />
-                      <Trans>
-                        {formatMegabytes(entry.attachments, locale())} uploads
-                        for everyone
-                      </Trans>
+                      <bdi>{formatMegabytes(entry.attachments, locale())}</bdi>
                     </li>
-                    <li>
+                    <li
+                      title={t`${stream(entry.video_resolution, entry.video_framerate)} streams`}
+                    >
                       <Icon name="monitor-arrow-up" size={14} />
-                      <Trans>
-                        {stream(entry.video_resolution, entry.video_framerate)}{" "}
-                        streams
-                      </Trans>
+                      <bdi>
+                        {stream(entry.video_resolution, entry.video_framerate)}
+                      </bdi>
                     </li>
                     <Show when={entry.vanity_invite}>
-                      <li>
+                      <li title={t`Custom invite link zrzur.cc/your-name`}>
                         <Icon name="link" size={14} />
-                        <Trans>Custom invite link zrzur.cc/your-name</Trans>
+                        <bdi>zrzur.cc</bdi>
                       </li>
                     </Show>
                   </ul>
@@ -510,11 +514,15 @@ const IconFrame = styled("div", {
     position: "relative",
     padding: "4px",
     borderRadius: "24px",
-    background: "rgb(255 255 255 / 14%)",
+    // a gold ring that fills on the way to the next level
+    background:
+      "conic-gradient(var(--z-wings) var(--ring, 0%), rgb(255 255 255 / 14%) 0)",
+    transition: "--ring .8s ease",
     boxShadow: "0 10px 30px rgb(0 0 0 / 45%), 0 0 0 1px rgb(255 255 255 / 25%)",
     marginBottom: "6px",
     "&:not([data-level='0'])": {
-      background: "var(--z-wings-gradient)",
+      background:
+        "conic-gradient(var(--z-wings) var(--ring, 0%), rgb(255 255 255 / 22%) 0)",
       boxShadow:
         "0 10px 34px color-mix(in srgb, var(--z-wings) 45%, transparent), 0 0 0 1px rgb(255 255 255 / 30%)",
     },
@@ -812,15 +820,24 @@ const LevelCard = styled("div", {
     border: "var(--z-box-border)",
     "& ul": {
       margin: 0,
-      padding: "12px 14px 14px",
+      padding: "12px 12px 14px",
       listStyle: "none",
       display: "flex",
-      flexDirection: "column",
-      gap: "7px",
+      flexWrap: "wrap",
+      gap: "6px",
       fontSize: "12px",
+      fontWeight: 700,
       color: "var(--z-fg-secondary)",
     },
-    "& li": { display: "flex", alignItems: "center", gap: "7px" },
+    "& li": {
+      display: "flex",
+      alignItems: "center",
+      gap: "5px",
+      padding: "4px 9px 4px 7px",
+      borderRadius: "999px",
+      background: "rgb(255 255 255 / 5%)",
+      fontVariantNumeric: "tabular-nums",
+    },
     "& li svg": { flexShrink: 0, color: "var(--z-fg-muted)" },
     "&[data-unlocked=true]": {
       borderColor: "color-mix(in srgb, var(--z-wings) 55%, transparent)",
@@ -954,5 +971,84 @@ const Person = styled("div", {
     fontSize: "13px",
     color: "var(--z-fg-primary)",
     "& small": { color: WINGS, fontWeight: 700 },
+  },
+});
+
+/** Where the button sits, so the feathers can fly up out of it */
+const GiveWrap = styled("div", {
+  base: { position: "relative", display: "flex", flexDirection: "column" },
+});
+
+/**
+ * A handful of Zrzur's drawn feathers rising from the button, once, when a
+ * Feather was given. Nothing moves for people who turned motion off.
+ */
+function FeatherFlight() {
+  const reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const flights = [
+    { x: -120, y: -150, r: -40, d: 0, size: 26 },
+    { x: -60, y: -190, r: -15, d: 60, size: 22 },
+    { x: 0, y: -210, r: 8, d: 30, size: 30 },
+    { x: 55, y: -180, r: 25, d: 90, size: 22 },
+    { x: 115, y: -145, r: 45, d: 20, size: 26 },
+    { x: -25, y: -130, r: -60, d: 140, size: 18 },
+    { x: 35, y: -125, r: 70, d: 120, size: 18 },
+  ];
+  const fly = (
+    element: HTMLElement,
+    flight: (typeof flights)[number],
+  ) =>
+    element.animate?.(
+      [
+        {
+          transform: "translate(-50%, 0) rotate(0deg) scale(.6)",
+          opacity: 0,
+          // the rise slows down at the top; the fade is even
+          easing: "cubic-bezier(.2, .7, .3, 1)",
+        },
+        { opacity: 1, offset: 0.12 },
+        { opacity: 1, offset: 0.6 },
+        {
+          transform: `translate(calc(-50% + ${flight.x}px), ${flight.y}px) rotate(${flight.r}deg) scale(1)`,
+          opacity: 0,
+        },
+      ],
+      {
+        duration: 1500,
+        delay: flight.d,
+        fill: "both",
+      },
+    );
+  return (
+    <Show when={!reduced}>
+      <Flight aria-hidden="true">
+        <For each={flights}>
+          {(flight) => {
+            let element!: HTMLSpanElement;
+            // started once the feather is on the page
+            onMount(() => requestAnimationFrame(() => fly(element, flight)));
+            return (
+              <span ref={element}>
+                <DrawnFeather tone="gold" size={flight.size} />
+              </span>
+            );
+          }}
+        </For>
+      </Flight>
+    </Show>
+  );
+}
+
+const Flight = styled("div", {
+  base: {
+    position: "absolute",
+    insetInline: 0,
+    top: "10px",
+    height: 0,
+    pointerEvents: "none",
+    zIndex: 2,
+    "& > span": { position: "absolute", left: "50%", top: 0, opacity: 0 },
   },
 });

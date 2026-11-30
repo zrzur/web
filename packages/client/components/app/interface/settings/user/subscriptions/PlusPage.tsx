@@ -21,6 +21,21 @@ import { useSettingsNavigation } from "../../Settings";
 
 import { TestModeNotice, billingNoticeShown } from "./TestModeNotice";
 
+/** The colour of a perk's tile, from Zrzur's palette */
+function perkHue(icon: string, index: number) {
+  const byIcon: Record<string, string> = {
+    "text-aa": "#FF5BA8",
+    "upload-simple": "#64A9FF",
+    "monitor-arrow-up": "#A890FF",
+    "chats-circle": "#6FE0C4",
+    feather: "#E0A93A",
+    "seal-check": "#D92654",
+    "shield-check": "#3FB68B",
+  };
+  const fallback = ["#FF5BA8", "#64A9FF", "#A890FF", "#E0A93A", "#D92654"];
+  return byIcon[icon] ?? fallback[index % fallback.length];
+}
+
 /**
  * Zrzur Plus, the one member subscription: what it gives (every line
  * here is enforced by the server), the fixed upload limits, the three
@@ -149,6 +164,9 @@ export function PlusPage() {
         <HeroTop>
           <HeroArt aria-hidden="true">
             <DrawnFeather tone="white" size={190} />
+            <Sparkle style={{ top: "18%", "inset-inline-start": "6%" }} delay={0} size={14} />
+            <Sparkle style={{ top: "52%", "inset-inline-end": "-4%" }} delay={900} size={10} />
+            <Sparkle style={{ top: "78%", "inset-inline-start": "18%" }} delay={1700} size={8} />
           </HeroArt>
           <HeroBadge aria-hidden="true">
             <BadgeMark id="plus" size="lg" />
@@ -229,15 +247,19 @@ export function PlusPage() {
 
       <Perks>
         <For each={perks()}>
-          {(perk) => (
+          {(perk, index) => (
             <Perk>
               <PerkHead>
-                <PerkMark aria-hidden="true" data-feather={perk.icon === "feather"}>
+                <PerkMark
+                  aria-hidden="true"
+                  data-feather={perk.icon === "feather"}
+                  style={{ "--hue": perkHue(perk.icon, index()) }}
+                >
                   <Show
                     when={perk.icon === "feather"}
-                    fallback={<Icon name={perk.icon as IconName} size={22} />}
+                    fallback={<Icon name={perk.icon as IconName} size={18} />}
                   >
-                    <DrawnFeather tone="gold" size={26} />
+                    <DrawnFeather tone="white" size={24} />
                   </Show>
                 </PerkMark>
                 <PerkTitle>{perk.title}</PerkTitle>
@@ -315,6 +337,24 @@ const PLUS_GRADIENT = "var(--z-premium-gradient)";
 /** Main Plus actions */
 const PinkButton = styled("button", {
   base: {
+    position: "relative",
+    overflow: "hidden",
+    isolation: "isolate",
+    // a light crosses the button when the pointer comes over it
+    "&::after": {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+      zIndex: -1,
+      background:
+        "linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 38%) 50%, transparent 70%)",
+      transform: "translateX(-120%)",
+      transition: "transform .8s ease",
+    },
+    "&:hover::after": { transform: "translateX(120%)" },
+    "@media (prefers-reduced-motion: reduce)": {
+      "&::after": { display: "none" },
+    },
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -569,20 +609,22 @@ const PerkHead = styled("div", {
 });
 
 /** Icons stand alone, with an explicit color that bypasses global tinting. */
+/** each perk in its own Zrzur colour, a small glossy tile */
 const PerkMark = styled("div", {
   base: {
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: "26px",
-    height: "28px",
-    color: "var(--z-premium-text)",
-    "--z-icon-color": "var(--z-premium-text)",
-    // the Feather a server gets is gold, as everywhere Feathers show
-    "&[data-feather=true]": {
-      color: "var(--z-wings)",
-      "--z-icon-color": "var(--z-wings)",
-    },
+    width: "34px",
+    height: "34px",
+    borderRadius: "10px",
+    color: "#fff",
+    "--z-icon-color": "#fff",
+    background:
+      "linear-gradient(145deg, color-mix(in srgb, var(--hue) 100%, white 18%), color-mix(in srgb, var(--hue) 100%, black 38%))",
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 28%), 0 6px 14px color-mix(in srgb, var(--hue) 30%, transparent)",
+    "& svg": { filter: "drop-shadow(0 1px 1px rgb(0 0 0 / 30%))" },
   },
 });
 
@@ -609,7 +651,9 @@ const Compare = styled("table", {
     fontSize: "13px",
     "& th, & td": {
       padding: "12px clamp(8px, 2vw, 16px)",
-      overflowWrap: "anywhere",
+      overflowWrap: "break-word",
+      // long German words break with a hyphen, not in the middle
+      hyphens: "auto",
       textAlign: "start",
       borderBottom: "1px solid var(--z-border-subtle)",
     },
@@ -647,3 +691,46 @@ const Compare = styled("table", {
   },
 });
 
+
+/**
+ * A small four-pointed glint beside the hero feather that twinkles slowly
+ * (still for people who turned motion off)
+ */
+function Sparkle(props: {
+  style: Record<string, string>;
+  delay: number;
+  size: number;
+}) {
+  const twinkle = (element: SVGSVGElement) => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    requestAnimationFrame(() =>
+      element.animate?.(
+        [
+          { opacity: 0.15, transform: "scale(.6) rotate(0deg)" },
+          { opacity: 1, transform: "scale(1) rotate(45deg)", offset: 0.5 },
+          { opacity: 0.15, transform: "scale(.6) rotate(90deg)" },
+        ],
+        {
+          duration: 3200,
+          delay: props.delay,
+          iterations: Infinity,
+          easing: "ease-in-out",
+        },
+      ),
+    );
+  };
+  return (
+    <svg
+      ref={twinkle}
+      width={props.size}
+      height={props.size}
+      viewBox="0 0 24 24"
+      style={{ position: "absolute", opacity: 0.6, ...props.style }}
+    >
+      <path
+        d="M12 0C12.9 7.8 16.2 11.1 24 12C16.2 12.9 12.9 16.2 12 24C11.1 16.2 7.8 12.9 0 12C7.8 11.1 11.1 7.8 12 0Z"
+        fill="#FFE3EA"
+      />
+    </svg>
+  );
+}
