@@ -50,21 +50,21 @@ export function PrivilegedIntents(props: {
   const INTENTS = [
     {
       bit: PRIVILEGED_INTENTS.messageContent,
-      icon: "chat-circle" as const,
+      icon: "chat-centered-text" as const,
       title: () => t`Message content`,
       text: () =>
         t`Read the text, embeds and files of messages that don't mention the bot.`,
     },
     {
       bit: PRIVILEGED_INTENTS.serverMembers,
-      icon: "users" as const,
+      icon: "users-three" as const,
       title: () => t`Server members`,
       text: () =>
         t`See members join, leave and change, and load the member list.`,
     },
     {
       bit: PRIVILEGED_INTENTS.presence,
-      icon: "circle" as const,
+      icon: "pulse" as const,
       title: () => t`Presence`,
       text: () => t`See who is online and their status.`,
     },

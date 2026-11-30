@@ -404,7 +404,7 @@ export function BotAccess(props: { bot: Bot }) {
           />
         </Show>
         <SettingsRow
-          icon={<Icon name="link" size={20} />}
+          icon={<Icon name="webhooks-logo" size={20} />}
           title={<Trans>HTTP interactions</Trans>}
           description={
             <Trans>

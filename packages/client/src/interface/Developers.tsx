@@ -224,6 +224,12 @@ export function Developers() {
                             {bot.public
                               ? t`Public application`
                               : t`Private application`}
+                            <Show when={isVerified(bot)}>
+                              <VerifiedMark>
+                                <Icon name="seal-check" size={14} />
+                                <Trans>Verified</Trans>
+                              </VerifiedMark>
+                            </Show>
                           </Muted>
                         </span>
                       </AppCard>
@@ -254,6 +260,12 @@ export function Developers() {
                         {bot().public
                           ? t`Public application`
                           : t`Private application`}
+                        <Show when={isVerified(bot())}>
+                          <VerifiedMark>
+                            <Icon name="seal-check" size={14} />
+                            <Trans>Verified</Trans>
+                          </VerifiedMark>
+                        </Show>
                         {" · "}
                         {/* the one place of the ID: it is also the OAuth2
                             client ID, so every tab shows it here */}
@@ -321,6 +333,22 @@ export function Developers() {
     </Base>
   );
 }
+
+/** The verified flag (BotFlags.Verified = 1 on the server) */
+const isVerified = (bot: Bot) => ((bot.flags as unknown as number) & 1) !== 0;
+
+/** "Verified" beside the public or private line, in the success colour */
+const VerifiedMark = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    marginInlineStart: "8px",
+    color: "var(--z-status-success)",
+    fontWeight: 600,
+    verticalAlign: "middle",
+  },
+});
 
 /** The application ID, copied with a click */
 function IdCopy(props: { id: string }) {
