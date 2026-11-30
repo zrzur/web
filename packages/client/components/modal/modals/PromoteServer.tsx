@@ -22,6 +22,7 @@ import {
 } from "@revolt/client/billing";
 import { useTime } from "@revolt/i18n";
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
+import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
@@ -211,41 +212,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
             <Trans>Promote your bot</Trans>
           </Show>
         </HeroTitle>
-        <HeroSub>
-          <Trans>
-            Put {props.target.name} in front of the people browsing Discover.
-          </Trans>
-        </HeroSub>
-        <Show when={status()}>
-          <HeroFacts>
-            <span>
-              <Show
-                when={s().boost}
-                fallback={
-                  <Show
-                    when={s().listed}
-                    fallback={<Trans>Not listed on Discover yet</Trans>}
-                  >
-                    <Trans>Listed on Discover</Trans>
-                  </Show>
-                }
-              >
-                <Trans>
-                  {tierName(s().boost!.kind)} until {date(s().boost!.ends_at)}
-                </Trans>
-              </Show>
-            </span>
-            <i aria-hidden="true" />
-            <span>
-              <Trans>Discover rank</Trans>{" "}
-              <b>
-                <Show when={s().rank} fallback="—">
-                  #{number(s().rank!)}
-                </Show>
-              </b>
-            </span>
-          </HeroFacts>
-        </Show>
         <WaveEdge fill="var(--z-bg-raised)" />
       </Hero>
       <Show
@@ -376,16 +342,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               <h3>
                 <Trans>Promote</Trans>
               </h3>
-              <p>
-                <Trans>
-                  {s().days} days, paid once. Your place on the list is held for
-                  you.
-                </Trans>
-              </p>
             </div>
-            <LaunchTag>
-              <Trans>Launch prices</Trans>
-            </LaunchTag>
           </SectionHead>
 
           <Tiers>
@@ -420,17 +377,12 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                             length: FEATHERS[tier.kind] ?? 1,
                           })}
                         >
-                          {() => <FeatherIcon size={26} tone="plain" />}
+                          {() => <DrawnFeather tone="white" size={30} />}
                         </For>
                       </Fan>
                       <WaveEdge fill="var(--z-bg-input)" height={12} />
                     </TierHead>
                     <TierBody>
-                      <TierProjected>
-                        <Trans>
-                          You'd be #{number(tier.projected_rank)} on Discover
-                        </Trans>
-                      </TierProjected>
                       <Places>
                         <Meter aria-hidden="true">
                           <i
@@ -495,13 +447,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               }}
             </For>
           </Tiers>
-          <Fine>
-            <Trans>
-              Each tier has a fixed number of places so every guarantee can be
-              kept. Bigger listings land even higher. Only your biggest
-              promotion counts; buying the same one again adds {s().days} days.
-            </Trans>
-          </Fine>
 
           <Promoted data-active={inTopRow()}>
             <PromotedTop>
@@ -511,12 +456,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   <h3>
                     <Trans>Top row</Trans>
                   </h3>
-                  <p>
-                    <Trans>
-                      Above every promoted listing, the first thing people see
-                      on Discover.
-                    </Trans>
-                  </p>
                 </div>
               </SectionHead>
               <Slots>
@@ -538,8 +477,9 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               </Slots>
             </PromotedTop>
 
+            <Show when={s().weekly_browsers >= 10}>
             <Bullets>
-              <Show when={s().weekly_browsers >= 10}>
+              <Show when>
                 <li>
                   <Icon name="users" size={14} />
                   <Trans>
@@ -548,17 +488,8 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   </Trans>
                 </li>
               </Show>
-              <li>
-                <Icon name="list-numbers" size={14} />
-                <Trans>
-                  Only {s().promoted_slots} spots, all shown at once
-                </Trans>
-              </li>
-              <li>
-                <Icon name="eye" size={14} />
-                <Trans>Live views, clicks and joins</Trans>
-              </li>
             </Bullets>
+            </Show>
 
             <Show when={s().promoted}>
               <Stats>
@@ -786,38 +717,6 @@ const HeroTitle = styled("h2", {
   },
 });
 
-const HeroSub = styled("p", {
-  base: {
-    margin: 0,
-    maxWidth: "48ch",
-    fontSize: "13px",
-    color: "rgb(255 255 255 / 85%)",
-  },
-});
-
-/** status and rank, split by a white hairline */
-const HeroFacts = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: "10px",
-    marginTop: "6px",
-    padding: "4px 12px",
-    borderRadius: "var(--z-box-radius)",
-    fontSize: "12px",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    "& i": {
-      width: "1px",
-      height: "14px",
-      background: "rgb(255 255 255 / 55%)",
-    },
-    "& b": { fontWeight: 800 },
-  },
-});
-
 const Loading = styled("div", {
   base: {
     padding: "24px",
@@ -892,19 +791,6 @@ const SectionHead = styled("div", {
     },
     "& p": { margin: 0, fontSize: "12px", color: "var(--z-fg-muted)" },
     "& > div": { flex: 1 },
-  },
-});
-
-const LaunchTag = styled("span", {
-  base: {
-    flexShrink: 0,
-    padding: "3px 10px",
-    borderRadius: "999px",
-    fontSize: "11px",
-    fontWeight: 700,
-    color: PINK,
-    border: "1px dashed color-mix(in srgb, var(--z-premium) 60%, transparent)",
-    background: "color-mix(in srgb, var(--z-premium) 8%, transparent)",
   },
 });
 
@@ -1027,10 +913,6 @@ const TierBody = styled("div", {
     gap: "10px",
     padding: "12px 14px 14px",
   },
-});
-
-const TierProjected = styled("div", {
-  base: { fontSize: "12px", color: "var(--z-fg-secondary)" },
 });
 
 const Places = styled("div", {
