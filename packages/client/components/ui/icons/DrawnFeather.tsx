@@ -20,10 +20,15 @@ const loadArt = () =>
  * Zrzur's own illustrated feather, the one drawn for the Plus badges, at
  * any size. Decorative: always hidden from screen readers.
  */
-export function DrawnFeather(props: { tone?: DrawnFeatherTone; size: number }) {
+export function DrawnFeather(props: {
+  tone?: DrawnFeatherTone;
+  /** a Plus badge drawing by name instead (plus, plus_3m … plus_36m) */
+  art?: string;
+  size: number;
+}) {
   const id = `zf${createUniqueId().replace(/[^A-Za-z0-9_-]/g, "")}`;
   const [art] = createResource(loadArt);
-  const body = () => art()?.[ART[props.tone ?? "white"]];
+  const body = () => art()?.[props.art ?? ART[props.tone ?? "white"]];
   return (
     <svg
       width={props.size}

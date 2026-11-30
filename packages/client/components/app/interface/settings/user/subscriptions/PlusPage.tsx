@@ -9,6 +9,7 @@ import {
   formatMegabytes,
   formatPrice,
   plusActive,
+  plusYear,
 } from "@revolt/client/billing";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
@@ -51,6 +52,28 @@ export function PlusPage() {
   const locale = () => i18n().locale;
   const price = () =>
     formatPrice(plans().plus_price, plans().currency, locale());
+  // the Plus badge feathers by how long someone has had Plus
+  const tenure = () => [
+    { months: 0, art: "plus", label: () => t`First month` },
+    { months: 3, art: "plus_3m", label: () => t`3 months` },
+    { months: 6, art: "plus_6m", label: () => t`6 months` },
+    { months: 12, art: "plus_12m", label: () => t`1 year` },
+    { months: 24, art: "plus_24m", label: () => t`2 years` },
+    { months: 36, art: "plus_36m", label: () => t`3 years` },
+  ];
+  const months = () => {
+    const since = billingOverview()?.plus?.started_at;
+    if (!since || !plusActive()) return plusActive() ? 0 : -1;
+    return Math.floor(
+      (Date.now() - new Date(since).getTime()) / (30 * 86_400_000),
+    );
+  };
+  const currentStep = () =>
+    tenure()
+      .filter((step) => months() >= step.months)
+      .at(-1)?.months;
+  const yearPrice = () =>
+    formatPrice(plusYear()?.price ?? 0, plans().currency, locale());
   const mb = (bytes: number) => formatMegabytes(bytes, locale());
   const stream = (limits: {
     video_resolution: number[];
@@ -134,7 +157,17 @@ export function PlusPage() {
     {
       label: t`Price`,
       free: formatPrice(0, plans().currency, locale()),
-      plus: t`${price()}/month`,
+      plus: (
+        <>
+          {t`${price()}/month`}
+          <Show when={plusYear()}>
+            <YearLine>
+              {t`or ${yearPrice()} a year`}
+              <Saving>−{plusYear()!.saving}%</Saving>
+            </YearLine>
+          </Show>
+        </>
+      ),
     },
   ];
 
@@ -199,6 +232,12 @@ export function PlusPage() {
                 <PriceNote>
                   <Trans>Cancel any time</Trans>
                 </PriceNote>
+                <Show when={plusYear()}>
+                  <YearLine>
+                    {t`or ${yearPrice()} a year`}
+                    <Saving>−{plusYear()!.saving}%</Saving>
+                  </YearLine>
+                </Show>
                 <Actions>
                   <PinkButton
                     type="button"
@@ -259,7 +298,7 @@ export function PlusPage() {
                     when={perk.icon === "feather"}
                     fallback={<Icon name={perk.icon as IconName} size={18} />}
                   >
-                    <DrawnFeather tone="white" size={24} />
+                    <DrawnFeather tone="gold" size={28} />
                   </Show>
                 </PerkMark>
                 <PerkTitle>{perk.title}</PerkTitle>
@@ -268,6 +307,25 @@ export function PlusPage() {
           )}
         </For>
       </Perks>
+
+      <Journey aria-label={t`Your feather grows with you`}>
+        <h3>
+          <Trans>Your feather grows with you</Trans>
+        </h3>
+        <ol>
+          <For each={tenure()}>
+            {(step) => (
+              <li
+                data-reached={months() >= step.months}
+                data-current={currentStep() === step.months}
+              >
+                <DrawnFeather art={step.art} size={44} />
+                <span>{step.label()}</span>
+              </li>
+            )}
+          </For>
+        </ol>
+      </Journey>
 
       <Compare>
         <thead>
@@ -577,11 +635,13 @@ const GiftNote = styled("div", {
 });
 
 /** Open columns separate benefits with fine rules. */
+/** the perks, an open list: no cards round them */
 const Perks = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-    gap: "14px",
+    columnGap: "32px",
+    padding: "4px 8px",
     "@media (max-width: 600px)": { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
@@ -591,11 +651,8 @@ const Perk = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "14px",
-    padding: "24px",
-    borderRadius: "var(--z-box-radius)",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    boxShadow: "var(--z-box-shadow)",
+    padding: "14px 0",
+    borderBottom: "1px solid var(--z-border-subtle)",
   },
 });
 
@@ -609,22 +666,19 @@ const PerkHead = styled("div", {
 });
 
 /** Icons stand alone, with an explicit color that bypasses global tinting. */
-/** each perk in its own Zrzur colour, a small glossy tile */
+/** each perk's icon in its own Zrzur colour, standing on its own */
 const PerkMark = styled("div", {
   base: {
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: "34px",
-    height: "34px",
-    borderRadius: "10px",
-    color: "#fff",
-    "--z-icon-color": "#fff",
-    background:
-      "linear-gradient(145deg, color-mix(in srgb, var(--hue) 100%, white 18%), color-mix(in srgb, var(--hue) 100%, black 38%))",
-    boxShadow:
-      "inset 0 1px 0 rgb(255 255 255 / 28%), 0 6px 14px color-mix(in srgb, var(--hue) 30%, transparent)",
-    "& svg": { filter: "drop-shadow(0 1px 1px rgb(0 0 0 / 30%))" },
+    width: "28px",
+    height: "28px",
+    color: "var(--hue)",
+    "--z-icon-color": "var(--hue)",
+    "& svg": {
+      filter: "drop-shadow(0 0 10px color-mix(in srgb, var(--hue) 45%, transparent))",
+    },
   },
 });
 
@@ -638,16 +692,87 @@ const PerkTitle = styled("h3", {
 });
 
 /** An open comparison table with a restrained premium accent. */
+/** the tenure feathers in a row, lit up to where you are */
+const Journey = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "14px",
+    padding: "4px 8px",
+    "& h3": {
+      margin: 0,
+      fontSize: "15px",
+      fontWeight: 700,
+      color: "var(--z-fg-primary)",
+    },
+    "& ol": {
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+      display: "grid",
+      gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
+      gap: "8px",
+      "@media (max-width: 600px)": {
+        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      },
+    },
+    "& li": {
+      position: "relative",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "8px",
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+      textAlign: "center",
+    },
+    "& li svg": {
+      filter: "grayscale(1) brightness(.7)",
+      opacity: 0.5,
+      transition: "filter .3s ease, opacity .3s ease, transform .3s ease",
+    },
+    "& li[data-reached=true]": { color: "var(--z-fg-secondary)" },
+    "& li[data-reached=true] svg": { filter: "none", opacity: 1 },
+    "& li[data-current=true]": { color: "var(--z-premium-text)" },
+    "& li[data-current=true] svg": {
+      transform: "translateY(-3px) scale(1.12)",
+      filter: "drop-shadow(0 6px 14px color-mix(in srgb, var(--z-premium) 45%, transparent))",
+    },
+    "& li:hover svg": { transform: "translateY(-3px)" },
+  },
+});
+
+const YearLine = styled("span", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    marginBlockStart: "2px",
+    fontSize: "12px",
+    fontWeight: 500,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+/** the year's saving, a small crimson mark */
+const Saving = styled("b", {
+  base: {
+    padding: "1px 7px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 800,
+    color: "#fff",
+    background: "var(--z-premium-gradient, #D92654)",
+  },
+});
+
 const Compare = styled("table", {
   base: {
     width: "100%",
     borderCollapse: "separate",
     borderSpacing: 0,
     tableLayout: "fixed",
-    borderRadius: "var(--z-box-radius)",
-    overflow: "hidden",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
     fontSize: "13px",
     "& th, & td": {
       padding: "12px clamp(8px, 2vw, 16px)",

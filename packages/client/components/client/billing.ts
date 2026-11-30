@@ -497,6 +497,21 @@ export function nextLevel(count: number) {
   return plans()?.levels.find((entry) => entry.supercharges > count);
 }
 
+/**
+ * A year of Plus, paid once: its price and how much it saves on twelve
+ * months (undefined while the server doesn't offer it)
+ */
+export function plusYear() {
+  const current = plans() as (BillingPlans & { plus_yearly_price?: number }) | undefined;
+  const yearly = current?.plus_yearly_price ?? 0;
+  const monthly = current?.plus_price ?? 0;
+  if (!yearly || !monthly || yearly >= monthly * 12) return undefined;
+  return {
+    price: yearly,
+    saving: Math.round((1 - yearly / (monthly * 12)) * 100),
+  };
+}
+
 /** Format minor units as a price, e.g. 499 → $4.99 */
 export function formatPrice(minor: number, currency: string, locale?: string) {
   try {

@@ -35902,3 +35902,59 @@ msgstr "المدة"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
 msgstr "{feathers, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}"
+
+#: PlusPage.tsx
+msgid "or {0} a year"
+msgstr "أو {0} سنوياً"
+
+#: PlusCheckout.tsx
+msgid "{0} a year"
+msgstr "{0} سنوياً"
+
+#: PlusCheckout.tsx
+msgid "Monthly, cancel any time"
+msgstr "شهرياً، ألغِ متى شئت"
+
+#: PlusCheckout.tsx
+msgid "Paid once for a year, nothing renews"
+msgstr "دفعة واحدة لسنة كاملة، دون تجديد"
+
+#: PlusCheckout.tsx
+msgid "Zrzur Plus, one year"
+msgstr "زرزور بلس، سنة كاملة"
+
+#: PlusCheckout.tsx
+msgid "Ends on"
+msgstr "ينتهي في"
+
+#: PlusCheckout.tsx
+msgid "Paid once. Nothing renews and nothing is charged again."
+msgstr "دفعة واحدة. لا يتجدد شيء ولا يُقتطع أي مبلغ مرة أخرى."
+
+#: Subscriptions.tsx
+msgid "Paid for a year. Ends on {0}, nothing renews."
+msgstr "مدفوع لسنة. ينتهي في {0}، دون تجديد."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Your feather grows with you"
+msgstr "ريشتك تكبر معك"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "First month"
+msgstr "الشهر الأول"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "3 months"
+msgstr "3 أشهر"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "6 months"
+msgstr "6 أشهر"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "2 years"
+msgstr "سنتان"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "3 years"
+msgstr "3 سنوات"

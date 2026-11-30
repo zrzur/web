@@ -1,5 +1,7 @@
 import { For } from "solid-js";
 
+import { FEATHER_SHAFT, FEATHER_VANE } from "./FeatherIcon";
+
 /**
  * Hand-drawn touches for the premium screens: outline feathers drifting
  * behind a header, and a wavy white line where two colours meet. Plain
@@ -7,8 +9,7 @@ import { For } from "solid-js";
  */
 
 /** one outline feather (vane + shaft + two barbs), 24 units tall */
-const FEATHER =
-  "M20.6 2.6c-5.9-.4-11.6 3.3-13.5 9.6l-1.5 5 2.3-.7c.4-1.3 1.1-2.6 2-3.6l-1 3.2c6.2-.3 10.9-4.9 11.9-11 .2-1.4-.1-2.3-.2-2.5Z M3.4 20.6 15.8 8.2 M14.6 9.6 18 8.3 M12.2 12.9l3.6-.9";
+const FEATHER = `${FEATHER_VANE} ${FEATHER_SHAFT}`;
 
 /**
  * where the feathers float: x%, y%, size px, rotation, opacity. They keep

@@ -35902,3 +35902,59 @@ msgstr "Wie lange"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
 msgstr "{feathers, plural, one {# Feder} other {# Federn}}"
+
+#: PlusPage.tsx
+msgid "or {0} a year"
+msgstr "oder {0} im Jahr"
+
+#: PlusCheckout.tsx
+msgid "{0} a year"
+msgstr "{0} im Jahr"
+
+#: PlusCheckout.tsx
+msgid "Monthly, cancel any time"
+msgstr "Monatlich, jederzeit kündbar"
+
+#: PlusCheckout.tsx
+msgid "Paid once for a year, nothing renews"
+msgstr "Einmal für ein Jahr bezahlt, nichts verlängert sich"
+
+#: PlusCheckout.tsx
+msgid "Zrzur Plus, one year"
+msgstr "Zrzur Plus, ein Jahr"
+
+#: PlusCheckout.tsx
+msgid "Ends on"
+msgstr "Endet am"
+
+#: PlusCheckout.tsx
+msgid "Paid once. Nothing renews and nothing is charged again."
+msgstr "Einmal bezahlt. Nichts verlängert sich, nichts wird erneut abgebucht."
+
+#: Subscriptions.tsx
+msgid "Paid for a year. Ends on {0}, nothing renews."
+msgstr "Für ein Jahr bezahlt. Endet am {0}, nichts verlängert sich."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Your feather grows with you"
+msgstr "Deine Feder wächst mit dir"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "First month"
+msgstr "Erster Monat"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "3 months"
+msgstr "3 Monate"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "6 months"
+msgstr "6 Monate"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "2 years"
+msgstr "2 Jahre"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "3 years"
+msgstr "3 Jahre"

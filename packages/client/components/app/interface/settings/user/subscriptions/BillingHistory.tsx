@@ -63,6 +63,8 @@ export function BillingHistory(props: { version: number }) {
         return order.kind === "Renewal"
           ? t`Zrzur Feather, monthly renewal`
           : t`Zrzur Feather, monthly`;
+      case "PlusYear" as typeof product.type:
+        return t`Zrzur Plus, one year`;
       case "PlusGift": {
         const name = client().users.get(product.user)?.displayName ?? "";
         return t`Feather gift for ${name}, ${product.months} months`;

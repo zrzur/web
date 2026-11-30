@@ -167,6 +167,12 @@ export function Subscriptions() {
                     {date(plus()!.current_period_end)}, nothing renews.
                   </Trans>
                 </Match>
+                <Match when={(plus()!.source.type as string) === "Prepaid"}>
+                  <Trans>
+                    Paid for a year. Ends on {date(plus()!.current_period_end)},
+                    nothing renews.
+                  </Trans>
+                </Match>
                 <Match when={plus()!.source.type === "Grant"}>
                   <Trans>
                     Given by Zrzur. Ends on {date(plus()!.current_period_end)},
