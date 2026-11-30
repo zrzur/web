@@ -35437,3 +35437,35 @@ msgstr "On. Change the key in voice settings."
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Show all ({0})"
 msgstr "Show all ({0})"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "The pasted text was added as the file message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Your message was turned into the file message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "Send as a file"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "Could not load the file. Try again"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "Expand"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "Collapse"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# line} other {# lines}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "Download the file to read all of it."

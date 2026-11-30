@@ -54,6 +54,12 @@ interface Props {
   setContent: (v: string) => void;
 
   /**
+   * Text is being pasted: return true to take it instead of the box
+   * (TextEditor2 `onPasteText`)
+   */
+  onPasteText?: (text: string, before: string, after: string) => boolean;
+
+  /**
    * Actions to the left of the message box
    */
   actionsStart: JSX.Element;
@@ -407,6 +413,7 @@ export function MessageBox(props: Props) {
                 onComplete={props.onSendMessage}
                 onTyping={props.onTyping}
                 onPreviousContext={props.onEditLastMessage}
+                onPasteText={props.onPasteText}
                 autoCompleteSearchSpace={props.autoCompleteSearchSpace}
               />
               <Show when={props.sendingAllowed}>{props.actionsEnd}</Show>

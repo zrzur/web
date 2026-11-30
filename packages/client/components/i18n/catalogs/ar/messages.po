@@ -35434,3 +35434,35 @@ msgstr "مفعّل. غيّر المفتاح من إعدادات الصوت."
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Show all ({0})"
 msgstr "عرض الكل ({0})"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "أُضيف النص الملصوق كملف message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "صارت رسالتك ملف message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "أرسلها كملف"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "ما قدرنا نحمّل الملف. حاول مرة ثانية"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "توسيع"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "طيّ"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, zero {لا أسطر} one {سطر واحد} two {سطران} few {# أسطر} many {# سطرًا} other {# سطر}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "نزّل الملف لتقرأه كاملًا."

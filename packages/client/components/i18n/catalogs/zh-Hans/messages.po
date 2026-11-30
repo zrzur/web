@@ -28900,3 +28900,35 @@ msgstr "从右到左的语言会镜像显示"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "One play, no flashing"
 msgstr "只播放一次，不闪烁"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "粘贴的文本已作为文件 message.txt 添加。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "你的消息已转为文件 message.txt。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "作为文件发送"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "无法加载文件。重试"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "展开"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "收起"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, other {# 行}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "下载文件以阅读全部内容。"

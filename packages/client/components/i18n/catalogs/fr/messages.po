@@ -28900,3 +28900,35 @@ msgstr "Les langues de droite à gauche l’affichent en miroir"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "One play, no flashing"
 msgstr "Une seule lecture, sans clignotement"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "Le texte collé a été joint dans le fichier message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Ton message est devenu le fichier message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "Envoyer comme fichier"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "Impossible de charger le fichier. Réessayer"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "Développer"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "Réduire"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# ligne} other {# lignes}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "Télécharge le fichier pour tout lire."

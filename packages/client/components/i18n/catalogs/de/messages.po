@@ -35434,3 +35434,35 @@ msgstr "An. Ändere die Taste in den Spracheinstellungen."
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Show all ({0})"
 msgstr "Alle anzeigen ({0})"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "Der eingefügte Text wurde als Datei message.txt angehängt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Deine Nachricht wurde zur Datei message.txt."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send as a file"
+msgstr "Als Datei senden"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Could not load the file. Try again"
+msgstr "Die Datei konnte nicht geladen werden. Erneut versuchen"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Expand"
+msgstr "Ausklappen"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Collapse"
+msgstr "Einklappen"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# Zeile} other {# Zeilen}}"
+
+#: components/ui/components/features/messaging/elements/TextFile.tsx
+msgid "Download the file to read all of it."
+msgstr "Lade die Datei herunter, um alles zu lesen."

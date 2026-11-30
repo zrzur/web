@@ -22,6 +22,7 @@ import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
 import { TextFile } from "./TextFile";
+import { isTextAttachment } from "./textPreview";
 import { isVoiceMessageName, playableVoiceSrc } from "./voiceName";
 
 /**
@@ -214,15 +215,16 @@ export function Attachment(props: { file: File; message?: Message }) {
           />
         </Suspense>
       </Match>
-      <Match when={props.file.metadata.type === "File"}>
-        <AttachmentContainer dynamic="shrink">
-          <FileInfo file={props.file} />
-        </AttachmentContainer>
-      </Match>
-      <Match when={props.file.metadata.type === "Text"}>
+      {/* text first: a .txt from a bot or another app may be a plain File */}
+      <Match when={isTextAttachment(props.file)}>
         <AttachmentContainer dynamic="grow">
           <FileInfo file={props.file} />
           <TextFile file={props.file} />
+        </AttachmentContainer>
+      </Match>
+      <Match when={props.file.metadata.type === "File"}>
+        <AttachmentContainer dynamic="shrink">
+          <FileInfo file={props.file} />
         </AttachmentContainer>
       </Match>
     </Switch>
