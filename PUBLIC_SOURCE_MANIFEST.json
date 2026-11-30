@@ -2416,8 +2416,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/BotVerification.tsx",
-      "sha256": "9f5cb9ed2aea3529a097e99c24250f7af9d1198463376cb6c6ae8761f11e1931",
-      "bytes": 40108,
+      "sha256": "2dcbc5b68d70e65569dc7a1785feed8b520653b7b170d4cd3935dcfe634332af",
+      "bytes": 40207,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2518,8 +2518,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/connections/Connections.tsx",
-      "sha256": "e7c3bbeed2043a6a825057d62eed90e6f94a62c5276774e5589cd02b9dbfa0bd",
-      "bytes": 22376,
+      "sha256": "cace8677ff591a1559bc167c394eb0930a862cc92eeafaf5532adedecbb07d55",
+      "bytes": 22475,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2962,8 +2962,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/safety/ReportsAndStanding.tsx",
-      "sha256": "c7d1b648495b9541c32d22527cf4ea85c79a07ba33a921f699b7657b3c76b8d1",
-      "bytes": 20902,
+      "sha256": "a7494fb6eace89cb685ac606e24e878c3d1da1855ac1c34444a9b930f522c6a6",
+      "bytes": 21001,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11038,8 +11038,8 @@
     },
     {
       "path": "packages/client/public/developers/bot-api.openapi.json",
-      "sha256": "9611ec2df6436e99e28e71ab7712c25014ce03c4224a263ebcd3f970de5a34c2",
-      "bytes": 825694,
+      "sha256": "e0236aa1105abf4a97ae1dccc6064c26d3c9e475e944eafca782dae5bb73974d",
+      "bytes": 826471,
       "category": "reviewed-product-asset"
     },
     {
@@ -37636,14 +37636,14 @@
     },
     {
       "path": "packages/client/src/interface/developers/data/reference.ar.json",
-      "sha256": "6cef53df49c8c75162efd277f91b47e0ffcf645ed9cc5dd02bc9ea2f1145d6f9",
-      "bytes": 38471,
+      "sha256": "fca372a773702fa514084d7570574fbe063fd69d585d713b9c46feab3d337a45",
+      "bytes": 38703,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/developers/data/reference.de.json",
-      "sha256": "03134528bbb7f3778ebed1f01554ed360526249751c3aaf2a248834ef5ff8aca",
-      "bytes": 32383,
+      "sha256": "6b01e730b5b652c6df26eb6dd318b7738f85df6e2a9327ae374236cc73e12968",
+      "bytes": 32575,
       "category": "product-source-or-build-manifest"
     },
     {

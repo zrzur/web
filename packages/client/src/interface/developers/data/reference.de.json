@@ -126,6 +126,7 @@
   "UnknownUser": ["Den Benutzer gibt es nicht, oder der Bot sieht ihn nicht.", "Prüfe die ID. Vielleicht wurde das Konto gelöscht."],
   "DirectMessagesRestricted": ["Die Privatsphäre-Einstellungen der Person lehnen diese Direktnachricht ab.", "Nicht wiederholen. Schreibe in einem Serverkanal."],
   "DirectMessagesPaused": ["Der Server hat Direktnachrichten unter Mitgliedern pausiert.", "Nicht wiederholen. Die Moderation hebt die Pause auf."],
+  "BlockedLink": ["Zrzur Shield hat die Nachricht abgelehnt: Sie verlinkt auf `domain`, eine bekannte Betrugs- oder Phishing-Seite.", "Entferne den Link. Sende denselben Text nicht erneut."],
   "BlockedByOther": ["Die Person hat den Bot blockiert.", "Nicht wiederholen."],
   "OfficialAccount": ["Einem offiziellen Zrzur-Konto kann man nicht antworten, nicht reagieren, und man kann es weder anpinnen noch melden.", "Nicht wiederholen."],
   "UnknownChannel": ["Der Kanal ist weg, oder der Bot sieht ihn nicht.", "Prüfe die ID und ob der Bot „Kanal sehen“ hat."],

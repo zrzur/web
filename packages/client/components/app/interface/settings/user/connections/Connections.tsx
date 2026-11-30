@@ -738,6 +738,8 @@ const Footer = styled("div", {
 const GamesToggle = styled("button", {
   base: {
     all: "unset",
+    // all: unset drops it; the tap area needs it (unsetTapArea.test.ts)
+    position: "relative",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",

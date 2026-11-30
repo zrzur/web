@@ -20918,6 +20918,14 @@
           "show_creator": {
             "description": "Whether the bot's public page names who made it (off by default)",
             "type": "boolean"
+          },
+          "website_url": {
+            "description": "Website or documentation",
+            "type": "string"
+          },
+          "support_url": {
+            "description": "Where users get help",
+            "type": "string"
           }
         }
       },
@@ -20981,6 +20989,14 @@
             "type": "integer",
             "format": "int64",
             "nullable": true
+          },
+          "website_url": {
+            "description": "Website or documentation",
+            "type": "string"
+          },
+          "support_url": {
+            "description": "Where users get help",
+            "type": "string"
           }
         }
       },
@@ -21341,7 +21357,7 @@
             "format": "int64"
           },
           "status": {
-            "description": "Pending, Approved, Denied or Revoked",
+            "description": "Pending, ChangesRequested, Approved, Denied, Revoked or Withdrawn",
             "type": "string"
           },
           "created_at": {
@@ -21355,6 +21371,12 @@
           },
           "decision_note": {
             "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "description": "Last time the owner changed a request that was waiting or sent it back after changes were asked for",
+            "type": "integer",
+            "format": "int64",
             "nullable": true
           }
         }
