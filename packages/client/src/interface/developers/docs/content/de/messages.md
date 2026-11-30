@@ -99,7 +99,7 @@ Wer abgestimmt hat, geht nie an alle: Umfrage-Events (`MessagePollVoteAdd`, `Mes
 
 ## Formatierung {#formatting}
 
-Nachrichtentext, Beschreibungen und Feldwerte von Embeds und `Text`-Komponenten nehmen dieselbe Formatierung, die Menschen tippen, mit denselben Zeichen wie Discord:
+Nachrichtentext, Beschreibungen und Feldwerte von Embeds und `Text`-Komponenten nehmen dieselbe Formatierung, die Menschen tippen:
 
 - `**bold**`, `*italic*` (oder `_italic_`), `__underline__`, `~~strikethrough~~` und kombiniert, etwa `__***~~all~~***__`.
 - `# Title`, `## Section` und `### Heading` am Zeilenanfang; `-# small text` für eine kleine, gedämpfte Zeile.

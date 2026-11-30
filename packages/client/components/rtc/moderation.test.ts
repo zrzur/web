@@ -256,3 +256,22 @@ describe("room size change", () => {
     expect(userLimitChange(0)).toEqual({ max_users: 0 });
   });
 });
+
+describe("moving people out of a temporary room", () => {
+  it("a room's owner with Move Members only in their room moves nobody", () => {
+    const { channel, target, server, grants } = fixture();
+    Object.assign(channel, { temporaryForId: "actor" });
+    grants.add("MoveMembers");
+    // the channel grants it, the server does not
+    server.havePermission = (permission: string) =>
+      permission !== "MoveMembers" && grants.has(permission);
+    expect(voiceModeration(channel, target).move).toBe(false);
+  });
+
+  it("a moderator with Move Members in the server does", () => {
+    const { channel, target, grants } = fixture();
+    Object.assign(channel, { temporaryForId: "someone" });
+    grants.add("MoveMembers");
+    expect(voiceModeration(channel, target).move).toBe(true);
+  });
+});

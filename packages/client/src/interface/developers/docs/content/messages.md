@@ -127,7 +127,7 @@ Who voted is never sent to everyone: poll events (`MessagePollVoteAdd`, `Message
 
 ## Formatting {#formatting}
 
-Message text, embed descriptions and field values, and `Text` components take the same formatting people type, the same marks as Discord:
+Message text, embed descriptions and field values, and `Text` components take the same formatting people type:
 
 - `**bold**`, `*italic*` (or `_italic_`), `__underline__`, `~~strikethrough~~`, and together, such as `__***~~all~~***__`.
 - `# Title`, `## Section` and `### Heading` at the start of a line; `-# small text` for a small, muted line.

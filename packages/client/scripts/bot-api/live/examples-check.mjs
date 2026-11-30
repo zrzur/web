@@ -856,6 +856,16 @@ async function others() {
     }
   });
 
+  await tutorial("/ping and /city answer", "sdk-bot.mjs", async () => {
+    memberEvents.clear();
+    await invoke(member, "ping");
+    await memberEvents.wait(fromBot((e) => /^Pong!/.test(e.content)));
+    await invoke(member, "city", [
+      { name: "name", type: "String", value: "Vienna" },
+    ]);
+    await memberEvents.wait(fromBot((e) => e.content === "You picked Vienna."));
+  });
+
   await tutorial("a click changes the message", "games.mjs", async () => {
     memberEvents.clear();
     await invoke(member, "coinflip");

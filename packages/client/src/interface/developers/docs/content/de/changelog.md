@@ -6,6 +6,14 @@ Was sich an der Bot-API und an diesen Seiten geändert hat, das Neueste zuerst. 
 
 Jeder Eintrag sagt, ob bestehende Bots sich ändern müssen. Ein Wegfall wird hier mit seinem Datum angekündigt, bevor er passiert. Verfolge es in einem Feedreader: [RSS-Feed](/developers/api-changelog.xml).
 
+## @zrzur/sdk 2.2.0 {#sdk-2-2-0}
+
+**Das SDK, nicht die API: für Bots, die die API selbst aufrufen, ändert sich nichts.** `@zrzur/sdk/bot` hat jetzt ein vollständiges Objektmodell für Bots. Bots, die auf 2.1 gebaut sind, laufen unverändert weiter.
+
+- Neu: `Client` mit `GatewayIntentBits`, `Events` und Caches, Strukturen wie `Guild`, `GuildMember`, `Message` und `TextChannel`, `REST` und `Routes`, `SlashCommandBuilder` und die anderen Befehls-Builder, Layout- und Formular-Builder, `PermissionFlagsBits` und `PermissionsBitField`, Collector und Formatter.
+- Eine Option, die Zrzur nicht hat, warnt einmal oder wirft einen Fehler und sagt, was du stattdessen nutzt.
+- Siehe [SDKs](/developers/docs/sdk) und [Ein vollständiger Bot mit dem SDK](/developers/docs/tutorial-sdk-bot).
+
 ## Im nächsten Release {#upcoming}
 
 **Am 2026-11-21 geschrieben und lokal getestet; noch nicht live auf `api.zrzur.com`.** Bestehende Bots laufen weiter: nichts davon entfernt ein Feld. Drei Verhaltensweisen ändern sich, markiert mit **Änderung**.

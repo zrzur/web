@@ -57,6 +57,7 @@ import {
 } from "@revolt/ui";
 import { UnreadCallout } from "@revolt/ui/components/features/navigation/UnreadCallout";
 import { ServerStatusBadges } from "@revolt/ui/components/features/profiles/ServerStatusBadges";
+import { canJoinVoice } from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import { VoiceChannelPreview } from "@revolt/ui/components/features/voice/VoiceChannelPreview";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import {
@@ -1080,7 +1081,8 @@ function Entry(
   // visible but closed to you: read-only text, or a voice room you can't join
   const locked = createMemo(() =>
     props.channel.isVoice
-      ? !props.channel.havePermission("Connect")
+      ? // a locked room: closed to every role but the people let in
+        !canJoinVoice(props.channel, client().user?.id)
       : !props.channel.havePermission("SendMessage"),
   );
 
@@ -1211,7 +1213,7 @@ function Entry(
               !event.altKey &&
               props.channel.isVoice &&
               !inCall() &&
-              props.channel.havePermission("Connect") &&
+              canJoinVoice(props.channel, client().user?.id) &&
               !voiceOccupancy(props.channel).full
             ) {
               // a room maker hands out a room of your own: voice.connect
