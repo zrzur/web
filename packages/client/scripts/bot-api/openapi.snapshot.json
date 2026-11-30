@@ -2851,7 +2851,7 @@
      "Bots"
     ],
     "summary": "Apply for verification",
-    "description": "Ask Zrzur to verify your bot, and to approve the privileged intents it needs past 100 servers. Links to its privacy policy and terms are required, https only, and also go on the bot. One open request at a time; after a denial you can apply again a week later.",
+    "description": "Ask Zrzur to verify your bot, and to approve the privileged intents it needs past 100 servers. Any bot may ask, whatever its number of servers; you need a confirmed e-mail and to be 18 or older. The bot needs a privacy policy and terms of service (https): set them on the bot with `PATCH /bots/{id}`, or send them here and they are saved on the bot. One open request at a time; after a denial you can apply again a week later. A verified bot may ask again only for privileged intents it does not have yet.",
     "operationId": "verification_apply_verification",
     "parameters": [
      {
@@ -2873,6 +2873,112 @@
      },
      "required": true
     },
+    "responses": {
+     "200": {
+      "description": "",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BotVerificationState"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "An error occurred.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "SessionToken": []
+     },
+     {
+      "BotToken": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Edit a verification request",
+    "description": "Change the request that is waiting for a reviewer, or the one a reviewer sent back with changes asked for. `resubmit` sends a request that was sent back to the queue again (no waiting time). The links are always the bot's own, as they are now. Owner only.",
+    "operationId": "verification_edit_verification",
+    "parameters": [
+     {
+      "name": "target",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "$ref": "#/components/schemas/Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DataEditBotVerification"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BotVerificationState"
+        }
+       }
+      }
+     },
+     "default": {
+      "description": "An error occurred.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "SessionToken": []
+     },
+     {
+      "BotToken": []
+     }
+    ]
+   },
+   "delete": {
+    "tags": [
+     "Bots"
+    ],
+    "summary": "Withdraw a verification request",
+    "description": "Take back the request that is waiting or was sent back for changes. You can apply again at once. Owner only.",
+    "operationId": "verification_withdraw_verification",
+    "parameters": [
+     {
+      "name": "target",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "$ref": "#/components/schemas/Id"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "",
@@ -33649,6 +33755,14 @@
      "show_creator": {
       "description": "Whether the bot's public page names who made it (off by default)",
       "type": "boolean"
+     },
+     "website_url": {
+      "description": "Website or documentation",
+      "type": "string"
+     },
+     "support_url": {
+      "description": "Where users get help",
+      "type": "string"
      }
     }
    },
@@ -33744,6 +33858,14 @@
       "type": "integer",
       "format": "int64",
       "nullable": true
+     },
+     "website_url": {
+      "description": "Website or documentation",
+      "type": "string"
+     },
+     "support_url": {
+      "description": "Where users get help",
+      "type": "string"
      }
     }
    },
@@ -34104,6 +34226,34 @@
       "items": {
        "$ref": "#/components/schemas/FieldsBot"
       }
+     },
+     "privacy_policy_url": {
+      "description": "The bot's privacy policy (https). To clear it, send `\"remove\": [\"PrivacyPolicyURL\"]`",
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "nullable": true
+     },
+     "terms_of_service_url": {
+      "description": "The bot's terms of service (https); cleared with `TermsOfServiceURL`",
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "nullable": true
+     },
+     "website_url": {
+      "description": "Website or documentation (https); cleared with `WebsiteURL`",
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "nullable": true
+     },
+     "support_url": {
+      "description": "Where users get help (https); cleared with `SupportURL`",
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "nullable": true
      }
     }
    },
@@ -34113,7 +34263,11 @@
     "enum": [
      "Token",
      "InteractionsURL",
-     "InteractionsEndpoint"
+     "InteractionsEndpoint",
+     "PrivacyPolicyURL",
+     "TermsOfServiceURL",
+     "WebsiteURL",
+     "SupportURL"
     ]
    },
    "DiscoverRequest": {
@@ -34327,7 +34481,7 @@
       "format": "int64"
      },
      "status": {
-      "description": "Pending, Approved, Denied or Revoked",
+      "description": "Pending, ChangesRequested, Approved, Denied, Revoked or Withdrawn",
       "type": "string"
      },
      "created_at": {
@@ -34341,6 +34495,12 @@
      },
      "decision_note": {
       "type": "string",
+      "nullable": true
+     },
+     "updated_at": {
+      "description": "Last time the owner changed a request that was waiting or sent it back after changes were asked for",
+      "type": "integer",
+      "format": "int64",
       "nullable": true
      }
     }
@@ -47629,7 +47789,7 @@
         "type": "string"
        },
        "provision": {
-        "description": "The provision, e.g. \"\u00a7 130\"",
+        "description": "The provision, e.g. \"§ 130\"",
         "type": "string"
        }
       }
@@ -48484,7 +48644,7 @@
       }
      },
      "failed": {
-      "description": "Case id \u2192 error type",
+      "description": "Case id → error type",
       "type": "object",
       "additionalProperties": {
        "type": "string"
@@ -50271,6 +50431,30 @@
       "type": "integer",
       "format": "int64",
       "nullable": true
+     }
+    }
+   },
+   "DataEditBotVerification": {
+    "description": "Change a request that is waiting, or answer a reviewer who asked for changes (`resubmit`: back in the queue)",
+    "type": "object",
+    "properties": {
+     "statement": {
+      "description": "What the bot does, who uses it, how it handles data",
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 20,
+      "nullable": true
+     },
+     "intents": {
+      "description": "Privileged intents the bot needs",
+      "type": "integer",
+      "format": "int64",
+      "nullable": true
+     },
+     "resubmit": {
+      "description": "Send a request the reviewer sent back to the queue again",
+      "default": false,
+      "type": "boolean"
      }
     }
    }

@@ -76,33 +76,64 @@ Setze die Rolle des Bots nach dem Installieren über die Mitglieder, die er mode
 
 ## Serverlimit und Verifizierung {#limits}
 
-Ein unverifizierter Bot kann 100 Servern beitreten. Danach schlägt die Installation mit `BotNeedsVerification` fehl. Über 100 Servern behält er nur die privilegierten Intents, die Zrzur genehmigt hat.
+Ein nicht verifizierter Bot kann 100 Servern beitreten. Danach schlägt die Installation mit `BotNeedsVerification` fehl. Ab 100 Servern behält er nur die privilegierten Intents, die Zrzur freigegeben hat.
 
-Jeder Bot kann die Verifizierung beantragen, egal wie groß er ist. Du brauchst eine bestätigte E-Mail-Adresse und musst 18 oder älter sein. Beschreibe den Bot im Tab **Verifizierung** und gib seine Links an; der Tab zeigt, was das Zrzur-Team prüft (deine eigenen Punkte, das Alter des Bots und seine zählenden Server) und die privilegierten Intents der Anfrage, also die im Tab **Bot** eingeschalteten. Server und Alter des Bots verhindern nie eine Anfrage: Das Team wägt sie in der Prüfung ab.
+Jeder Bot kann die Verifizierung anfragen, egal wie groß er ist. Eine Anfrage braucht eine Beschreibung im Profil des Bots, eine Datenschutzerklärung und Nutzungsbedingungen am Bot, eine bestätigte E-Mail-Adresse und einen Eigentümer ab 18 Jahren. Der Tab **Verifizierung** zeigt jeden Punkt mit dem Grund dafür und danach, was das Zrzur-Team abwägt (das Alter des Bots und seine zählenden Server); das hält keine Anfrage auf. Angefragt werden die privilegierten Intents, die im Tab **Bot** eingeschaltet sind.
 
-Dieselbe Anfrage als Aufruf, für den angemeldeten Eigentümer:
+### Die Links des Bots {#links}
+
+Datenschutzerklärung, Nutzungsbedingungen, Website und Support-Link gehören zum Bot, nicht zu einer Anfrage: Setze sie im Tab **Allgemein** oder mit `PATCH /bots/{id}`. Sie lassen sich jederzeit ändern: vor einer Anfrage, während sie wartet, nach der Freigabe und nach einer Ablehnung. Eine wartende Anfrage zeigt immer die aktuellen Links des Bots. Bei einem verifizierten Bot gilt eine Änderung sofort und das Zeichen bleibt; das Team erfährt von geänderten Links oder einem neuen Namen, damit es noch einmal hinsehen kann.
 
 @@1
 
-| Feld                   | Pflicht | Bedeutung                                                                                 |
-| ---------------------- | ------- | ----------------------------------------------------------------------------------------- |
-| `statement`            | ja      | 20 bis 1000 Zeichen: was der Bot tut, wer ihn nutzt, wie er mit Daten umgeht              |
-| `website`              | nein    | Website oder Dokumentation, `https://`, bis 200 Zeichen                                   |
-| `support`              | nein    | Wo Benutzer Hilfe finden, `https://`, bis 200 Zeichen                                     |
-| `privacy_policy_url`   | ja      | Datenschutzerklärung des Bots, `https://`, bis 200 Zeichen. Wird auch am Bot gespeichert  |
-| `terms_of_service_url` | ja      | Nutzungsbedingungen des Bots, `https://`, bis 200 Zeichen. Werden auch am Bot gespeichert |
-| `intents`              | nein    | Summe der privilegierten Intents, die der Bot braucht. Die Zustimmung genehmigt sie       |
+| Feld                   | Bedeutung                                                                  |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `privacy_policy_url`   | `https://`, bis 200 Zeichen. Entfernt mit `PrivacyPolicyURL`               |
+| `terms_of_service_url` | `https://`, bis 200 Zeichen. Entfernt mit `TermsOfServiceURL`              |
+| `website_url`          | Website oder Dokumentation, `https://`. Entfernt mit `WebsiteURL`          |
+| `support_url`          | Wo Menschen Hilfe finden, `https://`. Entfernt mit `SupportURL`            |
 
-Es kann eine Anfrage offen sein, und nach einer Ablehnung kannst du eine Woche später erneut fragen. `GET /bots/{target}/verification` antwortet:
+### Anfragen {#asking}
 
-| Feld           | Bedeutung                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `verified`     | Ob der Bot verifiziert ist                                                                                                                                                      |
-| `request`      | Die letzte Anfrage, mit ihrem `status`: `Pending`, `Approved`, `Denied` oder `Revoked`, und der `decision_note` des Teams                                                       |
-| `can_apply_at` | Nach einer Ablehnung: wann du erneut fragen kannst (Millisekunden). Fehlt, wenn du jetzt fragen kannst                                                                          |
-| `checks`       | Was das Team prüft, je eine Zeile: `code`, `met` (fehlt, wenn eine Person entscheidet), `value` und `needed`. Nur `owner`, `bot_active`, `email` und `adult` verhindern eine Anfrage |
+Die Anfrage selbst, für den angemeldeten Eigentümer:
 
-Eine abgelehnte Anfrage antwortet mit `FailedValidation` und `not_eligible:` samt den Codes der nicht erfüllten Zeilen, zum Beispiel `not_eligible:email`.
+@@2
+
+| Feld        | Pflicht | Bedeutung                                                                                                  |
+| ----------- | ------- | ---------------------------------------------------------------------------------------------------------- |
+| `statement` | ja      | 20 bis 1000 Zeichen: was der Bot tut, wer ihn nutzt, welche Daten er speichert und wofür er seine Intents braucht |
+| `intents`   | nein    | Summe der privilegierten Intents, die der Bot braucht. Die Freigabe genehmigt sie                          |
+
+Ältere Clients können hier weiter `privacy_policy_url`, `terms_of_service_url`, `website` und `support` senden: Sie werden am Bot gespeichert. Es kann immer nur eine Anfrage offen sein. Ein verifizierter Bot kann nur für privilegierte Intents erneut anfragen, die er noch nicht hat.
+
+### Ändern, zurückziehen und antworten {#changing}
+
+| Aufruf                                 | Was er tut                                                                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `PATCH /bots/{id}/verification`        | Ändert die offene Anfrage: `statement`, `intents`. Mit `"resubmit": true` kommt eine zur Änderung zurückgegebene Anfrage wieder in die Warteschlange |
+| `DELETE /bots/{id}/verification`       | Zieht die offene Anfrage zurück. Du kannst sofort neu anfragen                                                                     |
+
+### Wo eine Anfrage steht {#status}
+
+`GET /bots/{target}/verification` antwortet:
+
+| Feld           | Bedeutung                                                                                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verified`     | Ob der Bot verifiziert ist                                                                                                                                      |
+| `request`      | Die letzte Anfrage, mit `status`, der Notiz des Teams `decision_note`, `created_at`, `updated_at` und `decided_at`                                             |
+| `can_apply_at` | Nach einer Ablehnung oder einem entfernten Zeichen: wann du erneut anfragen kannst (Millisekunden). Fehlt, wenn du jetzt anfragen kannst                        |
+| `checks`       | Was das Team ansieht, eine Zeile je Punkt: `code`, `met` (fehlt, wenn eine Person entscheidet), `value` und `needed`. Nur `owner`, `bot_active`, `email` und `adult` halten eine Anfrage auf |
+
+| `status`           | Bedeutung                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| `Pending`          | Eine Person liest sie. Du kannst sie noch ändern oder zurückziehen                            |
+| `ChangesRequested` | Das Team bittet um Änderungen (siehe `decision_note`). Ändern und erneut senden: keine Wartezeit |
+| `Approved`         | Der Bot ist verifiziert                                                                       |
+| `Denied`           | Diesmal nicht verifiziert; du kannst nach 7 Tagen erneut anfragen                             |
+| `Revoked`          | Das Zeichen wurde entfernt; der Bot ist wieder auf 100 Server begrenzt                        |
+| `Withdrawn`        | Du hast die Anfrage zurückgezogen                                                             |
+
+Eine abgelehnte Anfrage antwortet mit `FailedValidation` und `not_eligible:` samt den Codes der nicht erfüllten Punkte, zum Beispiel `not_eligible:email`. Eine fehlende Beschreibung antwortet mit `FailedValidation` für das Feld `description`, ein fehlender Link für `privacy_policy_url` oder `terms_of_service_url`.
 
 ## Häufige Fehler {#errors}
 

@@ -82,9 +82,34 @@ After installing, move the bot's role above the members it should moderate. See 
 
 An unverified bot can join 100 servers. After that installing fails with `BotNeedsVerification`. Past 100 servers it keeps only the privileged intents Zrzur approved.
 
-Any bot can ask to be verified, whatever its size. You need a confirmed e-mail address and to be 18 or older. On the **Verification** tab, describe the bot and give its links; the tab shows what the Zrzur team looks at (your own lines, the bot's age and its servers that count) and the privileged intents the request asks for, which are the ones switched on in the **Bot** tab. The bot's servers and age never stop a request: the team weighs them in the review.
+Any bot can ask to be verified, whatever its size. A request needs a description on the bot's profile, a privacy policy and terms of service on the bot, a confirmed e-mail address and an owner who is 18 or older. The **Verification** tab lists each of these with why it is needed, then the lines the Zrzur team weighs (the bot's age and its servers that count), which never stop a request. The privileged intents asked for are the ones switched on in the **Bot** tab.
 
-The same request as a call, for the owner, signed in:
+### The bot's links {#links}
+
+The privacy policy, terms of service, website and support links belong to the bot, not to a request: set them on the **General** tab or with `PATCH /bots/{id}`. They can be changed at any time, before a request, while it waits, after approval and after a refusal. A waiting request always shows the bot's links as they are now. On a verified bot a change goes live at once and the mark stays; the team is told about changed links or a new name so it can look again.
+
+```bash
+curl -X PATCH "https://api.zrzur.com/bots/YOUR_BOT_ID" \
+  -H "x-session-token: YOUR_SESSION_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{
+    "privacy_policy_url": "https://example.com/privacy",
+    "terms_of_service_url": "https://example.com/terms",
+    "website_url": "https://example.com/bot",
+    "remove": ["SupportURL"]
+  }'
+```
+
+| Field                  | Meaning                                                                    |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `privacy_policy_url`   | `https://`, up to 200 characters. Removed with `PrivacyPolicyURL`          |
+| `terms_of_service_url` | `https://`, up to 200 characters. Removed with `TermsOfServiceURL`         |
+| `website_url`          | Website or documentation, `https://`. Removed with `WebsiteURL`            |
+| `support_url`          | Where people get help, `https://`. Removed with `SupportURL`               |
+
+### Asking {#asking}
+
+The request itself, for the owner, signed in:
 
 ```bash
 curl -X POST "https://api.zrzur.com/bots/YOUR_BOT_ID/verification" \
@@ -92,33 +117,45 @@ curl -X POST "https://api.zrzur.com/bots/YOUR_BOT_ID/verification" \
   -H "content-type: application/json" \
   -d '{
     "statement": "Keeps notes and warnings for one gaming community.",
-    "website": "https://example.com/bot",
-    "support": "https://example.com/help",
-    "privacy_policy_url": "https://example.com/privacy",
-    "terms_of_service_url": "https://example.com/terms",
     "intents": 0
   }'
 ```
 
-| Field                  | Required | Meaning                                                                            |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------- |
-| `statement`            | yes      | 20 to 1000 characters: what the bot does, who uses it, how it handles data         |
-| `website`              | no       | Website or documentation, `https://`, up to 200 characters                         |
-| `support`              | no       | Where users get help, `https://`, up to 200 characters                             |
-| `privacy_policy_url`   | yes      | The bot's privacy policy, `https://`, up to 200 characters. Also saved on the bot  |
-| `terms_of_service_url` | yes      | The bot's terms, `https://`, up to 200 characters. Also saved on the bot           |
-| `intents`              | no       | Sum of the privileged intents the bot needs. Approval approves them                |
+| Field       | Required | Meaning                                                                                              |
+| ----------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| `statement` | yes      | 20 to 1000 characters: what the bot does, who uses it, what data it keeps and why it needs its intents |
+| `intents`   | no       | Sum of the privileged intents the bot needs. Approval approves them                                  |
 
-One request can be open at a time, and after a denial you can ask again a week later. `GET /bots/{target}/verification` answers:
+Older clients may still send `privacy_policy_url`, `terms_of_service_url`, `website` and `support` here: they are saved on the bot. One request can be open at a time. A verified bot can ask again only for privileged intents it does not have yet.
+
+### Changing, withdrawing and answering {#changing}
+
+| Call                                   | What it does                                                                                                                  |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `PATCH /bots/{id}/verification`        | Changes the open request: `statement`, `intents`. With `"resubmit": true` a request sent back for changes goes in the queue again |
+| `DELETE /bots/{id}/verification`       | Withdraws the open request. You can ask again at once                                                                         |
+
+### Where a request stands {#status}
+
+`GET /bots/{target}/verification` answers:
 
 | Field          | Meaning                                                                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `verified`     | Whether the bot is verified                                                                                                                              |
-| `request`      | The latest request, with its `status`: `Pending`, `Approved`, `Denied` or `Revoked`, and the team's `decision_note`                                     |
-| `can_apply_at` | After a denial: when you can ask again (milliseconds). Missing when you can ask now                                                                     |
+| `request`      | The latest request, with its `status`, the team's `decision_note`, `created_at`, `updated_at` and `decided_at`                                          |
+| `can_apply_at` | After a denial or a removed mark: when you can ask again (milliseconds). Missing when you can ask now                                                   |
 | `checks`       | What the team looks at, one line each: `code`, `met` (missing when a person decides), `value` and `needed`. Only `owner`, `bot_active`, `email` and `adult` stop a request |
 
-A refused request answers `FailedValidation` with `not_eligible:` and the codes of the lines that are not met, for example `not_eligible:email`.
+| `status`           | Meaning                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `Pending`          | A person will read it. You can still change it or withdraw it                            |
+| `ChangesRequested` | The team asks for changes (see `decision_note`). Change it and resubmit: no waiting time |
+| `Approved`         | The bot is verified                                                                      |
+| `Denied`           | Not verified this time; you can ask again after 7 days                                   |
+| `Revoked`          | The mark was removed; the bot is limited to 100 servers again                            |
+| `Withdrawn`        | You took the request back                                                                |
+
+A refused request answers `FailedValidation` with `not_eligible:` and the codes of the lines that are not met, for example `not_eligible:email`. A missing description answers `FailedValidation` for the field `description`, a missing link for `privacy_policy_url` or `terms_of_service_url`.
 
 ## Common errors {#errors}
 
