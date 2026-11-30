@@ -13,11 +13,9 @@ import {
 } from "@revolt/client/billing";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
-import { Button } from "@revolt/ui";
-import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
+import { Button, SettingsRow, SettingsSection } from "@revolt/ui";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
-import { Icon } from "@revolt/ui/icons/Icon";
-import { type PerkArtName, PerkArt } from "@revolt/ui/icons/PerkArt";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { useSettingsNavigation } from "../../Settings";
 
@@ -69,101 +67,65 @@ export function PlusPage() {
   }) => `${limits.video_resolution[1]}p ${limits.video_framerate} fps`;
   const subscription = () => billingOverview()?.plus;
 
-  const perks = (): {
-    icon: PerkArtName | "feather";
-    hue: string;
-    title: string;
-  }[] => [
-    {
-      icon: "scroll",
-      hue: "#FF5BA8",
-      title: t`${plans().plus.message_length} character messages`,
-    },
-    {
-      icon: "plane",
-      hue: "#64A9FF",
-      title: t`${mb(plans().plus.attachments)} uploads`,
-    },
-    {
-      icon: "screen",
-      hue: "#A890FF",
-      title: t`${stream(plans().plus)} screen share`,
-    },
-    ...(plans().hq_lounge
-      ? [
-          {
-            icon: "chats" as PerkArtName,
-            hue: "#6FE0C4",
-            title: t`The Feather lounge in Zrzur HQ`,
-          },
-        ]
-      : []),
-    {
-      icon: "feather",
-      hue: "#E0A93A",
-      title: t`${plans().plus_free_supercharges} free Wing`,
-    },
-    {
-      icon: "seal",
-      hue: "#D92654",
-      title: t`Feather badge`,
-    },
-    {
-      icon: "shield",
-      hue: "#3FB68B",
-      title: t`Priority review`,
-    },
-  ];
-
+  /** what Plus gives, against what everyone has for free */
   const rows = (): {
+    icon: IconName;
+    hue: string;
     label: string;
-    free: JSX.Element;
+    free?: JSX.Element;
     plus: JSX.Element;
   }[] => [
     {
+      icon: "text-aa",
+      hue: "#FF5BA8",
       label: t`Message length`,
       free: String(plans().free.message_length),
       plus: String(plans().plus.message_length),
     },
     {
+      icon: "upload-simple",
+      hue: "#64A9FF",
       label: t`Uploads`,
       free: mb(plans().free.attachments),
       plus: mb(plans().plus.attachments),
     },
     {
+      icon: "monitor-arrow-up",
+      hue: "#A890FF",
       label: t`Screen share`,
       free: stream(plans().free),
       plus: stream(plans().plus),
     },
+    ...(plans().hq_lounge
+      ? [
+          {
+            icon: "chats-circle" as IconName,
+            hue: "#6FE0C4",
+            label: t`The Feather lounge in Zrzur HQ`,
+            plus: <Icon name="check" size={18} />,
+          },
+        ]
+      : []),
     {
+      icon: "feather" as IconName,
+      hue: "#E0A93A",
       label: t`Wings`,
       free: t`Paid`,
       plus: t`${plans().plus_free_supercharges} included`,
     },
     {
+      icon: "seal-check",
+      hue: "#FF5C7F",
       label: t`Feather badge`,
       free: t`No badge`,
       plus: t`Yes, hide it any time`,
     },
     {
+      icon: "shield-check",
+      hue: "#3FB68B",
       label: t`Discover review`,
       free: t`Normal queue`,
       plus: t`First in line`,
-    },
-    {
-      label: t`Price`,
-      free: formatPrice(0, plans().currency, locale()),
-      plus: (
-        <>
-          {t`${price()}/month`}
-          <Show when={plusYear()}>
-            <YearLine>
-              {t`or ${yearPrice()} a year`}
-              <Saving>−{plusYear()!.saving}%</Saving>
-            </YearLine>
-          </Show>
-        </>
-      ),
     },
   ];
 
@@ -268,84 +230,54 @@ export function PlusPage() {
         <InkStroke />
       </Hero>
 
-      <Perks>
-        <For each={perks()}>
-          {(perk) => (
-            <Perk>
-              <PerkHead>
-                <PerkMark aria-hidden="true" style={{ "--hue": perk.hue }}>
-                  <Show
-                    when={perk.icon === "feather"}
-                    fallback={
-                      <PerkArt name={perk.icon as PerkArtName} size={38} />
-                    }
-                  >
-                    <DrawnFeather tone="gold" size={38} />
-                  </Show>
-                </PerkMark>
-                <PerkTitle>{perk.title}</PerkTitle>
-              </PerkHead>
-            </Perk>
+      <SettingsSection>
+        <For each={rows()}>
+          {(row) => (
+            <SettingsRow
+              icon={
+                <PerkIcon style={{ "--hue": row.hue }}>
+                  <Icon name={row.icon} size={20} />
+                </PerkIcon>
+              }
+              title={row.label}
+              description={
+                row.free && (
+                  <>
+                    {t`Free`}: <bdi>{row.free}</bdi>
+                  </>
+                )
+              }
+              control={() => (
+                <PlusValue style={{ "--hue": row.hue }}>
+                  <bdi>{row.plus}</bdi>
+                </PlusValue>
+              )}
+            />
           )}
         </For>
-      </Perks>
+      </SettingsSection>
 
-      <Journey aria-label={t`Your feather grows with you`}>
-        <h3>
-          <Trans>Your feather grows with you</Trans>
-        </h3>
-        <ol>
-          <For each={tenure()}>
-            {(step) => (
-              <li
-                data-reached={months() >= step.months}
-                data-current={currentStep() === step.months}
-                data-next={
-                  tenure().find((next) => next.months > months())?.months ===
-                  step.months
-                }
-              >
-                <DrawnFeather art={step.art} size={44} />
-                <span>{step.label()}</span>
-              </li>
-            )}
-          </For>
-        </ol>
-      </Journey>
-
-      <Compare>
-        <thead>
-          <tr>
-            <th scope="col">
-              <Trans>Perk</Trans>
-            </th>
-            <th scope="col">
-              <Trans>Free</Trans>
-            </th>
-            <th scope="col" data-plus>
-              <span>
-                <BadgeMark id="plus" size="xs" />
-                <Trans>Feather</Trans>
-              </span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={rows()}>
-            {(row) => (
-              <tr>
-                <th scope="row">{row.label}</th>
-                <td>
-                  <bdi>{row.free}</bdi>
-                </td>
-                <td data-plus>
-                  <bdi>{row.plus}</bdi>
-                </td>
-              </tr>
-            )}
-          </For>
-        </tbody>
-      </Compare>
+      <SettingsSection title={t`Your feather grows with you`}>
+        <Journey>
+          <ol>
+            <For each={tenure()}>
+              {(step) => (
+                <li
+                  data-reached={months() >= step.months}
+                  data-current={currentStep() === step.months}
+                  data-next={
+                    tenure().find((next) => next.months > months())?.months ===
+                    step.months
+                  }
+                >
+                  <DrawnFeather art={step.art} size={44} />
+                  <span>{step.label()}</span>
+                </li>
+              )}
+            </For>
+          </ol>
+        </Journey>
+      </SettingsSection>
 
       <Show when={!plusActive()}>
         <Footer>
@@ -619,80 +551,14 @@ const GiftNote = styled("div", {
   },
 });
 
-/** Open columns separate benefits with fine rules. */
-/** the perks, an open list: no cards round them */
-const Perks = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-    columnGap: "32px",
-    padding: "4px 8px",
-    "@media (max-width: 600px)": { gridTemplateColumns: "minmax(0, 1fr)" },
-  },
-});
-
-const Perk = styled("div", {
-  base: {
-    "&:hover svg": { transform: "rotate(-6deg) translateY(-2px)" },
-    "@media (prefers-reduced-motion: reduce)": {
-      "&:hover svg": { transform: "none" },
-    },
-    display: "flex",
-    flexDirection: "column",
-    gap: "14px",
-    padding: "10px 0",
-  },
-});
-
-const PerkHead = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    color: "var(--z-fg-primary)",
-  },
-});
-
-/** Icons stand alone, with an explicit color that bypasses global tinting. */
-/** each perk's icon in its own Zrzur colour, standing on its own */
-const PerkMark = styled("div", {
-  base: {
-    flexShrink: 0,
-    display: "grid",
-    placeItems: "center",
-    width: "44px",
-    height: "44px",
-    // a soft glow of the perk's own colour behind its drawing
-    background:
-      "radial-gradient(closest-side, color-mix(in srgb, var(--hue) 22%, transparent), transparent)",
-    transition: "transform .25s ease",
-    "& svg": { transition: "transform .25s ease" },
-  },
-});
-
-const PerkTitle = styled("h3", {
-  base: {
-    margin: 0,
-    fontWeight: 700,
-    fontSize: "15px",
-    lineHeight: "22px",
-  },
-});
-
 /** An open comparison table with a restrained premium accent. */
 /** the tenure feathers in a row, lit up to where you are */
-const Journey = styled("section", {
+const Journey = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
     gap: "14px",
-    padding: "4px 8px",
-    "& h3": {
-      margin: 0,
-      fontSize: "15px",
-      fontWeight: 700,
-      color: "var(--z-fg-primary)",
-    },
+    padding: "18px 16px 16px",
     "& ol": {
       margin: 0,
       padding: 0,
@@ -790,51 +656,27 @@ const Saving = styled("b", {
   },
 });
 
-const Compare = styled("table", {
+/** a perk's icon: the app's own line icon, in the perk's own colour */
+const PerkIcon = styled("span", {
   base: {
-    width: "100%",
-    borderCollapse: "separate",
-    borderSpacing: 0,
-    tableLayout: "fixed",
-    fontSize: "13px",
-    "& th, & td": {
-      padding: "12px clamp(8px, 2vw, 16px)",
-      overflowWrap: "break-word",
-      // long German words break with a hyphen, not in the middle
-      hyphens: "auto",
-      textAlign: "start",
-      borderBottom: "1px solid var(--z-border-subtle)",
-    },
-    "& tbody tr:last-child th, & tbody tr:last-child td": {
-      borderBottom: "none",
-    },
-    "& tbody tr:hover th, & tbody tr:hover td:not([data-plus])": {
-      background: "rgb(255 255 255 / 2%)",
-    },
-    "& thead th": {
-      fontSize: "12px",
-      fontWeight: 700,
-      color: "var(--z-fg-muted)",
-    },
-    "& thead th[data-plus]": {
-      color: "var(--z-premium-text)",
-      fontSize: "13px",
-      borderBottom: "2px solid var(--z-premium)",
-    },
-    "& thead th[data-plus] span": {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "6px",
-    },
-    "& tbody th": { fontWeight: 600, color: "var(--z-fg-primary)" },
-    "& td": { color: "var(--z-fg-secondary)" },
-    "& td[data-plus]": {
-      color: "var(--z-fg-primary)",
-      fontWeight: 700,
+    display: "grid",
+    placeItems: "center",
+    "--z-icon-color": "var(--hue)",
+    filter:
+      "drop-shadow(0 0 8px color-mix(in srgb, var(--hue) 55%, transparent))",
+  },
+});
 
-      borderBottomColor:
-        "color-mix(in srgb, var(--z-premium) 18%, transparent)",
-    },
-    "& thead th[data-plus], & td[data-plus]": { width: "34%" },
+/** what Plus gives, at the end of the row */
+const PlusValue = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    fontSize: "14px",
+    fontWeight: 700,
+    textAlign: "end",
+    color: "color-mix(in srgb, var(--hue) 45%, var(--z-fg-primary))",
+    "--z-icon-color": "var(--hue)",
+    fontVariantNumeric: "tabular-nums",
   },
 });
