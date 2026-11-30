@@ -117,6 +117,7 @@ export function SuperchargeServerModal(
             { type: "Supercharge", server: props.server.id },
             newOrderKey(),
             pay.method(),
+            pay.consent(),
           ).then((result) => {
             if (result === "checkout") props.onClose();
           }),

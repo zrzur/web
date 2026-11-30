@@ -51,7 +51,7 @@ export function PlusCheckoutModal(
     setPending(true);
     setError(undefined);
     try {
-      await startPurchase(client(), { type: "Plus" }, key, pay.method());
+      await startPurchase(client(), { type: "Plus" }, key, pay.method(), pay.consent());
       props.onClose();
     } catch (err) {
       setError(describe(err));

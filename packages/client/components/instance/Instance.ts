@@ -10,7 +10,7 @@ import {
 } from "@revolt/common/lib/env";
 import { Client, UserLimits } from "@zrzur/sdk/solid";
 
-import { activePlusLimits } from "@revolt/client/billing";
+import { activePlusLimits, myEntitlements } from "@revolt/client/billing";
 
 import { DefaultHost } from ".";
 
@@ -99,6 +99,23 @@ export default class Instance {
     //@ts-expect-error set readonly
     this.limits = createMemo(() => {
       const limits = this.client.limits ?? this.baseLimits;
+      // the server's own numbers for you, when it sends them
+      const mine = myEntitlements();
+      if (mine) {
+        return {
+          ...limits,
+          bots: mine.bots,
+          message_length: mine.message_length,
+          video_resolution: mine.video_resolution,
+          file_upload_size_limits: {
+            ...limits.file_upload_size_limits,
+            attachments: Math.max(
+              limits.file_upload_size_limits.attachments ?? 0,
+              mine.attachments,
+            ),
+          },
+        };
+      }
       const plus = activePlusLimits();
       if (!plus) return limits;
       // Plus raises these; the server enforces the same numbers

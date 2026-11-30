@@ -104,9 +104,40 @@ export function Subscriptions() {
 
       <Show when={store() || plusActive()}>
       <SettingsSection title={<Trans>Zrzur Feather</Trans>}>
+        <Show when={overview()?.staff && !plus()}>
+          <SettingsRow
+            icon={<PlusIcon />}
+            title={<Trans>Zrzur Feather</Trans>}
+            description={
+              <Trans>
+                Comes with your Zrzur Staff badge. Free, nothing to pay and
+                nothing renews.
+              </Trans>
+            }
+          />
+          <SettingsRow
+            icon={<Icon name="eye-slash" size={20} />}
+            title={<Trans>Show Feather badge</Trans>}
+            description={
+              <Trans>
+                The Feather badge next to your name on your profile.
+              </Trans>
+            }
+            onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
+            control={({ labelId }) => (
+              <Toggle
+                checked={!overview()!.hide_badge}
+                disabled={pending()}
+                aria-labelledby={labelId}
+                onChange={(show) => editPlus({ hide_badge: !show })}
+              />
+            )}
+          />
+        </Show>
         <Show
           when={plusActive() && plus()}
           fallback={
+            <Show when={!overview()?.staff}>
             <SettingsRow
               icon={<PlusIcon />}
               title={<Trans>You don't have Feather</Trans>}
@@ -122,6 +153,7 @@ export function Subscriptions() {
                 </Button>
               )}
             />
+            </Show>
           }
         >
           <SettingsRow

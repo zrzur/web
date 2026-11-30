@@ -7,7 +7,7 @@ import {
   createSignal,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useTierName } from "@revolt/app/interface/discover/tiers";
@@ -44,6 +44,8 @@ type Pending = {
   key: string;
   /** every place is taken: the purchase waits in line */
   queued: boolean;
+  /** how long it lasts */
+  days: number;
 };
 
 /** What is being promoted */
@@ -118,6 +120,19 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
   const fullTier = (tier: DiscoverBoostOffer) =>
     tier.taken >= tier.capacity && s().boost?.kind !== tier.kind;
   const topRowFull = () => s().promoted_open === 0 && !inTopRow();
+  // top-row lengths on offer (older servers: one, `days` long)
+  const durations = () => {
+    const list = (
+      s() as DiscoverPromotionStatus & {
+        promoted_durations?: { days: number; price: number }[];
+      }
+    ).promoted_durations;
+    return list?.length ? list : [{ days: s().days, price: s().promoted_price }];
+  };
+  const [pickedDays, setPickedDays] = createSignal<number>();
+  const topRow = () =>
+    durations().find((option) => option.days === pickedDays()) ??
+    durations()[durations().length - 1];
 
   async function confirm() {
     const next = pending();
@@ -129,13 +144,13 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
       const product =
         props.target.kind === "bot"
           ? next.kind === "Promoted"
-            ? ({ type: "BotPromoted", bot: id } as const)
+            ? ({ type: "BotPromoted", bot: id, days: next.days } as const)
             : ({ type: "BotBoost", bot: id, kind: next.kind } as const)
           : next.kind === "Promoted"
-            ? ({ type: "DiscoverPromoted", server: id } as const)
+            ? ({ type: "DiscoverPromoted", server: id, days: next.days } as const)
             : ({ type: "DiscoverBoost", server: id, kind: next.kind } as const);
       if (
-        (await startPurchase(client(), product, next.key, pay.method())) ===
+        (await startPurchase(client(), product, next.key, pay.method(), pay.consent())) ===
         "checkout"
       ) {
         props.onClose();
@@ -155,7 +170,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     kind: BoostKind | "Promoted",
     amount: number,
     queued: boolean,
-  ) => setPending({ kind, price: amount, key: newOrderKey(), queued });
+    days?: number,
+  ) =>
+    setPending({
+      kind,
+      price: amount,
+      key: newOrderKey(),
+      queued,
+      days: days ?? s().days,
+    });
 
   return (
     <Dialog
@@ -585,22 +608,45 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   <Trans>You're #{s().promoted_position} in line</Trans>
                 </small>
               </Show>
+              <Show when={durations().length > 1}>
+                <Lengths role="radiogroup" aria-label={t`How long`}>
+                  <For each={durations()}>
+                    {(option) => (
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={topRow().days === option.days}
+                        data-active={topRow().days === option.days}
+                        disabled={busy()}
+                        onClick={() => setPickedDays(option.days)}
+                      >
+                        {(() => {
+                          const days = option.days;
+                          return (
+                            <Plural value={days} one="# day" other="# days" />
+                          );
+                        })()}
+                      </button>
+                    )}
+                  </For>
+                </Lengths>
+              </Show>
               <PromotedPrice>
-                {price(s().promoted_price)}
+                {price(topRow().price)}
                 <small>
-                  <Trans>/ {s().days} days</Trans>
+                  <Trans>/ {topRow().days} days</Trans>
                 </small>
               </PromotedPrice>
               <PromoteButton
                 type="button"
                 disabled={!canBuy() || busy()}
                 onClick={() =>
-                  choose("Promoted", s().promoted_price, topRowFull())
+                  choose("Promoted", topRow().price, topRowFull(), topRow().days)
                 }
               >
                 <Switch fallback={<Trans>Promote now</Trans>}>
                   <Match when={inTopRow()}>
-                    <Trans>Add {s().days} days</Trans>
+                    <Trans>Add {topRow().days} days</Trans>
                   </Match>
                   <Match when={topRowFull()}>
                     <Trans>Join the line</Trans>
@@ -625,7 +671,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   when={pending()!.queued}
                   fallback={
                     <Trans>
-                      {tierName(pending()!.kind)} for {s().days} days:{" "}
+                      {tierName(pending()!.kind)} for {pending()!.days} days:{" "}
                       {price(pending()!.price)}, paid once.
                     </Trans>
                   }
@@ -1167,6 +1213,32 @@ const SlotDot = styled("i", {
     borderRadius: "3px",
     background: "var(--z-border-strong)",
     "&[data-open=true]": { background: AMBER },
+  },
+});
+
+const Lengths = styled("div", {
+  base: {
+    display: "flex",
+    gap: "6px",
+    "& button": {
+      padding: "4px 12px",
+      borderRadius: "999px",
+      border: "1px solid var(--z-border-subtle)",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      fontSize: "13px",
+      cursor: "pointer",
+    },
+    "& button[data-active=true]": {
+      background: "var(--z-premium, var(--z-accent))",
+      borderColor: "transparent",
+      color: "var(--z-on-premium, #fff)",
+      fontWeight: 600,
+    },
+    "& button:focus-visible": {
+      outline: "2px solid var(--z-accent)",
+      outlineOffset: "2px",
+    },
   },
 });
 

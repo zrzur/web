@@ -6,6 +6,7 @@ import {
   hasGrantsOnly,
   hasUnplacedGrants,
   levelShown,
+  myEntitlements,
   perksAvailable,
   plusActive,
   refreshBilling,
@@ -141,6 +142,49 @@ describe("billing with the store off", () => {
       plus: { ...grantPlus.plus, current_period_end: earlier },
     });
     expect(plusActive()).toBe(false);
+  });
+});
+
+describe("Plus with the Zrzur Staff badge", () => {
+  it("counts in every mode, with or without a subscription record", async () => {
+    await load(plans(false, true), {
+      hide_badge: false,
+      supercharges: [],
+      staff: true,
+    });
+    expect(plusActive()).toBe(true);
+    expect(activePlusLimits()?.message_length).toBe(4000);
+    expect(hasGrantsOnly()).toBe(true);
+  });
+});
+
+describe("limits the server worked out", () => {
+  it("are loaded from the server, also with the store off", async () => {
+    const c = client(plans(false, true), { hide_badge: false, supercharges: [] });
+    const get = c.api.get;
+    c.api.get = async (path: string) =>
+      path === "/billing/entitlements"
+        ? {
+            plus: true,
+            plus_source: "staff",
+            message_length: 4000,
+            attachments: 95e6,
+            bots: 10,
+            video_resolution: [1920, 1080],
+            video_framerate: 60,
+            voice_bitrate: 64000,
+            server_level: 0,
+          }
+        : get(path);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await refreshBilling(c as any);
+    expect(myEntitlements()?.plus_source).toBe("staff");
+    expect(myEntitlements()?.message_length).toBe(4000);
+  });
+
+  it("stay unknown on servers without the route", async () => {
+    await load(plans(true, true), { hide_badge: false, supercharges: [] });
+    expect(myEntitlements()).toBeUndefined();
   });
 });
 

@@ -168,9 +168,14 @@ export function PlusPage() {
 
   const status = () => {
     const sub = subscription();
-    if (!sub) return "";
+    if (!sub) {
+      return billingOverview()?.staff
+        ? t`Comes with your Zrzur Staff badge`
+        : "";
+    }
     const date = dayjs(sub.current_period_end).format("LL");
     if (sub.source.type === "Gift") return t`Gifted Feather, ends on ${date}`;
+    if (sub.source.type === "Grant") return t`Given by Zrzur, ends on ${date}`;
     if (sub.cancel_at_period_end) return t`Cancelled, ends on ${date}`;
     return t`Renews on ${date}`;
   };

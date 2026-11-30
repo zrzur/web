@@ -49,7 +49,24 @@ export type PlusSubscription = WithoutNull__<APITypes__.PlusSubscription>;
 
 export type Supercharge = WithoutNull__<APITypes__.Supercharge>;
 
-export type BillingOverview = WithoutNull__<APITypes__.BillingOverview>;
+export type BillingOverview = WithoutNull__<APITypes__.BillingOverview> & {
+  /** Plus comes with the Zrzur Staff badge */
+  staff?: boolean;
+};
+
+/** What you may do right now, as the server works it out */
+export type Entitlements = {
+  plus: boolean;
+  plus_source?: "purchase" | "gift" | "grant" | "staff";
+  message_length: number;
+  attachments: number;
+  bots: number;
+  video_resolution: [number, number];
+  video_framerate: number;
+  voice_bitrate: number;
+  server_level: number;
+  server_emoji?: number;
+};
 
 export type ServerSuperchargeInfo = WithoutNull__<APITypes__.ServerSuperchargeInfo>;
 
@@ -158,6 +175,7 @@ export async function purchase(
   product: OrderProduct,
   key: string,
   provider?: PaymentMethod,
+  startNowConsent = false,
 ): Promise<PurchaseResult> {
   // one order per way of paying: trying PayPal after closing the card
   // page starts a PayPal order instead of finding the card one
@@ -166,6 +184,7 @@ export async function purchase(
     product,
     provider ? `${key}-${provider}` : key,
     provider,
+    startNowConsent,
   );
 
   if (order.provider !== "test") {
@@ -259,20 +278,43 @@ export function consumeReturnedOrder() {
   return id;
 }
 
+/** Routes newer than the SDK's route list */
+type RawApi = {
+  get(path: string): Promise<unknown>;
+  post(path: string, body?: object): Promise<unknown>;
+};
+const raw = (client: Client) => client.api as unknown as RawApi;
+
 export const billingApi = {
   createOrder: (
     client: Client,
     product: OrderProduct,
     key: string,
     provider?: PaymentMethod,
+    startNowConsent = false,
   ) =>
     client.api
       .post("/billing/orders", {
         product,
         idempotency_key: key,
         ...(provider ? { provider } : {}),
-      })
+        ...(startNowConsent ? { start_now_consent: true } : {}),
+      } as { product: OrderProduct; idempotency_key: string })
       .then(withoutNull),
+  /** Withdraw from a purchase within 14 days (the SDK has no route yet) */
+  withdraw: (client: Client, id: string) =>
+    raw(client)
+      .post(`/billing/orders/${encodeURIComponent(id)}/withdraw`)
+      .then((value) => value as Order),
+  /** What you may do right now (the SDK has no route yet) */
+  entitlements: (client: Client, server?: string) =>
+    raw(client)
+      .get(
+        server
+          ? `/billing/entitlements?server=${encodeURIComponent(server)}`
+          : "/billing/entitlements",
+      )
+      .then((value) => value as Entitlements),
   order: (client: Client, id: string, refresh = false) =>
     client.api
       .get(
@@ -313,6 +355,10 @@ export const billingApi = {
 
 const [plans, setPlans] = createSignal<BillingPlans>();
 const [overview, setOverview] = createSignal<BillingOverview>();
+const [entitlements, setEntitlements] = createSignal<Entitlements>();
+
+/** What you may do right now, from the server (undefined until loaded, or on older servers) */
+export const myEntitlements = entitlements;
 
 /** Prices and perks, once loaded (undefined until then) */
 export const billingPlans = plans;
@@ -348,6 +394,8 @@ export const checkoutAvailable = () => {
  * staff counts (the server decides the same way).
  */
 export function plusActive() {
+  // with the Zrzur Staff badge: free, in every mode
+  if (overview()?.staff) return true;
   const plus = overview()?.plus;
   const end = plus?.current_period_end;
   if (!end || new Date(end).getTime() <= Date.now()) return false;
@@ -402,10 +450,15 @@ export function refreshBilling(client: Client) {
         !!(next as BillingPlans & { perks_available?: boolean }).perks_available;
       if (perks) setOverview(await billingApi.overview(client));
       else setOverview(undefined);
+      // the server's own numbers; older servers don't have the route
+      setEntitlements(
+        await billingApi.entitlements(client).catch(() => undefined),
+      );
     } catch {
       // older servers have no billing routes: treat as unavailable
       setPlans(undefined);
       setOverview(undefined);
+      setEntitlements(undefined);
     } finally {
       loading = undefined;
     }
@@ -417,6 +470,7 @@ export function refreshBilling(client: Client) {
 export function resetBilling() {
   setPlans(undefined);
   setOverview(undefined);
+  setEntitlements(undefined);
 }
 
 /** Voice bitrate of calls without a supercharge level (bits per second) */

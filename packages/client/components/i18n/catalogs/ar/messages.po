@@ -463,7 +463,7 @@ msgstr "{0} لمدة {1} أيام: {2}، دفعة واحدة."
 #. placeholder {0}: plans().plus_free_supercharges
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "{0} free Wing"
-msgstr "أجنحة مجانية: {0}"
+msgstr "ريشة مجانية: {0}"
 
 #. placeholder {0}: onlineFriends().length
 #: src/interface/Home.tsx
@@ -657,7 +657,7 @@ msgstr "نُقل {0} إلى الموضع {1} من {2}"
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "صار لدى {0} اشتراك ريشة زرزور الآن. سيرى رسالتك في صفحة الاشتراكات."
+msgstr "صار لدى {0} اشتراك زرزور بلس الآن. سيرى رسالتك في صفحة الاشتراكات."
 
 #. placeholder {0}: draft.options.length
 #. placeholder {1}: LIMITS.options
@@ -955,19 +955,19 @@ msgstr "لن يتمكن {0} من التفاعل مع السيرفر حتى ين�
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} Wings"
-msgstr "الأجنحة: {0}"
+msgstr "الريش: {0}"
 
 #. placeholder {0}: count()
 #. placeholder {1}: Math.max(0, next()!.supercharges - count())
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} من الأجنحة · يتبقى {1} للمستوى {2}"
+msgstr "{0} من الريش · يتبقى {1} للمستوى {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} من الأجنحة · بلغ أعلى مستوى"
+msgstr "{0} من الريش · بلغ أعلى مستوى"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1037,7 +1037,7 @@ msgstr "{count} أشهر"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} أجنحة، {name}"
+msgstr "{count} من الريش، {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 msgid "{days, plural, one {# day} other {# days}}"
@@ -1517,7 +1517,7 @@ msgstr "يحتاج الرابط المخصص إلى {members} عضو على ال
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "A Feather role in the official Zrzur server, with the channels HQ opens to Feather members."
-msgstr "دور ريشة في سيرفر زرزور الرسمي، مع القنوات التي يفتحها المقر لمشتركي ريشة."
+msgstr "دور بلس في سيرفر زرزور الرسمي، مع القنوات التي يفتحها المقر لمشتركي بلس."
 
 #: components/i18n/errors.tsx
 msgid "A file didn't finish uploading. Add it again and try once more."
@@ -4110,7 +4110,7 @@ msgstr "رفع ملفات أكبر وبث أفضل، وتُبقي زرزور م�
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وجناح مجاني، مقابل {0} شهرياً."
+msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وريشة مجانية، مقابل {0} شهرياً."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Billing history"
@@ -4339,7 +4339,7 @@ msgstr "لا تستطيع البوتات فعل ذلك."
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "لا يمكن للبوتات الاشتراك في ريشة."
+msgstr "لا يمكن للبوتات الاشتراك في بلس."
 
 #. placeholder {0}: endpoint.botRejectedWith
 #: src/interface/developers/docs/Directives.tsx
@@ -4815,7 +4815,7 @@ msgstr "ألغِ متى شئت"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "ألغِ متى شئت من الإعدادات ← الاشتراكات. يبقى اشتراك ريشة معك حتى نهاية الشهر المدفوع."
+msgstr "ألغِ متى شئت من الإعدادات ← الاشتراكات. يبقى اشتراك بلس معك حتى نهاية الشهر المدفوع."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 #~ msgid "Cancel discover request"
@@ -4831,7 +4831,7 @@ msgstr "إلغاء الفعالية"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "إلغاء اشتراك ريشة"
+msgstr "إلغاء اشتراك بلس"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -4909,7 +4909,7 @@ msgstr "أُلغي، ينتهي في {date}"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "أُلغي الاشتراك. يبقى اشتراك ريشة معك حتى {0}."
+msgstr "أُلغي الاشتراك. يبقى اشتراك بلس معك حتى {0}."
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Cancer"
@@ -8762,7 +8762,7 @@ msgstr "لكل مستوى عدد ثابت من الأماكن حتى يُحتر�
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "كل جناح يُحسب في مستوى السيرفر. انقله متى شئت، وهو يخرج معك إذا غادرت السيرفر."
+msgstr "كل ريشة تُحسب في مستوى السيرفر. انقلها متى شئت، وهي تخرج معك إذا غادرت السيرفر."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -9496,7 +9496,7 @@ msgstr "كل أسبوع"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Every Wing lifts this server for everyone in it. Any member can give one."
-msgstr "كل جناح يرفع هذا السيرفر لكل من فيه. أي عضو يستطيع أن يهدي جناحاً."
+msgstr "كل ريشة ترفع هذا السيرفر لكل من فيه. أي عضو يستطيع أن يهدي ريشة."
 
 #: components/app/interface/settings/category/CategoryPermissionsOverview.tsx
 #: components/app/interface/settings/CategorySettings.tsx
@@ -9588,7 +9588,7 @@ msgstr "كل ما يأتي مع زرزور"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Everything you need to talk is free, and stays free. Feather gives you bigger files, sharper streams and longer messages, and pays for the servers everyone else uses too."
-msgstr "كل ما تحتاجه للحديث مجاني، وسيبقى مجانياً. ريشة تمنحك ملفات أكبر وبثاً أوضح ورسائل أطول، وتدفع ثمن السيرفرات التي يستخدمها الجميع."
+msgstr "كل ما تحتاجه للحديث مجاني، وسيبقى مجانياً. بلس يمنحك ملفات أكبر وبثاً أوضح ورسائل أطول، ويدفع ثمن السيرفرات التي يستخدمها الجميع."
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "Evidence"
@@ -9750,20 +9750,20 @@ msgstr "المفضلة"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
-msgstr "ريشة"
+msgstr "بلس"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "شارة ريشة"
+msgstr "شارة بلس"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "ريشة تأتي مع جناح مجاني"
+msgstr "بلس يأتي مع ريشة مجانية"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "هدية ريشة لـ {name}، {0} أشهر"
+msgstr "هدية بلس لـ {name}، {0} أشهر"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
@@ -10467,7 +10467,7 @@ msgstr "من {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "ابتداءً من {0} من الأجنحة"
+msgstr "ابتداءً من {0} من الريش"
 
 #: src/interface/channels/text/SearchFiltersSheet.tsx
 msgid "From a member"
@@ -10679,7 +10679,7 @@ msgstr "أحداث البوابة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "أهدوا أجنحة"
+msgstr "أهدوا ريشاً"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Gears"
@@ -10751,7 +10751,7 @@ msgstr "احصل على ملف ZIP يضم حسابك وملفك الشخصي و�
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "احصل على ريشة بـ {0} شهرياً"
+msgstr "احصل على بلس بـ {0} شهرياً"
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -10781,7 +10781,7 @@ msgstr "احصل على تطبيق سطح المكتب لأنظمة Windows وma
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "احصل على ريشة زرزور"
+msgstr "احصل على زرزور بلس"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -10834,11 +10834,11 @@ msgstr "صور GIF غير متاحة بعد"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "أهدِ ريشة لصديق"
+msgstr "أهدِ بلس لصديق"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "أهدِ ريشة لصديق: دفعة واحدة، تصل مباشرة إلى حسابه مع رسالة منك. شهر أو 3 أشهر أو سنة."
+msgstr "أهدِ بلس لصديق: دفعة واحدة، تصل مباشرة إلى حسابه مع رسالة منك. شهر أو 3 أشهر أو سنة."
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -10856,7 +10856,7 @@ msgstr "أُرسلت الهدية"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "ريشة مُهداة، تنتهي في {date}"
+msgstr "بلس مُهدى، ينتهي في {date}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 msgid "Gifts"
@@ -10889,7 +10889,7 @@ msgstr "أعطِ من 1 إلى {max} اختيارًا."
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "أهدِ جناحاً"
+msgstr "أهدِ ريشة"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -10938,11 +10938,11 @@ msgstr "إهداء جناح"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "أهدِ أجنحة"
+msgstr "أهدِ ريشاً"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "أهدِ جناحك المجاني"
+msgstr "أهدِ ريشتك المجانية"
 
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "Given automatically"
@@ -12094,11 +12094,11 @@ msgstr "ضمّ صوتي"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "الأجنحة المشمولة"
+msgstr "الريش المشمول"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "مشمول مع ريشة"
+msgstr "مشمول مع بلس"
 
 #: src/interface/Designs.tsx
 #~ msgid "Included with Zrzur"
@@ -12456,7 +12456,7 @@ msgstr "لا يمكنها إرسال أي شيء: أنت من يقرر الإر�
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "It comes with your Feather subscription. You can move it to another server any time."
-msgstr "يأتي مع اشتراك ريشة. يمكنك نقله إلى سيرفر آخر متى شئت."
+msgstr "تأتي مع اشتراك بلس. يمكنك نقلها إلى سيرفر آخر متى شئت."
 
 #: components/app/interface/settings/user/plugins/text.ts
 msgid "It crashed."
@@ -12836,7 +12836,7 @@ msgstr "حفظ نصوص مشفّرة للتذاكر"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "إبقاء اشتراك ريشة"
+msgstr "إبقاء اشتراك بلس"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -14670,7 +14670,7 @@ msgstr "يظهر للأعضاء خيار «افتح تذكرة» في قائمة
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "يمنح الأعضاء السيرفر أجنحة. المزيد من الأجنحة يفتح مستويات أعلى ومزاياها للجميع."
+msgstr "يمنح الأعضاء السيرفر ريشاً. المزيد من الريش يفتح مستويات أعلى ومزاياها للجميع."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -16663,7 +16663,7 @@ msgstr "لا توجد خطافات بعد."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "لا توجد أجنحة بعد"
+msgstr "لا يوجد ريش بعد"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -17433,7 +17433,7 @@ msgstr "سطر واحد تحت اسم السيرفر. إن تُرك فارغاً
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "دفعة واحدة تصل مباشرة إلى حسابه مع رسالة منك. إذا كان لديه اشتراك ريشة، تُضاف المدة إلى اشتراكه."
+msgstr "دفعة واحدة تصل مباشرة إلى حسابه مع رسالة منك. إذا كان لديه اشتراك بلس، تُضاف المدة إلى اشتراكه."
 
 #: components/app/interface/settings/server/AutoModSettings.tsx
 msgid "One per line, for example zrzur.com"
@@ -17805,7 +17805,7 @@ msgstr "فتح إعدادات فئة"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "افتح قائمة السيرفر واختر «أهدِ أجنحة». كل جناح بـ {0} شهرياً."
+msgstr "افتح قائمة السيرفر واختر «أهدِ ريشاً». كل ريشة بـ {0} شهرياً."
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
@@ -18098,7 +18098,7 @@ msgstr "أو اختر ملفاً"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "أو بلّغ مستوى الأجنحة {0} ({1} من الأجنحة)"
+msgstr "أو بلّغ مستوى الريش {0} ({1} من الريش)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -18569,7 +18569,7 @@ msgstr "تمّ الدفع لكن لم يعد بالإمكان تسليم هذا�
 
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Payments and Feather"
-msgstr "المدفوعات والريشة"
+msgstr "المدفوعات وبلس"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Pearl Rose"
@@ -19890,7 +19890,7 @@ msgstr "أنزل يدك"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Put it on any server you love: more emoji slots, bigger uploads and better voice for everyone there. Server menu, then Give Wings."
-msgstr "أهدِه لأي سيرفر تحبه: خانات إيموجي أكثر، ورفع ملفات أكبر، وصوت أوضح للجميع هناك. من قائمة السيرفر، ثم «أهدِ أجنحة»."
+msgstr "أهدِها لأي سيرفر تحبه: خانات إيموجي أكثر، ورفع ملفات أكبر، وصوت أوضح للجميع هناك. من قائمة السيرفر، ثم «أهدِ ريشاً»."
 
 #: components/ui/components/features/profiles/plateNames.ts
 msgid "Qatar"
@@ -20036,7 +20036,7 @@ msgstr "ردّ: {first}"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "بلّغ المستوى {0} لفتحه ({1} من الأجنحة)"
+msgstr "بلّغ المستوى {0} لفتحه ({1} من الريش)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -20294,7 +20294,7 @@ msgstr "مسجَّل من سيرفر يعمل"
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Recording needs Wings on this server."
-msgstr "يحتاج التسجيل إلى أجنحة في هذا السيرفر."
+msgstr "يحتاج التسجيل إلى ريش في هذا السيرفر."
 
 #. placeholder {0}: clock(left().recording_seconds_left)
 #. placeholder {1}: clock(left().recording_seconds_per_month)
@@ -22567,7 +22567,7 @@ msgstr "اعرض كل القادم"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "تعرّف على ريشة"
+msgstr "تعرّف على بلس"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -23038,7 +23038,7 @@ msgstr "السيرفرات والأصدقاء المشتركون"
 #. placeholder {0}: formatPrice(plans().supercharge_price, plans().currency, locale())
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers level up when members give them Wings, for {0} a month each. Every level unlocks perks for everyone in the server, and you can see it from the server's menu, under Give Wings."
-msgstr "ترتفع مستويات السيرفرات عندما يهديها الأعضاء أجنحة، بـ {0} شهرياً لكل جناح. كل مستوى يفتح مزايا لكل من في السيرفر، وتراه من قائمة السيرفر تحت «أهدِ أجنحة»."
+msgstr "ترتفع مستويات السيرفرات عندما يهديها الأعضاء ريشاً، بـ {0} شهرياً لكل ريشة. كل مستوى يفتح مزايا لكل من في السيرفر، وتراه من قائمة السيرفر تحت «أهدِ ريشاً»."
 
 #. placeholder {0}: s().min_members
 #: components/modal/modals/PromoteServer.tsx
@@ -23295,7 +23295,7 @@ msgstr "عرض الكود"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "إظهار شارة ريشة"
+msgstr "إظهار شارة بلس"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -23517,7 +23517,7 @@ msgstr "يُعرض منفصلًا"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Shown while your Feather subscription is active. You can hide it."
-msgstr "تظهر ما دام اشتراك ريشة فعّالًا. يمكنك إخفاؤها."
+msgstr "تظهر ما دام اشتراك بلس فعّالًا. يمكنك إخفاؤها."
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Shows the site you choose, never the page or its title."
@@ -24244,7 +24244,7 @@ msgstr "تشغيل الكاميرا"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "ابدأ اشتراك ريشة"
+msgstr "ابدأ اشتراك بلس"
 
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Start from"
@@ -24810,7 +24810,7 @@ msgstr "وشاح المشجّعين"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "يدعم زرزور باشتراك ريشة فعّال."
+msgstr "يدعم زرزور باشتراك بلس فعّال."
 
 #: components/app/menus/shared/SuppressMentionsMenuItems.tsx
 msgid "Suppress @everyone and @here"
@@ -25702,11 +25702,11 @@ msgstr "تعذّر تحميل الفعاليات."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "شارة ريشة بجانب اسمك في ملفك الشخصي."
+msgstr "شارة بلس بجانب اسمك في ملفك الشخصي."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "صالة ريشة في مقر زرزور"
+msgstr "صالة بلس في مقر زرزور"
 
 #. placeholder {0}: file.name
 #: src/interface/channels/text/Composition.tsx
@@ -26064,7 +26064,7 @@ msgstr "بلغ عدد الأصوات في لوحة الأصوات الحد ال�
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 #: components/app/interface/settings/server/soundboard/SoundLibrary.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف أجنحة إلى السيرفر لمزيد من الأصوات."
+msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف ريشاً إلى السيرفر لمزيد من الأصوات."
 
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
 msgid "The sounds could not load. Close them and open them again."
@@ -26994,7 +26994,7 @@ msgstr "يتحدث هذا السيرفر عن…"
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الأجنحة."
+msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الريش."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -27024,7 +27024,7 @@ msgstr "هذا السيرفر لا يستقبل أعضاء جددًا الآن"
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "يحتاج هذا السيرفر إلى مستوى أجنحة أعلى للحصول على رابط مخصص."
+msgstr "يحتاج هذا السيرفر إلى مستوى ريش أعلى للحصول على رابط مخصص."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -28269,7 +28269,7 @@ msgstr "حتى {0} م.ب (WebM حتى 8 م.ب)"
 #. placeholder {0}: answer()!.max_active_plus
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
-msgstr "حتى {0} مع ريشة"
+msgstr "حتى {0} مع بلس"
 
 #: components/app/interface/channels/text/MessageSelectionBar.tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -30210,32 +30210,32 @@ msgstr "إطار الجناحين"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "جناح، {name}"
+msgstr "ريشة، {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Wings"
-msgstr "أجنحة"
+msgstr "ريش"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "أجنحة"
+msgstr "ريش"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "أجنحة لـ {0}"
+msgstr "ريش لـ {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Wings for servers"
-msgstr "أجنحة للسيرفرات"
+msgstr "ريش للسيرفرات"
 
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "أجنحة المستوى {0}"
+msgstr "مستوى الريش {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -30243,12 +30243,12 @@ msgstr "أجنحة المستوى {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "تجديد الأجنحة، {name}"
+msgstr "تجديد الريش، {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "الأجنحة: {0}"
+msgstr "الريش: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 msgid "Winner's Cup"
@@ -30274,7 +30274,7 @@ msgstr "مع {0} آخرين"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "With Feather"
-msgstr "مع ريشة"
+msgstr "مع بلس"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
@@ -30737,7 +30737,7 @@ msgstr "لا تملك صلاحية القيام بذلك."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "ليس لديك اشتراك ريشة"
+msgstr "ليس لديك اشتراك بلس"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -30788,7 +30788,7 @@ msgstr "لك مقعد محفوظ. غيّر إجابتك متى شئت."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "وصلت إلى الحد الأقصى من الأجنحة المسموح بها للعضو الواحد."
+msgstr "وصلت إلى الحد الأقصى من الريش المسموح به للعضو الواحد."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -30824,7 +30824,7 @@ msgstr "لقد حجبت هذا المستخدم."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "لديك ريشة زرزور"
+msgstr "لديك زرزور بلس"
 
 #: src/interface/Friends.tsx
 msgid "You haven't blocked anyone"
@@ -30953,7 +30953,7 @@ msgstr "حدّثت قبل لحظات. {0, plural, zero {حاول مرة أخرى
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "You shared all {0} clips of this month. Feather gives you more."
-msgstr "نشرت كل مقاطعك الـ{0} لهذا الشهر. تمنحك ريشة المزيد."
+msgstr "نشرت كل مقاطعك الـ{0} لهذا الشهر. يمنحك بلس المزيد."
 
 #: components/modal/modals/EditEmail.tsx
 msgid "You sign in with this address and we use it for account security notices. Enter your current password to confirm."
@@ -31142,7 +31142,7 @@ msgstr "أرسلت طلبات صداقة كثيرة جدًا، الحد الأق
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "{max, plural, one {استخدمت كل أجنحتك. يمكنك منح جناح واحد فقط.} two {استخدمت كل أجنحتك. يمكنك منح جناحين كحد أقصى.} few {استخدمت كل أجنحتك. يمكنك منح حتى # أجنحة.} many {استخدمت كل أجنحتك. يمكنك منح حتى # جناحًا.} other {استخدمت كل أجنحتك. يمكنك منح حتى # جناح.}}"
+msgstr "{max, plural, one {استخدمت كل ريشك. يمكنك منح ريشة واحدة فقط.} two {استخدمت كل ريشك. يمكنك منح ريشتين كحد أقصى.} few {استخدمت كل ريشك. يمكنك منح حتى # ريشات.} many {استخدمت كل ريشك. يمكنك منح حتى # ريشة.} other {استخدمت كل ريشك. يمكنك منح حتى # ريشة.}}"
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Youngest account allowed, in days"
@@ -31401,7 +31401,7 @@ msgstr "اهتماماتك"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "لم تنجح دفعتك الأخيرة. حدّث طريقة الدفع؛ يستمر اشتراك ريشة حتى {0} بينما تُعاد محاولة الدفع."
+msgstr "لم تنجح دفعتك الأخيرة. حدّث طريقة الدفع؛ يستمر اشتراك بلس حتى {0} بينما تُعاد محاولة الدفع."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #~ msgid "Your last request was not approved."
@@ -31787,16 +31787,16 @@ msgstr "يرسم زرزور شريط عنوانه بدل شريط النظام. 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "ريشة زرزور"
+msgstr "زرزور بلس"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "ريشة زرزور، شهرياً"
+msgstr "زرزور بلس، شهرياً"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "ريشة زرزور، تجديد شهري"
+msgstr "زرزور بلس، تجديد شهري"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 msgid "Zrzur finds the right level for your room."
@@ -33008,7 +33008,7 @@ msgstr "تظهر فقط أثناء المشاركة."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "Shown while you have an active Feather subscription; you can hide it."
-msgstr "تظهر ما دام لديك اشتراك ريشة نشط، ويمكنك إخفاؤها."
+msgstr "تظهر ما دام لديك اشتراك بلس نشط، ويمكنك إخفاؤها."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "Supported Zrzur during its early-support period."
@@ -35663,7 +35663,6 @@ msgstr "عاد البوت محدودًا بـ100 سيرفر. يمكنك إرسا
 msgid "The mark shows next to the bot's name and it can join any number of servers. You can keep changing its details: changes go live at once, and the team is told about changed links or a new name so it can look again."
 msgstr "تظهر العلامة بجانب اسم البوت، ويمكنه الانضمام إلى أي عدد من السيرفرات. يمكنك الاستمرار في تعديل تفاصيله: تظهر التغييرات فورًا، ويُبلَّغ الفريق بالروابط المتغيّرة أو الاسم الجديد ليراجعها من جديد."
 
-
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The possible answers"
 msgstr "الردود الممكنة"
@@ -35863,3 +35862,39 @@ msgstr "الملف الأقصر يُظهر هذا الجزء بشكل أقل"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Avatar right to left"
 msgstr "الصورة الرمزية من اليمين لليسار"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
+msgstr "يأتي مع شارة فريق زرزور. مجاني، لا شيء تدفعه ولا شيء يتجدد."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Comes with your Zrzur Staff badge"
+msgstr "يأتي مع شارة فريق زرزور"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Given by Zrzur, ends on {date}"
+msgstr "ممنوح من زرزور، ينتهي في {date}"
+
+#: components/modal/modals/billingErrors.ts
+msgid "Tick the box to start right away, then try again."
+msgstr "ضع علامة في المربع للبدء فوراً، ثم حاول مرة أخرى."
+
+#: components/modal/modals/PaymentMethodPicker.tsx
+msgid "Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used."
+msgstr "ابدأ فوراً. أعلم أنه يحق لي الانسحاب خلال 14 يوماً، وأنني عندها أدفع فقط مقابل المدة التي استُخدمت."
+
+#: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
+msgid "Withdraw now? What it bought ends today, and you get back the part you haven't used."
+msgstr "الانسحاب الآن؟ ينتهي ما اشتريته اليوم، ويُعاد إليك المبلغ عن الجزء الذي لم تستخدمه."
+
+#: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
+msgid "Withdraw from contract"
+msgstr "الانسحاب من العقد"
+
+#: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
+msgid "Yes, withdraw"
+msgstr "نعم، انسحب"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "How long"
+msgstr "المدة"

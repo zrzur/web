@@ -6,9 +6,11 @@ import { styled } from "styled-system/jsx";
 import {
   type PaymentMethod,
   billingPlans,
+  checkoutAvailable,
   paymentMethods,
 } from "@revolt/client/billing";
 import { Radio2 } from "@revolt/ui";
+import { Checkbox } from "@revolt/ui/components/design/Checkbox";
 
 /**
  * How the buyer pays, for one purchase window. Defaults to the preferred
@@ -22,7 +24,9 @@ export function usePaymentMethod() {
     const choice = picked();
     return choice && methods().includes(choice) ? choice : methods()[0];
   };
-  return { methods, method, setMethod: setPicked };
+  // the buyer's express request to start now (EU withdrawal right)
+  const [consent, setConsent] = createSignal(false);
+  return { methods, method, setMethod: setPicked, consent, setConsent };
 }
 
 /**
@@ -34,6 +38,7 @@ export function PaymentMethodPicker(props: {
 }) {
   const { t } = useLingui();
   return (
+    <>
     <Show when={props.choice.methods().length > 1}>
       <Methods data-payment-methods>
         <legend>{t`Pay with`}</legend>
@@ -58,8 +63,32 @@ export function PaymentMethodPicker(props: {
         </Radio2>
       </Methods>
     </Show>
+    <Show when={checkoutAvailable()}>
+      <Consent data-start-now-consent>
+        <Checkbox
+          checked={props.choice.consent()}
+          disabled={props.disabled}
+          onChange={(event) =>
+            props.choice.setConsent(event.currentTarget.checked)
+          }
+        >
+          {t`Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
+        </Checkbox>
+      </Consent>
+    </Show>
+    </>
   );
 }
+
+const Consent = styled("div", {
+  base: {
+    marginBlockStart: "16px",
+    flexBasis: "100%",
+    fontSize: "13px",
+    lineHeight: 1.45,
+    color: "var(--z-fg-primary)",
+  },
+});
 
 const Methods = styled("fieldset", {
   base: {
