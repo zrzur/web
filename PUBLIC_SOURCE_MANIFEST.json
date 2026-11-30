@@ -34936,8 +34936,8 @@
     },
     {
       "path": "packages/client/scripts/bot-api/verification.json",
-      "sha256": "be8009aad6ee692c3815e26400693c8a37c2fc1240e78380c080290ed515cc7c",
-      "bytes": 106998,
+      "sha256": "7d3a2fe436def4fde4e4e1eb35160236a87e9a13a36c321706fbfdb8f102739c",
+      "bytes": 107218,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39846,7 +39846,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "93987e8f82f99a6b74bb690fba6178bc51b45738"
+      "commit": "1eaa67edc440b896b3274ee0d86f21b12302b8b3"
     }
   ]
 }
