@@ -18,7 +18,6 @@ import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
 import {
   Button,
-  Checkbox,
   FloatingSelect,
   MenuItem,
   Segmented,
@@ -40,6 +39,7 @@ import {
 } from "../communityApi";
 
 import { checkFlashingAside, dropWaitingFlashChecks } from "./flashPool";
+import { PickBox } from "./PickBox";
 import { type PreviewPlace, LivePreview, PREVIEW_PLACES } from "./LivePreview";
 import {
   type PackItem,
@@ -835,8 +835,7 @@ export function StudioPack(props: {
                   <Count>
                     {chosen().length + counts().sent} / {rows.length}
                   </Count>
-                  <Checkbox
-                    box
+                  <PickBox
                     data-testid="pack-all"
                     checked={allOn()}
                     indeterminate={someOn() && !allOn()}
@@ -844,7 +843,7 @@ export function StudioPack(props: {
                     onChange={(event) => toggleAll(event.currentTarget.checked)}
                   >
                     <Trans>Select all</Trans>
-                  </Checkbox>
+                  </PickBox>
                 </Head>
               }
             >
@@ -929,8 +928,7 @@ export function StudioPack(props: {
                           <Icon name="eye" size={16} />
                         </Look>
                         <Pick onClick={(event) => event.stopPropagation()}>
-                          <Checkbox
-                            box
+                          <PickBox
                             aria-label={t`Include ${row.name}`}
                             checked={row.include}
                             disabled={!!sending() || row.sent === "sent"}
@@ -1139,8 +1137,7 @@ export function StudioPack(props: {
                 />
               </Show>
               <Confirm>
-                <Checkbox
-                  box
+                <PickBox
                   checked={rights().confirmed}
                   onChange={(event) =>
                     setRights((now) => ({
@@ -1181,7 +1178,7 @@ export function StudioPack(props: {
                       (version {CREATOR_TERMS_VERSION}).
                     </Trans>
                   </Show>
-                </Checkbox>
+                </PickBox>
               </Confirm>
             </SettingsSection>
           </Show>

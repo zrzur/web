@@ -16,7 +16,7 @@ import { useClient } from "@revolt/client";
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { Button, Checkbox, Dialog } from "@revolt/ui";
+import { Button, Dialog } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useDate } from "../CommunityParts";
@@ -36,6 +36,7 @@ import {
   templatePicture,
 } from "../studioTemplates";
 
+import { PickBox } from "./PickBox";
 import { FRAME_MAX_FRAMES } from "./frameCheck";
 import { downloadFrameKit } from "./frameKit";
 import {
@@ -445,8 +446,7 @@ export function StudioHome(props: {
         {/* pick many, then delete them together */}
         <Show when={!props.readOnly && shownDeletable().length}>
           <Picking data-active={picked().size ? "" : undefined}>
-            <Checkbox
-              box
+            <PickBox
               data-testid="studio-pick-all"
               checked={allShownPicked()}
               indeterminate={someShownPicked() && !allShownPicked()}
@@ -462,7 +462,7 @@ export function StudioHome(props: {
                   />
                 </span>
               </Show>
-            </Checkbox>
+            </PickBox>
             <Show when={picked().size}>
               <div>
                 <Button
@@ -567,8 +567,7 @@ export function StudioHome(props: {
                   >
                     <PickCell>
                       <Show when={!props.readOnly && deletable(item)}>
-                        <Checkbox
-                          box
+                        <PickBox
                           aria-label={t`Select ${item.pending?.name ?? item.name}`}
                           checked={isPicked(item._id)}
                           disabled={!!removing()}
