@@ -22,11 +22,13 @@ export type StudioFilter =
   | "published"
   | "withdrawn";
 
+/**
+ * The tabs shown. Zrzur has no review step for creators (owner, 2026-11-30:
+ * no "In review" or "Needs you"); a design in such a state is under All.
+ */
 export const STUDIO_FILTERS: StudioFilter[] = [
   "all",
   "drafts",
-  "review",
-  "attention",
   "published",
   "withdrawn",
 ];

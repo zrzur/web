@@ -10,7 +10,13 @@ import { ProfilePreview } from "@revolt/ui/components/features/profiles/frames/P
 import type { UserStyle } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { StyleCard } from "./Looks";
-import { ChatLine, ChatScene, ListMember, MembersScene } from "./Scenes";
+import {
+  ChatLine,
+  ChatScene,
+  ListMember,
+  MembersScene,
+  memberListWidth,
+} from "./Scenes";
 import type { Place } from "./gallery";
 
 type View = Place | "all";
@@ -30,6 +36,8 @@ export function Mirror(props: {
   whole?: boolean;
   /** the profile card at the size a server shows it, never shrunk */
   fullSize?: boolean;
+  /** the place tabs stay at the top while the preview scrolls under them */
+  stickyTabs?: boolean;
   /** an effect in `style` plays over the card, again when this changes */
   effectPlay?: number;
   /** the effect's file when it isn't public yet: a local address */
@@ -81,7 +89,7 @@ export function Mirror(props: {
   );
 
   return (
-    <Base>
+    <Base data-sticky-tabs={props.stickyTabs ? "" : undefined}>
       <LineTabs
         ruled
         aria-label={props.label ?? t`Where to preview`}
@@ -105,7 +113,10 @@ export function Mirror(props: {
               <Trans>In the member list</Trans>
             </Caption>
             <Well data-tight>
-              <ListMember style={props.style} />
+              {/* a server's member list is this wide: the plate as there */}
+              <div class={memberListWidth}>
+                <ListMember style={props.style} />
+              </div>
             </Well>
           </Whole>
         </Match>
@@ -133,6 +144,12 @@ const Base = styled("div", {
     flexDirection: "column",
     gap: "12px",
     minWidth: 0,
+    "&[data-sticky-tabs] > :first-child": {
+      position: "sticky",
+      top: 0,
+      zIndex: 2,
+      background: "var(--dz-tabs-ground, var(--z-designs-page))",
+    },
   },
 });
 
@@ -162,7 +179,18 @@ const Well = styled("div", {
     background: "var(--z-designs-art-ground)",
     "&[data-flush]": { padding: 0, background: "transparent" },
     "&[data-tight]": { minHeight: 0, padding: "4px 8px" },
-    "&[data-fit]": { minHeight: 0 },
+    // the member list at a server's width, made bigger as a whole where
+    // there is room: zoom keeps every proportion of the real list
+    "&[data-fit]": {
+      minHeight: 0,
+      display: "grid",
+      placeItems: "center",
+      paddingBlock: "16px",
+      containerType: "inline-size",
+      "& > *": { height: "auto" },
+      "@container (min-width: 420px)": { "& > *": { zoom: 1.4 } },
+      "@container (min-width: 620px)": { "& > *": { zoom: 1.7 } },
+    },
   },
 });
 

@@ -1,9 +1,22 @@
-import { For, Match, Show, Switch, createMemo, createSignal } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createMemo,
+  createResource,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { useClient } from "@revolt/client";
+
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { Button, Dialog } from "@revolt/ui";
+import { Button, Checkbox, Dialog } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useDate } from "../CommunityParts";
@@ -13,10 +26,15 @@ import {
   type CommunityKind,
   type CommunityPermissions,
   type DesignFileLimits,
+  communityApi,
   designLimits,
   kindOf,
 } from "../communityApi";
-import { type TemplateWords, downloadTemplate } from "../studioTemplates";
+import {
+  type TemplateWords,
+  downloadTemplate,
+  templatePicture,
+} from "../studioTemplates";
 
 import { FRAME_MAX_FRAMES } from "./frameCheck";
 import { downloadFrameKit } from "./frameKit";
@@ -84,6 +102,8 @@ export function StudioHome(props: {
   onEdit: (item: CommunityItem) => void;
   /** set by the shell so "/" style shortcuts can reach the search box */
   searchRef?: (input: HTMLInputElement) => void;
+  /** designs deleted for good from the list (by their ids) */
+  onRemoved?: (ids: string[]) => void;
 }) {
   const { t, i18n } = useLingui();
   const words = useStudioWords();
@@ -95,12 +115,107 @@ export function StudioHome(props: {
   const [kind, setKind] = createSignal<CommunityKind | "all">("all");
   const [query, setQuery] = createSignal("");
   const [specs, setSpecs] = createSignal(false);
+  const client = useClient();
+
+  // many at once: picked in the list, deleted for good together
+  const [picked, setPicked] = createSignal<ReadonlySet<string>>(new Set());
+  const [asking, setAsking] = createSignal(false);
+  const [removing, setRemoving] = createSignal<{
+    done: number;
+    total: number;
+  }>();
+  const [failed, setFailed] = createSignal(0);
+  const isPicked = (id: string) => picked().has(id);
+  const pick = (id: string, on: boolean) =>
+    setPicked((now) => {
+      const next = new Set(now);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  /** what can be deleted: everything but a design taken down by staff */
+  const deletable = (item: CommunityItem) =>
+    actionsOf(item, props.readOnly).remove;
+  const shownDeletable = () => list().filter(deletable);
+  const allShownPicked = () =>
+    shownDeletable().length > 0 &&
+    shownDeletable().every((item) => isPicked(item._id));
+  const someShownPicked = () =>
+    shownDeletable().some((item) => isPicked(item._id));
+  const pickShown = (on: boolean) =>
+    setPicked((now) => {
+      const next = new Set(now);
+      for (const item of shownDeletable())
+        if (on) next.add(item._id);
+        else next.delete(item._id);
+      return next;
+    });
+  /** the picked designs still in the list */
+  const pickedItems = () =>
+    props.items.filter((item) => isPicked(item._id) && deletable(item));
+  const pickedWorn = () =>
+    pickedItems().reduce(
+      (sum, item) =>
+        sum + (item.status === "Published" ? (item.popularity ?? 0) : 0),
+      0,
+    );
+
+  /**
+   * Delete for good, a few at a time. A design out in Designs is withdrawn
+   * first when the server asks for that, then deleted (owner, 2026-11-30:
+   * delete everything at once, published designs too).
+   */
+  async function removePicked() {
+    const items = pickedItems();
+    if (!items.length || removing()) return;
+    setFailed(0);
+    setRemoving({ done: 0, total: items.length });
+    const gone: string[] = [];
+    let next = 0;
+    const one = async () => {
+      for (let at = next++; at < items.length; at = next++) {
+        const item = items[at];
+        try {
+          await communityApi.remove(client(), item._id).catch(async (error) => {
+            // out in Designs: withdrawn, then deleted
+            if (item.status === "Archived") throw error;
+            await communityApi.archive(client(), item._id);
+            await communityApi.remove(client(), item._id);
+          });
+          gone.push(item._id);
+        } catch {
+          setFailed((count) => count + 1);
+        } finally {
+          setRemoving((now) => now && { ...now, done: now.done + 1 });
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(3, items.length) }, one));
+    setPicked((now) => {
+      const left = new Set(now);
+      gone.forEach((id) => left.delete(id));
+      return left;
+    });
+    setRemoving(undefined);
+    if (gone.length) props.onRemoved?.(gone);
+    if (!failed()) setAsking(false);
+  }
 
   const counts = createMemo(() => studioCounts(props.items));
   const limits = () => props.limits ?? props.perms;
   const list = createMemo(() =>
     studioList(props.items, filter(), kind(), query()),
   );
+  // a page at a time: a creator with hundreds of designs sees the first
+  // ones at once, the rest with Show more (owner, 2026-11-30)
+  const [shownCount, setShownCount] = createSignal(STUDIO_PAGE);
+  // another tab, type or search starts again at one page
+  createEffect(
+    on([filter, kind, query], () => setShownCount(STUDIO_PAGE), {
+      defer: true,
+    }),
+  );
+  const shownList = createMemo(() => list().slice(0, shownCount()));
   const attention = createMemo(() => needsAttention(props.items));
   const wornBy = () =>
     props.items.reduce(
@@ -137,6 +252,8 @@ export function StudioHome(props: {
     mirrored: t`Right-to-left languages show it mirrored`,
     effectText: t`Keep this readable: leave it mostly transparent`,
     effectRules: t`One play, no flashing`,
+    effectCut: t`A shorter profile shows less here`,
+    effectMirror: t`Avatar right to left`,
   });
   const direction = () =>
     document.documentElement.dir === "rtl" ? "rtl" : ("ltr" as const);
@@ -194,12 +311,6 @@ export function StudioHome(props: {
           <strong>{number(counts().published)}</strong>
           <span>
             <Trans>Published</Trans>
-          </span>
-        </div>
-        <div>
-          <strong>{number(counts().review)}</strong>
-          <span>
-            <Trans>In review</Trans>
           </span>
         </div>
         <div>
@@ -331,6 +442,56 @@ export function StudioHome(props: {
           </Chips>
         </Tools>
 
+        {/* pick many, then delete them together */}
+        <Show when={!props.readOnly && shownDeletable().length}>
+          <Picking data-active={picked().size ? "" : undefined}>
+            <Checkbox
+              box
+              data-testid="studio-pick-all"
+              checked={allShownPicked()}
+              indeterminate={someShownPicked() && !allShownPicked()}
+              disabled={!!removing()}
+              onChange={(event) => pickShown(event.currentTarget.checked)}
+            >
+              <Show when={picked().size} fallback={<Trans>Select all</Trans>}>
+                <span data-testid="studio-picked-count">
+                  <Plural
+                    value={pickedItems().length}
+                    one="# selected"
+                    other="# selected"
+                  />
+                </span>
+              </Show>
+            </Checkbox>
+            <Show when={picked().size}>
+              <div>
+                <Button
+                  variant="text"
+                  size="sm"
+                  isDisabled={!!removing()}
+                  onPress={() => setPicked(new Set<string>())}
+                >
+                  <Trans>Clear selection</Trans>
+                </Button>
+                <Button
+                  variant="filled"
+                  size="sm"
+                  data-testid="studio-delete-picked"
+                  data-danger
+                  isDisabled={!pickedItems().length || !!removing()}
+                  onPress={() => {
+                    setFailed(0);
+                    setAsking(true);
+                  }}
+                >
+                  <Icon name="trash" size={16} />
+                  <Trans>Delete for good</Trans>
+                </Button>
+              </div>
+            </Show>
+          </Picking>
+        </Show>
+
         <Switch>
           <Match when={props.loading}>
             <List aria-busy="true" data-testid="studio-loading">
@@ -382,6 +543,7 @@ export function StudioHome(props: {
             <List data-testid="studio-list">
               <HeadRow aria-hidden="true">
                 <span />
+                <span />
                 <span>
                   <Trans>Design</Trans>
                 </span>
@@ -396,9 +558,26 @@ export function StudioHome(props: {
                 </span>
                 <span />
               </HeadRow>
-              <For each={list()}>
+              <For each={shownList()}>
                 {(item) => (
-                  <Row data-testid="studio-row" data-id={item._id}>
+                  <Row
+                    data-testid="studio-row"
+                    data-id={item._id}
+                    data-picked={isPicked(item._id) ? "" : undefined}
+                  >
+                    <PickCell>
+                      <Show when={!props.readOnly && deletable(item)}>
+                        <Checkbox
+                          box
+                          aria-label={t`Select ${item.pending?.name ?? item.name}`}
+                          checked={isPicked(item._id)}
+                          disabled={!!removing()}
+                          onChange={(event) =>
+                            pick(item._id, event.currentTarget.checked)
+                          }
+                        />
+                      </Show>
+                    </PickCell>
                     <Thumb
                       item={item}
                       private={props.perms.creator === "Suspended"}
@@ -440,10 +619,13 @@ export function StudioHome(props: {
                           variant="text"
                           size="sm"
                           data-testid="studio-row-edit"
+                          aria-label={t`Edit`}
                           onPress={() => props.onEdit(item)}
                         >
                           <Icon name="pencil-simple" size={16} />
-                          <Trans>Edit</Trans>
+                          <span data-label>
+                            <Trans>Edit</Trans>
+                          </span>
                         </Button>
                       </Show>
                     </RowActions>
@@ -459,6 +641,20 @@ export function StudioHome(props: {
                 )}
               </For>
             </List>
+            <Show when={list().length > shownCount()}>
+              <More>
+                <Button
+                  variant="tonal"
+                  data-testid="studio-more"
+                  onPress={() => setShownCount((count) => count + STUDIO_PAGE)}
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+                <span>
+                  {number(shownCount())} / {number(list().length)}
+                </span>
+              </More>
+            </Show>
           </Match>
         </Switch>
       </Section>
@@ -466,6 +662,65 @@ export function StudioHome(props: {
       <Show when={props.perms.creator === "Active"}>
         <CreatorPublicName initial={!!props.perms.show_public_name} />
       </Show>
+
+      <Dialog
+        show={asking()}
+        onClose={() => !removing() && setAsking(false)}
+        title={
+          <Plural
+            value={pickedItems().length}
+            one="Delete # design for good?"
+            other="Delete # designs for good?"
+          />
+        }
+        actions={[
+          { text: <Trans>Cancel</Trans> },
+          {
+            text: <Trans>Delete for good</Trans>,
+            onClick: () => {
+              void removePicked();
+              return false;
+            },
+          },
+        ]}
+        isDisabled={!!removing()}
+      >
+        <DeleteText data-testid="studio-delete-picked-dialog">
+          <p>
+            <Trans>
+              They and their images are deleted for good. They leave Designs,
+              and everyone wearing them loses them. This can't be undone.
+            </Trans>
+          </p>
+          <Show when={pickedWorn() > 0}>
+            <p>
+              <Plural
+                value={pickedWorn()}
+                one="# person wears them now."
+                other="# people wear them now."
+              />
+            </p>
+          </Show>
+          <Show when={removing()}>
+            {(now) => (
+              <p role="status">
+                <Trans>
+                  Deleting {now().done} of {now().total}…
+                </Trans>
+              </p>
+            )}
+          </Show>
+          <Show when={failed() && !removing()}>
+            <p role="alert" data-tone="bad">
+              <Plural
+                value={failed()}
+                one="# design couldn't be deleted. Try again."
+                other="# designs couldn't be deleted. Try again."
+              />
+            </p>
+          </Show>
+        </DeleteText>
+      </Dialog>
 
       <Dialog
         show={specs()}
@@ -512,6 +767,14 @@ export function StudioHome(props: {
                     </Button>
                   </Show>
                 </header>
+                {/* the guide itself, seen before it is downloaded */}
+                <Show when={entry !== "frames"}>
+                  <TemplatePreview
+                    kind={entry}
+                    words={guide()}
+                    direction={direction()}
+                  />
+                </Show>
                 <SpecFacts kind={entry} limits={limits()?.design_limits} />
                 <Show when={entry === "frames" && props.onFrameGuide}>
                   <Button
@@ -534,6 +797,50 @@ export function StudioHome(props: {
     </Page>
   );
 }
+
+/** A template drawn here, small, as it will download */
+function TemplatePreview(props: {
+  kind: CommunityKind;
+  words: TemplateWords;
+  direction: "ltr" | "rtl";
+}) {
+  const [url] = createResource(
+    () => [props.kind, props.direction] as const,
+    ([kind, direction]) => templatePicture(kind, props.words, direction),
+  );
+  onCleanup(() => {
+    const made = url.latest;
+    if (made) URL.revokeObjectURL(made);
+  });
+  return (
+    <TemplateBox data-kind={props.kind}>
+      <Show when={!url.loading && url()}>
+        {(src) => <img src={src()} alt="" draggable={false} />}
+      </Show>
+    </TemplateBox>
+  );
+}
+
+const TemplateBox = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    minHeight: "96px",
+    padding: "12px",
+    borderRadius: "var(--z-radius, 10px)",
+    // a checkerboard shows what is transparent
+    backgroundColor: "var(--z-bg-sidebar)",
+    backgroundImage:
+      "conic-gradient(color-mix(in srgb, var(--z-fg-primary) 6%, transparent) 25%, transparent 0 50%, color-mix(in srgb, var(--z-fg-primary) 6%, transparent) 0 75%, transparent 0)",
+    backgroundSize: "16px 16px",
+    "& img": {
+      display: "block",
+      maxWidth: "100%",
+      maxHeight: "220px",
+      borderRadius: "6px",
+    },
+  },
+});
 
 /** What a type asks of its file, in numbers */
 export function SpecFacts(props: {
@@ -813,7 +1120,66 @@ const List = styled("div", {
   },
 });
 
-const columns = "88px minmax(0, 1.6fr) minmax(0, 1fr) 120px 140px auto";
+/** Designs shown at once in the list, and added by Show more */
+const STUDIO_PAGE = 25;
+
+/** Show more, under the list */
+const More = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "12px",
+    paddingBlock: "8px",
+    "& > span": { fontSize: "13px", color: "var(--z-fg-muted)" },
+  },
+});
+
+const columns = "28px 88px minmax(0, 1.6fr) minmax(0, 1fr) 120px 140px auto";
+
+/** Select all and what to do with the picked designs, over the list */
+const Picking = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px 16px",
+    minHeight: "44px",
+    // the box in line with the rows' boxes under it (16 px in, then the
+    // middle of their 28 px column)
+    padding: "4px 20px",
+    borderRadius: "var(--z-shape-card, 14px)",
+    border: "1px solid transparent",
+    transition: "background-color 120ms, border-color 120ms",
+    "&[data-active]": {
+      background: "var(--z-bg-raised)",
+      borderColor: "var(--z-border-subtle)",
+    },
+    "& > div": { display: "flex", gap: "8px", alignItems: "center" },
+    "& button[data-danger]": {
+      background: "var(--z-danger)",
+      color: "#fff",
+      "--z-icon-color": "currentColor",
+    },
+  },
+});
+
+/** The row's checkbox */
+const PickCell = styled("div", {
+  base: { display: "grid", placeItems: "center", minWidth: 0 },
+});
+
+/** The words of the delete-many dialog */
+const DeleteText = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& p": { margin: 0, lineHeight: "20px" },
+    "& [data-tone='bad']": { color: "var(--z-danger)" },
+  },
+});
 
 const HeadRow = styled("div", {
   base: {
@@ -839,8 +1205,11 @@ const Row = styled("div", {
     padding: "12px 16px",
     borderBlockStart: "1px solid var(--z-border-subtle)",
     "&:first-child, [aria-hidden] + &": { borderBlockStart: "none" },
+    "&[data-picked]": {
+      background: "color-mix(in srgb, var(--z-accent-fill) 8%, transparent)",
+    },
     "@container (max-width: 760px)": {
-      gridTemplateColumns: "64px minmax(0, 1fr) auto",
+      gridTemplateColumns: "28px 64px minmax(0, 1fr) auto",
       gap: "8px 12px",
     },
   },
@@ -909,6 +1278,11 @@ const RowActions = styled("div", {
     justifyContent: "flex-end",
     gap: "4px",
     _phone: { "& button": { minHeight: "44px", minWidth: "44px" } },
+    // a narrow list: the pencil alone, so the name keeps its room
+    "@container (max-width: 760px)": {
+      "& [data-label]": { display: "none" },
+      "& button": { paddingInline: "10px" },
+    },
   },
 });
 

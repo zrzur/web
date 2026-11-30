@@ -122,6 +122,8 @@ export function CreatorChip(props: {
   size?: number;
   /** show "Verified creator" next to the name */
   verbose?: boolean;
+  /** the name alone, without "by": beside a "Made by" label of its own */
+  plain?: boolean;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -154,9 +156,14 @@ export function CreatorChip(props: {
         >
           <Avatar size={props.size ?? 16} src={avatar(creator())} />
           <span>
-            <Trans>
-              by <bdi>{creatorName(creator())}</bdi>
-            </Trans>
+            <Show
+              when={!props.plain}
+              fallback={<bdi>{creatorName(creator())}</bdi>}
+            >
+              <Trans>
+                by <bdi>{creatorName(creator())}</bdi>
+              </Trans>
+            </Show>
           </span>
           <Show when={props.verbose && creator().verified}>
             <Verified title={t`Verified creator`}>

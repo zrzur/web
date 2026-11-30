@@ -1,17 +1,21 @@
-import { For, Show, createMemo, createSignal } from "solid-js";
+import {
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { type CommunityItem } from "@revolt/app/interface/settings/user/profile/communityApi";
 import { useNameFontLabel } from "@revolt/app/interface/settings/user/profile/styleLabels";
-import { useClient } from "@revolt/client";
-import { LineTabs } from "@revolt/ui";
-import { userStyleOf } from "@revolt/ui/components/features/profiles/userStyle";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { FlockStage } from "./FlockStage";
-import { StyleCard, useVibeText } from "./Looks";
+import { useVibeText } from "./Looks";
 import {
   Wall,
   WallEmpty,
@@ -37,25 +41,33 @@ export function DesignsHome(props: {
   version: number;
   onOpen: (item: CommunityItem) => void;
   onDesign: (slug: string) => void;
-  onMaker: (id: string) => void;
   /** the frame guide; only while creators' frames are open */
 }) {
   const { t } = useLingui();
   const vibeText = useVibeText();
 
   const [mood, setMood] = createSignal<string>();
-  const [sort, setSort] = createSignal<"popular" | "new">("popular");
+  // the most worn first; no sort to pick (owner, 2026-11-30: the two
+  // buttons were not needed)
+  const sort = () => "popular" as const;
   // designs joining, changing and leaving arrive live: no asking again
   const community = useCommunity(() => ({
     query: props.query,
     sort: sort(),
   }));
-  const tiles = useGalleryTiles({
-    filter: () => props.filter,
-    mood,
-    query: () => props.query,
-    community,
-  });
+  // every kind opened keeps its wall, hidden while another is shown: a
+  // kind seen before comes back as it was, its tiles and pictures already
+  // there, never built again (owner, 2026-11-30: "it refreshes every time")
+  const [visited, setVisited] = createSignal<WallFilter[]>([props.filter]);
+  createEffect(
+    on(
+      () => props.filter,
+      (filter) =>
+        setVisited((list) =>
+          list.includes(filter) ? list : [...list, filter],
+        ),
+    ),
+  );
   // the wall waits for the first page from the server (its shapes show
   // meanwhile): drawn from the looks first, it was drawn a second time,
   // reshuffled, when the community's arrived
@@ -63,18 +75,18 @@ export function DesignsHome(props: {
     (seen) => seen || !community.loading(),
     false,
   );
-  const quiet = () => props.filter === "all" && !props.query.trim() && !mood();
+  // the sky steps aside for a search only: a kind keeps it, and the page
+  // stays where it is (it jumped up by the sky's height on every kind)
+  const quiet = () => !props.query.trim();
 
   const kinds = (): { id: WallFilter; label: string }[] => [
     { id: "all", label: t`Everything` },
-    { id: "looks", label: t`Looks` },
     { id: "decorations", label: t`Decorations` },
     { id: "nameplates", label: t`Nameplates` },
     { id: "effects", label: t`Effects` },
     { id: "frames", label: t`Frames` },
     { id: "colours", label: t`Colours` },
     { id: "name", label: t`Name` },
-    { id: "community", label: t`Community` },
   ];
 
   return (
@@ -101,7 +113,8 @@ export function DesignsHome(props: {
 
       <Layout>
         <div>
-          <Kinds aria-label={t`Kinds of designs`}>
+          {/* where the gallery starts: "Your look" beside it starts here too */}
+          <Kinds aria-label={t`Kinds of designs`} data-designs-start>
             <For each={kinds()}>
               {(kind) => (
                 <button
@@ -131,65 +144,85 @@ export function DesignsHome(props: {
                 </button>
               )}
             </Show>
-            <Show when={community.items().length > 1}>
-              <SortSpot>
-                <LineTabs
-                  aria-label={t`Sort`}
-                  value={sort()}
-                  onChange={setSort}
-                  options={[
-                    { value: "popular", label: t`Most worn` },
-                    { value: "new", label: t`Newest` },
-                  ]}
-                />
-              </SortSpot>
-            </Show>
           </Kinds>
 
-          <Show
-            when={firstPage() && tiles().length}
-            fallback={
-              <Show when={!community.loading()} fallback={<WallHolders />}>
-                <WallEmpty
-                  failed={community.failed()}
-                  waiting={
-                    CREATORS_ONLY.includes(props.filter) && !props.query.trim()
-                  }
-                  onRetry={community.retry}
-                  onClear={() => {
-                    props.onQuery("");
-                    setMood(undefined);
-                    props.onFilter("all");
-                  }}
-                />
-              </Show>
-            }
-          >
-            <Wall
-              tiles={tiles()}
-              more={community.more()}
-              loading={community.loading()}
-              onMore={community.next}
-              onOpen={props.onOpen}
-              onDesign={props.onDesign}
-              onMaker={props.onMaker}
-              onMood={(next) => {
-                setMood(next);
-                props.onFilter("all");
-              }}
-            />
-          </Show>
+          <For each={visited()}>
+            {(filter) => (
+              <KindWall
+                filter={filter}
+                shown={filter === props.filter}
+                mood={mood}
+                query={props.query}
+                community={community}
+                firstPage={firstPage()}
+                onOpen={props.onOpen}
+                onDesign={props.onDesign}
+                onClear={() => {
+                  props.onQuery("");
+                  setMood(undefined);
+                  props.onFilter("all");
+                }}
+                onMood={(next) => {
+                  setMood(next);
+                  props.onFilter("all");
+                }}
+              />
+            )}
+          </For>
         </div>
       </Layout>
     </>
   );
 }
 
-/** Your profile card as it is now */
-export function WornCard() {
-  const client = useClient();
-  const worn = () => userStyleOf(client().user) ?? {};
-  return <StyleCard style={worn()} />;
+/** One kind's wall, kept while another kind is shown */
+function KindWall(props: {
+  filter: WallFilter;
+  shown: boolean;
+  mood: () => string | undefined;
+  query: string;
+  community: ReturnType<typeof useCommunity>;
+  firstPage: boolean;
+  onOpen: (item: CommunityItem) => void;
+  onDesign: (slug: string) => void;
+  onClear: () => void;
+  onMood: (mood: string) => void;
+}) {
+  const tiles = useGalleryTiles({
+    filter: () => props.filter,
+    mood: props.mood,
+    query: () => props.query,
+    community: props.community,
+  });
+  return (
+    <div style={{ display: props.shown ? "contents" : "none" }}>
+      <Show
+        when={props.firstPage && tiles().length}
+        fallback={
+          <Show when={!props.community.loading()} fallback={<WallHolders />}>
+            <WallEmpty
+              failed={props.community.failed()}
+              waiting={
+                CREATORS_ONLY.includes(props.filter) && !props.query.trim()
+              }
+              onRetry={props.community.retry}
+              onClear={props.onClear}
+            />
+          </Show>
+        }
+      >
+        <Wall
+          tiles={tiles()}
+          more={props.community.more()}
+          loading={props.community.loading()}
+          onMore={props.community.next}
+          onOpen={props.onOpen}
+          onDesign={props.onDesign}
+          onMood={props.onMood}
+        />
+      </Show>
+    </div>
+  );
 }
 
 /**
@@ -231,6 +264,11 @@ const Layout = styled("div", {
 });
 
 /** the kinds as big words: the current one lit, the rest in the dark */
+/**
+ * Every kind at a glance: words on the page itself, no boxes round them
+ * (owner, 2026-11-30: they were nicer on one level), wrapping onto a second
+ * line where the row is short, so none is ever out of sight past its end.
+ */
 const Kinds = styled("nav", {
   base: {
     position: "sticky",
@@ -242,15 +280,15 @@ const Kinds = styled("nav", {
     "@media (max-width: 899px)": { top: 0 },
     zIndex: 3,
     display: "flex",
-    gap: "4px 24px",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "0 24px",
     minWidth: 0,
     marginBlock: "8px 0",
     paddingBlock: "4px",
-    overflowX: "auto",
-    scrollbarWidth: "none",
     background: "var(--z-designs-page)",
-    "&::-webkit-scrollbar": { display: "none" },
     "& > button": {
+      position: "relative",
       flexShrink: 0,
       display: "inline-flex",
       alignItems: "center",
@@ -261,8 +299,8 @@ const Kinds = styled("nav", {
       background: "none",
       color: "var(--z-fg-muted)",
       font: "inherit",
-      fontSize: "22px",
-      lineHeight: "30px",
+      fontSize: "20px",
+      lineHeight: "28px",
       fontWeight: 700,
       whiteSpace: "nowrap",
       cursor: "pointer",
@@ -274,30 +312,31 @@ const Kinds = styled("nav", {
         outlineOffset: "2px",
         borderRadius: "6px",
       },
+      // the kind shown: bright, with a short mark under it
+      "&[aria-current]::after": {
+        content: '""',
+        position: "absolute",
+        insetInline: 0,
+        bottom: "4px",
+        height: "3px",
+        borderRadius: "999px",
+        background: "var(--z-designs-pink)",
+      },
       // a short word ("All") still gets a 44 px target, as on Discover
       _phone: {
-        fontSize: "18px",
-        lineHeight: "26px",
+        fontSize: "17px",
+        lineHeight: "24px",
         minWidth: "44px",
         justifyContent: "center",
       },
     },
     "& > button[aria-current]": { color: "var(--z-fg-primary)" },
+    // a phone: the words may take two lines, too much to keep over the
+    // designs; they scroll away with the page
     _phone: {
+      position: "relative",
       top: 0,
-      marginInline: "-16px",
-      paddingInline: "16px",
-      gap: "16px",
+      gap: "0 16px",
     },
-  },
-});
-
-/** the order sits at the far end of the same row, never a row of its own */
-const SortSpot = styled("div", {
-  base: {
-    flexShrink: 0,
-    alignSelf: "center",
-    marginInlineStart: "auto",
-    _phone: { "& button": { minHeight: "44px" } },
   },
 });

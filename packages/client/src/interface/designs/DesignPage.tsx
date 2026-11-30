@@ -28,7 +28,6 @@ import {
   communityApi,
   communityFramesOpen,
   fetchPrivateImage,
-  hasOpenPage,
   mayDeleteAny,
 } from "@revolt/app/interface/settings/user/profile/communityApi";
 import { useStyleLabels } from "@revolt/app/interface/settings/user/profile/styleLabels";
@@ -78,7 +77,6 @@ export function DesignPage(props: {
   base: string;
   /** open the wall on one kind of design */
   onRoom: (tab: WallFilter) => void;
-  onCreator: (id: string) => void;
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
@@ -524,19 +522,8 @@ export function DesignPage(props: {
                             <Trans>Made by</Trans>
                           </dt>
                           <dd>
-                            <Show
-                              when={hasOpenPage(creator())}
-                              fallback={
-                                <CreatorChip creator={creator()} size={22} />
-                              }
-                            >
-                              <button
-                                type="button"
-                                onClick={() => props.onCreator(creator()._id)}
-                              >
-                                <CreatorChip creator={creator()} size={22} />
-                              </button>
-                            </Show>
+                            {/* their name opens their profile */}
+                            <CreatorChip creator={creator()} size={22} plain />
                           </dd>
                         </>
                       )}
@@ -549,12 +536,8 @@ export function DesignPage(props: {
                         <Trans>The Zrzur team</Trans>
                       </dd>
                     </Show>
-                    <dt>
-                      <Trans>Link</Trans>
-                    </dt>
-                    <dd dir="ltr">
-                      {pageUrl(item()).replace(/^https?:\/\//, "")}
-                    </dd>
+                    {/* no raw address: it broke in the middle of its id,
+                        and Copy link below does what it was for */}
                   </Details>
 
                   <Show when={!unpublished(item())}>

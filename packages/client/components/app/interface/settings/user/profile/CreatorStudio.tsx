@@ -335,6 +335,13 @@ export function CreatorStudio(props: {
             onOpen={(item) => go({ view: "design", id: item._id })}
             onEdit={(item) => go({ view: "edit", id: item._id })}
             searchRef={(input) => (search = input)}
+            onRemoved={(ids) => {
+              mutate((list) =>
+                (list ?? []).filter((item) => !ids.includes(item._id)),
+              );
+              // the design limit counts fewer now
+              access.refresh();
+            }}
           />
         </Match>
       </Switch>

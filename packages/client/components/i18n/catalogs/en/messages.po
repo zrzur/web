@@ -35771,3 +35771,98 @@ msgstr "The person responsible for a verified bot must be 16 or older."
 #: components/i18n/errors.tsx
 msgid "Only people who declared they are 16 or over can be creators."
 msgstr "Only people who declared they are 16 or over can be creators."
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "{0}–{1} s"
+msgstr "{0}–{1} s"
+
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "Flashes here, {0}"
+msgstr "Flashes here, {0}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Checking for flashes: {0} of {1}"
+msgstr "Checking for flashes: {0} of {1}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Reading {0} of {1}…"
+msgstr "Reading {0} of {1}…"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "PNG, animated PNG, GIF, WebP or WebM (video)"
+msgstr "PNG, animated PNG, GIF, WebP or WebM (video)"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "No designs in this ZIP. Use PNG, GIF, WebP or WebM files."
+msgstr "No designs in this ZIP. Use PNG, GIF, WebP or WebM files."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "What happens to these designs?"
+msgstr "What happens to these designs?"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Keep as drafts"
+msgstr "Keep as drafts"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Only you see them. Publish them later from the studio."
+msgstr "Only you see them. Publish them later from the studio."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "For everyone to use. You confirm your rights below."
+msgstr "For everyone to use. You confirm your rights below."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Making videos into pictures: {0} of {1}"
+msgstr "Making videos into pictures: {0} of {1}"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Making the video into a picture…"
+msgstr "Making the video into a picture…"
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "This video can't be read. Export it again as a VP8 or VP9 WebM."
+msgstr "This video can't be read. Export it again as a VP8 or VP9 WebM."
+
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+msgid "Too large, even at a lower quality. Make it shorter or smaller."
+msgstr "Too large, even at a lower quality. Make it shorter or smaller."
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Clear selection"
+msgstr "Clear selection"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Delete for good"
+msgstr "Delete for good"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Select {0}"
+msgstr "Select {0}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}"
+msgstr "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "They and their images are deleted for good. They leave Designs, and everyone wearing them loses them. This can't be undone."
+msgstr "They and their images are deleted for good. They leave Designs, and everyone wearing them loses them. This can't be undone."
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {# person wears them now.} other {# people wear them now.}}"
+msgstr "{0, plural, one {# person wears them now.} other {# people wear them now.}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Deleting {0} of {1}…"
+msgstr "Deleting {0} of {1}…"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}"
+msgstr "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "A shorter profile shows less here"
+msgstr "A shorter profile shows less here"
+
+#: components/app/interface/settings/user/profile/studio/StudioHome.tsx
+msgid "Avatar right to left"
+msgstr "Avatar right to left"

@@ -353,18 +353,33 @@ export function ChatScene(props: { style: UserStyle }) {
 /** What a style looks like in a member list: your own row, on its own */
 export function MembersScene(props: { style: UserStyle }) {
   const { t } = useLingui();
+  const cast = useCast();
   return (
-    <Panel>
+    // the width of a server's member list: the plate is stretched to its
+    // row, so a wider list drew it long and thin (owner, 2026-11-30)
+    <Panel class={memberListWidth}>
       <PanelBar>
         <Icon name="users-three" size={16} />
         <span>{t`Online`}</span>
       </PanelBar>
       <Rows>
+        <ListMember style={{}} other={cast.all()[1]} />
         <ListMember style={props.style} />
+        <ListMember style={{}} other={cast.all()[2]} />
       </Rows>
     </Panel>
   );
 }
+
+/**
+ * Exactly as wide as a server's member list (MemberSidebar), never wider
+ * than the room it has, in the middle of it
+ */
+export const memberListWidth = css({
+  width: "var(--z-member-width, var(--layout-width-member-sidebar, 240px))",
+  maxWidth: "100%",
+  marginInline: "auto",
+});
 
 const Blank = styled("span", {
   base: {
@@ -426,8 +441,8 @@ const Rows = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
-    padding: "8px",
+    gap: "2px",
+    paddingBlock: "8px",
   },
 });
 

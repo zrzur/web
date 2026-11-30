@@ -1,8 +1,11 @@
-import { JSX, Show } from "solid-js";
+import { JSX, Show, createResource, onCleanup } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { useClient } from "@revolt/client";
+import { useInstance } from "@revolt/instance";
+import { effectStillUrl } from "@revolt/ui/components/features/profiles/userStyleExtras";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -11,11 +14,14 @@ import {
   EffectArt,
   NameplateArt,
 } from "../CommunityParts";
-import type {
-  CommunityItem,
-  CommunityKind,
-  CommunityStatus,
+import {
+  type CommunityItem,
+  type CommunityKind,
+  type CommunityStatus,
+  fetchPrivateImage,
 } from "../communityApi";
+
+import type { FlashResult } from "./flashCheck";
 
 /** The studio's words for states, types and history entries */
 export function useStudioWords() {
@@ -77,6 +83,30 @@ export function Thumb(props: {
 }) {
   const file = () =>
     props.item.status === "Published" ? props.item.pending?.file : undefined;
+  // an effect plays once and is gone: the list showed an empty card. Its
+  // still frame stays (a draft's comes with the session, as its file does)
+  const client = useClient();
+  const instance = useInstance();
+  const stillSource = () =>
+    props.item.kind === "Effect" && instance?.mediaUrl
+      ? effectStillUrl(instance.mediaUrl, (file() ?? props.item.file)._id)
+      : undefined;
+  const isPublic = () =>
+    !props.private && props.item.status === "Published" && !file();
+  const [privateStill] = createResource(
+    () => (!isPublic() ? stillSource() : undefined),
+    (source) => fetchPrivateImage(client(), source).catch(() => ""),
+  );
+  onCleanup(() => {
+    const value = privateStill();
+    if (value) URL.revokeObjectURL(value);
+  });
+  const still = () =>
+    isPublic()
+      ? stillSource()
+      : privateStill.loading
+        ? undefined
+        : privateStill() || undefined;
   return (
     <ThumbBox data-kind={props.item.kind} data-large={props.large}>
       <CommunityImage item={props.item} file={file()} private={props.private}>
@@ -89,7 +119,7 @@ export function Thumb(props: {
               size={props.large ? 96 : 32}
             />
           ) : props.item.kind === "Effect" ? (
-            <EffectArt url={url} label={props.item.name} />
+            <EffectArt url={url} still={still()} label={props.item.name} />
           ) : (
             <NameplateArt
               url={url}
@@ -369,5 +399,119 @@ const CalloutBox = styled("div", {
       overflowWrap: "anywhere",
     },
     _phone: { padding: "16px", "& > button": { minHeight: "44px" } },
+  },
+});
+
+/**
+ * A moving picture with where it flashes marked on it: a dashed box round
+ * the flashing part and, on it, when (owner, 2026-11-30: the flash check
+ * says exactly where and when). The box is the media server's own grid.
+ */
+export function FlashSpot(props: {
+  url: string;
+  width: number;
+  height: number;
+  flash: FlashResult;
+  /** a WebM, not a picture */
+  video?: boolean;
+}) {
+  const { t } = useLingui();
+  const number = (value: number) =>
+    new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(
+      value,
+    );
+  const when = () => t`${number(props.flash.from)}–${number(props.flash.to)} s`;
+  return (
+    <Spot
+      data-over={props.flash.over ? "" : undefined}
+      data-testid="flash-spot"
+      style={{
+        "aspect-ratio": `${props.width} / ${props.height}`,
+        // a tall picture fills the height of its box, a wide one the width
+        ...(props.height > props.width
+          ? { height: "100%", width: "auto" }
+          : { width: "100%", height: "auto" }),
+      }}
+    >
+      <Show
+        when={props.video}
+        fallback={<img src={props.url} alt="" draggable={false} />}
+      >
+        <video src={props.url} muted loop autoplay playsinline />
+      </Show>
+      <Show when={props.flash.box}>
+        {(box) => (
+          <span
+            data-mark
+            role="img"
+            aria-label={t`Flashes here, ${when()}`}
+            style={{
+              left: `${box().x * 100}%`,
+              top: `${box().y * 100}%`,
+              width: `${box().width * 100}%`,
+              height: `${box().height * 100}%`,
+            }}
+          >
+            <b dir="ltr">
+              <Icon name="lightning" size={12} />
+              {when()}
+            </b>
+          </span>
+        )}
+      </Show>
+    </Spot>
+  );
+}
+
+const Spot = styled("div", {
+  base: {
+    position: "relative",
+    width: "100%",
+    maxWidth: "100%",
+    maxHeight: "100%",
+    marginInline: "auto",
+    // the picture's own place in this box: the mark is laid over it
+    direction: "ltr",
+    "& > img, & > video": {
+      display: "block",
+      width: "100%",
+      height: "100%",
+      objectFit: "fill",
+    },
+    "& > [data-mark]": {
+      position: "absolute",
+      boxSizing: "border-box",
+      minWidth: "8px",
+      minHeight: "8px",
+      border: "2px dashed var(--z-warning, #f5a524)",
+      borderRadius: "4px",
+      background:
+        "color-mix(in srgb, var(--z-warning, #f5a524) 18%, transparent)",
+      boxShadow: "0 0 0 1px rgb(0 0 0 / 0.5)",
+      pointerEvents: "none",
+      "--mark": "var(--z-warning, #f5a524)",
+    },
+    "&[data-over] > [data-mark]": {
+      borderColor: "var(--z-danger)",
+      background: "color-mix(in srgb, var(--z-danger) 18%, transparent)",
+      "--mark": "var(--z-danger)",
+    },
+    "& b": {
+      position: "absolute",
+      insetBlockStart: "2px",
+      insetInlineStart: "2px",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "3px",
+      padding: "1px 5px",
+      borderRadius: "4px",
+      background: "var(--mark)",
+      color: "#fff",
+      fontSize: "11px",
+      lineHeight: "16px",
+      fontWeight: 700,
+      whiteSpace: "nowrap",
+      "--z-icon-color": "currentColor",
+    },
   },
 });

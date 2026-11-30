@@ -19,8 +19,7 @@ import {
 } from "@revolt/ui/components/features/profiles/WornPreviews";
 
 import { loaded } from "@revolt/common/lib/loaded";
-import { type CommunityItem, communityApi, hasOpenPage } from "./communityApi";
-import { useCreatorProfile } from "./creatorProfile";
+import { type CommunityItem, communityApi } from "./communityApi";
 
 /**
  * "Their creations" on a profile: a row of equal tiles with the design's real
@@ -40,7 +39,6 @@ export default function CommunityCreations(props: {
   const navigate = useNavigate();
   const client = useClient();
 
-  const page = useCreatorProfile(() => props.userId);
   const creations = useQuery(() => ({
     queryKey: ["community-creations", props.userId],
     queryFn: () =>
@@ -48,7 +46,6 @@ export default function CommunityCreations(props: {
   }));
   // never `.data`: a pending read suspends the page (common/lib/loaded.ts)
   const items = () => loaded(creations) ?? [];
-  const openPage = () => hasOpenPage(page()?.creator);
   const [all, setAll] = createSignal(false);
   const wearer = () => props.wearer;
 
@@ -57,9 +54,10 @@ export default function CommunityCreations(props: {
     props.onLeave?.();
   }
 
+  // all of them here, on the profile: creators have no page of their own
+  // in Designs any more (owner, 2026-11-30)
   function more() {
-    if (openPage()) go(`/designs/creator/${props.userId}`);
-    else setAll(!all());
+    setAll(!all());
   }
 
   /**
@@ -125,7 +123,6 @@ export default function CommunityCreations(props: {
           <ProfileTilesMore
             count={items().length}
             open={all()}
-            leaves={openPage()}
             onPress={more}
           />
         }
