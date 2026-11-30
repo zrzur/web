@@ -35901,3 +35901,7 @@ msgstr "Yes, withdraw"
 #: components/modal/modals/PromoteServer.tsx
 msgid "How long"
 msgstr "How long"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
+msgstr "{feathers, plural, one {# Feather} other {# Feathers}}"

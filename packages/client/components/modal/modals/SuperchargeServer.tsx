@@ -6,7 +6,7 @@ import {
   createSignal,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { isolate } from "@revolt/common/lib/isolate";
 import { styled } from "styled-system/jsx";
 
@@ -132,6 +132,21 @@ export function SuperchargeServerModal(
       ),
     );
 
+  // once, when the window opens: a light runs along the gold of the track
+  const sheen = (element: HTMLElement) => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const rtl = getComputedStyle(document.documentElement).direction === "rtl";
+    requestAnimationFrame(() =>
+      element.animate?.(
+        [
+          { transform: `translateX(${rtl ? 120 : -120}%)` },
+          { transform: `translateX(${rtl ? -120 : 120}%)` },
+        ],
+        { duration: 1400, delay: 350, easing: "ease-out", fill: "forwards" },
+      ),
+    );
+  };
+
   const stream = (resolution: number[], fps: number) =>
     `${resolution[1]}p${fps}`;
 
@@ -186,7 +201,9 @@ export function SuperchargeServerModal(
         <Track>
           <TrackFill
             style={{ width: `${Math.min(100, (count() / top()) * 100)}%` }}
-          />
+          >
+            <i ref={sheen} aria-hidden="true" />
+          </TrackFill>
           <For each={levels()}>
             {(entry) => (
               <Marker
@@ -208,7 +225,12 @@ export function SuperchargeServerModal(
 
         <Tally>
           <strong>
-            <Trans>{count()} Wings</Trans>
+            {(() => {
+              const feathers = count();
+              return (
+                <Plural value={feathers} one="# Feather" other="# Feathers" />
+              );
+            })()}
           </strong>
           <Show
             when={next()}
@@ -562,6 +584,15 @@ const TrackFill = styled("div", {
     background: "var(--z-wings-gradient)",
     boxShadow: "0 0 10px rgb(255 255 255 / 70%)",
     transition: "width .5s ease",
+    overflow: "hidden",
+    // light runs along the gold once when the window opens (sheen())
+    "& > i": {
+      position: "absolute",
+      inset: 0,
+      background:
+        "linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 75%) 50%, transparent 80%)",
+      transform: "translateX(-120%)",
+    },
     "&:dir(rtl)": {
       background: "var(--z-wings-gradient)",
     },
@@ -599,6 +630,9 @@ const Marker = styled("div", {
         "0 0 0 4px rgb(255 255 255 / 14%), 0 6px 16px color-mix(in srgb, var(--z-wings) 55%, transparent)",
       "--z-feather-cut":
         "color-mix(in srgb, var(--z-wings-deep) 60%, transparent)",
+    },
+    "&[data-reached=true] > i": {
+      filter: "drop-shadow(0 1px 0 rgb(255 255 255 / 55%))",
     },
     "& > span": {
       position: "absolute",
@@ -678,7 +712,13 @@ const GiveButton = styled("button", {
     "--z-feather-cut":
       "color-mix(in srgb, var(--z-wings-deep) 55%, transparent)",
     "& small": { fontSize: "13px", fontWeight: 700, opacity: 0.95 },
+    "& > svg": { transition: "transform .25s ease" },
     "&:hover:not(:disabled)": { filter: "brightness(1.07)" },
+    "&:hover:not(:disabled) > svg": { transform: "translateY(-2px) rotate(-12deg)" },
+    "@media (prefers-reduced-motion: reduce)": {
+      "& > svg": { transition: "none" },
+      "&:hover:not(:disabled) > svg": { transform: "none" },
+    },
     "&:active:not(:disabled)": { transform: "translateY(1px)" },
     "&:disabled": { opacity: 0.6, cursor: "default" },
   },

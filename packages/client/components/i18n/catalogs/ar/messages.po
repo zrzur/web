@@ -35898,3 +35898,7 @@ msgstr "نعم، انسحب"
 #: components/modal/modals/PromoteServer.tsx
 msgid "How long"
 msgstr "المدة"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
+msgstr "{feathers, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}"
