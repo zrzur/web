@@ -450,7 +450,7 @@ const PinkButton = styled("button", {
     height: "38px",
     padding: "0 18px",
     border: "none",
-    borderRadius: "10px",
+    borderRadius: "var(--z-radius)",
     fontSize: "14px",
     fontWeight: 600,
     color: "#fff",
@@ -760,7 +760,7 @@ const YearLine = styled("span", {
 const Saving = styled("b", {
   base: {
     padding: "1px 7px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     fontSize: "11px",
     fontWeight: 800,
     color: "#fff",
