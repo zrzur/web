@@ -1234,6 +1234,8 @@ const LinkList = styled("ul", {
 const InlineLink = styled("button", {
   base: {
     all: "unset",
+    // the phone tap area (styles.css ::after) stays inside the button
+    position: "relative",
     cursor: "pointer",
     color: "var(--z-accent-text, var(--z-accent))",
     fontWeight: 600,

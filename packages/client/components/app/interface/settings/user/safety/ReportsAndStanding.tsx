@@ -662,6 +662,8 @@ const List = styled("div", {
 const MoreButton = styled("button", {
   base: {
     all: "unset",
+    // the phone tap area (styles.css ::after) stays inside the button
+    position: "relative",
     cursor: "pointer",
     padding: "12px 16px",
     fontSize: "13px",

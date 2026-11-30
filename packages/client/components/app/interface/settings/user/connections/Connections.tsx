@@ -738,6 +738,8 @@ const Footer = styled("div", {
 const GamesToggle = styled("button", {
   base: {
     all: "unset",
+    // the phone tap area (styles.css ::after) stays inside the button
+    position: "relative",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
