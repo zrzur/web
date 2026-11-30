@@ -90,7 +90,7 @@ export function ChangeRequests() {
                 flexDirection: "column",
                 gap: "8px",
                 padding: "16px",
-                borderRadius: "12px",
+                borderRadius: "var(--z-shape-card)",
                 background: "var(--md-sys-color-surface-container-high)",
               })}
             >

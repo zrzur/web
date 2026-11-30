@@ -8,6 +8,7 @@ A bot sees what members of the same server see: username, display name, avatar, 
 
 - `GET /users/{target}` returns a user the bot can see (it shares a server or a DM with them).
 - `GET /users/{target}/profile` may be refused (`403`) when the profile is not visible to the bot.
+- A person can keep their profile, and what they have in common with others, to friends or to themselves. Then `GET /users/{target}/profile` answers an empty profile (every section hidden) and `GET /users/{target}/mutual` empty lists. Bots are never friends, so they get the empty answer whenever a person narrowed it.
 - Friends and blocks are for people only. Every friend and block endpoint refuses bots with `IsBot`.
 - `official` marks an account Zrzur runs, and `official_names` holds its name per language (`ar`, `en`, `de`, with `display_name` as the fallback). `official_bot` marks a bot Zrzur runs itself. Replying to, reacting to, pinning or reporting an official account returns `403 OfficialAccount`.
 

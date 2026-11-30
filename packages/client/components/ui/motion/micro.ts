@@ -1,8 +1,8 @@
 /**
  * Small one-off movements on a single element (a count rolling, an emoji
  * popping, the send arrow flying), played with the Web Animations API. They
- * stay still where the person asked for less motion, and do nothing where
- * the browser can't animate.
+ * stay still when Animations are off, where the person asked for less
+ * motion, and where the browser can't animate.
  */
 const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
 
@@ -10,13 +10,28 @@ const stillScreen = () =>
   typeof matchMedia === "function" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * Whether the app's Animations setting lets small movements play. The
+ * Motion store binds it; until then (and in tests) only the device decides.
+ */
+let allowed: () => boolean = () => true;
+
+export function bindMicroMotion(check: () => boolean) {
+  allowed = check;
+}
+
 export function playMicro(
   element: Element | undefined,
   frames: Keyframe[],
   duration: number,
   easing = EASE,
 ) {
-  if (!element || typeof element.animate !== "function" || stillScreen())
+  if (
+    !element ||
+    typeof element.animate !== "function" ||
+    stillScreen() ||
+    !allowed()
+  )
     return;
   element.animate(frames, { duration, easing, fill: "both" });
 }

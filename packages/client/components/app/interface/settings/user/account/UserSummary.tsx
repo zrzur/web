@@ -82,7 +82,7 @@ const Card = styled("section", {
     // (owner, 2026-11-17: one box look everywhere)
     _phone: {
       border: "none",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-card)",
       boxShadow: "none",
       background:
         "var(--z-sheet-group, color-mix(in srgb, var(--z-fg-primary) 5%, transparent))",

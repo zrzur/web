@@ -228,7 +228,6 @@ export function GameKeysOptions() {
 
   return (
     <SettingsSection
-      title={<Trans>Keys that work in games</Trans>}
       description={
         <Show
           when={bridge}
@@ -534,7 +533,7 @@ const Cap = styled("kbd", {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: "8px",
+    borderRadius: "var(--z-radius)",
     background: "var(--z-card-bg, var(--md-sys-color-surface-container-high))",
     border:
       "1px solid var(--z-border-subtle, var(--md-sys-color-outline-variant))",

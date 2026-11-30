@@ -65,6 +65,7 @@ import { MyData } from "./user/myData/MyData";
 import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
 import { PluginsPage } from "./user/plugins";
+import { PrivacySettings } from "./user/Privacy";
 import { EditProfile } from "./user/profile";
 import {
   ReportsAndStanding,
@@ -97,6 +98,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
     // pages under Contact support: a new ticket, or one ticket by its id
     if (key === "support/new")
       return (<Trans>Write to support</Trans>) as unknown as string;
+    if (key === "support/new/feature")
+      return (<Trans>Suggest a feature</Trans>) as unknown as string;
     if (key.startsWith("support/"))
       return (<TicketTitle id={key.slice(8)} />) as unknown as string;
 
@@ -150,6 +153,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             ]}
           />
         );
+      case "privacy":
+        return <PrivacySettings />;
       case "sessions":
         return <Sessions />;
       case "connected-apps":
@@ -191,6 +196,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <ContactSupport />;
       case "support/new":
         return <NewTicketPage />;
+      case "support/new/feature":
+        return <NewTicketPage category="feature" />;
       case "plus":
       case "subscriptions":
         return billingAvailable() ? (
@@ -223,8 +230,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         return <SaveDataSettings />;
       default:
         // one support ticket: support/<its id>
-        if (id?.startsWith("support/"))
-          return <TicketPage id={id.slice(8)} />;
+        if (id?.startsWith("support/")) return <TicketPage id={id.slice(8)} />;
         return null;
     }
   },
@@ -257,7 +263,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         <Column gap="none">
           <Text class="label">
             <span class={css({ userSelect: "none", fontWeight: "bold" })}>
-              <Trans>Zrzur</Trans> <Trans>Version:</Trans>
+              <Trans>App version:</Trans>
             </span>{" "}
             <bdi
               dir="ltr"
@@ -272,7 +278,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             {(build) => (
               <Text class="label">
                 <span class={css({ userSelect: "none", fontWeight: "bold" })}>
-                  <Trans>Server</Trans> <Trans>Version:</Trans>
+                  <Trans>Server version:</Trans>
                 </span>{" "}
                 <a
                   href={build().sourceUrl}
@@ -374,6 +380,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               id: "profile",
               icon: <MdAccountCircle {...iconSize(20)} />,
               title: <Trans>Profile</Trans>,
+            },
+            {
+              // who can reach you and who sees what of you
+              id: "privacy",
+              icon: <Icon name="lock-simple" size={20} />,
+              title: <Trans>Privacy</Trans>,
             },
             {
               // a tab of Profile

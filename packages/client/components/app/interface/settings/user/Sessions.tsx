@@ -21,6 +21,7 @@ import {
   Button,
   CircularProgress,
   Column,
+  IconButton,
   Row,
   SettingsRow,
   SettingsSection,
@@ -187,13 +188,23 @@ function ManageCurrentSession(props: { otherSessions: Accessor<Session[]> }) {
   );
 }
 
-/** Rename and log out, as buttons in the row like the other pages */
+/**
+ * Rename as a quiet pencil, log out as the one button: a long list of
+ * devices stays calm
+ */
 function SessionActions(props: { onRename: () => void; onLogOut: () => void }) {
+  const { t } = useLingui();
   return (
-    <Row gap="sm">
-      <Button size="sm" variant="text" onPress={props.onRename}>
-        <Trans>Rename</Trans>
-      </Button>
+    <Row gap="sm" align>
+      <IconButton
+        variant="toolbar"
+        size="xs"
+        aria-label={t`Rename`}
+        onPress={props.onRename}
+        use:floating={{ tooltip: { placement: "top", content: t`Rename` } }}
+      >
+        <Icon name="pencil-simple" size={18} />
+      </IconButton>
       <Button size="sm" variant="tonal" onPress={props.onLogOut}>
         <Trans>Log out</Trans>
       </Button>

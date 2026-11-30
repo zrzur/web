@@ -194,10 +194,16 @@ export function ContactSupport() {
 }
 
 /** What a new ticket holds and how it is sent */
-function createTicketDraft(props: { onDone: (id: string) => void }) {
+function createTicketDraft(props: {
+  onDone: (id: string) => void;
+  category?: Category;
+}) {
   const client = useClient();
   const describeError = useError();
-  const [category, setCategory] = createSignal<Category>("account");
+  const [category, setCategory] = createSignal<Category>(
+    // eslint-disable-next-line solid/reactivity
+    props.category ?? "account",
+  );
   const [subject, setSubject] = createSignal("");
   const [body, setBody] = createSignal("");
   const [busy, setBusy] = createSignal(false);
@@ -241,12 +247,19 @@ function createTicketDraft(props: { onDone: (id: string) => void }) {
   };
 }
 
-/** "Write to support" as its own settings page (support/new) */
-export function NewTicketPage() {
+/**
+ * "Write to support" as its own settings page (support/new); a feature
+ * suggestion from Feedback starts on its topic (support/new/feature)
+ */
+export function NewTicketPage(props: { category?: Category }) {
   const { t } = useLingui();
   const { navigate } = useSettingsNavigation();
   const categoryName = useCategoryName();
-  const draft = createTicketDraft({ onDone: (id) => navigate(ticketPage(id)) });
+  const draft = createTicketDraft({
+    onDone: (id) => navigate(ticketPage(id)),
+    // eslint-disable-next-line solid/reactivity
+    category: props.category,
+  });
 
   return (
     <form onSubmit={(e) => void draft.submit(e)}>

@@ -31,7 +31,6 @@ import { useSettingsNavigation } from "../Settings";
 
 import { AgeSettings, ChangeRequests, UserSummary } from "./account/index";
 import { type RawApi, fetchDataExport } from "./myData/api";
-import { PrivacySection } from "./Privacy";
 import { StreamerModeSection } from "./StreamerMode";
 
 /**
@@ -52,7 +51,6 @@ export function MyAccount() {
       />
       <ChangeRequests />
       <EditAccount />
-      <PrivacySection />
       <StreamerModeSection />
       <Security />
       <ManageAccount />
@@ -174,7 +172,7 @@ function Security() {
   async function setupAuthenticatorApp() {
     const ticket = await mfaFlow(mfa.data!);
     if (!ticket) {
-      snackbar.show({ message: t`MFA setup canceled.` });
+      snackbar.show({ message: t`Two-factor setup cancelled.` });
       return;
     }
     const secret = await ticket!.generateAuthenticatorSecret();
@@ -187,11 +185,11 @@ function Security() {
       );
 
       if (!enabled) {
-        snackbar.show({ message: t`MFA setup canceled.` });
+        snackbar.show({ message: t`Two-factor setup cancelled.` });
       }
     } catch (err) {
       if (err === "MFACancelled") {
-        snackbar.show({ message: t`MFA setup canceled.` });
+        snackbar.show({ message: t`Two-factor setup cancelled.` });
         return;
       }
 
@@ -369,8 +367,8 @@ function ManageAccount() {
         title={<Trans>Disable account</Trans>}
         description={
           <Trans>
-            You won't be able to access your account unless you contact support
-            - however, your data will not be deleted.
+            You can't sign in until support turns your account back on. Your
+            data is kept.
           </Trans>
         }
         control={() => (
@@ -418,7 +416,8 @@ function ManageAccount() {
           >
             <Match when={stillOwnServers()}>
               <Trans>
-                Cannot delete account until servers are deleted or transferred
+                You own servers. Delete them or give them to someone else first,
+                then you can delete your account.
               </Trans>
             </Match>
           </Switch>

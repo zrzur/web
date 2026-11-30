@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { AccountAge } from "@zrzur/sdk/solid";
 
 import {
-  isAgeRefusal,
-  isUnderMinimumAge,
   accountAge,
   canViewMature,
   directMessagesFriendsOnly,
   fromBirthMonth,
+  isAgeRefusal,
+  isUnderMinimumAge,
   matureAccess,
   resetAccountAge,
   setAccountAge,
@@ -132,13 +132,13 @@ describe("isAgeRefusal", () => {
 });
 
 describe("direct messages under 18 (PR-9)", () => {
-  it("offers friends only to people aged 16 or 17 and below the minimum", () => {
+  it("offers friends only under 18 and without a stated age", () => {
     const teen: AccountAge = { ...adult, band: "teen", mature_access: "minor" };
     const under: AccountAge = { ...teen, band: "under_minimum" };
     expect(directMessagesFriendsOnly(teen)).toBe(true);
     expect(directMessagesFriendsOnly(under)).toBe(true);
     expect(directMessagesFriendsOnly(adult)).toBe(false);
-    expect(directMessagesFriendsOnly(unknown)).toBe(false);
+    expect(directMessagesFriendsOnly(unknown)).toBe(true);
     expect(directMessagesFriendsOnly(null)).toBe(false);
     expect(directMessagesFriendsOnly(undefined)).toBe(false);
   });

@@ -597,7 +597,7 @@ const PinkButton = styled("button", {
     height: "38px",
     padding: "0 18px",
     border: "none",
-    borderRadius: "10px",
+    borderRadius: "var(--z-radius)",
     fontSize: "14px",
     fontWeight: 600,
     color: "#fff",
@@ -1131,14 +1131,14 @@ const Rung = styled("div", {
 const Bar = styled("div", {
   base: {
     height: "6px",
-    borderRadius: "999px",
+    borderRadius: "var(--z-shape-pill)",
     background: "rgb(255 255 255 / 5%)",
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 8%)",
     overflow: "hidden",
     "& i": {
       display: "block",
       height: "100%",
-      borderRadius: "999px",
+      borderRadius: "var(--z-shape-pill)",
       background: "var(--rung)",
 
       transition: "width .6s ease",
