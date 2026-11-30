@@ -35110,14 +35110,6 @@ msgid "Hear yourself"
 msgstr "Dich selbst hören"
 
 #: components/app/interface/settings/user/Privacy.tsx
-msgid "Make my account private"
-msgstr "Mein Konto privat machen"
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Make private"
-msgstr "Privat machen"
-
-#: components/app/interface/settings/user/Privacy.tsx
 msgid "Media from other sites"
 msgstr "Medien von anderen Seiten"
 
@@ -35190,10 +35182,6 @@ msgstr "Wer dich erreichen kann"
 msgid "Who can see you"
 msgstr "Wer dich sehen kann"
 
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Your account is private"
-msgstr "Dein Konto ist privat"
-
 #: components/i18n/errors.tsx
 msgid "This person's privacy settings don't let you send them a friend request."
 msgstr "Die Privatsphäre-Einstellungen dieser Person lassen keine Freundschaftsanfrage von dir zu."
@@ -35241,10 +35229,6 @@ msgstr "Für Musik und Instrumente: Stereo mit 128 kbit/s, ohne Sprachverarbeitu
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "For speakers instead of headphones."
 msgstr "Für Lautsprecher statt Kopfhörer."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Friends only for everything below. You can still change each setting."
-msgstr "Nur Freunde für alles unten. Jede Einstellung bleibt einzeln änderbar."
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Group chats"
@@ -35466,3 +35450,23 @@ msgstr "{count, plural, one {# Zeile} other {# Zeilen}}"
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "Download the file to read all of it."
 msgstr "Lade die Datei herunter, um alles zu lesen."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only friends see your profile, online status and activity. Others see your name and picture only."
+msgstr "Nur Freunde sehen dein Profil, deinen Online-Status und deine Aktivität. Andere sehen nur deinen Namen und dein Bild."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Only their friends see more."
+msgstr "Mehr sehen nur die Freunde dieser Person."
+
+#: components/app/interface/settings/user/activity/ActivitySettings.tsx
+msgid "Only your friends see this, because your account is private."
+msgstr "Nur deine Freunde sehen das, weil dein Konto privat ist."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Set by your private account."
+msgstr "Durch dein privates Konto festgelegt."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "This account is private"
+msgstr "Dieses Konto ist privat"

@@ -15,6 +15,8 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { ServerMember, User, UserProfile } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { Icon } from "@revolt/ui/icons/Icon";
+
 import { ProfileActivity } from "../activity/ProfileActivity";
 
 import { ProfileBio } from "./ProfileBio";
@@ -25,7 +27,7 @@ import { ProfileInterests } from "./ProfileInterests";
 import { ProfileJoined } from "./ProfileJoined";
 import { ProfileLinks } from "./ProfileLinks";
 import { ProfileRoles } from "./ProfileRoles";
-import { profileGames } from "./linkedGames";
+import { type FullProfile, profileGames } from "./linkedGames";
 import { profileConnections } from "./linkedServices";
 import {
   type ProfileSize,
@@ -70,6 +72,10 @@ export function ProfileBody(props: {
 }) {
   // read by the sections below, each time they draw
   const size = (): ProfileSize => (props.full ? "full" : "card");
+  // a private account (or a profile kept to fewer people): the server sent
+  // nothing of it, and the card says so instead of showing empty parts
+  const locked = () =>
+    !props.user.self && !!(props.profile as FullProfile | undefined)?.private;
 
   // how wide the content is: a framed profile on a phone is narrower, and
   // the tiles in a row follow it (profileSize.ts)
@@ -98,51 +104,66 @@ export function ProfileBody(props: {
                 </LoadError>
               </section>
             </Show>
-            {/* what they are doing right now, above everything else */}
-            <ProfileActivity user={props.user} />
-            <ProfileSections
-              user={props.user}
-              member={props.member}
-              profile={props.profile}
-              full={props.full}
-              onClose={props.onClose}
-            />
-            <Show when={props.bot}>
-              {/* own boundary: loading it never suspends the channel */}
-              <Suspense>
-                <ProfileCommands
-                  botId={props.user.id}
-                  serverId={props.member?.id.server}
-                />
-              </Suspense>
+            <Show when={locked()}>
+              <section>
+                <PrivateNotice>
+                  <Icon name="lock-simple" size={20} />
+                  <span>
+                    <strong>
+                      <Trans>This account is private</Trans>
+                    </strong>
+                    <Trans>Only their friends see more.</Trans>
+                  </span>
+                </PrivateNotice>
+              </section>
             </Show>
-            <ProfileRoles member={props.member} full={props.full} />
-            <Show when={!props.user.self}>
-              {/* each part that downloads on its own waits in its own place:
+            <Show when={!locked()}>
+              {/* what they are doing right now, above everything else */}
+              <ProfileActivity user={props.user} />
+              <ProfileSections
+                user={props.user}
+                member={props.member}
+                profile={props.profile}
+                full={props.full}
+                onClose={props.onClose}
+              />
+              <Show when={props.bot}>
+                {/* own boundary: loading it never suspends the channel */}
+                <Suspense>
+                  <ProfileCommands
+                    botId={props.user.id}
+                    serverId={props.member?.id.server}
+                  />
+                </Suspense>
+              </Show>
+              <ProfileRoles member={props.member} full={props.full} />
+              <Show when={!props.user.self}>
+                {/* each part that downloads on its own waits in its own place:
                   without a Suspense here the wait went up to the page, and
                   the Designs page went blank and came back (owner,
                   2026-11-29: "it refreshes by itself") */}
-              <Suspense>
-                <ProfileMutuals
-                  user={props.user}
-                  full={props.full}
-                  onClose={props.onClose}
-                />
-              </Suspense>
-            </Show>
-            {/* the facts about the account go last (owner, 2026-11-29): what
+                <Suspense>
+                  <ProfileMutuals
+                    user={props.user}
+                    full={props.full}
+                    onClose={props.onClose}
+                  />
+                </Suspense>
+              </Show>
+              {/* the facts about the account go last (owner, 2026-11-29): what
                 a bot is and who made it, then since when they are here */}
-            <Show when={props.bot}>
-              <Suspense fallback={<BotPlaceholder aria-hidden="true" />}>
-                <ProfileBotAbout
-                  botId={props.user.id}
-                  official={props.user.officialBot}
-                />
-                <ProfileOwner botId={props.user.id} bot={props.bot!} />
-              </Suspense>
-            </Show>
-            <Show when={showsJoined(props.profile?.sections)}>
-              <ProfileJoined user={props.user} member={props.member} />
+              <Show when={props.bot}>
+                <Suspense fallback={<BotPlaceholder aria-hidden="true" />}>
+                  <ProfileBotAbout
+                    botId={props.user.id}
+                    official={props.user.officialBot}
+                  />
+                  <ProfileOwner botId={props.user.id} bot={props.bot!} />
+                </Suspense>
+              </Show>
+              <Show when={showsJoined(props.profile?.sections)}>
+                <ProfileJoined user={props.user} member={props.member} />
+              </Show>
             </Show>
             {props.children}
           </ProfileCard>
@@ -151,6 +172,20 @@ export function ProfileBody(props: {
     </ProfileSizeContext.Provider>
   );
 }
+
+const PrivateNotice = styled("p", {
+  base: {
+    margin: 0,
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    fontSize: "13px",
+    lineHeight: "18px",
+    color: "var(--z-fg-secondary)",
+    "& span": { display: "flex", flexDirection: "column", gap: "2px" },
+    "& strong": { color: "var(--z-fg-primary)", fontWeight: 600 },
+  },
+});
 
 const LoadError = styled("p", {
   base: {

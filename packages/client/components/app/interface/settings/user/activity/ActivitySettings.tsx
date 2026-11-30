@@ -52,6 +52,8 @@ type Privacy = {
   share_steam_activity?: boolean;
   /** Set by the server: under 18 or no stated age, friends only */
   activity_friends_only?: boolean;
+  /** Private account: friends only, whatever the age */
+  private_account?: boolean;
   activity_intro_seen?: boolean;
 };
 
@@ -267,10 +269,19 @@ export function ActivitySettings() {
           description={
             friendsOnly() ? (
               <span data-testid="activity-friends-only">
-                <Trans>
-                  Only your friends see this, because you are under 18 or have
-                  not given your age.
-                </Trans>
+                <Show
+                  when={privacy()?.private_account}
+                  fallback={
+                    <Trans>
+                      Only your friends see this, because you are under 18 or
+                      have not given your age.
+                    </Trans>
+                  }
+                >
+                  <Trans>
+                    Only your friends see this, because your account is private.
+                  </Trans>
+                </Show>
               </span>
             ) : undefined
           }
