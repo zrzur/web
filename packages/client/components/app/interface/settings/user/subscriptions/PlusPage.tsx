@@ -70,7 +70,7 @@ export function PlusPage() {
   // older servers don't send these yet: their numbers then
   const FALLBACK = {
     servers: [100, 200],
-    voice_clips: [10, 100],
+    voice_clips: [0, 0],
     reminders: [0, 0],
   } as const;
   const limit = (key: keyof typeof FALLBACK, plus: boolean) =>
@@ -83,52 +83,51 @@ export function PlusPage() {
 
   /** what Plus gives, against what everyone has for free */
   const rows = (): {
-    icon: IconName;
-    hue: string;
+    /** "badge": the Plus badge itself, as people see it on profiles */
+    icon: IconName | "badge";
     label: string;
     free?: JSX.Element;
     plus: JSX.Element;
   }[] => [
     {
       icon: "text-aa",
-      hue: "#FF5BA8",
       label: t`Message length`,
       free: String(plans().free.message_length),
       plus: String(plans().plus.message_length),
     },
     {
       icon: "upload-simple",
-      hue: "#64A9FF",
       label: t`Uploads`,
       free: mb(plans().free.attachments),
       plus: mb(plans().plus.attachments),
     },
     {
       icon: "monitor-arrow-up",
-      hue: "#A890FF",
       label: t`Screen share`,
       free: stream(plans().free),
       plus: stream(plans().plus),
     },
     {
       icon: "users-three",
-      hue: "#FF8A5B",
       label: t`Servers you can join`,
       free: String(limit("servers", false)),
       plus: String(limit("servers", true)),
     },
-    {
-      icon: "waveform",
-      hue: "#5BD0FF",
-      label: t`Voice clips a month`,
-      free: String(limit("voice_clips", false)),
-      plus: String(limit("voice_clips", true)),
-    },
+    // only while voice clips are on (the server sends 0 otherwise)
+    ...(limit("voice_clips", true) > 0
+      ? [
+          {
+            icon: "waveform" as IconName,
+            label: t`Voice clips a month`,
+            free: String(limit("voice_clips", false)),
+            plus: String(limit("voice_clips", true)),
+          },
+        ]
+      : []),
     ...(limit("reminders", true) > 0
       ? [
           {
             icon: "bell-ringing" as IconName,
-            hue: "#F2C14E",
             label: t`Reminders at once`,
             free: String(limit("reminders", false)),
             plus: String(limit("reminders", true)),
@@ -139,7 +138,6 @@ export function PlusPage() {
       ? [
           {
             icon: "chats-circle" as IconName,
-            hue: "#6FE0C4",
             label: t`The Feather lounge in Zrzur HQ`,
             plus: <Icon name="check" size={18} />,
           },
@@ -147,21 +145,18 @@ export function PlusPage() {
       : []),
     {
       icon: "feather" as IconName,
-      hue: "#E0A93A",
       label: t`Wings`,
       free: t`Paid`,
       plus: t`${plans().plus_free_supercharges} included`,
     },
     {
-      icon: "seal-check",
-      hue: "#FF5C7F",
+      icon: "badge" as const,
       label: t`Feather badge`,
       free: t`No badge`,
       plus: t`Yes, hide it any time`,
     },
     {
       icon: "shield-check",
-      hue: "#3FB68B",
       label: t`Discover review`,
       free: t`Normal queue`,
       plus: t`First in line`,
@@ -274,8 +269,13 @@ export function PlusPage() {
           {(row) => (
             <SettingsRow
               icon={
-                <PerkIcon style={{ "--hue": row.hue }}>
-                  <Icon name={row.icon} size={20} />
+                <PerkIcon>
+                  <Show
+                    when={row.icon !== "badge"}
+                    fallback={<DrawnFeather art={currentArt()} size={22} />}
+                  >
+                    <Icon name={row.icon as IconName} size={20} />
+                  </Show>
                 </PerkIcon>
               }
               title={row.label}
@@ -287,7 +287,7 @@ export function PlusPage() {
                 )
               }
               control={() => (
-                <PlusValue style={{ "--hue": row.hue }}>
+                <PlusValue>
                   <bdi>{row.plus}</bdi>
                 </PlusValue>
               )}
@@ -768,14 +768,15 @@ const Saving = styled("b", {
   },
 });
 
-/** a perk's icon: the app's own line icon, in the perk's own colour */
+/** a perk's icon: the app's own line icon, all in the one Plus colour */
 const PerkIcon = styled("span", {
   base: {
     display: "grid",
     placeItems: "center",
-    "--z-icon-color": "var(--hue)",
-    filter:
-      "drop-shadow(0 0 8px color-mix(in srgb, var(--hue) 55%, transparent))",
+    // the same slot for line icons and the drawn badge, so text lines up
+    width: "24px",
+    height: "24px",
+    "--z-icon-color": "var(--z-premium-text)",
   },
 });
 
@@ -787,8 +788,8 @@ const PlusValue = styled("span", {
     fontSize: "14px",
     fontWeight: 700,
     textAlign: "end",
-    color: "color-mix(in srgb, var(--hue) 45%, var(--z-fg-primary))",
-    "--z-icon-color": "var(--hue)",
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-premium-text)",
     fontVariantNumeric: "tabular-nums",
   },
 });
