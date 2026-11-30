@@ -861,9 +861,15 @@ const SaveBar = styled("div", {
     bottom: "16px",
     zIndex: 2,
     display: "flex",
+    // a long message takes its own line in a narrow column instead of
+    // squeezing between the buttons
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
     alignItems: "center",
     gap: "8px",
-    padding: "10px 10px 10px 16px",
+    paddingBlock: "10px",
+    paddingInlineStart: "16px",
+    paddingInlineEnd: "10px",
     borderRadius: "10px",
     border: "1px solid var(--z-popover-border)",
     background: "var(--z-popover-bg)",
@@ -873,7 +879,7 @@ const SaveBar = styled("div", {
 
 const SaveText = styled("div", {
   base: {
-    flexGrow: 1,
+    flex: "1 1 200px",
     minWidth: 0,
     display: "flex",
     alignItems: "center",

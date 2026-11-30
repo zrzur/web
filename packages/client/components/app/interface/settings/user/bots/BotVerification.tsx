@@ -320,11 +320,22 @@ export function BotVerification(props: {
                   team={teamLines(s().checks ?? [])}
                   loading={props.record === undefined && !props.recordFailed}
                   check={(line) => words.check(line, "verified_bot")}
-                  onFix={(line) =>
-                    line.fix === "account"
-                      ? openAccount()
-                      : props.onOpenTab?.("overview")
-                  }
+                  onFix={(line) => {
+                    if (line.fix === "account") return openAccount();
+                    props.onOpenTab?.("overview");
+                    // a link: straight to the Links section, once drawn
+                    if (line.code === "privacy" || line.code === "terms")
+                      setTimeout(() => {
+                        const target = document.getElementById("bot-links");
+                        target?.scrollIntoView({ block: "start" });
+                        // privacy is the first field, terms the second
+                        target?.nextElementSibling
+                          ?.querySelectorAll<HTMLInputElement>("input")
+                          [line.code === "terms" ? 1 : 0]?.focus({
+                            preventScroll: true,
+                          });
+                      }, 300);
+                  }}
                 />
               </Show>
 
@@ -730,7 +741,6 @@ function RequestForm(props: {
 }) {
   const { t } = useLingui();
   const open = () => isOpen(props.stage);
-  const linkLine = (value?: string) => value || t`Not set`;
 
   return (
     <SettingsSection
@@ -799,34 +809,26 @@ function RequestForm(props: {
                   <Trans>Links sent with the request</Trans>
                 </dt>
                 <dd>
-                  <LinkList dir="ltr">
-                    <li>
-                      <span dir="auto">
-                        <Trans>Privacy policy</Trans>
-                      </span>
-                      {linkLine(props.links?.privacy_policy_url)}
-                    </li>
-                    <li>
-                      <span dir="auto">
-                        <Trans>Terms of service</Trans>
-                      </span>
-                      {linkLine(props.links?.terms_of_service_url)}
-                    </li>
+                  <LinkList>
+                    <LinkLine
+                      label={t`Privacy policy`}
+                      value={props.links?.privacy_policy_url}
+                    />
+                    <LinkLine
+                      label={t`Terms of service`}
+                      value={props.links?.terms_of_service_url}
+                    />
                     <Show when={props.links?.website_url}>
-                      <li>
-                        <span dir="auto">
-                          <Trans>Website</Trans>
-                        </span>
-                        {props.links!.website_url}
-                      </li>
+                      <LinkLine
+                        label={t`Website`}
+                        value={props.links?.website_url}
+                      />
                     </Show>
                     <Show when={props.links?.support_url}>
-                      <li>
-                        <span dir="auto">
-                          <Trans>Support</Trans>
-                        </span>
-                        {props.links!.support_url}
-                      </li>
+                      <LinkLine
+                        label={t`Support`}
+                        value={props.links?.support_url}
+                      />
                     </Show>
                   </LinkList>
                   <InlineLink
@@ -919,6 +921,19 @@ function RequestForm(props: {
         </form>
       </SettingsFormPanel>
     </SettingsSection>
+  );
+}
+
+/** One link of the request: its name in the reader's language, then the
+ * address left to right (or "Not set" in the reader's direction) */
+function LinkLine(props: { label: string; value?: string }) {
+  return (
+    <li>
+      <span>{props.label}</span>
+      <Show when={props.value} fallback={<Trans>Not set</Trans>}>
+        <bdi dir="ltr">{props.value}</bdi>
+      </Show>
+    </li>
   );
 }
 
@@ -1180,9 +1195,10 @@ const Summary = styled("dl", {
   base: {
     margin: 0,
     display: "grid",
-    gridTemplateColumns: "1fr 1fr",
+    // two columns when they fit, one when the form is narrow
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
     gap: "16px",
-    _phone: { gridTemplateColumns: "1fr" },
+    "& > *": { minWidth: 0 },
     "& dt": {
       display: "flex",
       alignItems: "center",

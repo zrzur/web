@@ -35509,7 +35509,7 @@ msgstr "لا يمكن توثيق بوت موقوف."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "A verified mark next to the bot's name, no limit of 100 servers, and the privileged intents the team approved, also past 100 servers."
-msgstr "علامة توثيق بجانب اسم البوت، ولا حدّ بـ100 سيرفر، والصلاحيات المميزة (privileged intents) التي وافق عليها الفريق، حتى بعد 100 سيرفر."
+msgstr "علامة توثيق بجانب اسم البوت، ولا حدّ بـ100 سيرفر، والصلاحيات الخاصة للاتصال التي وافق عليها الفريق، حتى بعد 100 سيرفر."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Ask for the new intents"
@@ -35621,7 +35621,7 @@ msgstr "ليعرف الناس والفريق ما يفعله البوت. اكت�
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Privileged intents asked for"
-msgstr "الصلاحيات المميزة المطلوبة"
+msgstr "الصلاحيات الخاصة للاتصال المطلوبة"
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Refused"
@@ -35709,7 +35709,7 @@ msgstr "ما البيانات التي يحتفظ بها البوت، ولماذ
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "What it does, who uses it, what data it keeps and for how long, and why it needs each privileged intent."
-msgstr "ماذا يفعل، ومن يستخدمه، وما البيانات التي يحتفظ بها وإلى متى، ولماذا يحتاج كل صلاحية مميزة."
+msgstr "ماذا يفعل، ومن يستخدمه، وما البيانات التي يحتفظ بها وإلى متى، ولماذا يحتاج كل صلاحية خاصة للاتصال."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "What it gives"

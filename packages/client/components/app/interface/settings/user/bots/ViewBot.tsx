@@ -1,5 +1,12 @@
 import { userHandle } from "@revolt/common/lib/userTag";
-import { Show, createEffect, createResource, createSignal, on } from "solid-js";
+import {
+  For,
+  Show,
+  createEffect,
+  createResource,
+  createSignal,
+  on,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { IFormControl, IFormGroup } from "solid-forms";
@@ -20,6 +27,7 @@ import {
   useSnackbar,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { UserProfileEditor } from "../profile/UserProfileEditor";
@@ -259,6 +267,8 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
                 />
               </SettingsSection>
 
+              {/* the Verification tab's "Add" buttons land here */}
+              <span id="bot-links" class={anchor} aria-hidden="true" />
               <SettingsSection
                 title={<Trans>Links</Trans>}
                 description={
@@ -332,13 +342,17 @@ export function BotGeneral(props: { bot: Bot; onDelete?: () => void }) {
   );
 }
 
+/** a scroll target that leaves room above the section's title */
+const anchor = css({ display: "block", scrollMarginTop: "16px" });
+
 /** two links side by side, one under the other on a phone */
 const LinkGrid = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr",
+    // two columns when they fit, one when the form is narrow
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
     gap: "16px",
-    _phone: { gridTemplateColumns: "1fr" },
+    "& > *": { minWidth: 0 },
   },
 });
 

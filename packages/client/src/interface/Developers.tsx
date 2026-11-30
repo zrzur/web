@@ -7,6 +7,7 @@ import {
   createEffect,
   createResource,
   createSignal,
+  on,
   onMount,
 } from "solid-js";
 
@@ -98,6 +99,22 @@ export function Developers() {
     const bot = selected();
     if (bot) readCommands(client(), bot.id).catch(() => undefined);
   });
+
+  // on a phone the tab row scrolls: the open tab is always in sight
+  // (scrollIntoView also gets the row's direction right in Arabic)
+  let tabsBox: HTMLDivElement | undefined;
+  createEffect(
+    on([tab, selected], () =>
+      requestAnimationFrame(() => {
+        const open = tabsBox?.querySelector<HTMLElement>(
+          "[aria-selected='true']",
+        );
+        const row = open?.parentElement;
+        if (!open || !row || row.scrollWidth <= row.clientWidth) return;
+        open.scrollIntoView({ block: "nearest", inline: "center" });
+      }),
+    ),
+  );
 
   const tabs = (): { id: Tab; label: string }[] => [
     { id: "overview", label: t`General` },
@@ -275,17 +292,21 @@ export function Developers() {
                   </AppHeader>
                   {/* every part of the bot one click away, each in one
                       place (owner, 2026-11-27) */}
-                  <LineTabs
-                    aria-label={t`Application`}
-                    ruled
-                    class={tabRow}
-                    value={tab()}
-                    onChange={(id) => navigate(`/developers/${bot().id}/${id}`)}
-                    options={tabs().map((item) => ({
-                      value: item.id,
-                      label: item.label,
-                    }))}
-                  />
+                  <div ref={tabsBox}>
+                    <LineTabs
+                      aria-label={t`Application`}
+                      ruled
+                      class={tabRow}
+                      value={tab()}
+                      onChange={(id) =>
+                        navigate(`/developers/${bot().id}/${id}`)
+                      }
+                      options={tabs().map((item) => ({
+                        value: item.id,
+                        label: item.label,
+                      }))}
+                    />
+                  </div>
                   {/* rebuilt for each bot: nothing of the previous bot (its
                       intents, a half-edited command) stays on screen */}
                   <Show when={selectedId()} keyed>
