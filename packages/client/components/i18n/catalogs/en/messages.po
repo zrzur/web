@@ -35961,3 +35961,11 @@ msgstr "2 years"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "3 years"
 msgstr "3 years"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Why Plus exists"
+msgstr "Why Plus exists"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."
+msgstr "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."

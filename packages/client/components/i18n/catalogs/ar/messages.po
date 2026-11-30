@@ -35958,3 +35958,11 @@ msgstr "سنتان"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "3 years"
 msgstr "3 سنوات"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Why Plus exists"
+msgstr "لماذا يوجد Plus"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "I build Zrzur on my own, as a volunteer, and so far I have paid for it myself. More people join every day, and the servers have to grow with them. Plus keeps Zrzur running."
+msgstr "أبني زرزور وحدي بشكل تطوعي، ودفعتُ تكاليفه من مالي الخاص حتى الآن. كل يوم ينضم المزيد من الناس، والخوادم يجب أن تكبر معهم. Plus هو ما يُبقي زرزور يعمل."

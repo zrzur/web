@@ -304,6 +304,22 @@ export function PlusPage() {
           </GiftNote>
         </Footer>
       </Show>
+
+      <Story>
+        <DrawnFeather art={currentArt()} size={28} />
+        <div>
+          <h3>
+            <Trans>Why Plus exists</Trans>
+          </h3>
+          <p>
+            <Trans>
+              I build Zrzur on my own, as a volunteer, and so far I have paid
+              for it myself. More people join every day, and the servers have to
+              grow with them. Plus keeps Zrzur running.
+            </Trans>
+          </p>
+        </div>
+      </Story>
     </Page>
   );
 }
@@ -678,5 +694,34 @@ const PlusValue = styled("span", {
     color: "color-mix(in srgb, var(--hue) 45%, var(--z-fg-primary))",
     "--z-icon-color": "var(--hue)",
     fontVariantNumeric: "tabular-nums",
+  },
+});
+
+/** why Plus exists, a short note from the person who makes Zrzur */
+const Story = styled("aside", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "14px",
+    marginTop: "8px",
+    padding: "20px 4px 0",
+    // the same quill line as under the top, fading the other way
+    borderTop: "1px solid transparent",
+    borderImage:
+      "linear-gradient(90deg, transparent, color-mix(in srgb, var(--z-premium) 55%, transparent), transparent) 1",
+    "& svg": { marginTop: "2px" },
+    "& h3": {
+      margin: 0,
+      fontSize: "14px",
+      fontWeight: 700,
+      color: "var(--z-premium-text)",
+    },
+    "& p": {
+      margin: "4px 0 0",
+      maxWidth: "62ch",
+      fontSize: "13px",
+      lineHeight: "1.65",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
