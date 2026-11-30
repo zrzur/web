@@ -2416,8 +2416,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/BotVerification.tsx",
-      "sha256": "9f5cb9ed2aea3529a097e99c24250f7af9d1198463376cb6c6ae8761f11e1931",
-      "bytes": 40108,
+      "sha256": "660051803bf08f39107fd4384a995f2a4f70717740afe35c7b9775129993da55",
+      "bytes": 40205,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2518,8 +2518,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/connections/Connections.tsx",
-      "sha256": "e7c3bbeed2043a6a825057d62eed90e6f94a62c5276774e5589cd02b9dbfa0bd",
-      "bytes": 22376,
+      "sha256": "8b9e5b4f16db40205137ab85e3b0e15d0626ddc28a75fdd5b8381c5982b10702",
+      "bytes": 22473,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2962,8 +2962,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/safety/ReportsAndStanding.tsx",
-      "sha256": "c7d1b648495b9541c32d22527cf4ea85c79a07ba33a921f699b7657b3c76b8d1",
-      "bytes": 20902,
+      "sha256": "a4454b3de854266e1d6dcde1a0ce8b4c8188c00dac225711c0be54c003a0e67b",
+      "bytes": 20999,
       "category": "product-source-or-build-manifest"
     },
     {
