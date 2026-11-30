@@ -113,9 +113,7 @@ export function PrivacySettings() {
             <Trans>These settings aren't available right now.</Trans>
           ) : young() ? (
             <Trans>
-              Because you are under 18 or have not given your age, some choices
-              stay narrower than for adults. The server keeps them that way,
-              whatever is saved.
+              Under 18 or without a stated age, some choices stay narrower.
             </Trans>
           ) : undefined
         }
@@ -131,10 +129,8 @@ export function PrivacySettings() {
           }
           description={
             <Trans>
-              Only friends can message you or add you to groups and see your
-              profile and what you have in common; only people you share a
-              server or group with can send you a friend request; your activity
-              is not shared. You can still change each setting below.
+              Friends only for everything below. You can still change each
+              setting.
             </Trans>
           }
           disabled={disabled()}
@@ -154,18 +150,12 @@ export function PrivacySettings() {
       <SettingsSection title={<Trans>Who can reach you</Trans>}>
         <SettingsRow
           icon={<Icon name="chat-circle" size={20} />}
-          title={<Trans>Who can message you</Trans>}
+          title={<Trans>Direct messages</Trans>}
           description={
             young() ? (
-              <Trans>
-                Only friends can start a direct message with you. Anyone you
-                write to first can reply.
-              </Trans>
+              <Trans>Under 18: friends only.</Trans>
             ) : (
-              <Trans>
-                Who can start a direct message with you. Anyone you write to
-                first can always reply.
-              </Trans>
+              <Trans>Anyone you write to first can always reply.</Trans>
             )
           }
           disabled={unavailable()}
@@ -197,16 +187,9 @@ export function PrivacySettings() {
           title={<Trans>Message requests</Trans>}
           description={
             young() ? (
-              <Trans>
-                A first message from someone who is not your friend always waits
-                in your requests until you accept it.
-              </Trans>
+              <Trans>Under 18: always on.</Trans>
             ) : (
-              <Trans>
-                A first message from someone who is not your friend waits in
-                your requests until you accept it. Off: it goes straight to your
-                conversations.
-              </Trans>
+              <Trans>First messages from non-friends wait for your OK.</Trans>
             )
           }
           disabled={disabled() || young()}
@@ -229,20 +212,13 @@ export function PrivacySettings() {
         />
         <SettingsRow
           icon={<Icon name="user-plus" size={20} />}
-          title={<Trans>Who can send you friend requests</Trans>}
+          title={<Trans>Friend requests</Trans>}
           description={
             !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : young() ? (
-              <Trans>
-                Only people you share a server or group with, because you are
-                under 18 or have not given your age.
-              </Trans>
-            ) : (
-              <Trans>
-                You can always send requests yourself, whatever you choose.
-              </Trans>
-            )
+              <Trans>Under 18: server and group members only.</Trans>
+            ) : undefined
           }
           disabled={disabled() || !newer()}
           control={(ids) => (
@@ -270,7 +246,7 @@ export function PrivacySettings() {
         />
         <SettingsRow
           icon={<Icon name="users-three" size={20} />}
-          title={<Trans>Who can add you to group chats</Trans>}
+          title={<Trans>Group chats</Trans>}
           disabled={unavailable()}
           control={(ids) => (
             <Choice
@@ -295,26 +271,15 @@ export function PrivacySettings() {
         />
       </SettingsSection>
 
-      <SettingsSection
-        title={<Trans>Who can see you</Trans>}
-        description={
-          <Trans>
-            Only friends and people you share a server or group with can see
-            anything of you. These settings narrow that further.
-          </Trans>
-        }
-      >
+      <SettingsSection title={<Trans>Who can see you</Trans>}>
         <SettingsRow
           icon={<Icon name="identification-card" size={20} />}
-          title={<Trans>Your profile</Trans>}
+          title={<Trans>Profile</Trans>}
           description={
             !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : (
-              <Trans>
-                About, banner, links, interests, linked accounts and the other
-                sections. Others see your name and picture only.
-              </Trans>
+              <Trans>About, banner, links and sections.</Trans>
             )
           }
           disabled={disabled() || !newer()}
@@ -334,9 +299,7 @@ export function PrivacySettings() {
             !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : (
-              <Trans>
-                The friends, servers and groups you share with someone.
-              </Trans>
+              <Trans>Shared friends, servers and groups.</Trans>
             )
           }
           disabled={disabled() || !newer()}
@@ -352,7 +315,7 @@ export function PrivacySettings() {
         <Show when={richPresenceEnabled(client())}>
           <SettingsRow
             icon={<Icon name="pulse" size={20} />}
-            title={<Trans>What you are doing</Trans>}
+            title={<Trans>Activity</Trans>}
             description={
               current().share_activity ? (
                 young() ? (
@@ -370,12 +333,9 @@ export function PrivacySettings() {
         </Show>
         <SettingsRow
           icon={<Icon name="circle" size={20} />}
-          title={<Trans>Whether you are online</Trans>}
+          title={<Trans>Online status</Trans>}
           description={
-            <Trans>
-              Friends and people you share a server or group with see it. To
-              look offline to everyone, set your status to Invisible.
-            </Trans>
+            <Trans>To look offline, set your status to Invisible.</Trans>
           }
         />
       </SettingsSection>

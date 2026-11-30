@@ -7,8 +7,10 @@ import { useState } from "@revolt/state";
 import { Button, SettingsRow, SettingsSection } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { SelectInput } from "./VoiceInputOptions";
+
 /**
- * Camera test: the chosen camera at the size a call sends (720p), shown
+ * Camera: which one, and a test showing it at the size a call sends (720p),
  * only here. Nothing is recorded or sent, and the camera is let go as soon
  * as the preview stops or the page closes.
  */
@@ -61,7 +63,8 @@ export function CameraTestOptions() {
   }
 
   return (
-    <SettingsSection title={<Trans>Camera test</Trans>}>
+    <SettingsSection description={<Trans>Nothing is recorded or sent.</Trans>}>
+      <SelectInput kind="videoinput" />
       <SettingsRow
         icon={<Icon name="video-camera" size={20} />}
         title={<Trans>Check your camera</Trans>}
@@ -72,15 +75,9 @@ export function CameraTestOptions() {
               and that no other app holds it.
             </Trans>
           ) : status() === "on" && size() ? (
-            <Trans>
-              This is the picture others see in a call: {size()}. Nothing is
-              recorded or sent.
-            </Trans>
+            <Trans>What others see in a call: {size()}.</Trans>
           ) : (
-            <Trans>
-              Shows the chosen camera as others see it in a call. Nothing is
-              recorded or sent.
-            </Trans>
+            <Trans>See yourself as others do in a call.</Trans>
           )
         }
         control={() => (

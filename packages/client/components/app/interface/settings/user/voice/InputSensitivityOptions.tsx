@@ -23,7 +23,7 @@ import {
   thresholdPercent,
 } from "@revolt/rtc/voiceGate";
 import { useState } from "@revolt/state";
-import { SettingsRow, SettingsSection, Slider, Toggle } from "@revolt/ui";
+import { SettingsRow, Slider, Toggle } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /** One reading of the meter */
@@ -36,7 +36,7 @@ interface Reading {
  * Input sensitivity (voice activity only): automatic, or a threshold set
  * on a live level meter. Below the threshold the call carries silence.
  */
-export function InputSensitivityOptions() {
+export function InputSensitivityRows() {
   const { voice } = useState();
   const { t } = useLingui();
   const manual = () => !voice.inputSensitivityAuto;
@@ -55,13 +55,13 @@ export function InputSensitivityOptions() {
   const reading = () => callInputLevel() ?? local.reading();
 
   return (
-    <SettingsSection
-      title={<Trans>Input sensitivity</Trans>}
-      description={<Trans>Below the threshold, others hear silence.</Trans>}
-    >
+    <>
       <SettingsRow
         icon={<Icon name="sparkle" size={20} />}
-        title={<Trans>Automatic</Trans>}
+        title={<Trans>Automatic sensitivity</Trans>}
+        description={
+          <Trans>Sounds quieter than your voice are not sent.</Trans>
+        }
         onClick={toggle}
         control={(ids) => (
           <Toggle
@@ -79,7 +79,7 @@ export function InputSensitivityOptions() {
           description={
             local.failed() && !callInputLevel()
               ? t`Allow microphone access to see your level.`
-              : t`Speak and watch the bar: green means others hear you.`
+              : t`Speak: green means others hear you.`
           }
           control={() => (
             <SensitivityMeter
@@ -91,7 +91,7 @@ export function InputSensitivityOptions() {
           )}
         />
       </Show>
-    </SettingsSection>
+    </>
   );
 }
 

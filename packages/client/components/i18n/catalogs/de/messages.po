@@ -35089,61 +35089,13 @@ msgstr "Rechts-nach-links-Sprachen zeigen es gespiegelt"
 msgid "One play, no flashing"
 msgstr "Einmal abspielen, kein Blitzen"
 
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "A first message from someone who is not your friend always waits in your requests until you accept it."
-msgstr "Die erste Nachricht von jemandem, der nicht dein Freund ist, wartet immer in deinen Nachrichtenanfragen, bis du sie annimmst."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "A first message from someone who is not your friend waits in your requests until you accept it. Off: it goes straight to your conversations."
-msgstr "Die erste Nachricht von jemandem, der nicht dein Freund ist, wartet in deinen Nachrichtenanfragen, bis du sie annimmst. Aus: Sie landet direkt in deinen Unterhaltungen."
-
-#: components/app/interface/settings/user/myData/MyData.tsx
-msgid "A ZIP file you download here. An e-mail tells you when it is ready; it is kept for 7 days. Once every 24 hours."
-msgstr "Eine ZIP-Datei, die du hier herunterlädst. Eine E-Mail sagt dir, wann sie fertig ist; sie bleibt 7 Tage. Einmal alle 24 Stunden."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "About, banner, links, interests, linked accounts and the other sections. Others see your name and picture only."
-msgstr "Über mich, Banner, Links, Interessen, verknüpfte Konten und die anderen Bereiche. Andere sehen nur deinen Namen und dein Bild."
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-msgid "Also sends the sound of what you share, where the browser allows it."
-msgstr "Sendet auch den Ton dessen, was du teilst, wo der Browser es erlaubt."
-
-#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
-msgid "Animations play only on strong devices. This device is not strong enough, so they stay off."
-msgstr "Animationen laufen nur auf leistungsstarken Geräten. Dieses Gerät ist nicht stark genug, deshalb bleiben sie aus."
-
-#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
-msgid "Animations play only on strong devices. This device is strong enough, so they play."
-msgstr "Animationen laufen nur auf leistungsstarken Geräten. Dieses Gerät ist stark genug, deshalb laufen sie."
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "App version:"
-msgstr "App-Version:"
-
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Automatic volume"
 msgstr "Automatische Lautstärke"
 
-#: components/app/interface/settings/user/myData/MyData.tsx
-msgid "Available until <0/>. Then the file is deleted."
-msgstr "Verfügbar bis <0/>. Danach wird die Datei gelöscht."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Because you are under 18 or have not given your age, some choices stay narrower than for adults. The server keeps them that way, whatever is saved."
-msgstr "Weil du unter 18 bist oder dein Alter nicht angegeben hast, bleiben manche Einstellungen enger als für Erwachsene. Der Server hält sie so, egal was gespeichert ist."
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-msgid "Before each share, choose the quality, what you share and the sound. Off: the choices above are used."
-msgstr "Wähle vor jeder Freigabe die Qualität, was du teilst und den Ton. Aus: Die Einstellungen oben werden verwendet."
-
 #: components/app/interface/settings/user/voice/CameraTestOptions.tsx
 msgid "Camera preview"
 msgstr "Kameravorschau"
-
-#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
-msgid "Camera test"
-msgstr "Kameratest"
 
 #: components/app/interface/settings/user/voice/CameraTestOptions.tsx
 msgid "Check your camera"
@@ -35153,37 +35105,9 @@ msgstr "Kamera prüfen"
 msgid "Compare the noise filters"
 msgstr "Rauschfilter vergleichen"
 
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Evens out your volume when you move closer to the microphone or away from it."
-msgstr "Gleicht deine Lautstärke aus, wenn du näher ans Mikrofon gehst oder dich entfernst."
-
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Filters keyboard, fan and other steady noise on your device."
-msgstr "Filtert Tastatur, Lüfter und andere gleichmäßige Geräusche auf deinem Gerät."
-
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "For music or an instrument: your microphone is sent in stereo at 128 kbps or more, with noise suppression, echo cancellation, automatic volume and the input gate turned off. Leave it off for talking."
-msgstr "Für Musik oder ein Instrument: Dein Mikrofon wird in Stereo mit 128 kbit/s oder mehr gesendet, Rauschunterdrückung, Echounterdrückung, automatische Lautstärke und Eingangsschwelle sind aus. Zum Sprechen lass es aus."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Friends and people you share a server or group with see it. To look offline to everyone, set your status to Invisible."
-msgstr "Freunde und Leute, mit denen du einen Server oder eine Gruppe teilst, sehen es. Um für alle offline zu wirken, setz deinen Status auf Unsichtbar."
-
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Hear yourself"
 msgstr "Dich selbst hören"
-
-#: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
-msgid "How loud everyone in a call sounds to you."
-msgstr "Wie laut alle in einem Anruf für dich klingen."
-
-#: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
-msgid "How loud your microphone is before it is sent. Above 100% boosts a quiet microphone."
-msgstr "Wie laut dein Mikrofon ist, bevor es gesendet wird. Über 100 % verstärkt ein leises Mikrofon."
-
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Keeps others from hearing themselves when you use speakers instead of headphones."
-msgstr "Verhindert, dass andere sich selbst hören, wenn du Lautsprecher statt Kopfhörer nutzt."
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Make my account private"
@@ -35218,30 +35142,6 @@ msgstr "Auf diesem Server noch nicht verfügbar."
 msgid "Not shared."
 msgstr "Wird nicht geteilt."
 
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Off while music mode is on."
-msgstr "Aus, solange der Musikmodus an ist."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Only friends and people you share a server or group with can see anything of you. These settings narrow that further."
-msgstr "Nur Freunde und Leute, mit denen du einen Server oder eine Gruppe teilst, sehen überhaupt etwas von dir. Diese Einstellungen grenzen das weiter ein."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Only friends can message you or add you to groups and see your profile and what you have in common; only people you share a server or group with can send you a friend request; your activity is not shared. You can still change each setting below."
-msgstr "Nur Freunde können dir schreiben, dich zu Gruppen hinzufügen und dein Profil und eure Gemeinsamkeiten sehen; nur Leute, mit denen du einen Server oder eine Gruppe teilst, können dir Freundschaftsanfragen senden; deine Aktivität wird nicht geteilt. Jede Einstellung unten kannst du weiterhin einzeln ändern."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Only friends can start a direct message with you. Anyone you write to first can reply."
-msgstr "Nur Freunde können eine Direktnachricht mit dir beginnen. Wem du zuerst schreibst, der kann antworten."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Only people you share a server or group with, because you are under 18 or have not given your age."
-msgstr "Nur Leute, mit denen du einen Server oder eine Gruppe teilst, weil du unter 18 bist oder dein Alter nicht angegeben hast."
-
-#: components/app/interface/settings/user/voice/MicTestOptions.tsx
-msgid "Plays your microphone back live, with the settings above, the way others hear you in a call. Use headphones, or your speakers will echo. Nothing is recorded or sent."
-msgstr "Spielt dein Mikrofon live mit den Einstellungen oben ab, so wie andere dich im Anruf hören. Nutze Kopfhörer, sonst hallen deine Lautsprecher. Nichts wird aufgenommen oder gesendet."
-
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Private account"
 msgstr "Privates Konto"
@@ -35249,10 +35149,6 @@ msgstr "Privates Konto"
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Server and group members"
 msgstr "Server- und Gruppenmitglieder"
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "Server version:"
-msgstr "Server-Version:"
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Share sound"
@@ -35266,38 +35162,13 @@ msgstr "Wird mit Freunden und Servermitgliedern geteilt."
 msgid "Shared with your friends only."
 msgstr "Wird nur mit deinen Freunden geteilt."
 
-#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
-msgid "Shows the chosen camera as others see it in a call. Nothing is recorded or sent."
-msgstr "Zeigt die gewählte Kamera so, wie andere sie im Anruf sehen. Nichts wird aufgenommen oder gesendet."
-
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Standard"
 msgstr "Standard"
 
-#: components/app/interface/settings/UserSettings.tsx
-msgid "Suggest a feature"
-msgstr "Funktion vorschlagen"
-
-#: components/app/interface/settings/user/Feedback.tsx
-msgid "Suggest a feature or send feedback"
-msgstr "Funktion vorschlagen oder Feedback senden"
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-#: components/modal/modals/ScreenShareSettings.tsx
-msgid "Tells the video encoder what to favour: crisp letters and lines for text and slides, smooth movement for video and games."
-msgstr "Sagt dem Video-Encoder, was Vorrang hat: scharfe Buchstaben und Linien für Text und Folien, flüssige Bewegung für Videos und Spiele."
-
 #: components/app/interface/settings/user/voice/CameraTestOptions.tsx
 msgid "The camera could not be opened. Check that the browser may use it and that no other app holds it."
 msgstr "Die Kamera konnte nicht geöffnet werden. Prüfe, ob der Browser sie nutzen darf und keine andere App sie belegt."
-
-#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
-msgid "The default. Menus, windows and pages appear at once. On a phone, sheets still slide up, so you can see where they came from."
-msgstr "Standard. Menüs, Fenster und Seiten erscheinen sofort. Auf dem Handy gleiten Blätter weiterhin von unten herein, damit du siehst, woher sie kommen."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "The friends, servers and groups you share with someone."
-msgstr "Die Freunde, Server und Gruppen, die du mit jemandem gemeinsam hast."
 
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "The microphone could not be opened. Check that the browser may use it."
@@ -35307,29 +35178,9 @@ msgstr "Das Mikrofon konnte nicht geöffnet werden. Prüfe, ob der Browser es nu
 msgid "These settings aren't available right now."
 msgstr "Diese Einstellungen sind gerade nicht verfügbar."
 
-#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
-msgid "This is the picture others see in a call: {0}. Nothing is recorded or sent."
-msgstr "So sehen dich andere im Anruf: {0}. Nichts wird aufgenommen oder gesendet."
-
-#: components/app/interface/settings/user/Account.tsx
-msgid "Two-factor setup cancelled."
-msgstr "Einrichtung der Zwei-Faktor-Anmeldung abgebrochen."
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-msgid "Up to {0}. Higher quality needs a faster upload."
-msgstr "Bis zu {0}. Höhere Qualität braucht einen schnelleren Upload."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "What you are doing"
-msgstr "Was du gerade machst"
-
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "What you have in common"
 msgstr "Eure Gemeinsamkeiten"
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Whether you are online"
-msgstr "Ob du online bist"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Who can reach you"
@@ -35340,57 +35191,182 @@ msgid "Who can see you"
 msgstr "Wer dich sehen kann"
 
 #: components/app/interface/settings/user/Privacy.tsx
-msgid "Who can send you friend requests"
-msgstr "Wer dir Freundschaftsanfragen senden kann"
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Who can start a direct message with you. Anyone you write to first can always reply."
-msgstr "Wer eine Direktnachricht mit dir beginnen kann. Wem du zuerst schreibst, der kann immer antworten."
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-msgid "Without Feather you stream up to {0}; Zrzur Feather allows {1}. A server with enough Wings raises it for everyone in its calls, and you can choose that when you share."
-msgstr "Ohne Feather streamst du bis zu {0}; Zrzur Feather erlaubt {1}. Ein Server mit genug Flügeln hebt das für alle in seinen Anrufen an, und du kannst das beim Teilen wählen."
-
-#: components/app/interface/settings/user/Feedback.tsx
-msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
-msgstr "Schreib dem Zrzur-Team. Deine Nachricht lesen Menschen, und die Antwort bekommst du unter „Support kontaktieren“."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "You can always send requests yourself, whatever you choose."
-msgstr "Du kannst selbst immer Anfragen senden, egal was du wählst."
-
-#: components/app/interface/settings/user/Account.tsx
-msgid "You can't sign in until support turns your account back on. Your data is kept."
-msgstr "Du kannst dich nicht anmelden, bis der Support dein Konto wieder einschaltet. Deine Daten bleiben erhalten."
-
-#: components/app/interface/settings/user/Account.tsx
-msgid "You own servers. Delete them or give them to someone else first, then you can delete your account."
-msgstr "Dir gehören Server. Lösche sie oder gib sie zuerst jemand anderem, dann kannst du dein Konto löschen."
-
-#: components/app/interface/settings/user/Privacy.tsx
 msgid "Your account is private"
 msgstr "Dein Konto ist privat"
-
-#: components/app/interface/settings/user/notifications/Sounds.tsx
-msgid "Your browser blocked playback. Tap or click the page once, then try again."
-msgstr "Dein Browser hat die Wiedergabe blockiert. Tippe oder klicke einmal auf die Seite und versuch es dann erneut."
-
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Your browser's own filter. Light, but how well it works depends on the browser."
-msgstr "Der eigene Filter deines Browsers. Leicht, aber wie gut er wirkt, hängt vom Browser ab."
-
-#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
-msgid "Your microphone is sent as it is."
-msgstr "Dein Mikrofon wird so gesendet, wie es ist."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Your profile"
-msgstr "Dein Profil"
-
-#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
-msgid "Zrzur Feather lets you stream up to {0}. Higher quality needs a faster upload."
-msgstr "Mit Zrzur Feather streamst du bis zu {0}. Höhere Qualität braucht einen schnelleren Upload."
 
 #: components/i18n/errors.tsx
 msgid "This person's privacy settings don't let you send them a friend request."
 msgstr "Die Privatsphäre-Einstellungen dieser Person lassen keine Freundschaftsanfrage von dir zu."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "About, banner, links and sections."
+msgstr "Über mich, Banner, Links und Bereiche."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "AI removes noise, music and street sounds."
+msgstr "KI entfernt Geräusche, Musik und Straßenlärm."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also quietens typing and breathing."
+msgstr "Dämpft auch Tippen und Atmen."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Also quietens what is left between words."
+msgstr "Dämpft auch, was zwischen den Wörtern übrig bleibt."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Anyone you write to first can always reply."
+msgstr "Wem du zuerst schreibst, der kann immer antworten."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Automatic sensitivity"
+msgstr "Automatische Empfindlichkeit"
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Choose these before each share."
+msgstr "Vor jeder Freigabe auswählen."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Evens out your volume."
+msgstr "Gleicht deine Lautstärke aus."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "First messages from non-friends wait for your OK."
+msgstr "Erste Nachrichten von Nicht-Freunden warten auf dein OK."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "For music and instruments: stereo at 128 kbps, without voice processing."
+msgstr "Für Musik und Instrumente: Stereo mit 128 kbit/s, ohne Sprachverarbeitung."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "For speakers instead of headphones."
+msgstr "Für Lautsprecher statt Kopfhörer."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends only for everything below. You can still change each setting."
+msgstr "Nur Freunde für alles unten. Jede Einstellung bleibt einzeln änderbar."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Group chats"
+msgstr "Gruppenchats"
+
+#: components/app/interface/settings/user/voice/VoiceSettings.tsx
+msgid "Keys in games"
+msgstr "Tasten in Spielen"
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Live, as others hear you. Use headphones."
+msgstr "Live, so wie andere dich hören. Nutze Kopfhörer."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Nothing is recorded or sent."
+msgstr "Nichts wird aufgenommen oder gesendet."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Off in music mode."
+msgstr "Im Musikmodus aus."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Online status"
+msgstr "Online-Status"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices. This one is not, so they stay off."
+msgstr "Nur auf starken Geräten. Dieses ist es nicht, deshalb bleiben sie aus."
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "Only on strong devices. This one is, so they play."
+msgstr "Nur auf starken Geräten. Dieses ist es, deshalb laufen sie."
+
+#: components/app/interface/settings/user/voice/MicTestOptions.tsx
+msgid "Record {MIC_TEST_SECONDS} seconds and hear each noise filter."
+msgstr "Nimm {MIC_TEST_SECONDS} Sekunden auf und hör jeden Rauschfilter."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes keyboard, fan and steady noise."
+msgstr "Entfernt Tastatur, Lüfter und gleichmäßige Geräusche."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes noise, music and typing."
+msgstr "Entfernt Geräusche, Musik und Tippen."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Removes steady noise such as fans."
+msgstr "Entfernt gleichmäßige Geräusche wie Lüfter."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "See yourself as others do in a call."
+msgstr "Sieh dich so, wie andere dich im Anruf sehen."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Sent as it is."
+msgstr "Wird unverändert gesendet."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Shared friends, servers and groups."
+msgstr "Gemeinsame Freunde, Server und Gruppen."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Sharper text, or smoother movement."
+msgstr "Schärferer Text oder flüssigere Bewegung."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Sounds quieter than your voice are not sent."
+msgstr "Was leiser als deine Stimme ist, wird nicht gesendet."
+
+#: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
+msgid "Speak: green means others hear you."
+msgstr "Sprich: Grün heißt, andere hören dich."
+
+#: components/app/interface/settings/user/voice/PushToTalkOptions.tsx
+msgid "Talking"
+msgstr "Sprechen"
+
+#: components/app/interface/settings/user/appearance/AnimationSettings.tsx
+msgid "The default. Menus and pages appear at once."
+msgstr "Standard. Menüs und Seiten erscheinen sofort."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "To look offline, set your status to Invisible."
+msgstr "Um offline zu wirken, setz deinen Status auf Unsichtbar."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18 or without a stated age, some choices stay narrower."
+msgstr "Unter 18 oder ohne Altersangabe bleiben manche Einstellungen enger."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: always on."
+msgstr "Unter 18: immer an."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: friends only."
+msgstr "Unter 18: nur Freunde."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Under 18: server and group members only."
+msgstr "Unter 18: nur Server- und Gruppenmitglieder."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Up to {0}."
+msgstr "Bis zu {0}."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "Up to {0}. With Feather: {1}."
+msgstr "Bis zu {0}. Mit Feather: {1}."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "What others see in a call: {0}."
+msgstr "Was andere im Anruf sehen: {0}."
+
+#: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+msgid "With Feather: up to {0}."
+msgstr "Mit Feather: bis zu {0}."
+
+#: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
+msgid "Your browser's own, lighter filter."
+msgstr "Der eigene, leichtere Filter deines Browsers."
+
+#: components/app/interface/settings/user/voice/VoiceSettings.tsx
+msgid "Your voice"
+msgstr "Deine Stimme"

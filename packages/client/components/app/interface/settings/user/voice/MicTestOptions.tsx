@@ -170,7 +170,10 @@ export function MicTestOptions() {
   const original = () => versions()[0];
 
   return (
-    <SettingsSection title={<Trans>Microphone test</Trans>}>
+    <SettingsSection
+      title={<Trans>Microphone test</Trans>}
+      description={<Trans>Nothing is recorded or sent.</Trans>}
+    >
       <SettingsRow
         icon={<Icon name="headphones" size={20} />}
         title={<Trans>Hear yourself</Trans>}
@@ -181,11 +184,7 @@ export function MicTestOptions() {
               it.
             </Trans>
           ) : (
-            <Trans>
-              Plays your microphone back live, with the settings above, the way
-              others hear you in a call. Use headphones, or your speakers will
-              echo. Nothing is recorded or sent.
-            </Trans>
+            <Trans>Live, as others hear you. Use headphones.</Trans>
           )
         }
         control={() => (
@@ -218,8 +217,7 @@ export function MicTestOptions() {
             </Trans>
           ) : (
             <Trans>
-              Records {MIC_TEST_SECONDS} seconds, then plays it back as it is
-              and through each noise filter. It stays on this device.
+              Record {MIC_TEST_SECONDS} seconds and hear each noise filter.
             </Trans>
           )
         }

@@ -56,24 +56,19 @@ export function ScreenShareOptions() {
   const feather = () => qualityName(billingPlans()?.plus);
 
   return (
-    <SettingsSection title={<Trans>Screen share</Trans>}>
+    <SettingsSection>
       <SettingsRow
         icon={<Icon name="monitor-arrow-up" size={20} />}
         title={<Trans>Stream quality</Trans>}
         description={
           plusActive() ? (
-            <Trans>
-              Zrzur Feather lets you stream up to {best()}. Higher quality needs
-              a faster upload.
-            </Trans>
+            <Trans>With Feather: up to {best()}.</Trans>
           ) : billingAvailable() && feather() && free() !== feather() ? (
             <Trans>
-              Without Feather you stream up to {free()}; Zrzur Feather allows{" "}
-              {feather()}. A server with enough Wings raises it for everyone in
-              its calls, and you can choose that when you share.
+              Up to {free()}. With Feather: {feather()}.
             </Trans>
           ) : (
-            <Trans>Up to {best()}. Higher quality needs a faster upload.</Trans>
+            <Trans>Up to {best()}.</Trans>
           )
         }
         control={(ids) => (
@@ -101,12 +96,7 @@ export function ScreenShareOptions() {
       <SettingsRow
         icon={<Icon name="monitor" size={20} />}
         title={<Trans>What you usually share</Trans>}
-        description={
-          <Trans>
-            Tells the video encoder what to favour: crisp letters and lines for
-            text and slides, smooth movement for video and games.
-          </Trans>
-        }
+        description={<Trans>Sharper text, or smoother movement.</Trans>}
         control={(ids) => (
           <SelectWidth>
             <FloatingSelect
@@ -128,11 +118,6 @@ export function ScreenShareOptions() {
       <SettingsRow
         icon={<Icon name="speaker-high" size={20} />}
         title={<Trans>Share sound</Trans>}
-        description={
-          <Trans>
-            Also sends the sound of what you share, where the browser allows it.
-          </Trans>
-        }
         onClick={() => (voice.screenShareAudio = !voice.screenShareAudio)}
         control={(ids) => (
           <Toggle
@@ -146,12 +131,7 @@ export function ScreenShareOptions() {
       <SettingsRow
         icon={<Icon name="question" size={20} />}
         title={<Trans>Ask every time</Trans>}
-        description={
-          <Trans>
-            Before each share, choose the quality, what you share and the sound.
-            Off: the choices above are used.
-          </Trans>
-        }
+        description={<Trans>Choose these before each share.</Trans>}
         onClick={() =>
           (voice.screenShareQualityAsk = !voice.screenShareQualityAsk)
         }

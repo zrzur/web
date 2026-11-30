@@ -228,7 +228,6 @@ export function GameKeysOptions() {
 
   return (
     <SettingsSection
-      title={<Trans>Keys that work in games</Trans>}
       description={
         <Show
           when={bridge}

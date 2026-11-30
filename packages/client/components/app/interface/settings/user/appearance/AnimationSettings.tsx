@@ -306,23 +306,15 @@ export function AnimationSettings() {
         description={
           <Switch>
             <Match when={state.motion.mode === "off"}>
-              <Trans>
-                The default. Menus, windows and pages appear at once. On a
-                phone, sheets still slide up, so you can see where they came
-                from.
-              </Trans>
+              <Trans>The default. Menus and pages appear at once.</Trans>
             </Match>
             <Match when={state.motion.mode === "auto" && state.motion.lowPower}>
               <Trans>
-                Animations play only on strong devices. This device is not
-                strong enough, so they stay off.
+                Only on strong devices. This one is not, so they stay off.
               </Trans>
             </Match>
             <Match when={state.motion.mode === "auto"}>
-              <Trans>
-                Animations play only on strong devices. This device is strong
-                enough, so they play.
-              </Trans>
+              <Trans>Only on strong devices. This one is, so they play.</Trans>
             </Match>
             <Match when={state.motion.mode === "on"}>
               <Trans>Animations always play, with the settings below.</Trans>
