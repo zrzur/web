@@ -12,6 +12,7 @@ import {
   isProviderUrl,
   refreshBilling,
 } from "@revolt/client/billing";
+import { withdrawOrder } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useBillingError } from "@revolt/modal/modals/billingErrors";
 import { Button, SettingsSection } from "@revolt/ui";
@@ -45,7 +46,7 @@ export function BillingHistory(props: { version: number }) {
     setBusy(true);
     setError(undefined);
     try {
-      await billingApi.withdraw(client(), order._id);
+      await withdrawOrder(client(), order._id);
       setConfirming(undefined);
       await refreshBilling(client());
       await refetch();
@@ -185,8 +186,8 @@ export function BillingHistory(props: { version: number }) {
                       <Show when={confirming() === order._id}>
                         <small>
                           <Trans>
-                            Withdraw now? What it bought ends today, and you
-                            get back the part you haven't used.
+                            Withdraw now? What it bought ends today, and you get
+                            back the part you haven't used.
                           </Trans>
                         </small>
                       </Show>

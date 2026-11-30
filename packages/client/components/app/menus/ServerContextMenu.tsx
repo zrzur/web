@@ -8,7 +8,8 @@ import dayjs from "dayjs";
 
 import { canOpenServerSettings } from "@revolt/app/interface/settings/server/access";
 import { useClient } from "@revolt/client";
-import { billingAvailable, hasUnplacedGrants } from "@revolt/client/billing";
+import { billingAvailable } from "@revolt/client/billing";
+import { hasUnplacedGrants } from "@revolt/client/billingShown";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -27,10 +28,10 @@ import { QuickAction, QuickRow } from "./shared/QuickRow";
 import {
   alternate_email as MdAlternateEmail,
   badge as MdBadge,
-  feather as MdFeather,
   campaign as MdCampaign,
   create_new_folder as MdCreateNewFolder,
   face as MdFace,
+  feather as MdFeather,
   folder_off as MdFolderOff,
   info as MdInfo,
   logout as MdLogout,
@@ -324,7 +325,9 @@ export function ServerContextMenu(props: {
           <Trans>Give Wings</Trans>
         </ContextMenuButton>
         <Show
-          when={billingAvailable() && props.server.havePermission("ManageServer")}
+          when={
+            billingAvailable() && props.server.havePermission("ManageServer")
+          }
         >
           <ContextMenuButton
             icon={MdCampaign}

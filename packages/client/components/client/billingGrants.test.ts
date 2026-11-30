@@ -3,15 +3,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   activePlusLimits,
   billingAvailable,
-  hasGrantsOnly,
-  hasUnplacedGrants,
-  levelShown,
   myEntitlements,
   perksAvailable,
   plusActive,
   refreshBilling,
   resetBilling,
 } from "./billing";
+import { hasGrantsOnly, hasUnplacedGrants, levelShown } from "./billingShown";
 
 const day = 86_400_000;
 const later = new Date(Date.now() + 10 * day).toISOString();
@@ -160,7 +158,10 @@ describe("Plus with the Zrzur Staff badge", () => {
 
 describe("limits the server worked out", () => {
   it("are loaded from the server, also with the store off", async () => {
-    const c = client(plans(false, true), { hide_badge: false, supercharges: [] });
+    const c = client(plans(false, true), {
+      hide_badge: false,
+      supercharges: [],
+    });
     const get = c.api.get;
     c.api.get = async (path: string) =>
       path === "/billing/entitlements"

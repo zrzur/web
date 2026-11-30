@@ -978,7 +978,7 @@ const LevelHead = styled("div", {
       color: "var(--z-fg-primary)",
     },
     "& span": {
-      fontSize: "12.5px",
+      fontSize: "13px",
       lineHeight: "16px",
       color: "var(--z-fg-secondary)",
     },

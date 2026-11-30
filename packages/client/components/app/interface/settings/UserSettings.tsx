@@ -6,7 +6,8 @@ import { css } from "styled-system/css";
 
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { richPresenceEnabled } from "@revolt/client/ActivityWorker";
-import { billingAvailable, hasGrantsOnly } from "@revolt/client/billing";
+import { billingAvailable } from "@revolt/client/billing";
+import { hasGrantsOnly } from "@revolt/client/billingShown";
 import { CONFIGURATION } from "@revolt/common";
 import {
   SOURCE_CODE_URL,

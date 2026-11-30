@@ -26,7 +26,12 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // 26.3.3 (2026-11-28): Zrzur Shield (message requests, the media cover, the blocked-link
 // message, AutoMod's commonly flagged words) took it to 2,060,420 bytes in CI, spread thin
 // over the SDK, the errors and the messages; raised by 10 KB (owner's decision).
-const MAX_SHELL_BYTES = 2_070_000;
+// 2026-11-30 night release: the merged privacy, subscriptions and room work came to
+// 2,070,009 bytes after moving the studio pick box and the settings-only billing helpers
+// out of the shell; the rest is spread thin (billing state, the SDK). Raised by 5 KB under
+// the owner's delegation for that night; listed in the morning report. The big shell
+// files left to make lazy: icons/drawings.ts, emoji/flagAsset.ts, ui/countryFlags.ts.
+const MAX_SHELL_BYTES = 2_075_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {

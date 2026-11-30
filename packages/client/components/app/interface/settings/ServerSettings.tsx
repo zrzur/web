@@ -7,7 +7,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { Server } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
-import { levelShown } from "@revolt/client/billing";
+import { levelShown } from "@revolt/client/billingShown";
 import { useModals } from "@revolt/modal";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 

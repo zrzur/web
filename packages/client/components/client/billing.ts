@@ -1,4 +1,7 @@
-import type { API as APITypes__, WithoutNull as WithoutNull__ } from "@zrzur/sdk/solid";
+import type {
+  API as APITypes__,
+  WithoutNull as WithoutNull__,
+} from "@zrzur/sdk/solid";
 import { withoutNull } from "@zrzur/sdk/solid";
 import { createSignal } from "solid-js";
 
@@ -68,7 +71,8 @@ export type Entitlements = {
   server_emoji?: number;
 };
 
-export type ServerSuperchargeInfo = WithoutNull__<APITypes__.ServerSuperchargeInfo>;
+export type ServerSuperchargeInfo =
+  WithoutNull__<APITypes__.ServerSuperchargeInfo>;
 
 /** A server's supercharge state as sent on the server object */
 export type ServerSuperchargeState = { count: number; level: number };
@@ -78,7 +82,8 @@ export type BoostKind = "Boost" | "SuperBoost" | "MegaBoost";
 
 export type DiscoverBoostOffer = WithoutNull__<APITypes__.DiscoverBoostOffer>;
 
-export type DiscoverPromotionStatus = WithoutNull__<APITypes__.DiscoverPromotionStatus>;
+export type DiscoverPromotionStatus =
+  WithoutNull__<APITypes__.DiscoverPromotionStatus>;
 
 /** What an order buys; the server always sets the price */
 export type OrderProduct = WithoutNull__<APITypes__.OrderProduct>;
@@ -301,11 +306,6 @@ export const billingApi = {
         ...(startNowConsent ? { start_now_consent: true } : {}),
       } as { product: OrderProduct; idempotency_key: string })
       .then(withoutNull),
-  /** Withdraw from a purchase within 14 days (the SDK has no route yet) */
-  withdraw: (client: Client, id: string) =>
-    raw(client)
-      .post(`/billing/orders/${encodeURIComponent(id)}/withdraw`)
-      .then((value) => value as Order),
   /** What you may do right now (the SDK has no route yet) */
   entitlements: (client: Client, server?: string) =>
     raw(client)
@@ -375,7 +375,9 @@ export const billingAvailable = () => !!plans()?.available;
  * send the field; there it follows `available`.
  */
 export const perksAvailable = () => {
-  const current = plans() as (BillingPlans & { perks_available?: boolean }) | undefined;
+  const current = plans() as
+    | (BillingPlans & { perks_available?: boolean })
+    | undefined;
   return !!current?.available || !!current?.perks_available;
 };
 
@@ -399,37 +401,14 @@ export function plusActive() {
   const plus = overview()?.plus;
   const end = plus?.current_period_end;
   if (!end || new Date(end).getTime() <= Date.now()) return false;
-  return billingAvailable() || (perksAvailable() && plus?.source.type === "Grant");
-}
-
-/** Whether you hold something given by staff while the store is off */
-export function hasGrantsOnly() {
-  if (billingAvailable() || !perksAvailable()) return false;
-  const current = overview();
   return (
-    plusActive() ||
-    !!current?.supercharges.some((item) => (item.source as string) === "Grant")
+    billingAvailable() || (perksAvailable() && plus?.source.type === "Grant")
   );
 }
 
 /** Plus limits while you have Plus */
 export function activePlusLimits(): PlanLimits | undefined {
   return plusActive() ? plans()?.plus : undefined;
-}
-
-/** Whether you hold given Feathers that aren't on a server (store off) */
-export function hasUnplacedGrants() {
-  return (
-    perksAvailable() &&
-    !!overview()?.supercharges.some(
-      (item) => (item.source as string) === "Grant" && !item.server_id,
-    )
-  );
-}
-
-/** Whether a server's level page is worth showing: store on, or a level from given Feathers */
-export function levelShown(level: number | undefined) {
-  return billingAvailable() || (perksAvailable() && !!level);
 }
 
 /** Remember a fresh overview returned by a billing call */
@@ -447,7 +426,8 @@ export function refreshBilling(client: Client) {
       setPlans(next);
       const perks =
         next.available ||
-        !!(next as BillingPlans & { perks_available?: boolean }).perks_available;
+        !!(next as BillingPlans & { perks_available?: boolean })
+          .perks_available;
       if (perks) setOverview(await billingApi.overview(client));
       else setOverview(undefined);
       // the server's own numbers; older servers don't have the route
@@ -495,21 +475,6 @@ export function vanityLevel() {
 /** Supercharges still needed for the next level (undefined at the top) */
 export function nextLevel(count: number) {
   return plans()?.levels.find((entry) => entry.supercharges > count);
-}
-
-/**
- * A year of Plus, paid once: its price and how much it saves on twelve
- * months (undefined while the server doesn't offer it)
- */
-export function plusYear() {
-  const current = plans() as (BillingPlans & { plus_yearly_price?: number }) | undefined;
-  const yearly = current?.plus_yearly_price ?? 0;
-  const monthly = current?.plus_price ?? 0;
-  if (!yearly || !monthly || yearly >= monthly * 12) return undefined;
-  return {
-    price: yearly,
-    saving: Math.round((1 - yearly / (monthly * 12)) * 100),
-  };
 }
 
 /** Format minor units as a price, e.g. 499 → $4.99 */

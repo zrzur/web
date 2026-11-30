@@ -5,13 +5,13 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
+  type OrderProduct,
   billingPlans,
   checkoutAvailable,
   formatPrice,
   newOrderKey,
-  type OrderProduct,
-  plusYear,
 } from "@revolt/client/billing";
+import { plusYear } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { Dialog, DialogProps, Radio2 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";

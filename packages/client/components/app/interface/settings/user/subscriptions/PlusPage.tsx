@@ -9,8 +9,8 @@ import {
   formatMegabytes,
   formatPrice,
   plusActive,
-  plusYear,
 } from "@revolt/client/billing";
+import { plusYear } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { Button, SettingsRow, SettingsSection } from "@revolt/ui";
@@ -823,7 +823,7 @@ const StoryHead = styled("div", {
     gap: "10px",
     "& h3": {
       margin: 0,
-      fontSize: "17px",
+      fontSize: "18px",
       fontWeight: 800,
       letterSpacing: "-0.01em",
       color: "var(--z-premium-text)",
