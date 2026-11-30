@@ -49,6 +49,8 @@ export function useBillingError() {
         return t`This server has to be approved for Discover first.`;
       case "Refunded":
         return t`Payment went through but this couldn't be delivered any more, so it was refunded.`;
+      case "ConsentNeeded":
+        return t`Tick the box to start right away, then try again.`;
       case "OrderCancelled":
         return t`This purchase was cancelled. Start it again.`;
       case "TooManyBotCreations":

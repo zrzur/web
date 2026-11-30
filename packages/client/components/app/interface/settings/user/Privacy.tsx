@@ -36,6 +36,7 @@ import {
   type FriendRequestPrivacy,
   type Privacy,
   type PrivacyAudience,
+  narrowToPrivate,
 } from "./privacyModel";
 
 /**
@@ -78,7 +79,9 @@ export function PrivacySettings() {
     const before = privacy();
     if (!before) return;
 
-    mutate({ ...before, ...update });
+    const next = { ...before, ...update };
+    // the private account narrows every row at once, as the server will
+    mutate(update.private_account ? narrowToPrivate(next) : next);
     try {
       mutate(
         (await client().users.editPrivacy(
@@ -117,8 +120,8 @@ export function PrivacySettings() {
               <Trans>Not available on this server yet.</Trans>
             ) : (
               <Trans>
-                Only friends see your profile, online status and activity.
-                Others see your name and picture only.
+                Only friends see your profile, badges, look, online status and
+                activity. Others see your name and picture only.
               </Trans>
             )
           }

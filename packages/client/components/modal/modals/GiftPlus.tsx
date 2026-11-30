@@ -90,6 +90,7 @@ export function GiftPlusModal(
         },
         newOrderKey(),
         pay.method(),
+        pay.consent(),
       );
       if (result === "checkout") props.onClose();
       else setSent(true);

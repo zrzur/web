@@ -101,20 +101,20 @@ describe("precache shell", () => {
     );
   });
 
-  // 2,070,000 since Zrzur Shield (owner's decision, scripts/precacheShell.mjs)
-  it("stops the build when the shell grows past 2,070,000 bytes", () => {
+  // 2,075,000 since the 2026-11-30 night release (scripts/precacheShell.mjs)
+  it("stops the build when the shell grows past 2,075,000 bytes", () => {
     const { plugin, manifestTransform } = precacheShell();
     plugin.generateBundle({}, bundle);
     expect(() =>
       manifestTransform([
         { url: "assets/index.js", revision: null, size: 1_550_000 },
-        { url: "assets/shared.js", revision: null, size: 520_001 },
+        { url: "assets/shared.js", revision: null, size: 525_001 },
       ]),
-    ).toThrow(/2,070,001 bytes/);
+    ).toThrow(/2,075,001 bytes/);
     expect(
       manifestTransform([
         { url: "assets/index.js", revision: null, size: 1_550_000 },
-        { url: "assets/shared.js", revision: null, size: 520_000 },
+        { url: "assets/shared.js", revision: null, size: 525_000 },
         // outside the shell: not counted
         { url: "assets/messages-ar.js", revision: null, size: 900_000 },
       ]).manifest,

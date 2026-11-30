@@ -1018,3 +1018,7 @@ const icon_video_call = (props: JSX.SvgSVGAttributes<SVGSVGElement>) => (
   <Icon name="video-camera" {...props} />
 );
 export { icon_video_call as video_call };
+const icon_feather = (props: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+  <Icon name="feather" {...props} />
+);
+export { icon_feather as feather };

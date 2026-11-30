@@ -7,7 +7,7 @@ import {
   createSignal,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useTierName } from "@revolt/app/interface/discover/tiers";
@@ -22,6 +22,7 @@ import {
 } from "@revolt/client/billing";
 import { useTime } from "@revolt/i18n";
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
+import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
@@ -44,6 +45,8 @@ type Pending = {
   key: string;
   /** every place is taken: the purchase waits in line */
   queued: boolean;
+  /** how long it lasts */
+  days: number;
 };
 
 /** What is being promoted */
@@ -118,6 +121,19 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
   const fullTier = (tier: DiscoverBoostOffer) =>
     tier.taken >= tier.capacity && s().boost?.kind !== tier.kind;
   const topRowFull = () => s().promoted_open === 0 && !inTopRow();
+  // top-row lengths on offer (older servers: one, `days` long)
+  const durations = () => {
+    const list = (
+      s() as DiscoverPromotionStatus & {
+        promoted_durations?: { days: number; price: number }[];
+      }
+    ).promoted_durations;
+    return list?.length ? list : [{ days: s().days, price: s().promoted_price }];
+  };
+  const [pickedDays, setPickedDays] = createSignal<number>();
+  const topRow = () =>
+    durations().find((option) => option.days === pickedDays()) ??
+    durations()[durations().length - 1];
 
   async function confirm() {
     const next = pending();
@@ -129,13 +145,13 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
       const product =
         props.target.kind === "bot"
           ? next.kind === "Promoted"
-            ? ({ type: "BotPromoted", bot: id } as const)
+            ? ({ type: "BotPromoted", bot: id, days: next.days } as const)
             : ({ type: "BotBoost", bot: id, kind: next.kind } as const)
           : next.kind === "Promoted"
-            ? ({ type: "DiscoverPromoted", server: id } as const)
+            ? ({ type: "DiscoverPromoted", server: id, days: next.days } as const)
             : ({ type: "DiscoverBoost", server: id, kind: next.kind } as const);
       if (
-        (await startPurchase(client(), product, next.key, pay.method())) ===
+        (await startPurchase(client(), product, next.key, pay.method(), pay.consent())) ===
         "checkout"
       ) {
         props.onClose();
@@ -155,7 +171,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     kind: BoostKind | "Promoted",
     amount: number,
     queued: boolean,
-  ) => setPending({ kind, price: amount, key: newOrderKey(), queued });
+    days?: number,
+  ) =>
+    setPending({
+      kind,
+      price: amount,
+      key: newOrderKey(),
+      queued,
+      days: days ?? s().days,
+    });
 
   return (
     <Dialog
@@ -188,41 +212,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
             <Trans>Promote your bot</Trans>
           </Show>
         </HeroTitle>
-        <HeroSub>
-          <Trans>
-            Put {props.target.name} in front of the people browsing Discover.
-          </Trans>
-        </HeroSub>
-        <Show when={status()}>
-          <HeroFacts>
-            <span>
-              <Show
-                when={s().boost}
-                fallback={
-                  <Show
-                    when={s().listed}
-                    fallback={<Trans>Not listed on Discover yet</Trans>}
-                  >
-                    <Trans>Listed on Discover</Trans>
-                  </Show>
-                }
-              >
-                <Trans>
-                  {tierName(s().boost!.kind)} until {date(s().boost!.ends_at)}
-                </Trans>
-              </Show>
-            </span>
-            <i aria-hidden="true" />
-            <span>
-              <Trans>Discover rank</Trans>{" "}
-              <b>
-                <Show when={s().rank} fallback="—">
-                  #{number(s().rank!)}
-                </Show>
-              </b>
-            </span>
-          </HeroFacts>
-        </Show>
         <WaveEdge fill="var(--z-bg-raised)" />
       </Hero>
       <Show
@@ -353,16 +342,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               <h3>
                 <Trans>Promote</Trans>
               </h3>
-              <p>
-                <Trans>
-                  {s().days} days, paid once. Your place on the list is held for
-                  you.
-                </Trans>
-              </p>
             </div>
-            <LaunchTag>
-              <Trans>Launch prices</Trans>
-            </LaunchTag>
           </SectionHead>
 
           <Tiers>
@@ -397,17 +377,12 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                             length: FEATHERS[tier.kind] ?? 1,
                           })}
                         >
-                          {() => <FeatherIcon size={26} tone="plain" />}
+                          {() => <DrawnFeather tone="white" size={30} />}
                         </For>
                       </Fan>
                       <WaveEdge fill="var(--z-bg-input)" height={12} />
                     </TierHead>
                     <TierBody>
-                      <TierProjected>
-                        <Trans>
-                          You'd be #{number(tier.projected_rank)} on Discover
-                        </Trans>
-                      </TierProjected>
                       <Places>
                         <Meter aria-hidden="true">
                           <i
@@ -472,13 +447,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               }}
             </For>
           </Tiers>
-          <Fine>
-            <Trans>
-              Each tier has a fixed number of places so every guarantee can be
-              kept. Bigger listings land even higher. Only your biggest
-              promotion counts; buying the same one again adds {s().days} days.
-            </Trans>
-          </Fine>
 
           <Promoted data-active={inTopRow()}>
             <PromotedTop>
@@ -488,12 +456,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   <h3>
                     <Trans>Top row</Trans>
                   </h3>
-                  <p>
-                    <Trans>
-                      Above every promoted listing, the first thing people see
-                      on Discover.
-                    </Trans>
-                  </p>
                 </div>
               </SectionHead>
               <Slots>
@@ -515,8 +477,9 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               </Slots>
             </PromotedTop>
 
+            <Show when={s().weekly_browsers >= 10}>
             <Bullets>
-              <Show when={s().weekly_browsers >= 10}>
+              <Show when>
                 <li>
                   <Icon name="users" size={14} />
                   <Trans>
@@ -525,17 +488,8 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   </Trans>
                 </li>
               </Show>
-              <li>
-                <Icon name="list-numbers" size={14} />
-                <Trans>
-                  Only {s().promoted_slots} spots, all shown at once
-                </Trans>
-              </li>
-              <li>
-                <Icon name="eye" size={14} />
-                <Trans>Live views, clicks and joins</Trans>
-              </li>
             </Bullets>
+            </Show>
 
             <Show when={s().promoted}>
               <Stats>
@@ -585,22 +539,45 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   <Trans>You're #{s().promoted_position} in line</Trans>
                 </small>
               </Show>
+              <Show when={durations().length > 1}>
+                <Lengths role="radiogroup" aria-label={t`How long`}>
+                  <For each={durations()}>
+                    {(option) => (
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={topRow().days === option.days}
+                        data-active={topRow().days === option.days}
+                        disabled={busy()}
+                        onClick={() => setPickedDays(option.days)}
+                      >
+                        {(() => {
+                          const days = option.days;
+                          return (
+                            <Plural value={days} one="# day" other="# days" />
+                          );
+                        })()}
+                      </button>
+                    )}
+                  </For>
+                </Lengths>
+              </Show>
               <PromotedPrice>
-                {price(s().promoted_price)}
+                {price(topRow().price)}
                 <small>
-                  <Trans>/ {s().days} days</Trans>
+                  <Trans>/ {topRow().days} days</Trans>
                 </small>
               </PromotedPrice>
               <PromoteButton
                 type="button"
                 disabled={!canBuy() || busy()}
                 onClick={() =>
-                  choose("Promoted", s().promoted_price, topRowFull())
+                  choose("Promoted", topRow().price, topRowFull(), topRow().days)
                 }
               >
                 <Switch fallback={<Trans>Promote now</Trans>}>
                   <Match when={inTopRow()}>
-                    <Trans>Add {s().days} days</Trans>
+                    <Trans>Add {topRow().days} days</Trans>
                   </Match>
                   <Match when={topRowFull()}>
                     <Trans>Join the line</Trans>
@@ -625,7 +602,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   when={pending()!.queued}
                   fallback={
                     <Trans>
-                      {tierName(pending()!.kind)} for {s().days} days:{" "}
+                      {tierName(pending()!.kind)} for {pending()!.days} days:{" "}
                       {price(pending()!.price)}, paid once.
                     </Trans>
                   }
@@ -740,38 +717,6 @@ const HeroTitle = styled("h2", {
   },
 });
 
-const HeroSub = styled("p", {
-  base: {
-    margin: 0,
-    maxWidth: "48ch",
-    fontSize: "13px",
-    color: "rgb(255 255 255 / 85%)",
-  },
-});
-
-/** status and rank, split by a white hairline */
-const HeroFacts = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: "10px",
-    marginTop: "6px",
-    padding: "4px 12px",
-    borderRadius: "var(--z-box-radius)",
-    fontSize: "12px",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    "& i": {
-      width: "1px",
-      height: "14px",
-      background: "rgb(255 255 255 / 55%)",
-    },
-    "& b": { fontWeight: 800 },
-  },
-});
-
 const Loading = styled("div", {
   base: {
     padding: "24px",
@@ -846,19 +791,6 @@ const SectionHead = styled("div", {
     },
     "& p": { margin: 0, fontSize: "12px", color: "var(--z-fg-muted)" },
     "& > div": { flex: 1 },
-  },
-});
-
-const LaunchTag = styled("span", {
-  base: {
-    flexShrink: 0,
-    padding: "3px 10px",
-    borderRadius: "999px",
-    fontSize: "11px",
-    fontWeight: 700,
-    color: PINK,
-    border: "1px dashed color-mix(in srgb, var(--z-premium) 60%, transparent)",
-    background: "color-mix(in srgb, var(--z-premium) 8%, transparent)",
   },
 });
 
@@ -981,10 +913,6 @@ const TierBody = styled("div", {
     gap: "10px",
     padding: "12px 14px 14px",
   },
-});
-
-const TierProjected = styled("div", {
-  base: { fontSize: "12px", color: "var(--z-fg-secondary)" },
 });
 
 const Places = styled("div", {
@@ -1167,6 +1095,32 @@ const SlotDot = styled("i", {
     borderRadius: "3px",
     background: "var(--z-border-strong)",
     "&[data-open=true]": { background: AMBER },
+  },
+});
+
+const Lengths = styled("div", {
+  base: {
+    display: "flex",
+    gap: "6px",
+    "& button": {
+      padding: "4px 12px",
+      borderRadius: "999px",
+      border: "1px solid var(--z-border-subtle)",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      fontSize: "13px",
+      cursor: "pointer",
+    },
+    "& button[data-active=true]": {
+      background: "var(--z-premium, var(--z-accent))",
+      borderColor: "transparent",
+      color: "var(--z-on-premium, #fff)",
+      fontWeight: 600,
+    },
+    "& button:focus-visible": {
+      outline: "2px solid var(--z-accent)",
+      outlineOffset: "2px",
+    },
   },
 });
 

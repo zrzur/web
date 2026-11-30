@@ -5,7 +5,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerStat } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
-import { billingAvailable } from "@revolt/client/billing";
+import { levelShown } from "@revolt/client/billingShown";
 import { useError } from "@revolt/i18n";
 import {
   Column,
@@ -18,13 +18,13 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 import { RulesIcon } from "@revolt/ui/icons/RulesIcon";
 
+import { SaveSlot } from "../pageSave";
 import { channelLabel } from "./channelLabel";
 import {
   type SystemMessageKey,
   SYSTEM_MESSAGE_KEYS,
   systemMessagesPatch,
 } from "./systemMessages";
-import { SaveSlot } from "../pageSave";
 
 /**
  * Special channels and channel-list counters: which channel holds the rules,
@@ -64,7 +64,7 @@ export function ChannelExtras(props: { server: Server }) {
     ["Members", "users", () => t`Members`],
     ["Channels", "hash", () => t`Channels`],
     ["Roles", "shield", () => t`Roles`],
-    ["Wings", "lightning", () => t`Wings`],
+    ["Wings", "feather", () => t`Wings`],
   ];
 
   const MESSAGES: Record<
@@ -228,7 +228,12 @@ export function ChannelExtras(props: { server: Server }) {
             </Trans>
           }
         >
-          <For each={STATS.filter(([stat]) => stat !== "Wings" || billingAvailable())}>
+          <For
+            each={STATS.filter(
+              ([stat]) =>
+                stat !== "Wings" || levelShown(props.server.supercharge?.level),
+            )}
+          >
             {([stat, icon, label]) => (
               <SettingsRow
                 icon={<Icon name={icon} size={20} />}

@@ -7,6 +7,7 @@ import { useClient } from "@revolt/client";
 import {
   Supercharge,
   billingApi,
+  billingAvailable,
   billingOverview,
   billingPlans,
   formatPrice,
@@ -48,6 +49,9 @@ export function Subscriptions() {
   const [error, setError] = createSignal<string>();
 
   const plans = () => billingPlans()!;
+  // the store is off: only what Zrzur gave shows, nothing to buy or renew
+  const store = () => billingAvailable();
+  const given = (item: Supercharge) => (item.source as string) === "Grant";
   const overview = () => billingOverview();
   const plus = () => overview()?.plus;
   const date = (iso?: string) => (iso ? dayjs(iso).format("LL") : "");
@@ -98,10 +102,42 @@ export function Subscriptions() {
         </ErrorLine>
       </Show>
 
+      <Show when={store() || plusActive()}>
       <SettingsSection title={<Trans>Zrzur Feather</Trans>}>
+        <Show when={overview()?.staff && !plus()}>
+          <SettingsRow
+            icon={<PlusIcon />}
+            title={<Trans>Zrzur Feather</Trans>}
+            description={
+              <Trans>
+                Comes with your Zrzur Staff badge. Free, nothing to pay and
+                nothing renews.
+              </Trans>
+            }
+          />
+          <SettingsRow
+            icon={<Icon name="eye-slash" size={20} />}
+            title={<Trans>Show Feather badge</Trans>}
+            description={
+              <Trans>
+                The Feather badge next to your name on your profile.
+              </Trans>
+            }
+            onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
+            control={({ labelId }) => (
+              <Toggle
+                checked={!overview()!.hide_badge}
+                disabled={pending()}
+                aria-labelledby={labelId}
+                onChange={(show) => editPlus({ hide_badge: !show })}
+              />
+            )}
+          />
+        </Show>
         <Show
           when={plusActive() && plus()}
           fallback={
+            <Show when={!overview()?.staff}>
             <SettingsRow
               icon={<PlusIcon />}
               title={<Trans>You don't have Feather</Trans>}
@@ -117,6 +153,7 @@ export function Subscriptions() {
                 </Button>
               )}
             />
+            </Show>
           }
         >
           <SettingsRow
@@ -128,6 +165,12 @@ export function Subscriptions() {
                   <Trans>
                     Gift from {giver()?.displayName ?? t`a friend`}. Ends on{" "}
                     {date(plus()!.current_period_end)}, nothing renews.
+                  </Trans>
+                </Match>
+                <Match when={(plus()!.source.type as string) === "Prepaid"}>
+                  <Trans>
+                    Paid for a year. Ends on {date(plus()!.current_period_end)},
+                    nothing renews.
                   </Trans>
                 </Match>
                 <Match when={plus()!.source.type === "Grant"}>
@@ -222,14 +265,17 @@ export function Subscriptions() {
             )}
           />
         </Show>
-        <SettingsRow
-          icon={<Icon name="gift" size={20} />}
-          title={<Trans>Gift Feather to a friend</Trans>}
-          description={<Trans>1 month, 3 months or a year, paid once.</Trans>}
-          navigational
-          onClick={() => openModal({ type: "gift_plus" })}
-        />
+        <Show when={store()}>
+          <SettingsRow
+            icon={<Icon name="gift" size={20} />}
+            title={<Trans>Gift Feather to a friend</Trans>}
+            description={<Trans>1 month, 3 months or a year, paid once.</Trans>}
+            navigational
+            onClick={() => openModal({ type: "gift_plus" })}
+          />
+        </Show>
       </SettingsSection>
+      </Show>
 
       <Show when={plans().portal_available}>
         <SettingsSection title={<Trans>Payment</Trans>}>
@@ -261,6 +307,7 @@ export function Subscriptions() {
         </SettingsSection>
       </Show>
 
+      <Show when={store() || overview()?.supercharges.length}>
       <SettingsSection
         title={<Trans>Wings</Trans>}
         description={
@@ -274,7 +321,7 @@ export function Subscriptions() {
           when={overview()?.supercharges.length}
           fallback={
             <SettingsRow
-              icon={<Icon name="lightning" size={20} />}
+              icon={<Icon name="feather" size={20} />}
               title={<Trans>No Wings yet</Trans>}
               description={
                 <Trans>
@@ -291,7 +338,7 @@ export function Subscriptions() {
                 icon={
                   <Show
                     when={serverOf(item)}
-                    fallback={<Icon name="lightning" size={20} />}
+                    fallback={<Icon name="feather" size={20} />}
                   >
                     <Avatar
                       src={serverOf(item)!.iconURL}
@@ -313,6 +360,12 @@ export function Subscriptions() {
                   <Switch>
                     <Match when={item.source === "Plus"}>
                       <Trans>Included with Feather</Trans>
+                    </Match>
+                    <Match when={given(item)}>
+                      <Trans>
+                        Given by Zrzur. Ends on {date(item.current_period_end)},
+                        nothing renews.
+                      </Trans>
                     </Match>
                     <Match when={item.cancel_at_period_end}>
                       <Trans>
@@ -383,8 +436,11 @@ export function Subscriptions() {
           </For>
         </Show>
       </SettingsSection>
+      </Show>
 
-      <BillingHistory version={historyVersion()} />
+      <Show when={store()}>
+        <BillingHistory version={historyVersion()} />
+      </Show>
 
       <Refresh>
         <Button

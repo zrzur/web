@@ -22,8 +22,13 @@ export function useStartPurchase() {
     product: OrderProduct,
     key: string,
     provider?: PaymentMethod,
+    consent?: boolean,
   ) => {
-    const result = await purchase(client, product, key, provider);
+    // EU law: the service starts at once only on the buyer's express
+    // request, with the withdrawal right acknowledged (the server checks
+    // it too for real payments)
+    if (!consent) throw JSON.stringify({ type: "ConsentNeeded" });
+    const result = await purchase(client, product, key, provider, consent);
     if (result.kind === "checkout") {
       openModal({
         type: "billing_checkout_status",

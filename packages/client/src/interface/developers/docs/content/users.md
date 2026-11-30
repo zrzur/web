@@ -6,6 +6,8 @@ A **user** is a Zrzur account, a **member** is a user inside one server, with a 
 
 A bot sees what members of the same server see: username, display name, avatar, badges, status and the public profile. It never sees e-mail addresses, sessions, settings, privacy choices or who someone is friends with.
 
+A person with a private account shows a bot only their username, display name and avatar: `badges` is `0`, and `pronouns`, `style` and `status` are left out, as they are for everyone who is not their friend. Their profile answers with `private: true` and nothing else.
+
 - `GET /users/{target}` returns a user the bot can see (it shares a server or a DM with them).
 - `GET /users/{target}/profile` may be refused (`403`) when the profile is not visible to the bot.
 - A person can keep their profile, and what they have in common with others, to friends or to themselves. Then `GET /users/{target}/profile` answers an empty profile (every section hidden) and `GET /users/{target}/mutual` empty lists. Bots are never friends, so they get the empty answer whenever a person narrowed it.
