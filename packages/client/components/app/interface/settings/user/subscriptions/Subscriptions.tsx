@@ -7,6 +7,7 @@ import { useClient } from "@revolt/client";
 import {
   Supercharge,
   billingApi,
+  billingAvailable,
   billingOverview,
   billingPlans,
   formatPrice,
@@ -48,6 +49,9 @@ export function Subscriptions() {
   const [error, setError] = createSignal<string>();
 
   const plans = () => billingPlans()!;
+  // the store is off: only what Zrzur gave shows, nothing to buy or renew
+  const store = () => billingAvailable();
+  const given = (item: Supercharge) => (item.source as string) === "Grant";
   const overview = () => billingOverview();
   const plus = () => overview()?.plus;
   const date = (iso?: string) => (iso ? dayjs(iso).format("LL") : "");
@@ -98,6 +102,7 @@ export function Subscriptions() {
         </ErrorLine>
       </Show>
 
+      <Show when={store() || plusActive()}>
       <SettingsSection title={<Trans>Zrzur Feather</Trans>}>
         <Show
           when={plusActive() && plus()}
@@ -222,14 +227,17 @@ export function Subscriptions() {
             )}
           />
         </Show>
-        <SettingsRow
-          icon={<Icon name="gift" size={20} />}
-          title={<Trans>Gift Feather to a friend</Trans>}
-          description={<Trans>1 month, 3 months or a year, paid once.</Trans>}
-          navigational
-          onClick={() => openModal({ type: "gift_plus" })}
-        />
+        <Show when={store()}>
+          <SettingsRow
+            icon={<Icon name="gift" size={20} />}
+            title={<Trans>Gift Feather to a friend</Trans>}
+            description={<Trans>1 month, 3 months or a year, paid once.</Trans>}
+            navigational
+            onClick={() => openModal({ type: "gift_plus" })}
+          />
+        </Show>
       </SettingsSection>
+      </Show>
 
       <Show when={plans().portal_available}>
         <SettingsSection title={<Trans>Payment</Trans>}>
@@ -261,6 +269,7 @@ export function Subscriptions() {
         </SettingsSection>
       </Show>
 
+      <Show when={store() || overview()?.supercharges.length}>
       <SettingsSection
         title={<Trans>Wings</Trans>}
         description={
@@ -313,6 +322,12 @@ export function Subscriptions() {
                   <Switch>
                     <Match when={item.source === "Plus"}>
                       <Trans>Included with Feather</Trans>
+                    </Match>
+                    <Match when={given(item)}>
+                      <Trans>
+                        Given by Zrzur. Ends on {date(item.current_period_end)},
+                        nothing renews.
+                      </Trans>
                     </Match>
                     <Match when={item.cancel_at_period_end}>
                       <Trans>
@@ -383,8 +398,11 @@ export function Subscriptions() {
           </For>
         </Show>
       </SettingsSection>
+      </Show>
 
-      <BillingHistory version={historyVersion()} />
+      <Show when={store()}>
+        <BillingHistory version={historyVersion()} />
+      </Show>
 
       <Refresh>
         <Button

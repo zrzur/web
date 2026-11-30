@@ -8,7 +8,7 @@ import dayjs from "dayjs";
 
 import { canOpenServerSettings } from "@revolt/app/interface/settings/server/access";
 import { useClient } from "@revolt/client";
-import { billingAvailable } from "@revolt/client/billing";
+import { billingAvailable, hasUnplacedGrants } from "@revolt/client/billing";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -319,11 +319,13 @@ export function ServerContextMenu(props: {
         <ContextMenuDivider />
       </Show>
 
-      <Show when={billingAvailable()}>
+      <Show when={billingAvailable() || hasUnplacedGrants()}>
         <ContextMenuButton icon={MdBolt} onClick={supercharge}>
           <Trans>Give Wings</Trans>
         </ContextMenuButton>
-        <Show when={props.server.havePermission("ManageServer")}>
+        <Show
+          when={billingAvailable() && props.server.havePermission("ManageServer")}
+        >
           <ContextMenuButton
             icon={MdCampaign}
             onClick={() =>

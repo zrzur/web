@@ -6,7 +6,7 @@ import { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { billingPlans, levelPerks } from "@revolt/client/billing";
+import { billingPlans, levelPerks, perksAvailable } from "@revolt/client/billing";
 import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
@@ -32,10 +32,17 @@ export function EmojiList(props: { server: Server }) {
   const { openModal } = useModals();
   const instance = useInstance();
 
-  // supercharges raise the emoji slots; billing off keeps the global limit
+  // supercharges raise the emoji slots; billing off keeps the global limit,
+  // raised by a level from Feathers given by Zrzur (as the server does)
   const limit = () => {
     const plans = billingPlans();
-    if (!plans?.available) return instance.globalLimits.server_emoji;
+    const global = instance.globalLimits.server_emoji;
+    if (!plans?.available) {
+      const given = perksAvailable()
+        ? levelPerks(props.server.supercharge?.level)?.server_emoji
+        : undefined;
+      return Math.max(given ?? 0, global);
+    }
     return (
       levelPerks(props.server.supercharge?.level)?.server_emoji ??
       plans.free_server_emoji

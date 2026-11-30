@@ -5,7 +5,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerStat } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
-import { billingAvailable } from "@revolt/client/billing";
+import { levelShown } from "@revolt/client/billing";
 import { useError } from "@revolt/i18n";
 import {
   Column,
@@ -228,7 +228,7 @@ export function ChannelExtras(props: { server: Server }) {
             </Trans>
           }
         >
-          <For each={STATS.filter(([stat]) => stat !== "Wings" || billingAvailable())}>
+          <For each={STATS.filter(([stat]) => stat !== "Wings" || levelShown(props.server.supercharge?.level))}>
             {([stat, icon, label]) => (
               <SettingsRow
                 icon={<Icon name={icon} size={20} />}

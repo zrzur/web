@@ -324,6 +324,16 @@ export const billingOverview = overview;
 export const billingAvailable = () => !!plans()?.available;
 
 /**
+ * Whether perks can apply even with the store off: Plus and Feathers given
+ * by Zrzur staff work while nothing can be bought. Older servers don't
+ * send the field; there it follows `available`.
+ */
+export const perksAvailable = () => {
+  const current = plans() as (BillingPlans & { perks_available?: boolean }) | undefined;
+  return !!current?.available || !!current?.perks_available;
+};
+
+/**
  * Whether purchases can be started right now. Older servers don't send
  * the field; there it follows `available`.
  */
@@ -333,15 +343,45 @@ export const checkoutAvailable = () => {
   return current.checkout_available ?? true;
 };
 
-/** Whether you have Plus right now */
+/**
+ * Whether you have Plus right now. With the store off only Plus given by
+ * staff counts (the server decides the same way).
+ */
 export function plusActive() {
-  const end = overview()?.plus?.current_period_end;
-  return billingAvailable() && !!end && new Date(end).getTime() > Date.now();
+  const plus = overview()?.plus;
+  const end = plus?.current_period_end;
+  if (!end || new Date(end).getTime() <= Date.now()) return false;
+  return billingAvailable() || (perksAvailable() && plus?.source.type === "Grant");
+}
+
+/** Whether you hold something given by staff while the store is off */
+export function hasGrantsOnly() {
+  if (billingAvailable() || !perksAvailable()) return false;
+  const current = overview();
+  return (
+    plusActive() ||
+    !!current?.supercharges.some((item) => (item.source as string) === "Grant")
+  );
 }
 
 /** Plus limits while you have Plus */
 export function activePlusLimits(): PlanLimits | undefined {
   return plusActive() ? plans()?.plus : undefined;
+}
+
+/** Whether you hold given Feathers that aren't on a server (store off) */
+export function hasUnplacedGrants() {
+  return (
+    perksAvailable() &&
+    !!overview()?.supercharges.some(
+      (item) => (item.source as string) === "Grant" && !item.server_id,
+    )
+  );
+}
+
+/** Whether a server's level page is worth showing: store on, or a level from given Feathers */
+export function levelShown(level: number | undefined) {
+  return billingAvailable() || (perksAvailable() && !!level);
 }
 
 /** Remember a fresh overview returned by a billing call */
@@ -351,13 +391,16 @@ export function storeOverview(next: BillingOverview) {
 
 let loading: Promise<void> | undefined;
 
-/** Load plans, then your overview if billing is available */
+/** Load plans, then your overview if perks can apply */
 export function refreshBilling(client: Client) {
   loading ??= (async () => {
     try {
       const next = await billingApi.plans(client);
       setPlans(next);
-      if (next.available) setOverview(await billingApi.overview(client));
+      const perks =
+        next.available ||
+        !!(next as BillingPlans & { perks_available?: boolean }).perks_available;
+      if (perks) setOverview(await billingApi.overview(client));
       else setOverview(undefined);
     } catch {
       // older servers have no billing routes: treat as unavailable
