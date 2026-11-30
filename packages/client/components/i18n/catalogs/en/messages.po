@@ -4506,6 +4506,10 @@ msgid "Bugs and feedback"
 msgstr "Bugs and feedback"
 
 #: src/interface/developers/docs/DocsPortal.tsx
+msgid "A complete bot with the SDK"
+msgstr "A complete bot with the SDK"
+
+#: src/interface/developers/docs/DocsPortal.tsx
 msgid "Build a complete bot"
 msgstr "Build a complete bot"
 

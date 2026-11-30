@@ -30,7 +30,7 @@ cd my-bot
 npm install @zrzur/sdk
 ```
 
-It keeps the gateway connection for you and answers commands. The API is plain HTTP and WebSocket, so a bot also works with no library at all: [Without a library](/developers/docs/raw-http). [About the SDKs](/developers/docs/sdk)
+It keeps the gateway connection for you and answers commands. [A complete bot with the SDK](/developers/docs/tutorial-sdk-bot) shows all of it. The API is plain HTTP and WebSocket, so a bot also works with no library at all: [Without a library](/developers/docs/raw-http). [About the SDKs](/developers/docs/sdk)
 
 ## 5. Write your first bot {#first-bot}
 

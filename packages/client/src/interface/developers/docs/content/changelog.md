@@ -9,6 +9,14 @@ curl "https://api.zrzur.com/"
 
 Every entry says whether existing bots must change. A removal is announced here with its date before it happens. Follow it in a feed reader: [RSS feed](/developers/api-changelog.xml).
 
+## @zrzur/sdk 2.2.0 {#sdk-2-2-0}
+
+**The SDK, not the API: nothing changes for bots that call the API themselves.** `@zrzur/sdk/bot` now has a complete object model for bots. Bots built on 2.1 keep working unchanged.
+
+- New: `Client` with `GatewayIntentBits`, `Events` and caches, structures such as `Guild`, `GuildMember`, `Message` and `TextChannel`, `REST` and `Routes`, `SlashCommandBuilder` and the other command builders, layout and form builders, `PermissionFlagsBits` and `PermissionsBitField`, collectors and formatters.
+- An option Zrzur does not have warns once or throws, and says what to use instead.
+- See [SDKs](/developers/docs/sdk) and [A complete bot with the SDK](/developers/docs/tutorial-sdk-bot).
+
 ## Coming in the next release {#upcoming}
 
 **Written and tested locally on 2026-11-21; not live on `api.zrzur.com` yet.** Existing bots keep working: nothing below removes a field. Three behaviours change, marked with **Changes**.
