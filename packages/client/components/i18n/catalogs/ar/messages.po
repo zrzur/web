@@ -35110,14 +35110,6 @@ msgid "Hear yourself"
 msgstr "اسمع صوتك"
 
 #: components/app/interface/settings/user/Privacy.tsx
-msgid "Make my account private"
-msgstr "اجعل حسابي خاصًا"
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Make private"
-msgstr "اجعله خاصًا"
-
-#: components/app/interface/settings/user/Privacy.tsx
 msgid "Media from other sites"
 msgstr "وسائط من مواقع أخرى"
 
@@ -35190,10 +35182,6 @@ msgstr "من يستطيع الوصول إليك"
 msgid "Who can see you"
 msgstr "من يستطيع رؤيتك"
 
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Your account is private"
-msgstr "حسابك خاص"
-
 #: components/i18n/errors.tsx
 msgid "This person's privacy settings don't let you send them a friend request."
 msgstr "إعدادات الخصوصية لدى هذا الشخص لا تسمح لك بإرسال طلب صداقة إليه."
@@ -35241,10 +35229,6 @@ msgstr "للموسيقى والآلات: صوت مجسّم بمعدل 128 كيل
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "For speakers instead of headphones."
 msgstr "عند استخدام مكبرات الصوت بدل السماعات."
-
-#: components/app/interface/settings/user/Privacy.tsx
-msgid "Friends only for everything below. You can still change each setting."
-msgstr "الأصدقاء فقط في كل ما يلي. ويمكنك تغيير كل إعداد على حدة."
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Group chats"
@@ -35466,3 +35450,23 @@ msgstr "{count, plural, zero {لا أسطر} one {سطر واحد} two {سطرا
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "Download the file to read all of it."
 msgstr "نزّل الملف لتقرأه كاملًا."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Only friends see your profile, online status and activity. Others see your name and picture only."
+msgstr "الأصدقاء فقط يرون ملفك الشخصي وحالة اتصالك ونشاطك. ولا يرى الآخرون إلا اسمك وصورتك."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Only their friends see more."
+msgstr "لا يرى المزيد إلا أصدقاؤه."
+
+#: components/app/interface/settings/user/activity/ActivitySettings.tsx
+msgid "Only your friends see this, because your account is private."
+msgstr "لا يرى هذا إلا أصدقاؤك، لأن حسابك خاص."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Set by your private account."
+msgstr "يحدده حسابك الخاص."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "This account is private"
+msgstr "هذا الحساب خاص"

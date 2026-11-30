@@ -36,8 +36,6 @@ import {
   type FriendRequestPrivacy,
   type Privacy,
   type PrivacyAudience,
-  PRIVATE,
-  isPrivate,
 } from "./privacyModel";
 
 /**
@@ -93,21 +91,14 @@ export function PrivacySettings() {
     }
   }
 
-  function makePrivate() {
-    // a server from before 2026-11-30 knows only these
-    const older: Partial<Privacy> = {
-      direct_messages: PRIVATE.direct_messages,
-      group_invites: PRIVATE.group_invites,
-      share_activity: PRIVATE.share_activity,
-      message_requests_off: PRIVATE.message_requests_off,
-    };
-    void change(newer() ? PRIVATE : older);
-  }
+  // the private account decides every row while it is on
+  const locked = () => !!current().private_account;
+  const togglePrivate = () =>
+    void change({ private_account: !current().private_account });
 
   return (
     <Column gap="xl">
       <SettingsSection
-        title={<Trans>Private account</Trans>}
         description={
           unavailable() ? (
             <Trans>These settings aren't available right now.</Trans>
@@ -120,29 +111,27 @@ export function PrivacySettings() {
       >
         <SettingsRow
           icon={<Icon name="lock-simple" size={20} />}
-          title={
-            isPrivate(current()) ? (
-              <Trans>Your account is private</Trans>
+          title={<Trans>Private account</Trans>}
+          description={
+            !newer() && !disabled() ? (
+              <Trans>Not available on this server yet.</Trans>
             ) : (
-              <Trans>Make my account private</Trans>
+              <Trans>
+                Only friends see your profile, online status and activity.
+                Others see your name and picture only.
+              </Trans>
             )
           }
-          description={
-            <Trans>
-              Friends only for everything below. You can still change each
-              setting.
-            </Trans>
-          }
-          disabled={disabled()}
-          control={() => (
-            <Button
-              size="sm"
-              variant={isPrivate(current()) ? "tonal" : "filled"}
-              isDisabled={disabled() || isPrivate(current())}
-              onPress={makePrivate}
-            >
-              {isPrivate(current()) ? t`Private` : t`Make private`}
-            </Button>
+          disabled={disabled() || !newer()}
+          onClick={togglePrivate}
+          control={(ids) => (
+            <Toggle
+              checked={locked()}
+              disabled={disabled() || !newer()}
+              onChange={togglePrivate}
+              aria-labelledby={ids.labelId}
+              aria-describedby={ids.descriptionId}
+            />
           )}
         />
       </SettingsSection>
@@ -152,17 +141,19 @@ export function PrivacySettings() {
           icon={<Icon name="chat-circle" size={20} />}
           title={<Trans>Direct messages</Trans>}
           description={
-            young() ? (
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : young() ? (
               <Trans>Under 18: friends only.</Trans>
             ) : (
               <Trans>Anyone you write to first can always reply.</Trans>
             )
           }
-          disabled={unavailable()}
+          disabled={unavailable() || locked()}
           control={(ids) => (
             <Choice
               ids={ids}
-              disabled={disabled()}
+              disabled={disabled() || locked()}
               value={current().direct_messages ?? "Mutual"}
               onChange={(value) =>
                 change({ direct_messages: value as DirectMessagePrivacy })
@@ -186,20 +177,22 @@ export function PrivacySettings() {
           icon={<Icon name="tray" size={20} />}
           title={<Trans>Message requests</Trans>}
           description={
-            young() ? (
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : young() ? (
               <Trans>Under 18: always on.</Trans>
             ) : (
               <Trans>First messages from non-friends wait for your OK.</Trans>
             )
           }
-          disabled={disabled() || young()}
+          disabled={disabled() || young() || locked()}
           onClick={() =>
             change({ message_requests_off: !current().message_requests_off })
           }
           control={(ids) => (
             <Toggle
               checked={!current().message_requests_off}
-              disabled={disabled() || young()}
+              disabled={disabled() || young() || locked()}
               onChange={() =>
                 change({
                   message_requests_off: !current().message_requests_off,
@@ -214,17 +207,19 @@ export function PrivacySettings() {
           icon={<Icon name="user-plus" size={20} />}
           title={<Trans>Friend requests</Trans>}
           description={
-            !newer() && !disabled() ? (
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : young() ? (
               <Trans>Under 18: server and group members only.</Trans>
             ) : undefined
           }
-          disabled={disabled() || !newer()}
+          disabled={disabled() || !newer() || locked()}
           control={(ids) => (
             <Choice
               ids={ids}
-              disabled={disabled() || !newer()}
+              disabled={disabled() || !newer() || locked()}
               value={current().friend_requests ?? "Everyone"}
               onChange={(value) =>
                 change({ friend_requests: value as FriendRequestPrivacy })
@@ -247,11 +242,14 @@ export function PrivacySettings() {
         <SettingsRow
           icon={<Icon name="users-three" size={20} />}
           title={<Trans>Group chats</Trans>}
-          disabled={unavailable()}
+          description={
+            locked() ? <Trans>Set by your private account.</Trans> : undefined
+          }
+          disabled={unavailable() || locked()}
           control={(ids) => (
             <Choice
               ids={ids}
-              disabled={disabled()}
+              disabled={disabled() || locked()}
               value={current().group_invites ?? "Friends"}
               onChange={(value) =>
                 change({ group_invites: value as GroupInvitePrivacy })
@@ -276,17 +274,19 @@ export function PrivacySettings() {
           icon={<Icon name="identification-card" size={20} />}
           title={<Trans>Profile</Trans>}
           description={
-            !newer() && !disabled() ? (
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : (
               <Trans>About, banner, links and sections.</Trans>
             )
           }
-          disabled={disabled() || !newer()}
+          disabled={disabled() || !newer() || locked()}
           control={(ids) => (
             <AudienceChoice
               ids={ids}
-              disabled={disabled() || !newer()}
+              disabled={disabled() || !newer() || locked()}
               value={current().profile ?? "Mutual"}
               onChange={(profile) => change({ profile })}
             />
@@ -296,17 +296,19 @@ export function PrivacySettings() {
           icon={<Icon name="users" size={20} />}
           title={<Trans>What you have in common</Trans>}
           description={
-            !newer() && !disabled() ? (
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : !newer() && !disabled() ? (
               <Trans>Not available on this server yet.</Trans>
             ) : (
               <Trans>Shared friends, servers and groups.</Trans>
             )
           }
-          disabled={disabled() || !newer()}
+          disabled={disabled() || !newer() || locked()}
           control={(ids) => (
             <AudienceChoice
               ids={ids}
-              disabled={disabled() || !newer()}
+              disabled={disabled() || !newer() || locked()}
               value={current().mutuals ?? "Mutual"}
               onChange={(mutuals) => change({ mutuals })}
             />
@@ -317,7 +319,9 @@ export function PrivacySettings() {
             icon={<Icon name="pulse" size={20} />}
             title={<Trans>Activity</Trans>}
             description={
-              current().share_activity ? (
+              locked() ? (
+                <Trans>Set by your private account.</Trans>
+              ) : current().share_activity ? (
                 young() ? (
                   <Trans>Shared with your friends only.</Trans>
                 ) : (
@@ -335,7 +339,11 @@ export function PrivacySettings() {
           icon={<Icon name="circle" size={20} />}
           title={<Trans>Online status</Trans>}
           description={
-            <Trans>To look offline, set your status to Invisible.</Trans>
+            locked() ? (
+              <Trans>Set by your private account.</Trans>
+            ) : (
+              <Trans>To look offline, set your status to Invisible.</Trans>
+            )
           }
         />
       </SettingsSection>

@@ -109,6 +109,8 @@ export function formatDay(day: string, locale: string): string {
 export type FullProfile = UserProfile & {
   games?: ProfileGames;
   connections?: ProfileConnection[];
+  /** The person keeps their profile from you (a private account) */
+  private?: boolean;
 };
 
 /** The profile with its linked games, in one request */
@@ -120,11 +122,13 @@ export async function fetchFullProfile(
     ConstructorParameters<typeof UserProfile>[1] & {
       games?: ProfileGames;
       connections?: ProfileConnection[];
+      private?: boolean;
     }
   >("get", `/users/${user.id}/profile`);
   return Object.assign(new UserProfile(client, data), {
     games: data.games,
     connections: data.connections,
+    private: data.private === true,
   });
 }
 
