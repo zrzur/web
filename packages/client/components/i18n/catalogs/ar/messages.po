@@ -4506,6 +4506,10 @@ msgid "Bugs and feedback"
 msgstr "الأخطاء والملاحظات"
 
 #: src/interface/developers/docs/DocsPortal.tsx
+msgid "A complete bot with the SDK"
+msgstr "بوت كامل بالمكتبة"
+
+#: src/interface/developers/docs/DocsPortal.tsx
 msgid "Build a complete bot"
 msgstr "ابنِ بوتًا كاملًا"
 
@@ -35663,7 +35667,6 @@ msgstr "عاد البوت محدودًا بـ100 سيرفر. يمكنك إرسا
 msgid "The mark shows next to the bot's name and it can join any number of servers. You can keep changing its details: changes go live at once, and the team is told about changed links or a new name so it can look again."
 msgstr "تظهر العلامة بجانب اسم البوت، ويمكنه الانضمام إلى أي عدد من السيرفرات. يمكنك الاستمرار في تعديل تفاصيله: تظهر التغييرات فورًا، ويُبلَّغ الفريق بالروابط المتغيّرة أو الاسم الجديد ليراجعها من جديد."
 
-
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The possible answers"
 msgstr "الردود الممكنة"
@@ -35863,3 +35866,131 @@ msgstr "الملف الأقصر يُظهر هذا الجزء بشكل أقل"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Avatar right to left"
 msgstr "الصورة الرمزية من اليمين لليسار"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Saved."
+msgstr "تم الحفظ."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "{0} can join now."
+msgstr "صار بإمكان {0} الانضمام."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Moderate room"
+msgstr "إدارة الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "You are moderating {0}'s room."
+msgstr "أنت تدير غرفة {0}."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Only you and the people you let in can join. People already inside stay."
+msgstr "لا ينضم إلا أنت ومن سمحت لهم بالدخول. من في الغرفة يبقى فيها."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Anyone in the server who can see the room can join."
+msgstr "يمكن لأي شخص في السيرفر يرى الغرفة أن ينضم إليها."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Only you and the people you let in can see the room."
+msgstr "لا يرى الغرفة إلا أنت ومن سمحت لهم بالدخول."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "The room shows in the channel list."
+msgstr "الغرفة ظاهرة في قائمة القنوات."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Muted here"
+msgstr "مكتوم هنا"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Unmute {0} in this room"
+msgstr "إلغاء كتم {0} في هذه الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Mute {0} in this room"
+msgstr "كتم {0} في هذه الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Unmute in this room"
+msgstr "إلغاء الكتم في هذه الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Mute in this room"
+msgstr "كتم في هذه الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Remove {0} from the room"
+msgstr "إخراج {0} من الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Remove from the room"
+msgstr "إخراج من الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "{0} was removed and can't come back until you let them in."
+msgstr "تم إخراج {0} ولن يستطيع العودة حتى تسمح له بالدخول."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Hand the room over to {0}"
+msgstr "تسليم الغرفة إلى {0}"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Hand over"
+msgstr "تسليم"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let someone in"
+msgstr "السماح لشخص بالدخول"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Find a member of this server"
+msgstr "ابحث عن عضو في هذا السيرفر"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "The people you let in can join and see the room while it is locked or hidden."
+msgstr "من تسمح لهم بالدخول يستطيعون رؤية الغرفة والانضمام إليها وهي مقفلة أو مخفية."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let {0} in"
+msgstr "السماح لـ {0} بالدخول"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let in again"
+msgstr "السماح بالدخول مجددًا"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Nobody in this server by that name."
+msgstr "لا يوجد أحد بهذا الاسم في هذا السيرفر."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Take back {0}'s invitation"
+msgstr "سحب دعوة {0}"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Take back"
+msgstr "سحب"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Removed from the room"
+msgstr "أُخرجوا من الغرفة"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Let {0} in again"
+msgstr "السماح لـ {0} بالدخول مجددًا"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "In {0}"
+msgstr "في {0}"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "Can join"
+msgstr "يمكنه الانضمام"
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "You can change this room because you moderate the server."
+msgstr "يمكنك تعديل هذه الغرفة لأنك مشرف على السيرفر."
+
+#: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
+msgid "This room is locked. Its owner can let you in."
+msgstr "هذه الغرفة مقفلة. يستطيع صاحبها أن يسمح لك بالدخول."

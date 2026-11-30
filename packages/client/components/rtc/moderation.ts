@@ -16,7 +16,13 @@ export function voiceModeration(channel: Channel, target?: ServerMember) {
     mute: elevated && present && !!server?.havePermission("MuteMembers"),
     deafen: elevated && present && !!server?.havePermission("DeafenMembers"),
     // Moving is checked in the channel, so overrides can grant or deny it.
-    move: elevated && present && !!channel.havePermission("MoveMembers"),
+    // Out of a member's temporary room it also needs Move Members in the
+    // server: the room's owner removes people with the room's own controls.
+    move:
+      elevated &&
+      present &&
+      !!channel.havePermission("MoveMembers") &&
+      (!channel.temporaryForId || !!server?.havePermission("MoveMembers")),
   };
 }
 

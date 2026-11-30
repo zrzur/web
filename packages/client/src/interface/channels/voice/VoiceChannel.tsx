@@ -1,3 +1,5 @@
+import { useClient } from "@revolt/client";
+import { joinRefusal } from "@revolt/ui/components/features/voice/rooms/roomAccess";
 import {
   For,
   Match,
@@ -294,6 +296,8 @@ function Unavailable(props: ChannelPageProps) {
 /** Join, or why joining is not possible */
 Unavailable.Action = function Action(props: ChannelPageProps) {
   const { t } = useLingui();
+  const client = useClient();
+  const refusal = () => joinRefusal(props.channel, client().user?.id);
   const voice = useVoice();
   const state = useState();
   // the saved choice: before joining there is no call to ask (VoiceRoom.tsx)
@@ -302,8 +306,11 @@ Unavailable.Action = function Action(props: ChannelPageProps) {
   return (
     <Notice>
       <Switch>
-        <Match when={!props.channel.havePermission("Connect")}>
+        <Match when={refusal() === "permission"}>
           <Trans>You don't have permission to join.</Trans>
+        </Match>
+        <Match when={refusal() === "locked"}>
+          <Trans>This room is locked. Its owner can let you in.</Trans>
         </Match>
         <Match when={voiceOccupancy(props.channel).full}>
           <Trans>This voice channel is full.</Trans>

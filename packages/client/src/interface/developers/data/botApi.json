@@ -10887,6 +10887,11 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "GuildChannelManager.delete",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "ChannelManager.delete",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -10975,6 +10980,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "BaseChannel.fetch",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "ChannelManager.fetch",
@@ -11554,6 +11564,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildTextThreadManager.#list",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "ThreadManager.list",
@@ -13329,6 +13344,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "MessageReaction.remove",
+     "file": "packages/stoat.js/src/bot/structures/message.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "MessageManager.unreact",
@@ -15379,6 +15399,11 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "GuildInviteManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "InviteManager.list",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -16421,6 +16446,11 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "ChannelMessageManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "MessageManager.fetchMany",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -16568,6 +16598,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Client._send",
+     "file": "packages/stoat.js/src/bot/client.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "Client.send",
@@ -16840,6 +16875,16 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "ChannelMessageManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Message.fetch",
+     "file": "packages/stoat.js/src/bot/structures/message.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "MessageManager.fetch",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -16986,6 +17031,11 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "Client._edit",
+     "file": "packages/stoat.js/src/bot/client.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "Client.editMessage",
      "file": "packages/stoat.js/src/bot/client.ts"
     },
@@ -17108,6 +17158,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Message.suppressEmbeds",
+     "file": "packages/stoat.js/src/bot/structures/message.ts"
+    },
     {
      "package": "@zrzur/sdk/solid",
      "fn": "Message.removeEmbeds",
@@ -18943,6 +18998,11 @@
    },
    "sdk": [
     {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildBanManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
      "package": "@zrzur/sdk/solid",
      "fn": "Server.fetchBans",
      "file": "packages/stoat.js/src/solid/classes/Server.ts"
@@ -20033,6 +20093,11 @@
    },
    "sdk": [
     {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildChannel.lockPermissions",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
+    {
      "package": "@zrzur/sdk/solid",
      "fn": "Channel.syncPermissions",
      "file": "packages/stoat.js/src/solid/classes/Channel.ts"
@@ -20466,6 +20531,11 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "Role.setPermissions",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "RoleManager.setPermissions",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -20604,7 +20674,13 @@
     "limit": 5,
     "windowSeconds": 10
    },
-   "sdk": [],
+   "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Role.setPermissions",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    }
+   ],
    "events": [
     "ServerUpdate"
    ],
@@ -21205,6 +21281,11 @@
    },
    "sdk": [
     {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Role.setPosition",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
      "package": "@zrzur/sdk/solid",
      "fn": "Server.setRoleOrdering",
      "file": "packages/stoat.js/src/solid/classes/Server.ts"
@@ -21328,6 +21409,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildEmojiManager.delete",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "EmojiManager.delete",
@@ -21736,6 +21822,16 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "Invite.delete",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildInviteManager.delete",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "InviteManager.delete",
      "file": "packages/stoat.js/src/bot/managers.ts"
     },
@@ -21803,6 +21899,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Client.fetchInvite",
+     "file": "packages/stoat.js/src/bot/client.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "InviteManager.fetch",
@@ -22391,6 +22492,11 @@
    },
    "sdk": [
     {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Guild.leave",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
      "package": "@zrzur/sdk/solid",
      "fn": "Server.delete",
      "file": "packages/stoat.js/src/solid/classes/Server.ts"
@@ -22485,8 +22591,53 @@
    "sdk": [
     {
      "package": "@zrzur/sdk/bot",
+     "fn": "Client._moveToCategory",
+     "file": "packages/stoat.js/src/bot/client.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Client._deleteCategory",
+     "file": "packages/stoat.js/src/bot/client.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
      "fn": "MemberManager.permissions",
      "file": "packages/stoat.js/src/bot/managers.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "CategoryChannel._putOverride",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "CategoryChannel.setName",
+     "file": "packages/stoat.js/src/bot/structures/channel.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/client-managers.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Guild.fetch",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildRoleManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildChannelManager.fetch",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "GuildChannelManager.create",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
     },
     {
      "package": "@zrzur/sdk/bot",
@@ -32750,6 +32901,11 @@
     "windowSeconds": 10
    },
    "sdk": [
+    {
+     "package": "@zrzur/sdk/bot",
+     "fn": "Guild.fetchWebhooks",
+     "file": "packages/stoat.js/src/bot/structures/guild.ts"
+    },
     {
      "package": "@zrzur/sdk/bot",
      "fn": "WebhookManager.listForServer",

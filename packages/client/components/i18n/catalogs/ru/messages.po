@@ -3998,6 +3998,10 @@ msgid "Bugs and feedback"
 msgstr "Ошибки и отзывы"
 
 #: src/interface/developers/docs/DocsPortal.tsx
+msgid "A complete bot with the SDK"
+msgstr ""
+
+#: src/interface/developers/docs/DocsPortal.tsx
 msgid "Build a complete bot"
 msgstr "Создайте полноценного бота"
 
