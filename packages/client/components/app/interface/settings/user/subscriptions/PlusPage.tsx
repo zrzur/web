@@ -823,7 +823,7 @@ const StoryHead = styled("div", {
     gap: "10px",
     "& h3": {
       margin: 0,
-      fontSize: "17px",
+      fontSize: "18px",
       fontWeight: 800,
       letterSpacing: "-0.01em",
       color: "var(--z-premium-text)",
