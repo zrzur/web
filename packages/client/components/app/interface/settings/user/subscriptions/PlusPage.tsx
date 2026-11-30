@@ -195,28 +195,17 @@ export function PlusPage() {
 
       <Hero>
         <HeroTop>
-          <HeroArt aria-hidden="true">
-            <DrawnFeather tone="white" size={190} />
-            <Sparkle style={{ top: "18%", "inset-inline-start": "6%" }} delay={0} size={14} />
-            <Sparkle style={{ top: "52%", "inset-inline-end": "-4%" }} delay={900} size={10} />
-            <Sparkle style={{ top: "78%", "inset-inline-start": "18%" }} delay={1700} size={8} />
-          </HeroArt>
           <HeroBadge aria-hidden="true">
-            <BadgeMark id="plus" size="lg" />
+            <DrawnFeather art="plus" size={64} />
           </HeroBadge>
-          <HeroTitle>
-            <Trans>Zrzur Feather</Trans>
-          </HeroTitle>
-          <HeroTagline>
-            <Trans>For the people who keep Zrzur flying.</Trans>
-          </HeroTagline>
-          <HeroLead>
-            <Trans>
-              Everything you need to talk is free, and stays free. Feather gives
-              you bigger files, sharper streams and longer messages, and pays
-              for the servers everyone else uses too.
-            </Trans>
-          </HeroLead>
+          <div>
+            <HeroTitle>
+              <Trans>Zrzur Feather</Trans>
+            </HeroTitle>
+            <HeroTagline>
+              <Trans>For the people who keep Zrzur flying.</Trans>
+            </HeroTagline>
+          </div>
         </HeroTop>
         <HeroBottom>
           <Show
@@ -448,61 +437,25 @@ const Page = styled("div", {
   },
 });
 
-/** One premium surface, with quieter supporting cards below. */
 const Hero = styled("section", {
   base: {
-    overflow: "hidden",
-    borderRadius: "22px",
-    background: "var(--z-bg-raised)",
-    boxShadow: "0 12px 36px rgb(0 0 0 / 12%)",
-    border:
-      "1px solid color-mix(in srgb, var(--z-premium) 28%, var(--z-border-subtle))",
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+    padding: "8px 4px 26px",
+    // one fine crimson line, fading out, between the top and the perks
+    borderBottom: "1px solid transparent",
+    borderImage:
+      "linear-gradient(90deg, var(--z-premium), transparent 70%) 1",
   },
 });
 
 const HeroTop = styled("div", {
   base: {
-    position: "relative",
-    isolation: "isolate",
     display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "12px",
-    padding: "32px",
-    paddingInlineEnd: "180px",
+    alignItems: "center",
+    gap: "18px",
     color: "var(--z-fg-primary)",
-    background:
-      "radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--z-premium) 26%, transparent), transparent 65%), var(--z-bg-raised)",
-    "@media (max-width: 600px)": { padding: "24px", paddingInlineEnd: "24px" },
-  },
-});
-
-const HeroArt = styled("div", {
-  base: {
-    position: "absolute",
-    insetInlineEnd: "24px",
-    top: "26px",
-    width: "150px",
-    height: "200px",
-    pointerEvents: "none",
-    transform: "rotate(14deg)",
-    transformOrigin: "30% 90%",
-    transition: "transform .9s cubic-bezier(.3, 1.4, .5, 1)",
-    filter:
-      "drop-shadow(0 12px 20px color-mix(in srgb, var(--z-premium) 15%, transparent))",
-    // a breath of air when the pointer comes near
-    "section:hover > div > &": { transform: "rotate(8deg) translateY(-4px)" },
-    "@media (prefers-reduced-motion: reduce)": {
-      transition: "none",
-      "section:hover > div > &": { transform: "rotate(14deg)" },
-    },
-    "@media (max-width: 600px)": {
-      width: "60px",
-      height: "76px",
-      top: "20px",
-      insetInlineEnd: "20px",
-      "& svg": { width: "60px", height: "76px" },
-    },
   },
 });
 
@@ -512,17 +465,16 @@ const HeroBottom = styled("div", {
     flexDirection: "column",
     alignItems: "flex-start",
     gap: "8px",
-    padding: "22px 32px 26px",
-    borderTop: "1px solid var(--z-border-subtle)",
-    background: "color-mix(in srgb, var(--z-bg-input) 35%, transparent)",
-    "@media (max-width: 600px)": { padding: "20px 24px" },
   },
 });
 
-/** the Feather badge above the title */
 const HeroBadge = styled("div", {
   base: {
-    marginBottom: "4px",
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    filter:
+      "drop-shadow(0 8px 18px color-mix(in srgb, var(--z-premium) 40%, transparent))",
   },
 });
 
@@ -539,21 +491,11 @@ const HeroTitle = styled("h2", {
 
 const HeroTagline = styled("p", {
   base: {
-    margin: 0,
-    fontSize: "16px",
+    margin: "4px 0 0",
+    fontSize: "15px",
     lineHeight: "1.5",
     fontWeight: 600,
     color: "var(--z-premium-text)",
-  },
-});
-
-const HeroLead = styled("p", {
-  base: {
-    margin: "4px 0 0",
-    maxWidth: "54ch",
-    color: "var(--z-fg-secondary)",
-    fontSize: "14px",
-    lineHeight: "21px",
   },
 });
 
@@ -815,47 +757,3 @@ const Compare = styled("table", {
     "& thead th[data-plus], & td[data-plus]": { width: "34%" },
   },
 });
-
-
-/**
- * A small four-pointed glint beside the hero feather that twinkles slowly
- * (still for people who turned motion off)
- */
-function Sparkle(props: {
-  style: Record<string, string>;
-  delay: number;
-  size: number;
-}) {
-  const twinkle = (element: SVGSVGElement) => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    requestAnimationFrame(() =>
-      element.animate?.(
-        [
-          { opacity: 0.15, transform: "scale(.6) rotate(0deg)" },
-          { opacity: 1, transform: "scale(1) rotate(45deg)", offset: 0.5 },
-          { opacity: 0.15, transform: "scale(.6) rotate(90deg)" },
-        ],
-        {
-          duration: 3200,
-          delay: props.delay,
-          iterations: Infinity,
-          easing: "ease-in-out",
-        },
-      ),
-    );
-  };
-  return (
-    <svg
-      ref={twinkle}
-      width={props.size}
-      height={props.size}
-      viewBox="0 0 24 24"
-      style={{ position: "absolute", opacity: 0.6, ...props.style }}
-    >
-      <path
-        d="M12 0C12.9 7.8 16.2 11.1 24 12C16.2 12.9 12.9 16.2 12 24C11.1 16.2 7.8 12.9 0 12C7.8 11.1 11.1 7.8 12 0Z"
-        fill="#FFE3EA"
-      />
-    </svg>
-  );
-}
