@@ -2823,6 +2823,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/settings/user/profile/studio/PickBox.tsx",
+      "sha256": "5b178b0057ec217e6272b97c56a6dca6f827132dfabe644da9170e9cafffc726",
+      "bytes": 3466,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioDesign.tsx",
       "sha256": "13bdfd744513210d2e1d68c03deacd2955b87992c5ff0152a63e531c7872d7db",
       "bytes": 23341,
@@ -2842,14 +2848,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioHome.tsx",
-      "sha256": "d9d4b2c696805da239fac28d5a31b8ef52bf48cbf0863cd8234b02587d6ba0cc",
-      "bytes": 42073,
+      "sha256": "58490183c4b7e00b65cca552dcc7332132e7a6db41885951fe5c10bc219a89db",
+      "bytes": 42049,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/studio/StudioPack.tsx",
-      "sha256": "e4addb0586db7f540d97ab9b7a611893a41b7861cacd6a94c1517645b1a17199",
-      "bytes": 57849,
+      "sha256": "644469b9aee8c759074a5e249fe2e9bed191efec6382ab5f4c4b04210f156073",
+      "bytes": 57791,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7000,8 +7006,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/Checkbox.tsx",
-      "sha256": "8a36d631e027ff69ea581942c32fb73eea01e69b54834e4f5abd61afd7df29ae",
-      "bytes": 5765,
+      "sha256": "0783e7ca674501b5ea78e7367437c4d062b588d62ea956d187aae3731d0f2195",
+      "bytes": 3537,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37402,7 +37408,7 @@
     },
     {
       "path": "packages/client/src/interface/designs/Home.tsx",
-      "sha256": "e0dc2f55c8151708c39dc5d5d544dbceba0fd4425992d83f2a95aafa5aa3e88a",
+      "sha256": "40ad897f8403f2d050bffc56ad1c5741ea309bf09702799f2977e8a7f6ecaf21",
       "bytes": 10050,
       "category": "product-source-or-build-manifest"
     },
