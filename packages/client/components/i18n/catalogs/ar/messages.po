@@ -35470,3 +35470,301 @@ msgstr "يحدده حسابك الخاص."
 #: components/ui/components/features/profiles/ProfileSections.tsx
 msgid "This account is private"
 msgstr "هذا الحساب خاص"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "(done)"
+msgstr "(تم)"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "(missing)"
+msgstr "(ناقص)"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A confirmed e-mail address"
+msgstr "بريد إلكتروني مؤكَّد"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A description of the bot"
+msgstr "وصف للبوت"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "A page or documentation about the bot."
+msgstr "صفحة أو توثيق عن البوت."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "a person checks it, it never stops a request"
+msgstr "يراجعه شخص، ولا يمنع الطلب أبدًا"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A person on the Zrzur team will read your request. You'll get a message from Zrzur when it is decided. Until then you can still change the bot and this request."
+msgstr "سيقرأ شخص من فريق زرزور طلبك، وستصلك رسالة من زرزور عند البتّ فيه. حتى ذلك الحين يمكنك تعديل البوت وهذا الطلب."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A person reads every request. There is no fixed time; Zrzur sends you a message when it is decided."
+msgstr "يقرأ شخص كل طلب. لا توجد مدة محددة؛ وتصلك رسالة من زرزور عند البتّ فيه."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A privacy policy"
+msgstr "سياسة خصوصية"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A suspended bot can't be verified."
+msgstr "لا يمكن توثيق بوت موقوف."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "A verified mark next to the bot's name, no limit of 100 servers, and the privileged intents the team approved, also past 100 servers."
+msgstr "علامة توثيق بجانب اسم البوت، ولا حدّ بـ100 سيرفر، والصلاحيات الخاصة للاتصال التي وافق عليها الفريق، حتى بعد 100 سيرفر."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Ask for the new intents"
+msgstr "اطلب الصلاحيات الجديدة"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "At most {LINK_MAX} characters."
+msgstr "{LINK_MAX} حرفًا على الأكثر."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Change in the Bot tab"
+msgstr "غيّرها في تبويب البوت"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Change on the General tab"
+msgstr "غيّرها في تبويب «عام»"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Change your request"
+msgstr "عدّل طلبك"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Changed on"
+msgstr "آخر تعديل"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Changing the bot later"
+msgstr "تعديل البوت لاحقًا"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Check the links: each one starts with https://"
+msgstr "راجع الروابط: يجب أن يبدأ كل رابط بـ https://"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Check what a request needs below, then send it. A person on the Zrzur team reads every request."
+msgstr "راجع ما يحتاجه الطلب في الأسفل ثم أرسله. يقرأ شخص من فريق زرزور كل طلب."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Decided on"
+msgstr "تاريخ القرار"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Edit request"
+msgstr "عدّل الطلب"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Edit your request"
+msgstr "عدّل طلبك"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Everything here can be fixed and changed at any time, also while a request waits."
+msgstr "يمكن إصلاح كل ما هنا وتغييره في أي وقت، حتى أثناء انتظار الطلب."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "How long it takes"
+msgstr "كم تستغرق"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "How verification works"
+msgstr "كيف يعمل التوثيق"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "I confirm that what I wrote is true, and that the bot follows the <0>Developer Terms</0> and the <1>Community Guidelines</1>."
+msgstr "أؤكد أن ما كتبته صحيح، وأن البوت يلتزم بـ<0>شروط المطوّرين</0> و<1>إرشادات المجتمع</1>."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "If the bot breaks the Developer Terms or the Community Guidelines, or its details no longer match what it does, the team can remove the mark and says why. If you think a decision is wrong, you can <0>appeal it</0>."
+msgstr "إذا خالف البوت شروط المطوّرين أو إرشادات المجتمع، أو لم تعد تفاصيله تطابق ما يفعله، يمكن للفريق سحب العلامة مع ذكر السبب. وإذا رأيت أن القرار خاطئ، يمكنك <0>الاعتراض عليه</0>."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "It tells people what data the bot keeps, why and for how long (GDPR)."
+msgstr "تخبر الناس بالبيانات التي يحتفظ بها البوت، ولماذا، وإلى متى (اللائحة العامة لحماية البيانات GDPR)."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Links sent with the request"
+msgstr "الروابط المرسلة مع الطلب"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Mark removed"
+msgstr "سُحبت العلامة"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Not applied"
+msgstr "لم يُقدَّم"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Not verified this time"
+msgstr "لم يُوثَّق هذه المرة"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Not verified yet"
+msgstr "غير موثَّق بعد"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Nothing is locked. Its description, links and other details can be changed in every state. On a verified bot, changes go live at once and the team is told about changed links or a new name so it can look again."
+msgstr "لا شيء مقفل. يمكن تغيير الوصف والروابط وباقي التفاصيل في كل حالة. على البوت الموثّق تظهر التغييرات فورًا، ويُبلَّغ الفريق بالروابط المتغيّرة أو الاسم الجديد ليراجعها من جديد."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Only the owner can ask."
+msgstr "المالك وحده يستطيع الطلب."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Open account"
+msgstr "افتح الحساب"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "People and the team see what the bot does. Write it in the bot's profile on the General tab."
+msgstr "ليعرف الناس والفريق ما يفعله البوت. اكتبه في ملف البوت في تبويب «عام»."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Privileged intents asked for"
+msgstr "الصلاحيات الخاصة للاتصال المطلوبة"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Refused"
+msgstr "مرفوض"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Request withdrawn"
+msgstr "سُحب الطلب"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Sent on"
+msgstr "تاريخ الإرسال"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Shown on the bot's page. You can change them at any time, also during and after verification. On a verified bot the team is told about changed links and may look again."
+msgstr "تظهر في صفحة البوت. يمكنك تغييرها في أي وقت، حتى أثناء التوثيق وبعده. على البوت الموثّق يُبلَّغ الفريق بالروابط المتغيّرة وقد يراجعها من جديد."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "So the team can reach you about the bot."
+msgstr "ليتمكن الفريق من التواصل معك بشأن البوت."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Something in \"What a request needs\" is still missing."
+msgstr "لا يزال شيء ناقصًا في «ما يحتاجه الطلب»."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The bot is limited to 100 servers again. You can send a new request on {0}."
+msgstr "عاد البوت محدودًا بـ100 سيرفر. يمكنك إرسال طلب جديد في {0}."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The bot is limited to 100 servers again. You can send a new request."
+msgstr "عاد البوت محدودًا بـ100 سيرفر. يمكنك إرسال طلب جديد."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The mark shows next to the bot's name and it can join any number of servers. You can keep changing its details: changes go live at once, and the team is told about changed links or a new name so it can look again."
+msgstr "تظهر العلامة بجانب اسم البوت، ويمكنه الانضمام إلى أي عدد من السيرفرات. يمكنك الاستمرار في تعديل تفاصيله: تظهر التغييرات فورًا، ويُبلَّغ الفريق بالروابط المتغيّرة أو الاسم الجديد ليراجعها من جديد."
+
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The possible answers"
+msgstr "الردود الممكنة"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The reviewer wrote"
+msgstr "كتب المراجِع"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The rules for using the bot."
+msgstr "قواعد استخدام البوت."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The rules people agree to when they use the bot."
+msgstr "القواعد التي يوافق عليها الناس عند استخدام البوت."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The team also looks at"
+msgstr "ينظر الفريق أيضًا في"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The team needs a few changes before it can verify the bot. Make them, then send the request again. There's no waiting time."
+msgstr "يحتاج الفريق إلى بعض التعديلات قبل توثيق البوت. أجرِها ثم أرسل الطلب من جديد. لا يوجد وقت انتظار."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Tick the box to confirm."
+msgstr "ضع علامة في المربع للتأكيد."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Verification status"
+msgstr "حالة التوثيق"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Verified; changes requested (fix them and send again, no waiting); or not verified (you can ask again after 7 days). Each answer other than verified comes with the reviewer's reason."
+msgstr "موثَّق؛ أو مطلوب تعديلات (أصلحها وأرسل من جديد، بلا انتظار)؛ أو غير موثَّق (يمكنك الطلب مجددًا بعد 7 أيام). كل رد غير التوثيق يأتي مع سبب المراجِع."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "What a request needs"
+msgstr "ما يحتاجه الطلب"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "What data the bot keeps, why and for how long."
+msgstr "ما البيانات التي يحتفظ بها البوت، ولماذا، وإلى متى."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "What it does, who uses it, what data it keeps and for how long, and why it needs each privileged intent."
+msgstr "ماذا يفعل، ومن يستخدمه، وما البيانات التي يحتفظ بها وإلى متى، ولماذا يحتاج كل صلاحية خاصة للاتصال."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "What it gives"
+msgstr "ماذا يمنح"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "When the mark is removed"
+msgstr "متى تُسحب العلامة"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "Where people get help, e.g. a support server."
+msgstr "أين يجد الناس المساعدة، مثل سيرفر دعم."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Withdrawing…"
+msgstr "جارٍ السحب…"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "You can send a new request on {0}. Until then you can improve the bot and its details."
+msgstr "يمكنك إرسال طلب جديد في {0}. حتى ذلك الحين يمكنك تحسين البوت وتفاصيله."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "You can send a new request whenever you're ready."
+msgstr "يمكنك إرسال طلب جديد متى كنت جاهزًا."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "You own the bot"
+msgstr "أنت مالك البوت"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Your request"
+msgstr "طلبك"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Your request was sent. A person on the Zrzur team will read it."
+msgstr "أُرسل طلبك. سيقرأه شخص من فريق زرزور."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Your request was updated."
+msgstr "حُدِّث طلبك."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "Your request was withdrawn. You can send a new one at any time."
+msgstr "سُحب طلبك. يمكنك إرسال طلب جديد في أي وقت."
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+#: components/app/interface/settings/user/badges/useProgramText.ts
+msgid "You are 16 or older"
+msgstr "عمرك 16 سنة أو أكثر"
+
+#: components/app/interface/settings/user/bots/BotVerification.tsx
+msgid "The person responsible for a verified bot must be 16 or older."
+msgstr "يجب أن يكون عمر المسؤول عن البوت الموثّق 16 سنة أو أكثر."
+
+#: components/i18n/errors.tsx
+msgid "Only people who declared they are 16 or over can be creators."
+msgstr "لا يمكن أن يكون مصممًا إلا من صرّح بأن عمره 16 عامًا أو أكثر."

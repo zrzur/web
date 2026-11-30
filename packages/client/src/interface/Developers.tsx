@@ -7,6 +7,7 @@ import {
   createEffect,
   createResource,
   createSignal,
+  on,
   onMount,
 } from "solid-js";
 
@@ -98,6 +99,22 @@ export function Developers() {
     const bot = selected();
     if (bot) readCommands(client(), bot.id).catch(() => undefined);
   });
+
+  // on a phone the tab row scrolls: the open tab is always in sight
+  // (scrollIntoView also gets the row's direction right in Arabic)
+  let tabsBox: HTMLDivElement | undefined;
+  createEffect(
+    on([tab, selected], () =>
+      requestAnimationFrame(() => {
+        const open = tabsBox?.querySelector<HTMLElement>(
+          "[aria-selected='true']",
+        );
+        const row = open?.parentElement;
+        if (!open || !row || row.scrollWidth <= row.clientWidth) return;
+        open.scrollIntoView({ block: "nearest", inline: "center" });
+      }),
+    ),
+  );
 
   const tabs = (): { id: Tab; label: string }[] => [
     { id: "overview", label: t`General` },
@@ -224,6 +241,12 @@ export function Developers() {
                             {bot.public
                               ? t`Public application`
                               : t`Private application`}
+                            <Show when={isVerified(bot)}>
+                              <VerifiedMark>
+                                <Icon name="seal-check" size={14} />
+                                <Trans>Verified</Trans>
+                              </VerifiedMark>
+                            </Show>
                           </Muted>
                         </span>
                       </AppCard>
@@ -254,6 +277,12 @@ export function Developers() {
                         {bot().public
                           ? t`Public application`
                           : t`Private application`}
+                        <Show when={isVerified(bot())}>
+                          <VerifiedMark>
+                            <Icon name="seal-check" size={14} />
+                            <Trans>Verified</Trans>
+                          </VerifiedMark>
+                        </Show>
                         {" · "}
                         {/* the one place of the ID: it is also the OAuth2
                             client ID, so every tab shows it here */}
@@ -263,17 +292,21 @@ export function Developers() {
                   </AppHeader>
                   {/* every part of the bot one click away, each in one
                       place (owner, 2026-11-27) */}
-                  <LineTabs
-                    aria-label={t`Application`}
-                    ruled
-                    class={tabRow}
-                    value={tab()}
-                    onChange={(id) => navigate(`/developers/${bot().id}/${id}`)}
-                    options={tabs().map((item) => ({
-                      value: item.id,
-                      label: item.label,
-                    }))}
-                  />
+                  <div ref={tabsBox}>
+                    <LineTabs
+                      aria-label={t`Application`}
+                      ruled
+                      class={tabRow}
+                      value={tab()}
+                      onChange={(id) =>
+                        navigate(`/developers/${bot().id}/${id}`)
+                      }
+                      options={tabs().map((item) => ({
+                        value: item.id,
+                        label: item.label,
+                      }))}
+                    />
+                  </div>
                   {/* rebuilt for each bot: nothing of the previous bot (its
                       intents, a half-edited command) stays on screen */}
                   <Show when={selectedId()} keyed>
@@ -300,7 +333,12 @@ export function Developers() {
                         <OAuth2 bot={bot()} />
                       </Match>
                       <Match when={tab() === "verification"}>
-                        <BotVerificationTab bot={bot()} />
+                        <BotVerificationTab
+                          bot={bot()}
+                          onOpenTab={(id) =>
+                            navigate(`/developers/${bot().id}/${id}`)
+                          }
+                        />
                       </Match>
                       <Match when={tab() === "discover"}>
                         <Discoverable discoverable={bot()} />
@@ -316,6 +354,22 @@ export function Developers() {
     </Base>
   );
 }
+
+/** The verified flag (BotFlags.Verified = 1 on the server) */
+const isVerified = (bot: Bot) => ((bot.flags as unknown as number) & 1) !== 0;
+
+/** "Verified" beside the public or private line, in the success colour */
+const VerifiedMark = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    marginInlineStart: "8px",
+    color: "var(--z-status-success)",
+    fontWeight: 600,
+    verticalAlign: "middle",
+  },
+});
 
 /** The application ID, copied with a click */
 function IdCopy(props: { id: string }) {

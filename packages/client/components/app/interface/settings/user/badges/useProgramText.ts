@@ -111,7 +111,7 @@ export function useProgramText() {
       case "email":
         return t`Your e-mail address is confirmed`;
       case "adult":
-        return t`You are 18 or older`;
+        return t`You are 16 or older`;
       case "target":
         return t`The server or bot exists`;
       default:

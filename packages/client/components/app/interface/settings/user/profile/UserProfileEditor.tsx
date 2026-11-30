@@ -62,8 +62,11 @@ interface Props {
   user: User;
   profile?: UserProfile;
   attach?: AttachedControl<unknown>[];
-  onSubmit?: (g: IFormGroup) => void;
+  /** Saves what the attached controls hold; waited for, a throw is shown */
+  onSubmit?: (g: IFormGroup) => void | Promise<void>;
   onReset?: (g: IFormGroup) => void;
+  /** Why the form can't be saved yet (checked before anything is sent) */
+  validate?: (g: IFormGroup) => string | undefined;
   /**
    * Extra sections rendered under "About" (e.g. bot visibility)
    */
@@ -254,13 +257,18 @@ export function UserProfileEditor(props: Props) {
     }
 
     if (props.onSubmit) {
-      props.onSubmit(editGroup);
+      await props.onSubmit(editGroup);
     }
   }
 
   async function save() {
     if (saving() || !editGroup.isDirty) return;
     setError(undefined);
+    const problem = props.validate?.(editGroup);
+    if (problem) {
+      setError(problem);
+      return;
+    }
     setSaving(true);
     // say so calmly instead of a silent wait
     const slow = setTimeout(() => setWaiting(true), 1500);
@@ -853,9 +861,15 @@ const SaveBar = styled("div", {
     bottom: "16px",
     zIndex: 2,
     display: "flex",
+    // a long message takes its own line in a narrow column instead of
+    // squeezing between the buttons
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
     alignItems: "center",
     gap: "8px",
-    padding: "10px 10px 10px 16px",
+    paddingBlock: "10px",
+    paddingInlineStart: "16px",
+    paddingInlineEnd: "10px",
     borderRadius: "10px",
     border: "1px solid var(--z-popover-border)",
     background: "var(--z-popover-bg)",
@@ -865,7 +879,7 @@ const SaveBar = styled("div", {
 
 const SaveText = styled("div", {
   base: {
-    flexGrow: 1,
+    flex: "1 1 200px",
     minWidth: 0,
     display: "flex",
     alignItems: "center",
