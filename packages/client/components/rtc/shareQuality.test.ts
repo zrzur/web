@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   SHARE_VIDEO_QUALITY_HIGH,
   watchShareAtChosenQuality,
-} from "./screenShare";
+} from "./shareWatch";
 
 function fakeMediaTrack() {
   return {

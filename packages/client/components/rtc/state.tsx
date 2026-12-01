@@ -109,7 +109,6 @@ import {
   ScreenShareQuality,
   setDisplayMediaCap,
   watchRetiredCodecs,
-  watchShareAtChosenQuality,
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
 import type { VoiceProcessor } from "./VoiceProcessor";
@@ -854,7 +853,10 @@ class Voice {
     // a screen share is watched at the quality it is sent at, not at the
     // size of its tile (cameras stay adaptive)
     room.addListener("trackSubscribed", (track, publication) => {
-      watchShareAtChosenQuality(track, publication as never);
+      if (publication.source !== "screen_share") return;
+      void import("./shareWatch").then(({ watchShareAtChosenQuality }) =>
+        watchShareAtChosenQuality(track, publication as never),
+      );
     });
 
     room.addListener("trackUnpublished", (unpub) => {
