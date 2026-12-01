@@ -33,7 +33,8 @@ export default defineConfig({
 try {
   execFileSync("npx", ["lingui", "extract", "--config", config], {
     stdio: "ignore",
-    shell: true,
+    // npx needs a shell on Windows only; elsewhere the temp path stays one argument
+    shell: process.platform === "win32",
   });
 } finally {
   // leave no config behind
