@@ -35,7 +35,11 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // while CI's build passed under 2,075,000, so the image build counts a little more than
 // CI does; raised by 5 KB so the release image builds. Same delegation; same files to
 // make lazy as above.
-const MAX_SHELL_BYTES = 2_080_000;
+// Call details and screen shares at the chosen quality (#98, 2026-12-01): CI
+// measured 2,080,224; moving the share watch out of the shell (rtc/shareWatch.ts)
+// saved 147, and the rest is the call's connection state, needed at start.
+// Raised by 2 KB (the image build counts a little more than CI, see above).
+const MAX_SHELL_BYTES = 2_082_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {

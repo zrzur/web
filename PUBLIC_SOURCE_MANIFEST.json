@@ -6592,15 +6592,21 @@
     },
     {
       "path": "packages/client/components/rtc/screenShare.ts",
-      "sha256": "01f349fa7ea686b58fe2ad3781f03b0e31f75bbe3748677df92a701ab3c82fb3",
-      "bytes": 19482,
+      "sha256": "4f26cfc4876a5a56c49a23942f28302ebb84b62ca0fe7e68bc78d3dba42dceec",
+      "bytes": 17609,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/rtc/shareQuality.test.ts",
-      "sha256": "f060ad1f85d3135cc6131f172cd956b70ffe0592aa22b093a2b9038140d81c80",
-      "bytes": 3078,
+      "sha256": "a2149b4ab51e6b6ee4d3983517ad151baf10137fb4a8313f428152087b0716b5",
+      "bytes": 3077,
       "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/rtc/shareWatch.ts",
+      "sha256": "b5d65dac071f1b35091a6e5f85d19be93188c1dc2cfc90cf27302f523b9bbaf6",
+      "bytes": 2018,
+      "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/rtc/soundboardPlayer.test.ts",
@@ -6640,8 +6646,8 @@
     },
     {
       "path": "packages/client/components/rtc/state.tsx",
-      "sha256": "94d0f211e8705b3f1c3a602fb8560bb67e5a58d9c761fc5d668d106cbaef9b9f",
-      "bytes": 72147,
+      "sha256": "7e9b3edb2a96162c16344f88a5f8e9af8c308d89422efed9275140d281df94c3",
+      "bytes": 72260,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -36970,13 +36976,13 @@
     },
     {
       "path": "packages/client/scripts/precacheShell.mjs",
-      "sha256": "2a56e996c21c5b5c1ec260b57cb2db0243d7f9ab20f546119758484a89d92646",
-      "bytes": 4427,
+      "sha256": "4b3fde9993f378c5608cc02fcaacddc86a3fe32c67f1589c819e2b0fba27e6fb",
+      "bytes": 4741,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/scripts/precacheShell.test.ts",
-      "sha256": "c92b88289359e158a3dac200e27b1d05db624e0068a050c781c5520497e9e040",
+      "sha256": "d242cf9f71576f32c2e92eae7d762a2e139e0a8b13691128bcecd0fab16d8975",
       "bytes": 3870,
       "category": "synthetic-test-source-or-fixture"
     },
