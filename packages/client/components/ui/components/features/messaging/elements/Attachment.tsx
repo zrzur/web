@@ -21,6 +21,7 @@ import { SizedContent, Spoiler } from "@revolt/ui/components/utils";
 import { FileInfo } from "./FileInfo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
+import { messagePictureUrl } from "./messagePictures";
 import { TextFile } from "./TextFile";
 import { isTextAttachment } from "./textPreview";
 import { isVoiceMessageName, playableVoiceSrc } from "./voiceName";
@@ -143,6 +144,18 @@ export function Attachment(props: { file: File; message?: Message }) {
             <img
               alt={props.file.filename ?? ""}
               class={arrivingPicture}
+              // a picture the browser already has (a message that waited
+              // for its pictures, see `messagePictures.ts`, or one seen
+              // before) shows at once: waiting for its load event, then
+              // fading in, flashed the empty box with every new message
+              ref={(image) =>
+                queueMicrotask(() => {
+                  if (image.complete && image.naturalWidth > 0) {
+                    image.setAttribute("data-instant", "");
+                    image.setAttribute("data-loaded", "");
+                  }
+                })
+              }
               // the picture fades in once it has arrived, from the grey of
               // its place (owner, 2026-11-29); a failed one shows at once
               onLoad={(event) =>
@@ -158,7 +171,7 @@ export function Attachment(props: { file: File; message?: Message }) {
                 })
               }
               loading="lazy"
-              src={props.file.createFileURL()}
+              src={messagePictureUrl(props.file)}
               use:floating={{
                 contextMenu: () => (
                   <MessageContextMenu
@@ -239,5 +252,6 @@ const arrivingPicture = css({
     opacity: 1,
     animation: "zImageIn 280ms cubic-bezier(0.2, 0, 0, 1)",
   },
+  "&[data-instant]": { animation: "none" },
   _motionReduce: { "&[data-loaded]": { animation: "none" } },
 });

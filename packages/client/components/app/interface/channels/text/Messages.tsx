@@ -24,8 +24,14 @@ import { canSend } from "@revolt/app/interface/channels/threadAccess";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { useDevice } from "@revolt/common";
+import { saveData } from "@revolt/common/lib/saveData";
 import { useTime } from "@revolt/i18n";
 import { useState } from "@revolt/state";
+import {
+  messagePictureUrl,
+  picturesOf,
+  readyPictures,
+} from "@revolt/ui/components/features/messaging/elements/messagePictures";
 import { iconRegistry } from "@revolt/ui/icons/registry";
 
 import {
@@ -345,6 +351,43 @@ export function Messages(props: Props) {
   function onMessage(message: MessageInterface) {
     if (message.channelId !== props.channel.id) return;
 
+    // Someone else's message with pictures, arriving where it is seen,
+    // waits until they are ready (at most a moment), so it comes in whole
+    // instead of as an empty box that fills a moment later. Messages keep
+    // their order: one that arrives meanwhile waits behind it.
+    const urls =
+      atEnd() && !saveData() && message.authorId !== client().user?.id
+        ? picturesOf(message)
+            .map(messagePictureUrl)
+            .filter((url): url is string => !!url)
+        : [];
+
+    if (!urls.length && !waiting.size) {
+      show(message);
+      return;
+    }
+
+    waiting.add(message.id);
+    const ready = readyPictures(urls);
+    arrivals = arrivals
+      .then(() => ready)
+      .then(() => {
+        // deleted while it waited: never shown
+        if (!waiting.delete(message.id)) return;
+        if (message.channelId === props.channel.id) show(message);
+      });
+  }
+
+  /** Messages from someone else waiting for their pictures */
+  const waiting = new Set<string>();
+  /** The last of them to be shown: the next one waits behind it */
+  let arrivals: Promise<void> = Promise.resolve();
+
+  /**
+   * Show a message that arrived
+   * @param message Message object
+   */
+  function show(message: MessageInterface) {
     const shown = atEnd();
     controller?.received(message);
 
@@ -360,6 +403,7 @@ export function Messages(props: Props) {
    * Handle deleted messages
    */
   function onMessageDelete(message: { id: string; channelId: string }) {
+    waiting.delete(message.id);
     if (
       message.channelId === props.channel.id &&
       messages().find((msg) => msg.id === message.id)
