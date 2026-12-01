@@ -1277,7 +1277,9 @@ function CaseView(props: {
                     </Pill>
                   </Show>
                 </header>
-                <p dir="auto">{action.public_reason}</p>
+                <p dir="auto" style={{ "white-space": "pre-line" }}>
+                  {action.public_reason}
+                </p>
                 <Show when={action.internal_note}>
                   {(text) => <Context dir="auto">{text()}</Context>}
                 </Show>

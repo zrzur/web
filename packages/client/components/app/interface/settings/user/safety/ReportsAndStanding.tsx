@@ -245,7 +245,9 @@ function Statement(props: { entry: SafetyStandingEntry; outOfCourt?: string }) {
         <dt>
           <Trans>What happened</Trans>
         </dt>
-        <dd dir="auto">{props.entry.facts || props.entry.public_reason}</dd>
+        <dd dir="auto" style={{ "white-space": "pre-line" }}>
+          {props.entry.facts || props.entry.public_reason}
+        </dd>
       </div>
       <div>
         <dt>
@@ -395,7 +397,9 @@ function StandingRow(props: {
           )}
         </Show>
       </header>
-      <p dir="auto">{props.entry.public_reason}</p>
+      <p dir="auto" style={{ "white-space": "pre-line" }}>
+        {props.entry.public_reason}
+      </p>
       <small>
         <time>{formatDate(props.entry.created_at)}</time>
         <Show when={props.entry.expires_at}>

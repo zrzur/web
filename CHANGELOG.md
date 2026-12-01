@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 26.3.5 (2026-12-01)
+
+- Lighter and faster: smoother scrolling, profiles, Designs and settings, and less memory in long sessions.
+- Calls: "Voice connected" opens the connection's details (voice server, ping, packet loss, audio and video quality) and says why a picture is smaller than chosen; a screen share is watched at the quality its sharer picked, whatever the tile's size.
+- Voice rooms update for everyone at once (joins, leaves, mutes) without a refresh, and mutes work in temporary rooms.
+- Discover places: a purchase starts only when a place is free, and tiers whose waiting line is too long close.
+- A warning's reason keeps its line breaks on the safety pages.
+
 ## 26.3.4 (2026-12-01)
 
 - Privacy first: a private account shows people who aren't friends only the name, the picture and that the account is private; who may send friend requests, see the profile and see what you share is yours to choose. Settings are laid out anew, with a microphone test and clearer voice and video options.
