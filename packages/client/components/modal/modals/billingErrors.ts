@@ -44,7 +44,7 @@ export function useBillingError() {
       case "TooManySupercharges":
         return t`You have as many Wings as one member can hold.`;
       case "PromotionSlotsFull":
-        return t`Every spot in the top row is taken. Try again when one opens.`;
+        return t`Every place is taken and the line is too long right now. Nothing was charged. Try again later.`;
       case "NotOnDiscover":
         return t`This server has to be approved for Discover first.`;
       case "Refunded":

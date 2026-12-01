@@ -80,10 +80,26 @@ export type ServerSuperchargeState = { count: number; level: number };
 /** Discover boost tiers, smallest first */
 export type BoostKind = "Boost" | "SuperBoost" | "MegaBoost";
 
-export type DiscoverBoostOffer = WithoutNull__<APITypes__.DiscoverBoostOffer>;
+/** When a purchase made now would start, and whether the line is too long to join */
+type LineEstimate = {
+  /** none: no places on sale */
+  starts_at?: string;
+  too_long?: boolean;
+};
 
-export type DiscoverPromotionStatus =
-  WithoutNull__<APITypes__.DiscoverPromotionStatus>;
+export type DiscoverBoostOffer = WithoutNull__<APITypes__.DiscoverBoostOffer> &
+  LineEstimate;
+
+export type DiscoverPromotionStatus = Omit<
+  WithoutNull__<APITypes__.DiscoverPromotionStatus>,
+  "boosts"
+> & {
+  boosts: DiscoverBoostOffer[];
+  promoted_starts_at?: string;
+  promoted_too_long?: boolean;
+  /** longest wait a buyer can pay for; refunded in full after it */
+  max_wait_days?: number;
+};
 
 /** What an order buys; the server always sets the price */
 export type OrderProduct = WithoutNull__<APITypes__.OrderProduct>;

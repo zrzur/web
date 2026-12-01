@@ -467,7 +467,7 @@ export function useError() {
         TooManySupercharges: () =>
           t`You've used all your Wings. You can give up to ${max}.`,
         PromotionSlotsFull: () =>
-          t`All Discover places are taken right now. Try again later.`,
+          t`Every place is taken and the line is too long right now. Nothing was charged. Try again later.`,
         NotOnDiscover: () => t`This server has to be on Discover first.`,
         TooManyRoles: () => t`A server can have up to ${max} roles.`,
         IsBot: () => t`Bots can't do this.`,

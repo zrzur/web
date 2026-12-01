@@ -45,6 +45,8 @@ type Pending = {
   key: string;
   /** every place is taken: the purchase waits in line */
   queued: boolean;
+  /** when it would start, if later than now */
+  startsAt?: string;
   /** how long it lasts */
   days: number;
 };
@@ -121,6 +123,16 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
   const fullTier = (tier: DiscoverBoostOffer) =>
     tier.taken >= tier.capacity && s().boost?.kind !== tier.kind;
   const topRowFull = () => s().promoted_open === 0 && !inTopRow();
+  /** a start date worth showing: later than a minute from now */
+  const later = (iso?: string) =>
+    iso && dayjs(iso).isAfter(dayjs().add(1, "minute")) ? iso : undefined;
+  /** can't be bought: no places on sale, or the line is longer than buyers may wait */
+  const closedTier = (tier: DiscoverBoostOffer) =>
+    s().boost?.kind !== tier.kind &&
+    (tier.capacity === 0 || !!tier.too_long);
+  const closedTopRow = () =>
+    !inTopRow() && (s().promoted_slots === 0 || !!s().promoted_too_long);
+  const maxWait = () => s().max_wait_days ?? 14;
   // top-row lengths on offer (older servers: one, `days` long)
   const durations = () => {
     const list = (
@@ -172,13 +184,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     amount: number,
     queued: boolean,
     days?: number,
+    startsAt?: string,
   ) =>
     setPending({
       kind,
       price: amount,
       key: newOrderKey(),
-      queued,
+      queued: queued || !!later(startsAt),
       days: days ?? s().days,
+      startsAt: later(startsAt),
     });
 
   return (
@@ -402,11 +416,21 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                             <Match when={tier.position}>
                               <Trans>You're #{tier.position} in line</Trans>
                             </Match>
+                            <Match when={closedTier(tier)}>
+                              <Trans>Full · the line is too long right now</Trans>
+                            </Match>
                             <Match when={fullTier(tier)}>
                               <Trans>Full · {tier.waiting} waiting</Trans>
                             </Match>
                           </Switch>
                         </small>
+                        <Show when={!closedTier(tier) && !active() && later(tier.starts_at)}>
+                          <small>
+                            <Trans>
+                              Starts about {date(later(tier.starts_at)!)}
+                            </Trans>
+                          </small>
+                        </Show>
                       </Places>
                       <TierFoot>
                         <TierPrice>
@@ -418,15 +442,25 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                         <BuyButton
                           type="button"
                           data-kind={tier.kind}
-                          disabled={!canBuy() || busy()}
+                          disabled={!canBuy() || busy() || closedTier(tier)}
                           onClick={() => {
                             const kind = boostKind(tier.kind);
-                            if (kind) choose(kind, tier.price, fullTier(tier));
+                            if (kind)
+                              choose(
+                                kind,
+                                tier.price,
+                                fullTier(tier),
+                                undefined,
+                                tier.starts_at,
+                              );
                           }}
                         >
                           <Switch fallback={<Trans>Get it</Trans>}>
                             <Match when={active()}>
                               <Trans>Add {s().days} days</Trans>
+                            </Match>
+                            <Match when={closedTier(tier)}>
+                              <Trans>Not available now</Trans>
                             </Match>
                             <Match when={fullTier(tier)}>
                               <Trans>Join the line</Trans>
@@ -528,15 +562,35 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               <Show
                 when={s().promoted_position}
                 fallback={
-                  <Show when={topRowFull()}>
-                    <small>
-                      <Trans>Full · {s().promoted_waiting} waiting</Trans>
-                    </small>
-                  </Show>
+                  <Switch>
+                    <Match when={closedTopRow()}>
+                      <small>
+                        <Trans>Full · the line is too long right now</Trans>
+                      </small>
+                    </Match>
+                    <Match when={topRowFull()}>
+                      <small>
+                        <Trans>Full · {s().promoted_waiting} waiting</Trans>
+                      </small>
+                    </Match>
+                  </Switch>
                 }
               >
                 <small>
                   <Trans>You're #{s().promoted_position} in line</Trans>
+                </small>
+              </Show>
+              <Show
+                when={
+                  !closedTopRow() &&
+                  !inTopRow() &&
+                  later(s().promoted_starts_at)
+                }
+              >
+                <small>
+                  <Trans>
+                    Starts about {date(later(s().promoted_starts_at)!)}
+                  </Trans>
                 </small>
               </Show>
               <Show when={durations().length > 1}>
@@ -570,14 +624,23 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
               </PromotedPrice>
               <PromoteButton
                 type="button"
-                disabled={!canBuy() || busy()}
+                disabled={!canBuy() || busy() || closedTopRow()}
                 onClick={() =>
-                  choose("Promoted", topRow().price, topRowFull(), topRow().days)
+                  choose(
+                    "Promoted",
+                    topRow().price,
+                    topRowFull(),
+                    topRow().days,
+                    s().promoted_starts_at,
+                  )
                 }
               >
                 <Switch fallback={<Trans>Promote now</Trans>}>
                   <Match when={inTopRow()}>
                     <Trans>Add {topRow().days} days</Trans>
+                  </Match>
+                  <Match when={closedTopRow()}>
+                    <Trans>Not available now</Trans>
                   </Match>
                   <Match when={topRowFull()}>
                     <Trans>Join the line</Trans>
@@ -611,6 +674,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                     {tierName(pending()!.kind)} is full. Pay{" "}
                     {price(pending()!.price)} now and start automatically when a
                     place frees up.
+                  </Trans>{" "}
+                  <Show when={pending()!.startsAt}>
+                    <Trans>
+                      Expected start: about {date(pending()!.startsAt!)}.
+                    </Trans>{" "}
+                  </Show>
+                  <Trans>
+                    If it hasn't started within {maxWait()} days, you get all
+                    your money back automatically.
                   </Trans>
                 </Show>
               </p>
