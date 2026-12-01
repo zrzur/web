@@ -688,8 +688,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Message.tsx",
-      "sha256": "47226264ee13c7d1a9b0490caeb1fdccf6cbcc43de69c4df94371f72aa652637",
-      "bytes": 18083,
+      "sha256": "f6995b656f240f4f68e3fe6b1ac321e194d5afc4e2acc06c8d6d6664033f3ff7",
+      "bytes": 18602,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -712,8 +712,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/MessageEmbeds.tsx",
-      "sha256": "954ffc8455a32a3bcc624f42d80476eee95625f947218bd8ecc727f89a0f84ca",
-      "bytes": 5235,
+      "sha256": "6b4a6c968c7e795f3365d152eec741a8235208e84946a47d09d351b16492c4f8",
+      "bytes": 5364,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -742,8 +742,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Messages.tsx",
-      "sha256": "310be2b45e7d1266487011071d000231ef4a658f6b1579460d1e223a1c2a94c1",
-      "bytes": 24684,
+      "sha256": "fae89de6e642a17ce93cf736951ed321f7062972367236cdace88becf97eda11",
+      "bytes": 26057,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7618,8 +7618,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Attachment.tsx",
-      "sha256": "cd9f4a07a57b951dc1fed795cb465e12773c2ae585f3ef090ea6ca276b150143",
-      "bytes": 7887,
+      "sha256": "d808e74d812a96f413e381610a65872929d982a4cd876b88086666d8414648ea",
+      "bytes": 8591,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7836,6 +7836,30 @@
       "path": "packages/client/components/ui/components/features/messaging/elements/media-player.css",
       "sha256": "a8e463934c16ee0e423e0a596438883d34aee5aec40ad169972c0e32c0bd0051",
       "bytes": 6925,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/messagePictures.test.ts",
+      "sha256": "307dfae625ad83c51217510e4a623a43191b9a86095cadd39d87375c708b7056",
+      "bytes": 3565,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/messagePictures.ts",
+      "sha256": "4044a4b5e1242e63915565f3bb556a7b76902c98aa32714ae223ae89f232cbdc",
+      "bytes": 5719,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/settled.dom.test.tsx",
+      "sha256": "e18bcd8aa7978eea0f618b84fa3653239b935230f808f79b1540ef7f4978a6c9",
+      "bytes": 2647,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/messaging/elements/settled.ts",
+      "sha256": "fd53d3acbef05773842c739cf26d1fc9c9b936c1383f929e31915a77fdea6863",
+      "bytes": 1516,
       "category": "product-source-or-build-manifest"
     },
     {
