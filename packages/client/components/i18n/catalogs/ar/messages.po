@@ -36166,3 +36166,27 @@ msgstr "إنشاء سيرفراتك الخاصة وإدارتها"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Thank you for helping Zrzur grow."
 msgstr "شكراً لأنك تساعد زرزور على النمو."
+
+#: components/i18n/errors.tsx
+msgid "Every place is taken and the line is too long right now. Nothing was charged. Try again later."
+msgstr "كل الأماكن محجوزة والدور طويل جدًا الآن. لم يُخصم أي مبلغ. حاول لاحقًا."
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Full · the line is too long right now"
+msgstr "ممتلئ · الدور طويل جدًا الآن"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Starts about {0}"
+msgstr "يبدأ تقريبًا في {0}"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Not available now"
+msgstr "غير متاح الآن"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Expected start: about {0}."
+msgstr "البداية المتوقعة: تقريبًا في {0}."
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "If it hasn't started within {0} days, you get all your money back automatically."
+msgstr "إذا لم يبدأ خلال {0} يومًا، تسترد كامل المبلغ تلقائيًا."
