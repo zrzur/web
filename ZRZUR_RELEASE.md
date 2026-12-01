@@ -1,6 +1,6 @@
-# Zrzur 26 — release 26.3.3
+# Zrzur 26 — release 26.3.4
 
-This repository is one component of Zrzur. The shared product version is **26.3.3**, the official release for everyone, on **main** (tag `v26.3.3`). The previous official release is 26.3.2 (tag `v26.3.2`). Original dependency, SDK and protocol versions remain compatibility identifiers.
+This repository is one component of Zrzur. The shared product version is **26.3.4**, the official release for everyone, on **main** (tag `v26.3.4`). The previous official release is 26.3.3 (tag `v26.3.3`). Original dependency, SDK and protocol versions remain compatibility identifiers.
 
 | Component | Source |
 |---|---|
@@ -13,9 +13,10 @@ This repository is one component of Zrzur. The shared product version is **26.3.
 
 Upstream licences, copyright notices and attribution are retained (see NOTICE). Git history was not carried over: this repository starts with a single initial commit.
 
-## Known limits of 26.3.3
+## Known limits of 26.3.4
 
 - Desktop apps are not code-signed yet: Windows SmartScreen and macOS Gatekeeper ask before the first start. Downloads and checksums are on zrzur.com/download and GitHub Releases.
 - Voice clips and recorded rooms are built but switched off on zrzur.com. Team applications and volunteer care run only where the server settings switch them on (`[features.team_applications]`, `[features.team_applications.volunteers]`).
+- Zrzur Plus and Feathers are built, but the store is closed: nothing can be bought. Zrzur Team badge holders get Plus free, and staff can give Plus or Feathers by hand.
 - The Linux app needs the system NSS libraries (`libnss3`).
 - Do not publish development configuration or reuse demo credentials in production.
