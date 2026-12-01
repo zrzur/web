@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 26.3.4 (2026-12-01)
+
+- Privacy first: a private account shows people who aren't friends only the name, the picture and that the account is private; who may send friend requests, see the profile and see what you share is yours to choose. Settings are laid out anew, with a microphone test and clearer voice and video options.
+- Designs: a calm gallery wall without gaps, kinds as plain text, no flash when switching, "Your look" beside the gallery, nameplates as in a server's member list, and paging. The Designer page is gone.
+- Creator Studio: packs of about 500 designs with WebM videos inside, sent as drafts or published, a precise flash marker, select all and delete, paging and fixed templates.
+- Long messages become a message.txt file, as on other chat apps.
+- Temporary voice rooms: only the room's owner controls them, with live member search, mute and remove; Arabic room texts say «سيرفر».
+- Developer portal: a bot's links and description can be edited any time, before or after verification; the authorize page shows the bot's description properly. Age 16 for everything except 18+ content.
+- A locked voice room no longer shows its screen share to people outside it.
+- Zrzur Plus and Feathers pages (the store stays closed; Zrzur Team gets Plus free).
+- Developer docs for @zrzur/sdk 2.2.
+
 ## 26.3.3 (2026-11-29)
 
 - Profile: the card takes its colour from the banner and opens in it at once; the account's facts go last; the status bubble is dark glass; creations show as they are worn, three tiles a row.
