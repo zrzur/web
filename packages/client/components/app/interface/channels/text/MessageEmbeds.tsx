@@ -16,7 +16,11 @@ import { canRemoveLinkPreviews, shownEmbeds } from "./linkPreviews";
  * for moderators: after a question it removes the message's previews for
  * everyone, and the link itself stays.
  */
-export function MessageEmbeds(props: { message: Message }) {
+export function MessageEmbeds(props: {
+  message: Message;
+  /** The embeds to show, when not the message's own (an edit not shown yet) */
+  embeds?: Message["embeds"];
+}) {
   const { t } = useLingui();
   const { openModal, showError } = useModals();
   const instance = useInstance();
@@ -29,7 +33,7 @@ export function MessageEmbeds(props: { message: Message }) {
 
   // our own invite and bot links show their card in the text instead
   const embeds = () =>
-    shownEmbeds(props.message.embeds, {
+    shownEmbeds(props.embeds ?? props.message.embeds, {
       appOrigins: [instance.origin, window.location.origin],
     });
 

@@ -42,6 +42,8 @@ import {
   Username,
 } from "@revolt/ui";
 import { MediaPickerProps } from "@revolt/ui/components/features/messaging/composition/picker/CompositionMediaPicker";
+import { pictureUrlsOf } from "@revolt/ui/components/features/messaging/elements/messagePictures";
+import { createSettled } from "@revolt/ui/components/features/messaging/elements/settled";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
@@ -141,6 +143,16 @@ export function Message(props: Props) {
   const [isHovering, setIsHovering] = createSignal(false);
   const [reactPicker, setReactPicker] = createSignal<MediaPickerProps>();
   let msgRef!: HTMLDivElement;
+
+  // An edit that changes a picture shows once the new picture is ready: the
+  // old one stays until then, instead of an empty box (owner, 2026-12-01)
+  const media = createSettled(
+    () => ({
+      attachments: props.message.attachments,
+      embeds: props.message.embeds,
+    }),
+    pictureUrlsOf,
+  );
 
   /**
    * Determine whether this message is only a GIF or a direct media link,
@@ -490,7 +502,7 @@ export function Message(props: Props) {
             </Match>
           </Switch>
           <For
-            each={props.message.attachments?.filter(
+            each={media().attachments?.filter(
               (file) =>
                 !placedAttachments(props.message.components).has(file.id),
             )}
@@ -499,7 +511,7 @@ export function Message(props: Props) {
               <Attachment message={props.message} file={attachment} />
             )}
           </For>
-          <MessageEmbeds message={props.message} />
+          <MessageEmbeds message={props.message} embeds={media().embeds} />
         </ForwardedFrame>
         <Show when={props.message.poll}>
           <PollCard message={props.message} />

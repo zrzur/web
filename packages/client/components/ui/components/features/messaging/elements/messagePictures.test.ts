@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   type PictureFile,
   messagePictureUrl,
-  picturesOf,
+  pictureUrlsOf,
   readyPictures,
 } from "./messagePictures";
 
@@ -45,23 +45,39 @@ describe("messagePictureUrl", () => {
   });
 });
 
-describe("picturesOf", () => {
-  it("takes picture attachments and the uploaded picture of a bot's embed", () => {
-    const board = file("board", { type: "Image" });
+describe("pictureUrlsOf", () => {
+  it("lists every picture a message shows, once each", () => {
+    const board = file("board", { type: "Image", animated: true });
     const shot = file("shot", { type: "Image" });
-    const pictures = picturesOf({
-      attachments: [shot, file("doc", { type: "File" })],
-      embeds: [
-        { type: "Text", media: board },
-        { type: "Text", media: file("clip", { type: "Video" }) },
-        { type: "Website" },
-      ],
-    });
-    expect(pictures).toEqual([shot, board]);
+    const thumb = file("thumb", { type: "Image" });
+    expect(
+      pictureUrlsOf({
+        attachments: [shot, file("doc", { type: "File" })],
+        embeds: [
+          {
+            type: "Text",
+            media: board,
+            thumbnail: thumb,
+            proxiedImageURL: "https://proxy/letter.png",
+          },
+          { type: "Text", media: file("clip", { type: "Video" }) },
+          { type: "Image", proxiedURL: "https://proxy/cat.gif" },
+          { type: "Website", image: { proxiedURL: "https://proxy/page.jpg" } },
+          { type: "Image", proxiedURL: "https://proxy/cat.gif" },
+        ],
+      }),
+    ).toEqual([
+      `${CDN}/shot`,
+      `${CDN}/board/ludo.gif`,
+      `${CDN}/thumb`,
+      "https://proxy/letter.png",
+      "https://proxy/cat.gif",
+      "https://proxy/page.jpg",
+    ]);
   });
 
   it("has none for a message of text alone", () => {
-    expect(picturesOf({})).toEqual([]);
+    expect(pictureUrlsOf({})).toEqual([]);
   });
 });
 

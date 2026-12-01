@@ -13,10 +13,16 @@
  * - the picture stayed hidden until its `load` event and then faded in, so
  *   even a picture the browser already had flashed the empty box.
  *
+ * An edit that changes a picture (the bot fills in a letter, moves a piece)
+ * did the same: the message was drawn again at once with the new address,
+ * and the box stood empty until the new picture came.
+ *
  * Now a message from someone else that arrives while the channel is open
  * waits until its pictures are fetched and decoded (`readyPictures`, at
- * most `READY_WAIT_MS`), and a picture the browser already has shows at
- * once (`Attachment`). The message comes in whole.
+ * most `READY_WAIT_MS`); an edited message keeps showing its previous
+ * pictures until the new ones are ready, then changes at once
+ * (`createSettled`); and a picture the browser already has shows at once
+ * (`Attachment`). This holds for every kind of picture in a message.
  */
 
 /** The longest a message waits for its pictures before it shows anyway */
@@ -50,27 +56,56 @@ export function messagePictureUrl(file: PictureFile): string | undefined {
   return base;
 }
 
+/** A message's embed, as far as its pictures go (the SDK's embed classes) */
+export interface EmbedWithPictures {
+  type: string;
+  /** an uploaded picture of a bot's embed (`Text`) */
+  media?: PictureFile;
+  /** an uploaded thumbnail of a bot's embed (`Text`) */
+  thumbnail?: PictureFile;
+  /** a linked picture (`Image`) */
+  proxiedURL?: string;
+  /** the picture and thumbnail at a link of a bot's embed (`Text`) */
+  proxiedImageURL?: string;
+  proxiedThumbnailURL?: string;
+  /** the picture of a link preview (`Website`) */
+  image?: { proxiedURL?: string };
+}
+
 /** The parts of a message that can carry pictures */
 export interface MessageWithPictures {
   attachments?: PictureFile[];
-  embeds?: { type: string; media?: PictureFile }[];
+  embeds?: EmbedWithPictures[];
 }
 
 /**
- * Pictures a message shows in full: its picture attachments and the
- * uploaded picture of a bot's embed (both drawn by `Attachment`)
+ * Addresses of every picture a message shows: picture attachments, the
+ * uploaded picture and thumbnail of a bot's embed, linked pictures and the
+ * pictures of link previews. Small icons are left out.
  */
-export function picturesOf(message: MessageWithPictures): PictureFile[] {
-  const files: PictureFile[] = [];
+export function pictureUrlsOf(message: MessageWithPictures): string[] {
+  const urls: (string | undefined)[] = [];
   for (const file of message.attachments ?? []) {
-    if (file.metadata.type === "Image") files.push(file);
+    if (file.metadata.type === "Image") urls.push(messagePictureUrl(file));
   }
   for (const embed of message.embeds ?? []) {
-    if (embed.type === "Text" && embed.media?.metadata.type === "Image") {
-      files.push(embed.media);
+    switch (embed.type) {
+      case "Text":
+        if (embed.media?.metadata.type === "Image") {
+          urls.push(messagePictureUrl(embed.media));
+        }
+        if (embed.thumbnail) urls.push(embed.thumbnail.createFileURL());
+        urls.push(embed.proxiedImageURL, embed.proxiedThumbnailURL);
+        break;
+      case "Image":
+        urls.push(embed.proxiedURL);
+        break;
+      case "Website":
+        urls.push(embed.image?.proxiedURL);
+        break;
     }
   }
-  return files;
+  return [...new Set(urls.filter((url): url is string => !!url))];
 }
 
 /** Fetches and decodes one picture (an `Image` the page can draw from) */

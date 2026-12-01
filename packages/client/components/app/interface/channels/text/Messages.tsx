@@ -28,8 +28,7 @@ import { saveData } from "@revolt/common/lib/saveData";
 import { useTime } from "@revolt/i18n";
 import { useState } from "@revolt/state";
 import {
-  messagePictureUrl,
-  picturesOf,
+  pictureUrlsOf,
   readyPictures,
 } from "@revolt/ui/components/features/messaging/elements/messagePictures";
 import { iconRegistry } from "@revolt/ui/icons/registry";
@@ -357,9 +356,7 @@ export function Messages(props: Props) {
     // their order: one that arrives meanwhile waits behind it.
     const urls =
       atEnd() && !saveData() && message.authorId !== client().user?.id
-        ? picturesOf(message)
-            .map(messagePictureUrl)
-            .filter((url): url is string => !!url)
+        ? pictureUrlsOf(message)
         : [];
 
     if (!urls.length && !waiting.size) {
