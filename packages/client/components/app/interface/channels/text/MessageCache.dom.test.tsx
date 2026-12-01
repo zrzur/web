@@ -17,6 +17,7 @@ import {
   PRUNE_GRACE,
   useMessageCache,
 } from "./MessageCache";
+import { holdMessages } from "@revolt/client/messagePruner";
 
 type Fake = { id: string; channelId: string };
 
@@ -84,12 +85,16 @@ afterEach(() => {
 });
 
 describe("MessageCache", () => {
-  it("lets the messages of channels left long ago go, and keeps the open one", () => {
+  it("lets the messages of channels left long ago go, and keeps the rows the open list holds", () => {
     const client = fakeClient();
     mount(client);
-    client.load("open", PRUNE_ABOVE);
+    const open = client.load("open", PRUNE_ABOVE);
     client.load("gone", 300);
     cache.opened(channel("open"));
+    // the open list holds its newest 150 rows (Messages.tsx); the older
+    // ones it dropped while the person read up go too
+    const held = open.slice(-150).map((m) => m.id);
+    const release = holdMessages(() => held);
 
     vi.advanceTimersByTime(PRUNE_EVERY);
     // a first pass only notes what could go
@@ -97,7 +102,32 @@ describe("MessageCache", () => {
 
     passTime();
     expect(client.count("gone")).toBe(0);
-    expect(client.count("open")).toBe(PRUNE_ABOVE);
+    expect(client.count("open")).toBe(150);
+    for (const id of held) expect(client.store.has(id)).toBe(true);
+    release();
+  });
+
+  it("keeps the messages the kept rows reply to", () => {
+    const client = fakeClient();
+    mount(client);
+    client.load("filler", PRUNE_ABOVE);
+    const [target] = client.load("old", 1);
+    const rows = client
+      .load("c", 3)
+      .map((m, i) => (i === 0 ? { ...m, replyIds: [target.id] } : m));
+    cache.manage(channel("c"), state(rows as Fake[]));
+
+    passTime();
+    expect(client.store.has(target.id)).toBe(true);
+    expect(client.count("filler")).toBe(0);
+  });
+
+  it("puts a channel left at its newest messages aside with its newest rows only", () => {
+    const client = fakeClient();
+    mount(client);
+    const rows = client.load("long", 200);
+    cache.manage(channel("long"), state(rows));
+    expect(cache.unmanage(channel("long"))?.window.items).toHaveLength(50);
   });
 
   it("keeps the channels the person left most recently, as they were", () => {

@@ -4,7 +4,9 @@ import {
   Show,
   Switch,
   createEffect,
+  createMemo,
   createSignal,
+  onCleanup,
   splitProps,
 } from "solid-js";
 
@@ -144,17 +146,20 @@ export function FileInput(props: Props) {
     local.onFiles(null);
   }
 
-  function imageSrc() {
-    if (typeof local.file === "string") {
-      return local.file;
-    } else if (Array.isArray(local.file)) {
-      // purportedly, we don't need to revoke:
-      // https://stackoverflow.com/a/49346614
-      return URL.createObjectURL(local.file[0]);
-    } else {
-      return "";
+  /**
+   * The picked file's preview. One address per file, let go when the file
+   * changes or the input closes: each read used to make a new one, and
+   * each kept its whole file in memory for as long as the page lived.
+   */
+  const imageSrc = createMemo(() => {
+    if (typeof local.file === "string") return local.file;
+    if (Array.isArray(local.file) && local.file[0]) {
+      const url = URL.createObjectURL(local.file[0]);
+      onCleanup(() => URL.revokeObjectURL(url));
+      return url;
     }
-  }
+    return "";
+  });
 
   createEffect(() => {
     const filesToProcess = pendingProcess();

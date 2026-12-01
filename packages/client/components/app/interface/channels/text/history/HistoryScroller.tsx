@@ -178,8 +178,27 @@ export function HistoryScroller(props: Props) {
     return el?.isConnected ? el : undefined;
   };
 
+  /**
+   * The reader stays at the newest message: true until they scroll up, and
+   * again once they are back at the very bottom. Only this snaps the view
+   * down when the list changes. It was "within 32 px of the bottom", so a
+   * reader who had just started to scroll up was pulled back down by every
+   * new message or late image (owner, 2026-12-01).
+   */
+  let stuck = true;
+  /** scrollTop at the last scroll event, to tell up from down */
+  let lastTop = 0;
+
   /** The view is at the bottom of a live list (where new rows simply appear) */
-  const atBottom = () =>
+  const atBottom = () => {
+    if (!props.atEnd()) return false;
+    const top = scroller.scrollTop;
+    // a scroll up that its event has not reported yet is the reader's too
+    return top >= -1 || (stuck && top >= lastTop - 0.5);
+  };
+
+  /** Near enough to the bottom to count as reading the newest messages */
+  const nearBottom = () =>
     isAtPresent({ atEnd: props.atEnd(), below: -scroller.scrollTop });
 
   let lastReader = "";
@@ -216,7 +235,7 @@ export function HistoryScroller(props: Props) {
     const position: ReaderPosition = {
       below: Math.round(below),
       viewport: Math.round(view.height),
-      atPresent: !props.empty() && atBottom(),
+      atPresent: !props.empty() && nearBottom(),
       newestVisible,
     };
     const key = `${position.below}|${position.viewport}|${position.atPresent}|${newestVisible}`;
@@ -242,11 +261,16 @@ export function HistoryScroller(props: Props) {
 
   // --- keeping the reader's rows still
 
-  /** Rows on screen and where their top edges were, top-most first */
-  let anchors: { el: Element; top: number }[] = [];
+  /**
+   * Rows on screen and where their edges were, top-most first, and the
+   * scroll position they were measured at
+   */
+  let anchors: { el: Element; top: number; bottom: number }[] = [];
+  let anchorsAt = 0;
 
   function captureAnchors() {
     anchors = [];
+    anchorsAt = scroller.scrollTop;
     const rows = rowsElement();
     if (!rows) return;
     const list = rows.children;
@@ -263,7 +287,12 @@ export function HistoryScroller(props: Props) {
     // a few, so one that is deleted or dropped does not lose the place
     for (let i = low; i < list.length && anchors.length < 6; i++) {
       const box = list[i].getBoundingClientRect();
-      if (box.height) anchors.push({ el: list[i], top: box.top - viewTop });
+      if (box.height)
+        anchors.push({
+          el: list[i],
+          top: box.top - viewTop,
+          bottom: box.bottom - viewTop,
+        });
     }
   }
 
@@ -391,15 +420,32 @@ export function HistoryScroller(props: Props) {
   }
   onCleanup(() => clearTimeout(exactTimer));
 
-  /** Put the remembered rows back where they were */
+  /**
+   * Put the remembered rows back where they were.
+   *
+   * - The reader may have scrolled since they were measured: the scroll
+   *   event that measures again comes up to a frame later (longer on a busy
+   *   or slow computer). That scroll is the reader's and stays; only what
+   *   the list itself changed is undone. Before, a message arriving in that
+   *   moment put the view back to where it was a frame ago (measured: a
+   *   300 px scroll up undone whole).
+   * - A row keeps its bottom edge, as the column-reverse list itself does:
+   *   when the top row on screen grows or shrinks (a late image, a row drawn
+   *   for the first time), the rows under it, which the reader is looking
+   *   at, stay where they are. Holding its top edge moved all of them.
+   */
   function restoreAnchors() {
     const rows = rowsElement();
     if (!rows) return;
     const viewTop = scroller.getBoundingClientRect().top;
+    // content moves down the screen as scrollTop goes down (column-reverse)
+    const scrolled = anchorsAt - scroller.scrollTop;
     for (const anchor of anchors) {
       if (anchor.el.parentElement !== rows) continue;
       const delta =
-        anchor.el.getBoundingClientRect().top - viewTop - anchor.top;
+        anchor.el.getBoundingClientRect().bottom -
+        viewTop -
+        (anchor.bottom + scrolled);
       if (Math.abs(delta) >= 1) scroller.scrollTop += delta;
       break;
     }
@@ -492,7 +538,7 @@ export function HistoryScroller(props: Props) {
   // --- the contract with the controller
 
   const api: HistoryScrollerApi = {
-    atPresent: () => !props.empty() && atBottom(),
+    atPresent: () => !props.empty() && nearBottom(),
 
     commit(change, move) {
       if (!alive) return;
@@ -653,6 +699,10 @@ export function HistoryScroller(props: Props) {
           // reverse columns, which breaks staying at the bottom
           scroller.scrollTop = 0;
         }
+        const top = scroller.scrollTop;
+        if (top >= -1) stuck = true;
+        else if (top < lastTop - 0.5) stuck = false;
+        lastTop = top;
         captureAnchors();
         measure();
       }}

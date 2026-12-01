@@ -47,6 +47,20 @@ export function createChannelStateCache<T>(limit: number) {
       if (count > 0) open.set(channelId, count);
       else open.delete(channelId);
     },
+    /**
+     * The ids of the messages the kept states show, and of the messages
+     * those reply to (a reply's preview reads its message from the cache)
+     */
+    *heldIds(
+      itemsOf: (state: T) => { id: string; replyIds?: string[] }[],
+    ): Iterable<string> {
+      for (const state of states.values()) {
+        for (const item of itemsOf(state)) {
+          yield item.id;
+          if (item.replyIds) yield* item.replyIds;
+        }
+      }
+    },
     /** Whether the channel's messages are still needed */
     isKept(channelId: string): boolean {
       return open.has(channelId) || states.has(channelId);

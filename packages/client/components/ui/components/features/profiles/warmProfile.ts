@@ -2,7 +2,11 @@ import type { QueryClient } from "@tanstack/solid-query";
 import type { Client, User } from "@zrzur/sdk/solid";
 
 import { type FullProfile, fetchFullProfile } from "./linkedGames";
+import { mutualFor } from "./mutualCache";
 import { readBannerColour } from "./profileTheme";
+
+/** A profile loaded this long ago is not loaded again when the card opens */
+export const PROFILE_FRESH_MS = 30_000;
 
 /** Long enough that passing over a list doesn't load every profile */
 export const WARM_AFTER_MS = 120;
@@ -23,12 +27,19 @@ export const warmProfileOf = (user: User) => warmer?.(user);
  * own colours instead of changing to them a moment later.
  */
 export function warmProfile(queries: QueryClient, client: Client, user: User) {
+  // the card's code and what both people share, alongside the profile:
+  // each used to wait for the one before it
+  void import("../../floating/UserCard").catch(() => undefined);
+  if (!user.self) {
+    void import("./ProfileMutuals").catch(() => undefined);
+    void mutualFor(user, client.user?.id ?? "");
+  }
   void queries
     .prefetchQuery({
       queryKey: ["profile", user.id],
       queryFn: () => fetchFullProfile(client, user),
       // a profile loaded a moment ago is not loaded again
-      staleTime: 30_000,
+      staleTime: PROFILE_FRESH_MS,
     })
     .then(() =>
       readBannerColour(

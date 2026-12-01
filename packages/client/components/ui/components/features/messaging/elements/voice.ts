@@ -65,6 +65,7 @@ export function placeholderBars(seed: string, count = WAVEFORM_BARS) {
 }
 
 const cache = new Map<string, Promise<{ bars: number[]; duration: number }>>();
+const VOICE_CACHE_LIMIT = 200;
 
 /**
  * Read the file once to draw its waveform and get a reliable duration
@@ -85,6 +86,8 @@ export function readVoice(url: string) {
     })();
     entry.catch(() => cache.delete(url));
     cache.set(url, entry);
+    // the files read last are enough (a long session kept every one)
+    if (cache.size > VOICE_CACHE_LIMIT) cache.delete(cache.keys().next().value!);
   }
   return entry;
 }

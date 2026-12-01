@@ -22,7 +22,12 @@ const PIECE_GAP = 5_000;
  */
 export const NEXT_SCREENS: Load[] = [
   () => import("./channels/ChannelPage"),
+  // a click on any name: its card, what both share, the full profile
+  () => import("@revolt/ui/components/floating/UserCard"),
+  () => import("@revolt/ui/components/features/profiles/ProfileMutuals"),
+  () => import("@revolt/modal/modals/UserProfile"),
   () => import("@revolt/modal/modals/Settings"),
+  () => import("./Designs"),
 ];
 
 /** Whether downloading ahead is welcome on this connection */

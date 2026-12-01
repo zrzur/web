@@ -4,6 +4,7 @@ import {
   Match,
   Show,
   Switch,
+  batch,
   createEffect,
   createMemo,
   createSignal,
@@ -115,6 +116,24 @@ const LIVE_CARDS = 6;
 /** Ready looks put together from the designs there are */
 const READY_LOOKS = 6;
 
+/**
+ * What each list held when it was last shown, so going back to Designs (or
+ * from a design back to the wall) shows it at once instead of asking the
+ * server for every list again and drawing placeholders meanwhile.
+ */
+type WallMemory = {
+  at: number;
+  items: CommunityItem[];
+  creators: Record<string, CommunityCreator>;
+  more: boolean;
+  offset: number;
+  kinds: readonly CommunityItem["kind"][];
+};
+const wallMemory = new Map<string, WallMemory>();
+/** A list this fresh is shown as it was, without asking again */
+const WALL_FRESH_MS = 2 * 60_000;
+const WALL_LISTS_KEPT = 8;
+
 /** Community designs, a page at a time, for any list on the site */
 export function useCommunity(
   source: () => {
@@ -200,6 +219,7 @@ export function useCommunity(
       });
       offset += PAGE;
       setMore(pages.some((page) => page.items.length === PAGE));
+      remember();
     } catch {
       if (ask === asked) setFailed(true);
     } finally {
@@ -207,12 +227,52 @@ export function useCommunity(
     }
   }
 
+  /** The list's key: what it asks for, and for whom (favourites differ) */
+  let key = "";
+  /** @param fetched a fresh answer from the server (else: as loaded then) */
+  function remember(fetched = true) {
+    if (!key) return;
+    const before = wallMemory.get(key);
+    wallMemory.delete(key);
+    wallMemory.set(key, {
+      at: fetched || !before ? Date.now() : before.at,
+      items: items(),
+      creators: creators(),
+      more: more(),
+      offset,
+      kinds,
+    });
+    while (wallMemory.size > WALL_LISTS_KEPT)
+      wallMemory.delete(wallMemory.keys().next().value!);
+  }
+
   createEffect(
     on(
-      () => JSON.stringify(source()),
-      () => void load(true),
+      () => JSON.stringify(source()) + (client()?.user?.id ?? ""),
+      (next) => {
+        key = next;
+        const kept = source().off ? undefined : wallMemory.get(next);
+        if (kept && Date.now() - kept.at < WALL_FRESH_MS) {
+          asked++;
+          offset = kept.offset;
+          kinds = kept.kinds;
+          batch(() => {
+            setItems(kept.items);
+            setCreators(kept.creators);
+            setMore(kept.more);
+            setFailed(false);
+            setLoading(false);
+          });
+          return;
+        }
+        void load(true);
+      },
     ),
   );
+  // live changes and pages loaded later are part of what comes back
+  onCleanup(() => {
+    if (!loading() && !failed()) remember(false);
+  });
 
   // designs joining, changing and leaving the gallery, in place: only the
   // tile that changed redraws, and nothing is fetched again
