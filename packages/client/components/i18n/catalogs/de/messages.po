@@ -36166,3 +36166,154 @@ msgstr "Eigene Server erstellen und betreiben"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Thank you for helping Zrzur grow."
 msgstr "Danke, dass du Zrzur wachsen lässt."
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Frankfurt"
+msgstr "Frankfurt"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Amsterdam"
+msgstr "Amsterdam"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "London"
+msgstr "London"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Paris"
+msgstr "Paris"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Vienna"
+msgstr "Wien"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "New York"
+msgstr "New York"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Dubai"
+msgstr "Dubai"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Connection details"
+msgstr "Verbindungsdetails"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Weak"
+msgstr "Schwach"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Bad"
+msgstr "Schlecht"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Measuring…"
+msgstr "Wird gemessen …"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Relay (TURN, {protocol})"
+msgstr "Über Relay (TURN, {protocol})"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Relay (TURN)"
+msgstr "Über Relay (TURN)"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your camera"
+msgstr "Deine Kamera"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s camera"
+msgstr "Kamera von {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your screen"
+msgstr "Dein Bildschirm"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s screen"
+msgstr "Bildschirm von {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your video"
+msgstr "Dein Video"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s video"
+msgstr "Video von {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Voice server"
+msgstr "Sprachserver"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Connected for"
+msgstr "Verbunden seit"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Ping"
+msgstr "Ping"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Packet loss"
+msgstr "Paketverlust"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Jitter"
+msgstr "Jitter"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Connection type"
+msgstr "Verbindungsart"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Audio"
+msgstr "Audio"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Sending"
+msgstr "Senden"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Receiving"
+msgstr "Empfangen"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Video and screen share"
+msgstr "Video und Bildschirmfreigabe"
+
+#. placeholder {0}: targetLine(target())
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Chosen quality: {0}"
+msgstr "Gewählte Qualität: {0}"
+
+#. placeholder {0}: targetLine(target())
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Sent at up to: {0}"
+msgstr "Gesendet mit bis zu: {0}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your upload is too slow for this quality."
+msgstr "Niedriger: dein Upload ist für diese Qualität zu langsam."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your computer can't encode this quality fast enough."
+msgstr "Niedriger: dein Computer kann diese Qualität nicht schnell genug kodieren."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Fewer frames: the screen hardly changes, so fewer are sent. This is normal."
+msgstr "Weniger Bilder: Der Bildschirm ändert sich kaum, daher werden weniger gesendet. Das ist normal."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your connection is weak, so the call receives video at a lower quality."
+msgstr "Niedriger: Deine Verbindung ist schwach, daher empfängt der Anruf Video in geringerer Qualität."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your connection can't take the full quality right now, so the server sends a smaller version."
+msgstr "Niedriger: Deine Verbindung schafft gerade nicht die volle Qualität, daher sendet der Server eine kleinere Version."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
+msgstr "Weniger Bilder: Der Bildschirm ändert sich kaum, oder Upload oder Computer der teilenden Person reichen nicht."

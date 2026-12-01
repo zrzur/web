@@ -36190,3 +36190,154 @@ msgstr "البداية المتوقعة: تقريبًا في {0}."
 #: components/modal/modals/PromoteServer.tsx
 msgid "If it hasn't started within {0} days, you get all your money back automatically."
 msgstr "إذا لم يبدأ خلال {0} يومًا، تسترد كامل المبلغ تلقائيًا."
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Frankfurt"
+msgstr "فرانكفورت"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Amsterdam"
+msgstr "أمستردام"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "London"
+msgstr "لندن"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Paris"
+msgstr "باريس"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Vienna"
+msgstr "فيينا"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "New York"
+msgstr "نيويورك"
+
+#: components/ui/components/features/voice/connection/voiceRegion.ts
+msgid "Dubai"
+msgstr "دبي"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Connection details"
+msgstr "تفاصيل الاتصال"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Weak"
+msgstr "ضعيف"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Bad"
+msgstr "سيئ"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Measuring…"
+msgstr "عم نقيس…"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Relay (TURN, {protocol})"
+msgstr "عبر وسيط (TURN، {protocol})"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Relay (TURN)"
+msgstr "عبر وسيط (TURN)"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your camera"
+msgstr "كاميرتك"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s camera"
+msgstr "كاميرا {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your screen"
+msgstr "شاشتك"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s screen"
+msgstr "شاشة {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Your video"
+msgstr "الفيديو تبعك"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "{who}'s video"
+msgstr "فيديو {who}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Voice server"
+msgstr "سيرفر الصوت"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Connected for"
+msgstr "مدة الاتصال"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Ping"
+msgstr "البينغ"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Packet loss"
+msgstr "فقدان الحزم"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Jitter"
+msgstr "التذبذب (Jitter)"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Connection type"
+msgstr "نوع الاتصال"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Audio"
+msgstr "الصوت"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Sending"
+msgstr "الإرسال"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Receiving"
+msgstr "الاستقبال"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Video and screen share"
+msgstr "الفيديو ومشاركة الشاشة"
+
+#. placeholder {0}: targetLine(target())
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Chosen quality: {0}"
+msgstr "الجودة المختارة: {0}"
+
+#. placeholder {0}: targetLine(target())
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Sent at up to: {0}"
+msgstr "بيتبعت لحد: {0}"
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your upload is too slow for this quality."
+msgstr "أقل: سرعة الرفع عندك ما بتكفي لهالجودة."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your computer can't encode this quality fast enough."
+msgstr "أقل: جهازك ما عم يلحق يرمّز هالجودة بالسرعة الكافية."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Fewer frames: the screen hardly changes, so fewer are sent. This is normal."
+msgstr "إطارات أقل: الشاشة بالكاد عم تتغيّر، فبينبعت أقل. هاد طبيعي."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your connection is weak, so the call receives video at a lower quality."
+msgstr "أقل: اتصالك ضعيف، فالمكالمة عم تستقبل الفيديو بجودة أقل."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Lower: your connection can't take the full quality right now, so the server sends a smaller version."
+msgstr "أقل: اتصالك ما بيتحمّل الجودة الكاملة هلّق، فالسيرفر عم يبعت نسخة أصغر."
+
+#: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
+msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
+msgstr "إطارات أقل: الشاشة بالكاد عم تتغيّر، أو الرفع أو الجهاز عند يلي عم يشارك ما بيكفي."

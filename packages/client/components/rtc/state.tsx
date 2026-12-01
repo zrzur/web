@@ -109,6 +109,7 @@ import {
   ScreenShareQuality,
   setDisplayMediaCap,
   watchRetiredCodecs,
+  watchShareAtChosenQuality,
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
 import type { VoiceProcessor } from "./VoiceProcessor";
@@ -152,6 +153,9 @@ function isMissingDevice(error: unknown): boolean {
 /** Waits between rejoin attempts after a network drop (about a minute in total) */
 const REJOIN_DELAYS = [1000, 2000, 4000, 8000, 15000, 15000, 15000];
 
+/** Where and since when the current call is connected */
+export type VoiceConnection = { url: string; since: number };
+
 export type VoiceLayout = "fullscreen" | "expanded" | "collapsed" | undefined;
 
 /** Short notices about the call, shown next to its status for a few seconds */
@@ -190,6 +194,12 @@ class Voice {
   #setNetwork: Setter<NetworkLevel>;
   #stopNetworkWatch?: () => void;
   #networkBitrateCap?: number;
+  /**
+   * The call's connection: the voice node's address and since when the
+   * call is on (kept across a rejoin after a network drop)
+   */
+  connection: Accessor<VoiceConnection | undefined>;
+  #setConnection: Setter<VoiceConnection | undefined>;
   /** LiveKit, once the first call loaded it */
   #lk?: VoiceRuntime;
   error: Accessor<string | undefined>;
@@ -322,6 +332,8 @@ class Voice {
     const [network, setNetwork] = createSignal<NetworkLevel>("good");
     this.network = network;
     this.#setNetwork = setNetwork;
+
+    [this.connection, this.#setConnection] = createSignal<VoiceConnection>();
 
     const [bitrate, setBitrate] = createSignal(64_000);
     this.bitrate = bitrate;
@@ -608,6 +620,11 @@ class Voice {
     const cameraWasOn = !!previousSession && this.video();
 
     const ringing = previousSession ? ringState().outgoing : undefined;
+    // a rejoin after a network drop is the same call: it keeps its start
+    const callSince =
+      previousSession && this.channel()?.id === channel.id
+        ? this.connection()?.since
+        : undefined;
 
     // a rejoin after a network drop is not a leave: no leave sound
     this.disconnect(!!previousSession);
@@ -646,6 +663,8 @@ class Voice {
     }
     if (attempt !== this.#connectionAttempt) return;
 
+    /** The voice node's address, once the join token came */
+    let joinedUrl: string | undefined;
     const room = new lk.Room({
       // one peer connection for sending and receiving (/rtc/v1): fewer round
       // trips to join. The voice server (LiveKit 1.13) serves it; an older
@@ -720,6 +739,10 @@ class Voice {
 
     room.addListener("connected", () => {
       this.#setState("CONNECTED");
+      this.#setConnection({
+        url: joinedUrl ?? "",
+        since: callSince ?? Date.now(),
+      });
       // settled before anyone shares (see probeSteadyShare)
       void probeSteadyShare();
       if (previousSession) this.showNotice("reconnected");
@@ -828,6 +851,12 @@ class Voice {
       }
     });
 
+    // a screen share is watched at the quality it is sent at, not at the
+    // size of its tile (cameras stay adaptive)
+    room.addListener("trackSubscribed", (track, publication) => {
+      watchShareAtChosenQuality(track, publication as never);
+    });
+
     room.addListener("trackUnpublished", (unpub) => {
       if (this.screenShareTracks.has(unpub.trackSid)) {
         this.sound.playSound("streamEnd");
@@ -843,6 +872,7 @@ class Voice {
       if (!auth.token || !auth.url)
         throw new Error("Missing voice connection token");
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
+      joinedUrl = auth.url;
       // the microphone opens while the connection is made, so it can be
       // published the moment the room is joined
       this.#earlyMic = this.#captureEarly(lk, room);
@@ -1014,6 +1044,7 @@ class Voice {
       batch(() => {
         this.#setState("READY");
         this.#setRoom();
+        this.#setConnection();
         this.#setChannel();
         this.#setLayout();
         this.#call.setSource(() => []);
@@ -1460,6 +1491,14 @@ class Voice {
     const carried = this.#carried;
     this.#carried = undefined;
     return carried;
+  }
+
+  /**
+   * The quality this device shares its screen at (as picked), while it
+   * shares; for the call info
+   */
+  get shareQuality(): ScreenShareQuality | undefined {
+    return this.screenshare() ? this.#shareQuality : undefined;
   }
 
   /** After a rejoin: the same screen, shared again in the new room */
