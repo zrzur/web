@@ -23,6 +23,7 @@ import {
   communityApi,
   communityParams,
   creatorName,
+  knownDesignName,
 } from "./communityApi";
 import { NameplateArt } from "./CommunityParts";
 
@@ -32,6 +33,11 @@ export function useDesignName(ref: () => string | undefined) {
   const query = useQuery(() => ({
     queryKey: ["community-item", ref()],
     enabled: isCommunityRef(ref()),
+    // a name a list has shown already needs no request; names rarely change
+    initialData: isCommunityRef(ref())
+      ? knownDesignName(ref()!.slice(2))
+      : undefined,
+    staleTime: 30 * 60_000,
     queryFn: () =>
       communityApi
         .details(client(), ref()!.slice(2))

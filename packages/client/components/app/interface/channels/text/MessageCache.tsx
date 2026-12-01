@@ -14,7 +14,10 @@ import { Channel, Client, Message } from "@zrzur/sdk/solid";
 
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
-import { createMessagePruner } from "@revolt/client/messagePruner";
+import {
+  createMessagePruner,
+  holdMessages,
+} from "@revolt/client/messagePruner";
 
 import { createChannelStateCache } from "./channelStateCache";
 import type { HistorySnapshot } from "./history/controller";
@@ -62,12 +65,18 @@ export function MessageCache(props: { client: Client; children: JSX.Element }) {
       entries: () => props.client.messages.entries(),
       delete: (id) => props.client.messages.delete(id),
     },
-    isKeptChannel: cache.isKept,
+    // channels are not kept whole any more: only the rows their lists hold
+    // (open lists and the ones put aside hold their ids, below and in
+    // Messages.tsx). Every message of 13 channels used to stay, however far
+    // back the person had read.
+    isKeptChannel: () => false,
     // every message row carries its id (search results and pins too)
     isShown: (id) => document.getElementById(id) !== null,
     limit: PRUNE_ABOVE,
     grace: PRUNE_GRACE,
   });
+  // the rows of the channels put aside, and the messages they reply to
+  onCleanup(holdMessages(() => cache.heldIds((state) => state.window.items)));
   onMount(() => {
     const timer = setInterval(
       () => untrack(() => batch(() => pruner.run())),
@@ -146,7 +155,14 @@ export function MessageCache(props: { client: Client; children: JSX.Element }) {
     <CacheContext.Provider
       value={{
         manage(channel, state) {
-          cache.manage(channel.id, state);
+          // a channel left at its newest messages comes back there: the
+          // newest rows are enough (the rest load again when scrolled to)
+          cache.manage(
+            channel.id,
+            state.window.atEnd
+              ? { ...state, window: trimForCache(state.window, CACHED_ROWS) }
+              : state,
+          );
         },
         unmanage(channel) {
           return cache.unmanage(channel.id);

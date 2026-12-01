@@ -694,14 +694,14 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/MessageCache.dom.test.tsx",
-      "sha256": "49417a79e6e249fe5cf7e7c4dfc910df763f56912ccc3f487d373c31cfb671de",
-      "bytes": 4276,
+      "sha256": "d45af02b96cd79c275fa60d4170c3d04bd1d1bc6d0a93ea2b91bea3b5832279d",
+      "bytes": 5468,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/channels/text/MessageCache.tsx",
-      "sha256": "f93a522363fc6f4de8dbf0a8f7c9e7fbea796c9647ea20cf533147fbeeb760a7",
-      "bytes": 4846,
+      "sha256": "d38d1f396272eb8fd31bbcf94725f7938a1670778489c4e3c23403566b3ea62d",
+      "bytes": 5570,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -742,8 +742,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Messages.tsx",
-      "sha256": "fae89de6e642a17ce93cf736951ed321f7062972367236cdace88becf97eda11",
-      "bytes": 26057,
+      "sha256": "b61fa694bd4995fdc98779af9826a03f4c319bd395fde6a6ece8901c431c35ae",
+      "bytes": 26508,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -760,8 +760,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/channelStateCache.ts",
-      "sha256": "70cebc5d6e4473645516a502bf798ec9c425ea34ba50c2402e41a285cb5da5bb",
-      "bytes": 1971,
+      "sha256": "ab973f2b2ece2254665f7edcdd16f8a987b7abd2d2db542d5f942ac756be75bb",
+      "bytes": 2434,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -790,8 +790,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/history/HistoryScroller.tsx",
-      "sha256": "dc9bbeb07e607144046fe60b0b081379acffa1abea29b29e5468e493d5c74772",
-      "bytes": 23511,
+      "sha256": "0be6d5082c0c4674e7731b736245babccbf5734441e2d3a8f3c42152f6f0c38a",
+      "bytes": 25556,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2734,8 +2734,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/LookShelf.tsx",
-      "sha256": "31ebc3dc41cf19842426f69798f25e7d0c01fb8449a7041cab87f3a29ee2bcf9",
-      "bytes": 11765,
+      "sha256": "0cfd7e4b7ab327aa5b0ed6d6a1cfab89ad73c19ad564444ce522ac9247031dbf",
+      "bytes": 11988,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2794,8 +2794,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/communityApi.ts",
-      "sha256": "a5c177471b4b8f0340ed9ee8d37ca26347a86c8191578c0518941e0c6cfaca6c",
-      "bytes": 18431,
+      "sha256": "e6f9d641a3318d266adf0b4e72d6c305c7361c390ee3fc899e711982dabadf9e",
+      "bytes": 19520,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3130,8 +3130,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/voice/VoiceInputOptions.tsx",
-      "sha256": "adfc85364d512b5baf50d2e3a68a25cfb9f3c1c8533d6069e9153e11143be213",
-      "bytes": 5082,
+      "sha256": "e10721c07b9f74d2701444559b6c9a78d1f3945156e2e4b1cf7bf072bb8c58b9",
+      "bytes": 5399,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3144,6 +3144,12 @@
       "path": "packages/client/components/app/interface/settings/user/voice/VoiceSettings.tsx",
       "sha256": "212e9e8b2929186f54e61c208e5c4aa24a196a940ec92c21d66d1395a5aadf81",
       "bytes": 2377,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/user/voice/mediaDevices.ts",
+      "sha256": "75c44529de7487f07127d69edc6d5cfe79d1f592101cec783ba53c54555961aa",
+      "bytes": 1142,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5974,8 +5980,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/UserProfile.tsx",
-      "sha256": "6b47b5432dec12e020f33991c462b23f7ddf7209d968354e5b1e0f2a8957b871",
-      "bytes": 9226,
+      "sha256": "50c3ef5ed3809153f2c5e6f32e5bf189a1208c8bdd5d25d172098d74481ad278",
+      "bytes": 9544,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7648,8 +7654,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Embed.tsx",
-      "sha256": "3c37d0e2fcf07a75913d00784f95829065e16b09789b20260b0c562d22fbe7dd",
-      "bytes": 4610,
+      "sha256": "122784ec2a232c3b56318e91a375237bc250aba6282a831c09fb074407e2f943",
+      "bytes": 4703,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7827,6 +7833,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/messaging/elements/gifVideo.ts",
+      "sha256": "58de9028fdbf3eb97bc3726deb5784c7c1a7f083ecaf96ddfed6ef57452da48c",
+      "bytes": 1385,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/ui/components/features/messaging/elements/index.tsx",
       "sha256": "fdeb35d584f0717c634bd3d1af18a2c1c5ccc0aca1533b1c091a4d81e5ba1fe3",
       "bytes": 694,
@@ -7888,8 +7900,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/voice.ts",
-      "sha256": "044681afe62b7f057aa1cab080ab0db0f2c84cbfbe545af7864f1ca84527a2a6",
-      "bytes": 3157,
+      "sha256": "951fd93edb51dd6636e6cefa77a118b84e8365bd8ffef50c6137fd4dee8a8cd9",
+      "bytes": 3340,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8434,8 +8446,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/warmProfile.ts",
-      "sha256": "e234bc46ff5ae1427097be458efd323e4e23949d2302e1c03877aac1c29318aa",
-      "bytes": 1333,
+      "sha256": "69b58d0425da0880b43e932f3d336c4dd79a91ac37a4777ccb4ac011b744681a",
+      "bytes": 1820,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8926,8 +8938,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/UserCard.tsx",
-      "sha256": "9d390a2b06acfe70eaaa3b93bd87a9c873fe351f6ee9611e529c1610072aa60e",
-      "bytes": 7054,
+      "sha256": "dcb325c038798c82184f8a12ef335d2f139e778c60d57f8c6180784fead1c0fa",
+      "bytes": 7735,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9202,8 +9214,8 @@
     },
     {
       "path": "packages/client/components/ui/components/utils/files/FileInput.tsx",
-      "sha256": "5e5fe666945a9b0d7739357f308248221422dc9fb3337cc490b7d9949a92d059",
-      "bytes": 9366,
+      "sha256": "33bc2f08844d56c73544849d138862de9f7ecafb8d2fd3405ef0e0b4325e2c31",
+      "bytes": 9605,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37546,8 +37558,8 @@
     },
     {
       "path": "packages/client/src/interface/designs/Wall.tsx",
-      "sha256": "55c2757be2c4a9f8fc041db59e2aa0bfb0befaf29de7c6002e4995a241f8099f",
-      "bytes": 43853,
+      "sha256": "b56ef69cddb2611d7d2438f18a940735821b21a0f3967256cbc9a73b65c93477",
+      "bytes": 45724,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38830,8 +38842,8 @@
     },
     {
       "path": "packages/client/src/interface/idlePreload.ts",
-      "sha256": "c95747df19f0ae1d604a545af3024973136d079586065e0ee8ee8606d8adc7e7",
-      "bytes": 2261,
+      "sha256": "ebe45ad63bcddbfafe049699f7436663c75e26a0df23cf6465a18ef9c1d06a97",
+      "bytes": 2545,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40014,7 +40026,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "1eaa67edc440b896b3274ee0d86f21b12302b8b3"
+      "commit": "077282fcd949cf49efb477ffb6e78899c741abf5"
     }
   ]
 }

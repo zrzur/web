@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
+import { loaded } from "@revolt/common/lib/loaded";
 import { insertMention, isMentionClick } from "@revolt/keybinds/mention";
 import { useModals } from "@revolt/modal";
 
@@ -17,6 +18,8 @@ import { Profile } from "../features";
 import { ProfileEffect } from "../features/profiles/effects/ProfileEffect";
 import { FramedCard } from "../features/profiles/frames/ProfileFrame";
 import { fetchFullProfile } from "../features/profiles/linkedGames";
+import { mutualFor } from "../features/profiles/mutualCache";
+import { PROFILE_FRESH_MS } from "../features/profiles/warmProfile";
 import { createProfileTheme } from "../features/profiles/profileTheme";
 
 /**
@@ -46,7 +49,15 @@ export function UserCard(
   const query = useQuery(() => ({
     queryKey: ["profile", props.user.id],
     queryFn: () => fetchFullProfile(client(), props.user),
+    // a card warmed by the pointer a moment ago is not loaded again
+    staleTime: PROFILE_FRESH_MS,
   }));
+  // Read through `loaded`, never the query's data directly: a pending read
+  // suspends, and the whole card stayed blank until the profile arrived.
+  // Name, picture and roles are known already; the rest fills in.
+  const profile = () => loaded(query);
+  // what both people share starts with the profile, not after it
+  if (!props.user.self) void mutualFor(props.user, client().user?.id ?? "");
 
   // the second click of a double-click on a name lands on the card that the
   // first click just opened: it must not jump on to the full profile
@@ -74,7 +85,7 @@ export function UserCard(
 
   // the person's chosen colours, or their banner's, colour the whole card
   const theme = createProfileTheme(
-    () => query.data?.bannerURL,
+    () => profile()?.bannerURL,
     () => props.user.id,
     () => themeColours(userStyleOf(props.user)),
   );
@@ -102,7 +113,7 @@ export function UserCard(
               size="card"
               user={props.user}
               member={props.member}
-              bannerUrl={query.data?.animatedBannerURL}
+              bannerUrl={profile()?.animatedBannerURL}
               onClick={clickBanner}
               onClickAvatar={clickBanner}
               corner={
@@ -140,7 +151,7 @@ export function UserCard(
               <Profile.Body
                 user={props.user}
                 member={props.member}
-                profile={query.data}
+                profile={profile()}
                 loading={query.isLoading}
                 failed={query.isError}
                 bot={props.bot}

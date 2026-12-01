@@ -1,10 +1,9 @@
 import { For, Show, createMemo } from "solid-js";
-import { useMediaDeviceSelect } from "solid-livekit-components";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { stoatSinkName } from "@revolt/rtc";
+import { stoatSinkName, useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import {
   FloatingSelect,
@@ -14,6 +13,8 @@ import {
   Slider,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+
+import { useMediaDevices } from "./mediaDevices";
 
 /**
  * Devices and volume, on the shared settings panels:
@@ -34,7 +35,8 @@ export function VoiceInputOptions() {
 export function SelectInput(props: { kind: MediaDeviceKind }) {
   const state = useState();
   const { t } = useLingui();
-  const media = createMemo(() => useMediaDeviceSelect({ kind: props.kind }));
+  const voice = useVoice();
+  const available = useMediaDevices(props.kind);
 
   const setKey = () =>
     props.kind === "videoinput"
@@ -60,9 +62,7 @@ export function SelectInput(props: { kind: MediaDeviceKind }) {
   const activeId = createMemo(() => state.voice[setKey()] ?? "default");
 
   const devices = createMemo(() => {
-    const devs = media()
-      .devices()
-      .filter((dev) => dev.label.split(":").pop() !== stoatSinkName);
+    const devs = available().filter((dev) => dev.label.split(":").pop() !== stoatSinkName);
 
     const ordered: { id: string; label: string }[] = [];
     const def = devs.find((d) => d.deviceId === "default");
@@ -96,13 +96,19 @@ export function SelectInput(props: { kind: MediaDeviceKind }) {
             onChange={(e) => {
               const id = e.currentTarget.value;
               if (!id) return;
-              const mMedia = media();
               if (
                 id === "default" ||
-                mMedia.devices().find((d) => d.deviceId === id)
+                available().find((d) => d.deviceId === id)
               ) {
-                if (props.kind !== "videoinput" || id !== "default") {
-                  mMedia.setActiveMediaDevice(id);
+                // in a call: it changes there at once (a camera only to a
+                // real device); otherwise the next call starts with it
+                const room = voice?.room();
+                if (room && (props.kind !== "videoinput" || id !== "default")) {
+                  void room
+                    .switchActiveDevice(props.kind, id)
+                    .catch((error: unknown) =>
+                      console.warn("[settings] could not switch device", error),
+                    );
                 }
                 state.voice[setKey()] = id === "default" ? undefined : id;
               }

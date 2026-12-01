@@ -408,6 +408,29 @@ export function parseTags(text: string) {
 
 const id = (value: string) => encodeURIComponent(value);
 
+/**
+ * Design names already seen in a list or a design's page, by id. A profile
+ * shows the names of what someone wears; each name used to be one request
+ * of its own (16 at once on the Designs page), every time it was drawn.
+ */
+const designNames = new Map<string, string>();
+const DESIGN_NAMES_KEPT = 2000;
+
+function rememberDesignNames(items: { _id: string; name: string }[] | undefined) {
+  for (const item of items ?? []) {
+    if (!item?._id || typeof item.name !== "string") continue;
+    designNames.delete(item._id);
+    designNames.set(item._id, item.name);
+  }
+  while (designNames.size > DESIGN_NAMES_KEPT)
+    designNames.delete(designNames.keys().next().value!);
+}
+
+/** A design's name when a list or its page has shown it already */
+export function knownDesignName(itemId: string): string | undefined {
+  return designNames.get(itemId);
+}
+
 export const communityApi = {
   permissions: fetchCommunityPermissions,
 
@@ -415,10 +438,23 @@ export const communityApi = {
     client: Client,
     kind: CommunityListKind,
     params: Partial<ReturnType<typeof communityParams>> & { creator?: string },
-  ) => client.api.get(`/community/${kind}`, params).then(withoutNull),
+  ) =>
+    client.api
+      .get(`/community/${kind}`, params)
+      .then(withoutNull)
+      .then((page) => {
+        rememberDesignNames(page.items);
+        return page;
+      }),
 
   details: (client: Client, itemId: string) =>
-    client.api.get(`/community/items/${id(itemId)}`).then(withoutNull),
+    client.api
+      .get(`/community/items/${id(itemId)}`)
+      .then(withoutNull)
+      .then((details) => {
+        rememberDesignNames([details.item]);
+        return details;
+      }),
 
   favourite: (client: Client, itemId: string, on: boolean) =>
     on

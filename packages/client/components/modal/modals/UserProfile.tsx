@@ -10,7 +10,9 @@ import { Dialog, DialogProps, Profile } from "@revolt/ui";
 import { ProfileId } from "@revolt/ui/components/features/profiles/ProfileId";
 import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { FramedCard } from "@revolt/ui/components/features/profiles/frames/ProfileFrame";
+import { loaded } from "@revolt/common/lib/loaded";
 import { fetchFullProfile } from "@revolt/ui/components/features/profiles/linkedGames";
+import { PROFILE_FRESH_MS } from "@revolt/ui/components/features/profiles/warmProfile";
 import { createProfileTheme } from "@revolt/ui/components/features/profiles/profileTheme";
 import {
   themeColours,
@@ -40,11 +42,15 @@ export function UserProfileModal(
   const query = useQuery(() => ({
     queryKey: ["profile", props.user.id],
     queryFn: () => fetchFullProfile(client(), props.user),
+    // the card just loaded it: not again
+    staleTime: PROFILE_FRESH_MS,
   }));
+  // read through `loaded`: a pending read suspends the whole dialog
+  const profile = () => loaded(query);
 
   // the person's chosen colours colour the whole dialog
   const theme = createProfileTheme(
-    () => query.data?.bannerURL,
+    () => profile()?.bannerURL,
     () => props.user.id,
     () => themeColours(userStyleOf(props.user)),
   );
@@ -80,13 +86,13 @@ export function UserProfileModal(
               size="full"
               user={props.user}
               member={props.member}
-              bannerUrl={query.data?.animatedBannerURL}
+              bannerUrl={profile()?.animatedBannerURL}
               onClick={
-                query.data?.banner
+                profile()?.banner
                   ? () =>
                       openModal({
                         type: "image_viewer",
-                        file: query.data!.banner!,
+                        file: profile()!.banner!,
                       })
                   : undefined
               }
@@ -114,7 +120,7 @@ export function UserProfileModal(
               <Profile.Body
                 user={props.user}
                 member={props.member}
-                profile={query.data}
+                profile={profile()}
                 loading={query.isLoading}
                 failed={query.isError}
                 full

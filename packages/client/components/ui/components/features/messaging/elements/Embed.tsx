@@ -17,6 +17,7 @@ import { useModals } from "@revolt/modal";
 import { SizedContent } from "@revolt/ui/components/utils";
 
 import { MessageContextMenu } from "@revolt/app";
+import { gifVideo } from "./gifVideo";
 import { HeldMedia } from "./HeldMedia";
 import { MediaPlayer } from "./LazyMediaPlayer";
 import { SpecialEmbed } from "./SpecialEmbed";
@@ -98,6 +99,7 @@ export function Embed(props: { embed: MessageEmbed }) {
               id={video()!.url}
             >
               <video
+                ref={(el) => isGIF() && gifVideo(el)}
                 playsinline
                 loop={isGIF()}
                 muted={isGIF()}

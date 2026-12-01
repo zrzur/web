@@ -23,6 +23,7 @@ import { styled } from "styled-system/jsx";
 import { canSend } from "@revolt/app/interface/channels/threadAccess";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { holdMessages } from "@revolt/client/messagePruner";
 import { useDevice } from "@revolt/common";
 import { saveData } from "@revolt/common/lib/saveData";
 import { useTime } from "@revolt/i18n";
@@ -281,6 +282,16 @@ export function Messages(props: Props) {
 
         // while this list shows the channel its messages stay in memory
         cache!.opened(channel);
+        // the rows this list holds, and the messages they reply to (the
+        // cache keeps these; older ones it dropped load again on scroll)
+        onCleanup(
+          holdMessages(function* () {
+            for (const item of current.state().window.items) {
+              yield item.id;
+              if (item.replyIds) yield* item.replyIds;
+            }
+          }),
+        );
 
         // put the window aside when navigating away
         onCleanup(() => {
