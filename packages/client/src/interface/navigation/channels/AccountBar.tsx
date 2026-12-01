@@ -34,6 +34,11 @@ import { useState } from "@revolt/state";
 import { Avatar, OverflowingText, UserStatus } from "@revolt/ui";
 import { SignalBars } from "@revolt/ui/components/features/voice/SignalBars";
 import { watchVoiceStrip } from "@revolt/ui/components/features/voice/callCard/voiceStrip";
+import {
+  connectionDetailsOpen,
+  setConnectionDetailsOpen,
+} from "@revolt/ui/components/features/voice/connection/connectionDetailsOpen";
+import { useVoiceRegion } from "@revolt/ui/components/features/voice/connection/voiceRegion";
 import { reopenPhoneCall } from "@revolt/ui/components/features/voice/dmCall/dmCallView";
 import {
   controlsRoom,
@@ -321,6 +326,7 @@ function VoiceSection() {
       () => {
         setSoundboardOpen(false);
         setRoomControlsOpen(false);
+        setConnectionDetailsOpen(false);
       },
     ),
   );
@@ -329,6 +335,25 @@ function VoiceSection() {
   const myRoom = () => controlsRoom(voice.channel(), roomClient().user?.id);
   // one thing above the card at a time
   createEffect(() => soundboardOpen() && setRoomControlsOpen(false));
+  createEffect(
+    () =>
+      (soundboardOpen() || roomControlsOpen()) &&
+      setConnectionDetailsOpen(false),
+  );
+  const openDetails = () => {
+    setSoundboardOpen(false);
+    setRoomControlsOpen(false);
+    setConnectionDetailsOpen(!connectionDetailsOpen());
+  };
+  // the voice server this call is on ("Frankfurt")
+  const regionOf = useVoiceRegion();
+  const region = () =>
+    voice.state() === "CONNECTED"
+      ? regionOf(
+          roomClient().configuration?.features.livekit.nodes,
+          voice.connection()?.url,
+        ).region
+      : undefined;
   createEffect(() => !myRoom() && setRoomControlsOpen(false));
 
   // where the sounds open: just above this card, at its reading-start edge
@@ -343,7 +368,8 @@ function VoiceSection() {
   const measure = () =>
     setPlace((panel?.parentElement ?? panel)?.getBoundingClientRect());
   createEffect(() => {
-    if (!soundboardOpen() && !roomControlsOpen()) return;
+    if (!soundboardOpen() && !roomControlsOpen() && !connectionDetailsOpen())
+      return;
     measure();
     window.addEventListener("resize", measure);
     onCleanup(() => window.removeEventListener("resize", measure));
@@ -382,21 +408,42 @@ function VoiceSection() {
   return (
     <VoicePanel ref={panel} data-voice-panel data-state={voice.state()}>
       <VoiceHead>
-        <button
-          class={voiceTarget()}
-          onClick={() => navigate(voice.channel()?.path ?? "")}
-          use:floating={{
-            tooltip: { placement: "top", content: t`Return to voice channel` },
-          }}
-        >
-          <VoiceStatus>
-            <SignalBars state={voice.state()} size={16} />
-            <span>{status()}</span>
-          </VoiceStatus>
-          <VoiceLocation>
-            <OverflowingText>{location()}</OverflowingText>
-          </VoiceLocation>
-        </button>
+        <VoiceTexts>
+          {/* like Discord: "Voice connected" opens the connection's details */}
+          <button
+            class={voiceTarget()}
+            data-voice-control="connection"
+            aria-haspopup="dialog"
+            aria-pressed={connectionDetailsOpen()}
+            aria-disabled={notReady()}
+            onClick={() => !notReady() && openDetails()}
+            use:floating={{
+              tooltip: { placement: "top", content: t`Connection details` },
+            }}
+          >
+            <VoiceStatus>
+              <SignalBars state={voice.state()} size={16} />
+              <span>{status()}</span>
+              <Show when={region()}>
+                <VoiceRegion data-testid="voice-region">{region()}</VoiceRegion>
+              </Show>
+            </VoiceStatus>
+          </button>
+          <button
+            class={voiceTarget()}
+            onClick={() => navigate(voice.channel()?.path ?? "")}
+            use:floating={{
+              tooltip: {
+                placement: "top",
+                content: t`Return to voice channel`,
+              },
+            }}
+          >
+            <VoiceLocation>
+              <OverflowingText>{location()}</OverflowingText>
+            </VoiceLocation>
+          </button>
+        </VoiceTexts>
         <button
           class={controlButton()}
           data-danger="true"
@@ -522,6 +569,38 @@ function VoiceSection() {
           </Portal>
         )}
       </Show>
+      <Show
+        when={
+          layout() !== "phone" &&
+          voice.layout() !== "fullscreen" &&
+          connectionDetailsOpen() &&
+          voice.state() === "CONNECTED" &&
+          voice.room()
+        }
+      >
+        {(room) => (
+          <Portal mount={document.getElementById("floating") ?? undefined}>
+            <SoundboardAbove style={abovePanel()}>
+              <ConnectionDetailsPanel
+                room={room()}
+                connection={voice.connection()}
+                network={voice.network}
+                ownShare={() => {
+                  const quality = voice.shareQuality;
+                  return quality?.width && quality.height
+                    ? {
+                        width: quality.width,
+                        height: quality.height,
+                        fps: quality.frameRate,
+                      }
+                    : undefined;
+                }}
+                onClose={() => setConnectionDetailsOpen(false)}
+              />
+            </SoundboardAbove>
+          </Portal>
+        )}
+      </Show>
       {/* the sounds open over the call, right above this card; drawn in the
           floating layer, since the channel list cuts off what reaches past it */}
       <Show
@@ -557,6 +636,13 @@ const SoundboardPicker = lazyRetry(
 // the room's controls load with their first open
 const RoomControlsPanel = lazyRetry(
   () => import("@revolt/ui/components/features/voice/rooms/RoomControlsPanel"),
+  () => null,
+);
+
+// the connection's details load with their first open
+const ConnectionDetailsPanel = lazyRetry(
+  () =>
+    import("@revolt/ui/components/features/voice/connection/ConnectionDetailsPanel"),
   () => null,
 );
 
@@ -696,6 +782,30 @@ const VoiceStatus = styled("div", {
     "[data-state='DISCONNECTED'] &": {
       color: "var(--z-status-error)",
     },
+  },
+});
+
+const VoiceTexts = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    "& > button": { flex: "none", maxWidth: "100%", paddingBlock: "2px" },
+  },
+});
+
+const VoiceRegion = styled("span", {
+  base: {
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    fontSize: "11px",
+    fontWeight: 600,
+    color: "var(--z-fg-muted)",
+    "&::before": { content: "'·'", marginInlineEnd: "6px" },
   },
 });
 
