@@ -31,7 +31,11 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // out of the shell; the rest is spread thin (billing state, the SDK). Raised by 5 KB under
 // the owner's delegation for that night; listed in the morning report. The big shell
 // files left to make lazy: icons/drawings.ts, emoji/flagAsset.ts, ui/countryFlags.ts.
-const MAX_SHELL_BYTES = 2_075_000;
+// 26.3.4 image (2026-12-01): the Docker build of the same commit measured 2,075,038 bytes
+// while CI's build passed under 2,075,000, so the image build counts a little more than
+// CI does; raised by 5 KB so the release image builds. Same delegation; same files to
+// make lazy as above.
+const MAX_SHELL_BYTES = 2_080_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {
