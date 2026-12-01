@@ -8799,6 +8799,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/voice/connection/VoiceRegionName.tsx",
+      "sha256": "83f8508e6d787118eece8c8feed0c4d537cfde46d0e4e01812b374a43474f98f",
+      "bytes": 1017,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/ui/components/features/voice/connection/connectionDetailsOpen.ts",
       "sha256": "2a77dc1fe8363dfeee6aad9fa6e14de8665ab81232743e908bc5c3782fbb923a",
       "bytes": 304,
@@ -38968,8 +38974,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "8c0236ccdc342d6d964a6b459f3c40c3da8e26dc45e5cc39330709eed1a79397",
-      "bytes": 34703,
+      "sha256": "953a7e729fccf2f590f9a7ebfbc857e8f17f89875a0ae3e7b261eb42a1e9c4f4",
+      "bytes": 34396,
       "category": "product-source-or-build-manifest"
     },
     {

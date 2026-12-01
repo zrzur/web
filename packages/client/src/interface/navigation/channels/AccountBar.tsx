@@ -38,7 +38,6 @@ import {
   connectionDetailsOpen,
   setConnectionDetailsOpen,
 } from "@revolt/ui/components/features/voice/connection/connectionDetailsOpen";
-import { useVoiceRegion } from "@revolt/ui/components/features/voice/connection/voiceRegion";
 import { reopenPhoneCall } from "@revolt/ui/components/features/voice/dmCall/dmCallView";
 import {
   controlsRoom,
@@ -345,15 +344,6 @@ function VoiceSection() {
     setRoomControlsOpen(false);
     setConnectionDetailsOpen(!connectionDetailsOpen());
   };
-  // the voice server this call is on ("Frankfurt")
-  const regionOf = useVoiceRegion();
-  const region = () =>
-    voice.state() === "CONNECTED"
-      ? regionOf(
-          roomClient().configuration?.features.livekit.nodes,
-          voice.connection()?.url,
-        ).region
-      : undefined;
   createEffect(() => !myRoom() && setRoomControlsOpen(false));
 
   // where the sounds open: just above this card, at its reading-start edge
@@ -424,8 +414,12 @@ function VoiceSection() {
             <VoiceStatus>
               <SignalBars state={voice.state()} size={16} />
               <span>{status()}</span>
-              <Show when={region()}>
-                <VoiceRegion data-testid="voice-region">{region()}</VoiceRegion>
+              {/* the voice server this call is on ("Frankfurt") */}
+              <Show when={voice.state() === "CONNECTED"}>
+                <VoiceRegionName
+                  nodes={roomClient().configuration?.features.livekit.nodes}
+                  url={voice.connection()?.url}
+                />
               </Show>
             </VoiceStatus>
           </button>
@@ -639,6 +633,13 @@ const RoomControlsPanel = lazyRetry(
   () => null,
 );
 
+// the voice server's name, once a call connects
+const VoiceRegionName = lazyRetry(
+  () =>
+    import("@revolt/ui/components/features/voice/connection/VoiceRegionName"),
+  () => null,
+);
+
 // the connection's details load with their first open
 const ConnectionDetailsPanel = lazyRetry(
   () =>
@@ -793,19 +794,6 @@ const VoiceTexts = styled("div", {
     flexDirection: "column",
     alignItems: "flex-start",
     "& > button": { flex: "none", maxWidth: "100%", paddingBlock: "2px" },
-  },
-});
-
-const VoiceRegion = styled("span", {
-  base: {
-    minWidth: 0,
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-    fontSize: "11px",
-    fontWeight: 600,
-    color: "var(--z-fg-muted)",
-    "&::before": { content: "'·'", marginInlineEnd: "6px" },
   },
 });
 
