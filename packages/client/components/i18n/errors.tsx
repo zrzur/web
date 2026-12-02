@@ -279,6 +279,10 @@ export function useError() {
         const { max } = err as unknown as { max?: number };
         return t`You have ${max} reminders waiting already. Cancel one first.`;
       }
+      if ((err.type as string) === "CommunityDailyLimit") {
+        const { max } = err as unknown as { max?: number };
+        return t`You can share ${max} new designs a day. Try again tomorrow.`;
+      }
       if ((err.type as string) === "TooManySavedMessages") {
         const { max } = err as unknown as { max?: number };
         return t`Your saved list is full (${max} messages). Remove one first.`;

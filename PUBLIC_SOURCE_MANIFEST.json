@@ -2134,8 +2134,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/Account.tsx",
-      "sha256": "92abba0a6912d5a2a343d3937c47af0e81b6260356d21d895e4ce650f032f178",
-      "bytes": 12133,
+      "sha256": "012a5cfb8e1a451202538b61adf2cc708ca56dbf354331874d2bab78a824298a",
+      "bytes": 11731,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4066,8 +4066,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "a44e2a83d8d7e3efb4ab2f9e790a8ce9b7f9cb36b36076e782e29a899b18d68c",
-      "bytes": 1516053,
+      "sha256": "2e82f3c379ab6fe79fe53b47fc7709cbb4266bf05db68eabed87706ff41e8737",
+      "bytes": 1517047,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4810,14 +4810,14 @@
     },
     {
       "path": "packages/client/components/i18n/errorTypes.json",
-      "sha256": "f62b97f4c66fa949fc2a2042990c5068d38fbf1ed9d8647a38db0df3dd45d070",
-      "bytes": 3910,
+      "sha256": "aab3b4c85303d917eea8fbb23aa603f3ab722e10068f97ea56c4810593afd7c7",
+      "bytes": 3952,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/i18n/errors.dom.test.tsx",
-      "sha256": "f045b2502b0e914c6a48c8ff405362a820a073e03b5e1f821ff4102b498b1b47",
-      "bytes": 7064,
+      "sha256": "c5d37c0c5b0d1141b60c3ed624bb3984e88a6499a199df0f9f710d908f2e0a43",
+      "bytes": 8066,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -4828,8 +4828,8 @@
     },
     {
       "path": "packages/client/components/i18n/errors.tsx",
-      "sha256": "4f5d1fa23f651803975450dc59f20dd19bb59af9d18060c1af07032220487d1f",
-      "bytes": 38913,
+      "sha256": "9d766aceef3f91b829d56c57d78b303eb59707da5d0a2402e702d662af12161f",
+      "bytes": 40164,
       "category": "product-source-or-build-manifest"
     },
     {
