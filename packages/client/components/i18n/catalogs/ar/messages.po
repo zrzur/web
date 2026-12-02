@@ -36341,3 +36341,11 @@ msgstr "أقل: اتصالك ما بيتحمّل الجودة الكاملة ه�
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
 msgstr "إطارات أقل: الشاشة بالكاد عم تتغيّر، أو الرفع أو الجهاز عند يلي عم يشارك ما بيكفي."
+
+#: components/i18n/errors.tsx
+msgid "This admin action needs an authenticator app. Turn one on in Settings > My account, then try again."
+msgstr "يحتاج هذا الإجراء الإداري إلى تطبيق مصادقة. فعّله من الإعدادات > حسابي، ثم أعد المحاولة."
+
+#: components/i18n/errors.tsx
+msgid "Too many attempts. {minutes, plural, one {Try again in # minute.} other {Try again in # minutes.}}"
+msgstr "محاولات كثيرة. {minutes, plural, zero {حاول مرة أخرى الآن.} one {حاول مرة أخرى بعد دقيقة واحدة.} two {حاول مرة أخرى بعد دقيقتين.} few {حاول مرة أخرى بعد # دقائق.} many {حاول مرة أخرى بعد # دقيقة.} other {حاول مرة أخرى بعد # دقيقة.}}"

@@ -138,6 +138,35 @@ describe("useError rate limits", () => {
     });
     expect(translate(error)).not.toMatch(/Try again in 3 seconds/);
   });
+
+  it("too many sign-in attempts say how many minutes to wait", () => {
+    const error = new ApiError(
+      429,
+      "POST",
+      "/auth/session/login",
+      { type: "RateLimited", retry_after: 1_200_000, global: false },
+      1_200_000,
+    );
+    expect(translate(error)).toBe("Too many attempts. Try again in 20 minutes.");
+    expect(
+      translate({ type: "RateLimited", retry_after: 45_000, global: false }),
+    ).toBe("Too many attempts. Try again in 1 minute.");
+  });
+
+  it("a short typed wait still says seconds", () => {
+    expect(
+      translate({ type: "RateLimited", retry_after: 1000, global: false }),
+    ).toMatch(/Try again in 1 second\./);
+  });
+});
+
+describe("admin actions", () => {
+  it("asks for an authenticator app", () => {
+    const error = new ApiError(403, "POST", "/admin/x", { type: "MfaRequired" });
+    expect(translate(error)).toBe(
+      "This admin action needs an authenticator app. Turn one on in Settings > My account, then try again.",
+    );
+  });
 });
 
 describe("stage and soundboard limits", () => {
