@@ -66,6 +66,7 @@ import {
   matchGlobalShortcut,
   transmitting,
 } from "../keybinds/shortcuts";
+import { ALONE_CALL_MS, endsWhenAlone } from "./aloneCall";
 import {
   audioCaptureFor,
   audioPublishFor,
@@ -245,6 +246,11 @@ class Voice {
    */
   canRejoin: Accessor<boolean>;
   #setCanRejoin: Setter<boolean>;
+  /** When a private call last ended because nobody else was in it */
+  endedAlone: Accessor<number | undefined>;
+  #setEndedAlone: Setter<number | undefined>;
+  /** Ends a private call that only this account is still in */
+  #aloneTimer?: ReturnType<typeof setTimeout>;
 
   /** A short notice about the call (reconnected, device unplugged) */
   notice: Accessor<CallNotice | undefined>;
@@ -361,6 +367,10 @@ class Voice {
     const [canRejoin, setCanRejoin] = createSignal(true);
     this.canRejoin = canRejoin;
     this.#setCanRejoin = setCanRejoin;
+
+    const [endedAlone, setEndedAlone] = createSignal<number>();
+    this.endedAlone = endedAlone;
+    this.#setEndedAlone = setEndedAlone;
 
     const [notice, setNotice] = createSignal<CallNotice>();
     this.notice = notice;
@@ -751,6 +761,7 @@ class Voice {
       if (previousSession) this.showNotice("reconnected");
       void this.enableMicrophone(room);
       this.#watchNetwork(room);
+      this.#watchAlone(room, channel);
       if (options?.video || cameraWasOn) void this.toggleCamera();
       const share = this.#takeCarried();
       if (share) void this.#resumeShare(room, share);
@@ -845,10 +856,12 @@ class Voice {
 
     room.addListener("participantConnected", () => {
       this.sound.playSound("userJoinVoice");
+      this.#watchAlone(room, channel);
     });
 
     room.addListener("participantDisconnected", () => {
       this.sound.playSound("userLeaveVoice");
+      this.#watchAlone(room, channel);
     });
 
     room.addListener("trackPublished", (pub) => {
@@ -1031,6 +1044,8 @@ class Voice {
 
   disconnect(quiet = false) {
     this.#recentRemoval = undefined;
+    clearTimeout(this.#aloneTimer);
+    this.#aloneTimer = undefined;
     // leaving (not the quiet disconnect of a rejoin) ends the drop too
     if (!quiet) {
       this.#droppedAt = undefined;
@@ -1111,6 +1126,26 @@ class Voice {
     clearTimeout(this.#noticeTimer);
     this.#setNotice(notice);
     this.#noticeTimer = setTimeout(() => this.#setNotice(), NOTICE_MS);
+  }
+
+  /**
+   * A DM or group call that only this account is still in ends after
+   * ALONE_CALL_MS (the others left, or answered and then left); someone
+   * joining again keeps it open. Server voice channels never end so.
+   */
+  #watchAlone(room: Room, channel: Channel) {
+    if (this.room() !== room || !endsWhenAlone(channel.type)) return;
+    if (room.remoteParticipants.size > 0) {
+      clearTimeout(this.#aloneTimer);
+      this.#aloneTimer = undefined;
+      return;
+    }
+    this.#aloneTimer ??= setTimeout(() => {
+      this.#aloneTimer = undefined;
+      if (this.room() !== room || room.remoteParticipants.size > 0) return;
+      this.disconnect();
+      this.#setEndedAlone(Date.now());
+    }, ALONE_CALL_MS);
   }
 
   /**

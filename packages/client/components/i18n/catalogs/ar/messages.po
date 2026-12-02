@@ -36352,3 +36352,6 @@ msgstr "محاولات كثيرة. {minutes, plural, zero {حاول مرة أخ�
 
 msgid "You can share {max} new designs a day. Try again tomorrow."
 msgstr "يمكنك نشر {max} تصاميم جديدة في اليوم. حاول مرة أخرى غدًا."
+
+msgid "Nobody else was in the call any more, so it ended."
+msgstr "لم يعد أحد غيرك في المكالمة، فانتهت."
