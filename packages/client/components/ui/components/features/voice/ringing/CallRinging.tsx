@@ -310,6 +310,21 @@ function OutgoingRinging() {
     ),
   );
 
+  // a private call nobody else was in any more ended by itself
+  createEffect(
+    on(
+      () => voice.endedAlone(),
+      (at) => {
+        if (!at) return;
+        snackbar?.show({
+          replaceActive: true,
+          message: t`Nobody else was in the call any more, so it ended.`,
+        });
+      },
+      { defer: true },
+    ),
+  );
+
   return null;
 }
 

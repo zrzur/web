@@ -4066,8 +4066,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "2e82f3c379ab6fe79fe53b47fc7709cbb4266bf05db68eabed87706ff41e8737",
-      "bytes": 1517047,
+      "sha256": "666ccdf06ee17f10cb626d30e6bbacdabc94bd3e93857f1f7315cb5b2c8bbae4",
+      "bytes": 1517182,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6303,6 +6303,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/rtc/aloneCall.test.ts",
+      "sha256": "5b051cc09b4b8664860d2a3db92bcddfdec336d0c97bc923585c00e057f66b44",
+      "bytes": 558,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/rtc/aloneCall.ts",
+      "sha256": "c12a07183ec2512003cf79470b66a1d5c445d3bc29854112dfb925597a5fdd20",
+      "bytes": 622,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/rtc/audioQuality.test.ts",
       "sha256": "d48f28130d3493c4b6e3932346277daa8d68df0545b8126f2e46e3c6d936c011",
       "bytes": 2027,
@@ -6658,8 +6670,8 @@
     },
     {
       "path": "packages/client/components/rtc/state.tsx",
-      "sha256": "31c74d2c141f885d5e64e1963ab6edbc5ffb8a824b1c6af9713a4d223cf401c1",
-      "bytes": 73766,
+      "sha256": "d9168ce5ad7e289c757dc77634e4b478ff8e78a3d79cd75ba9e2ff42f164ab88",
+      "bytes": 75151,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8884,8 +8896,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/ringing/CallRinging.tsx",
-      "sha256": "bec6ea028395723cbeb336766cb8ef954eb74823777206bf4e558bf5df298107",
-      "bytes": 12048,
+      "sha256": "a763a9c787699a9fdbf3e80eba13db77c42b8eb1cbed9af15a567b89a544bd2e",
+      "bytes": 12396,
       "category": "product-source-or-build-manifest"
     },
     {
