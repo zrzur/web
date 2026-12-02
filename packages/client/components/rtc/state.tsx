@@ -87,6 +87,7 @@ import { RoomState, TrackSource } from "./livekitConstants";
 import { type VoiceRuntime, loadVoiceRuntime } from "./loadVoiceRuntime";
 import { useVoiceError } from "./messages";
 import { voiceErrorType } from "./moderation";
+import { keepsTrying, lostConnection, rejoinDelay } from "./rejoinPolicy";
 import {
   clearOutgoingRing,
   followRinging,
@@ -148,9 +149,6 @@ function isMissingDevice(error: unknown): boolean {
     name === "NotFoundError" || message.includes("Requested device not found")
   );
 }
-
-/** Waits between rejoin attempts after a network drop (about a minute in total) */
-const REJOIN_DELAYS = [1000, 2000, 4000, 8000, 15000, 15000, 15000];
 
 /** Where and since when the current call is connected */
 export type VoiceConnection = { url: string; since: number };
@@ -254,6 +252,10 @@ class Voice {
   #noticeTimer?: ReturnType<typeof setTimeout>;
   /** Ends the wait before the next rejoin attempt (the network came back) */
   #wake?: () => void;
+  /** When the connection of the current call dropped (while it rejoins) */
+  #droppedAt?: number;
+  /** The LiveKit session of the call that dropped, for a later rejoin */
+  #lostSession?: string;
   /** The microphone opened while the room connects (see #captureEarly) */
   #earlyMic?: Promise<LocalAudioTrack | undefined>;
   /** Keeps the page from reloading by itself while a call is on */
@@ -737,6 +739,8 @@ class Voice {
     );
 
     room.addListener("connected", () => {
+      this.#droppedAt = undefined;
+      this.#lostSession = undefined;
       this.#setState("CONNECTED");
       this.#setConnection({
         url: joinedUrl ?? "",
@@ -778,6 +782,18 @@ class Voice {
           this.disconnect();
           // LiveKit removal can precede the application's move/token event.
           if (channelId) this.#recentRemoval = { channelId, at: Date.now() };
+          return;
+        }
+        // the connection was lost (not a leave, a removal or a join from
+        // another device): go back into the same room, as on Discord
+        const session = room.localParticipant.sid;
+        if (
+          session &&
+          lostConnection(
+            reason === undefined ? undefined : lk.DisconnectReason[reason],
+          )
+        ) {
+          void this.connect(channel, undefined, session);
           return;
         }
         // the same account joined from another tab or device: that one
@@ -887,19 +903,17 @@ class Voice {
       if (attempt !== this.#connectionAttempt) return;
       room.removeAllListeners();
       await room.disconnect();
-      // While the network is still coming back, keep trying for about a
-      // minute, as LiveKit's own reconnect would; a server refusal is final.
+      // While the network is still coming back, keep trying (for ten
+      // minutes, as Discord keeps a dropped call); a server refusal is final.
       const type = voiceErrorType(e);
-      if (
-        previousSession &&
-        retry < REJOIN_DELAYS.length &&
-        type !== "AlreadyConnected" &&
-        type !== "VoiceRejoinRefused"
-      ) {
+      const refused =
+        type === "AlreadyConnected" || type === "VoiceRejoinRefused";
+      if (previousSession && !refused) this.#droppedAt ??= Date.now();
+      if (previousSession && !refused && keepsTrying(this.#droppedAt!)) {
         this.#setState("RECONNECTING");
         // wait, unless the network comes back first (see networkBack)
         await new Promise<void>((resolve) => {
-          const timer = setTimeout(resolve, REJOIN_DELAYS[retry]);
+          const timer = setTimeout(resolve, rejoinDelay(retry));
           this.#wake = () => {
             clearTimeout(timer);
             resolve();
@@ -909,9 +923,12 @@ class Voice {
         if (attempt !== this.#connectionAttempt) return;
         return this.connect(channel, undefined, previousSession, retry + 1);
       }
-      this.#setCanRejoin(
-        type !== "AlreadyConnected" && type !== "VoiceRejoinRefused",
-      );
+      this.#setCanRejoin(!refused);
+      // given up while offline: the network coming back still takes the
+      // call back into its room (see networkBack)
+      this.#lostSession =
+        previousSession && !refused ? previousSession : undefined;
+      this.#droppedAt = undefined;
       this.#setState("DISCONNECTED");
       this.device.releaseWakeLock();
       this.onErr(e);
@@ -1014,6 +1031,11 @@ class Voice {
 
   disconnect(quiet = false) {
     this.#recentRemoval = undefined;
+    // leaving (not the quiet disconnect of a rejoin) ends the drop too
+    if (!quiet) {
+      this.#droppedAt = undefined;
+      this.#lostSession = undefined;
+    }
     // a screen kept for a rejoin that did not happen is let go
     dropShare(this.#takeCarried());
     this.#releaseReloadHold?.();
@@ -1096,7 +1118,20 @@ class Voice {
    * the rest of the wait
    */
   networkBack() {
-    this.#wake?.();
+    if (this.#wake) return this.#wake();
+    // the call gave up while offline: back into the same room, with the
+    // session it had (the server refuses if the seat moved on meanwhile)
+    const channel = this.channel();
+    const session = this.#lostSession;
+    if (
+      channel &&
+      session &&
+      this.state() === "DISCONNECTED" &&
+      this.canRejoin()
+    ) {
+      this.#lostSession = undefined;
+      void this.connect(channel, undefined, session);
+    }
   }
 
   /** Join the same channel again after the call gave up reconnecting */
