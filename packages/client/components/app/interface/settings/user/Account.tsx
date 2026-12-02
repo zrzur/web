@@ -137,22 +137,8 @@ function Security() {
   const { t } = useLingui();
   const { openModal, mfaFlow, mfaEnableTOTP, showError } = useModals();
 
-  async function showRecoveryCodes() {
-    const ticket = await mfaFlow(mfa.data!);
-    if (!ticket) return;
-
-    ticket
-      .fetchRecoveryCodes()
-      .then((codes) =>
-        openModal({
-          type: "mfa_recovery",
-          mfa: mfa.data!,
-          codes,
-        }),
-      )
-      .catch(showError);
-  }
-
+  // Recovery codes are stored only as hashes: they are shown once, when
+  // they are made, and can't be fetched again
   async function generateRecoveryCodes() {
     const ticket = await mfaFlow(mfa.data!);
     if (!ticket) return;
@@ -284,24 +270,19 @@ function Security() {
               </Button>
             }
           >
-            <Row gap="sm">
-              <Button size="sm" variant="tonal" onPress={showRecoveryCodes}>
-                <Trans>View</Trans>
-              </Button>
-              <Button
-                size="sm"
-                variant="text"
-                onPress={generateRecoveryCodes}
-                use:floating={{
-                  tooltip: {
-                    placement: "top",
-                    content: t`Replaces your current codes`,
-                  },
-                }}
-              >
-                <Trans>Reset</Trans>
-              </Button>
-            </Row>
+            <Button
+              size="sm"
+              variant="tonal"
+              onPress={generateRecoveryCodes}
+              use:floating={{
+                tooltip: {
+                  placement: "top",
+                  content: t`Replaces your current codes`,
+                },
+              }}
+            >
+              <Trans>Generate</Trans>
+            </Button>
           </Show>
         )}
       />
