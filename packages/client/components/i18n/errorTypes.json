@@ -86,6 +86,7 @@
   "LiveKitUnavailable",
   "LockedOut",
   "MasqueradeNameTaken",
+  "MfaRequired",
   "MissingHeaders",
   "MissingIntent",
   "MissingInvite",

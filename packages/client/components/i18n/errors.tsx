@@ -476,6 +476,8 @@ export function useError() {
         BotNeedsVerification: () =>
           t`This bot needs to be verified before it can join more servers.`,
         NotPrivileged: () => t`Only Zrzur staff can do this.`,
+        MfaRequired: () =>
+          t`This admin action needs an authenticator app. Turn one on in Settings > My account, then try again.`,
         NotOwner: () => t`Only the owner can do this.`,
         IsElevated: () => t`You can't do this to someone with a higher role.`,
         InvalidOperation: () =>
@@ -677,8 +679,29 @@ export function useError() {
           return t`Plugins aren't available on Zrzur right now.`;
         case "ForumThreadRequired":
           return t`Webhooks in a forum post into a thread, so name one when sending.`;
-        case "RateLimited":
+        case "RateLimited": {
+          // sign-in answers how long to wait (retry_after, milliseconds)
+          const { retry_after, retryAfter } = err as unknown as {
+            retry_after?: unknown;
+            retryAfter?: unknown;
+          };
+          const wait = Number(retry_after ?? retryAfter);
+          if (Number.isFinite(wait) && wait >= 10_000) {
+            const minutes = Math.max(1, Math.ceil(wait / 60_000));
+            return t`Too many attempts. ${plural(minutes, {
+              one: "Try again in # minute.",
+              other: "Try again in # minutes.",
+            })}`;
+          }
+          if (Number.isFinite(wait) && wait > 0) {
+            const seconds = Math.max(1, Math.ceil(wait / 1000));
+            return t`That was a lot at once. ${plural(seconds, {
+              one: "Try again in # second.",
+              other: "Try again in # seconds.",
+            })}`;
+          }
           return t`Too many messages at once. Wait a moment and try again.`;
+        }
         case "TooManyChannels":
           return t`You can't have more than ${err.max} channels on this server.`;
         case "TooManyServers":
