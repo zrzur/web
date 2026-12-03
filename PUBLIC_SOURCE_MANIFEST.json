@@ -37036,8 +37036,8 @@
     },
     {
       "path": "packages/client/scripts/precacheShell.test.ts",
-      "sha256": "d242cf9f71576f32c2e92eae7d762a2e139e0a8b13691128bcecd0fab16d8975",
-      "bytes": 3870,
+      "sha256": "7e65cf5f36c1459d0eb601bddeb7b947ca0b33f4da63292d9326eb4be2017087",
+      "bytes": 3873,
       "category": "synthetic-test-source-or-fixture"
     },
     {
