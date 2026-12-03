@@ -25,6 +25,7 @@ import {
   Status,
   Tabs,
   can,
+  num,
   useActions,
   useLoad,
   useStaff,
@@ -163,7 +164,7 @@ export function DiscoverSection(props: SectionProps) {
                           ? t`In servers`
                           : t`Members`}
                       </dt>
-                      <dd>{entry.count.toLocaleString()}</dd>
+                      <dd>{num(entry.count)}</dd>
                       <Show when={entry.request.category}>
                         <dt>
                           <Trans>Category</Trans>
@@ -594,7 +595,9 @@ function Creators(props: SectionProps) {
                           {record.user.display_name ?? record.user.username}
                         </strong>
                         <br />
-                        <small>@{record.user.username}</small>
+                        <small>
+                          <bdi>@{record.user.username}</bdi>
+                        </small>
                       </span>
                       <Show when={record.creator}>
                         <Status tone={toneOf(record.creator)}>

@@ -3,12 +3,11 @@ import {
   For,
   JSX,
   Show,
-  createEffect,
   createResource,
   createSignal,
-  on,
 } from "solid-js";
 
+import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -56,19 +55,40 @@ export function useLoad<T, S = true>(
   source: () => S | false | undefined | null,
   load: (source: S) => Promise<T>,
 ): [Resource<T>, () => void] {
-  const [data, { refetch, mutate }] = createResource(source, (value) =>
-    load(value as S).catch((error) => {
-      if (sessionEnded(error)) props.onEnded();
-      throw error;
-    }),
-  );
-  // another item picked: the old one's data (and its buttons) go at once,
-  // never shown under the new one while it loads; a refetch of the same
-  // item keeps it on screen
-  createEffect(
-    on(source, () => mutate(() => undefined), { defer: true }),
-  );
-  return [data, () => void refetch()];
+  // which pick the data on screen belongs to: another item picked hides the
+  // old one's data (and its buttons) at once, never showing them under the
+  // new one while it loads; a refetch of the same item keeps it on screen
+  const [wanted, setWanted] = createSignal(0);
+  const [have, setHave] = createSignal(0);
+  let asked = 0;
+  const [data, { refetch }] = createResource(source, (value, info) => {
+    if (!info.refetching) setWanted(++asked);
+    const mine = asked;
+    const settle = () => {
+      if (mine === asked) setHave(mine);
+    };
+    return load(value as S).then(
+      (result) => {
+        settle();
+        return result;
+      },
+      (error) => {
+        settle();
+        if (sessionEnded(error)) props.onEnded();
+        throw error;
+      },
+    );
+  });
+  const shown = Object.defineProperties(
+    () => (have() === wanted() ? data() : undefined),
+    {
+      loading: { get: () => data.loading },
+      error: { get: () => data.error },
+      state: { get: () => data.state },
+      latest: { get: () => (have() === wanted() ? data.latest : undefined) },
+    },
+  ) as Resource<T>;
+  return [shown, () => void refetch()];
 }
 
 /** Words for a refused change; the session ending is handled by the caller */
@@ -320,14 +340,32 @@ export function Search(props: {
   );
 }
 
-/** A date and time in the person's language */
+/** The app's language (not the browser's), for numbers and dates */
+const lang = () => i18n.locale || "en";
+
+/** A date and time in the app's language, with Latin digits like the app */
 export function when(ms: number | string | null | undefined): string {
   if (ms === null || ms === undefined || ms === "") return "—";
   const date = typeof ms === "string" ? new Date(ms) : new Date(ms);
   if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString(lang(), {
     dateStyle: "medium",
     timeStyle: "short",
+    numberingSystem: "latn",
+  });
+}
+
+/** A count in the app's language, with Latin digits like the app */
+export function num(value: number): string {
+  return value.toLocaleString(lang(), { numberingSystem: "latn" });
+}
+
+/** Money (in cents) in the app's language, with Latin digits like the app */
+export function money(cents: number, currency: string): string {
+  return (cents / 100).toLocaleString(lang(), {
+    style: "currency",
+    currency,
+    numberingSystem: "latn",
   });
 }
 

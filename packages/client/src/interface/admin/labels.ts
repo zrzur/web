@@ -146,6 +146,44 @@ export function useLabels() {
     Frame: t`Frame`,
   };
 
+  const billingMode: Record<string, string> = {
+    disabled: t`Off`,
+    internal_test: t`Local test`,
+    sandbox: t`Test payments (no real money)`,
+    live_ready: t`Ready, checkout closed`,
+    live_enabled: t`Real payments`,
+  };
+
+  const liveCheck: Record<string, string> = {
+    build_has_billing_live_feature: t`Built with real payments`,
+    provider_checkout_enabled: t`Checkout switched on at the provider`,
+    owner_activation_value: t`The founder's activation value`,
+    https_hosts: t`Secure addresses (https)`,
+    terms_of_service_link: t`Link to the terms of service`,
+    privacy_policy_link: t`Link to the privacy policy`,
+    no_test_api_base: t`No test address of the provider`,
+  };
+
+  const orderStatus: Record<string, string> = {
+    Created: t`Order started`,
+    Pending: t`Payment pending`,
+    RequiresAction: t`Needs the buyer`,
+    Processing: t`Being processed`,
+    Paid: t`Paid`,
+    Failed: t`Failed`,
+    Cancelled: t`Cancelled`,
+    Refunded: t`Refunded`,
+    PartiallyRefunded: t`Partly refunded`,
+    Disputed: t`Disputed`,
+  };
+
+  const delivery: Record<string, string> = {
+    none: t`Not delivered`,
+    processing: t`Being delivered`,
+    done: t`Delivered`,
+    failed: t`Delivery failed`,
+  };
+
   const pick =
     (map: Record<string, string>) => (value: string | undefined | null) =>
       value ? (map[value] ?? value) : "—";
@@ -162,6 +200,10 @@ export function useLabels() {
     review: pick(review),
     program: pick(program),
     designKind: pick(designKind),
+    billingMode: pick(billingMode),
+    liveCheck: pick(liveCheck),
+    orderStatus: pick(orderStatus),
+    delivery: pick(delivery),
   };
 }
 

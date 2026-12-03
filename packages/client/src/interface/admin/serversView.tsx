@@ -16,6 +16,7 @@ import {
   Stack,
   Status,
   can,
+  num,
   useActions,
   useLoad,
   useStaff,
@@ -194,7 +195,7 @@ export function ServersSection(props: SectionProps) {
                   <dt>
                     <Trans>Members</Trans>
                   </dt>
-                  <dd>{s.members.toLocaleString()}</dd>
+                  <dd>{num(s.members)}</dd>
                   <dt>
                     <Trans>Channels</Trans>
                   </dt>

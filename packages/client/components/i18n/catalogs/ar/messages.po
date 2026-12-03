@@ -38050,3 +38050,83 @@ msgstr "رتبتك لا تسمح برؤية هذا."
 #: src/interface/admin/kit.tsx
 msgid "No answer came back: the change may have been made. Close this and check before doing it again."
 msgstr "لم يصل أي رد: ربما نُفِّذ التغيير. أغلق هذه النافذة وتحقّق قبل أن تعيده."
+
+#: src/interface/admin/usersView.tsx
+msgid "A staff or protected account: no warning, suspension or ban can be given here. A rank is taken away in Team and ranks."
+msgstr "حساب من الفريق أو حساب محمي: لا يمكن إعطاؤه تحذيراً أو إيقافاً أو حظراً من هنا. تُسحب الرتبة من قسم الفريق والرتب."
+
+#: src/interface/admin/labels.ts
+msgid "Local test"
+msgstr "تجربة محلية"
+
+#: src/interface/admin/labels.ts
+msgid "Test payments (no real money)"
+msgstr "مدفوعات تجريبية (بلا مال حقيقي)"
+
+#: src/interface/admin/labels.ts
+msgid "Ready, checkout closed"
+msgstr "جاهز، والشراء مغلق"
+
+#: src/interface/admin/labels.ts
+msgid "Real payments"
+msgstr "مدفوعات حقيقية"
+
+#: src/interface/admin/labels.ts
+msgid "Built with real payments"
+msgstr "مبني مع المدفوعات الحقيقية"
+
+#: src/interface/admin/labels.ts
+msgid "Checkout switched on at the provider"
+msgstr "الشراء مفعّل لدى مزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "The founder's activation value"
+msgstr "قيمة التفعيل الخاصة بالمؤسس"
+
+#: src/interface/admin/labels.ts
+msgid "Secure addresses (https)"
+msgstr "عناوين آمنة (https)"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the terms of service"
+msgstr "رابط شروط الخدمة"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the privacy policy"
+msgstr "رابط سياسة الخصوصية"
+
+#: src/interface/admin/labels.ts
+msgid "No test address of the provider"
+msgstr "لا عنوان تجريبي لمزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Needs the buyer"
+msgstr "بانتظار المشتري"
+
+#: src/interface/admin/labels.ts
+msgid "Being processed"
+msgstr "قيد المعالجة"
+
+#: src/interface/admin/labels.ts
+msgid "Not delivered"
+msgstr "لم يُسلَّم"
+
+#: src/interface/admin/labels.ts
+msgid "Being delivered"
+msgstr "قيد التسليم"
+
+#: src/interface/admin/labels.ts
+msgid "Delivered"
+msgstr "سُلِّم"
+
+#: src/interface/admin/labels.ts
+msgid "Delivery failed"
+msgstr "فشل التسليم"
+
+#: src/interface/admin/labels.ts
+msgid "Order started"
+msgstr "بدأ الطلب"
+
+#: src/interface/admin/labels.ts
+msgid "Payment pending"
+msgstr "الدفع معلّق"

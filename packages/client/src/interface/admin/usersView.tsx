@@ -140,7 +140,8 @@ export function UsersSection(props: SectionProps) {
     setCategory("Harassment");
     setPublicReason("");
     setDays(7);
-    const name = `@${user.username}`;
+    // isolated, so it reads the same inside Arabic text (not "name@")
+    const name = `\u2068@${user.username}\u2069`;
     actions.ask({
       title: L.actionKind(kind),
       summary:
@@ -309,8 +310,13 @@ export function UsersSection(props: SectionProps) {
                           <strong>{row.display_name ?? row.username}</strong>
                           <br />
                           <small>
-                            @{row.username}#{row.discriminator}
-                            <Show when={row.email}> · {row.email}</Show>
+                            <bdi>
+                              @{row.username}#{row.discriminator}
+                            </bdi>
+                            <Show when={row.email}>
+                              {" · "}
+                              <bdi>{row.email}</bdi>
+                            </Show>
                           </small>
                         </span>
                         <AccountMarks user={row} />
@@ -343,7 +349,9 @@ export function UsersSection(props: SectionProps) {
                       <Trans>Username</Trans>
                     </dt>
                     <dd>
-                      @{user.username}#{user.discriminator}
+                      <bdi>
+                        @{user.username}#{user.discriminator}
+                      </bdi>
                     </dd>
                     <dt>
                       <Trans>Account id</Trans>
@@ -353,7 +361,9 @@ export function UsersSection(props: SectionProps) {
                       <dt>
                         <Trans>Email</Trans>
                       </dt>
-                      <dd>{user.email}</dd>
+                      <dd>
+                        <bdi>{user.email}</bdi>
+                      </dd>
                     </Show>
                     <dt>
                       <Trans>Joined</Trans>
@@ -406,9 +416,24 @@ export function UsersSection(props: SectionProps) {
                       <dd>{when(user.suspended_until)}</dd>
                     </Show>
                   </Facts>
+                  <Show when={!user.bot && (user.privileged || user.staff)}>
+                    <Muted data-testid="admin-user-protected">
+                      <Trans>
+                        A staff or protected account: no warning, suspension
+                        or ban can be given here. A rank is taken away in Team
+                        and ranks.
+                      </Trans>
+                    </Muted>
+                  </Show>
                   <Show when={!user.bot}>
                     <Buttons>
-                      <Show when={can(props, "platform.reports.resolve")}>
+                      <Show
+                        when={
+                          can(props, "platform.reports.resolve") &&
+                          !user.privileged &&
+                          !user.staff
+                        }
+                      >
                         <ActionButton
                           testid="admin-user-warn"
                           onClick={() => decide(user, "Warning")}
@@ -416,7 +441,13 @@ export function UsersSection(props: SectionProps) {
                           <Trans>Warn</Trans>
                         </ActionButton>
                       </Show>
-                      <Show when={can(props, "platform.users.suspend")}>
+                      <Show
+                        when={
+                          can(props, "platform.users.suspend") &&
+                          !user.privileged &&
+                          !user.staff
+                        }
+                      >
                         <ActionButton
                           testid="admin-user-suspend"
                           danger

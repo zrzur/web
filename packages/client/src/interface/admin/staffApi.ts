@@ -44,6 +44,8 @@ export type UserDetail = UserRow & {
   };
   reports_about: number;
   suspended_until: string | null;
+  /** Holds an active staff rank: protected, like a privileged account */
+  staff?: boolean;
 };
 
 // ---- safety ----

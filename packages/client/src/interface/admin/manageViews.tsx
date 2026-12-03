@@ -15,12 +15,13 @@ import {
   Status,
   Tabs,
   can,
+  money,
   useActions,
   useLoad,
   useStaff,
   when,
 } from "./kit";
-import { toneOf } from "./labels";
+import { toneOf, useLabels } from "./labels";
 import { Card, Field } from "./parts";
 import type { AdminOrder, AuditEntry, Langs, Notice } from "./staffApi";
 
@@ -504,6 +505,7 @@ export function AuditSection(props: SectionProps) {
 }
 
 function AuditRow(props: { entry: AuditEntry }) {
+  const { t } = useLingui();
   return (
     <li>
       <div>
@@ -534,7 +536,11 @@ function AuditRow(props: { entry: AuditEntry }) {
                 : "bad"
           }
         >
-          {props.entry.outcome}
+          {props.entry.outcome === "success"
+            ? t`Done`
+            : props.entry.outcome === "denied"
+              ? t`Refused`
+              : t`Failed`}
         </Status>
       </div>
     </li>
@@ -673,12 +679,10 @@ function Security(props: SectionProps) {
   );
 }
 
-const money = (amount: number, currency: string) =>
-  (amount / 100).toLocaleString(undefined, { style: "currency", currency });
-
 /** Billing: the founder's alone. Payments stay off until he opens them. */
 export function BillingSection(props: SectionProps) {
   const { t } = useLingui();
+  const labels = useLabels();
   const staff = useStaff(props);
   const actions = useActions(props);
   const [tab, setTab] = createSignal<"orders" | "webhooks" | "issues">(
@@ -727,14 +731,14 @@ export function BillingSection(props: SectionProps) {
         {(s) => (
           <Card>
             <h3>
-              <Trans>Mode: {s.mode}</Trans>
+              <Trans>Mode: {labels.billingMode(s.mode)}</Trans>
             </h3>
             <Rows>
               <For each={s.live_gate}>
                 {(g) => (
                   <li>
                     <div>
-                      <span class="grow">{g.name}</span>
+                      <span class="grow">{labels.liveCheck(g.name)}</span>
                       <Status tone={g.passed ? "good" : "bad"}>
                         {g.passed ? t`Ready` : t`Not ready`}
                       </Status>
@@ -774,11 +778,11 @@ export function BillingSection(props: SectionProps) {
                         <br />
                         <small>
                           {o.user_id} · {when(o.order.created_at)} ·{" "}
-                          {o.fulfilment}
+                          {labels.delivery(o.fulfilment)}
                         </small>
                       </span>
                       <Status tone={toneOf(o.order.status)}>
-                        {o.order.status}
+                        {labels.orderStatus(o.order.status)}
                       </Status>
                       <Buttons>
                         <Show when={o.fulfilment === "failed"}>

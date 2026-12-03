@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { type LadderRank, type PanelAccess, sessionEnded } from "./adminApi";
-import { type SectionProps, useChange } from "./kit";
+import { type SectionProps, num, useChange } from "./kit";
 import {
   Actions,
   Card,
@@ -47,7 +47,7 @@ export function OverviewSection(props: SectionProps) {
             <span>
               <Trans>Accounts</Trans>
             </span>
-            <strong>{s().users.total.toLocaleString()}</strong>
+            <strong>{num(s().users.total)}</strong>
             <small>
               <Trans>+{s().users.last_24h} in 24 hours</Trans>
             </small>
@@ -57,14 +57,14 @@ export function OverviewSection(props: SectionProps) {
               <span>
                 <Trans>Online now</Trans>
               </span>
-              <strong>{s().online_users!.toLocaleString()}</strong>
+              <strong>{num(s().online_users!)}</strong>
             </Tile>
           </Show>
           <Tile>
             <span>
               <Trans>Servers</Trans>
             </span>
-            <strong>{s().servers.total.toLocaleString()}</strong>
+            <strong>{num(s().servers.total)}</strong>
             <small>
               <Trans>+{s().servers.last_24h} in 24 hours</Trans>
             </small>
@@ -73,13 +73,13 @@ export function OverviewSection(props: SectionProps) {
             <span>
               <Trans>Channels</Trans>
             </span>
-            <strong>{s().channels_total.toLocaleString()}</strong>
+            <strong>{num(s().channels_total)}</strong>
           </Tile>
           <Tile>
             <span>
               <Trans>Messages in 24 hours</Trans>
             </span>
-            <strong>{s().messages_last_24h.toLocaleString()}</strong>
+            <strong>{num(s().messages_last_24h)}</strong>
             <small>
               <Trans>{s().messages_last_hour} in the last hour</Trans>
             </small>
@@ -89,7 +89,7 @@ export function OverviewSection(props: SectionProps) {
               <span>
                 <Trans>Open reports</Trans>
               </span>
-              <strong>{s().open_reports!.toLocaleString()}</strong>
+              <strong>{num(s().open_reports!)}</strong>
             </Tile>
           </Show>
         </Tiles>
