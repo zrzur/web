@@ -8,7 +8,7 @@ import { useClient, useClientLifecycle } from "@revolt/client";
 import { richPresenceEnabled } from "@revolt/client/ActivityWorker";
 import { billingAvailable } from "@revolt/client/billing";
 import { hasGrantsOnly } from "@revolt/client/billingShown";
-import { CONFIGURATION } from "@revolt/common";
+import { CONFIGURATION, useDevice } from "@revolt/common";
 import {
   SOURCE_CODE_URL,
   THIRD_PARTY_NOTICES_URL,
@@ -468,10 +468,13 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             },
             {
               // the Zrzur Team's admin panel: shown only to those the
-              // panel gate lets in (the server checks everything again)
+              // panel gate lets in (the server checks everything again),
+              // on a computer only: the panel does not open on a phone
               icon: <Icon name="shield-check" size={20} />,
               title: <Trans>Admin panel</Trans>,
-              hidden: !adminEntryShown(useClient()()),
+              hidden:
+                useDevice().layout() === "phone" ||
+                !adminEntryShown(useClient()()),
               onClick() {
                 pop();
                 navigate("/admin");

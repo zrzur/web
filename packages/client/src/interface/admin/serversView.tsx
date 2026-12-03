@@ -1,6 +1,9 @@
 import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
+
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
   type SectionProps,
@@ -9,10 +12,8 @@ import {
   Facts,
   Loaded,
   Muted,
-  PickOne,
   Rows,
   Search,
-  Split,
   Stack,
   Status,
   can,
@@ -23,6 +24,7 @@ import {
   when,
 } from "./kit";
 import { who } from "./labels";
+import { Avatar, Box, Columns, CopyId, Page } from "./page";
 import { Card, Field } from "./parts";
 import {
   type ServerAction,
@@ -69,11 +71,44 @@ export function ServersSection(props: SectionProps) {
     () => ({ q: search() }),
     (s) => staff.servers(s.q || undefined),
   );
-  const [openId, setOpenId] = createSignal<string>();
+  // the open server is in the address: /admin/servers/<id>
+  const openId = () => props.path?.[0];
+  const setOpenId = (id: string | undefined) =>
+    props.go?.(id ? `servers/${id}` : "servers");
   const [server, reloadServer] = useLoad(props, openId, (id) =>
     staff.server(id),
   );
   const [to, setTo] = createSignal("");
+  const [name, setName] = createSignal<string>();
+  const [about, setAbout] = createSignal<string>();
+
+  function edit(
+    s: ServerDetail,
+    change: {
+      name?: string;
+      description?: string;
+      clear_icon?: boolean;
+      clear_banner?: boolean;
+    },
+    words: string,
+  ) {
+    actions.ask({
+      title: t`Change the server`,
+      summary: `${s.name}: ${words}`,
+      reason: true,
+      run: (reason) => staff.editServer(s.id, reason, change),
+      done: () => {
+        setName(undefined);
+        setAbout(undefined);
+        reload();
+        reloadServer();
+      },
+    });
+  }
+  const pic = (tag: "icons" | "banners", fileId?: string | null) =>
+    fileId && props.files
+      ? `${props.files}/${tag}/${encodeURIComponent(fileId)}`
+      : undefined;
 
   function act(s: ServerDetail, action: ServerAction) {
     const words: Record<ServerAction, string> = {
@@ -124,15 +159,15 @@ export function ServersSection(props: SectionProps) {
 
   return (
     <Stack data-testid="admin-servers">
-      <Search
-        placeholder={t`Server name or id`}
-        onSearch={(text) => {
-          setSearch(text);
-          setOpenId(undefined);
-        }}
-      />
+      <Show when={!openId()}>
+        <Search
+          placeholder={t`Server name or id`}
+          initial={search()}
+          onSearch={(text) => setSearch(text)}
+        />
+      </Show>
       <actions.Done />
-      <Split>
+      <Show when={!openId()}>
         <Loaded data={list}>
           {(rows) => (
             <Show
@@ -166,28 +201,126 @@ export function ServersSection(props: SectionProps) {
             </Show>
           )}
         </Loaded>
-        <Show
-          when={openId()}
-          fallback={
-            <PickOne>
-              <Trans>Open a server to see it.</Trans>
-            </PickOne>
-          }
-        >
+      </Show>
+        <Show when={openId()}>
           <Loaded data={server}>
             {(s) => (
-              <Card data-testid="admin-server">
-                <h2>
-                  {s.name} <ServerMarks server={s} />
-                </h2>
-                <Show when={s.description}>
-                  <p>{s.description}</p>
+              <Page
+                back={{ label: t`Servers`, onClick: () => setOpenId(undefined) }}
+                picture={
+                  <Avatar size={56} square name={s.name} src={pic("icons", s.icon)} />
+                }
+                title={<bdi>{s.name}</bdi>}
+                subtitle={
+                  <>
+                    <CopyId id={s.id} />
+                    <ServerMarks server={s} />
+                  </>
+                }
+              >
+              <Columns>
+              <div>
+              <Box title={t`As members see it`}>
+                <Banner
+                  style={
+                    pic("banners", s.banner)
+                      ? { "background-image": `url("${pic("banners", s.banner)}")` }
+                      : undefined
+                  }
+                />
+                <Show
+                  when={s.description}
+                  fallback={
+                    <Muted>
+                      <Trans>No description.</Trans>
+                    </Muted>
+                  }
+                >
+                  <p dir="auto" style={{ "white-space": "pre-wrap", "unicode-bidi": "plaintext" }}>
+                    {s.description}
+                  </p>
                 </Show>
+              </Box>
+              <Show when={s.channel_list?.length}>
+                <Box title={t`Channels (${num(s.channel_list!.length)})`}>
+                  <ChannelGrid>
+                    <For each={s.channel_list}>
+                      {(c) => (
+                        <span>
+                          <Icon
+                            name={c.kind === "Voice" ? "speaker-high" : "hash"}
+                            size={14}
+                          />
+                          <bdi>{c.name}</bdi>
+                          <Show when={c.nsfw}>
+                            <Status tone="bad">18+</Status>
+                          </Show>
+                        </span>
+                      )}
+                    </For>
+                  </ChannelGrid>
+                </Box>
+              </Show>
+              <Show when={props.owner}>
+                <Box title={t`Owner: change the server`} tone="warn" testid="admin-server-owner-edit">
+                  <Field>
+                    <span>
+                      <Trans>Name (1 to 32)</Trans>
+                    </span>
+                    <input
+                      data-testid="admin-server-edit-name"
+                      maxLength={32}
+                      value={name() ?? s.name}
+                      onInput={(e) => setName(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Field>
+                    <span>
+                      <Trans>Description (empty removes it)</Trans>
+                    </span>
+                    <textarea
+                      dir="auto"
+                      rows={4}
+                      maxLength={1024}
+                      value={about() ?? s.description ?? ""}
+                      onInput={(e) => setAbout(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Buttons>
+                    <ActionButton
+                      testid="admin-server-edit-save"
+                      disabled={
+                        (name() === undefined || name()!.trim() === s.name || !name()!.trim()) &&
+                        (about() === undefined || about()!.trim() === (s.description ?? ""))
+                      }
+                      onClick={() => {
+                        const change: { name?: string; description?: string } = {};
+                        if (name() !== undefined && name()!.trim() && name()!.trim() !== s.name)
+                          change.name = name()!.trim();
+                        if (about() !== undefined && about()!.trim() !== (s.description ?? ""))
+                          change.description = about()!.trim();
+                        edit(s, change, Object.keys(change).join(", "));
+                      }}
+                    >
+                      <Trans>Save</Trans>
+                    </ActionButton>
+                    <Show when={s.icon}>
+                      <ActionButton danger onClick={() => edit(s, { clear_icon: true }, t`remove the picture`)}>
+                        <Trans>Remove the picture</Trans>
+                      </ActionButton>
+                    </Show>
+                    <Show when={s.banner}>
+                      <ActionButton danger onClick={() => edit(s, { clear_banner: true }, t`remove the banner`)}>
+                        <Trans>Remove the banner</Trans>
+                      </ActionButton>
+                    </Show>
+                  </Buttons>
+                </Box>
+              </Show>
+              </div>
+              <div>
+              <Card data-testid="admin-server">
                 <Facts>
-                  <dt>
-                    <Trans>Server id</Trans>
-                  </dt>
-                  <dd>{s.id}</dd>
                   <dt>
                     <Trans>Owner</Trans>
                   </dt>
@@ -256,11 +389,42 @@ export function ServersSection(props: SectionProps) {
                   </Buttons>
                 </Show>
               </Card>
+              </div>
+              </Columns>
+              </Page>
             )}
           </Loaded>
         </Show>
-      </Split>
       <actions.Dialog />
     </Stack>
   );
 }
+
+const Banner = styled("div", {
+  base: {
+    height: "140px",
+    borderRadius: "12px",
+    background: "linear-gradient(135deg, #4C1D95, #1E3A8A)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  },
+});
+
+const ChannelGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
+    gap: "4px 12px",
+    fontSize: "14px",
+    color: "var(--z-fg-secondary)",
+    maxHeight: "320px",
+    overflowY: "auto",
+    "& > span": {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      minWidth: 0,
+    },
+    "& bdi": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  },
+});

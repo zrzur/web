@@ -37,7 +37,23 @@ export type SectionProps = {
   permissions?: string[];
   /** Owner or founder: owner-only buttons show */
   owner?: boolean;
+  /** The address below the section: `/admin/tickets/<id>` gives `["<id>"]` */
+  path?: string[];
+  /** Go to a page of the panel, e.g. `tickets/<id>` (no leading slash) */
+  go?: (to: string) => void;
+  /** The file server's address, for pictures (avatars, banners, icons) */
+  files?: string;
 };
+
+/** A picture on the file server, e.g. `fileUrl(props, "avatars", id)` */
+export function fileUrl(
+  props: SectionProps,
+  tag: "avatars" | "banners" | "icons" | "backgrounds" | "attachments",
+  fileId: string | null | undefined,
+): string | undefined {
+  if (!fileId || !props.files) return undefined;
+  return `${props.files}/${tag}/${encodeURIComponent(fileId)}`;
+}
 
 /** Whether to show a button; the server decides for real */
 export function can(props: SectionProps, ...permissions: string[]): boolean {
@@ -168,6 +184,10 @@ export type PendingAction = {
  * The one place a section makes a change: `ask(action)` opens the confirm
  * step; it runs only after a fresh code and the word typed out.
  */
+/** Goes up by one after every change that went through; the menu counts follow it */
+const [changeCount, setChangeCount] = createSignal(0);
+export const changesMade = changeCount;
+
 export function useActions(props: SectionProps) {
   const change = useChange(props);
   const [pending, setPending] = createSignal<PendingAction>();
@@ -195,6 +215,7 @@ export function useActions(props: SectionProps) {
     if (ok) {
       setLast(action.summary);
       setPending(undefined);
+      setChangeCount((n) => n + 1);
       action.done?.();
     }
   }
@@ -393,22 +414,55 @@ export function Status(props: { tone?: Tone; children: JSX.Element }) {
 export function ActionButton(props: {
   onClick: () => void;
   danger?: boolean;
+  /** The main button of its place, filled with the accent colour */
+  primary?: boolean;
   disabled?: boolean;
   testid?: string;
   children: JSX.Element;
 }) {
   return (
-    <button
+    <Btn
       type="button"
       data-danger={props.danger ? "" : undefined}
+      data-primary={props.primary ? "" : undefined}
       data-testid={props.testid}
       disabled={props.disabled}
       onClick={() => props.onClick()}
     >
       {props.children}
-    </button>
+    </Btn>
   );
 }
+
+const Btn = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "6px",
+    padding: "8px 14px",
+    borderRadius: "10px",
+    border: "1px solid var(--z-border-subtle)",
+    background: "transparent",
+    color: "var(--z-fg-primary)",
+    fontWeight: 600,
+    fontSize: "14px",
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    _hover: { background: "var(--z-hover)" },
+    _disabled: { opacity: 0.5, cursor: "not-allowed" },
+    "&[data-danger]": {
+      color: "var(--z-danger)",
+      borderColor: "color-mix(in srgb, var(--z-danger) 45%, transparent)",
+    },
+    "&[data-primary]": {
+      background: "var(--z-btn-primary-bg)",
+      borderColor: "transparent",
+      color: "var(--z-on-accent)",
+      _hover: { background: "var(--z-btn-primary-hover)" },
+    },
+  },
+});
 
 export const Muted = styled("p", {
   base: { color: "var(--z-fg-muted)", margin: 0 },
@@ -641,6 +695,7 @@ export const Thread = styled("ol", {
       borderRadius: "12px",
       background: "var(--z-bg-raised)",
       whiteSpace: "pre-wrap",
+      unicodeBidi: "plaintext",
       overflowWrap: "anywhere",
     },
     "& li[data-staff]": {

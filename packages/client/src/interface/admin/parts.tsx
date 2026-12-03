@@ -326,6 +326,7 @@ const Summary = styled("p", {
     borderRadius: "10px",
     background: "var(--z-bg-raised)",
     whiteSpace: "pre-wrap",
+    unicodeBidi: "plaintext",
     overflowWrap: "anywhere",
   },
 });

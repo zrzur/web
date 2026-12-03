@@ -1,25 +1,25 @@
-import { For, Show, createResource } from "solid-js";
+import { For, Resource, Show, createEffect, createResource, on, onCleanup } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useNavigate } from "@revolt/routing";
 
-import { type SectionProps, can, useStaff } from "./kit";
+import { type SectionProps, can, changesMade, useStaff } from "./kit";
 import type { SectionId } from "./sections";
 
-type Count = { section: SectionId; label: string; count: number };
+export type Count = { section: SectionId; label: string; count: number };
 
 /**
  * What waits for the person, from the lists their rank may read. A list
- * they may not read is left out, never guessed.
+ * they may not read is left out, never guessed. Counted again every
+ * minute while the panel is open.
  */
-export function WaitingFor(props: SectionProps) {
+export function useWaiting(props: SectionProps): Resource<Count[]> {
   const { t } = useLingui();
   const staff = useStaff(props);
-  const navigate = useNavigate();
 
-  const [counts] = createResource(
+  const [counts, { refetch }] = createResource(
     () => (props.permissions?.length ? props.permissions : false),
     async () => {
       const jobs: Promise<Count | undefined>[] = [];
@@ -94,6 +94,23 @@ export function WaitingFor(props: SectionProps) {
       return done.filter((c): c is Count => !!c);
     },
   );
+  createEffect(on(changesMade, () => void refetch(), { defer: true }));
+  const every = setInterval(() => void refetch(), 60_000);
+  onCleanup(() => clearInterval(every));
+  return counts;
+}
+
+/** How many wait in one section of the menu */
+export function waitingIn(counts: Count[] | undefined, section: SectionId) {
+  return (counts ?? [])
+    .filter((c) => c.section === section)
+    .reduce((sum, c) => sum + c.count, 0);
+}
+
+/** The cards on the overview: what waits, each opening its section */
+export function WaitingFor(props: { counts: Resource<Count[]> }) {
+  const navigate = useNavigate();
+  const counts = () => props.counts.latest;
 
   return (
     <Show when={counts()?.length}>

@@ -163,7 +163,7 @@ describe("helpers", () => {
     expect(clock(0)).toBe("0:00");
   });
 
-  it("billing and settings show for the owner only", () => {
+  it("emails, billing and settings show for the owner only", () => {
     const all = [
       "platform.dashboard.read",
       "platform.staff.read",
@@ -175,8 +175,9 @@ describe("helpers", () => {
     expect(staff).toContain("team");
     expect(staff).not.toContain("billing");
     expect(staff).not.toContain("settings");
+    expect(staff).not.toContain("emails");
     const owner = visibleSections([], true).map((s) => s.id);
-    expect(owner).toEqual(["billing", "settings"]);
+    expect(owner).toEqual(["emails", "billing", "settings"]);
   });
 
   it("someone with no permission sees nothing", () => {

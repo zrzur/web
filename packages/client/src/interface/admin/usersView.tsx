@@ -9,10 +9,8 @@ import {
   Facts,
   Loaded,
   Muted,
-  PickOne,
   Rows,
   Search,
-  Split,
   Stack,
   Status,
   can,
@@ -22,7 +20,8 @@ import {
   useStaff,
   when,
 } from "./kit";
-import { useLabels } from "./labels";
+import { toneOf, useLabels } from "./labels";
+import { Ago, Avatar, Box, Columns, CopyId, Page } from "./page";
 import { Card, Field } from "./parts";
 import {
   type SafetyAction,
@@ -109,8 +108,17 @@ export function UsersSection(props: SectionProps) {
     () => ({ q: search() }),
     (s) => staff.users(s.q || undefined),
   );
-  const [openId, setOpenId] = createSignal<string>();
+  // the open account is in the address: /admin/users/<id>
+  const openId = () => props.path?.[0];
+  const setOpenId = (id: string | undefined) =>
+    props.go?.(id ? `users/${id}` : "users");
   const [person, reloadPerson] = useLoad(props, openId, (id) => staff.user(id));
+  const [tickets] = useLoad(
+    props,
+    () => can(props, "platform.support.read") && openId(),
+    (id) => staff.tickets({ user: id as string }),
+  );
+  const [ownerName, setOwnerName] = createSignal<string>();
   const [history, reloadHistory] = useLoad(
     props,
     () => can(props, "platform.reports.read") && openId(),
@@ -276,17 +284,39 @@ export function UsersSection(props: SectionProps) {
     });
   }
 
+  function ownerEdit(
+    user: UserDetail,
+    edit: {
+      display_name?: string;
+      clear_avatar?: boolean;
+      clear_banner?: boolean;
+      clear_profile_text?: boolean;
+    },
+    words: string,
+  ) {
+    actions.ask({
+      title: t`Change the account's profile`,
+      summary: t`@${user.username}: ${words}`,
+      reason: true,
+      run: (reason) => staff.editUser(user.id, reason, edit),
+      done: () => {
+        setOwnerName(undefined);
+        refresh();
+      },
+    });
+  }
+
   return (
     <Stack data-testid="admin-users">
-      <Search
-        placeholder={t`Name, @username or account id`}
-        onSearch={(text) => {
-          setSearch(text);
-          setOpenId(undefined);
-        }}
-      />
+      <Show when={!openId()}>
+        <Search
+          placeholder={t`Name, @username or account id`}
+          initial={search()}
+          onSearch={(text) => setSearch(text)}
+        />
+      </Show>
       <actions.Done />
-      <Split>
+      <Show when={!openId()}>
         <Loaded data={list}>
           {(rows) => (
             <Show
@@ -328,165 +358,28 @@ export function UsersSection(props: SectionProps) {
             </Show>
           )}
         </Loaded>
-        <Show
-          when={openId()}
-          fallback={
-            <PickOne>
-              <Trans>Open an account to see it.</Trans>
-            </PickOne>
-          }
-        >
+      </Show>
+        <Show when={openId()}>
           <Loaded data={person}>
             {(user) => (
-              <Stack>
-                <Card data-testid="admin-user">
-                  <h2>
-                    {user.display_name ?? user.username}{" "}
+              <Page
+                back={{ label: t`Users`, onClick: () => setOpenId(undefined) }}
+                picture={
+                  <Avatar size={56} name={user.display_name ?? user.username} />
+                }
+                title={<bdi>{user.display_name ?? user.username}</bdi>}
+                subtitle={
+                  <>
+                    <bdi>
+                      @{user.username}#{user.discriminator}
+                    </bdi>
+                    <CopyId id={user.id} />
                     <AccountMarks user={user} />
-                  </h2>
-                  <Facts>
-                    <dt>
-                      <Trans>Username</Trans>
-                    </dt>
-                    <dd>
-                      <bdi>
-                        @{user.username}#{user.discriminator}
-                      </bdi>
-                    </dd>
-                    <dt>
-                      <Trans>Account id</Trans>
-                    </dt>
-                    <dd>{user.id}</dd>
-                    <Show when={user.email}>
-                      <dt>
-                        <Trans>Email</Trans>
-                      </dt>
-                      <dd>
-                        <bdi>{user.email}</bdi>
-                      </dd>
-                    </Show>
-                    <dt>
-                      <Trans>Joined</Trans>
-                    </dt>
-                    <dd>{when(user.created_at ?? ulidTime(user.id))}</dd>
-                    <dt>
-                      <Trans>Online</Trans>
-                    </dt>
-                    <dd>{user.online ? t`Yes` : t`No`}</dd>
-                    <dt>
-                      <Trans>Servers</Trans>
-                    </dt>
-                    <dd>{user.servers}</dd>
-                    <dt>
-                      <Trans>Open sessions</Trans>
-                    </dt>
-                    <dd>{user.sessions}</dd>
-                    <Show when={user.account}>
-                      {(acc) => (
-                        <>
-                          <dt>
-                            <Trans>Two-factor</Trans>
-                          </dt>
-                          <dd>{acc().mfa_enabled ? t`On` : t`Off`}</dd>
-                          <dt>
-                            <Trans>Email confirmed</Trans>
-                          </dt>
-                          <dd>{acc().verified ? t`Yes` : t`No`}</dd>
-                          <Show when={acc().deletion_pending}>
-                            <dt>
-                              <Trans>Deletion</Trans>
-                            </dt>
-                            <dd>
-                              <Status tone="bad">
-                                <Trans>Scheduled</Trans>
-                              </Status>
-                            </dd>
-                          </Show>
-                        </>
-                      )}
-                    </Show>
-                    <dt>
-                      <Trans>Reports about them</Trans>
-                    </dt>
-                    <dd>{user.reports_about}</dd>
-                    <Show when={user.suspended_until}>
-                      <dt>
-                        <Trans>Suspended until</Trans>
-                      </dt>
-                      <dd>{when(user.suspended_until)}</dd>
-                    </Show>
-                  </Facts>
-                  <Show when={!user.bot && (user.privileged || user.staff)}>
-                    <Muted data-testid="admin-user-protected">
-                      <Trans>
-                        A staff or protected account: no warning, suspension
-                        or ban can be given here. A rank is taken away in Team
-                        and ranks.
-                      </Trans>
-                    </Muted>
-                  </Show>
-                  <Show when={!user.bot}>
-                    <Buttons>
-                      <Show
-                        when={
-                          can(props, "platform.reports.resolve") &&
-                          !user.privileged &&
-                          !user.staff
-                        }
-                      >
-                        <ActionButton
-                          testid="admin-user-warn"
-                          onClick={() => decide(user, "Warning")}
-                        >
-                          <Trans>Warn</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show
-                        when={
-                          can(props, "platform.users.suspend") &&
-                          !user.privileged &&
-                          !user.staff
-                        }
-                      >
-                        <ActionButton
-                          testid="admin-user-suspend"
-                          danger
-                          onClick={() => decide(user, "SuspendAccount")}
-                        >
-                          <Trans>Suspend</Trans>
-                        </ActionButton>
-                        <ActionButton
-                          danger
-                          onClick={() => decide(user, "BanAccount")}
-                        >
-                          <Trans>Ban</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show when={can(props, "platform.users.sessions.revoke")}>
-                        <ActionButton onClick={() => revokeSessions(user)}>
-                          <Trans>Sign out everywhere</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show when={props.owner}>
-                        <Show
-                          when={user.account?.deletion_pending}
-                          fallback={
-                            <ActionButton
-                              danger
-                              onClick={() => deleteRequest(user)}
-                            >
-                              <Trans>Delete the account</Trans>
-                            </ActionButton>
-                          }
-                        >
-                          <ActionButton onClick={() => cancelDelete(user)}>
-                            <Trans>Stop the deletion</Trans>
-                          </ActionButton>
-                        </Show>
-                      </Show>
-                    </Buttons>
-                  </Show>
-                </Card>
+                  </>
+                }
+              >
+              <Columns>
+                <div>
 
                 <Show when={can(props, "platform.reports.read")}>
                   <Card>
@@ -638,11 +531,284 @@ export function UsersSection(props: SectionProps) {
                     </Loaded>
                   </Card>
                 </Show>
-              </Stack>
+
+                <Show when={can(props, "platform.support.read")}>
+                  <Box title={t`Their tickets`}>
+                    <Loaded data={tickets}>
+                      {(rows) => (
+                        <Show
+                          when={rows.length}
+                          fallback={
+                            <Muted>
+                              <Trans>No tickets.</Trans>
+                            </Muted>
+                          }
+                        >
+                          <Rows>
+                            <For each={rows}>
+                              {(ticket) => (
+                                <li>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      props.go?.(`tickets/${ticket.id}`)
+                                    }
+                                  >
+                                    <span class="grow">
+                                      <strong>
+                                        <bdi>{ticket.subject}</bdi>
+                                      </strong>
+                                      <br />
+                                      <small>
+                                        <Ago ms={ticket.updated_at} />
+                                      </small>
+                                    </span>
+                                    <Status tone={toneOf(ticket.status)}>
+                                      {L.ticketStatus(ticket.status)}
+                                    </Status>
+                                  </button>
+                                </li>
+                              )}
+                            </For>
+                          </Rows>
+                        </Show>
+                      )}
+                    </Loaded>
+                  </Box>
+                </Show>
+
+                <Show when={props.owner && !user.bot}>
+                  <Box
+                    title={t`Owner: change the profile`}
+                    tone="warn"
+                    testid="admin-user-owner-edit"
+                  >
+                    <Muted>
+                      <Trans>
+                        For profiles that break the rules. Every change needs a
+                        reason and is written to the audit log.
+                      </Trans>
+                    </Muted>
+                    <Field>
+                      <span>
+                        <Trans>Display name (empty removes it)</Trans>
+                      </span>
+                      <input
+                        data-testid="admin-user-edit-name"
+                        maxLength={32}
+                        value={ownerName() ?? user.display_name ?? ""}
+                        onInput={(e) => setOwnerName(e.currentTarget.value)}
+                      />
+                    </Field>
+                    <Buttons>
+                      <ActionButton
+                        testid="admin-user-edit-save"
+                        disabled={
+                          ownerName() === undefined ||
+                          ownerName()!.trim() === (user.display_name ?? "")
+                        }
+                        onClick={() =>
+                          ownerEdit(
+                            user,
+                            { display_name: ownerName()!.trim() },
+                            ownerName()!.trim()
+                              ? t`display name to "${ownerName()!.trim()}"`
+                              : t`remove the display name`,
+                          )
+                        }
+                      >
+                        <Trans>Save the name</Trans>
+                      </ActionButton>
+                      <ActionButton
+                        danger
+                        onClick={() =>
+                          ownerEdit(
+                            user,
+                            { clear_avatar: true },
+                            t`remove the profile picture`,
+                          )
+                        }
+                      >
+                        <Trans>Remove the picture</Trans>
+                      </ActionButton>
+                      <ActionButton
+                        danger
+                        onClick={() =>
+                          ownerEdit(
+                            user,
+                            { clear_banner: true },
+                            t`remove the banner`,
+                          )
+                        }
+                      >
+                        <Trans>Remove the banner</Trans>
+                      </ActionButton>
+                      <ActionButton
+                        danger
+                        onClick={() =>
+                          ownerEdit(
+                            user,
+                            { clear_profile_text: true },
+                            t`remove the "about me" text`,
+                          )
+                        }
+                      >
+                        <Trans>Remove the about text</Trans>
+                      </ActionButton>
+                    </Buttons>
+                  </Box>
+                </Show>
+                </div>
+                <div>
+                <Card data-testid="admin-user">
+                  <h3>
+                    <Trans>The account</Trans>
+                  </h3>
+                  <Facts>
+                    <dt>
+                      <Trans>Username</Trans>
+                    </dt>
+                    <dd>
+                      <bdi>
+                        @{user.username}#{user.discriminator}
+                      </bdi>
+                    </dd>
+                    <Show when={user.email}>
+                      <dt>
+                        <Trans>Email</Trans>
+                      </dt>
+                      <dd>
+                        <bdi>{user.email}</bdi>
+                      </dd>
+                    </Show>
+                    <dt>
+                      <Trans>Joined</Trans>
+                    </dt>
+                    <dd>{when(user.created_at ?? ulidTime(user.id))}</dd>
+                    <dt>
+                      <Trans>Online</Trans>
+                    </dt>
+                    <dd>{user.online ? t`Yes` : t`No`}</dd>
+                    <dt>
+                      <Trans>Servers</Trans>
+                    </dt>
+                    <dd>{user.servers}</dd>
+                    <dt>
+                      <Trans>Open sessions</Trans>
+                    </dt>
+                    <dd>{user.sessions}</dd>
+                    <Show when={user.account}>
+                      {(acc) => (
+                        <>
+                          <dt>
+                            <Trans>Two-factor</Trans>
+                          </dt>
+                          <dd>{acc().mfa_enabled ? t`On` : t`Off`}</dd>
+                          <dt>
+                            <Trans>Email confirmed</Trans>
+                          </dt>
+                          <dd>{acc().verified ? t`Yes` : t`No`}</dd>
+                          <Show when={acc().deletion_pending}>
+                            <dt>
+                              <Trans>Deletion</Trans>
+                            </dt>
+                            <dd>
+                              <Status tone="bad">
+                                <Trans>Scheduled</Trans>
+                              </Status>
+                            </dd>
+                          </Show>
+                        </>
+                      )}
+                    </Show>
+                    <dt>
+                      <Trans>Reports about them</Trans>
+                    </dt>
+                    <dd>{user.reports_about}</dd>
+                    <Show when={user.suspended_until}>
+                      <dt>
+                        <Trans>Suspended until</Trans>
+                      </dt>
+                      <dd>{when(user.suspended_until)}</dd>
+                    </Show>
+                  </Facts>
+                  <Show when={!user.bot && (user.privileged || user.staff)}>
+                    <Muted data-testid="admin-user-protected">
+                      <Trans>
+                        A staff or protected account: no warning, suspension
+                        or ban can be given here. A rank is taken away in Team
+                        and ranks.
+                      </Trans>
+                    </Muted>
+                  </Show>
+                  <Show when={!user.bot}>
+                    <Buttons>
+                      <Show
+                        when={
+                          can(props, "platform.reports.resolve") &&
+                          !user.privileged &&
+                          !user.staff
+                        }
+                      >
+                        <ActionButton
+                          testid="admin-user-warn"
+                          onClick={() => decide(user, "Warning")}
+                        >
+                          <Trans>Warn</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show
+                        when={
+                          can(props, "platform.users.suspend") &&
+                          !user.privileged &&
+                          !user.staff
+                        }
+                      >
+                        <ActionButton
+                          testid="admin-user-suspend"
+                          danger
+                          onClick={() => decide(user, "SuspendAccount")}
+                        >
+                          <Trans>Suspend for a time</Trans>
+                        </ActionButton>
+                        <ActionButton
+                          danger
+                          onClick={() => decide(user, "BanAccount")}
+                        >
+                          <Trans>Ban for good</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show when={can(props, "platform.users.sessions.revoke")}>
+                        <ActionButton onClick={() => revokeSessions(user)}>
+                          <Trans>Sign out everywhere</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show when={props.owner}>
+                        <Show
+                          when={user.account?.deletion_pending}
+                          fallback={
+                            <ActionButton
+                              danger
+                              onClick={() => deleteRequest(user)}
+                            >
+                              <Trans>Delete the account</Trans>
+                            </ActionButton>
+                          }
+                        >
+                          <ActionButton onClick={() => cancelDelete(user)}>
+                            <Trans>Stop the deletion</Trans>
+                          </ActionButton>
+                        </Show>
+                      </Show>
+                    </Buttons>
+                  </Show>
+                </Card>
+                </div>
+              </Columns>
+              </Page>
             )}
           </Loaded>
         </Show>
-      </Split>
       <actions.Dialog />
     </Stack>
   );

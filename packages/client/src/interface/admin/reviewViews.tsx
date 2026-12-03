@@ -31,197 +31,15 @@ import {
   useStaff,
   when,
 } from "./kit";
+import { CheckList } from "./botsView";
 import { toneOf, useLabels } from "./labels";
+import { Box, Columns, CopyId, Page } from "./page";
 import { Card, Field } from "./parts";
 import type {
   CommunityItem,
   CreatorRecord,
-  DiscoverDecision,
-  DiscoverEntry,
   StaffApi,
 } from "./staffApi";
-
-/** The words of a Discover status, which may carry a reason */
-function discoverStatus(status: DiscoverEntry["request"]["status"]): {
-  key: string;
-  reason?: string | null;
-} {
-  if (typeof status === "string") return { key: status };
-  const [key, reason] = Object.entries(status)[0] ?? ["Pending", null];
-  return { key, reason };
-}
-
-/** Discover: servers and bots that asked to be listed */
-export function DiscoverSection(props: SectionProps) {
-  const { t } = useLingui();
-  const staff = useStaff(props);
-  const L = useLabels();
-  const actions = useActions(props);
-  const decide = () => can(props, "platform.reviews.discover");
-  const [list, reload] = useLoad(
-    props,
-    () => true,
-    () => staff.discover(),
-  );
-  const [why, setWhy] = createSignal("");
-
-  function ask(
-    entry: DiscoverEntry,
-    decision: DiscoverDecision | undefined,
-    featured?: boolean,
-  ) {
-    setWhy("");
-    const words: Record<DiscoverDecision, string> = {
-      Review: t`Start the review`,
-      Approve: t`List it in Discover`,
-      Deny: t`Refuse the request`,
-      Remove: t`Remove it from Discover`,
-    };
-    const needsWhy = decision === "Deny" || decision === "Remove";
-    actions.ask({
-      title: decision
-        ? words[decision]
-        : featured
-          ? t`Feature it`
-          : t`Stop featuring it`,
-      summary: `${entry.name}`,
-      fields: () => (
-        <Show when={decision && decision !== "Review"}>
-          <Field>
-            <span>
-              {needsWhy
-                ? t`Why (the owner reads it, 3 to 300 characters)`
-                : t`A note for the owner (optional)`}
-            </span>
-            <textarea
-              data-testid="admin-discover-reason"
-              rows={3}
-              maxLength={300}
-              value={why()}
-              onInput={(e) => setWhy(e.currentTarget.value)}
-            />
-          </Field>
-        </Show>
-      ),
-      fieldsReady: () => !needsWhy || why().trim().length >= 3,
-      run: () =>
-        staff.decideDiscover(
-          entry.request.type === "Bot" ? "bot" : "server",
-          entry.request.id,
-          {
-            decision,
-            reason: why().trim() || undefined,
-            featured,
-          },
-        ),
-      done: reload,
-    });
-  }
-
-  return (
-    <Stack data-testid="admin-discover">
-      <actions.Done />
-      <Loaded data={list}>
-        {(rows) => (
-          <Show
-            when={rows.length}
-            fallback={
-              <Muted>
-                <Trans>Nothing is waiting for Discover.</Trans>
-              </Muted>
-            }
-          >
-            <For each={rows}>
-              {(entry) => {
-                const status = () => discoverStatus(entry.request.status);
-                return (
-                  <Card data-testid="admin-discover-entry">
-                    <h3>
-                      {entry.name}{" "}
-                      <Status tone="info">
-                        {entry.request.type === "Bot" ? t`Bot` : t`Server`}
-                      </Status>{" "}
-                      <Status tone={toneOf(status().key)}>
-                        {L.review(status().key)}
-                      </Status>
-                      <Show when={entry.request.featured}>
-                        {" "}
-                        <Status tone="good">
-                          <Trans>Featured</Trans>
-                        </Status>
-                      </Show>
-                    </h3>
-                    <Show when={entry.description}>
-                      <p>{entry.description}</p>
-                    </Show>
-                    <Facts>
-                      <dt>
-                        <Trans>Owner</Trans>
-                      </dt>
-                      <dd>{entry.owner}</dd>
-                      <dt>
-                        {entry.request.type === "Bot"
-                          ? t`In servers`
-                          : t`Members`}
-                      </dt>
-                      <dd>{num(entry.count)}</dd>
-                      <Show when={entry.request.category}>
-                        <dt>
-                          <Trans>Category</Trans>
-                        </dt>
-                        <dd>{entry.request.category}</dd>
-                      </Show>
-                      <Show when={entry.request.language}>
-                        <dt>
-                          <Trans>Language</Trans>
-                        </dt>
-                        <dd>{entry.request.language}</dd>
-                      </Show>
-                      <Show when={entry.request.tags?.length}>
-                        <dt>
-                          <Trans>Tags</Trans>
-                        </dt>
-                        <dd>{entry.request.tags!.join(", ")}</dd>
-                      </Show>
-                    </Facts>
-                    <Show when={decide()}>
-                      <Buttons>
-                        <Show when={status().key === "Pending"}>
-                          <ActionButton onClick={() => ask(entry, "Review")}>
-                            <Trans>Start the review</Trans>
-                          </ActionButton>
-                        </Show>
-                        <ActionButton
-                          testid="admin-discover-approve"
-                          onClick={() => ask(entry, "Approve")}
-                        >
-                          <Trans>List it</Trans>
-                        </ActionButton>
-                        <ActionButton danger onClick={() => ask(entry, "Deny")}>
-                          <Trans>Refuse</Trans>
-                        </ActionButton>
-                        <ActionButton
-                          onClick={() =>
-                            ask(entry, undefined, !entry.request.featured)
-                          }
-                        >
-                          {entry.request.featured
-                            ? t`Stop featuring`
-                            : t`Feature it`}
-                        </ActionButton>
-                      </Buttons>
-                    </Show>
-                  </Card>
-                );
-              }}
-            </For>
-          </Show>
-        )}
-      </Loaded>
-      <actions.Dialog />
-    </Stack>
-  );
-}
 
 /** A design file, fetched with the staff session and shown from memory */
 function DesignImage(props: { staff: StaffApi; id: string; pending: boolean }) {
@@ -269,9 +87,23 @@ function DesignImage(props: { staff: StaffApi; id: string; pending: boolean }) {
 type DesignTab = "pending" | "revisions" | "reported" | "all" | "creators";
 
 /** Designs: what creators sent, new versions, reports, and the creators */
+const [designTab, setDesignTab] = createSignal<DesignTab>("pending");
+
 export function DesignsSection(props: SectionProps) {
+  return (
+    <Show
+      when={props.path?.[0] === "review" && props.path?.[1]}
+      fallback={<DesignLists {...props} />}
+    >
+      {(designId) => <DesignPage {...props} designId={designId()} />}
+    </Show>
+  );
+}
+
+function DesignLists(props: SectionProps) {
   const { t } = useLingui();
-  const [tab, setTab] = createSignal<DesignTab>("pending");
+  const tab = designTab;
+  const setTab = setDesignTab;
   return (
     <Stack data-testid="admin-designs">
       <Tabs
@@ -380,12 +212,21 @@ function Queue(
                     props.list === "revisions" && !!item.pending;
                   return (
                     <Card data-testid="admin-design">
-                      <DesignImage
-                        staff={staff}
-                        id={item._id}
-                        pending={pending()}
-                      />
-                      <h3>{pending() ? item.pending!.name : item.name}</h3>
+                      <button
+                        type="button"
+                        class="open"
+                        data-testid="admin-design-open"
+                        onClick={() =>
+                          props.go?.(`designs/review/${item._id}`)
+                        }
+                      >
+                        <DesignImage
+                          staff={staff}
+                          id={item._id}
+                          pending={pending()}
+                        />
+                        <h3>{pending() ? item.pending!.name : item.name}</h3>
+                      </button>
                       <Facts>
                         <dt>
                           <Trans>Kind</Trans>
@@ -394,7 +235,13 @@ function Queue(
                         <dt>
                           <Trans>Creator</Trans>
                         </dt>
-                        <dd>{item.creator_id}</dd>
+                        <dd>
+                          <bdi>
+                            {queue.latest?.creators.find(
+                              (c) => c._id === item.creator_id,
+                            )?.display_name ?? item.creator_id}
+                          </bdi>
+                        </dd>
                         <dt>
                           <Trans>Status</Trans>
                         </dt>
@@ -468,6 +315,288 @@ function Queue(
       </Loaded>
       <actions.Dialog />
     </Stack>
+  );
+}
+
+/**
+ * One design as a full page: the picture large (the live one beside the
+ * new version when there is one), everything the creator gave, the rights
+ * they confirmed, the creator, and the decision.
+ */
+function DesignPage(props: SectionProps & { designId: string }) {
+  const { t } = useLingui();
+  const staff = useStaff(props);
+  const L = useLabels();
+  const actions = useActions(props);
+  const [queue, reload] = useLoad(props, () => true, () => staff.reviewQueue());
+  const [why, setWhy] = createSignal("");
+  const [checks, setChecks] = createSignal<Record<string, boolean>>({});
+
+  const found = () => {
+    const q = queue.latest;
+    if (!q) return undefined;
+    for (const list of ["revisions", "pending", "reported"] as const) {
+      const item = q[list].find((x) => x._id === props.designId);
+      if (item) return { item, list };
+    }
+    return null;
+  };
+  const creator = (id: string) =>
+    queue.latest?.creators.find((c) => c._id === id);
+  const others = (item: CommunityItem) => {
+    const q = queue.latest;
+    if (!q) return [];
+    const all = [...q.pending, ...q.revisions, ...q.reported];
+    return all.filter(
+      (x, i) =>
+        x.creator_id === item.creator_id &&
+        x._id !== item._id &&
+        all.findIndex((y) => y._id === x._id) === i,
+    );
+  };
+
+  const CHECKS = () => [
+    { id: "own", label: t`It is the creator's own work, or the rights they named cover it` },
+    { id: "rules", label: t`Nothing in it breaks the content rules` },
+    { id: "quality", label: t`It looks right at every size it is shown` },
+    { id: "text", label: t`The name and description are fitting` },
+  ];
+  const allChecked = () => CHECKS().every((c) => checks()[c.id]);
+
+  function decide(item: CommunityItem, action: "approve" | "reject" | "suspend") {
+    setWhy("");
+    const words = {
+      approve: t`Publish it`,
+      reject: t`Reject it`,
+      suspend: t`Suspend it`,
+    };
+    actions.ask({
+      title: words[action],
+      summary: `${words[action]}: ${item.pending?.name ?? item.name}`,
+      fields: () => (
+        <Field>
+          <span>
+            {action === "approve"
+              ? t`A note for the creator (optional)`
+              : t`Why (the creator reads it, 3 to 300 characters)`}
+          </span>
+          <textarea
+            data-testid="admin-design-reason"
+            rows={3}
+            maxLength={300}
+            value={why()}
+            onInput={(e) => setWhy(e.currentTarget.value)}
+          />
+        </Field>
+      ),
+      fieldsReady: () => {
+        const w = why().trim();
+        return action === "approve" ? w.length === 0 || w.length >= 3 : w.length >= 3;
+      },
+      run: () => staff.decideDesign(item._id, action, why().trim(), item.version ?? 0),
+      done: () => props.go?.("designs"),
+    });
+  }
+
+  return (
+    <Loaded data={queue}>
+      {() => (
+        <Show
+          when={found()}
+          fallback={
+            <Page
+              back={{ label: t`Designs`, onClick: () => props.go?.("designs") }}
+              title={<Trans>Design</Trans>}
+            >
+              <Muted>
+                <Trans>This design is not waiting for a decision any more.</Trans>
+              </Muted>
+            </Page>
+          }
+        >
+          {(hit) => {
+            const item = () => hit().item;
+            const revision = () => hit().list === "revisions" && !!item().pending;
+            const who = () => creator(item().creator_id);
+            return (
+              <Page
+                testid="admin-design-page"
+                back={{ label: t`Designs`, onClick: () => props.go?.("designs") }}
+                title={<bdi>{revision() ? item().pending!.name : item().name}</bdi>}
+                subtitle={
+                  <>
+                    <span>{L.designKind(item().kind)}</span>
+                    <Status tone={toneOf(item().status)}>{L.review(item().status)}</Status>
+                    <Show when={revision()}>
+                      <Status tone="info">
+                        <Trans>New version {item().pending!.revision}</Trans>
+                      </Status>
+                    </Show>
+                    <Show when={item().reports}>
+                      <Status tone="bad">
+                        <Trans>{num(item().reports!)} reports</Trans>
+                      </Status>
+                    </Show>
+                  </>
+                }
+              >
+                <actions.Done />
+                <Columns>
+                  <div>
+                    <Box title={revision() ? t`Now and the new version` : t`The design`}>
+                      <Big>
+                        <Show when={revision()}>
+                          <figure>
+                            <figcaption>{t`Live now`}</figcaption>
+                            <DesignImage staff={staff} id={item()._id} pending={false} />
+                          </figure>
+                        </Show>
+                        <figure>
+                          <Show when={revision()}>
+                            <figcaption>{t`New version`}</figcaption>
+                          </Show>
+                          <DesignImage staff={staff} id={item()._id} pending={revision()} />
+                        </figure>
+                      </Big>
+                    </Box>
+                    <Box title={t`What the creator wrote`}>
+                      <Facts>
+                        <dt>{t`Name`}</dt>
+                        <dd>
+                          <bdi>{revision() ? item().pending!.name : item().name}</bdi>
+                        </dd>
+                        <dt>{t`Description`}</dt>
+                        <dd dir="auto">
+                          {(revision() ? item().pending!.description : item().description) ?? "—"}
+                        </dd>
+                        <dt>{t`Tags`}</dt>
+                        <dd>{item().tags?.join(", ") || "—"}</dd>
+                        <Show when={revision() && item().pending!.name !== item().name}>
+                          <dt>{t`Name now`}</dt>
+                          <dd>
+                            <bdi>{item().name}</bdi>
+                          </dd>
+                        </Show>
+                      </Facts>
+                    </Box>
+                    <Box title={t`Rights the creator confirmed`} tone={item().rights?.third_party || item().rights?.ai_parts ? "warn" : undefined}>
+                      <Facts>
+                        <dt>{t`Terms version`}</dt>
+                        <dd>{item().rights?.terms_version ?? "—"}</dd>
+                        <dt>{t`Confirmed`}</dt>
+                        <dd>{item().rights ? when(item().rights!.confirmed_at) : "—"}</dd>
+                        <dt>{t`Parts by others`}</dt>
+                        <dd dir="auto">{item().rights?.third_party ?? t`None named`}</dd>
+                        <dt>{t`Parts made with AI`}</dt>
+                        <dd dir="auto">{item().rights?.ai_parts ?? t`None named`}</dd>
+                      </Facts>
+                    </Box>
+                    <Show when={can(props, "platform.reviews.designs")}>
+                      <Box title={t`Before you decide`} tone={allChecked() ? "good" : "warn"}>
+                        <CheckList>
+                          <For each={CHECKS()}>
+                            {(c) => (
+                              <label>
+                                <input
+                                  type="checkbox"
+                                  checked={!!checks()[c.id]}
+                                  onChange={(e) => setChecks({ ...checks(), [c.id]: e.currentTarget.checked })}
+                                />
+                                <span>{c.label}</span>
+                              </label>
+                            )}
+                          </For>
+                        </CheckList>
+                        <Buttons>
+                          <Show when={hit().list !== "reported"}>
+                            <ActionButton
+                              primary
+                              testid="admin-design-approve"
+                              disabled={!allChecked()}
+                              onClick={() => decide(item(), "approve")}
+                            >
+                              <Trans>Publish</Trans>
+                            </ActionButton>
+                            <ActionButton onClick={() => decide(item(), "reject")}>
+                              <Trans>Reject</Trans>
+                            </ActionButton>
+                          </Show>
+                          <Show when={item().status === "Published"}>
+                            <ActionButton danger onClick={() => decide(item(), "suspend")}>
+                              <Trans>Suspend</Trans>
+                            </ActionButton>
+                          </Show>
+                        </Buttons>
+                      </Box>
+                    </Show>
+                  </div>
+                  <div>
+                    <Box title={t`The creator`}>
+                      <Facts>
+                        <dt>{t`Name`}</dt>
+                        <dd>
+                          <bdi>{who()?.display_name ?? item().creator_id}</bdi>
+                        </dd>
+                        <dt>{t`Verified creator`}</dt>
+                        <dd>{who()?.verified ? t`Yes` : t`No`}</dd>
+                        <dt>{t`Account id`}</dt>
+                        <dd>
+                          <CopyId id={item().creator_id} />
+                        </dd>
+                      </Facts>
+                      <Show when={can(props, "platform.users.read")}>
+                        <Buttons>
+                          <ActionButton onClick={() => props.go?.(`users/${item().creator_id}`)}>
+                            <Trans>Open the creator</Trans>
+                          </ActionButton>
+                        </Buttons>
+                      </Show>
+                    </Box>
+                    <Box title={t`The design so far`}>
+                      <Facts>
+                        <dt>{t`Revision`}</dt>
+                        <dd>{item().revision}</dd>
+                        <dt>{t`Published`}</dt>
+                        <dd>{item().published_at ? when(item().published_at!) : "—"}</dd>
+                        <dt>{t`Used by`}</dt>
+                        <dd>{num(item().popularity)}</dd>
+                        <dt>{t`Last review note`}</dt>
+                        <dd dir="auto">{item().review_note ?? "—"}</dd>
+                        <Show when={revision()}>
+                          <dt>{t`New version sent`}</dt>
+                          <dd>{when(item().pending!.submitted_at)}</dd>
+                        </Show>
+                      </Facts>
+                    </Box>
+                    <Show when={others(item()).length}>
+                      <Box title={t`Their other designs waiting`}>
+                        <Rows>
+                          <For each={others(item())}>
+                            {(other) => (
+                              <li>
+                                <button type="button" onClick={() => props.go?.(`designs/review/${other._id}`)}>
+                                  <span class="grow">
+                                    <strong>
+                                      <bdi>{other.pending?.name ?? other.name}</bdi>
+                                    </strong>
+                                  </span>
+                                  <Status tone={toneOf(other.status)}>{L.review(other.status)}</Status>
+                                </button>
+                              </li>
+                            )}
+                          </For>
+                        </Rows>
+                      </Box>
+                    </Show>
+                  </div>
+                </Columns>
+                <actions.Dialog />
+              </Page>
+            );
+          }}
+        </Show>
+      )}
+    </Loaded>
   );
 }
 
@@ -658,6 +787,39 @@ const Grid = styled("div", {
     display: "grid",
     gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
     gap: "12px",
+    "& button.open": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "10px",
+      padding: 0,
+      border: "none",
+      background: "transparent",
+      color: "inherit",
+      textAlign: "start",
+      cursor: "pointer",
+      _hover: { "& h3": { textDecoration: "underline" } },
+    },
+  },
+});
+
+const Big = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+    gap: "12px",
+    "& figure": {
+      margin: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "6px",
+      "& > div": { height: "340px" },
+      "& figcaption": {
+        fontSize: "12px",
+        fontWeight: 700,
+        color: "var(--z-fg-muted)",
+        textTransform: "uppercase",
+      },
+    },
   },
 });
 
@@ -670,6 +832,9 @@ const Preview = styled("div", {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    "& img": { maxWidth: "100%", maxHeight: "100%", objectFit: "contain" },
+    padding: "12px",
+    boxSizing: "border-box",
+    // small designs grow to fill the frame, so details can be checked
+    "& img": { width: "100%", height: "100%", objectFit: "contain" },
   },
 });

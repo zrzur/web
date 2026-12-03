@@ -17,62 +17,98 @@ export type SectionId =
   | "designs"
   | "badges"
   | "announcements"
+  | "emails"
   | "billing"
   | "audit"
   | "team"
   | "settings";
 
+/** The headings of the menu */
+export type SectionGroup = "work" | "reviews" | "platform" | "talk" | "run";
+
 export type Section = {
   id: SectionId;
+  group: SectionGroup;
   icon: IconName;
   any: string[];
   ownerOnly?: boolean;
 };
 
 export const SECTIONS: Section[] = [
-  { id: "overview", icon: "squares-four", any: ["platform.dashboard.read"] },
+  { id: "overview",
+    group: "work", icon: "squares-four", any: ["platform.dashboard.read"] },
   {
     id: "tickets",
+    group: "work",
     icon: "headset",
     any: ["platform.support.read"],
   },
-  { id: "users", icon: "user-focus", any: ["platform.users.read"] },
-  { id: "servers", icon: "globe", any: ["platform.servers.read"] },
+  { id: "users",
+    group: "platform", icon: "user-focus", any: ["platform.users.read"] },
+  { id: "servers",
+    group: "platform", icon: "globe", any: ["platform.servers.read"] },
   {
     id: "bots",
+    group: "reviews",
     icon: "robot",
     any: ["platform.reviews.bots", "platform.reports.resolve"],
   },
-  { id: "reports", icon: "flag", any: ["platform.reports.read"] },
+  { id: "reports",
+    group: "work", icon: "flag", any: ["platform.reports.read"] },
   {
     id: "discover",
+    group: "reviews",
     icon: "compass",
     any: ["platform.reviews.discover"],
   },
   {
     id: "designs",
+    group: "reviews",
     icon: "paint-brush",
     any: ["platform.reviews.designs"],
   },
   {
     id: "badges",
+    group: "reviews",
     icon: "medal",
     any: ["platform.badges.manage"],
   },
   {
     id: "announcements",
+    group: "talk",
     icon: "megaphone",
     any: ["platform.support.manage", "platform.settings.manage"],
   },
+  // the emails Zrzur sends: what each looks like, and what went out
+  {
+    id: "emails",
+    group: "talk",
+    icon: "envelope",
+    any: [],
+    ownerOnly: true,
+  },
   // billing is the founder's alone (owner, 2026-12-03)
-  { id: "billing", icon: "currency-circle-dollar", any: [], ownerOnly: true },
+  { id: "billing",
+    group: "run", icon: "currency-circle-dollar", any: [], ownerOnly: true },
   {
     id: "audit",
+    group: "run",
     icon: "clock-counter-clockwise",
     any: ["platform.audit.read"],
   },
-  { id: "team", icon: "users-three", any: ["platform.staff.read"] },
-  { id: "settings", icon: "gear-six", any: [], ownerOnly: true },
+  { id: "team",
+    group: "run", icon: "users-three", any: ["platform.staff.read"] },
+  { id: "settings",
+    group: "run", icon: "gear-six", any: [], ownerOnly: true },
+];
+
+/** The menu's order: the headings, and the sections under each */
+export const GROUP_ORDER: SectionGroup[] = [
+  "work",
+  "reviews",
+  "platform",
+  "talk",
+  "run",
 ];
 
 /** The sections someone sees */

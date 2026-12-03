@@ -1,26 +1,37 @@
 import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
 
 import {
   type SectionProps,
   ActionButton,
   Buttons,
-  Facts,
   Loaded,
   Muted,
-  PickOne,
   Rows,
-  Split,
   Stack,
   Status,
   Tabs,
   can,
+  fileUrl,
+  num,
   useActions,
   useLoad,
   useStaff,
   when,
 } from "./kit";
+import { BotProfile } from "./botsView";
+import {
+  Ago,
+  Avatar,
+  Box,
+  Columns,
+  CopyId,
+  Facts,
+  OutLink,
+  Page,
+} from "./page";
 import { toneOf, useLabels } from "./labels";
 import { Card, Field } from "./parts";
 import type {
@@ -32,11 +43,21 @@ import type {
 type Tab = "applications" | "requests" | "community" | "catalogue";
 
 /** Badges and programs: applications, two-person requests, held checks */
+const [badgeTab, setBadgeTab] = createSignal<Tab>("applications");
+
 export function BadgesSection(props: SectionProps) {
   const { t } = useLingui();
-  const [tab, setTab] = createSignal<Tab>("applications");
+  const tab = badgeTab;
+  const setTab = setBadgeTab;
+  // one application opens as its own page: /admin/badges/applications/<id>
+  const opened = () =>
+    props.path?.[0] === "applications" ? props.path?.[1] : undefined;
   return (
     <Stack data-testid="admin-badges">
+      <Show when={opened()}>
+        <Applications {...props} />
+      </Show>
+      <Show when={!opened()}>
       <Tabs
         value={tab()}
         onChange={(value) => setTab(() => value)}
@@ -61,6 +82,7 @@ export function BadgesSection(props: SectionProps) {
           <Catalogue {...props} />
         </Match>
       </Switch>
+      </Show>
     </Stack>
   );
 }
@@ -76,7 +98,10 @@ function Applications(props: SectionProps) {
     () => ({ status: status() }),
     (s) => staff.applications(s.status || undefined),
   );
-  const [openId, setOpenId] = createSignal<string>();
+  const openId = () =>
+    props.path?.[0] === "applications" ? props.path?.[1] : undefined;
+  const setOpenId = (id: string | undefined) =>
+    props.go?.(id ? `badges/applications/${id}` : "badges");
   const [app, reloadApp] = useLoad(props, openId, (id) =>
     staff.application(id),
   );
@@ -84,6 +109,7 @@ function Applications(props: SectionProps) {
     reload();
     reloadApp();
   };
+  const checkName = useCheckNames();
   const [reasons, setReasons] = createSignal<string[]>([]);
   const [note, setNote] = createSignal("");
 
@@ -162,6 +188,7 @@ function Applications(props: SectionProps) {
 
   return (
     <Stack>
+      <Show when={!openId()}>
       <select
         value={status()}
         onChange={(e) => setStatus(e.currentTarget.value)}
@@ -173,8 +200,9 @@ function Applications(props: SectionProps) {
         <option value="Approved">{L.review("Approved")}</option>
         <option value="Refused">{L.review("Refused")}</option>
       </select>
+      </Show>
       <actions.Done />
-      <Split>
+      <Show when={!openId()}>
         <Loaded data={list}>
           {(rows) => (
             <Show
@@ -219,122 +247,216 @@ function Applications(props: SectionProps) {
             </Show>
           )}
         </Loaded>
-        <Show
-          when={openId()}
-          fallback={
-            <PickOne>
-              <Trans>Open an application to review it.</Trans>
-            </PickOne>
-          }
-        >
+      </Show>
+        <Show when={openId()}>
           <Loaded data={app}>
             {(a) => (
-              <Card data-testid="admin-application">
-                <h2>
-                  {L.program(a.program)} · {a.target_name ?? a.target_id}{" "}
-                  <Status tone={toneOf(a.status)}>{L.review(a.status)}</Status>
-                </h2>
-                <p>{a.statement}</p>
-                <Facts>
-                  <dt>
-                    <Trans>Applicant</Trans>
-                  </dt>
-                  <dd>{a.applicant_name ?? a.applicant_id}</dd>
-                  <dt>
-                    <Trans>Links</Trans>
-                  </dt>
-                  <dd>{a.links.join(" · ") || "—"}</dd>
-                  <dt>
-                    <Trans>First approval</Trans>
-                  </dt>
-                  <dd>{a.first_approval_by ?? "—"}</dd>
-                </Facts>
-                <h3>
-                  <Trans>Checks now</Trans>
-                </h3>
-                <Rows>
-                  <For each={a.live_checks}>
-                    {(check) => (
-                      <li>
-                        <div>
-                          <span class="grow">
-                            {check.code.replaceAll("_", " ")}
-                            <Show when={check.needed !== undefined}>
-                              {" "}
-                              <small>
-                                {check.value ?? 0} / {check.needed}
-                              </small>
-                            </Show>
-                          </span>
-                          <Status tone={check.met ? "good" : "bad"}>
-                            {check.met ? t`Met` : t`Not met`}
-                          </Status>
-                        </div>
-                      </li>
-                    )}
-                  </For>
-                </Rows>
-                <Show when={a.reviews.length}>
-                  <h3>
-                    <Trans>Steps so far</Trans>
-                  </h3>
-                  <Rows>
-                    <For each={a.reviews}>
-                      {(r) => (
-                        <li>
-                          <div>
-                            <span class="grow">
-                              <strong>{r.action.replaceAll("_", " ")}</strong> ·{" "}
-                              {r.reviewer_id}
-                              <br />
-                              <small>
-                                {when(r.created_at)}
-                                <Show when={r.reasons.length}>
-                                  {" "}
-                                  · {r.reasons.join(", ")}
-                                </Show>
-                              </small>
-                            </span>
-                          </div>
-                        </li>
+              <Page
+                back={{ label: t`Badges and programs`, onClick: () => setOpenId(undefined) }}
+                title={
+                  <>
+                    {L.program(a.program)} · <bdi>{a.target_name ?? a.target_id}</bdi>
+                  </>
+                }
+                subtitle={
+                  <>
+                    <Status tone={toneOf(a.status)}>{L.review(a.status)}</Status>
+                    <Show when={a.submitted_at ?? a.created_at}>
+                      {(at) => (
+                        <span>
+                          <Trans>Sent</Trans> <Ago ms={at()} />
+                        </span>
                       )}
-                    </For>
-                  </Rows>
-                </Show>
-                <Show
-                  when={!a.conflict && can(props, "platform.badges.manage")}
-                >
-                  <Buttons>
-                    <Show when={a.status === "Submitted"}>
-                      <ActionButton onClick={() => take(a)}>
-                        <Trans>Take it</Trans>
-                      </ActionButton>
+                    </Show>
+                    <CopyId id={a.id} />
+                  </>
+                }
+              >
+                <Columns>
+                  <div>
+                    <Box title={t`What they wrote`} testid="admin-application">
+                      <Show
+                        when={a.statement}
+                        fallback={
+                          <Muted>
+                            <Trans>Nothing written.</Trans>
+                          </Muted>
+                        }
+                      >
+                        <Statement dir="auto">{a.statement}</Statement>
+                      </Show>
+                    </Box>
+                    <Box title={t`Links they gave`}>
+                      <Show
+                        when={a.links.length}
+                        fallback={
+                          <Muted>
+                            <Trans>No links.</Trans>
+                          </Muted>
+                        }
+                      >
+                        <LinkList>
+                          <For each={a.links}>
+                            {(link) => (
+                              <li>
+                                <OutLink href={link} />
+                              </li>
+                            )}
+                          </For>
+                        </LinkList>
+                      </Show>
+                    </Box>
+                    <Subject {...props} application={a} />
+                    <Box
+                      title={t`Checks now`}
+                      aside={
+                        <small>
+                          {t`${num(a.live_checks.filter((c) => c.met).length)} of ${num(a.live_checks.length)} met`}
+                        </small>
+                      }
+                    >
+                      <Rows>
+                        <For each={a.live_checks}>
+                          {(check) => (
+                            <li>
+                              <div>
+                                <span class="grow">
+                                  {checkName(check.code)}
+                                  <Show when={check.needed !== undefined && check.needed !== null}>
+                                    {" "}
+                                    <small>
+                                      {num(check.value ?? 0)} / {num(check.needed!)}
+                                    </small>
+                                  </Show>
+                                </span>
+                                <Status
+                                  tone={
+                                    check.met === true
+                                      ? "good"
+                                      : check.met === false
+                                        ? "bad"
+                                        : "warn"
+                                  }
+                                >
+                                  {check.met === true
+                                    ? t`Met`
+                                    : check.met === false
+                                      ? t`Not met`
+                                      : t`You check it`}
+                                </Status>
+                              </div>
+                            </li>
+                          )}
+                        </For>
+                      </Rows>
+                    </Box>
+                    <Show when={a.reviews.length}>
+                      <Box title={t`Steps so far`}>
+                        <Rows>
+                          <For each={a.reviews}>
+                            {(r) => (
+                              <li>
+                                <div>
+                                  <span class="grow">
+                                    <strong>{r.action.replaceAll("_", " ")}</strong> ·{" "}
+                                    <bdi>{r.reviewer_id}</bdi>
+                                    <br />
+                                    <small>
+                                      {when(r.created_at)}
+                                      <Show when={r.reasons.length}>
+                                        {" "}
+                                        · {r.reasons.join(", ")}
+                                      </Show>
+                                    </small>
+                                    <Show when={r.note}>
+                                      <br />
+                                      <small dir="auto">{r.note}</small>
+                                    </Show>
+                                  </span>
+                                </div>
+                              </li>
+                            )}
+                          </For>
+                        </Rows>
+                      </Box>
                     </Show>
                     <Show
-                      when={a.status === "Submitted" || a.status === "InReview"}
+                      when={!a.conflict && can(props, "platform.badges.manage")}
                     >
-                      <ActionButton
-                        testid="admin-application-approve"
-                        onClick={() => decide(a, "approve")}
-                      >
-                        {a.first_approval_by
-                          ? t`Give the second approval`
-                          : t`Approve`}
-                      </ActionButton>
-                      <ActionButton onClick={() => decide(a, "more_info")}>
-                        <Trans>Ask for more</Trans>
-                      </ActionButton>
-                      <ActionButton danger onClick={() => decide(a, "refuse")}>
-                        <Trans>Refuse</Trans>
-                      </ActionButton>
+                      <Box title={t`Your decision`} tone="warn">
+                        <Buttons>
+                          <Show when={a.status === "Submitted"}>
+                            <ActionButton onClick={() => take(a)}>
+                              <Trans>Take it</Trans>
+                            </ActionButton>
+                          </Show>
+                          <Show
+                            when={a.status === "Submitted" || a.status === "InReview"}
+                          >
+                            <ActionButton
+                              primary
+                              testid="admin-application-approve"
+                              onClick={() => decide(a, "approve")}
+                            >
+                              {a.first_approval_by
+                                ? t`Give the second approval`
+                                : t`Approve`}
+                            </ActionButton>
+                            <ActionButton onClick={() => decide(a, "more_info")}>
+                              <Trans>Ask for more</Trans>
+                            </ActionButton>
+                            <ActionButton danger onClick={() => decide(a, "refuse")}>
+                              <Trans>Refuse</Trans>
+                            </ActionButton>
+                          </Show>
+                        </Buttons>
+                        <Show when={a.first_approval_by}>
+                          <Muted>
+                            <Trans>
+                              A second person from the team gives the second
+                              approval.
+                            </Trans>
+                          </Muted>
+                        </Show>
+                      </Box>
                     </Show>
-                  </Buttons>
-                </Show>
-              </Card>
+                    <Show when={a.conflict}>
+                      <Muted>
+                        <Trans>
+                          You are connected to this application, so another
+                          person from the team decides it.
+                        </Trans>
+                      </Muted>
+                    </Show>
+                  </div>
+                  <div>
+                    <Box title={t`The application`}>
+                      <Facts
+                        rows={[
+                          [t`Program`, L.program(a.program)],
+                          [
+                            t`Applicant`,
+                            <LinkButton
+                              type="button"
+                              onClick={() => props.go?.(`users/${a.applicant_id}`)}
+                            >
+                              <bdi>{a.applicant_name ?? a.applicant_id}</bdi>
+                            </LinkButton>,
+                          ],
+                          [t`Started`, when(a.created_at)],
+                          [t`Sent`, a.submitted_at ? when(a.submitted_at) : null],
+                          [t`Taken by`, a.reviewer_id],
+                          [t`First approval`, a.first_approval_by],
+                          [t`Exception`, a.exception ? t`Yes` : t`No`],
+                        ]}
+                      />
+                    </Box>
+                  </div>
+                </Columns>
+              </Page>
             )}
           </Loaded>
         </Show>
-      </Split>
       <actions.Dialog />
     </Stack>
   );
@@ -543,3 +665,222 @@ function Catalogue(props: SectionProps) {
     </Loaded>
   );
 }
+
+/** A check's code in words */
+function useCheckNames() {
+  const { t } = useLingui();
+  const names: Record<string, string> = {
+    members: t`Members`,
+    weekly_active: t`Active members each week`,
+    activity_weeks: t`Weeks of steady activity`,
+    retention: t`Members who stay (percent)`,
+    age: t`Age in days`,
+    no_burst: t`No sudden rush of new members`,
+    adult: t`Adult content only in 18+ channels`,
+    owner: t`The applicant owns it`,
+    ownership: t`The applicant proved the account is theirs`,
+    email: t`Confirmed email`,
+    target: t`It still exists`,
+    bot_active: t`The bot is not suspended`,
+    bot_age: t`Age of the bot in days`,
+    legit_servers: t`Real servers that use it`,
+    followers: t`Followers`,
+    active_days: t`Active days`,
+    works: t`Published works`,
+    quality: t`Quality of the work`,
+  };
+  return (code: string) => names[code] ?? code.replaceAll("_", " ");
+}
+
+/** What the application is for: the server, bot or creator, in full */
+function Subject(props: SectionProps & { application: ApplicationDetail }) {
+  const { t } = useLingui();
+  const staff = useStaff(props);
+  const kind = () =>
+    props.application.program === "verified_bot"
+      ? "bot"
+      : props.application.program === "content_creator"
+        ? "user"
+        : "server";
+  const target = () => props.application.target_id;
+  const [server] = useLoad(
+    props,
+    () => (kind() === "server" ? target() : undefined),
+    (id) => staff.server(id),
+  );
+  const [bot] = useLoad(
+    props,
+    () => (kind() === "bot" ? target() : undefined),
+    (id) => staff.bot(id),
+  );
+  const [user] = useLoad(
+    props,
+    () => (kind() === "user" ? target() : undefined),
+    (id) => staff.user(id),
+  );
+
+  return (
+    <Switch>
+      <Match when={kind() === "server"}>
+        <Loaded data={server}>
+          {(s) => (
+            <Box
+              title={t`The server`}
+              testid="admin-application-subject"
+              aside={
+                <ActionButton onClick={() => props.go?.(`servers/${s.id}`)}>
+                  <Trans>Open the server</Trans>
+                </ActionButton>
+              }
+            >
+              <Card2>
+                <div
+                  class="banner"
+                  style={
+                    fileUrl(props, "banners", s.banner)
+                      ? { "background-image": `url("${fileUrl(props, "banners", s.banner)}")` }
+                      : undefined
+                  }
+                />
+                <div class="who">
+                  <Avatar size={64} square name={s.name} src={fileUrl(props, "icons", s.icon)} />
+                  <strong>
+                    <bdi>{s.name}</bdi>
+                  </strong>
+                </div>
+                <Show when={s.description}>
+                  <p dir="auto">{s.description}</p>
+                </Show>
+              </Card2>
+              <Facts
+                rows={[
+                  [t`Owner`, s.owner_username],
+                  [t`Members`, num(s.members)],
+                  [t`Channels`, num(s.channels)],
+                  [t`Made`, s.created_at ? <Ago ms={s.created_at} /> : null],
+                  [t`Marked 18+`, s.nsfw ? t`Yes` : t`No`],
+                  [t`Reports about it`, num(s.reports_about)],
+                ]}
+              />
+            </Box>
+          )}
+        </Loaded>
+      </Match>
+      <Match when={kind() === "bot"}>
+        <Loaded data={bot}>
+          {(b) => (
+            <>
+              <BotProfile bot={b} files={props.files} />
+              <Buttons>
+                <ActionButton onClick={() => props.go?.(`bots/${b.id}`)}>
+                  <Trans>Open the bot</Trans>
+                </ActionButton>
+              </Buttons>
+            </>
+          )}
+        </Loaded>
+      </Match>
+      <Match when={kind() === "user"}>
+        <Loaded data={user}>
+          {(u) => (
+            <Box
+              title={t`The creator`}
+              testid="admin-application-subject"
+              aside={
+                <ActionButton onClick={() => props.go?.(`users/${u.id}`)}>
+                  <Trans>Open the account</Trans>
+                </ActionButton>
+              }
+            >
+              <Card2>
+                <div class="banner" />
+                <div class="who">
+                  <Avatar size={64} name={u.display_name ?? u.username} />
+                  <strong>
+                    <bdi>{u.display_name ?? u.username}</bdi>
+                  </strong>
+                </div>
+              </Card2>
+              <Facts
+                rows={[
+                  [t`Username`, <bdi>@{u.username}#{u.discriminator}</bdi>],
+                  [t`Joined`, u.created_at ? <Ago ms={u.created_at} /> : null],
+                  [t`Servers`, num(u.servers)],
+                  [t`Reports about them`, num(u.reports_about)],
+                ]}
+              />
+            </Box>
+          )}
+        </Loaded>
+      </Match>
+    </Switch>
+  );
+}
+
+const Statement = styled("p", {
+  base: {
+    margin: 0,
+    padding: "12px 14px",
+    borderRadius: "10px",
+    background: "var(--z-bg-raised)",
+    whiteSpace: "pre-wrap",
+    unicodeBidi: "plaintext",
+    overflowWrap: "anywhere",
+    lineHeight: 1.55,
+  },
+});
+
+const LinkList = styled("ul", {
+  base: {
+    listStyle: "none",
+    margin: 0,
+    padding: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+  },
+});
+
+const LinkButton = styled("button", {
+  base: {
+    background: "none",
+    border: "none",
+    padding: 0,
+    color: "#93C5FD",
+    cursor: "pointer",
+    font: "inherit",
+    textAlign: "start",
+    _hover: { textDecoration: "underline" },
+  },
+});
+
+/** A server or creator as people see it: banner, picture, name, text */
+const Card2 = styled("div", {
+  base: {
+    borderRadius: "12px",
+    overflow: "hidden",
+    background: "var(--z-bg-raised)",
+    marginBottom: "12px",
+    "& .banner": {
+      height: "110px",
+      background: "linear-gradient(135deg, #4C1D95, #1E3A8A)",
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    },
+    "& .who": {
+      display: "flex",
+      alignItems: "flex-end",
+      gap: "12px",
+      padding: "0 14px",
+      marginTop: "-28px",
+      "& strong": { fontSize: "16px", paddingBottom: "4px" },
+    },
+    "& p": {
+      margin: 0,
+      padding: "10px 14px 14px",
+      whiteSpace: "pre-wrap",
+      unicodeBidi: "plaintext",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});

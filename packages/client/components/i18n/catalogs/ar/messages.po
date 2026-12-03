@@ -38130,3 +38130,1067 @@ msgstr "بدأ الطلب"
 #: src/interface/admin/labels.ts
 msgid "Payment pending"
 msgstr "الدفع معلّق"
+
+#: src/interface/admin
+msgid ", in the app"
+msgstr "، داخل التطبيق"
+
+#: src/interface/admin
+msgid ", in the app and by email"
+msgstr "، داخل التطبيق وبالبريد الإلكتروني"
+
+#: src/interface/admin
+msgid "\"{0}\" to {audience}, shown for {1} days"
+msgstr "«{0}» إلى {audience}، يظهر لمدة {1} يوم"
+
+#: src/interface/admin
+msgid "(no text yet)"
+msgstr "(لا نص بعد)"
+
+#: src/interface/admin
+msgid "(no title yet)"
+msgstr "(لا عنوان بعد)"
+
+#: src/interface/admin
+msgid "{0} members"
+msgstr "{0} عضو"
+
+#: src/interface/admin
+msgid "{0} of {1} met"
+msgstr "تحقق {0} من {1}"
+
+#: src/interface/admin
+msgid "{0} this week"
+msgstr "{0} هذا الأسبوع"
+
+#: src/interface/admin
+msgid "{by} changed the kind to {0}"
+msgstr "غيّر {by} النوع إلى {0}"
+
+#: src/interface/admin
+msgid "{by} closed the ticket"
+msgstr "أغلق {by} التذكرة"
+
+#: src/interface/admin
+msgid "{by} let go of the ticket"
+msgstr "ترك {by} التذكرة"
+
+#: src/interface/admin
+msgid "{by} opened the ticket again"
+msgstr "أعاد {by} فتح التذكرة"
+
+#: src/interface/admin
+msgid "{by} set the priority to {0}"
+msgstr "جعل {by} الأولوية {0}"
+
+#: src/interface/admin
+msgid "{by} took the ticket"
+msgstr "تولّى {by} التذكرة"
+
+#: src/interface/admin
+msgid "@{0}: {words}"
+msgstr "@{0}: {words}"
+
+#: src/interface/admin
+msgid "26 letters and digits, from their page in the panel."
+msgstr "26 حرفًا ورقمًا، من صفحته في اللوحة."
+
+#: src/interface/admin
+msgid "A link must start with https://"
+msgstr "يجب أن يبدأ الرابط بـ https://"
+
+#: src/interface/admin
+msgid "A link must start with https:// and have no spaces."
+msgstr "يجب أن يبدأ الرابط بـ https:// وألا يحتوي على مسافات."
+
+#: src/interface/admin
+msgid "A message from the team"
+msgstr "رسالة من الفريق"
+
+#: src/interface/admin
+msgid "A note for the team only"
+msgstr "ملاحظة للفريق فقط"
+
+#: src/interface/admin
+msgid "A second person from the team gives the second approval."
+msgstr "يمنح شخص ثانٍ من الفريق الموافقة الثانية."
+
+#: src/interface/admin
+msgid "Account made"
+msgstr "إنشاء الحساب"
+
+#: src/interface/admin
+msgid "Active days"
+msgstr "أيام النشاط"
+
+#: src/interface/admin
+msgid "Active members each week"
+msgstr "الأعضاء النشطون كل أسبوع"
+
+#: src/interface/admin
+msgid "Add a saved reply"
+msgstr "إضافة رد محفوظ"
+
+#: src/interface/admin
+msgid "Adult channels, if any, are marked 18+"
+msgstr "القنوات المخصصة للبالغين، إن وُجدت، معلَّمة بـ 18+"
+
+#: src/interface/admin
+msgid "Adult content only in 18+ channels"
+msgstr "محتوى البالغين في قنوات 18+ فقط"
+
+#: src/interface/admin
+msgid "Age in days"
+msgstr "العمر بالأيام"
+
+#: src/interface/admin
+msgid "Age of the bot in days"
+msgstr "عمر البوت بالأيام"
+
+#: src/interface/admin
+msgid "Already has an account"
+msgstr "لديه حساب بالفعل"
+
+#: src/interface/admin
+msgid "Analytics"
+msgstr "الإحصاءات"
+
+#: src/interface/admin
+msgid "Answer the person"
+msgstr "الرد على الشخص"
+
+#: src/interface/admin
+msgid "Answers the team uses often. They are inserted into the answer box, where they can be changed before sending."
+msgstr "ردود يستخدمها الفريق كثيرًا. تُدرَج في مربع الرد، ويمكن تعديلها قبل الإرسال."
+
+#: src/interface/admin
+msgid "Anyone may add it"
+msgstr "يمكن لأي شخص إضافته"
+
+#: src/interface/admin
+msgid "Anyone may add it to a server"
+msgstr "يمكن لأي شخص إضافته إلى سيرفر"
+
+#: src/interface/admin
+msgid "Approved privileged intents"
+msgstr "الصلاحيات المميزة الموافق عليها"
+
+#: src/interface/admin
+msgid "As members see it"
+msgstr "كما يراه الأعضاء"
+
+#: src/interface/admin
+msgid "As people see it"
+msgstr "كما يراه الناس"
+
+#: src/interface/admin
+msgid "Asked"
+msgstr "تاريخ الطلب"
+
+#: src/interface/admin
+msgid "Back to Zrzur"
+msgstr "العودة إلى زرزور"
+
+#: src/interface/admin
+msgid "Ban for good"
+msgstr "حظر نهائي"
+
+#: src/interface/admin
+msgid "Before you decide"
+msgstr "قبل أن تقرر"
+
+#: src/interface/admin
+msgid "Bot name, bot id or owner id"
+msgstr "اسم البوت أو معرّفه أو معرّف مالكه"
+
+#: src/interface/admin
+msgid "By email"
+msgstr "بالبريد الإلكتروني"
+
+#: src/interface/admin
+msgid "Change {0}: {names}"
+msgstr "تعديل {0}: {names}"
+
+#: src/interface/admin
+msgid "Change a saved reply"
+msgstr "تعديل رد محفوظ"
+
+#: src/interface/admin
+msgid "Change the account's profile"
+msgstr "تعديل الملف الشخصي للحساب"
+
+#: src/interface/admin
+msgid "Change the bot"
+msgstr "تعديل البوت"
+
+#: src/interface/admin
+msgid "Change the kind"
+msgstr "تغيير النوع"
+
+#: src/interface/admin
+msgid "Change the priority"
+msgstr "تغيير الأولوية"
+
+#: src/interface/admin
+msgid "Change the saved reply"
+msgstr "تعديل الرد المحفوظ"
+
+#: src/interface/admin
+msgid "Change the server"
+msgstr "تعديل السيرفر"
+
+#: src/interface/admin
+msgid "Changed"
+msgstr "آخر تعديل"
+
+#: src/interface/admin
+msgid "Channels ({0})"
+msgstr "القنوات ({0})"
+
+#: src/interface/admin
+msgid "Commands ({0})"
+msgstr "الأوامر ({0})"
+
+#: src/interface/admin
+msgid "Confirm an account change"
+msgstr "تأكيد تغيير في الحساب"
+
+#: src/interface/admin
+msgid "Confirm deleting the account"
+msgstr "تأكيد حذف الحساب"
+
+#: src/interface/admin
+msgid "Confirm the account"
+msgstr "تأكيد الحساب"
+
+#: src/interface/admin
+msgid "Confirmed email"
+msgstr "بريد إلكتروني مؤكَّد"
+
+#: src/interface/admin
+msgid "Ctrl+Enter sends"
+msgstr "Ctrl+Enter للإرسال"
+
+#: src/interface/admin
+msgid "Daily work"
+msgstr "العمل اليومي"
+
+#: src/interface/admin
+msgid "Decision note"
+msgstr "ملاحظة القرار"
+
+#: src/interface/admin
+msgid "Description (empty removes it)"
+msgstr "الوصف (تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Description (up to 2000)"
+msgstr "الوصف (حتى 2000)"
+
+#: src/interface/admin
+msgid "Designed"
+msgstr "المصمَّمة"
+
+#: src/interface/admin
+msgid "Designed (HTML) and plain text"
+msgstr "مصمَّمة (HTML) ونص عادي"
+
+#: src/interface/admin
+msgid "Display name (empty removes it)"
+msgstr "الاسم المعروض (تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Display name (up to 32; empty uses the username)"
+msgstr "الاسم المعروض (حتى 32؛ عند تركه فارغًا يُستخدم اسم المستخدم)"
+
+#: src/interface/admin
+msgid "display name to \"{0}\""
+msgstr "الاسم المعروض إلى «{0}»"
+
+#: src/interface/admin
+msgid "Earlier requests"
+msgstr "الطلبات السابقة"
+
+#: src/interface/admin
+msgid "Email sending"
+msgstr "إرسال البريد"
+
+#: src/interface/admin
+msgid "Emails"
+msgstr "رسائل البريد"
+
+#: src/interface/admin
+msgid "Every change is written to the audit log with your reason. The bot's owner sees the new values at once."
+msgstr "يُسجَّل كل تعديل في سجل التدقيق مع سببك. يرى مالك البوت القيم الجديدة فورًا."
+
+#: src/interface/admin
+msgid "Every kind"
+msgstr "كل الأنواع"
+
+#: src/interface/admin
+msgid "Every priority"
+msgstr "كل الأولويات"
+
+#: src/interface/admin
+msgid "Every privileged intent it asks for is needed for what it does"
+msgstr "كل صلاحية مميزة يطلبها ضرورية لما يقوم به"
+
+#: src/interface/admin
+msgid "everyone, in the app"
+msgstr "الجميع، داخل التطبيق"
+
+#: src/interface/admin
+msgid "Exception"
+msgstr "استثناء"
+
+#: src/interface/admin
+msgid "Facts"
+msgstr "المعلومات"
+
+#: src/interface/admin
+msgid "Failed today"
+msgstr "فشل اليوم"
+
+#: src/interface/admin
+msgid "Featured"
+msgstr "مميَّز"
+
+#: src/interface/admin
+msgid "Fill in the title and text in every language (the dot turns green)."
+msgstr "املأ العنوان والنص بكل لغة (تصبح النقطة خضراء)."
+
+#: src/interface/admin
+msgid "Followers"
+msgstr "المتابعون"
+
+#: src/interface/admin
+msgid "For profiles that break the rules. Every change needs a reason and is written to the audit log."
+msgstr "للملفات الشخصية المخالفة للقواعد. يحتاج كل تعديل إلى سبب ويُسجَّل في سجل التدقيق."
+
+#: src/interface/admin
+msgid "Formats"
+msgstr "الصيغ"
+
+#: src/interface/admin
+msgid "Given"
+msgstr "مُقدَّم"
+
+#: src/interface/admin
+msgid "Goes to"
+msgstr "يذهب إلى"
+
+#: src/interface/admin
+msgid "How it arrives"
+msgstr "كيف يصل"
+
+#: src/interface/admin
+msgid "How it shows"
+msgstr "كيف يظهر"
+
+#: src/interface/admin
+msgid "How it will look on Discover"
+msgstr "كيف سيبدو في الاكتشاف"
+
+#: src/interface/admin
+msgid "In {0} servers"
+msgstr "في {0} سيرفر"
+
+#: src/interface/admin
+msgid "In good standing"
+msgstr "في وضع جيد"
+
+#: src/interface/admin
+msgid "In reply to the official message:"
+msgstr "ردًا على الرسالة الرسمية:"
+
+#: src/interface/admin
+msgid "In the app"
+msgstr "داخل التطبيق"
+
+#: src/interface/admin
+msgid "Insert a saved reply"
+msgstr "إدراج رد محفوظ"
+
+#: src/interface/admin
+msgid "Intents approved"
+msgstr "الصلاحيات الموافق عليها"
+
+#: src/interface/admin
+msgid "Intents turned on"
+msgstr "الصلاحيات المفعَّلة"
+
+#: src/interface/admin
+msgid "It is the creator's own work, or the rights they named cover it"
+msgstr "العمل من إنتاج المصمم نفسه، أو تغطيه الحقوق التي ذكرها"
+
+#: src/interface/admin
+msgid "It looks right at every size it is shown"
+msgstr "يبدو سليمًا بكل الأحجام التي يُعرض بها"
+
+#: src/interface/admin
+msgid "It never asked to be verified."
+msgstr "لم يطلب التوثيق قط."
+
+#: src/interface/admin
+msgid "It still exists"
+msgstr "ما زال موجودًا"
+
+#: src/interface/admin
+msgid "Its profile"
+msgstr "ملفه الشخصي"
+
+#: src/interface/admin
+msgid "Kept for 90 days. Addresses are partly hidden; what the email said and its links are never kept."
+msgstr "يُحفظ 90 يومًا. العناوين مخفية جزئيًا؛ ولا يُحفظ نص الرسالة ولا روابطها أبدًا."
+
+#: src/interface/admin
+msgid "Last change"
+msgstr "آخر تعديل"
+
+#: src/interface/admin
+msgid "Last decision"
+msgstr "آخر قرار"
+
+#: src/interface/admin
+msgid "Last failure"
+msgstr "آخر فشل"
+
+#: src/interface/admin
+msgid "Last review note"
+msgstr "آخر ملاحظة مراجعة"
+
+#: src/interface/admin
+msgid "Links (https only; empty removes it)"
+msgstr "الروابط (https فقط؛ تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Links open in a new tab, without telling the site where you came from."
+msgstr "تُفتح الروابط في علامة تبويب جديدة، دون إخبار الموقع من أين أتيت."
+
+#: src/interface/admin
+msgid "Links the owner gave"
+msgstr "الروابط التي قدّمها المالك"
+
+#: src/interface/admin
+msgid "Links they gave"
+msgstr "الروابط المقدَّمة"
+
+#: src/interface/admin
+msgid "Made"
+msgstr "تاريخ الإنشاء"
+
+#: src/interface/admin
+msgid "Marked 18+"
+msgstr "معلَّم 18+"
+
+#: src/interface/admin
+msgid "Marks"
+msgstr "العلامات"
+
+#: src/interface/admin
+msgid "Members or servers"
+msgstr "الأعضاء أو السيرفرات"
+
+#: src/interface/admin
+msgid "Members who stay (percent)"
+msgstr "الأعضاء الباقون (نسبة مئوية)"
+
+#: src/interface/admin
+msgid "Messages to people"
+msgstr "رسائل إلى الناس"
+
+#: src/interface/admin
+msgid "Messages, last 30 days"
+msgstr "الرسائل، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "Mine"
+msgstr "تذاكري"
+
+#: src/interface/admin
+msgid "Missing"
+msgstr "غير مقدَّم"
+
+#: src/interface/admin
+msgid "Name (1 to 32)"
+msgstr "الاسم (من 1 إلى 32)"
+
+#: src/interface/admin
+msgid "Name now"
+msgstr "الاسم الحالي"
+
+#: src/interface/admin
+msgid "New accounts, last 30 days"
+msgstr "الحسابات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New announcement"
+msgstr "إعلان جديد"
+
+#: src/interface/admin
+msgid "New saved reply"
+msgstr "رد محفوظ جديد"
+
+#: src/interface/admin
+msgid "New servers, last 30 days"
+msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New version {0}"
+msgstr "الإصدار الجديد {0}"
+
+#: src/interface/admin
+msgid "New version sent"
+msgstr "أُرسل إصدار جديد"
+
+#: src/interface/admin
+msgid "No account with this id."
+msgstr "لا يوجد حساب بهذا المعرّف."
+
+#: src/interface/admin
+msgid "No description."
+msgstr "لا وصف."
+
+#: src/interface/admin
+msgid "No emails sent yet."
+msgstr "لم تُرسَل أي رسالة بريد بعد."
+
+#: src/interface/admin
+msgid "No links."
+msgstr "لا روابط."
+
+#: src/interface/admin
+msgid "No open reports that should stop it"
+msgstr "لا بلاغات مفتوحة تستوجب إيقافه"
+
+#: src/interface/admin
+msgid "No saved replies yet."
+msgstr "لا ردود محفوظة بعد."
+
+#: src/interface/admin
+msgid "No sudden rush of new members"
+msgstr "لا تدفق مفاجئ لأعضاء جدد"
+
+#: src/interface/admin
+msgid "No tickets."
+msgstr "لا تذاكر."
+
+#: src/interface/admin
+msgid "Nobody on it"
+msgstr "لم يتولَّها أحد"
+
+#: src/interface/admin
+msgid "None named"
+msgstr "لم يُذكر شيء"
+
+#: src/interface/admin
+msgid "not HTTPS"
+msgstr "ليس HTTPS"
+
+#: src/interface/admin
+msgid "Not set up yet"
+msgstr "لم يُجهَّز بعد"
+
+#: src/interface/admin
+msgid "Nothing found. Try a name, a username or an id."
+msgstr "لم يُعثر على شيء. جرّب اسمًا أو اسم مستخدم أو معرّفًا."
+
+#: src/interface/admin
+msgid "Nothing in it breaks the content rules"
+msgstr "لا شيء فيه يخالف قواعد المحتوى"
+
+#: src/interface/admin
+msgid "Nothing written."
+msgstr "لم يُكتب شيء."
+
+#: src/interface/admin
+msgid "Notices"
+msgstr "التنبيهات"
+
+#: src/interface/admin
+msgid "Now and the new version"
+msgstr "الحالي والإصدار الجديد"
+
+#: src/interface/admin
+msgid "On Discover"
+msgstr "في الاكتشاف"
+
+#: src/interface/admin
+msgid "Only the owner and the founder change bots."
+msgstr "لا يعدّل البوتات إلا المالك والمؤسس."
+
+#: src/interface/admin
+msgid "Open the account"
+msgstr "فتح الحساب"
+
+#: src/interface/admin
+msgid "Open the bot"
+msgstr "فتح البوت"
+
+#: src/interface/admin
+msgid "Open the creator"
+msgstr "فتح المصمم"
+
+#: src/interface/admin
+msgid "Open the owner"
+msgstr "فتح المالك"
+
+#: src/interface/admin
+msgid "Open their page"
+msgstr "فتح صفحته"
+
+#: src/interface/admin
+msgid "Owner: change the profile"
+msgstr "المالك: تعديل الملف الشخصي"
+
+#: src/interface/admin
+msgid "Owner: change the server"
+msgstr "المالك: تعديل السيرفر"
+
+#: src/interface/admin
+msgid "Parts by others"
+msgstr "أجزاء من أعمال آخرين"
+
+#: src/interface/admin
+msgid "Parts made with AI"
+msgstr "أجزاء مصنوعة بالذكاء الاصطناعي"
+
+#: src/interface/admin
+msgid "Past the limit of servers for unverified bots, only approved intents stay on."
+msgstr "بعد تجاوز حد السيرفرات للبوتات غير الموثَّقة، تبقى الصلاحيات الموافق عليها فقط مفعَّلة."
+
+#: src/interface/admin
+msgid "Plain text"
+msgstr "نص عادي"
+
+#: src/interface/admin
+msgid "Plain text only"
+msgstr "نص عادي فقط"
+
+#: src/interface/admin
+msgid "Program"
+msgstr "البرنامج"
+
+#: src/interface/admin
+msgid "Published works"
+msgstr "الأعمال المنشورة"
+
+#: src/interface/admin
+msgid "Quality of the work"
+msgstr "جودة العمل"
+
+#: src/interface/admin
+msgid "Ready to send"
+msgstr "جاهز للإرسال"
+
+#: src/interface/admin
+msgid "Real servers that use it"
+msgstr "سيرفرات حقيقية تستخدمه"
+
+#: src/interface/admin
+msgid "Reason given"
+msgstr "السبب المذكور"
+
+#: src/interface/admin
+msgid "Remove a saved reply"
+msgstr "حذف رد محفوظ"
+
+#: src/interface/admin
+msgid "remove the \"about me\" text"
+msgstr "حذف نص «نبذة عني»"
+
+#: src/interface/admin
+msgid "Remove the about text"
+msgstr "حذف النبذة"
+
+#: src/interface/admin
+msgid "remove the banner"
+msgstr "حذف الغلاف"
+
+#: src/interface/admin
+msgid "Remove the banner"
+msgstr "حذف الغلاف"
+
+#: src/interface/admin
+msgid "remove the display name"
+msgstr "حذف الاسم المعروض"
+
+#: src/interface/admin
+msgid "remove the picture"
+msgstr "حذف الصورة"
+
+#: src/interface/admin
+msgid "Remove the picture"
+msgstr "حذف الصورة"
+
+#: src/interface/admin
+msgid "remove the profile picture"
+msgstr "حذف صورة الملف الشخصي"
+
+#: src/interface/admin
+msgid "Reset the password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: src/interface/admin
+msgid "Result"
+msgstr "النتيجة"
+
+#: src/interface/admin
+msgid "Reviews"
+msgstr "المراجعات"
+
+#: src/interface/admin
+msgid "Revision"
+msgstr "الإصدار"
+
+#: src/interface/admin
+msgid "Rights the creator confirmed"
+msgstr "الحقوق التي أكّدها المصمم"
+
+#: src/interface/admin
+msgid "Running Zrzur"
+msgstr "تشغيل زرزور"
+
+#: src/interface/admin
+msgid "Save the changes"
+msgstr "حفظ التعديلات"
+
+#: src/interface/admin
+msgid "Save the name"
+msgstr "حفظ الاسم"
+
+#: src/interface/admin
+msgid "Saved replies"
+msgstr "الردود المحفوظة"
+
+#: src/interface/admin
+msgid "Saved replies…"
+msgstr "الردود المحفوظة…"
+
+#: src/interface/admin
+msgid "Search people, servers, bots, tickets"
+msgstr "ابحث عن أشخاص وسيرفرات وبوتات وتذاكر"
+
+#: src/interface/admin
+msgid "Sent by"
+msgstr "أرسلها"
+
+#: src/interface/admin
+msgid "Sent emails"
+msgstr "الرسائل المرسلة"
+
+#: src/interface/admin
+msgid "Sent in the reader's language: why a decision was taken (DSA), and receipts."
+msgstr "تُرسل بلغة القارئ: سبب اتخاذ القرار (قانون الخدمات الرقمية)، والإيصالات."
+
+#: src/interface/admin
+msgid "Sent today"
+msgstr "أُرسل اليوم"
+
+#: src/interface/admin
+msgid "Sent when an account is suspended."
+msgstr "تُرسل عند إيقاف حساب مؤقتًا."
+
+#: src/interface/admin
+msgid "Sent when someone asks to delete their account, with the link that confirms it."
+msgstr "تُرسل عندما يطلب شخص حذف حسابه، مع رابط التأكيد."
+
+#: src/interface/admin
+msgid "Sent when someone asks to reset their password."
+msgstr "تُرسل عندما يطلب شخص إعادة تعيين كلمة مروره."
+
+#: src/interface/admin
+msgid "Sent when someone signs up with an address that already has an account."
+msgstr "تُرسل عندما يسجّل شخص بعنوان له حساب بالفعل."
+
+#: src/interface/admin
+msgid "Sent when someone signs up, with the link that confirms the address."
+msgstr "تُرسل عند تسجيل شخص، مع رابط تأكيد العنوان."
+
+#: src/interface/admin
+msgid "Sent when the team changes someone's email or two-factor setting at their request."
+msgstr "تُرسل عندما يغيّر الفريق بريد شخص أو إعداد التحقق بخطوتين بناءً على طلبه."
+
+#: src/interface/admin
+msgid "Sent with an announcement to one person, when \"also by email\" is chosen."
+msgstr "تُرسل مع إعلان لشخص واحد، عند اختيار «بالبريد الإلكتروني أيضًا»."
+
+#: src/interface/admin
+msgid "Shown for (days, 1 to 365)"
+msgstr "مدة الظهور (بالأيام، من 1 إلى 365)"
+
+#: src/interface/admin
+msgid "Shown now"
+msgstr "ظاهر الآن"
+
+#: src/interface/admin
+msgid "Shown until"
+msgstr "يظهر حتى"
+
+#: src/interface/admin
+msgid "Shown with sample details; a real email carries the person's own link."
+msgstr "معروضة ببيانات تجريبية؛ الرسالة الحقيقية تحمل رابط الشخص نفسه."
+
+#: src/interface/admin
+msgid "Shows its maker"
+msgstr "يُظهر صانعه"
+
+#: src/interface/admin
+msgid "Staff note: the person does not see it"
+msgstr "ملاحظة للفريق: لا يراها الشخص"
+
+#: src/interface/admin
+msgid "Started"
+msgstr "تاريخ البدء"
+
+#: src/interface/admin
+msgid "Statement of reasons and receipts"
+msgstr "بيان الأسباب والإيصالات"
+
+#: src/interface/admin
+msgid "Subject, ticket id or person's id"
+msgstr "الموضوع أو معرّف التذكرة أو معرّف الشخص"
+
+#: src/interface/admin
+msgid "Support team"
+msgstr "فريق الدعم"
+
+#: src/interface/admin
+msgid "Suspend for a time"
+msgstr "إيقاف مؤقت"
+
+#: src/interface/admin
+msgid "Taken by"
+msgstr "تولّاها"
+
+#: src/interface/admin
+msgid "Terms version"
+msgstr "إصدار الشروط"
+
+#: src/interface/admin
+msgid "The account"
+msgstr "الحساب"
+
+#: src/interface/admin
+msgid "The admin panel opens on a computer only: in a browser or the desktop app."
+msgstr "لا تُفتح لوحة الإدارة إلا على الحاسوب: في المتصفح أو تطبيق سطح المكتب."
+
+#: src/interface/admin
+msgid "The answer"
+msgstr "الرد"
+
+#: src/interface/admin
+msgid "The applicant owns it"
+msgstr "مقدّم الطلب يملكه"
+
+#: src/interface/admin
+msgid "The applicant proved the account is theirs"
+msgstr "أثبت مقدّم الطلب أن الحساب له"
+
+#: src/interface/admin
+msgid "The application"
+msgstr "الطلب"
+
+#: src/interface/admin
+msgid "The channels match what the server says it is"
+msgstr "القنوات تطابق ما يقوله السيرفر عن نفسه"
+
+#: src/interface/admin
+msgid "The commands work and do what they say"
+msgstr "الأوامر تعمل وتؤدي ما تقوله"
+
+#: src/interface/admin
+msgid "The creator"
+msgstr "المصمم"
+
+#: src/interface/admin
+msgid "The description is clear and true"
+msgstr "الوصف واضح وصحيح"
+
+#: src/interface/admin
+msgid "The description says clearly what the bot does"
+msgstr "الوصف يبيّن بوضوح ما يفعله البوت"
+
+#: src/interface/admin
+msgid "The design so far"
+msgstr "التصميم حتى الآن"
+
+#: src/interface/admin
+msgid "The email it sent"
+msgstr "الرسالة التي أرسلها"
+
+#: src/interface/admin
+msgid "The message"
+msgstr "الرسالة"
+
+#: src/interface/admin
+msgid "The name and description are fitting"
+msgstr "الاسم والوصف لائقان"
+
+#: src/interface/admin
+msgid "The name, picture and banner follow the rules"
+msgstr "الاسم والصورة والغلاف تتبع القواعد"
+
+#: src/interface/admin
+msgid "The name, picture and description follow the rules"
+msgstr "الاسم والصورة والوصف تتبع القواعد"
+
+#: src/interface/admin
+msgid "The owner's account is in good standing"
+msgstr "حساب المالك في وضع جيد"
+
+#: src/interface/admin
+msgid "The person"
+msgstr "الشخص"
+
+#: src/interface/admin
+msgid "The privacy policy and terms open"
+msgstr "سياسة الخصوصية والشروط تُفتح"
+
+#: src/interface/admin
+msgid "The privacy policy opens and says what the bot keeps and for how long"
+msgstr "سياسة الخصوصية تُفتح وتبيّن ما يحتفظ به البوت ولأي مدة"
+
+#: src/interface/admin
+msgid "The request"
+msgstr "الطلب"
+
+#: src/interface/admin
+msgid "The server"
+msgstr "السيرفر"
+
+#: src/interface/admin
+msgid "The terms open and are the bot's own"
+msgstr "الشروط تُفتح وهي خاصة بالبوت"
+
+#: src/interface/admin
+msgid "The ticket"
+msgstr "التذكرة"
+
+#: src/interface/admin
+msgid "Their account id"
+msgstr "معرّف حسابه"
+
+#: src/interface/admin
+msgid "Their other designs waiting"
+msgstr "تصاميمه الأخرى المنتظرة"
+
+#: src/interface/admin
+msgid "Their other tickets"
+msgstr "تذاكره الأخرى"
+
+#: src/interface/admin
+msgid "Their tickets"
+msgstr "تذاكره"
+
+#: src/interface/admin
+msgid "There is no such email."
+msgstr "لا توجد رسالة كهذه."
+
+#: src/interface/admin
+msgid "This design is not waiting for a decision any more."
+msgstr "لم يعد هذا التصميم ينتظر قرارًا."
+
+#: src/interface/admin
+msgid "This notice is not there any more."
+msgstr "لم يعد هذا التنبيه موجودًا."
+
+#: src/interface/admin
+msgid "Tick every check to list it. Refusing needs no ticks."
+msgstr "حدّد كل البنود لإدراجه. الرفض لا يحتاج إلى تحديد."
+
+#: src/interface/admin
+msgid "Tick every check to verify. Asking for changes or refusing needs no ticks."
+msgstr "حدّد كل البنود للتوثيق. طلب التعديلات أو الرفض لا يحتاج إلى تحديد."
+
+#: src/interface/admin
+msgid "Time left in this session"
+msgstr "الوقت المتبقي في هذه الجلسة"
+
+#: src/interface/admin
+msgid "Title (only the team sees it)"
+msgstr "العنوان (لا يراه إلا الفريق)"
+
+#: src/interface/admin
+msgid "To"
+msgstr "إلى"
+
+#: src/interface/admin
+msgid "To everyone it is shown in the app only: no mass email, no push."
+msgstr "يظهر للجميع داخل التطبيق فقط: بلا بريد جماعي ولا إشعارات فورية."
+
+#: src/interface/admin
+msgid "Used by"
+msgstr "يستخدمه"
+
+#: src/interface/admin
+msgid "Verification request"
+msgstr "طلب التوثيق"
+
+#: src/interface/admin
+msgid "Waiting for the person"
+msgstr "بانتظار الشخص"
+
+#: src/interface/admin
+msgid "Weeks of steady activity"
+msgstr "أسابيع النشاط المنتظم"
+
+#: src/interface/admin
+msgid "What the creator wrote"
+msgstr "ما كتبه المصمم"
+
+#: src/interface/admin
+msgid "What the emails look like"
+msgstr "كيف تبدو الرسائل"
+
+#: src/interface/admin
+msgid "What the owner wrote"
+msgstr "ما كتبه المالك"
+
+#: src/interface/admin
+msgid "What they wrote"
+msgstr "ما كتبوه"
+
+#: src/interface/admin
+msgid "Who gets it"
+msgstr "من يتلقاه"
+
+#: src/interface/admin
+msgid "Who may use it"
+msgstr "من يمكنه استخدامه"
+
+#: src/interface/admin
+msgid "Write your answer to {0}"
+msgstr "اكتب ردك إلى {0}"
+
+#: src/interface/admin
+msgid "Written in all three languages; each person sees it in the language of their app."
+msgstr "يُكتب باللغات الثلاث؛ ويراه كل شخص بلغة تطبيقه."
+
+#: src/interface/admin
+msgid "You are connected to this application, so another person from the team decides it."
+msgstr "لك صلة بهذا الطلب، لذلك يقرر فيه شخص آخر من الفريق."
+
+#: src/interface/admin
+msgid "You check it"
+msgstr "تتحقق منه بنفسك"
+
+#: src/interface/admin
+msgid "Your decision"
+msgstr "قرارك"
+
+#: src/interface/admin
+msgid "Your rank may read tickets but not answer them."
+msgstr "تسمح رتبتك بقراءة التذاكر دون الرد عليها."
+
+#: src/interface/admin
+msgid "Zrzur admin panel"
+msgstr "لوحة إدارة زرزور"
+
+#: src/interface/admin
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+#: src/interface/admin/searchView.tsx
+msgid "The search did not work. Try again in a moment."
+msgstr "لم ينجح البحث. حاول مرة أخرى بعد قليل."

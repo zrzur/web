@@ -1,10 +1,29 @@
-import { For, Show, createMemo, createResource, createSignal } from "solid-js";
+import {
+  For,
+  type Resource,
+  Show,
+  createMemo,
+  createResource,
+  createSignal,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { type LadderRank, type PanelAccess, sessionEnded } from "./adminApi";
-import { type SectionProps, num, useChange } from "./kit";
+import {
+  type LadderRank,
+  type PanelAccess,
+  type PlatformStats,
+  sessionEnded,
+} from "./adminApi";
+import {
+  type SectionProps,
+  can,
+  num,
+  useChange,
+  useLoad,
+  useStaff,
+} from "./kit";
 import {
   Actions,
   Card,
@@ -17,12 +36,103 @@ import {
 
 /** Overview: the numbers of the whole platform */
 export function OverviewSection(props: SectionProps) {
+  const { t } = useLingui();
   const [stats] = createResource(() =>
     props.api.stats().catch((error) => {
       if (sessionEnded(error)) props.onEnded();
       throw error;
     }),
   );
+  return (
+    <>
+      <OverviewTiles stats={stats} />
+      <Show when={can(props, "platform.analytics.read")}>
+        <Charts>
+          <DailyChart {...props} metric="users" title={t`New accounts, last 30 days`} />
+          <DailyChart {...props} metric="servers" title={t`New servers, last 30 days`} />
+          <DailyChart {...props} metric="messages" title={t`Messages, last 30 days`} />
+        </Charts>
+      </Show>
+    </>
+  );
+}
+
+/** One number per day for 30 days, as bars; the day and count on hover */
+function DailyChart(
+  props: SectionProps & { metric: "users" | "servers" | "messages"; title: string },
+) {
+  const staff = useStaff(props);
+  const [days] = useLoad(props, () => props.metric, (m) => staff.daily(m, 30));
+  const max = () => Math.max(1, ...(days.latest ?? []).map((d) => d.count));
+  // the total is drawn from the same list as the bars, so both always agree
+  const total = (list: { count: number }[]) =>
+    list.reduce((sum, d) => sum + d.count, 0);
+  return (
+    <ChartBox data-testid={`admin-chart-${props.metric}`}>
+      <header>
+        <span>{props.title}</span>
+        <strong>
+          <Show when={days.latest} fallback="—">
+            {(list) => num(total(list()))}
+          </Show>
+        </strong>
+      </header>
+      <Show when={days.latest} fallback={<div class="empty" />}>
+        {(list) => (
+          <svg viewBox={`0 0 ${list().length * 10} 60`} preserveAspectRatio="none" role="img" aria-label={props.title}>
+            <For each={list()}>
+              {(d, i) => {
+                const h = () => Math.max(1, (d.count / max()) * 56);
+                return (
+                  <rect x={i() * 10 + 1} y={60 - h()} width={8} height={h()} rx={1.5}>
+                    <title>
+                      {d.day}: {num(d.count)}
+                    </title>
+                  </rect>
+                );
+              }}
+            </For>
+          </svg>
+        )}
+      </Show>
+    </ChartBox>
+  );
+}
+
+const Charts = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gap: "12px",
+  },
+});
+
+const ChartBox = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    padding: "16px",
+    borderRadius: "14px",
+    background: "var(--z-card-bg)",
+    border: "1px solid var(--z-border-subtle)",
+    "& header": {
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "baseline",
+      gap: "8px",
+      "& span": { fontSize: "13px", color: "var(--z-fg-muted)" },
+      "& strong": { fontSize: "20px" },
+    },
+    "& svg": { width: "100%", height: "90px", display: "block" },
+    "& rect": { fill: "#E8B931", opacity: 0.85 },
+    "& rect:hover": { opacity: 1 },
+    "& .empty": { height: "90px" },
+  },
+});
+
+function OverviewTiles(props: { stats: Resource<PlatformStats> }) {
+  const stats = props.stats;
   return (
     <Show
       when={stats()}

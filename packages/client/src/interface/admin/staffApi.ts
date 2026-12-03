@@ -248,6 +248,43 @@ export type TicketMessage = {
   body: string;
   created_at: number;
 };
+export type TicketPriority = "Low" | "Normal" | "High" | "Urgent";
+export const TICKET_PRIORITIES: TicketPriority[] = [
+  "Urgent",
+  "High",
+  "Normal",
+  "Low",
+];
+export const TICKET_CATEGORIES = [
+  "account",
+  "billing",
+  "safety",
+  "bug",
+  "feature",
+  "other",
+] as const;
+export type TicketEvent = {
+  kind: "assigned" | "unassigned" | "priority" | "category" | "closed" | "reopened";
+  by: string;
+  by_name: string | null;
+  value: string | null;
+  at: number;
+};
+export type TicketCounts = {
+  waiting: number;
+  mine: number;
+  unassigned: number;
+  open: number;
+  answered: number;
+  closed: number;
+};
+export type SavedReply = {
+  id: string;
+  title: string;
+  body: string;
+  created_by: string;
+  updated_at: number;
+};
 export type Ticket = {
   id: string;
   user_id: string;
@@ -265,6 +302,11 @@ export type Ticket = {
   waiting: boolean;
   messages?: TicketMessage[];
   in_reply_to?: string;
+  priority?: TicketPriority;
+  /** While waiting: when the person's oldest unanswered message came */
+  waiting_since?: number | null;
+  /** Single view only */
+  events?: TicketEvent[];
 };
 export type Langs = { ar: string; en: string; de: string };
 export type Notice = {
@@ -317,6 +359,10 @@ export type ServerRow = {
 export type ServerDetail = ServerRow & {
   description: string | null;
   members: number;
+  icon?: string | null;
+  banner?: string | null;
+  discoverable?: boolean;
+  channel_list?: { id: string; name: string; kind: string; nsfw?: boolean }[];
   channels_by_type: { kind: string; count: number }[];
   reports_about: number;
 };
@@ -360,6 +406,7 @@ export type Verification = {
     | "ChangesRequested"
     | "Withdrawn";
   created_at: number;
+  updated_at?: number | null;
   decided_at: number | null;
   decided_by: string | null;
   decision_note: string | null;
@@ -374,7 +421,40 @@ export type BotDetail = BotRow & {
   terms_of_service_url: string | null;
   privacy_policy_url: string | null;
   verifications: Verification[];
+  display_name?: string | null;
+  avatar?: string | null;
+  banner?: string | null;
+  description?: string | null;
+  website_url?: string | null;
+  support_url?: string | null;
+  interactions_endpoint?: string | null;
+  default_permissions?: number | null;
+  privileged_intents?: number;
+  approved_intents?: number;
+  analytics?: boolean;
+  show_creator?: boolean;
+  created_at?: number | null;
+  commands?: { name: string; description: string }[];
+  reports_about?: number;
 };
+/** The fields the owner may change on a bot; a missing one stays */
+export type BotEdit = {
+  display_name?: string;
+  description?: string;
+  website_url?: string;
+  support_url?: string;
+  terms_of_service_url?: string;
+  privacy_policy_url?: string;
+  public?: boolean;
+  discoverable?: boolean;
+  approved_intents?: number;
+};
+/** Privileged gateway intents (v0::GatewayIntents bits) */
+export const PRIVILEGED_INTENTS = {
+  message_content: 1 << 10,
+  members: 1 << 11,
+  presence: 1 << 12,
+} as const;
 
 // ---- discover ----
 export type DiscoverStatus =
@@ -399,6 +479,71 @@ export type DiscoverEntry = {
   count: number;
 };
 export type DiscoverDecision = "Review" | "Approve" | "Deny" | "Remove";
+export type ChannelKind = string;
+export type DiscoverServer = {
+  id: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  banner: string | null;
+  owner_id: string;
+  owner_name: string | null;
+  members: number;
+  created_at: number | null;
+  nsfw: boolean;
+  flags: number;
+  discoverable: boolean;
+  channels: { id: string; name: string; kind: ChannelKind; nsfw: boolean }[];
+  categories: { id: string; title: string; channels: string[] }[];
+};
+export type DiscoverDetail = {
+  request: DiscoverEntry["request"] & {
+    submitted_at?: number | null;
+    acted_by?: string | null;
+    acted_at?: number | null;
+  };
+  server?: DiscoverServer;
+  bot?: BotDetail;
+  reports_about: number;
+};
+
+// ---- emails ----
+export type EmailKind =
+  | "verify"
+  | "reset"
+  | "reset_existing"
+  | "deletion"
+  | "suspension"
+  | "account_change"
+  | "notice"
+  | "statement";
+export type EmailTemplate = {
+  key: EmailKind;
+  title: string;
+  from: string;
+  text: string;
+  html: string | null;
+};
+export type EmailLogEntry = {
+  id: string;
+  kind: EmailKind;
+  user_id: string | null;
+  user_name?: string | null;
+  address_masked: string;
+  subject: string;
+  ok: boolean;
+  error: string | null;
+  at: number;
+};
+export type EmailStatus = {
+  configured: boolean;
+  from: string | null;
+  sent_day: number;
+  failed_day: number;
+  sent_week: number;
+  failed_week: number;
+  last_failure: { at: number; kind: EmailKind; error: string } | null;
+};
 
 // ---- designs ----
 export type DesignStatus =
@@ -711,6 +856,20 @@ export function staffApi(api: AdminApi) {
       call<UserRow[]>("get", `/staff/users${q({ q: search, before })}`),
     user: (userId: string) =>
       call<UserDetail>("get", `/staff/users/${id(userId)}`),
+    editUser: (
+      userId: string,
+      reason: string,
+      edit: {
+        display_name?: string;
+        clear_avatar?: boolean;
+        clear_banner?: boolean;
+        clear_profile_text?: boolean;
+      },
+    ) =>
+      call<UserDetail>("post", `/staff/users/${id(userId)}/edit`, {
+        reason,
+        ...edit,
+      }),
     revokeUserSessions: (userId: string, reason: string) =>
       call<number>("post", `/staff/users/${id(userId)}/revoke-sessions`, {
         reason,
@@ -856,7 +1015,20 @@ export function staffApi(api: AdminApi) {
       category?: string;
       user?: string;
       before?: number;
+      q?: string;
+      priority?: TicketPriority;
     }) => call<Ticket[]>("get", `/staff/support/tickets${q(filter)}`),
+    ticketCounts: () => call<TicketCounts>("get", "/staff/support/counts"),
+    savedReplies: () => call<SavedReply[]>("get", "/staff/support/replies"),
+    addSavedReply: (title: string, body: string) =>
+      call<SavedReply>("post", "/staff/support/replies", { title, body }),
+    editSavedReply: (replyId: string, title: string, body: string) =>
+      call<SavedReply>("post", `/staff/support/replies/${id(replyId)}`, {
+        title,
+        body,
+      }),
+    removeSavedReply: (replyId: string) =>
+      call<void>("delete", `/staff/support/replies/${id(replyId)}`, {}),
     ticket: (ticketId: string) =>
       call<Ticket>("get", `/staff/support/tickets/${id(ticketId)}`),
     replyTicket: (
@@ -872,7 +1044,13 @@ export function staffApi(api: AdminApi) {
       }),
     changeTicket: (
       ticketId: string,
-      action: "assign" | "unassign" | "close" | "reopen",
+      action:
+        | "assign"
+        | "unassign"
+        | "close"
+        | "reopen"
+        | "priority"
+        | "category",
       to?: string,
     ) =>
       call<Ticket>("post", `/staff/support/tickets/${id(ticketId)}`, {
@@ -917,6 +1095,20 @@ export function staffApi(api: AdminApi) {
       call<ServerRow[]>("get", `/staff/servers${q({ q: search, before })}`),
     server: (serverId: string) =>
       call<ServerDetail>("get", `/staff/servers/${id(serverId)}`),
+    editServer: (
+      serverId: string,
+      reason: string,
+      edit: {
+        name?: string;
+        description?: string;
+        clear_icon?: boolean;
+        clear_banner?: boolean;
+      },
+    ) =>
+      call<ServerDetail>("post", `/staff/servers/${id(serverId)}/edit`, {
+        reason,
+        ...edit,
+      }),
     serverAction: (
       serverId: string,
       action: ServerAction,
@@ -939,6 +1131,11 @@ export function staffApi(api: AdminApi) {
     bots: (search?: string) =>
       call<BotRow[]>("get", `/staff/bots${q({ q: search })}`),
     bot: (botId: string) => call<BotDetail>("get", `/staff/bots/${id(botId)}`),
+    editBot: (botId: string, reason: string, edit: BotEdit) =>
+      call<BotDetail>("post", `/staff/bots/${id(botId)}/edit`, {
+        reason,
+        ...edit,
+      }),
     disableBot: (
       botId: string,
       category: SafetyCategory,
@@ -971,6 +1168,23 @@ export function staffApi(api: AdminApi) {
 
     // discover
     discover: () => call<DiscoverEntry[]>("get", "/staff/discover/requests"),
+    discoverDetail: (kind: "server" | "bot", targetId: string) =>
+      call<DiscoverDetail>(
+        "get",
+        `/staff/discover/requests/${kind}/${id(targetId)}`,
+      ),
+
+    daily: (metric: "users" | "servers" | "messages", days = 30) =>
+      call<{ day: string; start: number; count: number }[]>(
+        "get",
+        `/staff/stats/daily${q({ metric, days })}`,
+      ),
+
+    // emails (owner and founder)
+    emailTemplates: () => call<EmailTemplate[]>("get", "/staff/emails/templates"),
+    emailLog: (filter: { kind?: EmailKind; before?: number; limit?: number }) =>
+      call<EmailLogEntry[]>("get", `/staff/emails/log${q(filter)}`),
+    emailStatus: () => call<EmailStatus>("get", "/staff/emails/status"),
     decideDiscover: (
       kind: "server" | "bot",
       targetId: string,

@@ -11,12 +11,10 @@ import {
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { useDevice } from "@revolt/common";
 import { useClient } from "@revolt/client";
 import { useLocation, useNavigate } from "@revolt/routing";
-import { Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
-
-import { HeaderIcon } from "../common/CommonHeader";
 
 import {
   type AdminApi,
@@ -30,21 +28,26 @@ import {
 } from "./adminApi";
 import { BadgesSection } from "./badgesView";
 import { BotsSection } from "./botsView";
+import { EmailsSection } from "./emailsView";
 import { Stack } from "./kit";
-import {
-  AnnouncementsSection,
-  AuditSection,
-  BillingSection,
-} from "./manageViews";
-import { Card, PersonBadge, SignIn } from "./parts";
+import { AnnouncementsSection } from "./announcementsView";
+import { AuditSection, BillingSection } from "./manageViews";
+import { Actions, Card, PersonBadge, SignIn } from "./parts";
 import { ReportsSection } from "./reportsView";
-import { DesignsSection, DiscoverSection } from "./reviewViews";
-import { type SectionId, visibleSections } from "./sections";
+import { DiscoverSection } from "./discoverView";
+import { DesignsSection } from "./reviewViews";
+import { SearchSection } from "./searchView";
+import {
+  GROUP_ORDER,
+  type SectionGroup,
+  type SectionId,
+  visibleSections,
+} from "./sections";
 import { GateSection, OverviewSection, TeamSection } from "./sectionViews";
 import { ServersSection } from "./serversView";
 import { TicketsSection } from "./ticketsView";
 import { UsersSection } from "./usersView";
-import { WaitingFor } from "./waitingView";
+import { WaitingFor, useWaiting, waitingIn } from "./waitingView";
 
 /** A staff session lasts ten minutes at most */
 const SESSION_MS = 10 * 60 * 1000;
@@ -147,10 +150,36 @@ export function Admin() {
       !!a && (a.owner || a.founder),
     );
   };
-  const current = (): SectionId => {
+  const current = (): SectionId | "search" => {
     const id = location.pathname.split("/")[2] as SectionId | undefined;
+    if ((id as string) === "search") return "search";
     return sections().find((s) => s.id === id)?.id ?? "overview";
   };
+
+  /** The menu: the sections someone sees, under their headings */
+  const groups = () =>
+    GROUP_ORDER.map((group) => ({
+      label: groupName(group),
+      sections: sections().filter((s) => s.group === group),
+    })).filter((g) => g.sections.length);
+
+  const groupName = (group: SectionGroup) =>
+    ({
+      work: t`Daily work`,
+      reviews: t`Reviews`,
+      platform: t`Platform`,
+      talk: t`Messages to people`,
+      run: t`Running Zrzur`,
+    })[group];
+
+  // a computer only: phones and narrow windows get a note instead
+  const device = useDevice();
+  const narrowQuery = window.matchMedia("(max-width: 899px)");
+  const [narrow, setNarrow] = createSignal(narrowQuery.matches);
+  const onNarrow = () => setNarrow(narrowQuery.matches);
+  narrowQuery.addEventListener("change", onNarrow);
+  onCleanup(() => narrowQuery.removeEventListener("change", onNarrow));
+  const narrowScreen = () => device.layout() === "phone" || narrow();
 
   /** What every section gets */
   const common = (api: AdminApi) => ({
@@ -158,6 +187,9 @@ export function Admin() {
     onEnded: endSession,
     permissions: me()?.permissions ?? [],
     owner: !!access() && (access()!.owner || access()!.founder),
+    path: path(),
+    go,
+    files: files(),
   });
 
   const sectionName = (id: SectionId) =>
@@ -172,48 +204,50 @@ export function Admin() {
       designs: t`Designs`,
       badges: t`Badges and programs`,
       announcements: t`Announcements`,
+      emails: t`Emails`,
       billing: t`Billing`,
       audit: t`Audit log`,
       team: t`Team and ranks`,
       settings: t`Settings`,
     })[id];
 
+  const files = () => client().configuration?.features.autumn?.url;
+  const path = () => location.pathname.split("/").slice(3).filter(Boolean);
+  const go = (to: string) => navigate(`/admin/${to}`);
+
+  // what waits, counted once for the menu and the overview
+  // (getters: the permissions arrive after the session opens)
+  const waitingProps = {
+    get api() {
+      return session()!.api;
+    },
+    onEnded: endSession,
+    get permissions() {
+      return me()?.permissions ?? [];
+    },
+  };
+
   return (
     <Base>
-      <Header placement="primary">
-        <HeaderIcon onBack={goBack}>
-          <Icon name="shield-check" size={22} />
-        </HeaderIcon>
-        <Title>
-          <Trans>Admin panel</Trans>
-        </Title>
-        <Show when={access()}>
-          {(a) => (
-            <PersonBadge
-              owner={a().owner}
-              founder={a().founder}
-              ranks={a().ranks}
-            />
-          )}
-        </Show>
-        <Show when={session()}>
-          {(open) => (
-            <Clock
-              data-testid="admin-clock"
-              data-low={
-                timeLeft(open().expiresAt, now()) < 60_000 ? "" : undefined
-              }
-            >
-              <Icon name="timer" size={16} />
-              {clock(timeLeft(open().expiresAt, now()))}
-              <button type="button" onClick={() => void signOut()}>
-                <Trans>Sign out</Trans>
-              </button>
-            </Clock>
-          )}
-        </Show>
-      </Header>
       <Switch>
+        <Match when={narrowScreen()}>
+          <Centre>
+            <Card data-testid="admin-computer-only">
+              <Icon name="desktop" size={28} />
+              <p>
+                <Trans>
+                  The admin panel opens on a computer only: in a browser or
+                  the desktop app.
+                </Trans>
+              </p>
+              <Actions>
+                <button type="button" onClick={goBack}>
+                  <Trans>Back</Trans>
+                </button>
+              </Actions>
+            </Card>
+          </Centre>
+        </Match>
         <Match when={access.loading}>
           <Centre>
             <Trans>Loading…</Trans>
@@ -239,6 +273,12 @@ export function Admin() {
         </Match>
         <Match when={!session()}>
           <Centre>
+            <Brand>
+              <Icon name="shield-check" size={26} />
+              <strong>
+                <Trans>Zrzur admin panel</Trans>
+              </strong>
+            </Brand>
             <Show when={ended()}>
               <Card>
                 <p>
@@ -254,84 +294,177 @@ export function Admin() {
               error={signInError()}
               onSubmit={(code) => void signIn(code)}
             />
+            <BackToApp type="button" onClick={goBack}>
+              <Trans>Back to Zrzur</Trans>
+            </BackToApp>
           </Centre>
         </Match>
         <Match when={session()}>
-          {(open) => (
-            <Layout>
-              <Menu aria-label={t`Admin sections`}>
-                <For each={sections()}>
-                  {(section) => (
-                    <a
-                      href={`/admin/${section.id}`}
-                      data-active={current() === section.id ? "" : undefined}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        navigate(`/admin/${section.id}`);
-                      }}
-                    >
-                      <Icon name={section.icon} size={18} />
-                      <span>{sectionName(section.id)}</span>
-                    </a>
-                  )}
-                </For>
-              </Menu>
-              <Main>
-                <h1>{sectionName(current())}</h1>
-                <Switch>
-                  <Match when={current() === "overview"}>
-                    <Stack>
-                      <WaitingFor {...common(open().api)} />
-                      <OverviewSection {...common(open().api)} />
-                    </Stack>
-                  </Match>
-                  <Match when={current() === "tickets"}>
-                    <TicketsSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "users"}>
-                    <UsersSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "servers"}>
-                    <ServersSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "bots"}>
-                    <BotsSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "reports"}>
-                    <ReportsSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "discover"}>
-                    <DiscoverSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "designs"}>
-                    <DesignsSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "badges"}>
-                    <BadgesSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "announcements"}>
-                    <AnnouncementsSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "billing"}>
-                    <BillingSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "audit"}>
-                    <AuditSection {...common(open().api)} />
-                  </Match>
-                  <Match when={current() === "team"}>
-                    <TeamSection
-                      api={open().api}
-                      access={access() as PanelAccess}
-                      onEnded={endSession}
+          {(open) => {
+            const counts = useWaiting(waitingProps);
+            return (
+              <Layout>
+                <Menu aria-label={t`Admin sections`}>
+                  <Brand>
+                    <Icon name="shield-check" size={22} />
+                    <strong>
+                      <Trans>Admin panel</Trans>
+                    </strong>
+                  </Brand>
+                  <Show when={access()}>
+                    {(a) => (
+                      <PersonBadge
+                        owner={a().owner}
+                        founder={a().founder}
+                        ranks={a().ranks}
+                      />
+                    )}
+                  </Show>
+                  <GlobalSearch
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const input = event.currentTarget.elements.namedItem(
+                        "q",
+                      ) as HTMLInputElement;
+                      const text = input.value.trim();
+                      if (text) go(`search/${encodeURIComponent(text)}`);
+                    }}
+                  >
+                    <Icon name="magnifying-glass" size={16} />
+                    <input
+                      name="q"
+                      type="search"
+                      maxLength={100}
+                      data-testid="admin-global-search"
+                      placeholder={t`Search people, servers, bots, tickets`}
                     />
-                  </Match>
-                  <Match when={current() === "settings"}>
-                    <GateSection api={open().api} onEnded={endSession} />
-                  </Match>
-                </Switch>
-              </Main>
-            </Layout>
-          )}
+                  </GlobalSearch>
+                  <For each={groups()}>
+                    {(group) => (
+                      <div class="group">
+                        <h3>{group.label}</h3>
+                        <For each={group.sections}>
+                          {(section) => (
+                            <a
+                              href={`/admin/${section.id}`}
+                              data-active={
+                                current() === section.id ? "" : undefined
+                              }
+                              onClick={(event) => {
+                                event.preventDefault();
+                                navigate(`/admin/${section.id}`);
+                              }}
+                            >
+                              <Icon name={section.icon} size={18} />
+                              <span class="label">
+                                {sectionName(section.id)}
+                              </span>
+                              <Show
+                                when={waitingIn(counts.latest, section.id)}
+                              >
+                                {(n) => (
+                                  <b data-testid={`admin-menu-count-${section.id}`}>
+                                    {n() > 99 ? "99+" : n()}
+                                  </b>
+                                )}
+                              </Show>
+                            </a>
+                          )}
+                        </For>
+                      </div>
+                    )}
+                  </For>
+                  <Foot>
+                    <Clock
+                      data-testid="admin-clock"
+                      data-low={
+                        timeLeft(open().expiresAt, now()) < 60_000
+                          ? ""
+                          : undefined
+                      }
+                      title={t`Time left in this session`}
+                    >
+                      <Icon name="timer" size={16} />
+                      {clock(timeLeft(open().expiresAt, now()))}
+                    </Clock>
+                    <button type="button" onClick={() => void signOut()}>
+                      <Icon name="sign-out" size={16} />
+                      <Trans>Sign out</Trans>
+                    </button>
+                    <button type="button" onClick={goBack}>
+                      <Icon name="arrow-u-up-left" size={16} />
+                      <Trans>Back to Zrzur</Trans>
+                    </button>
+                  </Foot>
+                </Menu>
+                <Main>
+                  <Show when={!path().length && current() !== "search"}>
+                    <h1>{sectionName(current() as SectionId)}</h1>
+                  </Show>
+                  <Switch>
+                    <Match when={current() === "search"}>
+                      <SearchSection
+                        {...common(open().api)}
+                        query={decodeURIComponent(path()[0] ?? "")}
+                      />
+                    </Match>
+                    <Match when={current() === "overview"}>
+                      <Stack>
+                        <WaitingFor counts={counts} />
+                        <OverviewSection {...common(open().api)} />
+                      </Stack>
+                    </Match>
+                    <Match when={current() === "tickets"}>
+                      <TicketsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "users"}>
+                      <UsersSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "servers"}>
+                      <ServersSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "bots"}>
+                      <BotsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "reports"}>
+                      <ReportsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "discover"}>
+                      <DiscoverSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "designs"}>
+                      <DesignsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "badges"}>
+                      <BadgesSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "announcements"}>
+                      <AnnouncementsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "emails"}>
+                      <EmailsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "billing"}>
+                      <BillingSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "audit"}>
+                      <AuditSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "team"}>
+                      <TeamSection
+                        api={open().api}
+                        access={access() as PanelAccess}
+                        onEnded={endSession}
+                      />
+                    </Match>
+                    <Match when={current() === "settings"}>
+                      <GateSection api={open().api} onEnded={endSession} />
+                    </Match>
+                  </Switch>
+                </Main>
+              </Layout>
+            );
+          }}
         </Match>
       </Switch>
     </Base>
@@ -381,31 +514,31 @@ const Base = styled("main", {
     minWidth: 0,
     minHeight: 0,
     color: "var(--z-fg-primary)",
+    background: "var(--z-bg-base, var(--z-bg))",
   },
 });
 
-const Title = styled("span", {
-  base: { fontSize: "16px", fontWeight: 600, marginInlineEnd: "8px" },
+const Brand = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    padding: "4px 8px",
+    fontSize: "16px",
+    "--z-icon-color": "#E8B931",
+    "& strong": { fontWeight: 700 },
+  },
 });
 
 const Clock = styled("span", {
   base: {
-    marginInlineStart: "auto",
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
     fontVariantNumeric: "tabular-nums",
-    fontWeight: 600,
+    fontWeight: 700,
+    padding: "8px 10px",
     "&[data-low]": { color: "var(--z-status-warning)" },
-    "& button": {
-      marginInlineStart: "8px",
-      padding: "4px 10px",
-      borderRadius: "8px",
-      border: "1px solid var(--z-border-subtle)",
-      background: "transparent",
-      color: "inherit",
-      cursor: "pointer",
-    },
   },
 });
 
@@ -417,8 +550,19 @@ const Centre = styled("div", {
     flexDirection: "column",
     alignItems: "center",
     gap: "12px",
-    padding: "40px 16px",
+    padding: "48px 16px",
     "& > section": { width: "100%", maxWidth: "460px" },
+  },
+});
+
+const BackToApp = styled("button", {
+  base: {
+    border: "none",
+    background: "transparent",
+    color: "var(--z-fg-muted)",
+    cursor: "pointer",
+    fontSize: "13px",
+    _hover: { color: "var(--z-fg-primary)", textDecoration: "underline" },
   },
 });
 
@@ -427,43 +571,112 @@ const Layout = styled("div", {
     flex: 1,
     minHeight: 0,
     display: "flex",
-    mdDown: { flexDirection: "column" },
   },
 });
 
 const Menu = styled("nav", {
   base: {
-    width: "240px",
+    width: "264px",
     flexShrink: 0,
     overflowY: "auto",
-    padding: "12px",
+    padding: "16px 12px",
     display: "flex",
     flexDirection: "column",
-    gap: "2px",
+    gap: "10px",
     borderInlineEnd: "1px solid var(--z-border-subtle)",
-    mdDown: {
-      width: "100%",
-      flexDirection: "row",
-      overflowX: "auto",
-      borderInlineEnd: "none",
-      borderBottom: "1px solid var(--z-border-subtle)",
+    background: "var(--z-card-bg)",
+    "& > span": { alignSelf: "flex-start", marginInlineStart: "8px" },
+    "& .group": { display: "flex", flexDirection: "column", gap: "1px" },
+    "& h3": {
+      margin: "8px 0 4px",
+      paddingInline: "12px",
+      fontSize: "11px",
+      fontWeight: 700,
+      letterSpacing: "0.06em",
+      textTransform: "uppercase",
+      color: "var(--z-fg-muted)",
     },
     "& a": {
       display: "flex",
       alignItems: "center",
       gap: "10px",
-      padding: "9px 12px",
-      borderRadius: "10px",
+      padding: "8px 12px",
+      borderRadius: "9px",
       color: "var(--z-fg-secondary)",
       textDecoration: "none",
       whiteSpace: "nowrap",
       fontWeight: 500,
+      fontSize: "14px",
       _hover: { background: "var(--z-hover)", color: "var(--z-fg-primary)" },
+      "& .label": { flex: 1, overflow: "hidden", textOverflow: "ellipsis" },
+      "& b": {
+        minWidth: "20px",
+        paddingInline: "6px",
+        height: "20px",
+        borderRadius: "999px",
+        display: "inline-grid",
+        placeItems: "center",
+        fontSize: "11px",
+        fontWeight: 700,
+        background: "#F59E0B",
+        color: "#1A1205",
+      },
     },
     "& a[data-active]": {
       background: "var(--z-btn-surface-hover)",
       color: "var(--z-fg-primary)",
       fontWeight: 700,
+      borderInlineStart: "3px solid #E8B931",
+      paddingInlineStart: "9px",
+    },
+  },
+});
+
+const GlobalSearch = styled("form", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "0 10px",
+    borderRadius: "10px",
+    border: "1px solid var(--z-border-subtle)",
+    background: "var(--z-bg-raised)",
+    color: "var(--z-fg-muted)",
+    _focusWithin: { borderColor: "var(--z-focus)" },
+    "& input": {
+      flex: 1,
+      minWidth: 0,
+      padding: "9px 0",
+      border: "none",
+      outline: "none",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      fontSize: "13px",
+    },
+  },
+});
+
+const Foot = styled("div", {
+  base: {
+    marginTop: "auto",
+    paddingTop: "10px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    "& button": {
+      display: "flex",
+      alignItems: "center",
+      gap: "10px",
+      padding: "8px 10px",
+      borderRadius: "9px",
+      border: "none",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      cursor: "pointer",
+      fontSize: "14px",
+      textAlign: "start",
+      _hover: { background: "var(--z-hover)", color: "var(--z-fg-primary)" },
     },
   },
 });
@@ -473,12 +686,17 @@ const Main = styled("div", {
     flex: 1,
     minWidth: 0,
     overflowY: "auto",
-    padding: "20px 24px",
+    // what people type runs in its own direction: an English line in the
+    // Arabic panel starts on the left, an Arabic one on the right
+    "& textarea, & input:not([type]), & input[type=text], & input[type=search]": {
+      unicodeBidi: "plaintext",
+      textAlign: "start",
+    },
+    padding: "24px 32px 48px",
     display: "flex",
     flexDirection: "column",
     gap: "16px",
     "& > *": { flexShrink: 0 },
-    "& > h1": { fontSize: "20px", fontWeight: 700, margin: 0 },
-    mdDown: { padding: "16px" },
+    "& > h1": { fontSize: "22px", fontWeight: 700, margin: 0 },
   },
 });
