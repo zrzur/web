@@ -487,8 +487,10 @@ function Person(
           </strong>
           <Show when={user.latest}>
             {(u) => (
-              <small dir="ltr">
-                @{u().username}#{u().discriminator}
+              <small>
+                <bdi>
+                  @{u().username}#{u().discriminator}
+                </bdi>
               </small>
             )}
           </Show>

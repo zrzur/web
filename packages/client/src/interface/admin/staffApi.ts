@@ -970,8 +970,9 @@ export type ServicesHealth = {
     load_1m: number;
     memory_used: number;
     memory_total: number;
-    disk_used: number;
-    disk_total: number;
+    /** null when the machine could not read its disk */
+    disk_used: number | null;
+    disk_total: number | null;
     /** The hottest sensor, °C; null when the machine reports none */
     temperature_c?: number | null;
     temperatures?: { label: string; celsius: number }[];
@@ -1405,7 +1406,8 @@ export function staffApi(api: AdminApi) {
       serverId: string,
       roleId: string,
       reason: string,
-      edit: { name?: string; colour?: string | null },
+      /** colour "" removes it */
+      edit: { name?: string; colour?: string },
     ) =>
       call<unknown>(
         "post",

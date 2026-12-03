@@ -18,6 +18,7 @@ import {
   useLoad,
   useStaff,
 } from "./kit";
+import { sessionEnded } from "./adminApi";
 import { Ago, Avatar } from "./page";
 import { Field } from "./parts";
 import type { ServerDetail, ServerMember, UserRow } from "./staffApi";
@@ -323,9 +324,10 @@ export function ServerRoles(
         colourOk() &&
         (name().trim() !== role.name || (colour() || null) !== (role.colour ?? null)),
       run: (reason) => {
-        const change: { name?: string; colour?: string | null } = {};
+        const change: { name?: string; colour?: string } = {};
         if (name().trim() !== role.name) change.name = name().trim();
-        if ((colour() || null) !== (role.colour ?? null)) change.colour = colour() || null;
+        // the server removes the colour on "" (null means "no change")
+        if ((colour() || null) !== (role.colour ?? null)) change.colour = colour() || "";
         return staff.editRole(props.server.id, role.id, reason, change);
       },
       done: reload,
@@ -395,18 +397,26 @@ export function ServerMembers(props: SectionProps & { server: ServerDetail }) {
     },
   );
   const [more, setMore] = createSignal(false);
+  const [moreFailed, setMoreFailed] = createSignal(false);
   const loadMore = async () => {
+    setMoreFailed(false);
     const cursor = after();
     if (!cursor) return;
     setMore(true);
+    const asked = query();
     try {
       const rows = await staff.serverMembers(props.server.id, {
-        q: query() || undefined,
+        q: asked || undefined,
         after: cursor,
         limit: PAGE,
       });
+      // the search changed while this page loaded: it belongs to the old list
+      if (asked !== query()) return;
       setPages((p) => [...p, rows]);
       setAfter(rows.length === PAGE ? rows[rows.length - 1].user_id : undefined);
+    } catch (error) {
+      if (sessionEnded(error)) props.onEnded();
+      else setMoreFailed(true);
     } finally {
       setMore(false);
     }
@@ -417,7 +427,7 @@ export function ServerMembers(props: SectionProps & { server: ServerDetail }) {
       <input
         type="search"
         dir="auto"
-        maxLength={64}
+        maxLength={32}
         data-testid="admin-member-search"
         placeholder={t`@username or account id`}
         onInput={(e) => {
@@ -452,9 +462,14 @@ export function ServerMembers(props: SectionProps & { server: ServerDetail }) {
                         </strong>
                         <br />
                         <small>
-                          <bdi>
-                            @{m.username}#{m.discriminator}
-                          </bdi>
+                          <Show
+                            when={m.username}
+                            fallback={<Trans>Account deleted</Trans>}
+                          >
+                            <bdi>
+                              @{m.username}#{m.discriminator}
+                            </bdi>
+                          </Show>
                           <Show when={m.joined_at}>
                             {" · "}
                             <Trans>
@@ -474,6 +489,11 @@ export function ServerMembers(props: SectionProps & { server: ServerDetail }) {
                 )}
               </For>
             </Rows>
+            <Show when={moreFailed()}>
+              <Muted role="alert">
+                <Trans>This could not be loaded. Try again.</Trans>
+              </Muted>
+            </Show>
             <Show when={after()}>
               <ActionButton disabled={more()} onClick={() => void loadMore()}>
                 <Show when={more()} fallback={<Trans>Show more</Trans>}>

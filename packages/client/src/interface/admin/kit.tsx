@@ -183,6 +183,8 @@ export type PendingAction = {
   summary: string;
   /** Ask for a reason (kept in the audit log); `true`: required */
   reason?: boolean | "optional";
+  /** Shortest reason the server takes (default 3) */
+  reasonMin?: number;
   /** Extra fields of the change */
   fields?: () => JSX.Element;
   fieldsReady?: () => boolean;
@@ -211,7 +213,7 @@ export function useActions(props: SectionProps) {
     if (!action?.reason) return true;
     const r = reason().trim();
     if (r.length > 500) return false;
-    return action.reason === "optional" || r.length >= 3;
+    return action.reason === "optional" || r.length >= (action.reasonMin ?? 3);
   };
 
   function ask(action: PendingAction) {

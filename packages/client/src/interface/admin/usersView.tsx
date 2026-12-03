@@ -343,6 +343,7 @@ export function UsersSection(props: SectionProps) {
         <Trans>How did they prove it is their account?</Trans>
       </span>
       <textarea
+        dir="auto"
         data-testid="admin-identity-note"
         rows={3}
         maxLength={1000}
@@ -360,6 +361,7 @@ export function UsersSection(props: SectionProps) {
     setIdentity("");
     actions.ask({
       title: t`Remove two-step sign-in`,
+      reasonMin: 5,
       summary: t`@${user.username} lost their authenticator. Two-step sign-in is turned off, every session ends, and an email tells them. They can set it up again.`,
       reason: true,
       fields: identityField,
@@ -375,6 +377,7 @@ export function UsersSection(props: SectionProps) {
     setNewEmail("");
     actions.ask({
       title: t`Change the email`,
+      reasonMin: 5,
       summary: t`@${user.username} gets a new sign-in address. Every session ends; the old and the new address are both told.`,
       reason: true,
       fields: () => (

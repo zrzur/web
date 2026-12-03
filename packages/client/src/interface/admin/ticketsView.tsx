@@ -505,51 +505,53 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
   };
 
   return (
-    <Loaded data={ticket}>
+    // not keyed: the 15 s refresh must not rebuild the page (typing, an
+    // open confirm step and the scroll position stay as they are)
+    <Show when={ticket.latest} fallback={<Loaded data={ticket}>{() => <></>}</Loaded>}>
       {(item) => (
         <Page
           testid="admin-ticket"
           back={{ label: t`Tickets`, onClick: () => props.go?.("tickets") }}
-          title={<bdi>{item.subject}</bdi>}
+          title={<bdi>{item().subject}</bdi>}
           subtitle={
             <>
-              <CopyId id={item.id} />
-              <Status tone={toneOf(item.status)}>{L.ticketStatus(item.status)}</Status>
-              <Status tone={priorityTone(item.priority)}>
-                {priorityName(item.priority)}
+              <CopyId id={item().id} />
+              <Status tone={toneOf(item().status)}>{L.ticketStatus(item().status)}</Status>
+              <Status tone={priorityTone(item().priority)}>
+                {priorityName(item().priority)}
               </Status>
-              <span>{L.ticketCategory(item.category)}</span>
+              <span>{L.ticketCategory(item().category)}</span>
               <span>
-                <Trans>Opened</Trans> <Ago ms={item.created_at} />
+                <Trans>Opened</Trans> <Ago ms={item().created_at} />
               </span>
             </>
           }
           actions={
             <Show when={manage()}>
               <Show
-                when={item.assigned_to}
+                when={item().assigned_to}
                 fallback={
                   <ActionButton
                     testid="admin-ticket-take"
-                    onClick={() => change(item, "assign")}
+                    onClick={() => change(item(), "assign")}
                   >
                     <Trans>Take it</Trans>
                   </ActionButton>
                 }
               >
-                <ActionButton onClick={() => change(item, "unassign")}>
+                <ActionButton onClick={() => change(item(), "unassign")}>
                   <Trans>Let go</Trans>
                 </ActionButton>
               </Show>
               <Show
-                when={item.status === "Closed"}
+                when={item().status === "Closed"}
                 fallback={
-                  <ActionButton danger onClick={() => change(item, "close")}>
+                  <ActionButton danger onClick={() => change(item(), "close")}>
                     <Trans>Close</Trans>
                   </ActionButton>
                 }
               >
-                <ActionButton onClick={() => change(item, "reopen")}>
+                <ActionButton onClick={() => change(item(), "reopen")}>
                   <Trans>Open again</Trans>
                 </ActionButton>
               </Show>
@@ -568,12 +570,12 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                   }}
                   data-testid="admin-ticket-thread"
                 >
-                  <Show when={item.in_reply_to}>
+                  <Show when={item().in_reply_to}>
                     <div class="context">
                       <Icon name="arrow-u-up-left" size={14} />
                       <span>
                         <Trans>In reply to the official message:</Trans>{" "}
-                        <bdi>{item.in_reply_to}</bdi>
+                        <bdi>{item().in_reply_to}</bdi>
                       </span>
                     </div>
                   </Show>
@@ -708,14 +710,14 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       placeholder={
                         internal()
                           ? t`A note for the team only`
-                          : t`Write your answer to ${who(item.user, item.user_id)}`
+                          : t`Write your answer to ${who(item().user, item().user_id)}`
                       }
                       value={draft()}
                       onInput={(e) => setDraft(e.currentTarget.value)}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
                           e.preventDefault();
-                          send(item, false);
+                          send(item(), false);
                         }
                       }}
                     />
@@ -727,10 +729,10 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         <Trans>Ctrl+Enter sends</Trans>
                       </small>
                       <Buttons>
-                        <Show when={!internal() && item.status !== "Closed"}>
+                        <Show when={!internal() && item().status !== "Closed"}>
                           <ActionButton
                             disabled={!canSend()}
-                            onClick={() => send(item, true)}
+                            onClick={() => send(item(), true)}
                           >
                             <Trans>Answer and close</Trans>
                           </ActionButton>
@@ -739,7 +741,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                           primary
                           testid={internal() ? "admin-ticket-note" : "admin-ticket-answer"}
                           disabled={!canSend()}
-                          onClick={() => send(item, false)}
+                          onClick={() => send(item(), false)}
                         >
                           {internal() ? (
                             <Trans>Add the note</Trans>
@@ -758,7 +760,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                 <Show
                   when={person.latest}
                   fallback={
-                    <Facts rows={[[t`Account`, <bdi>{who(item.user, item.user_id)}</bdi>]]} />
+                    <Facts rows={[[t`Account`, <bdi>{who(item().user, item().user_id)}</bdi>]]} />
                   }
                 >
                   {(u) => (
@@ -816,12 +818,12 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
               <Box title={t`The ticket`} testid="admin-ticket-details">
                 <Facts
                   rows={[
-                    [t`Status`, L.ticketStatus(item.status)],
-                    [t`Handled by`, item.assignee ?? t`Nobody yet`],
-                    [t`Opened`, when(item.created_at)],
-                    [t`Last change`, when(item.updated_at)],
-                    [t`Closed`, item.closed_at ? when(item.closed_at) : null],
-                    [t`About`, item.related ? <CopyId id={item.related} /> : null],
+                    [t`Status`, L.ticketStatus(item().status)],
+                    [t`Handled by`, item().assignee ?? t`Nobody yet`],
+                    [t`Opened`, when(item().created_at)],
+                    [t`Last change`, when(item().updated_at)],
+                    [t`Closed`, item().closed_at ? when(item().closed_at) : null],
+                    [t`About`, item().related ? <CopyId id={item().related!} /> : null],
                   ]}
                 />
                 <Show when={manage()}>
@@ -831,11 +833,11 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                     </span>
                     <select
                       data-testid="admin-ticket-priority"
-                      value={item.priority ?? "Normal"}
+                      value={item().priority ?? "Normal"}
                       onChange={(e) => {
                         const next = e.currentTarget.value as TicketPriority;
-                        e.currentTarget.value = item.priority ?? "Normal";
-                        change(item, "priority", next, priorityName(next));
+                        e.currentTarget.value = item().priority ?? "Normal";
+                        change(item(), "priority", next, priorityName(next));
                       }}
                     >
                       <For each={TICKET_PRIORITIES}>
@@ -849,11 +851,11 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                     </span>
                     <select
                       data-testid="admin-ticket-kind"
-                      value={item.category}
+                      value={item().category}
                       onChange={(e) => {
                         const next = e.currentTarget.value;
-                        e.currentTarget.value = item.category;
-                        change(item, "category", next, L.ticketCategory(next));
+                        e.currentTarget.value = item().category;
+                        change(item(), "category", next, L.ticketCategory(next));
                       }}
                     >
                       <For each={TICKET_CATEGORIES}>
@@ -866,7 +868,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
               <Show when={(theirs.latest?.length ?? 0) > 1}>
                 <Box title={t`Their other tickets`}>
                   <OtherTickets>
-                    <For each={theirs.latest?.filter((x) => x.id !== item.id)}>
+                    <For each={theirs.latest?.filter((x) => x.id !== item().id)}>
                       {(other) => (
                         <li>
                           <button
@@ -892,7 +894,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
           <actions.Dialog />
         </Page>
       )}
-    </Loaded>
+    </Show>
   );
 }
 

@@ -112,7 +112,13 @@ export function MessageFiles(props: SectionProps & { attachments: TicketAttachme
             onKeyDown={(e) => e.key === "Escape" && setBig(undefined)}
           >
             <img src={src()} alt="" />
-            <button type="button" aria-label={t`Close`} onClick={() => setBig(undefined)}>
+            <button
+              type="button"
+              aria-label={t`Close`}
+              // focus here so Escape reaches the picture's keydown
+              ref={(el) => queueMicrotask(() => el.focus())}
+              onClick={() => setBig(undefined)}
+            >
               <Icon name="x" size={20} />
             </button>
           </Lightbox>

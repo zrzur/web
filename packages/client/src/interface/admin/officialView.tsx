@@ -425,12 +425,22 @@ function OfficialPage(
               />
             </Show>
             <Show when={toEveryone()}>
+              {/* the server sends to everyone only as an announcement */}
               <Muted>
                 <Trans>
-                  A message to everyone reaches every account. Use it for
-                  things that matter to all, like a change of the rules.
+                  A message to everyone goes out as an announcement, in every
+                  language, from the Announcements page.
                 </Trans>
               </Muted>
+              <Buttons>
+                <ActionButton
+                  primary
+                  testid="admin-official-to-announcements"
+                  onClick={() => props.go?.("announcements")}
+                >
+                  <Trans>Write an announcement</Trans>
+                </ActionButton>
+              </Buttons>
             </Show>
             <Field>
               <span>
@@ -465,7 +475,7 @@ function OfficialPage(
             <Buttons>
               <ActionButton
                 testid="admin-official-send-go"
-                disabled={!text().trim() || (!toEveryone() && !person())}
+                disabled={!text().trim() || toEveryone() || !person()}
                 onClick={send}
               >
                 <Icon name="paper-plane-tilt" size={16} />

@@ -499,13 +499,15 @@ export function ServicesSection(props: SectionProps) {
                 text={bytes(host().memory_used)}
                 sub={t`of ${bytes(host().memory_total)}`}
               />
-              <Gauge
-                label={t`Disk`}
-                icon="floppy-disk"
-                part={host().disk_used / host().disk_total}
-                text={bytes(host().disk_used)}
-                sub={t`of ${bytes(host().disk_total)}`}
-              />
+              <Show when={host().disk_total && host().disk_used != null}>
+                <Gauge
+                  label={t`Disk`}
+                  icon="floppy-disk"
+                  part={(host().disk_used ?? 0) / (host().disk_total ?? 1)}
+                  text={bytes(host().disk_used ?? 0)}
+                  sub={t`of ${bytes(host().disk_total ?? 0)}`}
+                />
+              </Show>
               <Show when={typeof host().temperature_c === "number"}>
                 <Gauge
                   label={t`Temperature`}

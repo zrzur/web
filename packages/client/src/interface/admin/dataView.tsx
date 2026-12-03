@@ -16,6 +16,7 @@ import {
   useLoad,
   useStaff,
 } from "./kit";
+import { sessionEnded } from "./adminApi";
 import { Box, CopyId, Page } from "./page";
 import type { DataCollection, DataDocument } from "./staffApi";
 
@@ -137,6 +138,7 @@ function ListPage(props: SectionProps & { collection: string }) {
   const [more, setMore] = createSignal<DataDocument[]>([]);
   const [end, setEnd] = createSignal(false);
   const [loadingMore, setLoadingMore] = createSignal(false);
+  const [moreFailed, setMoreFailed] = createSignal(false);
 
   const [first] = useLoad(
     props,
@@ -154,10 +156,17 @@ function ListPage(props: SectionProps & { collection: string }) {
     const last = rows().at(-1);
     if (!last) return;
     setLoadingMore(true);
+    setMoreFailed(false);
+    const asked = filter();
     try {
-      const next = await staff.dataList(props.collection, docId(last), filter(), PAGE);
+      const next = await staff.dataList(props.collection, docId(last), asked, PAGE);
+      // the filter changed while this page loaded: it belongs to the old list
+      if (asked !== filter()) return;
       setMore([...more(), ...next]);
       setEnd(next.length < PAGE);
+    } catch (error) {
+      if (sessionEnded(error)) props.onEnded();
+      else setMoreFailed(true);
     } finally {
       setLoadingMore(false);
     }
@@ -250,6 +259,11 @@ function ListPage(props: SectionProps & { collection: string }) {
                   )}
                 </For>
               </DocList>
+              <Show when={moreFailed()}>
+                <Muted role="alert">
+                  <Trans>This could not be loaded. Try again.</Trans>
+                </Muted>
+              </Show>
               <Show when={!end()}>
                 <Buttons>
                   <ActionButton
@@ -355,7 +369,8 @@ function DocumentPage(props: SectionProps & { collection: string; id: string }) 
     if (text === "null") return null;
     if (typeof leaf.value === "number") {
       const n = Number(text);
-      return Number.isFinite(n) ? n : text;
+      // an empty field is not 0: it stays text and the server refuses it
+      return text.trim() !== "" && Number.isFinite(n) ? n : text;
     }
     if (typeof leaf.value === "boolean") return text === "true";
     return text;
@@ -512,13 +527,17 @@ function DocumentPage(props: SectionProps & { collection: string; id: string }) 
                             class="remove"
                             aria-label={gone() ? t`Keep` : t`Remove`}
                             title={gone() ? t`Keep` : t`Remove`}
-                            onClick={() =>
-                              setRemoved(
-                                gone()
-                                  ? removed().filter((p) => p !== leaf.path)
-                                  : [...removed(), leaf.path],
-                              )
-                            }
+                            onClick={() => {
+                              if (gone()) {
+                                setRemoved(removed().filter((p) => p !== leaf.path));
+                                return;
+                              }
+                              // one path is either changed or removed, never both
+                              const next = { ...changed() };
+                              delete next[leaf.path];
+                              setChanged(next);
+                              setRemoved([...removed(), leaf.path]);
+                            }}
                           >
                             <Icon name={gone() ? "arrow-counter-clockwise" : "trash"} size={14} />
                           </button>

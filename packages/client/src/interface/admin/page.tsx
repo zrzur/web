@@ -1,4 +1,4 @@
-import { For, JSX, Show, createSignal, onCleanup } from "solid-js";
+import { For, JSX, Show, createEffect, createSignal, on, onCleanup } from "solid-js";
 
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -162,6 +162,9 @@ export function PicturePick(props: {
     setPreview(file ? URL.createObjectURL(file) : undefined);
   };
   onCleanup(() => show(undefined));
+  // the parent clears the file after a save or for another account: drop
+  // the old preview with it
+  createEffect(on(() => props.file, (file) => !file && preview() && show(undefined), { defer: true }));
   return (
     <PickBox data-shape={props.shape ?? "round"} data-testid={props.testid}>
       <div class="pic">

@@ -39803,3 +39803,12 @@ msgstr "إنشاء سيرفر"
 
 msgid "A new server with the usual channels and roles, owned by the person you choose."
 msgstr "سيرفر جديد بالقنوات والرتب المعتادة، يملكه الشخص الذي تختاره."
+
+msgid "A message to everyone goes out as an announcement, in every language, from the Announcements page."
+msgstr "الرسالة إلى الجميع تُرسل إعلانًا بكل اللغات من صفحة الإعلانات."
+
+msgid "Write an announcement"
+msgstr "كتابة إعلان"
+
+msgid "Account deleted"
+msgstr "حساب محذوف"
