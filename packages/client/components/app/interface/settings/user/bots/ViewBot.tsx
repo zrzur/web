@@ -78,6 +78,8 @@ export interface BotRecord {
   links: BotLinks;
   /** the bot's official server (a server id), only on a verified bot */
   official_server?: string;
+  /** the bot user's username (the bot's user may not be in the cache) */
+  username?: string;
 }
 
 /** The bot as the server keeps it; undefined until read */
@@ -95,6 +97,7 @@ export function useBotRecord(bot: Bot) {
       approved_intents: record.approved_intents ?? 0,
       links: linksOf(record),
       official_server: record.official_server ?? undefined,
+      username: (response as { user?: { username?: string } }).user?.username,
     };
   });
 }
@@ -470,6 +473,7 @@ export function BotVerificationTab(props: {
         bot={props.bot}
         verified={!!props.bot.user?.verifiedBot}
         linked={record()?.official_server}
+        username={record()?.username}
         loading={record.loading && !record.error}
       />
     </Column>

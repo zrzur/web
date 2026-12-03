@@ -43,6 +43,8 @@ export function OfficialServer(props: {
   verified: boolean;
   linked?: string;
   loading?: boolean;
+  /** the bot's username from its record, when its user isn't cached */
+  username?: string;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -113,7 +115,8 @@ export function OfficialServer(props: {
   /** zrzur.cc/<code>, as people see it */
   const shown = (value: string) =>
     getInviteLink(value, instance).replace(/^https?:\/\//, "");
-  const preview = () => officialCode(props.bot.user?.username);
+  const preview = () =>
+    officialCode(props.bot.user?.username ?? props.username);
 
   const linkedServer = () => {
     const id = linkedId();
