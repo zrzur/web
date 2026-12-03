@@ -4090,8 +4090,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "8c30767b68a589d74e71ffd20702f03d002b4eb823a86f8bf2e4c03aeb71ef02",
-      "bytes": 1568727,
+      "sha256": "bb777bdda1c63130a16b4ee05fdfcfd9d9fb0779577cef33955ee1f00f159151",
+      "bytes": 1569001,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37354,14 +37354,14 @@
     },
     {
       "path": "packages/client/src/interface/admin/Admin.tsx",
-      "sha256": "7ef91e0c2c8342cdbe7cd47ff0f94e8e400f30648b7026c94d26b0438e342770",
-      "bytes": 13947,
+      "sha256": "f4a2705cab311f938943562d16106b5893a940b5f19e3a81154a3bdd2a067d1f",
+      "bytes": 14451,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/admin/adminApi.ts",
-      "sha256": "d2b089a04553b7ff7e3b9ad0bafded04716c9abaa07c3c51616a74159e936397",
-      "bytes": 6879,
+      "sha256": "903b6603061157abe6422ae34741d1f69fe36a6dd68d1fbb61ba2d7278296ef9",
+      "bytes": 7735,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37378,8 +37378,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/kit.tsx",
-      "sha256": "12897699ff5a81ddf18b3d893e38f2c32c62d38c725ac31565a3b23790d197ed",
-      "bytes": 16380,
+      "sha256": "78671fd77d45d40cc1fbe810e1ad9c637da802799a1af9ea0b3a14278176b545",
+      "bytes": 17127,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37396,8 +37396,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/parts.dom.test.tsx",
-      "sha256": "c907e621732a74959401296785f3e5ca6bbdb28fa257c5286f7e17d7ca130ca6",
-      "bytes": 8854,
+      "sha256": "29619ca4d0361b16757448fc085dfb0b6ef73ae6737233228ab9949a530e5536",
+      "bytes": 11871,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -37420,8 +37420,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/reviewViews.tsx",
-      "sha256": "19f4af8beec4972ac081940fdbb59383b2bd4e9372f3288c1f54998e064f2982",
-      "bytes": 20685,
+      "sha256": "e23d38fbcaf70d7e4f81ebdf757368524b97000efe5e149d9ebd33a647abc3b7",
+      "bytes": 21302,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39406,8 +39406,8 @@
     },
     {
       "path": "packages/client/src/sentry.ts",
-      "sha256": "0cc7ba91b5002d0da84a9b745cd42e3034052f201784885bfe1582e07286e8f1",
-      "bytes": 398,
+      "sha256": "45b276a80ef8619aceb11fa1089f62358c1b01e082e3d90f51f119ff188654f8",
+      "bytes": 766,
       "category": "product-source-or-build-manifest"
     },
     {
