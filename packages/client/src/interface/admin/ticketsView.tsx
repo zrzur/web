@@ -793,11 +793,22 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                           [t`Reports about them`, num(u().reports_about)],
                         ]}
                       />
-                      <Show when={can(props, "platform.users.read")}>
-                        <ActionButton onClick={() => props.go?.(`users/${u().id}`)}>
-                          <Trans>Open their page</Trans>
-                        </ActionButton>
-                      </Show>
+                      <Buttons>
+                        <Show when={can(props, "platform.users.read")}>
+                          <ActionButton onClick={() => props.go?.(`users/${u().id}`)}>
+                            <Trans>Open their page</Trans>
+                          </ActionButton>
+                        </Show>
+                        {/* lost two-step sign-in, a new email, signed-in devices */}
+                        <Show when={props.owner || can(props, "platform.users.recover")}>
+                          <ActionButton
+                            testid="admin-ticket-account-help"
+                            onClick={() => props.go?.(`users/${u().id}/help`)}
+                          >
+                            <Trans>Account help</Trans>
+                          </ActionButton>
+                        </Show>
+                      </Buttons>
                     </>
                   )}
                 </Show>

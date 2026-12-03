@@ -942,6 +942,14 @@ export function UsersSection(props: SectionProps) {
                 </Card>
                 <Show when={helper() && !user.bot}>
                   <Box title={t`Account help`} testid="admin-user-help">
+                    {/* opened from a ticket's "Account help": bring it into view */}
+                    <Show when={props.path?.[1] === "help"}>
+                      <span
+                        ref={(el) =>
+                          queueMicrotask(() => el.parentElement?.scrollIntoView?.({ block: "center" }))
+                        }
+                      />
+                    </Show>
                     <Muted>
                       <Trans>
                         For someone who lost access. Check who they are first:
