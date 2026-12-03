@@ -311,8 +311,10 @@ const Interface = (props: { children?: JSX.Element }) => {
                   ) &&
                   !location.pathname.startsWith("/discover") &&
                   !location.pathname.startsWith("/designs") &&
-                  // the Developer Portal is a full page with its own way back
-                  !location.pathname.startsWith("/developers")
+                  // the Developer Portal and the admin panel are full pages
+                  // beside the server rail, each with its own menu
+                  !location.pathname.startsWith("/developers") &&
+                  !location.pathname.startsWith("/admin")
                 }
               >
                 {/* a page that could not be downloaded says so, with Try again */}

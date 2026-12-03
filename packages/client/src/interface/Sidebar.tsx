@@ -100,7 +100,8 @@ export const Sidebar = (props: {
   const fullPage = () =>
     location.pathname.startsWith("/discover") ||
     location.pathname.startsWith("/designs") ||
-    location.pathname.startsWith("/developers");
+    location.pathname.startsWith("/developers") ||
+    location.pathname.startsWith("/admin");
 
   // full pages hide their own menu below 900px: the account card then has
   // nothing to sit over and shrinks to the avatar on the rail
@@ -116,6 +117,7 @@ export const Sidebar = (props: {
     !state.layout.getSectionState(LAYOUT_SECTIONS.PRIMARY_SIDEBAR, true) ||
     (fullPage() && narrow()) ||
     location.pathname.startsWith("/developers") ||
+    location.pathname.startsWith("/admin") ||
     location.pathname.startsWith("/designs") ||
     location.pathname.startsWith("/discover");
 

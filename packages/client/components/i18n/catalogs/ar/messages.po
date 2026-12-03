@@ -36453,3 +36453,3362 @@ msgstr "حفظ الاسم"
 
 msgid "This server keeps its own link <0>{0}</0>, and the bot's Support server button opens it."
 msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه زر «سيرفر الدعم» في ملف البوت."
+
+#. placeholder {0}: s().messages_last_hour
+#: src/interface/admin/sectionViews.tsx
+msgid "{0} in the last hour"
+msgstr "{0} في الساعة الأخيرة"
+
+#. placeholder {0}: s().servers.last_24h
+#. placeholder {0}: s().users.last_24h
+#: src/interface/admin/sectionViews.tsx
+msgid "+{0} in 24 hours"
+msgstr "+{0} خلال 24 ساعة"
+
+#: src/interface/admin/parts.tsx
+msgid "A code works for one change only. For the next change, wait for the next code."
+msgstr "الرمز يصلح لتغيير واحد فقط. للتغيير التالي انتظر الرمز التالي."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Accounts"
+msgstr "الحسابات"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: src/interface/admin/Admin.tsx
+msgid "Admin panel"
+msgstr "لوحة الإدارة"
+
+#: src/interface/admin/Admin.tsx
+msgid "Admin sections"
+msgstr "أقسام لوحة الإدارة"
+
+#: src/interface/admin/parts.tsx
+msgid "agree"
+msgstr "موافق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "all"
+msgstr "الكل"
+
+#: src/interface/admin/Admin.tsx
+msgid "Announcements"
+msgstr "الإعلانات"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Appointed"
+msgstr "بالتعيين"
+
+#. placeholder {0}: agreeWord()
+#: src/interface/admin/parts.tsx
+msgid "Are you sure? Type \"{0}\" to confirm"
+msgstr "هل أنت متأكد؟ اكتب «{0}» للتأكيد"
+
+#: src/interface/admin/Admin.tsx
+msgid "Badges and programs"
+msgstr "الشارات والبرامج"
+
+#: src/interface/admin/Admin.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Billing"
+msgstr "الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Agent"
+msgstr "موظف الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Lead"
+msgstr "رئيس الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Bot Reviewer"
+msgstr "مراجع البوتات"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Checked"
+msgstr "تم التحقق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Choose a rank"
+msgstr "اختر رتبة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Closed: the owners and the founder only"
+msgstr "مغلقة: المالكون والمؤسس فقط"
+
+#: src/interface/admin/parts.tsx
+msgid "Community Lead"
+msgstr "رئيس المجتمع"
+
+#: src/interface/admin/parts.tsx
+msgid "Community Writer"
+msgstr "كاتب المجتمع"
+
+#: src/interface/admin/parts.tsx
+msgid "Confirm the change"
+msgstr "تأكيد التغيير"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Departments (none chosen means all)"
+msgstr "الأقسام (عدم اختيار أي قسم يعني جميعها)"
+
+#: src/interface/admin/parts.tsx
+msgid "Design Reviewer"
+msgstr "مراجع التصاميم"
+
+#: src/interface/admin/parts.tsx
+msgid "Designs Lead"
+msgstr "رئيس التصاميم"
+
+#: src/interface/admin/parts.tsx
+msgid "Developers Lead"
+msgstr "رئيس المطورين"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Lead"
+msgstr "رئيس الاستكشاف"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Reviewer"
+msgstr "مراجع الاستكشاف"
+
+#. placeholder {0}: done()
+#: src/interface/admin/sectionViews.tsx
+msgid "Done: {0}"
+msgstr "تم: {0}"
+
+#: src/interface/admin/parts.tsx
+msgid "Enter a code from your authenticator app. The session lasts ten minutes; after that you sign in again. Every change asks for a new code."
+msgstr "أدخل رمزًا من تطبيق المصادقة. تستمر الجلسة عشر دقائق، ثم تسجّل الدخول من جديد. ويُطلب رمز جديد لكل تغيير."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Every department has its ranks from trial to head; everyone answers to Leadership, the owners and the founder. Open ranks can be applied for. Appointed ranks are given by the leads only, to adults whose identity was checked. Billing stays the founder's alone."
+msgstr "لكل قسم رتبه من التجريبي حتى الرئيس، والجميع يتبعون القيادة والمالكين والمؤسس. يمكن التقدّم للرتب المفتوحة. أما رتب التعيين فلا يمنحها إلا الرؤساء، ولا تُمنح إلا لبالغين جرى التحقق من هويتهم. وتبقى الفوترة للمؤسس وحده."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Everyone on the team, trials too"
+msgstr "كل أعضاء الفريق، بمن فيهم التجريبيون"
+
+#: src/interface/admin/parts.tsx
+msgid "Founder"
+msgstr "المؤسس"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Give or take a rank"
+msgstr "منح رتبة أو سحبها"
+
+#. placeholder {0}: userId().trim()
+#. placeholder {1}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Give the rank {name} to {0}. Reason: {1}"
+msgstr "منح رتبة {name} للمستخدم {0}. السبب: {1}"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Support"
+msgstr "رئيس الدعم"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Trust & Safety"
+msgstr "رئيس الثقة والأمان"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Heads and above"
+msgstr "الرؤساء فما فوق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Identity check"
+msgstr "التحقق من الهوية"
+
+#: src/interface/admin/parts.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Leadership"
+msgstr "القيادة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Mark a team member as checked once you have seen they are a real adult. Appointed ranks need it. You can't check yourself."
+msgstr "علِّم عضو الفريق بأنه تم التحقق منه بعد أن تتأكد أنه شخص حقيقي بالغ. رتب التعيين تتطلب ذلك. لا يمكنك التحقق من نفسك."
+
+#. placeholder {0}: idUser().trim()
+#. placeholder {1}: idReason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Mark the identity of {0} as checked (18+, real person). Reason: {1}"
+msgstr "تعليم هوية {0} بأنه تم التحقق منها (18+، شخص حقيقي). السبب: {1}"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Members and above"
+msgstr "الأعضاء فما فوق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Messages in 24 hours"
+msgstr "الرسائل خلال 24 ساعة"
+
+#: src/interface/admin/parts.tsx
+msgid "New code from your authenticator app"
+msgstr "رمز جديد من تطبيق المصادقة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "No one holds a team rank yet."
+msgstr "لا أحد يحمل رتبة في الفريق بعد."
+
+#. placeholder {0}: levelName(currentLevel())
+#. placeholder {1}: depts.length ? depts.join(", ") : t`all`
+#. placeholder {2}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Open the panel to: {0}. Departments: {1}. Reason: {2}"
+msgstr "فتح اللوحة لـ: {0}. الأقسام: {1}. السبب: {2}"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Open to"
+msgstr "مفتوحة لـ"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Open to apply"
+msgstr "مفتوحة للتقديم"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Panel access"
+msgstr "الدخول إلى اللوحة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Rank"
+msgstr "الرتبة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Reason (kept in the audit log)"
+msgstr "السبب (يُحفظ في سجل التدقيق)"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Remove the check"
+msgstr "إزالة التحقق"
+
+#. placeholder {0}: idUser().trim()
+#. placeholder {1}: idReason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Remove the identity check of {0}. Reason: {1}"
+msgstr "إزالة التحقق من هوية {0}. السبب: {1}"
+
+#: src/interface/admin/Admin.tsx
+msgid "Reports and safety"
+msgstr "البلاغات والأمان"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Billing"
+msgstr "موظف فوترة أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Bot Reviewer"
+msgstr "مراجع بوتات أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Community Manager"
+msgstr "مدير مجتمع أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Design Reviewer"
+msgstr "مراجع تصاميم أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Discover Reviewer"
+msgstr "مراجع استكشاف أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Moderator"
+msgstr "مشرف أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Reviewer"
+msgstr "مراجع أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Support"
+msgstr "دعم أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Translator"
+msgstr "مترجم أول"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Seniors and above"
+msgstr "الكبار فما فوق"
+
+#: src/interface/admin/parts.tsx
+msgid "Sign in to the admin panel"
+msgstr "تسجيل الدخول إلى لوحة الإدارة"
+
+#: src/interface/admin/Admin.tsx
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: src/interface/admin/parts.tsx
+msgid "Staff"
+msgstr "فريق العمل"
+
+#: src/interface/admin/parts.tsx
+msgid "Support Agent"
+msgstr "موظف دعم"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Take"
+msgstr "سحب"
+
+#. placeholder {0}: userId().trim()
+#. placeholder {1}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Take the rank {name} from {0}. Reason: {1}"
+msgstr "سحب رتبة {name} من المستخدم {0}. السبب: {1}"
+
+#: src/interface/admin/Admin.tsx
+msgid "Team and ranks"
+msgstr "الفريق والرتب"
+
+#: src/interface/admin/parts.tsx
+msgid "Team Lead"
+msgstr "قائد الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Team members"
+msgstr "أعضاء الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Team rank"
+msgstr "رتبة الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "That code did not work or was already used. Wait for the next code and try again."
+msgstr "الرمز غير صحيح أو سبق استخدامه. انتظر الرمز التالي وحاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "That code did not work. Wait for the next code and try again."
+msgstr "الرمز غير صحيح. انتظر الرمز التالي وحاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel could not be reached. Try again."
+msgstr "تعذّر الوصول إلى لوحة الإدارة. حاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet."
+msgstr "لوحة الإدارة غير مفتوحة لرتبتك بعد."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet. The founder opens it rank by rank."
+msgstr "لوحة الإدارة غير مفتوحة لرتبتك بعد. يفتحها المؤسس رتبةً تلو الأخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The change was not made. Try again."
+msgstr "لم يُنفَّذ التغيير. حاول مرة أخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The ladder could not be loaded."
+msgstr "تعذّر تحميل سلّم الرتب."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The numbers could not be loaded."
+msgstr "تعذّر تحميل الأرقام."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The owners and the founder always may. Opening it to a level lets in that rank level and everyone above it; Leadership is never held back by the department choice. Closing it signs everyone else out at once."
+msgstr "يحق للمالكين والمؤسس الدخول دائمًا. فتحها لمستوى ما يسمح بدخول ذلك المستوى ومن فوقه، ولا يُقيِّد اختيارُ الأقسام القيادةَ أبدًا. إغلاقها يُخرج الجميع غيرهم فورًا."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The panel settings could not be loaded."
+msgstr "تعذّر تحميل إعدادات اللوحة."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The rank ladder"
+msgstr "سلّم الرتب"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The server checks every rule again: two-factor authentication, age, identity and time on the team."
+msgstr "يتحقق السيرفر من كل قاعدة مرة أخرى: المصادقة الثنائية والعمر والهوية ومدة البقاء في الفريق."
+
+#. placeholder {0}: sections().find((s) => s.id === current())?.step
+#: src/interface/admin/Admin.tsx
+msgid "This section is being built (plan step {0})."
+msgstr "هذا القسم قيد البناء (الخطوة {0} من الخطة)."
+
+#: src/interface/admin/Admin.tsx
+msgid "Tickets and support"
+msgstr "التذاكر والدعم"
+
+#: src/interface/admin/Admin.tsx
+msgid "Too many wrong codes. Wait 15 minutes, then try again."
+msgstr "رموز خاطئة كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Translation"
+msgstr "الترجمة"
+
+#: src/interface/admin/parts.tsx
+msgid "Translation Lead"
+msgstr "رئيس الترجمة"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial"
+msgstr "تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Bot Reviewer"
+msgstr "مراجع بوتات تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Design Reviewer"
+msgstr "مراجع تصاميم تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Discover Reviewer"
+msgstr "مراجع استكشاف تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Helper"
+msgstr "مساعد تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Moderator"
+msgstr "مشرف تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Translator"
+msgstr "مترجم تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Writer"
+msgstr "كاتب تجريبي"
+
+#: src/interface/admin/Admin.tsx
+msgid "Turn on two-factor authentication (an authenticator app) in your account settings first. Without it the admin panel does not open."
+msgstr "فعِّل المصادقة الثنائية (تطبيق مصادقة) في إعدادات حسابك أولًا. لن تُفتح لوحة الإدارة بدونها."
+
+#: src/interface/admin/Admin.tsx
+msgid "Users"
+msgstr "المستخدمون"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Who may enter the panel"
+msgstr "من يحق له دخول اللوحة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Your rank may not make this change."
+msgstr "رتبتك لا تسمح بهذا التغيير."
+
+#: src/interface/admin/Admin.tsx
+msgid "Your session ended after ten minutes. Sign in again to go on."
+msgstr "انتهت جلستك بعد عشر دقائق. سجّل الدخول مرة أخرى للمتابعة."
+
+#. placeholder {0}: c.members
+#. placeholder {1}: c.counted
+#. placeholder {2}: c.join_burst
+#. placeholder {3}: c.signup_burst
+#: src/interface/admin/badgesView.tsx
+msgid "{0} members, {1} counted, {2} joined in a burst, {3} new accounts"
+msgstr "{0} عضو، احتُسب منهم {1}، وانضم {2} دفعة واحدة، و{3} حسابات جديدة"
+
+#. placeholder {0}: row.reports
+#: src/interface/admin/reviewViews.tsx
+msgid "{0} reports"
+msgstr "{0} بلاغات"
+
+#. placeholder {0}: w.attempts
+#: src/interface/admin/manageViews.tsx
+msgid "{0} tries"
+msgstr "{0} محاولات"
+
+#: src/interface/admin/usersView.tsx
+msgid "3 to 300 characters. They can appeal it."
+msgstr "من 3 إلى 300 حرف. يمكنه الاعتراض عليه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "A message to check"
+msgstr "رسالة للفحص"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "A note for the creator (optional)"
+msgstr "ملاحظة للمصمم (اختيارية)"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "A note for the owner (optional)"
+msgstr "ملاحظة للمالك (اختيارية)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the reporter (optional)"
+msgstr "ملاحظة للمُبلِّغ (اختيارية)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the team"
+msgstr "ملاحظة للفريق"
+
+#. placeholder {0}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "A note on \"{0}\" that only the team sees"
+msgstr "ملاحظة على \"{0}\" لا يراها إلا الفريق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "About (id)"
+msgstr "بخصوص (المعرّف)"
+
+#: src/interface/admin/manageViews.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Account id"
+msgstr "معرّف الحساب"
+
+#: src/interface/admin/serversView.tsx
+msgid "Account id of the new owner (a member of the server)"
+msgstr "معرّف حساب المالك الجديد (عضو في السيرفر)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add a note to the case"
+msgstr "إضافة ملاحظة إلى القضية"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Add a staff note"
+msgstr "إضافة ملاحظة للفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add the note"
+msgstr "أضف الملاحظة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add to the list"
+msgstr "إضافة إلى القائمة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "All badges"
+msgstr "كل الشارات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow a word"
+msgstr "السماح بكلمة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow it (an exception)"
+msgstr "اسمح بها (استثناء)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Also send it by email"
+msgstr "أرسلها بالبريد الإلكتروني أيضًا"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce"
+msgstr "أعلن"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a change to a legal page"
+msgstr "الإعلان عن تغيير في صفحة قانونية"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a policy change"
+msgstr "الإعلان عن تغيير في السياسات"
+
+#. placeholder {0}: who(item.user, item.user_id)
+#. placeholder {1}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer {0} on \"{1}\""
+msgstr "الرد على {0} بخصوص \"{1}\""
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close"
+msgstr "الرد والإغلاق"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close the ticket"
+msgstr "الرد على التذكرة وإغلاقها"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Answer the person reads (3 to 1000 characters)"
+msgstr "الرد الذي يقرؤه الشخص (من 3 إلى 1000 حرف)"
+
+#. placeholder {0}: appeal.decision_note
+#: src/interface/admin/reportsView.tsx
+msgid "Answer: {0}"
+msgstr "الرد: {0}"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal decided"
+msgstr "حُسم الاعتراض"
+
+#. placeholder {0}: appeal.user_id
+#: src/interface/admin/reportsView.tsx
+msgid "Appeal from {0}"
+msgstr "اعتراض من {0}"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applicant"
+msgstr "مقدّم الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applications"
+msgstr "الطلبات"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Approve as the second person"
+msgstr "الموافقة بصفتك الشخص الثاني"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask for changes"
+msgstr "طلب تعديلات"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more"
+msgstr "اطلب المزيد"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more information"
+msgstr "طلب مزيد من المعلومات"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask the owner of {name} for changes"
+msgstr "اطلب من مالك {name} إجراء تعديلات"
+
+#. placeholder {0}: q.requested_by
+#: src/interface/admin/badgesView.tsx
+msgid "asked by {0}"
+msgstr "طلبه {0}"
+
+#: src/interface/admin/usersView.tsx
+msgid "Badge"
+msgstr "الشارة"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Badge applications"
+msgstr "طلبات الشارات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Ban {name}"
+msgstr "حظر {name}"
+
+#: src/interface/admin/labels.ts
+msgid "Ban the account"
+msgstr "حظر الحساب"
+
+#: src/interface/admin/usersView.tsx
+msgid "Banned"
+msgstr "محظور"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Block a word"
+msgstr "حجب كلمة"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity app"
+msgstr "حجب تطبيق النشاط"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity picture"
+msgstr "حجب صورة النشاط"
+
+#. placeholder {0}: L.wordCategory(result.category)
+#: src/interface/admin/reportsView.tsx
+msgid "Blocked: {0}"
+msgstr "محجوبة: {0}"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot id"
+msgstr "معرّف البوت"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot id or owner id"
+msgstr "معرّف البوت أو معرّف المالك"
+
+#: src/interface/admin/labels.ts
+msgid "Bot in Discover"
+msgstr "بوت في الاستكشاف"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Bots to verify"
+msgstr "بوتات تنتظر التوثيق"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back"
+msgstr "أعِده"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back as a creator"
+msgstr "إعادته صانعَ محتوى"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Change the case"
+msgstr "تغيير القضية"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Changes asked for"
+msgstr "طُلبت تعديلات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Check"
+msgstr "افحص"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Check the chain"
+msgstr "افحص السلسلة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Checks now"
+msgstr "الفحوص الآن"
+
+#: src/interface/admin/labels.ts
+msgid "Clear the activity"
+msgstr "مسح النشاط"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Close the ticket"
+msgstr "إغلاق التذكرة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Community badges are held when a server grew too fast (many joins or new accounts at once). Look at the server, then release or refuse."
+msgstr "تُحجز شارات المجتمع حين ينمو السيرفر بسرعة كبيرة (انضمام كثيرين أو حسابات جديدة دفعة واحدة). راجع السيرفر ثم أفرج عن الشارة أو ارفضها."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare now"
+msgstr "قارن الآن"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare with the payment provider"
+msgstr "المقارنة مع مزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Content creator"
+msgstr "صانع محتوى"
+
+#: src/interface/admin/manageViews.tsx
+msgid "days"
+msgstr "يومًا"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "Decide on {0}"
+msgstr "البتّ في {0}"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decision"
+msgstr "القرار"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decisions"
+msgstr "القرارات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Decisions about this account"
+msgstr "القرارات بشأن هذا الحساب"
+
+#: src/interface/admin/usersView.tsx
+msgid "Delete the account"
+msgstr "حذف الحساب"
+
+#: src/interface/admin/botsView.tsx
+msgid "Delete the bot"
+msgstr "حذف البوت"
+
+#: src/interface/admin/serversView.tsx
+msgid "Delete the server"
+msgstr "حذف السيرفر"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deleted"
+msgstr "محذوف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deletion"
+msgstr "الحذف"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver"
+msgstr "سلّمه"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver the order again"
+msgstr "تسليم الطلب مرة أخرى"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Design name or id"
+msgstr "اسم التصميم أو معرّفه"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Designs to review"
+msgstr "تصاميم تنتظر المراجعة"
+
+#. placeholder {0}: b.username ?? b.id
+#: src/interface/admin/botsView.tsx
+msgid "Disable {0}. A case is opened and the owner can appeal."
+msgstr "تعطيل {0}. تُفتح قضية ويمكن للمالك الاعتراض."
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Disable the bot"
+msgstr "تعطيل البوت"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Discover requests"
+msgstr "طلبات الاستكشاف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Email confirmed"
+msgstr "البريد مؤكَّد"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "End every session of @{0}"
+msgstr "إنهاء كل جلسات @{0}"
+
+#: src/interface/admin/serversView.tsx
+msgid "End the partnership"
+msgstr "إنهاء الشراكة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Every step"
+msgstr "كل خطوة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everyone is told in the app. Change the page itself on the website first."
+msgstr "يُبلَّغ الجميع داخل التطبيق. عدّل الصفحة نفسها على الموقع أولًا."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everything matches."
+msgstr "كل شيء مطابق."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Failed (24 h / 7 days)"
+msgstr "فشل (24 ساعة / 7 أيام)"
+
+#. placeholder {0}: s.webhooks_failed
+#. placeholder {1}: s.open_issues
+#: src/interface/admin/manageViews.tsx
+msgid "Failed webhooks: {0} · open issues: {1}"
+msgstr "أحداث دفع فاشلة: {0} · مشكلات مفتوحة: {1}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Feature it"
+msgstr "ميّزه"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Find a person to make a creator"
+msgstr "ابحث عن شخص لتجعله صانع محتوى"
+
+#: src/interface/admin/badgesView.tsx
+msgid "First approval"
+msgstr "الموافقة الأولى"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "For how many days (1 to 365)"
+msgstr "لكم يوم (من 1 إلى 365)"
+
+#: src/interface/admin/labels.ts
+msgid "Frame"
+msgstr "إطار"
+
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge"
+msgstr "منح شارة"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge to @{0}"
+msgstr "منح شارة إلى @{0}"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Give the second approval"
+msgstr "إعطاء الموافقة الثانية"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give the server to another owner"
+msgstr "نقل السيرفر إلى مالك آخر"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give to another owner"
+msgstr "انقله إلى مالك آخر"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Handled by"
+msgstr "يتولاها"
+
+#: src/interface/admin/labels.ts
+msgid "Harassment"
+msgstr "التحرش"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Held community badges"
+msgstr "شارات المجتمع المحجوزة"
+
+#: src/interface/admin/labels.ts
+msgid "Idea"
+msgstr "فكرة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Important"
+msgstr "مهم"
+
+#: src/interface/admin/manageViews.tsx
+msgid "in force"
+msgstr "نافذ"
+
+#: src/interface/admin/manageViews.tsx
+msgid "In force after"
+msgstr "يسري بعد"
+
+#. placeholder {0}: item.in_reply_to
+#: src/interface/admin/ticketsView.tsx
+msgid "In reply to: {0}"
+msgstr "ردًا على: {0}"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "In servers"
+msgstr "في السيرفرات"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Information"
+msgstr "معلومة"
+
+#: src/interface/admin/labels.ts
+msgid "Intellectual property"
+msgstr "الملكية الفكرية"
+
+#: src/interface/admin/botsView.tsx
+msgid "Interactions address"
+msgstr "عنوان التفاعلات"
+
+#: src/interface/admin/kit.tsx
+msgid "It is not there any more."
+msgstr "لم يعد موجودًا."
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Keep @{0}: stop the deletion the team asked for"
+msgstr "الإبقاء على @{0}: إيقاف الحذف الذي طلبه الفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Keep the decision"
+msgstr "الإبقاء على القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Kept"
+msgstr "أُبقي عليه"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go"
+msgstr "اتركها"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go of the ticket"
+msgstr "التخلي عن التذكرة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Link (optional, https)"
+msgstr "الرابط (اختياري، https)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "List it"
+msgstr "أدرجه"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "List it in Discover"
+msgstr "إدراجه في الاستكشاف"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Look for orders that do not match"
+msgstr "البحث عن طلبات غير متطابقة"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Make a creator"
+msgstr "اجعله صانع محتوى"
+
+#: src/interface/admin/serversView.tsx
+msgid "Mark as 18+"
+msgstr "وسم بـ +18"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Met"
+msgstr "مستوفى"
+
+#: src/interface/admin/labels.ts
+msgid "Misleading app"
+msgstr "تطبيق مضلِّل"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Mismatches"
+msgstr "عدم التطابق"
+
+#. placeholder {0}: s.mode
+#: src/interface/admin/manageViews.tsx
+msgid "Mode: {0}"
+msgstr "الوضع: {0}"
+
+#: src/interface/admin/labels.ts
+msgid "More information asked"
+msgstr "طُلب مزيد من المعلومات"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Most refused this week"
+msgstr "الأكثر رفضًا هذا الأسبوع"
+
+#: src/interface/admin/usersView.tsx
+msgid "Name, @username or account id"
+msgstr "الاسم أو @اسم المستخدم أو معرّف الحساب"
+
+#: src/interface/admin/manageViews.tsx
+msgid "New notice"
+msgstr "إشعار جديد"
+
+#: src/interface/admin/usersView.tsx
+msgid "No account found."
+msgstr "لم يُعثر على حساب."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No appeals here."
+msgstr "لا اعتراضات هنا."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No applications here."
+msgstr "لا طلبات هنا."
+
+#: src/interface/admin/usersView.tsx
+msgid "No badges given by the team."
+msgstr "لا شارات منحها الفريق."
+
+#: src/interface/admin/botsView.tsx
+msgid "No bot found."
+msgstr "لم يُعثر على بوت."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No cases here."
+msgstr "لا قضايا هنا."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No creators yet."
+msgstr "لا صنّاع محتوى بعد."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No design found."
+msgstr "لم يُعثر على تصميم."
+
+#: src/interface/admin/manageViews.tsx
+msgid "No notices yet."
+msgstr "لا إشعارات بعد."
+
+#: src/interface/admin/botsView.tsx
+msgid "No requests here."
+msgstr "لا طلبات هنا."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No requests."
+msgstr "لا طلبات."
+
+#: src/interface/admin/serversView.tsx
+msgid "No server found."
+msgstr "لم يُعثر على سيرفر."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "No tickets here."
+msgstr "لا تذاكر هنا."
+
+#: src/interface/admin/labels.ts
+msgid "No violation"
+msgstr "لا مخالفة"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Nobody yet"
+msgstr "لا أحد بعد"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Not blocked"
+msgstr "غير محجوبة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not met"
+msgstr "غير مستوفى"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Not ready"
+msgstr "غير جاهز"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not yours to review"
+msgstr "ليس لك أن تراجعه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Note for the applicant"
+msgstr "ملاحظة لمقدّم الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Nothing is held."
+msgstr "لا شيء محجوز."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Nothing is waiting for Discover."
+msgstr "لا شيء ينتظر الاستكشاف."
+
+#: src/interface/admin/kit.tsx
+msgid "Nothing to change: it is like that already."
+msgstr "لا شيء لتغييره: هو كذلك أصلًا."
+
+#: src/interface/admin/manageViews.tsx
+msgid "One person"
+msgstr "شخص واحد"
+
+#: src/interface/admin/botsView.tsx
+msgid "Open a bot to see it."
+msgstr "افتح بوتًا لتراه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open a case to read it and decide."
+msgstr "افتح قضية لتقرأها وتبتّ فيها."
+
+#: src/interface/admin/serversView.tsx
+msgid "Open a server to see it."
+msgstr "افتح سيرفرًا لتراه."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open a ticket to read and answer it."
+msgstr "افتح تذكرة لتقرأها وترد عليها."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open again"
+msgstr "افتحها مجددًا"
+
+#: src/interface/admin/usersView.tsx
+msgid "Open an account to see it."
+msgstr "افتح حسابًا لتراه."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Open an application to review it."
+msgstr "افتح طلبًا لتراجعه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open cases"
+msgstr "القضايا المفتوحة"
+
+#: src/interface/admin/usersView.tsx
+msgid "Open sessions"
+msgstr "الجلسات المفتوحة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open the ticket again"
+msgstr "إعادة فتح التذكرة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Opened"
+msgstr "فُتحت"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Orders"
+msgstr "طلبات الشراء"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn it"
+msgstr "ألغِه"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn the decision"
+msgstr "إلغاء القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Overturned"
+msgstr "أُلغي"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Payment events"
+msgstr "أحداث الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Personal information"
+msgstr "معلومات شخصية"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Policy changes"
+msgstr "تغييرات السياسات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Protected"
+msgstr "محمي"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Publish it"
+msgstr "انشره"
+
+#: src/interface/admin/kit.tsx
+msgid "Reason (optional, kept in the audit log)"
+msgstr "السبب (اختياري، يُحفظ في سجل التدقيق)"
+
+#: src/interface/admin/botsView.tsx
+msgid "Reason the owner reads"
+msgstr "السبب الذي يقرؤه المالك"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Reason the person reads"
+msgstr "السبب الذي يقرؤه الشخص"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Reasons (1 to 5)"
+msgstr "الأسباب (من 1 إلى 5)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund"
+msgstr "استرداد"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund the order"
+msgstr "استرداد مبلغ الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Refuse the badge"
+msgstr "رفض الشارة"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "Refuse the request"
+msgstr "رفض الطلب"
+
+#: src/interface/admin/botsView.tsx
+msgid "Refuse verification for {name}"
+msgstr "رفض توثيق {name}"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refused (24 h / 7 days)"
+msgstr "مرفوض (24 ساعة / 7 أيام)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Reject it"
+msgstr "ارفضه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release"
+msgstr "أفرج عنها"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release the badge"
+msgstr "الإفراج عن الشارة"
+
+#: src/interface/admin/labels.ts
+msgid "Released"
+msgstr "أُفرج عنها"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Remove from the list"
+msgstr "إزالة من القائمة"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Remove it from Discover"
+msgstr "إزالته من الاستكشاف"
+
+#: src/interface/admin/serversView.tsx
+msgid "Remove the 18+ mark"
+msgstr "إزالة وسم +18"
+
+#: src/interface/admin/labels.ts
+msgid "Remove the message"
+msgstr "حذف الرسالة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Reporters"
+msgstr "المُبلِّغون"
+
+#: src/interface/admin/serversView.tsx
+msgid "Reports about it"
+msgstr "البلاغات عنه"
+
+#: src/interface/admin/usersView.tsx
+msgid "Reports about them"
+msgstr "البلاغات عنه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Retired"
+msgstr "متقاعدة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Rule"
+msgstr "القاعدة"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Schedule @{0} for deletion. The account is switched off now and deleted after the waiting time."
+msgstr "جدولة حذف @{0}. يُعطَّل الحساب الآن ويُحذف بعد فترة الانتظار."
+
+#: src/interface/admin/usersView.tsx
+msgid "Scheduled"
+msgstr "مجدول"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Send a notice to everyone"
+msgstr "إرسال إشعار إلى الجميع"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Send a notice to one person"
+msgstr "إرسال إشعار إلى شخص واحد"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Send the answer"
+msgstr "أرسل الرد"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server id"
+msgstr "معرّف السيرفر"
+
+#: src/interface/admin/labels.ts
+msgid "Server in Discover"
+msgstr "سيرفر في الاستكشاف"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server name or id"
+msgstr "اسم السيرفر أو معرّفه"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Sessions ended by the team"
+msgstr "جلسات أنهاها الفريق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Shown"
+msgstr "معروض"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Shown for"
+msgstr "يُعرض لمدة"
+
+#: src/interface/admin/usersView.tsx
+msgid "Sign out everywhere"
+msgstr "تسجيل الخروج من كل مكان"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Some badges need two people: one asks, another approves. You can't approve your own request."
+msgstr "بعض الشارات تحتاج إلى شخصين: أحدهما يطلب والآخر يوافق. لا يمكنك الموافقة على طلبك أنت."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Staff note"
+msgstr "ملاحظة للفريق"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Start the review"
+msgstr "ابدأ المراجعة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Steps so far"
+msgstr "الخطوات حتى الآن"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Stop featuring"
+msgstr "أوقف التمييز"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Stop featuring it"
+msgstr "إيقاف تمييزه"
+
+#: src/interface/admin/usersView.tsx
+msgid "Stop the deletion"
+msgstr "إيقاف الحذف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspend {name}"
+msgstr "تعليق {name}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend as a creator"
+msgstr "تعليقه صانعَ محتوى"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend it"
+msgstr "علّقه"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the account"
+msgstr "تعليق الحساب"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the creator"
+msgstr "تعليق صانع المحتوى"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the design"
+msgstr "تعليق التصميم"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspended until"
+msgstr "معلَّق حتى"
+
+#: src/interface/admin/usersView.tsx
+msgid "Take a badge"
+msgstr "سحب شارة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Take a decision"
+msgstr "اتخاذ قرار"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/reviewViews.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Take it"
+msgstr "تولَّها"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Take the application"
+msgstr "تولّي الطلب"
+
+#. placeholder {0}: current ?? ""
+#. placeholder {1}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Take the badge {0} from @{1}"
+msgstr "سحب الشارة {0} من @{1}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Take the creator status"
+msgstr "سحب صفة صانع المحتوى"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Take the ticket"
+msgstr "تولّي التذكرة"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/serversView.tsx
+msgid "Take the Verified mark"
+msgstr "سحب علامة التوثيق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "test"
+msgstr "تجريبي"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is refused: the decision stays"
+msgstr "رُفض الاعتراض: يبقى القرار"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is right: the decision is undone"
+msgstr "الاعتراض محق: يُلغى القرار"
+
+#. placeholder {0}: result.first_bad_seq
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is broken at record #{0}."
+msgstr "السلسلة مكسورة عند السجل رقم #{0}."
+
+#. placeholder {0}: result.checked
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is whole: {0} records checked."
+msgstr "السلسلة سليمة: فُحص {0} سجلًا."
+
+#: src/interface/admin/manageViews.tsx
+#: src/interface/admin/reportsView.tsx
+msgid "The check did not work."
+msgstr "لم ينجح الفحص."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "The design"
+msgstr "التصميم"
+
+#: src/interface/admin/kit.tsx
+msgid "The server refused this change as it is."
+msgstr "رفض السيرفر هذا التغيير بصيغته الحالية."
+
+#: src/interface/admin/kit.tsx
+msgid "This change is above what you may do."
+msgstr "هذا التغيير فوق صلاحياتك."
+
+#: src/interface/admin/kit.tsx
+msgid "This could not be loaded. Try again."
+msgstr "تعذّر التحميل. حاول مرة أخرى."
+
+#: src/interface/admin/waitingView.tsx
+msgid "Tickets waiting for an answer"
+msgstr "تذاكر تنتظر ردًا"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Try a text"
+msgstr "جرّب نصًا"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Try the event again"
+msgstr "إعادة محاولة الحدث"
+
+#: src/interface/admin/usersView.tsx
+msgid "Two-factor"
+msgstr "التحقق بخطوتين"
+
+#: src/interface/admin/labels.ts
+msgid "Underage"
+msgstr "دون السن القانونية"
+
+#: src/interface/admin/usersView.tsx
+msgid "Undo a decision"
+msgstr "التراجع عن قرار"
+
+#. placeholder {0}: L.actionKind(action.kind)
+#: src/interface/admin/usersView.tsx
+msgid "Undo: {0}"
+msgstr "تراجع: {0}"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Undone"
+msgstr "تم التراجع"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verification requests"
+msgstr "طلبات التوثيق"
+
+#: src/interface/admin/serversView.tsx
+msgid "Verified and Partner are given only by approving an application, in Badges and programs."
+msgstr "لا تُمنح علامتا «موثَّق» و«شريك» إلا بالموافقة على طلب، في قسم الشارات والبرامج."
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify"
+msgstr "وثّقه"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify {name}"
+msgstr "توثيق {name}"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify the bot"
+msgstr "توثيق البوت"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Waiting for a second person"
+msgstr "بانتظار شخص ثانٍ"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Waiting for an answer"
+msgstr "بانتظار رد"
+
+#: src/interface/admin/labels.ts
+msgid "Waiting for more information"
+msgstr "بانتظار مزيد من المعلومات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn"
+msgstr "حذّره"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn {name}"
+msgstr "تحذير {name}"
+
+#: src/interface/admin/manageViews.tsx
+msgid "What changed"
+msgstr "ما الذي تغيّر"
+
+#: src/interface/admin/botsView.tsx
+msgid "What the owner should know (3 to 300 characters)"
+msgstr "ما يجب أن يعرفه المالك (من 3 إلى 300 حرف)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "What the reporter should send (they read this)"
+msgstr "ما يجب أن يرسله المُبلِّغ (سيقرأ هذا)"
+
+#: src/interface/admin/usersView.tsx
+msgid "Which rule was broken"
+msgstr "أي قاعدة خُرقت"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Who (account id)"
+msgstr "مَن (معرّف الحساب)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Why (the creator reads it, 3 to 300 characters)"
+msgstr "السبب (يقرؤه المصمم، من 3 إلى 300 حرف)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Why (the owner reads it, 3 to 300 characters)"
+msgstr "السبب (يقرؤه المالك، من 3 إلى 300 حرف)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Withdraw the announcement"
+msgstr "سحب الإعلان"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Withdraw the notice"
+msgstr "سحب الإشعار"
+
+#: src/interface/admin/labels.ts
+msgid "Withdrawn by staff"
+msgstr "سحبه الفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Word or phrase (* for any letters)"
+msgstr "كلمة أو عبارة (* لأي أحرف)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong change codes"
+msgstr "رموز تغيير خاطئة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong sign-in codes"
+msgstr "رموز دخول خاطئة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Your answer or note"
+msgstr "ردك أو ملاحظتك"
+
+#: src/interface/admin/kit.tsx
+#: src/interface/admin/manageViews.tsx
+msgid "Your rank may not see this."
+msgstr "رتبتك لا تسمح برؤية هذا."
+
+#: src/interface/admin/kit.tsx
+msgid "No answer came back: the change may have been made. Close this and check before doing it again."
+msgstr "لم يصل أي رد: ربما نُفِّذ التغيير. أغلق هذه النافذة وتحقّق قبل أن تعيده."
+
+#: src/interface/admin/usersView.tsx
+msgid "A staff or protected account: no warning, suspension or ban can be given here. A rank is taken away in Team and ranks."
+msgstr "حساب من الفريق أو حساب محمي: لا يمكن إعطاؤه تحذيراً أو إيقافاً أو حظراً من هنا. تُسحب الرتبة من قسم الفريق والرتب."
+
+#: src/interface/admin/labels.ts
+msgid "Local test"
+msgstr "تجربة محلية"
+
+#: src/interface/admin/labels.ts
+msgid "Test payments (no real money)"
+msgstr "مدفوعات تجريبية (بلا مال حقيقي)"
+
+#: src/interface/admin/labels.ts
+msgid "Ready, checkout closed"
+msgstr "جاهز، والشراء مغلق"
+
+#: src/interface/admin/labels.ts
+msgid "Real payments"
+msgstr "مدفوعات حقيقية"
+
+#: src/interface/admin/labels.ts
+msgid "Built with real payments"
+msgstr "مبني مع المدفوعات الحقيقية"
+
+#: src/interface/admin/labels.ts
+msgid "Checkout switched on at the provider"
+msgstr "الشراء مفعّل لدى مزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "The founder's activation value"
+msgstr "قيمة التفعيل الخاصة بالمؤسس"
+
+#: src/interface/admin/labels.ts
+msgid "Secure addresses (https)"
+msgstr "عناوين آمنة (https)"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the terms of service"
+msgstr "رابط شروط الخدمة"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the privacy policy"
+msgstr "رابط سياسة الخصوصية"
+
+#: src/interface/admin/labels.ts
+msgid "No test address of the provider"
+msgstr "لا عنوان تجريبي لمزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Needs the buyer"
+msgstr "بانتظار المشتري"
+
+#: src/interface/admin/labels.ts
+msgid "Being processed"
+msgstr "قيد المعالجة"
+
+#: src/interface/admin/labels.ts
+msgid "Not delivered"
+msgstr "لم يُسلَّم"
+
+#: src/interface/admin/labels.ts
+msgid "Being delivered"
+msgstr "قيد التسليم"
+
+#: src/interface/admin/labels.ts
+msgid "Delivered"
+msgstr "سُلِّم"
+
+#: src/interface/admin/labels.ts
+msgid "Delivery failed"
+msgstr "فشل التسليم"
+
+#: src/interface/admin/labels.ts
+msgid "Order started"
+msgstr "بدأ الطلب"
+
+#: src/interface/admin/labels.ts
+msgid "Payment pending"
+msgstr "الدفع معلّق"
+
+#: src/interface/admin
+msgid ", in the app"
+msgstr "، داخل التطبيق"
+
+#: src/interface/admin
+msgid ", in the app and by email"
+msgstr "، داخل التطبيق وبالبريد الإلكتروني"
+
+#: src/interface/admin
+msgid "\"{0}\" to {audience}, shown for {1} days"
+msgstr "«{0}» إلى {audience}، يظهر لمدة {1} يوم"
+
+#: src/interface/admin
+msgid "(no text yet)"
+msgstr "(لا نص بعد)"
+
+#: src/interface/admin
+msgid "(no title yet)"
+msgstr "(لا عنوان بعد)"
+
+#: src/interface/admin
+msgid "{0} members"
+msgstr "{0} عضو"
+
+#: src/interface/admin
+msgid "{0} of {1} met"
+msgstr "تحقق {0} من {1}"
+
+#: src/interface/admin
+msgid "{0} this week"
+msgstr "{0} هذا الأسبوع"
+
+#: src/interface/admin
+msgid "{by} changed the kind to {0}"
+msgstr "غيّر {by} النوع إلى {0}"
+
+#: src/interface/admin
+msgid "{by} closed the ticket"
+msgstr "أغلق {by} التذكرة"
+
+#: src/interface/admin
+msgid "{by} let go of the ticket"
+msgstr "ترك {by} التذكرة"
+
+#: src/interface/admin
+msgid "{by} opened the ticket again"
+msgstr "أعاد {by} فتح التذكرة"
+
+#: src/interface/admin
+msgid "{by} set the priority to {0}"
+msgstr "جعل {by} الأولوية {0}"
+
+#: src/interface/admin
+msgid "{by} took the ticket"
+msgstr "تولّى {by} التذكرة"
+
+#: src/interface/admin
+msgid "@{0}: {words}"
+msgstr "@{0}: {words}"
+
+#: src/interface/admin
+msgid "26 letters and digits, from their page in the panel."
+msgstr "26 حرفًا ورقمًا، من صفحته في اللوحة."
+
+#: src/interface/admin
+msgid "A link must start with https://"
+msgstr "يجب أن يبدأ الرابط بـ https://"
+
+#: src/interface/admin
+msgid "A link must start with https:// and have no spaces."
+msgstr "يجب أن يبدأ الرابط بـ https:// وألا يحتوي على مسافات."
+
+#: src/interface/admin
+msgid "A message from the team"
+msgstr "رسالة من الفريق"
+
+#: src/interface/admin
+msgid "A note for the team only"
+msgstr "ملاحظة للفريق فقط"
+
+#: src/interface/admin
+msgid "A second person from the team gives the second approval."
+msgstr "يمنح شخص ثانٍ من الفريق الموافقة الثانية."
+
+#: src/interface/admin
+msgid "Account made"
+msgstr "إنشاء الحساب"
+
+#: src/interface/admin
+msgid "Active days"
+msgstr "أيام النشاط"
+
+#: src/interface/admin
+msgid "Active members each week"
+msgstr "الأعضاء النشطون كل أسبوع"
+
+#: src/interface/admin
+msgid "Add a saved reply"
+msgstr "إضافة رد محفوظ"
+
+#: src/interface/admin
+msgid "Adult channels, if any, are marked 18+"
+msgstr "القنوات المخصصة للبالغين، إن وُجدت، معلَّمة بـ 18+"
+
+#: src/interface/admin
+msgid "Adult content only in 18+ channels"
+msgstr "محتوى البالغين في قنوات 18+ فقط"
+
+#: src/interface/admin
+msgid "Age in days"
+msgstr "العمر بالأيام"
+
+#: src/interface/admin
+msgid "Age of the bot in days"
+msgstr "عمر البوت بالأيام"
+
+#: src/interface/admin
+msgid "Already has an account"
+msgstr "لديه حساب بالفعل"
+
+#: src/interface/admin
+msgid "Analytics"
+msgstr "الإحصاءات"
+
+#: src/interface/admin
+msgid "Answer the person"
+msgstr "الرد على الشخص"
+
+#: src/interface/admin
+msgid "Answers the team uses often. They are inserted into the answer box, where they can be changed before sending."
+msgstr "ردود يستخدمها الفريق كثيرًا. تُدرَج في مربع الرد، ويمكن تعديلها قبل الإرسال."
+
+#: src/interface/admin
+msgid "Anyone may add it"
+msgstr "يمكن لأي شخص إضافته"
+
+#: src/interface/admin
+msgid "Anyone may add it to a server"
+msgstr "يمكن لأي شخص إضافته إلى سيرفر"
+
+#: src/interface/admin
+msgid "Approved privileged intents"
+msgstr "الصلاحيات المميزة الموافق عليها"
+
+#: src/interface/admin
+msgid "As members see it"
+msgstr "كما يراه الأعضاء"
+
+#: src/interface/admin
+msgid "As people see it"
+msgstr "كما يراه الناس"
+
+#: src/interface/admin
+msgid "Asked"
+msgstr "تاريخ الطلب"
+
+#: src/interface/admin
+msgid "Back to Zrzur"
+msgstr "العودة إلى زرزور"
+
+#: src/interface/admin
+msgid "Ban for good"
+msgstr "حظر نهائي"
+
+#: src/interface/admin
+msgid "Before you decide"
+msgstr "قبل أن تقرر"
+
+#: src/interface/admin
+msgid "Bot name, bot id or owner id"
+msgstr "اسم البوت أو معرّفه أو معرّف مالكه"
+
+#: src/interface/admin
+msgid "By email"
+msgstr "بالبريد الإلكتروني"
+
+#: src/interface/admin
+msgid "Change {0}: {names}"
+msgstr "تعديل {0}: {names}"
+
+#: src/interface/admin
+msgid "Change a saved reply"
+msgstr "تعديل رد محفوظ"
+
+#: src/interface/admin
+msgid "Change the account's profile"
+msgstr "تعديل الملف الشخصي للحساب"
+
+#: src/interface/admin
+msgid "Change the bot"
+msgstr "تعديل البوت"
+
+#: src/interface/admin
+msgid "Change the kind"
+msgstr "تغيير النوع"
+
+#: src/interface/admin
+msgid "Change the priority"
+msgstr "تغيير الأولوية"
+
+#: src/interface/admin
+msgid "Change the saved reply"
+msgstr "تعديل الرد المحفوظ"
+
+#: src/interface/admin
+msgid "Change the server"
+msgstr "تعديل السيرفر"
+
+#: src/interface/admin
+msgid "Changed"
+msgstr "آخر تعديل"
+
+#: src/interface/admin
+msgid "Channels ({0})"
+msgstr "القنوات ({0})"
+
+#: src/interface/admin
+msgid "Commands ({0})"
+msgstr "الأوامر ({0})"
+
+#: src/interface/admin
+msgid "Confirm an account change"
+msgstr "تأكيد تغيير في الحساب"
+
+#: src/interface/admin
+msgid "Confirm deleting the account"
+msgstr "تأكيد حذف الحساب"
+
+#: src/interface/admin
+msgid "Confirm the account"
+msgstr "تأكيد الحساب"
+
+#: src/interface/admin
+msgid "Confirmed email"
+msgstr "بريد إلكتروني مؤكَّد"
+
+#: src/interface/admin
+msgid "Ctrl+Enter sends"
+msgstr "Ctrl+Enter للإرسال"
+
+#: src/interface/admin
+msgid "Daily work"
+msgstr "العمل اليومي"
+
+#: src/interface/admin
+msgid "Decision note"
+msgstr "ملاحظة القرار"
+
+#: src/interface/admin
+msgid "Description (empty removes it)"
+msgstr "الوصف (تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Description (up to 2000)"
+msgstr "الوصف (حتى 2000)"
+
+#: src/interface/admin
+msgid "Designed"
+msgstr "المصمَّمة"
+
+#: src/interface/admin
+msgid "Designed (HTML) and plain text"
+msgstr "مصمَّمة (HTML) ونص عادي"
+
+#: src/interface/admin
+msgid "Display name (empty removes it)"
+msgstr "الاسم المعروض (تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Display name (up to 32; empty uses the username)"
+msgstr "الاسم المعروض (حتى 32؛ عند تركه فارغًا يُستخدم اسم المستخدم)"
+
+#: src/interface/admin
+msgid "display name to \"{0}\""
+msgstr "الاسم المعروض إلى «{0}»"
+
+#: src/interface/admin
+msgid "Earlier requests"
+msgstr "الطلبات السابقة"
+
+#: src/interface/admin
+msgid "Email sending"
+msgstr "إرسال البريد"
+
+#: src/interface/admin
+msgid "Emails"
+msgstr "رسائل البريد"
+
+#: src/interface/admin
+msgid "Every change is written to the audit log with your reason. The bot's owner sees the new values at once."
+msgstr "يُسجَّل كل تعديل في سجل التدقيق مع سببك. يرى مالك البوت القيم الجديدة فورًا."
+
+#: src/interface/admin
+msgid "Every kind"
+msgstr "كل الأنواع"
+
+#: src/interface/admin
+msgid "Every priority"
+msgstr "كل الأولويات"
+
+#: src/interface/admin
+msgid "Every privileged intent it asks for is needed for what it does"
+msgstr "كل صلاحية مميزة يطلبها ضرورية لما يقوم به"
+
+#: src/interface/admin
+msgid "everyone, in the app"
+msgstr "الجميع، داخل التطبيق"
+
+#: src/interface/admin
+msgid "Exception"
+msgstr "استثناء"
+
+#: src/interface/admin
+msgid "Facts"
+msgstr "المعلومات"
+
+#: src/interface/admin
+msgid "Failed today"
+msgstr "فشل اليوم"
+
+#: src/interface/admin
+msgid "Featured"
+msgstr "مميَّز"
+
+#: src/interface/admin
+msgid "Fill in the title and text in every language (the dot turns green)."
+msgstr "املأ العنوان والنص بكل لغة (تصبح النقطة خضراء)."
+
+#: src/interface/admin
+msgid "Followers"
+msgstr "المتابعون"
+
+#: src/interface/admin
+msgid "For profiles that break the rules. Every change needs a reason and is written to the audit log."
+msgstr "للملفات الشخصية المخالفة للقواعد. يحتاج كل تعديل إلى سبب ويُسجَّل في سجل التدقيق."
+
+#: src/interface/admin
+msgid "Formats"
+msgstr "الصيغ"
+
+#: src/interface/admin
+msgid "Given"
+msgstr "مُقدَّم"
+
+#: src/interface/admin
+msgid "Goes to"
+msgstr "يذهب إلى"
+
+#: src/interface/admin
+msgid "How it arrives"
+msgstr "كيف يصل"
+
+#: src/interface/admin
+msgid "How it shows"
+msgstr "كيف يظهر"
+
+#: src/interface/admin
+msgid "How it will look on Discover"
+msgstr "كيف سيبدو في الاكتشاف"
+
+#: src/interface/admin
+msgid "In {0} servers"
+msgstr "في {0} سيرفر"
+
+#: src/interface/admin
+msgid "In good standing"
+msgstr "في وضع جيد"
+
+#: src/interface/admin
+msgid "In reply to the official message:"
+msgstr "ردًا على الرسالة الرسمية:"
+
+#: src/interface/admin
+msgid "In the app"
+msgstr "داخل التطبيق"
+
+#: src/interface/admin
+msgid "Insert a saved reply"
+msgstr "إدراج رد محفوظ"
+
+#: src/interface/admin
+msgid "Intents approved"
+msgstr "الصلاحيات الموافق عليها"
+
+#: src/interface/admin
+msgid "Intents turned on"
+msgstr "الصلاحيات المفعَّلة"
+
+#: src/interface/admin
+msgid "It is the creator's own work, or the rights they named cover it"
+msgstr "العمل من إنتاج المصمم نفسه، أو تغطيه الحقوق التي ذكرها"
+
+#: src/interface/admin
+msgid "It looks right at every size it is shown"
+msgstr "يبدو سليمًا بكل الأحجام التي يُعرض بها"
+
+#: src/interface/admin
+msgid "It never asked to be verified."
+msgstr "لم يطلب التوثيق قط."
+
+#: src/interface/admin
+msgid "It still exists"
+msgstr "ما زال موجودًا"
+
+#: src/interface/admin
+msgid "Its profile"
+msgstr "ملفه الشخصي"
+
+#: src/interface/admin
+msgid "Kept for 90 days. Addresses are partly hidden; what the email said and its links are never kept."
+msgstr "يُحفظ 90 يومًا. العناوين مخفية جزئيًا؛ ولا يُحفظ نص الرسالة ولا روابطها أبدًا."
+
+#: src/interface/admin
+msgid "Last change"
+msgstr "آخر تعديل"
+
+#: src/interface/admin
+msgid "Last decision"
+msgstr "آخر قرار"
+
+#: src/interface/admin
+msgid "Last failure"
+msgstr "آخر فشل"
+
+#: src/interface/admin
+msgid "Last review note"
+msgstr "آخر ملاحظة مراجعة"
+
+#: src/interface/admin
+msgid "Links (https only; empty removes it)"
+msgstr "الروابط (https فقط؛ تركه فارغًا يحذفه)"
+
+#: src/interface/admin
+msgid "Links open in a new tab, without telling the site where you came from."
+msgstr "تُفتح الروابط في علامة تبويب جديدة، دون إخبار الموقع من أين أتيت."
+
+#: src/interface/admin
+msgid "Links the owner gave"
+msgstr "الروابط التي قدّمها المالك"
+
+#: src/interface/admin
+msgid "Links they gave"
+msgstr "الروابط المقدَّمة"
+
+#: src/interface/admin
+msgid "Made"
+msgstr "تاريخ الإنشاء"
+
+#: src/interface/admin
+msgid "Marked 18+"
+msgstr "معلَّم 18+"
+
+#: src/interface/admin
+msgid "Marks"
+msgstr "العلامات"
+
+#: src/interface/admin
+msgid "Members or servers"
+msgstr "الأعضاء أو السيرفرات"
+
+#: src/interface/admin
+msgid "Members who stay (percent)"
+msgstr "الأعضاء الباقون (نسبة مئوية)"
+
+#: src/interface/admin
+msgid "Messages to people"
+msgstr "رسائل إلى الناس"
+
+#: src/interface/admin
+msgid "Messages, last 30 days"
+msgstr "الرسائل، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "Mine"
+msgstr "تذاكري"
+
+#: src/interface/admin
+msgid "Missing"
+msgstr "غير مقدَّم"
+
+#: src/interface/admin
+msgid "Name (1 to 32)"
+msgstr "الاسم (من 1 إلى 32)"
+
+#: src/interface/admin
+msgid "Name now"
+msgstr "الاسم الحالي"
+
+#: src/interface/admin
+msgid "New accounts, last 30 days"
+msgstr "الحسابات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New announcement"
+msgstr "إعلان جديد"
+
+#: src/interface/admin
+msgid "New saved reply"
+msgstr "رد محفوظ جديد"
+
+#: src/interface/admin
+msgid "New servers, last 30 days"
+msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New version {0}"
+msgstr "الإصدار الجديد {0}"
+
+#: src/interface/admin
+msgid "New version sent"
+msgstr "أُرسل إصدار جديد"
+
+#: src/interface/admin
+msgid "No account with this id."
+msgstr "لا يوجد حساب بهذا المعرّف."
+
+#: src/interface/admin
+msgid "No description."
+msgstr "لا وصف."
+
+#: src/interface/admin
+msgid "No emails sent yet."
+msgstr "لم تُرسَل أي رسالة بريد بعد."
+
+#: src/interface/admin
+msgid "No links."
+msgstr "لا روابط."
+
+#: src/interface/admin
+msgid "No open reports that should stop it"
+msgstr "لا بلاغات مفتوحة تستوجب إيقافه"
+
+#: src/interface/admin
+msgid "No saved replies yet."
+msgstr "لا ردود محفوظة بعد."
+
+#: src/interface/admin
+msgid "No sudden rush of new members"
+msgstr "لا تدفق مفاجئ لأعضاء جدد"
+
+#: src/interface/admin
+msgid "No tickets."
+msgstr "لا تذاكر."
+
+#: src/interface/admin
+msgid "Nobody on it"
+msgstr "لم يتولَّها أحد"
+
+#: src/interface/admin
+msgid "None named"
+msgstr "لم يُذكر شيء"
+
+#: src/interface/admin
+msgid "not HTTPS"
+msgstr "ليس HTTPS"
+
+#: src/interface/admin
+msgid "Not set up yet"
+msgstr "لم يُجهَّز بعد"
+
+#: src/interface/admin
+msgid "Nothing found. Try a name, a username or an id."
+msgstr "لم يُعثر على شيء. جرّب اسمًا أو اسم مستخدم أو معرّفًا."
+
+#: src/interface/admin
+msgid "Nothing in it breaks the content rules"
+msgstr "لا شيء فيه يخالف قواعد المحتوى"
+
+#: src/interface/admin
+msgid "Nothing written."
+msgstr "لم يُكتب شيء."
+
+#: src/interface/admin
+msgid "Notices"
+msgstr "التنبيهات"
+
+#: src/interface/admin
+msgid "Now and the new version"
+msgstr "الحالي والإصدار الجديد"
+
+#: src/interface/admin
+msgid "On Discover"
+msgstr "في الاكتشاف"
+
+#: src/interface/admin
+msgid "Only the owner and the founder change bots."
+msgstr "لا يعدّل البوتات إلا المالك والمؤسس."
+
+#: src/interface/admin
+msgid "Open the account"
+msgstr "فتح الحساب"
+
+#: src/interface/admin
+msgid "Open the bot"
+msgstr "فتح البوت"
+
+#: src/interface/admin
+msgid "Open the creator"
+msgstr "فتح المصمم"
+
+#: src/interface/admin
+msgid "Open the owner"
+msgstr "فتح المالك"
+
+#: src/interface/admin
+msgid "Open their page"
+msgstr "فتح صفحته"
+
+#: src/interface/admin
+msgid "Owner: change the profile"
+msgstr "المالك: تعديل الملف الشخصي"
+
+#: src/interface/admin
+msgid "Owner: change the server"
+msgstr "المالك: تعديل السيرفر"
+
+#: src/interface/admin
+msgid "Parts by others"
+msgstr "أجزاء من أعمال آخرين"
+
+#: src/interface/admin
+msgid "Parts made with AI"
+msgstr "أجزاء مصنوعة بالذكاء الاصطناعي"
+
+#: src/interface/admin
+msgid "Past the limit of servers for unverified bots, only approved intents stay on."
+msgstr "بعد تجاوز حد السيرفرات للبوتات غير الموثَّقة، تبقى الصلاحيات الموافق عليها فقط مفعَّلة."
+
+#: src/interface/admin
+msgid "Plain text"
+msgstr "نص عادي"
+
+#: src/interface/admin
+msgid "Plain text only"
+msgstr "نص عادي فقط"
+
+#: src/interface/admin
+msgid "Program"
+msgstr "البرنامج"
+
+#: src/interface/admin
+msgid "Published works"
+msgstr "الأعمال المنشورة"
+
+#: src/interface/admin
+msgid "Quality of the work"
+msgstr "جودة العمل"
+
+#: src/interface/admin
+msgid "Ready to send"
+msgstr "جاهز للإرسال"
+
+#: src/interface/admin
+msgid "Real servers that use it"
+msgstr "سيرفرات حقيقية تستخدمه"
+
+#: src/interface/admin
+msgid "Reason given"
+msgstr "السبب المذكور"
+
+#: src/interface/admin
+msgid "Remove a saved reply"
+msgstr "حذف رد محفوظ"
+
+#: src/interface/admin
+msgid "remove the \"about me\" text"
+msgstr "حذف نص «نبذة عني»"
+
+#: src/interface/admin
+msgid "Remove the about text"
+msgstr "حذف النبذة"
+
+#: src/interface/admin
+msgid "remove the banner"
+msgstr "حذف الغلاف"
+
+#: src/interface/admin
+msgid "Remove the banner"
+msgstr "حذف الغلاف"
+
+#: src/interface/admin
+msgid "remove the display name"
+msgstr "حذف الاسم المعروض"
+
+#: src/interface/admin
+msgid "remove the picture"
+msgstr "حذف الصورة"
+
+#: src/interface/admin
+msgid "Remove the picture"
+msgstr "حذف الصورة"
+
+#: src/interface/admin
+msgid "remove the profile picture"
+msgstr "حذف صورة الملف الشخصي"
+
+#: src/interface/admin
+msgid "Reset the password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: src/interface/admin
+msgid "Result"
+msgstr "النتيجة"
+
+#: src/interface/admin
+msgid "Reviews"
+msgstr "المراجعات"
+
+#: src/interface/admin
+msgid "Revision"
+msgstr "الإصدار"
+
+#: src/interface/admin
+msgid "Rights the creator confirmed"
+msgstr "الحقوق التي أكّدها المصمم"
+
+#: src/interface/admin
+msgid "Running Zrzur"
+msgstr "تشغيل زرزور"
+
+#: src/interface/admin
+msgid "Save the changes"
+msgstr "حفظ التعديلات"
+
+#: src/interface/admin
+msgid "Save the name"
+msgstr "حفظ الاسم"
+
+#: src/interface/admin
+msgid "Saved replies"
+msgstr "الردود المحفوظة"
+
+#: src/interface/admin
+msgid "Saved replies…"
+msgstr "الردود المحفوظة…"
+
+#: src/interface/admin
+msgid "Search people, servers, bots, tickets"
+msgstr "ابحث عن أشخاص وسيرفرات وبوتات وتذاكر"
+
+#: src/interface/admin
+msgid "Sent by"
+msgstr "أرسلها"
+
+#: src/interface/admin
+msgid "Sent emails"
+msgstr "الرسائل المرسلة"
+
+#: src/interface/admin
+msgid "Sent in the reader's language: why a decision was taken (DSA), and receipts."
+msgstr "تُرسل بلغة القارئ: سبب اتخاذ القرار (قانون الخدمات الرقمية)، والإيصالات."
+
+#: src/interface/admin
+msgid "Sent today"
+msgstr "أُرسل اليوم"
+
+#: src/interface/admin
+msgid "Sent when an account is suspended."
+msgstr "تُرسل عند إيقاف حساب مؤقتًا."
+
+#: src/interface/admin
+msgid "Sent when someone asks to delete their account, with the link that confirms it."
+msgstr "تُرسل عندما يطلب شخص حذف حسابه، مع رابط التأكيد."
+
+#: src/interface/admin
+msgid "Sent when someone asks to reset their password."
+msgstr "تُرسل عندما يطلب شخص إعادة تعيين كلمة مروره."
+
+#: src/interface/admin
+msgid "Sent when someone signs up with an address that already has an account."
+msgstr "تُرسل عندما يسجّل شخص بعنوان له حساب بالفعل."
+
+#: src/interface/admin
+msgid "Sent when someone signs up, with the link that confirms the address."
+msgstr "تُرسل عند تسجيل شخص، مع رابط تأكيد العنوان."
+
+#: src/interface/admin
+msgid "Sent when the team changes someone's email or two-factor setting at their request."
+msgstr "تُرسل عندما يغيّر الفريق بريد شخص أو إعداد التحقق بخطوتين بناءً على طلبه."
+
+#: src/interface/admin
+msgid "Sent with an announcement to one person, when \"also by email\" is chosen."
+msgstr "تُرسل مع إعلان لشخص واحد، عند اختيار «بالبريد الإلكتروني أيضًا»."
+
+#: src/interface/admin
+msgid "Shown for (days, 1 to 365)"
+msgstr "مدة الظهور (بالأيام، من 1 إلى 365)"
+
+#: src/interface/admin
+msgid "Shown now"
+msgstr "ظاهر الآن"
+
+#: src/interface/admin
+msgid "Shown until"
+msgstr "يظهر حتى"
+
+#: src/interface/admin
+msgid "Shown with sample details; a real email carries the person's own link."
+msgstr "معروضة ببيانات تجريبية؛ الرسالة الحقيقية تحمل رابط الشخص نفسه."
+
+#: src/interface/admin
+msgid "Shows its maker"
+msgstr "يُظهر صانعه"
+
+#: src/interface/admin
+msgid "Staff note: the person does not see it"
+msgstr "ملاحظة للفريق: لا يراها الشخص"
+
+#: src/interface/admin
+msgid "Started"
+msgstr "تاريخ البدء"
+
+#: src/interface/admin
+msgid "Statement of reasons and receipts"
+msgstr "بيان الأسباب والإيصالات"
+
+#: src/interface/admin
+msgid "Subject, ticket id or person's id"
+msgstr "الموضوع أو معرّف التذكرة أو معرّف الشخص"
+
+#: src/interface/admin
+msgid "Support team"
+msgstr "فريق الدعم"
+
+#: src/interface/admin
+msgid "Suspend for a time"
+msgstr "إيقاف مؤقت"
+
+#: src/interface/admin
+msgid "Taken by"
+msgstr "تولّاها"
+
+#: src/interface/admin
+msgid "Terms version"
+msgstr "إصدار الشروط"
+
+#: src/interface/admin
+msgid "The account"
+msgstr "الحساب"
+
+#: src/interface/admin
+msgid "The admin panel opens on a computer only: in a browser or the desktop app."
+msgstr "لا تُفتح لوحة الإدارة إلا على الحاسوب: في المتصفح أو تطبيق سطح المكتب."
+
+#: src/interface/admin
+msgid "The answer"
+msgstr "الرد"
+
+#: src/interface/admin
+msgid "The applicant owns it"
+msgstr "مقدّم الطلب يملكه"
+
+#: src/interface/admin
+msgid "The applicant proved the account is theirs"
+msgstr "أثبت مقدّم الطلب أن الحساب له"
+
+#: src/interface/admin
+msgid "The application"
+msgstr "الطلب"
+
+#: src/interface/admin
+msgid "The channels match what the server says it is"
+msgstr "القنوات تطابق ما يقوله السيرفر عن نفسه"
+
+#: src/interface/admin
+msgid "The commands work and do what they say"
+msgstr "الأوامر تعمل وتؤدي ما تقوله"
+
+#: src/interface/admin
+msgid "The creator"
+msgstr "المصمم"
+
+#: src/interface/admin
+msgid "The description is clear and true"
+msgstr "الوصف واضح وصحيح"
+
+#: src/interface/admin
+msgid "The description says clearly what the bot does"
+msgstr "الوصف يبيّن بوضوح ما يفعله البوت"
+
+#: src/interface/admin
+msgid "The design so far"
+msgstr "التصميم حتى الآن"
+
+#: src/interface/admin
+msgid "The email it sent"
+msgstr "الرسالة التي أرسلها"
+
+#: src/interface/admin
+msgid "The message"
+msgstr "الرسالة"
+
+#: src/interface/admin
+msgid "The name and description are fitting"
+msgstr "الاسم والوصف لائقان"
+
+#: src/interface/admin
+msgid "The name, picture and banner follow the rules"
+msgstr "الاسم والصورة والغلاف تتبع القواعد"
+
+#: src/interface/admin
+msgid "The name, picture and description follow the rules"
+msgstr "الاسم والصورة والوصف تتبع القواعد"
+
+#: src/interface/admin
+msgid "The owner's account is in good standing"
+msgstr "حساب المالك في وضع جيد"
+
+#: src/interface/admin
+msgid "The person"
+msgstr "الشخص"
+
+#: src/interface/admin
+msgid "The privacy policy and terms open"
+msgstr "سياسة الخصوصية والشروط تُفتح"
+
+#: src/interface/admin
+msgid "The privacy policy opens and says what the bot keeps and for how long"
+msgstr "سياسة الخصوصية تُفتح وتبيّن ما يحتفظ به البوت ولأي مدة"
+
+#: src/interface/admin
+msgid "The request"
+msgstr "الطلب"
+
+#: src/interface/admin
+msgid "The server"
+msgstr "السيرفر"
+
+#: src/interface/admin
+msgid "The terms open and are the bot's own"
+msgstr "الشروط تُفتح وهي خاصة بالبوت"
+
+#: src/interface/admin
+msgid "The ticket"
+msgstr "التذكرة"
+
+#: src/interface/admin
+msgid "Their account id"
+msgstr "معرّف حسابه"
+
+#: src/interface/admin
+msgid "Their other designs waiting"
+msgstr "تصاميمه الأخرى المنتظرة"
+
+#: src/interface/admin
+msgid "Their other tickets"
+msgstr "تذاكره الأخرى"
+
+#: src/interface/admin
+msgid "Their tickets"
+msgstr "تذاكره"
+
+#: src/interface/admin
+msgid "There is no such email."
+msgstr "لا توجد رسالة كهذه."
+
+#: src/interface/admin
+msgid "This design is not waiting for a decision any more."
+msgstr "لم يعد هذا التصميم ينتظر قرارًا."
+
+#: src/interface/admin
+msgid "This notice is not there any more."
+msgstr "لم يعد هذا التنبيه موجودًا."
+
+#: src/interface/admin
+msgid "Tick every check to list it. Refusing needs no ticks."
+msgstr "حدّد كل البنود لإدراجه. الرفض لا يحتاج إلى تحديد."
+
+#: src/interface/admin
+msgid "Tick every check to verify. Asking for changes or refusing needs no ticks."
+msgstr "حدّد كل البنود للتوثيق. طلب التعديلات أو الرفض لا يحتاج إلى تحديد."
+
+#: src/interface/admin
+msgid "Time left in this session"
+msgstr "الوقت المتبقي في هذه الجلسة"
+
+#: src/interface/admin
+msgid "Title (only the team sees it)"
+msgstr "العنوان (لا يراه إلا الفريق)"
+
+#: src/interface/admin
+msgid "To"
+msgstr "إلى"
+
+#: src/interface/admin
+msgid "To everyone it is shown in the app only: no mass email, no push."
+msgstr "يظهر للجميع داخل التطبيق فقط: بلا بريد جماعي ولا إشعارات فورية."
+
+#: src/interface/admin
+msgid "Used by"
+msgstr "يستخدمه"
+
+#: src/interface/admin
+msgid "Verification request"
+msgstr "طلب التوثيق"
+
+#: src/interface/admin
+msgid "Waiting for the person"
+msgstr "بانتظار الشخص"
+
+#: src/interface/admin
+msgid "Weeks of steady activity"
+msgstr "أسابيع النشاط المنتظم"
+
+#: src/interface/admin
+msgid "What the creator wrote"
+msgstr "ما كتبه المصمم"
+
+#: src/interface/admin
+msgid "What the emails look like"
+msgstr "كيف تبدو الرسائل"
+
+#: src/interface/admin
+msgid "What the owner wrote"
+msgstr "ما كتبه المالك"
+
+#: src/interface/admin
+msgid "What they wrote"
+msgstr "ما كتبوه"
+
+#: src/interface/admin
+msgid "Who gets it"
+msgstr "من يتلقاه"
+
+#: src/interface/admin
+msgid "Who may use it"
+msgstr "من يمكنه استخدامه"
+
+#: src/interface/admin
+msgid "Write your answer to {0}"
+msgstr "اكتب ردك إلى {0}"
+
+#: src/interface/admin
+msgid "Written in all three languages; each person sees it in the language of their app."
+msgstr "يُكتب باللغات الثلاث؛ ويراه كل شخص بلغة تطبيقه."
+
+#: src/interface/admin
+msgid "You are connected to this application, so another person from the team decides it."
+msgstr "لك صلة بهذا الطلب، لذلك يقرر فيه شخص آخر من الفريق."
+
+#: src/interface/admin
+msgid "You check it"
+msgstr "تتحقق منه بنفسك"
+
+#: src/interface/admin
+msgid "Your decision"
+msgstr "قرارك"
+
+#: src/interface/admin
+msgid "Your rank may read tickets but not answer them."
+msgstr "تسمح رتبتك بقراءة التذاكر دون الرد عليها."
+
+#: src/interface/admin
+msgid "Zrzur admin panel"
+msgstr "لوحة إدارة زرزور"
+
+#: src/interface/admin
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+#: src/interface/admin/searchView.tsx
+msgid "The search did not work. Try again in a moment."
+msgstr "لم ينجح البحث. حاول مرة أخرى بعد قليل."
+
+#: src/interface/admin/parts.tsx
+msgid "Digit {0}"
+msgstr "الرقم {0}"
+
+#: src/interface/admin/parts.tsx
+msgid "Signing in…"
+msgstr "جارٍ تسجيل الدخول…"
+
+#: src/interface/admin/parts.tsx
+msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة. تستمر الجلسة عشر دقائق، ويُطلب رمز جديد لكل تغيير."
+
+#: src/interface/admin/overviewView.tsx
+msgid "vs {0}"
+msgstr "مقارنةً بـ{0}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} so far: {1}"
+msgstr "{0} حتى الآن: {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "+{0} in 30 days"
+msgstr "+{0} خلال 30 يوماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "online now"
+msgstr "متصل الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "in voice, in {0} rooms"
+msgstr "في الصوت، في {0} غرفة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New accounts"
+msgstr "حسابات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New servers"
+msgstr "سيرفرات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New bots"
+msgstr "بوتات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "All {0} services are running"
+msgstr "الخدمات كلها تعمل ({0})"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} services not answering: {2}"
+msgstr "{0} من {1} خدمات لا تستجيب: {2}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "How Zrzur grows"
+msgstr "نمو زرزور"
+
+#: src/interface/admin/overviewView.tsx
+msgid "12 months"
+msgstr "12 شهراً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "30 days"
+msgstr "30 يوماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "(so far)"
+msgstr "(حتى الآن)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Everything is running"
+msgstr "كل شيء يعمل"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} not answering"
+msgstr "{0} لا تستجيب"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Checked <0/>. Version {0}"
+msgstr "آخر فحص <0/>. الإصدار {0}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "The check could not run. Try again in a moment."
+msgstr "تعذّر إجراء الفحص. حاول مرة أخرى بعد قليل."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Services"
+msgstr "الخدمات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Voice servers"
+msgstr "سيرفرات الصوت"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} running"
+msgstr "{0} من {1} تعمل"
+
+#: src/interface/admin/overviewView.tsx
+msgid "No voice servers are set up."
+msgstr "لا توجد سيرفرات صوت مُعدّة."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Load on the API machine"
+msgstr "الضغط على جهاز الـ API"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Processor"
+msgstr "المعالج"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} cores, load {1}"
+msgstr "{0} أنوية، الحمل {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Memory"
+msgstr "الذاكرة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Disk"
+msgstr "القرص"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Database"
+msgstr "قاعدة البيانات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} on disk, indexes {1}"
+msgstr "{0} على القرص، والفهارس {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Collection"
+msgstr "المجموعة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Records"
+msgstr "السجلات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "API requests"
+msgstr "طلبات الـ API"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} since <0/>, server errors {1}"
+msgstr "{0} منذ <0/>، وأخطاء السيرفر {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most used"
+msgstr "الأكثر استخداماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most errors"
+msgstr "الأكثر أخطاءً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Slowest"
+msgstr "الأبطأ"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Route"
+msgstr "المسار"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Requests"
+msgstr "الطلبات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Server errors"
+msgstr "أخطاء السيرفر"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Average"
+msgstr "المتوسط"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Down"
+msgstr "متوقف"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Rooms now"
+msgstr "الغرف الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "People now"
+msgstr "الأشخاص الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Online status (Redis)"
+msgstr "حالة الاتصال (Redis)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Live connection"
+msgstr "الاتصال الحي"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Files and pictures"
+msgstr "الملفات والصور"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Link previews"
+msgstr "معاينة الروابط"
+
+#: src/interface/admin
+msgid "New picture chosen. It is saved with the change."
+msgstr "اخترت صورة جديدة، وتُحفظ مع التغيير."
+
+#: src/interface/admin
+msgid "That picture is too large (8 MB at most)."
+msgstr "الصورة كبيرة جداً (8 ميغابايت على الأكثر)."
+
+#: src/interface/admin
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+#: src/interface/admin
+msgid "How did they prove it is their account?"
+msgstr "كيف أثبت أن الحساب حسابه؟"
+
+#: src/interface/admin
+msgid "For example: answered from the old email, showed the payment receipt, knew the server's first channel"
+msgstr "مثلاً: ردّ من بريده القديم، أو أرسل إيصال الدفع، أو عرف أول قناة في السيرفر"
+
+#: src/interface/admin
+msgid "At least 10 characters. Kept in the audit log."
+msgstr "10 أحرف على الأقل، وتُحفظ في سجل التدقيق."
+
+#: src/interface/admin
+msgid "Remove two-step sign-in"
+msgstr "إيقاف التحقق بخطوتين"
+
+#: src/interface/admin
+msgid "@{0} lost their authenticator. Two-step sign-in is turned off, every session ends, and an email tells them. They can set it up again."
+msgstr "فقد ‎@{0} تطبيق المصادقة. يُوقَف التحقق بخطوتين، وتنتهي كل جلساته، ويصله بريد بذلك. ويستطيع إعداده من جديد."
+
+#: src/interface/admin
+msgid "Change the email"
+msgstr "تغيير البريد"
+
+#: src/interface/admin
+msgid "@{0} gets a new sign-in address. Every session ends; the old and the new address are both told."
+msgstr "يحصل ‎@{0} على بريد دخول جديد. تنتهي كل جلساته، ويُبلَّغ العنوانان القديم والجديد."
+
+#: src/interface/admin
+msgid "Sign out one device"
+msgstr "تسجيل الخروج من جهاز واحد"
+
+#: src/interface/admin
+msgid "@{0}: sign out \"{1}\""
+msgstr "‎@{0}: تسجيل الخروج من «{1}»"
+
+#: src/interface/admin
+msgid "Profile picture"
+msgstr "صورة الملف الشخصي"
+
+#: src/interface/admin
+msgid "new pictures"
+msgstr "صور جديدة"
+
+#: src/interface/admin
+msgid "Save the pictures"
+msgstr "حفظ الصور"
+
+#: src/interface/admin
+msgid "For someone who lost access. Check who they are first: the change asks how they proved it."
+msgstr "لمن فقد الوصول إلى حسابه. تحقّق من هويته أولاً، فالتغيير يسألك كيف أثبتها."
+
+#: src/interface/admin
+msgid "Signed-in devices"
+msgstr "الأجهزة المسجّل دخولها"
+
+#: src/interface/admin
+msgid "Not signed in anywhere."
+msgstr "لم يسجّل دخوله في أي جهاز."
+
+#: src/interface/admin
+msgid "Never seen"
+msgstr "لم يظهر بعد"
+
+#: src/interface/admin
+msgid "Last seen <0/>"
+msgstr "آخر ظهور <0/>"
+
+#: src/interface/admin
+msgid "Change a channel"
+msgstr "تعديل قناة"
+
+#: src/interface/admin
+msgid "18+ channel"
+msgstr "قناة للبالغين (18+)"
+
+#: src/interface/admin
+msgid "Delete a channel"
+msgstr "حذف قناة"
+
+#: src/interface/admin
+msgid "{0}: delete #{1} and its messages"
+msgstr "{0}: حذف ‎#{1} ورسائلها"
+
+#: src/interface/admin
+msgid "This server has no channels."
+msgstr "لا قنوات في هذا السيرفر."
+
+#: src/interface/admin
+msgid "Change a role"
+msgstr "تعديل رتبة"
+
+#: src/interface/admin
+msgid "Colour (empty for none)"
+msgstr "اللون (اتركه فارغاً لعدم وجود لون)"
+
+#: src/interface/admin
+msgid "This server has no roles."
+msgstr "لا رتب في هذا السيرفر."
+
+#: src/interface/admin
+msgid "Shown apart"
+msgstr "تظهر منفصلة"
+
+#: src/interface/admin
+msgid "@username or account id"
+msgstr "‎@اسم المستخدم أو معرّف الحساب"
+
+#: src/interface/admin
+msgid "No member found."
+msgstr "لم يُعثر على عضو."
+
+#: src/interface/admin
+msgid "joined <0/>"
+msgstr "انضم <0/>"
+
+#: src/interface/admin
+msgid "{0}: give it to another account. They become the owner; the old owner stays a member. Use this when the owner's account was stolen."
+msgstr "{0}: نقله إلى حساب آخر يصبح مالكه، ويبقى المالك القديم عضواً فيه. استخدم هذا عندما يُسرق حساب المالك."
+
+#: src/interface/admin
+msgid "The new owner"
+msgstr "المالك الجديد"
+
+#: src/interface/admin
+msgid "Server picture"
+msgstr "صورة السيرفر"
+
+#: src/interface/admin/officialView.tsx
+msgid "Official accounts"
+msgstr "الحسابات الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Create an official account"
+msgstr "إنشاء حساب رسمي"
+
+#: src/interface/admin/officialView.tsx
+msgid "A new account that speaks for Zrzur. It has no password and no email, so nobody can sign in to it; the team writes as it from here."
+msgstr "حساب جديد يتحدث باسم زرزور. لا كلمة مرور له ولا بريد، فلا يستطيع أحد الدخول إليه، ويكتب الفريق باسمه من هنا."
+
+#: src/interface/admin/officialView.tsx
+msgid "2 to 32 letters, numbers, dots, dashes or underscores."
+msgstr "من 2 إلى 32 حرفاً أو رقماً أو نقطة أو شرطة أو شرطة سفلية."
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the official mark"
+msgstr "منح العلامة الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Propose the mark for an existing account. It is given only when a second team member confirms."
+msgstr "اقترح العلامة لحساب موجود. لا تُمنح إلا بعد أن يؤكدها عضو ثانٍ من الفريق."
+
+#: src/interface/admin/officialView.tsx
+msgid "Confirm the proposal"
+msgstr "تأكيد الاقتراح"
+
+#: src/interface/admin/officialView.tsx
+msgid "Refuse the proposal"
+msgstr "رفض الاقتراح"
+
+#: src/interface/admin/officialView.tsx
+msgid "Official mark for {name}, proposed by {0}: {1}"
+msgstr "العلامة الرسمية لـ{name}، اقترحها {0}: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark of {name}, proposed by {0}: {1}"
+msgstr "إزالة العلامة الرسمية من {name}، اقترحها {0}: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "The accounts Zrzur speaks with. Open one to change its profile or send a message from it."
+msgstr "الحسابات التي يتحدث بها زرزور. افتح أحدها لتعديل ملفه أو إرسال رسالة منه."
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark to an account"
+msgstr "منح العلامة لحساب"
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark"
+msgstr "منح العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the mark"
+msgstr "إزالة العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Proposed by <0>{0}</0> <1/>: {1}"
+msgstr "اقترحه <0>{0}</0> <1/>: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur"
+msgstr "يحفظها زرزور"
+
+#: src/interface/admin/officialView.tsx
+msgid "This is not an official account."
+msgstr "هذا ليس حساباً رسمياً."
+
+#: src/interface/admin/officialView.tsx
+msgid "Change an official account"
+msgstr "تعديل حساب رسمي"
+
+#: src/interface/admin/officialView.tsx
+msgid "@{0}: the profile everyone sees changes"
+msgstr "‎@{0}: يتغير الملف الذي يراه الجميع"
+
+#: src/interface/admin/officialView.tsx
+msgid "everyone on Zrzur"
+msgstr "الجميع على زرزور"
+
+#: src/interface/admin/officialView.tsx
+msgid "Send an official message"
+msgstr "إرسال رسالة رسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "From @{0} to {whom}: {content}"
+msgstr "من ‎@{0} إلى {whom}: {content}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark"
+msgstr "إزالة العلامة الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Propose taking the mark from @{0}. It is removed only when a second team member confirms."
+msgstr "اقترح سحب العلامة من ‎@{0}. لا تُزال إلا بعد أن يؤكد ذلك عضو ثانٍ من الفريق."
+
+#: src/interface/admin/officialView.tsx
+msgid "Send a message"
+msgstr "إرسال رسالة"
+
+#: src/interface/admin/officialView.tsx
+msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+
+#: src/interface/admin/officialView.tsx
+msgid "Save the profile"
+msgstr "حفظ الملف الشخصي"
+
+#: src/interface/admin/officialView.tsx
+msgid "The mark"
+msgstr "العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur, can't be removed"
+msgstr "يحفظها زرزور، ولا يمكن إزالتها"
+
+msgid "Picture"
+msgstr "صورة"
+
+msgid "At most {MAX_FILES} files on one answer."
+msgstr "{MAX_FILES} ملفات على الأكثر في الرد الواحد."
+
+msgid "{0} is too large (20 MB at most)."
+msgstr "{0} كبير جدًا (20 ميغابايت على الأكثر)."
+
+msgid "Add pictures or files"
+msgstr "إضافة صور أو ملفات"
+
+msgid "{0, plural, one {With # file} other {With # files}}"
+msgstr "{0, plural, zero {بلا ملفات} one {مع ملف واحد} two {مع ملفين} few {مع # ملفات} many {مع # ملفًا} other {مع # ملف}}"
+
+msgid "Files cannot be sent here."
+msgstr "لا يمكن إرسال الملفات من هنا."
+
+msgid "Accounts (sign-in)"
+msgstr "الحسابات (تسجيل الدخول)"
+
+msgid "Support tickets"
+msgstr "تذاكر الدعم"
+
+msgid "Every record of Zrzur, as it is stored. Passwords, tokens, keys and email addresses are never shown. Changes need a code and a reason and are kept in the audit log."
+msgstr "كل سجلات زرزور كما هي محفوظة. لا تظهر كلمات المرور ولا الرموز ولا المفاتيح ولا عناوين البريد أبدًا. كل تغيير يحتاج إلى رمز وسبب، ويُحفظ في سجل التدقيق."
+
+msgid "about {0}"
+msgstr "نحو {0}"
+
+msgid "This collection can only be read in order."
+msgstr "هذه المجموعة تُقرأ بالترتيب فقط."
+
+msgid "Exact value, for example an id"
+msgstr "القيمة بالضبط، مثل المعرّف"
+
+msgid "Find"
+msgstr "بحث"
+
+msgid "Oldest first, {PAGE} at a time."
+msgstr "الأقدم أولًا، {PAGE} في كل مرة."
+
+msgid "{p}: removed"
+msgstr "{p}: حُذف"
+
+msgid "Change a record"
+msgstr "تغيير سجل"
+
+msgid "This writes to the database directly. The app may show the old value until its cache expires."
+msgstr "يُكتب هذا في قاعدة البيانات مباشرة. قد يعرض التطبيق القيمة القديمة حتى تنتهي ذاكرته المؤقتة."
+
+msgid "Save {0} changes"
+msgstr "حفظ التغييرات ({0})"
+
+msgid "Ranks and rules"
+msgstr "الرتب وقواعدها"
+
+msgid "What each rank sees"
+msgstr "ما تراه كل رتبة"
+
+msgid "Give or take"
+msgstr "منح أو سحب"
+
+msgid "Community and translation"
+msgstr "المجتمع والترجمة"
+
+msgid "How ranks work"
+msgstr "كيف تعمل الرتب"
+
+msgid "The owner sees and changes everything. Every other rank sees only the parts of the panel its work needs."
+msgstr "المالك يرى كل شيء ويغيّر كل شيء. وكل رتبة أخرى لا ترى من اللوحة إلا ما يحتاجه عملها."
+
+msgid "Open ranks can be applied for and are given by Leadership or the head of their team. Appointed ranks are given by Leadership only."
+msgstr "الرتب المفتوحة يُتقدَّم إليها، وتمنحها القيادة أو رئيس فريقها. أما الرتب المعيّنة فلا تمنحها إلا القيادة."
+
+msgid "Appointed ranks need an adult whose identity was checked, and every rank needs two-step sign-in."
+msgstr "الرتب المعيّنة تحتاج إلى شخص بالغ تم التحقق من هويته، وكل رتبة تحتاج إلى التحقق بخطوتين."
+
+msgid "No one can give a rank to themselves or above their own. The server checks every rule again on each change."
+msgstr "لا يمكن لأحد أن يمنح رتبة لنفسه أو رتبة أعلى من رتبته. ويتحقق السيرفر من كل قاعدة مرة أخرى عند كل تغيير."
+
+msgid "Not given now"
+msgstr "لا تُمنح حاليًا"
+
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, zero {لا أحد} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
+msgid "Given by"
+msgstr "يمنحها"
+
+msgid "No one: this rank is not given now."
+msgstr "لا أحد: هذه الرتبة لا تُمنح حاليًا."
+
+msgid "Sees in the panel"
+msgstr "ما تراه في اللوحة"
+
+msgid "Everything except billing"
+msgstr "كل شيء ما عدا الفوترة"
+
+msgid "Compare ranks"
+msgstr "مقارنة الرتب"
+
+msgid "Emails, billing, database, settings"
+msgstr "الرسائل البريدية، الفوترة، قاعدة البيانات، الإعدادات"
+
+msgid "The owner only"
+msgstr "المالك فقط"
+
+msgid "See the panel as a rank"
+msgstr "اعرض اللوحة كما تراها رتبة"
+
+msgid "Pick a rank to see the menu exactly as a person with only that rank sees it."
+msgstr "اختر رتبة لترى القائمة تمامًا كما يراها شخص لا يحمل إلا هذه الرتبة."
+
+msgid "{0} parts of the panel"
+msgstr "أجزاء اللوحة: {0}"
+
+msgid "Access off"
+msgstr "الوصول متوقف"
+
+msgid "Give a rank"
+msgstr "منح رتبة"
+
+msgid "Take a rank"
+msgstr "سحب رتبة"
+
+msgid "Give the rank {0} to {1}"
+msgstr "منح رتبة {0} إلى {1}"
+
+msgid "Take the rank {0} from {1}"
+msgstr "سحب رتبة {0} من {1}"
+
+msgid "Mark {0} as a checked adult"
+msgstr "تأكيد أن {0} بالغ وتم التحقق من هويته"
+
+msgid "Remove the identity check of {0}"
+msgstr "إزالة التحقق من هوية {0}"
+
+msgid "This rank is appointed: the person must be an adult whose identity was checked."
+msgstr "هذه رتبة معيّنة: يجب أن يكون الشخص بالغًا وتم التحقق من هويته."
+
+msgid "Temperature"
+msgstr "الحرارة"
+
+msgid "Hottest sensor"
+msgstr "أعلى مستشعر حرارة"
+
+msgid "Create a server"
+msgstr "إنشاء سيرفر"
+
+msgid "A new server with the usual channels and roles, owned by the person you choose."
+msgstr "سيرفر جديد بالقنوات والرتب المعتادة، يملكه الشخص الذي تختاره."
+
+msgid "A message to everyone goes out as an announcement, in every language, from the Announcements page."
+msgstr "الرسالة إلى الجميع تُرسل إعلانًا بكل اللغات من صفحة الإعلانات."
+
+msgid "Write an announcement"
+msgstr "كتابة إعلان"
+
+msgid "Account deleted"
+msgstr "حساب محذوف"
