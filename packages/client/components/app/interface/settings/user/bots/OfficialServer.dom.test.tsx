@@ -66,8 +66,20 @@ vi.mock("@revolt/ui", () => {
   const Box = (props: { children?: JSX.Element }) => (
     <div>{props.children}</div>
   );
+  const TextField = (props: Record<string, unknown>) => (
+    <label>
+      {props.label as string}
+      <input
+        data-testid={props["data-testid"] as string}
+        value={(props.value as string) ?? ""}
+        onInput={props.onInput as never}
+      />
+      <span>{(props.error ?? props.helper) as string}</span>
+    </label>
+  );
   return {
     Button,
+    TextField,
     Avatar: () => <span />,
     SettingsFormPanel: Box,
     SettingsSection: (props: {
@@ -192,11 +204,27 @@ describe("official server", () => {
     expect(button(root, "Link server").disabled).toBe(true);
     radios[1].click();
     expect(button(root, "Link server").disabled).toBe(false);
+
+    // the owner picks the name: the bot's name is offered first
+    const field = root.querySelector<HTMLInputElement>(
+      "[data-testid=official-name]",
+    )!;
+    expect(field.value).toBe("moderation-helper");
+    // a name that can't be a link: no linking, and it says why
+    field.value = "ab";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(button(root, "Link server").disabled).toBe(true);
+    expect(root.textContent).toContain("3 to 32 characters");
+    field.value = "Mod Help";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(field.value).toBe("mod-help");
+    expect(button(root, "Link server").disabled).toBe(false);
     button(root, "Link server").click();
     await settle();
 
     expect(api.put).toHaveBeenCalledWith("/bots/BOT/official_server", {
       server: "S1",
+      code: "mod-help",
     });
     const linked = root.querySelector("[data-testid=official-linked]");
     expect(linked?.textContent).toContain("Home");

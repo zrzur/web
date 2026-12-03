@@ -23,6 +23,7 @@ import {
   SettingsFormPanel,
   SettingsRow,
   SettingsSection,
+  TextField,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -76,10 +77,15 @@ export function OfficialServer(props: {
    */
   const replaced = () => {
     const server = owned().find((s) => s.id === picked());
-    const flags = Number(server?.flags ?? 0);
-    if (!server || flags & 1 || flags & 4) return;
+    if (!server || keepsOwn(server)) return;
     return server.vanityInvite?.code;
   };
+  /** an official or partner server keeps the link it has (flags 1, 4) */
+  const keepsOwn = (server?: Server) => {
+    const flags = Number(server?.flags ?? 0);
+    return !!server?.vanityInvite && !!(flags & 1 || flags & 4);
+  };
+  const pickedServer = () => owned().find((s) => s.id === picked());
   /** the servers the reader owns: only those can be the official server */
   const owned = createMemo(() =>
     client()
@@ -128,6 +134,27 @@ export function OfficialServer(props: {
   const preview = () =>
     officialCode(props.bot.user?.username ?? props.username);
 
+  /** the link name the owner types; until then the bot's name is offered */
+  const [name, setName] = createSignal<string>();
+  const [renaming, setRenaming] = createSignal(false);
+  const chosen = () => name() ?? preview();
+  /** 3 to 32 of a-z, 0-9 and "-", no "-" at either end or twice in a row */
+  const nameOk = () => {
+    const value = chosen();
+    return (
+      !!value &&
+      value.length >= 3 &&
+      value.length <= 32 &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
+    );
+  };
+  const nameError = () =>
+    chosen() && !nameOk()
+      ? t`3 to 32 characters: a-z, 0-9 and "-" between them.`
+      : undefined;
+  const typeName = (value: string) =>
+    setName(value.trim().toLowerCase().replace(/\s+/g, "-"));
+
   const linkedServer = () => {
     const id = linkedId();
     return id ? client().servers.get(id) : undefined;
@@ -157,25 +184,27 @@ export function OfficialServer(props: {
   const refusal = (failure: unknown) => {
     const type = (failure as { type?: string } | undefined)?.type;
     if (type === "VanityTaken")
-      return t`Another server already uses zrzur.cc/${preview()}. Ask the Zrzur team for help.`;
+      return t`zrzur.cc/${chosen()} is already taken. Pick another name.`;
     if (type === "VanityReserved")
-      return t`The bot's name doesn't make a usable link. Change its username and try again.`;
+      return t`This name can't be used for a link. Pick another name.`;
     return describeError(failure);
   };
 
-  async function link() {
-    const server = picked();
-    if (!server || busy()) return;
+  async function link(server = picked()) {
+    const own = keepsOwn(owned().find((s) => s.id === server));
+    if (!server || busy() || (!own && !nameOk())) return;
     setBusy("link");
     setError(undefined);
     try {
       const answer = (await client().api.put(
         `/bots/${props.bot.id as ""}/official_server` as never,
-        { server } as never,
+        (own ? { server } : { server, code: chosen() }) as never,
       )) as unknown as OfficialLink;
       setCode(answer?.code || undefined);
       setLinkedId(server);
       setPicked(undefined);
+      setName(undefined);
+      setRenaming(false);
     } catch (failure) {
       if ((failure as { type?: string })?.type === "BotNotInServer")
         setMembership((all) => ({ ...all, [server]: "absent" }));
@@ -225,15 +254,15 @@ export function OfficialServer(props: {
               when={preview()}
               fallback={
                 <Trans>
-                  The bot's official server gets a custom link made from the
-                  bot's name automatically.
+                  Pick your official server and the name of its link. The bot's
+                  profile shows a Support server button that opens it.
                 </Trans>
               }
             >
               <Trans>
-                The bot's official server gets the link{" "}
-                <Code dir="ltr">{shown(preview())}</Code> automatically, and the
-                bot's profile shows a Support server button.
+                Pick your official server and the name of its link, for example{" "}
+                <Code dir="ltr">{shown(preview())}</Code>. The bot's profile
+                shows a Support server button that opens it.
               </Trans>
             </Show>
           </span>
@@ -260,53 +289,110 @@ export function OfficialServer(props: {
         </Match>
 
         <Match when={linkedId()}>
-          <SettingsRow
-            data-testid="official-linked"
-            icon={
-              <Avatar
-                size={32}
-                shape="rounded-square"
-                src={linkedServer()?.animatedIconURL ?? linkedServer()?.iconURL}
-                fallback={linkedServer()?.name ?? "?"}
-              />
-            }
-            title={<>{linkedServer()?.name ?? <Trans>Your server</Trans>}</>}
-            description={
-              <Show when={linkCode()}>
-                <Code dir="ltr" data-testid="official-link">
-                  {shown(linkCode()!)}
-                </Code>
-              </Show>
-            }
-            control={() => (
-              <Actions>
+          <>
+            <SettingsRow
+              data-testid="official-linked"
+              icon={
+                <Avatar
+                  size={32}
+                  shape="rounded-square"
+                  src={
+                    linkedServer()?.animatedIconURL ?? linkedServer()?.iconURL
+                  }
+                  fallback={linkedServer()?.name ?? "?"}
+                />
+              }
+              title={<>{linkedServer()?.name ?? <Trans>Your server</Trans>}</>}
+              description={
                 <Show when={linkCode()}>
-                  <Button size="sm" variant="tonal" onPress={copy}>
-                    <Icon name="copy" size={16} />
-                    <Show when={copied()} fallback={<Trans>Copy link</Trans>}>
-                      <Trans>Copied</Trans>
+                  <Code dir="ltr" data-testid="official-link">
+                    {shown(linkCode()!)}
+                  </Code>
+                </Show>
+              }
+              control={() => (
+                <Actions>
+                  <Show when={!keepsOwn(linkedServer())}>
+                    <Button
+                      size="sm"
+                      variant="text"
+                      isDisabled={!!busy()}
+                      onPress={() => {
+                        setName(linkCode());
+                        setRenaming(!renaming());
+                      }}
+                      data-testid="official-rename"
+                    >
+                      <Trans>Change name</Trans>
+                    </Button>
+                  </Show>
+                  <Show when={linkCode()}>
+                    <Button size="sm" variant="tonal" onPress={copy}>
+                      <Icon name="copy" size={16} />
+                      <Show when={copied()} fallback={<Trans>Copy link</Trans>}>
+                        <Trans>Copied</Trans>
+                      </Show>
+                    </Button>
+                  </Show>
+                  <Button
+                    size="sm"
+                    variant={armed() ? "_error" : "text"}
+                    isDisabled={!!busy()}
+                    onPress={() => void unlink()}
+                    onBlur={() => setArmed(false)}
+                  >
+                    <Switch fallback={<Trans>Unlink</Trans>}>
+                      <Match when={busy() === "unlink"}>
+                        <Trans>Unlinking…</Trans>
+                      </Match>
+                      <Match when={armed()}>
+                        <Trans>Press again to unlink</Trans>
+                      </Match>
+                    </Switch>
+                  </Button>
+                </Actions>
+              )}
+            />
+            <Show when={renaming()}>
+              <SettingsFormPanel data-testid="official-rename-panel">
+                <TextField
+                  label={t`New link name`}
+                  helper={nameError() ? undefined : shown(chosen() || "…")}
+                  error={nameError()}
+                  dir="ltr"
+                  maxlength={32}
+                  value={chosen()}
+                  onInput={(e) => typeName(e.currentTarget.value)}
+                />
+                <Actions>
+                  <Button
+                    size="sm"
+                    isDisabled={
+                      !nameOk() || chosen() === linkCode() || !!busy()
+                    }
+                    onPress={() => void link(linkedId())}
+                  >
+                    <Show
+                      when={busy() === "link"}
+                      fallback={<Trans>Save name</Trans>}
+                    >
+                      <Trans>Saving…</Trans>
                     </Show>
                   </Button>
-                </Show>
-                <Button
-                  size="sm"
-                  variant={armed() ? "_error" : "text"}
-                  isDisabled={!!busy()}
-                  onPress={() => void unlink()}
-                  onBlur={() => setArmed(false)}
-                >
-                  <Switch fallback={<Trans>Unlink</Trans>}>
-                    <Match when={busy() === "unlink"}>
-                      <Trans>Unlinking…</Trans>
-                    </Match>
-                    <Match when={armed()}>
-                      <Trans>Press again to unlink</Trans>
-                    </Match>
-                  </Switch>
-                </Button>
-              </Actions>
-            )}
-          />
+                  <Button
+                    size="sm"
+                    variant="text"
+                    onPress={() => {
+                      setRenaming(false);
+                      setName(undefined);
+                    }}
+                  >
+                    <Trans>Cancel</Trans>
+                  </Button>
+                </Actions>
+              </SettingsFormPanel>
+            </Show>
+          </>
         </Match>
 
         <Match when={true}>
@@ -359,6 +445,31 @@ export function OfficialServer(props: {
                   )}
                 </For>
               </Choices>
+              <Show
+                when={!keepsOwn(pickedServer())}
+                fallback={
+                  <Hint data-testid="official-keeps">
+                    <Trans>
+                      This server keeps its own link{" "}
+                      <Code dir="ltr">
+                        {shown(pickedServer()!.vanityInvite!.code)}
+                      </Code>
+                      , and the bot's Support server button opens it.
+                    </Trans>
+                  </Hint>
+                }
+              >
+                <TextField
+                  label={t`Link name`}
+                  helper={nameError() ? undefined : shown(chosen() || "…")}
+                  error={nameError()}
+                  dir="ltr"
+                  maxlength={32}
+                  value={chosen()}
+                  onInput={(e) => typeName(e.currentTarget.value)}
+                  data-testid="official-name"
+                />
+              </Show>
               <Show when={replaced()}>
                 <Hint data-testid="official-replaces">
                   <Trans>
@@ -371,7 +482,11 @@ export function OfficialServer(props: {
               <Actions>
                 <Button
                   size="sm"
-                  isDisabled={!picked() || !!busy()}
+                  isDisabled={
+                    !picked() ||
+                    (!keepsOwn(pickedServer()) && !nameOk()) ||
+                    !!busy()
+                  }
                   onPress={() => void link()}
                 >
                   <Show

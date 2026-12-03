@@ -36426,3 +36426,30 @@ msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لب
 
 msgid "This server's current link <0>{0}</0> will be replaced by the bot's link."
 msgstr "سيُستبدل رابط هذا السيرفر الحالي <0>{0}</0> برابط البوت."
+
+msgid "3 to 32 characters: a-z, 0-9 and \"-\" between them."
+msgstr "من 3 إلى 32 حرفًا: a-z و0-9 و\"-\" بينها."
+
+msgid "zrzur.cc/{0} is already taken. Pick another name."
+msgstr "الرابط zrzur.cc/{0} مستخدم بالفعل. اختر اسمًا آخر."
+
+msgid "This name can't be used for a link. Pick another name."
+msgstr "لا يمكن استخدام هذا الاسم رابطًا. اختر اسمًا آخر."
+
+msgid "Pick your official server and the name of its link, for example <0>{0}</0>. The bot's profile shows a Support server button that opens it."
+msgstr "اختر سيرفرك الرسمي واسم رابطه، مثل <0>{0}</0>. يعرض ملف البوت زر «سيرفر الدعم» الذي يفتحه."
+
+msgid "Pick your official server and the name of its link. The bot's profile shows a Support server button that opens it."
+msgstr "اختر سيرفرك الرسمي واسم رابطه. يعرض ملف البوت زر «سيرفر الدعم» الذي يفتحه."
+
+msgid "New link name"
+msgstr "اسم الرابط الجديد"
+
+msgid "Change name"
+msgstr "تغيير الاسم"
+
+msgid "Save name"
+msgstr "حفظ الاسم"
+
+msgid "This server keeps its own link <0>{0}</0>, and the bot's Support server button opens it."
+msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه زر «سيرفر الدعم» في ملف البوت."
