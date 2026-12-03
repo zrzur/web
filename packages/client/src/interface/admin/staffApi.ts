@@ -299,6 +299,18 @@ export type TicketMessage = {
   created_at: number;
   attachments?: TicketAttachment[];
 };
+/** One collection of the database, for the owner's data browser */
+export type DataCollection = {
+  name: string;
+  estimated_count: number;
+  /** The fields a list may be filtered on */
+  filters: string[];
+};
+/** A raw document (MongoDB relaxed JSON; secrets are "•••") */
+export type DataDocument = { _id: string | { server: string; user: string } } & Record<
+  string,
+  unknown
+>;
 export type TicketPriority = "Low" | "Normal" | "High" | "Urgent";
 export const TICKET_PRIORITIES: TicketPriority[] = [
   "Urgent",
@@ -960,6 +972,9 @@ export type ServicesHealth = {
     memory_total: number;
     disk_used: number;
     disk_total: number;
+    /** The hottest sensor, °C; null when the machine reports none */
+    temperature_c?: number | null;
+    temperatures?: { label: string; celsius: number }[];
   } | null;
   services: ServiceCheck[];
   database_stats?: {
@@ -1053,6 +1068,33 @@ export function staffApi(api: AdminApi) {
         reason,
         to,
         content,
+      }),
+
+    // the owner's data browser: raw documents, secrets shown as "•••"
+    dataCollections: () => call<DataCollection[]>("get", "/staff/data/collections"),
+    dataList: (
+      collection: string,
+      after?: string,
+      filter?: { field: string; value: string },
+      limit = 50,
+    ) =>
+      call<DataDocument[]>(
+        "get",
+        `/staff/data/${id(collection)}${q({ after, limit, field: filter?.field, value: filter?.value })}`,
+      ),
+    dataDocument: (collection: string, docId: string) =>
+      call<DataDocument>("get", `/staff/data/${id(collection)}/${id(docId)}`),
+    dataEdit: (
+      collection: string,
+      docId: string,
+      reason: string,
+      set: Record<string, unknown>,
+      unset: string[],
+    ) =>
+      call<DataDocument>("post", `/staff/data/${id(collection)}/${id(docId)}/edit`, {
+        reason,
+        set,
+        unset,
       }),
 
     // account help (owner, or `platform.users.recover`)
@@ -1307,6 +1349,14 @@ export function staffApi(api: AdminApi) {
       call<ServerRow[]>("get", `/staff/servers${q({ q: search, before })}`),
     server: (serverId: string) =>
       call<ServerDetail>("get", `/staff/servers/${id(serverId)}`),
+    /** Owner only: a new server for `owner` */
+    createServer: (name: string, owner: string, reason: string, description?: string) =>
+      call<{ id: string; name: string; owner: string }>("post", "/staff/servers/create", {
+        name,
+        owner,
+        reason,
+        ...(description ? { description } : {}),
+      }),
     editServer: (
       serverId: string,
       reason: string,

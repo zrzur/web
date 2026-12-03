@@ -39668,3 +39668,138 @@ msgstr "{0, plural, zero {بلا ملفات} one {مع ملف واحد} two {م�
 
 msgid "Files cannot be sent here."
 msgstr "لا يمكن إرسال الملفات من هنا."
+
+msgid "Accounts (sign-in)"
+msgstr "الحسابات (تسجيل الدخول)"
+
+msgid "Support tickets"
+msgstr "تذاكر الدعم"
+
+msgid "Every record of Zrzur, as it is stored. Passwords, tokens, keys and email addresses are never shown. Changes need a code and a reason and are kept in the audit log."
+msgstr "كل سجلات زرزور كما هي محفوظة. لا تظهر كلمات المرور ولا الرموز ولا المفاتيح ولا عناوين البريد أبدًا. كل تغيير يحتاج إلى رمز وسبب، ويُحفظ في سجل التدقيق."
+
+msgid "about {0}"
+msgstr "نحو {0}"
+
+msgid "This collection can only be read in order."
+msgstr "هذه المجموعة تُقرأ بالترتيب فقط."
+
+msgid "Exact value, for example an id"
+msgstr "القيمة بالضبط، مثل المعرّف"
+
+msgid "Find"
+msgstr "بحث"
+
+msgid "Oldest first, {PAGE} at a time."
+msgstr "الأقدم أولًا، {PAGE} في كل مرة."
+
+msgid "{p}: removed"
+msgstr "{p}: حُذف"
+
+msgid "Change a record"
+msgstr "تغيير سجل"
+
+msgid "This writes to the database directly. The app may show the old value until its cache expires."
+msgstr "يُكتب هذا في قاعدة البيانات مباشرة. قد يعرض التطبيق القيمة القديمة حتى تنتهي ذاكرته المؤقتة."
+
+msgid "Save {0} changes"
+msgstr "حفظ التغييرات ({0})"
+
+msgid "Ranks and rules"
+msgstr "الرتب وقواعدها"
+
+msgid "What each rank sees"
+msgstr "ما تراه كل رتبة"
+
+msgid "Give or take"
+msgstr "منح أو سحب"
+
+msgid "Community and translation"
+msgstr "المجتمع والترجمة"
+
+msgid "How ranks work"
+msgstr "كيف تعمل الرتب"
+
+msgid "The owner sees and changes everything. Every other rank sees only the parts of the panel its work needs."
+msgstr "المالك يرى كل شيء ويغيّر كل شيء. وكل رتبة أخرى لا ترى من اللوحة إلا ما يحتاجه عملها."
+
+msgid "Open ranks can be applied for and are given by Leadership or the head of their team. Appointed ranks are given by Leadership only."
+msgstr "الرتب المفتوحة يُتقدَّم إليها، وتمنحها القيادة أو رئيس فريقها. أما الرتب المعيّنة فلا تمنحها إلا القيادة."
+
+msgid "Appointed ranks need an adult whose identity was checked, and every rank needs two-step sign-in."
+msgstr "الرتب المعيّنة تحتاج إلى شخص بالغ تم التحقق من هويته، وكل رتبة تحتاج إلى التحقق بخطوتين."
+
+msgid "No one can give a rank to themselves or above their own. The server checks every rule again on each change."
+msgstr "لا يمكن لأحد أن يمنح رتبة لنفسه أو رتبة أعلى من رتبته. ويتحقق السيرفر من كل قاعدة مرة أخرى عند كل تغيير."
+
+msgid "Not given now"
+msgstr "لا تُمنح حاليًا"
+
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, zero {لا أحد} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
+msgid "Given by"
+msgstr "يمنحها"
+
+msgid "No one: this rank is not given now."
+msgstr "لا أحد: هذه الرتبة لا تُمنح حاليًا."
+
+msgid "Sees in the panel"
+msgstr "ما تراه في اللوحة"
+
+msgid "Everything except billing"
+msgstr "كل شيء ما عدا الفوترة"
+
+msgid "Compare ranks"
+msgstr "مقارنة الرتب"
+
+msgid "Emails, billing, database, settings"
+msgstr "الرسائل البريدية، الفوترة، قاعدة البيانات، الإعدادات"
+
+msgid "The owner only"
+msgstr "المالك فقط"
+
+msgid "See the panel as a rank"
+msgstr "اعرض اللوحة كما تراها رتبة"
+
+msgid "Pick a rank to see the menu exactly as a person with only that rank sees it."
+msgstr "اختر رتبة لترى القائمة تمامًا كما يراها شخص لا يحمل إلا هذه الرتبة."
+
+msgid "{0} parts of the panel"
+msgstr "أجزاء اللوحة: {0}"
+
+msgid "Access off"
+msgstr "الوصول متوقف"
+
+msgid "Give a rank"
+msgstr "منح رتبة"
+
+msgid "Take a rank"
+msgstr "سحب رتبة"
+
+msgid "Give the rank {0} to {1}"
+msgstr "منح رتبة {0} إلى {1}"
+
+msgid "Take the rank {0} from {1}"
+msgstr "سحب رتبة {0} من {1}"
+
+msgid "Mark {0} as a checked adult"
+msgstr "تأكيد أن {0} بالغ وتم التحقق من هويته"
+
+msgid "Remove the identity check of {0}"
+msgstr "إزالة التحقق من هوية {0}"
+
+msgid "This rank is appointed: the person must be an adult whose identity was checked."
+msgstr "هذه رتبة معيّنة: يجب أن يكون الشخص بالغًا وتم التحقق من هويته."
+
+msgid "Temperature"
+msgstr "الحرارة"
+
+msgid "Hottest sensor"
+msgstr "أعلى مستشعر حرارة"
+
+msgid "Create a server"
+msgstr "إنشاء سيرفر"
+
+msgid "A new server with the usual channels and roles, owned by the person you choose."
+msgstr "سيرفر جديد بالقنوات والرتب المعتادة، يملكه الشخص الذي تختاره."

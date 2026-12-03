@@ -168,7 +168,7 @@ describe("helpers", () => {
     expect(staff).not.toContain("settings");
     expect(staff).not.toContain("emails");
     const owner = visibleSections([], true).map((s) => s.id);
-    expect(owner).toEqual(["emails", "billing", "settings"]);
+    expect(owner).toEqual(["emails", "billing", "data", "settings"]);
   });
 
   it("someone with no permission sees nothing", () => {

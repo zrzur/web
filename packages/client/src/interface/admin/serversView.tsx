@@ -184,14 +184,91 @@ export function ServersSection(props: SectionProps) {
     });
   }
 
+  // a new server for any account, with the app's usual channels and roles
+  const [newName, setNewName] = createSignal("");
+  const [newAbout, setNewAbout] = createSignal("");
+  const [newOwner, setNewOwner] = createSignal<UserRow>();
+  function create() {
+    setNewName("");
+    setNewAbout("");
+    setNewOwner(undefined);
+    let made: string | undefined;
+    actions.ask({
+      title: t`Create a server`,
+      summary: t`A new server with the usual channels and roles, owned by the person you choose.`,
+      reason: true,
+      fields: () => (
+        <>
+          <Field>
+            <span>
+              <Trans>Name</Trans>
+            </span>
+            <input
+              dir="auto"
+              maxLength={32}
+              data-testid="admin-new-server-name"
+              value={newName()}
+              onInput={(e) => setNewName(e.currentTarget.value)}
+            />
+          </Field>
+          <Field as="div">
+            <span>
+              <Trans>Owner</Trans>
+            </span>
+            <PersonPicker
+              api={props.api}
+              onEnded={props.onEnded}
+              picked={newOwner()}
+              onPick={setNewOwner}
+              testid="admin-new-server-owner"
+            />
+          </Field>
+          <Field>
+            <span>
+              <Trans>Description (optional)</Trans>
+            </span>
+            <textarea
+              dir="auto"
+              rows={2}
+              maxLength={1024}
+              value={newAbout()}
+              onInput={(e) => setNewAbout(e.currentTarget.value)}
+            />
+          </Field>
+        </>
+      ),
+      fieldsReady: () => newName().trim().length >= 1 && !!newOwner(),
+      run: async (reason) => {
+        const out = await staff.createServer(
+          newName().trim(),
+          newOwner()!.id,
+          reason,
+          newAbout().trim() || undefined,
+        );
+        made = out.id;
+      },
+      done: () => {
+        reload();
+        if (made) setOpenId(made);
+      },
+    });
+  }
+
   return (
     <Stack data-testid="admin-servers">
       <Show when={!openId()}>
-        <Search
-          placeholder={t`Server name or id`}
-          initial={search()}
-          onSearch={(text) => setSearch(text)}
-        />
+        <TopRow>
+          <Search
+            placeholder={t`Server name or id`}
+            initial={search()}
+            onSearch={(text) => setSearch(text)}
+          />
+          <Show when={props.owner}>
+            <ActionButton primary testid="admin-server-create" onClick={create}>
+              <Trans>Create a server</Trans>
+            </ActionButton>
+          </Show>
+        </TopRow>
       </Show>
       <actions.Done />
       <Show when={!openId()}>
@@ -473,3 +550,11 @@ const Banner = styled("div", {
   },
 });
 
+const TopRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    "& > :first-child": { flex: 1, minWidth: 0 },
+  },
+});

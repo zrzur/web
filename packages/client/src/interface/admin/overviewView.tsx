@@ -506,6 +506,24 @@ export function ServicesSection(props: SectionProps) {
                 text={bytes(host().disk_used)}
                 sub={t`of ${bytes(host().disk_total)}`}
               />
+              <Show when={typeof host().temperature_c === "number"}>
+                <Gauge
+                  label={t`Temperature`}
+                  icon="sun"
+                  // 75 °C turns amber, 90 °C red
+                  part={(host().temperature_c ?? 0) / 100}
+                  value={`${Math.round(host().temperature_c ?? 0)} °C`}
+                  text=""
+                  sub={
+                    (host().temperatures ?? [])
+                      .slice()
+                      .sort((a, b) => b.celsius - a.celsius)
+                      .slice(0, 2)
+                      .map((x) => `${x.label} ${Math.round(x.celsius)} °C`)
+                      .join(" · ") || t`Hottest sensor`
+                  }
+                />
+              </Show>
             </Gauges>
           </Box>
         )}
@@ -681,14 +699,22 @@ function ServiceCard(props: { service: ServiceCheck }) {
   );
 }
 
-function Gauge(props: { label: string; icon: IconName; part: number; text: string; sub: string }) {
+function Gauge(props: {
+  label: string;
+  icon: IconName;
+  part: number;
+  text: string;
+  sub: string;
+  /** Shown instead of the percentage */
+  value?: string;
+}) {
   const part = () => Math.min(1, Math.max(0, props.part || 0));
   return (
     <GaugeBox data-tone={part() > 0.9 ? "bad" : part() > 0.75 ? "warn" : "good"}>
       <header>
         <Icon name={props.icon} size={16} />
         <span>{props.label}</span>
-        <b dir="ltr">{Math.round(part() * 100)}%</b>
+        <b dir="ltr">{props.value ?? `${Math.round(part() * 100)}%`}</b>
       </header>
       <div class="track">
         <i style={{ width: `${part() * 100}%` }} />

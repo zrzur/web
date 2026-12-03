@@ -23,6 +23,7 @@ export type SectionId =
   | "services"
   | "audit"
   | "team"
+  | "data"
   | "settings";
 
 /** The headings of the menu */
@@ -106,6 +107,9 @@ export const SECTIONS: Section[] = [
   },
   { id: "team",
     group: "run", icon: "users-three", any: ["platform.staff.read"] },
+  // every collection of the database, read and edit (owner, 2026-12-03)
+  { id: "data",
+    group: "run", icon: "archive", any: [], ownerOnly: true },
   { id: "settings",
     group: "run", icon: "gear-six", any: [], ownerOnly: true },
 ];

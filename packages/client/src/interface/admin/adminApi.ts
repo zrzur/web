@@ -84,7 +84,21 @@ export type LadderRank = {
   class: "open" | "appointed";
   adult: boolean;
   assignable: boolean;
+  /** v3: the panel's group of the rank */
+  section?: RankSection;
+  /** v3: who may give it: "owner", then rank keys; empty when nobody may */
+  who_grants?: string[];
+  /** v3: the platform permissions its roles carry */
+  permissions?: string[];
 };
+
+export type RankSection =
+  | "leadership"
+  | "safety"
+  | "support"
+  | "review"
+  | "engineering"
+  | "community";
 
 export type RanksFeed = {
   ladder: LadderRank[];

@@ -404,7 +404,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
           ? t`A note on "${item.subject}" that only the team sees`
           : t`Answer ${who(item.user, item.user_id)} on "${item.subject}"`,
         files.length > 0
-          ? plural(files.length, { one: "With # file", other: "With # files" })
+          ? t`${plural(files.length, { one: "With # file", other: "With # files" })}`
           : "",
       ]
         .filter(Boolean)

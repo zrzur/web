@@ -45,8 +45,11 @@ import {
   visibleSections,
 } from "./sections";
 import { OfficialSection } from "./officialView";
+import { useSectionName } from "./sectionNames";
 import { OverviewSection, ServicesSection } from "./overviewView";
-import { GateSection, TeamSection } from "./sectionViews";
+import { DataSection } from "./dataView";
+import { RanksSection } from "./ranksView";
+import { GateSection } from "./sectionViews";
 import { ServersSection } from "./serversView";
 import { TicketsSection } from "./ticketsView";
 import { UsersSection } from "./usersView";
@@ -199,26 +202,7 @@ export function Admin() {
       client().uploadFile(tag, file, instance.mediaUrl),
   });
 
-  const sectionName = (id: SectionId) =>
-    ({
-      overview: t`Overview`,
-      tickets: t`Tickets and support`,
-      users: t`Users`,
-      servers: t`Servers`,
-      bots: t`Bots`,
-      reports: t`Reports and safety`,
-      discover: t`Discover`,
-      designs: t`Designs`,
-      badges: t`Badges and programs`,
-      announcements: t`Announcements`,
-      official: t`Official accounts`,
-      emails: t`Emails`,
-      billing: t`Billing`,
-      services: t`Services`,
-      audit: t`Audit log`,
-      team: t`Team and ranks`,
-      settings: t`Settings`,
-    })[id];
+  const sectionName = useSectionName();
 
   const files = () => client().configuration?.features.autumn?.url;
   const path = () => location.pathname.split("/").slice(3).filter(Boolean);
@@ -460,11 +444,13 @@ export function Admin() {
                       <AuditSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "team"}>
-                      <TeamSection
-                        api={open().api}
+                      <RanksSection
+                        {...common(open().api)}
                         access={access() as PanelAccess}
-                        onEnded={endSession}
                       />
+                    </Match>
+                    <Match when={current() === "data"}>
+                      <DataSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "settings"}>
                       <GateSection api={open().api} onEnded={endSession} />
