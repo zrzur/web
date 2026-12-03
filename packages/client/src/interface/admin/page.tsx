@@ -1,4 +1,4 @@
-import { For, JSX, Show, createSignal } from "solid-js";
+import { For, JSX, Show, createSignal, onCleanup } from "solid-js";
 
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -134,6 +134,145 @@ export function Page(props: {
     </PageBox>
   );
 }
+
+/** Pictures larger than this are refused before anything is sent */
+export const PICTURE_MAX_BYTES = 8 * 1024 * 1024;
+
+/**
+ * Choose a new picture (profile picture, banner, icon): the current one,
+ * or the chosen file as a preview, with "Choose" and "Undo". Nothing is
+ * uploaded here; the change uploads it after the code is confirmed.
+ */
+export function PicturePick(props: {
+  label: string;
+  /** The picture now, if any */
+  current?: string;
+  file: File | undefined;
+  onPick: (file: File | undefined) => void;
+  shape?: "round" | "wide" | "square";
+  testid?: string;
+}) {
+  const { t } = useLingui();
+  const [preview, setPreview] = createSignal<string>();
+  const [tooBig, setTooBig] = createSignal(false);
+  let input!: HTMLInputElement;
+  const show = (file: File | undefined) => {
+    const old = preview();
+    if (old) URL.revokeObjectURL(old);
+    setPreview(file ? URL.createObjectURL(file) : undefined);
+  };
+  onCleanup(() => show(undefined));
+  return (
+    <PickBox data-shape={props.shape ?? "round"} data-testid={props.testid}>
+      <div class="pic">
+        <Show
+          when={preview() ?? props.current}
+          fallback={<Icon name="image" size={22} />}
+        >
+          {(src) => <img src={src()} alt="" />}
+        </Show>
+      </div>
+      <div class="side">
+        <strong>{props.label}</strong>
+        <Show when={props.file}>
+          <small>
+            <Trans>New picture chosen. It is saved with the change.</Trans>
+          </small>
+        </Show>
+        <Show when={tooBig()}>
+          <small class="bad">
+            <Trans>That picture is too large (8 MB at most).</Trans>
+          </small>
+        </Show>
+        <div class="row">
+          <button type="button" onClick={() => input.click()}>
+            <Icon name="upload-simple" size={16} />
+            <Trans>Choose a picture</Trans>
+          </button>
+          <Show when={props.file}>
+            <button
+              type="button"
+              onClick={() => {
+                show(undefined);
+                props.onPick(undefined);
+              }}
+            >
+              <Trans>Undo</Trans>
+            </button>
+          </Show>
+        </div>
+      </div>
+      <input
+        ref={input}
+        type="file"
+        accept="image/png,image/jpeg,image/gif,image/webp"
+        hidden
+        aria-label={t`Choose a picture`}
+        onChange={(e) => {
+          const file = e.currentTarget.files?.[0];
+          e.currentTarget.value = "";
+          if (!file) return;
+          const big = file.size > PICTURE_MAX_BYTES;
+          setTooBig(big);
+          if (big) return;
+          show(file);
+          props.onPick(file);
+        }}
+      />
+    </PickBox>
+  );
+}
+
+const PickBox = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    padding: "12px",
+    borderRadius: "12px",
+    background: "var(--z-bg-raised)",
+    "& .pic": {
+      flexShrink: 0,
+      width: "64px",
+      height: "64px",
+      borderRadius: "50%",
+      overflow: "hidden",
+      display: "grid",
+      placeItems: "center",
+      background: "var(--z-card-bg)",
+      border: "1px solid var(--z-border-subtle)",
+      "--z-icon-color": "var(--z-fg-muted)",
+    },
+    "&[data-shape=square] .pic": { borderRadius: "14px" },
+    "&[data-shape=wide] .pic": { width: "128px", height: "64px", borderRadius: "10px" },
+    "& img": { width: "100%", height: "100%", objectFit: "cover" },
+    "& .side": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "6px",
+      minWidth: 0,
+    },
+    "& strong": { fontSize: "14px" },
+    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
+    "& small.bad": { color: "var(--z-danger, #EF4444)" },
+    "& .row": { display: "flex", gap: "8px", flexWrap: "wrap" },
+    "& button": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      height: "32px",
+      padding: "0 12px",
+      borderRadius: "8px",
+      border: "1px solid var(--z-border-subtle)",
+      background: "var(--z-card-bg)",
+      color: "var(--z-fg-primary)",
+      font: "inherit",
+      fontSize: "13px",
+      cursor: "pointer",
+      _hover: { background: "var(--z-hover)" },
+    },
+  },
+});
 
 /** A titled box on a page */
 export function Box(props: {
@@ -314,6 +453,9 @@ export const Table = styled("table", {
     },
     "& tbody tr": { cursor: "pointer" },
     "& tbody tr:hover td": { background: "var(--z-hover)" },
+    // a table of facts only: no row opens anything
+    "& tbody[data-static] tr": { cursor: "default" },
+    "& tbody[data-static] tr:hover td": { background: "transparent" },
     "& tbody tr[data-unread] td:first-child": {
       borderInlineStart: "3px solid #F59E0B",
     },

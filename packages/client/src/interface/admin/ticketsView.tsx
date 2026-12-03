@@ -47,6 +47,7 @@ import {
   waited,
 } from "./page";
 import { Field } from "./parts";
+import { MessageFiles, MessageText, useFilePick } from "./ticketFiles";
 import {
   type SavedReply,
   TICKET_CATEGORIES,
@@ -383,10 +384,14 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
 
   const [draft, setDraft] = createSignal("");
   const [internal, setInternal] = createSignal(false);
+  const picked = useFilePick();
+  const canSend = () =>
+    (!!draft().trim() || picked.files().length > 0) && !actions.busy();
 
   function send(item: Ticket, close: boolean) {
     const text = draft().trim();
-    if (!text) return;
+    const files = picked.files();
+    if (!text && !files.length) return;
     const note = internal();
     actions.ask({
       title: note
@@ -394,12 +399,29 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
         : close
           ? t`Answer and close the ticket`
           : t`Send the answer`,
-      summary: note
-        ? t`A note on "${item.subject}" that only the team sees`
-        : t`Answer ${who(item.user, item.user_id)} on "${item.subject}"`,
-      run: () => staff.replyTicket(item.id, text, note, close && !note),
+      summary: [
+        note
+          ? t`A note on "${item.subject}" that only the team sees`
+          : t`Answer ${who(item.user, item.user_id)} on "${item.subject}"`,
+        files.length > 0
+          ? plural(files.length, { one: "With # file", other: "With # files" })
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      run: async () => {
+        // Files go up only now, after the code, so nothing is left
+        // behind when the change is cancelled.
+        const ids: string[] = [];
+        for (const file of files) {
+          if (!props.upload) throw new Error(t`Files cannot be sent here.`);
+          ids.push(await props.upload("attachments", file));
+        }
+        return staff.replyTicket(item.id, text, note, close && !note, ids);
+      },
       done: () => {
         setDraft("");
+        picked.clear();
         reloadTicket();
       },
     });
@@ -607,7 +629,10 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                                       {clockTime(m.created_at)}
                                     </time>
                                   </header>
-                                  <p dir="auto">{m.body}</p>
+                                  <Show when={m.body}>
+                                    <MessageText text={m.body} />
+                                  </Show>
+                                  <MessageFiles {...props} attachments={m.attachments ?? []} />
                                 </div>
                               );
                             }}
@@ -625,7 +650,12 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                     </Muted>
                   }
                 >
-                  <Composer data-note={internal() ? "" : undefined}>
+                  <Composer
+                    data-note={internal() ? "" : undefined}
+                    onDragOver={picked.zone.onDragOver}
+                    onDrop={picked.zone.onDrop}
+                    onPaste={picked.zone.onPaste}
+                  >
                     <div class="modes" role="tablist">
                       <button
                         type="button"
@@ -689,7 +719,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         }
                       }}
                     />
+                    <picked.Chosen />
                     <div class="foot">
+                      <picked.Button />
                       <small>
                         {num(draft().length)} / {num(4000)} ·{" "}
                         <Trans>Ctrl+Enter sends</Trans>
@@ -697,7 +729,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       <Buttons>
                         <Show when={!internal() && item.status !== "Closed"}>
                           <ActionButton
-                            disabled={!draft().trim() || actions.busy()}
+                            disabled={!canSend()}
                             onClick={() => send(item, true)}
                           >
                             <Trans>Answer and close</Trans>
@@ -706,7 +738,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         <ActionButton
                           primary
                           testid={internal() ? "admin-ticket-note" : "admin-ticket-answer"}
-                          disabled={!draft().trim() || actions.busy()}
+                          disabled={!canSend()}
                           onClick={() => send(item, false)}
                         >
                           {internal() ? (
@@ -1214,6 +1246,16 @@ const Composer = styled("div", {
       gap: "8px",
       flexWrap: "wrap",
       "& small": { flex: 1, color: "var(--z-fg-muted)" },
+      "& .attach": {
+        padding: "6px",
+        border: "none",
+        background: "transparent",
+        display: "grid",
+        placeItems: "center",
+        cursor: "pointer",
+        "--z-icon-color": "var(--z-fg-secondary)",
+        _hover: { "--z-icon-color": "var(--z-fg-primary)" },
+      },
     },
   },
 });

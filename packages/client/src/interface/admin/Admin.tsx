@@ -13,6 +13,7 @@ import { styled } from "styled-system/jsx";
 
 import { useDevice } from "@revolt/common";
 import { useClient } from "@revolt/client";
+import { useInstance } from "@revolt/instance";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -29,7 +30,7 @@ import {
 import { BadgesSection } from "./badgesView";
 import { BotsSection } from "./botsView";
 import { EmailsSection } from "./emailsView";
-import { Stack } from "./kit";
+import { Stack, type UploadTag } from "./kit";
 import { AnnouncementsSection } from "./announcementsView";
 import { AuditSection, BillingSection } from "./manageViews";
 import { Actions, Card, PersonBadge, SignIn } from "./parts";
@@ -43,7 +44,9 @@ import {
   type SectionId,
   visibleSections,
 } from "./sections";
-import { GateSection, OverviewSection, TeamSection } from "./sectionViews";
+import { OfficialSection } from "./officialView";
+import { OverviewSection, ServicesSection } from "./overviewView";
+import { GateSection, TeamSection } from "./sectionViews";
 import { ServersSection } from "./serversView";
 import { TicketsSection } from "./ticketsView";
 import { UsersSection } from "./usersView";
@@ -62,6 +65,7 @@ type Session = { api: AdminApi; expiresAt: number };
  */
 export function Admin() {
   const client = useClient();
+  const instance = useInstance();
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useLingui();
@@ -190,6 +194,9 @@ export function Admin() {
     path: path(),
     go,
     files: files(),
+    // the staff member's own upload, as in the app's settings
+    upload: (tag: UploadTag, file: File) =>
+      client().uploadFile(tag, file, instance.mediaUrl),
   });
 
   const sectionName = (id: SectionId) =>
@@ -204,8 +211,10 @@ export function Admin() {
       designs: t`Designs`,
       badges: t`Badges and programs`,
       announcements: t`Announcements`,
+      official: t`Official accounts`,
       emails: t`Emails`,
       billing: t`Billing`,
+      services: t`Services`,
       audit: t`Audit log`,
       team: t`Team and ranks`,
       settings: t`Settings`,
@@ -300,7 +309,7 @@ export function Admin() {
               <Layout>
                 <Menu aria-label={t`Admin sections`}>
                   <Brand>
-                    <Icon name="shield-check" size={22} />
+                    <Icon name="shield-check" size={20} />
                     <strong>
                       <Trans>Admin panel</Trans>
                     </strong>
@@ -378,7 +387,7 @@ export function Admin() {
                       }
                       title={t`Time left in this session`}
                     >
-                      <Icon name="timer" size={16} />
+                      <Icon name="clock" size={16} />
                       {clock(timeLeft(open().expiresAt, now()))}
                     </Clock>
                     <button type="button" onClick={() => void signOut()}>
@@ -435,11 +444,17 @@ export function Admin() {
                     <Match when={current() === "announcements"}>
                       <AnnouncementsSection {...common(open().api)} />
                     </Match>
+                    <Match when={current() === "official"}>
+                      <OfficialSection {...common(open().api)} />
+                    </Match>
                     <Match when={current() === "emails"}>
                       <EmailsSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "billing"}>
                       <BillingSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "services"}>
+                      <ServicesSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "audit"}>
                       <AuditSection {...common(open().api)} />
@@ -509,6 +524,9 @@ const Base = styled("main", {
     minHeight: 0,
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-base, var(--z-bg))",
+    // One line weight for every icon in the panel, a little firmer than
+    // the app's thin outline so small icons stay readable.
+    "& .z-icon--outline": { "--z-icon-stroke": "1.75" },
   },
 });
 
@@ -603,7 +621,15 @@ const Menu = styled("nav", {
       fontWeight: 500,
       fontSize: "14px",
       _hover: { background: "var(--z-hover)", color: "var(--z-fg-primary)" },
-      "& .label": { flex: 1, overflow: "hidden", textOverflow: "ellipsis" },
+      // A long name (German, Arabic) wraps to a second line instead of
+      // being cut to "Rep…".
+      "& .label": {
+        flex: 1,
+        minWidth: 0,
+        whiteSpace: "normal",
+        lineHeight: 1.3,
+        overflowWrap: "anywhere",
+      },
       "& b": {
         minWidth: "20px",
         paddingInline: "6px",

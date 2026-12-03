@@ -39206,3 +39206,465 @@ msgstr "جارٍ تسجيل الدخول…"
 #: src/interface/admin/parts.tsx
 msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
 msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة. تستمر الجلسة عشر دقائق، ويُطلب رمز جديد لكل تغيير."
+
+#: src/interface/admin/overviewView.tsx
+msgid "vs {0}"
+msgstr "مقارنةً بـ{0}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} so far: {1}"
+msgstr "{0} حتى الآن: {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "+{0} in 30 days"
+msgstr "+{0} خلال 30 يوماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "online now"
+msgstr "متصل الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "in voice, in {0} rooms"
+msgstr "في الصوت، في {0} غرفة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New accounts"
+msgstr "حسابات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New servers"
+msgstr "سيرفرات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New bots"
+msgstr "بوتات جديدة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "All {0} services are running"
+msgstr "الخدمات كلها تعمل ({0})"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} services not answering: {2}"
+msgstr "{0} من {1} خدمات لا تستجيب: {2}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "How Zrzur grows"
+msgstr "نمو زرزور"
+
+#: src/interface/admin/overviewView.tsx
+msgid "12 months"
+msgstr "12 شهراً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "30 days"
+msgstr "30 يوماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "(so far)"
+msgstr "(حتى الآن)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Everything is running"
+msgstr "كل شيء يعمل"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} not answering"
+msgstr "{0} لا تستجيب"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Checked <0/>. Version {0}"
+msgstr "آخر فحص <0/>. الإصدار {0}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "The check could not run. Try again in a moment."
+msgstr "تعذّر إجراء الفحص. حاول مرة أخرى بعد قليل."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Services"
+msgstr "الخدمات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Voice servers"
+msgstr "سيرفرات الصوت"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} running"
+msgstr "{0} من {1} تعمل"
+
+#: src/interface/admin/overviewView.tsx
+msgid "No voice servers are set up."
+msgstr "لا توجد سيرفرات صوت مُعدّة."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Load on the API machine"
+msgstr "الضغط على جهاز الـ API"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Processor"
+msgstr "المعالج"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} cores, load {1}"
+msgstr "{0} أنوية، الحمل {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Memory"
+msgstr "الذاكرة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Disk"
+msgstr "القرص"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Database"
+msgstr "قاعدة البيانات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} on disk, indexes {1}"
+msgstr "{0} على القرص، والفهارس {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Collection"
+msgstr "المجموعة"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Records"
+msgstr "السجلات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "API requests"
+msgstr "طلبات الـ API"
+
+#: src/interface/admin/overviewView.tsx
+msgid "{0} since <0/>, server errors {1}"
+msgstr "{0} منذ <0/>، وأخطاء السيرفر {1}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most used"
+msgstr "الأكثر استخداماً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most errors"
+msgstr "الأكثر أخطاءً"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Slowest"
+msgstr "الأبطأ"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Route"
+msgstr "المسار"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Requests"
+msgstr "الطلبات"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Server errors"
+msgstr "أخطاء السيرفر"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Average"
+msgstr "المتوسط"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Down"
+msgstr "متوقف"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Rooms now"
+msgstr "الغرف الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "People now"
+msgstr "الأشخاص الآن"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Online status (Redis)"
+msgstr "حالة الاتصال (Redis)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Live connection"
+msgstr "الاتصال الحي"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Files and pictures"
+msgstr "الملفات والصور"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Link previews"
+msgstr "معاينة الروابط"
+
+#: src/interface/admin
+msgid "New picture chosen. It is saved with the change."
+msgstr "اخترت صورة جديدة، وتُحفظ مع التغيير."
+
+#: src/interface/admin
+msgid "That picture is too large (8 MB at most)."
+msgstr "الصورة كبيرة جداً (8 ميغابايت على الأكثر)."
+
+#: src/interface/admin
+msgid "Choose a picture"
+msgstr "اختر صورة"
+
+#: src/interface/admin
+msgid "How did they prove it is their account?"
+msgstr "كيف أثبت أن الحساب حسابه؟"
+
+#: src/interface/admin
+msgid "For example: answered from the old email, showed the payment receipt, knew the server's first channel"
+msgstr "مثلاً: ردّ من بريده القديم، أو أرسل إيصال الدفع، أو عرف أول قناة في السيرفر"
+
+#: src/interface/admin
+msgid "At least 10 characters. Kept in the audit log."
+msgstr "10 أحرف على الأقل، وتُحفظ في سجل التدقيق."
+
+#: src/interface/admin
+msgid "Remove two-step sign-in"
+msgstr "إيقاف التحقق بخطوتين"
+
+#: src/interface/admin
+msgid "@{0} lost their authenticator. Two-step sign-in is turned off, every session ends, and an email tells them. They can set it up again."
+msgstr "فقد ‎@{0} تطبيق المصادقة. يُوقَف التحقق بخطوتين، وتنتهي كل جلساته، ويصله بريد بذلك. ويستطيع إعداده من جديد."
+
+#: src/interface/admin
+msgid "Change the email"
+msgstr "تغيير البريد"
+
+#: src/interface/admin
+msgid "@{0} gets a new sign-in address. Every session ends; the old and the new address are both told."
+msgstr "يحصل ‎@{0} على بريد دخول جديد. تنتهي كل جلساته، ويُبلَّغ العنوانان القديم والجديد."
+
+#: src/interface/admin
+msgid "Sign out one device"
+msgstr "تسجيل الخروج من جهاز واحد"
+
+#: src/interface/admin
+msgid "@{0}: sign out \"{1}\""
+msgstr "‎@{0}: تسجيل الخروج من «{1}»"
+
+#: src/interface/admin
+msgid "Profile picture"
+msgstr "صورة الملف الشخصي"
+
+#: src/interface/admin
+msgid "new pictures"
+msgstr "صور جديدة"
+
+#: src/interface/admin
+msgid "Save the pictures"
+msgstr "حفظ الصور"
+
+#: src/interface/admin
+msgid "For someone who lost access. Check who they are first: the change asks how they proved it."
+msgstr "لمن فقد الوصول إلى حسابه. تحقّق من هويته أولاً، فالتغيير يسألك كيف أثبتها."
+
+#: src/interface/admin
+msgid "Signed-in devices"
+msgstr "الأجهزة المسجّل دخولها"
+
+#: src/interface/admin
+msgid "Not signed in anywhere."
+msgstr "لم يسجّل دخوله في أي جهاز."
+
+#: src/interface/admin
+msgid "Never seen"
+msgstr "لم يظهر بعد"
+
+#: src/interface/admin
+msgid "Last seen <0/>"
+msgstr "آخر ظهور <0/>"
+
+#: src/interface/admin
+msgid "Change a channel"
+msgstr "تعديل قناة"
+
+#: src/interface/admin
+msgid "18+ channel"
+msgstr "قناة للبالغين (18+)"
+
+#: src/interface/admin
+msgid "Delete a channel"
+msgstr "حذف قناة"
+
+#: src/interface/admin
+msgid "{0}: delete #{1} and its messages"
+msgstr "{0}: حذف ‎#{1} ورسائلها"
+
+#: src/interface/admin
+msgid "This server has no channels."
+msgstr "لا قنوات في هذا السيرفر."
+
+#: src/interface/admin
+msgid "Change a role"
+msgstr "تعديل رتبة"
+
+#: src/interface/admin
+msgid "Colour (empty for none)"
+msgstr "اللون (اتركه فارغاً لعدم وجود لون)"
+
+#: src/interface/admin
+msgid "This server has no roles."
+msgstr "لا رتب في هذا السيرفر."
+
+#: src/interface/admin
+msgid "Shown apart"
+msgstr "تظهر منفصلة"
+
+#: src/interface/admin
+msgid "@username or account id"
+msgstr "‎@اسم المستخدم أو معرّف الحساب"
+
+#: src/interface/admin
+msgid "No member found."
+msgstr "لم يُعثر على عضو."
+
+#: src/interface/admin
+msgid "joined <0/>"
+msgstr "انضم <0/>"
+
+#: src/interface/admin
+msgid "{0}: give it to another account. They become the owner; the old owner stays a member. Use this when the owner's account was stolen."
+msgstr "{0}: نقله إلى حساب آخر يصبح مالكه، ويبقى المالك القديم عضواً فيه. استخدم هذا عندما يُسرق حساب المالك."
+
+#: src/interface/admin
+msgid "The new owner"
+msgstr "المالك الجديد"
+
+#: src/interface/admin
+msgid "Server picture"
+msgstr "صورة السيرفر"
+
+#: src/interface/admin/officialView.tsx
+msgid "Official accounts"
+msgstr "الحسابات الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Create an official account"
+msgstr "إنشاء حساب رسمي"
+
+#: src/interface/admin/officialView.tsx
+msgid "A new account that speaks for Zrzur. It has no password and no email, so nobody can sign in to it; the team writes as it from here."
+msgstr "حساب جديد يتحدث باسم زرزور. لا كلمة مرور له ولا بريد، فلا يستطيع أحد الدخول إليه، ويكتب الفريق باسمه من هنا."
+
+#: src/interface/admin/officialView.tsx
+msgid "2 to 32 letters, numbers, dots, dashes or underscores."
+msgstr "من 2 إلى 32 حرفاً أو رقماً أو نقطة أو شرطة أو شرطة سفلية."
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the official mark"
+msgstr "منح العلامة الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Propose the mark for an existing account. It is given only when a second team member confirms."
+msgstr "اقترح العلامة لحساب موجود. لا تُمنح إلا بعد أن يؤكدها عضو ثانٍ من الفريق."
+
+#: src/interface/admin/officialView.tsx
+msgid "Confirm the proposal"
+msgstr "تأكيد الاقتراح"
+
+#: src/interface/admin/officialView.tsx
+msgid "Refuse the proposal"
+msgstr "رفض الاقتراح"
+
+#: src/interface/admin/officialView.tsx
+msgid "Official mark for {name}, proposed by {0}: {1}"
+msgstr "العلامة الرسمية لـ{name}، اقترحها {0}: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark of {name}, proposed by {0}: {1}"
+msgstr "إزالة العلامة الرسمية من {name}، اقترحها {0}: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "The accounts Zrzur speaks with. Open one to change its profile or send a message from it."
+msgstr "الحسابات التي يتحدث بها زرزور. افتح أحدها لتعديل ملفه أو إرسال رسالة منه."
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark to an account"
+msgstr "منح العلامة لحساب"
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark"
+msgstr "منح العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the mark"
+msgstr "إزالة العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Proposed by <0>{0}</0> <1/>: {1}"
+msgstr "اقترحه <0>{0}</0> <1/>: {1}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur"
+msgstr "يحفظها زرزور"
+
+#: src/interface/admin/officialView.tsx
+msgid "This is not an official account."
+msgstr "هذا ليس حساباً رسمياً."
+
+#: src/interface/admin/officialView.tsx
+msgid "Change an official account"
+msgstr "تعديل حساب رسمي"
+
+#: src/interface/admin/officialView.tsx
+msgid "@{0}: the profile everyone sees changes"
+msgstr "‎@{0}: يتغير الملف الذي يراه الجميع"
+
+#: src/interface/admin/officialView.tsx
+msgid "everyone on Zrzur"
+msgstr "الجميع على زرزور"
+
+#: src/interface/admin/officialView.tsx
+msgid "Send an official message"
+msgstr "إرسال رسالة رسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "From @{0} to {whom}: {content}"
+msgstr "من ‎@{0} إلى {whom}: {content}"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark"
+msgstr "إزالة العلامة الرسمية"
+
+#: src/interface/admin/officialView.tsx
+msgid "Propose taking the mark from @{0}. It is removed only when a second team member confirms."
+msgstr "اقترح سحب العلامة من ‎@{0}. لا تُزال إلا بعد أن يؤكد ذلك عضو ثانٍ من الفريق."
+
+#: src/interface/admin/officialView.tsx
+msgid "Send a message"
+msgstr "إرسال رسالة"
+
+#: src/interface/admin/officialView.tsx
+msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+
+#: src/interface/admin/officialView.tsx
+msgid "Save the profile"
+msgstr "حفظ الملف الشخصي"
+
+#: src/interface/admin/officialView.tsx
+msgid "The mark"
+msgstr "العلامة"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur, can't be removed"
+msgstr "يحفظها زرزور، ولا يمكن إزالتها"
+
+msgid "Picture"
+msgstr "صورة"
+
+msgid "At most {MAX_FILES} files on one answer."
+msgstr "{MAX_FILES} ملفات على الأكثر في الرد الواحد."
+
+msgid "{0} is too large (20 MB at most)."
+msgstr "{0} كبير جدًا (20 ميغابايت على الأكثر)."
+
+msgid "Add pictures or files"
+msgstr "إضافة صور أو ملفات"
+
+msgid "{0, plural, one {With # file} other {With # files}}"
+msgstr "{0, plural, zero {بلا ملفات} one {مع ملف واحد} two {مع ملفين} few {مع # ملفات} many {مع # ملفًا} other {مع # ملف}}"
+
+msgid "Files cannot be sent here."
+msgstr "لا يمكن إرسال الملفات من هنا."

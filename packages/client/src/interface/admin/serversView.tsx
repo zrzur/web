@@ -1,9 +1,7 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
-
-import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
   type SectionProps,
@@ -16,6 +14,7 @@ import {
   Search,
   Stack,
   Status,
+  Tabs,
   can,
   num,
   useActions,
@@ -24,12 +23,19 @@ import {
   when,
 } from "./kit";
 import { who } from "./labels";
-import { Avatar, Box, Columns, CopyId, Page } from "./page";
+import { Avatar, Box, Columns, CopyId, Page, PicturePick } from "./page";
+import {
+  PersonPicker,
+  ServerChannels,
+  ServerMembers,
+  ServerRoles,
+} from "./serverParts";
 import { Card, Field } from "./parts";
 import {
   type ServerAction,
   type ServerDetail,
   type ServerRow,
+  type UserRow,
   SERVER_FLAG,
 } from "./staffApi";
 
@@ -78,9 +84,16 @@ export function ServersSection(props: SectionProps) {
   const [server, reloadServer] = useLoad(props, openId, (id) =>
     staff.server(id),
   );
-  const [to, setTo] = createSignal("");
+  const [to, setTo] = createSignal<UserRow>();
   const [name, setName] = createSignal<string>();
   const [about, setAbout] = createSignal<string>();
+  const [newIcon, setNewIcon] = createSignal<File>();
+  const [newBanner, setNewBanner] = createSignal<File>();
+  const [tab, setTab] = createSignal<"about" | "channels" | "roles" | "members">(
+    "about",
+  );
+  // another server opens on its first tab
+  createEffect(on(openId, () => setTab("about"), { defer: true }));
 
   function edit(
     s: ServerDetail,
@@ -91,15 +104,26 @@ export function ServersSection(props: SectionProps) {
       clear_banner?: boolean;
     },
     words: string,
+    pictures?: { icon?: File; banner?: File },
   ) {
     actions.ask({
       title: t`Change the server`,
       summary: `${s.name}: ${words}`,
       reason: true,
-      run: (reason) => staff.editServer(s.id, reason, change),
+      run: async (reason) => {
+        // the pictures go up only now, after the code was confirmed
+        const files: { icon?: string; banner?: string } = {};
+        if (pictures?.icon && props.upload)
+          files.icon = await props.upload("icons", pictures.icon);
+        if (pictures?.banner && props.upload)
+          files.banner = await props.upload("banners", pictures.banner);
+        return staff.editServer(s.id, reason, { ...change, ...files });
+      },
       done: () => {
         setName(undefined);
         setAbout(undefined);
+        setNewIcon(undefined);
+        setNewBanner(undefined);
         reload();
         reloadServer();
       },
@@ -119,35 +143,38 @@ export function ServersSection(props: SectionProps) {
       transfer: t`Give the server to another owner`,
       delete: t`Delete the server`,
     };
-    setTo("");
+    setTo(undefined);
     actions.ask({
       title: words[action],
-      summary: `${words[action]}: ${s.name}`,
+      summary:
+        action === "transfer"
+          ? t`${s.name}: give it to another account. They become the owner; the old owner stays a member. Use this when the owner's account was stolen.`
+          : `${words[action]}: ${s.name}`,
       fields: () => (
         <Show when={action === "transfer"}>
-          <Field>
+          <Field as="div">
             <span>
-              <Trans>
-                Account id of the new owner (a member of the server)
-              </Trans>
+              <Trans>The new owner</Trans>
             </span>
-            <input
-              data-testid="admin-transfer-to"
-              maxLength={26}
-              value={to()}
-              onInput={(e) => setTo(e.currentTarget.value.trim())}
+            <PersonPicker
+              api={props.api}
+              onEnded={props.onEnded}
+              picked={to()}
+              onPick={setTo}
+              testid="admin-transfer-to"
             />
           </Field>
         </Show>
       ),
-      fieldsReady: () => action !== "transfer" || to().length === 26,
+      fieldsReady: () =>
+        action !== "transfer" || (!!to() && to()!.id !== s.owner_id),
       reason: true,
       run: (reason) =>
         staff.serverAction(
           s.id,
           action,
           reason,
-          action === "transfer" ? to() : undefined,
+          action === "transfer" ? to()!.id : undefined,
         ),
       done: () => {
         if (action === "delete") setOpenId(undefined);
@@ -220,6 +247,31 @@ export function ServersSection(props: SectionProps) {
               >
               <Columns>
               <div>
+              <Tabs
+                value={tab()}
+                onChange={setTab}
+                tabs={[
+                  { id: "about", label: t`About` },
+                  { id: "channels", label: t`Channels`, count: s.channel_list?.length ?? s.channels },
+                  { id: "roles", label: t`Roles`, count: s.roles },
+                  { id: "members", label: t`Members`, count: s.members },
+                ]}
+              />
+              <Show when={tab() === "channels"}>
+                <ServerChannels
+                  {...props}
+                  server={s}
+                  ask={actions.ask}
+                  done={() => reloadServer()}
+                />
+              </Show>
+              <Show when={tab() === "roles"}>
+                <ServerRoles {...props} server={s} ask={actions.ask} />
+              </Show>
+              <Show when={tab() === "members"}>
+                <ServerMembers {...props} server={s} />
+              </Show>
+              <Show when={tab() === "about"}>
               <Box title={t`As members see it`}>
                 <Banner
                   style={
@@ -241,26 +293,6 @@ export function ServersSection(props: SectionProps) {
                   </p>
                 </Show>
               </Box>
-              <Show when={s.channel_list?.length}>
-                <Box title={t`Channels (${num(s.channel_list!.length)})`}>
-                  <ChannelGrid>
-                    <For each={s.channel_list}>
-                      {(c) => (
-                        <span>
-                          <Icon
-                            name={c.kind === "Voice" ? "speaker-high" : "hash"}
-                            size={14}
-                          />
-                          <bdi>{c.name}</bdi>
-                          <Show when={c.nsfw}>
-                            <Status tone="bad">18+</Status>
-                          </Show>
-                        </span>
-                      )}
-                    </For>
-                  </ChannelGrid>
-                </Box>
-              </Show>
               <Show when={props.owner}>
                 <Box title={t`Owner: change the server`} tone="warn" testid="admin-server-owner-edit">
                   <Field>
@@ -315,7 +347,38 @@ export function ServersSection(props: SectionProps) {
                       </ActionButton>
                     </Show>
                   </Buttons>
+                  <PicturePick
+                    label={t`Server picture`}
+                    shape="square"
+                    current={pic("icons", s.icon)}
+                    file={newIcon()}
+                    onPick={setNewIcon}
+                    testid="admin-server-pick-icon"
+                  />
+                  <PicturePick
+                    label={t`Server banner`}
+                    shape="wide"
+                    current={pic("banners", s.banner)}
+                    file={newBanner()}
+                    onPick={setNewBanner}
+                    testid="admin-server-pick-banner"
+                  />
+                  <Buttons>
+                    <ActionButton
+                      testid="admin-server-edit-pictures"
+                      disabled={!newIcon() && !newBanner()}
+                      onClick={() =>
+                        edit(s, {}, t`new pictures`, {
+                          icon: newIcon(),
+                          banner: newBanner(),
+                        })
+                      }
+                    >
+                      <Trans>Save the pictures</Trans>
+                    </ActionButton>
+                  </Buttons>
                 </Box>
+              </Show>
               </Show>
               </div>
               <div>
@@ -410,21 +473,3 @@ const Banner = styled("div", {
   },
 });
 
-const ChannelGrid = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-    gap: "4px 12px",
-    fontSize: "14px",
-    color: "var(--z-fg-secondary)",
-    maxHeight: "320px",
-    overflowY: "auto",
-    "& > span": {
-      display: "flex",
-      alignItems: "center",
-      gap: "6px",
-      minWidth: 0,
-    },
-    "& bdi": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  },
-});

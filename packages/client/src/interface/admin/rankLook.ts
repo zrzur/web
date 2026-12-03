@@ -12,7 +12,7 @@ export type RankLook = {
   icon: IconName;
 };
 
-const FOUNDER: RankLook = { color: "#E8B931", icon: "medal" };
+const FOUNDER: RankLook = { color: "#E8B931", icon: "crown" };
 const LEADERSHIP: RankLook = { color: "#8B5CF6", icon: "star" };
 const STAFF: RankLook = { color: "#9CA3AF", icon: "shield" };
 

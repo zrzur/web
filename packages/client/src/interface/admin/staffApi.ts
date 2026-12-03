@@ -33,6 +33,9 @@ export type UserRow = {
   email?: string;
 };
 export type UserDetail = UserRow & {
+  /** File ids of the profile picture and banner, when the API sends them */
+  avatar?: string | null;
+  banner?: string | null;
   online: boolean;
   servers: number;
   sessions: number;
@@ -46,6 +49,43 @@ export type UserDetail = UserRow & {
   suspended_until: string | null;
   /** Holds an active staff rank: protected, like a privileged account */
   staff?: boolean;
+};
+
+/** One signed-in device of an account (never its token) */
+export type UserSession = {
+  id: string;
+  name: string;
+  last_seen?: number | null;
+  created_at?: number | null;
+};
+
+// ---- official accounts ----
+export type OfficialAccount = {
+  id: string;
+  user_id: string;
+  username: string;
+  discriminator: string;
+  display_name?: string | null;
+  avatar?: string | null;
+  banner?: string | null;
+  bio?: string | null;
+  bot: boolean;
+  /** Kept by the server: the mark can't be removed */
+  seeded: boolean;
+};
+export type OfficialRequest = {
+  id: string;
+  user_id: string;
+  username?: string | null;
+  grant: boolean;
+  requested_by: string;
+  requested_by_name?: string | null;
+  reason: string;
+  status: "Pending" | "Confirmed" | "Refused" | "Withdrawn" | "Expired";
+  created_at: number;
+  expires_at: number;
+  decided_by?: string | null;
+  decided_at?: number | null;
 };
 
 // ---- safety ----
@@ -239,6 +279,16 @@ export type PlatformWord = {
 
 // ---- support ----
 export type TicketStatus = "Open" | "Answered" | "Closed";
+/** A file sent with a ticket message (an upload with tag `attachments`) */
+export type TicketAttachment = {
+  id: string;
+  tag: string;
+  filename: string;
+  content_type: string;
+  size: number;
+  width?: number;
+  height?: number;
+};
 export type TicketMessage = {
   id: string;
   author_id: string;
@@ -247,6 +297,7 @@ export type TicketMessage = {
   internal: boolean;
   body: string;
   created_at: number;
+  attachments?: TicketAttachment[];
 };
 export type TicketPriority = "Low" | "Normal" | "High" | "Urgent";
 export const TICKET_PRIORITIES: TicketPriority[] = [
@@ -362,9 +413,35 @@ export type ServerDetail = ServerRow & {
   icon?: string | null;
   banner?: string | null;
   discoverable?: boolean;
-  channel_list?: { id: string; name: string; kind: string; nsfw?: boolean }[];
+  channel_list?: {
+    id: string;
+    name: string;
+    kind: string;
+    nsfw?: boolean;
+    description?: string | null;
+  }[];
   channels_by_type: { kind: string; count: number }[];
   reports_about: number;
+};
+/** One member of a server (`GET /staff/servers/<id>/members`) */
+export type ServerMember = {
+  user_id: string;
+  username: string;
+  discriminator: string;
+  display_name?: string | null;
+  avatar?: string | null;
+  nickname?: string | null;
+  roles: string[];
+  joined_at?: number | string | null;
+};
+/** One role of a server, by rank (`GET /staff/servers/<id>/roles`) */
+export type ServerRole = {
+  id: string;
+  name: string;
+  colour?: string | null;
+  rank: number;
+  hoist?: boolean;
+  permissions_allow?: number;
 };
 export type ServerAction =
   | "unverify"
@@ -848,6 +925,68 @@ export type ReconciliationIssue = {
   resolved: boolean;
 };
 
+/** `GET /staff/stats/monthly`: what was created each UTC month */
+export type MonthCount = {
+  /** `YYYY-MM` */
+  month: string;
+  start: number;
+  users: number;
+  servers: number;
+  messages: number;
+  bots: number;
+};
+
+/** One checked service in `GET /staff/health/services` */
+export type ServiceCheck = {
+  id: string;
+  kind: "database" | "redis" | "events" | "files" | "proxy" | "voice";
+  name: string;
+  ok: boolean;
+  latency_ms?: number | null;
+  detail?: string | null;
+  rooms?: number | null;
+  participants?: number | null;
+};
+
+/** `GET /staff/health/services`: every service, checked when asked */
+export type ServicesHealth = {
+  generated_at: number;
+  api: { version: string; started_at?: number | null; uptime_s?: number | null };
+  host?: {
+    cpu_percent: number;
+    cpu_count: number;
+    load_1m: number;
+    memory_used: number;
+    memory_total: number;
+    disk_used: number;
+    disk_total: number;
+  } | null;
+  services: ServiceCheck[];
+  database_stats?: {
+    engine: string;
+    data_bytes?: number;
+    storage_bytes?: number;
+    index_bytes?: number;
+    collections: { name: string; documents: number; size_bytes?: number }[];
+  } | null;
+};
+
+/** `GET /staff/operations/metrics`: requests per route since the API started */
+export type ApiMetrics = {
+  since: number;
+  requests: number;
+  client_errors: number;
+  server_errors: number;
+  routes: {
+    route: string;
+    requests: number;
+    client_errors: number;
+    server_errors: number;
+    average_ms: number;
+    max_ms: number;
+  }[];
+};
+
 export function staffApi(api: AdminApi) {
   const { call } = api;
   return {
@@ -864,12 +1003,83 @@ export function staffApi(api: AdminApi) {
         clear_avatar?: boolean;
         clear_banner?: boolean;
         clear_profile_text?: boolean;
+        /** A file id uploaded by this staff member (tag avatars) */
+        avatar?: string;
+        /** A file id uploaded by this staff member (tag backgrounds) */
+        banner?: string;
+        /** The "about me" text; empty removes it */
+        profile_text?: string;
       },
     ) =>
       call<UserDetail>("post", `/staff/users/${id(userId)}/edit`, {
         reason,
         ...edit,
       }),
+    // official accounts
+    official: () =>
+      call<{ accounts: OfficialAccount[]; requests: OfficialRequest[] }>(
+        "get",
+        "/staff/official",
+      ),
+    proposeOfficial: (userId: string, grant: boolean, reason: string) =>
+      call<OfficialRequest>("post", `/staff/users/${id(userId)}/official`, {
+        grant,
+        reason,
+      }),
+    confirmOfficial: (requestId: string) =>
+      call<OfficialRequest>(
+        "post",
+        `/staff/official/requests/${id(requestId)}/confirm`,
+      ),
+    refuseOfficial: (requestId: string, reason: string) =>
+      call<OfficialRequest>(
+        "post",
+        `/staff/official/requests/${id(requestId)}/refuse`,
+        { reason },
+      ),
+    createOfficial: (reason: string, username: string, displayName: string) =>
+      call<OfficialAccount | OfficialRequest>("post", "/staff/official/create", {
+        reason,
+        username,
+        display_name: displayName,
+      }),
+    sendOfficial: (
+      accountId: string,
+      reason: string,
+      to: string,
+      content: string,
+    ) =>
+      call<unknown>("post", `/staff/official/${id(accountId)}/send`, {
+        reason,
+        to,
+        content,
+      }),
+
+    // account help (owner, or `platform.users.recover`)
+    removeTwoFactor: (userId: string, reason: string, identityNote: string) =>
+      call<void>("post", `/staff/users/${id(userId)}/remove-2fa`, {
+        reason,
+        identity_note: identityNote,
+      }),
+    setEmail: (
+      userId: string,
+      reason: string,
+      identityNote: string,
+      email: string,
+    ) =>
+      call<void>("post", `/staff/users/${id(userId)}/set-email`, {
+        reason,
+        identity_note: identityNote,
+        email,
+      }),
+    userSessions: (userId: string) =>
+      call<UserSession[]>("get", `/staff/users/${id(userId)}/sessions`),
+    revokeSession: (userId: string, sessionId: string, reason: string) =>
+      call<void>(
+        "post",
+        `/staff/users/${id(userId)}/sessions/${id(sessionId)}/revoke`,
+        { reason },
+      ),
     revokeUserSessions: (userId: string, reason: string) =>
       call<number>("post", `/staff/users/${id(userId)}/revoke-sessions`, {
         reason,
@@ -1036,11 +1246,13 @@ export function staffApi(api: AdminApi) {
       body: string,
       internal: boolean,
       close: boolean,
+      attachments?: string[],
     ) =>
       call<Ticket>("post", `/staff/support/tickets/${id(ticketId)}/messages`, {
         body,
         internal,
         close,
+        ...(attachments?.length ? { attachments } : {}),
       }),
     changeTicket: (
       ticketId: string,
@@ -1103,12 +1315,53 @@ export function staffApi(api: AdminApi) {
         description?: string;
         clear_icon?: boolean;
         clear_banner?: boolean;
+        /** File ids uploaded by this staff member (tags icons, banners) */
+        icon?: string;
+        banner?: string;
       },
     ) =>
       call<ServerDetail>("post", `/staff/servers/${id(serverId)}/edit`, {
         reason,
         ...edit,
       }),
+    serverMembers: (
+      serverId: string,
+      filter: { q?: string; after?: string; limit?: number },
+    ) =>
+      call<ServerMember[]>(
+        "get",
+        `/staff/servers/${id(serverId)}/members${q(filter)}`,
+      ),
+    serverRoles: (serverId: string) =>
+      call<ServerRole[]>("get", `/staff/servers/${id(serverId)}/roles`),
+    editChannel: (
+      serverId: string,
+      channelId: string,
+      reason: string,
+      edit: { name?: string; description?: string; nsfw?: boolean },
+    ) =>
+      call<unknown>(
+        "post",
+        `/staff/servers/${id(serverId)}/channels/${id(channelId)}/edit`,
+        { reason, ...edit },
+      ),
+    deleteChannel: (serverId: string, channelId: string, reason: string) =>
+      call<void>(
+        "post",
+        `/staff/servers/${id(serverId)}/channels/${id(channelId)}/delete`,
+        { reason },
+      ),
+    editRole: (
+      serverId: string,
+      roleId: string,
+      reason: string,
+      edit: { name?: string; colour?: string | null },
+    ) =>
+      call<unknown>(
+        "post",
+        `/staff/servers/${id(serverId)}/roles/${id(roleId)}/edit`,
+        { reason, ...edit },
+      ),
     serverAction: (
       serverId: string,
       action: ServerAction,
@@ -1173,6 +1426,11 @@ export function staffApi(api: AdminApi) {
         "get",
         `/staff/discover/requests/${kind}/${id(targetId)}`,
       ),
+
+    monthly: (months = 12) =>
+      call<MonthCount[]>("get", `/staff/stats/monthly${q({ months })}`),
+    services: () => call<ServicesHealth>("get", "/staff/health/services"),
+    metrics: () => call<ApiMetrics>("get", "/staff/operations/metrics"),
 
     daily: (metric: "users" | "servers" | "messages", days = 30) =>
       call<{ day: string; start: number; count: number }[]>(

@@ -68,6 +68,10 @@ export type PlatformStats = {
   messages_last_hour: number;
   messages_last_24h: number;
   open_reports?: number | null;
+  /** v3: from an estimated count */
+  bots_total?: number;
+  /** v3: rooms and people in voice now, over every voice server */
+  voice_rooms?: { rooms: number; participants: number } | null;
 };
 
 /** One rank of the ladder (`GET /staff/ranks`) */

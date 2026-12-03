@@ -26,7 +26,7 @@ import { staffApi } from "./staffApi";
 /**
  * The building blocks every section is made of: loading a list the staff
  * session may read, and making one change through the confirm step (a
- * fresh code, then the word typed out). Every rule stays on the server;
+ * fresh code and one button). Every rule stays on the server;
  * these only show what it answers.
  */
 
@@ -43,7 +43,19 @@ export type SectionProps = {
   go?: (to: string) => void;
   /** The file server's address, for pictures (avatars, banners, icons) */
   files?: string;
+  /**
+   * Upload a picture as this staff member; gives its file id for an edit
+   * route. Called only inside a confirmed change, never before.
+   */
+  upload?: (tag: UploadTag, file: File) => Promise<string>;
 };
+
+export type UploadTag =
+  | "avatars"
+  | "backgrounds"
+  | "icons"
+  | "banners"
+  | "attachments";
 
 /** A picture on the file server, e.g. `fileUrl(props, "avatars", id)` */
 export function fileUrl(

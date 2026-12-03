@@ -1,6 +1,5 @@
 import {
   For,
-  type Resource,
   Show,
   createMemo,
   createResource,
@@ -13,16 +12,11 @@ import { styled } from "styled-system/jsx";
 import {
   type LadderRank,
   type PanelAccess,
-  type PlatformStats,
   sessionEnded,
 } from "./adminApi";
 import {
   type SectionProps,
-  can,
-  num,
   useChange,
-  useLoad,
-  useStaff,
 } from "./kit";
 import {
   Actions,
@@ -33,180 +27,6 @@ import {
   RankPill,
   useRankName,
 } from "./parts";
-
-/** Overview: the numbers of the whole platform */
-export function OverviewSection(props: SectionProps) {
-  const { t } = useLingui();
-  const [stats] = createResource(() =>
-    props.api.stats().catch((error) => {
-      if (sessionEnded(error)) props.onEnded();
-      throw error;
-    }),
-  );
-  return (
-    <>
-      <OverviewTiles stats={stats} />
-      <Show when={can(props, "platform.analytics.read")}>
-        <Charts>
-          <DailyChart {...props} metric="users" title={t`New accounts, last 30 days`} />
-          <DailyChart {...props} metric="servers" title={t`New servers, last 30 days`} />
-          <DailyChart {...props} metric="messages" title={t`Messages, last 30 days`} />
-        </Charts>
-      </Show>
-    </>
-  );
-}
-
-/** One number per day for 30 days, as bars; the day and count on hover */
-function DailyChart(
-  props: SectionProps & { metric: "users" | "servers" | "messages"; title: string },
-) {
-  const staff = useStaff(props);
-  const [days] = useLoad(props, () => props.metric, (m) => staff.daily(m, 30));
-  const max = () => Math.max(1, ...(days.latest ?? []).map((d) => d.count));
-  // the total is drawn from the same list as the bars, so both always agree
-  const total = (list: { count: number }[]) =>
-    list.reduce((sum, d) => sum + d.count, 0);
-  return (
-    <ChartBox data-testid={`admin-chart-${props.metric}`}>
-      <header>
-        <span>{props.title}</span>
-        <strong>
-          <Show when={days.latest} fallback="—">
-            {(list) => num(total(list()))}
-          </Show>
-        </strong>
-      </header>
-      <Show when={days.latest} fallback={<div class="empty" />}>
-        {(list) => (
-          <svg viewBox={`0 0 ${list().length * 10} 60`} preserveAspectRatio="none" role="img" aria-label={props.title}>
-            <For each={list()}>
-              {(d, i) => {
-                const h = () => Math.max(1, (d.count / max()) * 56);
-                return (
-                  <rect x={i() * 10 + 1} y={60 - h()} width={8} height={h()} rx={1.5}>
-                    <title>
-                      {d.day}: {num(d.count)}
-                    </title>
-                  </rect>
-                );
-              }}
-            </For>
-          </svg>
-        )}
-      </Show>
-    </ChartBox>
-  );
-}
-
-const Charts = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-    gap: "12px",
-  },
-});
-
-const ChartBox = styled("section", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "10px",
-    padding: "16px",
-    borderRadius: "14px",
-    background: "var(--z-card-bg)",
-    border: "1px solid var(--z-border-subtle)",
-    "& header": {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "baseline",
-      gap: "8px",
-      "& span": { fontSize: "13px", color: "var(--z-fg-muted)" },
-      "& strong": { fontSize: "20px" },
-    },
-    "& svg": { width: "100%", height: "90px", display: "block" },
-    "& rect": { fill: "#E8B931", opacity: 0.85 },
-    "& rect:hover": { opacity: 1 },
-    "& .empty": { height: "90px" },
-  },
-});
-
-function OverviewTiles(props: { stats: Resource<PlatformStats> }) {
-  const stats = props.stats;
-  return (
-    <Show
-      when={stats()}
-      fallback={
-        <Show
-          when={stats.error}
-          fallback={
-            <p>
-              <Trans>Loading…</Trans>
-            </p>
-          }
-        >
-          <ErrorLine>
-            <Trans>The numbers could not be loaded.</Trans>
-          </ErrorLine>
-        </Show>
-      }
-    >
-      {(s) => (
-        <Tiles data-testid="admin-overview">
-          <Tile>
-            <span>
-              <Trans>Accounts</Trans>
-            </span>
-            <strong>{num(s().users.total)}</strong>
-            <small>
-              <Trans>+{s().users.last_24h} in 24 hours</Trans>
-            </small>
-          </Tile>
-          <Show when={s().online_users != null}>
-            <Tile>
-              <span>
-                <Trans>Online now</Trans>
-              </span>
-              <strong>{num(s().online_users!)}</strong>
-            </Tile>
-          </Show>
-          <Tile>
-            <span>
-              <Trans>Servers</Trans>
-            </span>
-            <strong>{num(s().servers.total)}</strong>
-            <small>
-              <Trans>+{s().servers.last_24h} in 24 hours</Trans>
-            </small>
-          </Tile>
-          <Tile>
-            <span>
-              <Trans>Channels</Trans>
-            </span>
-            <strong>{num(s().channels_total)}</strong>
-          </Tile>
-          <Tile>
-            <span>
-              <Trans>Messages in 24 hours</Trans>
-            </span>
-            <strong>{num(s().messages_last_24h)}</strong>
-            <small>
-              <Trans>{s().messages_last_hour} in the last hour</Trans>
-            </small>
-          </Tile>
-          <Show when={s().open_reports != null}>
-            <Tile>
-              <span>
-                <Trans>Open reports</Trans>
-              </span>
-              <strong>{num(s().open_reports!)}</strong>
-            </Tile>
-          </Show>
-        </Tiles>
-      )}
-    </Show>
-  );
-}
 
 /** Department keys in the order the ladder shows them */
 const DEPARTMENT_ORDER = [
@@ -775,33 +595,6 @@ export function GateSection(props: SectionProps) {
     </Show>
   );
 }
-
-const Tiles = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
-    gap: "12px",
-  },
-});
-
-const Tile = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-    padding: "16px",
-    borderRadius: "14px",
-    background: "var(--z-card-bg)",
-    border: "1px solid var(--z-border-subtle)",
-    "& span": { fontSize: "13px", color: "var(--z-fg-secondary)" },
-    "& strong": {
-      fontSize: "24px",
-      fontWeight: 700,
-      fontVariantNumeric: "tabular-nums",
-    },
-    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
-  },
-});
 
 const Department = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "8px" },

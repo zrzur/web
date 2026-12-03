@@ -215,9 +215,6 @@ export function SignIn(props: {
   };
   return (
     <SignInCard data-testid="admin-sign-in">
-      <div class="mark">
-        <Icon name="shield-check" size={26} />
-      </div>
       <h2>
         <Trans>Sign in to the admin panel</Trans>
       </h2>
@@ -269,16 +266,6 @@ const SignInCard = styled("section", {
     background: "var(--z-card-bg)",
     border: "1px solid var(--z-border-subtle)",
     boxShadow: "0 12px 40px rgba(0, 0, 0, 0.25)",
-    "& .mark": {
-      width: "56px",
-      height: "56px",
-      borderRadius: "16px",
-      display: "grid",
-      placeItems: "center",
-      marginBottom: "6px",
-      background: "color-mix(in srgb, #E8B931 16%, transparent)",
-      "--z-icon-color": "#E8B931",
-    },
     "& h2": { margin: 0, fontSize: "20px", fontWeight: 700 },
     "& p": {
       margin: 0,
@@ -421,6 +408,27 @@ export const Card = styled("section", {
     "& h2": { fontSize: "17px", fontWeight: 700, margin: 0 },
     "& h3": { fontSize: "15px", fontWeight: 700, margin: 0 },
     "& p": { margin: 0, color: "var(--z-fg-secondary)", lineHeight: 1.5 },
+    // a yes/no field of a change
+    "& label.check": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      fontSize: "14px",
+      cursor: "pointer",
+    },
+    // a colour: the picker and its #RRGGBB
+    "& .colour": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      "& input[type=color]": {
+        width: "42px",
+        height: "40px",
+        padding: "2px",
+        cursor: "pointer",
+      },
+      "& input:not([type=color])": { flex: 1 },
+    },
   },
 });
 

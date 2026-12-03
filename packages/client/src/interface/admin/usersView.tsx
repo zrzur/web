@@ -14,6 +14,7 @@ import {
   Stack,
   Status,
   can,
+  fileUrl,
   ulidTime,
   useActions,
   useLoad,
@@ -21,13 +22,14 @@ import {
   when,
 } from "./kit";
 import { toneOf, useLabels } from "./labels";
-import { Ago, Avatar, Box, Columns, CopyId, Page } from "./page";
+import { Ago, Avatar, Box, Columns, CopyId, Page, PicturePick } from "./page";
 import { Card, Field } from "./parts";
 import {
   type SafetyAction,
   type SafetyCategory,
   type UserDetail,
   type UserRow,
+  type UserSession,
   SAFETY_CATEGORIES,
 } from "./staffApi";
 
@@ -127,12 +129,28 @@ export function UsersSection(props: SectionProps) {
   const [badges, reloadBadges] = useLoad(props, openId, (id) =>
     staff.userBadges(id),
   );
+  // account help: the owner, or a rank with `platform.users.recover`
+  const helper = () => !!props.owner || can(props, "platform.users.recover");
+  const seesSessions = () =>
+    helper() || can(props, "platform.users.pii.read");
+  const [sessions, reloadSessions] = useLoad(
+    props,
+    () => seesSessions() && openId(),
+    (id) => staff.userSessions(id as string),
+  );
+  const [newAvatar, setNewAvatar] = createSignal<File>();
+  const [newBanner, setNewBanner] = createSignal<File>();
+  const [identity, setIdentity] = createSignal("");
+  const [newEmail, setNewEmail] = createSignal("");
+  const identityOk = () => identity().trim().length >= 10;
+  const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail().trim());
 
   const refresh = () => {
     reload();
     reloadPerson();
     reloadHistory();
     reloadBadges();
+    reloadSessions();
   };
 
   // fields of the decision being confirmed
@@ -293,16 +311,104 @@ export function UsersSection(props: SectionProps) {
       clear_profile_text?: boolean;
     },
     words: string,
+    pictures?: { avatar?: File; banner?: File },
   ) {
     actions.ask({
       title: t`Change the account's profile`,
       summary: t`@${user.username}: ${words}`,
       reason: true,
-      run: (reason) => staff.editUser(user.id, reason, edit),
+      run: async (reason) => {
+        // the pictures go up only now, after the code was confirmed
+        const upload = props.upload;
+        const files: { avatar?: string; banner?: string } = {};
+        if (pictures?.avatar && upload)
+          files.avatar = await upload("avatars", pictures.avatar);
+        if (pictures?.banner && upload)
+          files.banner = await upload("backgrounds", pictures.banner);
+        return staff.editUser(user.id, reason, { ...edit, ...files });
+      },
       done: () => {
         setOwnerName(undefined);
+        setNewAvatar(undefined);
+        setNewBanner(undefined);
         refresh();
       },
+    });
+  }
+
+  /** The proof of who they are, asked for in every account-help change */
+  const identityField = () => (
+    <Field>
+      <span>
+        <Trans>How did they prove it is their account?</Trans>
+      </span>
+      <textarea
+        data-testid="admin-identity-note"
+        rows={3}
+        maxLength={1000}
+        placeholder={t`For example: answered from the old email, showed the payment receipt, knew the server's first channel`}
+        value={identity()}
+        onInput={(e) => setIdentity(e.currentTarget.value)}
+      />
+      <small>
+        <Trans>At least 10 characters. Kept in the audit log.</Trans>
+      </small>
+    </Field>
+  );
+
+  function removeTwoFactor(user: UserDetail) {
+    setIdentity("");
+    actions.ask({
+      title: t`Remove two-step sign-in`,
+      summary: t`@${user.username} lost their authenticator. Two-step sign-in is turned off, every session ends, and an email tells them. They can set it up again.`,
+      reason: true,
+      fields: identityField,
+      fieldsReady: identityOk,
+      run: (reason) =>
+        staff.removeTwoFactor(user.id, reason, identity().trim()),
+      done: refresh,
+    });
+  }
+
+  function changeEmail(user: UserDetail) {
+    setIdentity("");
+    setNewEmail("");
+    actions.ask({
+      title: t`Change the email`,
+      summary: t`@${user.username} gets a new sign-in address. Every session ends; the old and the new address are both told.`,
+      reason: true,
+      fields: () => (
+        <>
+          <Field>
+            <span>
+              <Trans>New email address</Trans>
+            </span>
+            <input
+              type="email"
+              dir="ltr"
+              data-testid="admin-new-email"
+              maxLength={254}
+              value={newEmail()}
+              onInput={(e) => setNewEmail(e.currentTarget.value)}
+            />
+          </Field>
+          {identityField()}
+        </>
+      ),
+      fieldsReady: () => emailOk() && identityOk(),
+      run: (reason) =>
+        staff.setEmail(user.id, reason, identity().trim(), newEmail().trim()),
+      done: refresh,
+    });
+  }
+
+  function endSession(user: UserDetail, session: UserSession) {
+    actions.ask({
+      title: t`Sign out one device`,
+      summary: t`@${user.username}: sign out "${session.name}"`,
+      reason: true,
+      run: (reason) => staff.revokeSession(user.id, session.id, reason),
+      done: refresh,
     });
   }
 
@@ -600,6 +706,37 @@ export function UsersSection(props: SectionProps) {
                         onInput={(e) => setOwnerName(e.currentTarget.value)}
                       />
                     </Field>
+                    <PicturePick
+                      label={t`Profile picture`}
+                      current={fileUrl(props, "avatars", user.avatar)}
+                      file={newAvatar()}
+                      onPick={setNewAvatar}
+                      testid="admin-user-pick-avatar"
+                    />
+                    <PicturePick
+                      label={t`Profile banner`}
+                      shape="wide"
+                      current={fileUrl(props, "backgrounds", user.banner)}
+                      file={newBanner()}
+                      onPick={setNewBanner}
+                      testid="admin-user-pick-banner"
+                    />
+                    <Buttons>
+                      <ActionButton
+                        testid="admin-user-edit-pictures"
+                        disabled={!newAvatar() && !newBanner()}
+                        onClick={() =>
+                          ownerEdit(
+                            user,
+                            {},
+                            t`new pictures`,
+                            { avatar: newAvatar(), banner: newBanner() },
+                          )
+                        }
+                      >
+                        <Trans>Save the pictures</Trans>
+                      </ActionButton>
+                    </Buttons>
                     <Buttons>
                       <ActionButton
                         testid="admin-user-edit-save"
@@ -803,6 +940,87 @@ export function UsersSection(props: SectionProps) {
                     </Buttons>
                   </Show>
                 </Card>
+                <Show when={helper() && !user.bot}>
+                  <Box title={t`Account help`} testid="admin-user-help">
+                    <Muted>
+                      <Trans>
+                        For someone who lost access. Check who they are first:
+                        the change asks how they proved it.
+                      </Trans>
+                    </Muted>
+                    <Buttons>
+                      <Show when={user.account?.mfa_enabled}>
+                        <ActionButton
+                          testid="admin-user-remove-2fa"
+                          onClick={() => removeTwoFactor(user)}
+                        >
+                          <Trans>Remove two-step sign-in</Trans>
+                        </ActionButton>
+                      </Show>
+                      <ActionButton
+                        testid="admin-user-change-email"
+                        onClick={() => changeEmail(user)}
+                      >
+                        <Trans>Change the email</Trans>
+                      </ActionButton>
+                    </Buttons>
+                  </Box>
+                </Show>
+                <Show when={seesSessions() && !user.bot}>
+                  <Box title={t`Signed-in devices`} testid="admin-user-sessions">
+                    <Loaded data={sessions}>
+                      {(list) => (
+                        <Show
+                          when={list.length}
+                          fallback={
+                            <Muted>
+                              <Trans>Not signed in anywhere.</Trans>
+                            </Muted>
+                          }
+                        >
+                          <Rows>
+                            <For each={list}>
+                              {(session) => (
+                                <li>
+                                  <div>
+                                    <span class="grow">
+                                      <strong>
+                                        <bdi>{session.name}</bdi>
+                                      </strong>
+                                      <br />
+                                      <small>
+                                        <Show
+                                          when={session.last_seen}
+                                          fallback={<Trans>Never seen</Trans>}
+                                        >
+                                          <Trans>
+                                            Last seen <Ago ms={session.last_seen} />
+                                          </Trans>
+                                        </Show>
+                                      </small>
+                                    </span>
+                                    <Show
+                                      when={can(
+                                        props,
+                                        "platform.users.sessions.revoke",
+                                      ) || helper()}
+                                    >
+                                      <ActionButton
+                                        onClick={() => endSession(user, session)}
+                                      >
+                                        <Trans>Sign out</Trans>
+                                      </ActionButton>
+                                    </Show>
+                                  </div>
+                                </li>
+                              )}
+                            </For>
+                          </Rows>
+                        </Show>
+                      )}
+                    </Loaded>
+                  </Box>
+                </Show>
                 </div>
               </Columns>
               </Page>

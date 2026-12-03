@@ -17,8 +17,10 @@ export type SectionId =
   | "designs"
   | "badges"
   | "announcements"
+  | "official"
   | "emails"
   | "billing"
+  | "services"
   | "audit"
   | "team"
   | "settings";
@@ -79,6 +81,9 @@ export const SECTIONS: Section[] = [
     icon: "megaphone",
     any: ["platform.support.manage", "platform.settings.manage"],
   },
+  // the accounts Zrzur speaks with
+  { id: "official",
+    group: "talk", icon: "seal-check", any: ["platform.official.manage"] },
   // the emails Zrzur sends: what each looks like, and what went out
   {
     id: "emails",
@@ -90,6 +95,9 @@ export const SECTIONS: Section[] = [
   // billing is the founder's alone (owner, 2026-12-03)
   { id: "billing",
     group: "run", icon: "currency-circle-dollar", any: [], ownerOnly: true },
+  // whether every service and voice server answers, and the load
+  { id: "services",
+    group: "run", icon: "pulse", any: ["platform.operations.read"] },
   {
     id: "audit",
     group: "run",
