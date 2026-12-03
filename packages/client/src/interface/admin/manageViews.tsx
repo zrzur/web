@@ -24,6 +24,8 @@ import {
 import { toneOf, useLabels } from "./labels";
 import { Card, Field } from "./parts";
 import type { AdminOrder, AuditEntry, Langs } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const LANGS = ["ar", "en", "de"] as const;
 
@@ -136,14 +138,14 @@ export function Policies(props: SectionProps) {
               </Trans>
             </Muted>
             <Filters>
-              <select
+              <FloatingSelect
                 value={page()}
                 onChange={(e) => setPage(e.currentTarget.value)}
               >
                 <For each={LEGAL_PAGES}>
-                  {(p) => <option value={p}>{p}</option>}
+                  {(p) => <MenuItem value={p}>{p}</MenuItem>}
                 </For>
-              </select>
+              </FloatingSelect>
               <label>
                 <Trans>In force after</Trans>{" "}
                 <input

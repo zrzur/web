@@ -32,6 +32,8 @@ import {
   type UserSession,
   SAFETY_CATEGORIES,
 } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /** The marks of an account, as small labels */
 export function AccountMarks(props: { user: UserRow }) {
@@ -82,7 +84,7 @@ export function CategoryField(props: {
       <span>
         <Trans>Which rule was broken</Trans>
       </span>
-      <select
+      <FloatingSelect
         data-testid="admin-category"
         value={props.value}
         onChange={(e) =>
@@ -90,9 +92,9 @@ export function CategoryField(props: {
         }
       >
         <For each={SAFETY_CATEGORIES}>
-          {(c) => <option value={c}>{L.category(c)}</option>}
+          {(c) => <MenuItem value={c}>{L.category(c)}</MenuItem>}
         </For>
-      </select>
+      </FloatingSelect>
     </Field>
   );
 }
@@ -258,18 +260,18 @@ export function UsersSection(props: SectionProps) {
             <span>
               <Trans>Badge</Trans>
             </span>
-            <select
+            <FloatingSelect
               data-testid="admin-badge-pick"
               value={badge()}
               onChange={(e) => setBadge(e.currentTarget.value)}
             >
-              <option value="">—</option>
+              <MenuItem value="">—</MenuItem>
               <For
                 each={(badges()?.eligibility ?? []).filter((b) => b.allowed)}
               >
-                {(b) => <option value={b.badge}>{b.badge}</option>}
+                {(b) => <MenuItem value={b.badge}>{b.badge}</MenuItem>}
               </For>
-            </select>
+            </FloatingSelect>
           </Field>
         </Show>
       ),

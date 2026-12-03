@@ -1,4 +1,4 @@
-import { JSX, Show, createSignal } from "solid-js";
+import { For, JSX, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -124,47 +124,49 @@ export function CodeBoxes(props: {
       dir="ltr"
       data-invalid={props.invalid ? "" : undefined}
     >
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <input
-          ref={(el) => {
-            boxes[i] = el;
-            if (i === 0 && props.autofocus) queueMicrotask(() => el.focus());
-          }}
-          data-testid={i === 0 ? props.testid : undefined}
-          aria-label={t`Digit ${i + 1}`}
-          inputMode="numeric"
-          autocomplete={i === 0 ? "one-time-code" : "off"}
-          disabled={props.disabled}
-          value={props.value[i] ?? ""}
-          onFocus={(e) => {
-            // the boxes fill in order: a click further on lands on the next free one
-            if (i > props.value.length) focus(props.value.length);
-            else e.currentTarget.select();
-          }}
-          onInput={(e) => {
-            const digits = e.currentTarget.value.replace(/\D/g, "");
-            const next = digits
-              ? (props.value.slice(0, i) + digits).slice(0, 6)
-              : props.value.slice(0, i);
-            e.currentTarget.value = next[i] ?? "";
-            write(next);
-            focus(digits ? next.length : i);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Backspace" && !e.currentTarget.value && i > 0) {
-              e.preventDefault();
-              write(props.value.slice(0, i - 1));
-              focus(i - 1);
-            } else if (e.key === "ArrowLeft") {
-              e.preventDefault();
-              focus(i - 1);
-            } else if (e.key === "ArrowRight") {
-              e.preventDefault();
-              focus(i + 1);
-            }
-          }}
-        />
-      ))}
+      <For each={[0, 1, 2, 3, 4, 5]}>
+        {(i) => (
+          <input
+            ref={(el) => {
+              boxes[i] = el;
+              if (i === 0 && props.autofocus) queueMicrotask(() => el.focus());
+            }}
+            data-testid={i === 0 ? props.testid : undefined}
+            aria-label={t`Digit ${i + 1}`}
+            inputMode="numeric"
+            autocomplete={i === 0 ? "one-time-code" : "off"}
+            disabled={props.disabled}
+            value={props.value[i] ?? ""}
+            onFocus={(e) => {
+              // the boxes fill in order: a click further on lands on the next free one
+              if (i > props.value.length) focus(props.value.length);
+              else e.currentTarget.select();
+            }}
+            onInput={(e) => {
+              const digits = e.currentTarget.value.replace(/\D/g, "");
+              const next = digits
+                ? (props.value.slice(0, i) + digits).slice(0, 6)
+                : props.value.slice(0, i);
+              e.currentTarget.value = next[i] ?? "";
+              write(next);
+              focus(digits ? next.length : i);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Backspace" && !e.currentTarget.value && i > 0) {
+                e.preventDefault();
+                write(props.value.slice(0, i - 1));
+                focus(i - 1);
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                focus(i - 1);
+              } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                focus(i + 1);
+              }
+            }}
+          />
+        )}
+      </For>
     </CodeRow>
   );
 }
@@ -191,7 +193,8 @@ const CodeRow = styled("div", {
       transition: "border-color 120ms, box-shadow 120ms",
       _focus: {
         borderColor: "var(--z-accent)",
-        boxShadow: "0 0 0 3px color-mix(in srgb, var(--z-accent) 25%, transparent)",
+        boxShadow:
+          "0 0 0 3px color-mix(in srgb, var(--z-accent) 25%, transparent)",
       },
       _disabled: { opacity: 0.6 },
     },
@@ -242,7 +245,11 @@ export function SignIn(props: {
         <Show when={props.error}>
           <ErrorLine role="alert">{props.error}</ErrorLine>
         </Show>
-        <button type="submit" class="go" disabled={props.busy || !isCode(code())}>
+        <button
+          type="submit"
+          class="go"
+          disabled={props.busy || !isCode(code())}
+        >
           <Show when={props.busy} fallback={<Trans>Sign in</Trans>}>
             <Trans>Signing in…</Trans>
           </Show>
@@ -368,7 +375,10 @@ export function ConfirmChange(props: {
             disabled={!ready()}
             onClick={go}
           >
-            <Show when={props.busy} fallback={<Trans>Confirm the change</Trans>}>
+            <Show
+              when={props.busy}
+              fallback={<Trans>Confirm the change</Trans>}
+            >
               <Trans>Saving…</Trans>
             </Show>
           </button>
