@@ -66,6 +66,10 @@ const Designs = lazy(() =>
 const Developers = lazy(() =>
   import("./interface/Developers").then((m) => ({ default: m.Developers })),
 );
+// the admin panel: its own chunk, fetched only by the Zrzur Team
+const Admin = lazy(() =>
+  import("./interface/admin/Admin").then((m) => ({ default: m.Admin })),
+);
 // the developer docs: their own chunk, shown without the chat client
 const DevelopersDocs = lazy(() =>
   import("./interface/DevelopersDocs").then((m) => ({
@@ -113,6 +117,7 @@ const appRoutes = () => (
       <Route path="/dev" component={DevelopmentPage} />
       <Route path="/discover/*" component={Discover} />
       <Route path="/developers/*" component={Developers} />
+      <Route path="/admin/*" component={Admin} />
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/connections/steam/return" component={SteamReturn} />
       <Route

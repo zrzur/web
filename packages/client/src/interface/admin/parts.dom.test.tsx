@@ -1,0 +1,211 @@
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/solid";
+import { JSX } from "solid-js";
+import { render } from "solid-js/web";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+vi.mock("@revolt/ui/icons/Icon", () => ({
+  Icon: (props: { name: string }) => <span data-icon={props.name} />,
+}));
+
+import { clock, isCode, timeLeft } from "./adminApi";
+import { ConfirmChange, SignIn } from "./parts";
+import { lookOfPerson, lookOfRank } from "./rankLook";
+import { visibleSections } from "./sections";
+
+let dispose: (() => void) | undefined;
+
+beforeAll(() => {
+  i18n.loadAndActivate({ locale: "en", messages: {} });
+});
+
+afterEach(() => {
+  dispose?.();
+  dispose = undefined;
+  document.body.innerHTML = "";
+});
+
+function mount(view: () => JSX.Element) {
+  const root = document.createElement("div");
+  document.body.append(root);
+  dispose = render(
+    () => <I18nProvider i18n={i18n}>{view()}</I18nProvider>,
+    root,
+  );
+}
+
+const byTest = <T extends HTMLElement>(id: string) =>
+  document.querySelector(`[data-testid="${id}"]`) as T;
+
+function type(input: HTMLInputElement, value: string) {
+  input.value = value;
+  input.dispatchEvent(new InputEvent("input", { bubbles: true }));
+}
+
+describe("ConfirmChange: a fresh code, then the word typed out", () => {
+  function open() {
+    const onConfirm = vi.fn();
+    mount(() => (
+      <ConfirmChange
+        title="Team rank"
+        summary="Give the rank Moderator to someone"
+        busy={false}
+        onConfirm={onConfirm}
+        onCancel={() => undefined}
+      />
+    ));
+    return {
+      onConfirm,
+      code: byTest<HTMLInputElement>("admin-confirm-code"),
+      word: byTest<HTMLInputElement>("admin-confirm-word"),
+      go: byTest<HTMLButtonElement>("admin-confirm-go"),
+    };
+  }
+
+  it("stays shut with nothing filled in", () => {
+    const { go, onConfirm } = open();
+    expect(go.disabled).toBe(true);
+    go.click();
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
+  it("stays shut with the code but without the word", () => {
+    const { code, go } = open();
+    type(code, "123456");
+    expect(go.disabled).toBe(true);
+  });
+
+  it("stays shut with the word but a short code", () => {
+    const { code, word, go } = open();
+    type(code, "12345");
+    type(word, "agree");
+    expect(go.disabled).toBe(true);
+  });
+
+  it("stays shut with a wrong word", () => {
+    const { code, word, go } = open();
+    type(code, "123456");
+    type(word, "yes");
+    expect(go.disabled).toBe(true);
+  });
+
+  it("keeps only digits in the code", () => {
+    const { code } = open();
+    type(code, "12a3-45");
+    expect(code.value).toBe("12345");
+  });
+
+  it("opens with a six-digit code and the word, and hands over the code", () => {
+    const { code, word, go, onConfirm } = open();
+    type(code, "123456");
+    type(word, "  Agree ");
+    expect(go.disabled).toBe(false);
+    go.click();
+    expect(onConfirm).toHaveBeenCalledWith("123456");
+  });
+
+  it("stays shut while the change is on its way", () => {
+    const onConfirm = vi.fn();
+    mount(() => (
+      <ConfirmChange
+        title="t"
+        summary="s"
+        busy
+        onConfirm={onConfirm}
+        onCancel={() => undefined}
+      />
+    ));
+    type(byTest("admin-confirm-code"), "123456");
+    type(byTest("admin-confirm-word"), "agree");
+    expect(byTest<HTMLButtonElement>("admin-confirm-go").disabled).toBe(true);
+  });
+});
+
+describe("SignIn", () => {
+  it("sends the code only when it is six digits", () => {
+    const onSubmit = vi.fn();
+    mount(() => <SignIn busy={false} onSubmit={onSubmit} />);
+    const form = byTest("admin-sign-in").querySelector("form")!;
+    const button = form.querySelector("button")!;
+    type(byTest("admin-code"), "12345");
+    expect(button.disabled).toBe(true);
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    type(byTest("admin-code"), "654321");
+    expect(button.disabled).toBe(false);
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(onSubmit).toHaveBeenCalledWith("654321");
+  });
+
+  it("shows the server's refusal", () => {
+    mount(() => (
+      <SignIn busy={false} error="That code did not work" onSubmit={vi.fn()} />
+    ));
+    expect(document.querySelector('[role="alert"]')?.textContent).toContain(
+      "That code did not work",
+    );
+  });
+});
+
+describe("helpers", () => {
+  it("codes are six digits", () => {
+    expect(isCode("123456")).toBe(true);
+    expect(isCode(" 123456 ")).toBe(true);
+    expect(isCode("12345")).toBe(false);
+    expect(isCode("1234567")).toBe(false);
+    expect(isCode("12345a")).toBe(false);
+  });
+
+  it("the clock never goes below zero", () => {
+    expect(timeLeft(1000, 5000)).toBe(0);
+    expect(clock(10 * 60 * 1000)).toBe("10:00");
+    expect(clock(65_000)).toBe("1:05");
+    expect(clock(0)).toBe("0:00");
+  });
+
+  it("billing and settings show for the owner only", () => {
+    const all = [
+      "platform.dashboard.read",
+      "platform.staff.read",
+      "platform.billing.manage",
+      "platform.settings.manage",
+    ];
+    const staff = visibleSections(all, false).map((s) => s.id);
+    expect(staff).toContain("overview");
+    expect(staff).toContain("team");
+    expect(staff).not.toContain("billing");
+    expect(staff).not.toContain("settings");
+    const owner = visibleSections([], true).map((s) => s.id);
+    expect(owner).toEqual(["billing", "settings"]);
+  });
+
+  it("someone with no permission sees nothing", () => {
+    expect(visibleSections([], false)).toEqual([]);
+  });
+
+  it("ranks wear their department's look; the founder wears gold", () => {
+    expect(lookOfRank({ key: "moderator", depts: ["safety"] }).color).toBe(
+      "#EF4444",
+    );
+    expect(lookOfRank({ key: "leadership", depts: ["all"] }).icon).toBe(
+      "star",
+    );
+    expect(
+      lookOfPerson({
+        owner: false,
+        founder: true,
+        ranks: [{ key: "moderator", name: "", level: 4, depts: ["safety"] }],
+      }).color,
+    ).toBe("#E8B931");
+    expect(
+      lookOfPerson({
+        owner: false,
+        founder: false,
+        ranks: [
+          { key: "moderator", name: "", level: 4, depts: ["safety"] },
+          { key: "designs_lead", name: "", level: 2, depts: ["designs"] },
+        ],
+      }).color,
+    ).toBe("#EC4899");
+  });
+});

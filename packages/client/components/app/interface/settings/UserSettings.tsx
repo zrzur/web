@@ -51,6 +51,7 @@ import pkg from "../../../../../../package.json";
 import { SettingsConfiguration } from ".";
 import { SettingsTabs } from "./SettingsTabs";
 import { AccountCard, BackCard } from "./user/_AccountCard";
+import { adminEntryShown } from "./user/adminEntry";
 import { MyAccount } from "./user/Account";
 import { ActivitySettings } from "./user/activity/ActivitySettings";
 import AdvancedSettings from "./user/Advanced";
@@ -463,6 +464,17 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               onClick() {
                 pop();
                 navigate("/developers");
+              },
+            },
+            {
+              // the Zrzur Team's admin panel: shown only to those the
+              // panel gate lets in (the server checks everything again)
+              icon: <Icon name="shield-check" size={20} />,
+              title: <Trans>Admin panel</Trans>,
+              hidden: !adminEntryShown(useClient()()),
+              onClick() {
+                pop();
+                navigate("/admin");
               },
             },
           ],

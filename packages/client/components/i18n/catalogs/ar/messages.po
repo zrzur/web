@@ -36453,3 +36453,447 @@ msgstr "حفظ الاسم"
 
 msgid "This server keeps its own link <0>{0}</0>, and the bot's Support server button opens it."
 msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه زر «سيرفر الدعم» في ملف البوت."
+
+#. placeholder {0}: s().messages_last_hour
+#: src/interface/admin/sectionViews.tsx
+msgid "{0} in the last hour"
+msgstr "{0} في الساعة الأخيرة"
+
+#. placeholder {0}: s().servers.last_24h
+#. placeholder {0}: s().users.last_24h
+#: src/interface/admin/sectionViews.tsx
+msgid "+{0} in 24 hours"
+msgstr "+{0} خلال 24 ساعة"
+
+#: src/interface/admin/parts.tsx
+msgid "A code works for one change only. For the next change, wait for the next code."
+msgstr "الرمز يصلح لتغيير واحد فقط. للتغيير التالي انتظر الرمز التالي."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Accounts"
+msgstr "الحسابات"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: src/interface/admin/Admin.tsx
+msgid "Admin panel"
+msgstr "لوحة الإدارة"
+
+#: src/interface/admin/Admin.tsx
+msgid "Admin sections"
+msgstr "أقسام لوحة الإدارة"
+
+#: src/interface/admin/parts.tsx
+msgid "agree"
+msgstr "موافق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "all"
+msgstr "الكل"
+
+#: src/interface/admin/Admin.tsx
+msgid "Announcements"
+msgstr "الإعلانات"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Appointed"
+msgstr "بالتعيين"
+
+#. placeholder {0}: agreeWord()
+#: src/interface/admin/parts.tsx
+msgid "Are you sure? Type \"{0}\" to confirm"
+msgstr "هل أنت متأكد؟ اكتب «{0}» للتأكيد"
+
+#: src/interface/admin/Admin.tsx
+msgid "Badges and programs"
+msgstr "الشارات والبرامج"
+
+#: src/interface/admin/Admin.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Billing"
+msgstr "الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Agent"
+msgstr "موظف الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Lead"
+msgstr "رئيس الفوترة"
+
+#: src/interface/admin/parts.tsx
+msgid "Bot Reviewer"
+msgstr "مراجع البوتات"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Checked"
+msgstr "تم التحقق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Choose a rank"
+msgstr "اختر رتبة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Closed: the owners and the founder only"
+msgstr "مغلقة: المالكون والمؤسس فقط"
+
+#: src/interface/admin/parts.tsx
+msgid "Community Lead"
+msgstr "رئيس المجتمع"
+
+#: src/interface/admin/parts.tsx
+msgid "Community Writer"
+msgstr "كاتب المجتمع"
+
+#: src/interface/admin/parts.tsx
+msgid "Confirm the change"
+msgstr "تأكيد التغيير"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Departments (none chosen means all)"
+msgstr "الأقسام (عدم اختيار أي قسم يعني جميعها)"
+
+#: src/interface/admin/parts.tsx
+msgid "Design Reviewer"
+msgstr "مراجع التصاميم"
+
+#: src/interface/admin/parts.tsx
+msgid "Designs Lead"
+msgstr "رئيس التصاميم"
+
+#: src/interface/admin/parts.tsx
+msgid "Developers Lead"
+msgstr "رئيس المطورين"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Lead"
+msgstr "رئيس الاستكشاف"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Reviewer"
+msgstr "مراجع الاستكشاف"
+
+#. placeholder {0}: done()
+#: src/interface/admin/sectionViews.tsx
+msgid "Done: {0}"
+msgstr "تم: {0}"
+
+#: src/interface/admin/parts.tsx
+msgid "Enter a code from your authenticator app. The session lasts ten minutes; after that you sign in again. Every change asks for a new code."
+msgstr "أدخل رمزًا من تطبيق المصادقة. تستمر الجلسة عشر دقائق، ثم تسجّل الدخول من جديد. ويُطلب رمز جديد لكل تغيير."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Every department has its ranks from trial to head; everyone answers to Leadership, the owners and the founder. Open ranks can be applied for. Appointed ranks are given by the leads only, to adults whose identity was checked. Billing stays the founder's alone."
+msgstr "لكل قسم رتبه من التجريبي حتى الرئيس، والجميع يتبعون القيادة والمالكين والمؤسس. يمكن التقدّم للرتب المفتوحة. أما رتب التعيين فلا يمنحها إلا الرؤساء، ولا تُمنح إلا لبالغين جرى التحقق من هويتهم. وتبقى الفوترة للمؤسس وحده."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Everyone on the team, trials too"
+msgstr "كل أعضاء الفريق، بمن فيهم التجريبيون"
+
+#: src/interface/admin/parts.tsx
+msgid "Founder"
+msgstr "المؤسس"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Give or take a rank"
+msgstr "منح رتبة أو سحبها"
+
+#. placeholder {0}: userId().trim()
+#. placeholder {1}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Give the rank {name} to {0}. Reason: {1}"
+msgstr "منح رتبة {name} للمستخدم {0}. السبب: {1}"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Support"
+msgstr "رئيس الدعم"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Trust & Safety"
+msgstr "رئيس الثقة والأمان"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Heads and above"
+msgstr "الرؤساء فما فوق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Identity check"
+msgstr "التحقق من الهوية"
+
+#: src/interface/admin/parts.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Leadership"
+msgstr "القيادة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Mark a team member as checked once you have seen they are a real adult. Appointed ranks need it. You can't check yourself."
+msgstr "علِّم عضو الفريق بأنه تم التحقق منه بعد أن تتأكد أنه شخص حقيقي بالغ. رتب التعيين تتطلب ذلك. لا يمكنك التحقق من نفسك."
+
+#. placeholder {0}: idUser().trim()
+#. placeholder {1}: idReason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Mark the identity of {0} as checked (18+, real person). Reason: {1}"
+msgstr "تعليم هوية {0} بأنه تم التحقق منها (18+، شخص حقيقي). السبب: {1}"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Members and above"
+msgstr "الأعضاء فما فوق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Messages in 24 hours"
+msgstr "الرسائل خلال 24 ساعة"
+
+#: src/interface/admin/parts.tsx
+msgid "New code from your authenticator app"
+msgstr "رمز جديد من تطبيق المصادقة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "No one holds a team rank yet."
+msgstr "لا أحد يحمل رتبة في الفريق بعد."
+
+#. placeholder {0}: levelName(currentLevel())
+#. placeholder {1}: depts.length ? depts.join(", ") : t`all`
+#. placeholder {2}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Open the panel to: {0}. Departments: {1}. Reason: {2}"
+msgstr "فتح اللوحة لـ: {0}. الأقسام: {1}. السبب: {2}"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Open to"
+msgstr "مفتوحة لـ"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Open to apply"
+msgstr "مفتوحة للتقديم"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Panel access"
+msgstr "الدخول إلى اللوحة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Rank"
+msgstr "الرتبة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Reason (kept in the audit log)"
+msgstr "السبب (يُحفظ في سجل التدقيق)"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Remove the check"
+msgstr "إزالة التحقق"
+
+#. placeholder {0}: idUser().trim()
+#. placeholder {1}: idReason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Remove the identity check of {0}. Reason: {1}"
+msgstr "إزالة التحقق من هوية {0}. السبب: {1}"
+
+#: src/interface/admin/Admin.tsx
+msgid "Reports and safety"
+msgstr "البلاغات والأمان"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Billing"
+msgstr "موظف فوترة أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Bot Reviewer"
+msgstr "مراجع بوتات أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Community Manager"
+msgstr "مدير مجتمع أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Design Reviewer"
+msgstr "مراجع تصاميم أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Discover Reviewer"
+msgstr "مراجع استكشاف أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Moderator"
+msgstr "مشرف أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Reviewer"
+msgstr "مراجع أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Support"
+msgstr "دعم أول"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Translator"
+msgstr "مترجم أول"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Seniors and above"
+msgstr "الكبار فما فوق"
+
+#: src/interface/admin/parts.tsx
+msgid "Sign in to the admin panel"
+msgstr "تسجيل الدخول إلى لوحة الإدارة"
+
+#: src/interface/admin/Admin.tsx
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: src/interface/admin/parts.tsx
+msgid "Staff"
+msgstr "فريق العمل"
+
+#: src/interface/admin/parts.tsx
+msgid "Support Agent"
+msgstr "موظف دعم"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Take"
+msgstr "سحب"
+
+#. placeholder {0}: userId().trim()
+#. placeholder {1}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Take the rank {name} from {0}. Reason: {1}"
+msgstr "سحب رتبة {name} من المستخدم {0}. السبب: {1}"
+
+#: src/interface/admin/Admin.tsx
+msgid "Team and ranks"
+msgstr "الفريق والرتب"
+
+#: src/interface/admin/parts.tsx
+msgid "Team Lead"
+msgstr "قائد الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Team members"
+msgstr "أعضاء الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Team rank"
+msgstr "رتبة الفريق"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "That code did not work or was already used. Wait for the next code and try again."
+msgstr "الرمز غير صحيح أو سبق استخدامه. انتظر الرمز التالي وحاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "That code did not work. Wait for the next code and try again."
+msgstr "الرمز غير صحيح. انتظر الرمز التالي وحاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel could not be reached. Try again."
+msgstr "تعذّر الوصول إلى لوحة الإدارة. حاول مرة أخرى."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet."
+msgstr "لوحة الإدارة غير مفتوحة لرتبتك بعد."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet. The founder opens it rank by rank."
+msgstr "لوحة الإدارة غير مفتوحة لرتبتك بعد. يفتحها المؤسس رتبةً تلو الأخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The change was not made. Try again."
+msgstr "لم يُنفَّذ التغيير. حاول مرة أخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The ladder could not be loaded."
+msgstr "تعذّر تحميل سلّم الرتب."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The numbers could not be loaded."
+msgstr "تعذّر تحميل الأرقام."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The owners and the founder always may. Opening it to a level lets in that rank level and everyone above it; Leadership is never held back by the department choice. Closing it signs everyone else out at once."
+msgstr "يحق للمالكين والمؤسس الدخول دائمًا. فتحها لمستوى ما يسمح بدخول ذلك المستوى ومن فوقه، ولا يُقيِّد اختيارُ الأقسام القيادةَ أبدًا. إغلاقها يُخرج الجميع غيرهم فورًا."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The panel settings could not be loaded."
+msgstr "تعذّر تحميل إعدادات اللوحة."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The rank ladder"
+msgstr "سلّم الرتب"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The server checks every rule again: two-factor authentication, age, identity and time on the team."
+msgstr "يتحقق السيرفر من كل قاعدة مرة أخرى: المصادقة الثنائية والعمر والهوية ومدة البقاء في الفريق."
+
+#. placeholder {0}: sections().find((s) => s.id === current())?.step
+#: src/interface/admin/Admin.tsx
+msgid "This section is being built (plan step {0})."
+msgstr "هذا القسم قيد البناء (الخطوة {0} من الخطة)."
+
+#: src/interface/admin/Admin.tsx
+msgid "Tickets and support"
+msgstr "التذاكر والدعم"
+
+#: src/interface/admin/Admin.tsx
+msgid "Too many wrong codes. Wait 15 minutes, then try again."
+msgstr "رموز خاطئة كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Translation"
+msgstr "الترجمة"
+
+#: src/interface/admin/parts.tsx
+msgid "Translation Lead"
+msgstr "رئيس الترجمة"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial"
+msgstr "تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Bot Reviewer"
+msgstr "مراجع بوتات تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Design Reviewer"
+msgstr "مراجع تصاميم تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Discover Reviewer"
+msgstr "مراجع استكشاف تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Helper"
+msgstr "مساعد تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Moderator"
+msgstr "مشرف تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Translator"
+msgstr "مترجم تجريبي"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Writer"
+msgstr "كاتب تجريبي"
+
+#: src/interface/admin/Admin.tsx
+msgid "Turn on two-factor authentication (an authenticator app) in your account settings first. Without it the admin panel does not open."
+msgstr "فعِّل المصادقة الثنائية (تطبيق مصادقة) في إعدادات حسابك أولًا. لن تُفتح لوحة الإدارة بدونها."
+
+#: src/interface/admin/Admin.tsx
+msgid "Users"
+msgstr "المستخدمون"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Who may enter the panel"
+msgstr "من يحق له دخول اللوحة"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Your rank may not make this change."
+msgstr "رتبتك لا تسمح بهذا التغيير."
+
+#: src/interface/admin/Admin.tsx
+msgid "Your session ended after ten minutes. Sign in again to go on."
+msgstr "انتهت جلستك بعد عشر دقائق. سجّل الدخول مرة أخرى للمتابعة."
