@@ -37522,14 +37522,14 @@
     },
     {
       "path": "packages/client/src/interface/admin/ticketsView.tsx",
-      "sha256": "bc06c73539c06e28e57e20d96f0383925dd4ff4f50a2f8a14c3a16cf8d7f3b08",
-      "bytes": 43415,
+      "sha256": "03dfd64dd8e426f6424820ffda28cf2a24ba5f06a2b91ff5a27fb15973b81202",
+      "bytes": 44006,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/admin/usersView.tsx",
-      "sha256": "7c539249eba68ef31bb9909573d484b9753614538fa602d75ffb9ba099de5036",
-      "bytes": 37950,
+      "sha256": "2a2bd7e71bb7c19932153a9b0bd39951e1e1f04ca28f4450a176a3bfe599c82e",
+      "bytes": 38345,
       "category": "product-source-or-build-manifest"
     },
     {
