@@ -39,7 +39,12 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // measured 2,080,224; moving the share watch out of the shell (rtc/shareWatch.ts)
 // saved 147, and the rest is the call's connection state, needed at start.
 // Raised by 2 KB (the image build counts a little more than CI, see above).
-const MAX_SHELL_BYTES = 2_082_000;
+// Verified bots' official server (#107, 2026-12-03): the image build measured
+// 2,082,216: the words for the new errors (BotNotVerified, BotNotInServer,
+// OfficialServerTaken, MfaRequired, sign-in limits) live in i18n/errors.tsx,
+// which the shell needs. Raised by 1 KB so the release image builds (owner
+// approved shipping it); the files to make lazy are still the ones above.
+const MAX_SHELL_BYTES = 2_083_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {
