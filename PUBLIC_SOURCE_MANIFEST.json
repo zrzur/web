@@ -37366,8 +37366,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/parts.dom.test.tsx",
-      "sha256": "cfc2c241ed24ae68b6d6a9390c6e28f4c2333bbf116ebaf2fbfa1ae16d5ea2d3",
-      "bytes": 6346,
+      "sha256": "635bd7b631ac2fda78e47bb57a69fadce6dbac25cc481b77812bf4887e6849ba",
+      "bytes": 7143,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -37390,8 +37390,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/sections.ts",
-      "sha256": "8456313f03827b81627353ad7973a8017dc5156d4ccfe322c4a5100d26143c29",
-      "bytes": 2361,
+      "sha256": "dcdcb2539c06d2517743d2c9f608704e55926c8741e75e5962a846c3fbb25760",
+      "bytes": 2405,
       "category": "product-source-or-build-manifest"
     },
     {
