@@ -157,6 +157,7 @@ export function ProfileBody(props: {
                   <ProfileBotAbout
                     botId={props.user.id}
                     official={props.user.officialBot}
+                    onClose={props.onClose}
                   />
                   <ProfileOwner botId={props.user.id} bot={props.bot!} />
                 </Suspense>

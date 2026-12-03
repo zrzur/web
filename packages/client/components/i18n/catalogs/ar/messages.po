@@ -36355,3 +36355,71 @@ msgstr "يمكنك نشر {max} تصاميم جديدة في اليوم. حاو�
 
 msgid "Nobody else was in the call any more, so it ended."
 msgstr "لم يعد أحد غيرك في المكالمة، فانتهت."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Official server"
+msgstr "السيرفر الرسمي"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's official server gets a custom link made from the bot's name automatically."
+msgstr "يحصل السيرفر الرسمي للبوت تلقائيًا على رابط مخصّص يُصنع من اسم البوت."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's official server gets the link <0>{0}</0> automatically, and the bot's profile shows a Support server button."
+msgstr "يحصل السيرفر الرسمي للبوت تلقائيًا على الرابط <0>{0}</0>، ويظهر في ملف البوت زر «سيرفر الدعم»."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "An official server and its custom link come with verification."
+msgstr "يأتي السيرفر الرسمي ورابطه المخصّص مع التوثيق."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlink"
+msgstr "إلغاء الربط"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlinking…"
+msgstr "جارٍ إلغاء الربط…"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Press again to unlink"
+msgstr "اضغط مرة أخرى لإلغاء الربط"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "You don't own a server yet. Create one and add the bot to it first."
+msgstr "لا تملك أي سيرفر بعد. أنشئ سيرفرًا وأضف البوت إليه أولًا."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Add the bot to this server first"
+msgstr "أضف البوت إلى هذا السيرفر أولًا"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Link server"
+msgstr "ربط السيرفر"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Linking…"
+msgstr "جارٍ الربط…"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Another server already uses zrzur.cc/{0}. Ask the Zrzur team for help."
+msgstr "يستخدم سيرفر آخر الرابط zrzur.cc/{0} بالفعل. اطلب المساعدة من فريق زرزور."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's name doesn't make a usable link. Change its username and try again."
+msgstr "لا يصلح اسم البوت لصنع رابط. غيّر اسم المستخدم الخاص به ثم أعد المحاولة."
+
+#: components/ui/components/features/profiles/ProfileBotAbout.tsx
+msgid "Support server"
+msgstr "سيرفر الدعم"
+
+#: components/i18n/errors.tsx
+msgid "Only a verified bot can have an official server."
+msgstr "السيرفر الرسمي متاح للبوتات الموثّقة فقط."
+
+#: components/i18n/errors.tsx
+msgid "Add the bot to this server first, then try again."
+msgstr "أضف البوت إلى هذا السيرفر أولًا، ثم أعد المحاولة."
+
+#: components/i18n/errors.tsx
+msgid "This server is already the official server of another bot."
+msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لبوت آخر."
