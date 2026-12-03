@@ -479,6 +479,12 @@ export function useError() {
         MissingIntent: () => t`This bot isn't allowed to do this.`,
         BotNeedsVerification: () =>
           t`This bot needs to be verified before it can join more servers.`,
+        BotNotVerified: () =>
+          t`Only a verified bot can have an official server.`,
+        BotNotInServer: () =>
+          t`Add the bot to this server first, then try again.`,
+        OfficialServerTaken: () =>
+          t`This server is already the official server of another bot.`,
         NotPrivileged: () => t`Only Zrzur staff can do this.`,
         MfaRequired: () =>
           t`This admin action needs an authenticator app. Turn one on in Settings > My account, then try again.`,

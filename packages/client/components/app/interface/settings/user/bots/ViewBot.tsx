@@ -41,6 +41,7 @@ import {
   linksOf,
 } from "./botLinks";
 import { BotVerification } from "./BotVerification";
+import { OfficialServer } from "./OfficialServer";
 import { PrivilegedIntents } from "./PrivilegedIntents";
 
 /**
@@ -75,6 +76,10 @@ export interface BotRecord {
   privileged_intents: number;
   approved_intents: number;
   links: BotLinks;
+  /** the bot's official server (a server id), only on a verified bot */
+  official_server?: string;
+  /** the bot user's username (the bot's user may not be in the cache) */
+  username?: string;
 }
 
 /** The bot as the server keeps it; undefined until read */
@@ -83,11 +88,16 @@ export function useBotRecord(bot: Bot) {
   return createResource(async (): Promise<BotRecord> => {
     const response = await client().api.get(`/bots/${bot.id as ""}`);
     const record = response.bot as typeof response.bot &
-      Partial<Record<BotLinkKey, string>> & { approved_intents?: number };
+      Partial<Record<BotLinkKey, string>> & {
+        approved_intents?: number;
+        official_server?: string | null;
+      };
     return {
       privileged_intents: record.privileged_intents ?? 0,
       approved_intents: record.approved_intents ?? 0,
       links: linksOf(record),
+      official_server: record.official_server ?? undefined,
+      username: (response as { user?: { username?: string } }).user?.username,
     };
   });
 }
@@ -450,12 +460,22 @@ export function BotVerificationTab(props: {
   // eslint-disable-next-line solid/reactivity
   const profile = createProfileResource(props.bot.user!);
   return (
-    <BotVerification
-      bot={props.bot}
-      record={record()}
-      recordFailed={!!record.error}
-      description={profile.data?.content ?? ""}
-      onOpenTab={props.onOpenTab}
-    />
+    <Column gap="xl">
+      <BotVerification
+        bot={props.bot}
+        record={record()}
+        recordFailed={!!record.error}
+        description={profile.data?.content ?? ""}
+        onOpenTab={props.onOpenTab}
+      />
+      {/* a verified bot's support server and its zrzur.cc link */}
+      <OfficialServer
+        bot={props.bot}
+        verified={!!props.bot.user?.verifiedBot}
+        linked={record()?.official_server}
+        username={record()?.username}
+        loading={record.loading && !record.error}
+      />
+    </Column>
   );
 }

@@ -36355,3 +36355,101 @@ msgstr "يمكنك نشر {max} تصاميم جديدة في اليوم. حاو�
 
 msgid "Nobody else was in the call any more, so it ended."
 msgstr "لم يعد أحد غيرك في المكالمة، فانتهت."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Official server"
+msgstr "السيرفر الرسمي"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's official server gets a custom link made from the bot's name automatically."
+msgstr "يحصل السيرفر الرسمي للبوت تلقائيًا على رابط مخصّص يُصنع من اسم البوت."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's official server gets the link <0>{0}</0> automatically, and the bot's profile shows a Support server button."
+msgstr "يحصل السيرفر الرسمي للبوت تلقائيًا على الرابط <0>{0}</0>، ويظهر في ملف البوت زر «سيرفر الدعم»."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "An official server and its custom link come with verification."
+msgstr "يأتي السيرفر الرسمي ورابطه المخصّص مع التوثيق."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlink"
+msgstr "إلغاء الربط"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlinking…"
+msgstr "جارٍ إلغاء الربط…"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Press again to unlink"
+msgstr "اضغط مرة أخرى لإلغاء الربط"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "You don't own a server yet. Create one and add the bot to it first."
+msgstr "لا تملك أي سيرفر بعد. أنشئ سيرفرًا وأضف البوت إليه أولًا."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Add the bot to this server first"
+msgstr "أضف البوت إلى هذا السيرفر أولًا"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Link server"
+msgstr "ربط السيرفر"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Linking…"
+msgstr "جارٍ الربط…"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Another server already uses zrzur.cc/{0}. Ask the Zrzur team for help."
+msgstr "يستخدم سيرفر آخر الرابط zrzur.cc/{0} بالفعل. اطلب المساعدة من فريق زرزور."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "The bot's name doesn't make a usable link. Change its username and try again."
+msgstr "لا يصلح اسم البوت لصنع رابط. غيّر اسم المستخدم الخاص به ثم أعد المحاولة."
+
+#: components/ui/components/features/profiles/ProfileBotAbout.tsx
+msgid "Support server"
+msgstr "سيرفر الدعم"
+
+#: components/i18n/errors.tsx
+msgid "Only a verified bot can have an official server."
+msgstr "السيرفر الرسمي متاح للبوتات الموثّقة فقط."
+
+#: components/i18n/errors.tsx
+msgid "Add the bot to this server first, then try again."
+msgstr "أضف البوت إلى هذا السيرفر أولًا، ثم أعد المحاولة."
+
+#: components/i18n/errors.tsx
+msgid "This server is already the official server of another bot."
+msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لبوت آخر."
+
+msgid "This server's current link <0>{0}</0> will be replaced by the bot's link."
+msgstr "سيُستبدل رابط هذا السيرفر الحالي <0>{0}</0> برابط البوت."
+
+msgid "3 to 32 characters: a-z, 0-9 and \"-\" between them."
+msgstr "من 3 إلى 32 حرفًا: a-z و0-9 و\"-\" بينها."
+
+msgid "zrzur.cc/{0} is already taken. Pick another name."
+msgstr "الرابط zrzur.cc/{0} مستخدم بالفعل. اختر اسمًا آخر."
+
+msgid "This name can't be used for a link. Pick another name."
+msgstr "لا يمكن استخدام هذا الاسم رابطًا. اختر اسمًا آخر."
+
+msgid "Pick your official server and the name of its link, for example <0>{0}</0>. The bot's profile shows a Support server button that opens it."
+msgstr "اختر سيرفرك الرسمي واسم رابطه، مثل <0>{0}</0>. يعرض ملف البوت زر «سيرفر الدعم» الذي يفتحه."
+
+msgid "Pick your official server and the name of its link. The bot's profile shows a Support server button that opens it."
+msgstr "اختر سيرفرك الرسمي واسم رابطه. يعرض ملف البوت زر «سيرفر الدعم» الذي يفتحه."
+
+msgid "New link name"
+msgstr "اسم الرابط الجديد"
+
+msgid "Change name"
+msgstr "تغيير الاسم"
+
+msgid "Save name"
+msgstr "حفظ الاسم"
+
+msgid "This server keeps its own link <0>{0}</0>, and the bot's Support server button opens it."
+msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه زر «سيرفر الدعم» في ملف البوت."

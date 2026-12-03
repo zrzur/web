@@ -1,12 +1,15 @@
 import { Show } from "solid-js";
 
 import { Plural, Trans } from "@lingui/solid/macro";
+import { useNavigate } from "@solidjs/router";
 import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { Button } from "../../design";
 import { ProfileSection } from "./ProfileCard";
 import { botStanding } from "./botAbout";
+import { useOfficialInvite } from "./officialInvite";
 import { usePublicBot } from "./usePublicBot";
 
 /** Only ordinary web addresses become links */
@@ -15,14 +18,30 @@ export const safeLink = (url?: string) =>
 
 /**
  * About a bot, from its public page: how many servers it is in, its privacy
- * policy and terms, and a warning when Zrzur has not verified it. Nothing is shown for a
- * private bot the reader cannot see.
+ * policy and terms, its support server when it is verified, and a warning
+ * when Zrzur has not verified it. Nothing is shown for a private bot the
+ * reader cannot see.
  */
 export default function ProfileBotAbout(props: {
   botId: string;
   official?: boolean;
+  /** Closes the card or dialog when the support server's invite opens */
+  onClose?: () => void;
 }) {
   const bot = usePublicBot(() => props.botId);
+  // a verified bot's official server: zrzur.cc/<code>, opened in the app
+  const support = useOfficialInvite(
+    () => props.botId,
+    () => bot()?.verified,
+  );
+  const navigate = useNavigate();
+  const openSupport = () => {
+    const code = support();
+    if (!code) return;
+    // the invite dialog, as any zrzur.cc/<code> link opens it
+    navigate(`/invite/${encodeURIComponent(code)}`);
+    props.onClose?.();
+  };
 
   const privacy = () => safeLink(bot()?.privacyPolicyUrl);
   const terms = () => safeLink(bot()?.termsOfServiceUrl);
@@ -45,7 +64,8 @@ export default function ProfileBotAbout(props: {
             botStanding(props.official, bot().verified) === "unverified" ||
             bot().serverCount !== undefined ||
             privacy() ||
-            terms()
+            terms() ||
+            support()
           }
         >
           <ProfileSection title={<Trans>About this bot</Trans>}>
@@ -87,6 +107,19 @@ export default function ProfileBotAbout(props: {
                   </a>
                 </Show>
               </Links>
+            </Show>
+            <Show when={support()}>
+              <Support>
+                <Button
+                  size="sm"
+                  variant="tonal"
+                  onPress={openSupport}
+                  data-testid="bot-support-server"
+                >
+                  <Icon name="headset" size={16} />
+                  <Trans>Support server</Trans>
+                </Button>
+              </Support>
             </Show>
           </ProfileSection>
         </Show>
@@ -136,6 +169,10 @@ const Links = styled("div", {
       borderRadius: "4px",
     },
   },
+});
+
+const Support = styled("div", {
+  base: { display: "flex", marginBlockStart: "4px" },
 });
 
 /** As tall as About with two lines, while the bot's page loads */
