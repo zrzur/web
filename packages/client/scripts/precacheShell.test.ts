@@ -101,20 +101,20 @@ describe("precache shell", () => {
     );
   });
 
-  // 2,083,000 since the official server (scripts/precacheShell.mjs)
-  it("stops the build when the shell grows past 2,083,000 bytes", () => {
+  // 2,125,000 since the admin panel (scripts/precacheShell.mjs)
+  it("stops the build when the shell grows past 2,125,000 bytes", () => {
     const { plugin, manifestTransform } = precacheShell();
     plugin.generateBundle({}, bundle);
     expect(() =>
       manifestTransform([
         { url: "assets/index.js", revision: null, size: 1_550_000 },
-        { url: "assets/shared.js", revision: null, size: 533_001 },
+        { url: "assets/shared.js", revision: null, size: 575_001 },
       ]),
-    ).toThrow(/2,083,001 bytes/);
+    ).toThrow(/2,125,001 bytes/);
     expect(
       manifestTransform([
         { url: "assets/index.js", revision: null, size: 1_550_000 },
-        { url: "assets/shared.js", revision: null, size: 533_000 },
+        { url: "assets/shared.js", revision: null, size: 575_000 },
         // outside the shell: not counted
         { url: "assets/messages-ar.js", revision: null, size: 900_000 },
       ]).manifest,
