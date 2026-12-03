@@ -44,7 +44,12 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // OfficialServerTaken, MfaRequired, sign-in limits) live in i18n/errors.tsx,
 // which the shell needs. Raised by 1 KB so the release image builds (owner
 // approved shipping it); the files to make lazy are still the ones above.
-const MAX_SHELL_BYTES = 2_083_000;
+// Staff admin panel (#109-#111, 2026-12-03): CI measured 2,119,637. The panel's
+// code loads only with /admin, but Panda puts every style in the one CSS file
+// the shell installs: the panel adds 37.5 KB to it (11 KB compressed). Raised by
+// 42 KB, room for the image build's few extra KB (owner's decision). To win it
+// back: build the panel's styles into their own CSS file, loaded with /admin.
+const MAX_SHELL_BYTES = 2_125_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {
