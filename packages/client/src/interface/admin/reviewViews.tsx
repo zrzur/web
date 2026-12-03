@@ -3,8 +3,9 @@ import {
   Match,
   Show,
   Switch,
-  createResource,
+  createEffect,
   createSignal,
+  on,
   onCleanup,
 } from "solid-js";
 
@@ -224,14 +225,36 @@ export function DiscoverSection(props: SectionProps) {
 /** A design file, fetched with the staff session and shown from memory */
 function DesignImage(props: { staff: StaffApi; id: string; pending: boolean }) {
   const { t } = useLingui();
-  const [url] = createResource(
-    () => ({ id: props.id, pending: props.pending }),
-    async (s) =>
-      URL.createObjectURL(await props.staff.designFile(s.id, s.pending)),
+  const [url, setUrl] = createSignal<string>();
+  let disposed = false;
+  let asked = 0;
+  // one object URL at a time: the old one is freed when another design is
+  // shown, a late answer after the card is gone is freed at once
+  const show = (next?: string) => {
+    const old = url();
+    setUrl(next);
+    if (old) URL.revokeObjectURL(old);
+  };
+  createEffect(
+    on(
+      () => [props.id, props.pending] as const,
+      ([id, pending]) => {
+        const mine = ++asked;
+        show(undefined);
+        props.staff
+          .designFile(id, pending)
+          .then((file) => {
+            const next = URL.createObjectURL(file);
+            if (disposed || mine !== asked) URL.revokeObjectURL(next);
+            else show(next);
+          })
+          .catch(() => undefined);
+      },
+    ),
   );
   onCleanup(() => {
-    const u = url();
-    if (u) URL.revokeObjectURL(u);
+    disposed = true;
+    show(undefined);
   });
   return (
     <Show when={url()} fallback={<Preview data-empty="" />}>

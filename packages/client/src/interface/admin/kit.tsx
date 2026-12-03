@@ -3,8 +3,10 @@ import {
   For,
   JSX,
   Show,
+  createEffect,
   createResource,
   createSignal,
+  on,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -12,6 +14,7 @@ import { styled } from "styled-system/jsx";
 
 import {
   type AdminApi,
+  answered,
   errorText,
   errorType,
   needsCode,
@@ -53,11 +56,17 @@ export function useLoad<T, S = true>(
   source: () => S | false | undefined | null,
   load: (source: S) => Promise<T>,
 ): [Resource<T>, () => void] {
-  const [data, { refetch }] = createResource(source, (value) =>
+  const [data, { refetch, mutate }] = createResource(source, (value) =>
     load(value as S).catch((error) => {
       if (sessionEnded(error)) props.onEnded();
       throw error;
     }),
+  );
+  // another item picked: the old one's data (and its buttons) go at once,
+  // never shown under the new one while it loads; a refetch of the same
+  // item keeps it on screen
+  createEffect(
+    on(source, () => mutate(() => undefined), { defer: true }),
   );
   return [data, () => void refetch()];
 }
@@ -89,17 +98,28 @@ export function useRefusal() {
  * panel session when the server says it is over.
  */
 export function useChange(props: SectionProps) {
+  const { t } = useLingui();
   const refusal = useRefusal();
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<string>();
   async function run(code: string, change: () => Promise<unknown>) {
     setBusy(true);
     setError(undefined);
+    let stepped = false;
     try {
-      await withCode(props.api, code, change);
+      await withCode(props.api, code, () => {
+        stepped = true;
+        return change();
+      });
       return true;
     } catch (failure) {
       if (sessionEnded(failure)) props.onEnded();
+      // the code was taken but no answer came back for the change: it may
+      // have been made, so it must be checked before it is made again
+      else if (stepped && !answered(failure))
+        setError(
+          t`No answer came back: the change may have been made. Close this and check before doing it again.`,
+        );
       else setError(refusal(failure));
       return false;
     } finally {

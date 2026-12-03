@@ -264,6 +264,87 @@ describe("the shared section pieces", () => {
     await vi.waitFor(() => expect(read()).toBe("2"));
   });
 
+  it("a change whose answer was lost is not offered again as if it failed", async () => {
+    const { useChange } = await import("./kit");
+    let run: ReturnType<typeof useChange>["run"] = async () => false;
+    let error: () => string | undefined = () => undefined;
+    const api = { stepUp: async () => ({ step_up_until: 0 }) };
+    mount(() => {
+      const change = useChange({ api: api as never, onEnded: () => undefined });
+      run = change.run;
+      error = change.error;
+      return <p />;
+    });
+    const lost = await run("123456", async () => {
+      throw new TypeError("Failed to fetch");
+    });
+    expect(lost).toBe(false);
+    expect(error()).toContain("may have been made");
+    const refused = await run("123456", async () => {
+      throw { status: 403, body: { type: "MissingPlatformPermission" } };
+    });
+    expect(refused).toBe(false);
+    expect(error()).toBe("Your rank may not make this change.");
+  });
+
+  it("closing the tab signs the staff session out, with a request that outlives the page", async () => {
+    const { adminApi } = await import("./adminApi");
+    const sent: [string, RequestInit][] = [];
+    const real = globalThis.fetch;
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      sent.push([url, init]);
+      return new Response(null, { status: 204 });
+    }) as typeof fetch;
+    try {
+      const client = {
+        api: {
+          config: {
+            baseURL: "https://api.test",
+            headers: { "x-session-token": "app" },
+          },
+        },
+      };
+      adminApi(client as never, "staff-token").closeOnLeave();
+    } finally {
+      globalThis.fetch = real;
+    }
+    expect(sent).toHaveLength(1);
+    const [url, init] = sent[0];
+    expect(url).toBe("https://api.test/staff/session");
+    expect(init.method).toBe("DELETE");
+    expect(init.keepalive).toBe(true);
+    const headers = init.headers as Record<string, string>;
+    expect(headers["x-session-token"]).toBe("app");
+    expect(Object.values(headers)).toContain("staff-token");
+  });
+
+  it("another item picked: the old one's buttons go while the new one loads", async () => {
+    const { Loaded, useLoad } = await import("./kit");
+    const { createSignal } = await import("solid-js");
+    const [picked, pick] = createSignal("a");
+    let release: (v: string) => void = () => undefined;
+    mount(() => {
+      const [data] = useLoad(
+        { api: {} as never, onEnded: () => undefined },
+        picked,
+        (id) =>
+          id === "a"
+            ? Promise.resolve("item a")
+            : new Promise<string>((done) => (release = done)),
+      );
+      return (
+        <Loaded data={data}>
+          {(v) => <button data-testid="act">{v}</button>}
+        </Loaded>
+      );
+    });
+    await vi.waitFor(() => expect(byTest("act")?.textContent).toBe("item a"));
+    pick("b");
+    await vi.waitFor(() => expect(byTest("act")).toBeNull());
+    release("item b");
+    await vi.waitFor(() => expect(byTest("act")?.textContent).toBe("item b"));
+  });
+
   it("a failed load says so instead of breaking the section", async () => {
     const { Loaded } = await import("./kit");
     const { createResource } = await import("solid-js");

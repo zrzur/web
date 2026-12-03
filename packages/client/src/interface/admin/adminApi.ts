@@ -113,6 +113,11 @@ function failure(error: unknown): Failure | undefined {
   return f?.body || f?.status ? f : f?.cause;
 }
 
+/** Whether the server answered at all (a lost connection has no status) */
+export function answered(error: unknown): boolean {
+  return !!failure(error)?.status;
+}
+
 /** The server's own words for a refused change, if it sent any */
 export function errorText(error: unknown): string | undefined {
   const body = failure(error)?.body;
@@ -208,6 +213,28 @@ export function adminApi(client: Client, token: string) {
         totp_code: totpCode.trim(),
       }),
     close: () => call<void>("delete", "/staff/session"),
+    /**
+     * Sign the staff session out as the tab closes or reloads: a request
+     * that outlives the page (the session would otherwise live on for up to
+     * ten minutes with nobody holding it).
+     */
+    closeOnLeave: () => {
+      const { baseURL, headers } = client.api.config;
+      try {
+        void fetch(`${baseURL}/staff/session`, {
+          method: "DELETE",
+          keepalive: true,
+          headers: {
+            ...headers,
+            "content-type": "application/json",
+            [STAFF_HEADER]: token,
+          },
+          body: "{}",
+        }).catch(() => undefined);
+      } catch {
+        // nothing to do: the session ends on its own
+      }
+    },
   };
 }
 

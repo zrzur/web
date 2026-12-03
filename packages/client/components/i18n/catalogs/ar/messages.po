@@ -38046,3 +38046,7 @@ msgstr "ردك أو ملاحظتك"
 #: src/interface/admin/manageViews.tsx
 msgid "Your rank may not see this."
 msgstr "رتبتك لا تسمح برؤية هذا."
+
+#: src/interface/admin/kit.tsx
+msgid "No answer came back: the change may have been made. Close this and check before doing it again."
+msgstr "لم يصل أي رد: ربما نُفِّذ التغيير. أغلق هذه النافذة وتحقّق قبل أن تعيده."

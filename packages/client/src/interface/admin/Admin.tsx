@@ -46,6 +46,9 @@ import { TicketsSection } from "./ticketsView";
 import { UsersSection } from "./usersView";
 import { WaitingFor } from "./waitingView";
 
+/** A staff session lasts ten minutes at most */
+const SESSION_MS = 10 * 60 * 1000;
+
 /** A staff session, in memory only */
 type Session = { api: AdminApi; expiresAt: number };
 
@@ -89,6 +92,13 @@ export function Admin() {
     const open = session();
     if (open) open.api.close().catch(() => undefined);
   });
+  // so does closing or reloading the tab
+  const leave = () => {
+    const open = session();
+    if (open) open.api.closeOnLeave();
+  };
+  window.addEventListener("pagehide", leave);
+  onCleanup(() => window.removeEventListener("pagehide", leave));
 
   const [me] = createResource(session, (open) =>
     open.api.me().catch((error) => {
@@ -104,7 +114,10 @@ export function Admin() {
       const opened = await accessApi(client()).open(code);
       setSession({
         api: adminApi(client(), opened.token),
-        expiresAt: Date.now() + timeLeft(opened.expires_at, Date.now()),
+        // counted on this device's clock (its time may differ from the
+        // server's): ten minutes at most, whatever the server says
+        expiresAt:
+          Date.now() + Math.min(opened.idle_timeout_ms || SESSION_MS, SESSION_MS),
       });
       setEnded(false);
     } catch (error) {
