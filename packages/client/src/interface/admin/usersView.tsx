@@ -1,0 +1,618 @@
+import { For, Show, createSignal } from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+
+import {
+  type SectionProps,
+  ActionButton,
+  Buttons,
+  Facts,
+  Loaded,
+  Muted,
+  PickOne,
+  Rows,
+  Search,
+  Split,
+  Stack,
+  Status,
+  can,
+  ulidTime,
+  useActions,
+  useLoad,
+  useStaff,
+  when,
+} from "./kit";
+import { useLabels } from "./labels";
+import { Card, Field } from "./parts";
+import {
+  type SafetyAction,
+  type SafetyCategory,
+  type UserDetail,
+  type UserRow,
+  SAFETY_CATEGORIES,
+} from "./staffApi";
+
+/** The marks of an account, as small labels */
+export function AccountMarks(props: { user: UserRow }) {
+  return (
+    <>
+      <Show when={props.user.bot}>
+        <Status tone="info">
+          <Trans>Bot</Trans>
+        </Status>
+      </Show>
+      <Show when={props.user.official}>
+        <Status tone="good">
+          <Trans>Official</Trans>
+        </Status>
+      </Show>
+      <Show when={props.user.privileged}>
+        <Status tone="info">
+          <Trans>Protected</Trans>
+        </Status>
+      </Show>
+      <Show when={props.user.suspended}>
+        <Status tone="warn">
+          <Trans>Suspended</Trans>
+        </Status>
+      </Show>
+      <Show when={props.user.banned}>
+        <Status tone="bad">
+          <Trans>Banned</Trans>
+        </Status>
+      </Show>
+      <Show when={props.user.deleted}>
+        <Status>
+          <Trans>Deleted</Trans>
+        </Status>
+      </Show>
+    </>
+  );
+}
+
+/** A category picker for a safety decision */
+export function CategoryField(props: {
+  value: SafetyCategory;
+  onChange: (value: SafetyCategory) => void;
+}) {
+  const L = useLabels();
+  return (
+    <Field>
+      <span>
+        <Trans>Which rule was broken</Trans>
+      </span>
+      <select
+        data-testid="admin-category"
+        value={props.value}
+        onChange={(e) =>
+          props.onChange(e.currentTarget.value as SafetyCategory)
+        }
+      >
+        <For each={SAFETY_CATEGORIES}>
+          {(c) => <option value={c}>{L.category(c)}</option>}
+        </For>
+      </select>
+    </Field>
+  );
+}
+
+/** Users: find any account, see it, and act on it */
+export function UsersSection(props: SectionProps) {
+  const { t } = useLingui();
+  const staff = useStaff(props);
+  const L = useLabels();
+  const actions = useActions(props);
+
+  const [search, setSearch] = createSignal("");
+  const [list, reload] = useLoad(
+    props,
+    () => ({ q: search() }),
+    (s) => staff.users(s.q || undefined),
+  );
+  const [openId, setOpenId] = createSignal<string>();
+  const [person, reloadPerson] = useLoad(props, openId, (id) => staff.user(id));
+  const [history, reloadHistory] = useLoad(
+    props,
+    () => can(props, "platform.reports.read") && openId(),
+    (id) => staff.userHistory(id),
+  );
+  const [badges, reloadBadges] = useLoad(props, openId, (id) =>
+    staff.userBadges(id),
+  );
+
+  const refresh = () => {
+    reload();
+    reloadPerson();
+    reloadHistory();
+    reloadBadges();
+  };
+
+  // fields of the decision being confirmed
+  const [category, setCategory] = createSignal<SafetyCategory>("Harassment");
+  const [publicReason, setPublicReason] = createSignal("");
+  const [days, setDays] = createSignal(7);
+  const [badge, setBadge] = createSignal("");
+
+  function decide(
+    user: UserDetail,
+    kind: "Warning" | "SuspendAccount" | "BanAccount",
+  ) {
+    setCategory("Harassment");
+    setPublicReason("");
+    setDays(7);
+    const name = `@${user.username}`;
+    actions.ask({
+      title: L.actionKind(kind),
+      summary:
+        kind === "Warning"
+          ? t`Warn ${name}`
+          : kind === "SuspendAccount"
+            ? t`Suspend ${name}`
+            : t`Ban ${name}`,
+      fields: () => (
+        <>
+          <CategoryField value={category()} onChange={setCategory} />
+          <Show when={kind === "SuspendAccount"}>
+            <Field>
+              <span>
+                <Trans>For how many days (1 to 365)</Trans>
+              </span>
+              <input
+                type="number"
+                min={1}
+                max={365}
+                value={days()}
+                onInput={(e) => setDays(Number(e.currentTarget.value))}
+              />
+            </Field>
+          </Show>
+          <Field>
+            <span>
+              <Trans>Reason the person reads</Trans>
+            </span>
+            <textarea
+              data-testid="admin-public-reason"
+              rows={3}
+              maxLength={300}
+              value={publicReason()}
+              onInput={(e) => setPublicReason(e.currentTarget.value)}
+            />
+            <small>
+              <Trans>3 to 300 characters. They can appeal it.</Trans>
+            </small>
+          </Field>
+        </>
+      ),
+      fieldsReady: () =>
+        publicReason().trim().length >= 3 &&
+        publicReason().trim().length <= 300 &&
+        (kind !== "SuspendAccount" || (days() >= 1 && days() <= 365)),
+      run: () =>
+        staff.userAction(user.id, {
+          kind,
+          category: category(),
+          public_reason: publicReason().trim(),
+          duration_days: kind === "SuspendAccount" ? days() : undefined,
+        }),
+      done: refresh,
+    });
+  }
+
+  function revokeSessions(user: UserDetail) {
+    actions.ask({
+      title: t`Sign out everywhere`,
+      summary: t`End every session of @${user.username}`,
+      reason: true,
+      run: (reason) => staff.revokeUserSessions(user.id, reason),
+      done: refresh,
+    });
+  }
+
+  function revokeAction(action: SafetyAction) {
+    actions.ask({
+      title: t`Undo a decision`,
+      summary: t`Undo: ${L.actionKind(action.kind)}`,
+      reason: true,
+      run: (reason) => staff.revokeAction(action._id, reason),
+      done: refresh,
+    });
+  }
+
+  function changeBadge(user: UserDetail, give: boolean, current?: string) {
+    setBadge(current ?? "");
+    actions.ask({
+      title: give ? t`Give a badge` : t`Take a badge`,
+      summary: give
+        ? t`Give a badge to @${user.username}`
+        : t`Take the badge ${current ?? ""} from @${user.username}`,
+      fields: () => (
+        <Show when={give}>
+          <Field>
+            <span>
+              <Trans>Badge</Trans>
+            </span>
+            <select
+              data-testid="admin-badge-pick"
+              value={badge()}
+              onChange={(e) => setBadge(e.currentTarget.value)}
+            >
+              <option value="">—</option>
+              <For
+                each={(badges()?.eligibility ?? []).filter((b) => b.allowed)}
+              >
+                {(b) => <option value={b.badge}>{b.badge}</option>}
+              </For>
+            </select>
+          </Field>
+        </Show>
+      ),
+      fieldsReady: () => !!badge(),
+      reason: true,
+      run: (reason) => staff.badge(user.id, give, badge(), reason),
+      done: refresh,
+    });
+  }
+
+  function deleteRequest(user: UserDetail) {
+    setCategory("Spam");
+    actions.ask({
+      title: t`Delete the account`,
+      summary: t`Schedule @${user.username} for deletion. The account is switched off now and deleted after the waiting time.`,
+      fields: () => <CategoryField value={category()} onChange={setCategory} />,
+      reason: true,
+      run: (reason) => staff.deleteRequest(user.id, reason, category()),
+      done: refresh,
+    });
+  }
+
+  function cancelDelete(user: UserDetail) {
+    actions.ask({
+      title: t`Stop the deletion`,
+      summary: t`Keep @${user.username}: stop the deletion the team asked for`,
+      reason: true,
+      run: (reason) => staff.cancelDeleteRequest(user.id, reason),
+      done: refresh,
+    });
+  }
+
+  return (
+    <Stack data-testid="admin-users">
+      <Search
+        placeholder={t`Name, @username or account id`}
+        onSearch={(text) => {
+          setSearch(text);
+          setOpenId(undefined);
+        }}
+      />
+      <actions.Done />
+      <Split>
+        <Loaded data={list}>
+          {(rows) => (
+            <Show
+              when={rows.length}
+              fallback={
+                <Muted>
+                  <Trans>No account found.</Trans>
+                </Muted>
+              }
+            >
+              <Rows>
+                <For each={rows}>
+                  {(row) => (
+                    <li data-active={openId() === row.id ? "" : undefined}>
+                      <button
+                        type="button"
+                        data-testid="admin-user-row"
+                        onClick={() => setOpenId(row.id)}
+                      >
+                        <span class="grow">
+                          <strong>{row.display_name ?? row.username}</strong>
+                          <br />
+                          <small>
+                            @{row.username}#{row.discriminator}
+                            <Show when={row.email}> · {row.email}</Show>
+                          </small>
+                        </span>
+                        <AccountMarks user={row} />
+                      </button>
+                    </li>
+                  )}
+                </For>
+              </Rows>
+            </Show>
+          )}
+        </Loaded>
+        <Show
+          when={openId()}
+          fallback={
+            <PickOne>
+              <Trans>Open an account to see it.</Trans>
+            </PickOne>
+          }
+        >
+          <Loaded data={person}>
+            {(user) => (
+              <Stack>
+                <Card data-testid="admin-user">
+                  <h2>
+                    {user.display_name ?? user.username}{" "}
+                    <AccountMarks user={user} />
+                  </h2>
+                  <Facts>
+                    <dt>
+                      <Trans>Username</Trans>
+                    </dt>
+                    <dd>
+                      @{user.username}#{user.discriminator}
+                    </dd>
+                    <dt>
+                      <Trans>Account id</Trans>
+                    </dt>
+                    <dd>{user.id}</dd>
+                    <Show when={user.email}>
+                      <dt>
+                        <Trans>Email</Trans>
+                      </dt>
+                      <dd>{user.email}</dd>
+                    </Show>
+                    <dt>
+                      <Trans>Joined</Trans>
+                    </dt>
+                    <dd>{when(user.created_at ?? ulidTime(user.id))}</dd>
+                    <dt>
+                      <Trans>Online</Trans>
+                    </dt>
+                    <dd>{user.online ? t`Yes` : t`No`}</dd>
+                    <dt>
+                      <Trans>Servers</Trans>
+                    </dt>
+                    <dd>{user.servers}</dd>
+                    <dt>
+                      <Trans>Open sessions</Trans>
+                    </dt>
+                    <dd>{user.sessions}</dd>
+                    <Show when={user.account}>
+                      {(acc) => (
+                        <>
+                          <dt>
+                            <Trans>Two-factor</Trans>
+                          </dt>
+                          <dd>{acc().mfa_enabled ? t`On` : t`Off`}</dd>
+                          <dt>
+                            <Trans>Email confirmed</Trans>
+                          </dt>
+                          <dd>{acc().verified ? t`Yes` : t`No`}</dd>
+                          <Show when={acc().deletion_pending}>
+                            <dt>
+                              <Trans>Deletion</Trans>
+                            </dt>
+                            <dd>
+                              <Status tone="bad">
+                                <Trans>Scheduled</Trans>
+                              </Status>
+                            </dd>
+                          </Show>
+                        </>
+                      )}
+                    </Show>
+                    <dt>
+                      <Trans>Reports about them</Trans>
+                    </dt>
+                    <dd>{user.reports_about}</dd>
+                    <Show when={user.suspended_until}>
+                      <dt>
+                        <Trans>Suspended until</Trans>
+                      </dt>
+                      <dd>{when(user.suspended_until)}</dd>
+                    </Show>
+                  </Facts>
+                  <Show when={!user.bot}>
+                    <Buttons>
+                      <Show when={can(props, "platform.reports.resolve")}>
+                        <ActionButton
+                          testid="admin-user-warn"
+                          onClick={() => decide(user, "Warning")}
+                        >
+                          <Trans>Warn</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show when={can(props, "platform.users.suspend")}>
+                        <ActionButton
+                          testid="admin-user-suspend"
+                          danger
+                          onClick={() => decide(user, "SuspendAccount")}
+                        >
+                          <Trans>Suspend</Trans>
+                        </ActionButton>
+                        <ActionButton
+                          danger
+                          onClick={() => decide(user, "BanAccount")}
+                        >
+                          <Trans>Ban</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show when={can(props, "platform.users.sessions.revoke")}>
+                        <ActionButton onClick={() => revokeSessions(user)}>
+                          <Trans>Sign out everywhere</Trans>
+                        </ActionButton>
+                      </Show>
+                      <Show when={props.owner}>
+                        <Show
+                          when={user.account?.deletion_pending}
+                          fallback={
+                            <ActionButton
+                              danger
+                              onClick={() => deleteRequest(user)}
+                            >
+                              <Trans>Delete the account</Trans>
+                            </ActionButton>
+                          }
+                        >
+                          <ActionButton onClick={() => cancelDelete(user)}>
+                            <Trans>Stop the deletion</Trans>
+                          </ActionButton>
+                        </Show>
+                      </Show>
+                    </Buttons>
+                  </Show>
+                </Card>
+
+                <Show when={can(props, "platform.reports.read")}>
+                  <Card>
+                    <h3>
+                      <Trans>Decisions about this account</Trans>
+                    </h3>
+                    <Loaded data={history}>
+                      {(h) => (
+                        <Show
+                          when={h.actions.length}
+                          fallback={
+                            <Muted>
+                              <Trans>None.</Trans>
+                            </Muted>
+                          }
+                        >
+                          <Rows>
+                            <For each={h.actions}>
+                              {(action) => (
+                                <li>
+                                  <div>
+                                    <span class="grow">
+                                      <strong>
+                                        {L.actionKind(action.kind)}
+                                      </strong>{" "}
+                                      · {L.category(action.category)}
+                                      <br />
+                                      <small>
+                                        {when(action.created_at)}
+                                        <Show when={action.expires_at}>
+                                          {" "}
+                                          → {when(action.expires_at)}
+                                        </Show>
+                                        {" · "}
+                                        {action.public_reason}
+                                      </small>
+                                    </span>
+                                    <Show
+                                      when={!action.revoked}
+                                      fallback={
+                                        <Status>
+                                          <Trans>Undone</Trans>
+                                        </Status>
+                                      }
+                                    >
+                                      <Show
+                                        when={can(
+                                          props,
+                                          "platform.reports.resolve",
+                                        )}
+                                      >
+                                        <Buttons>
+                                          <ActionButton
+                                            onClick={() => revokeAction(action)}
+                                          >
+                                            <Trans>Undo</Trans>
+                                          </ActionButton>
+                                        </Buttons>
+                                      </Show>
+                                    </Show>
+                                  </div>
+                                </li>
+                              )}
+                            </For>
+                          </Rows>
+                        </Show>
+                      )}
+                    </Loaded>
+                  </Card>
+                </Show>
+
+                <Show when={!user.bot}>
+                  <Card>
+                    <h3>
+                      <Trans>Badges</Trans>
+                    </h3>
+                    <Loaded data={badges}>
+                      {(b) => (
+                        <>
+                          <Show
+                            when={b.grants.filter((g) => !g.revoked_at).length}
+                            fallback={
+                              <Muted>
+                                <Trans>No badges given by the team.</Trans>
+                              </Muted>
+                            }
+                          >
+                            <Rows>
+                              <For each={b.grants.filter((g) => !g.revoked_at)}>
+                                {(grant) => (
+                                  <li>
+                                    <div>
+                                      <span class="grow">
+                                        <strong>{grant.badge}</strong>
+                                        <br />
+                                        <small>
+                                          {when(grant.granted_at)}
+                                          <Show when={grant.reason}>
+                                            {" "}
+                                            · {grant.reason}
+                                          </Show>
+                                        </small>
+                                      </span>
+                                      <Show
+                                        when={
+                                          can(
+                                            props,
+                                            "platform.badges.manage",
+                                          ) && b.revocable.includes(grant.badge)
+                                        }
+                                      >
+                                        <Buttons>
+                                          <ActionButton
+                                            onClick={() =>
+                                              changeBadge(
+                                                user,
+                                                false,
+                                                grant.badge,
+                                              )
+                                            }
+                                          >
+                                            <Trans>Take</Trans>
+                                          </ActionButton>
+                                        </Buttons>
+                                      </Show>
+                                    </div>
+                                  </li>
+                                )}
+                              </For>
+                            </Rows>
+                          </Show>
+                          <Show
+                            when={
+                              can(props, "platform.badges.manage") ||
+                              props.owner
+                            }
+                          >
+                            <Buttons>
+                              <ActionButton
+                                testid="admin-badge-give"
+                                onClick={() => changeBadge(user, true)}
+                              >
+                                <Trans>Give a badge</Trans>
+                              </ActionButton>
+                            </Buttons>
+                          </Show>
+                        </>
+                      )}
+                    </Loaded>
+                  </Card>
+                </Show>
+              </Stack>
+            )}
+          </Loaded>
+        </Show>
+      </Split>
+      <actions.Dialog />
+    </Stack>
+  );
+}

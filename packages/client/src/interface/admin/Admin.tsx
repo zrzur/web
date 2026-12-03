@@ -28,9 +28,23 @@ import {
   sessionEnded,
   timeLeft,
 } from "./adminApi";
+import { BadgesSection } from "./badgesView";
+import { BotsSection } from "./botsView";
+import { Stack } from "./kit";
+import {
+  AnnouncementsSection,
+  AuditSection,
+  BillingSection,
+} from "./manageViews";
 import { Card, PersonBadge, SignIn } from "./parts";
+import { ReportsSection } from "./reportsView";
+import { DesignsSection, DiscoverSection } from "./reviewViews";
 import { type SectionId, visibleSections } from "./sections";
 import { GateSection, OverviewSection, TeamSection } from "./sectionViews";
+import { ServersSection } from "./serversView";
+import { TicketsSection } from "./ticketsView";
+import { UsersSection } from "./usersView";
+import { WaitingFor } from "./waitingView";
 
 /** A staff session, in memory only */
 type Session = { api: AdminApi; expiresAt: number };
@@ -49,9 +63,7 @@ export function Admin() {
   const goBack = () =>
     window.history.length > 1 ? navigate(-1) : navigate("/app");
 
-  const [access] = createResource(() =>
-    accessApi(client()).access(),
-  );
+  const [access] = createResource(() => accessApi(client()).access());
   const [session, setSession] = createSignal<Session>();
   const [busy, setBusy] = createSignal(false);
   const [signInError, setSignInError] = createSignal<string>();
@@ -127,6 +139,14 @@ export function Admin() {
     return sections().find((s) => s.id === id)?.id ?? "overview";
   };
 
+  /** What every section gets */
+  const common = (api: AdminApi) => ({
+    api,
+    onEnded: endSession,
+    permissions: me()?.permissions ?? [],
+    owner: !!access() && (access()!.owner || access()!.founder),
+  });
+
   const sectionName = (id: SectionId) =>
     ({
       overview: t`Overview`,
@@ -167,7 +187,9 @@ export function Admin() {
           {(open) => (
             <Clock
               data-testid="admin-clock"
-              data-low={timeLeft(open().expiresAt, now()) < 60_000 ? "" : undefined}
+              data-low={
+                timeLeft(open().expiresAt, now()) < 60_000 ? "" : undefined
+              }
             >
               <Icon name="timer" size={16} />
               {clock(timeLeft(open().expiresAt, now()))}
@@ -243,20 +265,45 @@ export function Admin() {
               </Menu>
               <Main>
                 <h1>{sectionName(current())}</h1>
-                <Switch
-                  fallback={
-                    <Card>
-                      <p>
-                        <Trans>
-                          This section is being built (plan step{" "}
-                          {sections().find((s) => s.id === current())?.step}).
-                        </Trans>
-                      </p>
-                    </Card>
-                  }
-                >
+                <Switch>
                   <Match when={current() === "overview"}>
-                    <OverviewSection api={open().api} onEnded={endSession} />
+                    <Stack>
+                      <WaitingFor {...common(open().api)} />
+                      <OverviewSection {...common(open().api)} />
+                    </Stack>
+                  </Match>
+                  <Match when={current() === "tickets"}>
+                    <TicketsSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "users"}>
+                    <UsersSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "servers"}>
+                    <ServersSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "bots"}>
+                    <BotsSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "reports"}>
+                    <ReportsSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "discover"}>
+                    <DiscoverSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "designs"}>
+                    <DesignsSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "badges"}>
+                    <BadgesSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "announcements"}>
+                    <AnnouncementsSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "billing"}>
+                    <BillingSection {...common(open().api)} />
+                  </Match>
+                  <Match when={current() === "audit"}>
+                    <AuditSection {...common(open().api)} />
                   </Match>
                   <Match when={current() === "team"}>
                     <TeamSection
@@ -293,17 +340,17 @@ function Closed(props: { reason: "not-staff" | "no-totp" | "gate" }) {
           <Match when={props.reason === "no-totp"}>
             <p>
               <Trans>
-                Turn on two-factor authentication (an authenticator app) in
-                your account settings first. Without it the admin panel does
-                not open.
+                Turn on two-factor authentication (an authenticator app) in your
+                account settings first. Without it the admin panel does not
+                open.
               </Trans>
             </p>
           </Match>
           <Match when={props.reason === "gate"}>
             <p>
               <Trans>
-                The admin panel is not open to your rank yet. The founder
-                opens it rank by rank.
+                The admin panel is not open to your rank yet. The founder opens
+                it rank by rank.
               </Trans>
             </p>
           </Match>

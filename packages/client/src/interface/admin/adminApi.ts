@@ -105,15 +105,23 @@ export type ApiError = {
   permission?: string;
 };
 
+type Failure = { status?: number; body?: ApiError; cause?: Failure };
+
+/** A failed call; Solid keeps a thrown non-Error value as `cause` */
+function failure(error: unknown): Failure | undefined {
+  const f = error as Failure | undefined;
+  return f?.body || f?.status ? f : f?.cause;
+}
+
 /** The server's own words for a refused change, if it sent any */
 export function errorText(error: unknown): string | undefined {
-  const body = (error as { body?: ApiError } | undefined)?.body;
+  const body = failure(error)?.body;
   return typeof body?.error === "string" ? body.error : undefined;
 }
 
 /** The error `type` of a failed call, if the server sent one */
 export function errorType(error: unknown): string | undefined {
-  const body = (error as { body?: ApiError } | undefined)?.body;
+  const body = failure(error)?.body;
   return body?.type;
 }
 
@@ -122,8 +130,11 @@ export function errorType(error: unknown): string | undefined {
  * minutes passed, signed out elsewhere, the gate closed, the rank taken)
  */
 export function sessionEnded(error: unknown): boolean {
-  const status = (error as { status?: number } | undefined)?.status;
-  return status === 401 || errorType(error) === "InvalidSession";
+  const status = failure(error)?.status;
+  const type = errorType(error);
+  // a wrong code is 401 too, and must not end the session
+  if (type === "InvalidCredentials") return false;
+  return type === "InvalidSession" || (status === 401 && !type);
 }
 
 /** Whether the server wants a fresh code for this change */
@@ -155,8 +166,15 @@ export function adminApi(client: Client, token: string) {
     client.api.raw<T>(method, path, body, {
       headers: { [STAFF_HEADER]: token },
     });
+  /** A file the staff session may read (a design under review) */
+  const blob = (path: string) =>
+    client.api.raw<Blob>("get", path, undefined, {
+      headers: { [STAFF_HEADER]: token },
+      responseType: "blob",
+    });
   return {
     call,
+    blob,
     me: () => call<StaffMe>("get", "/staff/me"),
     stats: () => call<PlatformStats>("get", "/staff/stats"),
     ranks: () => call<RanksFeed>("get", "/staff/ranks"),

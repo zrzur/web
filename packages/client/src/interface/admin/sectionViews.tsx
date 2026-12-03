@@ -3,16 +3,8 @@ import { For, Show, createMemo, createResource, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import {
-  type AdminApi,
-  type LadderRank,
-  type PanelAccess,
-  errorText,
-  errorType,
-  needsCode,
-  sessionEnded,
-  withCode,
-} from "./adminApi";
+import { type LadderRank, type PanelAccess, sessionEnded } from "./adminApi";
+import { type SectionProps, useChange } from "./kit";
 import {
   Actions,
   Card,
@@ -22,47 +14,6 @@ import {
   RankPill,
   useRankName,
 } from "./parts";
-
-type SectionProps = { api: AdminApi; onEnded: () => void };
-
-/** Words for a refused change; the session ending is handled by the caller */
-function useRefusal() {
-  const { t } = useLingui();
-  return (error: unknown): string => {
-    if (needsCode(error) || errorType(error) === "InvalidCredentials")
-      return t`That code did not work or was already used. Wait for the next code and try again.`;
-    if (errorType(error) === "MissingPlatformPermission")
-      return t`Your rank may not make this change.`;
-    const text = errorText(error);
-    if (text) return text;
-    return t`The change was not made. Try again.`;
-  };
-}
-
-/**
- * Run one confirmed change: the fresh code first, then the change. Ends the
- * panel session when the server says it is over.
- */
-function useChange(props: SectionProps) {
-  const refusal = useRefusal();
-  const [busy, setBusy] = createSignal(false);
-  const [error, setError] = createSignal<string>();
-  async function run(code: string, change: () => Promise<unknown>) {
-    setBusy(true);
-    setError(undefined);
-    try {
-      await withCode(props.api, code, change);
-      return true;
-    } catch (failure) {
-      if (sessionEnded(failure)) props.onEnded();
-      else setError(refusal(failure));
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  }
-  return { busy, error, setError, run };
-}
 
 /** Overview: the numbers of the whole platform */
 export function OverviewSection(props: SectionProps) {
@@ -162,9 +113,7 @@ const DEPARTMENT_ORDER = [
 ];
 
 /** Team: the rank ladder, who holds what, and the changes to it */
-export function TeamSection(
-  props: SectionProps & { access: PanelAccess },
-) {
+export function TeamSection(props: SectionProps & { access: PanelAccess }) {
   const { t } = useLingui();
   const rankName = useRankName();
   const [feed, { refetch }] = createResource(() =>
@@ -282,11 +231,10 @@ export function TeamSection(
         </h2>
         <p>
           <Trans>
-            Every department has its ranks from trial to head; everyone
-            answers to Leadership, the owners and the founder. Open ranks can
-            be applied for. Appointed ranks are given by the leads only, to
-            adults whose identity was checked. Billing stays the founder's
-            alone.
+            Every department has its ranks from trial to head; everyone answers
+            to Leadership, the owners and the founder. Open ranks can be applied
+            for. Appointed ranks are given by the leads only, to adults whose
+            identity was checked. Billing stays the founder's alone.
           </Trans>
         </p>
         <Show when={feed.error}>
@@ -530,9 +478,7 @@ export function TeamSection(
 
       <Show when={confirming()}>
         <ConfirmChange
-          title={
-            confirming() === "identity" ? t`Identity check` : t`Team rank`
-          }
+          title={confirming() === "identity" ? t`Identity check` : t`Team rank`}
           summary={summary()}
           busy={change.busy()}
           error={change.error()}
@@ -627,9 +573,9 @@ export function GateSection(props: SectionProps) {
           <p>
             <Trans>
               The owners and the founder always may. Opening it to a level lets
-              in that rank level and everyone above it; Leadership is never
-              held back by the department choice. Closing it signs everyone
-              else out at once.
+              in that rank level and everyone above it; Leadership is never held
+              back by the department choice. Closing it signs everyone else out
+              at once.
             </Trans>
           </p>
           <Field>
@@ -694,9 +640,7 @@ export function GateSection(props: SectionProps) {
               type="button"
               data-primary
               data-testid="admin-gate-go"
-              disabled={
-                reason().trim().length === 0 || reason().length > 500
-              }
+              disabled={reason().trim().length === 0 || reason().length > 500}
               onClick={() => {
                 change.setError(undefined);
                 setDone(false);

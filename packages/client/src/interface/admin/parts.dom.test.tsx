@@ -187,9 +187,7 @@ describe("helpers", () => {
     expect(lookOfRank({ key: "moderator", depts: ["safety"] }).color).toBe(
       "#EF4444",
     );
-    expect(lookOfRank({ key: "leadership", depts: ["all"] }).icon).toBe(
-      "star",
-    );
+    expect(lookOfRank({ key: "leadership", depts: ["all"] }).icon).toBe("star");
     expect(
       lookOfPerson({
         owner: false,
@@ -213,7 +211,11 @@ describe("helpers", () => {
 describe("department sections", () => {
   it("a design reviewer sees designs, not Discover or bots", () => {
     const ids = visibleSections(
-      ["platform.dashboard.read", "platform.users.read", "platform.reviews.designs"],
+      [
+        "platform.dashboard.read",
+        "platform.users.read",
+        "platform.reviews.designs",
+      ],
       false,
     ).map((s) => s.id);
     expect(ids).toContain("designs");
@@ -224,11 +226,55 @@ describe("department sections", () => {
 
   it("a Discover reviewer sees Discover only among the reviews", () => {
     const ids = visibleSections(
-      ["platform.dashboard.read", "platform.servers.read", "platform.reviews.discover"],
+      [
+        "platform.dashboard.read",
+        "platform.servers.read",
+        "platform.reviews.discover",
+      ],
       false,
     ).map((s) => s.id);
     expect(ids).toContain("discover");
     expect(ids).not.toContain("designs");
     expect(ids).not.toContain("bots");
+  });
+});
+
+describe("the shared section pieces", () => {
+  it("a wrong code does not end the staff session", async () => {
+    const { sessionEnded } = await import("./adminApi");
+    expect(sessionEnded({ status: 401, body: { type: "InvalidCredentials" } })).toBe(false);
+    expect(sessionEnded({ status: 401, body: { type: "InvalidSession" } })).toBe(true);
+    expect(sessionEnded({ status: 401 })).toBe(true);
+    expect(sessionEnded({ status: 403, body: { type: "NotElevated" } })).toBe(false);
+  });
+
+  it("a list shows the new data after it is loaded again", async () => {
+    const { Loaded } = await import("./kit");
+    const { createResource } = await import("solid-js");
+    let n = 0;
+    let again: () => void = () => undefined;
+    mount(() => {
+      const [data, { refetch }] = createResource(async () => ++n);
+      again = () => void refetch();
+      return <Loaded data={data}>{(v) => <p data-testid="value">{v}</p>}</Loaded>;
+    });
+    const read = () => byTest("value")?.textContent;
+    await vi.waitFor(() => expect(read()).toBe("1"));
+    again();
+    await vi.waitFor(() => expect(read()).toBe("2"));
+  });
+
+  it("a failed load says so instead of breaking the section", async () => {
+    const { Loaded } = await import("./kit");
+    const { createResource } = await import("solid-js");
+    mount(() => {
+      const [data] = createResource(async () => {
+        throw { status: 403, body: { type: "MissingPlatformPermission" } };
+      });
+      return <Loaded data={data}>{() => <p>never</p>}</Loaded>;
+    });
+    await vi.waitFor(() =>
+      expect(document.body.textContent).toContain("Your rank may not see this."),
+    );
   });
 });

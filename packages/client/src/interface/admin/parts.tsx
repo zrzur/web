@@ -1,4 +1,4 @@
-import { Show, createSignal } from "solid-js";
+import { JSX, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -80,16 +80,11 @@ export function PersonBadge(props: {
       | AccessRank
       | undefined;
   return (
-    <Pill
-      style={{ "--rank": look().color }}
-      data-testid="admin-person-badge"
-    >
+    <Pill style={{ "--rank": look().color }} data-testid="admin-person-badge">
       <Icon name={look().icon} size={14} />
       <Show
         when={!props.founder && !props.owner}
-        fallback={
-          props.founder ? <Trans>Founder</Trans> : <Trans>Owner</Trans>
-        }
+        fallback={props.founder ? <Trans>Founder</Trans> : <Trans>Owner</Trans>}
       >
         <Show when={highest()} fallback={<Trans>Staff</Trans>}>
           {(rank) => name(rank())}
@@ -171,6 +166,10 @@ export function ConfirmChange(props: {
   error?: string;
   onConfirm: (code: string) => void;
   onCancel: () => void;
+  /** Fields of the change itself (reason, duration...), above the code */
+  children?: JSX.Element;
+  /** Whether those fields are filled in well enough (default: yes) */
+  fieldsReady?: boolean;
 }) {
   const { t } = useLingui();
   const [code, setCode] = createSignal("");
@@ -178,12 +177,14 @@ export function ConfirmChange(props: {
   const agreeWord = () => t`agree`;
   const agreed = () =>
     word().trim().toLocaleLowerCase() === agreeWord().toLocaleLowerCase();
-  const ready = () => isCode(code()) && agreed() && !props.busy;
+  const ready = () =>
+    isCode(code()) && agreed() && !props.busy && props.fieldsReady !== false;
   return (
     <Overlay>
       <Card role="dialog" aria-modal="true" data-testid="admin-confirm">
         <h2>{props.title}</h2>
         <Summary>{props.summary}</Summary>
+        {props.children}
         <Field>
           <span>
             <Trans>New code from your authenticator app</Trans>
@@ -199,8 +200,8 @@ export function ConfirmChange(props: {
           />
           <small>
             <Trans>
-              A code works for one change only. For the next change, wait
-              for the next code.
+              A code works for one change only. For the next change, wait for
+              the next code.
             </Trans>
           </small>
         </Field>
@@ -338,6 +339,11 @@ const Overlay = styled("div", {
     placeItems: "center",
     padding: "16px",
     background: "rgba(0, 0, 0, 0.55)",
-    "& > section": { width: "100%", maxWidth: "460px" },
+    "& > section": {
+      width: "100%",
+      maxWidth: "460px",
+      maxHeight: "90vh",
+      overflowY: "auto",
+    },
   },
 });

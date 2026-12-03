@@ -1,0 +1,1105 @@
+import type { AdminApi } from "./adminApi";
+
+/**
+ * The staff routes the panel's sections use, typed after the server's own
+ * shapes. Nothing here decides anything: the server checks every route.
+ */
+
+const q = (
+  params: Record<string, string | number | boolean | undefined | null>,
+) => {
+  const parts = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== "")
+    .map(
+      ([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`,
+    );
+  return parts.length ? `?${parts.join("&")}` : "";
+};
+const id = encodeURIComponent;
+
+// ---- users ----
+export type UserRow = {
+  id: string;
+  username: string;
+  discriminator: string;
+  display_name: string | null;
+  created_at: number | null;
+  bot: boolean;
+  suspended: boolean;
+  banned: boolean;
+  deleted: boolean;
+  privileged: boolean;
+  official: boolean;
+  email?: string;
+};
+export type UserDetail = UserRow & {
+  online: boolean;
+  servers: number;
+  sessions: number;
+  account?: {
+    verified: boolean;
+    disabled: boolean;
+    mfa_enabled: boolean;
+    deletion_pending: boolean;
+  };
+  reports_about: number;
+  suspended_until: string | null;
+};
+
+// ---- safety ----
+export type SafetyCategory =
+  | "Harassment"
+  | "HateOrThreats"
+  | "Spam"
+  | "ScamFraud"
+  | "Impersonation"
+  | "MaliciousLinks"
+  | "Malware"
+  | "PrivacyViolation"
+  | "PersonalInformation"
+  | "SexualContent"
+  | "SelfHarm"
+  | "IllegalContent"
+  | "BotAbuse"
+  | "MisleadingApplication"
+  | "UnauthorisedContent"
+  | "IntellectualProperty"
+  | "Underage"
+  | "Other";
+export const SAFETY_CATEGORIES: SafetyCategory[] = [
+  "Harassment",
+  "HateOrThreats",
+  "Spam",
+  "ScamFraud",
+  "Impersonation",
+  "MaliciousLinks",
+  "Malware",
+  "PrivacyViolation",
+  "PersonalInformation",
+  "SexualContent",
+  "SelfHarm",
+  "IllegalContent",
+  "BotAbuse",
+  "MisleadingApplication",
+  "UnauthorisedContent",
+  "IntellectualProperty",
+  "Underage",
+  "Other",
+];
+export type SafetyStatus =
+  | "Submitted"
+  | "Queued"
+  | "UnderReview"
+  | "MoreInfoRequired"
+  | "Escalated"
+  | "ActionTaken"
+  | "NoViolation"
+  | "Duplicate"
+  | "Closed"
+  | "Appealed"
+  | "AppealResolved";
+export type SafetyPriority = "Low" | "Normal" | "High" | "Urgent";
+export type SafetyActionKind =
+  | "Warning"
+  | "RemoveMessage"
+  | "SuspendAccount"
+  | "BanAccount"
+  | "DisableBot"
+  | "RemoveDiscoverListing"
+  | "SuspendCommunityItem"
+  | "SuspendCreator"
+  | "ClearActivity"
+  | "BlockActivityApp"
+  | "BlockActivityPicture";
+export type SafetyTarget = {
+  kind: string;
+  id: string;
+  facet?: string;
+  message_id?: string;
+};
+export type SafetyCase = {
+  _id: string;
+  reference: string;
+  reporter_id: string;
+  target: SafetyTarget;
+  target_owner_id?: string;
+  server_id?: string;
+  category: SafetyCategory;
+  subcategory?: string;
+  description: string;
+  status: SafetyStatus;
+  priority: SafetyPriority;
+  assignee_id?: string;
+  resolution?: {
+    decided_by: string;
+    decided_at: number;
+    public_note?: string;
+    action_ids?: string[];
+  };
+  duplicate_of?: string;
+  info_request?: string;
+  created_at: number;
+  updated_at: number;
+  closed_at?: number;
+  version: number;
+  legal_hold: boolean;
+};
+export type SafetyAction = {
+  _id: string;
+  case_id?: string;
+  actor_id: string;
+  kind: SafetyActionKind;
+  target: SafetyTarget;
+  subject_user_id?: string;
+  category: SafetyCategory;
+  public_reason: string;
+  internal_note?: string;
+  created_at: number;
+  expires_at?: number;
+  revoked?: { actor_id: string; reason: string; at: number };
+};
+export type SafetyAppeal = {
+  _id: string;
+  action_id: string;
+  case_id?: string;
+  user_id: string;
+  statement: string;
+  status: "Pending" | "Upheld" | "Overturned";
+  reviewer_id?: string;
+  decision_note?: string;
+  created_at: number;
+  decided_at?: number;
+};
+export type SafetyLogEntry = {
+  _id: string;
+  actor_id: string;
+  event: string;
+  from?: string;
+  to?: string;
+  text?: string;
+  created_at: number;
+};
+export type SafetyEvidence = {
+  _id: string;
+  kind: string;
+  object_id: string;
+  captured_at: number;
+  author_id?: string;
+  title?: string;
+  content?: string;
+  context: { id: string; author_id: string; content: string }[];
+};
+export type SafetyCaseDetails = {
+  case: SafetyCase;
+  evidence: SafetyEvidence[];
+  log: SafetyLogEntry[];
+  actions: SafetyAction[];
+  related: SafetyCase[];
+  distinct_reporters: number;
+  appeals: SafetyAppeal[];
+};
+export type SafetyUserHistory = {
+  actions: SafetyAction[];
+  appeals: SafetyAppeal[];
+  reported: SafetyCase[];
+  linked_accounts: string[];
+};
+export type ActionInput = {
+  kind: SafetyActionKind;
+  category?: SafetyCategory;
+  public_reason: string;
+  internal_note?: string;
+  duration_days?: number;
+};
+
+export type WordCategory =
+  | "Harassment"
+  | "HateOrThreats"
+  | "SexualContent"
+  | "Spam"
+  | "Other";
+export const WORD_CATEGORIES: WordCategory[] = [
+  "Harassment",
+  "HateOrThreats",
+  "SexualContent",
+  "Spam",
+  "Other",
+];
+export type PlatformWord = {
+  _id: string;
+  pattern: string;
+  category: WordCategory;
+  allow: boolean;
+  note?: string;
+  added_by: string;
+  created_at: number;
+};
+
+// ---- support ----
+export type TicketStatus = "Open" | "Answered" | "Closed";
+export type TicketMessage = {
+  id: string;
+  author_id: string;
+  author: string | null;
+  staff: boolean;
+  internal: boolean;
+  body: string;
+  created_at: number;
+};
+export type Ticket = {
+  id: string;
+  user_id: string;
+  user: string | null;
+  category: string;
+  subject: string;
+  status: TicketStatus;
+  assigned_to: string | null;
+  assignee: string | null;
+  related: string | null;
+  created_at: number;
+  updated_at: number;
+  closed_at: number | null;
+  message_count: number;
+  waiting: boolean;
+  messages?: TicketMessage[];
+  in_reply_to?: string;
+};
+export type Langs = { ar: string; en: string; de: string };
+export type Notice = {
+  _id: string;
+  user_id?: string;
+  title: Langs;
+  body: Langs;
+  link?: string;
+  tone: "info" | "warning" | "important";
+  created_by: string;
+  created_at: number;
+  expires_at?: number;
+  withdrawn_at?: number;
+  emailed: boolean;
+  pushed: boolean;
+  user: string | null;
+  live: boolean;
+};
+export type NoticeInput = {
+  user?: string;
+  title: Langs;
+  body: Langs;
+  link?: string;
+  tone: Notice["tone"];
+  expires_in_days?: number;
+  email?: boolean;
+};
+export type PolicyChange = {
+  _id: string;
+  created_time: string;
+  effective_time: string;
+  description: string;
+  url: string;
+  translations?: Langs;
+  created_by?: string;
+};
+
+// ---- servers ----
+export type ServerRow = {
+  id: string;
+  name: string;
+  owner_id: string;
+  owner_username: string | null;
+  created_at: number | null;
+  channels: number;
+  roles: number;
+  nsfw: boolean;
+  flags: number;
+};
+export type ServerDetail = ServerRow & {
+  description: string | null;
+  members: number;
+  channels_by_type: { kind: string; count: number }[];
+  reports_about: number;
+};
+export type ServerAction =
+  | "unverify"
+  | "unpartner"
+  | "mark_nsfw"
+  | "unmark_nsfw"
+  | "transfer"
+  | "delete";
+export const SERVER_FLAG = { official: 1, verified: 2, partner: 4 } as const;
+
+// ---- bots ----
+export type BotRow = {
+  id: string;
+  username: string | null;
+  discriminator: string | null;
+  owner_id: string;
+  owner_username: string | null;
+  public: boolean;
+  discoverable: boolean;
+  verified: boolean;
+  official: boolean;
+  suspended: boolean;
+};
+export type Verification = {
+  id: string;
+  bot_id: string;
+  owner_id: string;
+  statement: string;
+  website: string | null;
+  support: string | null;
+  privacy_policy_url: string | null;
+  terms_of_service_url: string | null;
+  intents: number;
+  status:
+    | "Pending"
+    | "Approved"
+    | "Denied"
+    | "Revoked"
+    | "ChangesRequested"
+    | "Withdrawn";
+  created_at: number;
+  decided_at: number | null;
+  decided_by: string | null;
+  decision_note: string | null;
+};
+export type VerificationEntry = Verification & {
+  bot: BotRow | null;
+  servers: number;
+};
+export type BotDetail = BotRow & {
+  servers: number;
+  interactions_url: string | null;
+  terms_of_service_url: string | null;
+  privacy_policy_url: string | null;
+  verifications: Verification[];
+};
+
+// ---- discover ----
+export type DiscoverStatus =
+  | "Pending"
+  | "UnderReview"
+  | { Removed: string | null }
+  | { Denied: string | null }
+  | { Approved: string | null };
+export type DiscoverEntry = {
+  request: {
+    type: "Bot" | "Server";
+    id: string;
+    status: DiscoverStatus;
+    tags?: string[];
+    category?: string;
+    language?: string;
+    featured: boolean;
+  };
+  name: string;
+  description?: string;
+  owner: string;
+  count: number;
+};
+export type DiscoverDecision = "Review" | "Approve" | "Deny" | "Remove";
+
+// ---- designs ----
+export type DesignStatus =
+  | "Draft"
+  | "PendingReview"
+  | "ChangesRequested"
+  | "Published"
+  | "Rejected"
+  | "Suspended"
+  | "Archived";
+export type CommunityItem = {
+  _id: string;
+  kind: "Decoration" | "Nameplate" | "Effect" | "Frame";
+  name: string;
+  creator_id: string;
+  status: DesignStatus;
+  description?: string;
+  tags?: string[];
+  revision: number;
+  published_at?: number;
+  popularity: number;
+  review_note?: string;
+  pending?: {
+    revision: number;
+    name: string;
+    description?: string;
+    status: DesignStatus;
+    submitted_at: number;
+    review_note?: string;
+  };
+  reports?: number;
+  version?: number;
+  rights?: {
+    terms_version: string;
+    confirmed_at: number;
+    third_party?: string;
+    ai_parts?: string;
+  };
+};
+export type ReviewQueue = {
+  pending: CommunityItem[];
+  revisions: CommunityItem[];
+  reported: CommunityItem[];
+  creators: { _id: string; display_name: string; verified: boolean }[];
+};
+export type DesignRow = {
+  id: string;
+  kind: CommunityItem["kind"];
+  name: string;
+  creator_id: string;
+  creator: string | null;
+  status: DesignStatus;
+  description: string | null;
+  tags: string[];
+  revision: number;
+  published_at: number | null;
+  popularity: number;
+  reports: number;
+  pending_revision: boolean;
+  review_note: string | null;
+};
+
+// ---- badges ----
+export type BadgeInfo = {
+  id: string;
+  bit: number;
+  category: string;
+  tier: number;
+  priority: number;
+  rule: string;
+  retired: boolean;
+};
+export type BadgeGrant = {
+  badge: string;
+  source: string;
+  granted_by: string;
+  granted_at: number;
+  reason: string | null;
+  expires_at: number | null;
+  revoked_at: number | null;
+  revoke_reason: string | null;
+  hidden: boolean;
+  held: boolean;
+};
+export type UserBadges = {
+  user: {
+    _id: string;
+    username: string;
+    discriminator: string;
+    display_name?: string;
+  };
+  grants: BadgeGrant[];
+  log: {
+    _id: string;
+    badge: string;
+    actor_id: string;
+    action: string;
+    reason: string | null;
+    created_at: number;
+  }[];
+  eligibility: { badge: string; allowed: boolean; reason: string | null }[];
+  revocable: string[];
+};
+export type BadgeRequest = {
+  id: string;
+  user_id: string;
+  badge: string;
+  grant: boolean;
+  reason: string;
+  requested_by: string;
+  requested_via: string;
+  status: "Pending" | "Approved" | "Refused" | "Expired";
+  created_at: number;
+  expires_at: number;
+  decided_by: string | null;
+  decided_at: number | null;
+};
+export type BadgeChange =
+  | ({ status: "applied"; request?: BadgeRequest } & BadgeGrant)
+  | { status: "pending"; request: BadgeRequest };
+export type CommunityCheck = {
+  server_id: string;
+  server_name: string | null;
+  owner_id: string;
+  members: number;
+  counted: number;
+  join_burst: number;
+  signup_burst: number;
+  status: "Clear" | "Held" | "Released" | "Refused";
+  checked_at: number;
+};
+export type ApplicationRow = {
+  id: string;
+  program: "partner" | "verified_server" | "verified_bot" | "content_creator";
+  status:
+    | "Submitted"
+    | "InReview"
+    | "MoreInfo"
+    | "Approved"
+    | "Refused"
+    | "Withdrawn"
+    | "Ended";
+  applicant_id: string;
+  applicant_name: string | null;
+  target_id: string;
+  target_name: string | null;
+  exception: boolean;
+  created_at: number;
+  submitted_at: number | null;
+  reviewer_id: string | null;
+  first_approval_by: string | null;
+  appeal_status: "Open" | "Upheld" | "Rejected" | null;
+  recheck_due: boolean;
+  conflict: boolean;
+};
+export type ApplicationDetail = ApplicationRow & {
+  statement: string;
+  links: string[];
+  checks: { code: string; met?: boolean; value?: number; needed?: number }[];
+  live_checks: {
+    code: string;
+    met?: boolean;
+    value?: number;
+    needed?: number;
+  }[];
+  reasons: string[];
+  note: string | null;
+  reviews: {
+    reviewer_id: string;
+    action: string;
+    reasons: string[];
+    note: string | null;
+    created_at: number;
+  }[];
+  reason_codes: string[];
+};
+export type CreatorRecord = {
+  user: {
+    _id: string;
+    username: string;
+    discriminator: string;
+    display_name?: string;
+  };
+  permissions: string[];
+  creator?: "Active" | "Suspended" | "Revoked";
+  updated_at?: number;
+};
+
+// ---- bugs ----
+export type BugReport = {
+  _id: string;
+  author_id: string;
+  kind: "Bug" | "Security" | "Feedback";
+  title: string;
+  description: string;
+  steps: string | null;
+  expected: string | null;
+  actual: string | null;
+  platform: string;
+  app_version: string | null;
+  status:
+    | "Open"
+    | "Triaged"
+    | "NeedsInfo"
+    | "Confirmed"
+    | "Fixed"
+    | "Duplicate"
+    | "NotABug";
+  severity: string | null;
+  created_at: number;
+  updated_at: number;
+};
+export type BugReview = {
+  report: BugReport;
+  author: { username: string; discriminator: string } | null;
+  possible_duplicates: string[];
+};
+
+// ---- audit and security ----
+export type AuditEntry = {
+  _id: string;
+  seq: number;
+  actor_id: string;
+  action: string;
+  permission?: string;
+  target_kind?: string;
+  target_id?: string;
+  reason?: string;
+  outcome: "success" | "denied" | "failed";
+  summary?: string;
+  created_at: number;
+};
+export type SecurityWindow = {
+  denied: number;
+  failed: number;
+  failed_sign_ins: number;
+  failed_step_ups: number;
+  sessions_revoked: number;
+};
+export type SecurityOverview = {
+  day: SecurityWindow;
+  week: SecurityWindow;
+  top_denied: { actor_id: string; count: number }[];
+  recent: AuditEntry[];
+  scanned: number;
+};
+
+// ---- billing ----
+export type OrderStatus =
+  | "Created"
+  | "Pending"
+  | "RequiresAction"
+  | "Processing"
+  | "Paid"
+  | "Failed"
+  | "Cancelled"
+  | "Refunded"
+  | "PartiallyRefunded"
+  | "Disputed";
+export type AdminOrder = {
+  order: {
+    _id: string;
+    product: { type: string };
+    kind: string;
+    amount: number;
+    currency: string;
+    status: OrderStatus;
+    provider: string;
+    created_at: string;
+    test: boolean;
+    amount_refunded: number;
+    fulfilled: boolean;
+  };
+  user_id: string;
+  fulfilment: string;
+  fulfilment_error?: string;
+};
+export type BillingSummary = {
+  mode: string;
+  provider: string;
+  live_gate: { name: string; passed: boolean }[];
+  orders_by_status: { status: OrderStatus; count: number }[];
+  webhooks_failed: number;
+  webhooks_pending: number;
+  open_issues: number;
+};
+export type WebhookEvent = {
+  _id: string;
+  event_type: string;
+  status: string;
+  attempts: number;
+  received_at: string;
+  last_error?: string;
+};
+export type ReconciliationIssue = {
+  _id: string;
+  kind: string;
+  order_id?: string;
+  user_id?: string;
+  detail: string;
+  found_at: string;
+  resolved: boolean;
+};
+
+export function staffApi(api: AdminApi) {
+  const { call } = api;
+  return {
+    // users
+    users: (search?: string, before?: string) =>
+      call<UserRow[]>("get", `/staff/users${q({ q: search, before })}`),
+    user: (userId: string) =>
+      call<UserDetail>("get", `/staff/users/${id(userId)}`),
+    revokeUserSessions: (userId: string, reason: string) =>
+      call<number>("post", `/staff/users/${id(userId)}/revoke-sessions`, {
+        reason,
+      }),
+    userAction: (
+      userId: string,
+      body: {
+        kind: "Warning" | "SuspendAccount" | "BanAccount";
+        category: SafetyCategory;
+        public_reason: string;
+        internal_note?: string;
+        duration_days?: number;
+      },
+    ) => call<SafetyAction>("post", `/staff/users/${id(userId)}/actions`, body),
+    userHistory: (userId: string) =>
+      call<SafetyUserHistory>("get", `/staff/safety/users/${id(userId)}`),
+    linkUsers: (userId: string, otherId: string, note?: string) =>
+      call<unknown>("post", `/staff/users/${id(userId)}/links`, {
+        other_id: otherId,
+        note: note || null,
+      }),
+    deleteRequest: (userId: string, reason: string, category: SafetyCategory) =>
+      call<{ after: number }>(
+        "post",
+        `/staff/users/${id(userId)}/delete-request`,
+        { reason, category },
+      ),
+    cancelDeleteRequest: (userId: string, reason: string) =>
+      call<unknown>(
+        "post",
+        `/staff/users/${id(userId)}/delete-request/cancel`,
+        { reason },
+      ),
+    deleteOwned: (userId: string, reason: string) =>
+      call<{ deleted_server_count: number; deleted_bot_count: number }>(
+        "post",
+        `/staff/users/${id(userId)}/delete-owned`,
+        { reason },
+      ),
+    deletions: () =>
+      call<{ user_id: string; username: string | null; after: number }[]>(
+        "get",
+        "/staff/deletions",
+      ),
+    userBadges: (userId: string) =>
+      call<UserBadges>("get", `/staff/users/${id(userId)}/badges`),
+    badge: (userId: string, give: boolean, badge: string, reason: string) =>
+      call<BadgeChange>(
+        "post",
+        `/staff/users/${id(userId)}/badges/${give ? "grant" : "revoke"}`,
+        { badge, reason },
+      ),
+    changeRequest: (
+      userId: string,
+      changes: { display_name?: string; bio?: string; remove?: string[] },
+      reason: string,
+    ) =>
+      call<unknown>("post", `/staff/users/${id(userId)}/change-requests`, {
+        changes,
+        reason,
+      }),
+
+    // safety
+    cases: (filter: {
+      status?: string;
+      assignee?: string;
+      search?: string;
+      oldest?: boolean;
+      before?: string;
+    }) =>
+      call<{ cases: SafetyCase[]; next?: string }>(
+        "get",
+        `/staff/safety/cases${q(filter)}`,
+      ),
+    caseDetails: (caseId: string) =>
+      call<SafetyCaseDetails>("get", `/staff/safety/cases/${id(caseId)}`),
+    caseStatus: (
+      caseId: string,
+      body: {
+        status: SafetyStatus;
+        public_note?: string;
+        note?: string;
+        version: number;
+      },
+    ) =>
+      call<SafetyCase>(
+        "post",
+        `/staff/safety/cases/${id(caseId)}/status`,
+        body,
+      ),
+    editCase: (
+      caseId: string,
+      body: {
+        assignee_id?: string;
+        priority?: SafetyPriority;
+        duplicate_of?: string;
+        legal_hold?: boolean;
+        version: number;
+      },
+    ) => call<SafetyCase>("patch", `/staff/safety/cases/${id(caseId)}`, body),
+    caseNote: (caseId: string, text: string) =>
+      call<SafetyCase>("post", `/staff/safety/cases/${id(caseId)}/notes`, {
+        text,
+      }),
+    caseAction: (caseId: string, body: ActionInput & { version: number }) =>
+      call<SafetyAction>(
+        "post",
+        `/staff/safety/cases/${id(caseId)}/actions`,
+        body,
+      ),
+    revokeAction: (actionId: string, reason: string) =>
+      call<SafetyAction>(
+        "post",
+        `/staff/safety/actions/${id(actionId)}/revoke`,
+        { reason },
+      ),
+    appeals: (status: "Pending" | "Upheld" | "Overturned" | "all") =>
+      call<SafetyAppeal[]>("get", `/staff/safety/appeals${q({ status })}`),
+    decideAppeal: (appealId: string, overturn: boolean, note: string) =>
+      call<SafetyAppeal>("post", `/staff/safety/appeals/${id(appealId)}`, {
+        overturn,
+        note,
+      }),
+    words: () => call<PlatformWord[]>("get", "/staff/words"),
+    addWord: (body: {
+      pattern: string;
+      category: WordCategory;
+      allow: boolean;
+      note?: string;
+      reason: string;
+    }) => call<PlatformWord>("post", "/staff/words", body),
+    removeWord: (wordId: string, reason: string) =>
+      call<void>("delete", `/staff/words/${id(wordId)}`, { reason }),
+    checkWords: (text: string) =>
+      call<{ category: WordCategory | null }>("post", "/staff/words/check", {
+        text,
+      }),
+
+    // support
+    tickets: (filter: {
+      status?: TicketStatus;
+      assigned?: string;
+      category?: string;
+      user?: string;
+      before?: number;
+    }) => call<Ticket[]>("get", `/staff/support/tickets${q(filter)}`),
+    ticket: (ticketId: string) =>
+      call<Ticket>("get", `/staff/support/tickets/${id(ticketId)}`),
+    replyTicket: (
+      ticketId: string,
+      body: string,
+      internal: boolean,
+      close: boolean,
+    ) =>
+      call<Ticket>("post", `/staff/support/tickets/${id(ticketId)}/messages`, {
+        body,
+        internal,
+        close,
+      }),
+    changeTicket: (
+      ticketId: string,
+      action: "assign" | "unassign" | "close" | "reopen",
+      to?: string,
+    ) =>
+      call<Ticket>("post", `/staff/support/tickets/${id(ticketId)}`, {
+        action,
+        to: to ?? null,
+      }),
+    notices: (user?: string) =>
+      call<Notice[]>("get", `/staff/notices${q({ user })}`),
+    sendNotice: (body: NoticeInput) =>
+      call<Notice>("post", "/staff/notices", body),
+    withdrawNotice: (noticeId: string, reason: string) =>
+      call<void>("post", `/staff/notices/${id(noticeId)}/withdraw`, { reason }),
+    policies: () => call<PolicyChange[]>("get", "/staff/policies"),
+    addPolicy: (messages: Langs, url: string, effectiveInDays: number) =>
+      call<PolicyChange>("post", "/staff/policies", {
+        messages,
+        url,
+        effective_in_days: effectiveInDays,
+      }),
+    withdrawPolicy: (policyId: string, reason: string) =>
+      call<void>("post", `/staff/policies/${id(policyId)}/withdraw`, {
+        reason,
+      }),
+    bugs: (security: boolean, status?: string) =>
+      call<BugReview[]>("get", `/staff/bugs${q({ security, status })}`),
+    reviewBug: (
+      bugId: string,
+      action: string,
+      updatedAt: number,
+      note?: string,
+      severity?: string,
+    ) =>
+      call<BugReview>("post", `/staff/bugs/${id(bugId)}/review`, {
+        action,
+        updated_at: updatedAt,
+        note: note || null,
+        severity: severity || null,
+      }),
+
+    // servers
+    servers: (search?: string, before?: string) =>
+      call<ServerRow[]>("get", `/staff/servers${q({ q: search, before })}`),
+    server: (serverId: string) =>
+      call<ServerDetail>("get", `/staff/servers/${id(serverId)}`),
+    serverAction: (
+      serverId: string,
+      action: ServerAction,
+      reason: string,
+      to?: string,
+    ) =>
+      call<{
+        id: string;
+        owner: string;
+        flags: number | null;
+        nsfw: boolean;
+        deleted: boolean;
+      }>("post", `/staff/servers/${id(serverId)}/actions`, {
+        action,
+        reason,
+        to: to ?? null,
+      }),
+
+    // bots
+    bots: (search?: string) =>
+      call<BotRow[]>("get", `/staff/bots${q({ q: search })}`),
+    bot: (botId: string) => call<BotDetail>("get", `/staff/bots/${id(botId)}`),
+    disableBot: (
+      botId: string,
+      category: SafetyCategory,
+      publicReason: string,
+    ) =>
+      call<SafetyAction>("post", `/staff/bots/${id(botId)}/disable`, {
+        category,
+        public_reason: publicReason,
+      }),
+    verifications: (status: string) =>
+      call<VerificationEntry[]>(
+        "get",
+        `/staff/bot-verifications${q({ status })}`,
+      ),
+    decideVerification: (
+      requestId: string,
+      approve: boolean,
+      changes: boolean,
+      note: string,
+    ) =>
+      call<Verification>("post", `/staff/bot-verifications/${id(requestId)}`, {
+        approve,
+        changes,
+        note: note || null,
+      }),
+    unverifyBot: (botId: string, reason: string) =>
+      call<void>("post", `/staff/bots/${id(botId)}/unverify`, { reason }),
+    deleteBot: (botId: string, reason: string) =>
+      call<unknown>("post", `/staff/bots/${id(botId)}/delete`, { reason }),
+
+    // discover
+    discover: () => call<DiscoverEntry[]>("get", "/staff/discover/requests"),
+    decideDiscover: (
+      kind: "server" | "bot",
+      targetId: string,
+      body: {
+        decision?: DiscoverDecision;
+        reason?: string;
+        featured?: boolean;
+      },
+    ) =>
+      call<void>(
+        "post",
+        `/staff/discover/requests/${kind}/${id(targetId)}`,
+        body,
+      ),
+
+    // designs
+    reviewQueue: () => call<ReviewQueue>("get", "/staff/designs/review"),
+    designFile: (designId: string, pending: boolean) =>
+      api.blob(`/staff/designs/review/${id(designId)}/file${q({ pending })}`),
+    decideDesign: (
+      designId: string,
+      action: "approve" | "reject" | "suspend",
+      reason: string,
+      version: number,
+    ) =>
+      call<CommunityItem>("post", `/staff/designs/review/${id(designId)}`, {
+        action,
+        reason: reason || null,
+        version,
+      }),
+    designs: (filter: {
+      status?: string;
+      kind?: string;
+      q?: string;
+      reported?: boolean;
+    }) => call<DesignRow[]>("get", `/staff/designs${q(filter)}`),
+    creators: (search?: string) =>
+      call<CreatorRecord[]>("get", `/staff/creators${q({ q: search })}`),
+    changeCreator: (
+      userId: string,
+      action: "grant" | "suspend" | "revoke" | "reinstate",
+      reason: string,
+    ) =>
+      call<CreatorRecord>("post", `/staff/creators/${id(userId)}`, {
+        action,
+        reason,
+      }),
+
+    // badges
+    catalogue: () => call<BadgeInfo[]>("get", "/staff/badges/catalogue"),
+    badgeRequests: () => call<BadgeRequest[]>("get", "/staff/badges/requests"),
+    approveBadgeRequest: (requestId: string) =>
+      call<BadgeChange>(
+        "post",
+        `/staff/badges/requests/${id(requestId)}/approve`,
+      ),
+    refuseBadgeRequest: (requestId: string) =>
+      call<BadgeRequest>(
+        "post",
+        `/staff/badges/requests/${id(requestId)}/refuse`,
+      ),
+    communityChecks: (status?: string) =>
+      call<CommunityCheck[]>("get", `/staff/badges/community${q({ status })}`),
+    decideCommunity: (serverId: string, release: boolean, reason: string) =>
+      call<CommunityCheck>(
+        "post",
+        `/staff/badges/community/${id(serverId)}/${release ? "release" : "refuse"}`,
+        { reason },
+      ),
+    applications: (status?: string) =>
+      call<ApplicationRow[]>(
+        "get",
+        `/staff/badges/applications${q({ status })}`,
+      ),
+    application: (appId: string) =>
+      call<ApplicationDetail>("get", `/staff/badges/applications/${id(appId)}`),
+    takeApplication: (appId: string) =>
+      call<ApplicationDetail>(
+        "post",
+        `/staff/badges/applications/${id(appId)}/take`,
+      ),
+    decideApplication: (
+      appId: string,
+      decision: "approve" | "refuse" | "more_info",
+      reasons: string[],
+      note: string,
+    ) =>
+      call<ApplicationDetail>(
+        "post",
+        `/staff/badges/applications/${id(appId)}/decide`,
+        { decision, reasons, note: note || null },
+      ),
+
+    // audit and security
+    audit: (filter: {
+      before?: number;
+      actor?: string;
+      target?: string;
+      limit?: number;
+    }) => call<AuditEntry[]>("get", `/staff/audit${q(filter)}`),
+    verifyAudit: () =>
+      call<{
+        checked: number;
+        from_seq: number;
+        ok: boolean;
+        first_bad_seq: number | null;
+      }>("get", "/staff/audit/verify"),
+    security: () => call<SecurityOverview>("get", "/staff/security"),
+
+    // billing
+    billingSummary: () => call<BillingSummary>("get", "/staff/billing/summary"),
+    orders: (filter: { status?: string; member?: string; failed?: boolean }) =>
+      call<AdminOrder[]>("get", `/staff/billing/orders${q(filter)}`),
+    webhooks: () => call<WebhookEvent[]>("get", "/staff/billing/webhooks"),
+    billingIssues: () =>
+      call<ReconciliationIssue[]>("get", "/staff/billing/issues"),
+    refund: (orderId: string, reason: string, amount?: number) =>
+      call<AdminOrder>("post", `/staff/billing/orders/${id(orderId)}/refund`, {
+        reason,
+        amount: amount ?? null,
+      }),
+    deliver: (orderId: string) =>
+      call<AdminOrder>("post", `/staff/billing/orders/${id(orderId)}/deliver`),
+    retryWebhook: (eventId: string) =>
+      call<WebhookEvent>(
+        "post",
+        `/staff/billing/webhooks/${id(eventId)}/retry`,
+      ),
+    reconcile: () =>
+      call<ReconciliationIssue[]>("post", "/staff/billing/reconcile"),
+  };
+}
+
+export type StaffApi = ReturnType<typeof staffApi>;

@@ -36897,3 +36897,1152 @@ msgstr "رتبتك لا تسمح بهذا التغيير."
 #: src/interface/admin/Admin.tsx
 msgid "Your session ended after ten minutes. Sign in again to go on."
 msgstr "انتهت جلستك بعد عشر دقائق. سجّل الدخول مرة أخرى للمتابعة."
+
+#. placeholder {0}: c.members
+#. placeholder {1}: c.counted
+#. placeholder {2}: c.join_burst
+#. placeholder {3}: c.signup_burst
+#: src/interface/admin/badgesView.tsx
+msgid "{0} members, {1} counted, {2} joined in a burst, {3} new accounts"
+msgstr "{0} عضو، احتُسب منهم {1}، وانضم {2} دفعة واحدة، و{3} حسابات جديدة"
+
+#. placeholder {0}: row.reports
+#: src/interface/admin/reviewViews.tsx
+msgid "{0} reports"
+msgstr "{0} بلاغات"
+
+#. placeholder {0}: w.attempts
+#: src/interface/admin/manageViews.tsx
+msgid "{0} tries"
+msgstr "{0} محاولات"
+
+#: src/interface/admin/usersView.tsx
+msgid "3 to 300 characters. They can appeal it."
+msgstr "من 3 إلى 300 حرف. يمكنه الاعتراض عليه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "A message to check"
+msgstr "رسالة للفحص"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "A note for the creator (optional)"
+msgstr "ملاحظة للمصمم (اختيارية)"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "A note for the owner (optional)"
+msgstr "ملاحظة للمالك (اختيارية)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the reporter (optional)"
+msgstr "ملاحظة للمُبلِّغ (اختيارية)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the team"
+msgstr "ملاحظة للفريق"
+
+#. placeholder {0}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "A note on \"{0}\" that only the team sees"
+msgstr "ملاحظة على \"{0}\" لا يراها إلا الفريق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "About (id)"
+msgstr "بخصوص (المعرّف)"
+
+#: src/interface/admin/manageViews.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Account id"
+msgstr "معرّف الحساب"
+
+#: src/interface/admin/serversView.tsx
+msgid "Account id of the new owner (a member of the server)"
+msgstr "معرّف حساب المالك الجديد (عضو في السيرفر)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add a note to the case"
+msgstr "إضافة ملاحظة إلى القضية"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Add a staff note"
+msgstr "إضافة ملاحظة للفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add the note"
+msgstr "أضف الملاحظة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add to the list"
+msgstr "إضافة إلى القائمة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "All badges"
+msgstr "كل الشارات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow a word"
+msgstr "السماح بكلمة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow it (an exception)"
+msgstr "اسمح بها (استثناء)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Also send it by email"
+msgstr "أرسلها بالبريد الإلكتروني أيضًا"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce"
+msgstr "أعلن"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a change to a legal page"
+msgstr "الإعلان عن تغيير في صفحة قانونية"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a policy change"
+msgstr "الإعلان عن تغيير في السياسات"
+
+#. placeholder {0}: who(item.user, item.user_id)
+#. placeholder {1}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer {0} on \"{1}\""
+msgstr "الرد على {0} بخصوص \"{1}\""
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close"
+msgstr "الرد والإغلاق"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close the ticket"
+msgstr "الرد على التذكرة وإغلاقها"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Answer the person reads (3 to 1000 characters)"
+msgstr "الرد الذي يقرؤه الشخص (من 3 إلى 1000 حرف)"
+
+#. placeholder {0}: appeal.decision_note
+#: src/interface/admin/reportsView.tsx
+msgid "Answer: {0}"
+msgstr "الرد: {0}"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal decided"
+msgstr "حُسم الاعتراض"
+
+#. placeholder {0}: appeal.user_id
+#: src/interface/admin/reportsView.tsx
+msgid "Appeal from {0}"
+msgstr "اعتراض من {0}"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applicant"
+msgstr "مقدّم الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applications"
+msgstr "الطلبات"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Approve as the second person"
+msgstr "الموافقة بصفتك الشخص الثاني"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask for changes"
+msgstr "طلب تعديلات"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more"
+msgstr "اطلب المزيد"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more information"
+msgstr "طلب مزيد من المعلومات"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask the owner of {name} for changes"
+msgstr "اطلب من مالك {name} إجراء تعديلات"
+
+#. placeholder {0}: q.requested_by
+#: src/interface/admin/badgesView.tsx
+msgid "asked by {0}"
+msgstr "طلبه {0}"
+
+#: src/interface/admin/usersView.tsx
+msgid "Badge"
+msgstr "الشارة"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Badge applications"
+msgstr "طلبات الشارات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Ban {name}"
+msgstr "حظر {name}"
+
+#: src/interface/admin/labels.ts
+msgid "Ban the account"
+msgstr "حظر الحساب"
+
+#: src/interface/admin/usersView.tsx
+msgid "Banned"
+msgstr "محظور"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Block a word"
+msgstr "حجب كلمة"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity app"
+msgstr "حجب تطبيق النشاط"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity picture"
+msgstr "حجب صورة النشاط"
+
+#. placeholder {0}: L.wordCategory(result.category)
+#: src/interface/admin/reportsView.tsx
+msgid "Blocked: {0}"
+msgstr "محجوبة: {0}"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot id"
+msgstr "معرّف البوت"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot id or owner id"
+msgstr "معرّف البوت أو معرّف المالك"
+
+#: src/interface/admin/labels.ts
+msgid "Bot in Discover"
+msgstr "بوت في الاستكشاف"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Bots to verify"
+msgstr "بوتات تنتظر التوثيق"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back"
+msgstr "أعِده"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back as a creator"
+msgstr "إعادته صانعَ محتوى"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Change the case"
+msgstr "تغيير القضية"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Changes asked for"
+msgstr "طُلبت تعديلات"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Check"
+msgstr "افحص"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Check the chain"
+msgstr "افحص السلسلة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Checks now"
+msgstr "الفحوص الآن"
+
+#: src/interface/admin/labels.ts
+msgid "Clear the activity"
+msgstr "مسح النشاط"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Close the ticket"
+msgstr "إغلاق التذكرة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Community badges are held when a server grew too fast (many joins or new accounts at once). Look at the server, then release or refuse."
+msgstr "تُحجز شارات المجتمع حين ينمو السيرفر بسرعة كبيرة (انضمام كثيرين أو حسابات جديدة دفعة واحدة). راجع السيرفر ثم أفرج عن الشارة أو ارفضها."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare now"
+msgstr "قارن الآن"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare with the payment provider"
+msgstr "المقارنة مع مزوّد الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Content creator"
+msgstr "صانع محتوى"
+
+#: src/interface/admin/manageViews.tsx
+msgid "days"
+msgstr "يومًا"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "Decide on {0}"
+msgstr "البتّ في {0}"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decision"
+msgstr "القرار"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decisions"
+msgstr "القرارات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Decisions about this account"
+msgstr "القرارات بشأن هذا الحساب"
+
+#: src/interface/admin/usersView.tsx
+msgid "Delete the account"
+msgstr "حذف الحساب"
+
+#: src/interface/admin/botsView.tsx
+msgid "Delete the bot"
+msgstr "حذف البوت"
+
+#: src/interface/admin/serversView.tsx
+msgid "Delete the server"
+msgstr "حذف السيرفر"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deleted"
+msgstr "محذوف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deletion"
+msgstr "الحذف"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver"
+msgstr "سلّمه"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver the order again"
+msgstr "تسليم الطلب مرة أخرى"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Design name or id"
+msgstr "اسم التصميم أو معرّفه"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Designs to review"
+msgstr "تصاميم تنتظر المراجعة"
+
+#. placeholder {0}: b.username ?? b.id
+#: src/interface/admin/botsView.tsx
+msgid "Disable {0}. A case is opened and the owner can appeal."
+msgstr "تعطيل {0}. تُفتح قضية ويمكن للمالك الاعتراض."
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Disable the bot"
+msgstr "تعطيل البوت"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Discover requests"
+msgstr "طلبات الاستكشاف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Email confirmed"
+msgstr "البريد مؤكَّد"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "End every session of @{0}"
+msgstr "إنهاء كل جلسات @{0}"
+
+#: src/interface/admin/serversView.tsx
+msgid "End the partnership"
+msgstr "إنهاء الشراكة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Every step"
+msgstr "كل خطوة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everyone is told in the app. Change the page itself on the website first."
+msgstr "يُبلَّغ الجميع داخل التطبيق. عدّل الصفحة نفسها على الموقع أولًا."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everything matches."
+msgstr "كل شيء مطابق."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Failed (24 h / 7 days)"
+msgstr "فشل (24 ساعة / 7 أيام)"
+
+#. placeholder {0}: s.webhooks_failed
+#. placeholder {1}: s.open_issues
+#: src/interface/admin/manageViews.tsx
+msgid "Failed webhooks: {0} · open issues: {1}"
+msgstr "أحداث دفع فاشلة: {0} · مشكلات مفتوحة: {1}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Feature it"
+msgstr "ميّزه"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Find a person to make a creator"
+msgstr "ابحث عن شخص لتجعله صانع محتوى"
+
+#: src/interface/admin/badgesView.tsx
+msgid "First approval"
+msgstr "الموافقة الأولى"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "For how many days (1 to 365)"
+msgstr "لكم يوم (من 1 إلى 365)"
+
+#: src/interface/admin/labels.ts
+msgid "Frame"
+msgstr "إطار"
+
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge"
+msgstr "منح شارة"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge to @{0}"
+msgstr "منح شارة إلى @{0}"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Give the second approval"
+msgstr "إعطاء الموافقة الثانية"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give the server to another owner"
+msgstr "نقل السيرفر إلى مالك آخر"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give to another owner"
+msgstr "انقله إلى مالك آخر"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Handled by"
+msgstr "يتولاها"
+
+#: src/interface/admin/labels.ts
+msgid "Harassment"
+msgstr "التحرش"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Held community badges"
+msgstr "شارات المجتمع المحجوزة"
+
+#: src/interface/admin/labels.ts
+msgid "Idea"
+msgstr "فكرة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Important"
+msgstr "مهم"
+
+#: src/interface/admin/manageViews.tsx
+msgid "in force"
+msgstr "نافذ"
+
+#: src/interface/admin/manageViews.tsx
+msgid "In force after"
+msgstr "يسري بعد"
+
+#. placeholder {0}: item.in_reply_to
+#: src/interface/admin/ticketsView.tsx
+msgid "In reply to: {0}"
+msgstr "ردًا على: {0}"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "In servers"
+msgstr "في السيرفرات"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Information"
+msgstr "معلومة"
+
+#: src/interface/admin/labels.ts
+msgid "Intellectual property"
+msgstr "الملكية الفكرية"
+
+#: src/interface/admin/botsView.tsx
+msgid "Interactions address"
+msgstr "عنوان التفاعلات"
+
+#: src/interface/admin/kit.tsx
+msgid "It is not there any more."
+msgstr "لم يعد موجودًا."
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Keep @{0}: stop the deletion the team asked for"
+msgstr "الإبقاء على @{0}: إيقاف الحذف الذي طلبه الفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Keep the decision"
+msgstr "الإبقاء على القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Kept"
+msgstr "أُبقي عليه"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go"
+msgstr "اتركها"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go of the ticket"
+msgstr "التخلي عن التذكرة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Link (optional, https)"
+msgstr "الرابط (اختياري، https)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "List it"
+msgstr "أدرجه"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "List it in Discover"
+msgstr "إدراجه في الاستكشاف"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Look for orders that do not match"
+msgstr "البحث عن طلبات غير متطابقة"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Make a creator"
+msgstr "اجعله صانع محتوى"
+
+#: src/interface/admin/serversView.tsx
+msgid "Mark as 18+"
+msgstr "وسم بـ +18"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Met"
+msgstr "مستوفى"
+
+#: src/interface/admin/labels.ts
+msgid "Misleading app"
+msgstr "تطبيق مضلِّل"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Mismatches"
+msgstr "عدم التطابق"
+
+#. placeholder {0}: s.mode
+#: src/interface/admin/manageViews.tsx
+msgid "Mode: {0}"
+msgstr "الوضع: {0}"
+
+#: src/interface/admin/labels.ts
+msgid "More information asked"
+msgstr "طُلب مزيد من المعلومات"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Most refused this week"
+msgstr "الأكثر رفضًا هذا الأسبوع"
+
+#: src/interface/admin/usersView.tsx
+msgid "Name, @username or account id"
+msgstr "الاسم أو @اسم المستخدم أو معرّف الحساب"
+
+#: src/interface/admin/manageViews.tsx
+msgid "New notice"
+msgstr "إشعار جديد"
+
+#: src/interface/admin/usersView.tsx
+msgid "No account found."
+msgstr "لم يُعثر على حساب."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No appeals here."
+msgstr "لا اعتراضات هنا."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No applications here."
+msgstr "لا طلبات هنا."
+
+#: src/interface/admin/usersView.tsx
+msgid "No badges given by the team."
+msgstr "لا شارات منحها الفريق."
+
+#: src/interface/admin/botsView.tsx
+msgid "No bot found."
+msgstr "لم يُعثر على بوت."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No cases here."
+msgstr "لا قضايا هنا."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No creators yet."
+msgstr "لا صنّاع محتوى بعد."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No design found."
+msgstr "لم يُعثر على تصميم."
+
+#: src/interface/admin/manageViews.tsx
+msgid "No notices yet."
+msgstr "لا إشعارات بعد."
+
+#: src/interface/admin/botsView.tsx
+msgid "No requests here."
+msgstr "لا طلبات هنا."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No requests."
+msgstr "لا طلبات."
+
+#: src/interface/admin/serversView.tsx
+msgid "No server found."
+msgstr "لم يُعثر على سيرفر."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "No tickets here."
+msgstr "لا تذاكر هنا."
+
+#: src/interface/admin/labels.ts
+msgid "No violation"
+msgstr "لا مخالفة"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Nobody yet"
+msgstr "لا أحد بعد"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Not blocked"
+msgstr "غير محجوبة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not met"
+msgstr "غير مستوفى"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Not ready"
+msgstr "غير جاهز"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not yours to review"
+msgstr "ليس لك أن تراجعه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Note for the applicant"
+msgstr "ملاحظة لمقدّم الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Nothing is held."
+msgstr "لا شيء محجوز."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Nothing is waiting for Discover."
+msgstr "لا شيء ينتظر الاستكشاف."
+
+#: src/interface/admin/kit.tsx
+msgid "Nothing to change: it is like that already."
+msgstr "لا شيء لتغييره: هو كذلك أصلًا."
+
+#: src/interface/admin/manageViews.tsx
+msgid "One person"
+msgstr "شخص واحد"
+
+#: src/interface/admin/botsView.tsx
+msgid "Open a bot to see it."
+msgstr "افتح بوتًا لتراه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open a case to read it and decide."
+msgstr "افتح قضية لتقرأها وتبتّ فيها."
+
+#: src/interface/admin/serversView.tsx
+msgid "Open a server to see it."
+msgstr "افتح سيرفرًا لتراه."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open a ticket to read and answer it."
+msgstr "افتح تذكرة لتقرأها وترد عليها."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open again"
+msgstr "افتحها مجددًا"
+
+#: src/interface/admin/usersView.tsx
+msgid "Open an account to see it."
+msgstr "افتح حسابًا لتراه."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Open an application to review it."
+msgstr "افتح طلبًا لتراجعه."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open cases"
+msgstr "القضايا المفتوحة"
+
+#: src/interface/admin/usersView.tsx
+msgid "Open sessions"
+msgstr "الجلسات المفتوحة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open the ticket again"
+msgstr "إعادة فتح التذكرة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Opened"
+msgstr "فُتحت"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Orders"
+msgstr "طلبات الشراء"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn it"
+msgstr "ألغِه"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn the decision"
+msgstr "إلغاء القرار"
+
+#: src/interface/admin/labels.ts
+msgid "Overturned"
+msgstr "أُلغي"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Payment events"
+msgstr "أحداث الدفع"
+
+#: src/interface/admin/labels.ts
+msgid "Personal information"
+msgstr "معلومات شخصية"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Policy changes"
+msgstr "تغييرات السياسات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Protected"
+msgstr "محمي"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Publish it"
+msgstr "انشره"
+
+#: src/interface/admin/kit.tsx
+msgid "Reason (optional, kept in the audit log)"
+msgstr "السبب (اختياري، يُحفظ في سجل التدقيق)"
+
+#: src/interface/admin/botsView.tsx
+msgid "Reason the owner reads"
+msgstr "السبب الذي يقرؤه المالك"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Reason the person reads"
+msgstr "السبب الذي يقرؤه الشخص"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Reasons (1 to 5)"
+msgstr "الأسباب (من 1 إلى 5)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund"
+msgstr "استرداد"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund the order"
+msgstr "استرداد مبلغ الطلب"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Refuse the badge"
+msgstr "رفض الشارة"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "Refuse the request"
+msgstr "رفض الطلب"
+
+#: src/interface/admin/botsView.tsx
+msgid "Refuse verification for {name}"
+msgstr "رفض توثيق {name}"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refused (24 h / 7 days)"
+msgstr "مرفوض (24 ساعة / 7 أيام)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Reject it"
+msgstr "ارفضه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release"
+msgstr "أفرج عنها"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release the badge"
+msgstr "الإفراج عن الشارة"
+
+#: src/interface/admin/labels.ts
+msgid "Released"
+msgstr "أُفرج عنها"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Remove from the list"
+msgstr "إزالة من القائمة"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Remove it from Discover"
+msgstr "إزالته من الاستكشاف"
+
+#: src/interface/admin/serversView.tsx
+msgid "Remove the 18+ mark"
+msgstr "إزالة وسم +18"
+
+#: src/interface/admin/labels.ts
+msgid "Remove the message"
+msgstr "حذف الرسالة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Reporters"
+msgstr "المُبلِّغون"
+
+#: src/interface/admin/serversView.tsx
+msgid "Reports about it"
+msgstr "البلاغات عنه"
+
+#: src/interface/admin/usersView.tsx
+msgid "Reports about them"
+msgstr "البلاغات عنه"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Retired"
+msgstr "متقاعدة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Rule"
+msgstr "القاعدة"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Schedule @{0} for deletion. The account is switched off now and deleted after the waiting time."
+msgstr "جدولة حذف @{0}. يُعطَّل الحساب الآن ويُحذف بعد فترة الانتظار."
+
+#: src/interface/admin/usersView.tsx
+msgid "Scheduled"
+msgstr "مجدول"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Send a notice to everyone"
+msgstr "إرسال إشعار إلى الجميع"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Send a notice to one person"
+msgstr "إرسال إشعار إلى شخص واحد"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Send the answer"
+msgstr "أرسل الرد"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server id"
+msgstr "معرّف السيرفر"
+
+#: src/interface/admin/labels.ts
+msgid "Server in Discover"
+msgstr "سيرفر في الاستكشاف"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server name or id"
+msgstr "اسم السيرفر أو معرّفه"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Sessions ended by the team"
+msgstr "جلسات أنهاها الفريق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Shown"
+msgstr "معروض"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Shown for"
+msgstr "يُعرض لمدة"
+
+#: src/interface/admin/usersView.tsx
+msgid "Sign out everywhere"
+msgstr "تسجيل الخروج من كل مكان"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Some badges need two people: one asks, another approves. You can't approve your own request."
+msgstr "بعض الشارات تحتاج إلى شخصين: أحدهما يطلب والآخر يوافق. لا يمكنك الموافقة على طلبك أنت."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Staff note"
+msgstr "ملاحظة للفريق"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Start the review"
+msgstr "ابدأ المراجعة"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Steps so far"
+msgstr "الخطوات حتى الآن"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Stop featuring"
+msgstr "أوقف التمييز"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Stop featuring it"
+msgstr "إيقاف تمييزه"
+
+#: src/interface/admin/usersView.tsx
+msgid "Stop the deletion"
+msgstr "إيقاف الحذف"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspend {name}"
+msgstr "تعليق {name}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend as a creator"
+msgstr "تعليقه صانعَ محتوى"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend it"
+msgstr "علّقه"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the account"
+msgstr "تعليق الحساب"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the creator"
+msgstr "تعليق صانع المحتوى"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the design"
+msgstr "تعليق التصميم"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspended until"
+msgstr "معلَّق حتى"
+
+#: src/interface/admin/usersView.tsx
+msgid "Take a badge"
+msgstr "سحب شارة"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Take a decision"
+msgstr "اتخاذ قرار"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/reviewViews.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Take it"
+msgstr "تولَّها"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Take the application"
+msgstr "تولّي الطلب"
+
+#. placeholder {0}: current ?? ""
+#. placeholder {1}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Take the badge {0} from @{1}"
+msgstr "سحب الشارة {0} من @{1}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Take the creator status"
+msgstr "سحب صفة صانع المحتوى"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Take the ticket"
+msgstr "تولّي التذكرة"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/serversView.tsx
+msgid "Take the Verified mark"
+msgstr "سحب علامة التوثيق"
+
+#: src/interface/admin/manageViews.tsx
+msgid "test"
+msgstr "تجريبي"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is refused: the decision stays"
+msgstr "رُفض الاعتراض: يبقى القرار"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is right: the decision is undone"
+msgstr "الاعتراض محق: يُلغى القرار"
+
+#. placeholder {0}: result.first_bad_seq
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is broken at record #{0}."
+msgstr "السلسلة مكسورة عند السجل رقم #{0}."
+
+#. placeholder {0}: result.checked
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is whole: {0} records checked."
+msgstr "السلسلة سليمة: فُحص {0} سجلًا."
+
+#: src/interface/admin/manageViews.tsx
+#: src/interface/admin/reportsView.tsx
+msgid "The check did not work."
+msgstr "لم ينجح الفحص."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "The design"
+msgstr "التصميم"
+
+#: src/interface/admin/kit.tsx
+msgid "The server refused this change as it is."
+msgstr "رفض السيرفر هذا التغيير بصيغته الحالية."
+
+#: src/interface/admin/kit.tsx
+msgid "This change is above what you may do."
+msgstr "هذا التغيير فوق صلاحياتك."
+
+#: src/interface/admin/kit.tsx
+msgid "This could not be loaded. Try again."
+msgstr "تعذّر التحميل. حاول مرة أخرى."
+
+#: src/interface/admin/waitingView.tsx
+msgid "Tickets waiting for an answer"
+msgstr "تذاكر تنتظر ردًا"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Try a text"
+msgstr "جرّب نصًا"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Try the event again"
+msgstr "إعادة محاولة الحدث"
+
+#: src/interface/admin/usersView.tsx
+msgid "Two-factor"
+msgstr "التحقق بخطوتين"
+
+#: src/interface/admin/labels.ts
+msgid "Underage"
+msgstr "دون السن القانونية"
+
+#: src/interface/admin/usersView.tsx
+msgid "Undo a decision"
+msgstr "التراجع عن قرار"
+
+#. placeholder {0}: L.actionKind(action.kind)
+#: src/interface/admin/usersView.tsx
+msgid "Undo: {0}"
+msgstr "تراجع: {0}"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Undone"
+msgstr "تم التراجع"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verification requests"
+msgstr "طلبات التوثيق"
+
+#: src/interface/admin/serversView.tsx
+msgid "Verified and Partner are given only by approving an application, in Badges and programs."
+msgstr "لا تُمنح علامتا «موثَّق» و«شريك» إلا بالموافقة على طلب، في قسم الشارات والبرامج."
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify"
+msgstr "وثّقه"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify {name}"
+msgstr "توثيق {name}"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify the bot"
+msgstr "توثيق البوت"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Waiting for a second person"
+msgstr "بانتظار شخص ثانٍ"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Waiting for an answer"
+msgstr "بانتظار رد"
+
+#: src/interface/admin/labels.ts
+msgid "Waiting for more information"
+msgstr "بانتظار مزيد من المعلومات"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn"
+msgstr "حذّره"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn {name}"
+msgstr "تحذير {name}"
+
+#: src/interface/admin/manageViews.tsx
+msgid "What changed"
+msgstr "ما الذي تغيّر"
+
+#: src/interface/admin/botsView.tsx
+msgid "What the owner should know (3 to 300 characters)"
+msgstr "ما يجب أن يعرفه المالك (من 3 إلى 300 حرف)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "What the reporter should send (they read this)"
+msgstr "ما يجب أن يرسله المُبلِّغ (سيقرأ هذا)"
+
+#: src/interface/admin/usersView.tsx
+msgid "Which rule was broken"
+msgstr "أي قاعدة خُرقت"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Who (account id)"
+msgstr "مَن (معرّف الحساب)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Why (the creator reads it, 3 to 300 characters)"
+msgstr "السبب (يقرؤه المصمم، من 3 إلى 300 حرف)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Why (the owner reads it, 3 to 300 characters)"
+msgstr "السبب (يقرؤه المالك، من 3 إلى 300 حرف)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Withdraw the announcement"
+msgstr "سحب الإعلان"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Withdraw the notice"
+msgstr "سحب الإشعار"
+
+#: src/interface/admin/labels.ts
+msgid "Withdrawn by staff"
+msgstr "سحبه الفريق"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Word or phrase (* for any letters)"
+msgstr "كلمة أو عبارة (* لأي أحرف)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong change codes"
+msgstr "رموز تغيير خاطئة"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong sign-in codes"
+msgstr "رموز دخول خاطئة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Your answer or note"
+msgstr "ردك أو ملاحظتك"
+
+#: src/interface/admin/kit.tsx
+#: src/interface/admin/manageViews.tsx
+msgid "Your rank may not see this."
+msgstr "رتبتك لا تسمح برؤية هذا."
