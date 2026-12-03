@@ -209,3 +209,26 @@ describe("helpers", () => {
     ).toBe("#EC4899");
   });
 });
+
+describe("department sections", () => {
+  it("a design reviewer sees designs, not Discover or bots", () => {
+    const ids = visibleSections(
+      ["platform.dashboard.read", "platform.users.read", "platform.reviews.designs"],
+      false,
+    ).map((s) => s.id);
+    expect(ids).toContain("designs");
+    expect(ids).not.toContain("discover");
+    expect(ids).not.toContain("bots");
+    expect(ids).not.toContain("reports");
+  });
+
+  it("a Discover reviewer sees Discover only among the reviews", () => {
+    const ids = visibleSections(
+      ["platform.dashboard.read", "platform.servers.read", "platform.reviews.discover"],
+      false,
+    ).map((s) => s.id);
+    expect(ids).toContain("discover");
+    expect(ids).not.toContain("designs");
+    expect(ids).not.toContain("bots");
+  });
+});

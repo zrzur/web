@@ -41,13 +41,23 @@ export const SECTIONS: Section[] = [
   },
   { id: "users", icon: "user-focus", any: ["platform.users.read"], step: 7 },
   { id: "servers", icon: "globe", any: ["platform.servers.read"], step: 10 },
-  { id: "bots", icon: "robot", any: ["platform.servers.read"], step: 11 },
+  {
+    id: "bots",
+    icon: "robot",
+    any: ["platform.reviews.bots", "platform.reports.resolve"],
+    step: 11,
+  },
   { id: "reports", icon: "flag", any: ["platform.reports.read"], step: 9 },
-  { id: "discover", icon: "compass", any: ["platform.reviews.decide"], step: 12 },
+  {
+    id: "discover",
+    icon: "compass",
+    any: ["platform.reviews.discover"],
+    step: 12,
+  },
   {
     id: "designs",
     icon: "paint-brush",
-    any: ["platform.reviews.decide", "platform.reports.read"],
+    any: ["platform.reviews.designs"],
     step: 13,
   },
   {
