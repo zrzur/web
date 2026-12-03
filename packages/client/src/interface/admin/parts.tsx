@@ -415,7 +415,7 @@ export const Card = styled("section", {
     background: "var(--z-card-bg)",
     border: "1px solid var(--z-border-subtle)",
     color: "var(--z-fg-primary)",
-    "& h2": { fontSize: "17px", fontWeight: 700, margin: 0 },
+    "& h2": { fontSize: "18px", fontWeight: 700, margin: 0 },
     "& h3": { fontSize: "15px", fontWeight: 700, margin: 0 },
     "& p": { margin: 0, color: "var(--z-fg-secondary)", lineHeight: 1.5 },
     // a yes/no field of a change

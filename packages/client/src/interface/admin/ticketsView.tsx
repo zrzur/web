@@ -58,6 +58,7 @@ import {
   type TicketPriority,
   type TicketStatus,
 } from "./staffApi";
+import { translatedError } from "@revolt/i18n/errors";
 import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
 import { MenuItem } from "@revolt/ui/components/design/Menu";
 
@@ -416,7 +417,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
         // behind when the change is cancelled.
         const ids: string[] = [];
         for (const file of files) {
-          if (!props.upload) throw new Error(t`Files cannot be sent here.`);
+          if (!props.upload) throw translatedError(t`Files cannot be sent here.`);
           ids.push(await props.upload("attachments", file));
         }
         return staff.replyTicket(item.id, text, note, close && !note, ids);

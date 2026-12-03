@@ -575,7 +575,7 @@ const DiscoverCard = styled("div", {
         marginTop: "-26px",
         border: "4px solid var(--z-bg-raised)",
       },
-      "& strong": { fontSize: "17px" },
+      "& strong": { fontSize: "18px" },
       "& p": {
         color: "var(--z-fg-secondary)",
         fontSize: "14px",

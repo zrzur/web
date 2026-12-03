@@ -775,7 +775,7 @@ const Kpi = styled("div", {
       },
     },
     "& strong": {
-      fontSize: "26px",
+      fontSize: "24px",
       fontWeight: 700,
       lineHeight: 1.1,
       fontVariantNumeric: "tabular-nums",

@@ -22,6 +22,7 @@ import { sessionEnded } from "./adminApi";
 import { Ago, Avatar } from "./page";
 import { Field } from "./parts";
 import type { ServerDetail, ServerMember, UserRow } from "./staffApi";
+import { ColourWell } from "@revolt/ui/components/design/ColourWell";
 
 /*
  * The inside of a server for the team (owner, 2026-12-03): its channels,
@@ -303,10 +304,10 @@ export function ServerRoles(
               <Trans>Colour (empty for none)</Trans>
             </span>
             <span class="colour">
-              <input
-                type="color"
+              <ColourWell
+                label={t`Colour`}
                 value={colour() || "#99AAB5"}
-                onInput={(e) => setColour(e.currentTarget.value.toUpperCase())}
+                onInput={(value) => setColour(value.toUpperCase())}
               />
               <input
                 dir="ltr"
