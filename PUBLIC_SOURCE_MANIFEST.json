@@ -1372,8 +1372,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/UserSettings.tsx",
-      "sha256": "bd7519a86a5925fb258839baf3aefb674f7b0fa9cd58ef3e359b39ba5fb86d73",
-      "bytes": 21660,
+      "sha256": "8bd76c43e5c45a346f71289a4f85b0de57de1353d4c8f96a614a3c060f9e837c",
+      "bytes": 22152,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2304,6 +2304,12 @@
       "path": "packages/client/components/app/interface/settings/user/activity/detectionStatus.ts",
       "sha256": "595b5cd770a39d2cee47a7cf49b9ee8b7e28125559072b99a9ea5aca56377046",
       "bytes": 1415,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/user/adminEntry.ts",
+      "sha256": "f31ac585238efdfce34bd54d9101fd948f77d90356d97aa0dfc4ffd0d273abd9",
+      "bytes": 963,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4084,8 +4090,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "f433552f5a7fdb01107f3a33385fd5334bbbc39be5e1844b66e176a6ee776c6d",
-      "bytes": 1522121,
+      "sha256": "7fc2f60e8ca9acf7f1c19f08b3cb5e425cf0090a10e7a39f2e6113d7ed164d1e",
+      "bytes": 1537126,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37198,14 +37204,14 @@
     },
     {
       "path": "packages/client/src/Interface.tsx",
-      "sha256": "7565d1c4060ee220892dc70b6f39ecea7f6addd229468efaf8daea7bda89e340",
-      "bytes": 15337,
+      "sha256": "7e1473e4f9a2d6ce505f7aa457bfd8a7151bc1aefe1e3449e101dd572bbe34fb",
+      "bytes": 15398,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/app.tsx",
-      "sha256": "6d3c0c6ebb37ab6d0027a6d41fd2cdf2215a99fe969085eb75bc3f66ff60b9c6",
-      "bytes": 5350,
+      "sha256": "abdfb2d72ebcfeaddef9048a70c139434ad7f939adc5955a3042ba95c1a989f7",
+      "bytes": 5567,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37330,8 +37336,8 @@
     },
     {
       "path": "packages/client/src/interface/Sidebar.tsx",
-      "sha256": "1da55ef52170198d6006ee81ddec75e41a87296d00c997b270fbe08def822101",
-      "bytes": 10040,
+      "sha256": "77a21b3ebe989d91f2e909a8425e74c3930a46d3ef45bfadb8af3cbd0874d865",
+      "bytes": 10132,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37344,6 +37350,48 @@
       "path": "packages/client/src/interface/You.tsx",
       "sha256": "5cc83574286073be7c48033c4f310596efe5140783af09ef75c6c9166a903a33",
       "bytes": 27071,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/Admin.tsx",
+      "sha256": "ee772582bf1b680fff18505080112ceb5042c88e27e3f3c4dbda5a64da192bd7",
+      "bytes": 11863,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/adminApi.ts",
+      "sha256": "b4c4c09fd2ce8b84fe1ffaf9e4e4733a5abf668add1d173e3861eec3a5f1bdc0",
+      "bytes": 6294,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/parts.dom.test.tsx",
+      "sha256": "cfc2c241ed24ae68b6d6a9390c6e28f4c2333bbf116ebaf2fbfa1ae16d5ea2d3",
+      "bytes": 6346,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/src/interface/admin/parts.tsx",
+      "sha256": "50b39567c769d255291467aeb564d1eef68ff6acb0787aab3f33e92ba70b3322",
+      "bytes": 10284,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/rankLook.ts",
+      "sha256": "47021dc7b3a85992be618f75e967b109feffa43ca34bff3dbfa9d34432c5ace2",
+      "bytes": 1953,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/sectionViews.tsx",
+      "sha256": "d1149d1b5d462756836dcecb16e5028839125ed1c49def885f7186de15958c3d",
+      "bytes": 23240,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/src/interface/admin/sections.ts",
+      "sha256": "8456313f03827b81627353ad7973a8017dc5156d4ccfe322c4a5100d26143c29",
+      "bytes": 2361,
       "category": "product-source-or-build-manifest"
     },
     {
