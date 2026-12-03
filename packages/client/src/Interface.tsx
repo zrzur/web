@@ -285,24 +285,21 @@ const Interface = (props: { children?: JSX.Element }) => {
               }}
               onDrop={(e) => e.preventDefault()}
             >
-              {/* the admin panel takes the whole window, with its own menu */}
-              <Show when={!location.pathname.startsWith("/admin")}>
-                <Sidebar
-                  menuGenerator={(target) => ({
-                    contextMenu: () => {
-                      return (
-                        <>
-                          {target instanceof Server ? (
-                            <ServerContextMenu server={target} />
-                          ) : (
-                            <ChannelContextMenu channel={target} />
-                          )}
-                        </>
-                      );
-                    },
-                  })}
-                />
-              </Show>
+              <Sidebar
+                menuGenerator={(target) => ({
+                  contextMenu: () => {
+                    return (
+                      <>
+                        {target instanceof Server ? (
+                          <ServerContextMenu server={target} />
+                        ) : (
+                          <ChannelContextMenu channel={target} />
+                        )}
+                      </>
+                    );
+                  },
+                })}
+              />
               <Content
                 ref={setContRef}
                 class="app_body"
@@ -314,7 +311,8 @@ const Interface = (props: { children?: JSX.Element }) => {
                   ) &&
                   !location.pathname.startsWith("/discover") &&
                   !location.pathname.startsWith("/designs") &&
-                  // the Developer Portal is a full page with its own way back
+                  // the Developer Portal and the admin panel are full pages
+                  // beside the server rail, each with its own menu
                   !location.pathname.startsWith("/developers") &&
                   !location.pathname.startsWith("/admin")
                 }

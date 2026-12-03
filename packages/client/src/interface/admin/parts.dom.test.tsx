@@ -42,7 +42,7 @@ function type(input: HTMLInputElement, value: string) {
   input.dispatchEvent(new InputEvent("input", { bubbles: true }));
 }
 
-describe("ConfirmChange: a fresh code, then the word typed out", () => {
+describe("ConfirmChange: a fresh code, then one button", () => {
   function open() {
     const onConfirm = vi.fn();
     mount(() => (
@@ -57,10 +57,11 @@ describe("ConfirmChange: a fresh code, then the word typed out", () => {
     return {
       onConfirm,
       code: byTest<HTMLInputElement>("admin-confirm-code"),
-      word: byTest<HTMLInputElement>("admin-confirm-word"),
       go: byTest<HTMLButtonElement>("admin-confirm-go"),
     };
   }
+  const boxes = () =>
+    [...byTest("admin-confirm").querySelectorAll<HTMLInputElement>('[role="group"] input')];
 
   it("stays shut with nothing filled in", () => {
     const { go, onConfirm } = open();
@@ -69,36 +70,27 @@ describe("ConfirmChange: a fresh code, then the word typed out", () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it("stays shut with the code but without the word", () => {
+  it("asks for no typed word", () => {
+    open();
+    expect(document.querySelector('[data-testid="admin-confirm-word"]')).toBeNull();
+  });
+
+  it("has six boxes and stays shut with a short code", () => {
     const { code, go } = open();
-    type(code, "123456");
-    expect(go.disabled).toBe(true);
-  });
-
-  it("stays shut with the word but a short code", () => {
-    const { code, word, go } = open();
+    expect(boxes().length).toBe(6);
     type(code, "12345");
-    type(word, "agree");
     expect(go.disabled).toBe(true);
   });
 
-  it("stays shut with a wrong word", () => {
-    const { code, word, go } = open();
-    type(code, "123456");
-    type(word, "yes");
-    expect(go.disabled).toBe(true);
-  });
-
-  it("keeps only digits in the code", () => {
+  it("keeps only digits and spreads them over the boxes", () => {
     const { code } = open();
     type(code, "12a3-45");
-    expect(code.value).toBe("12345");
+    expect(boxes().map((b) => b.value).join("")).toBe("12345");
   });
 
-  it("opens with a six-digit code and the word, and hands over the code", () => {
-    const { code, word, go, onConfirm } = open();
+  it("opens with a six-digit code and hands over the code", () => {
+    const { code, go, onConfirm } = open();
     type(code, "123456");
-    type(word, "  Agree ");
     expect(go.disabled).toBe(false);
     go.click();
     expect(onConfirm).toHaveBeenCalledWith("123456");
@@ -116,7 +108,6 @@ describe("ConfirmChange: a fresh code, then the word typed out", () => {
       />
     ));
     type(byTest("admin-confirm-code"), "123456");
-    type(byTest("admin-confirm-word"), "agree");
     expect(byTest<HTMLButtonElement>("admin-confirm-go").disabled).toBe(true);
   });
 });

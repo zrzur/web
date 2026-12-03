@@ -273,12 +273,6 @@ export function Admin() {
         </Match>
         <Match when={!session()}>
           <Centre>
-            <Brand>
-              <Icon name="shield-check" size={26} />
-              <strong>
-                <Trans>Zrzur admin panel</Trans>
-              </strong>
-            </Brand>
             <Show when={ended()}>
               <Card>
                 <p>
@@ -549,7 +543,8 @@ const Centre = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: "12px",
+    justifyContent: "center",
+    gap: "14px",
     padding: "48px 16px",
     "& > section": { width: "100%", maxWidth: "460px" },
   },

@@ -95,8 +95,114 @@ export function PersonBadge(props: {
 }
 
 /**
+ * A six-digit code from the authenticator app, one box per digit. Digits
+ * fill from the left in every language (codes are read left to right);
+ * typing moves on, Backspace goes back, a pasted code fills every box.
+ */
+export function CodeBoxes(props: {
+  value: string;
+  onChange: (code: string) => void;
+  /** Called when the sixth digit is in */
+  onFull?: (code: string) => void;
+  /** Put on the first box (tests fill the whole code there) */
+  testid?: string;
+  autofocus?: boolean;
+  disabled?: boolean;
+  invalid?: boolean;
+}) {
+  const { t } = useLingui();
+  const boxes: HTMLInputElement[] = [];
+  const focus = (i: number) => boxes[Math.max(0, Math.min(5, i))]?.focus();
+  const write = (code: string) => {
+    props.onChange(code);
+    if (code.length === 6) props.onFull?.(code);
+  };
+  return (
+    <CodeRow
+      role="group"
+      aria-label={t`Code from your authenticator app`}
+      dir="ltr"
+      data-invalid={props.invalid ? "" : undefined}
+    >
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <input
+          ref={(el) => {
+            boxes[i] = el;
+            if (i === 0 && props.autofocus) queueMicrotask(() => el.focus());
+          }}
+          data-testid={i === 0 ? props.testid : undefined}
+          aria-label={t`Digit ${i + 1}`}
+          inputMode="numeric"
+          autocomplete={i === 0 ? "one-time-code" : "off"}
+          disabled={props.disabled}
+          value={props.value[i] ?? ""}
+          onFocus={(e) => {
+            // the boxes fill in order: a click further on lands on the next free one
+            if (i > props.value.length) focus(props.value.length);
+            else e.currentTarget.select();
+          }}
+          onInput={(e) => {
+            const digits = e.currentTarget.value.replace(/\D/g, "");
+            const next = digits
+              ? (props.value.slice(0, i) + digits).slice(0, 6)
+              : props.value.slice(0, i);
+            e.currentTarget.value = next[i] ?? "";
+            write(next);
+            focus(digits ? next.length : i);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Backspace" && !e.currentTarget.value && i > 0) {
+              e.preventDefault();
+              write(props.value.slice(0, i - 1));
+              focus(i - 1);
+            } else if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              focus(i - 1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              focus(i + 1);
+            }
+          }}
+        />
+      ))}
+    </CodeRow>
+  );
+}
+
+const CodeRow = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(6, 1fr)",
+    gap: "8px",
+    "& input": {
+      width: "100%",
+      height: "52px",
+      padding: 0,
+      textAlign: "center",
+      fontSize: "22px",
+      fontWeight: 700,
+      fontVariantNumeric: "tabular-nums",
+      borderRadius: "12px",
+      border: "1px solid var(--z-border-subtle)",
+      background: "var(--z-bg-raised)",
+      color: "var(--z-fg-primary)",
+      caretColor: "var(--z-accent)",
+      outline: "none",
+      transition: "border-color 120ms, box-shadow 120ms",
+      _focus: {
+        borderColor: "var(--z-accent)",
+        boxShadow: "0 0 0 3px color-mix(in srgb, var(--z-accent) 25%, transparent)",
+      },
+      _disabled: { opacity: 0.6 },
+    },
+    "& input:nth-child(3)": { marginInlineEnd: "8px" },
+    "&[data-invalid] input": { borderColor: "var(--z-danger)" },
+  },
+});
+
+/**
  * Sign in to the panel: a code from the authenticator app opens a staff
- * session of ten minutes
+ * session of ten minutes. The sixth digit signs in at once.
  */
 export function SignIn(props: {
   busy: boolean;
@@ -104,60 +210,110 @@ export function SignIn(props: {
   onSubmit: (code: string) => void;
 }) {
   const [code, setCode] = createSignal("");
+  const send = (value = code()) => {
+    if (isCode(value) && !props.busy) props.onSubmit(value);
+  };
   return (
-    <Card data-testid="admin-sign-in">
+    <SignInCard data-testid="admin-sign-in">
+      <div class="mark">
+        <Icon name="shield-check" size={26} />
+      </div>
       <h2>
         <Trans>Sign in to the admin panel</Trans>
       </h2>
       <p>
         <Trans>
-          Enter a code from your authenticator app. The session lasts ten
-          minutes; after that you sign in again. Every change asks for a new
-          code.
+          Enter the 6-digit code from your authenticator app. The session lasts
+          ten minutes, and every change asks for a new code.
         </Trans>
       </p>
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          if (isCode(code())) props.onSubmit(code());
+          send();
         }}
       >
-        <Field>
-          <span>
-            <Trans>Authenticator code</Trans>
-          </span>
-          <input
-            data-testid="admin-code"
-            inputMode="numeric"
-            autocomplete="one-time-code"
-            maxLength={6}
-            dir="ltr"
-            value={code()}
-            onInput={(e) => setCode(e.currentTarget.value.replace(/\D/g, ""))}
-          />
-        </Field>
+        <CodeBoxes
+          testid="admin-code"
+          value={code()}
+          onChange={setCode}
+          onFull={(value) => send(value)}
+          autofocus
+          disabled={props.busy}
+          invalid={!!props.error}
+        />
         <Show when={props.error}>
           <ErrorLine role="alert">{props.error}</ErrorLine>
         </Show>
-        <Actions>
-          <button
-            type="submit"
-            data-primary
-            disabled={props.busy || !isCode(code())}
-          >
-            <Trans>Sign in</Trans>
-          </button>
-        </Actions>
+        <button type="submit" class="go" disabled={props.busy || !isCode(code())}>
+          <Show when={props.busy} fallback={<Trans>Sign in</Trans>}>
+            <Trans>Signing in…</Trans>
+          </Show>
+        </button>
       </form>
-    </Card>
+    </SignInCard>
   );
 }
 
+const SignInCard = styled("section", {
+  base: {
+    width: "100%",
+    maxWidth: "400px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    textAlign: "center",
+    gap: "10px",
+    padding: "32px 28px 28px",
+    borderRadius: "20px",
+    background: "var(--z-card-bg)",
+    border: "1px solid var(--z-border-subtle)",
+    boxShadow: "0 12px 40px rgba(0, 0, 0, 0.25)",
+    "& .mark": {
+      width: "56px",
+      height: "56px",
+      borderRadius: "16px",
+      display: "grid",
+      placeItems: "center",
+      marginBottom: "6px",
+      background: "color-mix(in srgb, #E8B931 16%, transparent)",
+      "--z-icon-color": "#E8B931",
+    },
+    "& h2": { margin: 0, fontSize: "20px", fontWeight: 700 },
+    "& p": {
+      margin: 0,
+      color: "var(--z-fg-secondary)",
+      fontSize: "14px",
+      lineHeight: 1.55,
+    },
+    "& form": {
+      width: "100%",
+      display: "flex",
+      flexDirection: "column",
+      gap: "14px",
+      marginTop: "14px",
+    },
+    "& .go": {
+      width: "100%",
+      height: "44px",
+      borderRadius: "12px",
+      border: "none",
+      fontSize: "15px",
+      fontWeight: 700,
+      cursor: "pointer",
+      background: "var(--z-btn-primary-bg)",
+      color: "var(--z-on-accent)",
+      _hover: { background: "var(--z-btn-primary-hover)" },
+      _disabled: { opacity: 0.5, cursor: "not-allowed" },
+    },
+  },
+});
+
 /**
  * The one way every change is made in the panel (owner, 2026-12-03): a
- * summary of the change, a fresh code, then the word "agree" typed out.
- * Only then is `onConfirm` called with the code; the server uses the code
- * up on that one change.
+ * summary of the change, then a fresh code and one button. Only then is
+ * `onConfirm` called with the code; the server uses the code up on that
+ * one change.
  */
 export function ConfirmChange(props: {
   title: string;
@@ -171,49 +327,45 @@ export function ConfirmChange(props: {
   /** Whether those fields are filled in well enough (default: yes) */
   fieldsReady?: boolean;
 }) {
-  const { t } = useLingui();
   const [code, setCode] = createSignal("");
-  const [word, setWord] = createSignal("");
-  const agreeWord = () => t`agree`;
-  const agreed = () =>
-    word().trim().toLocaleLowerCase() === agreeWord().toLocaleLowerCase();
   const ready = () =>
-    isCode(code()) && agreed() && !props.busy && props.fieldsReady !== false;
+    isCode(code()) && !props.busy && props.fieldsReady !== false;
+  const go = () => ready() && props.onConfirm(code());
   return (
-    <Overlay>
+    <Overlay
+      onKeyDown={(e) => {
+        if (e.key === "Escape") props.onCancel();
+      }}
+    >
       <Card role="dialog" aria-modal="true" data-testid="admin-confirm">
         <h2>{props.title}</h2>
         <Summary>{props.summary}</Summary>
         {props.children}
-        <Field>
+        <Field as="div">
           <span>
             <Trans>New code from your authenticator app</Trans>
           </span>
-          <input
-            data-testid="admin-confirm-code"
-            inputMode="numeric"
-            autocomplete="one-time-code"
-            maxLength={6}
-            dir="ltr"
-            value={code()}
-            onInput={(e) => setCode(e.currentTarget.value.replace(/\D/g, ""))}
-          />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              go();
+            }}
+          >
+            <CodeBoxes
+              testid="admin-confirm-code"
+              value={code()}
+              onChange={setCode}
+              autofocus={!props.children}
+              disabled={props.busy}
+              invalid={!!props.error}
+            />
+          </form>
           <small>
             <Trans>
               A code works for one change only. For the next change, wait for
               the next code.
             </Trans>
           </small>
-        </Field>
-        <Field>
-          <span>
-            <Trans>Are you sure? Type "{agreeWord()}" to confirm</Trans>
-          </span>
-          <input
-            data-testid="admin-confirm-word"
-            value={word()}
-            onInput={(e) => setWord(e.currentTarget.value)}
-          />
         </Field>
         <Show when={props.error}>
           <ErrorLine role="alert">{props.error}</ErrorLine>
@@ -227,9 +379,11 @@ export function ConfirmChange(props: {
             data-primary
             data-testid="admin-confirm-go"
             disabled={!ready()}
-            onClick={() => ready() && props.onConfirm(code())}
+            onClick={go}
           >
-            <Trans>Confirm the change</Trans>
+            <Show when={props.busy} fallback={<Trans>Confirm the change</Trans>}>
+              <Trans>Saving…</Trans>
+            </Show>
           </button>
         </Actions>
       </Card>

@@ -39194,3 +39194,15 @@ msgstr "تاريخ الانضمام"
 #: src/interface/admin/searchView.tsx
 msgid "The search did not work. Try again in a moment."
 msgstr "لم ينجح البحث. حاول مرة أخرى بعد قليل."
+
+#: src/interface/admin/parts.tsx
+msgid "Digit {0}"
+msgstr "الرقم {0}"
+
+#: src/interface/admin/parts.tsx
+msgid "Signing in…"
+msgstr "جارٍ تسجيل الدخول…"
+
+#: src/interface/admin/parts.tsx
+msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة. تستمر الجلسة عشر دقائق، ويُطلب رمز جديد لكل تغيير."
