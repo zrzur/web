@@ -2440,8 +2440,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.tsx",
-      "sha256": "4639182d32c28c3c72d3950064329019dcabcb6d518f151811f6fa054ceb7ec6",
-      "bytes": 14582,
+      "sha256": "cc268eecd0dcf42258eb278098e2a18b3a05e02225edff4c400d4c522e166c75",
+      "bytes": 15333,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4084,8 +4084,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "72d89e18da3ea9a38e86db01b7aeb3e96d0e10e986c1176f44ff4b48d8d27703",
-      "bytes": 1520516,
+      "sha256": "9082190f77ac0bfcf53b1e23518cf63c41a8b76cc9ecae0a543ae4bc6db81e78",
+      "bytes": 1520701,
       "category": "product-source-or-build-manifest"
     },
     {
