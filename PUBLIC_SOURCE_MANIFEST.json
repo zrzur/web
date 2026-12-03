@@ -2440,8 +2440,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.tsx",
-      "sha256": "49e96d9062938b3627fc80d08a9986415fd8baaa234c9845a57247070375d275",
-      "bytes": 14467,
+      "sha256": "4639182d32c28c3c72d3950064329019dcabcb6d518f151811f6fa054ceb7ec6",
+      "bytes": 14582,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2458,8 +2458,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/ViewBot.tsx",
-      "sha256": "c00eef09afa7636051498d90c66bb35c4ad444ab76647e70e88d7a8c903629fc",
-      "bytes": 16083,
+      "sha256": "2707815e7eeac6d92e3ea6b342054cbc787bbc1e66ca3c965f2e5ea3fd7414a3",
+      "bytes": 16295,
       "category": "product-source-or-build-manifest"
     },
     {
