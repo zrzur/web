@@ -2433,6 +2433,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.dom.test.tsx",
+      "sha256": "8e7e565e2a742b0d21b9d2f44205f454c950cc09b67e29cc3e427d3cf77a69e3",
+      "bytes": 8668,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.tsx",
+      "sha256": "49e96d9062938b3627fc80d08a9986415fd8baaa234c9845a57247070375d275",
+      "bytes": 14467,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/app/interface/settings/user/bots/PrivilegedIntents.dom.test.tsx",
       "sha256": "d16a676e4ea403ad078ca4bbcba2b7ee1fa466398c8ea376312b2dd2ee964f04",
       "bytes": 6931,
@@ -2446,8 +2458,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/ViewBot.tsx",
-      "sha256": "b957de791e03ae2a41b0c92a285c77190d951e4c695e4edbfbbe7c69f2047d85",
-      "bytes": 15500,
+      "sha256": "c00eef09afa7636051498d90c66bb35c4ad444ab76647e70e88d7a8c903629fc",
+      "bytes": 16083,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2484,6 +2496,12 @@
       "path": "packages/client/components/app/interface/settings/user/bots/index.ts",
       "sha256": "8f61e74f224162e0c246a548779db540e0474e003356274bfd54293b7176f6c3",
       "bytes": 71,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/user/bots/officialLink.ts",
+      "sha256": "df0a6d33c920ffa9107662f9cf1abd507830c58f4dcd164554bdb49ee9b68edc",
+      "bytes": 954,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4066,8 +4084,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "666ccdf06ee17f10cb626d30e6bbacdabc94bd3e93857f1f7315cb5b2c8bbae4",
-      "bytes": 1517182,
+      "sha256": "72d89e18da3ea9a38e86db01b7aeb3e96d0e10e986c1176f44ff4b48d8d27703",
+      "bytes": 1520516,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4810,8 +4828,8 @@
     },
     {
       "path": "packages/client/components/i18n/errorTypes.json",
-      "sha256": "aab3b4c85303d917eea8fbb23aa603f3ab722e10068f97ea56c4810593afd7c7",
-      "bytes": 3952,
+      "sha256": "7e7ff1cd435635181d2631cc414cf683526ffdc9f0af1adaf4324c201193168b",
+      "bytes": 4017,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4828,8 +4846,8 @@
     },
     {
       "path": "packages/client/components/i18n/errors.tsx",
-      "sha256": "9d766aceef3f91b829d56c57d78b303eb59707da5d0a2402e702d662af12161f",
-      "bytes": 40164,
+      "sha256": "9c6520a2138f11a7af8a4a694951ee61a6fbab81cd216438bdcc8f775b33c578",
+      "bytes": 40459,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8049,9 +8067,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/profiles/ProfileBotAbout.dom.test.tsx",
+      "sha256": "3ef4e5e5e969b59d63da81fb8fc8a3e31f557752e25f6527ad96dc3fc1781bc6",
+      "bytes": 3117,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBotAbout.tsx",
-      "sha256": "b063e4447af822120230d9313e94747168520f4145b14aa6e68ea5187002c6f1",
-      "bytes": 4262,
+      "sha256": "673fbf38d9f04858bdd0c8025999054de2f0e99d788405a4ef3ebb3cf762c71b",
+      "bytes": 5510,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8152,8 +8176,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileSections.tsx",
-      "sha256": "191b6d6db9c4c856437efba957bbf56715712a10b3b7e74e997b791e442eae6c",
-      "bytes": 9750,
+      "sha256": "f0d5c139dec902032d257a16f04c5528f60b28111e81453a59c5bed5aa5ea335",
+      "bytes": 9794,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8412,6 +8436,12 @@
       "path": "packages/client/components/ui/components/features/profiles/nameStyles.ts",
       "sha256": "a294be1cf48e3e425ee898a0642858bc8042b02a131455fde0dde363d90998c8",
       "bytes": 2822,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/features/profiles/officialInvite.ts",
+      "sha256": "f07001b41d68fe328a5dad41b7fa8b9076ef832dcb37550912b333e825e69065",
+      "bytes": 2126,
       "category": "product-source-or-build-manifest"
     },
     {
