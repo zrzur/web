@@ -2434,14 +2434,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.dom.test.tsx",
-      "sha256": "8e7e565e2a742b0d21b9d2f44205f454c950cc09b67e29cc3e427d3cf77a69e3",
-      "bytes": 8668,
+      "sha256": "0f9184995cd7bb163d9ff24f3bca8a001619bbc4edd8ad445d09323fb2ba9fb0",
+      "bytes": 9739,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/settings/user/bots/OfficialServer.tsx",
-      "sha256": "cc268eecd0dcf42258eb278098e2a18b3a05e02225edff4c400d4c522e166c75",
-      "bytes": 15333,
+      "sha256": "936ff4c7a537e288922cc84c6da31ec162135fb6a262d00601149137f15e2d53",
+      "bytes": 19708,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4084,8 +4084,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "09e9d5b5c2060185b5821e379ee551416a4d332ab7f3cf4b95468c935bd40d28",
-      "bytes": 1520703,
+      "sha256": "f433552f5a7fdb01107f3a33385fd5334bbbc39be5e1844b66e176a6ee776c6d",
+      "bytes": 1522121,
       "category": "product-source-or-build-manifest"
     },
     {
