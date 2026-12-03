@@ -70,6 +70,16 @@ export function OfficialServer(props: {
   const [error, setError] = createSignal<string>();
 
   const me = () => client().user?.id;
+  /**
+   * The link the picked server already has, which linking replaces with
+   * the bot's name (official and partner servers keep theirs: flags 1, 4)
+   */
+  const replaced = () => {
+    const server = owned().find((s) => s.id === picked());
+    const flags = Number(server?.flags ?? 0);
+    if (!server || flags & 1 || flags & 4) return;
+    return server.vanityInvite?.code;
+  };
   /** the servers the reader owns: only those can be the official server */
   const owned = createMemo(() =>
     client()
@@ -349,6 +359,15 @@ export function OfficialServer(props: {
                   )}
                 </For>
               </Choices>
+              <Show when={replaced()}>
+                <Hint data-testid="official-replaces">
+                  <Trans>
+                    This server's current link{" "}
+                    <Code dir="ltr">{shown(replaced()!)}</Code> will be replaced
+                    by the bot's link.
+                  </Trans>
+                </Hint>
+              </Show>
               <Actions>
                 <Button
                   size="sm"
