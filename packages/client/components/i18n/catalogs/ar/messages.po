@@ -36425,4 +36425,4 @@ msgid "This server is already the official server of another bot."
 msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لبوت آخر."
 
 msgid "This server's current link <0>{0}</0> will be replaced by the bot's link."
-msgstr "سيُستبدل رابط هذا الخادم الحالي <0>{0}</0> برابط البوت."
+msgstr "سيُستبدل رابط هذا السيرفر الحالي <0>{0}</0> برابط البوت."
