@@ -503,7 +503,6 @@ const BackLink = styled("button", {
     fontWeight: 600,
     cursor: "pointer",
     _hover: { color: "var(--z-fg-primary)", background: "var(--z-hover)" },
-    "& svg": { _rtl: { transform: "scaleX(-1)" } },
   },
 });
 
