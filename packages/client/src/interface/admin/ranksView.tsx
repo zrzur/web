@@ -25,6 +25,8 @@ import { useSectionName } from "./sectionNames";
 import { GROUP_ORDER, SECTIONS, type SectionId, visibleSections } from "./sections";
 import { PersonPicker } from "./serverParts";
 import type { UserRow } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /*
  * Team and ranks (owner, 2026-12-03): how ranks are given, the rules of
@@ -307,16 +309,16 @@ function Compare(props: { ladder: LadderRank[] }) {
       <Box
         title={<Trans>Compare ranks</Trans>}
         aside={
-          <select
+          <FloatingSelect
             aria-label={t`Team`}
             data-testid="admin-compare-group"
             value={group()}
             onChange={(e) => setGroup(e.currentTarget.value as RankSection)}
           >
             <For each={SECTION_ORDER}>
-              {(s) => <option value={s}>{title(s)}</option>}
+              {(s) => <MenuItem value={s}>{title(s)}</MenuItem>}
             </For>
-          </select>
+          </FloatingSelect>
         }
       >
         <Matrix>
@@ -376,22 +378,22 @@ function Compare(props: { ladder: LadderRank[] }) {
             sees it.
           </Trans>
         </Muted>
-        <select
+        <FloatingSelect
           data-testid="admin-view-as"
           value={viewAs()}
           onChange={(e) => setViewAs(e.currentTarget.value)}
         >
-          <option value="">{t`Choose a rank`}</option>
+          <MenuItem value="">{t`Choose a rank`}</MenuItem>
           <For each={SECTION_ORDER}>
             {(s) => (
               <optgroup label={title(s)}>
                 <For each={props.ladder.filter((r) => sectionOf(r) === s)}>
-                  {(rank) => <option value={rank.key}>{rankName(rank)}</option>}
+                  {(rank) => <MenuItem value={rank.key}>{rankName(rank)}</MenuItem>}
                 </For>
               </optgroup>
             )}
           </For>
-        </select>
+        </FloatingSelect>
         <Show when={asRank()}>
           {(rank) => (
             <ViewAs data-testid="admin-view-as-menu">
@@ -591,24 +593,24 @@ function Change(
           <span>
             <Trans>Rank</Trans>
           </span>
-          <select
+          <FloatingSelect
             data-testid="admin-rank-key"
             value={rankKey()}
             onChange={(e) => setRankKey(e.currentTarget.value)}
           >
-            <option value="">{t`Choose a rank`}</option>
+            <MenuItem value="">{t`Choose a rank`}</MenuItem>
             <For each={SECTION_ORDER}>
               {(s) => (
                 <Show when={props.ladder.some((r) => sectionOf(r) === s)}>
                   <optgroup label={title(s)}>
                     <For each={props.ladder.filter((r) => sectionOf(r) === s)}>
-                      {(r) => <option value={r.key}>{rankName(r)}</option>}
+                      {(r) => <MenuItem value={r.key}>{rankName(r)}</MenuItem>}
                     </For>
                   </optgroup>
                 </Show>
               )}
             </For>
-          </select>
+          </FloatingSelect>
         </Field>
         <Show when={rank()?.class === "appointed" && give()}>
           <Muted>

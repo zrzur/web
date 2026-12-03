@@ -43,6 +43,8 @@ import {
   type VerificationEntry,
 } from "./staffApi";
 import { CategoryField } from "./usersView";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 export function BotMarks(props: { bot: BotRow }) {
   return (
@@ -147,17 +149,17 @@ function Requests(props: SectionProps) {
   return (
     <>
       <Filters>
-        <select
+        <FloatingSelect
           data-testid="admin-bot-request-status"
           value={requestStatus()}
           onChange={(e) => setRequestStatus(e.currentTarget.value)}
         >
-          <option value="Pending">{t`Waiting`}</option>
-          <option value="ChangesRequested">{t`Changes asked for`}</option>
-          <option value="Approved">{t`Approved`}</option>
-          <option value="Denied">{t`Refused`}</option>
-          <option value="all">{t`All`}</option>
-        </select>
+          <MenuItem value="Pending">{t`Waiting`}</MenuItem>
+          <MenuItem value="ChangesRequested">{t`Changes asked for`}</MenuItem>
+          <MenuItem value="Approved">{t`Approved`}</MenuItem>
+          <MenuItem value="Denied">{t`Refused`}</MenuItem>
+          <MenuItem value="all">{t`All`}</MenuItem>
+        </FloatingSelect>
       </Filters>
       <Loaded data={list}>
         {(rows) => (

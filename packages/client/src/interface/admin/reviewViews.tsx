@@ -40,6 +40,8 @@ import type {
   CreatorRecord,
   StaffApi,
 } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /** A design file, fetched with the staff session and shown from memory */
 function DesignImage(props: { staff: StaffApi; id: string; pending: boolean }) {
@@ -614,17 +616,18 @@ function AllDesigns(props: SectionProps) {
   return (
     <Stack>
       <Search placeholder={t`Design name or id`} onSearch={setSearch} />
-      <select
-        value={status()}
-        onChange={(e) => setStatus(e.currentTarget.value)}
-        style={{ "max-width": "240px" }}
-      >
-        <option value="all">{t`All`}</option>
-        <option value="Published">{L.review("Published")}</option>
-        <option value="PendingReview">{L.review("PendingReview")}</option>
-        <option value="Rejected">{L.review("Rejected")}</option>
-        <option value="Suspended">{L.review("Suspended")}</option>
-      </select>
+      <div style={{ "max-width": "240px" }}>
+        <FloatingSelect
+          value={status()}
+          onChange={(e) => setStatus(e.currentTarget.value)}
+        >
+          <MenuItem value="all">{t`All`}</MenuItem>
+          <MenuItem value="Published">{L.review("Published")}</MenuItem>
+          <MenuItem value="PendingReview">{L.review("PendingReview")}</MenuItem>
+          <MenuItem value="Rejected">{L.review("Rejected")}</MenuItem>
+          <MenuItem value="Suspended">{L.review("Suspended")}</MenuItem>
+        </FloatingSelect>
+      </div>
       <Loaded data={list}>
         {(rows) => (
           <Show

@@ -19,6 +19,8 @@ import {
 import { sessionEnded } from "./adminApi";
 import { Box, CopyId, Page } from "./page";
 import type { DataCollection, DataDocument } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /*
  * The owner's data browser (owner, 2026-12-03): every collection of the
@@ -194,14 +196,14 @@ function ListPage(props: SectionProps & { collection: string }) {
               setFilter(value().trim() ? { field: f, value: value().trim() } : undefined);
             }}
           >
-            <select
+            <FloatingSelect
               aria-label={t`Field`}
               data-testid="admin-data-field"
               value={field() || filters()[0]}
               onChange={(e) => setField(e.currentTarget.value)}
             >
-              <For each={filters()}>{(f) => <option value={f}>{f}</option>}</For>
-            </select>
+              <For each={filters()}>{(f) => <MenuItem value={f}>{f}</MenuItem>}</For>
+            </FloatingSelect>
             <input
               type="search"
               dir="auto"
@@ -505,7 +507,7 @@ function DocumentPage(props: SectionProps & { collection: string; id: string }) 
                               />
                             }
                           >
-                            <select
+                            <FloatingSelect
                               data-path={leaf.path}
                               value={changed()[leaf.path] ?? String(leaf.value)}
                               onChange={(e) => {
@@ -516,9 +518,9 @@ function DocumentPage(props: SectionProps & { collection: string; id: string }) 
                                 setChanged(next);
                               }}
                             >
-                              <option value="true">true</option>
-                              <option value="false">false</option>
-                            </select>
+                              <MenuItem value="true">true</MenuItem>
+                              <MenuItem value="false">false</MenuItem>
+                            </FloatingSelect>
                           </Show>
                         </Show>
                         <Show when={editing() && leaf.editable}>
@@ -587,7 +589,12 @@ const FilterRow = styled("form", {
     display: "flex",
     flexWrap: "wrap",
     gap: "8px",
-    "& select, & input": {
+    "& > div:has(> button[aria-haspopup=menu])": {
+      width: "auto",
+      flex: "0 1 220px",
+      minWidth: "160px",
+    },
+    "& input": {
       padding: "8px 10px",
       borderRadius: "9px",
       border: "1px solid var(--z-border-subtle)",
@@ -595,9 +602,10 @@ const FilterRow = styled("form", {
       color: "var(--z-fg-primary)",
       font: "inherit",
       fontSize: "14px",
+      flex: 1,
+      minWidth: "200px",
     },
-    "& input": { flex: 1, minWidth: "200px" },
-    "& button": {
+    "& > button": {
       display: "inline-flex",
       alignItems: "center",
       gap: "6px",

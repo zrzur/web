@@ -58,6 +58,8 @@ import {
   type TicketPriority,
   type TicketStatus,
 } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 type TicketTab =
   | "waiting"
@@ -215,18 +217,18 @@ function TicketQueue(props: SectionProps) {
             onInput={(e) => !e.currentTarget.value && setSearch("")}
           />
         </SearchInput>
-        <select
+        <FloatingSelect
           aria-label={t`Kind`}
           data-testid="admin-ticket-category"
           value={category()}
           onChange={(e) => setCategory(e.currentTarget.value)}
         >
-          <option value="">{t`Every kind`}</option>
+          <MenuItem value="">{t`Every kind`}</MenuItem>
           <For each={TICKET_CATEGORIES}>
-            {(k) => <option value={k}>{L.ticketCategory(k)}</option>}
+            {(k) => <MenuItem value={k}>{L.ticketCategory(k)}</MenuItem>}
           </For>
-        </select>
-        <select
+        </FloatingSelect>
+        <FloatingSelect
           aria-label={t`Priority`}
           data-testid="admin-ticket-priority-filter"
           value={priority()}
@@ -234,11 +236,11 @@ function TicketQueue(props: SectionProps) {
             setPriority(e.currentTarget.value as TicketPriority | "")
           }
         >
-          <option value="">{t`Every priority`}</option>
+          <MenuItem value="">{t`Every priority`}</MenuItem>
           <For each={TICKET_PRIORITIES}>
-            {(p) => <option value={p}>{priorityName(p)}</option>}
+            {(p) => <MenuItem value={p}>{priorityName(p)}</MenuItem>}
           </For>
-        </select>
+        </FloatingSelect>
       </Filters>
       <Loaded data={list}>
         {() => (
@@ -678,7 +680,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         <Trans>Staff note</Trans>
                       </button>
                       <Show when={replies.latest?.length}>
-                        <select
+                        <FloatingSelect
                           aria-label={t`Insert a saved reply`}
                           data-testid="admin-ticket-insert-reply"
                           value=""
@@ -686,7 +688,6 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                             const reply = replies.latest?.find(
                               (r) => r.id === e.currentTarget.value,
                             );
-                            e.currentTarget.value = "";
                             if (reply)
                               setDraft(
                                 draft().trim()
@@ -695,11 +696,11 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                               );
                           }}
                         >
-                          <option value="">{t`Saved replies…`}</option>
+                          <MenuItem value="">{t`Saved replies…`}</MenuItem>
                           <For each={replies.latest}>
-                            {(r) => <option value={r.id}>{r.title}</option>}
+                            {(r) => <MenuItem value={r.id}>{r.title}</MenuItem>}
                           </For>
-                        </select>
+                        </FloatingSelect>
                       </Show>
                     </div>
                     <textarea
@@ -831,7 +832,7 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                     <span>
                       <Trans>Priority</Trans>
                     </span>
-                    <select
+                    <FloatingSelect
                       data-testid="admin-ticket-priority"
                       value={item().priority ?? "Normal"}
                       onChange={(e) => {
@@ -841,15 +842,15 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       }}
                     >
                       <For each={TICKET_PRIORITIES}>
-                        {(p) => <option value={p}>{priorityName(p)}</option>}
+                        {(p) => <MenuItem value={p}>{priorityName(p)}</MenuItem>}
                       </For>
-                    </select>
+                    </FloatingSelect>
                   </Field>
                   <Field>
                     <span>
                       <Trans>Kind</Trans>
                     </span>
-                    <select
+                    <FloatingSelect
                       data-testid="admin-ticket-kind"
                       value={item().category}
                       onChange={(e) => {
@@ -859,9 +860,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       }}
                     >
                       <For each={TICKET_CATEGORIES}>
-                        {(k) => <option value={k}>{L.ticketCategory(k)}</option>}
+                        {(k) => <MenuItem value={k}>{L.ticketCategory(k)}</MenuItem>}
                       </For>
-                    </select>
+                    </FloatingSelect>
                   </Field>
                 </Show>
               </Box>
@@ -1216,7 +1217,7 @@ const Composer = styled("div", {
       display: "flex",
       alignItems: "center",
       gap: "4px",
-      "& button": {
+      "& > button": {
         padding: "6px 12px",
         borderRadius: "8px",
         border: "none",
@@ -1226,17 +1227,14 @@ const Composer = styled("div", {
         cursor: "pointer",
         _hover: { color: "var(--z-fg-primary)" },
       },
-      "& button[aria-selected=true]": {
+      "& > button[aria-selected=true]": {
         background: "var(--z-bg-raised)",
         color: "var(--z-fg-primary)",
       },
-      "& select": {
+      "& > div:has(> button[aria-haspopup=menu])": {
         marginInlineStart: "auto",
-        padding: "6px 10px",
-        borderRadius: "8px",
-        border: "1px solid var(--z-border-subtle)",
-        background: "var(--z-bg-raised)",
-        color: "var(--z-fg-primary)",
+        width: "auto",
+        minWidth: "180px",
       },
     },
     "& textarea": {

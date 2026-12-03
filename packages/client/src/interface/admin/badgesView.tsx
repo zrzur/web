@@ -39,6 +39,8 @@ import type {
   BadgeRequest,
   CommunityCheck,
 } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 type Tab = "applications" | "requests" | "community" | "catalogue";
 
@@ -142,26 +144,27 @@ function Applications(props: SectionProps) {
             <span>
               <Trans>Reasons (1 to 5)</Trans>
             </span>
-            <select
-              multiple
-              size={Math.min(a.reason_codes.length, 8)}
-              data-testid="admin-application-reasons"
-              onChange={(e) =>
-                setReasons(
-                  Array.from(e.currentTarget.selectedOptions).map(
-                    (o) => o.value,
-                  ),
-                )
-              }
-            >
+            <ReasonList data-testid="admin-application-reasons">
               <For each={a.reason_codes}>
                 {(code) => (
-                  <option value={code} selected={reasons().includes(code)}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      value={code}
+                      checked={reasons().includes(code)}
+                      onChange={(e) =>
+                        setReasons(
+                          e.currentTarget.checked
+                            ? [...reasons(), code]
+                            : reasons().filter((r) => r !== code),
+                        )
+                      }
+                    />
                     {code.replaceAll("_", " ")}
-                  </option>
+                  </label>
                 )}
               </For>
-            </select>
+            </ReasonList>
           </Field>
           <Field>
             <span>
@@ -189,17 +192,18 @@ function Applications(props: SectionProps) {
   return (
     <Stack>
       <Show when={!openId()}>
-      <select
-        value={status()}
-        onChange={(e) => setStatus(e.currentTarget.value)}
-        style={{ "max-width": "240px" }}
-      >
-        <option value="">{t`Waiting for the team`}</option>
-        <option value="InReview">{L.review("InReview")}</option>
-        <option value="MoreInfo">{L.review("MoreInfo")}</option>
-        <option value="Approved">{L.review("Approved")}</option>
-        <option value="Refused">{L.review("Refused")}</option>
-      </select>
+      <div style={{ "max-width": "240px" }}>
+        <FloatingSelect
+          value={status()}
+          onChange={(e) => setStatus(e.currentTarget.value)}
+        >
+          <MenuItem value="">{t`Waiting for the team`}</MenuItem>
+          <MenuItem value="InReview">{L.review("InReview")}</MenuItem>
+          <MenuItem value="MoreInfo">{L.review("MoreInfo")}</MenuItem>
+          <MenuItem value="Approved">{L.review("Approved")}</MenuItem>
+          <MenuItem value="Refused">{L.review("Refused")}</MenuItem>
+        </FloatingSelect>
+      </div>
       </Show>
       <actions.Done />
       <Show when={!openId()}>
@@ -881,6 +885,23 @@ const Card2 = styled("div", {
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
       color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const ReasonList = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    maxHeight: "220px",
+    overflowY: "auto",
+    "& label": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      fontSize: "14px",
+      cursor: "pointer",
     },
   },
 });

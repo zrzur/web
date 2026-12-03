@@ -23,6 +23,8 @@ import { Policies } from "./manageViews";
 import { Ago, Box, Columns, CopyId, Facts, Page, Table, TableBox } from "./page";
 import { Field } from "./parts";
 import type { Langs, Notice } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const LANGS = ["ar", "en", "de"] as const;
 type Lang = (typeof LANGS)[number];
@@ -428,11 +430,11 @@ function Composer(props: SectionProps) {
               <span>
                 <Trans>Kind</Trans>
               </span>
-              <select value={tone()} onChange={(e) => setTone(e.currentTarget.value as Notice["tone"])}>
-                <option value="info">{t`Information`}</option>
-                <option value="warning">{t`Warning`}</option>
-                <option value="important">{t`Important`}</option>
-              </select>
+              <FloatingSelect value={tone()} onChange={(e) => setTone(e.currentTarget.value as Notice["tone"])}>
+                <MenuItem value="info">{t`Information`}</MenuItem>
+                <MenuItem value="warning">{t`Warning`}</MenuItem>
+                <MenuItem value="important">{t`Important`}</MenuItem>
+              </FloatingSelect>
             </Field>
             <Field>
               <span>

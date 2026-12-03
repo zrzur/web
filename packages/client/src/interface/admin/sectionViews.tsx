@@ -22,6 +22,8 @@ import {
   ErrorLine,
   Field,
 } from "./parts";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /** Settings: who the panel opens for (the owner and the founder only) */
 export function GateSection(props: SectionProps) {
@@ -115,15 +117,15 @@ export function GateSection(props: SectionProps) {
             <span>
               <Trans>Open to</Trans>
             </span>
-            <select
+            <FloatingSelect
               data-testid="admin-gate-level"
               value={String(currentLevel())}
               onChange={(e) => setLevel(Number(e.currentTarget.value))}
             >
               <For each={[0, 1, 2, 3, 4, 5]}>
-                {(value) => <option value={value}>{levelName(value)}</option>}
+                {(value) => <MenuItem value={String(value)}>{levelName(value)}</MenuItem>}
               </For>
-            </select>
+            </FloatingSelect>
           </Field>
           <Show when={currentLevel() > 1}>
             <Department>

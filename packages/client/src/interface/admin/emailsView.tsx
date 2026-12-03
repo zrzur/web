@@ -19,6 +19,8 @@ import {
 } from "./kit";
 import { Ago, Box, Facts, Page, Table, TableBox } from "./page";
 import type { EmailKind, EmailLogEntry, EmailTemplate } from "./staffApi";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const KINDS: EmailKind[] = [
   "verify",
@@ -320,15 +322,15 @@ function SentLog(props: SectionProps) {
   return (
     <>
       <Filters>
-        <select
+        <FloatingSelect
           aria-label={t`Kind`}
           data-testid="admin-email-kind"
           value={kind()}
           onChange={(e) => setKind(e.currentTarget.value as EmailKind | "")}
         >
-          <option value="">{t`Every kind`}</option>
-          <For each={KINDS}>{(k) => <option value={k}>{K.name(k)}</option>}</For>
-        </select>
+          <MenuItem value="">{t`Every kind`}</MenuItem>
+          <For each={KINDS}>{(k) => <MenuItem value={k}>{K.name(k)}</MenuItem>}</For>
+        </FloatingSelect>
         <Muted>
           <Trans>
             Kept for 90 days. Addresses are partly hidden; what the email

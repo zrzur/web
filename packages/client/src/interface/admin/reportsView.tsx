@@ -35,6 +35,8 @@ import {
   WORD_CATEGORIES,
 } from "./staffApi";
 import { CategoryField } from "./usersView";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const OPEN = "Submitted,Queued,UnderReview,MoreInfoRequired,Escalated";
 const DECIDED =
@@ -190,7 +192,7 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
             <span>
               <Trans>Decision</Trans>
             </span>
-            <select
+            <FloatingSelect
               data-testid="admin-action-kind"
               value={kind()}
               onChange={(e) =>
@@ -198,9 +200,9 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
               }
             >
               <For each={kinds}>
-                {(k) => <option value={k}>{L.actionKind(k)}</option>}
+                {(k) => <MenuItem value={k}>{L.actionKind(k)}</MenuItem>}
               </For>
-            </select>
+            </FloatingSelect>
           </Field>
           <CategoryField value={category()} onChange={setCategory} />
           <Show when={kind() === "SuspendAccount"}>
@@ -566,15 +568,15 @@ function Appeals(props: SectionProps) {
   return (
     <Stack>
       <Filters>
-        <select
+        <FloatingSelect
           value={status()}
           onChange={(e) =>
             setStatus(e.currentTarget.value as "Pending" | "all")
           }
         >
-          <option value="Pending">{t`Waiting`}</option>
-          <option value="all">{t`All`}</option>
-        </select>
+          <MenuItem value="Pending">{t`Waiting`}</MenuItem>
+          <MenuItem value="all">{t`All`}</MenuItem>
+        </FloatingSelect>
       </Filters>
       <actions.Done />
       <Loaded data={list}>
@@ -709,16 +711,16 @@ function Words(props: SectionProps) {
               value={pattern()}
               onInput={(e) => setPattern(e.currentTarget.value)}
             />
-            <select
+            <FloatingSelect
               value={category()}
               onChange={(e) =>
                 setCategory(e.currentTarget.value as WordCategory)
               }
             >
               <For each={WORD_CATEGORIES}>
-                {(c) => <option value={c}>{L.wordCategory(c)}</option>}
+                {(c) => <MenuItem value={c}>{L.wordCategory(c)}</MenuItem>}
               </For>
-            </select>
+            </FloatingSelect>
             <label>
               <input
                 type="checkbox"

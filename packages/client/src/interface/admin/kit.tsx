@@ -685,12 +685,11 @@ export const Filters = styled("div", {
     flexWrap: "wrap",
     gap: "8px",
     alignItems: "center",
-    "& select": {
-      padding: "8px 10px",
-      borderRadius: "10px",
-      border: "1px solid var(--z-border-subtle)",
-      background: "var(--z-bg-raised)",
-      color: "var(--z-fg-primary)",
+    // a FloatingSelect fills its row by default: here it sits beside the rest
+    "& > div:has(> button[aria-haspopup=menu])": {
+      width: "auto",
+      flex: "0 1 220px",
+      minWidth: "160px",
     },
   },
 });
