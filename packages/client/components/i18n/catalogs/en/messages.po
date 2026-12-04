@@ -36320,3 +36320,392 @@ msgstr "Lower: your connection can't take the full quality right now, so the ser
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
 msgstr "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "(deleted channel)"
+msgstr "(deleted channel)"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "(no name)"
+msgstr "(no name)"
+
+#. placeholder {0}: num(d.server?.members ?? 0)
+#: src/interface/admin/discoverView.tsx
+msgid "{0} members"
+msgstr "{0} members"
+
+#. placeholder {0}: used().text
+#. placeholder {1}: LIMITS.text
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "{0} of {1} characters"
+msgstr "{0} of {1} characters"
+
+#. placeholder {0}: used().components
+#. placeholder {1}: LIMITS.components
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "{0} of {1} parts used"
+msgstr "{0} of {1} parts used"
+
+#. placeholder {0}: used().rows
+#. placeholder {1}: LIMITS.rows
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "{0} of {1} rows of controls"
+msgstr "{0} of {1} rows of controls"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A button beside it instead of a picture"
+msgstr "A button beside it instead of a picture"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "A designed message"
+msgstr "A designed message"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A link button needs an address starting with https://"
+msgstr "A link button needs an address starting with https://"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A menu or row of buttons is empty."
+msgstr "A menu or row of buttons is empty."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A message holds one menu."
+msgstr "A message holds one menu."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket."
+msgstr "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A picture block needs at least one picture address."
+msgstr "A picture block needs at least one picture address."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "A text block is empty."
+msgstr "A text block is empty."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Add a block or start from a template."
+msgstr "Add a block or start from a template."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Add a button or a menu that opens a ticket."
+msgstr "Add a button or a menu that opens a ticket."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Add a picture"
+msgstr "Add a picture"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Add at least one block."
+msgstr "Add at least one block."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "As members will see it"
+msgstr "As members will see it"
+
+#: src/interface/admin/usersView.tsx
+msgid "Badge"
+msgstr "Badge"
+
+#. placeholder {0}: i + 1
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Button {0}"
+msgstr "Button {0}"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Card with a menu"
+msgstr "Card with a menu"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Card with buttons"
+msgstr "Card with buttons"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Channel to post it in"
+msgstr "Channel to post it in"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Choices (each does that action in the ticket)"
+msgstr "Choices (each does that action in the ticket)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Choices (each opens a ticket of that kind)"
+msgstr "Choices (each opens a ticket of that kind)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Choose what it is about and a private channel opens between you and our team."
+msgstr "Choose what it is about and a private channel opens between you and our team."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Colour of the strip"
+msgstr "Colour of the strip"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Colour strip"
+msgstr "Colour strip"
+
+#: src/interface/developers/docs/DocsPortal.tsx
+msgid "Commands and interactions"
+msgstr "Commands and interactions"
+
+#. placeholder {0}: panel.name
+#. placeholder {1}: channelName(panel.channel)
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Delete “{0}” and its message in #{1}? Open tickets stay."
+msgstr "Delete “{0}” and its message in #{1}? Open tickets stay."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Delete panel"
+msgstr "Delete panel"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+msgstr "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Edit panel"
+msgstr "Edit panel"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Every button needs words or an emoji."
+msgstr "Every button needs words or an emoji."
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Every ticket"
+msgstr "Every ticket"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Featured"
+msgstr "Featured"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Fill in when sent (click, then it goes where you type):"
+msgstr "Fill in when sent (click, then it goes where you type):"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "First message"
+msgstr "First message"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "For"
+msgstr "For"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Green"
+msgstr "Green"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Grey"
+msgstr "Grey"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Its own message"
+msgstr "Its own message"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Large space"
+msgstr "Large space"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Line"
+msgstr "Line"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Line under it (optional)"
+msgstr "Line under it (optional)"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Line under it in a menu (optional)"
+msgstr "Line under it in a menu (optional)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Main"
+msgstr "Main"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Mine"
+msgstr "Mine"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Name (only managers see it)"
+msgstr "Name (only managers see it)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Need help?"
+msgstr "Need help?"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "New panel"
+msgstr "New panel"
+
+#. placeholder {0}: item().pending!.revision
+#: src/interface/admin/reviewViews.tsx
+msgid "New version {0}"
+msgstr "New version {0}"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "No panels yet."
+msgstr "No panels yet."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Notices"
+msgstr "Notices"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Off: the plain message from Settings."
+msgstr "Off: the plain message from Settings."
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Off: tickets of this kind get the message for every ticket."
+msgstr "Off: tickets of this kind get the message for every ticket."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Open a ticket (member picks)"
+msgstr "Open a ticket (member picks)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Open a website"
+msgstr "Open a website"
+
+#. placeholder {0}: kind.name || kind.id
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Open: {0}"
+msgstr "Open: {0}"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Panels"
+msgstr "Panels"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Picture address"
+msgstr "Picture address"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Picture beside it (address, optional)"
+msgstr "Picture beside it (address, optional)"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Pictures"
+msgstr "Pictures"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Pictures are shown from their address: use an https link to an image (png, jpg, gif, webp)."
+msgstr "Pictures are shown from their address: use an https link to an image (png, jpg, gif, webp)."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Plain"
+msgstr "Plain"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Plain text above (optional, mentions work here)"
+msgstr "Plain text above (optional, mentions work here)"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Post the panel"
+msgstr "Post the panel"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Questions, problems with your account…"
+msgstr "Questions, problems with your account…"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Red"
+msgstr "Red"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Redo"
+msgstr "Redo"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Revision"
+msgstr "Revision"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Save and update the message"
+msgstr "Save and update the message"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Save your kinds of ticket first: a panel opens the kinds the server has saved."
+msgstr "Save your kinds of ticket first: a panel opens the kinds the server has saved."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Show a line"
+msgstr "Show a line"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Small space"
+msgstr "Small space"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Space"
+msgstr "Space"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Start from a template…"
+msgstr "Start from a template…"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Text and picture"
+msgstr "Text and picture"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Text block"
+msgstr "Text block"
+
+#. placeholder {0}: "{ticket.number}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Ticket {0}"
+msgstr "Ticket {0}"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Ticket actions"
+msgstr "Ticket actions"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Too many blocks: at most 40, and 5 rows of buttons or menus."
+msgstr "Too many blocks: at most 40, and 5 rows of buttons or menus."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Too much text for one message."
+msgstr "Too much text for one message."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Website address"
+msgstr "Website address"
+
+#. placeholder {0}: "{user}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Welcome {0}! Tell us what you need and the team will answer here."
+msgstr "Welcome {0}! Tell us what you need and the team will answer here."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "What it does"
+msgstr "What it does"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Words"
+msgstr "Words"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Words in the closed menu"
+msgstr "Words in the closed menu"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Words on the button"
+msgstr "Words on the button"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Write here"
+msgstr "Write here"

@@ -93,9 +93,13 @@ export const VARIABLES: Record<Place, string[]> = {
 };
 
 /** Made-up values for the preview */
-export function sampleValues(serverName: string): Record<string, string> {
+export function sampleValues(
+  serverName: string,
+  /** The editor's own id: `{user}` shows as a mention of them */
+  me?: string,
+): Record<string, string> {
   return {
-    user: "@Sara",
+    user: me ? `<@${me}>` : "@Sara",
     "user.name": "Sara",
     server: serverName,
     "server.name": serverName,

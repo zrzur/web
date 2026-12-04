@@ -411,7 +411,12 @@ function ComponentView(props: {
                     target="_blank"
                     rel="noopener noreferrer nofollow"
                     aria-disabled={button().disabled}
-                    onClick={(event) => warnBeforeLeaving(event, url())}
+                    onClick={(event) =>
+                      // an editor's preview goes nowhere
+                      props.preview
+                        ? event.preventDefault()
+                        : warnBeforeLeaving(event, url())
+                    }
                   >
                     <ButtonContent
                       emoji={button().emoji}

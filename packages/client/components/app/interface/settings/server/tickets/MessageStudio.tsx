@@ -15,6 +15,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import {
   Avatar,
@@ -147,11 +148,11 @@ export function MessageStudio(props: {
     panelBody: t`Choose what it is about and a private channel opens between you and our team.`,
     panelPick: t`What is it about?`,
     openButton: t`Open a ticket`,
-    welcomeTitle: t`Ticket {ticket.number}`,
-    welcomeBody: t`Welcome {user}! Tell us what you need and the team will answer here.`,
+    welcomeTitle: t`Ticket ${"{ticket.number}"}`,
+    welcomeBody: t`Welcome ${"{user}"}! Tell us what you need and the team will answer here.`,
     actionsPick: t`Ticket actions`,
     close: t`Close`,
-    claim: t`Take`,
+    claim: t`Take ticket`,
     transcript: t`Save the conversation`,
   });
   const starts = createMemo(() =>
@@ -183,7 +184,8 @@ export function MessageStudio(props: {
   );
 
   // the preview: as members will see it, with made-up values filled in
-  const sample = () => sampleValues(props.server.name);
+  const client = useClient();
+  const sample = () => sampleValues(props.server.name, client().user?.id);
   const preview = createMemo(() =>
     fillBlocks(clean(props.value.components), sample()),
   );
@@ -231,7 +233,7 @@ export function MessageStudio(props: {
               ? kindsMenu(props.kinds, t`What is it about?`)
               : actionsMenu(t`Ticket actions`, {
                   close: t`Close`,
-                  claim: t`Take`,
+                  claim: t`Take ticket`,
                   transcript: t`Save the conversation`,
                 }),
           ],
@@ -261,7 +263,7 @@ export function MessageStudio(props: {
     (
       [
         ["Container", t`Card`, "squares-four"],
-        ["Text", t`Text`, "text-t"],
+        ["Text", t`Text block`, "text-t"],
         ["Section", t`Text and picture`, "image"],
         ["Gallery", t`Pictures`, "image"],
         ["Separator", t`Line`, "minus"],
@@ -834,7 +836,7 @@ export function MessageStudio(props: {
             description: kind.description,
           }))
         : [
-            { value: "claim", label: t`Take`, emoji: "🙋", description: undefined },
+            { value: "claim", label: t`Take ticket`, emoji: "🙋", description: undefined },
             { value: "transcript", label: t`Save the conversation`, emoji: "📄", description: undefined },
             { value: "close", label: t`Close`, emoji: "🔒", description: undefined },
           ];
@@ -1001,15 +1003,19 @@ export function MessageStudio(props: {
         >
           <Icon name="arrow-clockwise" size={18} />
         </Tool>
+      </Toolbar>
+      <Meters>
         <Meter data-over={used().components > LIMITS.components ? "" : undefined}>
-          {used().components}/{LIMITS.components} <Trans>blocks</Trans>
+          {t`${used().components} of ${LIMITS.components} parts used`}
         </Meter>
         <Meter data-over={used().rows > LIMITS.rows ? "" : undefined}>
-          {used().rows}/{LIMITS.rows} <Trans>rows</Trans>
+          {t`${used().rows} of ${LIMITS.rows} rows of controls`}
         </Meter>
         <Meter data-over={used().text > LIMITS.text ? "" : undefined}>
-          {used().text}/{LIMITS.text} <Trans>letters</Trans>
+          {t`${used().text} of ${LIMITS.text} characters`}
         </Meter>
+      </Meters>
+      <Toolbar>
         <Show when={!wide()}>
           <ViewSwitch>
             <Segmented
@@ -1124,7 +1130,7 @@ export function MessageStudio(props: {
       case "Container":
         return t`Card`;
       case "Text":
-        return t`Text`;
+        return t`Text block`;
       case "Section":
         return t`Text and picture`;
       case "Gallery":
@@ -1183,11 +1189,19 @@ const Toolbar = styled("div", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
-    "& > :first-child": { minWidth: "200px", flex: "0 1 260px" },
+    "&:empty": { display: "none" },
+    "& > :first-child": { minWidth: 0, flex: "1 1 200px", maxWidth: "320px" },
+    _phone: { "& > :first-child": { maxWidth: "none" } },
   },
 });
 
-const ViewSwitch = styled("div", { base: { marginInlineStart: "auto" } });
+const ViewSwitch = styled("div", {
+  base: { marginInlineStart: "auto", _phone: { width: "100%" } },
+});
+
+const Meters = styled("div", {
+  base: { display: "flex", flexWrap: "wrap", gap: "6px" },
+});
 
 const Meter = styled("span", {
   base: {
