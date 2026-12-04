@@ -23,6 +23,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { liftScope } from "@revolt/ui/components/utils/touchLift";
 
+import { isIgnored } from "@revolt/client/ignored";
 import { serverForumsUnread } from "../../channels/forum/unread";
 import { keepEntries } from "./keepEntries";
 import { RailEntry, createRailDrag } from "./railDrag";
@@ -118,8 +119,9 @@ export const ServerList = (props: Props) => {
   createKeybind(KeybindAction.NAVIGATION_SERVER_DOWN, () => navigateServer(1));
 
   const homeNotifications = createMemo(() => {
-    return client().users.filter((user) => user.relationship === "Incoming")
-      .length;
+    return client().users.filter(
+      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
+    ).length;
   });
 
   let rail!: HTMLDivElement;

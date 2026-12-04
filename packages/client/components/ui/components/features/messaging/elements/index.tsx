@@ -1,5 +1,6 @@
 export { Attachment } from "./Attachment";
 export { BlockedMessage } from "./BlockedMessage";
+export { IgnoredMessage } from "./IgnoredMessage";
 export { MessageContainer } from "./Container";
 export { ConversationStart } from "./ConversationStart";
 export { Embed } from "./Embed";

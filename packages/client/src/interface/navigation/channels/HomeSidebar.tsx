@@ -41,6 +41,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { eventsEnabled } from "../../events/EventsLink";
 
+import { isIgnored } from "@revolt/client/ignored";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
 import { SidebarBase } from "./common";
 
@@ -103,8 +104,9 @@ const HomeSidebarWide = (props: Props) => {
   let scrollTargetElement!: HTMLDivElement;
 
   const pendingRequests = createMemo(() => {
-    return client().users.filter((user) => user.relationship === "Incoming")
-      .length;
+    return client().users.filter(
+      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
+    ).length;
   });
 
   return (

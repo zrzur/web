@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { useClient } from "@revolt/client";
+import { isIgnored, toggleIgnore } from "@revolt/client/ignored";
 import { useModals } from "@revolt/modal";
 import { useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -17,6 +18,7 @@ import {
 } from "./ContextMenu";
 
 import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
+import { NotificationContextMenu } from "./shared/NotificationContextMenu";
 
 // bot commands in the menu: loaded when a menu first opens, not with the app
 const AppsSubMenu = lazyRetry(
@@ -24,7 +26,6 @@ const AppsSubMenu = lazyRetry(
     import("./shared/AppsSubMenu").then((m) => ({ default: m.AppsSubMenu })),
   () => null,
 );
-import { NotificationContextMenu } from "./shared/NotificationContextMenu";
 
 /**
  * Context menu for users
@@ -241,6 +242,13 @@ export function UserContextMenu(props: {
    */
   function removeFriend() {
     props.user.removeFriend();
+  }
+
+  /**
+   * Ignore user, or stop ignoring them
+   */
+  function ignoreUser() {
+    toggleIgnore(client(), props.user.id).catch(showError);
   }
 
   /**
@@ -782,6 +790,23 @@ export function UserContextMenu(props: {
             <Trans>Remove friend</Trans>
           </ContextMenuButton>
         </Show>
+        <ContextMenuButton
+          symbol={
+            <IconSlot>
+              <Symbol size={16}>
+                {isIgnored(props.user.id) ? "visibility" : "visibility_off"}
+              </Symbol>
+            </IconSlot>
+          }
+          onClick={ignoreUser}
+          data-testid="ignore-user"
+        >
+          {isIgnored(props.user.id) ? (
+            <Trans>Stop ignoring</Trans>
+          ) : (
+            <Trans>Ignore</Trans>
+          )}
+        </ContextMenuButton>
         <Show when={props.user.relationship !== "Blocked"}>
           <ContextMenuButton
             symbol={

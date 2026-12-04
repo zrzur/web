@@ -51,9 +51,9 @@ import pkg from "../../../../../../package.json";
 import { SettingsConfiguration } from ".";
 import { SettingsTabs } from "./SettingsTabs";
 import { AccountCard, BackCard } from "./user/_AccountCard";
-import { adminEntryShown } from "./user/adminEntry";
 import { MyAccount } from "./user/Account";
 import { ActivitySettings } from "./user/activity/ActivitySettings";
+import { adminEntryShown } from "./user/adminEntry";
 import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
 import { BugReportForm } from "./user/badges/BugReportDialog";
@@ -61,6 +61,7 @@ import { MyBadges } from "./user/badges/MyBadges";
 import { ConnectedApps } from "./user/ConnectedApps";
 import { Connections } from "./user/connections/Connections";
 import { Feedback } from "./user/Feedback";
+import { IgnoredUsers } from "./user/IgnoredUsers";
 import { KeybindsSettings } from "./user/Keybinds";
 import { LanguageSettings } from "./user/Language";
 import { MyData } from "./user/myData/MyData";
@@ -157,6 +158,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         );
       case "privacy":
         return <PrivacySettings />;
+      case "ignored":
+        return <IgnoredUsers />;
       case "sessions":
         return <Sessions />;
       case "connected-apps":
@@ -390,6 +393,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               id: "privacy",
               icon: <Icon name="lock-simple" size={20} />,
               title: <Trans>Privacy</Trans>,
+            },
+            {
+              // the people you ignore (client/ignored.ts)
+              id: "ignored",
+              icon: <Icon name="eye-slash" size={20} />,
+              title: <Trans>Ignored</Trans>,
             },
             {
               // a tab of Profile

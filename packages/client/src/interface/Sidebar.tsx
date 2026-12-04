@@ -26,6 +26,7 @@ import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 
+import { isIgnored } from "@revolt/client/ignored";
 import { pendingUpdate } from "../serviceWorkerInterface";
 import { HomeSidebar, ServerList, ServerSidebar } from "./navigation";
 import { MentionsHost } from "./navigation/MentionsPanel";
@@ -149,7 +150,7 @@ export const Sidebar = (props: {
       (channel) => !state.notifications.isMuted(channel),
     ).length;
     const requests = client().users.filter(
-      (user) => user.relationship === "Incoming",
+      (user) => user.relationship === "Incoming" && !isIgnored(user.id),
     ).length;
     const mentions = client()
       .channels.filter(

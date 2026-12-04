@@ -1,4 +1,5 @@
 export { BlockedMessage } from "./elements/BlockedMessage";
+export { IgnoredMessage } from "./elements/IgnoredMessage";
 export { ConversationStart } from "./elements/ConversationStart";
 export { MessageDivider } from "./elements/MessageDivider";
 

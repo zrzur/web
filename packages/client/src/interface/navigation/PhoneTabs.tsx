@@ -11,6 +11,7 @@ import { useLocation, useParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui";
 
+import { isIgnored } from "@revolt/client/ignored";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 import { pendingUpdate } from "../../serviceWorkerInterface";
 import { openMentions } from "./MentionsPanel";
@@ -66,8 +67,9 @@ export function PhoneTabs(props: { page?: boolean }) {
   // bar is the one place for counts on phones (the notifications page
   // that this button opens lists them)
   const friendRequests = () =>
-    client().users.filter((person) => person.relationship === "Incoming")
-      .length;
+    client().users.filter(
+      (person) => person.relationship === "Incoming" && !isIgnored(person.id),
+    ).length;
   const waiting = () => unreadMentions() + friendRequests();
 
   const unreadMessages = () =>
