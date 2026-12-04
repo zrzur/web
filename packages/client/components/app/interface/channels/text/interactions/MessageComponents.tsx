@@ -186,9 +186,13 @@ function BlockView(props: { block: ComponentBlock; context: Context }) {
       messageId={props.context.messageId}
       serverId={props.context.serverId}
       preview={props.context.preview}
-      // the server's own message (a ticket panel or welcome): its ticket
-      // buttons work in the app itself, no bot is asked
-      native={props.context.message?.authorId === SYSTEM_AUTHOR}
+      // the server's own message (a ticket panel or welcome), or a bot's
+      // with ticket buttons (`zt:`): those work in the app itself, no bot
+      // is asked; the server checks who may do what
+      native={
+        props.context.message?.authorId === SYSTEM_AUTHOR ||
+        !!props.context.message?.author?.bot
+      }
     />
   );
 

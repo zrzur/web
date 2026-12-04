@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { For, Show, createResource } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -13,6 +13,9 @@ import {
   Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { useClient } from "@revolt/client";
+
+import { fetchAllMembers } from "../members/fetchMemberPage";
 
 type RulesDraft = {
   name_format: string;
@@ -23,6 +26,8 @@ type RulesDraft = {
   log_channel: string;
   staff_close_only: boolean;
   no_rating: boolean;
+  /** The bot connected to tickets; empty: none */
+  bot: string;
 };
 
 /** A ticket channel's name as the server makes it (tickets.rs format_name) */
@@ -69,6 +74,19 @@ export function TicketRules<D extends RulesDraft>(props: {
       nameField?.setSelectionRange(at + part.length, at + part.length);
     });
   };
+
+  // the server's bots, for the ticket bot
+  const client = useClient();
+  const [bots] = createResource(
+    () => props.server.id,
+    async () =>
+      (await fetchAllMembers(client(), props.server))
+        .filter((member) => member.user?.bot)
+        .map((member) => ({
+          id: member.id.user,
+          name: member.displayName ?? member.user?.displayName ?? member.id.user,
+        })),
+  );
 
   const textChannels = () =>
     props.server.channels.filter(
@@ -307,6 +325,56 @@ export function TicketRules<D extends RulesDraft>(props: {
                 <For each={textChannels()}>
                   {(c) => <MenuItem value={c.id}>#{c.name}</MenuItem>}
                 </For>
+              </FloatingSelect>
+            </SelectWidth>
+          )}
+        />
+      </SettingsSection>
+
+      <SettingsSection
+        title={<Trans>Ticket bot</Trans>}
+        description={
+          <Trans>
+            A bot of this server joins every ticket. It can open tickets for
+            members, close, take and remind, and it answers the buttons and
+            menus of your own on the ticket messages.
+          </Trans>
+        }
+      >
+        <SettingsRow
+          icon={<Icon name="robot" size={20} />}
+          title={t`Connected bot`}
+          description={
+            bots()?.length === 0
+              ? t`Add a bot to the server first (Apps).`
+              : undefined
+          }
+          control={(ids) => (
+            <SelectWidth>
+              <FloatingSelect
+                aria-labelledby={ids.labelId}
+                value={props.draft.bot || "none"}
+                disabled={!canManage()}
+                data-testid="ticket-bot"
+                onChange={(e) => {
+                  const value = e.currentTarget.value;
+                  set({ bot: value === "none" ? "" : value });
+                }}
+              >
+                <MenuItem value="none">
+                  <Trans>No bot</Trans>
+                </MenuItem>
+                <For each={bots() ?? []}>
+                  {(bot) => <MenuItem value={bot.id}>{bot.name}</MenuItem>}
+                </For>
+                <Show
+                  when={
+                    props.draft.bot &&
+                    !(bots() ?? []).some((bot) => bot.id === props.draft.bot)
+                  }
+                >
+                  <MenuItem value={props.draft.bot}>{props.draft.bot}</MenuItem>
+                </Show>
               </FloatingSelect>
             </SelectWidth>
           )}

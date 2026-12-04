@@ -12,7 +12,13 @@ import { useModals } from "@revolt/modal";
 import { IconButton } from "@revolt/ui";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
+import { remindTicket } from "@revolt/app/interface/settings/server/tickets/api";
+
 import { saveText, ticketTranscript } from "./transcript";
+
+/** Ask the opener to answer: the server writes its reminder and pings them */
+const remind = (client: ReturnType<ReturnType<typeof useClient>>, channel: Channel) =>
+  remindTicket(client, channel.serverId!, channel.id);
 
 /**
  * A ticket's actions, as rows of a menu:
@@ -77,6 +83,13 @@ export function TicketMenuItems(props: { channel: Channel }) {
             <Trans>Give back</Trans>
           </ContextMenuButton>
         </Show>
+        <ContextMenuButton
+          icon={<Icon name="bell-ringing" size={20} />}
+          data-testid="ticket-remind"
+          onClick={() => void run(() => remind(client(), props.channel))}
+        >
+          <Trans>Remind the member</Trans>
+        </ContextMenuButton>
       </Show>
       <ContextMenuButton
         icon={<Icon name="file-text" size={20} />}
@@ -202,6 +215,12 @@ export function TicketAction(props: { channel: Channel }) {
             onPress={() => void run(() => props.channel.unclaimTicket())}
           />
         </Show>
+        <Action
+          label={t`Remind the member`}
+          icon="bell-ringing"
+          testId="ticket-remind"
+          onPress={() => void run(() => remind(client(), props.channel))}
+        />
       </Show>
       <Action
         label={t`Save the conversation`}

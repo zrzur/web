@@ -338,7 +338,7 @@ const table = {
   "text-underline":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M5.5 3v8.5a6.5 6.5 0 1 0 13 0V3"/><path stroke=currentColor stroke-linecap=round d="M3 21h18"/>',
   ticket:
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M4 5.5h16a2 2 0 0 1 2 2V10a2 2 0 0 0 0 4v2.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V14a2 2 0 0 0 0-4V7.5a2 2 0 0 1 2-2" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M15.5 7.5v1m0 3v1m0 3v1"/>',
+    '<path fill=currentColor fill-rule=evenodd d="M4.5 5h15A2.5 2.5 0 0 1 22 7.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 16.5v-2.3a2.2 2.2 0 0 0 0-4.4V7.5A2.5 2.5 0 0 1 4.5 5m10 2.55a1 1 0 0 1 2 0v.7a1 1 0 0 1-2 0Zm0 4.1a1 1 0 0 1 2 0v.7a1 1 0 0 1-2 0Zm0 4.1a1 1 0 0 1 2 0v.7a1 1 0 0 1-2 0Z" clip-rule=evenodd />',
   timer:
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M11.08 13.152 8 7l5.42 4.28c.77.608.774 1.767.008 2.38a1.547 1.547 0 0 1-2.347-.508" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M5 4.82a10 10 0 0 0-3 7.158C2 17.513 6.477 22 12 22s10-4.487 10-10.022a10.02 10.02 0 0 0-8.013-9.825c-.836-.17-1.254-.254-1.62.047S12 2.987 12 3.96v1.002"/>',
   translate:

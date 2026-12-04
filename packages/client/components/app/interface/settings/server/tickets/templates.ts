@@ -1,4 +1,4 @@
-import type { ComponentBlock, Kind, Place } from "./design";
+import type { Component, ComponentBlock, Kind, Place } from "./design";
 import { actionsMenu, kindsMenu } from "./design";
 
 export type TemplateWords = {
@@ -17,6 +17,13 @@ export type TemplateWords = {
   deskFooter?: string;
   /** "Opened by {user}" under a ticket's title */
   openedBy?: string;
+  /** A reminder, a closed ticket and the filled-in form */
+  remind?: string;
+  reminderBody?: string;
+  reopen?: string;
+  delete?: string;
+  closedTitle?: string;
+  closedBy?: string;
 };
 
 export type Template = {
@@ -158,7 +165,130 @@ export function templates(
     ];
   }
 
+  if (place === "reminder") {
+    const body = words.reminderBody ?? "";
+    return [
+      {
+        id: "card",
+        name: names.desk ?? names.card,
+        build: () => [
+          {
+            type: "Container",
+            accent: "#F0B232",
+            components: [
+              { type: "Text", content: `### ⏰ ${body}` },
+              {
+                type: "ActionRow",
+                components: [
+                  {
+                    type: "Button",
+                    style: "Danger",
+                    label: words.close,
+                    emoji: "🔒",
+                    custom_id: "zt:close",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "plain",
+        name: names.plain,
+        build: () => [{ type: "Text", content: `⏰ ${body}` }],
+      },
+    ];
+  }
+
+  if (place === "closed") {
+    const button = (
+      action: "reopen" | "transcript" | "delete",
+      label: string | undefined,
+      emoji: string,
+      style: "Secondary" | "Danger" | "Success",
+    ): Extract<Component, { type: "Button" }> => ({
+      type: "Button",
+      style,
+      label,
+      emoji,
+      custom_id: `zt:${action}`,
+    });
+    return [
+      {
+        id: "card",
+        name: names.desk ?? names.card,
+        build: () => [
+          {
+            type: "Container",
+            accent: "#5865F2",
+            components: [
+              { type: "Text", content: `### 🔒 ${words.closedTitle ?? ""}` },
+              { type: "Text", content: `-# ${words.closedBy ?? ""}` },
+              { type: "Separator", divider: true, spacing: "Small" },
+              {
+                type: "ActionRow",
+                components: [
+                  button("reopen", words.reopen, "🔓", "Success"),
+                  button("transcript", words.transcript, "📄", "Secondary"),
+                  button("delete", words.delete, "🗑️", "Danger"),
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "menu",
+        name: names.menu,
+        build: () => [
+          { type: "Text", content: `🔒 ${words.closedBy ?? ""}` },
+          {
+            type: "ActionRow",
+            components: [
+              actionsMenu(
+                words.actionsPick,
+                {
+                  reopen: words.reopen,
+                  transcript: words.transcript,
+                  delete: words.delete,
+                },
+                ["reopen", "transcript", "delete"],
+              ),
+            ],
+          },
+        ],
+      },
+    ];
+  }
+
+  if (place === "answers") {
+    return [
+      {
+        id: "card",
+        name: names.desk ?? names.card,
+        build: () => [
+          {
+            type: "Container",
+            accent: ACCENT,
+            components: [
+              { type: "Text", content: "### 📝 {form.title}" },
+              { type: "Separator", divider: true, spacing: "Small" },
+              { type: "Text", content: "{answers}" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "plain",
+        name: names.plain,
+        build: () => [{ type: "Text", content: "{answers}" }],
+      },
+    ];
+  }
+
   const labels = {
+    remind: words.remind,
     close: words.close,
     claim: words.claim,
     transcript: words.transcript,

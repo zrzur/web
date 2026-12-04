@@ -1,26 +1,31 @@
-import { For, Index, Show } from "solid-js";
+import { For, Show } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
-import { Button, FloatingSelect, MenuItem, TextField } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { FloatingSelect, MenuItem, Toggle } from "@revolt/ui";
 
-const MAX_QUESTIONS = 5;
+import type { TicketForm } from "./api";
+import type { ComponentBlock } from "./design";
+import { FormBuilder } from "./FormBuilder";
 
 /**
  * More about a kind of ticket: the category its tickets go to, and the
- * questions a member answers when opening one (their answers are the
- * ticket's first words, under the welcome).
+ * form a member fills in when opening one (what they fill in is posted as
+ * a card under the first message).
  */
 export function KindExtras(props: {
   server: Server;
   disabled: boolean;
   category: string;
-  questions: string[];
+  /** The kind's name: the form's first title */
+  name: string;
+  form?: TicketForm;
   onCategory: (category: string) => void;
-  onQuestions: (questions: string[]) => void;
+  onForm: (form?: TicketForm) => void;
+  /** A channel the form can be tried over */
+  channelId?: string;
 }) {
   const { t } = useLingui();
 
@@ -51,55 +56,56 @@ export function KindExtras(props: {
       </div>
 
       <div>
-        <Label>
-          <Trans>Questions when opening (optional)</Trans>
-        </Label>
-        <Questions>
-          <Index each={props.questions}>
-            {(question, index) => (
-              <Question>
-                <TextField
-                  aria-label={t`Question ${index + 1}`}
-                  maxlength={100}
-                  disabled={props.disabled}
-                  value={question()}
-                  placeholder={t`What is your in-game name?`}
-                  onInput={(e) => {
-                    const value = e.currentTarget.value;
-                    props.onQuestions(
-                      props.questions.map((q, i) => (i === index ? value : q)),
-                    );
-                  }}
-                />
-                <Remove
-                  type="button"
-                  disabled={props.disabled}
-                  aria-label={t`Remove this question`}
-                  title={t`Remove this question`}
-                  onClick={() =>
-                    props.onQuestions(
-                      props.questions.filter((_, i) => i !== index),
-                    )
-                  }
-                >
-                  <Icon name="x" size={16} />
-                </Remove>
-              </Question>
-            )}
-          </Index>
-          <Show when={props.questions.length < MAX_QUESTIONS}>
-            <div>
-              <Button
-                size="sm"
-                variant="text"
-                isDisabled={props.disabled}
-                onPress={() => props.onQuestions([...props.questions, ""])}
-              >
-                <Trans>Add a question</Trans>
-              </Button>
-            </div>
-          </Show>
-        </Questions>
+        <Line>
+          <Toggle
+            checked={!!props.form}
+            disabled={props.disabled}
+            aria-label={t`Its own form when opening`}
+            data-testid="kind-form-switch"
+            onChange={() =>
+              props.onForm(
+                props.form
+                  ? undefined
+                  : {
+                      custom_id: "zt:form",
+                      title: props.name.slice(0, 45) || t`Tell us more`,
+                      components: [
+                        {
+                          type: "Field",
+                          label: t`What do you need?`,
+                          component: {
+                            type: "TextInput",
+                            custom_id: "need",
+                            style: "Paragraph",
+                            label: "",
+                            required: true,
+                            max_length: 1000,
+                          },
+                        } as ComponentBlock,
+                      ],
+                    },
+              )
+            }
+          />
+          <span>
+            <Trans>Its own form when opening</Trans>
+            <small>
+              <Trans>Off: the form for every ticket, if there is one.</Trans>
+            </small>
+          </span>
+        </Line>
+        <Show when={props.form}>
+          {(form) => (
+            <FormBox>
+              <FormBuilder
+                value={form()}
+                onChange={props.onForm}
+                disabled={props.disabled}
+                channelId={props.channelId}
+              />
+            </FormBox>
+          )}
+        </Show>
       </div>
     </Extras>
   );
@@ -119,33 +125,25 @@ const Label = styled("span", {
   },
 });
 
-const Questions = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "8px" },
-});
-
-const Question = styled("div", {
+const Line = styled("label", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
-    "& > :first-child": { flex: 1, minWidth: 0 },
+    gap: "10px",
+    fontSize: "14px",
+    color: "var(--z-fg-primary)",
+    "& small": {
+      display: "block",
+      fontSize: "12px",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
 
-const Remove = styled("button", {
+const FormBox = styled("div", {
   base: {
-    display: "grid",
-    placeItems: "center",
-    width: "32px",
-    height: "32px",
-    border: "none",
-    borderRadius: "6px",
-    background: "none",
-    color: "var(--z-fg-muted)",
-    cursor: "pointer",
-    "--z-icon-color": "currentColor",
-    _hover: { color: "var(--z-danger)" },
-    _focusVisible: { outline: "2px solid var(--z-focus)" },
-    _phone: { width: "44px", height: "44px" },
+    marginTop: "10px",
+    paddingInlineStart: "12px",
+    borderInlineStart: "2px solid var(--z-border-subtle)",
   },
 });

@@ -13,8 +13,13 @@ import type {
 
 export type { Component, ComponentBlock };
 
-/** Where a design goes: what its buttons may do differs */
-export type Place = "panel" | "ticket";
+/**
+ * Where a design goes: what its buttons may do differs. A panel opens
+ * tickets; a ticket's first message and a reminder close, take, save and
+ * remind; a closed ticket's message reopens, saves and deletes; the card
+ * with the filled-in form has links and the bot's controls only.
+ */
+export type Place = "panel" | "ticket" | "reminder" | "closed" | "answers";
 
 /** A design: plain text above, blocks under it */
 export type Design = { content: string; components: ComponentBlock[] };
@@ -41,25 +46,47 @@ export type Kind = {
   description?: string;
 };
 
+/** A ticket action a button or menu does: `zt:<action>` */
+export type TicketAction =
+  | "close"
+  | "claim"
+  | "transcript"
+  | "remind"
+  | "reopen"
+  | "delete";
+
 /** What a button of a design does */
 export type ButtonAction =
   | { type: "open"; kind?: string }
   | { type: "link"; url: string }
-  | { type: "close" }
-  | { type: "claim" }
-  | { type: "transcript" };
+  | { type: "bot"; id: string }
+  | { type: TicketAction };
 
-export const TICKET_ACTIONS = ["close", "claim", "transcript"] as const;
+export const TICKET_ACTIONS = ["close", "claim", "transcript", "remind"] as const;
+export const CLOSED_ACTIONS = ["reopen", "transcript", "delete"] as const;
+
+/** The ticket actions a design in this place may use */
+export function actionsOf(place: Place): readonly TicketAction[] {
+  if (place === "ticket" || place === "reminder") return TICKET_ACTIONS;
+  if (place === "closed") return CLOSED_ACTIONS;
+  return [];
+}
+
+/** A control the server's ticket bot answers: any id but a `zt:` action */
+export const isBotControl = (c: Component) =>
+  "custom_id" in c &&
+  typeof c.custom_id === "string" &&
+  !c.custom_id.startsWith("zt:") &&
+  !(c.type === "Button" && c.style === "Link");
 
 export function actionOf(button: Component): ButtonAction {
   if (button.type !== "Button") return { type: "open" };
   if (button.style === "Link") return { type: "link", url: button.url ?? "" };
   const id = button.custom_id ?? "";
   if (id.startsWith("zt:open:")) return { type: "open", kind: id.slice(8) };
-  if (id === "zt:close") return { type: "close" };
-  if (id === "zt:claim") return { type: "claim" };
-  if (id === "zt:transcript") return { type: "transcript" };
-  return { type: "open" };
+  if (id === "zt:open") return { type: "open" };
+  if (id.startsWith("zt:")) return { type: id.slice(3) as TicketAction };
+  return { type: "bot", id };
 }
 
 /** The button with a new action, its look kept (a link has its own) */
@@ -76,14 +103,28 @@ export function withAction(
       ? action.kind
         ? `zt:open:${action.kind}`
         : "zt:open"
-      : `zt:${action.type}`;
+      : action.type === "bot"
+        ? action.id
+        : `zt:${action.type}`;
   return { ...rest, style, custom_id };
 }
 
 /** Values filled in when the message is sent, written as `{name}` */
 export const VARIABLES: Record<Place, string[]> = {
   panel: ["server.name"],
-  ticket: [
+  ticket: ["user", "user.name", "server.name", "ticket.number", "ticket.kind"],
+  reminder: [
+    "user",
+    "user.name",
+    "staff",
+    "server.name",
+    "ticket.number",
+    "ticket.kind",
+  ],
+  closed: ["closer", "user", "user.name", "server.name", "ticket.number"],
+  answers: [
+    "answers",
+    "form.title",
     "user",
     "user.name",
     "server.name",
@@ -105,6 +146,10 @@ export function sampleValues(
     "server.name": serverName,
     "ticket.number": "0042",
     "ticket.kind": "Support",
+    staff: me ? `<@${me}>` : "@Team",
+    closer: me ? `<@${me}>` : "@Team",
+    "form.title": "Tell us more",
+    answers: "**Order number**\n> A-1042\n\n**How urgent is it?**\n> Very",
   };
 }
 
@@ -122,6 +167,8 @@ export function fillBlocks(
   const component = (c: Component): Component => {
     if (c.type === "Button")
       return { ...c, label: c.label ? fill(c.label, values) : c.label };
+    if (c.type !== "StringSelect" && "placeholder" in c && c.placeholder)
+      return { ...c, placeholder: fill(c.placeholder, values) } as Component;
     if (c.type === "StringSelect")
       return {
         ...c,
@@ -227,7 +274,11 @@ export function problems(
     noImage: string;
     oneMenu: string;
     noOpen: string;
+    /** A control of the bot's own, and no ticket bot to answer it */
+    needsBot?: string;
   },
+  /** The server has a ticket bot */
+  hasBot = false,
 ): string[] {
   const out = new Set<string>();
   const { components, rows, text } = usage(design.components);
@@ -259,27 +310,36 @@ export function problems(
         out.add(t.badLink);
     }
     if (c.type === "StringSelect" && !c.options.length) out.add(t.noOptions);
+    if (isBotControl(c)) {
+      if (!hasBot && t.needsBot) out.add(t.needsBot);
+      if (!(c as { custom_id: string }).custom_id.trim()) out.add(t.noOptions);
+    }
   }
-  if (all.filter((c) => c.type === "StringSelect").length > 1)
-    out.add(t.oneMenu);
+  // one menu of ticket actions or kinds; the bot's menus are its own
   if (
-    place === "panel" &&
-    !all.some(
-      (c) =>
-        (c.type === "Button" && c.custom_id?.startsWith("zt:open")) ||
-        c.type === "StringSelect",
-    )
+    all.filter((c) => c.type === "StringSelect" && c.custom_id.startsWith("zt:"))
+      .length > 1
   )
-    out.add(t.noOpen);
+    out.add(t.oneMenu);
+  // a panel without an open control is only a message: allowed, see
+  // `opensNothing`
   // a menu offers kinds: a server without any has nothing to offer
   if (
     place === "panel" &&
     !kinds.length &&
-    all.some((c) => c.type === "StringSelect")
+    all.some((c) => c.type === "StringSelect" && c.custom_id === "zt:open")
   )
     out.add(t.noOptions);
   return [...out];
 }
+
+/** A panel with nothing that opens a ticket: a message only */
+export const opensNothing = (blocks: ComponentBlock[]) =>
+  !controls(blocks).some(
+    (c) =>
+      (c.type === "Button" && c.custom_id?.startsWith("zt:open")) ||
+      (c.type === "StringSelect" && c.custom_id === "zt:open"),
+  );
 
 /** The menu of a panel: one option per kind of ticket */
 export function kindsMenu(kinds: Kind[], placeholder: string): Component {
@@ -296,20 +356,33 @@ export function kindsMenu(kinds: Kind[], placeholder: string): Component {
   };
 }
 
-/** The menu of a ticket's first message: the ticket's own actions */
+/** The emoji each ticket action has by default */
+export const ACTION_EMOJI: Record<TicketAction, string> = {
+  claim: "🙋",
+  transcript: "📄",
+  close: "🔒",
+  remind: "⏰",
+  reopen: "🔓",
+  delete: "🗑️",
+};
+
+/** The menu of a ticket's message: the ticket's own actions */
 export function actionsMenu(
   placeholder: string,
-  labels: Record<(typeof TICKET_ACTIONS)[number], string>,
+  labels: Partial<Record<TicketAction, string>>,
+  actions: readonly TicketAction[] = ["claim", "transcript", "close"],
 ): Component {
   return {
     type: "StringSelect",
     custom_id: "zt:actions",
     placeholder,
-    options: [
-      { label: labels.claim, value: "claim", emoji: "🙋" },
-      { label: labels.transcript, value: "transcript", emoji: "📄" },
-      { label: labels.close, value: "close", emoji: "🔒" },
-    ],
+    options: actions
+      .filter((action) => labels[action])
+      .map((action) => ({
+        label: labels[action]!,
+        value: action,
+        emoji: ACTION_EMOJI[action],
+      })),
   };
 }
 

@@ -47,6 +47,8 @@ export function TicketPanels(props: {
   kinds: Kind[];
   /** Kinds changed and not saved yet */
   kindsUnsaved: boolean;
+  /** The server has a ticket bot */
+  bot?: boolean;
   reload: () => Promise<void>;
 }) {
   const { t } = useLingui();
@@ -135,7 +137,8 @@ export function TicketPanels(props: {
       noImage: "x",
       oneMenu: "x",
       noOpen: "x",
-    });
+      needsBot: "x",
+    }, props.bot);
   const ready = () =>
     !!name().trim() && !!channel() && !issues().length && !props.kindsUnsaved;
 
@@ -355,6 +358,7 @@ export function TicketPanels(props: {
             kinds={props.kinds}
             server={props.server}
             disabled={pending()}
+            bot={props.bot}
           />
 
           <Show when={error()}>

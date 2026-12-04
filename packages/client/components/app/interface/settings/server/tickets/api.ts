@@ -16,8 +16,23 @@ export type RawKind = {
   welcome?: ComponentBlock[];
   /** Category tickets of this kind go to; none: the server's */
   category?: string;
-  /** Asked when opening a ticket of this kind (at most 5) */
-  questions?: string[];
+  /** The form filled in when opening a ticket of this kind; none: the server's */
+  form?: TicketForm;
+};
+
+/** A ticket's form: up to 5 fields of any kind but file uploads, with text */
+export type TicketForm = {
+  custom_id: string;
+  title: string;
+  components: ComponentBlock[];
+};
+
+/** One filled-in field, by its id */
+export type FieldValue = {
+  custom_id: string;
+  value?: string;
+  values?: string[];
+  checked?: boolean;
 };
 
 export type Panel = {
@@ -58,6 +73,16 @@ export type RawTickets = {
   staff_close_only?: boolean;
   /** The member is not asked to rate the help */
   no_rating?: boolean;
+  /** The form for kinds without their own */
+  form?: TicketForm;
+  /** Posted when a ticket closes: zt:reopen, zt:transcript, zt:delete */
+  closed?: ComponentBlock[];
+  /** Posted when the staff remind the opener, who is notified */
+  reminder?: ComponentBlock[];
+  /** The card with the filled-in form: {answers}, {form.title} */
+  answers?: ComponentBlock[];
+  /** The bot connected to tickets: in every ticket, gets its own controls */
+  bot?: string;
 };
 
 export type PanelBody = {
@@ -102,15 +127,19 @@ export const createRoom = (
     _id: string;
   }>;
 
-/** Open a ticket, with the answers to its kind's questions */
+/** Open a ticket, with what was filled in on its form */
 export const openTicket = (
   client: Client,
   serverId: string,
-  body: { kind?: string; subject?: string; answers?: string[] },
+  body: { kind?: string; subject?: string; fields?: FieldValue[] },
 ) =>
   api(client).post(`/servers/${serverId}/tickets`, body) as Promise<{
     _id: string;
   }>;
+
+/** Ask the opener to answer: the server writes its reminder and pings them */
+export const remindTicket = (client: Client, serverId: string, channelId: string) =>
+  api(client).post(`/servers/${serverId}/tickets/${channelId}/remind`);
 
 export const createPanel = (client: Client, serverId: string, body: PanelBody) =>
   api(client).post(`/servers/${serverId}/tickets/panels`, body) as Promise<Panel>;

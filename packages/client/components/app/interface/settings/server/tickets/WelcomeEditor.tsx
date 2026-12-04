@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -7,6 +7,7 @@ import { styled } from "styled-system/jsx";
 import {
   FloatingSelect,
   MenuItem,
+  Segmented,
   SettingsRow,
   SettingsSection,
   Toggle,
@@ -25,7 +26,16 @@ type Kind = {
   welcome?: ComponentBlock[];
 };
 
-type WelcomeDraft = { types: Kind[]; welcome?: ComponentBlock[] };
+type WelcomeDraft = {
+  types: Kind[];
+  welcome?: ComponentBlock[];
+  closed?: ComponentBlock[];
+  reminder?: ComponentBlock[];
+  answers?: ComponentBlock[];
+};
+
+/** The messages the server writes in a ticket */
+type Message = "welcome" | "answers" | "reminder" | "closed";
 
 /**
  * The first message of a new ticket, designed: one for every ticket, and,
@@ -37,18 +47,29 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
   server: Server;
   draft: D;
   setDraft: (change: (now: D) => D) => void;
+  /** The server has a ticket bot */
+  bot?: boolean;
 }) {
   const { t } = useLingui();
+  const [message, setMessage] = createSignal<Message>("welcome");
   // "" is every ticket; otherwise a kind's id
   const [which, setWhich] = createSignal("");
+  // shown as is: where the answers go in the designed card
+  const slot = "{answers}";
 
   const kind = () => props.draft.types.find((type) => type.id === which());
   const blocks = () =>
-    which() ? kind()?.welcome : props.draft.welcome;
+    message() !== "welcome"
+      ? props.draft[message() as "closed"]
+      : which()
+        ? kind()?.welcome
+        : props.draft.welcome;
+  const place = () =>
+    message() === "welcome" ? "ticket" : (message() as "answers" | "reminder" | "closed");
 
   const starter = () =>
     templates(
-      "ticket",
+      place(),
       [],
       {
         panelTitle: "",
@@ -62,12 +83,23 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         claim: t`Take ticket`,
         transcript: t`Save the conversation`,
         openedBy: t`Opened by ${"{user}"}`,
+        remind: t`Remind`,
+        reminderBody: t`${"{user}"}, the team is waiting for your answer.`,
+        reopen: t`Reopen`,
+        delete: t`Delete`,
+        closedTitle: t`Ticket closed`,
+        closedBy: t`Closed by ${"{closer}"}`,
       },
       { card: "", buttons: "", menu: "", plain: "", desk: "desk" },
     )[0].build();
 
   function set(next: ComponentBlock[] | undefined) {
     const id = which();
+    const which_ = message();
+    if (which_ !== "welcome") {
+      props.setDraft((now) => ({ ...now, [which_]: next }));
+      return;
+    }
     props.setDraft((now) =>
       id
         ? {
@@ -83,15 +115,57 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
   return (
     <>
       <SettingsSection
-        title={<Trans>First message in a ticket</Trans>}
+        title={<Trans>Messages in a ticket</Trans>}
         description={
           <Trans>
-            Design what the server writes when a ticket opens. Without a
-            design, the plain message from Settings is used.
+            Design every message the server writes in a ticket: when it
+            opens, what the member filled in, when the team reminds them, and
+            when it closes.
           </Trans>
         }
       >
-        <Show when={props.draft.types.length}>
+        <Inside>
+          <Segmented
+            aria-label={t`Which message`}
+            value={message()}
+            onChange={(value) => setMessage(value)}
+            options={[
+              { value: "welcome", label: t`When it opens` },
+              { value: "answers", label: t`Filled-in form` },
+              { value: "reminder", label: t`Reminder` },
+              { value: "closed", label: t`When it closes` },
+            ]}
+          />
+          <Hint>
+            <Switch>
+              <Match when={message() === "welcome"}>
+                <Trans>
+                  The first words in a new ticket. Its buttons close, take,
+                  save the ticket or remind the member.
+                </Trans>
+              </Match>
+              <Match when={message() === "answers"}>
+                <Trans>
+                  The card with what the member filled in on the form. Put{" "}
+                  {slot} where the answers go.
+                </Trans>
+              </Match>
+              <Match when={message() === "reminder"}>
+                <Trans>
+                  Written when the team presses Remind: the member is
+                  notified.
+                </Trans>
+              </Match>
+              <Match when={message() === "closed"}>
+                <Trans>
+                  Written when a ticket closes, for the team: reopen, save
+                  the conversation or delete the ticket.
+                </Trans>
+              </Match>
+            </Switch>
+          </Hint>
+        </Inside>
+        <Show when={message() === "welcome" && props.draft.types.length}>
           <Inside>
             <FieldLabel>
               <Trans>For</Trans>
@@ -117,16 +191,18 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         <SettingsRow
           icon={<Icon name="paint-brush" size={20} />}
           title={
-            which() ? (
+            message() === "welcome" && which() ? (
               <Trans>Its own message</Trans>
             ) : (
               <Trans>A designed message</Trans>
             )
           }
           description={
-            which()
-              ? t`Off: tickets of this kind get the message for every ticket.`
-              : t`Off: the plain message from Settings.`
+            message() !== "welcome"
+              ? t`Off: the server's own simple card.`
+              : which()
+                ? t`Off: tickets of this kind get the message for every ticket.`
+                : t`Off: the plain message from Settings.`
           }
           onClick={() => set(blocks() ? undefined : starter())}
           control={(ids) => (
@@ -141,12 +217,16 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         />
       </SettingsSection>
 
+      {/* a studio of its own for each message: its undo is that message's */}
+      <For each={[`${message()}:${which()}`]}>
+        {() => (
       <Show when={blocks()}>
         {(list) => (
           <SettingsSection>
             <Inside>
               <MessageStudio
-                place="ticket"
+                place={place()}
+                bot={props.bot}
                 withContent={false}
                 value={{ content: "", components: list() }}
                 onChange={(design) => set(design.components)}
@@ -157,6 +237,8 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
           </SettingsSection>
         )}
       </Show>
+        )}
+      </For>
     </>
   );
 }
@@ -173,4 +255,8 @@ const Inside = styled("div", {
 
 const FieldLabel = styled("span", {
   base: { fontSize: "12px", fontWeight: 700, color: "var(--z-fg-secondary)" },
+});
+
+const Hint = styled("span", {
+  base: { fontSize: "13px", color: "var(--z-fg-secondary)" },
 });

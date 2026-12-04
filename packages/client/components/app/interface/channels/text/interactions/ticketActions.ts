@@ -2,7 +2,17 @@ import type { Client } from "@zrzur/sdk/solid";
 
 import { saveText, ticketTranscript } from "../../../../../../src/interface/tickets/transcript";
 import type { useModals } from "@revolt/modal";
+import {
+  type FieldValue,
+  type RawKind,
+  loadTickets,
+  openTicket,
+  remindTicket,
+} from "@revolt/app/interface/settings/server/tickets/api";
 import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
+
+import { openLocalForm } from "./store";
+import type { Modal } from "./types";
 
 /** The author of messages the server posts itself (ticket panels, welcomes) */
 export const SYSTEM_AUTHOR = "00000000000000000000000000";
@@ -19,11 +29,13 @@ type Tools = {
 };
 
 /**
- * A button or menu of a ticket panel or a ticket's first message, used:
+ * A button or menu of a ticket panel or a ticket's message (the server's,
+ * or a bot's), used:
  * - `zt:open:<kind>` (button) or `zt:open` (menu, the value is the kind):
- *   opens a ticket of that kind and goes to it
- * - `zt:close`, `zt:claim`, `zt:transcript` or the `zt:actions` menu: the
- *   same as the ticket's own header actions, in the ticket the message is in
+ *   shows the kind's form (or the server's) when there is one, then opens a
+ *   ticket of that kind and goes to it
+ * - `zt:close`, `zt:claim`, `zt:transcript`, `zt:remind`, `zt:reopen`,
+ *   `zt:delete` or the `zt:actions` menu: in the ticket the message is in
  */
 export async function runTicketAction(
   tools: Tools,
@@ -41,28 +53,19 @@ export async function runTicketAction(
       action === "zt:open"
         ? values?.[0]
         : action.slice("zt:open:".length) || undefined;
-    // the kinds as the API has them: the app's server model has no questions
-    const types: { id: string; questions?: string[] }[] =
-      serverTickets(client, server)?.types ?? server.tickets?.types ?? [];
+    // the kinds and forms as the API has them: the app's server model has
+    // no forms
+    const tickets = serverTickets(client, server);
+    const types: RawKind[] =
+      tickets?.types ?? (server.tickets?.types as RawKind[] | undefined) ?? [];
     // a server with kinds needs one: a plain "zt:open" button lets the
     // member pick, as the server menu's entry does
     if (!kind && types.length > 1) {
       modals.openModal({ type: "open_ticket", server });
       return;
     }
-    // a kind with questions asks them first
-    const chosen = types.find(
-      (type) => type.id === (kind ?? (types.length === 1 ? types[0].id : "")),
-    );
-    if (chosen?.questions?.length) {
-      modals.openModal({ type: "open_ticket", server, kind: chosen.id });
-      return;
-    }
-    const channel = await server.openTicket(
-      undefined,
-      kind ?? (types.length === 1 ? types[0].id : undefined),
-    );
-    navigate?.(`/server/${serverId}/channel/${channel.id}`);
+    const chosen = kind ?? (types.length === 1 ? types[0].id : undefined);
+    await openWithForm(tools, chosen);
     return;
   }
 
@@ -81,5 +84,50 @@ export async function runTicketAction(
     case "zt:transcript":
       saveText(`${channel.name}.txt`, await ticketTranscript(channel));
       return;
+    case "zt:remind":
+      await remindTicket(client, serverId, channel.id);
+      return;
+    case "zt:reopen":
+      if (channel.ticket.closed) await channel.reopenTicket();
+      return;
+    case "zt:delete":
+      modals.openModal({ type: "delete_channel", channel });
+      return;
   }
+}
+
+/**
+ * Open a ticket of this kind: its form first (the kind's, else the
+ * server's) when there is one, in the same dialog as a bot's form; then
+ * to the new ticket
+ */
+export async function openWithForm(
+  tools: Omit<Tools, "modals">,
+  kind: string | undefined,
+  subject?: string,
+) {
+  const { client, serverId, channelId, navigate } = tools;
+  const server = client.servers.get(serverId);
+  if (!server) return;
+  // not loaded yet: asked now, so the form is never skipped
+  const tickets =
+    serverTickets(client, server) ??
+    (await loadTickets(client, serverId).catch(() => undefined));
+  const form =
+    tickets?.types?.find((type) => type.id === kind)?.form ?? tickets?.form;
+  const open = async (fields?: FieldValue[]) => {
+    const channel = await openTicket(client, serverId, {
+      ...(kind ? { kind } : {}),
+      ...(subject ? { subject } : {}),
+      ...(fields?.length ? { fields } : {}),
+    });
+    navigate?.(`/server/${serverId}/channel/${channel._id}`);
+  };
+  if (form?.components?.length) {
+    openLocalForm(channelId, form as Modal, (fields) =>
+      open(fields as FieldValue[]),
+    );
+    return;
+  }
+  await open();
 }

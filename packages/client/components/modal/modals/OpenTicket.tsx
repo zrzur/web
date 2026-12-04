@@ -1,11 +1,11 @@
-import { For, Index, Show, createSignal } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
-import { openTicket } from "@revolt/app/interface/settings/server/tickets/api";
+import { openWithForm } from "@revolt/app/interface/channels/text/interactions/ticketActions";
 import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
 import { Dialog, DialogProps, TextField } from "@revolt/ui";
 
@@ -44,28 +44,25 @@ export function OpenTicketModal(
         : undefined),
   );
   const [subject, setSubject] = createSignal("");
-  const [answers, setAnswers] = createSignal<string[]>([]);
   const [pending, setPending] = createSignal(false);
 
-  const chosen = () =>
-    types().find((type) => type.id === kind()) as
-      | { questions?: string[]; emoji?: string; description?: string }
-      | undefined;
-  const questions = () => chosen()?.questions ?? [];
-
+  // the kind's form (or the server's) comes next, in its own dialog
   async function open() {
     setPending(true);
     try {
-      const channel = await openTicket(client(), props.server.id, {
-        ...(kind() ? { kind: kind() } : {}),
-        ...(subject().trim() ? { subject: subject().trim() } : {}),
-        ...(questions().length
-          ? {
-              answers: questions().map((_, i) => answers()[i]?.trim() ?? ""),
-            }
-          : {}),
-      });
-      navigate(`/server/${props.server.id}/channel/${channel._id}`);
+      await openWithForm(
+        {
+          client: client(),
+          serverId: props.server.id,
+          // the form's pickers list this server's members, roles, channels
+          channelId:
+            props.server.channels.find((c) => c.type === "TextChannel")?.id ??
+            "",
+          navigate,
+        },
+        kind(),
+        subject().trim() || undefined,
+      );
     } catch (error) {
       showError(error);
       throw error;
@@ -133,26 +130,6 @@ export function OpenTicketModal(
           </Kinds>
         </Group>
         </Show>
-        <Index each={questions()}>
-          {(question, index) => (
-            <TextField
-              label={question()}
-              autosize
-              min-rows={1}
-              maxlength={1000}
-              value={answers()[index] ?? ""}
-              data-testid={`ticket-answer-${index}`}
-              onInput={(event) => {
-                const value = event.currentTarget.value;
-                setAnswers((now) => {
-                  const next = [...now];
-                  next[index] = value;
-                  return next;
-                });
-              }}
-            />
-          )}
-        </Index>
         <TextField
           label={t`In a few words (optional)`}
           maxlength={100}

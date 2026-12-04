@@ -40,8 +40,13 @@ import {
   LIMITS,
   type Place,
   VARIABLES,
+  ACTION_EMOJI,
+  type TicketAction,
   actionOf,
   actionsMenu,
+  actionsOf,
+  isBotControl,
+  opensNothing,
   clean,
   fillBlocks,
   kindsMenu,
@@ -54,6 +59,27 @@ import { templates } from "./templates";
 
 type Button = Extract<Component, { type: "Button" }>;
 type Select = Extract<Component, { type: "StringSelect" }>;
+/** Any menu: of choices, members, roles, channels or both */
+type AnySelect = Extract<
+  Component,
+  {
+    type:
+      | "StringSelect"
+      | "UserSelect"
+      | "RoleSelect"
+      | "MentionableSelect"
+      | "ChannelSelect";
+  }
+>;
+const SELECTS = [
+  "StringSelect",
+  "UserSelect",
+  "RoleSelect",
+  "MentionableSelect",
+  "ChannelSelect",
+] as const;
+const isSelect = (c?: Component): c is AnySelect =>
+  !!c && (SELECTS as readonly string[]).includes(c.type);
 type BlockKind =
   | "Container"
   | "Text"
@@ -61,7 +87,8 @@ type BlockKind =
   | "Gallery"
   | "Separator"
   | "Buttons"
-  | "Menu";
+  | "Menu"
+  | "BotMenu";
 
 /** One text field the variables can be put into: the last one used */
 type Target = { el: HTMLInputElement | HTMLTextAreaElement; set: (v: string) => void };
@@ -83,6 +110,8 @@ export function MessageStudio(props: {
   disabled?: boolean;
   /** Plain text above the blocks can be written (a panel: yes) */
   withContent?: boolean;
+  /** The server has a ticket bot: buttons and menus of its own can go to it */
+  bot?: boolean;
 }) {
   const { t } = useLingui();
 
@@ -157,6 +186,21 @@ export function MessageStudio(props: {
     deskTitle: t`${"{server.name}"} support`,
     deskFooter: t`Only you and the team see your ticket.`,
     openedBy: t`Opened by ${"{user}"}`,
+    remind: t`Remind`,
+    reminderBody: t`${"{user}"}, the team is waiting for your answer.`,
+    reopen: t`Reopen`,
+    delete: t`Delete`,
+    closedTitle: t`Ticket closed`,
+    closedBy: t`Closed by ${"{closer}"}`,
+  });
+  /** The words of each ticket action */
+  const actionWords = (): Record<TicketAction, string> => ({
+    close: t`Close the ticket`,
+    claim: t`Take the ticket`,
+    transcript: t`Save the conversation`,
+    remind: t`Remind the member`,
+    reopen: t`Reopen the ticket`,
+    delete: t`Delete the ticket`,
   });
   const starts = createMemo(() =>
     templates(props.place, props.kinds, words(), {
@@ -179,13 +223,14 @@ export function MessageStudio(props: {
       emptyText: t`A text block is empty.`,
       noOptions: t`A menu or row of buttons is empty.`,
       noImage: t`A picture block needs at least one picture address.`,
-      oneMenu: t`A message holds one menu.`,
-      noOpen:
-        props.place === "panel"
-          ? t`Add a button or a menu that opens a ticket.`
-          : "",
-    }).filter(Boolean),
+      oneMenu: t`A message holds one menu of ticket actions.`,
+      noOpen: "",
+      needsBot: t`Buttons and menus of your own need a ticket bot: connect one in Rules.`,
+    }, !!props.bot).filter(Boolean),
   );
+  /** A panel that opens nothing is a message only: allowed, said */
+  const messageOnly = () =>
+    props.place === "panel" && opensNothing(props.value.components);
 
   // the preview: as members will see it, with made-up values filled in
   const client = useClient();
@@ -197,11 +242,10 @@ export function MessageStudio(props: {
   const kindOptions = (): { value: string; label: string }[] => [
     ...(props.place === "panel"
       ? [{ value: "open", label: t`Open a ticket (member picks)` }]
-      : [
-          { value: "close", label: t`Close the ticket` },
-          { value: "claim", label: t`Take the ticket` },
-          { value: "transcript", label: t`Save the conversation` },
-        ]),
+      : actionsOf(props.place).map((action) => ({
+          value: action,
+          label: actionWords()[action],
+        }))),
     ...(props.place === "panel"
       ? props.kinds.map((kind) => ({
           value: `open:${kind.id}`,
@@ -209,6 +253,7 @@ export function MessageStudio(props: {
         }))
       : []),
     { value: "link", label: t`Open a website` },
+    ...(props.bot ? [{ value: "bot", label: t`Send to the ticket bot` }] : []),
   ];
 
   const newBlock = (kind: BlockKind): ComponentBlock => {
@@ -235,33 +280,70 @@ export function MessageStudio(props: {
           components: [
             props.place === "panel"
               ? kindsMenu(props.kinds, t`What is it about?`)
-              : actionsMenu(t`Ticket actions`, {
-                  close: t`Close`,
-                  claim: t`Take ticket`,
-                  transcript: t`Save the conversation`,
-                }),
+              : actionsMenu(
+                  t`Ticket actions`,
+                  actionWords(),
+                  actionsOf(props.place),
+                ),
+          ],
+        };
+      case "BotMenu":
+        return {
+          type: "ActionRow",
+          components: [
+            {
+              type: "StringSelect",
+              custom_id: `menu-${Date.now().toString(36)}`,
+              placeholder: t`Choose…`,
+              options: [{ label: t`First choice`, value: "first" }],
+            },
           ],
         };
     }
   };
 
-  const newButton = (): Button =>
-    props.place === "panel"
-      ? {
+  const newButton = (): Button => {
+    switch (props.place) {
+      case "panel":
+        return {
           type: "Button",
           style: "Primary",
           label: t`Open a ticket`,
           custom_id: "zt:open",
-        }
-      : {
+        };
+      case "closed":
+        return {
+          type: "Button",
+          style: "Success",
+          label: t`Reopen`,
+          emoji: ACTION_EMOJI.reopen,
+          custom_id: "zt:reopen",
+        };
+      case "answers":
+        return {
+          type: "Button",
+          style: "Link",
+          label: t`Open a website`,
+          url: "https://",
+        };
+      default:
+        return {
           type: "Button",
           style: "Danger",
           label: t`Close`,
+          emoji: ACTION_EMOJI.close,
           custom_id: "zt:close",
         };
+    }
+  };
 
+  /** One menu of ticket actions or kinds per message */
   const hasMenu = () =>
-    JSON.stringify(props.value.components).includes('"StringSelect"');
+    JSON.stringify(props.value.components).includes('"custom_id":"zt:');
+  const isOwnMenu = (block: ComponentBlock) =>
+    block.type === "ActionRow" &&
+    block.components[0]?.type === "StringSelect" &&
+    block.components[0].custom_id.startsWith("zt:");
 
   const blockKinds = (inCard: boolean) =>
     (
@@ -273,11 +355,20 @@ export function MessageStudio(props: {
         ["Separator", t`Line`, "minus"],
         ["Buttons", t`Buttons`, "radio-button"],
         ["Menu", t`Menu`, "list-bullets"],
+        ["BotMenu", t`Bot menu`, "robot"],
       ] as [BlockKind, string, IconName][]
     ).filter(
       ([kind]) =>
         !(inCard && kind === "Container") &&
-        !(kind === "Menu" && (hasMenu() || (props.place === "panel" && !props.kinds.length))),
+        !(
+          kind === "Menu" &&
+          (props.place === "answers" ||
+            (props.value.components.some(function has(b): boolean {
+              return isOwnMenu(b) || (b.type === "Container" && b.components.some(has));
+            })) ||
+            (props.place === "panel" && !props.kinds.length))
+        ) &&
+        !(kind === "BotMenu" && !props.bot),
     );
 
   /* ---------- editors ---------- */
@@ -349,7 +440,8 @@ export function MessageStudio(props: {
                     aria-label={t`Copy`}
                     disabled={
                       props.disabled ||
-                      (hasMenu() && JSON.stringify(block()).includes("StringSelect"))
+                      (hasMenu() && JSON.stringify(block()).includes('"custom_id":"zt:actions"')) ||
+                      JSON.stringify(block()).includes('"custom_id":"zt:open"}')
                     }
                     onClick={() => {
                       const list = [...p.blocks];
@@ -642,17 +734,30 @@ export function MessageStudio(props: {
         <Match when={p.block().type === "ActionRow"}>
           {(() => {
             const row = () => p.block() as Extract<ComponentBlock, { type: "ActionRow" }>;
-            const isMenu = () => row().components[0]?.type === "StringSelect";
+            const isMenu = () => isSelect(row().components[0]);
+            const ownMenu = () => isOwnMenu(row());
             return (
               <Show
                 when={!isMenu()}
                 fallback={
-                  <MenuEditor
-                    menu={() => row().components[0] as Select}
-                    onChange={(menu, group) =>
-                      p.onChange({ ...row(), components: [menu] }, group)
+                  <Show
+                    when={ownMenu()}
+                    fallback={
+                      <BotMenuEditor
+                        menu={() => row().components[0] as AnySelect}
+                        onChange={(menu, group) =>
+                          p.onChange({ ...row(), components: [menu] }, group)
+                        }
+                      />
                     }
-                  />
+                  >
+                    <MenuEditor
+                      menu={() => row().components[0] as Select}
+                      onChange={(menu, group) =>
+                        p.onChange({ ...row(), components: [menu] }, group)
+                      }
+                    />
+                  </Show>
                 }
               >
                 <Stack>
@@ -733,6 +838,8 @@ export function MessageStudio(props: {
       const a = action();
       return a.type === "open" && a.kind ? `open:${a.kind}` : a.type;
     };
+    const setBotId = (id: string) =>
+      p.onChange(withAction(p.button(), { type: "bot", id }));
     const setLabel = (label: string) => p.onChange({ ...p.button(), label });
     return (
       <Stack>
@@ -772,7 +879,9 @@ export function MessageStudio(props: {
             const next: ButtonAction =
               value === "link"
                 ? { type: "link", url: "https://" }
-                : value.startsWith("open")
+                : value === "bot"
+                  ? { type: "bot", id: `button-${Date.now().toString(36)}` }
+                  : value.startsWith("open")
                   ? { type: "open", kind: value.split(":")[1] }
                   : ({ type: value } as ButtonAction);
             p.onChange(withAction(p.button(), next), false);
@@ -782,6 +891,16 @@ export function MessageStudio(props: {
             {(option) => <MenuItem value={option.value}>{option.label}</MenuItem>}
           </For>
         </FloatingSelect>
+        <Show when={action().type === "bot"}>
+          <TextField
+            label={t`Id the bot gets (not starting with zt:)`}
+            maxlength={100}
+            dir="ltr"
+            disabled={props.disabled}
+            value={p.button().custom_id ?? ""}
+            onInput={(e) => setBotId(e.currentTarget.value.trim())}
+          />
+        </Show>
         <Show when={p.button().style === "Link"}>
           <TextField
             label={t`Website address`}
@@ -831,7 +950,12 @@ export function MessageStudio(props: {
     onChange: (menu: Select, group?: boolean) => void;
   }) {
     // what a menu can list here: the kinds, or a ticket's own actions
-    const choices = () =>
+    const choices = (): {
+      value: string;
+      label: string;
+      emoji?: string;
+      description?: string;
+    }[] =>
       props.place === "panel"
         ? props.kinds.map((kind) => ({
             value: kind.id,
@@ -839,11 +963,11 @@ export function MessageStudio(props: {
             emoji: kind.emoji,
             description: kind.description,
           }))
-        : [
-            { value: "claim", label: t`Take ticket`, emoji: "🙋", description: undefined },
-            { value: "transcript", label: t`Save the conversation`, emoji: "📄", description: undefined },
-            { value: "close", label: t`Close`, emoji: "🔒", description: undefined },
-          ];
+        : actionsOf(props.place).map((action) => ({
+            value: action,
+            label: actionWords()[action],
+            emoji: ACTION_EMOJI[action],
+          }));
     const option = (value: string) => p.menu().options.find((o) => o.value === value);
     const setOption = (value: string, change: Partial<Select["options"][number]>) =>
       p.onChange({
@@ -951,6 +1075,230 @@ export function MessageStudio(props: {
             </SubCard>
           )}
         </For>
+      </Stack>
+    );
+  }
+
+  /** A menu of the ticket bot's own: choices it lists, or a picker of
+   * members, roles or channels; what is chosen reaches the bot */
+  function BotMenuEditor(p: {
+    menu: Accessor<AnySelect>;
+    onChange: (menu: AnySelect, group?: boolean) => void;
+  }) {
+    const kinds = () =>
+      [
+        ["StringSelect", t`Your choices`],
+        ["UserSelect", t`Members`],
+        ["RoleSelect", t`Roles`],
+        ["MentionableSelect", t`Members and roles`],
+        ["ChannelSelect", t`Channels`],
+      ] as [AnySelect["type"], string][];
+    const setType = (type: AnySelect["type"]) => {
+      const { custom_id, placeholder, min_values, max_values } = p.menu();
+      const base = { custom_id, placeholder, min_values, max_values };
+      p.onChange(
+        type === "StringSelect"
+          ? {
+              ...base,
+              type,
+              options: [{ label: t`First choice`, value: "first" }],
+            }
+          : ({ ...base, type } as AnySelect),
+        false,
+      );
+    };
+    const options = () =>
+      p.menu().type === "StringSelect" ? (p.menu() as Select).options : [];
+    const setOptions = (list: Select["options"], group = true) =>
+      p.onChange({ ...(p.menu() as Select), options: list }, group);
+    const counts = (from: number) =>
+      Array.from({ length: LIMITS.options + 1 - from }, (_, i) => i + from);
+    return (
+      <Stack>
+        <Pair>
+          <div>
+            <FieldLabel>
+              <Trans>What it lists</Trans>
+            </FieldLabel>
+            <FloatingSelect
+              aria-label={t`What it lists`}
+              value={p.menu().type}
+              disabled={props.disabled}
+              onChange={(e) => setType(e.currentTarget.value as AnySelect["type"])}
+            >
+              <For each={kinds()}>
+                {([value, label]) => <MenuItem value={value}>{label}</MenuItem>}
+              </For>
+            </FloatingSelect>
+          </div>
+          <TextField
+            label={t`Id the bot gets (not starting with zt:)`}
+            maxlength={100}
+            dir="ltr"
+            disabled={props.disabled}
+            value={p.menu().custom_id}
+            onInput={(e) =>
+              p.onChange({ ...p.menu(), custom_id: e.currentTarget.value.trim() })
+            }
+          />
+        </Pair>
+        <TextField
+          label={t`Words in the closed menu`}
+          maxlength={150}
+          disabled={props.disabled}
+          value={p.menu().placeholder ?? ""}
+          dir="auto"
+          onInput={(e) => p.onChange({ ...p.menu(), placeholder: e.currentTarget.value })}
+        />
+        <Pair>
+          <div>
+            <FieldLabel>
+              <Trans>Least to choose</Trans>
+            </FieldLabel>
+            <FloatingSelect
+              aria-label={t`Least to choose`}
+              value={String(p.menu().min_values ?? 1)}
+              disabled={props.disabled}
+              onChange={(e) =>
+                p.onChange({ ...p.menu(), min_values: Number(e.currentTarget.value) }, false)
+              }
+            >
+              <For each={counts(0)}>
+                {(n) => <MenuItem value={String(n)}>{String(n)}</MenuItem>}
+              </For>
+            </FloatingSelect>
+          </div>
+          <div>
+            <FieldLabel>
+              <Trans>Most to choose</Trans>
+            </FieldLabel>
+            <FloatingSelect
+              aria-label={t`Most to choose`}
+              value={String(p.menu().max_values ?? 1)}
+              disabled={props.disabled}
+              onChange={(e) =>
+                p.onChange({ ...p.menu(), max_values: Number(e.currentTarget.value) }, false)
+              }
+            >
+              <For each={counts(1)}>
+                {(n) => <MenuItem value={String(n)}>{String(n)}</MenuItem>}
+              </For>
+            </FloatingSelect>
+          </div>
+        </Pair>
+        <Show when={p.menu().type === "StringSelect"}>
+          <FieldLabel>
+            <Trans>Choices</Trans>
+          </FieldLabel>
+          <Index each={options()}>
+            {(option, i) => (
+              <SubCard>
+                <SubHead>
+                  <span>{t`Choice ${i + 1}`}</span>
+                  <Tool
+                    type="button"
+                    data-danger=""
+                    aria-label={t`Remove`}
+                    disabled={props.disabled || options().length === 1}
+                    onClick={() =>
+                      setOptions(options().filter((_, j) => j !== i), false)
+                    }
+                  >
+                    <Icon name="x" size={16} />
+                  </Tool>
+                </SubHead>
+                <Pair>
+                  <TextField
+                    label={t`Words`}
+                    maxlength={100}
+                    disabled={props.disabled}
+                    value={option().label}
+                    dir="auto"
+                    onInput={(e) =>
+                      setOptions(
+                        options().map((o, j) =>
+                          j === i ? { ...o, label: e.currentTarget.value } : o,
+                        ),
+                      )
+                    }
+                  />
+                  <EmojiField>
+                    <TextField
+                      label={t`Emoji`}
+                      maxlength={32}
+                      disabled={props.disabled}
+                      value={option().emoji ?? ""}
+                      onInput={(e) =>
+                        setOptions(
+                          options().map((o, j) =>
+                            j === i
+                              ? { ...o, emoji: e.currentTarget.value.trim() || undefined }
+                              : o,
+                          ),
+                        )
+                      }
+                    />
+                  </EmojiField>
+                </Pair>
+                <Pair>
+                  <TextField
+                    label={t`Value the bot gets`}
+                    maxlength={100}
+                    dir="ltr"
+                    disabled={props.disabled}
+                    value={option().value}
+                    onInput={(e) =>
+                      setOptions(
+                        options().map((o, j) =>
+                          j === i ? { ...o, value: e.currentTarget.value.trim() } : o,
+                        ),
+                      )
+                    }
+                  />
+                  <TextField
+                    label={t`Line under it (optional)`}
+                    maxlength={100}
+                    disabled={props.disabled}
+                    value={option().description ?? ""}
+                    dir="auto"
+                    onInput={(e) =>
+                      setOptions(
+                        options().map((o, j) =>
+                          j === i
+                            ? { ...o, description: e.currentTarget.value || undefined }
+                            : o,
+                        ),
+                      )
+                    }
+                  />
+                </Pair>
+              </SubCard>
+            )}
+          </Index>
+          <Show when={options().length < LIMITS.options}>
+            <div>
+              <Button
+                size="sm"
+                variant="tonal"
+                isDisabled={props.disabled}
+                onPress={() =>
+                  setOptions(
+                    [
+                      ...options(),
+                      {
+                        label: t`Choice ${options().length + 1}`,
+                        value: `choice-${options().length + 1}`,
+                      },
+                    ],
+                    false,
+                  )
+                }
+              >
+                <Trans>Add a choice</Trans>
+              </Button>
+            </div>
+          </Show>
+        </Show>
       </Stack>
     );
   }
@@ -1123,6 +1471,14 @@ export function MessageStudio(props: {
                 </For>
               </Issues>
             </Show>
+            <Show when={messageOnly() && !issues().length}>
+              <Hint>
+                <Trans>
+                  Nothing here opens a ticket: it is posted as a message only.
+                  Add a button or a menu to open tickets from it.
+                </Trans>
+              </Hint>
+            </Show>
           </PreviewPane>
         </Show>
       </Panes>
@@ -1142,7 +1498,11 @@ export function MessageStudio(props: {
       case "Separator":
         return t`Line`;
       case "ActionRow":
-        return block.components[0]?.type === "StringSelect" ? t`Menu` : t`Buttons`;
+        return isSelect(block.components[0])
+          ? block.components.some(isBotControl)
+            ? t`Bot menu`
+            : t`Menu`
+          : t`Buttons`;
       default:
         return block.type;
     }
@@ -1161,7 +1521,7 @@ function iconOf(block: ComponentBlock): IconName {
     case "Separator":
       return "minus";
     case "ActionRow":
-      return block.components[0]?.type === "StringSelect" ? "list-bullets" : "radio-button";
+      return isSelect(block.components[0]) ? "list-bullets" : "radio-button";
     default:
       return "square";
   }
