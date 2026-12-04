@@ -3,6 +3,7 @@ import { Client, Server } from "@zrzur/sdk/solid";
 import { State } from "..";
 
 import { AbstractSyncedStore } from ".";
+import { isIgnoredConversation } from "../../client/ignored";
 import { ServerFolder } from "./ServerFolders";
 
 /**
@@ -299,7 +300,13 @@ export class Ordering extends AbstractSyncedStore<"ordering", TypeOrdering> {
             (channel.type === "DirectMessage" && channel.active) ||
             channel.type === "Group",
         )
-        .sort((a, b) => +b.updatedAt - +a.updatedAt) ?? []
+        // newest first; a conversation with someone ignored goes below
+        // the rest, out of the way (client/ignored.ts)
+        .sort(
+          (a, b) =>
+            +isIgnoredConversation(a) - +isIgnoredConversation(b) ||
+            +b.updatedAt - +a.updatedAt,
+        ) ?? []
     );
   }
 }

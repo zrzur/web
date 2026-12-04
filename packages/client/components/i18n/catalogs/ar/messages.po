@@ -41649,3 +41649,27 @@ msgstr "حساب محذوف"
 
 msgid "Your rank may not give it"
 msgstr "رتبتك لا تسمح بمنحها"
+
+#. placeholder {0}: props.count
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
+msgid "{0, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{0, plural, zero {لا رسائل متجاهَلة} one {رسالة متجاهَلة واحدة} two {رسالتان متجاهَلتان} few {# رسائل متجاهَلة} many {# رسالة متجاهَلة} other {# رسالة متجاهَلة}}"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "Ignored"
+msgstr "المتجاهَلون"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+#: components/app/menus/UserContextMenu.tsx
+#: src/interface/channels/ChannelHeader.tsx
+msgid "Stop ignoring"
+msgstr "إلغاء التجاهل"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You are not ignoring anyone."
+msgstr "لا تتجاهل أحدًا."
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "لا تصلك إشعارات أو تنبيهات أو مكالمات ممن تتجاهلهم، وتبقى رسائلهم مطويّة. لا يُبلَّغون بذلك، ويظل بإمكانهم مراسلتك."

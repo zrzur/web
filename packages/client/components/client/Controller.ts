@@ -46,6 +46,7 @@ import { forgetCreators } from "../common/lib/creatorCache";
 import { stillFileUrlsWhenSaving } from "../common/lib/saveData";
 import Instance from "../instance/Instance";
 import { forgetRecentPlaces } from "../keybinds/recentPlaces";
+import { attachIgnored, forgetIgnored, isIgnoredConversation } from "./ignored";
 import { type MfaLoginOutcome, MfaLoginStep } from "./mfaLogin";
 import { killServiceWorkerSubscription } from "./NotificationsController";
 import { reconnectDelay } from "./reconnectDelay";
@@ -198,11 +199,17 @@ class Lifecycle {
     this.#keptTimer = undefined;
     this.client = this.#controller.instance.newClient();
 
+    // a conversation with someone ignored is as quiet as a muted one
+    // (ignored.ts): no unread mark, no count
+    forgetIgnored();
+    attachIgnored(this.client);
     this.client.options.channelIsMuted = (ch) =>
-      this.#controller.state.notifications.isMuted(ch);
+      this.#controller.state.notifications.isMuted(ch) ||
+      isIgnoredConversation(ch);
 
     this.client.options.channelExclusiveMuted = (ch) =>
-      this.#controller.state.notifications.isChannelMuted(ch);
+      this.#controller.state.notifications.isChannelMuted(ch) ||
+      isIgnoredConversation(ch);
 
     this.client.events.on("state", this.onState);
     this.client.on("ready", this.onReady);

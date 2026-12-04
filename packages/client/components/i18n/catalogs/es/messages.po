@@ -39659,3 +39659,27 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: props.count
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
+msgid "{0, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{0, plural, one {# mensaje ignorado} other {# mensajes ignorados}}"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "Ignored"
+msgstr "Ignorados"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+#: components/app/menus/UserContextMenu.tsx
+#: src/interface/channels/ChannelHeader.tsx
+msgid "Stop ignoring"
+msgstr "Dejar de ignorar"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You are not ignoring anyone."
+msgstr "No estás ignorando a nadie."
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "No recibes notificaciones, menciones ni llamadas de las personas que ignoras, y sus mensajes quedan plegados. No se les avisa y pueden seguir escribiéndote."

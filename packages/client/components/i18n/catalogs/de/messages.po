@@ -41452,3 +41452,27 @@ msgstr "Ein gelöschtes Konto"
 
 msgid "Your rank may not give it"
 msgstr "Dein Rang darf es nicht vergeben"
+
+#. placeholder {0}: props.count
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
+msgid "{0, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{0, plural, one {# ignorierte Nachricht} other {# ignorierte Nachrichten}}"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "Ignored"
+msgstr "Ignoriert"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+#: components/app/menus/UserContextMenu.tsx
+#: src/interface/channels/ChannelHeader.tsx
+msgid "Stop ignoring"
+msgstr "Nicht mehr ignorieren"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You are not ignoring anyone."
+msgstr "Du ignorierst niemanden."
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "Von Personen, die du ignorierst, bekommst du keine Benachrichtigungen, Erwähnungen oder Anrufe, und ihre Nachrichten bleiben eingeklappt. Sie erfahren nichts davon und können dir weiter schreiben."

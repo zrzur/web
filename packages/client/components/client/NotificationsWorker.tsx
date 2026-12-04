@@ -17,6 +17,7 @@ import { useNavigate, useSmartParams } from "@revolt/routing";
 import { useState } from "@revolt/state";
 
 import { useClient, useNotifications, useSound } from ".";
+import { isIgnored } from "./ignored";
 import {
   openFromNotification,
   skipDesktopNotification,
@@ -57,8 +58,9 @@ export function NotificationsWorker() {
     )
       return;
 
-    // Ignore blocked users
+    // Ignore blocked users, and those the reader ignores (ignored.ts)
     if (message.author?.relationship === "Blocked") return;
+    if (isIgnored(message.authorId)) return;
 
     // the channel is not known yet (the rules below need it)
     const channel = message.channel;

@@ -16,6 +16,7 @@ import { styled } from "styled-system/jsx";
 import { useNavigate } from "@revolt/routing";
 
 import { useClient } from "@revolt/client";
+import { isIgnored, toggleIgnore } from "@revolt/client/ignored";
 import { useDevice } from "@revolt/common";
 import { shortcutFor } from "@revolt/keybinds/active";
 import { TextWithEmoji } from "@revolt/markdown";
@@ -150,7 +151,21 @@ export function ChannelHeader(props: Props) {
 
   // what is left for the phone's More sheet; settings, threads and pins
   // moved to the details screen
+  // the person of a DM can be ignored from here (client/ignored.ts); not
+  // Zrzur's own official conversations
+  const dmPerson = () =>
+    props.channel.type === "DirectMessage" && !isOfficialChannel(props.channel)
+      ? props.channel.recipient
+      : undefined;
+  const ignoring = () => isIgnored(dmPerson()?.id);
+  const ignoreLabel = () => (ignoring() ? t`Stop ignoring` : t`Ignore`);
+  const toggleIgnoring = () => {
+    const person = dmPerson();
+    if (person) toggleIgnore(client(), person.id).catch(showError);
+  };
+
   const hasMoreActions = () =>
+    !!dmPerson() ||
     dmWithBot() ||
     videoCallInMore() ||
     canSelectMessages() ||
@@ -436,6 +451,28 @@ export function ChannelHeader(props: Props) {
               </Symbol>
             </IconButton>
           </Show>
+        </Show>
+
+        <Show when={!phone() && dmPerson()}>
+          <IconButton
+            variant="toolbar"
+            size="xs"
+            onPress={toggleIgnoring}
+            aria-label={ignoreLabel()}
+            aria-pressed={ignoring()}
+            data-testid="dm-ignore"
+            use:floating={{
+              tooltip: {
+                placement: "bottom",
+                content: () => ignoreLabel(),
+                aria: ignoreLabel(),
+              },
+            }}
+          >
+            <Symbol type="outlined" size={20}>
+              {ignoring() ? "visibility" : "visibility_off"}
+            </Symbol>
+          </IconButton>
         </Show>
 
         <Show
@@ -772,6 +809,20 @@ export function ChannelHeader(props: Props) {
                       data-start-video-call
                     >
                       {t`Start a video call`}
+                    </ContextMenuButton>
+                  </Show>
+                  <Show when={dmPerson()}>
+                    <ContextMenuButton
+                      icon={
+                        <Icon
+                          name={ignoring() ? "eye" : "eye-slash"}
+                          size={20}
+                        />
+                      }
+                      onClick={toggleIgnoring}
+                      data-testid="dm-ignore"
+                    >
+                      {ignoreLabel()}
                     </ContextMenuButton>
                   </Show>
                   <Show when={canSelectMessages()}>

@@ -2,6 +2,8 @@ import { createSignal } from "solid-js";
 
 import type { Client } from "@zrzur/sdk/solid";
 
+import { isIgnored } from "../client/ignored";
+
 /**
  * Ringing in DM and group calls.
  *
@@ -228,6 +230,13 @@ export function followRinging(client: Client) {
   listening.add(client);
   client.on("logout", () => update(NO_RINGS));
   client.on("voiceEvent", (event) => {
+    // someone ignored never rings here (the server rings them no more)
+    if (
+      event.type === "VoiceCallUpdate" &&
+      !event.ended &&
+      isIgnored(event.initiator_id)
+    )
+      return;
     if (event.type === "VoiceCallUpdate" || event.type === "VoiceRingEnd")
       update(applyRingEvent(rings(), event, client.user?.id, Date.now()));
   });

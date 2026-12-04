@@ -23,6 +23,7 @@ import { styled } from "styled-system/jsx";
 import { canSend } from "@revolt/app/interface/channels/threadAccess";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { isIgnored } from "@revolt/client/ignored";
 import { holdMessages } from "@revolt/client/messagePruner";
 import { useDevice } from "@revolt/common";
 import { saveData } from "@revolt/common/lib/saveData";
@@ -39,6 +40,7 @@ import {
   Button,
   ConversationStart,
   Deferred,
+  IgnoredMessage,
   JumpToBottom,
   MessageDivider,
 } from "@revolt/ui";
@@ -490,6 +492,19 @@ export function Messages(props: Props) {
 
     let blockedMessages = 0;
     let insertedUnreadDivider = false;
+    /** The folded row of the run of ignored messages going on, if any */
+    let ignoredRun: (ListEntry & { t: 3 }) | undefined;
+    const shownRuns = shownIgnored();
+    /** The messages of that run, shown if any of them was shown before */
+    let ignoredMessages: ListEntry[] = [];
+    const endIgnoredRun = () => {
+      if (!ignoredRun) return;
+      ignoredRun.shown = ignoredRun.ids.some((id) => shownRuns.has(id));
+      if (ignoredRun.shown) messagesWithTail.push(...ignoredMessages);
+      messagesWithTail.push(ignoredRun);
+      ignoredRun = undefined;
+      ignoredMessages = [];
+    };
 
     /**
      * Create blocked message divider
@@ -571,7 +586,24 @@ export function Messages(props: Props) {
 
       if (message.author?.relationship === "Blocked") {
         blockedMessages++;
+      } else if (isIgnored(message.authorId)) {
+        // someone the reader ignores: their run folds into one row that
+        // shows them when asked (client/ignored.ts)
+        createBlockedMessageCount();
+        // the row goes in when the run ends: the list is drawn newest
+        // first, so it shows above the messages it folds
+        ignoredRun ??= { t: 3, count: 0, ids: [], shown: false };
+        ignoredRun.count++;
+        ignoredRun.ids.push(message.id);
+        ignoredMessages.push(
+          objectCache.get(`${message.id}:${tail}`) ?? {
+            t: 0,
+            message,
+            tail,
+          },
+        );
       } else {
+        endIgnoredRun();
         // Push any blocked messages if they haven't been yet
         createBlockedMessageCount();
 
@@ -587,6 +619,8 @@ export function Messages(props: Props) {
 
       // Add date to list, retrieve if it exists in the cache
       if (date) {
+        // a run of ignored messages ends with its day
+        endIgnoredRun();
         // the cache is keyed by the shown text: a lookup by the Date (a new
         // object every time) always missed, and every divider row was made
         // again on each new message
@@ -600,8 +634,9 @@ export function Messages(props: Props) {
       }
     });
 
-    // Push remainder of blocked messages
+    // Push remainder of blocked and ignored messages
     createBlockedMessageCount();
+    endIgnoredRun();
 
     // Strip unread divider if it is the first item
     // (hence would show alone at the bottom of messages)
@@ -892,6 +927,21 @@ const LoadFailure = styled("div", {
 /**
  * List entries
  */
+/** Runs of ignored messages shown, by the ids they had when shown */
+const [shownIgnored, setShownIgnored] = createSignal<ReadonlySet<string>>(
+  new Set(),
+);
+
+/** Show a folded run of ignored messages, or fold it again */
+function toggleIgnoredRun(ids: string[], shown: boolean) {
+  const next = new Set(shownIgnored());
+  for (const id of ids) {
+    if (shown) next.delete(id);
+    else next.add(id);
+  }
+  setShownIgnored(next);
+}
+
 type ListEntry =
   | {
       // Message
@@ -910,6 +960,13 @@ type ListEntry =
       // Blocked messages
       t: 2;
       count: number;
+    }
+  | {
+      // Messages from someone ignored, folded unless shown
+      t: 3;
+      count: number;
+      ids: string[];
+      shown: boolean;
     };
 
 /**
@@ -945,6 +1002,18 @@ function Entry(
       </Match>
       <Match when={local.t === 2}>
         <BlockedMessage count={(other as ListEntry & { t: 2 }).count} />
+      </Match>
+      <Match when={local.t === 3}>
+        <IgnoredMessage
+          count={(other as ListEntry & { t: 3 }).count}
+          shown={(other as ListEntry & { t: 3 }).shown}
+          onToggle={() =>
+            toggleIgnoredRun(
+              (other as ListEntry & { t: 3 }).ids,
+              (other as ListEntry & { t: 3 }).shown,
+            )
+          }
+        />
       </Match>
     </Switch>
   );
