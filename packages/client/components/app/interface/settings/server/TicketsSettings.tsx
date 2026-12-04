@@ -1,7 +1,7 @@
-import { For, Show, createMemo, createSignal } from "solid-js";
+import { For, Show, createMemo, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import type { Channel, Server, TicketType } from "@zrzur/sdk/solid";
+import type { Channel, Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -12,6 +12,7 @@ import {
   Button,
   Column,
   FloatingSelect,
+  LineTabs,
   MenuItem,
   SettingsRow,
   SettingsSection,
@@ -23,28 +24,101 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { usePageSaveRegistration } from "./pageSave";
 import { useSaved } from "./savedNotice";
+import {
+  type RawTickets,
+  type TicketForm,
+  loadTickets,
+  saveTickets,
+} from "./tickets/api";
+import { TicketRooms } from "./tickets/TicketRooms";
+import { TicketRules } from "./tickets/TicketRules";
+import { keepTickets } from "./tickets/store";
+import { type ComponentBlock, clean } from "./tickets/design";
+import { MessageStudio } from "./tickets/MessageStudio";
+import { TicketPanels } from "./tickets/TicketPanels";
+import { WelcomeEditor } from "./tickets/WelcomeEditor";
+import { KindExtras } from "./tickets/KindExtras";
+import { FormBuilder, cleanForm, formProblems } from "./tickets/FormBuilder";
+
+type DraftType = {
+  id: string;
+  name: string;
+  staff_roles: string[];
+  emoji: string;
+  description: string;
+  /** Its own first message; none: the server's */
+  welcome?: ComponentBlock[];
+  /** Its own category; empty: the server's */
+  category: string;
+  /** Filled in when a member opens one; none: the server's form */
+  form?: TicketForm;
+};
 
 type Draft = {
   category: string;
   staff_roles: string[];
   message: string;
   label: string;
-  types: Required<TicketType>[];
+  types: DraftType[];
+  /** The designed first message of every ticket; none: the plain one */
+  welcome?: ComponentBlock[];
+  name_format: string;
+  max_open: number;
+  per_hour: number;
+  open_roles: string[];
+  closed_category: string;
+  log_channel: string;
+  staff_close_only: boolean;
+  no_rating: boolean;
+  /** The form for kinds without their own; none: no form */
+  form?: TicketForm;
+  /** Designed messages: a closed ticket, a reminder, the filled-in form */
+  closed?: ComponentBlock[];
+  reminder?: ComponentBlock[];
+  answers?: ComponentBlock[];
+  /** The ticket bot; empty: none */
+  bot: string;
 };
 
-const draftOf = (server: Server): Draft => ({
-  category: server.tickets?.category ?? "",
-  staff_roles: [...(server.tickets?.staff_roles ?? [])],
-  message: server.tickets?.message ?? "",
-  label: server.tickets?.label ?? "",
-  types: (server.tickets?.types ?? []).map((type) => ({
-    id: type.id,
-    name: type.name,
-    staff_roles: [...(type.staff_roles ?? [])],
-  })),
-});
+/**
+ * What is saved, from the API's own answer when there is one: the app's
+ * server model does not keep the kinds' emoji and words or the designs yet
+ */
+const draftOf = (server: Server, raw?: RawTickets): Draft => {
+  const from = raw ?? (server.tickets as RawTickets | undefined);
+  return {
+    category: from?.category ?? "",
+    staff_roles: [...(from?.staff_roles ?? [])],
+    message: from?.message ?? "",
+    label: from?.label ?? "",
+    types: (from?.types ?? []).map((type) => ({
+      id: type.id,
+      name: type.name,
+      staff_roles: [...(type.staff_roles ?? [])],
+      emoji: type.emoji ?? "",
+      description: type.description ?? "",
+      ...(type.welcome?.length ? { welcome: type.welcome } : {}),
+      category: type.category ?? "",
+      ...(type.form ? { form: type.form } : {}),
+    })),
+    ...(from?.welcome?.length ? { welcome: from.welcome } : {}),
+    name_format: from?.name_format ?? "",
+    max_open: from?.max_open || 1,
+    per_hour: from?.per_hour || 3,
+    open_roles: [...(from?.open_roles ?? [])],
+    closed_category: from?.closed_category ?? "",
+    log_channel: from?.log_channel ?? "",
+    staff_close_only: from?.staff_close_only ?? false,
+    no_rating: from?.no_rating ?? false,
+    ...(from?.form ? { form: from.form } : {}),
+    ...(from?.closed?.length ? { closed: from.closed } : {}),
+    ...(from?.reminder?.length ? { reminder: from.reminder } : {}),
+    ...(from?.answers?.length ? { answers: from.answers } : {}),
+    bot: from?.bot ?? "",
+  };
+};
 
-const MAX_TYPES = 5;
+const MAX_TYPES = 25;
 const newId = () =>
   Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
@@ -58,53 +132,116 @@ export function TicketsSettings(props: { server: Server }) {
   const { t } = useLingui();
   const saved = useSaved();
   const errorText = useError();
+  const client = useClient();
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
+  const [raw, setRaw] = createSignal<RawTickets>();
   // eslint-disable-next-line solid/reactivity
   const [draft, setDraft] = createSignal(draftOf(props.server));
+  const [tab, setTab] = createSignal<
+    "settings" | "panels" | "welcome" | "form" | "rules"
+  >("settings");
 
   const canManage = () => props.server.havePermission("ManageServer");
-  const on = () => props.server.tickets?.enabled === true;
-  const stored = () => draftOf(props.server);
+  // the API's own answer first: it is fresher than the server model
+  const on = () =>
+    (raw()?.enabled ?? props.server.tickets?.enabled) === true;
+  const stored = () => draftOf(props.server, raw());
+
+  /** The saved settings as the API has them, the draft following along
+   * where nothing was changed yet */
+  async function reload() {
+    const wasClean = !dirty();
+    const next = await loadTickets(client(), props.server.id);
+    setRaw(next ?? {});
+    keepTickets(props.server.id, next);
+    if (wasClean) setDraft(stored());
+  }
+  onMount(() => {
+    if (canManage()) void reload().catch(setError);
+  });
   const dirty = () => JSON.stringify(draft()) !== JSON.stringify(stored());
   const typeIds = createMemo(() => draft().types.map((type) => type.id), [], {
     equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
   });
-  const typesReady = () => draft().types.every((type) => type.name.trim());
+  const formIssues = (form?: TicketForm) =>
+    form
+      ? formProblems(form, { title: "x", label: "x", options: "x", none: "x", range: "x" })
+          .length
+      : 0;
+  const typesReady = () =>
+    draft().types.every((type) => type.name.trim() && !formIssues(type.form)) &&
+    !formIssues(draft().form);
+  /** A channel of this server the forms can be tried over */
+  const tryChannel = () =>
+    props.server.channels.find((c) => c.type === "TextChannel")?.id;
 
   // Changes join the page's one save bar ("Unsaved changes · Save
   // changes"), as every other part of Overview does; the bar stays in
   // sight wherever on the page the change was made. Only outside a page
   // with that bar does this part show its own Save.
   const inPageBar = usePageSaveRegistration({
-    dirty: () => on() && canManage() && dirty(),
+    dirty: () => canManage() && dirty(),
     saving: pending,
     // plain words on the bar; the details stay under the section
     error: () => (error() ? errorText(error()) : undefined),
     canSave: typesReady,
     reset: () => setDraft(stored()),
-    save: () => send(true, draft()),
+    save: () => send(on(), draft()),
   });
 
-  async function send(enabled: boolean, values: Draft) {
+  async function send(enabled: boolean, values: Draft, rooms = raw()?.rooms) {
     if (!canManage() || pending()) return;
     setPending(true);
     setError(undefined);
     try {
-      await props.server.edit({
-        tickets: {
-          enabled,
-          category: values.category || undefined,
-          staff_roles: values.staff_roles,
-          message: values.message.trim() || undefined,
-          label: values.label.trim() || undefined,
-          types: values.types.map((type) => ({
-            ...type,
-            name: type.name.trim(),
-          })),
-        },
+      await saveTickets(client(), props.server.id, {
+        enabled,
+        // rooms are made and let go of on their own; the rest is the draft
+        ...(rooms?.length ? { rooms } : {}),
+        ...(values.name_format.trim()
+          ? { name_format: values.name_format.trim() }
+          : {}),
+        max_open: values.max_open,
+        per_hour: values.per_hour,
+        open_roles: values.open_roles,
+        ...(values.closed_category
+          ? { closed_category: values.closed_category }
+          : {}),
+        ...(values.log_channel ? { log_channel: values.log_channel } : {}),
+        staff_close_only: values.staff_close_only,
+        no_rating: values.no_rating,
+        category: values.category || undefined,
+        staff_roles: values.staff_roles,
+        message: values.message.trim() || undefined,
+        label: values.label.trim() || undefined,
+        types: values.types.map((type) => ({
+          id: type.id,
+          name: type.name.trim(),
+          staff_roles: type.staff_roles,
+          ...(type.emoji.trim() ? { emoji: type.emoji.trim() } : {}),
+          ...(type.description.trim()
+            ? { description: type.description.trim() }
+            : {}),
+          ...(type.welcome?.length ? { welcome: clean(type.welcome) } : {}),
+          ...(type.category ? { category: type.category } : {}),
+          ...(type.form ? { form: cleanForm(type.form) } : {}),
+        })),
+        ...(values.welcome?.length ? { welcome: clean(values.welcome) } : {}),
+        ...(values.form ? { form: cleanForm(values.form) } : {}),
+        ...(values.closed?.length ? { closed: clean(values.closed) } : {}),
+        ...(values.reminder?.length
+          ? { reminder: clean(values.reminder) }
+          : {}),
+        ...(values.answers?.length ? { answers: clean(values.answers) } : {}),
+        ...(values.bot ? { bot: values.bot } : {}),
       });
-      setDraft(draftOf(props.server));
+      // a save of the stored settings (rooms) leaves the draft as it is
+      const keepDraft = values !== draft() && dirty();
+      const next = await loadTickets(client(), props.server.id);
+      setRaw(next);
+      keepTickets(props.server.id, next);
+      if (!keepDraft) setDraft(stored());
       saved();
     } catch (err) {
       setError(err);
@@ -120,7 +257,7 @@ export function TicketsSettings(props: { server: Server }) {
         ? [...list, id]
         : list;
 
-  const setType = (id: string, change: Partial<Required<TicketType>>) =>
+  const setType = (id: string, change: Partial<DraftType>) =>
     setDraft((now) => ({
       ...now,
       types: now.types.map((type) =>
@@ -148,25 +285,17 @@ export function TicketsSettings(props: { server: Server }) {
 
   return (
     <Column gap="lg">
+      <Show when={!on()}>
+        <Notice>
+          <Icon name="info" size={16} />
+          <Trans>
+            Tickets are switched off: members can't open any. Switch them on
+            in Features.
+          </Trans>
+        </Notice>
+      </Show>
+      <Show when={tab() === "settings" || !canManage()}>
       <SettingsSection>
-        <SettingsRow
-          icon={<Icon name="ticket" size={20} />}
-          title={t`Tickets`}
-          description={t`Members get an "Open a ticket" entry in the server's menu.`}
-          disabled={!canManage() || pending()}
-          onClick={() => void send(!on(), stored())}
-          control={(ids) => (
-            <Toggle
-              checked={on()}
-              disabled={!canManage() || pending()}
-              onChange={() => void send(!on(), stored())}
-              aria-labelledby={ids.labelId}
-              aria-describedby={ids.descriptionId}
-              data-testid="tickets-switch"
-            />
-          )}
-        />
-        <Show when={on()}>
           <SettingsRow
             icon={<Icon name="folder" size={20} />}
             title={t`Category for new tickets`}
@@ -197,10 +326,138 @@ export function TicketsSettings(props: { server: Server }) {
               </SelectWidth>
             )}
           />
-        </Show>
       </SettingsSection>
+      </Show>
 
-      <Show when={on()}>
+      <Show when={canManage()}>
+        <LineTabs
+          aria-label={t`Tickets`}
+          ruled
+          value={tab()}
+          onChange={setTab}
+          options={[
+            { value: "settings", label: t`Settings` },
+            { value: "panels", label: t`Rooms and panels` },
+            { value: "form", label: t`Form` },
+            { value: "welcome", label: t`Messages` },
+            { value: "rules", label: t`Rules` },
+          ]}
+        />
+      </Show>
+
+      <Show when={canManage() && tab() === "rules"}>
+        <TicketRules
+          server={props.server}
+          draft={draft()}
+          setDraft={(change) => setDraft(change)}
+        />
+      </Show>
+
+      <Show when={canManage() && tab() === "panels"}>
+        <TicketRooms
+          server={props.server}
+          rooms={raw()?.rooms ?? []}
+          reload={reload}
+          setRooms={async (rooms) => {
+            // the saved settings with these rooms: changes not saved yet
+            // stay in the draft
+            await send(on(), stored(), rooms);
+            await reload();
+          }}
+        />
+        <TicketPanels
+          rooms={raw()?.rooms ?? []}
+          server={props.server}
+          panels={raw()?.panels ?? []}
+          kinds={stored().types.map((type) => ({
+            id: type.id,
+            name: type.name,
+            emoji: type.emoji || undefined,
+            description: type.description || undefined,
+          }))}
+          kindsUnsaved={
+            JSON.stringify(draft().types) !== JSON.stringify(stored().types)
+          }
+          bot={!!stored().bot}
+          reload={reload}
+        />
+      </Show>
+
+      <Show when={canManage() && tab() === "form"}>
+        <SettingsSection
+          title={<Trans>Form when opening a ticket</Trans>}
+          description={
+            <Trans>
+              What a member fills in before their ticket opens: short or long
+              answers, menus, choices, checkboxes, members, roles or channels.
+              The server posts it as a card in the ticket. A kind can have its
+              own form (Settings, under the kind).
+            </Trans>
+          }
+        >
+          <SettingsRow
+            icon={<Icon name="note-pencil" size={20} />}
+            title={t`Ask with a form`}
+            description={t`Off: the ticket opens at once.`}
+            control={(ids) => (
+              <Toggle
+                checked={!!draft().form}
+                aria-labelledby={ids.labelId}
+                data-testid="form-switch"
+                onChange={() =>
+                  setDraft((now) => ({
+                    ...now,
+                    form: now.form
+                      ? undefined
+                      : {
+                          custom_id: "zt:form",
+                          title: t`Tell us more`,
+                          components: [
+                            {
+                              type: "Field",
+                              label: t`What do you need?`,
+                              component: {
+                                type: "TextInput",
+                                custom_id: "need",
+                                style: "Paragraph",
+                                label: "",
+                                required: true,
+                                max_length: 1000,
+                              },
+                            } as ComponentBlock,
+                          ],
+                        },
+                  }))
+                }
+              />
+            )}
+          />
+          <Show when={draft().form}>
+            {(form) => (
+              <Inside>
+                <FormBuilder
+                  value={form()}
+                  onChange={(next) =>
+                    setDraft((now) => ({ ...now, form: next }))
+                  }
+                  channelId={tryChannel()}
+                />
+              </Inside>
+            )}
+          </Show>
+        </SettingsSection>
+      </Show>
+
+      <Show when={canManage() && tab() === "welcome"}>
+        <WelcomeEditor
+          server={props.server}
+          draft={draft()}
+          setDraft={(change) => setDraft(change)}
+          bot={!!draft().bot}
+        />
+      </Show>
+
+      <Show when={tab() === "settings" || !canManage()}>
         <SettingsSection
           title={<Trans>Who answers</Trans>}
           description={<Trans>The roles that see and answer tickets.</Trans>}
@@ -247,18 +504,35 @@ export function TicketsSettings(props: { server: Server }) {
                   and the field being typed in loses the cursor */}
               <For each={typeIds()}>
                 {(typeId, index) => {
+                  const found = () =>
+                    draft().types.find((one) => one.id === typeId);
                   const type = {
                     id: typeId,
                     get name() {
-                      return (
-                        draft().types.find((one) => one.id === typeId)?.name ??
-                        ""
-                      );
+                      return found()?.name ?? "";
+                    },
+                    get emoji() {
+                      return found()?.emoji ?? "";
+                    },
+                    get description() {
+                      return found()?.description ?? "";
                     },
                   };
                   return (
                     <TypeCard data-testid={`tickets-type-${index()}`}>
                       <TypeHead>
+                        <EmojiBox>
+                          <TextField
+                            label={t`Emoji`}
+                            maxlength={32}
+                            disabled={!canManage()}
+                            value={type.emoji}
+                            placeholder="🎫"
+                            onInput={(e) =>
+                              setType(type.id, { emoji: e.currentTarget.value })
+                            }
+                          />
+                        </EmojiBox>
                         <TextField
                           label={t`Name`}
                           maxlength={32}
@@ -286,6 +560,18 @@ export function TicketsSettings(props: { server: Server }) {
                           <Icon name="trash" size={18} />
                         </RemoveType>
                       </TypeHead>
+                      <TextField
+                        label={t`Line under it in a menu (optional)`}
+                        maxlength={100}
+                        disabled={!canManage()}
+                        value={type.description}
+                        placeholder={t`Questions, problems with your account…`}
+                        onInput={(e) =>
+                          setType(type.id, {
+                            description: e.currentTarget.value,
+                          })
+                        }
+                      />
                       <Show when={props.server.orderedRoles.length}>
                         <FieldLabel>
                           <Trans>Answered by (none: the roles above)</Trans>
@@ -304,6 +590,16 @@ export function TicketsSettings(props: { server: Server }) {
                             }),
                         )}
                       </Show>
+                      <KindExtras
+                        server={props.server}
+                        disabled={!canManage()}
+                        category={found()?.category ?? ""}
+                        name={type.name}
+                        form={found()?.form}
+                        channelId={tryChannel()}
+                        onCategory={(category) => setType(type.id, { category })}
+                        onForm={(form) => setType(type.id, { form })}
+                      />
                     </TypeCard>
                   );
                 }}
@@ -320,7 +616,14 @@ export function TicketsSettings(props: { server: Server }) {
                         ...now,
                         types: [
                           ...now.types,
-                          { id: newId(), name: "", staff_roles: [] },
+                          {
+                            id: newId(),
+                            name: "",
+                            staff_roles: [],
+                            emoji: "",
+                            description: "",
+                            category: "",
+                          },
                         ],
                       }))
                     }
@@ -386,7 +689,7 @@ export function TicketsSettings(props: { server: Server }) {
                 <Button
                   isDisabled={pending() || !typesReady()}
                   data-testid="tickets-save"
-                  onPress={() => void send(true, draft())}
+                  onPress={() => void send(on(), draft())}
                 >
                   <Trans>Save</Trans>
                 </Button>
@@ -578,9 +881,11 @@ const TypeHead = styled("div", {
     display: "flex",
     alignItems: "flex-end",
     gap: "8px",
-    "& > :first-child": { flex: 1, minWidth: 0 },
+    "& > :nth-child(2)": { flex: 1, minWidth: 0 },
   },
 });
+
+const EmojiBox = styled("div", { base: { width: "80px", flexShrink: 0 } });
 
 const RemoveType = styled("button", {
   base: {
@@ -632,5 +937,18 @@ const Count = styled("div", {
       color: "var(--z-fg-primary)",
       fontVariantNumeric: "tabular-nums",
     },
+  },
+});
+
+const Notice = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "10px 12px",
+    borderRadius: "8px",
+    background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
+    fontSize: "13px",
+    color: "var(--z-fg-primary)",
   },
 });

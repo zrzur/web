@@ -65,6 +65,8 @@ type InteractionState = {
     modal: Modal;
     /** The bot the answers go to */
     applicationId?: string;
+    /** A form of the app's own (a ticket's form): answers go here, not to a bot */
+    onSubmit?: (fields: ModalFieldValue[]) => Promise<void>;
   };
   commands: Record<string, ServerCommands>;
   /** What started each interaction, e.g. `/hello`, for the answer's header */
@@ -567,6 +569,18 @@ export function runStart(
     },
     { componentKey },
   );
+}
+
+/**
+ * Show a form of the app's own (a server's ticket form) in the same dialog
+ * as a bot's: the answers go to `onSubmit`, never to a bot
+ */
+export function openLocalForm(
+  channelId: string,
+  modal: Modal,
+  onSubmit: (fields: ModalFieldValue[]) => Promise<void>,
+) {
+  setState("modal", { id: `local:${Date.now()}`, channelId, modal, onSubmit });
 }
 
 export function closeModal() {

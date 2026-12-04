@@ -69,6 +69,7 @@ import { isPrivateCategory } from "@revolt/app/interface/settings/category/categ
 import { chevron_right as MdChevronRight } from "@revolt/ui/icons/legacy";
 
 import { SidebarIcon } from "./SidebarIcon";
+import { isTicketRoom } from "@revolt/app/interface/settings/server/tickets/store";
 
 import { RulesIcon } from "@revolt/ui/icons/RulesIcon";
 import { useListToggle } from "@revolt/ui/motion";
@@ -1253,7 +1254,16 @@ function Entry(
                 <Match when={props.channel.isForum}>
                   <SidebarIcon name="forum" size={20} />
                 </Match>
-                <Match when={props.channel.ticket}>
+                <Match
+                  when={
+                    props.channel.ticket ||
+                    isTicketRoom(
+                      client(),
+                      props.channel.server,
+                      props.channel.id,
+                    )
+                  }
+                >
                   <SidebarIcon name="ticket" size={20} />
                 </Match>
                 <Match when={props.channel.isRoomMaker}>

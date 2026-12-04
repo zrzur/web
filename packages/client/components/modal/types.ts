@@ -147,6 +147,8 @@ export type Modals =
   | {
       type: "open_ticket";
       server: Server;
+      /** The kind a panel's button chose: only its questions are asked */
+      kind?: string;
     }
   | {
       type: "room_controls";

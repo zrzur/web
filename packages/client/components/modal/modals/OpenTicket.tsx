@@ -1,9 +1,12 @@
-import { For, createSignal } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
+import { openWithForm } from "@revolt/app/interface/channels/text/interactions/ticketActions";
+import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
 import { Dialog, DialogProps, TextField } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -24,28 +27,42 @@ export function OpenTicketModal(
   props: DialogProps & Modals & { type: "open_ticket" },
 ) {
   const { t } = useLingui();
+  const client = useClient();
   const navigate = useNavigate();
   const { showError } = useModals();
-  // one kind: nothing to choose
+  // the kinds with their emoji, lines and questions, as the API has them
+  const types = () =>
+    serverTickets(client(), props.server)?.types ??
+    props.server.tickets?.types ??
+    [];
+  // a panel's button chose it, or there is one: nothing to choose
   const [kind, setKind] = createSignal<string | undefined>(
     // eslint-disable-next-line solid/reactivity
-    props.server.tickets?.types.length === 1
-      ? props.server.tickets.types[0].id
-      : undefined,
+    props.kind ??
+      (props.server.tickets?.types.length === 1
+        ? props.server.tickets.types[0].id
+        : undefined),
   );
   const [subject, setSubject] = createSignal("");
   const [pending, setPending] = createSignal(false);
 
-  const types = () => props.server.tickets?.types ?? [];
-
+  // the kind's form (or the server's) comes next, in its own dialog
   async function open() {
     setPending(true);
     try {
-      const channel = await props.server.openTicket(
-        subject().trim() || undefined,
+      await openWithForm(
+        {
+          client: client(),
+          serverId: props.server.id,
+          // the form's pickers list this server's members, roles, channels
+          channelId:
+            props.server.channels.find((c) => c.type === "TextChannel")?.id ??
+            "",
+          navigate,
+        },
         kind(),
+        subject().trim() || undefined,
       );
-      navigate(`/server/${props.server.id}/channel/${channel.id}`);
     } catch (error) {
       showError(error);
       throw error;
@@ -78,6 +95,7 @@ export function OpenTicketModal(
       isDisabled={pending()}
     >
       <Stack>
+        <Show when={!props.kind}>
         <Group>
           <GroupLabel id="ticket-kinds">
             <Trans>What is it about?</Trans>
@@ -93,12 +111,25 @@ export function OpenTicketModal(
                   onClick={() => setKind(type.id)}
                 >
                   <Dot aria-hidden="true" />
-                  <KindName dir="auto">{type.name}</KindName>
+                  <Show when={(type as { emoji?: string }).emoji}>
+                    <KindEmoji aria-hidden="true">
+                      {(type as { emoji?: string }).emoji}
+                    </KindEmoji>
+                  </Show>
+                  <KindName dir="auto">
+                    {type.name}
+                    <Show when={(type as { description?: string }).description}>
+                      <KindLine>
+                        {(type as { description?: string }).description}
+                      </KindLine>
+                    </Show>
+                  </KindName>
                 </Kind>
               )}
             </For>
           </Kinds>
         </Group>
+        </Show>
         <TextField
           label={t`In a few words (optional)`}
           maxlength={100}
@@ -207,5 +238,18 @@ const KindName = styled("span", {
     flex: 1,
     minWidth: 0,
     overflowWrap: "anywhere",
+  },
+});
+
+const KindEmoji = styled("span", {
+  base: { flexShrink: 0, fontSize: "18px", lineHeight: "20px" },
+});
+
+const KindLine = styled("span", {
+  base: {
+    display: "block",
+    fontSize: "12px",
+    fontWeight: 400,
+    color: "var(--z-fg-secondary)",
   },
 });

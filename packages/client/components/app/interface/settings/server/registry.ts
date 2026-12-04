@@ -8,6 +8,7 @@
 export type PageId =
   | "overview"
   | "features"
+  | "tickets"
   | "channels"
   | "emoji"
   | "soundboard"
@@ -57,7 +58,8 @@ export const ALIASES: Record<string, string> = {
   "overview#features": "features",
   "overview#threads": "features#threads",
   "overview#events": "features#events",
-  "overview#tickets": "features#tickets",
+  "overview#tickets": "tickets",
+  "features#tickets": "tickets",
   "members#invites": "invites#invite-list",
   // older names still in links and notes
   events: "features#events",
@@ -162,7 +164,7 @@ export const SECTIONS: SectionInfo[] = [
   },
   {
     id: "tickets",
-    page: "features",
+    page: "tickets",
     words: {
       en: "tickets support private channel staff help desk",
       ar: "التذاكر الدعم قناة خاصة الفريق المساعدة",
@@ -383,6 +385,8 @@ const PAGE_WORDS: Record<PageId, string> = {
   overview:
     "overview general profile danger delete transfer ownership نظرة عامة الملف الخطر حذف نقل الملكية allgemein übersicht profil gefahr löschen übertragen",
   features: "features functions الميزات funktionen",
+  tickets:
+    "tickets support panels rooms التذاكر الدعم اللوحات غرف التذاكر tickets support panels räume",
   channels: "channels القنوات kanäle",
   emoji: "emoji الإيموجي emojis",
   soundboard: "soundboard sounds لوحة الأصوات الأصوات soundboard sounds",

@@ -14,11 +14,37 @@ vi.mock("@revolt/i18n/errors", () => ({
   ),
 }));
 vi.mock("./savedNotice", () => ({ useSaved: () => () => undefined }));
+const navigated: string[] = [];
+vi.mock("../Settings", () => ({
+  useSettingsNavigation: () => ({ navigate: (to: string) => navigated.push(to) }),
+}));
+let stored: any = { enabled: false, opened: 4, panels: [{ id: "p" }], types: [] };
+const saves: any[] = [];
+vi.mock("./tickets/api", () => ({
+  loadTickets: async () => stored,
+  saveTickets: async (_c: any, _s: string, body: any) => {
+    saves.push(body);
+    stored = { ...stored, ...body };
+  },
+}));
+vi.mock("./tickets/store", async () => {
+  const { createSignal } = await import("solid-js");
+  const [kept, setKept] = createSignal<any>();
+  return {
+    keepTickets: (_id: string, value: any) => setKept(value),
+    serverTickets: () => kept(),
+  };
+});
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
 vi.mock("@revolt/ui", () => ({
   Column: (props: any) => <div>{props.children}</div>,
   SettingsSection: (props: any) => <section>{props.children}</section>,
   Text: (props: any) => <p>{props.children}</p>,
+  Button: (props: any) => (
+    <button data-testid={props["data-testid"]} onClick={() => props.onPress()}>
+      {props.children}
+    </button>
+  ),
   SettingsRow: (props: any) => (
     <div data-row={props.title}>
       <span id={`${props.title}-label`}>{props.title}</span>
@@ -120,6 +146,21 @@ describe("Events and lobby switches", () => {
     mount();
     expect(toggle("Events")).toBeNull();
     expect(toggle("Lobby")).not.toBeNull();
+  });
+
+  it("turning tickets on keeps their setup and offers their page", async () => {
+    mount();
+    expect(toggle("Tickets")!.checked).toBe(false);
+    toggle("Tickets")!.click();
+    await flush();
+    await flush();
+    // the count and the panels are the server's: never sent back
+    expect(saves).toEqual([{ enabled: true, types: [] }]);
+    expect(toggle("Tickets")!.checked).toBe(true);
+    document
+      .querySelector<HTMLButtonElement>('[data-testid="open-ticket-settings"]')!
+      .click();
+    expect(navigated).toEqual(["tickets"]);
   });
 
   it("members without Manage Server can't switch", () => {

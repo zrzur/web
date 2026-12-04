@@ -113,6 +113,9 @@ const messageContext = createContext<Partial<MessageContextShape>>({});
 /** Messages bridged from another platform post under the sender's name */
 const BRIDGE_USER = "01FHGJ3NPP7XANQQH8C2BE44ZY";
 
+/** What a server posts itself (ticket panels, a ticket's first words) */
+const SYSTEM_AUTHOR = "00000000000000000000000000";
+
 function MessageContext(
   props: { children: JSX.Element } & MessageContextShape,
 ) {
@@ -196,7 +199,14 @@ export function Message(props: Props) {
     props.message.member?.nickname ??
     props.message.author?.displayName ??
     props.message.author?.username;
+  // posted by the server itself: only its name and picture, nothing to
+  // open (owner, 2026-12-04: no profile, no label, not clickable)
+  const fromServer = () =>
+    props.message.authorId === SYSTEM_AUTHOR && !!props.message.masquerade;
+  const whoMenu = () =>
+    fromServer() ? {} : floatingUserMenusFromMessage(props.message);
   const personMasquerade = () =>
+    !fromServer() &&
     !!props.message.masquerade &&
     !props.message.webhook &&
     !props.message.author?.bot &&
@@ -212,7 +222,8 @@ export function Message(props: Props) {
           <div
             class={nameRoom}
             data-name-room=""
-            use:floating={floatingUserMenusFromMessage(props.message)}
+            use:floating={whoMenu()}
+            style={fromServer() ? { cursor: "default" } : undefined}
           >
             <Username
               username={
@@ -234,7 +245,8 @@ export function Message(props: Props) {
         avatar={
           <div
             class={avatarContainer()}
-            use:floating={floatingUserMenusFromMessage(props.message)}
+            use:floating={whoMenu()}
+            style={fromServer() ? { cursor: "default" } : undefined}
           >
             <AvatarDecoration
               decoration={
@@ -248,10 +260,18 @@ export function Message(props: Props) {
               <Avatar
                 size={36}
                 src={
-                  isHovering()
-                    ? props.message.animatedAvatarURL
-                    : props.message.avatarURL
+                  // a server with no picture: its initials, as in the
+                  // server list, not the default picture
+                  fromServer() && !props.message.masquerade?.avatar
+                    ? undefined
+                    : isHovering()
+                      ? props.message.animatedAvatarURL
+                      : props.message.avatarURL
                 }
+                fallback={
+                  fromServer() ? props.message.masquerade?.name : undefined
+                }
+                primaryContrast={fromServer()}
               />
             </AvatarDecoration>
           </div>
@@ -323,6 +343,9 @@ export function Message(props: Props) {
         }
         info={
           <Switch fallback={<div />}>
+            <Match when={fromServer()}>
+              <div />
+            </Match>
             {/* a bot under another name always says it is a bot, and which one */}
             <Match when={props.message.masquerade && props.message.author?.bot}>
               <Tooltip

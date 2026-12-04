@@ -115,6 +115,8 @@ export function ModalForm(props: {
   channelId: string;
   modal: Modal;
   applicationId?: string;
+  /** A form of the app's own: the answers go here instead of to a bot */
+  onSubmit?: (fields: ModalFieldValue[]) => Promise<void>;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -197,7 +199,11 @@ export function ModalForm(props: {
             if (component.required ?? true) return t`Fill in "${label}".`;
             continue;
           }
-          if (component.min_length && text.length < component.min_length) {
+          // counted as the server counts: letters, spaces at the ends left out
+          if (
+            component.min_length &&
+            [...text.trim()].length < component.min_length
+          ) {
             return t`"${label}" needs at least ${component.min_length} characters.`;
           }
           break;
@@ -262,20 +268,31 @@ export function ModalForm(props: {
       }
     });
     try {
-      await submitModal(
-        client(),
-        props.id,
-        props.channelId,
-        props.modal.custom_id,
-        payload,
-      );
+      if (props.onSubmit) await props.onSubmit(payload);
+      else
+        await submitModal(
+          client(),
+          props.id,
+          props.channelId,
+          props.modal.custom_id,
+          payload,
+        );
       closeModal();
     } catch (err) {
       setSending(false);
+      const own =
+        props.onSubmit &&
+        err &&
+        typeof err === "object" &&
+        "error" in err &&
+        typeof (err as { error: unknown }).error === "string"
+          ? (err as { error: string }).error
+          : undefined;
       setError(
-        err instanceof InteractionError && err.type === "InteractionExpired"
-          ? t`This form has expired.`
-          : t`The form could not be sent.`,
+        own ??
+          (err instanceof InteractionError && err.type === "InteractionExpired"
+            ? t`This form has expired.`
+            : t`The form could not be sent.`),
       );
       throw err;
     }
