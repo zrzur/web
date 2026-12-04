@@ -4090,8 +4090,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "df50f89a3dd9f5df27615644444d9235446d7db478e2f7c265f39f34688155b3",
-      "bytes": 1620135,
+      "sha256": "9de03bea916bfe62608aafbd02e8e53a6ad5e6e32486739e0e1001f5ca40f0e2",
+      "bytes": 1622901,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4234,8 +4234,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "5212dffc7589e5d5e5045a2abaca776232cd9ad64a61bdeca624e65c697464dc",
-      "bytes": 1396071,
+      "sha256": "32a30fb7d6139aa4df497511b3e52c957d090c7ea7344cf619241eebc80981ea",
+      "bytes": 1501484,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37354,8 +37354,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/Admin.tsx",
-      "sha256": "41b261ef2d339507e18933eb1f8ec7e7aca782c1b897d14b76d6f6f026dcd58e",
-      "bytes": 23062,
+      "sha256": "05bdae91de3b89074763841d0c9bc3f9c73a14c9202c4ed6d0a9a296acf578d8",
+      "bytes": 23328,
       "category": "product-source-or-build-manifest"
     },
     {
