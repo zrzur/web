@@ -17,9 +17,6 @@ import { useLingui } from "@lingui/solid/macro";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
-import { BadgeTag } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
-import { Icon } from "@revolt/ui/icons/Icon";
-import { useModals } from "@revolt/modal";
 
 import { Message as MessageInterface } from "@zrzur/sdk/solid";
 import { cva } from "styled-system/css";
@@ -202,15 +199,10 @@ export function Message(props: Props) {
     props.message.member?.nickname ??
     props.message.author?.displayName ??
     props.message.author?.username;
-  // posted by the server itself: its name and picture, no person behind it,
-  // so a click shows the server, not an empty profile
+  // posted by the server itself: only its name and picture, nothing to
+  // open (owner, 2026-12-04: no profile, no label, not clickable)
   const fromServer = () =>
-    props.message.authorId === SYSTEM_AUTHOR &&
-    !!props.message.masquerade &&
-    !!props.message.server;
-  const { openModal } = useModals();
-  const showServer = () =>
-    openModal({ type: "server_info", server: props.message.server! });
+    props.message.authorId === SYSTEM_AUTHOR && !!props.message.masquerade;
   const whoMenu = () =>
     fromServer() ? {} : floatingUserMenusFromMessage(props.message);
   const personMasquerade = () =>
@@ -231,13 +223,7 @@ export function Message(props: Props) {
             class={nameRoom}
             data-name-room=""
             use:floating={whoMenu()}
-            role={fromServer() ? "button" : undefined}
-            tabindex={fromServer() ? 0 : undefined}
-            style={fromServer() ? { cursor: "pointer" } : undefined}
-            onClick={() => fromServer() && showServer()}
-            onKeyDown={(e) =>
-              fromServer() && e.key === "Enter" && showServer()
-            }
+            style={fromServer() ? { cursor: "default" } : undefined}
           >
             <Username
               username={
@@ -260,8 +246,7 @@ export function Message(props: Props) {
           <div
             class={avatarContainer()}
             use:floating={whoMenu()}
-            style={fromServer() ? { cursor: "pointer" } : undefined}
-            onClick={() => fromServer() && showServer()}
+            style={fromServer() ? { cursor: "default" } : undefined}
           >
             <AvatarDecoration
               decoration={
@@ -275,10 +260,18 @@ export function Message(props: Props) {
               <Avatar
                 size={36}
                 src={
-                  isHovering()
-                    ? props.message.animatedAvatarURL
-                    : props.message.avatarURL
+                  // a server with no picture: its initials, as in the
+                  // server list, not the default picture
+                  fromServer() && !props.message.masquerade?.avatar
+                    ? undefined
+                    : isHovering()
+                      ? props.message.animatedAvatarURL
+                      : props.message.avatarURL
                 }
+                fallback={
+                  fromServer() ? props.message.masquerade?.name : undefined
+                }
+                primaryContrast={fromServer()}
               />
             </AvatarDecoration>
           </div>
@@ -351,13 +344,7 @@ export function Message(props: Props) {
         info={
           <Switch fallback={<div />}>
             <Match when={fromServer()}>
-              <Tooltip content={t`Posted by the server`} placement="top">
-                <span tabindex="0" aria-label={t`Posted by the server`}>
-                  <BadgeTag filled icon={<Icon name="house" size={11} />}>
-                    {t({ message: "Server", context: "message-label" })}
-                  </BadgeTag>
-                </span>
-              </Tooltip>
+              <div />
             </Match>
             {/* a bot under another name always says it is a bot, and which one */}
             <Match when={props.message.masquerade && props.message.author?.bot}>
