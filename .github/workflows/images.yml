@@ -43,7 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Private submodules (sdk-js)
+      - name: Submodules (sdk-js)
         env:
           SUBMODULE_TOKEN: ${{ secrets.SUBMODULE_TOKEN }}
         run: |
@@ -83,20 +83,38 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Private submodules (sdk-js)
+      - name: Submodules (sdk-js)
         env:
           SUBMODULE_TOKEN: ${{ secrets.SUBMODULE_TOKEN }}
         run: |
           git -c url."https://x-access-token:${SUBMODULE_TOKEN}@github.com/zrzur/sdk-js".insteadOf="https://github.com/zrzur/sdk-js" submodule update --init --recursive
+      - name: Image tags from RELEASE.json
+        # Same scheme as the backend images, so self-hosters can use one tag for both:
+        # 26.3.5 -> 26.3.5, 26, stable; 26.4.0-beta.1 -> 26.4.0-beta.1, beta;
+        # anything else (26.4.0-dev) -> only its version
+        run: |
+          set -eu
+          version=$(node -p "require('./RELEASE.json').version")
+          tags="${version}"
+          case "${version}" in
+            *-beta.*) tags="${tags} beta" ;;
+            *-*) ;;
+            *) tags="${tags} ${version%%.*} stable" ;;
+          esac
+          echo "ZRZUR_TAGS=${tags}" >> "$GITHUB_ENV"
+          echo "ZRZUR_IMAGE_VERSION=${version}" >> "$GITHUB_ENV"
       - name: Build image
         run: |
+          tag_args=""
+          for tag in ${ZRZUR_TAGS}; do tag_args="${tag_args} -t ${IMAGE}:${tag}"; done
           docker build \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
-            --label "org.opencontainers.image.version=$(node -p "require('./package.json').version")" \
+            --label "org.opencontainers.image.version=${ZRZUR_IMAGE_VERSION}" \
             --build-arg "ZRZUR_GIT_COMMIT=${GITHUB_SHA}" \
             -t "${IMAGE}:sha-${GITHUB_SHA}" \
             -t "${IMAGE}:main" \
+            ${tag_args} \
             .
       - name: Smoke test runtime injection
         run: |
@@ -143,5 +161,6 @@ jobs:
           set -eu
           docker push "${IMAGE}:sha-${GITHUB_SHA}"
           docker push "${IMAGE}:main"
+          for tag in ${ZRZUR_TAGS}; do docker push "${IMAGE}:${tag}"; done
           digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:sha-${GITHUB_SHA}")
           echo "web: \`${digest}\`" >> "$GITHUB_STEP_SUMMARY"
