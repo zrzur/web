@@ -41545,4 +41545,107 @@ msgstr "خياراتك"
 msgid "A field asks for more than it offers, or its least is above its most."
 msgstr "أحد الحقول يطلب أكثر مما يعرضه، أو حدّه الأدنى أعلى من حدّه الأقصى."
 
+#: src/interface/admin/serversView.tsx
+msgid "Server id"
+msgstr "معرّف السيرفر"
 
+#: src/interface/admin/manageViews.tsx
+msgid "Shown"
+msgstr "معروض"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Shown for"
+msgstr "يُعرض لمدة"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Your answer or note"
+msgstr "ردك أو ملاحظتك"
+
+#: src/interface/admin
+msgid "Messages, last 30 days"
+msgstr "الرسائل، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New accounts, last 30 days"
+msgstr "الحسابات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "New servers, last 30 days"
+msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+
+#: src/interface/admin
+msgid "Zrzur admin panel"
+msgstr "لوحة إدارة زرزور"
+
+#: src/interface/admin/officialView.tsx
+msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+
+msgid "Owner or Leadership: given directly"
+msgstr "المالك أو القيادة: يُمنح مباشرةً"
+
+msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
+msgstr "السجلّ لا يدعم هذه الشارة بعد. يمنحها المالك أو القيادة مباشرةً، وتُسجَّل في سجلّ التدقيق مع سببك."
+
+msgid "For a leaked token: the owner sees the new one in their bot settings."
+msgstr "لرمزٍ مسرَّب: يرى المالك الرمز الجديد في إعدادات بوته."
+
+msgid "Listed"
+msgstr "منشور"
+
+msgid "Nothing is listed on Discover."
+msgstr "لا شيء منشور في الاكتشاف."
+
+msgid "Reports about this account"
+msgstr "البلاغات عن هذا الحساب"
+
+msgid "Write a whole number, or 0x and hex digits."
+msgstr "اكتب عددًا صحيحًا، أو 0x متبوعًا بأرقام ستّ عشرية."
+
+msgid "{servers} servers and {bots} bots on Discover"
+msgstr "{servers} سيرفر و{bots} بوت في الاكتشاف"
+
+msgid "Analytics on"
+msgstr "التحليلات مفعّلة"
+
+msgid "Its page names who made it"
+msgstr "صفحته تذكر صانعه"
+
+msgid "Listed now"
+msgstr "المنشور الآن"
+
+msgid "Make a new token (the old one stops working at once)"
+msgstr "إنشاء رمز جديد (يتوقف القديم عن العمل فورًا)"
+
+msgid "No request on file"
+msgstr "لا يوجد طلب مسجَّل"
+
+msgid "Permissions it asks for (a number or 0x…)"
+msgstr "الصلاحيات التي يطلبها (عدد أو 0x…)"
+
+msgid "Search by name"
+msgstr "البحث بالاسم"
+
+msgid "Stop sending its interactions to"
+msgstr "إيقاف إرسال تفاعلاته إلى"
+
+msgid "Locked: follows the founder setting"
+msgstr "مقفلة: تتبع إعداد المؤسس"
+
+msgid "Follows an official appointment (a team rank)"
+msgstr "تتبع تعيينًا رسميًا (رتبة في الفريق)"
+
+msgid "Given automatically from the account's record"
+msgstr "تُمنح تلقائيًا من سجلّ الحساب"
+
+msgid "Not on your own account"
+msgstr "ليس على حسابك أنت"
+
+msgid "The Owner only"
+msgstr "للمالك فقط"
+
+msgid "A deleted account"
+msgstr "حساب محذوف"
+
+msgid "Your rank may not give it"
+msgstr "رتبتك لا تسمح بمنحها"

@@ -537,6 +537,14 @@ export type BotEdit = {
   public?: boolean;
   discoverable?: boolean;
   approved_intents?: number;
+  /** Permission bits it asks for when invited */
+  default_permissions?: number;
+  analytics?: boolean;
+  show_creator?: boolean;
+  /** Stop sending its interactions to its HTTPS address */
+  clear_interactions_endpoint?: boolean;
+  /** A new token: the old one stops working at once */
+  reset_token?: boolean;
 };
 /** Privileged gateway intents (v0::GatewayIntents bits) */
 export const PRIVILEGED_INTENTS = {
@@ -568,6 +576,19 @@ export type DiscoverEntry = {
   count: number;
 };
 export type DiscoverDecision = "Review" | "Approve" | "Deny" | "Remove";
+/** A server or bot shown on Discover now */
+export type DiscoverListed = {
+  kind: "Server" | "Bot";
+  id: string;
+  name: string;
+  description?: string | null;
+  icon?: string | null;
+  owner: string;
+  count: number;
+  /** Whether a request is on file (the Remove decision needs one) */
+  has_request: boolean;
+  featured: boolean;
+};
 export type ChannelKind = string;
 export type DiscoverServer = {
   id: string;
@@ -733,7 +754,13 @@ export type UserBadges = {
     reason: string | null;
     created_at: number;
   }[];
-  eligibility: { badge: string; allowed: boolean; reason: string | null }[];
+  eligibility: {
+    badge: string;
+    allowed: boolean;
+    reason: string | null;
+    /** a program badge the Owner or Leadership may give directly */
+    direct?: boolean;
+  }[];
   revocable: string[];
 };
 export type BadgeRequest = {
@@ -1169,6 +1196,13 @@ export function staffApi(api: AdminApi) {
       ),
     userBadges: (userId: string) =>
       call<UserBadges>("get", `/staff/users/${id(userId)}/badges`),
+    /** Owner or Leadership: a program badge without the backing record */
+    giveBadgeDirectly: (userId: string, badge: string, reason: string) =>
+      call<{ status: string }>(
+        "post",
+        `/staff/users/${id(userId)}/badges/give-directly`,
+        { badge, reason },
+      ),
     badge: (userId: string, give: boolean, badge: string, reason: string) =>
       call<BadgeChange>(
         "post",
@@ -1473,6 +1507,11 @@ export function staffApi(api: AdminApi) {
 
     // discover
     discover: () => call<DiscoverEntry[]>("get", "/staff/discover/requests"),
+    discoverListed: (query?: string) =>
+      call<DiscoverListed[]>(
+        "get",
+        `/staff/discover/listed${q({ q: query || undefined })}`,
+      ),
     discoverDetail: (kind: "server" | "bot", targetId: string) =>
       call<DiscoverDetail>(
         "get",

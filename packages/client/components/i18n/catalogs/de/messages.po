@@ -41384,4 +41384,71 @@ msgstr "Deine Auswahl"
 msgid "A field asks for more than it offers, or its least is above its most."
 msgstr "Ein Feld verlangt mehr, als es anbietet, oder sein Minimum liegt über seinem Maximum."
 
+msgid "Owner or Leadership: given directly"
+msgstr "Inhaber oder Leitung: direkt vergeben"
 
+msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
+msgstr "Die Daten belegen dieses Abzeichen noch nicht. Inhaber oder Leitung vergeben es direkt; es wird mit deiner Begründung im Prüfprotokoll vermerkt."
+
+msgid "For a leaked token: the owner sees the new one in their bot settings."
+msgstr "Bei einem geleakten Token: Der Inhaber sieht den neuen in seinen Bot-Einstellungen."
+
+msgid "Listed"
+msgstr "Gelistet"
+
+msgid "Nothing is listed on Discover."
+msgstr "In Entdecken ist nichts gelistet."
+
+msgid "Reports about this account"
+msgstr "Meldungen zu diesem Konto"
+
+msgid "Write a whole number, or 0x and hex digits."
+msgstr "Gib eine ganze Zahl ein oder 0x mit Hex-Ziffern."
+
+msgid "{servers} servers and {bots} bots on Discover"
+msgstr "{servers} Server und {bots} Bots in Entdecken"
+
+msgid "Analytics on"
+msgstr "Analysen an"
+
+msgid "Its page names who made it"
+msgstr "Seine Seite nennt den Ersteller"
+
+msgid "Listed now"
+msgstr "Jetzt gelistet"
+
+msgid "Make a new token (the old one stops working at once)"
+msgstr "Neues Token erstellen (das alte funktioniert sofort nicht mehr)"
+
+msgid "No request on file"
+msgstr "Kein Antrag vorhanden"
+
+msgid "Permissions it asks for (a number or 0x…)"
+msgstr "Angefragte Berechtigungen (eine Zahl oder 0x…)"
+
+msgid "Search by name"
+msgstr "Nach Name suchen"
+
+msgid "Stop sending its interactions to"
+msgstr "Interaktionen nicht mehr senden an"
+
+msgid "Locked: follows the founder setting"
+msgstr "Gesperrt: folgt der Gründer-Einstellung"
+
+msgid "Follows an official appointment (a team rank)"
+msgstr "Folgt einer offiziellen Ernennung (ein Team-Rang)"
+
+msgid "Given automatically from the account's record"
+msgstr "Wird automatisch anhand der Kontodaten vergeben"
+
+msgid "Not on your own account"
+msgstr "Nicht auf deinem eigenen Konto"
+
+msgid "The Owner only"
+msgstr "Nur der Inhaber"
+
+msgid "A deleted account"
+msgstr "Ein gelöschtes Konto"
+
+msgid "Your rank may not give it"
+msgstr "Dein Rang darf es nicht vergeben"

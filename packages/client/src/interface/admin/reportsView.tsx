@@ -126,7 +126,8 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
         oldest: s.oldest,
       }),
   );
-  const [openId, setOpenId] = createSignal<string>();
+  // /admin/reports/<case id> opens that case (from a user's page)
+  const [openId, setOpenId] = createSignal<string | undefined>(props.path?.[0]);
   const [details, reloadDetails] = useLoad(props, openId, (id) =>
     staff.caseDetails(id),
   );

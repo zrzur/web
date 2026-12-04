@@ -15,6 +15,7 @@ import {
   Status,
   can,
   fileUrl,
+  num,
   ulidTime,
   useActions,
   useLoad,
@@ -34,6 +35,18 @@ import {
 } from "./staffApi";
 import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
 import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { useBadgeText } from "@revolt/ui/components/features/profiles/badges/useBadgeText";
+import { styled } from "styled-system/jsx";
+
+/** A badge in the give menu: its name, and why it is not given the plain way */
+const BadgeChoice = styled("span", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    "& small": { fontSize: "12px", opacity: 0.7 },
+  },
+});
 
 /** The marks of an account, as small labels */
 export function AccountMarks(props: { user: UserRow }) {
@@ -247,6 +260,37 @@ export function UsersSection(props: SectionProps) {
     });
   }
 
+  const badgeText = useBadgeText();
+  // the server's fixed reasons, in the panel's language; the record's
+  // own reasons ("needs …") stay as the server wrote them
+  const badgeReason = (reason: string | null | undefined) => {
+    const known: Record<string, string> = {
+      "locked: follows the founder setting": t`Locked: follows the founder setting`,
+      "follows an official appointment": t`Follows an official appointment (a team rank)`,
+      "given automatically from the account's record": t`Given automatically from the account's record`,
+      "not on your own account": t`Not on your own account`,
+      "the Owner only": t`The Owner only`,
+      "not for bots": t`Not for bots`,
+      "a deleted account": t`A deleted account`,
+      "not allowed for you": t`Your rank may not give it`,
+    };
+    return reason ? (known[reason] ?? reason) : "";
+  };
+  /** Givable first, then direct, then the rest; by name within each */
+  const sortedEligibility = () => {
+    const rank = (b: { allowed: boolean; direct?: boolean }) =>
+      b.allowed ? 0 : b.direct ? 1 : 2;
+    return [...(badges()?.eligibility ?? [])].sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        badgeText(a.badge).name.localeCompare(badgeText(b.badge).name),
+    );
+  };
+  const chosenDirect = () => {
+    const chosen = badges()?.eligibility.find((b) => b.badge === badge());
+    return !!chosen && !chosen.allowed && !!chosen.direct;
+  };
+
   function changeBadge(user: UserDetail, give: boolean, current?: string) {
     setBadge(current ?? "");
     actions.ask({
@@ -266,18 +310,48 @@ export function UsersSection(props: SectionProps) {
               onChange={(e) => setBadge(e.currentTarget.value)}
             >
               <MenuItem value="">—</MenuItem>
-              <For
-                each={(badges()?.eligibility ?? []).filter((b) => b.allowed)}
-              >
-                {(b) => <MenuItem value={b.badge}>{b.badge}</MenuItem>}
+              {/* every badge: the ones the record backs, the program
+                  badges the Owner and Leadership give directly, and the
+                  rest greyed out with the reason */}
+              <For each={sortedEligibility()}>
+                {(b) => (
+                  <MenuItem
+                    value={b.badge}
+                    disabled={!b.allowed && !b.direct}
+                    title={badgeReason(b.reason) || undefined}
+                  >
+                    <BadgeChoice>
+                      <span>{badgeText(b.badge).name}</span>
+                      <Show when={!b.allowed}>
+                        <small>
+                          {b.direct
+                            ? t`Owner or Leadership: given directly`
+                            : badgeReason(b.reason)}
+                        </small>
+                      </Show>
+                    </BadgeChoice>
+                  </MenuItem>
+                )}
               </For>
             </FloatingSelect>
           </Field>
+          <Show when={chosenDirect()}>
+            <Muted>
+              <Trans>
+                The record does not back this badge yet. The Owner or
+                Leadership gives it directly; it goes to the audit log with
+                your reason.
+              </Trans>
+            </Muted>
+          </Show>
         </Show>
       ),
       fieldsReady: () => !!badge(),
       reason: true,
-      run: (reason) => staff.badge(user.id, give, badge(), reason),
+      run: (reason) =>
+        give && chosenDirect()
+          ? staff.giveBadgeDirectly(user.id, badge(), reason)
+          : staff.badge(user.id, give, badge(), reason),
       done: refresh,
     });
   }
@@ -491,6 +565,57 @@ export function UsersSection(props: SectionProps) {
               >
               <Columns>
                 <div>
+
+                <Show when={can(props, "platform.reports.read")}>
+                  <Card data-testid="admin-user-reports">
+                    <h3>
+                      <Trans>Reports about this account</Trans>{" "}
+                      <Status tone={user.reports_about ? "bad" : "good"}>
+                        {num(user.reports_about)}
+                      </Status>
+                    </h3>
+                    <Loaded data={history}>
+                      {(h) => (
+                        <Show
+                          when={h.reported.length}
+                          fallback={
+                            <Muted>
+                              <Trans>None.</Trans>
+                            </Muted>
+                          }
+                        >
+                          <Rows>
+                            <For each={h.reported}>
+                              {(report) => (
+                                <li>
+                                  <div>
+                                    <span class="grow">
+                                      <strong>{L.category(report.category)}</strong>{" "}
+                                      · {L.caseStatus(report.status)}
+                                      <br />
+                                      <small>
+                                        {report.reference} · {when(report.created_at)}
+                                        <Show when={report.description}>
+                                          {" · "}
+                                          <bdi>{report.description}</bdi>
+                                        </Show>
+                                      </small>
+                                    </span>
+                                    <ActionButton
+                                      onClick={() => props.go?.(`reports/${report._id}`)}
+                                    >
+                                      <Trans>Open</Trans>
+                                    </ActionButton>
+                                  </div>
+                                </li>
+                              )}
+                            </For>
+                          </Rows>
+                        </Show>
+                      )}
+                    </Loaded>
+                  </Card>
+                </Show>
 
                 <Show when={can(props, "platform.reports.read")}>
                   <Card>

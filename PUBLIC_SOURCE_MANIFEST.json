@@ -4180,8 +4180,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "44c171d549497fbf5a792208cddd6784b084be43b24176eb03a157a4ea3bfe1f",
-      "bytes": 1709471,
+      "sha256": "a960fc4b08381a7dbeda8bd7a1c197cad3a0eee617fb6afa6e074e07bdf9e10a",
+      "bytes": 1713003,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4324,8 +4324,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "c0f70fccb5f2f122ff64ba9b2e9b82adcfe5f60cc8109a73b10ee8b976f950f0",
-      "bytes": 1573207,
+      "sha256": "4ad796db0b489ebbb200d5be5ea5a4ca523a14920171209604a4aa19b6a4ffc9",
+      "bytes": 1575353,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37516,8 +37516,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/botsView.tsx",
-      "sha256": "197559a526751e9a3c30994ea78940ec9f58af740b6a05676da7019dba1b675c",
-      "bytes": 37760,
+      "sha256": "4b07489f65cb68c015e1d5a400c71cdb0617619206858875b804534f68fb6281",
+      "bytes": 41991,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37527,9 +37527,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/src/interface/admin/discover.dom.test.tsx",
+      "sha256": "ab8c9be5c3e009fc931acdb3eeb8f7027abf55509e99f2b88f44f1eb9fe6ea05",
+      "bytes": 4080,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/src/interface/admin/discoverView.tsx",
-      "sha256": "dc440d10cc6aa36c7a441ed4dcd2d57bf09c7fc1f5de9e01b7aa77b1ee6ee229",
-      "bytes": 22629,
+      "sha256": "be9edc8f391d03ef9d6f68129820c419a8fbefd64355e6e4a5fc00372eed3119",
+      "bytes": 29008,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37600,8 +37606,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/reportsView.tsx",
-      "sha256": "6d63dfdc15a3ff84275d22ab8cf847a58d8aba17a94106567fb26e917279e419",
-      "bytes": 25667,
+      "sha256": "d3d896cafa8bee5f6665f40de8383993df72ae32a55aa0b44a24d5604601c00e",
+      "bytes": 25761,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37648,8 +37654,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/staffApi.ts",
-      "sha256": "24cd2cf61806cf9b447dbc9b0f0b8a1fbdd04c362f621cc96d5b8909788f42ff",
-      "bytes": 43722,
+      "sha256": "aaaee567c95e67a03e02a2f812a124825c1396fa2595644682d0f1cec1b986ef",
+      "bytes": 44931,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37666,8 +37672,8 @@
     },
     {
       "path": "packages/client/src/interface/admin/usersView.tsx",
-      "sha256": "70a81037b9783d5a4037cffcd6627bf62bda34e997e86f2dfd0c6d5c0ae2305d",
-      "bytes": 38588,
+      "sha256": "07766df64514ead1d918e4549417c16bee6db53c390a2d0e7870c56d0763ec31",
+      "bytes": 43929,
       "category": "product-source-or-build-manifest"
     },
     {

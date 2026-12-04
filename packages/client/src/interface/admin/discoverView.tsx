@@ -12,7 +12,9 @@ import {
   Buttons,
   Loaded,
   Muted,
+  Search,
   Status,
+  Tabs,
   can,
   num,
   useActions,
@@ -38,8 +40,14 @@ import type {
   DiscoverDecision,
   DiscoverDetail,
   DiscoverEntry,
+  DiscoverListed,
   DiscoverServer,
 } from "./staffApi";
+
+// the tab stays while the person opens a request and comes back
+const [discoverTab, setDiscoverTab] = createSignal<"requests" | "listed">(
+  "requests",
+);
 
 /** The words of a Discover status, which may carry a reason */
 export function discoverStatus(status: DiscoverEntry["request"]["status"]): {
@@ -62,7 +70,7 @@ const kindOf = (entry: DiscoverEntry) =>
  */
 export function DiscoverSection(props: SectionProps) {
   return (
-    <Switch fallback={<DiscoverQueue {...props} />}>
+    <Switch fallback={<DiscoverLists {...props} />}>
       <Match when={props.path?.[1] && props.path}>
         {(path) => (
           <DiscoverPage
@@ -73,6 +81,185 @@ export function DiscoverSection(props: SectionProps) {
         )}
       </Match>
     </Switch>
+  );
+}
+
+function DiscoverLists(props: SectionProps) {
+  const { t } = useLingui();
+  return (
+    <>
+      <Tabs
+        value={discoverTab()}
+        onChange={(value) => setDiscoverTab(() => value)}
+        tabs={[
+          { id: "requests", label: t`Requests` },
+          { id: "listed", label: t`Listed now` },
+        ]}
+      />
+      <Show when={discoverTab() === "listed"} fallback={<DiscoverQueue {...props} />}>
+        <DiscoverListedNow {...props} />
+      </Show>
+    </>
+  );
+}
+
+/**
+ * Everything shown on Discover now: each row opens the server or bot, and
+ * the team can take it off Discover with a reason the owner reads.
+ */
+function DiscoverListedNow(props: SectionProps) {
+  const { t } = useLingui();
+  const staff = useStaff(props);
+  const actions = useActions(props);
+  const decide = () => can(props, "platform.reviews.discover");
+  const [query, setQuery] = createSignal("");
+  const [why, setWhy] = createSignal("");
+  const [list, reload] = useLoad(
+    props,
+    () => ({ q: query() }),
+    ({ q }) => staff.discoverListed(q),
+  );
+
+  const pic = (entry: DiscoverListed) =>
+    entry.icon && props.files
+      ? `${props.files}/${entry.kind === "Bot" ? "avatars" : "icons"}/${encodeURIComponent(entry.icon)}`
+      : undefined;
+  const open = (entry: DiscoverListed) =>
+    props.go?.(`${entry.kind === "Bot" ? "bots" : "servers"}/${entry.id}`);
+  // a bot listed without a request comes off through its own settings
+  const removable = (entry: DiscoverListed) =>
+    entry.has_request || entry.kind === "Bot";
+
+  function remove(entry: DiscoverListed) {
+    setWhy("");
+    actions.ask({
+      title: t`Remove it from Discover`,
+      summary: entry.name,
+      fields: () => (
+        <Field>
+          <span>{t`Why (the owner reads it, 3 to 300 characters)`}</span>
+          <textarea
+            data-testid="admin-discover-reason"
+            rows={3}
+            maxLength={300}
+            value={why()}
+            onInput={(e) => setWhy(e.currentTarget.value)}
+          />
+        </Field>
+      ),
+      fieldsReady: () => why().trim().length >= 3,
+      run: () =>
+        entry.has_request
+          ? staff.decideDiscover(entry.kind === "Bot" ? "bot" : "server", entry.id, {
+              decision: "Remove",
+              reason: why().trim(),
+            })
+          : staff.editBot(entry.id, why().trim(), { discoverable: false }),
+      done: reload,
+    });
+  }
+
+  return (
+    <>
+      <actions.Done />
+      <Search
+        placeholder={t`Search by name`}
+        initial={query()}
+        onSearch={(text) => setQuery(text)}
+      />
+      <Loaded data={list}>
+        {(rows) => (
+          <Show
+            when={rows.length}
+            fallback={
+              <Muted>
+                <Trans>Nothing is listed on Discover.</Trans>
+              </Muted>
+            }
+          >
+            <Muted>
+              {(() => {
+                const servers = num(rows.filter((r) => r.kind === "Server").length);
+                const bots = num(rows.filter((r) => r.kind === "Bot").length);
+                return t`${servers} servers and ${bots} bots on Discover`;
+              })()}
+            </Muted>
+            <TableBox data-testid="admin-discover-listed">
+              <Table>
+                <thead>
+                  <tr>
+                    <th>{t`Name`}</th>
+                    <th>{t`Kind`}</th>
+                    <th>{t`Members or servers`}</th>
+                    <th>{t`Status`}</th>
+                    <Show when={decide()}>
+                      <th />
+                    </Show>
+                  </tr>
+                </thead>
+                <tbody>
+                  <For each={rows}>
+                    {(entry) => (
+                      <tr data-testid="admin-discover-listed-entry" onClick={() => open(entry)}>
+                        <td>
+                          <div class="main">
+                            <Avatar
+                              size={24}
+                              square={entry.kind === "Server"}
+                              name={entry.name}
+                              src={pic(entry)}
+                            />{" "}
+                            <bdi>{entry.name}</bdi>
+                          </div>
+                          <Show when={entry.description}>
+                            <div class="sub">
+                              <bdi>{entry.description}</bdi>
+                            </div>
+                          </Show>
+                        </td>
+                        <td>
+                          <Status tone="info">
+                            {entry.kind === "Bot" ? t`Bot` : t`Server`}
+                          </Status>
+                        </td>
+                        <td>{num(entry.count)}</td>
+                        <td>
+                          <Status tone="good">
+                            <Trans>Listed</Trans>
+                          </Status>{" "}
+                          <Show when={entry.featured}>
+                            <Status tone="good">
+                              <Trans>Featured</Trans>
+                            </Status>
+                          </Show>
+                        </td>
+                        <Show when={decide()}>
+                          <td onClick={(e) => e.stopPropagation()}>
+                            <Show
+                              when={removable(entry)}
+                              fallback={<Muted>{t`No request on file`}</Muted>}
+                            >
+                              <ActionButton
+                                danger
+                                testid="admin-discover-remove"
+                                onClick={() => remove(entry)}
+                              >
+                                <Trans>Remove from Discover</Trans>
+                              </ActionButton>
+                            </Show>
+                          </td>
+                        </Show>
+                      </tr>
+                    )}
+                  </For>
+                </tbody>
+              </Table>
+            </TableBox>
+          </Show>
+        )}
+      </Loaded>
+      <actions.Dialog />
+    </>
   );
 }
 
