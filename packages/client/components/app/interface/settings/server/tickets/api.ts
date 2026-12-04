@@ -81,6 +81,12 @@ export type RawTickets = {
   reminder?: ComponentBlock[];
   /** The card with the filled-in form: {answers}, {form.title} */
   answers?: ComponentBlock[];
+  /** Posted in the ticket when the staff open it again: {staff} */
+  reopened?: ComponentBlock[];
+  /** Posted in the ticket when a staff member takes it: {staff} */
+  claimed?: ComponentBlock[];
+  /** Written in the log room when a ticket is deleted: {staff}, {user} */
+  deleted?: ComponentBlock[];
   /** The bot connected to tickets: in every ticket, gets its own controls */
   bot?: string;
 };

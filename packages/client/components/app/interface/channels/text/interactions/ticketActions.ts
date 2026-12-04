@@ -26,6 +26,20 @@ type Tools = {
   channelId: string;
   navigate?: (path: string) => void;
   modals: ReturnType<typeof useModals>;
+  /**
+   * The member already has a ticket open and the server allows one: they
+   * are taken to it instead of a new one, and told so
+   */
+  onExisting?: () => void;
+};
+
+/** When a ULID was made, in ms */
+const ulidTime = (id: string) => {
+  const digits = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  let time = 0;
+  for (const char of id.slice(0, 10).toUpperCase())
+    time = time * 32 + digits.indexOf(char);
+  return time;
 };
 
 /**
@@ -113,14 +127,32 @@ export async function openWithForm(
   const tickets =
     serverTickets(client, server) ??
     (await loadTickets(client, serverId).catch(() => undefined));
+  // one open ticket per member (the server's default): to it, no form
+  if ((tickets?.max_open || 1) <= 1) {
+    const mine = server.channels.find(
+      (channel) =>
+        channel.ticket &&
+        !channel.ticket.closed &&
+        channel.ticket.openerId === client.user?.id,
+    );
+    if (mine) {
+      tools.onExisting?.();
+      navigate?.(`/server/${serverId}/channel/${mine.id}`);
+      return;
+    }
+  }
   const form =
     tickets?.types?.find((type) => type.id === kind)?.form ?? tickets?.form;
   const open = async (fields?: FieldValue[]) => {
+    const asked = Date.now();
     const channel = await openTicket(client, serverId, {
       ...(kind ? { kind } : {}),
       ...(subject ? { subject } : {}),
       ...(fields?.length ? { fields } : {}),
     });
+    // the server answers with the member's open ticket when they have one
+    // (made well before this request): say so
+    if (ulidTime(channel._id) < asked - 60_000) tools.onExisting?.();
     navigate?.(`/server/${serverId}/channel/${channel._id}`);
   };
   if (form?.components?.length) {

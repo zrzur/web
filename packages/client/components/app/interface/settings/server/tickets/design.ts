@@ -19,7 +19,17 @@ export type { Component, ComponentBlock };
  * remind; a closed ticket's message reopens, saves and deletes; the card
  * with the filled-in form has links and the bot's controls only.
  */
-export type Place = "panel" | "ticket" | "reminder" | "closed" | "answers";
+export type Place =
+  | "panel"
+  | "ticket"
+  | "reminder"
+  | "closed"
+  | "answers"
+  // written in the ticket when it is opened again or taken
+  | "reopened"
+  | "claimed"
+  // written in the log channel when a ticket is deleted
+  | "deleted";
 
 /** A design: plain text above, blocks under it */
 export type Design = { content: string; components: ComponentBlock[] };
@@ -67,7 +77,13 @@ export const CLOSED_ACTIONS = ["reopen", "transcript", "delete"] as const;
 
 /** The ticket actions a design in this place may use */
 export function actionsOf(place: Place): readonly TicketAction[] {
-  if (place === "ticket" || place === "reminder") return TICKET_ACTIONS;
+  if (
+    place === "ticket" ||
+    place === "reminder" ||
+    place === "reopened" ||
+    place === "claimed"
+  )
+    return TICKET_ACTIONS;
   if (place === "closed") return CLOSED_ACTIONS;
   return [];
 }
@@ -122,6 +138,30 @@ export const VARIABLES: Record<Place, string[]> = {
     "ticket.kind",
   ],
   closed: ["closer", "user", "user.name", "server.name", "ticket.number"],
+  reopened: [
+    "staff",
+    "user",
+    "user.name",
+    "server.name",
+    "ticket.number",
+    "ticket.kind",
+  ],
+  claimed: [
+    "staff",
+    "user",
+    "user.name",
+    "server.name",
+    "ticket.number",
+    "ticket.kind",
+  ],
+  deleted: [
+    "staff",
+    "user",
+    "user.name",
+    "server.name",
+    "ticket.number",
+    "ticket.kind",
+  ],
   answers: [
     "answers",
     "form.title",

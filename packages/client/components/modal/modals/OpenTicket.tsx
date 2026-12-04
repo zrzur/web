@@ -7,7 +7,7 @@ import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
 import { openWithForm } from "@revolt/app/interface/channels/text/interactions/ticketActions";
 import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
-import { Dialog, DialogProps, TextField } from "@revolt/ui";
+import { Dialog, DialogProps, TextField, useSnackbar } from "@revolt/ui";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -30,6 +30,7 @@ export function OpenTicketModal(
   const client = useClient();
   const navigate = useNavigate();
   const { showError } = useModals();
+  const snackbar = useSnackbar();
   // the kinds with their emoji, lines and questions, as the API has them
   const types = () =>
     serverTickets(client(), props.server)?.types ??
@@ -59,6 +60,11 @@ export function OpenTicketModal(
             props.server.channels.find((c) => c.type === "TextChannel")?.id ??
             "",
           navigate,
+          onExisting: () =>
+            snackbar.show({
+              message: t`You already have an open ticket: here it is. Close it to open a new one.`,
+              replaceActive: true,
+            }),
         },
         kind(),
         subject().trim() || undefined,

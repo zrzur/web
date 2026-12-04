@@ -24,6 +24,10 @@ export type TemplateWords = {
   delete?: string;
   closedTitle?: string;
   closedBy?: string;
+  /** A ticket opened again, taken by the staff, deleted (in the log) */
+  reopenedBody?: string;
+  claimedBody?: string;
+  deletedBody?: string;
 };
 
 export type Template = {
@@ -197,6 +201,33 @@ export function templates(
         id: "plain",
         name: names.plain,
         build: () => [{ type: "Text", content: `⏰ ${body}` }],
+      },
+    ];
+  }
+
+  if (place === "reopened" || place === "claimed" || place === "deleted") {
+    const [emoji, accent, body] =
+      place === "reopened"
+        ? ["🔓", "#23A55A", words.reopenedBody ?? ""]
+        : place === "claimed"
+          ? ["🙋", "#5865F2", words.claimedBody ?? ""]
+          : ["🗑️", "#DA373C", words.deletedBody ?? ""];
+    return [
+      {
+        id: "card",
+        name: names.desk ?? names.card,
+        build: () => [
+          {
+            type: "Container",
+            accent,
+            components: [{ type: "Text", content: `${emoji} ${body}` }],
+          },
+        ],
+      },
+      {
+        id: "plain",
+        name: names.plain,
+        build: () => [{ type: "Text", content: `${emoji} ${body}` }],
       },
     ];
   }

@@ -76,6 +76,10 @@ type Draft = {
   closed?: ComponentBlock[];
   reminder?: ComponentBlock[];
   answers?: ComponentBlock[];
+  /** Designed messages: reopened, taken, deleted (in the log room) */
+  reopened?: ComponentBlock[];
+  claimed?: ComponentBlock[];
+  deleted?: ComponentBlock[];
   /** The ticket bot; empty: none */
   bot: string;
 };
@@ -114,6 +118,9 @@ const draftOf = (server: Server, raw?: RawTickets): Draft => {
     ...(from?.closed?.length ? { closed: from.closed } : {}),
     ...(from?.reminder?.length ? { reminder: from.reminder } : {}),
     ...(from?.answers?.length ? { answers: from.answers } : {}),
+    ...(from?.reopened?.length ? { reopened: from.reopened } : {}),
+    ...(from?.claimed?.length ? { claimed: from.claimed } : {}),
+    ...(from?.deleted?.length ? { deleted: from.deleted } : {}),
     bot: from?.bot ?? "",
   };
 };
@@ -234,6 +241,11 @@ export function TicketsSettings(props: { server: Server }) {
           ? { reminder: clean(values.reminder) }
           : {}),
         ...(values.answers?.length ? { answers: clean(values.answers) } : {}),
+        ...(values.reopened?.length
+          ? { reopened: clean(values.reopened) }
+          : {}),
+        ...(values.claimed?.length ? { claimed: clean(values.claimed) } : {}),
+        ...(values.deleted?.length ? { deleted: clean(values.deleted) } : {}),
         ...(values.bot ? { bot: values.bot } : {}),
       });
       // a save of the stored settings (rooms) leaves the draft as it is

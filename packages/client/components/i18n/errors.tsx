@@ -123,6 +123,74 @@ export function useError() {
     }
   };
 
+  /**
+   * Why the server refused a ticket action, in the reader's language: the
+   * server says it in one plain English line (`error`)
+   */
+  const ticketReason = (error: unknown): string | undefined => {
+    switch (error) {
+      case "tickets are off in this server":
+        return t`Tickets are off in this server.`;
+      case "you have as many tickets open as this server allows":
+        return t`You already have an open ticket. Close it before you open another.`;
+      case "the member has as many tickets open as this server allows: close one of theirs first":
+        return t`This member already has as many tickets open as this server allows. Close one of theirs first.`;
+      case "only some roles open tickets in this server":
+        return t`Only some roles can open tickets in this server.`;
+      case "choose what the ticket is about":
+        return t`Choose what the ticket is about.`;
+      case "this kind of ticket is not in this server":
+        return t`This kind of ticket no longer exists in this server.`;
+      case "the member who opened this ticket left the server":
+        return t`The member who opened this ticket has left the server.`;
+      case "only the opener and the ticket staff do this":
+        return t`Only the member who opened the ticket and the ticket team can do this.`;
+      case "only the ticket staff close tickets in this server":
+        return t`Only the ticket team can close tickets in this server.`;
+      case "only the ticket staff delete tickets":
+        return t`Only the ticket team can delete tickets.`;
+      case "close the ticket first":
+        return t`Close the ticket before you delete it.`;
+      case "this ticket is closed":
+        return t`This ticket is closed.`;
+      case "someone else has taken this ticket":
+        return t`Someone else from the team has taken this ticket.`;
+      case "the one who opened a ticket does not take it: the team does":
+        return t`The member who opened the ticket can't take it: the team does.`;
+      case "the team reminds the member: the opener has nothing to remind":
+        return t`Only the team sends reminders to the member.`;
+      case "a server has at most 10 ticket panels":
+        return t`A server has at most 10 ticket panels.`;
+      case "a server has at most 10 ticket rooms":
+        return t`A server has at most 10 ticket rooms.`;
+      case "at most 10 roles may open tickets":
+        return t`At most 10 roles can open tickets.`;
+      case "a member has at most 5 tickets open and opens at most 10 an hour":
+        return t`A member can have at most 5 tickets open and open at most 10 an hour.`;
+      case "the name of a ticket's channel is at most 32 characters":
+        return t`A ticket room's name is at most 32 characters.`;
+      case "a ticket type's emoji is at most 32 characters, its line at most 100":
+        return t`A kind's emoji is at most 32 characters and its description at most 100.`;
+      case "a design needs at least one block":
+        return t`A designed message needs at least one block.`;
+      case "connect a ticket bot to use buttons and menus of your own":
+        return t`Connect a ticket bot to use buttons and menus of your own.`;
+      case "the ticket bot is a bot that is in this server":
+        return t`The ticket bot must be a bot in this server.`;
+      case "this ticket action does not belong here":
+      case "a ticket's menu lists ticket actions":
+      case "a panel's menu lists the server's kinds of ticket":
+        return t`A button or menu in this message doesn't fit here. Check its actions.`;
+      case "a ticket message has no form fields and no attached files":
+      case "a message holds buttons and menus; text inputs and choices belong in a form":
+        return t`Text inputs, choices and files belong in a form, not in a message.`;
+      case "a ticket form has no file uploads: members attach files in the ticket":
+        return t`A ticket form has no file uploads: members attach files in the ticket.`;
+      default:
+        return undefined;
+    }
+  };
+
   /** What a field needs, in the reader's language */
   const fieldRule = ({ rule, min, max }: ValidationProblem) => {
     const bounded = rule === "length" || rule === "range";
@@ -608,9 +676,11 @@ export function useError() {
           return t`This message is empty and has not been sent.`;
         case "FailedValidation":
           return (
+            ticketReason((err as unknown as { error?: unknown }).error) ??
             validationMessage(
               (err as unknown as { fields?: unknown }).fields,
-            ) ?? t`Something you entered isn't valid. Check it and try again.`
+            ) ??
+            t`Something you entered isn't valid. Check it and try again.`
           );
         case "FeatureDisabled":
           if (

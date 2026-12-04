@@ -192,6 +192,9 @@ export function MessageStudio(props: {
     delete: t`Delete`,
     closedTitle: t`Ticket closed`,
     closedBy: t`Closed by ${"{closer}"}`,
+    reopenedBody: t`${"{staff}"} opened this ticket again.`,
+    claimedBody: t`${"{staff}"} took this ticket and will help you.`,
+    deletedBody: t`Ticket ${"{ticket.number}"} of ${"{user}"} was deleted by ${"{staff}"}.`,
   });
   /** The words of each ticket action */
   const actionWords = (): Record<TicketAction, string> => ({
@@ -320,6 +323,7 @@ export function MessageStudio(props: {
           custom_id: "zt:reopen",
         };
       case "answers":
+      case "deleted":
         return {
           type: "Button",
           style: "Link",
@@ -363,6 +367,7 @@ export function MessageStudio(props: {
         !(
           kind === "Menu" &&
           (props.place === "answers" ||
+            props.place === "deleted" ||
             (props.value.components.some(function has(b): boolean {
               return isOwnMenu(b) || (b.type === "Container" && b.components.some(has));
             })) ||

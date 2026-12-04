@@ -9,6 +9,7 @@ import {
   createUniqueId,
   on,
   onCleanup,
+  useContext,
 } from "solid-js";
 
 import { i18n } from "@lingui/core";
@@ -28,7 +29,7 @@ import { useModals } from "@revolt/modal";
 import { inAppPath, isOwnDomain } from "@revolt/modal/modals/ownLink";
 import { useNavigate } from "@solidjs/router";
 import { useState } from "@revolt/state";
-import { Attachment } from "@revolt/ui";
+import { Attachment, SnackbarContext } from "@revolt/ui";
 
 import { useInteractionErrorText } from "./errorText";
 import { Gallery, Thumbnail, Veil } from "./MediaBlocks";
@@ -305,6 +306,8 @@ function ComponentView(props: {
   const modals = useModals();
   const { openModal } = modals;
   const { t } = useLingui();
+  // none outside the app (a preview drawn on its own)
+  const snackbar = useContext(SnackbarContext);
   // drawn outside the app's router (a preview), our links open as links
   let navigate: ((path: string) => void) | undefined;
   try {
@@ -375,6 +378,11 @@ function ComponentView(props: {
           channelId: props.channelId,
           navigate,
           modals,
+          onExisting: () =>
+            snackbar?.show({
+              message: t`You already have an open ticket: here it is. Close it to open a new one.`,
+              replaceActive: true,
+            }),
         },
         customId,
         values,

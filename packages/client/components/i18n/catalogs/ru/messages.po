@@ -181,6 +181,11 @@ msgstr "{0, plural, one {# дизайн} few {# дизайна} many {# диза
 msgid "{0, plural, one {# going} other {# going}}"
 msgstr ""
 
+#. placeholder {0}: props.count
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
+msgid "{0, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{0, plural, one {# игнорируемое сообщение} few {# игнорируемых сообщения} many {# игнорируемых сообщений} other {# игнорируемого сообщения}}"
+
 #. placeholder {0}: details()!.plugin.install_count
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 msgid "{0, plural, one {# install.} other {# installs.}}"
@@ -950,6 +955,12 @@ msgstr "{0} в Обзоре, {name}"
 msgid "{0} on disk, indexes {1}"
 msgstr ""
 
+#. placeholder {0}: "{staff}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "{0} opened this ticket again."
+msgstr "{0} снова открыл(а) этот тикет."
+
 #. placeholder {0}: props.command.options!.length
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 #~ msgid "{0} options"
@@ -1081,6 +1092,12 @@ msgstr "Поддержка {0}"
 #: src/interface/admin/emailsView.tsx
 msgid "{0} this week"
 msgstr ""
+
+#. placeholder {0}: "{staff}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "{0} took this ticket and will help you."
+msgstr "{0} взял(а) этот тикет и поможет вам."
 
 #. placeholder {0}: w.attempts
 #: src/interface/admin/manageViews.tsx
@@ -1393,6 +1410,10 @@ msgstr ""
 
 #: components/modal/modals/QuickSwitcher.tsx
 msgid "{RESULT_LIMIT}+ results"
+msgstr ""
+
+#: src/interface/admin/discoverView.tsx
+msgid "{servers} servers and {bots} bots on Discover"
 msgstr ""
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -1903,6 +1924,10 @@ msgstr "Кнопка рядом вместо картинки"
 msgid "A button or a short sum gives new members their role."
 msgstr "Кнопка или короткий пример на сложение выдаёт новым участникам их роль."
 
+#: components/i18n/errors.tsx
+msgid "A button or menu in this message doesn't fit here. Check its actions."
+msgstr "Кнопка или меню в этом сообщении здесь не подходит. Проверьте их действия."
+
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "A calm light theme in soft paper tones for bright rooms and daytime reading."
 msgstr "Спокойная светлая тема в мягких бумажных тонах для светлых комнат и чтения днём."
@@ -1979,6 +2004,10 @@ msgstr ""
 msgid "A custom link needs at least {members} members and an active server: {messages} messages from {authors} members in the last {period} days."
 msgstr ""
 
+#: src/interface/admin/usersView.tsx
+msgid "A deleted account"
+msgstr ""
+
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "A description of the bot"
 msgstr ""
@@ -1986,6 +2015,10 @@ msgstr ""
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "A designed message"
 msgstr "Оформленное сообщение"
+
+#: components/i18n/errors.tsx
+msgid "A designed message needs at least one block."
+msgstr "В оформленном сообщении должен быть хотя бы один блок."
 
 #: components/app/interface/settings/user/badges/ProgramDialog.tsx
 msgid "A DNS TXT record"
@@ -2092,6 +2125,10 @@ msgstr "В группе должна быть хотя бы одна подко�
 msgid "A key that types would switch this while you write. Hold Ctrl, Alt or Shift with it, or press another key."
 msgstr "Клавиша, которая печатает символ, срабатывала бы при наборе текста. Удерживайте с ней Ctrl, Alt или Shift либо нажмите другую клавишу."
 
+#: components/i18n/errors.tsx
+msgid "A kind's emoji is at most 32 characters and its description at most 100."
+msgstr "Эмодзи вида — не более 32 символов, описание — не более 100."
+
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "A language tag is not valid."
 msgstr "Неверный код языка."
@@ -2119,6 +2156,10 @@ msgstr ""
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 msgid "A member"
 msgstr "Участник"
+
+#: components/i18n/errors.tsx
+msgid "A member can have at most 5 tickets open and open at most 10 an hour."
+msgstr "У участника может быть не более 5 открытых тикетов и не более 10 новых в час."
 
 #: components/app/interface/settings/server/tickets/TicketRules.tsx
 msgid "A member closing their ticket gives 1 to 5 stars."
@@ -2372,6 +2413,14 @@ msgstr ""
 msgid "A server can have up to {max} roles."
 msgstr "На сервере может быть до {max} ролей."
 
+#: components/i18n/errors.tsx
+msgid "A server has at most 10 ticket panels."
+msgstr "На сервере может быть не более 10 панелей тикетов."
+
+#: components/i18n/errors.tsx
+msgid "A server has at most 10 ticket rooms."
+msgstr "На сервере может быть не более 10 комнат для тикетов."
+
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "A server run by the Zrzur team itself. Set only by Zrzur, never by application."
 msgstr ""
@@ -2445,6 +2494,10 @@ msgstr "Текстовый блок пуст."
 msgid "A text channel"
 msgstr "Текстовый канал"
 
+#: components/i18n/errors.tsx
+msgid "A ticket form has no file uploads: members attach files in the ticket."
+msgstr "В форме тикета нельзя загружать файлы: участники прикрепляют их в самом тикете."
+
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "A ticket is a private channel: only the member who opened it, the roles you pick and the people who see every channel can read it."
 msgstr "Тикет — это личный канал: его могут читать только открывший его участник, выбранные вами роли и те, кто видит все каналы."
@@ -2456,6 +2509,10 @@ msgstr "Канал для тикетов"
 #: components/app/interface/settings/server/tickets/TicketRooms.tsx
 msgid "A ticket room is a channel only for opening tickets: it has a ticket icon, everyone reads it and nobody but the managers writes there. Put a panel in it. Panels can also go in any other channel."
 msgstr "Канал для тикетов предназначен только для их открытия: у него значок тикета, читать его могут все, а писать — только менеджеры. Разместите в нём панель. Панели можно размещать и в любом другом канале."
+
+#: components/i18n/errors.tsx
+msgid "A ticket room's name is at most 32 characters."
+msgstr "Название комнаты тикета — не более 32 символов."
 
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "A transparent animation that plays once over a profile. 576 × 1024 px, up to 4 seconds, up to 2 MB. Reviewers look at it before it goes live."
@@ -3362,6 +3419,7 @@ msgstr "Админ"
 
 #: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/Admin.tsx
+#: src/interface/navigation/channels/HomeSidebar.tsx
 msgid "Admin panel"
 msgstr ""
 
@@ -3985,6 +4043,10 @@ msgstr ""
 
 #: src/interface/admin/botsView.tsx
 msgid "Analytics"
+msgstr ""
+
+#: src/interface/admin/botsView.tsx
+msgid "Analytics on"
 msgstr ""
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
@@ -4892,6 +4954,10 @@ msgstr "Не более {max}."
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "At most {STATEMENT_MAX} characters."
 msgstr ""
+
+#: components/i18n/errors.tsx
+msgid "At most 10 roles can open tickets."
+msgstr "Открывать тикеты могут не более 10 ролей."
 
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 msgid "At or above your highest role: only someone higher can change it."
@@ -7559,6 +7625,10 @@ msgstr "Выберите тему, и откроется приватный ка
 msgid "Choose what the lobby shows and in which order. Sections with nothing to show stay hidden by themselves."
 msgstr "Выберите, что показывает лобби и в каком порядке. Разделы без содержимого скрываются сами."
 
+#: components/i18n/errors.tsx
+msgid "Choose what the ticket is about."
+msgstr "Выберите, о чём тикет."
+
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Choose when it starts."
 msgstr "Выберите, когда оно начнётся."
@@ -7874,6 +7944,10 @@ msgstr "Закрыть сцену"
 #: src/interface/admin/ticketsView.tsx
 msgid "Close the ticket"
 msgstr "Закрыть тикет"
+
+#: components/i18n/errors.tsx
+msgid "Close the ticket before you delete it."
+msgstr "Закройте тикет, прежде чем удалить его."
 
 #: components/modal/modals/CloseTicket.tsx
 msgid "Close this ticket?"
@@ -8450,6 +8524,10 @@ msgstr "Подключаться"
 msgid "Connect {0}"
 msgstr "Подключить {0}"
 
+#: components/i18n/errors.tsx
+msgid "Connect a ticket bot to use buttons and menus of your own."
+msgstr "Подключите бота тикетов, чтобы использовать свои кнопки и меню."
+
 #: components/app/interface/settings/user/connections/Connections.tsx
 msgid "Connect Steam"
 msgstr "Подключить Steam"
@@ -8499,6 +8577,7 @@ msgid "Connecting…"
 msgstr "Подключение…"
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
+#: src/interface/admin/botsView.tsx
 msgid "Connection"
 msgstr ""
 
@@ -10241,8 +10320,12 @@ msgid "Design"
 msgstr "Дизайн"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминания команды и закрытие."
+#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+#~ msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминания команды и закрытие."
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
+msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминание от команды, а также когда тикет берут, закрывают, открывают снова или удаляют."
 
 #: src/interface/admin/reviewViews.tsx
 msgid "Design name or id"
@@ -12761,6 +12844,10 @@ msgstr ""
 msgid "Follows {0}"
 msgstr "Следует {0}"
 
+#: src/interface/admin/usersView.tsx
+msgid "Follows an official appointment (a team rank)"
+msgstr ""
+
 #: components/app/interface/settings/category/Overview.tsx
 msgid "Follows the category"
 msgstr "Следует категории"
@@ -12813,6 +12900,10 @@ msgstr "На 3 часа"
 #: components/app/menus/shared/NotificationContextMenu.tsx
 msgid "For 8 hours"
 msgstr "На 8 часов"
+
+#: src/interface/admin/botsView.tsx
+msgid "For a leaked token: the owner sees the new one in their bot settings."
+msgstr ""
 
 #: src/interface/designs/Stage.tsx
 msgid "For creators"
@@ -13706,6 +13797,10 @@ msgstr ""
 msgid "Given automatically"
 msgstr "Выдаётся автоматически"
 
+#: src/interface/admin/usersView.tsx
+msgid "Given automatically from the account's record"
+msgstr ""
+
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Given automatically when your account turns one year old."
 #~ msgstr "Выдаётся автоматически, когда вашему аккаунту исполняется год."
@@ -14348,6 +14443,7 @@ msgstr ""
 #~ msgstr ""
 
 #: components/app/interface/settings/channel/permissions/VisibilitySection.tsx
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
 msgid "Hide"
 msgstr "Скрыть"
 
@@ -14833,11 +14929,18 @@ msgid "If your bot sends its list when it starts, that list replaces what you sa
 msgstr "Если бот отправляет свой список при запуске, этот список заменит то, что вы сохраните здесь."
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
+#: components/app/menus/UserContextMenu.tsx
 #: components/ui/components/features/messaging/elements/RaidAlert.tsx
 #: components/ui/components/features/profiles/ProfileActions.tsx
+#: src/interface/channels/ChannelHeader.tsx
 #: src/interface/Friends.tsx
 msgid "Ignore"
 msgstr "Игнорировать"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Ignored"
+msgstr "Игнорируемые"
 
 #: components/app/interface/safety/labels.tsx
 #: src/interface/admin/labels.ts
@@ -15695,6 +15798,10 @@ msgstr "Собственные панели из текста, кнопок и �
 #: components/app/interface/discover/ServerPage.tsx
 msgid "Its owner may have taken it off, or the link is mistyped."
 msgstr "Возможно, владелец его убрал или в ссылке опечатка."
+
+#: src/interface/admin/botsView.tsx
+msgid "Its page names who made it"
+msgstr ""
 
 #: src/interface/admin/botsView.tsx
 msgid "Its profile"
@@ -16892,6 +16999,14 @@ msgstr ""
 msgid "List members with this role in their own group in the member list."
 msgstr "Показывать участников с этой ролью отдельной группой в списке участников."
 
+#: src/interface/admin/discoverView.tsx
+msgid "Listed"
+msgstr ""
+
+#: src/interface/admin/discoverView.tsx
+msgid "Listed now"
+msgstr ""
+
 #: src/interface/admin/botsView.tsx
 msgid "Listed on Discover"
 msgstr "Размещён в «Обзоре»"
@@ -17169,6 +17284,10 @@ msgstr "Закрыть ветку: писать смогут только мод
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Locked"
 msgstr "Закрыто"
+
+#: src/interface/admin/usersView.tsx
+msgid "Locked: follows the founder setting"
+msgstr ""
 
 #: components/app/interface/settings/server/assistant/AssistantPage.tsx
 #: components/app/interface/settings/server/assistant/labels.ts
@@ -17479,6 +17598,10 @@ msgstr ""
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "Make a new address?"
 msgstr "Создать новый адрес?"
+
+#: src/interface/admin/botsView.tsx
+msgid "Make a new token (the old one stops working at once)"
+msgstr ""
 
 #: components/app/interface/settings/user/profile/studio/StudioDesign.tsx
 msgid "Make a new version"
@@ -20340,6 +20463,10 @@ msgstr "Причина не указана"
 msgid "No reminders. Choose \"Remind me\" in a message's menu and it comes back to you at the time you pick."
 msgstr ""
 
+#: src/interface/admin/discoverView.tsx
+msgid "No request on file"
+msgstr ""
+
 #: src/interface/Discover.tsx
 #~ msgid "No requests are waiting for review."
 #~ msgstr ""
@@ -20779,6 +20906,7 @@ msgstr ""
 msgid "Not every line of the checklist is met yet."
 msgstr ""
 
+#: src/interface/admin/usersView.tsx
 #: src/interface/developers/docs/EndpointReference.tsx
 msgid "Not for bots"
 msgstr "Не для ботов"
@@ -20846,6 +20974,10 @@ msgstr ""
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Not on a server yet"
 msgstr "Пока ни на одном сервере"
+
+#: src/interface/admin/usersView.tsx
+msgid "Not on your own account"
+msgstr ""
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -21040,6 +21172,10 @@ msgstr "Для экранов, которые вы не открывали, ни
 
 #: src/interface/admin/badgesView.tsx
 msgid "Nothing is held."
+msgstr ""
+
+#: src/interface/admin/discoverView.tsx
+msgid "Nothing is listed on Discover."
 msgstr ""
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
@@ -21798,6 +21934,10 @@ msgstr "Только некоторые страны"
 msgid "Only some people can use this."
 msgstr "Использовать это могут только определённые люди."
 
+#: components/i18n/errors.tsx
+msgid "Only some roles can open tickets in this server."
+msgstr "На этом сервере открывать тикеты могут только некоторые роли."
+
 #: src/interface/events/EventDetail.tsx
 msgid "Only some roles see it"
 msgstr ""
@@ -21837,6 +21977,10 @@ msgstr ""
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Only the invited people see this event."
 msgstr ""
+
+#: components/i18n/errors.tsx
+msgid "Only the member who opened the ticket and the ticket team can do this."
+msgstr "Это могут сделать только участник, открывший тикет, и команда тикетов."
 
 #: src/interface/events/EventStats.tsx
 msgid "Only the number is kept, never who it was."
@@ -21893,6 +22037,18 @@ msgstr "Его видят только роли, которым вы разре�
 #: components/app/interface/settings/server/tickets/TicketRules.tsx
 msgid "Only the team closes tickets"
 msgstr "Только команда закрывает тикеты"
+
+#: components/i18n/errors.tsx
+msgid "Only the team sends reminders to the member."
+msgstr "Напоминания участнику отправляет только команда."
+
+#: components/i18n/errors.tsx
+msgid "Only the ticket team can close tickets in this server."
+msgstr "На этом сервере закрывать тикеты может только команда тикетов."
+
+#: components/i18n/errors.tsx
+msgid "Only the ticket team can delete tickets."
+msgstr "Удалять тикеты может только команда тикетов."
 
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Only the voices of people who chose \"Include my voice\" are saved. Everyone whose voice is in a clip or an episode can delete it."
@@ -21998,6 +22154,7 @@ msgstr "Это может сделать только команда Zrzur."
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/labels.ts
 #: src/interface/admin/ticketsView.tsx
+#: src/interface/admin/usersView.tsx
 msgid "Open"
 msgstr "Открыть"
 
@@ -22675,6 +22832,10 @@ msgid "Owner"
 msgstr "Владелец"
 
 #: src/interface/admin/usersView.tsx
+msgid "Owner or Leadership: given directly"
+msgstr ""
+
+#: src/interface/admin/usersView.tsx
 msgid "Owner: change the profile"
 msgstr ""
 
@@ -23232,6 +23393,10 @@ msgstr "Разрешения берутся из категории. Если и
 #: src/interface/admin/botsView.tsx
 msgid "Permissions it asks for"
 msgstr "Запрашиваемые разрешения"
+
+#: src/interface/admin/botsView.tsx
+msgid "Permissions it asks for (a number or 0x…)"
+msgstr ""
 
 #. placeholder {0}: props.category.title
 #: components/modal/modals/CategoryPermissions.tsx
@@ -26069,6 +26234,10 @@ msgstr ""
 msgid "Reports about them"
 msgstr "Жалобы на пользователя"
 
+#: src/interface/admin/usersView.tsx
+msgid "Reports about this account"
+msgstr ""
+
 #: src/interface/admin/sectionNames.ts
 msgid "Reports and safety"
 msgstr ""
@@ -26128,6 +26297,7 @@ msgstr ""
 msgid "Requested"
 msgstr "Запрошено"
 
+#: src/interface/admin/discoverView.tsx
 #: src/interface/admin/overviewView.tsx
 msgid "Requests"
 msgstr ""
@@ -27484,6 +27654,10 @@ msgstr "Поиск ботов"
 msgid "Search by design or creator"
 msgstr "Поиск по дизайну или автору"
 
+#: src/interface/admin/discoverView.tsx
+msgid "Search by name"
+msgstr ""
+
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Search by name or ID"
 msgstr "Поиск по имени или ID"
@@ -28733,6 +28907,7 @@ msgstr "Самый короткий текст"
 
 #: components/app/interface/settings/user/badges/BetaAdmin.tsx
 #: components/app/interface/settings/user/badges/BugQueue.tsx
+#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Show"
 msgstr "Показать"
@@ -29464,6 +29639,10 @@ msgstr "Кто-то изменил это обращение. Оно перез�
 #: components/i18n/errors.tsx
 msgid "Someone else changed this design first. Reload and try again."
 msgstr "Кто-то уже изменил этот дизайн. Перезагрузите страницу и попробуйте ещё раз."
+
+#: components/i18n/errors.tsx
+msgid "Someone else from the team has taken this ticket."
+msgstr "Этот тикет уже взял другой участник команды."
 
 #: components/i18n/errors.tsx
 msgid "Someone in it did not agree to be recorded. Nothing was saved."
@@ -30241,6 +30420,12 @@ msgstr ""
 msgid "Stop featuring it"
 msgstr ""
 
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+#: components/app/menus/UserContextMenu.tsx
+#: src/interface/channels/ChannelHeader.tsx
+msgid "Stop ignoring"
+msgstr "Перестать игнорировать"
+
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Stop mass deletions"
 msgstr "Остановка массовых удалений"
@@ -30249,6 +30434,10 @@ msgstr "Остановка массовых удалений"
 #: src/interface/channels/ChannelHeader.tsx
 msgid "Stop selecting messages"
 msgstr "Прекратить выбор сообщений"
+
+#: src/interface/admin/botsView.tsx
+msgid "Stop sending its interactions to"
+msgstr ""
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
@@ -31280,6 +31469,10 @@ msgstr "Текстовые каналы"
 msgid "Text colour"
 msgstr "Цвет текста"
 
+#: components/i18n/errors.tsx
+msgid "Text inputs, choices and files belong in a form, not in a message."
+msgstr "Текстовые поля, варианты выбора и файлы размещаются в форме, а не в сообщении."
+
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Text of the verification panel"
 msgstr "Текст панели верификации"
@@ -32019,6 +32212,14 @@ msgstr "Участник, открывший его, не может его за
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
 msgstr "Участник, открывший его, больше не будет его видеть. Позже вы сможете открыть его снова или удалить."
 
+#: components/i18n/errors.tsx
+msgid "The member who opened the ticket can't take it: the team does."
+msgstr "Участник, открывший тикет, не может его взять: это делает команда."
+
+#: components/i18n/errors.tsx
+msgid "The member who opened this ticket has left the server."
+msgstr "Участник, открывший этот тикет, покинул сервер."
+
 #: src/interface/admin/announcementsView.tsx
 msgid "The message"
 msgstr ""
@@ -32133,6 +32334,10 @@ msgstr "Владелец показывается всегда. Выберите
 
 #: src/interface/admin/ranksView.tsx
 msgid "The owner only"
+msgstr ""
+
+#: src/interface/admin/usersView.tsx
+msgid "The Owner only"
 msgstr ""
 
 #: src/interface/admin/ranksView.tsx
@@ -32277,6 +32482,10 @@ msgstr "Не удалось загрузить очередь."
 #: components/modal/modals/ReportContent.tsx
 msgid "The reasons couldn't be loaded."
 msgstr "Не удалось загрузить причины."
+
+#: src/interface/admin/usersView.tsx
+msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
+msgstr ""
 
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "The recording will be lost. Stop it?"
@@ -32537,6 +32746,10 @@ msgstr ""
 #: src/interface/admin/ticketsView.tsx
 msgid "The ticket"
 msgstr "Тикет"
+
+#: components/i18n/errors.tsx
+msgid "The ticket bot must be a bot in this server."
+msgstr "Бот тикетов должен быть ботом на этом сервере."
 
 #: components/app/interface/support/OfficialBanner.tsx
 #~ msgid "The ticket form couldn't be loaded. Check your connection and try again."
@@ -33275,6 +33488,10 @@ msgstr ""
 msgid "This isn't a voice channel."
 msgstr "Это не голосовой канал."
 
+#: components/i18n/errors.tsx
+msgid "This kind of ticket no longer exists in this server."
+msgstr "Такого вида тикетов на этом сервере больше нет."
+
 #: components/modal/modals/AddBot.tsx
 msgid "This lets the bot:"
 msgstr "Это позволит боту:"
@@ -33319,6 +33536,10 @@ msgstr "Эта ссылка больше не работает"
 #: src/interface/channels/text/ChannelDetailsPhone.tsx
 msgid "This list couldn't be loaded"
 msgstr "Не удалось загрузить этот список"
+
+#: components/i18n/errors.tsx
+msgid "This member already has as many tickets open as this server allows. Close one of theirs first."
+msgstr "У этого участника уже открыто столько тикетов, сколько разрешает сервер. Сначала закройте один из них."
 
 #: components/i18n/errors.tsx
 msgid "This message doesn't exist any more."
@@ -33748,6 +33969,10 @@ msgstr "Эта ветка закрыта. Писать могут только �
 msgid "This ticket couldn't be loaded."
 msgstr "Не удалось загрузить это обращение."
 
+#: components/i18n/errors.tsx
+msgid "This ticket is closed."
+msgstr "Этот тикет закрыт."
+
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "This ticket is closed. Write a new one if you still need help."
 msgstr "Это обращение закрыто. Создайте новое, если вам всё ещё нужна помощь."
@@ -33924,6 +34149,14 @@ msgstr ""
 msgid "Ticket {0}"
 msgstr "Тикет {0}"
 
+#. placeholder {0}: "{ticket.number}"
+#. placeholder {1}: "{user}"
+#. placeholder {2}: "{staff}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Ticket {0} of {1} was deleted by {2}."
+msgstr "Тикет {0} участника {1} удалил(а) {2}."
+
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Ticket actions"
@@ -33977,6 +34210,10 @@ msgstr "Обращения и личные сообщения в одной оч
 #: src/interface/admin/sectionNames.ts
 msgid "Tickets and support"
 msgstr ""
+
+#: components/i18n/errors.tsx
+msgid "Tickets are off in this server."
+msgstr "Тикеты на этом сервере выключены."
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Tickets are switched off: members can't open any. Switch them on in Features."
@@ -36985,6 +37222,18 @@ msgstr "Когда совпадает"
 msgid "When it opens"
 msgstr "При открытии"
 
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "When it's deleted"
+msgstr "При удалении"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "When it's reopened"
+msgstr "При повторном открытии"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "When it's taken"
+msgstr "Когда его берут"
+
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "When no text is selected."
 msgstr ""
@@ -37684,6 +37933,10 @@ msgstr "Напишите вопрос."
 msgid "Write a reason first. The creator will see it."
 msgstr "Сначала напишите причину. Автор её увидит."
 
+#: src/interface/admin/botsView.tsx
+msgid "Write a whole number, or 0x and hex digits."
+msgstr ""
+
 #: src/interface/admin/officialView.tsx
 msgid "Write an announcement"
 msgstr ""
@@ -37761,6 +38014,18 @@ msgstr "Пишите, планируйте и редактируйте сооб�
 #: src/interface/admin/announcementsView.tsx
 msgid "Written in all three languages; each person sees it in the language of their app."
 msgstr ""
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Written in the log room when a ticket is deleted: the ticket itself is gone. {staff} is who deleted it."
+msgstr "Пишется в комнату журнала при удалении тикета: самого тикета уже нет. {staff} — тот, кто его удалил."
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Written in the ticket when a team member takes it. {staff} is who took it."
+msgstr "Пишется в тикет, когда его берёт кто-то из команды. {staff} — тот, кто его взял."
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Written in the ticket when the team opens it again. {staff} is who reopened it."
+msgstr "Пишется в тикет, когда команда открывает его снова. {staff} — тот, кто его открыл."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Written when a ticket closes, for the team: reopen, save the conversation or delete the ticket."
@@ -37862,6 +38127,15 @@ msgstr "Вы"
 msgid "You already appealed this decision."
 msgstr ""
 
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+#: components/modal/modals/OpenTicket.tsx
+msgid "You already have an open ticket: here it is. Close it to open a new one."
+msgstr "У вас уже есть открытый тикет — вот он. Закройте его, чтобы открыть новый."
+
+#: components/i18n/errors.tsx
+msgid "You already have an open ticket. Close it before you open another."
+msgstr "У вас уже есть открытый тикет. Закройте его, прежде чем открыть другой."
+
 #: components/modal/modals/ReportContent.tsx
 msgid "You already reported this. Your earlier report is still being handled."
 msgstr "Вы уже жаловались на это. Ваша прежняя жалоба всё ещё обрабатывается."
@@ -37920,6 +38194,10 @@ msgstr ""
 #: components/app/interface/channels/text/interactions/errorText.ts
 msgid "You are not allowed to do this."
 msgstr "Вам это не разрешено."
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You are not ignoring anyone."
+msgstr "Вы никого не игнорируете."
 
 #: src/interface/events/MyEventsPage.tsx
 msgid "You are not taking part in any event yet"
@@ -38229,6 +38507,10 @@ msgstr ""
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "You gave this server ×{0}"
 msgstr "Вы подарили этому серверу ×{0}"
+
+#: components/app/interface/settings/user/IgnoredUsers.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "От людей, которых вы игнорируете, не приходят уведомления, упоминания и звонки, а их сообщения остаются свёрнутыми. Им об этом не сообщается, и они могут писать вам дальше."
 
 #. placeholder {0}: homeNotifications()
 #: src/interface/navigation/servers/ServerList.tsx
@@ -39076,6 +39358,10 @@ msgstr "Ваши публикации приостановлены"
 msgid "Your question"
 msgstr "Ваш вопрос"
 
+#: src/interface/admin/usersView.tsx
+msgid "Your rank may not give it"
+msgstr ""
+
 #: src/interface/admin/kit.tsx
 msgid "Your rank may not make this change."
 msgstr ""
@@ -39659,27 +39945,3 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
-
-#. placeholder {0}: props.count
-#: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
-msgid "{0, plural, one {# ignored message} other {# ignored messages}}"
-msgstr "{0, plural, one {# игнорируемое сообщение} few {# игнорируемых сообщения} many {# игнорируемых сообщений} other {# игнорируемого сообщения}}"
-
-#: components/app/interface/settings/UserSettings.tsx
-#: components/app/interface/settings/user/IgnoredUsers.tsx
-msgid "Ignored"
-msgstr "Игнорируемые"
-
-#: components/app/interface/settings/user/IgnoredUsers.tsx
-#: components/app/menus/UserContextMenu.tsx
-#: src/interface/channels/ChannelHeader.tsx
-msgid "Stop ignoring"
-msgstr "Перестать игнорировать"
-
-#: components/app/interface/settings/user/IgnoredUsers.tsx
-msgid "You are not ignoring anyone."
-msgstr "Вы никого не игнорируете."
-
-#: components/app/interface/settings/user/IgnoredUsers.tsx
-msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
-msgstr "От людей, которых вы игнорируете, не приходят уведомления, упоминания и звонки, а их сообщения остаются свёрнутыми. Им об этом не сообщается, и они могут писать вам дальше."

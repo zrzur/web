@@ -1,0 +1,154 @@
+{
+  "{0} opened this ticket again.": [
+    "{0} أعاد فتح هذه التذكرة.",
+    "{0} hat dieses Ticket wieder geöffnet."
+  ],
+  "{0} took this ticket and will help you.": [
+    "{0} استلم هذه التذكرة وسيساعدك.",
+    "{0} hat dieses Ticket übernommen und hilft dir."
+  ],
+  "A button or menu in this message doesn't fit here. Check its actions.": [
+    "زر أو قائمة في هذه الرسالة لا يناسب هنا. تحقّق من إجراءاته.",
+    "Ein Button oder Menü in dieser Nachricht passt hier nicht. Prüfe seine Aktionen."
+  ],
+  "A designed message needs at least one block.": [
+    "الرسالة المصمّمة تحتاج إلى قطعة واحدة على الأقل.",
+    "Eine gestaltete Nachricht braucht mindestens einen Block."
+  ],
+  "A kind's emoji is at most 32 characters and its description at most 100.": [
+    "إيموجي النوع 32 حرفًا كحد أقصى، ووصفه 100 حرف كحد أقصى.",
+    "Das Emoji einer Art hat höchstens 32 Zeichen, ihre Beschreibung höchstens 100."
+  ],
+  "A member can have at most 5 tickets open and open at most 10 an hour.": [
+    "يمكن للعضو أن يفتح 5 تذاكر كحد أقصى في وقت واحد، و10 تذاكر في الساعة كحد أقصى.",
+    "Ein Mitglied kann höchstens 5 Tickets offen haben und höchstens 10 pro Stunde öffnen."
+  ],
+  "A server has at most 10 ticket panels.": [
+    "للسيرفر 10 لوحات تذاكر كحد أقصى.",
+    "Ein Server hat höchstens 10 Ticket-Panels."
+  ],
+  "A server has at most 10 ticket rooms.": [
+    "للسيرفر 10 غرف تذاكر كحد أقصى.",
+    "Ein Server hat höchstens 10 Ticket-Räume."
+  ],
+  "A ticket form has no file uploads: members attach files in the ticket.": [
+    "نموذج التذكرة لا يقبل رفع الملفات: يرفق الأعضاء الملفات داخل التذكرة.",
+    "Ein Ticket-Formular hat keine Datei-Uploads: Mitglieder hängen Dateien im Ticket an."
+  ],
+  "A ticket room's name is at most 32 characters.": [
+    "اسم غرفة التذكرة 32 حرفًا كحد أقصى.",
+    "Der Name eines Ticket-Raums hat höchstens 32 Zeichen."
+  ],
+  "At most 10 roles can open tickets.": [
+    "يمكن لـ 10 رتب كحد أقصى فتح التذاكر.",
+    "Höchstens 10 Rollen können Tickets öffnen."
+  ],
+  "Choose what the ticket is about.": [
+    "اختر موضوع التذكرة.",
+    "Wähle, worum es im Ticket geht."
+  ],
+  "Close the ticket before you delete it.": [
+    "أغلق التذكرة قبل حذفها.",
+    "Schließe das Ticket, bevor du es löschst."
+  ],
+  "Connect a ticket bot to use buttons and menus of your own.": [
+    "اربط بوت تذاكر لاستخدام أزرار وقوائم خاصة بك.",
+    "Verbinde einen Ticket-Bot, um eigene Buttons und Menüs zu nutzen."
+  ],
+  "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted.": [
+    "صمّم كل رسالة يكتبها السيرفر في التذكرة: عند فتحها، وما عبّأه العضو، وعندما يذكّره الفريق، وعند استلامها وإغلاقها وإعادة فتحها وحذفها.",
+    "Gestalte jede Nachricht, die der Server in ein Ticket schreibt: beim Öffnen, was das Mitglied ausgefüllt hat, wenn das Team erinnert und wenn es übernommen, geschlossen, wieder geöffnet oder gelöscht wird."
+  ],
+  "Only some roles can open tickets in this server.": [
+    "فقط بعض الرتب يمكنها فتح التذاكر في هذا السيرفر.",
+    "Nur bestimmte Rollen können auf diesem Server Tickets öffnen."
+  ],
+  "Only the member who opened the ticket and the ticket team can do this.": [
+    "فقط العضو الذي فتح التذكرة وفريق التذاكر يمكنهم فعل ذلك.",
+    "Nur das Mitglied, das das Ticket geöffnet hat, und das Ticket-Team können das tun."
+  ],
+  "Only the team sends reminders to the member.": [
+    "فقط الفريق يرسل التذكيرات للعضو.",
+    "Nur das Team schickt dem Mitglied Erinnerungen."
+  ],
+  "Only the ticket team can close tickets in this server.": [
+    "فقط فريق التذاكر يمكنه إغلاق التذاكر في هذا السيرفر.",
+    "Nur das Ticket-Team kann auf diesem Server Tickets schließen."
+  ],
+  "Only the ticket team can delete tickets.": [
+    "فقط فريق التذاكر يمكنه حذف التذاكر.",
+    "Nur das Ticket-Team kann Tickets löschen."
+  ],
+  "Someone else from the team has taken this ticket.": [
+    "شخص آخر من الفريق استلم هذه التذكرة.",
+    "Jemand anderes aus dem Team hat dieses Ticket übernommen."
+  ],
+  "Text inputs, choices and files belong in a form, not in a message.": [
+    "حقول النص والخيارات والملفات مكانها في النموذج، لا في الرسالة.",
+    "Textfelder, Auswahlen und Dateien gehören in ein Formular, nicht in eine Nachricht."
+  ],
+  "The member who opened the ticket can't take it: the team does.": [
+    "العضو الذي فتح التذكرة لا يستطيع استلامها: الفريق هو من يستلمها.",
+    "Das Mitglied, das das Ticket geöffnet hat, kann es nicht übernehmen: Das macht das Team."
+  ],
+  "The member who opened this ticket has left the server.": [
+    "العضو الذي فتح هذه التذكرة غادر السيرفر.",
+    "Das Mitglied, das dieses Ticket geöffnet hat, hat den Server verlassen."
+  ],
+  "The ticket bot must be a bot in this server.": [
+    "يجب أن يكون بوت التذاكر بوتًا موجودًا في هذا السيرفر.",
+    "Der Ticket-Bot muss ein Bot auf diesem Server sein."
+  ],
+  "This kind of ticket no longer exists in this server.": [
+    "هذا النوع من التذاكر لم يعد موجودًا في هذا السيرفر.",
+    "Diese Ticket-Art gibt es auf diesem Server nicht mehr."
+  ],
+  "This member already has as many tickets open as this server allows. Close one of theirs first.": [
+    "لدى هذا العضو أقصى عدد من التذاكر المفتوحة يسمح به هذا السيرفر. أغلق إحدى تذاكره أولًا.",
+    "Dieses Mitglied hat bereits so viele offene Tickets, wie dieser Server erlaubt. Schließe zuerst eines davon."
+  ],
+  "This ticket is closed.": [
+    "هذه التذكرة مغلقة.",
+    "Dieses Ticket ist geschlossen."
+  ],
+  "Ticket {0} of {1} was deleted by {2}.": [
+    "حذف {2} التذكرة {0} الخاصة بـ {1}.",
+    "Ticket {0} von {1} wurde von {2} gelöscht."
+  ],
+  "Tickets are off in this server.": [
+    "التذاكر متوقفة في هذا السيرفر.",
+    "Tickets sind auf diesem Server ausgeschaltet."
+  ],
+  "When it's deleted": [
+    "عند حذفها",
+    "Beim Löschen"
+  ],
+  "When it's reopened": [
+    "عند إعادة فتحها",
+    "Beim Wiederöffnen"
+  ],
+  "When it's taken": [
+    "عند استلامها",
+    "Beim Übernehmen"
+  ],
+  "Written in the log room when a ticket is deleted: the ticket itself is gone. {staff} is who deleted it.": [
+    "تُكتب في غرفة السجل عند حذف التذكرة، لأن التذكرة نفسها لم تعد موجودة. {staff} هو من حذفها.",
+    "Wird beim Löschen eines Tickets in den Protokoll-Raum geschrieben, denn das Ticket selbst ist weg. {staff} ist, wer es gelöscht hat."
+  ],
+  "Written in the ticket when a team member takes it. {staff} is who took it.": [
+    "تُكتب في التذكرة عندما يستلمها أحد أعضاء الفريق. {staff} هو من استلمها.",
+    "Wird ins Ticket geschrieben, wenn jemand aus dem Team es übernimmt. {staff} ist, wer es übernommen hat."
+  ],
+  "Written in the ticket when the team opens it again. {staff} is who reopened it.": [
+    "تُكتب في التذكرة عندما يعيد الفريق فتحها. {staff} هو من أعاد فتحها.",
+    "Wird ins Ticket geschrieben, wenn das Team es wieder öffnet. {staff} ist, wer es wieder geöffnet hat."
+  ],
+  "You already have an open ticket: here it is. Close it to open a new one.": [
+    "لديك تذكرة مفتوحة بالفعل، وهذه هي. أغلقها لتفتح تذكرة جديدة.",
+    "Du hast schon ein offenes Ticket: Hier ist es. Schließe es, um ein neues zu öffnen."
+  ],
+  "You already have an open ticket. Close it before you open another.": [
+    "لديك تذكرة مفتوحة بالفعل. أغلقها قبل أن تفتح تذكرة أخرى.",
+    "Du hast schon ein offenes Ticket. Schließe es, bevor du ein weiteres öffnest."
+  ]
+}
