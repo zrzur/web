@@ -19,14 +19,12 @@ import { UserProfileEditor } from "./UserProfileEditor";
 import { can, maySeeStudio } from "./communityApi";
 
 /**
- * Edit profile: global profile with live preview, then per-server profiles
+ * Edit profile: the profile everyone sees, with a live preview (server
+ * profiles are a tab of their own: ServerProfiles)
  */
 export function EditProfile() {
   const client = useClient();
-  const { openModal } = useModals();
   const profile = createOwnProfileResource();
-
-  const servers = () => client().servers.toList();
 
   // Creator Studio, review and creator management: only for people staff
   // gave the permission to (the server checks again on every request)
@@ -127,6 +125,21 @@ export function EditProfile() {
         </Show>
       </Show>
 
+    </Column>
+  );
+}
+
+/**
+ * Server profiles: a different nickname or avatar per server, on a tab of
+ * its own so Edit profile stays about the profile everyone sees
+ */
+export function ServerProfiles() {
+  const client = useClient();
+  const { openModal } = useModals();
+  const servers = () => client().servers.toList();
+
+  return (
+    <Column gap="xl">
       <SettingsSection
         title={<Trans>Server profiles</Trans>}
         description={

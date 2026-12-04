@@ -2809,9 +2809,10 @@ msgstr "账号已被停用"
 msgid "Account, privacy, appearance and more"
 msgstr "账号、隐私、外观等"
 
+#: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/overviewView.tsx
 msgid "Accounts"
-msgstr ""
+msgstr "账号"
 
 #: src/interface/admin/dataView.tsx
 msgid "Accounts (sign-in)"
@@ -5567,7 +5568,7 @@ msgstr "每月 {0}，即可享受更大的上传额度、更长的消息、更�
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
 msgid "Billing"
-msgstr ""
+msgstr "账单"
 
 #: src/interface/admin/parts.tsx
 msgid "Billing Agent"
@@ -39945,3 +39946,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr "隐私与安全"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App settings"
+msgstr "应用设置"

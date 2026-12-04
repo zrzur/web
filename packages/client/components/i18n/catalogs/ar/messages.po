@@ -41834,3 +41834,11 @@ msgstr "لديك تذكرة مفتوحة بالفعل، وهذه هي. أغلق�
 #: components/i18n/errors.tsx
 msgid "You already have an open ticket. Close it before you open another."
 msgstr "لديك تذكرة مفتوحة بالفعل. أغلقها قبل أن تفتح تذكرة أخرى."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr "الخصوصية والأمان"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App settings"
+msgstr "إعدادات التطبيق"

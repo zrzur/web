@@ -108,10 +108,14 @@ export function SettingsSidebar(props: {
                           <Show when={!entry.hidden && matches(entry)}>
                             <SidebarButton
                               onClick={() => navigate(entry)}
-                              aria-selected={
-                                props.page()?.split("/")[0] ===
-                                entry.id?.split("/")[0]
-                              }
+                              aria-selected={[
+                                entry.id,
+                                ...(entry.pages ?? []),
+                              ].some(
+                                (id) =>
+                                  props.page()?.split("/")[0] ===
+                                  id?.split("/")[0],
+                              )}
                             >
                               <SidebarButtonTitle>
                                 {entry.icon}
