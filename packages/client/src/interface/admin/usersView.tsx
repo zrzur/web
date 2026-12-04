@@ -261,6 +261,21 @@ export function UsersSection(props: SectionProps) {
   }
 
   const badgeText = useBadgeText();
+  // the server's fixed reasons, in the panel's language; the record's
+  // own reasons ("needs …") stay as the server wrote them
+  const badgeReason = (reason: string | null | undefined) => {
+    const known: Record<string, string> = {
+      "locked: follows the founder setting": t`Locked: follows the founder setting`,
+      "follows an official appointment": t`Follows an official appointment (a team rank)`,
+      "given automatically from the account's record": t`Given automatically from the account's record`,
+      "not on your own account": t`Not on your own account`,
+      "the Owner only": t`The Owner only`,
+      "not for bots": t`Not for bots`,
+      "a deleted account": t`A deleted account`,
+      "not allowed for you": t`Your rank may not give it`,
+    };
+    return reason ? (known[reason] ?? reason) : "";
+  };
   /** Givable first, then direct, then the rest; by name within each */
   const sortedEligibility = () => {
     const rank = (b: { allowed: boolean; direct?: boolean }) =>
@@ -303,7 +318,7 @@ export function UsersSection(props: SectionProps) {
                   <MenuItem
                     value={b.badge}
                     disabled={!b.allowed && !b.direct}
-                    title={b.reason ?? undefined}
+                    title={badgeReason(b.reason) || undefined}
                   >
                     <BadgeChoice>
                       <span>{badgeText(b.badge).name}</span>
@@ -311,7 +326,7 @@ export function UsersSection(props: SectionProps) {
                         <small>
                           {b.direct
                             ? t`Owner or Leadership: given directly`
-                            : (b.reason ?? "")}
+                            : badgeReason(b.reason)}
                         </small>
                       </Show>
                     </BadgeChoice>

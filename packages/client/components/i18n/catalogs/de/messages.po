@@ -41431,3 +41431,24 @@ msgstr "Nach Name suchen"
 
 msgid "Stop sending its interactions to"
 msgstr "Interaktionen nicht mehr senden an"
+
+msgid "Locked: follows the founder setting"
+msgstr "Gesperrt: folgt der Gründer-Einstellung"
+
+msgid "Follows an official appointment (a team rank)"
+msgstr "Folgt einer offiziellen Ernennung (ein Team-Rang)"
+
+msgid "Given automatically from the account's record"
+msgstr "Wird automatisch anhand der Kontodaten vergeben"
+
+msgid "Not on your own account"
+msgstr "Nicht auf deinem eigenen Konto"
+
+msgid "The Owner only"
+msgstr "Nur der Inhaber"
+
+msgid "A deleted account"
+msgstr "Ein gelöschtes Konto"
+
+msgid "Your rank may not give it"
+msgstr "Dein Rang darf es nicht vergeben"

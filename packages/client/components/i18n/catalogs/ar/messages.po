@@ -41628,3 +41628,24 @@ msgstr "البحث بالاسم"
 
 msgid "Stop sending its interactions to"
 msgstr "إيقاف إرسال تفاعلاته إلى"
+
+msgid "Locked: follows the founder setting"
+msgstr "مقفلة: تتبع إعداد المؤسس"
+
+msgid "Follows an official appointment (a team rank)"
+msgstr "تتبع تعيينًا رسميًا (رتبة في الفريق)"
+
+msgid "Given automatically from the account's record"
+msgstr "تُمنح تلقائيًا من سجلّ الحساب"
+
+msgid "Not on your own account"
+msgstr "ليس على حسابك أنت"
+
+msgid "The Owner only"
+msgstr "للمالك فقط"
+
+msgid "A deleted account"
+msgstr "حساب محذوف"
+
+msgid "Your rank may not give it"
+msgstr "رتبتك لا تسمح بمنحها"
