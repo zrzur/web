@@ -36317,3 +36317,3590 @@ msgstr "Niedriger: Deine Verbindung schafft gerade nicht die volle Qualität, da
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
 msgstr "Weniger Bilder: Der Bildschirm ändert sich kaum, oder Upload oder Computer der teilenden Person reichen nicht."
+
+#: src/interface/admin/announcementsView.tsx
+msgid ", in the app"
+msgstr ", in der App"
+
+#: src/interface/admin/announcementsView.tsx
+msgid ", in the app and by email"
+msgstr ", in der App und per E-Mail"
+
+#. placeholder {0}: title().ar || title().en
+#. placeholder {1}: days()
+#: src/interface/admin/announcementsView.tsx
+msgid "\"{0}\" to {audience}, shown for {1} days"
+msgstr "„{0}“ an {audience}, {1} Tage lang sichtbar"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "(no text yet)"
+msgstr "(noch kein Text)"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "(no title yet)"
+msgstr "(noch kein Titel)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "(so far)"
+msgstr "(bisher)"
+
+#. placeholder {0}: holders(rank.key)
+#: src/interface/admin/ranksView.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, one {# Person} other {# Personen}}"
+
+#. placeholder {0}: files.length
+#: src/interface/admin/ticketsView.tsx
+msgid "{0, plural, one {With # file} other {With # files}}"
+msgstr "{0, plural, one {Mit # Datei} other {Mit # Dateien}}"
+
+#. placeholder {0}: host().cpu_count
+#. placeholder {1}: host().load_1m.toFixed(2)
+#: src/interface/admin/overviewView.tsx
+msgid "{0} cores, load {1}"
+msgstr "{0} Kerne, Last {1}"
+
+#. placeholder {0}: num(s().messages_last_hour)
+#: src/interface/admin/overviewView.tsx
+msgid "{0} in the last hour"
+msgstr "{0} in der letzten Stunde"
+
+#. placeholder {0}: file.name
+#: src/interface/admin/ticketFiles.tsx
+msgid "{0} is too large (20 MB at most)."
+msgstr "{0} ist zu groß (höchstens 20 MB)."
+
+#. placeholder {0}: num(d.server?.members ?? 0)
+#: src/interface/admin/discoverView.tsx
+msgid "{0} members"
+msgstr "{0} Mitglieder"
+
+#. placeholder {0}: c.members
+#. placeholder {1}: c.counted
+#. placeholder {2}: c.join_burst
+#. placeholder {3}: c.signup_burst
+#: src/interface/admin/badgesView.tsx
+msgid "{0} members, {1} counted, {2} joined in a burst, {3} new accounts"
+msgstr "{0} Mitglieder, {1} gezählt, {2} im Schwung beigetreten, {3} neue Konten"
+
+#. placeholder {0}: down()
+#: src/interface/admin/overviewView.tsx
+msgid "{0} not answering"
+msgstr "{0} antworten nicht"
+
+#. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
+#. placeholder {1}: num(a.live_checks.length)
+#: src/interface/admin/badgesView.tsx
+msgid "{0} of {1} met"
+msgstr "{0} von {1} erfüllt"
+
+#. placeholder {0}: voice().filter((v) => v.ok).length
+#. placeholder {1}: voice().length
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} running"
+msgstr "{0} von {1} laufen"
+
+#. placeholder {0}: down().length
+#. placeholder {1}: props.health.services.length
+#. placeholder {2}: down().map((s) => s.name).join(", ")
+#: src/interface/admin/overviewView.tsx
+msgid "{0} of {1} services not answering: {2}"
+msgstr "{0} von {1} Diensten antworten nicht: {2}"
+
+#. placeholder {0}: bytes(db().storage_bytes)
+#. placeholder {1}: bytes(db().index_bytes)
+#: src/interface/admin/overviewView.tsx
+msgid "{0} on disk, indexes {1}"
+msgstr "{0} auf der Festplatte, Indizes {1}"
+
+#. placeholder {0}: asSections().length
+#: src/interface/admin/ranksView.tsx
+msgid "{0} parts of the panel"
+msgstr "{0} Teile des Panels"
+
+#. placeholder {0}: num(item().reports!)
+#. placeholder {0}: row.reports
+#: src/interface/admin/reviewViews.tsx
+msgid "{0} reports"
+msgstr "{0} Meldungen"
+
+#. placeholder {0}: num(m().requests)
+#. placeholder {1}: num(m().server_errors)
+#: src/interface/admin/overviewView.tsx
+msgid "{0} since <0/>, server errors {1}"
+msgstr "{0} seit <0/>, Serverfehler {1}"
+
+#. placeholder {0}: monthName(p().now.start, true)
+#. placeholder {1}: num(p().now[metric])
+#: src/interface/admin/overviewView.tsx
+msgid "{0} so far: {1}"
+msgstr "{0} bisher: {1}"
+
+#. placeholder {0}: num(s.failed_week)
+#. placeholder {0}: num(s.sent_week)
+#: src/interface/admin/emailsView.tsx
+msgid "{0} this week"
+msgstr "{0} diese Woche"
+
+#. placeholder {0}: w.attempts
+#: src/interface/admin/manageViews.tsx
+msgid "{0} tries"
+msgstr "{0} Versuche"
+
+#. placeholder {0}: number(props.flash.from)
+#. placeholder {1}: number(props.flash.to)
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "{0}–{1} s"
+msgstr "{0}–{1} s"
+
+#. placeholder {0}: props.server.name
+#. placeholder {1}: c.name
+#: src/interface/admin/serverParts.tsx
+msgid "{0}: delete #{1} and its messages"
+msgstr "{0}: #{1} und seine Nachrichten löschen"
+
+#. placeholder {0}: s.name
+#: src/interface/admin/serversView.tsx
+msgid "{0}: give it to another account. They become the owner; the old owner stays a member. Use this when the owner's account was stolen."
+msgstr "{0}: an ein anderes Konto übergeben. Es wird zum Inhaber; der bisherige Inhaber bleibt Mitglied. Nutze das, wenn das Konto des Inhabers gestohlen wurde."
+
+#. placeholder {0}: L.ticketCategory(event.value ?? "")
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} changed the kind to {0}"
+msgstr "{by} hat die Art auf {0} geändert"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} closed the ticket"
+msgstr "{by} hat das Ticket geschlossen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} let go of the ticket"
+msgstr "{by} hat das Ticket abgegeben"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} opened the ticket again"
+msgstr "{by} hat das Ticket wieder geöffnet"
+
+#. placeholder {0}: priorityName(event.value as TicketPriority)
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} set the priority to {0}"
+msgstr "{by} hat die Priorität auf {0} gesetzt"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "{by} took the ticket"
+msgstr "{by} hat das Ticket übernommen"
+
+#: src/interface/admin/dataView.tsx
+msgid "{p}: removed"
+msgstr "{p}: entfernt"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "@{0} gets a new sign-in address. Every session ends; the old and the new address are both told."
+msgstr "@{0} bekommt eine neue Anmeldeadresse. Alle Sitzungen enden; die alte und die neue Adresse werden benachrichtigt."
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "@{0} lost their authenticator. Two-step sign-in is turned off, every session ends, and an email tells them. They can set it up again."
+msgstr "@{0} hat den Authenticator verloren. Die Anmeldung in zwei Schritten wird ausgeschaltet, alle Sitzungen enden und eine E-Mail informiert die Person. Sie kann sie neu einrichten."
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "@{0}: {words}"
+msgstr "@{0}: {words}"
+
+#. placeholder {0}: user.username
+#. placeholder {1}: session.name
+#: src/interface/admin/usersView.tsx
+msgid "@{0}: sign out \"{1}\""
+msgstr "@{0}: „{1}“ abmelden"
+
+#. placeholder {0}: a().username
+#: src/interface/admin/officialView.tsx
+msgid "@{0}: the profile everyone sees changes"
+msgstr "@{0}: das Profil, das alle sehen, ändert sich"
+
+#: src/interface/admin/serverParts.tsx
+msgid "@username or account id"
+msgstr "@Benutzername oder Konto-ID"
+
+#. placeholder {0}: num(s().servers.last_30d)
+#. placeholder {0}: num(s().users.last_30d)
+#: src/interface/admin/overviewView.tsx
+msgid "+{0} in 30 days"
+msgstr "+{0} in 30 Tagen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "12 months"
+msgstr "12 Monate"
+
+#: src/interface/admin/serverParts.tsx
+msgid "18+ channel"
+msgstr "Kanal ab 18"
+
+#: src/interface/admin/officialView.tsx
+msgid "2 to 32 letters, numbers, dots, dashes or underscores."
+msgstr "2 bis 32 Buchstaben, Zahlen, Punkte, Bindestriche oder Unterstriche."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "26 letters and digits, from their page in the panel."
+msgstr "26 Buchstaben und Ziffern, von der Seite der Person im Panel."
+
+#: src/interface/admin/usersView.tsx
+msgid "3 to 300 characters. They can appeal it."
+msgstr "3 bis 300 Zeichen. Dagegen kann Einspruch eingelegt werden."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "3 to 32 characters: a-z, 0-9 and \"-\" between them."
+msgstr "3 bis 32 Zeichen: a-z, 0-9 und „-“ dazwischen."
+
+#: src/interface/admin/overviewView.tsx
+msgid "30 days"
+msgstr "30 Tage"
+
+#: src/interface/admin/parts.tsx
+msgid "A code works for one change only. For the next change, wait for the next code."
+msgstr "Ein Code gilt nur für eine Änderung. Warte für die nächste Änderung auf den nächsten Code."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "A link must start with https://"
+msgstr "Ein Link muss mit https:// beginnen"
+
+#: src/interface/admin/botsView.tsx
+msgid "A link must start with https:// and have no spaces."
+msgstr "Ein Link muss mit https:// beginnen und darf keine Leerzeichen enthalten."
+
+#: src/interface/admin/emailsView.tsx
+msgid "A message from the team"
+msgstr "Eine Nachricht vom Team"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A message to check"
+msgstr "Eine Nachricht zur Prüfung"
+
+#: src/interface/admin/officialView.tsx
+msgid "A message to everyone goes out as an announcement, in every language, from the Announcements page."
+msgstr "Eine Nachricht an alle geht als Ankündigung raus, in jeder Sprache, von der Seite „Ankündigungen“."
+
+#: src/interface/admin/officialView.tsx
+msgid "A new account that speaks for Zrzur. It has no password and no email, so nobody can sign in to it; the team writes as it from here."
+msgstr "Ein neues Konto, das für Zrzur spricht. Es hat kein Passwort und keine E-Mail, daher kann sich niemand anmelden; das Team schreibt von hier aus in seinem Namen."
+
+#: src/interface/admin/serversView.tsx
+msgid "A new server with the usual channels and roles, owned by the person you choose."
+msgstr "Ein neuer Server mit den üblichen Kanälen und Rollen, der der gewählten Person gehört."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "A note for the creator (optional)"
+msgstr "Eine Notiz für den Ersteller (optional)"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "A note for the owner (optional)"
+msgstr "Eine Notiz für den Inhaber (optional)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the reporter (optional)"
+msgstr "Eine Notiz für die meldende Person (optional)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A note for the team"
+msgstr "Eine Notiz für das Team"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "A note for the team only"
+msgstr "Eine Notiz nur für das Team"
+
+#. placeholder {0}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "A note on \"{0}\" that only the team sees"
+msgstr "Eine Notiz zu „{0}“, die nur das Team sieht"
+
+#: src/interface/admin/badgesView.tsx
+msgid "A second person from the team gives the second approval."
+msgstr "Eine zweite Person aus dem Team gibt die zweite Freigabe."
+
+#: src/interface/admin/usersView.tsx
+msgid "A staff or protected account: no warning, suspension or ban can be given here. A rank is taken away in Team and ranks."
+msgstr "Ein Team- oder geschütztes Konto: Hier kann keine Verwarnung, Sperre oder Bann ausgesprochen werden. Ein Rang wird unter „Team und Ränge“ entzogen."
+
+#: src/interface/admin/manageViews.tsx
+msgid "About (id)"
+msgstr "Über (ID)"
+
+#. placeholder {0}: num(c.estimated_count)
+#: src/interface/admin/dataView.tsx
+msgid "about {0}"
+msgstr "etwa {0}"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Access off"
+msgstr "Zugriff aus"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Account deleted"
+msgstr "Konto gelöscht"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Account id"
+msgstr "Konto-ID"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Account made"
+msgstr "Konto erstellt"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Accounts"
+msgstr "Konten"
+
+#: src/interface/admin/dataView.tsx
+msgid "Accounts (sign-in)"
+msgstr "Konten (Anmeldung)"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Active days"
+msgstr "Aktive Tage"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Active members each week"
+msgstr "Aktive Mitglieder pro Woche"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add a note to the case"
+msgstr "Notiz zum Fall hinzufügen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Add a saved reply"
+msgstr "Gespeicherte Antwort hinzufügen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Add a staff note"
+msgstr "Team-Notiz hinzufügen"
+
+#: src/interface/admin/ticketFiles.tsx
+msgid "Add pictures or files"
+msgstr "Bilder oder Dateien hinzufügen"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Add the bot to this server first"
+msgstr "Füge den Bot zuerst diesem Server hinzu"
+
+#: components/i18n/errors.tsx
+msgid "Add the bot to this server first, then try again."
+msgstr "Füge den Bot zuerst diesem Server hinzu und versuche es dann noch einmal."
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Add the note"
+msgstr "Notiz hinzufügen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Add to the list"
+msgstr "Zur Liste hinzufügen"
+
+#: components/app/interface/settings/UserSettings.tsx
+#: src/interface/admin/Admin.tsx
+msgid "Admin panel"
+msgstr "Admin-Panel"
+
+#: src/interface/admin/Admin.tsx
+msgid "Admin sections"
+msgstr "Admin-Bereiche"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Adult channels, if any, are marked 18+"
+msgstr "Kanäle ab 18, falls vorhanden, sind mit 18+ markiert"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Adult content only in 18+ channels"
+msgstr "Inhalte für Erwachsene nur in 18+-Kanälen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Age in days"
+msgstr "Alter in Tagen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Age of the bot in days"
+msgstr "Alter des Bots in Tagen"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "all"
+msgstr "alle"
+
+#. placeholder {0}: props.health.services.length
+#: src/interface/admin/overviewView.tsx
+msgid "All {0} services are running"
+msgstr "Alle {0} Dienste laufen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "All badges"
+msgstr "Alle Badges"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow a word"
+msgstr "Ein Wort erlauben"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Allow it (an exception)"
+msgstr "Erlauben (Ausnahme)"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Already has an account"
+msgstr "Hat bereits ein Konto"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Also send it by email"
+msgstr "Auch per E-Mail senden"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "An official server and its custom link come with verification."
+msgstr "Ein offizieller Server und sein eigener Link gehören zur Verifizierung."
+
+#: src/interface/admin/botsView.tsx
+msgid "Analytics"
+msgstr "Analyse"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce"
+msgstr "Ankündigen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a change to a legal page"
+msgstr "Änderung an einer Rechtsseite ankündigen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Announce a policy change"
+msgstr "Änderung der Richtlinien ankündigen"
+
+#: src/interface/admin/announcementsView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Announcements"
+msgstr "Ankündigungen"
+
+#. placeholder {0}: who(item.user, item.user_id)
+#. placeholder {1}: item.subject
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer {0} on \"{1}\""
+msgstr "Antwort {0} zu „{1}“"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close"
+msgstr "Antworten und schließen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer and close the ticket"
+msgstr "Antworten und das Ticket schließen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answer the person"
+msgstr "Der Person antworten"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Answer the person reads (3 to 1000 characters)"
+msgstr "Antwort, die die Person liest (3 bis 1000 Zeichen)"
+
+#. placeholder {0}: appeal.decision_note
+#: src/interface/admin/reportsView.tsx
+msgid "Answer: {0}"
+msgstr "Antwort: {0}"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Answers the team uses often. They are inserted into the answer box, where they can be changed before sending."
+msgstr "Antworten, die das Team oft verwendet. Sie werden ins Antwortfeld eingefügt und können vor dem Senden geändert werden."
+
+#: src/interface/admin/botsView.tsx
+msgid "Anyone may add it"
+msgstr "Jeder darf ihn hinzufügen"
+
+#: src/interface/admin/botsView.tsx
+msgid "Anyone may add it to a server"
+msgstr "Jeder darf ihn einem Server hinzufügen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "API requests"
+msgstr "API-Anfragen"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal decided"
+msgstr "Einspruch entschieden"
+
+#. placeholder {0}: appeal.user_id
+#: src/interface/admin/reportsView.tsx
+msgid "Appeal from {0}"
+msgstr "Einspruch von {0}"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applicant"
+msgstr "Antragsteller"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Applications"
+msgstr "Anträge"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Appointed"
+msgstr "Ernannt"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Appointed ranks need an adult whose identity was checked, and every rank needs two-step sign-in."
+msgstr "Ernannte Ränge brauchen eine erwachsene Person mit geprüfter Identität, und jeder Rang braucht die Anmeldung in zwei Schritten."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Approve as the second person"
+msgstr "Als zweite Person freigeben"
+
+#: src/interface/admin/botsView.tsx
+msgid "Approved privileged intents"
+msgstr "Genehmigte privilegierte Intents"
+
+#: src/interface/admin/serversView.tsx
+msgid "As members see it"
+msgstr "So sehen es Mitglieder"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "As people see it"
+msgstr "So sehen es die Leute"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask for changes"
+msgstr "Änderungen anfordern"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more"
+msgstr "Mehr anfordern"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Ask for more information"
+msgstr "Mehr Informationen anfordern"
+
+#: src/interface/admin/botsView.tsx
+msgid "Ask the owner of {name} for changes"
+msgstr "Den Inhaber von {name} um Änderungen bitten"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Asked"
+msgstr "Angefragt"
+
+#. placeholder {0}: q.requested_by
+#: src/interface/admin/badgesView.tsx
+msgid "asked by {0}"
+msgstr "angefragt von {0}"
+
+#: src/interface/admin/usersView.tsx
+msgid "At least 10 characters. Kept in the audit log."
+msgstr "Mindestens 10 Zeichen. Wird im Protokoll gespeichert."
+
+#: src/interface/admin/ticketFiles.tsx
+msgid "At most {MAX_FILES} files on one answer."
+msgstr "Höchstens {MAX_FILES} Dateien pro Antwort."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Average"
+msgstr "Durchschnitt"
+
+#: src/interface/admin/Admin.tsx
+msgid "Back to Zrzur"
+msgstr "Zurück zu Zrzur"
+
+#: src/interface/admin/usersView.tsx
+msgid "Badge"
+msgstr "Badge"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Badge applications"
+msgstr "Badge-Anträge"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Badges and programs"
+msgstr "Badges und Programme"
+
+#: src/interface/admin/usersView.tsx
+msgid "Ban {name}"
+msgstr "{name} bannen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Ban for good"
+msgstr "Dauerhaft bannen"
+
+#: src/interface/admin/labels.ts
+msgid "Ban the account"
+msgstr "Konto bannen"
+
+#: src/interface/admin/ticketsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Banned"
+msgstr "Gebannt"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Be careful with links and never share personal information or photos."
+msgstr "Sei vorsichtig mit Links und gib nie persönliche Daten oder Fotos weiter."
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "Before you decide"
+msgstr "Bevor du entscheidest"
+
+#: src/interface/admin/labels.ts
+msgid "Being delivered"
+msgstr "Wird zugestellt"
+
+#: src/interface/admin/labels.ts
+msgid "Being processed"
+msgstr "Wird bearbeitet"
+
+#: src/interface/admin/labels.ts
+#: src/interface/admin/sectionNames.ts
+msgid "Billing"
+msgstr "Abrechnung"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Agent"
+msgstr "Abrechnungs-Agent"
+
+#: src/interface/admin/parts.tsx
+msgid "Billing Lead"
+msgstr "Abrechnungs-Leitung"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Block"
+msgstr "Blockieren"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Block a word"
+msgstr "Ein Wort blockieren"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity app"
+msgstr "Aktivitäts-App blockieren"
+
+#: src/interface/admin/labels.ts
+msgid "Block the activity picture"
+msgstr "Aktivitätsbild blockieren"
+
+#. placeholder {0}: L.wordCategory(result.category)
+#: src/interface/admin/reportsView.tsx
+msgid "Blocked: {0}"
+msgstr "Blockiert: {0}"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot id"
+msgstr "Bot-ID"
+
+#: src/interface/admin/labels.ts
+msgid "Bot in Discover"
+msgstr "Bot in Entdecken"
+
+#: src/interface/admin/botsView.tsx
+msgid "Bot name, bot id or owner id"
+msgstr "Bot-Name, Bot-ID oder Inhaber-ID"
+
+#: src/interface/admin/parts.tsx
+msgid "Bot Reviewer"
+msgstr "Bot-Prüfer"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Bots to verify"
+msgstr "Zu verifizierende Bots"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back"
+msgstr "Zurückholen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Bring back as a creator"
+msgstr "Als Ersteller zurückholen"
+
+#: src/interface/admin/labels.ts
+msgid "Built with real payments"
+msgstr "Mit echten Zahlungen gebaut"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "By email"
+msgstr "Per E-Mail"
+
+#. placeholder {0}: botName(b)
+#: src/interface/admin/botsView.tsx
+msgid "Change {0}: {names}"
+msgstr "{0} ändern: {names}"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Change a channel"
+msgstr "Einen Kanal ändern"
+
+#: src/interface/admin/dataView.tsx
+msgid "Change a record"
+msgstr "Einen Eintrag ändern"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Change a role"
+msgstr "Eine Rolle ändern"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Change a saved reply"
+msgstr "Eine gespeicherte Antwort ändern"
+
+#: src/interface/admin/officialView.tsx
+msgid "Change an official account"
+msgstr "Ein offizielles Konto ändern"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Change name"
+msgstr "Namen ändern"
+
+#: src/interface/admin/usersView.tsx
+msgid "Change the account's profile"
+msgstr "Profil des Kontos ändern"
+
+#: src/interface/admin/botsView.tsx
+msgid "Change the bot"
+msgstr "Den Bot ändern"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Change the case"
+msgstr "Den Fall ändern"
+
+#: src/interface/admin/usersView.tsx
+msgid "Change the email"
+msgstr "Die E-Mail ändern"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Change the kind"
+msgstr "Die Art ändern"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Change the priority"
+msgstr "Die Priorität ändern"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Change the saved reply"
+msgstr "Die gespeicherte Antwort ändern"
+
+#: src/interface/admin/serversView.tsx
+msgid "Change the server"
+msgstr "Den Server ändern"
+
+#: src/interface/admin/botsView.tsx
+msgid "Changed"
+msgstr "Geändert"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Changes asked for"
+msgstr "Änderungen angefordert"
+
+#. placeholder {0}: num(props.server.channels.length)
+#: src/interface/admin/discoverView.tsx
+msgid "Channels ({0})"
+msgstr "Kanäle ({0})"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Check"
+msgstr "Prüfen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Check the chain"
+msgstr "Die Kette prüfen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Checked"
+msgstr "Geprüft"
+
+#. placeholder {0}: h().api.version
+#: src/interface/admin/overviewView.tsx
+msgid "Checked <0/>. Version {0}"
+msgstr "Geprüft <0/>. Version {0}"
+
+#: src/interface/admin/labels.ts
+msgid "Checkout switched on at the provider"
+msgstr "Checkout beim Anbieter eingeschaltet"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Checks now"
+msgstr "Prüft jetzt"
+
+#: src/interface/admin/page.tsx
+msgid "Choose a picture"
+msgstr "Ein Bild wählen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Choose a rank"
+msgstr "Einen Rang wählen"
+
+#: src/interface/admin/labels.ts
+msgid "Clear the activity"
+msgstr "Die Aktivität löschen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Close the ticket"
+msgstr "Das Ticket schließen"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Closed: the owners and the founder only"
+msgstr "Geschlossen: nur die Inhaber und der Gründer"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Collection"
+msgstr "Sammlung"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Colour (empty for none)"
+msgstr "Farbe (leer für keine)"
+
+#. placeholder {0}: num(props.bot.commands!.length)
+#: src/interface/admin/botsView.tsx
+msgid "Commands ({0})"
+msgstr "Befehle ({0})"
+
+#: src/interface/developers/docs/DocsPortal.tsx
+msgid "Commands and interactions"
+msgstr "Befehle und Interaktionen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Community and translation"
+msgstr "Community und Übersetzung"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Community badges are held when a server grew too fast (many joins or new accounts at once). Look at the server, then release or refuse."
+msgstr "Community-Badges werden zurückgehalten, wenn ein Server zu schnell gewachsen ist (viele Beitritte oder neue Konten auf einmal). Sieh dir den Server an und gib sie dann frei oder lehne sie ab."
+
+#: src/interface/admin/parts.tsx
+msgid "Community Lead"
+msgstr "Community-Leitung"
+
+#: src/interface/admin/parts.tsx
+msgid "Community Writer"
+msgstr "Community-Autor"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare now"
+msgstr "Jetzt vergleichen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Compare ranks"
+msgstr "Ränge vergleichen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Compare with the payment provider"
+msgstr "Mit dem Zahlungsanbieter vergleichen"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Confirm an account change"
+msgstr "Eine Kontoänderung bestätigen"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Confirm deleting the account"
+msgstr "Das Löschen des Kontos bestätigen"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Confirm the account"
+msgstr "Das Konto bestätigen"
+
+#: src/interface/admin/parts.tsx
+msgid "Confirm the change"
+msgstr "Die Änderung bestätigen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Confirm the proposal"
+msgstr "Den Vorschlag bestätigen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Confirmed email"
+msgstr "Bestätigte E-Mail"
+
+#: src/interface/admin/labels.ts
+msgid "Content creator"
+msgstr "Content-Creator"
+
+#: src/interface/admin/serversView.tsx
+msgid "Create a server"
+msgstr "Einen Server erstellen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Create an official account"
+msgstr "Ein offizielles Konto erstellen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Ctrl+Enter sends"
+msgstr "Strg+Enter sendet"
+
+#: src/interface/admin/Admin.tsx
+msgid "Daily work"
+msgstr "Tägliche Arbeit"
+
+#: src/interface/admin/dataView.tsx
+#: src/interface/admin/overviewView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Database"
+msgstr "Datenbank"
+
+#: src/interface/admin/manageViews.tsx
+msgid "days"
+msgstr "Tage"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "Decide on {0}"
+msgstr "Entscheiden über {0}"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decision"
+msgstr "Entscheidung"
+
+#: src/interface/admin/botsView.tsx
+msgid "Decision note"
+msgstr "Entscheidungsnotiz"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Decisions"
+msgstr "Entscheidungen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Decisions about this account"
+msgstr "Entscheidungen zu diesem Konto"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Delete a channel"
+msgstr "Einen Kanal löschen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Delete the account"
+msgstr "Das Konto löschen"
+
+#: src/interface/admin/botsView.tsx
+msgid "Delete the bot"
+msgstr "Den Bot löschen"
+
+#: src/interface/admin/serversView.tsx
+msgid "Delete the server"
+msgstr "Den Server löschen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deleted"
+msgstr "Gelöscht"
+
+#: src/interface/admin/usersView.tsx
+msgid "Deletion"
+msgstr "Löschung"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver"
+msgstr "Zustellen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Deliver the order again"
+msgstr "Die Bestellung erneut zustellen"
+
+#: src/interface/admin/labels.ts
+msgid "Delivered"
+msgstr "Zugestellt"
+
+#: src/interface/admin/labels.ts
+msgid "Delivery failed"
+msgstr "Zustellung fehlgeschlagen"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Departments (none chosen means all)"
+msgstr "Abteilungen (keine Auswahl heißt alle)"
+
+#: src/interface/admin/serversView.tsx
+msgid "Description (empty removes it)"
+msgstr "Beschreibung (leer entfernt sie)"
+
+#: src/interface/admin/botsView.tsx
+msgid "Description (up to 2000)"
+msgstr "Beschreibung (bis zu 2000)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Design name or id"
+msgstr "Design-Name oder ID"
+
+#: src/interface/admin/parts.tsx
+msgid "Design Reviewer"
+msgstr "Design-Prüfer"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Designed"
+msgstr "Gestaltet"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Designed (HTML) and plain text"
+msgstr "Gestaltet (HTML) und reiner Text"
+
+#: src/interface/admin/parts.tsx
+msgid "Designs Lead"
+msgstr "Design-Leitung"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Designs to review"
+msgstr "Zu prüfende Designs"
+
+#: src/interface/admin/parts.tsx
+msgid "Developers Lead"
+msgstr "Entwickler-Leitung"
+
+#. placeholder {0}: i + 1
+#: src/interface/admin/parts.tsx
+msgid "Digit {0}"
+msgstr "Ziffer {0}"
+
+#. placeholder {0}: b.username ?? b.id
+#: src/interface/admin/botsView.tsx
+msgid "Disable {0}. A case is opened and the owner can appeal."
+msgstr "{0} deaktivieren. Es wird ein Fall eröffnet und der Inhaber kann Einspruch einlegen."
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/labels.ts
+msgid "Disable the bot"
+msgstr "Den Bot deaktivieren"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Lead"
+msgstr "Entdecken-Leitung"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Discover requests"
+msgstr "Entdecken-Anfragen"
+
+#: src/interface/admin/parts.tsx
+msgid "Discover Reviewer"
+msgstr "Entdecken-Prüfer"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Disk"
+msgstr "Festplatte"
+
+#: src/interface/admin/usersView.tsx
+msgid "Display name (empty removes it)"
+msgstr "Anzeigename (leer entfernt ihn)"
+
+#: src/interface/admin/botsView.tsx
+msgid "Display name (up to 32; empty uses the username)"
+msgstr "Anzeigename (bis zu 32; leer verwendet den Benutzernamen)"
+
+#. placeholder {0}: ownerName()!.trim()
+#: src/interface/admin/usersView.tsx
+msgid "display name to \"{0}\""
+msgstr "Anzeigename auf „{0}“"
+
+#. placeholder {0}: last()
+#: src/interface/admin/kit.tsx
+msgid "Done: {0}"
+msgstr "Fertig: {0}"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Down"
+msgstr "Ausgefallen"
+
+#: src/interface/admin/botsView.tsx
+msgid "Earlier requests"
+msgstr "Frühere Anfragen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Email confirmed"
+msgstr "E-Mail bestätigt"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Email sending"
+msgstr "E-Mail-Versand"
+
+#: src/interface/admin/emailsView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Emails"
+msgstr "E-Mails"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Emails, billing, database, settings"
+msgstr "E-Mails, Abrechnung, Datenbank, Einstellungen"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "End every session of @{0}"
+msgstr "Alle Sitzungen von @{0} beenden"
+
+#: src/interface/admin/serversView.tsx
+msgid "End the partnership"
+msgstr "Die Partnerschaft beenden"
+
+#: src/interface/admin/parts.tsx
+msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
+msgstr "Gib den 6-stelligen Code aus deiner Authenticator-App ein. Die Sitzung dauert zehn Minuten, und jede Änderung verlangt einen neuen Code."
+
+#: src/interface/admin/botsView.tsx
+msgid "Every change is written to the audit log with your reason. The bot's owner sees the new values at once."
+msgstr "Jede Änderung wird mit deiner Begründung im Protokoll festgehalten. Der Inhaber des Bots sieht die neuen Werte sofort."
+
+#: src/interface/admin/emailsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Every kind"
+msgstr "Jede Art"
+
+#: components/i18n/errors.tsx
+#: components/modal/modals/billingErrors.ts
+msgid "Every place is taken and the line is too long right now. Nothing was charged. Try again later."
+msgstr "Alle Plätze sind vergeben und die Warteschlange ist gerade zu lang. Es wurde nichts abgebucht. Versuche es später noch einmal."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Every priority"
+msgstr "Jede Priorität"
+
+#: src/interface/admin/botsView.tsx
+msgid "Every privileged intent it asks for is needed for what it does"
+msgstr "Jeder angefragte privilegierte Intent wird für seine Funktion gebraucht"
+
+#: src/interface/admin/dataView.tsx
+msgid "Every record of Zrzur, as it is stored. Passwords, tokens, keys and email addresses are never shown. Changes need a code and a reason and are kept in the audit log."
+msgstr "Jeder Eintrag von Zrzur, so wie er gespeichert ist. Passwörter, Tokens, Schlüssel und E-Mail-Adressen werden nie angezeigt. Änderungen brauchen einen Code und eine Begründung und werden im Protokoll festgehalten."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Every step"
+msgstr "Jeder Schritt"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everyone is told in the app. Change the page itself on the website first."
+msgstr "Alle werden in der App benachrichtigt. Ändere zuerst die Seite selbst auf der Website."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Everyone on the team, trials too"
+msgstr "Alle im Team, auch auf Probe"
+
+#: src/interface/admin/officialView.tsx
+msgid "everyone on Zrzur"
+msgstr "alle auf Zrzur"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "everyone, in the app"
+msgstr "alle, in der App"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Everything except billing"
+msgstr "Alles außer Abrechnung"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Everything is running"
+msgstr "Alles läuft"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Everything matches."
+msgstr "Alles stimmt überein."
+
+#: src/interface/admin/dataView.tsx
+msgid "Exact value, for example an id"
+msgstr "Genauer Wert, zum Beispiel eine ID"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Exception"
+msgstr "Ausnahme"
+
+#. placeholder {0}: date(pending()!.startsAt!)
+#: components/modal/modals/PromoteServer.tsx
+msgid "Expected start: about {0}."
+msgstr "Voraussichtlicher Start: etwa {0}."
+
+#: src/interface/admin/botsView.tsx
+msgid "Facts"
+msgstr "Fakten"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Failed (24 h / 7 days)"
+msgstr "Fehlgeschlagen (24 Std. / 7 Tage)"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Failed today"
+msgstr "Heute fehlgeschlagen"
+
+#. placeholder {0}: s.webhooks_failed
+#. placeholder {1}: s.open_issues
+#: src/interface/admin/manageViews.tsx
+msgid "Failed webhooks: {0} · open issues: {1}"
+msgstr "Fehlgeschlagene Webhooks: {0} · offene Probleme: {1}"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Feature it"
+msgstr "Hervorheben"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Featured"
+msgstr "Empfohlen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Files and pictures"
+msgstr "Dateien und Bilder"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Files cannot be sent here."
+msgstr "Dateien können hier nicht gesendet werden."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Fill in the title and text in every language (the dot turns green)."
+msgstr "Fülle Titel und Text in jeder Sprache aus (der Punkt wird grün)."
+
+#: src/interface/admin/dataView.tsx
+msgid "Find"
+msgstr "Suchen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Find a person to make a creator"
+msgstr "Eine Person suchen, die zum Ersteller wird"
+
+#: src/interface/admin/badgesView.tsx
+msgid "First approval"
+msgstr "Erste Freigabe"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Followers"
+msgstr "Follower"
+
+#: src/interface/admin/usersView.tsx
+msgid "For example: answered from the old email, showed the payment receipt, knew the server's first channel"
+msgstr "Zum Beispiel: von der alten E-Mail aus geantwortet, den Zahlungsbeleg gezeigt, den ersten Kanal des Servers gewusst"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "For how many days (1 to 365)"
+msgstr "Für wie viele Tage (1 bis 365)"
+
+#: src/interface/admin/usersView.tsx
+msgid "For profiles that break the rules. Every change needs a reason and is written to the audit log."
+msgstr "Für Profile, die gegen die Regeln verstoßen. Jede Änderung braucht einen Grund und wird im Protokoll festgehalten."
+
+#: src/interface/admin/usersView.tsx
+msgid "For someone who lost access. Check who they are first: the change asks how they proved it."
+msgstr "Für jemanden, der den Zugang verloren hat. Prüfe zuerst, wer die Person ist: Die Änderung fragt, wie sie es bewiesen hat."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Formats"
+msgstr "Formate"
+
+#: src/interface/admin/parts.tsx
+msgid "Founder"
+msgstr "Gründer"
+
+#: src/interface/admin/labels.ts
+msgid "Frame"
+msgstr "Rahmen"
+
+#. placeholder {0}: a().username
+#: src/interface/admin/officialView.tsx
+msgid "From @{0} to {whom}: {content}"
+msgstr "Von @{0} an {whom}: {content}"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Full · the line is too long right now"
+msgstr "Voll · die Warteschlange ist gerade zu lang"
+
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge"
+msgstr "Badge vergeben"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Give a badge to @{0}"
+msgstr "Badge an @{0} vergeben"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Give a rank"
+msgstr "Rang vergeben"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Give or take"
+msgstr "Vergeben oder entziehen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Give or take a rank"
+msgstr "Rang vergeben oder entziehen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark"
+msgstr "Kennzeichen vergeben"
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the mark to an account"
+msgstr "Kennzeichen an ein Konto vergeben"
+
+#: src/interface/admin/officialView.tsx
+msgid "Give the official mark"
+msgstr "Offizielles Kennzeichen vergeben"
+
+#. placeholder {0}: rankName(r)
+#. placeholder {1}: label(p)
+#: src/interface/admin/ranksView.tsx
+msgid "Give the rank {0} to {1}"
+msgstr "Den Rang {0} an {1} vergeben"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Give the second approval"
+msgstr "Zweite Freigabe geben"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give the server to another owner"
+msgstr "Server an einen anderen Inhaber übergeben"
+
+#: src/interface/admin/serversView.tsx
+msgid "Give to another owner"
+msgstr "An anderen Inhaber übergeben"
+
+#: src/interface/admin/botsView.tsx
+msgid "Given"
+msgstr "Vergeben"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Given by"
+msgstr "Vergeben von"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Goes to"
+msgstr "Geht an"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Handled by"
+msgstr "Bearbeitet von"
+
+#: src/interface/admin/labels.ts
+msgid "Harassment"
+msgstr "Belästigung"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Support"
+msgstr "Leitung Support"
+
+#: src/interface/admin/parts.tsx
+msgid "Head of Trust & Safety"
+msgstr "Leitung Trust & Safety"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Heads and above"
+msgstr "Leitung und höher"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Held community badges"
+msgstr "Vergebene Community-Badges"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Hottest sensor"
+msgstr "Heißester Sensor"
+
+#: src/interface/admin/usersView.tsx
+msgid "How did they prove it is their account?"
+msgstr "Wie haben sie bewiesen, dass es ihr Konto ist?"
+
+#: src/interface/admin/emailsView.tsx
+msgid "How it arrives"
+msgstr "Wie sie ankommt"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "How it shows"
+msgstr "Wie sie angezeigt wird"
+
+#: src/interface/admin/discoverView.tsx
+msgid "How it will look on Discover"
+msgstr "So sieht es in Entdecken aus"
+
+#: src/interface/admin/ranksView.tsx
+msgid "How ranks work"
+msgstr "So funktionieren Ränge"
+
+#: src/interface/admin/overviewView.tsx
+msgid "How Zrzur grows"
+msgstr "Wie Zrzur wächst"
+
+#: src/interface/admin/labels.ts
+msgid "Idea"
+msgstr "Idee"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Identity check"
+msgstr "Identitätsprüfung"
+
+#. placeholder {0}: maxWait()
+#: components/modal/modals/PromoteServer.tsx
+msgid "If it hasn't started within {0} days, you get all your money back automatically."
+msgstr "Wenn es nicht innerhalb von {0} Tagen startet, bekommst du dein ganzes Geld automatisch zurück."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Important"
+msgstr "Wichtig"
+
+#. placeholder {0}: num(d.bot?.servers ?? 0)
+#: src/interface/admin/discoverView.tsx
+msgid "In {0} servers"
+msgstr "In {0} Servern"
+
+#: src/interface/admin/manageViews.tsx
+msgid "in force"
+msgstr "in Kraft"
+
+#: src/interface/admin/manageViews.tsx
+msgid "In force after"
+msgstr "In Kraft nach"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "In good standing"
+msgstr "In gutem Stand"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "In reply to the official message:"
+msgstr "Als Antwort auf die offizielle Nachricht:"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "In servers"
+msgstr "In Servern"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "In the app"
+msgstr "In der App"
+
+#. placeholder {0}: num(v().rooms)
+#: src/interface/admin/overviewView.tsx
+msgid "in voice, in {0} rooms"
+msgstr "im Sprachchat, in {0} Räumen"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Information"
+msgstr "Information"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Insert a saved reply"
+msgstr "Gespeicherte Antwort einfügen"
+
+#: src/interface/admin/labels.ts
+msgid "Intellectual property"
+msgstr "Geistiges Eigentum"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Intents approved"
+msgstr "Genehmigte Intents"
+
+#: src/interface/admin/botsView.tsx
+msgid "Intents turned on"
+msgstr "Aktivierte Intents"
+
+#: src/interface/admin/botsView.tsx
+msgid "Interactions address"
+msgstr "Interaktionsadresse"
+
+#: src/interface/admin/kit.tsx
+msgid "It is not there any more."
+msgstr "Es ist nicht mehr da."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "It is the creator's own work, or the rights they named cover it"
+msgstr "Es ist das eigene Werk des Urhebers, oder die genannten Rechte decken es ab"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "It looks right at every size it is shown"
+msgstr "Es sieht in jeder angezeigten Größe richtig aus"
+
+#: src/interface/admin/botsView.tsx
+msgid "It never asked to be verified."
+msgstr "Es hat nie um Verifizierung gebeten."
+
+#: src/interface/admin/badgesView.tsx
+msgid "It still exists"
+msgstr "Es existiert noch"
+
+#: src/interface/admin/botsView.tsx
+msgid "Its profile"
+msgstr "Sein Profil"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Joined"
+msgstr "Beigetreten"
+
+#: src/interface/admin/serverParts.tsx
+msgid "joined <0/>"
+msgstr "beigetreten <0/>"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Keep @{0}: stop the deletion the team asked for"
+msgstr "@{0} behalten: Die vom Team beantragte Löschung stoppen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Keep the decision"
+msgstr "Entscheidung beibehalten"
+
+#: src/interface/admin/labels.ts
+msgid "Kept"
+msgstr "Beibehalten"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur"
+msgstr "Von Zrzur behalten"
+
+#: src/interface/admin/officialView.tsx
+msgid "Kept by Zrzur, can't be removed"
+msgstr "Von Zrzur behalten, kann nicht entfernt werden"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Kept for 90 days. Addresses are partly hidden; what the email said and its links are never kept."
+msgstr "90 Tage lang gespeichert. Adressen sind teilweise verborgen; der Inhalt der E-Mail und ihre Links werden nie gespeichert."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Last change"
+msgstr "Letzte Änderung"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Last decision"
+msgstr "Letzte Entscheidung"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Last failure"
+msgstr "Letzter Fehler"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Last review note"
+msgstr "Letzte Prüfnotiz"
+
+#: src/interface/admin/usersView.tsx
+msgid "Last seen <0/>"
+msgstr "Zuletzt gesehen <0/>"
+
+#: src/interface/admin/parts.tsx
+#: src/interface/admin/ranksView.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Leadership"
+msgstr "Leitung"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go"
+msgstr "Loslassen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Let go of the ticket"
+msgstr "Ticket loslassen"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Link (optional, https)"
+msgstr "Link (optional, https)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Link previews"
+msgstr "Linkvorschauen"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Link server"
+msgstr "Server verknüpfen"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the privacy policy"
+msgstr "Link zur Datenschutzerklärung"
+
+#: src/interface/admin/labels.ts
+msgid "Link to the terms of service"
+msgstr "Link zu den Nutzungsbedingungen"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Linking…"
+msgstr "Wird verknüpft…"
+
+#: src/interface/admin/botsView.tsx
+msgid "Links (https only; empty removes it)"
+msgstr "Links (nur https; leer entfernt ihn)"
+
+#: src/interface/admin/botsView.tsx
+msgid "Links open in a new tab, without telling the site where you came from."
+msgstr "Links öffnen sich in einem neuen Tab, ohne der Seite zu verraten, woher du kommst."
+
+#: src/interface/admin/botsView.tsx
+msgid "Links the owner gave"
+msgstr "Links des Inhabers"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Links they gave"
+msgstr "Links, die sie angegeben haben"
+
+#: src/interface/admin/discoverView.tsx
+msgid "List it"
+msgstr "Listen"
+
+#: src/interface/admin/discoverView.tsx
+msgid "List it in Discover"
+msgstr "In Entdecken listen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Live connection"
+msgstr "Live-Verbindung"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Load on the API machine"
+msgstr "Auslastung des API-Rechners"
+
+#: src/interface/admin/labels.ts
+msgid "Local test"
+msgstr "Lokaler Test"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Look for orders that do not match"
+msgstr "Nach nicht passenden Bestellungen suchen"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Made"
+msgstr "Erstellt"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Make a creator"
+msgstr "Zum Urheber machen"
+
+#. placeholder {0}: label(p)
+#: src/interface/admin/ranksView.tsx
+msgid "Mark {0} as a checked adult"
+msgstr "{0} als geprüfte erwachsene Person markieren"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Mark a team member as checked once you have seen they are a real adult. Appointed ranks need it. You can't check yourself."
+msgstr "Markiere ein Teammitglied als geprüft, sobald du gesehen hast, dass es eine echte erwachsene Person ist. Ernannte Ränge brauchen das. Du kannst dich nicht selbst prüfen."
+
+#: src/interface/admin/serversView.tsx
+msgid "Mark as 18+"
+msgstr "Als 18+ markieren"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Marked 18+"
+msgstr "Als 18+ markiert"
+
+#: src/interface/admin/botsView.tsx
+msgid "Marks"
+msgstr "Kennzeichen"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Media hidden by Zrzur Shield"
+msgstr "Medien von Zrzur Shield verborgen"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Members and above"
+msgstr "Mitglieder und höher"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Members or servers"
+msgstr "Mitglieder oder Server"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Members who stay (percent)"
+msgstr "Mitglieder, die bleiben (Prozent)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Memory"
+msgstr "Speicher"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Message request"
+msgstr "Nachrichtenanfrage"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Messages in 24 hours"
+msgstr "Nachrichten in 24 Stunden"
+
+#: src/interface/admin/Admin.tsx
+msgid "Messages to people"
+msgstr "Nachrichten an Personen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Met"
+msgstr "Erfüllt"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Mine"
+msgstr "Meine"
+
+#: src/interface/admin/labels.ts
+msgid "Misleading app"
+msgstr "Irreführende App"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Mismatches"
+msgstr "Abweichungen"
+
+#: src/interface/admin/botsView.tsx
+msgid "Missing"
+msgstr "Fehlt"
+
+#. placeholder {0}: labels.billingMode(s.mode)
+#: src/interface/admin/manageViews.tsx
+msgid "Mode: {0}"
+msgstr "Modus: {0}"
+
+#: src/interface/admin/labels.ts
+msgid "More information asked"
+msgstr "Weitere Informationen angefragt"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most errors"
+msgstr "Meiste Fehler"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Most refused this week"
+msgstr "Diese Woche am häufigsten abgelehnt"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Most used"
+msgstr "Am meisten genutzt"
+
+#: src/interface/admin/serversView.tsx
+msgid "Name (1 to 32)"
+msgstr "Name (1 bis 32)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Name now"
+msgstr "Jetzt benennen"
+
+#: src/interface/admin/serverParts.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Name, @username or account id"
+msgstr "Name, @Benutzername oder Konto-ID"
+
+#: src/interface/admin/labels.ts
+msgid "Needs the buyer"
+msgstr "Braucht den Käufer"
+
+#: src/interface/admin/usersView.tsx
+msgid "Never seen"
+msgstr "Nie gesehen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New accounts"
+msgstr "Neue Konten"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "New announcement"
+msgstr "Neue Ankündigung"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New bots"
+msgstr "Neue Bots"
+
+#: src/interface/admin/parts.tsx
+msgid "New code from your authenticator app"
+msgstr "Neuer Code aus deiner Authenticator-App"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "New link name"
+msgstr "Neuer Linkname"
+
+#: src/interface/admin/page.tsx
+msgid "New picture chosen. It is saved with the change."
+msgstr "Neues Bild ausgewählt. Es wird mit der Änderung gespeichert."
+
+#: src/interface/admin/serversView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "new pictures"
+msgstr "neue Bilder"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "New saved reply"
+msgstr "Neue gespeicherte Antwort"
+
+#: src/interface/admin/overviewView.tsx
+msgid "New servers"
+msgstr "Neue Server"
+
+#. placeholder {0}: item().pending!.revision
+#: src/interface/admin/reviewViews.tsx
+msgid "New version {0}"
+msgstr "Neue Version {0}"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "New version sent"
+msgstr "Neue Version gesendet"
+
+#: src/interface/admin/serverParts.tsx
+#: src/interface/admin/usersView.tsx
+msgid "No account found."
+msgstr "Kein Konto gefunden."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "No account with this id."
+msgstr "Kein Konto mit dieser ID."
+
+#: src/interface/admin/kit.tsx
+msgid "No answer came back: the change may have been made. Close this and check before doing it again."
+msgstr "Es kam keine Antwort zurück: Die Änderung wurde möglicherweise vorgenommen. Schließe das und prüfe es, bevor du es erneut tust."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No appeals here."
+msgstr "Keine Einsprüche hier."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No applications here."
+msgstr "Keine Anträge hier."
+
+#: src/interface/admin/usersView.tsx
+msgid "No badges given by the team."
+msgstr "Keine vom Team vergebenen Badges."
+
+#: src/interface/admin/botsView.tsx
+msgid "No bot found."
+msgstr "Kein Bot gefunden."
+
+#: src/interface/admin/reportsView.tsx
+msgid "No cases here."
+msgstr "Keine Fälle hier."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No creators yet."
+msgstr "Noch keine Urheber."
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+#: src/interface/admin/serversView.tsx
+msgid "No description."
+msgstr "Keine Beschreibung."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "No design found."
+msgstr "Kein Design gefunden."
+
+#: src/interface/admin/emailsView.tsx
+msgid "No emails sent yet."
+msgstr "Noch keine E-Mails gesendet."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No links."
+msgstr "Keine Links."
+
+#: src/interface/admin/serverParts.tsx
+msgid "No member found."
+msgstr "Kein Mitglied gefunden."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "No notices yet."
+msgstr "Noch keine Hinweise."
+
+#: src/interface/admin/ranksView.tsx
+msgid "No one can give a rank to themselves or above their own. The server checks every rule again on each change."
+msgstr "Niemand kann sich selbst einen Rang geben oder einen über dem eigenen. Der Server prüft bei jeder Änderung alle Regeln erneut."
+
+#: src/interface/admin/ranksView.tsx
+msgid "No one holds a team rank yet."
+msgstr "Noch niemand hat einen Team-Rang."
+
+#: src/interface/admin/ranksView.tsx
+msgid "No one: this rank is not given now."
+msgstr "Niemand: Dieser Rang wird derzeit nicht vergeben."
+
+#: src/interface/admin/discoverView.tsx
+msgid "No open reports that should stop it"
+msgstr "Keine offenen Meldungen, die es stoppen sollten"
+
+#: src/interface/admin/botsView.tsx
+msgid "No requests here."
+msgstr "Keine Anfragen hier."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No requests."
+msgstr "Keine Anfragen."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "No saved replies yet."
+msgstr "Noch keine gespeicherten Antworten."
+
+#: src/interface/admin/serversView.tsx
+msgid "No server found."
+msgstr "Kein Server gefunden."
+
+#: src/interface/admin/badgesView.tsx
+msgid "No sudden rush of new members"
+msgstr "Kein plötzlicher Ansturm neuer Mitglieder"
+
+#: src/interface/admin/labels.ts
+msgid "No test address of the provider"
+msgstr "Keine Testadresse des Anbieters"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "No tickets here."
+msgstr "Keine Tickets hier."
+
+#: src/interface/admin/usersView.tsx
+msgid "No tickets."
+msgstr "Keine Tickets."
+
+#: src/interface/admin/labels.ts
+msgid "No violation"
+msgstr "Kein Verstoß"
+
+#: src/interface/admin/overviewView.tsx
+msgid "No voice servers are set up."
+msgstr "Es sind keine Sprachserver eingerichtet."
+
+#: components/ui/components/features/voice/ringing/CallRinging.tsx
+msgid "Nobody else was in the call any more, so it ended."
+msgstr "Niemand sonst war mehr im Anruf, deshalb wurde er beendet."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Nobody on it"
+msgstr "Niemand daran"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Nobody yet"
+msgstr "Noch niemand"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "None named"
+msgstr "Keine genannt"
+
+#: components/modal/modals/PromoteServer.tsx
+msgid "Not available now"
+msgstr "Derzeit nicht verfügbar"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Not blocked"
+msgstr "Nicht blockiert"
+
+#: src/interface/admin/labels.ts
+msgid "Not delivered"
+msgstr "Nicht zugestellt"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Not given now"
+msgstr "Derzeit nicht vergeben"
+
+#: src/interface/admin/page.tsx
+msgid "not HTTPS"
+msgstr "nicht HTTPS"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not met"
+msgstr "Nicht erfüllt"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Not ready"
+msgstr "Nicht bereit"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Not set up yet"
+msgstr "Noch nicht eingerichtet"
+
+#: src/interface/admin/usersView.tsx
+msgid "Not signed in anywhere."
+msgstr "Nirgends angemeldet."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Not yours to review"
+msgstr "Nicht von dir zu prüfen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Note for the applicant"
+msgstr "Notiz für den Antragsteller"
+
+#: src/interface/admin/searchView.tsx
+msgid "Nothing found. Try a name, a username or an id."
+msgstr "Nichts gefunden. Probiere einen Namen, einen Benutzernamen oder eine ID."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Nothing in it breaks the content rules"
+msgstr "Nichts darin verstößt gegen die Inhaltsregeln"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Nothing is held."
+msgstr "Nichts wird gehalten."
+
+#: src/interface/admin/discoverView.tsx
+msgid "Nothing is waiting for Discover."
+msgstr "Nichts wartet auf Entdecken."
+
+#: src/interface/admin/kit.tsx
+msgid "Nothing to change: it is like that already."
+msgstr "Nichts zu ändern: Es ist schon so."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Nothing written."
+msgstr "Nichts geschrieben."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Notices"
+msgstr "Hinweise"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Now and the new version"
+msgstr "Jetzt und die neue Version"
+
+#: src/interface/admin/officialView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Official accounts"
+msgstr "Offizielle Konten"
+
+#. placeholder {0}: request.requested_by_name ?? request.requested_by
+#. placeholder {1}: request.reason
+#: src/interface/admin/officialView.tsx
+msgid "Official mark for {name}, proposed by {0}: {1}"
+msgstr "Offizielles Kennzeichen für {name}, vorgeschlagen von {0}: {1}"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Official server"
+msgstr "Offizieller Server"
+
+#: src/interface/admin/dataView.tsx
+msgid "Oldest first, {PAGE} at a time."
+msgstr "Älteste zuerst, je {PAGE} auf einmal."
+
+#: src/interface/admin/botsView.tsx
+msgid "On Discover"
+msgstr "In Entdecken"
+
+#: src/interface/admin/announcementsView.tsx
+#: src/interface/admin/officialView.tsx
+msgid "One person"
+msgstr "Eine Person"
+
+#: src/interface/admin/overviewView.tsx
+msgid "online now"
+msgstr "jetzt online"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Online status (Redis)"
+msgstr "Online-Status (Redis)"
+
+#: components/i18n/errors.tsx
+msgid "Only a verified bot can have an official server."
+msgstr "Nur ein verifizierter Bot kann einen offiziellen Server haben."
+
+#: src/interface/admin/botsView.tsx
+msgid "Only the owner and the founder change bots."
+msgstr "Nur der Inhaber und der Gründer ändern Bots."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open a case to read it and decide."
+msgstr "Öffne einen Fall, um ihn zu lesen und zu entscheiden."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open again"
+msgstr "Wieder öffnen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Open cases"
+msgstr "Offene Fälle"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Open ranks can be applied for and are given by Leadership or the head of their team. Appointed ranks are given by Leadership only."
+msgstr "Offene Ränge können beantragt werden und werden von der Leitung oder der Teamleitung vergeben. Ernannte Ränge vergibt nur die Leitung."
+
+#: src/interface/admin/usersView.tsx
+msgid "Open sessions"
+msgstr "Offene Sitzungen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Open the account"
+msgstr "Konto öffnen"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Open the bot"
+msgstr "Bot öffnen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Open the creator"
+msgstr "Urheber öffnen"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Open the owner"
+msgstr "Inhaber öffnen"
+
+#. placeholder {0}: levelName(currentLevel())
+#. placeholder {1}: depts.length ? depts.join(", ") : t`all`
+#. placeholder {2}: reason().trim()
+#: src/interface/admin/sectionViews.tsx
+msgid "Open the panel to: {0}. Departments: {1}. Reason: {2}"
+msgstr "Panel öffnen für: {0}. Abteilungen: {1}. Grund: {2}"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open the ticket again"
+msgstr "Ticket wieder öffnen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Open their page"
+msgstr "Ihre Seite öffnen"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Open to"
+msgstr "Offen für"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Open to apply"
+msgstr "Zur Bewerbung offen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Opened"
+msgstr "Geöffnet"
+
+#: src/interface/admin/labels.ts
+msgid "Order started"
+msgstr "Bestellung gestartet"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Orders"
+msgstr "Bestellungen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn it"
+msgstr "Aufheben"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Overturn the decision"
+msgstr "Entscheidung aufheben"
+
+#: src/interface/admin/labels.ts
+msgid "Overturned"
+msgstr "Aufgehoben"
+
+#: src/interface/admin/usersView.tsx
+msgid "Owner: change the profile"
+msgstr "Inhaber: Profil ändern"
+
+#: src/interface/admin/serversView.tsx
+msgid "Owner: change the server"
+msgstr "Inhaber: Server ändern"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Panel access"
+msgstr "Panel-Zugang"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Parts by others"
+msgstr "Teile von anderen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Parts made with AI"
+msgstr "Mit KI erstellte Teile"
+
+#: src/interface/admin/botsView.tsx
+msgid "Past the limit of servers for unverified bots, only approved intents stay on."
+msgstr "Über dem Serverlimit für nicht verifizierte Bots bleiben nur genehmigte Intents aktiv."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Payment events"
+msgstr "Zahlungsereignisse"
+
+#: src/interface/admin/labels.ts
+msgid "Payment pending"
+msgstr "Zahlung ausstehend"
+
+#: src/interface/admin/overviewView.tsx
+msgid "People now"
+msgstr "Personen jetzt"
+
+#: src/interface/admin/labels.ts
+msgid "Personal information"
+msgstr "Persönliche Informationen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Pick a rank to see the menu exactly as a person with only that rank sees it."
+msgstr "Wähle einen Rang, um das Menü genau so zu sehen, wie es eine Person mit nur diesem Rang sieht."
+
+#. placeholder {0}: shown(preview())
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Pick your official server and the name of its link, for example <0>{0}</0>. The bot's profile shows a Support server button that opens it."
+msgstr "Wähle deinen offiziellen Server und den Namen seines Links, zum Beispiel <0>{0}</0>. Das Profil des Bots zeigt einen Support-Server-Button, der ihn öffnet."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Pick your official server and the name of its link. The bot's profile shows a Support server button that opens it."
+msgstr "Wähle deinen offiziellen Server und den Namen seines Links. Das Profil des Bots zeigt einen Support-Server-Button, der ihn öffnet."
+
+#: src/interface/admin/ticketFiles.tsx
+msgid "Picture"
+msgstr "Bild"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Plain text"
+msgstr "Nur Text"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Plain text only"
+msgstr "Nur reiner Text"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Policy changes"
+msgstr "Richtlinienänderungen"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Press again to unlink"
+msgstr "Erneut drücken zum Trennen"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Processor"
+msgstr "Prozessor"
+
+#: src/interface/admin/officialView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Profile picture"
+msgstr "Profilbild"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Program"
+msgstr "Programm"
+
+#. placeholder {0}: a().username
+#: src/interface/admin/officialView.tsx
+msgid "Propose taking the mark from @{0}. It is removed only when a second team member confirms."
+msgstr "Vorschlag, @{0} das Kennzeichen zu entziehen. Es wird erst entfernt, wenn ein zweites Teammitglied bestätigt."
+
+#: src/interface/admin/officialView.tsx
+msgid "Propose the mark for an existing account. It is given only when a second team member confirms."
+msgstr "Schlage das Kennzeichen für ein bestehendes Konto vor. Es wird erst vergeben, wenn ein zweites Teammitglied bestätigt."
+
+#. placeholder {0}: r.requested_by_name ?? r.requested_by
+#. placeholder {1}: r.reason
+#: src/interface/admin/officialView.tsx
+msgid "Proposed by <0>{0}</0> <1/>: {1}"
+msgstr "Vorgeschlagen von <0>{0}</0> <1/>: {1}"
+
+#: src/interface/admin/usersView.tsx
+msgid "Protected"
+msgstr "Geschützt"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Publish it"
+msgstr "Veröffentlichen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Published works"
+msgstr "Veröffentlichte Werke"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Quality of the work"
+msgstr "Qualität des Werks"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Rank"
+msgstr "Rang"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Ranks and rules"
+msgstr "Ränge und Regeln"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Ready to send"
+msgstr "Bereit zum Senden"
+
+#: src/interface/admin/labels.ts
+msgid "Ready, checkout closed"
+msgstr "Bereit, Kasse geschlossen"
+
+#: src/interface/admin/labels.ts
+msgid "Real payments"
+msgstr "Echte Zahlungen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Real servers that use it"
+msgstr "Echte Server, die es nutzen"
+
+#: src/interface/admin/kit.tsx
+#: src/interface/admin/sectionViews.tsx
+msgid "Reason (kept in the audit log)"
+msgstr "Grund (wird im Protokoll gespeichert)"
+
+#: src/interface/admin/kit.tsx
+msgid "Reason (optional, kept in the audit log)"
+msgstr "Grund (optional, wird im Protokoll gespeichert)"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Reason given"
+msgstr "Angegebener Grund"
+
+#: src/interface/admin/botsView.tsx
+msgid "Reason the owner reads"
+msgstr "Grund, den der Inhaber liest"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Reason the person reads"
+msgstr "Grund, den die Person liest"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Reasons (1 to 5)"
+msgstr "Gründe (1 bis 5)"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Records"
+msgstr "Einträge"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund"
+msgstr "Erstattung"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refund the order"
+msgstr "Bestellung erstatten"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Refuse the badge"
+msgstr "Badge ablehnen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Refuse the proposal"
+msgstr "Vorschlag ablehnen"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "Refuse the request"
+msgstr "Anfrage ablehnen"
+
+#: src/interface/admin/botsView.tsx
+msgid "Refuse verification for {name}"
+msgstr "Verifizierung für {name} ablehnen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Refused (24 h / 7 days)"
+msgstr "Abgelehnt (24 Std. / 7 Tage)"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Reject it"
+msgstr "Ablehnen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release"
+msgstr "Freigeben"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Release the badge"
+msgstr "Badge freigeben"
+
+#: src/interface/admin/labels.ts
+msgid "Released"
+msgstr "Freigegeben"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Remove a saved reply"
+msgstr "Gespeicherte Antwort entfernen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Remove from the list"
+msgstr "Aus der Liste entfernen"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Remove it from Discover"
+msgstr "Aus Entdecken entfernen"
+
+#: src/interface/admin/usersView.tsx
+msgid "remove the \"about me\" text"
+msgstr "den „Über mich“-Text entfernen"
+
+#: src/interface/admin/serversView.tsx
+msgid "Remove the 18+ mark"
+msgstr "18+-Markierung entfernen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Remove the about text"
+msgstr "Über-mich-Text entfernen"
+
+#: src/interface/admin/serversView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "remove the banner"
+msgstr "das Banner entfernen"
+
+#: src/interface/admin/serversView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Remove the banner"
+msgstr "Banner entfernen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Remove the check"
+msgstr "Prüfung entfernen"
+
+#: src/interface/admin/usersView.tsx
+msgid "remove the display name"
+msgstr "den Anzeigenamen entfernen"
+
+#. placeholder {0}: label(p)
+#: src/interface/admin/ranksView.tsx
+msgid "Remove the identity check of {0}"
+msgstr "Identitätsprüfung von {0} entfernen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the mark"
+msgstr "Kennzeichen entfernen"
+
+#: src/interface/admin/labels.ts
+msgid "Remove the message"
+msgstr "Nachricht entfernen"
+
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark"
+msgstr "Offizielles Kennzeichen entfernen"
+
+#. placeholder {0}: request.requested_by_name ?? request.requested_by
+#. placeholder {1}: request.reason
+#: src/interface/admin/officialView.tsx
+msgid "Remove the official mark of {name}, proposed by {0}: {1}"
+msgstr "Offizielles Kennzeichen von {name} entfernen, vorgeschlagen von {0}: {1}"
+
+#: src/interface/admin/serversView.tsx
+msgid "remove the picture"
+msgstr "das Bild entfernen"
+
+#: src/interface/admin/serversView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Remove the picture"
+msgstr "Das Bild entfernen"
+
+#: src/interface/admin/usersView.tsx
+msgid "remove the profile picture"
+msgstr "das Profilbild entfernen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Remove two-step sign-in"
+msgstr "Zwei-Schritt-Anmeldung entfernen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Reporters"
+msgstr "Meldende"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/discoverView.tsx
+#: src/interface/admin/serversView.tsx
+msgid "Reports about it"
+msgstr "Meldungen dazu"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/ticketsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Reports about them"
+msgstr "Meldungen zu ihnen"
+
+#: src/interface/admin/sectionNames.ts
+msgid "Reports and safety"
+msgstr "Meldungen und Sicherheit"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Requests"
+msgstr "Anfragen"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Reset the password"
+msgstr "Das Passwort zurücksetzen"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Retired"
+msgstr "Eingestellt"
+
+#: src/interface/admin/Admin.tsx
+#: src/interface/admin/ranksView.tsx
+msgid "Reviews"
+msgstr "Prüfungen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Revision"
+msgstr "Revision"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Rights the creator confirmed"
+msgstr "Vom Ersteller bestätigte Rechte"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Rooms now"
+msgstr "Aktuelle Räume"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Route"
+msgstr "Route"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Rule"
+msgstr "Regel"
+
+#: src/interface/admin/Admin.tsx
+msgid "Running Zrzur"
+msgstr "Zrzur im Betrieb"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Safety tips"
+msgstr "Sicherheitstipps"
+
+#. placeholder {0}: count()
+#: src/interface/admin/dataView.tsx
+msgid "Save {0} changes"
+msgstr "{0} Änderungen speichern"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Save name"
+msgstr "Namen speichern"
+
+#: src/interface/admin/botsView.tsx
+msgid "Save the changes"
+msgstr "Änderungen speichern"
+
+#: src/interface/admin/usersView.tsx
+msgid "Save the name"
+msgstr "Den Namen speichern"
+
+#: src/interface/admin/serversView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Save the pictures"
+msgstr "Die Bilder speichern"
+
+#: src/interface/admin/officialView.tsx
+msgid "Save the profile"
+msgstr "Das Profil speichern"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Saved replies"
+msgstr "Gespeicherte Antworten"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Saved replies…"
+msgstr "Gespeicherte Antworten…"
+
+#. placeholder {0}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Schedule @{0} for deletion. The account is switched off now and deleted after the waiting time."
+msgstr "@{0} zum Löschen vormerken. Das Konto wird jetzt deaktiviert und nach der Wartezeit gelöscht."
+
+#: src/interface/admin/usersView.tsx
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: src/interface/admin/Admin.tsx
+msgid "Search people, servers, bots, tickets"
+msgstr "Personen, Server, Bots, Tickets suchen"
+
+#: src/interface/admin/labels.ts
+msgid "Secure addresses (https)"
+msgstr "Sichere Adressen (https)"
+
+#: src/interface/admin/ranksView.tsx
+msgid "See the panel as a rank"
+msgstr "Das Panel als Rang ansehen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Sees in the panel"
+msgstr "Sieht im Panel"
+
+#: src/interface/admin/officialView.tsx
+msgid "Send a message"
+msgstr "Eine Nachricht senden"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Send a notice to everyone"
+msgstr "Eine Mitteilung an alle senden"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Send a notice to one person"
+msgstr "Eine Mitteilung an eine Person senden"
+
+#: src/interface/admin/officialView.tsx
+msgid "Send an official message"
+msgstr "Eine offizielle Nachricht senden"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Send the answer"
+msgstr "Die Antwort senden"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Billing"
+msgstr "Senior Abrechnung"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Bot Reviewer"
+msgstr "Senior Bot-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Community Manager"
+msgstr "Senior Community-Manager"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Design Reviewer"
+msgstr "Senior Design-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Discover Reviewer"
+msgstr "Senior Entdecken-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Moderator"
+msgstr "Senior Moderator"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Reviewer"
+msgstr "Senior Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Support"
+msgstr "Senior Support"
+
+#: src/interface/admin/parts.tsx
+msgid "Senior Translator"
+msgstr "Senior Übersetzer"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Seniors and above"
+msgstr "Seniors und höher"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Sent by"
+msgstr "Gesendet von"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent emails"
+msgstr "Gesendete E-Mails"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent in the reader's language: why a decision was taken (DSA), and receipts."
+msgstr "In der Sprache des Empfängers gesendet: warum eine Entscheidung getroffen wurde (DSA) und Belege."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent today"
+msgstr "Heute gesendet"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when an account is suspended."
+msgstr "Wird gesendet, wenn ein Konto gesperrt wird."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when someone asks to delete their account, with the link that confirms it."
+msgstr "Wird gesendet, wenn jemand die Löschung seines Kontos anfordert, mit dem Link zur Bestätigung."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when someone asks to reset their password."
+msgstr "Wird gesendet, wenn jemand das Zurücksetzen des Passworts anfordert."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when someone signs up with an address that already has an account."
+msgstr "Wird gesendet, wenn sich jemand mit einer Adresse registriert, die schon ein Konto hat."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when someone signs up, with the link that confirms the address."
+msgstr "Wird gesendet, wenn sich jemand registriert, mit dem Link zur Bestätigung der Adresse."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent when the team changes someone's email or two-factor setting at their request."
+msgstr "Wird gesendet, wenn das Team auf Wunsch einer Person ihre E-Mail oder Zwei-Faktor-Einstellung ändert."
+
+#: src/interface/admin/emailsView.tsx
+msgid "Sent with an announcement to one person, when \"also by email\" is chosen."
+msgstr "Wird mit einer Ankündigung an eine Person gesendet, wenn „auch per E-Mail“ gewählt ist."
+
+#: src/interface/admin/overviewView.tsx
+msgid "Server errors"
+msgstr "Serverfehler"
+
+#: src/interface/admin/labels.ts
+msgid "Server in Discover"
+msgstr "Server in Entdecken"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server name or id"
+msgstr "Servername oder ID"
+
+#: src/interface/admin/serversView.tsx
+msgid "Server picture"
+msgstr "Serverbild"
+
+#: src/interface/admin/overviewView.tsx
+#: src/interface/admin/sectionNames.ts
+msgid "Services"
+msgstr "Dienste"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Sessions ended by the team"
+msgstr "Vom Team beendete Sitzungen"
+
+#: src/interface/admin/serverParts.tsx
+msgid "Shown apart"
+msgstr "Getrennt angezeigt"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Shown for (days, 1 to 365)"
+msgstr "Angezeigt für (Tage, 1 bis 365)"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Shown now"
+msgstr "Jetzt angezeigt"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Shown until"
+msgstr "Angezeigt bis"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Shown with sample details; a real email carries the person's own link."
+msgstr "Wird mit Beispieldaten angezeigt; eine echte E-Mail enthält den eigenen Link der Person."
+
+#: src/interface/admin/botsView.tsx
+msgid "Shows its maker"
+msgstr "Zeigt den Hersteller"
+
+#: src/interface/admin/parts.tsx
+msgid "Sign in to the admin panel"
+msgstr "Im Admin-Panel anmelden"
+
+#: src/interface/admin/Admin.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Sign out"
+msgstr "Abmelden"
+
+#: src/interface/admin/usersView.tsx
+msgid "Sign out everywhere"
+msgstr "Überall abmelden"
+
+#: src/interface/admin/usersView.tsx
+msgid "Sign out one device"
+msgstr "Ein Gerät abmelden"
+
+#: src/interface/admin/dataView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Signed-in devices"
+msgstr "Angemeldete Geräte"
+
+#: src/interface/admin/parts.tsx
+msgid "Signing in…"
+msgstr "Anmelden…"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Slowest"
+msgstr "Langsamste"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Some badges need two people: one asks, another approves. You can't approve your own request."
+msgstr "Manche Badges brauchen zwei Personen: eine fragt an, eine andere genehmigt. Du kannst deine eigene Anfrage nicht genehmigen."
+
+#: src/interface/admin/parts.tsx
+msgid "Staff"
+msgstr "Team"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Staff note"
+msgstr "Team-Notiz"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Staff note: the person does not see it"
+msgstr "Team-Notiz: die Person sieht sie nicht"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Start the review"
+msgstr "Prüfung starten"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Started"
+msgstr "Gestartet"
+
+#. placeholder {0}: date(later(s().promoted_starts_at)!)
+#. placeholder {0}: date(later(tier.starts_at)!)
+#: components/modal/modals/PromoteServer.tsx
+msgid "Starts about {0}"
+msgstr "Beginnt ca. {0}"
+
+#: src/interface/admin/emailsView.tsx
+msgid "Statement of reasons and receipts"
+msgstr "Begründung der Entscheidung und Belege"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Steps so far"
+msgstr "Bisherige Schritte"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Stop featuring"
+msgstr "Nicht mehr hervorheben"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Stop featuring it"
+msgstr "Nicht mehr hervorheben"
+
+#: src/interface/admin/usersView.tsx
+msgid "Stop the deletion"
+msgstr "Löschung stoppen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Subject, ticket id or person's id"
+msgstr "Betreff, Ticket-ID oder ID der Person"
+
+#: src/interface/admin/parts.tsx
+msgid "Support Agent"
+msgstr "Support-Mitarbeiter"
+
+#: components/ui/components/features/profiles/ProfileBotAbout.tsx
+msgid "Support server"
+msgstr "Support-Server"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Support team"
+msgstr "Support-Team"
+
+#: src/interface/admin/dataView.tsx
+msgid "Support tickets"
+msgstr "Support-Tickets"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspend {name}"
+msgstr "{name} sperren"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend as a creator"
+msgstr "Als Ersteller sperren"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspend for a time"
+msgstr "Zeitweise sperren"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Suspend it"
+msgstr "Sperren"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the account"
+msgstr "Das Konto sperren"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the creator"
+msgstr "Den Ersteller sperren"
+
+#: src/interface/admin/labels.ts
+msgid "Suspend the design"
+msgstr "Das Design sperren"
+
+#: src/interface/admin/usersView.tsx
+msgid "Suspended until"
+msgstr "Gesperrt bis"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/ranksView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Take"
+msgstr "Entziehen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Take a badge"
+msgstr "Ein Badge entziehen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Take a decision"
+msgstr "Eine Entscheidung treffen"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Take a rank"
+msgstr "Einen Rang entziehen"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/reviewViews.tsx
+#: src/interface/admin/ticketsView.tsx
+msgid "Take it"
+msgstr "Entziehen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Take the application"
+msgstr "Den Antrag übernehmen"
+
+#. placeholder {0}: current ?? ""
+#. placeholder {1}: user.username
+#: src/interface/admin/usersView.tsx
+msgid "Take the badge {0} from @{1}"
+msgstr "Das Badge {0} von @{1} entziehen"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Take the creator status"
+msgstr "Den Ersteller-Status entziehen"
+
+#. placeholder {0}: rankName(r)
+#. placeholder {1}: label(p)
+#: src/interface/admin/ranksView.tsx
+msgid "Take the rank {0} from {1}"
+msgstr "Den Rang {0} von {1} entziehen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Take the ticket"
+msgstr "Das Ticket übernehmen"
+
+#: src/interface/admin/botsView.tsx
+#: src/interface/admin/serversView.tsx
+msgid "Take the Verified mark"
+msgstr "Das Verifiziert-Zeichen entziehen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Taken by"
+msgstr "Übernommen von"
+
+#: src/interface/admin/sectionNames.ts
+msgid "Team and ranks"
+msgstr "Team und Ränge"
+
+#: src/interface/admin/parts.tsx
+msgid "Team Lead"
+msgstr "Teamleitung"
+
+#: src/interface/admin/ranksView.tsx
+msgid "Team members"
+msgstr "Teammitglieder"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Terms version"
+msgstr "Version der Bedingungen"
+
+#: src/interface/admin/manageViews.tsx
+msgid "test"
+msgstr "Test"
+
+#: src/interface/admin/labels.ts
+msgid "Test payments (no real money)"
+msgstr "Testzahlungen (kein echtes Geld)"
+
+#: src/interface/admin/kit.tsx
+msgid "That code did not work or was already used. Wait for the next code and try again."
+msgstr "Dieser Code hat nicht funktioniert oder wurde schon verwendet. Warte auf den nächsten Code und versuche es erneut."
+
+#: src/interface/admin/Admin.tsx
+msgid "That code did not work. Wait for the next code and try again."
+msgstr "Dieser Code hat nicht funktioniert. Warte auf den nächsten Code und versuche es erneut."
+
+#: src/interface/admin/page.tsx
+msgid "That picture is too large (8 MB at most)."
+msgstr "Das Bild ist zu groß (höchstens 8 MB)."
+
+#: src/interface/admin/officialView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "The account"
+msgstr "Das Konto"
+
+#: src/interface/admin/officialView.tsx
+msgid "The accounts Zrzur speaks with. Open one to change its profile or send a message from it."
+msgstr "Die Konten, mit denen Zrzur spricht. Öffne eines, um sein Profil zu ändern oder eine Nachricht von ihm zu senden."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel could not be reached. Try again."
+msgstr "Das Admin-Panel war nicht erreichbar. Versuche es erneut."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "Das Admin-Panel ist nur für das Zrzur-Team."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet."
+msgstr "Das Admin-Panel ist für deinen Rang noch nicht geöffnet."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel is not open to your rank yet. The founder opens it rank by rank."
+msgstr "Das Admin-Panel ist für deinen Rang noch nicht geöffnet. Der Gründer öffnet es Rang für Rang."
+
+#: src/interface/admin/Admin.tsx
+msgid "The admin panel opens on a computer only: in a browser or the desktop app."
+msgstr "Das Admin-Panel öffnet sich nur auf einem Computer: im Browser oder in der Desktop-App."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "The answer"
+msgstr "Die Antwort"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is refused: the decision stays"
+msgstr "Der Einspruch wird abgelehnt: die Entscheidung bleibt"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The appeal is right: the decision is undone"
+msgstr "Der Einspruch ist berechtigt: die Entscheidung wird aufgehoben"
+
+#: src/interface/admin/badgesView.tsx
+msgid "The applicant owns it"
+msgstr "Der Antragsteller besitzt es"
+
+#: src/interface/admin/badgesView.tsx
+msgid "The applicant proved the account is theirs"
+msgstr "Der Antragsteller hat nachgewiesen, dass das Konto ihm gehört"
+
+#: src/interface/admin/badgesView.tsx
+msgid "The application"
+msgstr "Der Antrag"
+
+#. placeholder {0}: result.first_bad_seq
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is broken at record #{0}."
+msgstr "Die Kette ist bei Eintrag #{0} unterbrochen."
+
+#. placeholder {0}: result.checked
+#: src/interface/admin/manageViews.tsx
+msgid "The chain is whole: {0} records checked."
+msgstr "Die Kette ist vollständig: {0} Einträge geprüft."
+
+#: src/interface/admin/kit.tsx
+msgid "The change was not made. Try again."
+msgstr "Die Änderung wurde nicht vorgenommen. Versuche es erneut."
+
+#: src/interface/admin/discoverView.tsx
+msgid "The channels match what the server says it is"
+msgstr "Die Kanäle passen zu dem, was der Server von sich sagt"
+
+#: src/interface/admin/overviewView.tsx
+msgid "The check could not run. Try again in a moment."
+msgstr "Die Prüfung konnte nicht ausgeführt werden. Versuche es gleich noch einmal."
+
+#: src/interface/admin/manageViews.tsx
+#: src/interface/admin/reportsView.tsx
+msgid "The check did not work."
+msgstr "Die Prüfung hat nicht funktioniert."
+
+#: src/interface/admin/discoverView.tsx
+msgid "The commands work and do what they say"
+msgstr "Die Befehle funktionieren und tun, was sie sagen"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/reviewViews.tsx
+msgid "The creator"
+msgstr "Der Ersteller"
+
+#: src/interface/admin/discoverView.tsx
+msgid "The description is clear and true"
+msgstr "Die Beschreibung ist klar und wahr"
+
+#: src/interface/admin/botsView.tsx
+msgid "The description says clearly what the bot does"
+msgstr "Die Beschreibung sagt klar, was der Bot tut"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "The design"
+msgstr "Das Design"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "The design so far"
+msgstr "Das bisherige Design"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "The email it sent"
+msgstr "Die gesendete E-Mail"
+
+#: src/interface/admin/labels.ts
+msgid "The founder's activation value"
+msgstr "Der Aktivierungswert des Gründers"
+
+#: src/interface/admin/officialView.tsx
+msgid "The mark"
+msgstr "Das Zeichen"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "The message"
+msgstr "Die Nachricht"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "The name and description are fitting"
+msgstr "Name und Beschreibung passen"
+
+#: src/interface/admin/discoverView.tsx
+msgid "The name, picture and banner follow the rules"
+msgstr "Name, Bild und Banner entsprechen den Regeln"
+
+#: src/interface/admin/discoverView.tsx
+msgid "The name, picture and description follow the rules"
+msgstr "Name, Bild und Beschreibung entsprechen den Regeln"
+
+#: src/interface/admin/serversView.tsx
+msgid "The new owner"
+msgstr "Der neue Inhaber"
+
+#: src/interface/admin/overviewView.tsx
+msgid "The numbers could not be loaded."
+msgstr "Die Zahlen konnten nicht geladen werden."
+
+#: src/interface/admin/ranksView.tsx
+msgid "The owner only"
+msgstr "Nur der Inhaber"
+
+#: src/interface/admin/ranksView.tsx
+msgid "The owner sees and changes everything. Every other rank sees only the parts of the panel its work needs."
+msgstr "Der Inhaber sieht und ändert alles. Jeder andere Rang sieht nur die Teile des Panels, die seine Arbeit braucht."
+
+#: src/interface/admin/botsView.tsx
+msgid "The owner's account is in good standing"
+msgstr "Das Konto des Inhabers ist in gutem Zustand"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The owners and the founder always may. Opening it to a level lets in that rank level and everyone above it; Leadership is never held back by the department choice. Closing it signs everyone else out at once."
+msgstr "Die Inhaber und der Gründer dürfen immer. Wer es für eine Stufe öffnet, lässt diese Rangstufe und alle darüber hinein; die Leitung wird durch die Abteilungsauswahl nie ausgeschlossen. Beim Schließen werden alle anderen sofort abgemeldet."
+
+#: src/interface/admin/sectionViews.tsx
+msgid "The panel settings could not be loaded."
+msgstr "Die Panel-Einstellungen konnten nicht geladen werden."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "The person"
+msgstr "Die Person"
+
+#: src/interface/admin/discoverView.tsx
+msgid "The privacy policy and terms open"
+msgstr "Datenschutzerklärung und Bedingungen lassen sich öffnen"
+
+#: src/interface/admin/botsView.tsx
+msgid "The privacy policy opens and says what the bot keeps and for how long"
+msgstr "Die Datenschutzerklärung lässt sich öffnen und sagt, was der Bot speichert und wie lange"
+
+#: src/interface/admin/discoverView.tsx
+msgid "The request"
+msgstr "Die Anfrage"
+
+#: src/interface/admin/searchView.tsx
+msgid "The search did not work. Try again in a moment."
+msgstr "Die Suche hat nicht funktioniert. Versuche es gleich noch einmal."
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/discoverView.tsx
+msgid "The server"
+msgstr "Der Server"
+
+#: src/interface/admin/Admin.tsx
+msgid "The server does not accept panel sign-ins from this address. Add it to staff_origins in the server settings."
+msgstr "Der Server akzeptiert keine Panel-Anmeldungen von dieser Adresse. Füge sie in den Servereinstellungen zu staff_origins hinzu."
+
+#: src/interface/admin/kit.tsx
+msgid "The server refused this change as it is."
+msgstr "Der Server hat diese Änderung so abgelehnt."
+
+#: src/interface/admin/botsView.tsx
+msgid "The terms open and are the bot's own"
+msgstr "Die Bedingungen lassen sich öffnen und sind die des Bots"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "The ticket"
+msgstr "Das Ticket"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Their account id"
+msgstr "Ihre Konto-ID"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Their other designs waiting"
+msgstr "Ihre anderen wartenden Designs"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Their other tickets"
+msgstr "Ihre anderen Tickets"
+
+#: src/interface/admin/usersView.tsx
+msgid "Their tickets"
+msgstr "Ihre Tickets"
+
+#: src/interface/admin/emailsView.tsx
+msgid "There is no such email."
+msgstr "Diese E-Mail gibt es nicht."
+
+#: components/i18n/errors.tsx
+msgid "This admin action needs an authenticator app. Turn one on in Settings > My account, then try again."
+msgstr "Diese Admin-Aktion braucht eine Authenticator-App. Aktiviere eine unter Einstellungen > Mein Konto und versuche es dann erneut."
+
+#: src/interface/admin/kit.tsx
+msgid "This change is above what you may do."
+msgstr "Diese Änderung geht über das hinaus, was du darfst."
+
+#: src/interface/admin/dataView.tsx
+msgid "This collection can only be read in order."
+msgstr "Diese Sammlung kann nur der Reihe nach gelesen werden."
+
+#: src/interface/admin/dataView.tsx
+#: src/interface/admin/kit.tsx
+#: src/interface/admin/serverParts.tsx
+msgid "This could not be loaded. Try again."
+msgstr "Das konnte nicht geladen werden. Versuche es erneut."
+
+#: src/interface/admin/reviewViews.tsx
+msgid "This design is not waiting for a decision any more."
+msgstr "Dieses Design wartet nicht mehr auf eine Entscheidung."
+
+#: src/interface/admin/officialView.tsx
+msgid "This is not an official account."
+msgstr "Das ist kein offizielles Konto."
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "This name can't be used for a link. Pick another name."
+msgstr "Dieser Name kann nicht für einen Link verwendet werden. Wähle einen anderen Namen."
+
+#: src/interface/admin/announcementsView.tsx
+msgid "This notice is not there any more."
+msgstr "Diese Mitteilung gibt es nicht mehr."
+
+#: src/interface/admin/ranksView.tsx
+msgid "This rank is appointed: the person must be an adult whose identity was checked."
+msgstr "Dieser Rang wird vergeben: die Person muss volljährig sein und ihre Identität muss geprüft sein."
+
+#: src/interface/admin/serverParts.tsx
+msgid "This server has no channels."
+msgstr "Dieser Server hat keine Kanäle."
+
+#: src/interface/admin/serverParts.tsx
+msgid "This server has no roles."
+msgstr "Dieser Server hat keine Rollen."
+
+#: components/i18n/errors.tsx
+msgid "This server is already the official server of another bot."
+msgstr "Dieser Server ist bereits der offizielle Server eines anderen Bots."
+
+#. placeholder {0}: shown(pickedServer()!.vanityInvite!.code)
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "This server keeps its own link <0>{0}</0>, and the bot's Support server button opens it."
+msgstr "Dieser Server behält seinen eigenen Link <0>{0}</0>, und der Support-Server-Button des Bots öffnet ihn."
+
+#. placeholder {0}: shown(replaced()!)
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "This server's current link <0>{0}</0> will be replaced by the bot's link."
+msgstr "Der aktuelle Link <0>{0}</0> dieses Servers wird durch den Link des Bots ersetzt."
+
+#: src/interface/admin/dataView.tsx
+msgid "This writes to the database directly. The app may show the old value until its cache expires."
+msgstr "Das schreibt direkt in die Datenbank. Die App zeigt eventuell den alten Wert an, bis ihr Cache abläuft."
+
+#: src/interface/admin/discoverView.tsx
+msgid "Tick every check to list it. Refusing needs no ticks."
+msgstr "Hake alle Prüfungen ab, um es aufzulisten. Ablehnen braucht keine Haken."
+
+#: src/interface/admin/botsView.tsx
+msgid "Tick every check to verify. Asking for changes or refusing needs no ticks."
+msgstr "Hake alle Prüfungen ab, um zu verifizieren. Änderungen anfordern oder Ablehnen braucht keine Haken."
+
+#: src/interface/admin/sectionNames.ts
+msgid "Tickets and support"
+msgstr "Tickets und Support"
+
+#: src/interface/admin/waitingView.tsx
+msgid "Tickets waiting for an answer"
+msgstr "Tickets, die auf eine Antwort warten"
+
+#: src/interface/admin/Admin.tsx
+msgid "Time left in this session"
+msgstr "Verbleibende Zeit in dieser Sitzung"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Title (only the team sees it)"
+msgstr "Titel (nur das Team sieht ihn)"
+
+#: src/interface/admin/announcementsView.tsx
+#: src/interface/admin/emailsView.tsx
+msgid "To"
+msgstr "An"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "To everyone it is shown in the app only: no mass email, no push."
+msgstr "Für alle wird es nur in der App angezeigt: keine Massen-E-Mail, kein Push."
+
+#: components/i18n/errors.tsx
+msgid "Too many attempts. {minutes, plural, one {Try again in # minute.} other {Try again in # minutes.}}"
+msgstr "Zu viele Versuche. {minutes, plural, one {Versuche es in # Minute erneut.} other {Versuche es in # Minuten erneut.}}"
+
+#: src/interface/admin/Admin.tsx
+msgid "Too many wrong codes. Wait 15 minutes, then try again."
+msgstr "Zu viele falsche Codes. Warte 15 Minuten und versuche es dann erneut."
+
+#: src/interface/admin/parts.tsx
+msgid "Translation Lead"
+msgstr "Übersetzungsleitung"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial"
+msgstr "Test"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Bot Reviewer"
+msgstr "Test Bot-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Design Reviewer"
+msgstr "Test Design-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Discover Reviewer"
+msgstr "Test Entdecken-Prüfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Helper"
+msgstr "Test Helfer"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Moderator"
+msgstr "Test Moderator"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Translator"
+msgstr "Test Übersetzer"
+
+#: src/interface/admin/parts.tsx
+msgid "Trial Writer"
+msgstr "Test Autor"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Try a text"
+msgstr "Text ausprobieren"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Try the event again"
+msgstr "Das Ereignis erneut versuchen"
+
+#: src/interface/admin/Admin.tsx
+msgid "Turn on two-factor authentication (an authenticator app) in your account settings first. Without it the admin panel does not open."
+msgstr "Aktiviere zuerst die Zwei-Faktor-Authentifizierung (eine Authenticator-App) in deinen Kontoeinstellungen. Ohne sie öffnet sich das Admin-Panel nicht."
+
+#: src/interface/admin/usersView.tsx
+msgid "Two-factor"
+msgstr "Zwei-Faktor"
+
+#: src/interface/admin/labels.ts
+msgid "Underage"
+msgstr "Minderjährig"
+
+#: src/interface/admin/usersView.tsx
+msgid "Undo a decision"
+msgstr "Eine Entscheidung rückgängig machen"
+
+#. placeholder {0}: L.actionKind(action.kind)
+#: src/interface/admin/usersView.tsx
+msgid "Undo: {0}"
+msgstr "Rückgängig: {0}"
+
+#: src/interface/admin/reportsView.tsx
+#: src/interface/admin/usersView.tsx
+msgid "Undone"
+msgstr "Rückgängig gemacht"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlink"
+msgstr "Verknüpfung lösen"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "Unlinking…"
+msgstr "Verknüpfung wird gelöst…"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Used by"
+msgstr "Verwendet von"
+
+#: src/interface/admin/dataView.tsx
+#: src/interface/admin/sectionNames.ts
+#: src/interface/admin/usersView.tsx
+msgid "Users"
+msgstr "Nutzer"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verification request"
+msgstr "Verifizierungsanfrage"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verification requests"
+msgstr "Verifizierungsanfragen"
+
+#: src/interface/admin/serversView.tsx
+msgid "Verified and Partner are given only by approving an application, in Badges and programs."
+msgstr "Verifiziert und Partner werden nur durch die Genehmigung eines Antrags vergeben, unter Badges und Programme."
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify"
+msgstr "Verifizieren"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify {name}"
+msgstr "{name} verifizieren"
+
+#: src/interface/admin/botsView.tsx
+msgid "Verify the bot"
+msgstr "Den Bot verifizieren"
+
+#: src/interface/admin/overviewView.tsx
+msgid "Voice servers"
+msgstr "Sprachserver"
+
+#. placeholder {0}: monthName(p().before.start, true)
+#: src/interface/admin/overviewView.tsx
+msgid "vs {0}"
+msgstr "vs. {0}"
+
+#: src/interface/admin/badgesView.tsx
+#: src/interface/admin/officialView.tsx
+msgid "Waiting for a second person"
+msgstr "Warten auf eine zweite Person"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Waiting for an answer"
+msgstr "Warten auf eine Antwort"
+
+#: src/interface/admin/labels.ts
+msgid "Waiting for more information"
+msgstr "Warten auf weitere Informationen"
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Waiting for the person"
+msgstr "Warten auf die Person"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn"
+msgstr "Verwarnen"
+
+#: src/interface/admin/usersView.tsx
+msgid "Warn {name}"
+msgstr "{name} verwarnen"
+
+#: src/interface/admin/badgesView.tsx
+msgid "Weeks of steady activity"
+msgstr "Wochen mit stetiger Aktivität"
+
+#: src/interface/admin/manageViews.tsx
+msgid "What changed"
+msgstr "Was sich geändert hat"
+
+#: src/interface/admin/ranksView.tsx
+msgid "What each rank sees"
+msgstr "Was jeder Rang sieht"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "What the creator wrote"
+msgstr "Was der Ersteller geschrieben hat"
+
+#: src/interface/admin/emailsView.tsx
+msgid "What the emails look like"
+msgstr "So sehen die E-Mails aus"
+
+#: src/interface/admin/botsView.tsx
+msgid "What the owner should know (3 to 300 characters)"
+msgstr "Was der Inhaber wissen sollte (3 bis 300 Zeichen)"
+
+#: src/interface/admin/botsView.tsx
+msgid "What the owner wrote"
+msgstr "Was der Inhaber geschrieben hat"
+
+#: src/interface/admin/reportsView.tsx
+msgid "What the reporter should send (they read this)"
+msgstr "Was der Meldende senden soll (wird von ihm gelesen)"
+
+#: src/interface/admin/badgesView.tsx
+msgid "What they wrote"
+msgstr "Was sie geschrieben haben"
+
+#: src/interface/admin/usersView.tsx
+msgid "Which rule was broken"
+msgstr "Welche Regel verletzt wurde"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Who (account id)"
+msgstr "Wer (Konto-ID)"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Who gets it"
+msgstr "Wer es bekommt"
+
+#: src/interface/admin/sectionViews.tsx
+msgid "Who may enter the panel"
+msgstr "Wer das Panel betreten darf"
+
+#: src/interface/admin/botsView.tsx
+msgid "Who may use it"
+msgstr "Wer es nutzen darf"
+
+#: src/interface/admin/reviewViews.tsx
+msgid "Why (the creator reads it, 3 to 300 characters)"
+msgstr "Warum (der Ersteller liest es, 3 bis 300 Zeichen)"
+
+#: src/interface/admin/discoverView.tsx
+msgid "Why (the owner reads it, 3 to 300 characters)"
+msgstr "Warum (der Inhaber liest es, 3 bis 300 Zeichen)"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Withdraw the announcement"
+msgstr "Die Ankündigung zurückziehen"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Withdraw the notice"
+msgstr "Die Mitteilung zurückziehen"
+
+#: src/interface/admin/labels.ts
+msgid "Withdrawn by staff"
+msgstr "Vom Team zurückgezogen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Word or phrase (* for any letters)"
+msgstr "Wort oder Wendung (* für beliebige Buchstaben)"
+
+#: src/interface/admin/officialView.tsx
+msgid "Write an announcement"
+msgstr "Eine Ankündigung schreiben"
+
+#. placeholder {0}: who(item().user, item().user_id)
+#: src/interface/admin/ticketsView.tsx
+msgid "Write your answer to {0}"
+msgstr "Schreibe deine Antwort an {0}"
+
+#: src/interface/admin/announcementsView.tsx
+msgid "Written in all three languages; each person sees it in the language of their app."
+msgstr "In allen drei Sprachen geschrieben; jede Person sieht sie in der Sprache ihrer App."
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong change codes"
+msgstr "Falsche Änderungscodes"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Wrong sign-in codes"
+msgstr "Falsche Anmeldecodes"
+
+#. placeholder {0}: props.name
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "You and {0} aren't friends. Accept to move this conversation to your direct messages."
+msgstr "Du und {0} seid keine Freunde. Nimm an, um diese Unterhaltung in deine Direktnachrichten zu verschieben."
+
+#: src/interface/admin/badgesView.tsx
+msgid "You are connected to this application, so another person from the team decides it."
+msgstr "Du bist mit diesem Antrag verbunden, deshalb entscheidet eine andere Person aus dem Team darüber."
+
+#: components/i18n/errors.tsx
+msgid "You can share {max} new designs a day. Try again tomorrow."
+msgstr "Du kannst {max} neue Designs pro Tag teilen. Versuche es morgen wieder."
+
+#: src/interface/admin/badgesView.tsx
+msgid "You check it"
+msgstr "Du prüfst es"
+
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "You don't own a server yet. Create one and add the bot to it first."
+msgstr "Du besitzt noch keinen Server. Erstelle zuerst einen und füge den Bot hinzu."
+
+#: src/interface/admin/Admin.tsx
+msgid "Your account has no staff rank."
+msgstr "Dein Konto hat keinen Team-Rang."
+
+#: src/interface/admin/badgesView.tsx
+msgid "Your decision"
+msgstr "Deine Entscheidung"
+
+#: src/interface/admin/kit.tsx
+msgid "Your rank may not make this change."
+msgstr "Dein Rang darf diese Änderung nicht vornehmen."
+
+#: src/interface/admin/kit.tsx
+#: src/interface/admin/manageViews.tsx
+msgid "Your rank may not see this."
+msgstr "Dein Rang darf das nicht sehen."
+
+#: src/interface/admin/ticketsView.tsx
+msgid "Your rank may read tickets but not answer them."
+msgstr "Dein Rang darf Tickets lesen, aber nicht beantworten."
+
+#: src/interface/admin/Admin.tsx
+msgid "Your session ended after ten minutes. Sign in again to go on."
+msgstr "Deine Sitzung wurde nach zehn Minuten beendet. Melde dich erneut an, um fortzufahren."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
+msgstr "Zrzur Shield hat das unscharf gemacht, weil es von jemandem stammt, der nicht dein Freund ist."
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
+msgstr "Zrzur Shield hält erste Nachrichten von Personen, die nicht deine Freunde sind, hier zurück, bis du sie annimmst."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: message request"
+msgstr "Zrzur Shield: Nachrichtenanfrage"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: you haven't talked with this person before"
+msgstr "Zrzur Shield: Du hast noch nicht mit dieser Person geschrieben"
+
+#. placeholder {0}: chosen()
+#: components/app/interface/settings/user/bots/OfficialServer.tsx
+msgid "zrzur.cc/{0} is already taken. Pick another name."
+msgstr "zrzur.cc/{0} ist schon vergeben. Wähle einen anderen Namen."

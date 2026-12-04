@@ -39812,3 +39812,62 @@ msgstr "كتابة إعلان"
 
 msgid "Account deleted"
 msgstr "حساب محذوف"
+
+#: src/interface/admin/Admin.tsx
+msgid "The server does not accept panel sign-ins from this address. Add it to staff_origins in the server settings."
+msgstr "لا يقبل السيرفر الدخول إلى اللوحة من هذا العنوان. أضِفه إلى staff_origins في إعدادات السيرفر."
+
+#: src/interface/admin/Admin.tsx
+msgid "Your account has no staff rank."
+msgstr "ليس لحسابك رتبة في الفريق."
+
+#. placeholder {0}: number(props.flash.from)
+#. placeholder {1}: number(props.flash.to)
+#: components/app/interface/settings/user/profile/studio/parts.tsx
+msgid "{0}–{1} s"
+msgstr "{0}–{1} ث"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Be careful with links and never share personal information or photos."
+msgstr "احذر من الروابط، ولا تشارك أبداً معلوماتك الشخصية أو صورك."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Block"
+msgstr "حظر"
+
+#: src/interface/developers/docs/DocsPortal.tsx
+msgid "Commands and interactions"
+msgstr "الأوامر والتفاعلات"
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Media hidden by Zrzur Shield"
+msgstr "وسائط أخفاها درع Zrzur"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Message request"
+msgstr "طلب مراسلة"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Safety tips"
+msgstr "نصائح للأمان"
+
+#. placeholder {0}: props.name
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "You and {0} aren't friends. Accept to move this conversation to your direct messages."
+msgstr "أنت و{0} لستما صديقين. اقبل الطلب لتنتقل هذه المحادثة إلى رسائلك المباشرة."
+
+#: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
+msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
+msgstr "موّه درع Zrzur هذا المحتوى لأنه من شخص ليس من أصدقائك."
+
+#: src/interface/navigation/channels/MessageRequests.tsx
+msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
+msgstr "يُبقي درع Zrzur الرسائل الأولى من غير أصدقائك هنا حتى تقبلها."
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: message request"
+msgstr "درع Zrzur: طلب مراسلة"
+
+#: components/app/interface/channels/text/MessageRequestBanner.tsx
+msgid "Zrzur Shield: you haven't talked with this person before"
+msgstr "درع Zrzur: لم تتحدث مع هذا الشخص من قبل"
