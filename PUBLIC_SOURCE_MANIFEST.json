@@ -994,8 +994,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/interactions/ticketActions.ts",
-      "sha256": "e88b74466ec52d5fec1140be3c6646aa4800008afb9a65973ea7b7bf23b9f9a1",
-      "bytes": 5572,
+      "sha256": "92d0b5f64faa52cdd6ba7fc627a325206dd2e1e65cc0ee401b01ebf508c0bbfb",
+      "bytes": 6045,
       "category": "product-source-or-build-manifest"
     },
     {
