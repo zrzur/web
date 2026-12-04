@@ -41380,3 +41380,7 @@ msgstr "Written when the team presses Remind: the member is notified."
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Your choices"
 msgstr "Your choices"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "A field asks for more than it offers, or its least is above its most."
+msgstr "A field asks for more than it offers, or its least is above its most."

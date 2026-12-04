@@ -166,7 +166,7 @@ export function TicketsSettings(props: { server: Server }) {
   });
   const formIssues = (form?: TicketForm) =>
     form
-      ? formProblems(form, { title: "x", label: "x", options: "x", none: "x" })
+      ? formProblems(form, { title: "x", label: "x", options: "x", none: "x", range: "x" })
           .length
       : 0;
   const typesReady = () =>

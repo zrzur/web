@@ -41540,3 +41540,7 @@ msgstr "تُكتب عندما يضغط الفريق على تذكير: يصل إ
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Your choices"
 msgstr "خياراتك"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "A field asks for more than it offers, or its least is above its most."
+msgstr "أحد الحقول يطلب أكثر مما يعرضه، أو حدّه الأدنى أعلى من حدّه الأقصى."

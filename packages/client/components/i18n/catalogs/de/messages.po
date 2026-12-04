@@ -41379,3 +41379,7 @@ msgstr "Wird geschrieben, wenn das Team auf Erinnern drückt: Das Mitglied wird 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Your choices"
 msgstr "Deine Auswahl"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "A field asks for more than it offers, or its least is above its most."
+msgstr "Ein Feld verlangt mehr, als es anbietet, oder sein Minimum liegt über seinem Maximum."

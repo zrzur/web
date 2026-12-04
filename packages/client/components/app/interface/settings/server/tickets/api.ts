@@ -138,11 +138,28 @@ export const openTicket = (
   }>;
 
 /** Ask the opener to answer: the server writes its reminder and pings them */
-export const remindTicket = (client: Client, serverId: string, channelId: string) =>
-  api(client).post(`/servers/${serverId}/tickets/${channelId}/remind`);
+export const remindTicket = (
+  client: Client,
+  serverId: string,
+  channelId: string,
+) => api(client).post(`/servers/${serverId}/tickets/${channelId}/remind`);
 
-export const createPanel = (client: Client, serverId: string, body: PanelBody) =>
-  api(client).post(`/servers/${serverId}/tickets/panels`, body) as Promise<Panel>;
+/** Delete a closed ticket (its staff, the ticket bot or a manager) */
+export const deleteTicket = (
+  client: Client,
+  serverId: string,
+  channelId: string,
+) => api(client).delete(`/servers/${serverId}/tickets/${channelId}`);
+
+export const createPanel = (
+  client: Client,
+  serverId: string,
+  body: PanelBody,
+) =>
+  api(client).post(
+    `/servers/${serverId}/tickets/panels`,
+    body,
+  ) as Promise<Panel>;
 
 export const editPanel = (
   client: Client,
@@ -155,8 +172,11 @@ export const editPanel = (
     body,
   ) as Promise<Panel>;
 
-export const deletePanel = (client: Client, serverId: string, panelId: string) =>
-  api(client).delete(`/servers/${serverId}/tickets/panels/${panelId}`);
+export const deletePanel = (
+  client: Client,
+  serverId: string,
+  panelId: string,
+) => api(client).delete(`/servers/${serverId}/tickets/panels/${panelId}`);
 
 /**
  * A panel's design, to change it: as it was made, or (a panel from before

@@ -15,145 +15,34 @@ import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 import { openLocalForm } from "../../../channels/text/interactions/store";
 import type { TicketForm } from "./api";
 import type { Component, ComponentBlock } from "./design";
+import {
+  type Field,
+  type FieldKind,
+  type Input,
+  type Option,
+  MAX_BLOCKS,
+  MAX_FIELDS,
+  MAX_OPTIONS,
+  cleanForm,
+  fieldOf,
+  formProblems,
+  isRequired,
+  kindOf,
+  maxOptions,
+  minOptions,
+  options,
+  uid,
+  withRequired,
+} from "./form";
 
-/** A form holds at most this many fields and blocks (the server's limits) */
-export const MAX_FIELDS = 5;
-const MAX_BLOCKS = 10;
-const MAX_OPTIONS = 25;
-
-type Field = Extract<ComponentBlock, { type: "Field" }>;
-type Input = Exclude<Component, { type: "Button" | "FileUpload" }>;
-type Option = { label: string; value: string; description?: string; emoji?: string };
-
-/** The kinds of field a ticket form offers, and how each starts */
-export type FieldKind =
-  | "Short"
-  | "Paragraph"
-  | "StringSelect"
-  | "RadioGroup"
-  | "CheckboxGroup"
-  | "Checkbox"
-  | "UserSelect"
-  | "RoleSelect"
-  | "ChannelSelect";
-
-export function kindOf(component: Component): FieldKind {
-  if (component.type === "TextInput")
-    return component.style === "Paragraph" ? "Paragraph" : "Short";
-  return component.type as FieldKind;
-}
-
-const options = (c: Component): Option[] =>
-  "options" in c && Array.isArray(c.options) ? (c.options as Option[]) : [];
-
-const uid = () => Math.random().toString(36).slice(2, 8);
-
-/** A field of this kind, keeping what can be kept of the one before */
-export function fieldOf(kind: FieldKind, before?: Input, words?: { first: string; second: string }): Input {
-  const custom_id = before?.custom_id ?? `field-${uid()}`;
-  const kept = before ? options(before) : [];
-  const choices: Option[] = kept.length
-    ? kept
-    : [
-        { label: words?.first ?? "1", value: "first" },
-        { label: words?.second ?? "2", value: "second" },
-      ];
-  switch (kind) {
-    case "Short":
-    case "Paragraph":
-      return {
-        type: "TextInput",
-        custom_id,
-        style: kind,
-        label: "",
-        required: true,
-        ...(kind === "Paragraph" ? { max_length: 1000 } : { max_length: 100 }),
-      } as Input;
-    case "StringSelect":
-      return { type: "StringSelect", custom_id, options: choices, min_values: 1, max_values: 1 } as Input;
-    case "RadioGroup":
-      return { type: "RadioGroup", custom_id, options: choices, required: true } as Input;
-    case "CheckboxGroup":
-      return { type: "CheckboxGroup", custom_id, options: choices, required: false } as Input;
-    case "Checkbox":
-      return { type: "Checkbox", custom_id } as Input;
-    default:
-      return { type: kind, custom_id, min_values: 1, max_values: 1 } as Input;
-  }
-}
-
-/** Whether a field must be answered */
-export function isRequired(c: Component): boolean {
-  switch (c.type) {
-    case "TextInput":
-    case "RadioGroup":
-    case "CheckboxGroup":
-      return c.required ?? true;
-    case "Checkbox":
-      return false;
-    default:
-      return "min_values" in c ? (c.min_values ?? 1) > 0 : false;
-  }
-}
-
-function withRequired(c: Input, required: boolean): Input {
-  switch (c.type) {
-    case "TextInput":
-    case "RadioGroup":
-    case "CheckboxGroup":
-      return { ...c, required } as Input;
-    case "Checkbox":
-      return c;
-    default:
-      return {
-        ...c,
-        min_values: required ? Math.max(1, (c as { min_values?: number }).min_values ?? 1) : 0,
-      } as Input;
-  }
-}
-
-/** What stops the form from being saved, or nothing */
-export function formProblems(
-  form: TicketForm,
-  t: { title: string; label: string; options: string; none: string },
-): string[] {
-  const out = new Set<string>();
-  const fields = form.components.filter((b): b is Field => b.type === "Field");
-  if (!form.title.trim()) out.add(t.title);
-  if (!fields.length) out.add(t.none);
-  for (const field of fields) {
-    if (!field.label.trim()) out.add(t.label);
-    const list = options(field.component);
-    if (
-      ["StringSelect", "RadioGroup", "CheckboxGroup"].includes(field.component.type) &&
-      (!list.length ||
-        list.some((o) => !o.label.trim() || !o.value.trim()) ||
-        new Set(list.map((o) => o.value)).size !== list.length)
-    )
-      out.add(t.options);
-  }
-  return [...out];
-}
-
-/** A form without empty words, as the server keeps it */
-export function cleanForm(form: TicketForm): TicketForm {
-  return {
-    custom_id: "zt:form",
-    title: form.title.trim(),
-    components: form.components.map((block) => {
-      if (block.type !== "Field") return block;
-      const component = { ...block.component } as Record<string, unknown>;
-      for (const key of Object.keys(component))
-        if (component[key] === "" || component[key] === undefined) delete component[key];
-      return {
-        type: "Field",
-        label: block.label.trim(),
-        ...(block.description?.trim() ? { description: block.description.trim() } : {}),
-        component: component as Component,
-      } as ComponentBlock;
-    }),
-  };
-}
+export {
+  MAX_FIELDS,
+  cleanForm,
+  fieldOf,
+  formProblems,
+  isRequired,
+  kindOf,
+} from "./form";
 
 /**
  * The form a member fills in when opening a ticket: the owner picks every
@@ -181,7 +70,10 @@ export function FormBuilder(props: {
     ["RoleSelect", t`Roles`, "shield"],
     ["ChannelSelect", t`Channels`, "hash"],
   ];
-  const choiceWords = () => ({ first: t`First choice`, second: t`Second choice` });
+  const choiceWords = () => ({
+    first: t`First choice`,
+    second: t`Second choice`,
+  });
 
   const blocks = () => props.value.components;
   const fields = () => blocks().filter((b) => b.type === "Field").length;
@@ -202,6 +94,7 @@ export function FormBuilder(props: {
       label: t`Every field needs a question.`,
       options: t`Every choice needs words and a value of its own.`,
       none: t`Add at least one field.`,
+      range: t`A field asks for more than it offers, or its least is above its most.`,
     });
 
   function tryIt() {
@@ -219,7 +112,9 @@ export function FormBuilder(props: {
         disabled={props.disabled}
         value={props.value.title}
         placeholder={t`Tell us more`}
-        onInput={(e) => props.onChange({ ...props.value, title: e.currentTarget.value })}
+        onInput={(e) =>
+          props.onChange({ ...props.value, title: e.currentTarget.value })
+        }
       />
 
       <Index each={blocks()}>
@@ -237,7 +132,10 @@ export function FormBuilder(props: {
                 size={16}
               />
               <strong>
-                <Show when={block().type === "Field"} fallback={<Trans>Words above the fields</Trans>}>
+                <Show
+                  when={block().type === "Field"}
+                  fallback={<Trans>Words above the fields</Trans>}
+                >
                   <Trans>Field {index + 1}</Trans>
                 </Show>
               </strong>
@@ -266,14 +164,21 @@ export function FormBuilder(props: {
                   aria-label={t`Remove`}
                   title={t`Remove`}
                   disabled={props.disabled}
-                  onClick={() => setBlocks(blocks().filter((_, i) => i !== index))}
+                  onClick={() =>
+                    setBlocks(blocks().filter((_, i) => i !== index))
+                  }
                 >
                   <Icon name="trash" size={16} />
                 </Tool>
               </Tools>
             </Head>
             <Switch>
-              <Match when={block().type === "Text" && (block() as Extract<ComponentBlock, { type: "Text" }>)}>
+              <Match
+                when={
+                  block().type === "Text" &&
+                  (block() as Extract<ComponentBlock, { type: "Text" }>)
+                }
+              >
                 {(text) => (
                   <TextField
                     aria-label={t`Words above the fields`}
@@ -282,7 +187,12 @@ export function FormBuilder(props: {
                     maxlength={1000}
                     disabled={props.disabled}
                     value={text().content}
-                    onInput={(e) => setBlock(index, { type: "Text", content: e.currentTarget.value })}
+                    onInput={(e) =>
+                      setBlock(index, {
+                        type: "Text",
+                        content: e.currentTarget.value,
+                      })
+                    }
                   />
                 )}
               </Match>
@@ -332,7 +242,9 @@ export function FormBuilder(props: {
             size="sm"
             variant="text"
             isDisabled={props.disabled}
-            onPress={() => setBlocks([...blocks(), { type: "Text", content: "" }])}
+            onPress={() =>
+              setBlocks([...blocks(), { type: "Text", content: "" }])
+            }
           >
             <Trans>Add words</Trans>
           </Button>
@@ -376,18 +288,26 @@ function FieldEditor(props: {
 }) {
   const { t } = useLingui();
   const c = () => props.field.component as Input;
-  const set = (change: Partial<Field>) => props.onChange({ ...props.field, ...change });
+  const set = (change: Partial<Field>) =>
+    props.onChange({ ...props.field, ...change });
   const setC = (component: Input) => set({ component });
   const list = () => options(c());
-  const setOptions = (next: Option[]) => setC({ ...c(), options: next } as Input);
+  const setOptions = (next: Option[]) =>
+    setC({ ...c(), options: next } as Input);
   const counts = (from: number, to: number) =>
     Array.from({ length: to + 1 - from }, (_, i) => i + from);
   const isText = () => c().type === "TextInput";
-  const hasOptions = () => ["StringSelect", "RadioGroup", "CheckboxGroup"].includes(c().type);
+  const hasOptions = () =>
+    ["StringSelect", "RadioGroup", "CheckboxGroup"].includes(c().type);
   const hasCounts = () =>
-    ["StringSelect", "CheckboxGroup", "UserSelect", "RoleSelect", "ChannelSelect", "MentionableSelect"].includes(
-      c().type,
-    );
+    [
+      "StringSelect",
+      "CheckboxGroup",
+      "UserSelect",
+      "RoleSelect",
+      "ChannelSelect",
+      "MentionableSelect",
+    ].includes(c().type);
   const most = () => (hasOptions() ? Math.max(1, list().length) : MAX_OPTIONS);
 
   return (
@@ -410,7 +330,15 @@ function FieldEditor(props: {
             aria-label={t`Kind of answer`}
             value={kindOf(c())}
             disabled={props.disabled}
-            onChange={(e) => setC(fieldOf(e.currentTarget.value as FieldKind, c(), props.choiceWords))}
+            onChange={(e) =>
+              setC(
+                fieldOf(
+                  e.currentTarget.value as FieldKind,
+                  c(),
+                  props.choiceWords,
+                ),
+              )
+            }
           >
             <For each={props.kinds}>
               {([kind, label]) => <MenuItem value={kind}>{label}</MenuItem>}
@@ -424,7 +352,9 @@ function FieldEditor(props: {
         disabled={props.disabled}
         value={props.field.description ?? ""}
         dir="auto"
-        onInput={(e) => set({ description: e.currentTarget.value || undefined })}
+        onInput={(e) =>
+          set({ description: e.currentTarget.value || undefined })
+        }
       />
 
       <Show when={isText()}>
@@ -438,7 +368,12 @@ function FieldEditor(props: {
                 disabled={props.disabled}
                 value={input().placeholder ?? ""}
                 dir="auto"
-                onInput={(e) => setC({ ...input(), placeholder: e.currentTarget.value || undefined })}
+                onInput={(e) =>
+                  setC({
+                    ...input(),
+                    placeholder: e.currentTarget.value || undefined,
+                  })
+                }
               />
               <Pair>
                 <TextField
@@ -449,7 +384,10 @@ function FieldEditor(props: {
                   disabled={props.disabled}
                   value={String(input().min_length ?? 0)}
                   onInput={(e) => {
-                    const n = Math.max(0, Math.min(4000, Number(e.currentTarget.value) || 0));
+                    const n = Math.max(
+                      0,
+                      Math.min(4000, Number(e.currentTarget.value) || 0),
+                    );
                     setC({ ...input(), min_length: n || undefined });
                   }}
                 />
@@ -461,7 +399,10 @@ function FieldEditor(props: {
                   disabled={props.disabled}
                   value={String(input().max_length ?? 4000)}
                   onInput={(e) => {
-                    const n = Math.max(1, Math.min(4000, Number(e.currentTarget.value) || 4000));
+                    const n = Math.max(
+                      1,
+                      Math.min(4000, Number(e.currentTarget.value) || 4000),
+                    );
                     setC({ ...input(), max_length: n });
                   }}
                 />
@@ -488,7 +429,12 @@ function FieldEditor(props: {
                   onInput={(e) =>
                     setOptions(
                       list().map((o, j) =>
-                        j === i ? { ...o, emoji: e.currentTarget.value.trim() || undefined } : o,
+                        j === i
+                          ? {
+                              ...o,
+                              emoji: e.currentTarget.value.trim() || undefined,
+                            }
+                          : o,
                       ),
                     )
                   }
@@ -508,11 +454,6 @@ function FieldEditor(props: {
                         ? {
                             ...o,
                             label,
-                            // the value follows the words until it is its own
-                            value:
-                              o.value.startsWith("choice-") || ["first", "second"].includes(o.value)
-                                ? `choice-${i + 1}`
-                                : o.value,
                           }
                         : o,
                     ),
@@ -524,26 +465,52 @@ function FieldEditor(props: {
                 data-danger=""
                 aria-label={t`Remove`}
                 title={t`Remove`}
-                disabled={props.disabled || list().length === 1}
-                onClick={() => setOptions(list().filter((_, j) => j !== i))}
+                disabled={props.disabled || list().length <= minOptions(c())}
+                onClick={() => {
+                  const next = list().filter((_, j) => j !== i);
+                  const r = c() as { min_values?: number; max_values?: number };
+                  // the least and most never ask for more than is left
+                  setC({
+                    ...c(),
+                    options: next,
+                    ...(r.max_values !== undefined
+                      ? { max_values: Math.min(r.max_values, next.length) }
+                      : {}),
+                    ...(r.min_values !== undefined
+                      ? { min_values: Math.min(r.min_values, next.length) }
+                      : {}),
+                  } as Input);
+                }}
               >
                 <Icon name="x" size={16} />
               </Tool>
             </OptionRow>
           )}
         </Index>
-        <Show when={list().length < MAX_OPTIONS}>
+        <Show when={list().length < maxOptions(c())}>
           <div>
             <Button
               size="sm"
               variant="text"
               isDisabled={props.disabled}
-              onPress={() =>
-                setOptions([
+              onPress={() => {
+                const next = [
                   ...list(),
-                  { label: t`Choice ${list().length + 1}`, value: `choice-${list().length + 1}-${uid()}` },
-                ])
-              }
+                  {
+                    label: t`Choice ${list().length + 1}`,
+                    value: `choice-${uid()}`,
+                  },
+                ];
+                const most = (c() as { max_values?: number }).max_values;
+                // "several choices" that allowed every one still does
+                setC({
+                  ...c(),
+                  options: next,
+                  ...(c().type === "CheckboxGroup" && most === list().length
+                    ? { max_values: next.length }
+                    : {}),
+                } as Input);
+              }}
             >
               <Trans>Add a choice</Trans>
             </Button>
@@ -562,7 +529,10 @@ function FieldEditor(props: {
               value={String((c() as { min_values?: number }).min_values ?? 1)}
               disabled={props.disabled}
               onChange={(e) =>
-                setC({ ...c(), min_values: Number(e.currentTarget.value) } as Input)
+                setC({
+                  ...c(),
+                  min_values: Number(e.currentTarget.value),
+                } as Input)
               }
             >
               <For each={counts(0, most())}>
@@ -579,7 +549,10 @@ function FieldEditor(props: {
               value={String((c() as { max_values?: number }).max_values ?? 1)}
               disabled={props.disabled}
               onChange={(e) =>
-                setC({ ...c(), max_values: Number(e.currentTarget.value) } as Input)
+                setC({
+                  ...c(),
+                  max_values: Number(e.currentTarget.value),
+                } as Input)
               }
             >
               <For each={counts(1, most())}>
@@ -598,7 +571,10 @@ function FieldEditor(props: {
               checked={!!(c() as { default?: boolean }).default}
               disabled={props.disabled}
               onChange={() =>
-                setC({ ...c(), default: !(c() as { default?: boolean }).default } as Input)
+                setC({
+                  ...c(),
+                  default: !(c() as { default?: boolean }).default,
+                } as Input)
               }
               aria-label={t`Ticked at first`}
             />

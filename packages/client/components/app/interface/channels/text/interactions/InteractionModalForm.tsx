@@ -199,7 +199,11 @@ export function ModalForm(props: {
             if (component.required ?? true) return t`Fill in "${label}".`;
             continue;
           }
-          if (component.min_length && text.length < component.min_length) {
+          // counted as the server counts: letters, spaces at the ends left out
+          if (
+            component.min_length &&
+            [...text.trim()].length < component.min_length
+          ) {
             return t`"${label}" needs at least ${component.min_length} characters.`;
           }
           break;

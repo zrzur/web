@@ -525,7 +525,17 @@
   },
   "POST /servers/{target}/tickets/{channel}/remind": {
    "restrictions": [
-    "For the ticket staff and the ticket bot, in an open ticket: the server posts its reminder and notifies the opener. The opener gets InvalidOperation."
+    "For the ticket staff and the ticket bot, in an open ticket: the server posts its reminder and notifies the opener. The opener gets InvalidOperation.",
+    "Once a minute per ticket: a second reminder within the minute gets RateLimited."
+   ],
+   "errors": [
+    "InvalidOperation",
+    "RateLimited"
+   ]
+  },
+  "DELETE /servers/{target}/tickets/{channel}": {
+   "restrictions": [
+    "For the ticket staff and the ticket bot: deletes a closed ticket and its messages. An open ticket gets InvalidOperation: close it first."
    ],
    "errors": [
     "InvalidOperation"

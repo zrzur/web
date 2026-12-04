@@ -17,15 +17,17 @@ import { remindTicket } from "@revolt/app/interface/settings/server/tickets/api"
 import { saveText, ticketTranscript } from "./transcript";
 
 /** Ask the opener to answer: the server writes its reminder and pings them */
-const remind = (client: ReturnType<ReturnType<typeof useClient>>, channel: Channel) =>
-  remindTicket(client, channel.serverId!, channel.id);
+const remind = (
+  client: ReturnType<ReturnType<typeof useClient>>,
+  channel: Channel,
+) => remindTicket(client, channel.serverId!, channel.id);
 
 /**
  * A ticket's actions, as rows of a menu:
  * open: "Take ticket" / "Give back" for the staff, "Save the conversation",
  * "Close ticket" for its opener and the staff;
  * closed (only the staff still see it): "Save the conversation", "Reopen
- * ticket", and "Delete ticket" for those who manage channels.
+ * ticket", and "Delete ticket" (the server checks who is staff).
  *
  * Phones: the rows join the header's own More sheet. A computer shows the
  * same actions as icons in the header (`TicketAction` below).
@@ -120,8 +122,8 @@ export function TicketMenuItems(props: { channel: Channel }) {
         >
           <Trans>Reopen ticket</Trans>
         </ContextMenuButton>
-        {/* a closed ticket goes for good: for those who manage channels */}
-        <Show when={props.channel.havePermission("ManageChannel")}>
+        {/* a closed ticket goes for good: for its staff and the managers */}
+        <Show when={!mine() || props.channel.havePermission("ManageChannel")}>
           <ContextMenuButton
             destructive
             icon={<Icon name="trash" size={20} />}
@@ -254,7 +256,7 @@ export function TicketAction(props: { channel: Channel }) {
           testId="ticket-reopen"
           onPress={() => void run(() => props.channel.reopenTicket())}
         />
-        <Show when={props.channel.havePermission("ManageChannel")}>
+        <Show when={!mine() || props.channel.havePermission("ManageChannel")}>
           <Action
             label={t`Delete ticket`}
             icon="trash"
