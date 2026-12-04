@@ -1,0 +1,230 @@
+{
+  "{0} opened this ticket again.": [
+    "{0} a rouvert ce ticket.",
+    "{0} volvió a abrir este ticket.",
+    "{0} снова открыл(а) этот тикет.",
+    "{0} 重新打开了此工单。"
+  ],
+  "{0} took this ticket and will help you.": [
+    "{0} a pris ce ticket et va vous aider.",
+    "{0} tomó este ticket y te ayudará.",
+    "{0} взял(а) этот тикет и поможет вам.",
+    "{0} 已接手此工单，将为你提供帮助。"
+  ],
+  "A button or menu in this message doesn't fit here. Check its actions.": [
+    "Un bouton ou un menu de ce message n'a pas sa place ici. Vérifiez ses actions.",
+    "Un botón o menú de este mensaje no encaja aquí. Revisa sus acciones.",
+    "Кнопка или меню в этом сообщении здесь не подходит. Проверьте их действия.",
+    "此消息中的按钮或菜单不适用于这里。请检查其操作。"
+  ],
+  "A designed message needs at least one block.": [
+    "Un message conçu a besoin d'au moins un bloc.",
+    "Un mensaje diseñado necesita al menos un bloque.",
+    "В оформленном сообщении должен быть хотя бы один блок.",
+    "设计的消息至少需要一个区块。"
+  ],
+  "A kind's emoji is at most 32 characters and its description at most 100.": [
+    "L'emoji d'un type fait au plus 32 caractères et sa description au plus 100.",
+    "El emoji de un tipo tiene como máximo 32 caracteres y su descripción como máximo 100.",
+    "Эмодзи вида — не более 32 символов, описание — не более 100.",
+    "类型的表情最多 32 个字符，描述最多 100 个字符。"
+  ],
+  "A member can have at most 5 tickets open and open at most 10 an hour.": [
+    "Un membre peut avoir au plus 5 tickets ouverts et en ouvrir au plus 10 par heure.",
+    "Un miembro puede tener como máximo 5 tickets abiertos y abrir como máximo 10 por hora.",
+    "У участника может быть не более 5 открытых тикетов и не более 10 новых в час.",
+    "每位成员最多同时打开 5 个工单，每小时最多打开 10 个。"
+  ],
+  "A server has at most 10 ticket panels.": [
+    "Un serveur a au plus 10 panneaux de tickets.",
+    "Un servidor tiene como máximo 10 paneles de tickets.",
+    "На сервере может быть не более 10 панелей тикетов.",
+    "一个服务器最多有 10 个工单面板。"
+  ],
+  "A server has at most 10 ticket rooms.": [
+    "Un serveur a au plus 10 salons de tickets.",
+    "Un servidor tiene como máximo 10 salas de tickets.",
+    "На сервере может быть не более 10 комнат для тикетов.",
+    "一个服务器最多有 10 个工单房间。"
+  ],
+  "A ticket form has no file uploads: members attach files in the ticket.": [
+    "Un formulaire de ticket n'accepte pas de fichiers : les membres les joignent dans le ticket.",
+    "Un formulario de ticket no admite archivos: los miembros los adjuntan en el ticket.",
+    "В форме тикета нельзя загружать файлы: участники прикрепляют их в самом тикете.",
+    "工单表单不支持上传文件：成员可在工单中附加文件。"
+  ],
+  "A ticket room's name is at most 32 characters.": [
+    "Le nom d'un salon de ticket fait au plus 32 caractères.",
+    "El nombre de una sala de ticket tiene como máximo 32 caracteres.",
+    "Название комнаты тикета — не более 32 символов.",
+    "工单房间名称最多 32 个字符。"
+  ],
+  "At most 10 roles can open tickets.": [
+    "Au plus 10 rôles peuvent ouvrir des tickets.",
+    "Como máximo 10 roles pueden abrir tickets.",
+    "Открывать тикеты могут не более 10 ролей.",
+    "最多 10 个身份组可以打开工单。"
+  ],
+  "Choose what the ticket is about.": [
+    "Choisissez le sujet du ticket.",
+    "Elige de qué trata el ticket.",
+    "Выберите, о чём тикет.",
+    "请选择工单的主题。"
+  ],
+  "Close the ticket before you delete it.": [
+    "Fermez le ticket avant de le supprimer.",
+    "Cierra el ticket antes de eliminarlo.",
+    "Закройте тикет, прежде чем удалить его.",
+    "请先关闭工单再删除。"
+  ],
+  "Connect a ticket bot to use buttons and menus of your own.": [
+    "Connectez un bot de tickets pour utiliser vos propres boutons et menus.",
+    "Conecta un bot de tickets para usar tus propios botones y menús.",
+    "Подключите бота тикетов, чтобы использовать свои кнопки и меню.",
+    "连接工单机器人后才能使用自定义按钮和菜单。"
+  ],
+  "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted.": [
+    "Concevez chaque message que le serveur écrit dans un ticket : à l'ouverture, ce que le membre a rempli, quand l'équipe le relance, et quand il est pris, fermé, rouvert ou supprimé.",
+    "Diseña cada mensaje que el servidor escribe en un ticket: al abrirse, lo que rellenó el miembro, cuando el equipo le recuerda, y cuando se toma, se cierra, se reabre o se elimina.",
+    "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминание от команды, а также когда тикет берут, закрывают, открывают снова или удаляют.",
+    "设计服务器在工单中写入的每条消息：打开时、成员填写的内容、团队提醒时，以及被接手、关闭、重新打开或删除时。"
+  ],
+  "Only some roles can open tickets in this server.": [
+    "Seuls certains rôles peuvent ouvrir des tickets sur ce serveur.",
+    "Solo algunos roles pueden abrir tickets en este servidor.",
+    "На этом сервере открывать тикеты могут только некоторые роли.",
+    "在此服务器中只有部分身份组可以打开工单。"
+  ],
+  "Only the member who opened the ticket and the ticket team can do this.": [
+    "Seuls le membre qui a ouvert le ticket et l'équipe des tickets peuvent faire cela.",
+    "Solo el miembro que abrió el ticket y el equipo de tickets pueden hacer esto.",
+    "Это могут сделать только участник, открывший тикет, и команда тикетов.",
+    "只有打开工单的成员和工单团队可以执行此操作。"
+  ],
+  "Only the team sends reminders to the member.": [
+    "Seule l'équipe envoie des rappels au membre.",
+    "Solo el equipo envía recordatorios al miembro.",
+    "Напоминания участнику отправляет только команда.",
+    "只有团队可以向成员发送提醒。"
+  ],
+  "Only the ticket team can close tickets in this server.": [
+    "Seule l'équipe des tickets peut fermer les tickets sur ce serveur.",
+    "Solo el equipo de tickets puede cerrar tickets en este servidor.",
+    "На этом сервере закрывать тикеты может только команда тикетов.",
+    "在此服务器中只有工单团队可以关闭工单。"
+  ],
+  "Only the ticket team can delete tickets.": [
+    "Seule l'équipe des tickets peut supprimer des tickets.",
+    "Solo el equipo de tickets puede eliminar tickets.",
+    "Удалять тикеты может только команда тикетов.",
+    "只有工单团队可以删除工单。"
+  ],
+  "Someone else from the team has taken this ticket.": [
+    "Quelqu'un d'autre de l'équipe a pris ce ticket.",
+    "Otra persona del equipo ya tomó este ticket.",
+    "Этот тикет уже взял другой участник команды.",
+    "团队中的其他人已接手此工单。"
+  ],
+  "Text inputs, choices and files belong in a form, not in a message.": [
+    "Les champs de texte, les choix et les fichiers vont dans un formulaire, pas dans un message.",
+    "Los campos de texto, las opciones y los archivos van en un formulario, no en un mensaje.",
+    "Текстовые поля, варианты выбора и файлы размещаются в форме, а не в сообщении.",
+    "文本输入、选项和文件应放在表单中，而不是消息中。"
+  ],
+  "The member who opened the ticket can't take it: the team does.": [
+    "Le membre qui a ouvert le ticket ne peut pas le prendre : c'est l'équipe qui le fait.",
+    "El miembro que abrió el ticket no puede tomarlo: lo hace el equipo.",
+    "Участник, открывший тикет, не может его взять: это делает команда.",
+    "打开工单的成员不能接手工单：由团队接手。"
+  ],
+  "The member who opened this ticket has left the server.": [
+    "Le membre qui a ouvert ce ticket a quitté le serveur.",
+    "El miembro que abrió este ticket ha salido del servidor.",
+    "Участник, открывший этот тикет, покинул сервер.",
+    "打开此工单的成员已离开服务器。"
+  ],
+  "The ticket bot must be a bot in this server.": [
+    "Le bot de tickets doit être un bot de ce serveur.",
+    "El bot de tickets debe ser un bot de este servidor.",
+    "Бот тикетов должен быть ботом на этом сервере.",
+    "工单机器人必须是此服务器中的机器人。"
+  ],
+  "This kind of ticket no longer exists in this server.": [
+    "Ce type de ticket n'existe plus sur ce serveur.",
+    "Este tipo de ticket ya no existe en este servidor.",
+    "Такого вида тикетов на этом сервере больше нет.",
+    "此服务器中已不存在这种工单类型。"
+  ],
+  "This member already has as many tickets open as this server allows. Close one of theirs first.": [
+    "Ce membre a déjà autant de tickets ouverts que ce serveur le permet. Fermez d'abord l'un des siens.",
+    "Este miembro ya tiene tantos tickets abiertos como permite este servidor. Cierra primero uno de los suyos.",
+    "У этого участника уже открыто столько тикетов, сколько разрешает сервер. Сначала закройте один из них.",
+    "该成员打开的工单已达到此服务器允许的上限。请先关闭其中一个。"
+  ],
+  "This ticket is closed.": [
+    "Ce ticket est fermé.",
+    "Este ticket está cerrado.",
+    "Этот тикет закрыт.",
+    "此工单已关闭。"
+  ],
+  "Ticket {0} of {1} was deleted by {2}.": [
+    "Le ticket {0} de {1} a été supprimé par {2}.",
+    "{2} eliminó el ticket {0} de {1}.",
+    "Тикет {0} участника {1} удалил(а) {2}.",
+    "{1} 的工单 {0} 已被 {2} 删除。"
+  ],
+  "Tickets are off in this server.": [
+    "Les tickets sont désactivés sur ce serveur.",
+    "Los tickets están desactivados en este servidor.",
+    "Тикеты на этом сервере выключены.",
+    "此服务器已关闭工单功能。"
+  ],
+  "When it's deleted": [
+    "À la suppression",
+    "Al eliminarse",
+    "При удалении",
+    "删除时"
+  ],
+  "When it's reopened": [
+    "À la réouverture",
+    "Al reabrirse",
+    "При повторном открытии",
+    "重新打开时"
+  ],
+  "When it's taken": [
+    "Quand il est pris",
+    "Al tomarse",
+    "Когда его берут",
+    "被接手时"
+  ],
+  "Written in the log room when a ticket is deleted: the ticket itself is gone. {staff} is who deleted it.": [
+    "Écrit dans le salon de journal quand un ticket est supprimé : le ticket lui-même n'existe plus. {staff} est la personne qui l'a supprimé.",
+    "Se escribe en la sala de registro cuando se elimina un ticket: el ticket ya no existe. {staff} es quien lo eliminó.",
+    "Пишется в комнату журнала при удалении тикета: самого тикета уже нет. {staff} — тот, кто его удалил.",
+    "工单被删除时写入日志房间（工单本身已不存在）。{staff} 是删除它的人。"
+  ],
+  "Written in the ticket when a team member takes it. {staff} is who took it.": [
+    "Écrit dans le ticket quand un membre de l'équipe le prend. {staff} est la personne qui l'a pris.",
+    "Se escribe en el ticket cuando alguien del equipo lo toma. {staff} es quien lo tomó.",
+    "Пишется в тикет, когда его берёт кто-то из команды. {staff} — тот, кто его взял.",
+    "团队成员接手工单时写入工单。{staff} 是接手的人。"
+  ],
+  "Written in the ticket when the team opens it again. {staff} is who reopened it.": [
+    "Écrit dans le ticket quand l'équipe le rouvre. {staff} est la personne qui l'a rouvert.",
+    "Se escribe en el ticket cuando el equipo lo reabre. {staff} es quien lo reabrió.",
+    "Пишется в тикет, когда команда открывает его снова. {staff} — тот, кто его открыл.",
+    "团队重新打开工单时写入工单。{staff} 是重新打开的人。"
+  ],
+  "You already have an open ticket: here it is. Close it to open a new one.": [
+    "Vous avez déjà un ticket ouvert : le voici. Fermez-le pour en ouvrir un nouveau.",
+    "Ya tienes un ticket abierto: aquí está. Ciérralo para abrir uno nuevo.",
+    "У вас уже есть открытый тикет — вот он. Закройте его, чтобы открыть новый.",
+    "你已经有一个打开的工单，就是这个。关闭它后才能打开新工单。"
+  ],
+  "You already have an open ticket. Close it before you open another.": [
+    "Vous avez déjà un ticket ouvert. Fermez-le avant d'en ouvrir un autre.",
+    "Ya tienes un ticket abierto. Ciérralo antes de abrir otro.",
+    "У вас уже есть открытый тикет. Закройте его, прежде чем открыть другой.",
+    "你已经有一个打开的工单。请先关闭它再打开新的。"
+  ]
+}

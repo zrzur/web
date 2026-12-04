@@ -7,7 +7,6 @@ import { styled } from "styled-system/jsx";
 import {
   FloatingSelect,
   MenuItem,
-  Segmented,
   SettingsRow,
   SettingsSection,
   Toggle,
@@ -32,10 +31,20 @@ type WelcomeDraft = {
   closed?: ComponentBlock[];
   reminder?: ComponentBlock[];
   answers?: ComponentBlock[];
+  reopened?: ComponentBlock[];
+  claimed?: ComponentBlock[];
+  deleted?: ComponentBlock[];
 };
 
-/** The messages the server writes in a ticket */
-type Message = "welcome" | "answers" | "reminder" | "closed";
+/** The messages the server writes in a ticket (deleted: in the log room) */
+type Message =
+  | "welcome"
+  | "answers"
+  | "reminder"
+  | "claimed"
+  | "closed"
+  | "reopened"
+  | "deleted";
 
 /**
  * The first message of a new ticket, designed: one for every ticket, and,
@@ -56,6 +65,8 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
   const [which, setWhich] = createSignal("");
   // shown as is: where the answers go in the designed card
   const slot = "{answers}";
+  // shown as is: who took, reopened or deleted the ticket
+  const staff = "{staff}";
 
   const kind = () => props.draft.types.find((type) => type.id === which());
   const blocks = () =>
@@ -65,7 +76,7 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         ? kind()?.welcome
         : props.draft.welcome;
   const place = () =>
-    message() === "welcome" ? "ticket" : (message() as "answers" | "reminder" | "closed");
+    message() === "welcome" ? "ticket" : (message() as Exclude<Message, "welcome">);
 
   const starter = () =>
     templates(
@@ -89,6 +100,9 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         delete: t`Delete`,
         closedTitle: t`Ticket closed`,
         closedBy: t`Closed by ${"{closer}"}`,
+        reopenedBody: t`${"{staff}"} opened this ticket again.`,
+        claimedBody: t`${"{staff}"} took this ticket and will help you.`,
+        deletedBody: t`Ticket ${"{ticket.number}"} of ${"{user}"} was deleted by ${"{staff}"}.`,
       },
       { card: "", buttons: "", menu: "", plain: "", desk: "desk" },
     )[0].build();
@@ -120,22 +134,24 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
           <Trans>
             Design every message the server writes in a ticket: when it
             opens, what the member filled in, when the team reminds them, and
-            when it closes.
+            when it is taken, closed, reopened or deleted.
           </Trans>
         }
       >
         <Inside>
-          <Segmented
+          <FloatingSelect
             aria-label={t`Which message`}
             value={message()}
-            onChange={(value) => setMessage(value)}
-            options={[
-              { value: "welcome", label: t`When it opens` },
-              { value: "answers", label: t`Filled-in form` },
-              { value: "reminder", label: t`Reminder` },
-              { value: "closed", label: t`When it closes` },
-            ]}
-          />
+            onChange={(e) => setMessage(e.currentTarget.value as Message)}
+          >
+            <MenuItem value="welcome">{t`When it opens`}</MenuItem>
+            <MenuItem value="answers">{t`Filled-in form`}</MenuItem>
+            <MenuItem value="reminder">{t`Reminder`}</MenuItem>
+            <MenuItem value="claimed">{t`When it's taken`}</MenuItem>
+            <MenuItem value="closed">{t`When it closes`}</MenuItem>
+            <MenuItem value="reopened">{t`When it's reopened`}</MenuItem>
+            <MenuItem value="deleted">{t`When it's deleted`}</MenuItem>
+          </FloatingSelect>
           <Hint>
             <Switch>
               <Match when={message() === "welcome"}>
@@ -160,6 +176,24 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
                 <Trans>
                   Written when a ticket closes, for the team: reopen, save
                   the conversation or delete the ticket.
+                </Trans>
+              </Match>
+              <Match when={message() === "claimed"}>
+                <Trans>
+                  Written in the ticket when a team member takes it.{" "}
+                  {staff} is who took it.
+                </Trans>
+              </Match>
+              <Match when={message() === "reopened"}>
+                <Trans>
+                  Written in the ticket when the team opens it again.{" "}
+                  {staff} is who reopened it.
+                </Trans>
+              </Match>
+              <Match when={message() === "deleted"}>
+                <Trans>
+                  Written in the log room when a ticket is deleted: the ticket
+                  itself is gone. {staff} is who deleted it.
                 </Trans>
               </Match>
             </Switch>
