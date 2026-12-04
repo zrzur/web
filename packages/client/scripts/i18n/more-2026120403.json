@@ -1,0 +1,608 @@
+{
+  "PNG, animated PNG, GIF, WebP or WebM (video)": [
+    "PNG, PNG animé, GIF, WebP ou WebM (vidéo)",
+    "PNG, PNG animado, GIF, WebP o WebM (vídeo)",
+    "PNG, анимированный PNG, GIF, WebP или WebM (видео)",
+    "PNG、动态 PNG、GIF、WebP 或 WebM（视频）"
+  ],
+  "Post the panel": [
+    "Publier le panneau",
+    "Publicar el panel",
+    "Опубликовать панель",
+    "发布面板"
+  ],
+  "Questions, problems with your account…": [
+    "Questions, problèmes avec votre compte…",
+    "Preguntas, problemas con tu cuenta…",
+    "Вопросы, проблемы с аккаунтом…",
+    "问题、账号故障…"
+  ],
+  "Reading {0} of {1}…": [
+    "Lecture de {0} sur {1}…",
+    "Leyendo {0} de {1}…",
+    "Чтение {0} из {1}…",
+    "正在读取第 {0} 个，共 {1} 个…"
+  ],
+  "Red": [
+    "Rouge",
+    "Rojo",
+    "Красный",
+    "红色"
+  ],
+  "Redo": [
+    "Rétablir",
+    "Rehacer",
+    "Повторить",
+    "重做"
+  ],
+  "Remind": [
+    "Relancer",
+    "Recordar",
+    "Напомнить",
+    "提醒"
+  ],
+  "Remind the member": [
+    "Relancer le membre",
+    "Recordar al miembro",
+    "Напомнить участнику",
+    "提醒成员"
+  ],
+  "Reminder": [
+    "Rappel",
+    "Recordatorio",
+    "Напоминание",
+    "提醒"
+  ],
+  "Remove a saved reply": [
+    "Supprimer une réponse enregistrée",
+    "Eliminar una respuesta guardada",
+    "Удалить сохранённый ответ",
+    "删除已保存的回复"
+  ],
+  "Reopen the ticket": [
+    "Rouvrir le ticket",
+    "Reabrir el ticket",
+    "Переоткрыть тикет",
+    "重新打开工单"
+  ],
+  "Reports about them": [
+    "Signalements le concernant",
+    "Reportes sobre esta persona",
+    "Жалобы на пользователя",
+    "关于此人的举报"
+  ],
+  "Restart bot": [
+    "Redémarrer le bot",
+    "Reiniciar bot",
+    "Перезапустить бота",
+    "重启机器人"
+  ],
+  "Rooms and panels": [
+    "Salons et panneaux",
+    "Canales y paneles",
+    "Каналы и панели",
+    "频道和面板"
+  ],
+  "Save and update the message": [
+    "Enregistrer et mettre à jour le message",
+    "Guardar y actualizar el mensaje",
+    "Сохранить и обновить сообщение",
+    "保存并更新消息"
+  ],
+  "Save your kinds of ticket first: a panel opens the kinds the server has saved.": [
+    "Enregistrez d'abord vos types de ticket : un panneau ouvre les types enregistrés sur le serveur.",
+    "Guarda primero tus tipos de ticket: un panel abre los tipos guardados en el servidor.",
+    "Сначала сохраните типы тикетов: панель открывает типы, сохранённые на сервере.",
+    "请先保存工单类型：面板只会打开服务器已保存的类型。"
+  ],
+  "Saved replies": [
+    "Réponses enregistrées",
+    "Respuestas guardadas",
+    "Сохранённые ответы",
+    "已保存的回复"
+  ],
+  "Saved replies…": [
+    "Réponses enregistrées…",
+    "Respuestas guardadas…",
+    "Сохранённые ответы…",
+    "已保存的回复…"
+  ],
+  "Second choice": [
+    "Deuxième choix",
+    "Segunda opción",
+    "Второй вариант",
+    "第二个选项"
+  ],
+  "Select {0}": [
+    "Sélectionner {0}",
+    "Seleccionar {0}",
+    "Выбрать {0}",
+    "选择 {0}"
+  ],
+  "Send the answer": [
+    "Envoyer la réponse",
+    "Enviar la respuesta",
+    "Отправить ответ",
+    "发送回复"
+  ],
+  "Send to the ticket bot": [
+    "Envoyer au bot de tickets",
+    "Enviar al bot de tickets",
+    "Отправить боту тикетов",
+    "发送给工单机器人"
+  ],
+  "Sends your message in italics, as something you do.": [
+    "Envoie votre message en italique, comme une action que vous faites.",
+    "Envía tu mensaje en cursiva, como algo que haces.",
+    "Отправляет сообщение курсивом — как действие, которое вы совершаете.",
+    "以斜体发送你的消息，表示你正在做的动作。"
+  ],
+  "Several choices": [
+    "Plusieurs choix",
+    "Varias opciones",
+    "Несколько вариантов",
+    "多个选项"
+  ],
+  "Short answer": [
+    "Réponse courte",
+    "Respuesta corta",
+    "Короткий ответ",
+    "简短回答"
+  ],
+  "Show a line": [
+    "Afficher une ligne",
+    "Mostrar una línea",
+    "Показать линию",
+    "显示分隔线"
+  ],
+  "Small space": [
+    "Petit espace",
+    "Espacio pequeño",
+    "Небольшой отступ",
+    "小间距"
+  ],
+  "Space": [
+    "Espacement",
+    "Espaciado",
+    "Отступ",
+    "间距"
+  ],
+  "Staff note": [
+    "Note de l'équipe",
+    "Nota del equipo",
+    "Заметка команды",
+    "工作人员备注"
+  ],
+  "Staff note: the person does not see it": [
+    "Note de l'équipe : la personne ne la voit pas",
+    "Nota del equipo: la persona no la ve",
+    "Заметка команды: пользователь её не видит",
+    "工作人员备注：对方看不到"
+  ],
+  "Start": [
+    "Démarrer",
+    "Iniciar",
+    "Запустить",
+    "开始"
+  ],
+  "Start from": [
+    "Partir de",
+    "Empezar desde",
+    "Начать с",
+    "起始于"
+  ],
+  "Start from a template…": [
+    "Partir d'un modèle…",
+    "Empezar desde una plantilla…",
+    "Начать с шаблона…",
+    "从模板开始…"
+  ],
+  "started the bot": [
+    "a démarré le bot",
+    "inició el bot",
+    "запустил(а) бота",
+    "启动了机器人"
+  ],
+  "Stop bot": [
+    "Arrêter le bot",
+    "Detener bot",
+    "Остановить бота",
+    "停止机器人"
+  ],
+  "Subject, ticket id or person's id": [
+    "Sujet, ID du ticket ou ID de la personne",
+    "Asunto, ID del ticket o ID de la persona",
+    "Тема, ID тикета или ID пользователя",
+    "主题、工单 ID 或用户 ID"
+  ],
+  "support": [
+    "support",
+    "soporte",
+    "поддержка",
+    "支持"
+  ],
+  "Support team": [
+    "Équipe de support",
+    "Equipo de soporte",
+    "Команда поддержки",
+    "支持团队"
+  ],
+  "Take it": [
+    "Prendre en charge",
+    "Atender",
+    "Взять",
+    "认领"
+  ],
+  "Take the ticket": [
+    "Prendre en charge le ticket",
+    "Atender el ticket",
+    "Взять тикет",
+    "认领工单"
+  ],
+  "Tell us more": [
+    "Dites-nous en plus",
+    "Cuéntanos más",
+    "Расскажите подробнее",
+    "详细说说"
+  ],
+  "Text and picture": [
+    "Texte et image",
+    "Texto e imagen",
+    "Текст и изображение",
+    "文字和图片"
+  ],
+  "Text block": [
+    "Bloc de texte",
+    "Bloque de texto",
+    "Текстовый блок",
+    "文本块"
+  ],
+  "The answer": [
+    "La réponse",
+    "La respuesta",
+    "Ответ",
+    "回复内容"
+  ],
+  "The card with what the member filled in on the form. Put {slot} where the answers go.": [
+    "La carte avec ce que le membre a rempli dans le formulaire. Placez {slot} là où vont les réponses.",
+    "La tarjeta con lo que el miembro rellenó en el formulario. Pon {slot} donde van las respuestas.",
+    "Карточка с тем, что участник заполнил в форме. Вставьте {slot} туда, где должны быть ответы.",
+    "展示成员所填表单内容的卡片。将 {slot} 放在显示答案的位置。"
+  ],
+  "The category for every ticket": [
+    "La catégorie de tous les tickets",
+    "La categoría de todos los tickets",
+    "Категория для всех тикетов",
+    "所有工单所在的分类"
+  ],
+  "The first words in a new ticket. Its buttons close, take, save the ticket or remind the member.": [
+    "Les premiers mots d'un nouveau ticket. Ses boutons permettent de fermer, prendre en charge, enregistrer le ticket ou relancer le membre.",
+    "Las primeras palabras de un ticket nuevo. Sus botones cierran, atienden o guardan el ticket, o recuerdan al miembro.",
+    "Первое сообщение в новом тикете. Его кнопки закрывают, берут, сохраняют тикет или напоминают участнику.",
+    "新工单中的第一条消息。其按钮可关闭、认领、保存工单或提醒成员。"
+  ],
+  "The form needs a title.": [
+    "Le formulaire doit avoir un titre.",
+    "El formulario necesita un título.",
+    "У формы должно быть название.",
+    "表单需要一个标题。"
+  ],
+  "The member who opened it can't close it.": [
+    "Le membre qui l'a ouvert ne peut pas le fermer.",
+    "El miembro que lo abrió no puede cerrarlo.",
+    "Участник, открывший его, не может его закрыть.",
+    "开启者无法关闭它。"
+  ],
+  "The name a new ticket's channel gets. Closed tickets are called closed-0042.": [
+    "Le nom donné au salon d'un nouveau ticket. Les tickets fermés s'appellent closed-0042.",
+    "El nombre que recibe el canal de un ticket nuevo. Los tickets cerrados se llaman closed-0042.",
+    "Название канала нового тикета. Закрытые тикеты называются closed-0042.",
+    "新工单频道的名称。已关闭的工单名为 closed-0042。"
+  ],
+  "The person": [
+    "La personne",
+    "La persona",
+    "Пользователь",
+    "对方"
+  ],
+  "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it.": [
+    "Le serveur y écrit une ligne quand un ticket est ouvert, pris en charge, fermé ou rouvert, avec l'auteur de l'action.",
+    "El servidor escribe ahí una línea cuando un ticket se abre, se atiende, se cierra o se reabre, con quién lo hizo.",
+    "Сервер пишет туда строку, когда тикет открывают, берут, закрывают или переоткрывают, — и указывает, кто это сделал.",
+    "当工单被打开、认领、关闭或重新打开时，服务器会在此写一行记录，并注明操作者。"
+  ],
+  "The ticket": [
+    "Le ticket",
+    "El ticket",
+    "Тикет",
+    "工单"
+  ],
+  "Their other tickets": [
+    "Ses autres tickets",
+    "Sus otros tickets",
+    "Другие тикеты пользователя",
+    "此人的其他工单"
+  ],
+  "They and their images are deleted for good. They leave Designs, and everyone wearing them loses them. This can't be undone.": [
+    "Ils sont supprimés définitivement avec leurs images. Ils quittent les Designs, et tous ceux qui les portent les perdent. Action irréversible.",
+    "Se eliminan para siempre junto con sus imágenes. Salen de Diseños y todos los que los llevan los pierden. No se puede deshacer.",
+    "Они и их изображения будут удалены навсегда. Они исчезнут из раздела «Дизайны», и все, кто их носит, их потеряют. Это нельзя отменить.",
+    "它们及其图片将被永久删除，并从“设计”中移除，所有正在使用的人都会失去它们。此操作无法撤销。"
+  ],
+  "They stay where they are": [
+    "Ils restent où ils sont",
+    "Se quedan donde están",
+    "Они останутся на месте",
+    "保持原位"
+  ],
+  "This server has no roles yet: every member can.": [
+    "Ce serveur n'a pas encore de rôles : tous les membres peuvent le faire.",
+    "Este servidor aún no tiene roles: todos los miembros pueden.",
+    "На этом сервере пока нет ролей: могут все участники.",
+    "此服务器还没有身份组：所有成员都可以。"
+  ],
+  "This video can't be read. Export it again as a VP8 or VP9 WebM.": [
+    "Impossible de lire cette vidéo. Exportez-la à nouveau en WebM VP8 ou VP9.",
+    "No se puede leer este vídeo. Expórtalo de nuevo como WebM VP8 o VP9.",
+    "Не удалось прочитать видео. Экспортируйте его заново в WebM (VP8 или VP9).",
+    "无法读取此视频。请重新导出为 VP8 或 VP9 编码的 WebM。"
+  ],
+  "Ticked at first": [
+    "Coché par défaut",
+    "Marcado por defecto",
+    "Отмечено по умолчанию",
+    "默认勾选"
+  ],
+  "Ticket {0}": [
+    "Ticket {0}",
+    "Ticket {0}",
+    "Тикет {0}",
+    "工单 {0}"
+  ],
+  "Ticket bot": [
+    "Bot de tickets",
+    "Bot de tickets",
+    "Бот тикетов",
+    "工单机器人"
+  ],
+  "Ticket channels": [
+    "Salons de tickets",
+    "Canales de tickets",
+    "Каналы тикетов",
+    "工单频道"
+  ],
+  "Ticket closed": [
+    "Ticket fermé",
+    "Ticket cerrado",
+    "Тикет закрыт",
+    "工单已关闭"
+  ],
+  "Ticket log": [
+    "Journal des tickets",
+    "Registro de tickets",
+    "Журнал тикетов",
+    "工单日志"
+  ],
+  "Ticket rooms": [
+    "Salons de tickets",
+    "Canales de tickets",
+    "Каналы тикетов",
+    "工单频道"
+  ],
+  "Tickets are switched off: members can't open any. Switch them on in Features.": [
+    "Les tickets sont désactivés : les membres ne peuvent pas en ouvrir. Activez-les dans Fonctionnalités.",
+    "Los tickets están desactivados: los miembros no pueden abrir ninguno. Actívalos en Funciones.",
+    "Тикеты отключены: участники не могут их открывать. Включите их в разделе «Функции».",
+    "工单已关闭：成员无法创建工单。请在“功能”中开启。"
+  ],
+  "Title (only the team sees it)": [
+    "Titre (visible uniquement par l'équipe)",
+    "Título (solo lo ve el equipo)",
+    "Название (видит только команда)",
+    "标题（仅工作人员可见）"
+  ],
+  "Title of the form": [
+    "Titre du formulaire",
+    "Título del formulario",
+    "Название формы",
+    "表单标题"
+  ],
+  "Too large, even at a lower quality. Make it shorter or smaller.": [
+    "Trop volumineux, même en qualité réduite. Raccourcissez-le ou réduisez sa taille.",
+    "Demasiado grande, incluso con menor calidad. Hazlo más corto o más pequeño.",
+    "Слишком большой файл даже при пониженном качестве. Сделайте его короче или меньше.",
+    "即使降低画质仍然太大。请缩短时长或缩小尺寸。"
+  ],
+  "Too many blocks: at most 40, and 5 rows of buttons or menus.": [
+    "Trop de blocs : 40 au maximum, et 5 rangées de boutons ou de menus.",
+    "Demasiados bloques: 40 como máximo y 5 filas de botones o menús.",
+    "Слишком много блоков: не более 40 и 5 рядов кнопок или меню.",
+    "区块过多：最多 40 个，按钮或菜单最多 5 行。"
+  ],
+  "Too much text for one message.": [
+    "Trop de texte pour un seul message.",
+    "Demasiado texto para un solo mensaje.",
+    "Слишком много текста для одного сообщения.",
+    "单条消息的文字过多。"
+  ],
+  "Try the form": [
+    "Tester le formulaire",
+    "Probar el formulario",
+    "Проверить форму",
+    "试用表单"
+  ],
+  "Value the bot gets": [
+    "Valeur reçue par le bot",
+    "Valor que recibe el bot",
+    "Значение для бота",
+    "机器人收到的值"
+  ],
+  "Waiting for an answer": [
+    "En attente d'une réponse",
+    "Esperando respuesta",
+    "Ожидает ответа",
+    "等待回复"
+  ],
+  "Waiting for the person": [
+    "En attente de la personne",
+    "Esperando a la persona",
+    "Ожидает пользователя",
+    "等待对方"
+  ],
+  "Website address": [
+    "Adresse du site web",
+    "Dirección del sitio web",
+    "Адрес сайта",
+    "网站地址"
+  ],
+  "Welcome {0}! Tell us what you need and the team will answer here.": [
+    "Bienvenue {0} ! Dites-nous ce dont vous avez besoin, l'équipe vous répondra ici.",
+    "¡Bienvenido/a, {0}! Cuéntanos qué necesitas y el equipo te responderá aquí.",
+    "Добро пожаловать, {0}! Расскажите, что вам нужно, и команда ответит здесь.",
+    "欢迎 {0}！告诉我们你需要什么，工作人员会在这里回复。"
+  ],
+  "What a member fills in before their ticket opens: short or long answers, menus, choices, checkboxes, members, roles or channels. The server posts it as a card in the ticket. A kind can have its own form (Settings, under the kind).": [
+    "Ce que le membre remplit avant l'ouverture de son ticket : réponses courtes ou longues, menus, choix, cases à cocher, membres, rôles ou salons. Le serveur le publie sous forme de carte dans le ticket. Un type peut avoir son propre formulaire (Paramètres, sous le type).",
+    "Lo que un miembro rellena antes de que se abra su ticket: respuestas cortas o largas, menús, opciones, casillas, miembros, roles o canales. El servidor lo publica como una tarjeta en el ticket. Cada tipo puede tener su propio formulario (Ajustes, bajo el tipo).",
+    "Что участник заполняет перед открытием тикета: короткие или длинные ответы, меню, варианты, флажки, участники, роли или каналы. Сервер публикует это карточкой в тикете. У типа может быть своя форма (Настройки, в разделе типа).",
+    "成员在开启工单前填写的内容：简短或详细回答、菜单、选项、复选框、成员、身份组或频道。服务器会将其以卡片形式发布在工单中。每种类型可以有自己的表单（设置，在该类型下）。"
+  ],
+  "What do you need?": [
+    "De quoi avez-vous besoin ?",
+    "¿Qué necesitas?",
+    "Что вам нужно?",
+    "你需要什么？"
+  ],
+  "What happens to these designs?": [
+    "Que deviennent ces designs ?",
+    "¿Qué pasa con estos diseños?",
+    "Что будет с этими дизайнами?",
+    "这些设计会怎样？"
+  ],
+  "What is your order number?": [
+    "Quel est votre numéro de commande ?",
+    "¿Cuál es tu número de pedido?",
+    "Какой у вас номер заказа?",
+    "你的订单号是多少？"
+  ],
+  "What it does": [
+    "Ce qu'il fait",
+    "Qué hace",
+    "Что делает",
+    "作用"
+  ],
+  "What it lists": [
+    "Ce qu'il affiche",
+    "Qué muestra",
+    "Что показывает",
+    "列出的内容"
+  ],
+  "When it closes": [
+    "À la fermeture",
+    "Al cerrarse",
+    "При закрытии",
+    "关闭时"
+  ],
+  "When it opens": [
+    "À l'ouverture",
+    "Al abrirse",
+    "При открытии",
+    "打开时"
+  ],
+  "Where it goes": [
+    "Où le publier",
+    "Dónde se publica",
+    "Куда отправлять",
+    "发布位置"
+  ],
+  "Which message": [
+    "Quel message",
+    "Qué mensaje",
+    "Какое сообщение",
+    "哪条消息"
+  ],
+  "Who can open a ticket": [
+    "Qui peut ouvrir un ticket",
+    "Quién puede abrir un ticket",
+    "Кто может открыть тикет",
+    "谁可以创建工单"
+  ],
+  "With one, opening again takes them to the ticket they have.": [
+    "Avec un seul, ouvrir à nouveau mène au ticket existant.",
+    "Con uno solo, abrir de nuevo lleva al ticket que ya tiene.",
+    "Если лимит один, повторное открытие ведёт в уже открытый тикет.",
+    "限制为一个时，再次创建会跳转到其现有工单。"
+  ],
+  "Words": [
+    "Texte",
+    "Texto",
+    "Текст",
+    "文字"
+  ],
+  "Words above the fields": [
+    "Texte au-dessus des champs",
+    "Texto sobre los campos",
+    "Текст над полями",
+    "字段上方的文字"
+  ],
+  "Words in the closed menu": [
+    "Texte du menu fermé",
+    "Texto del menú cerrado",
+    "Текст в свёрнутом меню",
+    "菜单收起时的文字"
+  ],
+  "Words on the button": [
+    "Texte du bouton",
+    "Texto del botón",
+    "Текст на кнопке",
+    "按钮文字"
+  ],
+  "Write here": [
+    "Écrivez ici",
+    "Escribe aquí",
+    "Пишите здесь",
+    "在此输入"
+  ],
+  "Write your answer to {0}": [
+    "Écrivez votre réponse à {0}",
+    "Escribe tu respuesta a {0}",
+    "Напишите ответ для {0}",
+    "撰写给 {0} 的回复"
+  ],
+  "Written when a ticket closes, for the team: reopen, save the conversation or delete the ticket.": [
+    "Écrit à la fermeture d'un ticket, pour l'équipe : rouvrir, enregistrer la conversation ou supprimer le ticket.",
+    "Se escribe al cerrarse un ticket, para el equipo: reabrir, guardar la conversación o eliminar el ticket.",
+    "Появляется при закрытии тикета, для команды: переоткрыть, сохранить переписку или удалить тикет.",
+    "工单关闭时发送，供工作人员使用：重新打开、保存对话或删除工单。"
+  ],
+  "Written when the team presses Remind: the member is notified.": [
+    "Écrit quand l'équipe appuie sur Relancer : le membre est notifié.",
+    "Se escribe cuando el equipo pulsa Recordar: el miembro recibe una notificación.",
+    "Появляется, когда команда нажимает «Напомнить»: участник получает уведомление.",
+    "工作人员点击“提醒”时发送：成员会收到通知。"
+  ],
+  "You opened a link to {0}.": [
+    "Vous avez ouvert un lien vers {0}.",
+    "Abriste un enlace a {0}.",
+    "Вы открыли ссылку на {0}.",
+    "你打开了指向 {0} 的链接。"
+  ],
+  "You stopped {0}. It can't send you messages.": [
+    "Vous avez arrêté {0}. Il ne peut plus vous envoyer de messages.",
+    "Detuviste a {0}. No puede enviarte mensajes.",
+    "Вы остановили {0}. Он не может отправлять вам сообщения.",
+    "你已停止 {0}，它无法再给你发消息。"
+  ],
+  "Your choices": [
+    "Vos choix",
+    "Tus opciones",
+    "Ваш выбор",
+    "你的选择"
+  ],
+  "Your rank may read tickets but not answer them.": [
+    "Votre rang permet de lire les tickets, mais pas d'y répondre.",
+    "Tu rango puede leer tickets, pero no responderlos.",
+    "Ваш ранг позволяет читать тикеты, но не отвечать на них.",
+    "你的等级可以查看工单，但不能回复。"
+  ]
+}
