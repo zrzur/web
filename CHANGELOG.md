@@ -4,16 +4,21 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.3.6] - 2026-12-04
+
+Tickets in seven languages, Ignore, official servers for verified bots, the staff admin panel, voice that rejoins after a network drop, private calls that end after three minutes alone, and settings grouped like Discord.
+
 ### Added
 
 - Tickets: server settings for ticket kinds, rooms, rules and panels, a message studio for every message of a ticket, forms with every field type and a ticket bot. In a ticket: open, take, remind, close, reopen, transcript and delete. Every ticket text is in English, Arabic, German, French, Spanish, Russian and Simplified Chinese. ([#116](https://github.com/zrzur/web/pull/116), [#119](https://github.com/zrzur/web/pull/119))
-- Ignore a person: their direct messages go quiet, nothing from them notifies or rings, and their messages fold behind "Show". Find it in the DM header, the user menu and Settings → Ignored. ([#117](https://github.com/zrzur/web/pull/117))
+- Ignore a person: their direct messages go quiet, nothing from them notifies or rings, and their messages fold behind "Show". Find it in the DM header, the user menu and Settings → Privacy & safety → Ignored. ([#117](https://github.com/zrzur/web/pull/117))
 - Verified bots: link the bot's official server from its settings, and a Support server button on the bot's profile. ([#107](https://github.com/zrzur/web/pull/107))
 - The staff admin panel at `/admin`: overview with service health, users, servers, support tickets, official accounts, staff ranks, the panel gate, emails, billing and the owners' data browser. Sign-in with a fresh code; every change asks for one again. ([#109](https://github.com/zrzur/web/pull/109), [#110](https://github.com/zrzur/web/pull/110), [#111](https://github.com/zrzur/web/pull/111))
 - The admin panel lists every badge in Give badge, shows what is on Discover now, lists the reports about an account and edits every bot setting. An Admin panel entry sits in the home sidebar for those the panel gate lets in. ([#115](https://github.com/zrzur/web/pull/115), [#118](https://github.com/zrzur/web/pull/118))
 
 ### Changed
 
+- Settings are grouped like Discord, with fewer top-level entries; Ignored, Blocked and My data are under Privacy & safety. ([#123](https://github.com/zrzur/web/pull/123))
 - Voice: a call dropped by the network goes back into its room by itself once the network is back, for up to ten minutes. ([#105](https://github.com/zrzur/web/pull/105))
 - Voice: a private call that only you are still in ends after three minutes alone, and says why. ([#106](https://github.com/zrzur/web/pull/106))
 - Recovery codes can only be generated, not viewed again: new codes are shown once. ([#102](https://github.com/zrzur/web/pull/102))
@@ -22,6 +27,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ### Fixed
 
+- The web image is published with its version, `stable` and `beta` tags like the backend images, so a self-hosted install can pull it. ([#120](https://github.com/zrzur/web/pull/120))
 - The admin panel has German text, and its sign-in names the real cause of a refusal instead of "wrong code". Twelve Zrzur Shield strings have Arabic text. ([#114](https://github.com/zrzur/web/pull/114))
 
 ## [26.3.5] - 2026-12-01
@@ -1619,7 +1625,8 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
-[Unreleased]: https://github.com/zrzur/web/compare/v26.3.5...HEAD
+[Unreleased]: https://github.com/zrzur/web/compare/v26.3.6...HEAD
+[26.3.6]: https://github.com/zrzur/web/releases/tag/v26.3.6
 [26.3.5]: https://github.com/zrzur/web/releases/tag/v26.3.5
 [26.3.4]: https://github.com/zrzur/web/releases/tag/v26.3.4
 [26.3.3]: https://github.com/zrzur/web/releases/tag/v26.3.3
