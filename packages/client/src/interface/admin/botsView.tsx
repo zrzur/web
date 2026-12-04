@@ -832,8 +832,31 @@ function BotEditPage(props: SectionProps & { botId: string }) {
     if (d.discoverable !== undefined && d.discoverable !== b.discoverable) out.discoverable = d.discoverable;
     if (d.approved_intents !== undefined && d.approved_intents !== (b.approved_intents ?? 0))
       out.approved_intents = d.approved_intents;
+    if (d.analytics !== undefined && d.analytics !== !!b.analytics) out.analytics = d.analytics;
+    if (d.show_creator !== undefined && d.show_creator !== !!b.show_creator)
+      out.show_creator = d.show_creator;
+    const bits = permBits();
+    if (bits !== undefined && bits !== null && bits !== (b.default_permissions ?? null))
+      out.default_permissions = bits;
+    if (d.clear_interactions_endpoint && b.interactions_endpoint)
+      out.clear_interactions_endpoint = true;
+    if (d.reset_token) out.reset_token = true;
     return out;
   }
+
+  // the permission bits as typed: a number or 0x… (undefined: untouched,
+  // null: not a number)
+  const [permText, setPermText] = createSignal<string>();
+  const permBits = () => {
+    const text = permText()?.trim();
+    if (text === undefined) return undefined;
+    const value = /^0x[0-9a-f]+$/i.test(text)
+      ? parseInt(text.slice(2), 16)
+      : /^\d+$/.test(text)
+        ? Number(text)
+        : NaN;
+    return Number.isSafeInteger(value) ? value : null;
+  };
 
   const urlOk = (v: string | undefined) => v === undefined || v.trim() === "" || /^https:\/\/\S{1,248}$/.test(v.trim());
   const valid = () => {
@@ -844,7 +867,8 @@ function BotEditPage(props: SectionProps & { botId: string }) {
       urlOk(d.website_url) &&
       urlOk(d.support_url) &&
       urlOk(d.privacy_policy_url) &&
-      urlOk(d.terms_of_service_url)
+      urlOk(d.terms_of_service_url) &&
+      permBits() !== null
     );
   };
 
@@ -858,6 +882,7 @@ function BotEditPage(props: SectionProps & { botId: string }) {
       run: (reason) => staff.editBot(b.id, reason, edit),
       done: () => {
         setDraft({});
+        setPermText(undefined);
         props.go?.(`bots/${b.id}`);
       },
     });
@@ -988,7 +1013,74 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                       />
                       <span>{t`Listed on Discover`}</span>
                     </label>
+                    <label>
+                      <input
+                        type="checkbox"
+                        data-testid="admin-bot-show-creator"
+                        checked={draft().show_creator ?? !!b.show_creator}
+                        onChange={(e) => setDraft({ ...draft(), show_creator: e.currentTarget.checked })}
+                      />
+                      <span>{t`Its page names who made it`}</span>
+                    </label>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={draft().analytics ?? !!b.analytics}
+                        onChange={(e) => setDraft({ ...draft(), analytics: e.currentTarget.checked })}
+                      />
+                      <span>{t`Analytics on`}</span>
+                    </label>
                   </CheckList>
+                  <Field>
+                    <span>{t`Permissions it asks for (a number or 0x…)`}</span>
+                    <input
+                      dir="ltr"
+                      data-testid="admin-bot-permissions"
+                      maxLength={24}
+                      value={
+                        permText() ??
+                        (b.default_permissions === null || b.default_permissions === undefined
+                          ? ""
+                          : `0x${b.default_permissions.toString(16)}`)
+                      }
+                      onInput={(e) => setPermText(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Show when={permBits() === null}>
+                    <Muted>
+                      <Trans>Write a whole number, or 0x and hex digits.</Trans>
+                    </Muted>
+                  </Show>
+                </Box>
+                <Box title={t`Connection`} tone="warn">
+                  <CheckList>
+                    <Show when={b.interactions_endpoint}>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={!!draft().clear_interactions_endpoint}
+                          onChange={(e) =>
+                            setDraft({ ...draft(), clear_interactions_endpoint: e.currentTarget.checked })
+                          }
+                        />
+                        <span>
+                          {t`Stop sending its interactions to`} <bdi dir="ltr">{b.interactions_endpoint}</bdi>
+                        </span>
+                      </label>
+                    </Show>
+                    <label>
+                      <input
+                        type="checkbox"
+                        data-testid="admin-bot-reset-token"
+                        checked={!!draft().reset_token}
+                        onChange={(e) => setDraft({ ...draft(), reset_token: e.currentTarget.checked })}
+                      />
+                      <span>{t`Make a new token (the old one stops working at once)`}</span>
+                    </label>
+                  </CheckList>
+                  <Muted>
+                    <Trans>For a leaked token: the owner sees the new one in their bot settings.</Trans>
+                  </Muted>
                 </Box>
                 <Box title={t`Approved privileged intents`}>
                   <CheckList>

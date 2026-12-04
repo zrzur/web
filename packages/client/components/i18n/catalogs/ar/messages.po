@@ -39871,3 +39871,51 @@ msgstr "درع Zrzur: طلب مراسلة"
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 msgid "Zrzur Shield: you haven't talked with this person before"
 msgstr "درع Zrzur: لم تتحدث مع هذا الشخص من قبل"
+
+msgid "Owner or Leadership: given directly"
+msgstr "المالك أو القيادة: يُمنح مباشرةً"
+
+msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
+msgstr "السجلّ لا يدعم هذه الشارة بعد. يمنحها المالك أو القيادة مباشرةً، وتُسجَّل في سجلّ التدقيق مع سببك."
+
+msgid "For a leaked token: the owner sees the new one in their bot settings."
+msgstr "لرمزٍ مسرَّب: يرى المالك الرمز الجديد في إعدادات بوته."
+
+msgid "Listed"
+msgstr "منشور"
+
+msgid "Nothing is listed on Discover."
+msgstr "لا شيء منشور في الاكتشاف."
+
+msgid "Reports about this account"
+msgstr "البلاغات عن هذا الحساب"
+
+msgid "Write a whole number, or 0x and hex digits."
+msgstr "اكتب عددًا صحيحًا، أو 0x متبوعًا بأرقام ستّ عشرية."
+
+msgid "{servers} servers and {bots} bots on Discover"
+msgstr "{servers} سيرفر و{bots} بوت في الاكتشاف"
+
+msgid "Analytics on"
+msgstr "التحليلات مفعّلة"
+
+msgid "Its page names who made it"
+msgstr "صفحته تذكر صانعه"
+
+msgid "Listed now"
+msgstr "المنشور الآن"
+
+msgid "Make a new token (the old one stops working at once)"
+msgstr "إنشاء رمز جديد (يتوقف القديم عن العمل فورًا)"
+
+msgid "No request on file"
+msgstr "لا يوجد طلب مسجَّل"
+
+msgid "Permissions it asks for (a number or 0x…)"
+msgstr "الصلاحيات التي يطلبها (عدد أو 0x…)"
+
+msgid "Search by name"
+msgstr "البحث بالاسم"
+
+msgid "Stop sending its interactions to"
+msgstr "إيقاف إرسال تفاعلاته إلى"
