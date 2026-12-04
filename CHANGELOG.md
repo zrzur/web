@@ -1,8 +1,30 @@
 # Changelog
 
-## Unreleased
+All notable changes to Zrzur Web are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow the Zrzur product scheme `YY.M.N` described in the [README](./README.md#releases-and-changelog); release notes are also on [GitHub Releases](https://github.com/zrzur/web/releases).
 
-## 26.3.5 (2026-12-01)
+## [Unreleased]
+
+### Added
+
+- Tickets: server settings for ticket kinds, rooms, rules and panels, a message studio for every message of a ticket, forms with every field type and a ticket bot. In a ticket: open, take, remind, close, reopen, transcript and delete. Every ticket text is in English, Arabic, German, French, Spanish, Russian and Simplified Chinese. ([#116](https://github.com/zrzur/web/pull/116), [#119](https://github.com/zrzur/web/pull/119))
+- Ignore a person: their direct messages go quiet, nothing from them notifies or rings, and their messages fold behind "Show". Find it in the DM header, the user menu and Settings → Ignored. ([#117](https://github.com/zrzur/web/pull/117))
+- Verified bots: link the bot's official server from its settings, and a Support server button on the bot's profile. ([#107](https://github.com/zrzur/web/pull/107))
+- The staff admin panel at `/admin`: overview with service health, users, servers, support tickets, official accounts, staff ranks, the panel gate, emails, billing and the owners' data browser. Sign-in with a fresh code; every change asks for one again. ([#109](https://github.com/zrzur/web/pull/109), [#110](https://github.com/zrzur/web/pull/110), [#111](https://github.com/zrzur/web/pull/111))
+- The admin panel lists every badge in Give badge, shows what is on Discover now, lists the reports about an account and edits every bot setting. An Admin panel entry sits in the home sidebar for those the panel gate lets in. ([#115](https://github.com/zrzur/web/pull/115), [#118](https://github.com/zrzur/web/pull/118))
+
+### Changed
+
+- Voice: a call dropped by the network goes back into its room by itself once the network is back, for up to ten minutes. ([#105](https://github.com/zrzur/web/pull/105))
+- Voice: a private call that only you are still in ends after three minutes alone, and says why. ([#106](https://github.com/zrzur/web/pull/106))
+- Recovery codes can only be generated, not viewed again: new codes are shown once. ([#102](https://github.com/zrzur/web/pull/102))
+- Clearer errors: admin actions that need an authenticator app say so, and sign-in limits say how many minutes to wait. ([#103](https://github.com/zrzur/web/pull/103), [#104](https://github.com/zrzur/web/pull/104))
+- Ticket refusals say why instead of a general error; opening a second ticket takes you to the one already open. ([#119](https://github.com/zrzur/web/pull/119))
+
+### Fixed
+
+- The admin panel has German text, and its sign-in names the real cause of a refusal instead of "wrong code". Twelve Zrzur Shield strings have Arabic text. ([#114](https://github.com/zrzur/web/pull/114))
+
+## [26.3.5] - 2026-12-01
 
 - Lighter and faster: smoother scrolling, profiles, Designs and settings, and less memory in long sessions.
 - Calls: "Voice connected" opens the connection's details (voice server, ping, packet loss, audio and video quality) and says why a picture is smaller than chosen; a screen share is watched at the quality its sharer picked, whatever the tile's size.
@@ -10,7 +32,7 @@
 - Discover places: a purchase starts only when a place is free, and tiers whose waiting line is too long close.
 - A warning's reason keeps its line breaks on the safety pages.
 
-## 26.3.4 (2026-12-01)
+## [26.3.4] - 2026-12-01
 
 - Privacy first: a private account shows people who aren't friends only the name, the picture and that the account is private; who may send friend requests, see the profile and see what you share is yours to choose. Settings are laid out anew, with a microphone test and clearer voice and video options.
 - Designs: a calm gallery wall without gaps, kinds as plain text, no flash when switching, "Your look" beside the gallery, nameplates as in a server's member list, and paging. The Designer page is gone.
@@ -22,7 +44,7 @@
 - Zrzur Plus and Feathers pages (the store stays closed; Zrzur Team gets Plus free).
 - Developer docs for @zrzur/sdk 2.2.
 
-## 26.3.3 (2026-11-29)
+## [26.3.3] - 2026-11-29
 
 - Profile: the card takes its colour from the banner and opens in it at once; the account's facts go last; the status bubble is dark glass; creations show as they are worn, three tiles a row.
 - Motion across the app, right to left included: reaction counts roll, badges pop, new messages, dividers and pictures ease in, with a setting to turn it down.
@@ -32,7 +54,7 @@
 - Server list: precise drag and drop, folders in their colour. Notifications: a test button and quiet message requests. Sign-in: a banned or suspended person sees why.
 - The voice and media players load when first shown, keeping the app's first download small.
 
-## 26.3.2 (2026-11-28)
+## [26.3.2] - 2026-11-28
 
 - AI noise suppression (DeepFilterNet 3, on the device) beside the enhanced filter, and a microphone test in Settings › Voice that plays a take as it is and through each filter.
 - Screen share holds 720p at 30 FPS; on macOS Zrzur's own picker opens when screen access is allowed, and sound is offered on Windows only.
@@ -40,7 +62,7 @@
 - Each design tier (creator, Super Creator, the team) uploads with its own limits.
 - Warnings written in several lines show their lines; a console warning against self-XSS scams; rooms refresh after a reconnect.
 
-## 26.3.1 (2026-11-26)
+## [26.3.1] - 2026-11-26
 
 The designs that were built into the app leave it (owner, 2026-11-26): only designs uploaded through Designs remain. The owner uploads the former built-in designs himself.
 
@@ -54,7 +76,7 @@ The designs that were built into the app leave it (owner, 2026-11-26): only desi
 - Removed from the build and the precache: the 149 decoration SVGs, the 284 nameplate SVGs and 65 drift layers, the effect drawings, the pixel frames, the design pack's ids and names, and the nameplate light and drift. The source files were moved out of the repository for review, not deleted. The flag-icons notice left the third-party list with the flags.
 - Needs the backend from this change: it refuses built-in ids and clears stored ones (`PENDING_CLEAR_BUILTIN_STYLE`).
 
-## 26.3.0 (2026-11-25)
+## [26.3.0] - 2026-11-25
 
 The official release of everything tested in 26.3.0-beta.1 to 26.3.0-beta.11, for everyone.
 
@@ -357,7 +379,7 @@ The official release of everything tested in 26.3.0-beta.1 to 26.3.0-beta.11, fo
 * **The connection to the API opens earlier:** the page asks the browser to connect to the API while the app's code is still downloading (`scripts/preconnectApi.mjs`; in Docker images the address is filled in at start by `docker/inject.js`). This saves up to one connection set-up on every start.
 * **Starting is lighter:** every server, channel, member and user in the first answer of the live connection, and every fetched message, was turned into the app's shape by copying the object once per field. The SDK now fills one object (`@zrzur/sdk` hydration, 3x faster, same output).
 
-## 26.2.0 (2026-11-20)
+## [26.2.0] - 2026-11-20
 
 The official release for everyone. It brings the work of 26.2.0-beta.1 and 26.2.0-beta.2 below.
 
@@ -948,12 +970,16 @@ The official release for everyone. It brings the work of 26.2.0-beta.1 and 26.2.
 * Review dashboard: the confirmation comes after the checks; a legal hold shows when no copy of the content exists.
 * Settings > Feedback & reports: each decision shows the whole statement of reasons. A decision that does not say what it followed hides that line; decisions older than statements show "Terms of Service" translated.
 
-## Zrzur Web (unreleased)
+## [26.0.0] - 2026-11-08
 
 * Every "Source code" link (Settings, sign-in page, Discover) points to the tag or commit of the running build; Settings also shows the server's version and commit. The build writes `THIRD-PARTY-NOTICES.txt` (licence texts of everything bundled) and Settings links it. Build args `ZRZUR_GIT_COMMIT` / `ZRZUR_GIT_TAG`.
 * Channel settings explain that "Mark as Mature" is paused while mature content is blocked.
 * Phones: the channel header keeps the channel name; settings, threads and pins are in a More sheet. The top strip with the server name is gone (it only appears for a connection problem, with a 44 px Reconnect button). Pinch zoom works again, and a tapped message no longer stays highlighted. German "Erwähnungen" fits the tab bar.
 * Phones, round 2: hover styles apply only where hovering exists (checked in the built CSS); pinch-zoom no longer drags the menu open or moves the composer; the connection bar waits 1.5 s before showing "Connecting…", shows at once when the device is offline, and fits any language; the composer row keeps room for the message (GIF in the + sheet); Friends has its filters and search on their own rows; Home shows servers as one swipeable row.
+
+## Upstream history (Stoat)
+
+The entries below come from the upstream Stoat project (formerly Revolt) before the fork. They are kept as they were.
 
 ## [0.16.3](https://github.com/stoatchat/for-web/compare/stoat-for-web-v0.16.2...stoat-for-web-v0.16.3) (2026-10-13)
 
@@ -1592,3 +1618,13 @@ The official release for everyone. It brings the work of 26.2.0-beta.1 and 26.2.
 * reset profile bio from latest data ([#515](https://github.com/stoatchat/for-web/issues/515)) ([7f0d46e](https://github.com/stoatchat/for-web/commit/7f0d46e8dc71d2824ba9262f1b6aec946ae90506))
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
+
+[Unreleased]: https://github.com/zrzur/web/compare/v26.3.5...HEAD
+[26.3.5]: https://github.com/zrzur/web/releases/tag/v26.3.5
+[26.3.4]: https://github.com/zrzur/web/releases/tag/v26.3.4
+[26.3.3]: https://github.com/zrzur/web/releases/tag/v26.3.3
+[26.3.2]: https://github.com/zrzur/web/releases/tag/v26.3.2
+[26.3.1]: https://github.com/zrzur/web/releases/tag/v26.3.1
+[26.3.0]: https://github.com/zrzur/web/releases/tag/v26.3.0
+[26.2.0]: https://github.com/zrzur/web/releases/tag/v26.2.0
+[26.0.0]: https://github.com/zrzur/web/releases/tag/v26.0.0
