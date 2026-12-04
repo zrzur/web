@@ -1,4 +1,4 @@
-import { Match, Show, Switch, createSignal } from "solid-js";
+import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
@@ -78,6 +78,8 @@ export default function FlowLogin() {
     selectUsername,
     declareAge,
   } = useClientLifecycle();
+  // its methods use `this`: called on the controller itself
+  const controller = useClientLifecycle();
 
   /**
    * Log into account
@@ -217,6 +219,33 @@ export default function FlowLogin() {
                 <Trans>Resend verification</Trans>
               </A>
             </FlowLinks>
+            {/* adding an account: the ones already signed in here stay a
+                tap away */}
+            <Show when={state.auth.getAccounts().length}>
+              <FlowLinks aria-label={t`Accounts on this device`}>
+                <For each={state.auth.getAccounts()}>
+                  {(account) => {
+                    const name = account.name ?? account.username ?? "…";
+                    return (
+                      <a
+                        href="#"
+                        data-testid="return-to-account"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          void controller.returnToAccount(
+                            account.session.userId,
+                          );
+                        }}
+                      >
+                        <bdi>
+                          <Trans>Back to {name}</Trans>
+                        </bdi>
+                      </a>
+                    );
+                  }}
+                </For>
+              </FlowLinks>
+            </Show>
           </div>
         </>
       }

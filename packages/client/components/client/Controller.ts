@@ -46,10 +46,19 @@ import { forgetCreators } from "../common/lib/creatorCache";
 import { stillFileUrlsWhenSaving } from "../common/lib/saveData";
 import Instance from "../instance/Instance";
 import { forgetRecentPlaces } from "../keybinds/recentPlaces";
+import { diskGet, diskSet } from "../state/disk";
+import { SYNCED_KEYS } from "../state/stores";
+import type { Draft } from "../state/stores/Draft";
+import type { AccountSettings } from "../state/stores/Sync";
 import { attachIgnored, forgetIgnored, isIgnoredConversation } from "./ignored";
 import { type MfaLoginOutcome, MfaLoginStep } from "./mfaLogin";
 import { killServiceWorkerSubscription } from "./NotificationsController";
 import { reconnectDelay } from "./reconnectDelay";
+
+/** Where the drafts of an account that is not open wait on this device */
+const accountDraftsKey = (userId: string) => `account-drafts:${userId}`;
+/** Where the synced settings of an account that is not open wait */
+const accountSettingsKey = (userId: string) => `account-settings:${userId}`;
 
 // Save data: no avatar, icon or banner is asked for as its animated original
 stillFileUrlsWhenSaving(File.prototype);
@@ -592,7 +601,15 @@ class Lifecycle {
     // the kept state on its way in is not the gateway's answer
     if (this.#offline?.restoring) return;
     const user = this.client.user;
-    if (user) this.#controller.state.auth.setName(user.displayName);
+    if (user) {
+      this.#controller.state.auth.setName(user.displayName);
+      // how the account looks in Switch accounts
+      this.#controller.state.auth.describeActive({
+        name: user.displayName,
+        username: user.username,
+        avatar: user.avatarURL,
+      });
+    }
 
     this.transition({
       type: TransitionType.SocketConnected,
@@ -875,6 +892,7 @@ export default class ClientController {
   }
 
   logout() {
+    const userId = this.state.auth.getSession()?.userId;
     forgetCreators();
     // places this account visited (the quick switcher's recent list)
     forgetRecentPlaces();
@@ -886,9 +904,133 @@ export default class ClientController {
     void forgetOfflineData(this.state.auth.getSession()?.userId);
     this.state.draft.forgetAccount();
     this.state.auth.removeSession();
+    if (userId) {
+      void diskSet(accountDraftsKey(userId), null);
+      void diskSet(accountSettingsKey(userId), null);
+    }
+
+    // another account is signed in on this device: open it instead of the
+    // sign-in page, after the server has ended this session
+    const next = this.state.auth.getAccounts()[0];
+    if (next) {
+      void (async () => {
+        await this.lifecycle.client.logout().catch(() => undefined);
+        await this.#openAccount(next.session.userId);
+      })();
+      return;
+    }
+
     this.lifecycle.transition({
       type: TransitionType.Logout,
     });
+  }
+
+  /**
+   * Open another account signed in on this device. Everything this account
+   * keeps in the page (connection, caches, call) ends with a reload, so
+   * nothing of it reaches the other one.
+   */
+  async switchAccount(userId: string) {
+    const from = this.state.auth.getSession()?.userId;
+    if (!from || from === userId) return;
+    await this.#leaveAccount(from);
+    await this.#openAccount(userId);
+  }
+
+  /**
+   * Keep this account signed in and show the sign-in page for another
+   */
+  async addAccount() {
+    const from = this.state.auth.getSession()?.userId;
+    if (!this.state.auth.canAddAccount()) return;
+    if (from) await this.#leaveAccount(from);
+    this.state.auth.deactivate();
+    await this.state.saveNow("auth");
+    window.location.reload();
+  }
+
+  /**
+   * Log out of an account signed in here that is not the open one: its
+   * session ends on the server and everything it kept here goes
+   */
+  async logoutSavedAccount(userId: string) {
+    if (userId === this.state.auth.getSession()?.userId) return this.logout();
+    const saved = this.state.auth
+      .getAccounts()
+      .find((account) => account.session.userId === userId);
+    if (!saved) return;
+    await new API.API({
+      baseURL: this.instance.apiUrl,
+      authentication: { session: saved.session.token },
+    })
+      .post("/auth/session/logout")
+      .catch(() => undefined);
+    this.state.auth.forgetAccount(userId);
+    await diskSet(accountDraftsKey(userId), null).catch(() => undefined);
+    await diskSet(accountSettingsKey(userId), null).catch(() => undefined);
+    void forgetOfflineData(userId);
+    await this.state.saveNow("auth");
+  }
+
+  /**
+   * Back from the sign-in page to an account already signed in here
+   */
+  async returnToAccount(userId: string) {
+    await this.#openAccount(userId);
+  }
+
+  /**
+   * Put away what belongs to the open account: unsent settings go to the
+   * server, its drafts are kept for it, its push subscription ends (no
+   * notifications for an account that is not open) and its caches go
+   */
+  async #leaveAccount(userId: string) {
+    const client = this.lifecycle.client;
+    await this.state.sync.save(client).catch(() => undefined);
+    await killServiceWorkerSubscription(client).catch(() => undefined);
+    await diskSet(
+      accountDraftsKey(userId),
+      JSON.parse(JSON.stringify(this.state.get("draft"))),
+    );
+    forgetCreators();
+    forgetRecentPlaces();
+    forgetStoredEphemeral(ephemeralStorage());
+    this.state.draft.forgetAccount();
+    // synced settings hold this account's servers, folders and choices:
+    // kept for it, and never shown to or sent for the next account
+    await diskSet(accountSettingsKey(userId), this.state.sync.exportAccount());
+    this.state.sync.resetForNextAccount();
+    await Promise.all(
+      [...SYNCED_KEYS, "sync" as const].map((key) => this.state.saveNow(key)),
+    );
+  }
+
+  /**
+   * Make a saved account the open one, with its own drafts, and reload
+   */
+  async #openAccount(userId: string) {
+    if (!this.state.auth.activate(userId)) return;
+    const settings = await diskGet<AccountSettings>(
+      accountSettingsKey(userId),
+    ).catch(() => null);
+    if (settings) {
+      this.state.sync.importAccount(settings);
+      await diskSet(accountSettingsKey(userId), null);
+    }
+    const drafts = await diskGet(accountDraftsKey(userId)).catch(() => null);
+    if (drafts) {
+      this.state.set(
+        "draft",
+        this.state.draft.clean(drafts as Parameters<Draft["clean"]>[0]),
+      );
+      await diskSet(accountDraftsKey(userId), null);
+    }
+    await Promise.all(
+      (["auth", "draft", "sync", ...SYNCED_KEYS] as const).map((key) =>
+        this.state.saveNow(key),
+      ),
+    );
+    window.location.reload();
   }
 
   dispose() {

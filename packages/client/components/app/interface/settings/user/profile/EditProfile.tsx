@@ -124,7 +124,6 @@ export function EditProfile() {
           />
         </Show>
       </Show>
-
     </Column>
   );
 }

@@ -49,3 +49,78 @@ describe("the remembered name", () => {
     expect(auth.clean({ session, name: 5 as never }).name).toBeUndefined();
   });
 });
+
+describe("accounts on this device", () => {
+  const other = { _id: "s2", token: "t2", userId: "u2", valid: true };
+
+  it("lists the one session of a device from before switching", () => {
+    const auth = makeStore();
+    const cleaned = auth.clean({ session, name: "Alice" });
+    expect(cleaned.accounts).toEqual([{ session, name: "Alice" }]);
+  });
+
+  it("keeps the other accounts when one more signs in", () => {
+    const auth = makeStore({ session, accounts: [{ session }] });
+    auth.setSession(other);
+    expect(auth.getAccounts().map((a) => a.session.userId)).toEqual([
+      "u2",
+      "u",
+    ]);
+  });
+
+  it("switches to a saved account and back", () => {
+    const auth = makeStore({
+      session,
+      accounts: [{ session }, { session: other, name: "Bob" }],
+    });
+    expect(auth.activate("u2")).toBe(true);
+    expect(auth.getSession()).toEqual(other);
+    expect(auth.getName()).toBe("Bob");
+    expect(auth.activate("nobody")).toBe(false);
+    expect(auth.getSession()).toEqual(other);
+  });
+
+  it("signs out of one account only", () => {
+    const auth = makeStore({
+      session,
+      accounts: [{ session }, { session: other }],
+    });
+    auth.removeSession();
+    expect(auth.getSession()).toBeUndefined();
+    expect(auth.getAccounts().map((a) => a.session.userId)).toEqual(["u2"]);
+  });
+
+  it("keeps the account signed in while another is added", () => {
+    const auth = makeStore({ session, accounts: [{ session }] });
+    auth.deactivate();
+    expect(auth.getSession()).toBeUndefined();
+    expect(auth.getAccounts()).toHaveLength(1);
+  });
+
+  it("holds at most five accounts", () => {
+    const many = Array.from({ length: 7 }, (_, i) => ({
+      session: { ...session, _id: `s${i}`, userId: `u${i}` },
+    }));
+    const auth = makeStore();
+    expect(auth.clean({ accounts: many }).accounts).toHaveLength(5);
+    const full = makeStore({ accounts: many.slice(0, 5) });
+    expect(full.canAddAccount()).toBe(false);
+    full.setSession(other);
+    expect(full.getAccounts()).toHaveLength(5);
+    expect(full.getAccounts().some((a) => a.session.userId === "u2")).toBe(
+      true,
+    );
+  });
+
+  it("drops saved accounts without a whole, checked session", () => {
+    const auth = makeStore();
+    const cleaned = auth.clean({
+      accounts: [
+        { session: { ...other, valid: false } },
+        { session: { _id: "x" } as never },
+        { session: other, name: 3 as never },
+      ],
+    });
+    expect(cleaned.accounts).toEqual([{ session: other }]);
+  });
+});

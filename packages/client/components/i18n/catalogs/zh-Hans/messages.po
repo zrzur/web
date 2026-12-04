@@ -39954,3 +39954,40 @@ msgstr "隐私与安全"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "App settings"
 msgstr "应用设置"
+
+#: components/modal/modals/SwitchAccounts.tsx
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+#: src/interface/You.tsx
+msgid "Switch accounts"
+msgstr "切换账号"
+
+#: components/app/interface/settings/user/Account.tsx
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Accounts on this device"
+msgstr "此设备上的账号"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Accounts signed in on this device. Only the open one gets notifications."
+msgstr "此设备上已登录的账号。只有当前打开的账号会收到通知。"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Add an account"
+msgstr "添加账号"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "You can be signed in to up to {MAX_ACCOUNTS} accounts on one device."
+msgstr "一台设备最多可以登录 {MAX_ACCOUNTS} 个账号。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
+
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/You.tsx
+msgid "Add another account and move between them."
+msgstr "添加另一个账号并在它们之间切换。"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Back to {name}"
+msgstr "返回 {name}"

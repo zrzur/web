@@ -198,6 +198,18 @@ export class State {
   }
 
   /**
+   * Write one key to disk now and wait for it (before a reload)
+   */
+  async saveNow(key: keyof Store) {
+    clearTimeout(this.writeQueue[key]);
+    delete this.writeQueue[key];
+    await diskSet(
+      key,
+      JSON.parse(JSON.stringify((this.store as Record<string, unknown>)[key])),
+    );
+  }
+
+  /**
    * Write every queued change now: a reload or closed tab right after a
    * change would otherwise lose it
    */
