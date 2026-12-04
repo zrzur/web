@@ -268,8 +268,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "3b511afec5880bdd05694ca3074e14b825c4e4f7f71c3c42f01f64dd18f8b346",
-      "bytes": 259150,
+      "sha256": "d1668bfab7745aa8d1f609b5e6d696b31e807535876f4c2b7b331d64c9c3855b",
+      "bytes": 262801,
       "category": "public-documentation"
     },
     {
@@ -322,8 +322,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "2a8e8672af79768f0c8848223b7220486082abc183666300992449a98096310e",
-      "bytes": 3752,
+      "sha256": "5a63953f0c6cd1c17bd776662fd092159cdca0e54b6c51b343ca7cff5c8fb01a",
+      "bytes": 7308,
       "category": "public-documentation"
     },
     {
