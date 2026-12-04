@@ -49,7 +49,10 @@ const POLYFILLS = /(^|\/)polyfills-[^/]+\.js$/;
 // the shell installs: the panel adds 37.5 KB to it (11 KB compressed). Raised by
 // 42 KB, room for the image build's few extra KB (owner's decision). To win it
 // back: build the panel's styles into their own CSS file, loaded with /admin.
-const MAX_SHELL_BYTES = 2_125_000;
+// Tickets (2026-12-04): CI measured 2,126,747. The ticket controls draw inside
+// messages (the shell renders them) and their styles join the one CSS file.
+// Raised by 10 KB, room for the image build too (owner authorized the release).
+const MAX_SHELL_BYTES = 2_135_000;
 
 /** Output files of the shell, from a Rollup output bundle */
 export function shellFiles(bundle) {

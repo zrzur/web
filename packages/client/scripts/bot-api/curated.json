@@ -510,6 +510,41 @@
    "errors": [
     "IsBot"
    ]
+  },
+  "POST /servers/{target}/tickets": {
+   "restrictions": [
+    "A bot opens a ticket only for a member: send `user` with the member's id. It needs Manage Server, or to be the server's ticket bot (Server Settings → Tickets → Ticket bot); without `user` a bot gets IsBot.",
+    "`fields` are what the member filled in on the ticket form (`custom_id` with `value`, `values` or `checked`); opening for someone, required fields may stay empty. The server posts the answers as a card in the ticket.",
+    "The ticket bot is let into every new ticket and sees ChannelCreate for it; buttons and menus on the server's ticket messages whose id does not start with `zt:` reach the ticket bot as component interactions."
+   ],
+   "errors": [
+    "IsBot",
+    "MissingPermission",
+    "RateLimited"
+   ]
+  },
+  "POST /servers/{target}/tickets/{channel}/remind": {
+   "restrictions": [
+    "For the ticket staff and the ticket bot, in an open ticket: the server posts its reminder and notifies the opener. The opener gets InvalidOperation.",
+    "Once a minute per ticket: a second reminder within the minute gets RateLimited."
+   ],
+   "errors": [
+    "InvalidOperation",
+    "RateLimited"
+   ]
+  },
+  "DELETE /servers/{target}/tickets/{channel}": {
+   "restrictions": [
+    "For the ticket staff and the ticket bot: deletes a closed ticket and its messages. An open ticket gets InvalidOperation: close it first."
+   ],
+   "errors": [
+    "InvalidOperation"
+   ]
+  },
+  "POST /servers/{target}/tickets/{channel}/close": {
+   "restrictions": [
+    "The ticket bot closes tickets like the staff. The server then posts its closing message (designed in Tickets → Messages) with reopen, transcript and delete buttons."
+   ]
   }
  },
  "gateway": {

@@ -3,6 +3,8 @@ import { Match, Switch } from "solid-js";
 import { Trans } from "@lingui/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
+import { deleteTicket } from "@revolt/app/interface/settings/server/tickets/api";
+import { useClient } from "@revolt/client";
 import { Dialog, DialogProps, DialogSubject } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -21,9 +23,14 @@ export function DeleteChannelModal(
   props: DialogProps & Modals & { type: "delete_channel" },
 ) {
   const { showError } = useModals();
+  const client = useClient();
 
   const deleteChannel = useMutation(() => ({
-    mutationFn: () => props.channel.delete(),
+    // a closed ticket goes through the tickets: its staff delete it too
+    mutationFn: () =>
+      props.channel.ticket?.closed && props.channel.serverId
+        ? deleteTicket(client(), props.channel.serverId, props.channel.id)
+        : props.channel.delete(),
     onError: showError,
   }));
 

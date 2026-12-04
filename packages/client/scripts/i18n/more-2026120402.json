@@ -1,0 +1,614 @@
+{
+ "Every priority": [
+  "Toutes les priorités",
+  "Todas las prioridades",
+  "Любой приоритет",
+  "所有优先级"
+ ],
+ "Every ticket": [
+  "Tous les tickets",
+  "Todos los tickets",
+  "Все тикеты",
+  "所有工单"
+ ],
+ "Field {0}": [
+  "Champ {0}",
+  "Campo {0}",
+  "Поле {0}",
+  "字段 {0}"
+ ],
+ "Files cannot be sent here.": [
+  "Impossible d’envoyer des fichiers ici.",
+  "Aquí no se pueden enviar archivos.",
+  "Сюда нельзя отправлять файлы.",
+  "此处无法发送文件。"
+ ],
+ "Fill in when sent (click, then it goes where you type):": [
+  "Remplis à l’envoi (cliquez pour insérer là où vous écrivez) :",
+  "Se rellenan al enviar (haz clic y se insertan donde escribes):",
+  "Подставляются при отправке (нажмите, и вставится туда, где вы пишете):",
+  "发送时自动填入（点击后插入到输入位置）："
+ ],
+ "Fill in:": [
+  "À remplir :",
+  "Rellenar:",
+  "Заполнить:",
+  "填入："
+ ],
+ "Filled-in form": [
+  "Formulaire rempli",
+  "Formulario completado",
+  "Заполненная форма",
+  "已填写的表单"
+ ],
+ "First choice": [
+  "Premier choix",
+  "Primera opción",
+  "Первый вариант",
+  "第一个选项"
+ ],
+ "Flashes here, {0}": [
+  "Clignote ici, {0}",
+  "Parpadea aquí, {0}",
+  "Мигает здесь, {0}",
+  "在此闪烁，{0}"
+ ],
+ "For": [
+  "Pour",
+  "Para",
+  "Для",
+  "适用于"
+ ],
+ "For everyone to use. You confirm your rights below.": [
+  "Utilisable par tout le monde. Vous confirmez vos droits ci-dessous.",
+  "Para que todos lo usen. Confirma tus derechos abajo.",
+  "Для всех. Ниже вы подтверждаете свои права.",
+  "供所有人使用。请在下方确认你的权利。"
+ ],
+ "Form": [
+  "Formulaire",
+  "Formulario",
+  "Форма",
+  "表单"
+ ],
+ "Form when opening a ticket": [
+  "Formulaire à l’ouverture d’un ticket",
+  "Formulario al abrir un ticket",
+  "Форма при открытии тикета",
+  "创建工单时的表单"
+ ],
+ "Green": [
+  "Vert",
+  "Verde",
+  "Зелёный",
+  "绿色"
+ ],
+ "Grey": [
+  "Gris",
+  "Gris",
+  "Серый",
+  "灰色"
+ ],
+ "Grey words in the empty box (optional)": [
+  "Texte grisé dans le champ vide (facultatif)",
+  "Texto gris en el campo vacío (opcional)",
+  "Серый текст в пустом поле (необязательно)",
+  "空白输入框中的灰色提示（可选）"
+ ],
+ "Handled by": [
+  "Pris en charge par",
+  "Atendido por",
+  "Взял",
+  "认领人"
+ ],
+ "Help desk": [
+  "Assistance",
+  "Centro de ayuda",
+  "Служба поддержки",
+  "帮助中心"
+ ],
+ "Help under the question (optional)": [
+  "Aide sous la question (facultatif)",
+  "Ayuda debajo de la pregunta (opcional)",
+  "Подсказка под вопросом (необязательно)",
+  "问题下方的帮助文字（可选）"
+ ],
+ "Hides your message until someone clicks it.": [
+  "Masque votre message jusqu’à ce que quelqu’un clique dessus.",
+  "Oculta tu mensaje hasta que alguien haga clic en él.",
+  "Скрывает ваше сообщение, пока на него не нажмут.",
+  "隐藏你的消息，直到有人点击它。"
+ ],
+ "Id the bot gets (not starting with zt:)": [
+  "ID reçu par le bot (ne doit pas commencer par zt:)",
+  "ID que recibe el bot (no puede empezar por zt:)",
+  "ID, который получает бот (не должен начинаться с zt:)",
+  "机器人收到的 ID（不能以 zt: 开头）"
+ ],
+ "In category": [
+  "Dans la catégorie",
+  "En la categoría",
+  "В категории",
+  "所在分类"
+ ],
+ "In good standing": [
+  "En règle",
+  "En regla",
+  "Без нарушений",
+  "状态良好"
+ ],
+ "In reply to the official message:": [
+  "En réponse au message officiel :",
+  "En respuesta al mensaje oficial:",
+  "В ответ на официальное сообщение:",
+  "回复官方消息："
+ ],
+ "Insert a saved reply": [
+  "Insérer une réponse enregistrée",
+  "Insertar una respuesta guardada",
+  "Вставить сохранённый ответ",
+  "插入已保存的回复"
+ ],
+ "Its own form when opening": [
+  "Son propre formulaire à l’ouverture",
+  "Su propio formulario al abrir",
+  "Своя форма при открытии",
+  "创建时使用专属表单"
+ ],
+ "Its own message": [
+  "Son propre message",
+  "Su propio mensaje",
+  "Своё сообщение",
+  "专属消息"
+ ],
+ "Its tickets go in": [
+  "Ses tickets vont dans",
+  "Sus tickets van a",
+  "Его тикеты попадают в",
+  "其工单放在"
+ ],
+ "Keep as drafts": [
+  "Garder en brouillons",
+  "Guardar como borradores",
+  "Сохранить как черновики",
+  "保存为草稿"
+ ],
+ "Keeps one member from filling the channel list.": [
+  "Empêche un seul membre d’envahir la liste des salons.",
+  "Evita que un solo miembro llene la lista de canales.",
+  "Не даёт одному участнику заполнить весь список каналов.",
+  "防止单个成员占满频道列表。"
+ ],
+ "Keeps open tickets apart from finished ones.": [
+  "Sépare les tickets ouverts de ceux qui sont terminés.",
+  "Separa los tickets abiertos de los terminados.",
+  "Отделяет открытые тикеты от завершённых.",
+  "将未关闭的工单与已完成的分开。"
+ ],
+ "Kind of answer": [
+  "Type de réponse",
+  "Tipo de respuesta",
+  "Тип ответа",
+  "回答类型"
+ ],
+ "Large space": [
+  "Grand espacement",
+  "Espaciado grande",
+  "Большой отступ",
+  "大间距"
+ ],
+ "Last change": [
+  "Dernière modification",
+  "Última modificación",
+  "Последнее изменение",
+  "最后修改"
+ ],
+ "Least to choose": [
+  "Choix minimum",
+  "Mínimo de opciones",
+  "Минимум вариантов",
+  "最少选择数"
+ ],
+ "Let go": [
+  "Abandonner",
+  "Dejar",
+  "Отказаться",
+  "取消认领"
+ ],
+ "Let go of the ticket": [
+  "Ne plus prendre en charge le ticket",
+  "Dejar de atender el ticket",
+  "Отказаться от тикета",
+  "取消认领工单"
+ ],
+ "Limits": [
+  "Limites",
+  "Límites",
+  "Ограничения",
+  "限制"
+ ],
+ "Line": [
+  "Ligne",
+  "Línea",
+  "Линия",
+  "分隔线"
+ ],
+ "Line under it (optional)": [
+  "Ligne en dessous (facultatif)",
+  "Línea debajo (opcional)",
+  "Строка под ним (необязательно)",
+  "下方说明（可选）"
+ ],
+ "Line under it in a menu (optional)": [
+  "Ligne en dessous dans un menu (facultatif)",
+  "Línea debajo en un menú (opcional)",
+  "Строка под ним в меню (необязательно)",
+  "菜单中的下方说明（可选）"
+ ],
+ "Long answer": [
+  "Réponse longue",
+  "Respuesta larga",
+  "Развёрнутый ответ",
+  "长回答"
+ ],
+ "Main": [
+  "Principal",
+  "Principal",
+  "Основной",
+  "主要"
+ ],
+ "Make it a room": [
+  "En faire un salon de tickets",
+  "Convertir en canal de tickets",
+  "Сделать каналом для тикетов",
+  "设为工单频道"
+ ],
+ "Make the room": [
+  "Créer le salon",
+  "Crear el canal",
+  "Создать канал",
+  "创建频道"
+ ],
+ "Making the video into a picture…": [
+  "Conversion de la vidéo en image…",
+  "Convirtiendo el vídeo en imagen…",
+  "Превращаем видео в изображение…",
+  "正在将视频转换为图片…"
+ ],
+ "Making videos into pictures: {0} of {1}": [
+  "Conversion des vidéos en images : {0} sur {1}",
+  "Convirtiendo vídeos en imágenes: {0} de {1}",
+  "Превращаем видео в изображения: {0} из {1}",
+  "正在将视频转换为图片：{0}/{1}"
+ ],
+ "Members and roles": [
+  "Membres et rôles",
+  "Miembros y roles",
+  "Участники и роли",
+  "成员和身份组"
+ ],
+ "Menu": [
+  "Menu",
+  "Menú",
+  "Меню",
+  "菜单"
+ ],
+ "Messages in a ticket": [
+  "Messages dans un ticket",
+  "Mensajes en un ticket",
+  "Сообщения в тикете",
+  "工单内的消息"
+ ],
+ "Mine": [
+  "Les miens",
+  "Míos",
+  "Мои",
+  "我的"
+ ],
+ "Most to choose": [
+  "Choix maximum",
+  "Máximo de opciones",
+  "Максимум вариантов",
+  "最多选择数"
+ ],
+ "Must be answered": [
+  "Réponse obligatoire",
+  "Respuesta obligatoria",
+  "Обязательный вопрос",
+  "必答"
+ ],
+ "Name (only managers see it)": [
+  "Nom (visible uniquement par les gestionnaires)",
+  "Nombre (solo lo ven los administradores)",
+  "Название (видят только администраторы)",
+  "名称（仅管理员可见）"
+ ],
+ "Name of a new ticket": [
+  "Nom d’un nouveau ticket",
+  "Nombre de un ticket nuevo",
+  "Название нового тикета",
+  "新工单名称"
+ ],
+ "Need help?": [
+  "Besoin d’aide ?",
+  "¿Necesitas ayuda?",
+  "Нужна помощь?",
+  "需要帮助？"
+ ],
+ "New panel": [
+  "Nouveau panneau",
+  "Nuevo panel",
+  "Новая панель",
+  "新建面板"
+ ],
+ "New saved reply": [
+  "Nouvelle réponse enregistrée",
+  "Nueva respuesta guardada",
+  "Новый сохранённый ответ",
+  "新建已保存的回复"
+ ],
+ "New ticket room": [
+  "Nouveau salon de tickets",
+  "Nuevo canal de tickets",
+  "Новый канал для тикетов",
+  "新建工单频道"
+ ],
+ "New tickets per member in an hour": [
+  "Nouveaux tickets par membre et par heure",
+  "Tickets nuevos por miembro por hora",
+  "Новых тикетов на участника в час",
+  "每位成员每小时可创建的工单数"
+ ],
+ "No bot": [
+  "Aucun bot",
+  "Sin bot",
+  "Без бота",
+  "无机器人"
+ ],
+ "No designs in this ZIP. Use PNG, GIF, WebP or WebM files.": [
+  "Aucun design dans ce ZIP. Utilisez des fichiers PNG, GIF, WebP ou WebM.",
+  "No hay diseños en este ZIP. Usa archivos PNG, GIF, WebP o WebM.",
+  "В этом ZIP нет дизайнов. Используйте файлы PNG, GIF, WebP или WebM.",
+  "此 ZIP 中没有设计。请使用 PNG、GIF、WebP 或 WebM 文件。"
+ ],
+ "No log": [
+  "Aucun journal",
+  "Sin registro",
+  "Без журнала",
+  "无日志"
+ ],
+ "No panels yet.": [
+  "Aucun panneau pour l’instant.",
+  "Aún no hay paneles.",
+  "Панелей пока нет.",
+  "还没有面板。"
+ ],
+ "No role chosen: every member. With roles: only members who have one of them.": [
+  "Aucun rôle choisi : tous les membres. Avec des rôles : seulement les membres qui en ont au moins un.",
+  "Sin roles elegidos: todos los miembros. Con roles: solo los miembros que tengan alguno.",
+  "Роли не выбраны: все участники. С ролями: только участники, у которых есть одна из них.",
+  "未选择身份组：所有成员。已选择身份组：仅拥有其中任一身份组的成员。"
+ ],
+ "No saved replies yet.": [
+  "Aucune réponse enregistrée pour l’instant.",
+  "Aún no hay respuestas guardadas.",
+  "Сохранённых ответов пока нет.",
+  "还没有已保存的回复。"
+ ],
+ "No ticket room yet: make one above, or choose Any channel.": [
+  "Aucun salon de tickets pour l’instant : créez-en un ci-dessus ou choisissez « N’importe quel salon ».",
+  "Aún no hay canales de tickets: crea uno arriba o elige «Cualquier canal».",
+  "Каналов для тикетов пока нет: создайте его выше или выберите «Любой канал».",
+  "还没有工单频道：请在上方创建一个，或选择“任意频道”。"
+ ],
+ "No ticket rooms yet.": [
+  "Aucun salon de tickets pour l’instant.",
+  "Aún no hay canales de tickets.",
+  "Каналов для тикетов пока нет.",
+  "还没有工单频道。"
+ ],
+ "No tickets here.": [
+  "Aucun ticket ici.",
+  "No hay tickets aquí.",
+  "Здесь нет тикетов.",
+  "这里没有工单。"
+ ],
+ "Nobody on it": [
+  "Non pris en charge",
+  "Sin atender",
+  "Никто не взял",
+  "无人认领"
+ ],
+ "Nobody yet": [
+  "Personne pour l’instant",
+  "Nadie todavía",
+  "Пока никого",
+  "暂无"
+ ],
+ "Not a room any more": [
+  "Ce n’est plus un salon de tickets",
+  "Ya no es un canal de tickets",
+  "Больше не канал для тикетов",
+  "不再是工单频道"
+ ],
+ "Nothing here opens a ticket: it is posted as a message only. Add a button or a menu to open tickets from it.": [
+  "Rien ici n’ouvre de ticket : il sera publié comme simple message. Ajoutez un bouton ou un menu pour ouvrir des tickets.",
+  "Aquí nada abre un ticket: se publicará solo como mensaje. Añade un botón o un menú para abrir tickets desde él.",
+  "Здесь ничего не открывает тикет: это будет просто сообщение. Добавьте кнопку или меню, чтобы открывать из него тикеты.",
+  "这里没有可创建工单的内容：它只会作为消息发布。添加按钮或菜单即可从中创建工单。"
+ ],
+ "scheduled events\u0004Now": [
+  "Maintenant",
+  "Ahora",
+  "Сейчас",
+  "现在"
+ ],
+ "Off: the form for every ticket, if there is one.": [
+  "Désactivé : le formulaire commun à tous les tickets, s’il y en a un.",
+  "Desactivado: el formulario común a todos los tickets, si lo hay.",
+  "Выкл.: общая форма для всех тикетов, если она есть.",
+  "关闭：使用所有工单通用的表单（如有）。"
+ ],
+ "Off: the plain message from Settings.": [
+  "Désactivé : le message simple des Paramètres.",
+  "Desactivado: el mensaje simple de Ajustes.",
+  "Выкл.: обычное сообщение из настроек.",
+  "关闭：使用设置中的普通消息。"
+ ],
+ "Off: the server's own simple card.": [
+  "Désactivé : la carte simple du serveur.",
+  "Desactivado: la tarjeta sencilla del propio servidor.",
+  "Выкл.: простая карточка самого сервера.",
+  "关闭：使用服务器自带的简单卡片。"
+ ],
+ "Off: the ticket opens at once.": [
+  "Désactivé : le ticket s’ouvre immédiatement.",
+  "Desactivado: el ticket se abre al instante.",
+  "Выкл.: тикет открывается сразу.",
+  "关闭：工单立即创建。"
+ ],
+ "Off: tickets of this kind get the message for every ticket.": [
+  "Désactivé : les tickets de ce type reçoivent le message commun à tous les tickets.",
+  "Desactivado: los tickets de este tipo reciben el mensaje común a todos los tickets.",
+  "Выкл.: тикеты этого типа получают общее сообщение для всех тикетов.",
+  "关闭：此类工单使用所有工单通用的消息。"
+ ],
+ "One choice": [
+  "Choix unique",
+  "Una opción",
+  "Один вариант",
+  "单选"
+ ],
+ "Only the team closes tickets": [
+  "Seule l’équipe ferme les tickets",
+  "Solo el equipo cierra los tickets",
+  "Только команда закрывает тикеты",
+  "仅工作人员可关闭工单"
+ ],
+ "Only you and the team see your ticket.": [
+  "Seuls vous et l’équipe voyez votre ticket.",
+  "Tu ticket solo lo ves tú y el equipo.",
+  "Ваш тикет видите только вы и команда.",
+  "只有你和工作人员能看到你的工单。"
+ ],
+ "Only you see them. Publish them later from the studio.": [
+  "Vous seul les voyez. Publiez-les plus tard depuis le studio.",
+  "Solo tú los ves. Publícalos más tarde desde el estudio.",
+  "Их видите только вы. Опубликуйте их позже в студии.",
+  "只有你能看到。稍后可在工作室中发布。"
+ ],
+ "Open a ticket (member picks)": [
+  "Ouvrir un ticket (au choix du membre)",
+  "Abrir un ticket (elige el miembro)",
+  "Открыть тикет (выбирает участник)",
+  "创建工单（由成员选择）"
+ ],
+ "Open a website": [
+  "Ouvrir un site web",
+  "Abrir un sitio web",
+  "Открыть сайт",
+  "打开网站"
+ ],
+ "Open again": [
+  "Rouvrir",
+  "Reabrir",
+  "Открыть снова",
+  "重新打开"
+ ],
+ "Open the ticket again": [
+  "Rouvrir le ticket",
+  "Reabrir el ticket",
+  "Открыть тикет снова",
+  "重新打开工单"
+ ],
+ "Open their page": [
+  "Ouvrir sa page",
+  "Abrir su página",
+  "Открыть страницу",
+  "打开其主页"
+ ],
+ "Open tickets per member": [
+  "Tickets ouverts par membre",
+  "Tickets abiertos por miembro",
+  "Открытых тикетов на участника",
+  "每位成员的未关闭工单数"
+ ],
+ "open-a-ticket": [
+  "ouvrir-un-ticket",
+  "abrir-un-ticket",
+  "открыть-тикет",
+  "创建工单"
+ ],
+ "Open: {0}": [
+  "Ouvrir : {0}",
+  "Abrir: {0}",
+  "Открыть: {0}",
+  "打开：{0}"
+ ],
+ "Opened": [
+  "Ouvert",
+  "Abierto",
+  "Открыт",
+  "创建时间"
+ ],
+ "Opened by {0}": [
+  "Ouvert par {0}",
+  "Abierto por {0}",
+  "Открыл: {0}",
+  "由 {0} 创建"
+ ],
+ "Or make a channel you have a ticket room": [
+  "Ou transformez un de vos salons en salon de tickets",
+  "O convierte uno de tus canales en canal de tickets",
+  "Или сделайте один из своих каналов каналом для тикетов",
+  "或将现有频道设为工单频道"
+ ],
+ "Panels": [
+  "Panneaux",
+  "Paneles",
+  "Панели",
+  "面板"
+ ],
+ "Picture": [
+  "Image",
+  "Imagen",
+  "Изображение",
+  "图片"
+ ],
+ "Picture address": [
+  "Adresse de l’image",
+  "Dirección de la imagen",
+  "Адрес изображения",
+  "图片地址"
+ ],
+ "Picture beside it (address, optional)": [
+  "Image à côté (adresse, facultatif)",
+  "Imagen al lado (dirección, opcional)",
+  "Изображение рядом (адрес, необязательно)",
+  "旁边的图片（地址，可选）"
+ ],
+ "Pictures": [
+  "Images",
+  "Imágenes",
+  "Изображения",
+  "图片"
+ ],
+ "Pictures are shown from their address: use an https link to an image (png, jpg, gif, webp).": [
+  "Les images s’affichent depuis leur adresse : utilisez un lien https vers une image (png, jpg, gif, webp).",
+  "Las imágenes se muestran desde su dirección: usa un enlace https a una imagen (png, jpg, gif, webp).",
+  "Изображения загружаются по адресу: укажите https-ссылку на картинку (png, jpg, gif, webp).",
+  "图片按地址显示：请使用指向图片的 https 链接（png、jpg、gif、webp）。"
+ ],
+ "Plain": [
+  "Simple",
+  "Simple",
+  "Простой",
+  "简单"
+ ],
+ "Plain text above (optional, mentions work here)": [
+  "Texte simple au-dessus (facultatif, les mentions fonctionnent ici)",
+  "Texto simple encima (opcional, aquí funcionan las menciones)",
+  "Обычный текст сверху (необязательно, упоминания работают)",
+  "上方纯文本（可选，可使用提及）"
+ ]
+}

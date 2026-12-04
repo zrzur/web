@@ -1,0 +1,614 @@
+{
+  "(deleted channel)": [
+    "(salon supprimé)",
+    "(canal eliminado)",
+    "(удалённый канал)",
+    "（已删除的频道）"
+  ],
+  "(no name)": [
+    "(sans nom)",
+    "(sin nombre)",
+    "(без названия)",
+    "（无名称）"
+  ],
+  "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}": [
+    "{0, plural, one {# design n'a pas pu être supprimé. Réessayez.} other {# designs n'ont pas pu être supprimés. Réessayez.}}",
+    "{0, plural, one {No se pudo eliminar # diseño. Inténtalo de nuevo.} other {No se pudieron eliminar # diseños. Inténtalo de nuevo.}}",
+    "{0, plural, one {Не удалось удалить # дизайн. Попробуйте ещё раз.} few {Не удалось удалить # дизайна. Попробуйте ещё раз.} many {Не удалось удалить # дизайнов. Попробуйте ещё раз.} other {Не удалось удалить # дизайна. Попробуйте ещё раз.}}",
+    "{0, plural, other {有 # 个设计无法删除，请重试。}}"
+  ],
+  "{0, plural, one {# person wears them now.} other {# people wear them now.}}": [
+    "{0, plural, one {# personne les porte actuellement.} other {# personnes les portent actuellement.}}",
+    "{0, plural, one {# persona los lleva ahora.} other {# personas los llevan ahora.}}",
+    "{0, plural, one {Сейчас их носит # человек.} few {Сейчас их носят # человека.} many {Сейчас их носят # человек.} other {Сейчас их носят # человека.}}",
+    "{0, plural, other {目前有 # 人在使用。}}"
+  ],
+  "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}": [
+    "{0, plural, one {Supprimer définitivement # design ?} other {Supprimer définitivement # designs ?}}",
+    "{0, plural, one {¿Eliminar # diseño para siempre?} other {¿Eliminar # diseños para siempre?}}",
+    "{0, plural, one {Удалить # дизайн навсегда?} few {Удалить # дизайна навсегда?} many {Удалить # дизайнов навсегда?} other {Удалить # дизайна навсегда?}}",
+    "{0, plural, other {要永久删除 # 个设计吗？}}"
+  ],
+  "{0, plural, one {With # file} other {With # files}}": [
+    "{0, plural, one {Avec # fichier} other {Avec # fichiers}}",
+    "{0, plural, one {Con # archivo} other {Con # archivos}}",
+    "{0, plural, one {С # файлом} few {С # файлами} many {С # файлами} other {С # файлами}}",
+    "{0, plural, other {附 # 个文件}}"
+  ],
+  "{0} is too large (20 MB at most).": [
+    "{0} est trop volumineux (20 Mo maximum).",
+    "{0} es demasiado grande (20 MB como máximo).",
+    "{0} слишком большой (не более 20 МБ).",
+    "{0} 过大（最大 20 MB）。"
+  ],
+  "{0} of {1} characters": [
+    "{0} sur {1} caractères",
+    "{0} de {1} caracteres",
+    "{0} из {1} символов",
+    "{0}/{1} 个字符"
+  ],
+  "{0} of {1} parts used": [
+    "{0} éléments utilisés sur {1}",
+    "{0} de {1} bloques usados",
+    "Использовано блоков: {0} из {1}",
+    "已使用 {0}/{1} 个部件"
+  ],
+  "{0} of {1} rows of controls": [
+    "{0} rangées de contrôles sur {1}",
+    "{0} de {1} filas de controles",
+    "Рядов элементов управления: {0} из {1}",
+    "{0}/{1} 行控件"
+  ],
+  "{0} of {MAX_FIELDS} fields": [
+    "{0} champs sur {MAX_FIELDS}",
+    "{0} de {MAX_FIELDS} campos",
+    "Полей: {0} из {MAX_FIELDS}",
+    "{0}/{MAX_FIELDS} 个字段"
+  ],
+  "{0} support": [
+    "Support {0}",
+    "Soporte de {0}",
+    "Поддержка {0}",
+    "{0} 支持"
+  ],
+  "{0}–{1} s": [
+    "{0}–{1} s",
+    "{0}–{1} s",
+    "{0}–{1} с",
+    "{0}–{1} 秒"
+  ],
+  "{0}, the team is waiting for your answer.": [
+    "{0}, l'équipe attend votre réponse.",
+    "{0}, el equipo espera tu respuesta.",
+    "{0}, команда ждёт вашего ответа.",
+    "{0}，工作人员正在等待你的回复。"
+  ],
+  "{by} changed the kind to {0}": [
+    "{by} a changé le type en {0}",
+    "{by} cambió el tipo a {0}",
+    "{by} изменил(а) тип на {0}",
+    "{by} 将类型更改为 {0}"
+  ],
+  "{by} closed the ticket": [
+    "{by} a fermé le ticket",
+    "{by} cerró el ticket",
+    "{by} закрыл(а) тикет",
+    "{by} 关闭了工单"
+  ],
+  "{by} let go of the ticket": [
+    "{by} n'est plus en charge du ticket",
+    "{by} dejó de atender el ticket",
+    "{by} отказался(-ась) от тикета",
+    "{by} 取消认领了工单"
+  ],
+  "{by} opened the ticket again": [
+    "{by} a rouvert le ticket",
+    "{by} reabrió el ticket",
+    "{by} снова открыл(а) тикет",
+    "{by} 重新打开了工单"
+  ],
+  "{by} set the priority to {0}": [
+    "{by} a défini la priorité sur {0}",
+    "{by} cambió la prioridad a {0}",
+    "{by} установил(а) приоритет: {0}",
+    "{by} 将优先级设为 {0}"
+  ],
+  "{by} took the ticket": [
+    "{by} a pris en charge le ticket",
+    "{by} se hizo cargo del ticket",
+    "{by} взял(а) тикет",
+    "{by} 认领了工单"
+  ],
+  "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages.": [
+    "Un bot de ce serveur rejoint chaque ticket. Il peut ouvrir des tickets pour les membres, les fermer, les prendre en charge et envoyer des rappels, et il répond à vos propres boutons et menus dans les messages des tickets.",
+    "Un bot de este servidor se une a cada ticket. Puede abrir tickets para los miembros, cerrarlos, atenderlos y enviar recordatorios, y responde a tus propios botones y menús en los mensajes del ticket.",
+    "Бот этого сервера присоединяется к каждому тикету. Он может открывать тикеты для участников, закрывать их, брать и напоминать, а также отвечает на ваши собственные кнопки и меню в сообщениях тикета.",
+    "此服务器的一个机器人会加入每个工单。它可以为成员打开工单、关闭、认领和提醒，并响应你在工单消息中添加的自定义按钮和菜单。"
+  ],
+  "A button beside it instead of a picture": [
+    "Un bouton à côté au lieu d'une image",
+    "Un botón al lado en lugar de una imagen",
+    "Кнопка рядом вместо картинки",
+    "在旁边放按钮而不是图片"
+  ],
+  "A checkbox": [
+    "Une case à cocher",
+    "Una casilla",
+    "Флажок",
+    "复选框"
+  ],
+  "A designed message": [
+    "Un message personnalisé",
+    "Un mensaje diseñado",
+    "Оформленное сообщение",
+    "自定义设计的消息"
+  ],
+  "A field asks for more than it offers, or its least is above its most.": [
+    "Un champ demande plus de choix qu'il n'en propose, ou son minimum dépasse son maximum.",
+    "Un campo pide más opciones de las que ofrece, o su mínimo es mayor que su máximo.",
+    "Поле требует больше, чем предлагает, или его минимум больше максимума.",
+    "某个字段要求的数量超过了可选项，或其最小值大于最大值。"
+  ],
+  "A link button needs an address starting with https://": [
+    "Un bouton de lien nécessite une adresse commençant par https://",
+    "Un botón de enlace necesita una dirección que empiece por https://",
+    "Кнопке-ссылке нужен адрес, начинающийся с https://",
+    "链接按钮需要以 https:// 开头的地址"
+  ],
+  "A member closing their ticket gives 1 to 5 stars.": [
+    "Le membre qui ferme son ticket donne une note de 1 à 5 étoiles.",
+    "El miembro que cierra su ticket da de 1 a 5 estrellas.",
+    "Участник, закрывающий свой тикет, ставит от 1 до 5 звёзд.",
+    "成员关闭工单时可给出 1 到 5 星评价。"
+  ],
+  "A menu or row of buttons is empty.": [
+    "Un menu ou une rangée de boutons est vide.",
+    "Un menú o una fila de botones está vacía.",
+    "Меню или ряд кнопок пусты.",
+    "某个菜单或按钮行为空。"
+  ],
+  "A message holds one menu of ticket actions.": [
+    "Un message ne peut contenir qu'un seul menu d'actions de ticket.",
+    "Un mensaje solo puede tener un menú de acciones del ticket.",
+    "В сообщении может быть только одно меню действий тикета.",
+    "一条消息只能包含一个工单操作菜单。"
+  ],
+  "A note for the team only": [
+    "Une note visible uniquement par l'équipe",
+    "Una nota solo para el equipo",
+    "Заметка только для команды",
+    "仅工作人员可见的备注"
+  ],
+  "A note on \"{0}\" that only the team sees": [
+    "Une note sur « {0} » visible uniquement par l'équipe",
+    "Una nota sobre \"{0}\" que solo ve el equipo",
+    "Заметка к «{0}», которую видит только команда",
+    "关于“{0}”的备注，仅工作人员可见"
+  ],
+  "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket.": [
+    "Un panneau est un message que le serveur publie dans un salon, conçu par vous, avec des boutons ou un menu qui ouvrent un ticket.",
+    "Un panel es un mensaje que el servidor publica en un canal, diseñado por ti, con botones o un menú que abren un ticket.",
+    "Панель — это сообщение вашего оформления, которое сервер публикует в канале, с кнопками или меню для открытия тикета.",
+    "面板是服务器在频道中发布的消息，由你设计，带有用于打开工单的按钮或菜单。"
+  ],
+  "A picture block needs at least one picture address.": [
+    "Un bloc d'images nécessite au moins une adresse d'image.",
+    "Un bloque de imágenes necesita al menos una dirección de imagen.",
+    "Блоку изображений нужен хотя бы один адрес изображения.",
+    "图片块至少需要一个图片地址。"
+  ],
+  "A shorter profile shows less here": [
+    "Un profil plus court en affiche moins ici",
+    "Un perfil más corto muestra menos aquí",
+    "В коротком профиле здесь видно меньше",
+    "较短的个人资料在此显示的内容更少"
+  ],
+  "A text block is empty.": [
+    "Un bloc de texte est vide.",
+    "Un bloque de texto está vacío.",
+    "Текстовый блок пуст.",
+    "某个文本块为空。"
+  ],
+  "A ticket room": [
+    "Un salon de tickets",
+    "Un canal de tickets",
+    "Канал для тикетов",
+    "工单频道"
+  ],
+  "A ticket room is a channel only for opening tickets: it has a ticket icon, everyone reads it and nobody but the managers writes there. Put a panel in it. Panels can also go in any other channel.": [
+    "Un salon de tickets est un salon réservé à l'ouverture de tickets : il a une icône de ticket, tout le monde peut le lire et seuls les gestionnaires peuvent y écrire. Placez-y un panneau. Les panneaux peuvent aussi aller dans n'importe quel autre salon.",
+    "Un canal de tickets es un canal solo para abrir tickets: tiene un icono de ticket, todos pueden leerlo y solo los administradores escriben en él. Pon un panel en él. Los paneles también pueden ir en cualquier otro canal.",
+    "Канал для тикетов предназначен только для их открытия: у него значок тикета, читать его могут все, а писать — только менеджеры. Разместите в нём панель. Панели можно размещать и в любом другом канале.",
+    "工单频道是专门用于打开工单的频道：它带有工单图标，所有人都可以查看，但只有管理者可以发言。请在其中放置一个面板。面板也可以放在任何其他频道中。"
+  ],
+  "Account made": [
+    "Compte créé",
+    "Cuenta creada",
+    "Аккаунт создан",
+    "账号创建时间"
+  ],
+  "Add a block or start from a template.": [
+    "Ajoutez un bloc ou partez d'un modèle.",
+    "Añade un bloque o empieza con una plantilla.",
+    "Добавьте блок или начните с шаблона.",
+    "添加一个块，或从模板开始。"
+  ],
+  "Add a bot to the server first (Apps).": [
+    "Ajoutez d'abord un bot au serveur (Applications).",
+    "Primero añade un bot al servidor (Aplicaciones).",
+    "Сначала добавьте бота на сервер (Приложения).",
+    "请先向服务器添加一个机器人（应用）。"
+  ],
+  "Add a choice": [
+    "Ajouter un choix",
+    "Añadir opción",
+    "Добавить вариант",
+    "添加选项"
+  ],
+  "Add a field": [
+    "Ajouter un champ",
+    "Añadir campo",
+    "Добавить поле",
+    "添加字段"
+  ],
+  "Add a field…": [
+    "Ajouter un champ…",
+    "Añadir campo…",
+    "Добавить поле…",
+    "添加字段…"
+  ],
+  "Add a picture": [
+    "Ajouter une image",
+    "Añadir imagen",
+    "Добавить изображение",
+    "添加图片"
+  ],
+  "Add a saved reply": [
+    "Ajouter une réponse enregistrée",
+    "Añadir respuesta guardada",
+    "Добавить сохранённый ответ",
+    "添加快捷回复"
+  ],
+  "Add a staff note": [
+    "Ajouter une note d'équipe",
+    "Añadir nota del equipo",
+    "Добавить заметку для команды",
+    "添加工作人员备注"
+  ],
+  "Add at least one block.": [
+    "Ajoutez au moins un bloc.",
+    "Añade al menos un bloque.",
+    "Добавьте хотя бы один блок.",
+    "请至少添加一个块。"
+  ],
+  "Add at least one field.": [
+    "Ajoutez au moins un champ.",
+    "Añade al menos un campo.",
+    "Добавьте хотя бы одно поле.",
+    "请至少添加一个字段。"
+  ],
+  "Add pictures or files": [
+    "Ajouter des images ou des fichiers",
+    "Añadir imágenes o archivos",
+    "Добавить изображения или файлы",
+    "添加图片或文件"
+  ],
+  "Add the note": [
+    "Ajouter la note",
+    "Añadir la nota",
+    "Добавить заметку",
+    "添加备注"
+  ],
+  "Add words": [
+    "Ajouter du texte",
+    "Añadir texto",
+    "Добавить текст",
+    "添加文字"
+  ],
+  "Adds {face} to your message.": [
+    "Ajoute {face} à votre message.",
+    "Añade {face} a tu mensaje.",
+    "Добавляет {face} в ваше сообщение.",
+    "将 {face} 添加到你的消息中。"
+  ],
+  "Answer {0} on \"{1}\"": [
+    "Répondre à {0} sur « {1} »",
+    "Responder a {0} en \"{1}\"",
+    "Ответить {0} в «{1}»",
+    "在“{1}”中回复 {0}"
+  ],
+  "Answer and close": [
+    "Répondre et fermer",
+    "Responder y cerrar",
+    "Ответить и закрыть",
+    "回复并关闭"
+  ],
+  "Answer and close the ticket": [
+    "Répondre et fermer le ticket",
+    "Responder y cerrar el ticket",
+    "Ответить и закрыть тикет",
+    "回复并关闭工单"
+  ],
+  "Answer the person": [
+    "Répondre à la personne",
+    "Responder a la persona",
+    "Ответить пользователю",
+    "回复此人"
+  ],
+  "Answers the team uses often. They are inserted into the answer box, where they can be changed before sending.": [
+    "Les réponses que l'équipe utilise souvent. Elles sont insérées dans la zone de réponse, où elles peuvent être modifiées avant l'envoi.",
+    "Respuestas que el equipo usa a menudo. Se insertan en el cuadro de respuesta, donde se pueden cambiar antes de enviar.",
+    "Ответы, которые команда часто использует. Они вставляются в поле ответа, где их можно изменить перед отправкой.",
+    "工作人员常用的回复。它们会被插入到回复框中，发送前可以修改。"
+  ],
+  "Any channel": [
+    "N'importe quel salon",
+    "Cualquier canal",
+    "Любой канал",
+    "任意频道"
+  ],
+  "As members will see it": [
+    "Tel que les membres le verront",
+    "Como lo verán los miembros",
+    "Как это увидят участники",
+    "成员看到的效果"
+  ],
+  "Ask how the help was": [
+    "Demander comment s'est passée l'aide",
+    "Preguntar qué tal fue la ayuda",
+    "Спросить, как прошла помощь",
+    "询问帮助体验如何"
+  ],
+  "Ask with a form": [
+    "Demander avec un formulaire",
+    "Preguntar con un formulario",
+    "Спросить через форму",
+    "使用表单询问"
+  ],
+  "At least (characters)": [
+    "Minimum (caractères)",
+    "Mínimo (caracteres)",
+    "Минимум (символов)",
+    "最少（字符）"
+  ],
+  "At most (characters)": [
+    "Maximum (caractères)",
+    "Máximo (caracteres)",
+    "Максимум (символов)",
+    "最多（字符）"
+  ],
+  "At most {MAX_FILES} files on one answer.": [
+    "{MAX_FILES} fichiers maximum par réponse.",
+    "Como máximo {MAX_FILES} archivos por respuesta.",
+    "Не более {MAX_FILES} файлов в одном ответе.",
+    "每条回复最多 {MAX_FILES} 个文件。"
+  ],
+  "Avatar right to left": [
+    "Avatar de droite à gauche",
+    "Avatar de derecha a izquierda",
+    "Аватар справа налево",
+    "头像从右到左"
+  ],
+  "Banned": [
+    "Banni",
+    "Baneado",
+    "Забанен",
+    "已封禁"
+  ],
+  "Bot menu": [
+    "Menu du bot",
+    "Menú del bot",
+    "Меню бота",
+    "机器人菜单"
+  ],
+  "Button {0}": [
+    "Bouton {0}",
+    "Botón {0}",
+    "Кнопка {0}",
+    "按钮 {0}"
+  ],
+  "Buttons and menus of your own need a ticket bot: connect one in Rules.": [
+    "Vos propres boutons et menus nécessitent un bot de tickets : connectez-en un dans Règles.",
+    "Tus propios botones y menús necesitan un bot de tickets: conecta uno en Reglas.",
+    "Для ваших собственных кнопок и меню нужен бот тикетов: подключите его в разделе «Правила».",
+    "自定义按钮和菜单需要工单机器人：请在“规则”中连接一个。"
+  ],
+  "Card with a menu": [
+    "Carte avec un menu",
+    "Tarjeta con menú",
+    "Карточка с меню",
+    "带菜单的卡片"
+  ],
+  "Card with buttons": [
+    "Carte avec des boutons",
+    "Tarjeta con botones",
+    "Карточка с кнопками",
+    "带按钮的卡片"
+  ],
+  "Change a saved reply": [
+    "Modifier une réponse enregistrée",
+    "Editar una respuesta guardada",
+    "Изменить сохранённый ответ",
+    "编辑快捷回复"
+  ],
+  "Change the kind": [
+    "Changer le type",
+    "Cambiar el tipo",
+    "Изменить тип",
+    "更改类型"
+  ],
+  "Change the priority": [
+    "Changer la priorité",
+    "Cambiar la prioridad",
+    "Изменить приоритет",
+    "更改优先级"
+  ],
+  "Change the saved reply": [
+    "Modifier la réponse enregistrée",
+    "Editar la respuesta guardada",
+    "Изменить сохранённый ответ",
+    "编辑此快捷回复"
+  ],
+  "Channel to post it in": [
+    "Salon de publication",
+    "Canal donde publicarlo",
+    "Канал для публикации",
+    "发布到的频道"
+  ],
+  "Checking for flashes: {0} of {1}": [
+    "Recherche de flashs : {0} sur {1}",
+    "Buscando destellos: {0} de {1}",
+    "Проверка на вспышки: {0} из {1}",
+    "正在检查闪烁：{0}/{1}"
+  ],
+  "Choice {0}": [
+    "Choix {0}",
+    "Opción {0}",
+    "Вариант {0}",
+    "选项 {0}"
+  ],
+  "Choices (each does that action in the ticket)": [
+    "Choix (chacun effectue cette action dans le ticket)",
+    "Opciones (cada una realiza esa acción en el ticket)",
+    "Варианты (каждый выполняет это действие в тикете)",
+    "选项（每个选项都会在工单中执行对应操作）"
+  ],
+  "Choices (each opens a ticket of that kind)": [
+    "Choix (chacun ouvre un ticket de ce type)",
+    "Opciones (cada una abre un ticket de ese tipo)",
+    "Варианты (каждый открывает тикет этого типа)",
+    "选项（每个选项都会打开对应类型的工单）"
+  ],
+  "Choose a channel": [
+    "Choisir un salon",
+    "Elige un canal",
+    "Выберите канал",
+    "选择频道"
+  ],
+  "Choose what it is about and a private channel opens between you and our team.": [
+    "Choisissez le sujet et un salon privé s'ouvrira entre vous et notre équipe.",
+    "Elige el tema y se abrirá un canal privado entre tú y nuestro equipo.",
+    "Выберите тему, и откроется приватный канал между вами и нашей командой.",
+    "选择主题后，将为你和我们的团队开启一个私密频道。"
+  ],
+  "Choose…": [
+    "Choisir…",
+    "Elegir…",
+    "Выберите…",
+    "选择…"
+  ],
+  "Clear selection": [
+    "Effacer la sélection",
+    "Borrar selección",
+    "Сбросить выбор",
+    "清除选择"
+  ],
+  "Close the ticket": [
+    "Fermer le ticket",
+    "Cerrar el ticket",
+    "Закрыть тикет",
+    "关闭工单"
+  ],
+  "Closed by {0}": [
+    "Fermé par {0}",
+    "Cerrado por {0}",
+    "Закрыт: {0}",
+    "由 {0} 关闭"
+  ],
+  "Closed tickets go to": [
+    "Les tickets fermés vont dans",
+    "Los tickets cerrados van a",
+    "Закрытые тикеты перемещаются в",
+    "已关闭的工单移至"
+  ],
+  "Colour of the strip": [
+    "Couleur de la bande",
+    "Color de la franja",
+    "Цвет полосы",
+    "色条颜色"
+  ],
+  "Colour strip": [
+    "Bande de couleur",
+    "Franja de color",
+    "Цветная полоса",
+    "色条"
+  ],
+  "Connected bot": [
+    "Bot connecté",
+    "Bot conectado",
+    "Подключённый бот",
+    "已连接的机器人"
+  ],
+  "Ctrl+Enter sends": [
+    "Ctrl+Entrée pour envoyer",
+    "Ctrl+Intro para enviar",
+    "Ctrl+Enter — отправить",
+    "Ctrl+Enter 发送"
+  ],
+  "Delete “{0}” and its message in #{1}? Open tickets stay.": [
+    "Supprimer « {0} » et son message dans #{1} ? Les tickets ouverts restent.",
+    "¿Eliminar «{0}» y su mensaje en #{1}? Los tickets abiertos se mantienen.",
+    "Удалить «{0}» и его сообщение в #{1}? Открытые тикеты останутся.",
+    "要删除“{0}”及其在 #{1} 中的消息吗？已打开的工单将保留。"
+  ],
+  "Delete for good": [
+    "Supprimer définitivement",
+    "Eliminar para siempre",
+    "Удалить навсегда",
+    "永久删除"
+  ],
+  "Delete panel": [
+    "Supprimer le panneau",
+    "Eliminar panel",
+    "Удалить панель",
+    "删除面板"
+  ],
+  "Delete the ticket": [
+    "Supprimer le ticket",
+    "Eliminar el ticket",
+    "Удалить тикет",
+    "删除工单"
+  ],
+  "Deleting {0} of {1}…": [
+    "Suppression de {0} sur {1}…",
+    "Eliminando {0} de {1}…",
+    "Удаление {0} из {1}…",
+    "正在删除 {0}/{1}…"
+  ],
+  "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes.": [
+    "Concevez chaque message que le serveur écrit dans un ticket : à l'ouverture, les réponses du membre, les rappels de l'équipe et la fermeture.",
+    "Diseña cada mensaje que el servidor escribe en un ticket: al abrirse, lo que rellenó el miembro, cuando el equipo le envía un recordatorio y al cerrarse.",
+    "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминания команды и закрытие.",
+    "设计服务器在工单中发送的每条消息：工单打开时、成员填写的内容、工作人员发送提醒时，以及工单关闭时。"
+  ],
+  "Edit panel": [
+    "Modifier le panneau",
+    "Editar panel",
+    "Изменить панель",
+    "编辑面板"
+  ],
+  "Every button needs words or an emoji.": [
+    "Chaque bouton doit avoir du texte ou un emoji.",
+    "Cada botón necesita texto o un emoji.",
+    "Каждой кнопке нужен текст или эмодзи.",
+    "每个按钮都需要文字或表情符号。"
+  ],
+  "Every choice needs words and a value of its own.": [
+    "Chaque choix doit avoir du texte et sa propre valeur.",
+    "Cada opción necesita texto y un valor propio.",
+    "Каждому варианту нужен текст и собственное значение.",
+    "每个选项都需要文字和独立的值。"
+  ],
+  "Every field needs a question.": [
+    "Chaque champ doit avoir une question.",
+    "Cada campo necesita una pregunta.",
+    "Каждому полю нужен вопрос.",
+    "每个字段都需要一个问题。"
+  ],
+  "Every kind": [
+    "Tous les types",
+    "Todos los tipos",
+    "Все типы",
+    "所有类型"
+  ]
+}
