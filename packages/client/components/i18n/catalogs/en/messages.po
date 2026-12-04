@@ -36709,3 +36709,237 @@ msgstr "Words on the button"
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Write here"
 msgstr "Write here"
+
+#. placeholder {0}: "{server.name}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "{0} support"
+msgstr "{0} support"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "A member closing their ticket gives 1 to 5 stars."
+msgstr "A member closing their ticket gives 1 to 5 stars."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "A ticket room"
+msgstr "A ticket room"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "A ticket room is a channel only for opening tickets: it has a ticket icon, everyone reads it and nobody but the managers writes there. Put a panel in it. Panels can also go in any other channel."
+msgstr "A ticket room is a channel only for opening tickets: it has a ticket icon, everyone reads it and nobody but the managers writes there. Put a panel in it. Panels can also go in any other channel."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Any channel"
+msgstr "Any channel"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ask how the help was"
+msgstr "Ask how the help was"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Closed tickets go to"
+msgstr "Closed tickets go to"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Design the lobby"
+msgstr "Design the lobby"
+
+#: components/app/interface/settings/server/pages.tsx
+msgid "Events, lobby and tickets"
+msgstr "Events, lobby and tickets"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Fill in:"
+msgstr "Fill in:"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Help desk"
+msgstr "Help desk"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "In category"
+msgstr "In category"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Its tickets go in"
+msgstr "Its tickets go in"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Keeps one member from filling the channel list."
+msgstr "Keeps one member from filling the channel list."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Keeps open tickets apart from finished ones."
+msgstr "Keeps open tickets apart from finished ones."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Limits"
+msgstr "Limits"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Make it a room"
+msgstr "Make it a room"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Make the room"
+msgstr "Make the room"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Members open a private channel with your team; Tickets shows in this sidebar to set them up."
+msgstr "Members open a private channel with your team; Tickets shows in this sidebar to set them up."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Name of a new ticket"
+msgstr "Name of a new ticket"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "New ticket room"
+msgstr "New ticket room"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "New tickets per member in an hour"
+msgstr "New tickets per member in an hour"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "No log"
+msgstr "No log"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "No role chosen: every member. With roles: only members who have one of them."
+msgstr "No role chosen: every member. With roles: only members who have one of them."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "No ticket room yet: make one above, or choose Any channel."
+msgstr "No ticket room yet: make one above, or choose Any channel."
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "No ticket rooms yet."
+msgstr "No ticket rooms yet."
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Not a room any more"
+msgstr "Not a room any more"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Only the team closes tickets"
+msgstr "Only the team closes tickets"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Only you and the team see your ticket."
+msgstr "Only you and the team see your ticket."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Open tickets per member"
+msgstr "Open tickets per member"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "open-a-ticket"
+msgstr "open-a-ticket"
+
+#. placeholder {0}: "{user}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Opened by {0}"
+msgstr "Opened by {0}"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Or make a channel you have a ticket room"
+msgstr "Or make a channel you have a ticket room"
+
+#: components/app/interface/channels/text/Message.tsx
+msgid "Posted by the server"
+msgstr "Posted by the server"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Questions when opening (optional)"
+msgstr "Questions when opening (optional)"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Remove this question"
+msgstr "Remove this question"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Rooms and panels"
+msgstr "Rooms and panels"
+
+#: components/app/interface/channels/text/Message.tsx
+msgctxt "message-label"
+msgid "Server"
+msgstr "Server"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tickets"
+msgstr "Set up tickets"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "support"
+msgstr "support"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching on events, the lobby and tickets."
+msgstr "System messages, threads, and switching on events, the lobby and tickets."
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "The category for every ticket"
+msgstr "The category for every ticket"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The member who opened it can't close it."
+msgstr "The member who opened it can't close it."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+msgstr "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+msgstr "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "They stay where they are"
+msgstr "They stay where they are"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "This server has no roles yet: every member can."
+msgstr "This server has no roles yet: every member can."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ticket channels"
+msgstr "Ticket channels"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ticket log"
+msgstr "Ticket log"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Ticket rooms"
+msgstr "Ticket rooms"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Ticket rooms, panels, kinds, the first message and every rule."
+msgstr "Ticket rooms, panels, kinds, the first message and every rule."
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Tickets are switched off: members can't open any. Switch them on in Features."
+msgstr "Tickets are switched off: members can't open any. Switch them on in Features."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design and the ticket setup stay saved."
+msgstr "Turning one off hides its row and keeps what you made: planned events, the lobby design and the ticket setup stay saved."
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "What is your in-game name?"
+msgstr "What is your in-game name?"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Where it goes"
+msgstr "Where it goes"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Who can open a ticket"
+msgstr "Who can open a ticket"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "With one, opening again takes them to the ticket they have."
+msgstr "With one, opening again takes them to the ticket they have."

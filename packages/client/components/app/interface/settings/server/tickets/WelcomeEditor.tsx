@@ -61,8 +61,9 @@ export function WelcomeEditor<D extends WelcomeDraft>(props: {
         close: t`Close`,
         claim: t`Take ticket`,
         transcript: t`Save the conversation`,
+        openedBy: t`Opened by ${"{user}"}`,
       },
-      { card: "", buttons: "", menu: "", plain: "" },
+      { card: "", buttons: "", menu: "", plain: "", desk: "desk" },
     )[0].build();
 
   function set(next: ComponentBlock[] | undefined) {

@@ -5,10 +5,21 @@ import type { Server, ServerLobby } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
 import { TranslatedError } from "@revolt/i18n/errors";
-import { Column, SettingsRow, SettingsSection, Text, Toggle } from "@revolt/ui";
+import {
+  Button,
+  Column,
+  SettingsRow,
+  SettingsSection,
+  Text,
+  Toggle,
+} from "@revolt/ui";
+import { styled } from "styled-system/jsx";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { useSettingsNavigation } from "../Settings";
 import { useSaved } from "./savedNotice";
+import { loadTickets, saveTickets } from "./tickets/api";
+import { keepTickets, serverTickets } from "./tickets/store";
 
 /**
  * Events and the lobby on or off for this server. Both are off in every new
@@ -28,6 +39,10 @@ export function EventsLobbySwitches(props: { server: Server }) {
   const platformEvents = () =>
     client()?.configuration?.features?.server_events === true;
   const lobbyOn = () => props.server.lobby?.enabled === true;
+  const { navigate } = useSettingsNavigation();
+  const ticketsOn = () =>
+    (serverTickets(client(), props.server)?.enabled ??
+      props.server.tickets?.enabled) === true;
 
   async function run(change: () => Promise<void>) {
     if (!canManage() || pending()) return;
@@ -57,8 +72,20 @@ export function EventsLobbySwitches(props: { server: Server }) {
       }),
     );
 
+  // tickets are stored whole: switch them, keep everything else
+  const setTickets = (on: boolean) =>
+    run(async () => {
+      const now = (await loadTickets(client(), props.server.id)) ?? {};
+      const { opened: _opened, panels: _panels, ...rest } = now;
+      await saveTickets(client(), props.server.id, { ...rest, enabled: on });
+      keepTickets(
+        props.server.id,
+        await loadTickets(client(), props.server.id),
+      );
+    });
+
   const row = (
-    icon: "calendar" | "house",
+    icon: "calendar" | "house" | "ticket",
     title: string,
     description: string,
     on: () => boolean,
@@ -101,11 +128,37 @@ export function EventsLobbySwitches(props: { server: Server }) {
           lobbyOn,
           setLobby,
         )}
+        {row(
+          "ticket",
+          t`Tickets`,
+          t`Members open a private channel with your team; Tickets shows in this sidebar to set them up.`,
+          ticketsOn,
+          setTickets,
+        )}
+        <Show when={ticketsOn() || lobbyOn()}>
+          <Shortcuts>
+            <Show when={ticketsOn()}>
+              <Button
+                size="sm"
+                variant="tonal"
+                data-testid="open-ticket-settings"
+                onPress={() => navigate("tickets")}
+              >
+                <Trans>Set up tickets</Trans>
+              </Button>
+            </Show>
+            <Show when={lobbyOn()}>
+              <Button size="sm" variant="tonal" onPress={() => navigate("lobby")}>
+                <Trans>Design the lobby</Trans>
+              </Button>
+            </Show>
+          </Shortcuts>
+        </Show>
       </SettingsSection>
       <Text class="label" size="small">
         <Trans>
           Turning one off hides its row and keeps what you made: planned
-          events and the lobby design stay saved.
+          events, the lobby design and the ticket setup stay saved.
         </Trans>
       </Text>
       <Show when={error()}>
@@ -116,3 +169,12 @@ export function EventsLobbySwitches(props: { server: Server }) {
     </Column>
   );
 }
+
+const Shortcuts = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px",
+    padding: "12px 16px",
+  },
+});

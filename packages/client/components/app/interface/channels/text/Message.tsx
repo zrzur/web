@@ -17,6 +17,9 @@ import { useLingui } from "@lingui/solid/macro";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
+import { BadgeTag } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
+import { Icon } from "@revolt/ui/icons/Icon";
+import { useModals } from "@revolt/modal";
 
 import { Message as MessageInterface } from "@zrzur/sdk/solid";
 import { cva } from "styled-system/css";
@@ -113,6 +116,9 @@ const messageContext = createContext<Partial<MessageContextShape>>({});
 /** Messages bridged from another platform post under the sender's name */
 const BRIDGE_USER = "01FHGJ3NPP7XANQQH8C2BE44ZY";
 
+/** What a server posts itself (ticket panels, a ticket's first words) */
+const SYSTEM_AUTHOR = "00000000000000000000000000";
+
 function MessageContext(
   props: { children: JSX.Element } & MessageContextShape,
 ) {
@@ -196,7 +202,19 @@ export function Message(props: Props) {
     props.message.member?.nickname ??
     props.message.author?.displayName ??
     props.message.author?.username;
+  // posted by the server itself: its name and picture, no person behind it,
+  // so a click shows the server, not an empty profile
+  const fromServer = () =>
+    props.message.authorId === SYSTEM_AUTHOR &&
+    !!props.message.masquerade &&
+    !!props.message.server;
+  const { openModal } = useModals();
+  const showServer = () =>
+    openModal({ type: "server_info", server: props.message.server! });
+  const whoMenu = () =>
+    fromServer() ? {} : floatingUserMenusFromMessage(props.message);
   const personMasquerade = () =>
+    !fromServer() &&
     !!props.message.masquerade &&
     !props.message.webhook &&
     !props.message.author?.bot &&
@@ -212,7 +230,14 @@ export function Message(props: Props) {
           <div
             class={nameRoom}
             data-name-room=""
-            use:floating={floatingUserMenusFromMessage(props.message)}
+            use:floating={whoMenu()}
+            role={fromServer() ? "button" : undefined}
+            tabindex={fromServer() ? 0 : undefined}
+            style={fromServer() ? { cursor: "pointer" } : undefined}
+            onClick={() => fromServer() && showServer()}
+            onKeyDown={(e) =>
+              fromServer() && e.key === "Enter" && showServer()
+            }
           >
             <Username
               username={
@@ -234,7 +259,9 @@ export function Message(props: Props) {
         avatar={
           <div
             class={avatarContainer()}
-            use:floating={floatingUserMenusFromMessage(props.message)}
+            use:floating={whoMenu()}
+            style={fromServer() ? { cursor: "pointer" } : undefined}
+            onClick={() => fromServer() && showServer()}
           >
             <AvatarDecoration
               decoration={
@@ -323,6 +350,15 @@ export function Message(props: Props) {
         }
         info={
           <Switch fallback={<div />}>
+            <Match when={fromServer()}>
+              <Tooltip content={t`Posted by the server`} placement="top">
+                <span tabindex="0" aria-label={t`Posted by the server`}>
+                  <BadgeTag filled icon={<Icon name="house" size={11} />}>
+                    {t({ message: "Server", context: "message-label" })}
+                  </BadgeTag>
+                </span>
+              </Tooltip>
+            </Match>
             {/* a bot under another name always says it is a bot, and which one */}
             <Match when={props.message.masquerade && props.message.author?.bot}>
               <Tooltip

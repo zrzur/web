@@ -14,6 +14,10 @@ export type RawKind = {
   emoji?: string;
   description?: string;
   welcome?: ComponentBlock[];
+  /** Category tickets of this kind go to; none: the server's */
+  category?: string;
+  /** Asked when opening a ticket of this kind (at most 5) */
+  questions?: string[];
 };
 
 export type Panel = {
@@ -36,6 +40,24 @@ export type RawTickets = {
   types?: RawKind[];
   welcome?: ComponentBlock[];
   panels?: Panel[];
+  /** Channels members open tickets in, shown with a ticket icon */
+  rooms?: string[];
+  /** A new ticket's channel name: {number}, {user}, {kind} */
+  name_format?: string;
+  /** Open tickets a member may have (1-5; 0: 1) */
+  max_open?: number;
+  /** Tickets a member may open an hour (1-10; 0: 3) */
+  per_hour?: number;
+  /** Only these roles open tickets; none: everyone */
+  open_roles?: string[];
+  /** Where closed tickets move to */
+  closed_category?: string;
+  /** Where openings, takings and closings are written */
+  log_channel?: string;
+  /** Only the staff close tickets */
+  staff_close_only?: boolean;
+  /** The member is not asked to rate the help */
+  no_rating?: boolean;
 };
 
 export type PanelBody = {
@@ -69,6 +91,26 @@ export async function saveTickets(
 ) {
   await api(client).patch(`/servers/${serverId}`, { tickets });
 }
+
+/** A new ticket room: everyone reads it, only managers write there */
+export const createRoom = (
+  client: Client,
+  serverId: string,
+  body: { name: string; category?: string },
+) =>
+  api(client).post(`/servers/${serverId}/tickets/rooms`, body) as Promise<{
+    _id: string;
+  }>;
+
+/** Open a ticket, with the answers to its kind's questions */
+export const openTicket = (
+  client: Client,
+  serverId: string,
+  body: { kind?: string; subject?: string; answers?: string[] },
+) =>
+  api(client).post(`/servers/${serverId}/tickets`, body) as Promise<{
+    _id: string;
+  }>;
 
 export const createPanel = (client: Client, serverId: string, body: PanelBody) =>
   api(client).post(`/servers/${serverId}/tickets/panels`, body) as Promise<Panel>;

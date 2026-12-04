@@ -2175,7 +2175,7 @@ msgstr "أضف برنامجاً"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Add a question"
-msgstr "إضافة سؤال"
+msgstr "أضف سؤالًا"
 
 #: src/interface/Developers.tsx
 msgid "Add a redirect URI above to generate the URL."
@@ -40225,3 +40225,237 @@ msgstr "الكلام على الزر"
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Write here"
 msgstr "اكتب هنا"
+
+#. placeholder {0}: "{server.name}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "{0} support"
+msgstr "دعم {0}"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "A member closing their ticket gives 1 to 5 stars."
+msgstr "العضو الذي يغلق تذكرته يعطي من 1 إلى 5 نجوم."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "A ticket room"
+msgstr "غرفة تذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "A ticket room is a channel only for opening tickets: it has a ticket icon, everyone reads it and nobody but the managers writes there. Put a panel in it. Panels can also go in any other channel."
+msgstr "غرفة التذاكر قناة مخصصة لفتح التذاكر فقط: لها أيقونة تذكرة، يقرؤها الجميع ولا يكتب فيها إلا المدراء. ضع فيها لوحة. ويمكن وضع اللوحات أيضًا في أي قناة أخرى."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Any channel"
+msgstr "أي قناة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ask how the help was"
+msgstr "اسأل كيف كانت المساعدة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Closed tickets go to"
+msgstr "التذاكر المغلقة تذهب إلى"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Design the lobby"
+msgstr "صمّم الردهة"
+
+#: components/app/interface/settings/server/pages.tsx
+msgid "Events, lobby and tickets"
+msgstr "الفعاليات والردهة والتذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Fill in:"
+msgstr "يُملأ:"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+msgid "Help desk"
+msgstr "مكتب المساعدة"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "In category"
+msgstr "في الفئة"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Its tickets go in"
+msgstr "تذاكره تذهب إلى"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Keeps one member from filling the channel list."
+msgstr "يمنع عضوًا واحدًا من ملء قائمة القنوات."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Keeps open tickets apart from finished ones."
+msgstr "يفصل التذاكر المفتوحة عن المنتهية."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Limits"
+msgstr "الحدود"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Make it a room"
+msgstr "اجعلها غرفة"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Make the room"
+msgstr "أنشئ الغرفة"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Members open a private channel with your team; Tickets shows in this sidebar to set them up."
+msgstr "يفتح الأعضاء قناة خاصة مع فريقك؛ وتظهر «التذاكر» في هذا الشريط الجانبي لإعدادها."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Name of a new ticket"
+msgstr "اسم التذكرة الجديدة"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "New ticket room"
+msgstr "غرفة تذاكر جديدة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "New tickets per member in an hour"
+msgstr "تذاكر جديدة لكل عضو في الساعة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "No log"
+msgstr "بلا سجل"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "No role chosen: every member. With roles: only members who have one of them."
+msgstr "بلا رتبة مختارة: كل الأعضاء. مع رتب: فقط الأعضاء الذين لديهم إحداها."
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "No ticket room yet: make one above, or choose Any channel."
+msgstr "لا توجد غرفة تذاكر بعد: أنشئ واحدة في الأعلى، أو اختر «أي قناة»."
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "No ticket rooms yet."
+msgstr "لا توجد غرف تذاكر بعد."
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Not a room any more"
+msgstr "لم تعد غرفة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Only the team closes tickets"
+msgstr "الفريق فقط يغلق التذاكر"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Only you and the team see your ticket."
+msgstr "أنت والفريق فقط ترون تذكرتك."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Open tickets per member"
+msgstr "التذاكر المفتوحة لكل عضو"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "open-a-ticket"
+msgstr "افتح-تذكرة"
+
+#. placeholder {0}: "{user}"
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+msgid "Opened by {0}"
+msgstr "فتحها {0}"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Or make a channel you have a ticket room"
+msgstr "أو اجعل قناة لديك غرفة تذاكر"
+
+#: components/app/interface/channels/text/Message.tsx
+msgid "Posted by the server"
+msgstr "نشرها السيرفر"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Questions when opening (optional)"
+msgstr "أسئلة عند الفتح (اختياري)"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "Remove this question"
+msgstr "احذف هذا السؤال"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Rooms and panels"
+msgstr "الغرف واللوحات"
+
+#: components/app/interface/channels/text/Message.tsx
+msgctxt "message-label"
+msgid "Server"
+msgstr "سيرفر"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tickets"
+msgstr "إعداد التذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "support"
+msgstr "دعم"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching on events, the lobby and tickets."
+msgstr "رسائل النظام، والخيوط، وتشغيل الفعاليات والردهة والتذاكر."
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "The category for every ticket"
+msgstr "فئة كل التذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The member who opened it can't close it."
+msgstr "العضو الذي فتحها لا يستطيع إغلاقها."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+msgstr "الاسم الذي تأخذه قناة التذكرة الجديدة. التذاكر المغلقة تُسمّى closed-0042."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+msgstr "يكتب السيرفر سطرًا هناك عندما تُفتح تذكرة أو تُستلم أو تُغلق أو يُعاد فتحها، مع من قام بذلك."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "They stay where they are"
+msgstr "تبقى في مكانها"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "This server has no roles yet: every member can."
+msgstr "لا توجد رتب في هذا السيرفر بعد: كل الأعضاء يستطيعون."
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ticket channels"
+msgstr "قنوات التذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Ticket log"
+msgstr "سجل التذاكر"
+
+#: components/app/interface/settings/server/tickets/TicketRooms.tsx
+msgid "Ticket rooms"
+msgstr "غرف التذاكر"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Ticket rooms, panels, kinds, the first message and every rule."
+msgstr "غرف التذاكر واللوحات والأنواع وأول رسالة وكل القواعد."
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+msgid "Tickets are switched off: members can't open any. Switch them on in Features."
+msgstr "التذاكر متوقفة: لا يستطيع الأعضاء فتح أي تذكرة. شغّلها من «الميزات»."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design and the ticket setup stay saved."
+msgstr "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: الفعاليات المخططة وتصميم الردهة وإعداد التذاكر تبقى محفوظة."
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+msgid "What is your in-game name?"
+msgstr "ما اسمك داخل اللعبة؟"
+
+#: components/app/interface/settings/server/tickets/TicketPanels.tsx
+msgid "Where it goes"
+msgstr "أين تُنشر"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "Who can open a ticket"
+msgstr "من يستطيع فتح تذكرة"
+
+#: components/app/interface/settings/server/tickets/TicketRules.tsx
+msgid "With one, opening again takes them to the ticket they have."
+msgstr "مع واحدة، الفتح مرة أخرى يأخذه إلى تذكرته الحالية."

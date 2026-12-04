@@ -10,6 +10,7 @@ import {
   Button,
   FloatingSelect,
   MenuItem,
+  Segmented,
   SettingsRow,
   SettingsSection,
   Text,
@@ -39,6 +40,8 @@ const MAX_PANELS = 10;
  */
 export function TicketPanels(props: {
   server: Server;
+  /** The ticket rooms: where a panel goes first */
+  rooms: string[];
   panels: Panel[];
   /** The kinds as saved: a panel can only open kinds the server has */
   kinds: Kind[];
@@ -55,11 +58,23 @@ export function TicketPanels(props: {
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
   const [confirm, setConfirm] = createSignal<string>();
+  // in a ticket room, or in any channel
+  const [where, setWhere] = createSignal<"room" | "any">("room");
 
-  const channels = () =>
+  const allChannels = () =>
     props.server.channels.filter(
       (c) => c.type === "TextChannel" && !c.ticket,
     );
+  const roomChannels = () =>
+    allChannels().filter((c) => props.rooms.includes(c.id));
+  const channels = () =>
+    where() === "room" ? roomChannels() : allChannels();
+  /** Where a panel starts: its room, else the first room, else any channel */
+  function placeIn(id: string) {
+    const inRoom = props.rooms.includes(id) || (!id && roomChannels().length);
+    setWhere(inRoom ? "room" : "any");
+    setChannel(id || (inRoom ? roomChannels()[0].id : allChannels()[0]?.id) || "");
+  }
   const channelName = (id: string) =>
     props.server.channels.find((c) => c.id === id)?.name ?? t`(deleted channel)`;
 
@@ -68,6 +83,8 @@ export function TicketPanels(props: {
     panelBody: t`Choose what it is about and a private channel opens between you and our team.`,
     panelPick: t`What is it about?`,
     openButton: t`Open a ticket`,
+    deskTitle: t`${"{server.name}"} support`,
+    deskFooter: t`Only you and the team see your ticket.`,
     welcomeTitle: "",
     welcomeBody: "",
     actionsPick: "",
@@ -81,13 +98,14 @@ export function TicketPanels(props: {
     setConfirm(undefined);
     if (panel === "new") {
       setName(t`Support`);
-      setChannel(channels()[0]?.id ?? "");
+      placeIn("");
       // the menu when there are kinds, a button when not
       const first = templates("panel", props.kinds, words(), {
         card: "",
         buttons: "",
         menu: "",
         plain: "",
+        desk: "desk",
       })[0];
       setDesign({ content: "", components: first.build() });
       setEditing("new");
@@ -97,7 +115,7 @@ export function TicketPanels(props: {
     try {
       const posted = await loadPanelMessage(client(), panel);
       setName(panel.name);
-      setChannel(panel.channel);
+      placeIn(panel.channel);
       setDesign(posted ?? { content: "", components: [] });
       setEditing(panel);
     } finally {
@@ -242,7 +260,7 @@ export function TicketPanels(props: {
               <div>
                 <Button
                   size="sm"
-                  isDisabled={pending() || !channels().length}
+                  isDisabled={pending() || !allChannels().length}
                   data-testid="panel-new"
                   onPress={() => void start("new")}
                 >
@@ -281,6 +299,32 @@ export function TicketPanels(props: {
               <FieldLabel>
                 <Trans>Channel to post it in</Trans>
               </FieldLabel>
+              <Where>
+                <Segmented
+                  aria-label={t`Where it goes`}
+                  value={where()}
+                  onChange={(value) => {
+                    setWhere(value);
+                    if (!channels().some((c) => c.id === channel()))
+                      setChannel(channels()[0]?.id ?? "");
+                  }}
+                  options={[
+                    { value: "room", label: t`A ticket room` },
+                    { value: "any", label: t`Any channel` },
+                  ]}
+                />
+              </Where>
+              <Show
+                when={channels().length}
+                fallback={
+                  <Hint>
+                    <Trans>
+                      No ticket room yet: make one above, or choose Any
+                      channel.
+                    </Trans>
+                  </Hint>
+                }
+              >
               <FloatingSelect
                 aria-label={t`Channel to post it in`}
                 value={channel()}
@@ -290,6 +334,7 @@ export function TicketPanels(props: {
                   {(c) => <MenuItem value={c.id}>#{c.name}</MenuItem>}
                 </For>
               </FloatingSelect>
+              </Show>
             </div>
           </Pair>
 
@@ -359,7 +404,7 @@ const Pair = styled("div", {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
     gap: "12px",
-    alignItems: "end",
+    alignItems: "start",
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
@@ -394,4 +439,12 @@ const Notice = styled("div", {
     fontSize: "13px",
     color: "var(--z-fg-primary)",
   },
+});
+
+const Where = styled("div", {
+  base: { marginBottom: "8px" },
+});
+
+const Hint = styled("span", {
+  base: { fontSize: "13px", color: "var(--z-fg-secondary)" },
 });

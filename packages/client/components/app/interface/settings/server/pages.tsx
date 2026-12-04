@@ -97,7 +97,7 @@ export function OverviewPage(props: { server: Server }) {
   );
 }
 
-/** Features: the rules channel and system messages, threads, events, tickets */
+/** Features: the rules channel and system messages, threads, and the switches of events, the lobby and tickets */
 export function FeaturesPage(props: { server: Server }) {
   return (
     <PageSave>
@@ -117,16 +117,21 @@ export function FeaturesPage(props: { server: Server }) {
         <Anchor
           id="events"
           needs={missing(props.server, "ManageServer")}
-          title={<Trans>Events and lobby</Trans>}
+          title={<Trans>Events, lobby and tickets</Trans>}
         >
           <EventsLobbySwitches server={props.server} />
         </Anchor>
+      </PageStack>
+    </PageSave>
+  );
+}
 
-        <Anchor
-          id="tickets"
-          needs={missing(props.server, "ManageServer")}
-          title={<Trans context="server-settings">Tickets</Trans>}
-        >
+/** Tickets: its own page once switched on in Features */
+export function TicketsPage(props: { server: Server }) {
+  return (
+    <PageSave>
+      <PageStack>
+        <Anchor id="tickets" needs={missing(props.server, "ManageServer")}>
           <TicketsSettings server={props.server} />
         </Anchor>
       </PageStack>

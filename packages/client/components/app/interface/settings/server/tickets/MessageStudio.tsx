@@ -154,6 +154,9 @@ export function MessageStudio(props: {
     close: t`Close`,
     claim: t`Take ticket`,
     transcript: t`Save the conversation`,
+    deskTitle: t`${"{server.name}"} support`,
+    deskFooter: t`Only you and the team see your ticket.`,
+    openedBy: t`Opened by ${"{user}"}`,
   });
   const starts = createMemo(() =>
     templates(props.place, props.kinds, words(), {
@@ -161,6 +164,7 @@ export function MessageStudio(props: {
       buttons: t`Card with buttons`,
       menu: t`Card with a menu`,
       plain: t`Plain`,
+      desk: t`Help desk`,
     }),
   );
 

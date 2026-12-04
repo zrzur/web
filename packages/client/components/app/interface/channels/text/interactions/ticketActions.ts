@@ -2,6 +2,7 @@ import type { Client } from "@zrzur/sdk/solid";
 
 import { saveText, ticketTranscript } from "../../../../../../src/interface/tickets/transcript";
 import type { useModals } from "@revolt/modal";
+import { serverTickets } from "@revolt/app/interface/settings/server/tickets/store";
 
 /** The author of messages the server posts itself (ticket panels, welcomes) */
 export const SYSTEM_AUTHOR = "00000000000000000000000000";
@@ -40,11 +41,21 @@ export async function runTicketAction(
       action === "zt:open"
         ? values?.[0]
         : action.slice("zt:open:".length) || undefined;
-    const types = server.tickets?.types ?? [];
+    // the kinds as the API has them: the app's server model has no questions
+    const types: { id: string; questions?: string[] }[] =
+      serverTickets(client, server)?.types ?? server.tickets?.types ?? [];
     // a server with kinds needs one: a plain "zt:open" button lets the
     // member pick, as the server menu's entry does
     if (!kind && types.length > 1) {
       modals.openModal({ type: "open_ticket", server });
+      return;
+    }
+    // a kind with questions asks them first
+    const chosen = types.find(
+      (type) => type.id === (kind ?? (types.length === 1 ? types[0].id : "")),
+    );
+    if (chosen?.questions?.length) {
+      modals.openModal({ type: "open_ticket", server, kind: chosen.id });
       return;
     }
     const channel = await server.openTicket(

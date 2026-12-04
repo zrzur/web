@@ -36,7 +36,9 @@ import {
   RolesPage,
   SafetyPage,
   SoundboardPage,
+  TicketsPage,
 } from "./server/pages";
+import { serverTickets } from "./server/tickets/store";
 import {
   type PageId,
   pageKeywords,
@@ -196,6 +198,8 @@ const Config: SettingsConfiguration<Server> = {
         return <OverviewPage server={server} />;
       case "features":
         return <FeaturesPage server={server} />;
+      case "tickets":
+        return <TicketsPage server={server} />;
       case "insights":
         // its own loading line while the chunk arrives, so the rest of
         // settings never waits on it
@@ -259,6 +263,12 @@ const Config: SettingsConfiguration<Server> = {
     // people with any settings permission see these pages; without the
     // permission to change them the page is read-only, with the reason
     const anyAccess = () => canOpenServerSettings(server);
+    // a feature's own page shows once it is switched on in Features
+    const client = useClient();
+    const ticketsOn = () =>
+      (serverTickets(client(), server)?.enabled ??
+        server.tickets?.enabled) === true;
+    const lobbyOn = () => server.lobby?.enabled === true;
 
     // Few, full pages, each one click away in the sidebar (owner,
     // 2026-11-27: a page of one block is not a page; the owner's danger
@@ -313,7 +323,19 @@ const Config: SettingsConfiguration<Server> = {
               "features",
               "sliders-horizontal",
               <Trans>Features</Trans>,
-              <Trans>System messages, threads, events and tickets.</Trans>,
+              <Trans>
+                System messages, threads, and switching on events, the lobby
+                and tickets.
+              </Trans>,
+            ),
+            page(
+              "tickets",
+              "ticket",
+              <Trans context="server-settings">Tickets</Trans>,
+              <Trans>
+                Ticket rooms, panels, kinds, the first message and every rule.
+              </Trans>,
+              !ticketsOn(),
             ),
             page(
               "insights",
@@ -394,6 +416,7 @@ const Config: SettingsConfiguration<Server> = {
               "house",
               <Trans context="server-settings">Lobby</Trans>,
               <Trans>What new members see first.</Trans>,
+              !lobbyOn(),
             ),
             page(
               "discovery",

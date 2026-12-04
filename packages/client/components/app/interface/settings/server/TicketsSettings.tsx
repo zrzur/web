@@ -18,17 +18,20 @@ import {
   SettingsSection,
   Text,
   TextField,
-  Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { usePageSaveRegistration } from "./pageSave";
 import { useSaved } from "./savedNotice";
 import { type RawTickets, loadTickets, saveTickets } from "./tickets/api";
+import { TicketRooms } from "./tickets/TicketRooms";
+import { TicketRules } from "./tickets/TicketRules";
+import { keepTickets } from "./tickets/store";
 import { type ComponentBlock, clean } from "./tickets/design";
 import { MessageStudio } from "./tickets/MessageStudio";
 import { TicketPanels } from "./tickets/TicketPanels";
 import { WelcomeEditor } from "./tickets/WelcomeEditor";
+import { KindExtras } from "./tickets/KindExtras";
 
 type DraftType = {
   id: string;
@@ -38,6 +41,10 @@ type DraftType = {
   description: string;
   /** Its own first message; none: the server's */
   welcome?: ComponentBlock[];
+  /** Its own category; empty: the server's */
+  category: string;
+  /** Asked when a member opens one */
+  questions: string[];
 };
 
 type Draft = {
@@ -48,6 +55,14 @@ type Draft = {
   types: DraftType[];
   /** The designed first message of every ticket; none: the plain one */
   welcome?: ComponentBlock[];
+  name_format: string;
+  max_open: number;
+  per_hour: number;
+  open_roles: string[];
+  closed_category: string;
+  log_channel: string;
+  staff_close_only: boolean;
+  no_rating: boolean;
 };
 
 /**
@@ -68,8 +83,18 @@ const draftOf = (server: Server, raw?: RawTickets): Draft => {
       emoji: type.emoji ?? "",
       description: type.description ?? "",
       ...(type.welcome?.length ? { welcome: type.welcome } : {}),
+      category: type.category ?? "",
+      questions: [...(type.questions ?? [])],
     })),
     ...(from?.welcome?.length ? { welcome: from.welcome } : {}),
+    name_format: from?.name_format ?? "",
+    max_open: from?.max_open || 1,
+    per_hour: from?.per_hour || 3,
+    open_roles: [...(from?.open_roles ?? [])],
+    closed_category: from?.closed_category ?? "",
+    log_channel: from?.log_channel ?? "",
+    staff_close_only: from?.staff_close_only ?? false,
+    no_rating: from?.no_rating ?? false,
   };
 };
 
@@ -93,9 +118,9 @@ export function TicketsSettings(props: { server: Server }) {
   const [raw, setRaw] = createSignal<RawTickets>();
   // eslint-disable-next-line solid/reactivity
   const [draft, setDraft] = createSignal(draftOf(props.server));
-  const [tab, setTab] = createSignal<"settings" | "panels" | "welcome">(
-    "settings",
-  );
+  const [tab, setTab] = createSignal<
+    "settings" | "panels" | "welcome" | "rules"
+  >("settings");
 
   const canManage = () => props.server.havePermission("ManageServer");
   // the API's own answer first: it is fresher than the server model
@@ -109,6 +134,7 @@ export function TicketsSettings(props: { server: Server }) {
     const wasClean = !dirty();
     const next = await loadTickets(client(), props.server.id);
     setRaw(next ?? {});
+    keepTickets(props.server.id, next);
     if (wasClean) setDraft(stored());
   }
   onMount(() => {
@@ -125,22 +151,36 @@ export function TicketsSettings(props: { server: Server }) {
   // sight wherever on the page the change was made. Only outside a page
   // with that bar does this part show its own Save.
   const inPageBar = usePageSaveRegistration({
-    dirty: () => on() && canManage() && dirty(),
+    dirty: () => canManage() && dirty(),
     saving: pending,
     // plain words on the bar; the details stay under the section
     error: () => (error() ? errorText(error()) : undefined),
     canSave: typesReady,
     reset: () => setDraft(stored()),
-    save: () => send(true, draft()),
+    save: () => send(on(), draft()),
   });
 
-  async function send(enabled: boolean, values: Draft) {
+  async function send(enabled: boolean, values: Draft, rooms = raw()?.rooms) {
     if (!canManage() || pending()) return;
     setPending(true);
     setError(undefined);
     try {
       await saveTickets(client(), props.server.id, {
         enabled,
+        // rooms are made and let go of on their own; the rest is the draft
+        ...(rooms?.length ? { rooms } : {}),
+        ...(values.name_format.trim()
+          ? { name_format: values.name_format.trim() }
+          : {}),
+        max_open: values.max_open,
+        per_hour: values.per_hour,
+        open_roles: values.open_roles,
+        ...(values.closed_category
+          ? { closed_category: values.closed_category }
+          : {}),
+        ...(values.log_channel ? { log_channel: values.log_channel } : {}),
+        staff_close_only: values.staff_close_only,
+        no_rating: values.no_rating,
         category: values.category || undefined,
         staff_roles: values.staff_roles,
         message: values.message.trim() || undefined,
@@ -154,11 +194,17 @@ export function TicketsSettings(props: { server: Server }) {
             ? { description: type.description.trim() }
             : {}),
           ...(type.welcome?.length ? { welcome: clean(type.welcome) } : {}),
+          ...(type.category ? { category: type.category } : {}),
+          questions: type.questions.map((q) => q.trim()).filter(Boolean),
         })),
         ...(values.welcome?.length ? { welcome: clean(values.welcome) } : {}),
       });
-      setRaw(await loadTickets(client(), props.server.id));
-      setDraft(stored());
+      // a save of the stored settings (rooms) leaves the draft as it is
+      const keepDraft = values !== draft() && dirty();
+      const next = await loadTickets(client(), props.server.id);
+      setRaw(next);
+      keepTickets(props.server.id, next);
+      if (!keepDraft) setDraft(stored());
       saved();
     } catch (err) {
       setError(err);
@@ -202,25 +248,17 @@ export function TicketsSettings(props: { server: Server }) {
 
   return (
     <Column gap="lg">
+      <Show when={!on()}>
+        <Notice>
+          <Icon name="info" size={16} />
+          <Trans>
+            Tickets are switched off: members can't open any. Switch them on
+            in Features.
+          </Trans>
+        </Notice>
+      </Show>
+      <Show when={tab() === "settings" || !canManage()}>
       <SettingsSection>
-        <SettingsRow
-          icon={<Icon name="ticket" size={20} />}
-          title={t`Tickets`}
-          description={t`Members get an "Open a ticket" entry in the server's menu.`}
-          disabled={!canManage() || pending()}
-          onClick={() => void send(!on(), stored())}
-          control={(ids) => (
-            <Toggle
-              checked={on()}
-              disabled={!canManage() || pending()}
-              onChange={() => void send(!on(), stored())}
-              aria-labelledby={ids.labelId}
-              aria-describedby={ids.descriptionId}
-              data-testid="tickets-switch"
-            />
-          )}
-        />
-        <Show when={on()}>
           <SettingsRow
             icon={<Icon name="folder" size={20} />}
             title={t`Category for new tickets`}
@@ -251,10 +289,10 @@ export function TicketsSettings(props: { server: Server }) {
               </SelectWidth>
             )}
           />
-        </Show>
       </SettingsSection>
+      </Show>
 
-      <Show when={on() && canManage()}>
+      <Show when={canManage()}>
         <LineTabs
           aria-label={t`Tickets`}
           ruled
@@ -262,14 +300,35 @@ export function TicketsSettings(props: { server: Server }) {
           onChange={setTab}
           options={[
             { value: "settings", label: t`Settings` },
-            { value: "panels", label: t`Panels` },
+            { value: "panels", label: t`Rooms and panels` },
             { value: "welcome", label: t`First message` },
+            { value: "rules", label: t`Rules` },
           ]}
         />
       </Show>
 
-      <Show when={on() && canManage() && tab() === "panels"}>
+      <Show when={canManage() && tab() === "rules"}>
+        <TicketRules
+          server={props.server}
+          draft={draft()}
+          setDraft={(change) => setDraft(change)}
+        />
+      </Show>
+
+      <Show when={canManage() && tab() === "panels"}>
+        <TicketRooms
+          server={props.server}
+          rooms={raw()?.rooms ?? []}
+          reload={reload}
+          setRooms={async (rooms) => {
+            // the saved settings with these rooms: changes not saved yet
+            // stay in the draft
+            await send(on(), stored(), rooms);
+            await reload();
+          }}
+        />
         <TicketPanels
+          rooms={raw()?.rooms ?? []}
           server={props.server}
           panels={raw()?.panels ?? []}
           kinds={stored().types.map((type) => ({
@@ -285,7 +344,7 @@ export function TicketsSettings(props: { server: Server }) {
         />
       </Show>
 
-      <Show when={on() && canManage() && tab() === "welcome"}>
+      <Show when={canManage() && tab() === "welcome"}>
         <WelcomeEditor
           server={props.server}
           draft={draft()}
@@ -293,7 +352,7 @@ export function TicketsSettings(props: { server: Server }) {
         />
       </Show>
 
-      <Show when={on() && (tab() === "settings" || !canManage())}>
+      <Show when={tab() === "settings" || !canManage()}>
         <SettingsSection
           title={<Trans>Who answers</Trans>}
           description={<Trans>The roles that see and answer tickets.</Trans>}
@@ -426,6 +485,16 @@ export function TicketsSettings(props: { server: Server }) {
                             }),
                         )}
                       </Show>
+                      <KindExtras
+                        server={props.server}
+                        disabled={!canManage()}
+                        category={found()?.category ?? ""}
+                        questions={found()?.questions ?? []}
+                        onCategory={(category) => setType(type.id, { category })}
+                        onQuestions={(questions) =>
+                          setType(type.id, { questions })
+                        }
+                      />
                     </TypeCard>
                   );
                 }}
@@ -448,6 +517,8 @@ export function TicketsSettings(props: { server: Server }) {
                             staff_roles: [],
                             emoji: "",
                             description: "",
+                            category: "",
+                            questions: [],
                           },
                         ],
                       }))
@@ -514,7 +585,7 @@ export function TicketsSettings(props: { server: Server }) {
                 <Button
                   isDisabled={pending() || !typesReady()}
                   data-testid="tickets-save"
-                  onPress={() => void send(true, draft())}
+                  onPress={() => void send(on(), draft())}
                 >
                   <Trans>Save</Trans>
                 </Button>
@@ -762,5 +833,18 @@ const Count = styled("div", {
       color: "var(--z-fg-primary)",
       fontVariantNumeric: "tabular-nums",
     },
+  },
+});
+
+const Notice = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "10px 12px",
+    borderRadius: "8px",
+    background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
+    fontSize: "13px",
+    color: "var(--z-fg-primary)",
   },
 });

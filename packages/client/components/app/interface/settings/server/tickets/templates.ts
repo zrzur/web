@@ -12,6 +12,11 @@ export type TemplateWords = {
   close: string;
   claim: string;
   transcript: string;
+  /** The help desk: a title with the server's name, a line at the end */
+  deskTitle?: string;
+  deskFooter?: string;
+  /** "Opened by {user}" under a ticket's title */
+  openedBy?: string;
 };
 
 export type Template = {
@@ -30,7 +35,13 @@ export function templates(
   place: Place,
   kinds: Kind[],
   words: TemplateWords,
-  names: { card: string; buttons: string; menu: string; plain: string },
+  names: {
+    card: string;
+    buttons: string;
+    menu: string;
+    plain: string;
+    desk?: string;
+  },
 ): Template[] {
   if (place === "panel") {
     const openButtons = (): ComponentBlock => ({
@@ -45,7 +56,50 @@ export function templates(
         }),
       ),
     });
+    // every kind on its own line: what members can open, before they choose
+    const kindLines = kinds
+      .slice(0, 10)
+      .map(
+        (kind) =>
+          `${kind.emoji ? `${kind.emoji} ` : "• "}**${kind.name}**${kind.description ? ` — ${kind.description}` : ""}`,
+      )
+      .join("\n");
+    const desk: Template[] = names.desk
+      ? [
+          {
+            id: "desk",
+            name: names.desk,
+            build: () => [
+              {
+                type: "Container",
+                accent: ACCENT,
+                components: [
+                  { type: "Text", content: `## 🎫 ${words.deskTitle ?? words.panelTitle}` },
+                  { type: "Text", content: words.panelBody },
+                  ...(kindLines
+                    ? ([
+                        { type: "Separator", divider: true, spacing: "Small" },
+                        { type: "Text", content: kindLines },
+                      ] as ComponentBlock[])
+                    : []),
+                  { type: "Separator", divider: true, spacing: "Large" },
+                  kinds.length
+                    ? {
+                        type: "ActionRow",
+                        components: [kindsMenu(kinds, words.panelPick)],
+                      }
+                    : openButtons(),
+                  ...(words.deskFooter
+                    ? ([{ type: "Text", content: `*${words.deskFooter}*` }] as ComponentBlock[])
+                    : []),
+                ],
+              },
+            ],
+          },
+        ]
+      : [];
     return [
+      ...desk,
       {
         id: "menu",
         name: names.menu,
@@ -109,7 +163,57 @@ export function templates(
     claim: words.claim,
     transcript: words.transcript,
   };
+  const ticketDesk: Template[] = names.desk
+    ? [
+        {
+          id: "desk",
+          name: names.desk,
+          build: () => [
+            {
+              type: "Container",
+              accent: ACCENT,
+              components: [
+                { type: "Text", content: `## 🎫 ${words.welcomeTitle}` },
+                ...(words.openedBy
+                  ? ([{ type: "Text", content: `*${words.openedBy}*` }] as ComponentBlock[])
+                  : []),
+                { type: "Separator", divider: true, spacing: "Small" },
+                { type: "Text", content: words.welcomeBody },
+                { type: "Separator", divider: true, spacing: "Large" },
+                {
+                  type: "ActionRow",
+                  components: [
+                    {
+                      type: "Button",
+                      style: "Danger",
+                      label: words.close,
+                      emoji: "🔒",
+                      custom_id: "zt:close",
+                    },
+                    {
+                      type: "Button",
+                      style: "Primary",
+                      label: words.claim,
+                      emoji: "🙋",
+                      custom_id: "zt:claim",
+                    },
+                    {
+                      type: "Button",
+                      style: "Secondary",
+                      label: words.transcript,
+                      emoji: "📄",
+                      custom_id: "zt:transcript",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ]
+    : [];
   return [
+    ...ticketDesk,
     {
       id: "card",
       name: names.card,
