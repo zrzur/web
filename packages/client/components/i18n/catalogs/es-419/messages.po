@@ -25039,3 +25039,11 @@ msgstr ""
 #: components/app/interface/settings/user/IgnoredUsers.tsx
 msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
 msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App settings"
+msgstr ""

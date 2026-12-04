@@ -31,19 +31,15 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import {
   account_circle as MdAccountCircle,
   campaign as MdCampaign,
-  description as MdDescription,
-  download as MdDownload,
   keyboard as MdKeybinds,
   language as MdLanguage,
   logout as MdLogout,
-  memory as MdMemory,
   mic as MdMic,
   notifications as MdNotifications,
   palette as MdPalette,
   rate_review as MdRateReview,
   science as MdScience,
   shield as MdShield,
-  verified_user as MdVerifiedUser,
 } from "@revolt/ui/icons/legacy";
 
 import pkg from "../../../../../../package.json";
@@ -57,6 +53,7 @@ import { adminEntryShown } from "./user/adminEntry";
 import AdvancedSettings from "./user/Advanced";
 import { AppearanceMenu } from "./user/appearance";
 import { BugReportForm } from "./user/badges/BugReportDialog";
+import { BlockedUsers } from "./user/BlockedUsers";
 import { MyBadges } from "./user/badges/MyBadges";
 import { ConnectedApps } from "./user/ConnectedApps";
 import { Connections } from "./user/connections/Connections";
@@ -69,7 +66,7 @@ import Native from "./user/Native";
 import Notifications from "./user/notifications/Notifications";
 import { PluginsPage } from "./user/plugins";
 import { PrivacySettings } from "./user/Privacy";
-import { EditProfile } from "./user/profile";
+import { EditProfile, ServerProfiles } from "./user/profile";
 import {
   ReportsAndStanding,
   SafetyReviewPage,
@@ -123,7 +120,26 @@ const Config: SettingsConfiguration<{ server: Server }> = {
 
     switch (id) {
       case "account":
-        return <MyAccount />;
+      case "sessions":
+        return (
+          <SettingsTabs
+            label={t`My account`}
+            initial={id}
+            tabs={[
+              {
+                id: "account",
+                label: <Trans>Account</Trans>,
+                render: () => <MyAccount />,
+              },
+              {
+                // the devices signed in to this account (sessions)
+                id: "sessions",
+                label: <Trans>Devices</Trans>,
+                render: () => <Sessions />,
+              },
+            ]}
+          />
+        );
       case "appearance":
         return <AppearanceMenu />;
       case "advanced":
@@ -136,6 +152,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           <AdvancedSettings />
         );
       case "profile":
+      case "server-profiles":
       case "badges":
         return (
           <SettingsTabs
@@ -149,6 +166,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 render: () => <EditProfile />,
               },
               {
+                // a nickname or avatar for one server
+                id: "server-profiles",
+                label: <Trans>Server profiles</Trans>,
+                render: () => <ServerProfiles />,
+              },
+              {
                 id: "badges",
                 label: <Trans>Badges</Trans>,
                 render: () => <MyBadges />,
@@ -157,19 +180,75 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           />
         );
       case "privacy":
-        return <PrivacySettings />;
       case "ignored":
-        return <IgnoredUsers />;
-      case "sessions":
-        return <Sessions />;
-      case "connected-apps":
-        return <ConnectedApps />;
-      case "connections":
-        return <Connections />;
-      case "activity":
-        return <ActivitySettings />;
+      case "blocked":
       case "my-data":
-        return <MyData />;
+        // who reaches you and who sees you, the people you keep out
+        // (ignored, blocked) and your data: never on the profile
+        return (
+          <SettingsTabs
+            label={t`Privacy & safety`}
+            initial={id}
+            tabs={[
+              {
+                id: "privacy",
+                label: <Trans>Privacy</Trans>,
+                render: () => <PrivacySettings />,
+              },
+              {
+                id: "ignored",
+                label: <Trans>Ignored</Trans>,
+                render: () => <IgnoredUsers />,
+              },
+              {
+                id: "blocked",
+                label: <Trans>Blocked</Trans>,
+                render: () => <BlockedUsers />,
+              },
+              {
+                id: "my-data",
+                label: <Trans>My data</Trans>,
+                render: () => <MyData />,
+              },
+            ]}
+          />
+        );
+      case "connections":
+      case "activity":
+      case "connected-apps":
+        // what you link to Zrzur: other accounts, what you are doing, apps
+        return (
+          <SettingsTabs
+            label={t`Connections`}
+            initial={
+              id === "activity" && !richPresenceEnabled(useClient()())
+                ? "connections"
+                : id
+            }
+            tabs={[
+              {
+                id: "connections",
+                label: <Trans>Accounts</Trans>,
+                render: () => <Connections />,
+              },
+              // hidden while the server has rich presence off
+              ...(richPresenceEnabled(useClient()())
+                ? [
+                    {
+                      id: "activity" as const,
+                      label: <Trans>Activity</Trans>,
+                      render: () => <ActivitySettings />,
+                    },
+                  ]
+                : []),
+              {
+                id: "connected-apps",
+                label: <Trans>Connected apps</Trans>,
+                render: () => <ConnectedApps />,
+              },
+            ]}
+          />
+        );
       case "language":
         return <LanguageSettings />;
       case "feedback":
@@ -323,133 +402,135 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               </span>
             </Text>
           </Show>
-          <Show when={config.features.legal_links}>
-            {(links) => (
-              <Text class="label">
-                <span
-                  class={css({
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.5em",
-                    opacity: "0.5",
-                    "& a": {
-                      color: "inherit",
-                      textDecoration: "none",
-                      "&:hover": { textDecoration: "underline" },
-                    },
-                  })}
-                >
-                  <Show when={links().terms_of_service}>
-                    <a
-                      href={links().terms_of_service}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Trans>Terms</Trans>
-                    </a>
-                  </Show>
-                  <Show when={links().privacy_policy}>
-                    <a
-                      href={links().privacy_policy}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Trans>Privacy</Trans>
-                    </a>
-                  </Show>
-                  <Show when={links().guidelines}>
-                    <a
-                      href={links().guidelines}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Trans>Guidelines</Trans>
-                    </a>
-                  </Show>
-                </span>
-              </Text>
-            )}
-          </Show>
+          {/* the legal pages, the source code (AGPL) and the notices: small
+              links under the list, not settings pages */}
+          <Text class="label">
+            <span
+              class={css({
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "0.5em",
+                opacity: "0.5",
+                "& a": {
+                  color: "inherit",
+                  textDecoration: "none",
+                  "&:hover": { textDecoration: "underline" },
+                },
+              })}
+            >
+              <Show when={config.features.legal_links}>
+                {(links) => (
+                  <>
+                    <Show when={links().terms_of_service}>
+                      <a
+                        href={links().terms_of_service}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Trans>Terms</Trans>
+                      </a>
+                    </Show>
+                    <Show when={links().privacy_policy}>
+                      <a
+                        href={links().privacy_policy}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Trans>Privacy</Trans>
+                      </a>
+                    </Show>
+                    <Show when={links().guidelines}>
+                      <a
+                        href={links().guidelines}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Trans>Guidelines</Trans>
+                      </a>
+                    </Show>
+                  </>
+                )}
+              </Show>
+              <a
+                href={SOURCE_CODE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="source-code-link"
+              >
+                <Trans>Source code</Trans>
+              </a>
+              <a
+                href={THIRD_PARTY_NOTICES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Trans>Third-party notices</Trans>
+              </a>
+            </span>
+          </Text>
         </Column>
       ),
       entries: [
         {
+          // what is yours: the account, how others see you, who reaches
+          // you, what you link (Discord's order)
           title: <Trans>User settings</Trans>,
           entries: [
             {
               id: "account",
-              icon: <></>,
-              // hidden from the list (the account card links here) but used as the page heading
+              pages: ["sessions"],
+              icon: <Icon name="user" size={20} />,
               title: <Trans>My account</Trans>,
-              hidden: true,
             },
             {
               id: "profile",
+              pages: ["server-profiles", "badges"],
               icon: <MdAccountCircle {...iconSize(20)} />,
               title: <Trans>Profile</Trans>,
             },
             {
-              // who can reach you and who sees what of you
+              // privacy, ignored and blocked people, your data
               id: "privacy",
+              pages: ["ignored", "blocked", "my-data"],
               icon: <Icon name="lock-simple" size={20} />,
-              title: <Trans>Privacy</Trans>,
+              title: <Trans>Privacy & safety</Trans>,
             },
             {
-              // the people you ignore (client/ignored.ts)
-              id: "ignored",
-              icon: <Icon name="eye-slash" size={20} />,
-              title: <Trans>Ignored</Trans>,
-            },
-            {
-              // a tab of Profile
-              id: "badges",
-              icon: <></>,
-              title: <Trans>Profile</Trans>,
-              hidden: true,
-            },
-            {
-              id: "sessions",
-              icon: <MdVerifiedUser {...iconSize(20)} />,
-              title: <Trans>Sessions</Trans>,
-            },
-            {
-              // accounts on other services shown on the profile (Steam)
+              // other accounts (Steam), activity, apps you let in
               id: "connections",
-              // linked accounts: a link, never a game (Activity is next to it)
+              pages: ["activity", "connected-apps"],
               icon: <Icon name="link" size={20} />,
               title: <Trans>Connections</Trans>,
             },
-            {
-              // what you are doing right now (rich presence); hidden while
-              // the server has the feature off
-              id: "activity",
-              // a live pulse: what you are doing now, not a game controller
-              icon: <Icon name="pulse" size={20} />,
-              title: <Trans>Activity</Trans>,
-              hidden: !richPresenceEnabled(client()),
-            },
-            {
-              // apps you let act for you through OAuth2, revoked here
-              id: "connected-apps",
-              icon: <Icon name="key" size={20} />,
-              title: <Trans>Connected apps</Trans>,
-            },
-            {
-              id: "my-data",
-              icon: <MdDownload {...iconSize(20)} />,
-              title: <Trans>My data</Trans>,
-            },
+            // tabs of the pages above: page titles for links to them
+            ...(
+              [
+                ["sessions", <Trans>My account</Trans>],
+                ["server-profiles", <Trans>Profile</Trans>],
+                ["badges", <Trans>Profile</Trans>],
+                ["ignored", <Trans>Privacy & safety</Trans>],
+                ["blocked", <Trans>Privacy & safety</Trans>],
+                ["my-data", <Trans>Privacy & safety</Trans>],
+                ["activity", <Trans>Connections</Trans>],
+                ["connected-apps", <Trans>Connections</Trans>],
+              ] as const
+            ).map(([id, title]) => ({
+              id,
+              icon: <></>,
+              title,
+              hidden: true,
+            })),
           ],
         },
         {
-          // one job per section: subscriptions, building, help
-          title: <Trans>Subscriptions</Trans>,
+          title: <Trans>Billing</Trans>,
           // only when the server offers Feather (test mode included), or
           // when Zrzur gave you something while the store is off
           hidden: !billingAvailable() && !hasGrantsOnly(),
           entries: [
             {
               id: "plus",
+              pages: ["subscriptions"],
               hidden: !billingAvailable() && !hasGrantsOnly(),
               icon: <BadgeMark id="plus" />,
               title: <Trans>Zrzur Feather</Trans>,
@@ -460,6 +541,111 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <></>,
               title: <Trans>Zrzur Feather</Trans>,
               hidden: true,
+            },
+          ],
+        },
+        {
+          // how the app looks, sounds and behaves on this device
+          title: <Trans>App settings</Trans>,
+          entries: [
+            {
+              id: "appearance",
+              icon: <MdPalette {...iconSize(20)} />,
+              title: <Trans>Appearance</Trans>,
+            },
+            {
+              id: "voice",
+              icon: <MdMic {...iconSize(20)} />,
+              title: limits().video ? (
+                <Trans>Voice & Video</Trans>
+              ) : (
+                <Trans>Voice</Trans>
+              ),
+            },
+            {
+              id: "notifications",
+              icon: <MdNotifications {...iconSize(20)} />,
+              title: <Trans>Notifications</Trans>,
+            },
+            {
+              id: "keybinds",
+              // a phone has no keyboard to press them on: the page would
+              // list things that cannot be done there
+              hidden: window.matchMedia?.(
+                "(max-width: 600px) and (pointer: coarse)",
+              ).matches,
+              icon: <MdKeybinds {...iconSize(20)} />,
+              title: <Trans>Keyboard shortcuts</Trans>,
+            },
+            {
+              id: "language",
+              icon: <MdLanguage {...iconSize(20)} />,
+              title: <Trans>Language</Trans>,
+            },
+            {
+              id: "data",
+              icon: <Icon name="cloud-arrow-down" size={20} />,
+              title: <Trans>Save data</Trans>,
+            },
+            {
+              id: "native",
+              hidden: !window.native,
+              icon: <Symbol size={20}>desktop_windows</Symbol>,
+              title: <Trans>Desktop</Trans>,
+            },
+            {
+              id: "advanced",
+              icon: <MdScience {...iconSize(20)} />,
+              title: <Trans>Advanced</Trans>,
+            },
+          ],
+        },
+        {
+          title: <Trans>Help</Trans>,
+          entries: [
+            {
+              id: "support",
+              icon: <Symbol size={20}>headset_mic</Symbol>,
+              title: <Trans>Contact support</Trans>,
+            },
+            {
+              id: "feedback",
+              pages: ["reports"],
+              icon: <MdRateReview {...iconSize(20)} />,
+              title: <Trans>Feedback & reports</Trans>,
+            },
+            {
+              // a tab of Feedback & reports
+              id: "reports",
+              icon: <></>,
+              title: <Trans>Feedback & reports</Trans>,
+              hidden: true,
+            },
+            {
+              // the changelog service is not running yet, so this did
+              // nothing at all: open the blog, where we tell what is new,
+              // in the app's language (owner, 2026-11-13)
+              onClick: async () => {
+                const changelog = await fetchLatestChangelog();
+                if (changelog)
+                  return openModal({ type: "changelog", changelog });
+                window.open(
+                  whatsNewUrl(document.documentElement.lang),
+                  "_blank",
+                  "noopener",
+                );
+              },
+              icon: <MdCampaign {...iconSize(20)} />,
+              title: <Trans>What's New</Trans>,
+            },
+            {
+              id: "safety",
+              icon: <MdShield {...iconSize(20)} />,
+              title: <Trans>Trust & Safety</Trans>,
+              // reviewers only (the API checks every request); hidden with
+              // the other staff tools for now
+              hidden:
+                !STAFF_TOOLS_ENABLED || !safetyAccess(useClient()())?.review,
             },
           ],
         },
@@ -492,148 +678,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           ],
         },
         {
-          title: <Trans>Help & safety</Trans>,
           entries: [
-            {
-              id: "support",
-              icon: <Symbol size={20}>headset_mic</Symbol>,
-              title: <Trans>Contact support</Trans>,
-            },
-            {
-              id: "feedback",
-              icon: <MdRateReview {...iconSize(20)} />,
-              title: <Trans>Feedback & reports</Trans>,
-            },
-            {
-              // a tab of Feedback & reports
-              id: "reports",
-              icon: <></>,
-              title: <Trans>Feedback & reports</Trans>,
-              hidden: true,
-            },
-            {
-              id: "safety",
-              icon: <MdShield {...iconSize(20)} />,
-              title: <Trans>Trust & Safety</Trans>,
-              // reviewers only (the API checks every request); hidden with
-              // the other staff tools for now
-              hidden:
-                !STAFF_TOOLS_ENABLED || !safetyAccess(useClient()())?.review,
-            },
-          ],
-        },
-        {
-          title: <Trans>Client settings</Trans>,
-          entries: [
-            // {
-            //   id: "audio",
-            //   icon: <MdSpeaker {...iconSize(20)} />,
-            //   title: t("app.settings.pages.audio.title"),
-            //   hidden:
-            //     !getController("state").experiments.isEnabled("voice_chat"),
-            // },
-            {
-              id: "voice",
-              icon: <MdMic {...iconSize(20)} />,
-              title: limits().video ? (
-                <Trans>Voice & Video</Trans>
-              ) : (
-                <Trans>Voice</Trans>
-              ),
-            },
-            {
-              id: "appearance",
-              icon: <MdPalette {...iconSize(20)} />,
-              title: <Trans>Appearance</Trans>,
-            },
-            // {
-            //   id: "accessibility",
-            //   icon: <MdAccessibility {...iconSize(20)} />,
-            //   title: t("app.settings.pages.accessibility.title"),
-            // },
-            // {
-            //   id: "plugins",
-            //   icon: <MdExtension {...iconSize(20)} />,
-            //   title: t("app.settings.pages.plugins.title"),
-            //   hidden: !getController("state").experiments.isEnabled("plugins"),
-            // },
-            {
-              id: "notifications",
-              icon: <MdNotifications {...iconSize(20)} />,
-              title: <Trans>Notifications</Trans>,
-            },
-            {
-              id: "data",
-              icon: <Icon name="cloud-arrow-down" size={20} />,
-              title: <Trans>Save data</Trans>,
-            },
-            {
-              id: "keybinds",
-              // a phone has no keyboard to press them on: the page would
-              // list things that cannot be done there
-              hidden: window.matchMedia?.(
-                "(max-width: 600px) and (pointer: coarse)",
-              ).matches,
-              icon: <MdKeybinds {...iconSize(20)} />,
-              title: <Trans>Keyboard shortcuts</Trans>,
-            },
-            {
-              id: "language",
-              icon: <MdLanguage {...iconSize(20)} />,
-              title: <Trans>Language</Trans>,
-            },
-            // {
-            //   id: "sync",
-            //   icon: <MdSync {...iconSize(20)} />,
-            //   title: t("app.settings.pages.sync.title"),
-            // },
-            {
-              id: "native",
-              hidden: !window.native,
-              icon: <Symbol size={20}>desktop_windows</Symbol>,
-              title: <Trans>Desktop</Trans>,
-            },
-            // {
-            //   id: "experiments",
-            //   icon: <MdScience {...iconSize(20)} />,
-            //   title: <Trans>Experiments</Trans>,
-            // },
-          ],
-        },
-        {
-          entries: [
-            {
-              // the changelog service is not running yet, so this did
-              // nothing at all: open the blog, where we tell what is new,
-              // in the app's language (owner, 2026-11-13)
-              onClick: async () => {
-                const changelog = await fetchLatestChangelog();
-                if (changelog)
-                  return openModal({ type: "changelog", changelog });
-                window.open(
-                  whatsNewUrl(document.documentElement.lang),
-                  "_blank",
-                  "noopener",
-                );
-              },
-              icon: <MdCampaign {...iconSize(20)} />,
-              title: <Trans>What's New</Trans>,
-            },
-            {
-              href: SOURCE_CODE_URL,
-              icon: <MdMemory {...iconSize(20)} />,
-              title: <Trans>Source code</Trans>,
-            },
-            {
-              href: THIRD_PARTY_NOTICES_URL,
-              icon: <MdDescription {...iconSize(20)} />,
-              title: <Trans>Third-party notices</Trans>,
-            },
-            {
-              id: "advanced",
-              icon: <MdScience {...iconSize(20)} />,
-              title: <Trans>Advanced</Trans>,
-            },
             {
               id: "logout",
               icon: (

@@ -2809,9 +2809,10 @@ msgstr "Cuenta suspendida"
 msgid "Account, privacy, appearance and more"
 msgstr "Cuenta, privacidad, apariencia y más"
 
+#: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/overviewView.tsx
 msgid "Accounts"
-msgstr ""
+msgstr "Cuentas"
 
 #: src/interface/admin/dataView.tsx
 msgid "Accounts (sign-in)"
@@ -5567,7 +5568,7 @@ msgstr "Subidas más grandes, mensajes más largos, transmisiones más nítidas 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
 msgid "Billing"
-msgstr ""
+msgstr "Facturación"
 
 #: src/interface/admin/parts.tsx
 msgid "Billing Agent"
@@ -39945,3 +39946,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr "Privacidad y seguridad"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App settings"
+msgstr "Ajustes de la aplicación"

@@ -41637,3 +41637,11 @@ msgstr "Du hast schon ein offenes Ticket: Hier ist es. Schließe es, um ein neue
 #: components/i18n/errors.tsx
 msgid "You already have an open ticket. Close it before you open another."
 msgstr "Du hast schon ein offenes Ticket. Schließe es, bevor du ein weiteres öffnest."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr "Privatsphäre & Schutz"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "App settings"
+msgstr "App-Einstellungen"

@@ -66,6 +66,12 @@ export type SettingsEntry = {
 
   hidden?: boolean;
 
+  /**
+   * Other page ids shown inside this entry (its tabs): the entry stays lit
+   * while one of them is open
+   */
+  pages?: string[];
+
   icon: JSX.Element;
   title: JSX.Element;
 
