@@ -1,7 +1,7 @@
-import { For, Show, createMemo, createSignal } from "solid-js";
+import { For, Show, createMemo, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
-import type { Channel, Server, TicketType } from "@zrzur/sdk/solid";
+import type { Channel, Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -12,6 +12,7 @@ import {
   Button,
   Column,
   FloatingSelect,
+  LineTabs,
   MenuItem,
   SettingsRow,
   SettingsSection,
@@ -23,28 +24,56 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { usePageSaveRegistration } from "./pageSave";
 import { useSaved } from "./savedNotice";
+import { type RawTickets, loadTickets, saveTickets } from "./tickets/api";
+import { type ComponentBlock, clean } from "./tickets/design";
+import { MessageStudio } from "./tickets/MessageStudio";
+import { TicketPanels } from "./tickets/TicketPanels";
+import { WelcomeEditor } from "./tickets/WelcomeEditor";
+
+type DraftType = {
+  id: string;
+  name: string;
+  staff_roles: string[];
+  emoji: string;
+  description: string;
+  /** Its own first message; none: the server's */
+  welcome?: ComponentBlock[];
+};
 
 type Draft = {
   category: string;
   staff_roles: string[];
   message: string;
   label: string;
-  types: Required<TicketType>[];
+  types: DraftType[];
+  /** The designed first message of every ticket; none: the plain one */
+  welcome?: ComponentBlock[];
 };
 
-const draftOf = (server: Server): Draft => ({
-  category: server.tickets?.category ?? "",
-  staff_roles: [...(server.tickets?.staff_roles ?? [])],
-  message: server.tickets?.message ?? "",
-  label: server.tickets?.label ?? "",
-  types: (server.tickets?.types ?? []).map((type) => ({
-    id: type.id,
-    name: type.name,
-    staff_roles: [...(type.staff_roles ?? [])],
-  })),
-});
+/**
+ * What is saved, from the API's own answer when there is one: the app's
+ * server model does not keep the kinds' emoji and words or the designs yet
+ */
+const draftOf = (server: Server, raw?: RawTickets): Draft => {
+  const from = raw ?? (server.tickets as RawTickets | undefined);
+  return {
+    category: from?.category ?? "",
+    staff_roles: [...(from?.staff_roles ?? [])],
+    message: from?.message ?? "",
+    label: from?.label ?? "",
+    types: (from?.types ?? []).map((type) => ({
+      id: type.id,
+      name: type.name,
+      staff_roles: [...(type.staff_roles ?? [])],
+      emoji: type.emoji ?? "",
+      description: type.description ?? "",
+      ...(type.welcome?.length ? { welcome: type.welcome } : {}),
+    })),
+    ...(from?.welcome?.length ? { welcome: from.welcome } : {}),
+  };
+};
 
-const MAX_TYPES = 5;
+const MAX_TYPES = 25;
 const newId = () =>
   Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
@@ -58,14 +87,33 @@ export function TicketsSettings(props: { server: Server }) {
   const { t } = useLingui();
   const saved = useSaved();
   const errorText = useError();
+  const client = useClient();
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
+  const [raw, setRaw] = createSignal<RawTickets>();
   // eslint-disable-next-line solid/reactivity
   const [draft, setDraft] = createSignal(draftOf(props.server));
+  const [tab, setTab] = createSignal<"settings" | "panels" | "welcome">(
+    "settings",
+  );
 
   const canManage = () => props.server.havePermission("ManageServer");
-  const on = () => props.server.tickets?.enabled === true;
-  const stored = () => draftOf(props.server);
+  // the API's own answer first: it is fresher than the server model
+  const on = () =>
+    (raw()?.enabled ?? props.server.tickets?.enabled) === true;
+  const stored = () => draftOf(props.server, raw());
+
+  /** The saved settings as the API has them, the draft following along
+   * where nothing was changed yet */
+  async function reload() {
+    const wasClean = !dirty();
+    const next = await loadTickets(client(), props.server.id);
+    setRaw(next ?? {});
+    if (wasClean) setDraft(stored());
+  }
+  onMount(() => {
+    if (canManage()) void reload().catch(setError);
+  });
   const dirty = () => JSON.stringify(draft()) !== JSON.stringify(stored());
   const typeIds = createMemo(() => draft().types.map((type) => type.id), [], {
     equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
@@ -91,20 +139,26 @@ export function TicketsSettings(props: { server: Server }) {
     setPending(true);
     setError(undefined);
     try {
-      await props.server.edit({
-        tickets: {
-          enabled,
-          category: values.category || undefined,
-          staff_roles: values.staff_roles,
-          message: values.message.trim() || undefined,
-          label: values.label.trim() || undefined,
-          types: values.types.map((type) => ({
-            ...type,
-            name: type.name.trim(),
-          })),
-        },
+      await saveTickets(client(), props.server.id, {
+        enabled,
+        category: values.category || undefined,
+        staff_roles: values.staff_roles,
+        message: values.message.trim() || undefined,
+        label: values.label.trim() || undefined,
+        types: values.types.map((type) => ({
+          id: type.id,
+          name: type.name.trim(),
+          staff_roles: type.staff_roles,
+          ...(type.emoji.trim() ? { emoji: type.emoji.trim() } : {}),
+          ...(type.description.trim()
+            ? { description: type.description.trim() }
+            : {}),
+          ...(type.welcome?.length ? { welcome: clean(type.welcome) } : {}),
+        })),
+        ...(values.welcome?.length ? { welcome: clean(values.welcome) } : {}),
       });
-      setDraft(draftOf(props.server));
+      setRaw(await loadTickets(client(), props.server.id));
+      setDraft(stored());
       saved();
     } catch (err) {
       setError(err);
@@ -120,7 +174,7 @@ export function TicketsSettings(props: { server: Server }) {
         ? [...list, id]
         : list;
 
-  const setType = (id: string, change: Partial<Required<TicketType>>) =>
+  const setType = (id: string, change: Partial<DraftType>) =>
     setDraft((now) => ({
       ...now,
       types: now.types.map((type) =>
@@ -200,7 +254,46 @@ export function TicketsSettings(props: { server: Server }) {
         </Show>
       </SettingsSection>
 
-      <Show when={on()}>
+      <Show when={on() && canManage()}>
+        <LineTabs
+          aria-label={t`Tickets`}
+          ruled
+          value={tab()}
+          onChange={setTab}
+          options={[
+            { value: "settings", label: t`Settings` },
+            { value: "panels", label: t`Panels` },
+            { value: "welcome", label: t`First message` },
+          ]}
+        />
+      </Show>
+
+      <Show when={on() && canManage() && tab() === "panels"}>
+        <TicketPanels
+          server={props.server}
+          panels={raw()?.panels ?? []}
+          kinds={stored().types.map((type) => ({
+            id: type.id,
+            name: type.name,
+            emoji: type.emoji || undefined,
+            description: type.description || undefined,
+          }))}
+          kindsUnsaved={
+            JSON.stringify(draft().types) !== JSON.stringify(stored().types)
+          }
+          reload={reload}
+        />
+      </Show>
+
+      <Show when={on() && canManage() && tab() === "welcome"}>
+        <WelcomeEditor
+          server={props.server}
+          draft={draft()}
+          setDraft={(change) => setDraft(change)}
+        />
+      </Show>
+
+      <Show when={on() && (tab() === "settings" || !canManage())}>
         <SettingsSection
           title={<Trans>Who answers</Trans>}
           description={<Trans>The roles that see and answer tickets.</Trans>}
@@ -247,18 +340,35 @@ export function TicketsSettings(props: { server: Server }) {
                   and the field being typed in loses the cursor */}
               <For each={typeIds()}>
                 {(typeId, index) => {
+                  const found = () =>
+                    draft().types.find((one) => one.id === typeId);
                   const type = {
                     id: typeId,
                     get name() {
-                      return (
-                        draft().types.find((one) => one.id === typeId)?.name ??
-                        ""
-                      );
+                      return found()?.name ?? "";
+                    },
+                    get emoji() {
+                      return found()?.emoji ?? "";
+                    },
+                    get description() {
+                      return found()?.description ?? "";
                     },
                   };
                   return (
                     <TypeCard data-testid={`tickets-type-${index()}`}>
                       <TypeHead>
+                        <EmojiBox>
+                          <TextField
+                            label={t`Emoji`}
+                            maxlength={32}
+                            disabled={!canManage()}
+                            value={type.emoji}
+                            placeholder="🎫"
+                            onInput={(e) =>
+                              setType(type.id, { emoji: e.currentTarget.value })
+                            }
+                          />
+                        </EmojiBox>
                         <TextField
                           label={t`Name`}
                           maxlength={32}
@@ -286,6 +396,18 @@ export function TicketsSettings(props: { server: Server }) {
                           <Icon name="trash" size={18} />
                         </RemoveType>
                       </TypeHead>
+                      <TextField
+                        label={t`Line under it in a menu (optional)`}
+                        maxlength={100}
+                        disabled={!canManage()}
+                        value={type.description}
+                        placeholder={t`Questions, problems with your account…`}
+                        onInput={(e) =>
+                          setType(type.id, {
+                            description: e.currentTarget.value,
+                          })
+                        }
+                      />
                       <Show when={props.server.orderedRoles.length}>
                         <FieldLabel>
                           <Trans>Answered by (none: the roles above)</Trans>
@@ -320,7 +442,13 @@ export function TicketsSettings(props: { server: Server }) {
                         ...now,
                         types: [
                           ...now.types,
-                          { id: newId(), name: "", staff_roles: [] },
+                          {
+                            id: newId(),
+                            name: "",
+                            staff_roles: [],
+                            emoji: "",
+                            description: "",
+                          },
                         ],
                       }))
                     }
@@ -578,9 +706,11 @@ const TypeHead = styled("div", {
     display: "flex",
     alignItems: "flex-end",
     gap: "8px",
-    "& > :first-child": { flex: 1, minWidth: 0 },
+    "& > :nth-child(2)": { flex: 1, minWidth: 0 },
   },
 });
+
+const EmojiBox = styled("div", { base: { width: "80px", flexShrink: 0 } });
 
 const RemoveType = styled("button", {
   base: {

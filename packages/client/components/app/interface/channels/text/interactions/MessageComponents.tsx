@@ -34,6 +34,7 @@ import { useInteractionErrorText } from "./errorText";
 import { Gallery, Thumbnail, Veil } from "./MediaBlocks";
 import { type Restriction, restrictionAllows } from "./restriction";
 import { interactionState, useComponent } from "./store";
+import { SYSTEM_AUTHOR, isTicketAction, runTicketAction } from "./ticketActions";
 import type {
   ButtonStyle,
   ChannelKind,
@@ -52,6 +53,8 @@ type Props = {
   /** Files of the same message, which blocks may show in place */
   attachments?: File[];
   message?: Message;
+  /** Drawn in an editor: shown as the real thing, nothing happens on use */
+  preview?: boolean;
 };
 
 type Context = Omit<Props, "blocks">;
@@ -182,6 +185,10 @@ function BlockView(props: { block: ComponentBlock; context: Context }) {
       channelId={props.context.channelId}
       messageId={props.context.messageId}
       serverId={props.context.serverId}
+      preview={props.context.preview}
+      // the server's own message (a ticket panel or welcome): its ticket
+      // buttons work in the app itself, no bot is asked
+      native={props.context.message?.authorId === SYSTEM_AUTHOR}
     />
   );
 
@@ -286,10 +293,13 @@ function ComponentView(props: {
   channelId: string;
   messageId: string;
   serverId?: string;
+  preview?: boolean;
+  native?: boolean;
 }) {
   const client = useClient();
   const state = useState();
-  const { openModal } = useModals();
+  const modals = useModals();
+  const { openModal } = modals;
   const { t } = useLingui();
   // drawn outside the app's router (a preview), our links open as links
   let navigate: ((path: string) => void) | undefined;
@@ -341,14 +351,34 @@ function ComponentView(props: {
     openModal({ type: "link_warning", url, display: url.toString() });
   }
 
+  const [nativeBusy, setNativeBusy] = createSignal(false);
   const busy = () =>
-    "custom_id" in props.component &&
+    nativeBusy() ||
+    ("custom_id" in props.component &&
     !!props.component.custom_id &&
-    !!interactionState.busy[`${props.messageId}:${props.component.custom_id}`];
+    !!interactionState.busy[`${props.messageId}:${props.component.custom_id}`]);
 
   const use = (values?: string[]) => {
     const customId = (props.component as { custom_id?: string }).custom_id;
-    if (!customId) return;
+    if (!customId || props.preview) return;
+    if (props.native && props.serverId && isTicketAction(customId)) {
+      if (nativeBusy()) return;
+      setNativeBusy(true);
+      runTicketAction(
+        {
+          client: client(),
+          serverId: props.serverId,
+          channelId: props.channelId,
+          navigate,
+          modals,
+        },
+        customId,
+        values,
+      )
+        .catch((error) => modals.showError(error))
+        .finally(() => setNativeBusy(false));
+      return;
+    }
     useComponent(
       client(),
       props.channelId,
