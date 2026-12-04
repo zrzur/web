@@ -49,8 +49,10 @@ function catalog(lang: "ar" | "de") {
 }
 
 describe("translation files", () => {
+  // more-*.json give the same English keys in French, Spanish, Russian and
+  // Chinese (scripts/more-languages.mjs): they are not Arabic or German meanings
   const files = readdirSync(dir)
-    .filter((file) => file.endsWith(".json"))
+    .filter((file) => file.endsWith(".json") && !file.startsWith("more-"))
     .sort();
   const checked = files.filter((file) => dated(file) >= FIRST_CHECKED);
 
@@ -76,6 +78,14 @@ describe("translation files", () => {
   it("the catalogs say what the newest files say", () => {
     const ar = catalog("ar");
     const de = catalog("de");
+    const obsolete = new Set(
+      [
+        ...readFileSync(
+          join(__dirname, "catalogs/ar/messages.po"),
+          "utf8",
+        ).matchAll(/^#~ msgid "(.*)"$/gm),
+      ].map((match) => match[1].replace(/\\"/g, '"')),
+    );
     const problems: string[] = [];
     for (const file of checked) {
       const data = JSON.parse(readFileSync(join(dir, file), "utf8")) as Record<
@@ -83,6 +93,8 @@ describe("translation files", () => {
         [string, string]
       >;
       for (const [key, [arText, deText]] of Object.entries(data)) {
+        // a string the app no longer has is only kept as obsolete (#~)
+        if (!ar.has(key) && !de.has(key) && obsolete.has(key)) continue;
         if (ar.get(key) !== arText) problems.push(`ar ${key}`);
         if (de.get(key) !== deText) problems.push(`de ${key}`);
       }

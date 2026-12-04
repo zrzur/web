@@ -1,86 +1,334 @@
 {
-  "(deleted channel)": ["(قناة محذوفة)", "(gelöschter Kanal)"],
-  "(no name)": ["(بلا اسم)", "(ohne Namen)"],
-  "{0} of {1} characters": ["{0} من {1} حرف", "{0} von {1} Zeichen"],
-  "{0} of {1} parts used": ["{0} من {1} قطعة مستخدمة", "{0} von {1} Bausteinen belegt"],
-  "{0} of {1} rows of controls": ["{0} من {1} صفوف أزرار وقوائم", "{0} von {1} Zeilen mit Bedienelementen"],
-  "A button beside it instead of a picture": ["زر بجانبه بدل الصورة", "Daneben eine Schaltfläche statt eines Bildes"],
-  "A designed message": ["رسالة مصمَّمة", "Eine gestaltete Nachricht"],
-  "A link button needs an address starting with https://": ["زر الرابط يحتاج عنوانًا يبدأ بـ https://", "Eine Link-Schaltfläche braucht eine Adresse, die mit https:// beginnt"],
-  "A menu or row of buttons is empty.": ["قائمة أو صف أزرار فارغ.", "Ein Menü oder eine Schaltflächenzeile ist leer."],
-  "A message holds one menu.": ["الرسالة تحمل قائمة واحدة فقط.", "Eine Nachricht hat höchstens ein Menü."],
-  "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket.": ["اللوحة رسالة ينشرها السيرفر في قناة، أنت تصممها، فيها أزرار أو قائمة تفتح تذكرة.", "Ein Panel ist eine Nachricht, die der Server in einem Kanal postet – von dir gestaltet, mit Schaltflächen oder einem Menü, die ein Ticket öffnen."],
-  "A picture block needs at least one picture address.": ["قطعة الصور تحتاج عنوان صورة واحدة على الأقل.", "Ein Bildbaustein braucht mindestens eine Bildadresse."],
-  "A text block is empty.": ["قطعة نص فارغة.", "Ein Textbaustein ist leer."],
-  "Add a block or start from a template.": ["أضف قطعة أو ابدأ من قالب.", "Füge einen Baustein hinzu oder beginne mit einer Vorlage."],
-  "Add a button or a menu that opens a ticket.": ["أضف زرًا أو قائمة تفتح تذكرة.", "Füge eine Schaltfläche oder ein Menü hinzu, das ein Ticket öffnet."],
-  "Add a picture": ["أضف صورة", "Bild hinzufügen"],
-  "Add at least one block.": ["أضف قطعة واحدة على الأقل.", "Füge mindestens einen Baustein hinzu."],
-  "As members will see it": ["كما سيراها الأعضاء", "So sehen es die Mitglieder"],
-  "Button {0}": ["الزر {0}", "Schaltfläche {0}"],
-  "Card with a menu": ["بطاقة مع قائمة", "Karte mit Menü"],
-  "Card with buttons": ["بطاقة مع أزرار", "Karte mit Schaltflächen"],
-  "Channel to post it in": ["القناة التي تُنشر فيها", "Kanal, in dem es erscheint"],
-  "Choices (each does that action in the ticket)": ["الخيارات (كل خيار ينفّذ هذا الإجراء في التذكرة)", "Auswahl (jede führt diese Aktion im Ticket aus)"],
-  "Choices (each opens a ticket of that kind)": ["الخيارات (كل خيار يفتح تذكرة من هذا النوع)", "Auswahl (jede öffnet ein Ticket dieser Art)"],
-  "Choose what it is about and a private channel opens between you and our team.": ["اختر موضوعها وتُفتح قناة خاصة بينك وبين فريقنا.", "Wähle, worum es geht, und ein privater Kanal zwischen dir und unserem Team öffnet sich."],
-  "Colour of the strip": ["لون الشريط", "Farbe des Streifens"],
-  "Colour strip": ["شريط ملوّن", "Farbstreifen"],
-  "Delete “{0}” and its message in #{1}? Open tickets stay.": ["حذف «{0}» ورسالتها في #{1}؟ التذاكر المفتوحة تبقى.", "„{0}“ und seine Nachricht in #{1} löschen? Offene Tickets bleiben."],
-  "Delete panel": ["حذف اللوحة", "Panel löschen"],
-  "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used.": ["صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات.", "Gestalte, was der Server schreibt, wenn ein Ticket geöffnet wird. Ohne Gestaltung wird die einfache Nachricht aus den Einstellungen verwendet."],
-  "Edit panel": ["تعديل اللوحة", "Panel bearbeiten"],
-  "Every button needs words or an emoji.": ["كل زر يحتاج كلامًا أو إيموجي.", "Jede Schaltfläche braucht Text oder ein Emoji."],
-  "Every ticket": ["كل التذاكر", "Jedes Ticket"],
-  "Fill in when sent (click, then it goes where you type):": ["يُملأ عند الإرسال (اضغط، فيوضع حيث تكتب):", "Wird beim Senden ausgefüllt (klicken, dann landet es dort, wo du tippst):"],
-  "First message": ["أول رسالة", "Erste Nachricht"],
-  "For": ["لـ", "Für"],
-  "Green": ["أخضر", "Grün"],
-  "Grey": ["رمادي", "Grau"],
-  "Its own message": ["رسالة خاصة به", "Eigene Nachricht"],
-  "Large space": ["مسافة كبيرة", "Großer Abstand"],
-  "Line": ["خط", "Linie"],
-  "Line under it (optional)": ["سطر تحته (اختياري)", "Zeile darunter (optional)"],
-  "Line under it in a menu (optional)": ["سطر تحته في القائمة (اختياري)", "Zeile darunter im Menü (optional)"],
-  "Main": ["أساسي", "Haupt"],
-  "Menu": ["قائمة", "Menü"],
-  "Name (only managers see it)": ["الاسم (يراه المدراء فقط)", "Name (nur für Verwalter sichtbar)"],
-  "Need help?": ["تحتاج مساعدة؟", "Brauchst du Hilfe?"],
-  "New panel": ["لوحة جديدة", "Neues Panel"],
-  "No panels yet.": ["لا توجد لوحات بعد.", "Noch keine Panels."],
-  "Off: the plain message from Settings.": ["إيقاف: الرسالة العادية من الإعدادات.", "Aus: die einfache Nachricht aus den Einstellungen."],
-  "Off: tickets of this kind get the message for every ticket.": ["إيقاف: تذاكر هذا النوع تأخذ رسالة كل التذاكر.", "Aus: Tickets dieser Art bekommen die Nachricht für jedes Ticket."],
-  "Open a ticket (member picks)": ["فتح تذكرة (العضو يختار النوع)", "Ticket öffnen (Mitglied wählt)"],
-  "Open a website": ["فتح موقع", "Website öffnen"],
-  "Open: {0}": ["فتح: {0}", "Öffnen: {0}"],
-  "Panels": ["اللوحات", "Panels"],
-  "Picture address": ["عنوان الصورة", "Bildadresse"],
-  "Picture beside it (address, optional)": ["صورة بجانبه (عنوان، اختياري)", "Bild daneben (Adresse, optional)"],
-  "Pictures": ["صور", "Bilder"],
-  "Pictures are shown from their address: use an https link to an image (png, jpg, gif, webp).": ["تُعرض الصور من عنوانها: استخدم رابط https لصورة (png أو jpg أو gif أو webp).", "Bilder werden über ihre Adresse angezeigt: Nutze einen https-Link zu einem Bild (png, jpg, gif, webp)."],
-  "Plain": ["بسيطة", "Schlicht"],
-  "Plain text above (optional, mentions work here)": ["نص عادي فوقها (اختياري، الإشارات تعمل هنا)", "Einfacher Text darüber (optional, Erwähnungen funktionieren hier)"],
-  "Post the panel": ["انشر اللوحة", "Panel posten"],
-  "Questions, problems with your account…": ["أسئلة، مشاكل في حسابك…", "Fragen, Probleme mit deinem Konto …"],
-  "Red": ["أحمر", "Rot"],
-  "Redo": ["إعادة", "Wiederholen"],
-  "Save and update the message": ["احفظ وحدّث الرسالة", "Speichern und Nachricht aktualisieren"],
-  "Save your kinds of ticket first: a panel opens the kinds the server has saved.": ["احفظ أنواع التذاكر أولًا: اللوحة تفتح الأنواع المحفوظة في السيرفر.", "Speichere zuerst deine Ticket-Arten: Ein Panel öffnet die Arten, die der Server gespeichert hat."],
-  "Show a line": ["أظهر خطًا", "Linie anzeigen"],
-  "Small space": ["مسافة صغيرة", "Kleiner Abstand"],
-  "Space": ["المسافة", "Abstand"],
-  "Start from a template…": ["ابدأ من قالب…", "Mit einer Vorlage beginnen …"],
-  "Text and picture": ["نص وصورة", "Text und Bild"],
-  "Text block": ["نص", "Text"],
-  "Ticket {0}": ["التذكرة {0}", "Ticket {0}"],
-  "Ticket actions": ["إجراءات التذكرة", "Ticket-Aktionen"],
-  "Too many blocks: at most 40, and 5 rows of buttons or menus.": ["قطع كثيرة جدًا: 40 كحد أقصى، و5 صفوف أزرار أو قوائم.", "Zu viele Bausteine: höchstens 40 und 5 Zeilen mit Schaltflächen oder Menüs."],
-  "Too much text for one message.": ["نص كثير جدًا لرسالة واحدة.", "Zu viel Text für eine Nachricht."],
-  "Website address": ["عنوان الموقع", "Website-Adresse"],
-  "Welcome {0}! Tell us what you need and the team will answer here.": ["أهلًا {0}! أخبرنا بما تحتاجه وسيرد الفريق هنا.", "Willkommen {0}! Sag uns, was du brauchst, und das Team antwortet hier."],
-  "What it does": ["ماذا يفعل", "Was sie tut"],
-  "Words": ["الكلام", "Text"],
-  "Words in the closed menu": ["الكلام في القائمة وهي مغلقة", "Text im geschlossenen Menü"],
-  "Words on the button": ["الكلام على الزر", "Text auf der Schaltfläche"],
-  "Write here": ["اكتب هنا", "Hier schreiben"]
+  "(deleted channel)": [
+    "(قناة محذوفة)",
+    "(gelöschter Kanal)"
+  ],
+  "(no name)": [
+    "(بلا اسم)",
+    "(ohne Namen)"
+  ],
+  "{0} of {1} characters": [
+    "{0} من {1} حرف",
+    "{0} von {1} Zeichen"
+  ],
+  "{0} of {1} parts used": [
+    "{0} من {1} قطعة مستخدمة",
+    "{0} von {1} Bausteinen belegt"
+  ],
+  "{0} of {1} rows of controls": [
+    "{0} من {1} صفوف أزرار وقوائم",
+    "{0} von {1} Zeilen mit Bedienelementen"
+  ],
+  "A button beside it instead of a picture": [
+    "زر بجانبه بدل الصورة",
+    "Daneben eine Schaltfläche statt eines Bildes"
+  ],
+  "A designed message": [
+    "رسالة مصمَّمة",
+    "Eine gestaltete Nachricht"
+  ],
+  "A link button needs an address starting with https://": [
+    "زر الرابط يحتاج عنوانًا يبدأ بـ https://",
+    "Eine Link-Schaltfläche braucht eine Adresse, die mit https:// beginnt"
+  ],
+  "A menu or row of buttons is empty.": [
+    "قائمة أو صف أزرار فارغ.",
+    "Ein Menü oder eine Schaltflächenzeile ist leer."
+  ],
+  "A message holds one menu.": [
+    "الرسالة تحمل قائمة واحدة فقط.",
+    "Eine Nachricht hat höchstens ein Menü."
+  ],
+  "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket.": [
+    "اللوحة رسالة ينشرها السيرفر في قناة، أنت تصممها، فيها أزرار أو قائمة تفتح تذكرة.",
+    "Ein Panel ist eine Nachricht, die der Server in einem Kanal postet – von dir gestaltet, mit Schaltflächen oder einem Menü, die ein Ticket öffnen."
+  ],
+  "A picture block needs at least one picture address.": [
+    "قطعة الصور تحتاج عنوان صورة واحدة على الأقل.",
+    "Ein Bildbaustein braucht mindestens eine Bildadresse."
+  ],
+  "A text block is empty.": [
+    "قطعة نص فارغة.",
+    "Ein Textbaustein ist leer."
+  ],
+  "Add a block or start from a template.": [
+    "أضف قطعة أو ابدأ من قالب.",
+    "Füge einen Baustein hinzu oder beginne mit einer Vorlage."
+  ],
+  "Add a button or a menu that opens a ticket.": [
+    "أضف زرًا أو قائمة تفتح تذكرة.",
+    "Füge eine Schaltfläche oder ein Menü hinzu, das ein Ticket öffnet."
+  ],
+  "Add a picture": [
+    "أضف صورة",
+    "Bild hinzufügen"
+  ],
+  "Add at least one block.": [
+    "أضف قطعة واحدة على الأقل.",
+    "Füge mindestens einen Baustein hinzu."
+  ],
+  "As members will see it": [
+    "كما سيراها الأعضاء",
+    "So sehen es die Mitglieder"
+  ],
+  "Button {0}": [
+    "الزر {0}",
+    "Schaltfläche {0}"
+  ],
+  "Card with a menu": [
+    "بطاقة مع قائمة",
+    "Karte mit Menü"
+  ],
+  "Card with buttons": [
+    "بطاقة مع أزرار",
+    "Karte mit Schaltflächen"
+  ],
+  "Channel to post it in": [
+    "القناة التي تُنشر فيها",
+    "Kanal, in dem es erscheint"
+  ],
+  "Choices (each does that action in the ticket)": [
+    "الخيارات (كل خيار ينفّذ هذا الإجراء في التذكرة)",
+    "Auswahl (jede führt diese Aktion im Ticket aus)"
+  ],
+  "Choices (each opens a ticket of that kind)": [
+    "الخيارات (كل خيار يفتح تذكرة من هذا النوع)",
+    "Auswahl (jede öffnet ein Ticket dieser Art)"
+  ],
+  "Choose what it is about and a private channel opens between you and our team.": [
+    "اختر موضوعها وتُفتح قناة خاصة بينك وبين فريقنا.",
+    "Wähle, worum es geht, und ein privater Kanal zwischen dir und unserem Team öffnet sich."
+  ],
+  "Colour of the strip": [
+    "لون الشريط",
+    "Farbe des Streifens"
+  ],
+  "Colour strip": [
+    "شريط ملوّن",
+    "Farbstreifen"
+  ],
+  "Delete “{0}” and its message in #{1}? Open tickets stay.": [
+    "حذف «{0}» ورسالتها في #{1}؟ التذاكر المفتوحة تبقى.",
+    "„{0}“ und seine Nachricht in #{1} löschen? Offene Tickets bleiben."
+  ],
+  "Delete panel": [
+    "حذف اللوحة",
+    "Panel löschen"
+  ],
+  "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used.": [
+    "صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات.",
+    "Gestalte, was der Server schreibt, wenn ein Ticket geöffnet wird. Ohne Gestaltung wird die einfache Nachricht aus den Einstellungen verwendet."
+  ],
+  "Edit panel": [
+    "تعديل اللوحة",
+    "Panel bearbeiten"
+  ],
+  "Every button needs words or an emoji.": [
+    "كل زر يحتاج كلامًا أو إيموجي.",
+    "Jede Schaltfläche braucht Text oder ein Emoji."
+  ],
+  "Every ticket": [
+    "كل التذاكر",
+    "Jedes Ticket"
+  ],
+  "Fill in when sent (click, then it goes where you type):": [
+    "يُملأ عند الإرسال (اضغط، فيوضع حيث تكتب):",
+    "Wird beim Senden ausgefüllt (klicken, dann landet es dort, wo du tippst):"
+  ],
+  "First message": [
+    "أول رسالة",
+    "Erste Nachricht"
+  ],
+  "For": [
+    "لـ",
+    "Für"
+  ],
+  "Green": [
+    "أخضر",
+    "Grün"
+  ],
+  "Grey": [
+    "رمادي",
+    "Grau"
+  ],
+  "Its own message": [
+    "رسالة خاصة به",
+    "Eigene Nachricht"
+  ],
+  "Large space": [
+    "مسافة كبيرة",
+    "Großer Abstand"
+  ],
+  "Line": [
+    "خط",
+    "Linie"
+  ],
+  "Line under it (optional)": [
+    "سطر تحته (اختياري)",
+    "Zeile darunter (optional)"
+  ],
+  "Line under it in a menu (optional)": [
+    "سطر تحته في القائمة (اختياري)",
+    "Zeile darunter im Menü (optional)"
+  ],
+  "Main": [
+    "أساسي",
+    "Haupt"
+  ],
+  "Name (only managers see it)": [
+    "الاسم (يراه المدراء فقط)",
+    "Name (nur für Verwalter sichtbar)"
+  ],
+  "Need help?": [
+    "تحتاج مساعدة؟",
+    "Brauchst du Hilfe?"
+  ],
+  "New panel": [
+    "لوحة جديدة",
+    "Neues Panel"
+  ],
+  "No panels yet.": [
+    "لا توجد لوحات بعد.",
+    "Noch keine Panels."
+  ],
+  "Off: the plain message from Settings.": [
+    "إيقاف: الرسالة العادية من الإعدادات.",
+    "Aus: die einfache Nachricht aus den Einstellungen."
+  ],
+  "Off: tickets of this kind get the message for every ticket.": [
+    "إيقاف: تذاكر هذا النوع تأخذ رسالة كل التذاكر.",
+    "Aus: Tickets dieser Art bekommen die Nachricht für jedes Ticket."
+  ],
+  "Open a ticket (member picks)": [
+    "فتح تذكرة (العضو يختار النوع)",
+    "Ticket öffnen (Mitglied wählt)"
+  ],
+  "Open a website": [
+    "فتح موقع",
+    "Website öffnen"
+  ],
+  "Open: {0}": [
+    "فتح: {0}",
+    "Öffnen: {0}"
+  ],
+  "Panels": [
+    "اللوحات",
+    "Panels"
+  ],
+  "Picture address": [
+    "عنوان الصورة",
+    "Bildadresse"
+  ],
+  "Picture beside it (address, optional)": [
+    "صورة بجانبه (عنوان، اختياري)",
+    "Bild daneben (Adresse, optional)"
+  ],
+  "Pictures": [
+    "صور",
+    "Bilder"
+  ],
+  "Pictures are shown from their address: use an https link to an image (png, jpg, gif, webp).": [
+    "تُعرض الصور من عنوانها: استخدم رابط https لصورة (png أو jpg أو gif أو webp).",
+    "Bilder werden über ihre Adresse angezeigt: Nutze einen https-Link zu einem Bild (png, jpg, gif, webp)."
+  ],
+  "Plain": [
+    "بسيطة",
+    "Schlicht"
+  ],
+  "Plain text above (optional, mentions work here)": [
+    "نص عادي فوقها (اختياري، الإشارات تعمل هنا)",
+    "Einfacher Text darüber (optional, Erwähnungen funktionieren hier)"
+  ],
+  "Post the panel": [
+    "انشر اللوحة",
+    "Panel posten"
+  ],
+  "Questions, problems with your account…": [
+    "أسئلة، مشاكل في حسابك…",
+    "Fragen, Probleme mit deinem Konto …"
+  ],
+  "Red": [
+    "أحمر",
+    "Rot"
+  ],
+  "Redo": [
+    "إعادة",
+    "Wiederholen"
+  ],
+  "Save and update the message": [
+    "احفظ وحدّث الرسالة",
+    "Speichern und Nachricht aktualisieren"
+  ],
+  "Save your kinds of ticket first: a panel opens the kinds the server has saved.": [
+    "احفظ أنواع التذاكر أولًا: اللوحة تفتح الأنواع المحفوظة في السيرفر.",
+    "Speichere zuerst deine Ticket-Arten: Ein Panel öffnet die Arten, die der Server gespeichert hat."
+  ],
+  "Show a line": [
+    "أظهر خطًا",
+    "Linie anzeigen"
+  ],
+  "Small space": [
+    "مسافة صغيرة",
+    "Kleiner Abstand"
+  ],
+  "Space": [
+    "المسافة",
+    "Abstand"
+  ],
+  "Start from a template…": [
+    "ابدأ من قالب…",
+    "Mit einer Vorlage beginnen …"
+  ],
+  "Text and picture": [
+    "نص وصورة",
+    "Text und Bild"
+  ],
+  "Text block": [
+    "نص",
+    "Text"
+  ],
+  "Ticket {0}": [
+    "التذكرة {0}",
+    "Ticket {0}"
+  ],
+  "Ticket actions": [
+    "إجراءات التذكرة",
+    "Ticket-Aktionen"
+  ],
+  "Too many blocks: at most 40, and 5 rows of buttons or menus.": [
+    "قطع كثيرة جدًا: 40 كحد أقصى، و5 صفوف أزرار أو قوائم.",
+    "Zu viele Bausteine: höchstens 40 und 5 Zeilen mit Schaltflächen oder Menüs."
+  ],
+  "Too much text for one message.": [
+    "نص كثير جدًا لرسالة واحدة.",
+    "Zu viel Text für eine Nachricht."
+  ],
+  "Website address": [
+    "عنوان الموقع",
+    "Website-Adresse"
+  ],
+  "Welcome {0}! Tell us what you need and the team will answer here.": [
+    "أهلًا {0}! أخبرنا بما تحتاجه وسيرد الفريق هنا.",
+    "Willkommen {0}! Sag uns, was du brauchst, und das Team antwortet hier."
+  ],
+  "What it does": [
+    "ماذا يفعل",
+    "Was sie tut"
+  ],
+  "Words": [
+    "الكلام",
+    "Text"
+  ],
+  "Words in the closed menu": [
+    "الكلام في القائمة وهي مغلقة",
+    "Text im geschlossenen Menü"
+  ],
+  "Words on the button": [
+    "الكلام على الزر",
+    "Text auf der Schaltfläche"
+  ],
+  "Write here": [
+    "اكتب هنا",
+    "Hier schreiben"
+  ]
 }
