@@ -39954,3 +39954,40 @@ msgstr "Vie privée et sécurité"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "App settings"
 msgstr "Paramètres de l'application"
+
+#: components/modal/modals/SwitchAccounts.tsx
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+#: src/interface/You.tsx
+msgid "Switch accounts"
+msgstr "Changer de compte"
+
+#: components/app/interface/settings/user/Account.tsx
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Accounts on this device"
+msgstr "Comptes sur cet appareil"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Accounts signed in on this device. Only the open one gets notifications."
+msgstr "Comptes connectés sur cet appareil. Seul le compte ouvert reçoit des notifications."
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Add an account"
+msgstr "Ajouter un compte"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "You can be signed in to up to {MAX_ACCOUNTS} accounts on one device."
+msgstr "Tu peux être connecté à {MAX_ACCOUNTS} comptes au maximum sur un appareil."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "{0} autre(s) connecté(s). Seul le compte ouvert reçoit des notifications."
+
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/You.tsx
+msgid "Add another account and move between them."
+msgstr "Ajoute un autre compte et passe de l'un à l'autre."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Back to {name}"
+msgstr "Revenir à {name}"

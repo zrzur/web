@@ -474,6 +474,13 @@ function Body(props: { user: User }) {
           each={[
             ...links,
             {
+              // other accounts on this device (as Discord)
+              icon: "users" as const,
+              label: () => t`Switch accounts`,
+              hint: () => t`Add another account and move between them.`,
+              onPress: () => openModal({ type: "switch_accounts" }),
+            },
+            {
               icon: "gear-six" as const,
               label: () => t`Settings`,
               hint: () => t`Account, privacy, appearance and more`,

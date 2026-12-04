@@ -346,6 +346,22 @@ export function UserMenu(props: Props) {
               <ActionText>{t`Clear status`}</ActionText>
             </Action>
           </Show>
+          <Divider />
+          {/* other accounts on this device (as Discord) */}
+          <Action
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              close();
+              openModal({ type: "switch_accounts" });
+            }}
+            data-testid="menu-switch-accounts"
+          >
+            <ActionIcon>
+              <Icon name="users" size={16} />
+            </ActionIcon>
+            <ActionText>{t`Switch accounts`}</ActionText>
+          </Action>
           <Show when={state.settings.getValue("advanced:copy_id")}>
             <Action type="button" role="menuitem" onClick={() => void copyId()}>
               <ActionIcon>

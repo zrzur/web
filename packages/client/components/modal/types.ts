@@ -371,6 +371,10 @@ export type Modals =
       type: "signed_out";
     }
   | {
+      /** The accounts signed in on this device: open, add, log out */
+      type: "switch_accounts";
+    }
+  | {
       type: "sign_out_sessions";
       client: Client;
       /** One session to close; without it, all others */

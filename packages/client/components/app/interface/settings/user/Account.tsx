@@ -51,10 +51,41 @@ export function MyAccount() {
       />
       <ChangeRequests />
       <EditAccount />
+      <OtherAccounts />
       <StreamerModeSection />
       <Security />
       <ManageAccount />
     </Column>
+  );
+}
+
+/**
+ * The other accounts signed in on this device, and switching to them
+ */
+function OtherAccounts() {
+  const state = useState();
+  const { openModal } = useModals();
+  const others = () => state.auth.getAccounts().length - 1;
+
+  return (
+    <SettingsSection title={<Trans>Accounts on this device</Trans>}>
+      <SettingsRow
+        icon={<Icon name="users" size={20} />}
+        title={<Trans>Switch accounts</Trans>}
+        description={
+          others() > 0 ? (
+            <Trans>
+              {others()} more signed in. Only the open one gets notifications.
+            </Trans>
+          ) : (
+            <Trans>Add another account and move between them.</Trans>
+          )
+        }
+        onClick={() => openModal({ type: "switch_accounts" })}
+        navigational
+        data-testid="open-switch-accounts"
+      />
+    </SettingsSection>
   );
 }
 

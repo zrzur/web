@@ -11,11 +11,31 @@ export type Session = {
   valid: boolean;
 };
 
+/** Most accounts one device keeps signed in at once (as Discord) */
+export const MAX_ACCOUNTS = 5;
+
+/**
+ * An account signed in on this device, shown in Switch accounts: its
+ * session (the token stays in IndexedDB, never in localStorage) and what
+ * the list shows of it until it is opened again
+ */
+export type SavedAccount = {
+  session: Session;
+  name?: string;
+  username?: string;
+  avatar?: string;
+};
+
 export type TypeAuth = {
   /**
    * Session information
    */
   session?: Session;
+
+  /**
+   * Every account signed in on this device, the active one included
+   */
+  accounts?: SavedAccount[];
 
   /**
    * Name of the signed-in person, to greet them before the server has answered
@@ -62,27 +82,41 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
    * Validate the given data to see if it is compliant and return a compliant object
    */
   clean(input: Partial<TypeAuth>): TypeAuth {
-    let session;
-    if (typeof input.session === "object") {
-      if (
-        typeof input.session._id === "string" &&
-        typeof input.session.token === "string" &&
-        typeof input.session.userId === "string" &&
-        input.session.valid
-      ) {
-        session = {
-          _id: input.session._id,
-          token: input.session.token,
-          userId: input.session.userId,
-          valid: true,
-        };
+    const session = cleanSession(input.session);
+    const name =
+      session && typeof input.name === "string" ? input.name : undefined;
+
+    const accounts: SavedAccount[] = [];
+    if (Array.isArray(input.accounts)) {
+      for (const entry of input.accounts as unknown[]) {
+        if (!entry || typeof entry !== "object") continue;
+        const saved = entry as Partial<SavedAccount>;
+        const valid = cleanSession(saved.session);
+        if (!valid) continue;
+        if (accounts.some((a) => a.session.userId === valid.userId)) continue;
+        accounts.push({
+          session: valid,
+          name: typeof saved.name === "string" ? saved.name : undefined,
+          username:
+            typeof saved.username === "string" ? saved.username : undefined,
+          avatar: typeof saved.avatar === "string" ? saved.avatar : undefined,
+        });
+        if (accounts.length >= MAX_ACCOUNTS) break;
       }
     }
 
-    return {
-      session,
-      name: session && typeof input.name === "string" ? input.name : undefined,
-    };
+    // a device from before account switching: its one session is the list
+    if (session) {
+      const index = accounts.findIndex(
+        (a) => a.session.userId === session.userId,
+      );
+      if (index === -1) {
+        if (accounts.length >= MAX_ACCOUNTS) accounts.pop();
+        accounts.unshift({ session, name });
+      } else accounts[index] = { ...accounts[index], session };
+    }
+
+    return { session, name, accounts };
   }
 
   /**
@@ -100,6 +134,88 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
   setSession(session: Session) {
     this.set("name", undefined!);
     this.set("session", session);
+    this.#keep({ session });
+  }
+
+  /**
+   * Every account signed in on this device, the active one first
+   */
+  getAccounts(): SavedAccount[] {
+    const active = this.get().session?.userId;
+    const list = this.get().accounts ?? [];
+    return [
+      ...list.filter((a) => a.session.userId === active),
+      ...list.filter((a) => a.session.userId !== active),
+    ];
+  }
+
+  /**
+   * Whether one more account can be signed in on this device
+   */
+  canAddAccount() {
+    return (this.get().accounts ?? []).length < MAX_ACCOUNTS;
+  }
+
+  /**
+   * Remember how the active account looks, for the account list
+   */
+  describeActive(info: Omit<SavedAccount, "session">) {
+    const session = this.get().session;
+    if (!session) return;
+    const saved = (this.get().accounts ?? []).find(
+      (a) => a.session.userId === session.userId,
+    );
+    if (
+      saved &&
+      saved.name === info.name &&
+      saved.username === info.username &&
+      saved.avatar === info.avatar
+    )
+      return;
+    this.#keep({ ...saved, ...info, session });
+  }
+
+  /**
+   * Make another saved account the active one (the page reloads after)
+   * @returns Whether that account is saved here
+   */
+  activate(userId: string) {
+    const saved = (this.get().accounts ?? []).find(
+      (a) => a.session.userId === userId,
+    );
+    if (!saved) return false;
+    this.set("name", saved.name!);
+    this.set("session", saved.session);
+    return true;
+  }
+
+  /**
+   * Leave the active account signed in but not open: the sign-in page
+   * shows next, to add another account
+   */
+  deactivate() {
+    this.set("name", undefined!);
+    this.set("session", undefined!);
+  }
+
+  /**
+   * Forget an account on this device
+   */
+  forgetAccount(userId: string) {
+    this.set(
+      "accounts",
+      (this.get().accounts ?? []).filter((a) => a.session.userId !== userId),
+    );
+  }
+
+  /** Put an account into the list, or update its entry */
+  #keep(entry: SavedAccount) {
+    const list = (this.get().accounts ?? []).filter(
+      (a) => a.session.userId !== entry.session.userId,
+    );
+    // a new account past the limit pushes out the one not opened longest
+    if (list.length >= MAX_ACCOUNTS) list.pop();
+    this.set("accounts", [entry, ...list]);
   }
 
   /**
@@ -121,8 +237,10 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
    * Remove existing session.
    */
   removeSession() {
+    const userId = this.get().session?.userId;
     this.set("name", undefined!);
     this.set("session", undefined!);
+    if (userId) this.forgetAccount(userId);
   }
 
   /**
@@ -132,6 +250,31 @@ export class Auth extends AbstractStore<"auth", TypeAuth> {
     const session = this.get().session;
     if (session && !session.valid) {
       this.set("session", "valid", true);
+      this.#keep({
+        ...(this.get().accounts ?? []).find(
+          (a) => a.session.userId === session.userId,
+        ),
+        session: { ...session, valid: true },
+      });
     }
   }
+}
+
+/** A stored session, or undefined when it is not a whole, checked one */
+function cleanSession(input: unknown): Session | undefined {
+  if (!input || typeof input !== "object") return undefined;
+  const session = input as Partial<Session>;
+  if (
+    typeof session._id === "string" &&
+    typeof session.token === "string" &&
+    typeof session.userId === "string" &&
+    session.valid
+  )
+    return {
+      _id: session._id,
+      token: session.token,
+      userId: session.userId,
+      valid: true,
+    };
+  return undefined;
 }

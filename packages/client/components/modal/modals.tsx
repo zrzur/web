@@ -313,6 +313,11 @@ const SignOutSessionsModal = windowPart(() =>
     default: m.SignOutSessionsModal,
   })),
 );
+const SwitchAccountsModal = windowPart(() =>
+  import("./modals/SwitchAccounts").then((m) => ({
+    default: m.SwitchAccountsModal,
+  })),
+);
 const TimeoutMemberModal = windowPart(() =>
   import("./modals/TimeoutMember").then((m) => ({
     default: m.TimeoutMemberModal,
@@ -534,6 +539,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <SignedOutModal {...modalProps} />;
     case "sign_out_sessions":
       return <SignOutSessionsModal {...modalProps} />;
+    case "switch_accounts":
+      return <SwitchAccountsModal {...modalProps} />;
     case "user_profile":
       return <UserProfileModal {...modalProps} />;
     case "user_profile_roles":

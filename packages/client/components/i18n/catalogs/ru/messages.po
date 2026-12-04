@@ -39954,3 +39954,40 @@ msgstr "Приватность и защита"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "App settings"
 msgstr "Настройки приложения"
+
+#: components/modal/modals/SwitchAccounts.tsx
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+#: src/interface/You.tsx
+msgid "Switch accounts"
+msgstr "Сменить аккаунт"
+
+#: components/app/interface/settings/user/Account.tsx
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Accounts on this device"
+msgstr "Аккаунты на этом устройстве"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Accounts signed in on this device. Only the open one gets notifications."
+msgstr "Аккаунты, в которые выполнен вход на этом устройстве. Уведомления получает только открытый."
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Add an account"
+msgstr "Добавить аккаунт"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "You can be signed in to up to {MAX_ACCOUNTS} accounts on one device."
+msgstr "На одном устройстве можно войти максимум в {MAX_ACCOUNTS} аккаунтов."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "Ещё {0} в системе. Уведомления получает только открытый."
+
+#: components/app/interface/settings/user/Account.tsx
+#: src/interface/You.tsx
+msgid "Add another account and move between them."
+msgstr "Добавьте другой аккаунт и переключайтесь между ними."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Back to {name}"
+msgstr "Вернуться к {name}"
