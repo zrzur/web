@@ -137,7 +137,11 @@ export function Admin() {
           ? t`Too many wrong codes. Wait 15 minutes, then try again.`
           : type === "MissingPlatformPermission"
             ? t`The admin panel is not open to your rank yet.`
-            : t`That code did not work. Wait for the next code and try again.`,
+            : type === "InvalidSession"
+              ? t`The server does not accept panel sign-ins from this address. Add it to staff_origins in the server settings.`
+              : type === "NotPrivileged"
+                ? t`Your account has no staff rank.`
+                : t`That code did not work. Wait for the next code and try again.`,
       );
     } finally {
       setBusy(false);
