@@ -21,12 +21,6 @@
       "category": "reviewed-build-and-ci"
     },
     {
-      "path": ".github/pull_request_template.md",
-      "sha256": "c02a23c706202269796103fedc227c367b7e9694c267d2abd1964baeb28bedf9",
-      "bytes": 1015,
-      "category": "reviewed-build-and-ci"
-    },
-    {
       "path": ".github/workflows/ci.yml",
       "sha256": "18f684dcb2ab48e1f84559888ac1664a327b18b365e1ca45f5a5e378fbbd0e69",
       "bytes": 3989,
