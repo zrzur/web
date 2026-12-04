@@ -39232,8 +39232,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/HomeSidebar.tsx",
-      "sha256": "bbf3b1823476c2c8be14db372cfc203344ba3bb35b81a9a317703f76c082a4f4",
-      "bytes": 16776,
+      "sha256": "23a3f9df859047d13b4ebb2fe7fe8897e8e71bb912ebb086b802a2fbe835b9f3",
+      "bytes": 17700,
       "category": "product-source-or-build-manifest"
     },
     {

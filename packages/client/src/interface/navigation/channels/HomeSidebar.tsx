@@ -10,6 +10,7 @@ import { css, cx } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
+import { adminEntryShown } from "@revolt/app/interface/settings/user/adminEntry";
 import { useCreatorAccess } from "@revolt/app/interface/settings/user/profile/creatorAccess";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
@@ -94,7 +95,8 @@ const HomeSidebarWide = (props: Props) => {
     Instance.relPath(location.pathname).startsWith("/designs/studio");
   const location = useLocation();
   const { openModal } = useModals();
-  const { isMobile } = useDevice();
+  const device = useDevice();
+  const { isMobile } = device;
 
   const savedNotesChannelId = createMemo(() => props.openSavedNotes());
 
@@ -195,6 +197,29 @@ const HomeSidebarWide = (props: Props) => {
           </MenuButton>
 
           <div style={{ height: "5px" }} />
+
+          {/* the Zrzur Team's admin panel: only for those the panel gate
+              lets in now (the server checks every request again) */}
+          <Show when={device.layout() !== "phone" && adminEntryShown(client())}>
+            <MenuButton
+              class={touchHitArea}
+              href="/admin"
+              size="normal"
+              icon={<Symbol>shield-check</Symbol>}
+              attention={
+                Instance.relPath(location.pathname).startsWith("/admin")
+                  ? "selected"
+                  : "normal"
+              }
+              data-testid="home-admin-panel"
+            >
+              <ButtonTitle>
+                <Trans>Admin panel</Trans>
+              </ButtonTitle>
+            </MenuButton>
+
+            <div style={{ height: "5px" }} />
+          </Show>
 
           <Switch
             fallback={
