@@ -495,6 +495,16 @@ export function Messages(props: Props) {
     /** The folded row of the run of ignored messages going on, if any */
     let ignoredRun: (ListEntry & { t: 3 }) | undefined;
     const shownRuns = shownIgnored();
+    /** The messages of that run, shown if any of them was shown before */
+    let ignoredMessages: ListEntry[] = [];
+    const endIgnoredRun = () => {
+      if (!ignoredRun) return;
+      ignoredRun.shown = ignoredRun.ids.some((id) => shownRuns.has(id));
+      if (ignoredRun.shown) messagesWithTail.push(...ignoredMessages);
+      messagesWithTail.push(ignoredRun);
+      ignoredRun = undefined;
+      ignoredMessages = [];
+    };
 
     /**
      * Create blocked message divider
@@ -580,24 +590,20 @@ export function Messages(props: Props) {
         // someone the reader ignores: their run folds into one row that
         // shows them when asked (client/ignored.ts)
         createBlockedMessageCount();
-        if (!ignoredRun) {
-          ignoredRun = { t: 3, count: 0, ids: [], shown: false };
-          messagesWithTail.push(ignoredRun);
-        }
+        // the row goes in when the run ends: the list is drawn newest
+        // first, so it shows above the messages it folds
+        ignoredRun ??= { t: 3, count: 0, ids: [], shown: false };
         ignoredRun.count++;
         ignoredRun.ids.push(message.id);
-        if (shownRuns.has(message.id)) ignoredRun.shown = true;
-        // a run shown keeps showing what comes after its first message
-        if (ignoredRun.shown || shownRuns.has(ignoredRun.ids[0]))
-          messagesWithTail.push(
-            objectCache.get(`${message.id}:${tail}`) ?? {
-              t: 0,
-              message,
-              tail,
-            },
-          );
+        ignoredMessages.push(
+          objectCache.get(`${message.id}:${tail}`) ?? {
+            t: 0,
+            message,
+            tail,
+          },
+        );
       } else {
-        ignoredRun = undefined;
+        endIgnoredRun();
         // Push any blocked messages if they haven't been yet
         createBlockedMessageCount();
 
@@ -613,6 +619,8 @@ export function Messages(props: Props) {
 
       // Add date to list, retrieve if it exists in the cache
       if (date) {
+        // a run of ignored messages ends with its day
+        endIgnoredRun();
         // the cache is keyed by the shown text: a lookup by the Date (a new
         // object every time) always missed, and every divider row was made
         // again on each new message
@@ -626,8 +634,9 @@ export function Messages(props: Props) {
       }
     });
 
-    // Push remainder of blocked messages
+    // Push remainder of blocked and ignored messages
     createBlockedMessageCount();
+    endIgnoredRun();
 
     // Strip unread divider if it is the first item
     // (hence would show alone at the bottom of messages)
