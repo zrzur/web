@@ -41682,3 +41682,35 @@ msgstr "Füge ein weiteres Konto hinzu und wechsle zwischen ihnen."
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Back to {name}"
 msgstr "Zurück zu {name}"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired. Start again in Zrzur Voice."
+msgstr "Diese Anfrage ist abgelaufen. Starte sie in Zrzur Voice neu."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired"
+msgstr "Diese Anfrage ist abgelaufen"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Requests last five minutes and work once. Choose “Continue with Zrzur” in Zrzur Voice again."
+msgstr "Anfragen gelten fünf Minuten und nur einmal. Wähle in Zrzur Voice erneut „Mit Zrzur fortfahren“."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You're signed in to Zrzur Voice"
+msgstr "Du bist bei Zrzur Voice angemeldet"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You can go back to Zrzur Voice now."
+msgstr "Du kannst jetzt zu Zrzur Voice zurückkehren."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "wants to sign in as {0}"
+msgstr "möchte sich als {0} anmelden"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Allow only if you just chose “Continue with Zrzur” in Zrzur Voice on this computer. It gets a sign-in of its own, which you can remove in Settings → Sessions."
+msgstr "Erlaube es nur, wenn du gerade in Zrzur Voice auf diesem Computer „Mit Zrzur fortfahren“ gewählt hast. Es bekommt eine eigene Anmeldung, die du unter Einstellungen → Sitzungen entfernen kannst."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
+msgstr "Diese Anfrage kommt aus einem anderen Netzwerk. Öffne sie auf dem Computer, auf dem Zrzur Voice läuft."
