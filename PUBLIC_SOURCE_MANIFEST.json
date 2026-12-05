@@ -3634,8 +3634,8 @@
     },
     {
       "path": "packages/client/components/client/Controller.ts",
-      "sha256": "ced13af8dc9c25f32f5765fcd27923a6aa31ccf398b5dfa69eeef89374e3ac26",
-      "bytes": 33429,
+      "sha256": "689ca481a29f114b77f973884cf3def87ae2379021d999b9e066f29d934bb340",
+      "bytes": 30092,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3666,6 +3666,12 @@
       "path": "packages/client/components/client/Sounds.tsx",
       "sha256": "28b59c56287d4b41082a2ea7cd2a26b37cb7696a07e1a5a47afc666418b37285",
       "bytes": 7706,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/accountSwitch.ts",
+      "sha256": "de6f5fcf4ae1513998dd3a3f3579b81de59a1fb85e82fcfe67536f0582a52903",
+      "bytes": 5181,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6886,8 +6892,14 @@
     },
     {
       "path": "packages/client/components/rtc/voiceGate.ts",
-      "sha256": "62f90e6214c786a601a65e3a69df8197a10a71f91163a246943715a5f303dbf4",
-      "bytes": 8908,
+      "sha256": "ff1daa4d69d260e3d3c5b5dff1258affe15d1da21528a37eda964f8cb70a019d",
+      "bytes": 8713,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/rtc/voiceGateLimits.ts",
+      "sha256": "63f6a3170b718f55a0e8bfd016aa48f4822b4ab9a0f30b2867cb0377b1fda746",
+      "bytes": 729,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7120,14 +7132,14 @@
     },
     {
       "path": "packages/client/components/state/stores/Sync.test.ts",
-      "sha256": "16619eab1e976b61060db16aea1660b9e77480de5f9c7841794449b8879759bb",
-      "bytes": 2938,
+      "sha256": "f78b1b9435d09c516040e8a2a439677a0f15bbbd25e56d11734b6af4fc844e6e",
+      "bytes": 3087,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/state/stores/Sync.ts",
-      "sha256": "31de221b48caefed7234e2a93d935910dfec095e70eb6b826252830ea70fc11a",
-      "bytes": 7086,
+      "sha256": "14472ecd7c2075e7b5b13c74cbcb54f453d60fce19b8f28eaf159c0ca8fff40b",
+      "bytes": 5543,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7150,8 +7162,14 @@
     },
     {
       "path": "packages/client/components/state/stores/Voice.ts",
-      "sha256": "fbf3ecb7d0446f2888a9d8ed129958cf808bdea9f2a70be38586df8f5a2d8f74",
-      "bytes": 19938,
+      "sha256": "c84332ae1c6e7093dcb453c63b686d9be363a321180a98d992ff3ecbd78a6712",
+      "bytes": 19949,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/state/stores/accountSettings.ts",
+      "sha256": "455ffbd591f0d844fcb1d18e30d6b68186ccf2f89327dc71d4ef368904052ac2",
+      "bytes": 1930,
       "category": "product-source-or-build-manifest"
     },
     {
