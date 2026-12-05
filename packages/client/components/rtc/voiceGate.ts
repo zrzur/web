@@ -14,11 +14,20 @@
 
 /** dBFS that silence reads as */
 export const SILENCE_DB = -100;
-/** Slider range of the manual threshold (dBFS) */
-export const THRESHOLD_MIN_DB = -80;
-export const THRESHOLD_MAX_DB = 0;
-/** Manual threshold of someone who never moved the slider */
-export const DEFAULT_THRESHOLD_DB = -50;
+// the slider's range and default live apart, for the Voice store
+import {
+  DEFAULT_THRESHOLD_DB,
+  THRESHOLD_MAX_DB,
+  THRESHOLD_MIN_DB,
+  clampThreshold,
+} from "./voiceGateLimits";
+
+export {
+  DEFAULT_THRESHOLD_DB,
+  THRESHOLD_MAX_DB,
+  THRESHOLD_MIN_DB,
+  clampThreshold,
+};
 /** How long the gate stays open after the voice drops */
 export const GATE_HOLD_MS = 300;
 /** Automatic mode stays between these bounds; the cap keeps speech passing */
@@ -158,12 +167,6 @@ export const autoThreshold = kernel.autoThreshold;
 export const initialGateState = kernel.initialGateState;
 /** Advance the gate by one measured block */
 export const gateStep = kernel.gateStep;
-
-/** A stored threshold, kept inside the slider's range */
-export function clampThreshold(value: number): number {
-  if (!Number.isFinite(value)) return DEFAULT_THRESHOLD_DB;
-  return Math.min(THRESHOLD_MAX_DB, Math.max(THRESHOLD_MIN_DB, value));
-}
 
 /** Where a level sits on the meter (0–100 %) */
 export function thresholdPercent(db: number): number {

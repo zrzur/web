@@ -1,6 +1,9 @@
 import { type VoiceInputMode, pttKeyAllowed } from "../../keybinds/shortcuts";
 
-import { DEFAULT_THRESHOLD_DB, clampThreshold } from "../../rtc/voiceGate";
+import {
+  DEFAULT_THRESHOLD_DB,
+  clampThreshold,
+} from "../../rtc/voiceGateLimits";
 
 import { State } from "..";
 
