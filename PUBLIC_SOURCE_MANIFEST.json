@@ -37528,8 +37528,8 @@
     },
     {
       "path": "packages/client/src/interface/VoiceSignIn.tsx",
-      "sha256": "59fba0785e564e794b14062ab2840c5003124973df1dde9bb87f8312b46eef46",
-      "bytes": 6812,
+      "sha256": "e463b3c3f4e5693b77d9ea11d9b63b5259dd065d4ddc8bf63a8f394804148ed0",
+      "bytes": 6854,
       "category": "product-source-or-build-manifest"
     },
     {
