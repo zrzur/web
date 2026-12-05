@@ -39991,3 +39991,35 @@ msgstr "Добавьте другой аккаунт и переключайте
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Back to {name}"
 msgstr "Вернуться к {name}"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired. Start again in Zrzur Voice."
+msgstr "Срок действия запроса истёк. Начните заново в Zrzur Voice."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired"
+msgstr "Срок действия запроса истёк"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Requests last five minutes and work once. Choose “Continue with Zrzur” in Zrzur Voice again."
+msgstr "Запрос действует пять минут и только один раз. Снова выберите «Продолжить через Zrzur» в Zrzur Voice."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You're signed in to Zrzur Voice"
+msgstr "Вы вошли в Zrzur Voice"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You can go back to Zrzur Voice now."
+msgstr "Теперь можно вернуться в Zrzur Voice."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "wants to sign in as {0}"
+msgstr "хочет войти как {0}"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Allow only if you just chose “Continue with Zrzur” in Zrzur Voice on this computer. It gets a sign-in of its own, which you can remove in Settings → Sessions."
+msgstr "Разрешайте, только если вы сейчас выбрали «Продолжить через Zrzur» в Zrzur Voice на этом компьютере. У него будет свой вход, который можно удалить в Настройках → Сеансы."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
+msgstr "Этот запрос пришёл из другой сети. Откройте его на компьютере, где запущен Zrzur Voice."

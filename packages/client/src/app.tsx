@@ -96,6 +96,10 @@ const ServiceReturn = lazy(() =>
 const InvitePage = lazy(() => import("@revolt/auth/src/invite/InvitePage"));
 // every badge and how it is earned: open to everyone, its own small chunk
 const BadgeGuide = lazy(() => import("./interface/badgeGuide/BadgeGuide"));
+// Zrzur Voice asks to be signed in with this account: its own small chunk
+const VoiceSignIn = lazy(() =>
+  import("./interface/VoiceSignIn").then((m) => ({ default: m.VoiceSignIn })),
+);
 const OAuthPages = lazy(() =>
   import("./interface/OAuth").then((m) => ({ default: m.OAuthPages })),
 );
@@ -119,6 +123,7 @@ const appRoutes = () => (
       <Route path="/developers/*" component={Developers} />
       <Route path="/admin/*" component={Admin} />
       <Route path="/oauth2/*" component={OAuthPages} />
+      <Route path="/voice-sign-in" component={VoiceSignIn} />
       <Route path="/connections/steam/return" component={SteamReturn} />
       <Route
         path="/connections/:service/return"
