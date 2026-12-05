@@ -3657,6 +3657,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/client/OverlayFeed.tsx",
+      "sha256": "1a5807d7125b23515aa9c820b74f85e3bb9b8e10556a1834912d15dcd2136764",
+      "bytes": 3022,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/client/OverlayWorker.tsx",
+      "sha256": "17e91c423049f0118ce6a3738344804170a4e0d5a9e136986e5912b8018ed183",
+      "bytes": 1481,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/client/ProfileWarmer.tsx",
       "sha256": "0569e52a43c12c1d3bddc0e46951673312a0b6c9aec568d7088043b17009910e",
       "bytes": 727,
@@ -37402,8 +37414,8 @@
     },
     {
       "path": "packages/client/src/Interface.tsx",
-      "sha256": "91162e693ab8ca9b5311c6af37caff1a1336d0509d496fc6372d684ed686ed46",
-      "bytes": 15464,
+      "sha256": "812606df0a3307e85b3cffbbae8dfca7ac402df570067d3271f2230ed7f31ce2",
+      "bytes": 15552,
       "category": "product-source-or-build-manifest"
     },
     {
