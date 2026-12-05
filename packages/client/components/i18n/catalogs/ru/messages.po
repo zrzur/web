@@ -40023,3 +40023,7 @@ msgstr "Разрешайте, только если вы сейчас выбра
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Этот запрос пришёл из другой сети. Откройте его на компьютере, где запущен Zrzur Voice."
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Оптимизировать для"

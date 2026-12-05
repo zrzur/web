@@ -41911,3 +41911,7 @@ msgstr "اسمح فقط إن كنت اخترت للتو «المتابعة عب�
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "هذا الطلب من شبكة أخرى. افتحه على الكمبيوتر الذي يعمل عليه Zrzur Voice."
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "الأنسب لـ"

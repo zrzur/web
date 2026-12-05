@@ -41714,3 +41714,7 @@ msgstr "Erlaube es nur, wenn du gerade in Zrzur Voice auf diesem Computer „Mit
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Diese Anfrage kommt aus einem anderen Netzwerk. Öffne sie auf dem Computer, auf dem Zrzur Voice läuft."
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Optimiert für"

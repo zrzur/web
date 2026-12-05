@@ -40023,3 +40023,7 @@ msgstr "仅当你刚刚在这台电脑上的 Zrzur Voice 中选择了“通过 Z
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "此请求来自其他网络。请在运行 Zrzur Voice 的电脑上打开它。"
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "优化用途"
