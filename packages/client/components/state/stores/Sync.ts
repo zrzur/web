@@ -14,12 +14,6 @@ export interface TypeSynchronisation {
 /**
  * Synchronisation orchestration
  */
-/** One account's synced settings, kept while another account is open */
-export type AccountSettings = {
-  revision: Partial<Record<keyof SyncedStore, number>>;
-  data: Partial<Record<keyof SyncedStore, unknown>>;
-};
-
 export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
   /**
    * Block sync for remote updates
@@ -103,61 +97,18 @@ export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
   }
 
   /**
-   * This account's synced settings and when each was changed, kept on the
-   * device while another account is open
+   * Set a synced key without counting it as a change to send to the server
+   * (switching accounts, see accountSettings.ts)
    */
-  exportAccount(): AccountSettings {
-    return JSON.parse(
-      JSON.stringify({
-        revision: this.get().revision,
-        data: Object.fromEntries(
-          SYNCED_KEYS.map((key) => [key, this.state.get(key)]),
-        ),
-      }),
-    );
+  setQuietly(key: keyof SyncedStore, value: unknown) {
+    this.#blockSync.add(key);
+    (this.state.set as (...args: unknown[]) => void)(key, value);
+    this.#blockSync.delete(key);
   }
 
-  /**
-   * Put back an account's own synced settings when it is opened again
-   * (not sent to the server: they are its own)
-   */
-  importAccount(saved: AccountSettings) {
-    if (!saved || typeof saved !== "object" || !saved.data) return;
-    for (const key of SYNCED_KEYS) {
-      const value = saved.data[key];
-      if (value === undefined || value === null) continue;
-      this.#blockSync.add(key);
-      (this.state.set as (...args: unknown[]) => void)(
-        key,
-        (this.state[key].clean as (input: unknown) => unknown)(value),
-      );
-      this.#blockSync.delete(key);
-    }
-    this.set(
-      "revision",
-      this.clean({
-        revision: saved.revision as TypeSynchronisation["revision"],
-      }).revision,
-    );
-  }
-
-  /**
-   * Before switching accounts: put every synced setting back to its default
-   * without sending that to the server, and forget when each was changed,
-   * so the next account's own settings from the server win
-   */
-  resetForNextAccount() {
+  /** Forget the changes waiting to be sent */
+  dropQueue() {
     this.#syncQueue.clear();
-    for (const key of SYNCED_KEYS) {
-      // the reset is not a change of this account's settings
-      this.#blockSync.add(key);
-      (this.state.set as (...args: unknown[]) => void)(
-        key,
-        this.state[key].default(),
-      );
-      this.#blockSync.delete(key);
-    }
-    this.set("revision", this.default().revision);
   }
 
   /**

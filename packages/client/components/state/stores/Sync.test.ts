@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { Sync } from "./Sync";
+import {
+  exportAccount,
+  importAccount,
+  resetForNextAccount,
+} from "./accountSettings";
 
 describe("Sync.initialSync", () => {
   it("keeps the local settings when the request fails", async () => {
@@ -61,16 +66,16 @@ describe("synced settings when switching accounts", () => {
     state.sync = sync;
     box.sync = { revision: { ordering: 5, keybinds: 7 } };
     const post = vi.fn(() => Promise.resolve());
-    return { box, sync, client: { api: { post } }, post };
+    return { box, state, sync, client: { api: { post } }, post };
   }
 
   it("keeps this account's settings and starts the next from defaults", async () => {
-    const { box, sync, client, post } = setup();
-    const saved = sync.exportAccount();
+    const { box, state, sync, client, post } = setup();
+    const saved = exportAccount(state as never);
     expect(saved.data.ordering).toEqual({ mine: "ordering" });
     expect(saved.revision).toEqual({ ordering: 5, keybinds: 7 });
 
-    sync.resetForNextAccount();
+    resetForNextAccount(state as never, sync);
     expect(box.ordering).toEqual({ empty: true });
     expect(box["server-folders"]).toEqual({ empty: true });
     expect(
@@ -86,7 +91,7 @@ describe("synced settings when switching accounts", () => {
       expect.anything(),
     );
 
-    sync.importAccount(saved);
+    importAccount(state as never, sync, saved);
     expect(box.ordering).toEqual({ mine: "ordering" });
     expect(box.sync.revision).toEqual({ ordering: 5, keybinds: 7 });
   });
