@@ -40370,3 +40370,6 @@ msgstr "通话中所有人看到的聊天：在 Zrzur Voice 中，以及此处�
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "在此创建的房间使用同一个聊天。"
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "优化用途"

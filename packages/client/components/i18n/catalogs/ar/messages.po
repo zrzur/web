@@ -42226,3 +42226,6 @@ msgstr "الدردشة التي يراها كل من في المكالمة: في
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "الغرف التي تُنشأ هنا تستخدم الدردشة نفسها."
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "الأنسب لـ"

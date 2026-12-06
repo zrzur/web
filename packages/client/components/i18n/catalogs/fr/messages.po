@@ -40370,3 +40370,6 @@ msgstr "La discussion que voient toutes les personnes de l’appel : dans Zrzur 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "Les salons créés ici utilisent la même discussion."
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Optimiser pour"

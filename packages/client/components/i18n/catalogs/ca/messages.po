@@ -25424,4 +25424,6 @@ msgstr ""
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
 msgstr ""

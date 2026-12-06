@@ -40370,3 +40370,6 @@ msgstr "Чат, который видят все участники звонка
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "Комнаты, созданные здесь, используют этот же чат."
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Оптимизировать для"

@@ -41965,3 +41965,6 @@ msgstr "The chat everyone in the call sees: in Zrzur Voice and beside the room h
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "Rooms made here use the same chat."
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Optimise for"
