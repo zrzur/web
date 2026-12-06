@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+import { setSaveData } from "../../../../common/lib/saveData";
 
 import { NAME_GRADIENTS, NAME_SOLIDS, NAME_SPECTRA } from "./nameStyles";
 import {
@@ -365,5 +367,26 @@ describe("a style sent to be saved", () => {
     expect(
       sendableStyle({ theme: [], name_colour: [], name_effect: "" }),
     ).toEqual({});
+  });
+});
+
+describe("name fonts and Save data", () => {
+  it("downloads a name font only while Save data is off", () => {
+    const load = vi.fn(() => Promise.resolve());
+    const probe = { id: "save-data-probe", family: "'Probe', serif", load };
+    NAME_FONTS.push(probe);
+    try {
+      setSaveData(true);
+      const saving = nameStyle({ name_font: probe.id }, { always: true });
+      expect(load).not.toHaveBeenCalled();
+      // the name still takes the font's family (its fallbacks show)
+      expect(saving["font-family"]).toBe(probe.family);
+      setSaveData(false);
+      nameStyle({ name_font: probe.id }, { always: true });
+      expect(load).toHaveBeenCalledTimes(1);
+    } finally {
+      setSaveData(false);
+      NAME_FONTS.splice(NAME_FONTS.indexOf(probe), 1);
+    }
   });
 });

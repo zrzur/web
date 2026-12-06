@@ -255,6 +255,29 @@ export function holdsRemoteVideo(saving: boolean) {
   return saving;
 }
 
+/** The tap-to-load key of one person's camera or screen in a call */
+export const callVideoKey = (identity: string, source: string) =>
+  `call:${identity}:${source}`;
+
+/**
+ * Whether someone's camera or screen in a call is held back right now: it is
+ * not yours, Save data is on and nobody tapped it yet. Every place that
+ * shows call video asks this (the tile and the small floating call), so none
+ * of them subscribes to a track the tile is holding.
+ */
+export function callVideoHeld(
+  saving: boolean,
+  isLocal: boolean,
+  identity: string,
+  source: string,
+) {
+  return (
+    !isLocal &&
+    holdsRemoteVideo(saving) &&
+    !wasLoadedByTap(callVideoKey(identity, source))
+  );
+}
+
 /** Human size for a placeholder: "480 KB", "2.3 MB" (digits stay Western) */
 export function shortSize(bytes?: number) {
   if (!bytes || bytes <= 0) return undefined;
