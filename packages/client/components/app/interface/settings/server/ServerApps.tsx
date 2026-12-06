@@ -1,6 +1,6 @@
 import { For, Match, Show, Switch, createResource } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerMember } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
@@ -23,7 +23,14 @@ export function ServerBots(props: { server: Server }) {
   const { openModal } = useModals();
   const { navigate } = useSettingsNavigation();
   const client = useClient();
+  const { i18n } = useLingui();
   const manage = () => props.server.havePermission("ManageServer");
+  // the same date as on the webhook rows below ("Dec 5, 2026"), not the
+  // system's short form ("30.11.2026")
+  const date = (value: string) =>
+    new Intl.DateTimeFormat(i18n().locale, { dateStyle: "medium" }).format(
+      new Date(value),
+    );
 
   const [bots] = createResource(
     () => props.server.id,
@@ -90,10 +97,7 @@ export function ServerBots(props: { server: Server }) {
                     fallback={`@${member.user?.username ?? ""}`}
                   >
                     {`@${member.user?.username ?? ""} · `}
-                    <Trans>
-                      Added{" "}
-                      {new Date(install!.installed_at).toLocaleDateString()}
-                    </Trans>
+                    <Trans>Added {date(install!.installed_at)}</Trans>
                   </Show>
                 }
                 navigational={manage()}

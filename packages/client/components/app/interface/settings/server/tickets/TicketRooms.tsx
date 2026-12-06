@@ -10,9 +10,9 @@ import {
   Button,
   FloatingSelect,
   MenuItem,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
-  Text,
   TextField,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -81,8 +81,8 @@ export function TicketRooms(props: {
       description={
         <Trans>
           A ticket room is a channel only for opening tickets: it has a ticket
-          icon, everyone reads it and nobody but the managers writes there.
-          Put a panel in it. Panels can also go in any other channel.
+          icon, everyone reads it and nobody but the managers writes there. Put
+          a panel in it. Panels can also go in any other channel.
         </Trans>
       }
     >
@@ -110,9 +110,9 @@ export function TicketRooms(props: {
       </For>
       <Inside>
         <Show when={!rooms().length}>
-          <Text class="label" size="small">
+          <SettingsNote>
             <Trans>No ticket rooms yet.</Trans>
-          </Text>
+          </SettingsNote>
         </Show>
         <Show when={rooms().length < MAX_ROOMS}>
           <Make>
@@ -120,14 +120,14 @@ export function TicketRooms(props: {
               <FieldLabel>
                 <Trans>New ticket room</Trans>
               </FieldLabel>
-            <TextField
-              aria-label={t`New ticket room`}
-              maxlength={32}
-              value={name()}
-              placeholder={t`open-a-ticket`}
-              data-testid="room-name"
-              onInput={(e) => setName(e.currentTarget.value)}
-            />
+              <TextField
+                aria-label={t`New ticket room`}
+                maxlength={32}
+                value={name()}
+                placeholder={t`open-a-ticket`}
+                data-testid="room-name"
+                onInput={(e) => setName(e.currentTarget.value)}
+              />
             </div>
             <div>
               <FieldLabel>

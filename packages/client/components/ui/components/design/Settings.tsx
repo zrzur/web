@@ -314,6 +314,22 @@ const SectionHead = styled("div", {
   },
 });
 
+/**
+ * A short note under a group of settings: plain muted text, the same voice
+ * as a section's description (owner, 2026-12-06: the notes were small bold
+ * white lines that looked like nothing else on the page)
+ */
+export const SettingsNote = styled("p", {
+  base: {
+    margin: "0 2px",
+    fontSize: "13px",
+    lineHeight: "20px",
+    fontWeight: 400,
+    color: "var(--z-fg-muted)",
+    unicodeBidi: "plaintext",
+  },
+});
+
 const SectionTitle = styled("h3", {
   base: {
     margin: 0,

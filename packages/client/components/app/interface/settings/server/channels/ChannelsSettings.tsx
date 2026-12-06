@@ -111,13 +111,9 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
   return (
     <Column gap="xl">
       <SettingsSection
-        title={
-          props.voice ? (
-            <Trans>Voice channels</Trans>
-          ) : (
-            <Trans>Text channels</Trans>
-          )
-        }
+        // no title: the counts below cover text, voice and categories, so
+        // "Text channels" over them was wrong
+        title={props.voice ? <Trans>Voice channels</Trans> : undefined}
         description={
           props.voice ? (
             <Trans>
@@ -129,10 +125,11 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
           <Show when={canManage()}>
             <Actions>
               <Show when={!props.voice}>
+                {/* the same button as New channel beside it (owner,
+                    2026-12-06: "why two buttons, each its own colour?") */}
                 <Button
                   size="sm"
                   shape="square"
-                  variant="tonal"
                   onPress={() =>
                     openModal({ type: "create_category", server: props.server })
                   }

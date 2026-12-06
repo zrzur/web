@@ -14,9 +14,9 @@ import {
   FloatingSelect,
   LineTabs,
   MenuItem,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
-  Text,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -30,15 +30,14 @@ import {
   loadTickets,
   saveTickets,
 } from "./tickets/api";
+import { type ComponentBlock, clean } from "./tickets/design";
+import { FormBuilder, cleanForm, formProblems } from "./tickets/FormBuilder";
+import { KindExtras } from "./tickets/KindExtras";
+import { keepTickets } from "./tickets/store";
+import { TicketPanels } from "./tickets/TicketPanels";
 import { TicketRooms } from "./tickets/TicketRooms";
 import { TicketRules } from "./tickets/TicketRules";
-import { keepTickets } from "./tickets/store";
-import { type ComponentBlock, clean } from "./tickets/design";
-import { MessageStudio } from "./tickets/MessageStudio";
-import { TicketPanels } from "./tickets/TicketPanels";
 import { WelcomeEditor } from "./tickets/WelcomeEditor";
-import { KindExtras } from "./tickets/KindExtras";
-import { FormBuilder, cleanForm, formProblems } from "./tickets/FormBuilder";
 
 type DraftType = {
   id: string;
@@ -151,8 +150,7 @@ export function TicketsSettings(props: { server: Server }) {
 
   const canManage = () => props.server.havePermission("ManageServer");
   // the API's own answer first: it is fresher than the server model
-  const on = () =>
-    (raw()?.enabled ?? props.server.tickets?.enabled) === true;
+  const on = () => (raw()?.enabled ?? props.server.tickets?.enabled) === true;
   const stored = () => draftOf(props.server, raw());
 
   /** The saved settings as the API has them, the draft following along
@@ -173,8 +171,13 @@ export function TicketsSettings(props: { server: Server }) {
   });
   const formIssues = (form?: TicketForm) =>
     form
-      ? formProblems(form, { title: "x", label: "x", options: "x", none: "x", range: "x" })
-          .length
+      ? formProblems(form, {
+          title: "x",
+          label: "x",
+          options: "x",
+          none: "x",
+          range: "x",
+        }).length
       : 0;
   const typesReady = () =>
     draft().types.every((type) => type.name.trim() && !formIssues(type.form)) &&
@@ -301,13 +304,13 @@ export function TicketsSettings(props: { server: Server }) {
         <Notice>
           <Icon name="info" size={16} />
           <Trans>
-            Tickets are switched off: members can't open any. Switch them on
-            in Features.
+            Tickets are switched off: members can't open any. Switch them on in
+            Features.
           </Trans>
         </Notice>
       </Show>
       <Show when={tab() === "settings" || !canManage()}>
-      <SettingsSection>
+        <SettingsSection>
           <SettingsRow
             icon={<Icon name="folder" size={20} />}
             title={t`Category for new tickets`}
@@ -338,7 +341,7 @@ export function TicketsSettings(props: { server: Server }) {
               </SelectWidth>
             )}
           />
-      </SettingsSection>
+        </SettingsSection>
       </Show>
 
       <Show when={canManage()}>
@@ -479,12 +482,12 @@ export function TicketsSettings(props: { server: Server }) {
               <Show
                 when={props.server.orderedRoles.length}
                 fallback={
-                  <Text class="label" size="small">
+                  <SettingsNote>
                     <Trans>
                       This server has no roles yet. Until it does, only people
                       who can see every channel answer tickets.
                     </Trans>
-                  </Text>
+                  </SettingsNote>
                 }
               >
                 {roleChips(
@@ -609,7 +612,9 @@ export function TicketsSettings(props: { server: Server }) {
                         name={type.name}
                         form={found()?.form}
                         channelId={tryChannel()}
-                        onCategory={(category) => setType(type.id, { category })}
+                        onCategory={(category) =>
+                          setType(type.id, { category })
+                        }
                         onForm={(form) => setType(type.id, { form })}
                       />
                     </TypeCard>
@@ -711,12 +716,12 @@ export function TicketsSettings(props: { server: Server }) {
         </SettingsSection>
       </Show>
 
-      <Text class="label" size="small">
+      <SettingsNote>
         <Trans>
           A ticket is a private channel: only the member who opened it, the
           roles you pick and the people who see every channel can read it.
         </Trans>
-      </Text>
+      </SettingsNote>
       <Show when={error()}>
         <div role="alert">
           <TranslatedError error={error()} />

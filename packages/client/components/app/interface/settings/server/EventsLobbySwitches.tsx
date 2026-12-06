@@ -8,13 +8,13 @@ import { TranslatedError } from "@revolt/i18n/errors";
 import {
   Button,
   Column,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
-  Text,
   Toggle,
 } from "@revolt/ui";
-import { styled } from "styled-system/jsx";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { styled } from "styled-system/jsx";
 
 import { useSettingsNavigation } from "../Settings";
 import { useSaved } from "./savedNotice";
@@ -148,19 +148,23 @@ export function EventsLobbySwitches(props: { server: Server }) {
               </Button>
             </Show>
             <Show when={lobbyOn()}>
-              <Button size="sm" variant="tonal" onPress={() => navigate("lobby")}>
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => navigate("lobby")}
+              >
                 <Trans>Design the lobby</Trans>
               </Button>
             </Show>
           </Shortcuts>
         </Show>
       </SettingsSection>
-      <Text class="label" size="small">
+      <SettingsNote>
         <Trans>
-          Turning one off hides its row and keeps what you made: planned
-          events, the lobby design and the ticket setup stay saved.
+          Turning one off hides its row and keeps what you made: planned events,
+          the lobby design and the ticket setup stay saved.
         </Trans>
-      </Text>
+      </SettingsNote>
       <Show when={error()}>
         <div role="alert">
           <TranslatedError error={error()} />

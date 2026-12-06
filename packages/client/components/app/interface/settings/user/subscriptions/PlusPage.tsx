@@ -13,7 +13,7 @@ import {
 import { plusYear } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
-import { Button, SettingsSection } from "@revolt/ui";
+import { SettingsSection } from "@revolt/ui";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
@@ -224,14 +224,13 @@ export function PlusPage() {
                   >
                     <Trans>Get Feather for {price()}/month</Trans>
                   </PinkButton>
-                  <Button
-                    size="md"
-                    variant="tonal"
-                    onPress={() => openModal({ type: "gift_plus" })}
+                  <GiftButton
+                    type="button"
+                    onClick={() => openModal({ type: "gift_plus" })}
                   >
                     <Icon name="gift" size={16} />
                     <Trans>Gift Feather to a friend</Trans>
-                  </Button>
+                  </GiftButton>
                 </Actions>
               </>
             }
@@ -250,14 +249,13 @@ export function PlusPage() {
               >
                 <Trans>Manage subscription</Trans>
               </PinkButton>
-              <Button
-                size="md"
-                variant="tonal"
-                onPress={() => openModal({ type: "gift_plus" })}
+              <GiftButton
+                type="button"
+                onClick={() => openModal({ type: "gift_plus" })}
               >
                 <Icon name="gift" size={16} />
                 <Trans>Gift Feather to a friend</Trans>
-              </Button>
+              </GiftButton>
             </Actions>
           </Show>
         </HeroBottom>
@@ -608,6 +606,39 @@ const PriceValue = styled("span", {
 
 const PriceNote = styled("div", {
   base: { fontSize: "13px", color: "var(--z-fg-muted)" },
+});
+
+/**
+ * The gift button beside the pink one: the same height, corners and type,
+ * in a soft pink of the same family instead of a grey of another kind
+ * (owner, 2026-12-06: "why two buttons, each its own look?")
+ */
+const GiftButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    height: "38px",
+    padding: "0 18px",
+    borderRadius: "var(--z-radius)",
+    border: "1px solid color-mix(in srgb, var(--z-premium) 40%, transparent)",
+    background: "color-mix(in srgb, var(--z-premium) 12%, transparent)",
+    color: "var(--z-premium-light, var(--z-premium))",
+    "--z-icon-color": "currentColor",
+    fontSize: "14px",
+    fontWeight: 600,
+    cursor: "pointer",
+    transition: "background-color .15s, transform .15s",
+    "&:hover": {
+      background: "color-mix(in srgb, var(--z-premium) 20%, transparent)",
+    },
+    "&:active": { transform: "translateY(1px)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-premium-light)",
+      outlineOffset: "2px",
+    },
+  },
 });
 
 const Actions = styled("div", {

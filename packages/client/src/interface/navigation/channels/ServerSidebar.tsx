@@ -68,8 +68,8 @@ import {
 import { isPrivateCategory } from "@revolt/app/interface/settings/category/category";
 import { chevron_right as MdChevronRight } from "@revolt/ui/icons/legacy";
 
-import { SidebarIcon } from "./SidebarIcon";
 import { isTicketRoom } from "@revolt/app/interface/settings/server/tickets/store";
+import { SidebarIcon } from "./SidebarIcon";
 
 import { RulesIcon } from "@revolt/ui/icons/RulesIcon";
 import { useListToggle } from "@revolt/ui/motion";
@@ -891,9 +891,13 @@ function Category(
                 <span
                   role="img"
                   aria-label={t`Private category`}
-                  style={{ display: "inline-flex" }}
+                  style={{
+                    display: "inline-flex",
+                    "flex-shrink": 0,
+                    "margin-inline": "2px 2px",
+                  }}
                 >
-                  <SidebarIcon name="lock" size={12} />
+                  <SidebarIcon name="lock" size={13} />
                 </span>
               </Show>
               <span>
@@ -1019,14 +1023,17 @@ const CategoryBase = styled("button", {
       "--color": "var(--z-fg-primary, var(--md-sys-color-on-surface))",
     },
 
-    "& svg": {
+    // only the chevron turns: "& svg" also turned the private lock on its
+    // side (owner, 2026-12-06: "the lock looks awful")
+    "& > :first-child": {
+      flexShrink: 0,
       transition: "var(--transitions-fast) transform",
     },
   },
   variants: {
     open: {
       true: {
-        "& svg": {
+        "& > :first-child": {
           transform: "rotateZ(90deg)",
         },
       },

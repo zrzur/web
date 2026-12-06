@@ -39,43 +39,43 @@ export function PaymentMethodPicker(props: {
   const { t } = useLingui();
   return (
     <>
-    <Show when={props.choice.methods().length > 1}>
-      <Methods data-payment-methods>
-        <legend>{t`Pay with`}</legend>
-        <Radio2
-          value={props.choice.method()}
-          disabled={props.disabled}
-          onChange={(event) =>
-            props.choice.setMethod(event.currentTarget.value as PaymentMethod)
-          }
-        >
-          <Radio2.Option value="stripe">
-            <strong>{t`Card`}</strong>
-            <small>{t`Credit or debit card, on Stripe's secure page.`}</small>
-          </Radio2.Option>
-          <Radio2.Option value="paypal">
-            {/* the brand name stays as it is in every language */}
-            <strong>
-              <bdi>PayPal</bdi>
-            </strong>
-            <small>{t`Your PayPal balance, bank or card, on PayPal's page.`}</small>
-          </Radio2.Option>
-        </Radio2>
-      </Methods>
-    </Show>
-    <Show when={checkoutAvailable()}>
-      <Consent data-start-now-consent>
-        <Checkbox
-          checked={props.choice.consent()}
-          disabled={props.disabled}
-          onChange={(event) =>
-            props.choice.setConsent(event.currentTarget.checked)
-          }
-        >
-          {t`Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
-        </Checkbox>
-      </Consent>
-    </Show>
+      <Show when={props.choice.methods().length > 1}>
+        <Methods data-payment-methods>
+          <legend>{t`Pay with`}</legend>
+          <Radio2
+            value={props.choice.method()}
+            disabled={props.disabled}
+            onChange={(event) =>
+              props.choice.setMethod(event.currentTarget.value as PaymentMethod)
+            }
+          >
+            <Radio2.Option value="stripe">
+              <strong>{t`Card`}</strong>
+              <small>{t`Credit or debit card, on Stripe's secure page.`}</small>
+            </Radio2.Option>
+            <Radio2.Option value="paypal">
+              {/* the brand name stays as it is in every language */}
+              <strong>
+                <bdi>PayPal</bdi>
+              </strong>
+              <small>{t`Your PayPal balance, bank or card, on PayPal's page.`}</small>
+            </Radio2.Option>
+          </Radio2>
+        </Methods>
+      </Show>
+      <Show when={checkoutAvailable()}>
+        <Consent data-start-now-consent>
+          <Checkbox
+            checked={props.choice.consent()}
+            disabled={props.disabled}
+            onChange={(event) =>
+              props.choice.setConsent(event.currentTarget.checked)
+            }
+          >
+            {t`Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
+          </Checkbox>
+        </Consent>
+      </Show>
     </>
   );
 }
@@ -87,6 +87,8 @@ const Consent = styled("div", {
     fontSize: "13px",
     lineHeight: 1.45,
     color: "var(--z-fg-primary)",
+    // the checkbox's own 14px white label stood out over the notes around it
+    "& span": { fontSize: "13px", color: "var(--z-fg-secondary)" },
   },
 });
 

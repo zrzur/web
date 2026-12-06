@@ -34,6 +34,9 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.
 - A hovered message and its toolbar share one colour; the search field wears the message box's colour.
 - Pictures and videos in the viewer have rounded corners and lift off the dimmed page.
+- The + in the emoji picker opens the server's Emoji page, ready to upload, instead of the server overview.
+- Server settings: the short notes under a group (Features, Tickets, Access) are plain muted text like every other note, not small bold white lines. The Channels page has New category and New channel as one pair of buttons, without the wrong "Text channels" title over counts that include voice rooms. A webhook row has small icon buttons with tooltips (copy, edit, send a test, new address, delete), as the emoji and invite rows do. A bot's date reads like the webhook dates ("Dec 5, 2026"). The server picture's size line has the same form as the banner's. A voice room is listed without a # in Insights and on invites.
+- Zrzur Plus: the gift button is the same size and shape as the pink button beside it, in a soft pink. The gift window's note field looks like its search field; the start-now consent is in the size and colour of the notes around it.
 
 ### Fixed
 
@@ -42,6 +45,8 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Arabic: names and statuses read in their own direction.
 - Arabic: a Latin name in a dropdown (a microphone, say) is shortened at its end, not its start.
 - Language flags fill their frame; no gap above them.
+- A private category's lock stands upright; only the arrow beside it turns when the category opens.
+- Gift Plus: Send stays off until the start-now box is ticked (pressing it before only showed an error), the same in the Plus checkout. Pressing Send again after a lost answer finds the first order instead of starting a second payment. The friend you chose stays in the list while you search.
 - Notifications: a conversation read here or on another device takes its notifications away, also from the Windows notification centre and from the phone (web push).
 - The macOS desktop app no longer relies only on its web view's focus answer when it marks what you read: a visible window that has not lost focus counts as looking (to be confirmed on a Mac).
 - Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.

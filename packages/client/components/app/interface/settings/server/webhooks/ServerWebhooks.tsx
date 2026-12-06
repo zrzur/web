@@ -23,6 +23,7 @@ import {
   Dialog,
   FloatingSelect,
   Form2,
+  IconButton,
   MenuItem,
   Segmented,
   SettingsFormPanel,
@@ -459,52 +460,89 @@ export function WebhooksPanel(props: { server?: Server; channel?: Channel }) {
                             </Show>
                           </>
                         }
+                        // small icon buttons with tooltips, as on the emoji
+                        // and invite rows: four text buttons in two styles
+                        // were too much for one row (owner, 2026-12-06)
                         control={() => (
                           <Actions>
                             <Show when={webhook.url}>
-                              <Button
-                                size="sm"
-                                variant="tonal"
+                              <IconButton
+                                variant="toolbar"
+                                size="xs"
+                                aria-label={t`Copy address`}
+                                use:floating={{
+                                  tooltip: {
+                                    placement: "top",
+                                    content: t`Copy address`,
+                                  },
+                                }}
                                 onPress={() => copyAddress(webhook.url!)}
                               >
-                                <Trans>Copy address</Trans>
-                              </Button>
+                                <Icon name="copy" size={18} />
+                              </IconButton>
                             </Show>
-                            <Button
-                              size="sm"
-                              variant="tonal"
+                            <IconButton
+                              variant="toolbar"
+                              size="xs"
+                              aria-label={t`Edit`}
+                              use:floating={{
+                                tooltip: { placement: "top", content: t`Edit` },
+                              }}
                               onPress={() => startEdit(webhook)}
                             >
-                              <Trans>Edit</Trans>
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="tonal"
+                              <Icon name="pencil-simple" size={18} />
+                            </IconButton>
+                            <IconButton
+                              variant="toolbar"
+                              size="xs"
+                              aria-label={t`Send test`}
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`Send test`,
+                                },
+                              }}
                               isDisabled={testing() === webhook.id}
                               onPress={() => sendTest(webhook)}
                             >
-                              <Trans>Send test</Trans>
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="tonal"
+                              <Icon name="paper-plane-tilt" size={18} />
+                            </IconButton>
+                            <IconButton
+                              variant="toolbar"
+                              size="xs"
+                              aria-label={t`New address`}
+                              use:floating={{
+                                tooltip: {
+                                  placement: "top",
+                                  content: t`New address`,
+                                },
+                              }}
                               onPress={() => {
                                 setRenewError(undefined);
                                 setRenewing(webhook);
                               }}
                             >
-                              <Trans>New address</Trans>
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="text"
-                              onPress={() => {
-                                setRemoveError(undefined);
-                                setRemoving(webhook);
-                              }}
-                            >
-                              <Trans>Delete</Trans>
-                            </Button>
+                              <Icon name="arrows-clockwise" size={18} />
+                            </IconButton>
+                            <Danger>
+                              <IconButton
+                                variant="toolbar"
+                                size="xs"
+                                aria-label={t`Delete`}
+                                use:floating={{
+                                  tooltip: {
+                                    placement: "top",
+                                    content: t`Delete`,
+                                  },
+                                }}
+                                onPress={() => {
+                                  setRemoveError(undefined);
+                                  setRemoving(webhook);
+                                }}
+                              >
+                                <Icon name="trash" size={18} />
+                              </IconButton>
+                            </Danger>
                           </Actions>
                         )}
                       />
@@ -671,11 +709,22 @@ const Fields = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "16px" },
 });
 
+/** Delete turns red on hover, colour only (as on the invite rows) */
+const Danger = styled("span", {
+  base: {
+    display: "contents",
+    "& button:hover": {
+      "--z-icon-color": "var(--z-icon-danger) !important",
+      "--colour": "var(--z-danger) !important",
+    },
+  },
+});
+
 const Actions = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "8px",
+    gap: "4px",
     justifyContent: "flex-end",
   },
 });

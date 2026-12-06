@@ -214,12 +214,12 @@ export default function ServerOverview(
               />
             }
             caption={
+              // the same form as the banner's line below it
               <Trans>
-                Square, 512 × 512 px, up to{" "}
+                512 × 512 px · up to{" "}
                 {humanFileSize(
                   instance.limits().file_upload_size_limits["icons"],
                 )}
-                .
               </Trans>
             }
           >

@@ -98,7 +98,8 @@ export function PlusCheckoutModal(
             <Trans>Not open yet</Trans>
           ),
           isLoading: pending(),
-          isDisabled: !checkoutAvailable(),
+          // the start-now box first, as in the gift window
+          isDisabled: !checkoutAvailable() || !pay.consent(),
           onClick: () => {
             void confirm();
             return false;

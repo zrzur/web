@@ -67,9 +67,22 @@ export function GiftPlusModal(
       .users.filter((user) => user.relationship === "Friend" && !user.bot)
       .filter(
         (user) =>
-          !query || anyTextMatches([user.displayName, user.username], query),
+          // the chosen friend stays in sight while searching for another
+          user.id === recipient() ||
+          !query ||
+          anyTextMatches([user.displayName, user.username], query),
       )
       .toSorted((a, b) => compareNames(a.displayName, b.displayName));
+  });
+
+  // one order key per gift, kept while the gift stays the same: pressing
+  // Send again after a lost answer finds the first order instead of paying
+  // twice (as Plus checkout does); a new friend, length or note is a new gift
+  const orderKey = createMemo(() => {
+    recipient();
+    months();
+    note().trim();
+    return newOrderKey();
   });
 
   const selected = () =>
@@ -88,7 +101,7 @@ export function GiftPlusModal(
           months: Number(months()),
           note: note().trim() || undefined,
         },
-        newOrderKey(),
+        orderKey(),
         pay.method(),
         pay.consent(),
       );
@@ -125,7 +138,10 @@ export function GiftPlusModal(
               {
                 text: <Trans>Send gift for {total()}</Trans>,
                 isLoading: pending(),
-                isDisabled: !recipient() || !checkoutAvailable(),
+                // the start-now box first: pressing before it only showed
+                // an error (as in the Feather checkout)
+                isDisabled:
+                  !recipient() || !checkoutAvailable() || !pay.consent(),
                 onClick: () => {
                   void send();
                   return false;
@@ -341,13 +357,15 @@ const Empty = styled("div", {
   base: { padding: "12px", fontSize: "13px", color: "var(--z-fg-muted)" },
 });
 
+/** a field like the search above it, not a box (owner, 2026-12-06) */
 const Note = styled("textarea", {
   base: {
     resize: "none",
     padding: "8px 10px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
+    borderRadius: "8px",
+    border: "1px solid var(--z-field-border)",
+    background: "var(--z-field-bg)",
+    boxShadow: "var(--z-field-shadow)",
     color: "var(--z-fg-primary)",
     fontSize: "14px",
     fontFamily: "inherit",
