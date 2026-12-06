@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "779272f02d435a5389d7259f06fe6862f62cf20ac58af49590438c002caa2756",
-      "bytes": 275402,
+      "sha256": "2e866519266e522636d05b1784220ed9ffd606c2bfbda7a688cb6db1324a7134",
+      "bytes": 275617,
       "category": "public-documentation"
     },
     {
@@ -8908,8 +8908,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/CallFocus.tsx",
-      "sha256": "fbdd1c960d1d364964da25da967630ce49adb82c362edff35b27e1d8488d67b6",
-      "bytes": 3063,
+      "sha256": "46d4bab411df4b2b05ec05afdee3969a3c129fa3fbda818521996a2a09b43a5b",
+      "bytes": 2784,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8950,8 +8950,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx",
-      "sha256": "af8966d0c8cea3ef5e5767afb5979c2b8f29af9930f3288664a77fea4d115ecc",
-      "bytes": 10441,
+      "sha256": "dbdfbcbf15b0e426fb06c5fdb96d224e542fb647682e76d1e45449223c44e73e",
+      "bytes": 10443,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9076,8 +9076,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/DmCallFocus.dom.test.tsx",
-      "sha256": "7faf83af711397fede7e62f85b591381e0897c70c1ff945ba477485563f43770",
-      "bytes": 10641,
+      "sha256": "b78138ce6a29859217e79d88a8207c60dcbf7e407dce168ce9057b7a37d94caf",
+      "bytes": 10843,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -9094,8 +9094,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/DmCallRoom.tsx",
-      "sha256": "9d282b6ad7a06be70d5628938d025f76847dcdc4b802f27512ef6aeddfe2ddcd",
-      "bytes": 32300,
+      "sha256": "fa21ba13326124b2db92b282a04f4c5bda9cdaf1098f2e161ff1a41a33ad5bb7",
+      "bytes": 32835,
       "category": "product-source-or-build-manifest"
     },
     {
