@@ -106,11 +106,15 @@ const Banner = styled("div", {
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
 
-    // the banner whole, in its own 680:240 shape (owner, 2026-12-06: a
-    // 96 px strip showed only a cut of it)
+    // the banner in its own 680:240 shape (owner, 2026-12-06: a 96 px
+    // strip showed only a cut of it), but never taller than 176 px: across
+    // the whole page it stood 277 px high (owner, later the same day: "far
+    // too big"); beyond that it is cut evenly at top and bottom
     "&[data-has-image=true]": {
       height: "auto",
       aspectRatio: "680 / 240",
+      width: "100%",
+      maxHeight: "176px",
     },
   },
 });

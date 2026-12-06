@@ -23,13 +23,13 @@ import { ALLOWED_IMAGE_TYPES } from "@revolt/state";
 import {
   Button,
   Checkbox,
+  ChoiceCards,
   DateTimeField,
   Dialog,
   DialogProps,
   FloatingSelect,
   Form2,
   MenuItem,
-  Segmented,
   SettingsChoices,
   SettingsFormPanel,
   SettingsRow,
@@ -699,7 +699,7 @@ export function ServerEventEditorModal(
             title={<Trans context="scheduled events">Where</Trans>}
           >
             <SettingsFormPanel>
-              <Segmented<PlaceKind>
+              <ChoiceCards<PlaceKind>
                 aria-label={t({
                   message: "Where",
                   context: "scheduled events",
@@ -707,9 +707,21 @@ export function ServerEventEditorModal(
                 value={kind()}
                 onChange={setKind}
                 options={[
-                  { value: "Voice", label: t`Voice channel` },
-                  { value: "Text", label: t`Text channel` },
-                  { value: "External", label: t`Somewhere else` },
+                  {
+                    value: "Voice",
+                    label: t`Voice channel`,
+                    icon: <Icon name="speaker-high" size={20} />,
+                  },
+                  {
+                    value: "Text",
+                    label: t`Text channel`,
+                    icon: <Icon name="hash" size={20} />,
+                  },
+                  {
+                    value: "External",
+                    label: t`Somewhere else`,
+                    icon: <Icon name="globe" size={20} />,
+                  },
                 ]}
               />
               <Switch>

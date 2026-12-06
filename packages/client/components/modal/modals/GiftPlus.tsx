@@ -10,7 +10,7 @@ import {
   formatPrice,
   newOrderKey,
 } from "@revolt/client/billing";
-import { Avatar, Dialog, DialogProps, Segmented } from "@revolt/ui";
+import { Avatar, ChoiceCards, Dialog, DialogProps } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Modals } from "../types";
@@ -53,6 +53,14 @@ export function GiftPlusModal(
           : count === 1
             ? t`1 month`
             : t`${count} months`,
+      // what that length costs, under its name
+      detail: plans()
+        ? formatPrice(
+            (plans()?.plus_price ?? 0) * count,
+            plans()?.currency ?? "",
+            i18n().locale,
+          )
+        : undefined,
     }));
   const total = () =>
     formatPrice(
@@ -219,7 +227,7 @@ export function GiftPlusModal(
           <Label>
             <Trans>How long?</Trans>
           </Label>
-          <Segmented
+          <ChoiceCards
             value={months()}
             options={options()}
             onChange={setMonths}

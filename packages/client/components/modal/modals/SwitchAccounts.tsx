@@ -60,9 +60,9 @@ export function SwitchAccountsModal(
         </Trans>
       }
     >
-      {/* one box like the invite window's: a row per account, a hairline
-          between them, and adding one as the last row (owner, 2026-12-06:
-          the window wants a design of its own) */}
+      {/* a box per account with space between them, the one in use with
+          a filled mark, and adding one as the last, dashed box (owner,
+          2026-12-06) */}
       <List role="list" data-testid="account-list">
         <For each={accounts()}>
           {(account) => {
@@ -92,7 +92,11 @@ export function SwitchAccountsModal(
                     </Show>
                   </Names>
                   <Show when={isActive()}>
-                    <Icon name="check-circle" size={20} />
+                    {/* a filled mark, clear at a glance (the outlined
+                        circle was too faint: owner, 2026-12-06) */}
+                    <Current aria-hidden="true">
+                      <Icon name="check" size={14} />
+                    </Current>
                   </Show>
                 </Pick>
                 <LogOut>
@@ -146,14 +150,7 @@ const List = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    padding: "4px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-    "& > * + *": {
-      borderBlockStart:
-        "1px solid color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    },
+    gap: "8px",
   },
 });
 
@@ -162,7 +159,28 @@ const Row = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "4px",
-    paddingInlineEnd: "6px",
+    paddingInlineEnd: "8px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    "&[data-active=true]": {
+      borderColor:
+        "color-mix(in srgb, var(--z-accent) 45%, var(--z-border-subtle))",
+    },
+  },
+});
+
+/** the account in use: a filled accent circle with a white check */
+const Current = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "22px",
+    height: "22px",
+    borderRadius: "50%",
+    background: "var(--z-accent)",
+    "--z-icon-color": "var(--z-on-accent, #fff)",
   },
 });
 
@@ -183,10 +201,11 @@ const Add = styled("button", {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    minHeight: "52px",
+    minHeight: "54px",
     padding: "8px 10px",
-    border: "none",
-    borderRadius: "10px",
+    border:
+      "1px dashed color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    borderRadius: "var(--z-box-radius)",
     background: "transparent",
     color: "var(--z-fg-secondary)",
     fontSize: "15px",
@@ -199,7 +218,7 @@ const Add = styled("button", {
       width: "36px",
       height: "36px",
       borderRadius: "50%",
-      border: "1px dashed var(--z-border-strong)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
       "--z-icon-color": "currentColor",
     },
     "&:hover": {
@@ -224,14 +243,14 @@ const Pick = styled("button", {
     minHeight: "52px",
     padding: "8px 10px",
     border: "none",
-    borderRadius: "10px",
+    borderRadius: "var(--z-box-radius)",
     background: "transparent",
     color: "var(--z-fg-primary)",
     textAlign: "start",
     cursor: "pointer",
     "--z-icon-color": "var(--z-accent)",
     "&:not([aria-current]):hover": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
     },
     "&[aria-current]": { cursor: "default" },
     "&:disabled": { cursor: "progress" },

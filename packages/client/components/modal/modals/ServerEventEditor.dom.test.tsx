@@ -122,7 +122,7 @@ vi.mock("@revolt/ui", () => {
     ),
     FloatingSelect: (props: any) => <div>{props.children}</div>,
     MenuItem: (props: any) => <span>{props.children}</span>,
-    Segmented: (props: any) => (
+    ChoiceCards: (props: any) => (
       <For each={props.options}>
         {(option: any) => (
           <button type="button" onClick={() => props.onChange(option.value)}>

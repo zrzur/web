@@ -31,6 +31,7 @@ export { BirthMonthField } from "./BirthMonthField";
 export { Button } from "./Button";
 export { type CategorySelectOption, CategoryButton } from "./CategoryButton";
 export { Checkbox } from "./Checkbox";
+export { ChoiceCards } from "./ChoiceCards";
 export { COLOUR_PALETTE, ColourPicker } from "./ColourPicker";
 export { ColourWell } from "./ColourWell";
 export { DataTable } from "./DataTable";
