@@ -379,8 +379,8 @@ export function TextChannel(props: ChannelPageProps) {
     props.channel.isThread ? writeAccess(props.channel) : "allowed";
 
   return (
-    <Split>
-      <Column>
+    <Split beside={!!threadBeside()}>
+      <Column beside={!!threadBeside()}>
         {/* phones: the details screen has its own top line (back, search,
           notifications, settings); the channel's line would be a second one */}
         <Show
@@ -701,6 +701,10 @@ const Split = styled("div", {
     minWidth: 0,
     minHeight: 0,
   },
+  variants: {
+    // with a thread beside it: two cards with a gap between them
+    beside: { true: { gap: "8px" } },
+  },
 });
 
 /** The channel: its header over its messages */
@@ -711,6 +715,15 @@ const Column = styled("div", {
     flexGrow: 1,
     minWidth: 0,
     minHeight: 0,
+  },
+  variants: {
+    beside: {
+      true: {
+        borderRadius: "var(--z-radius-lg, 12px)",
+        border: "1px solid var(--z-border-subtle)",
+        overflow: "hidden",
+      },
+    },
   },
 });
 

@@ -168,7 +168,10 @@ const Panel = styled("section", {
     // wide enough for a message with a picture, the channel keeps the rest
     width: "clamp(380px, 30vw, 560px)",
     background: "var(--z-bg-shell)",
-    borderInlineStart: "1px solid var(--z-border-subtle)",
+    // a card of its own beside the channel's, rounded at every corner
+    borderRadius: "var(--z-radius-lg, 12px)",
+    border: "1px solid var(--z-border-subtle)",
+    overflow: "hidden",
   },
 });
 
