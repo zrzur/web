@@ -8,6 +8,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 
 ### Added
 
+- Admin panel: a server's page now shows its invites, its bots, its reports, its categories and private channels, how many members each role has, and whether it is on Discover; an account's page lists the servers and bots it owns and the servers it is in. Owners, creators and reported things are links that open their own page.
 - A private profile shows others only the plain picture, the name and the username: no banner, decoration, colours, badges, pronouns, online dot or status.
 - Desktop settings: the game overlay (on, over every app, only who is speaking, corner, a "Try it" preview) and links to the other desktop-related settings.
 - Appearance: eight dark themes to choose from.

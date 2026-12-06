@@ -23,6 +23,7 @@ import {
   when,
 } from "./kit";
 import { toneOf, useLabels } from "./labels";
+import { UserEntities } from "./serverMore";
 import { Ago, Avatar, Box, Columns, CopyId, Page, PicturePick } from "./page";
 import { Card, Field } from "./parts";
 import {
@@ -565,6 +566,13 @@ export function UsersSection(props: SectionProps) {
               >
               <Columns>
                 <div>
+
+                <Card data-testid="admin-user-servers">
+                  <h3>
+                    <Trans>Servers and bots</Trans>
+                  </h3>
+                  <UserEntities {...props} userId={user.id} />
+                </Card>
 
                 <Show when={can(props, "platform.reports.read")}>
                   <Card data-testid="admin-user-reports">
