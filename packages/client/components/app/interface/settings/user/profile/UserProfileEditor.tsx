@@ -801,9 +801,10 @@ const MediaRow = styled("div", {
   },
 });
 
-/** The same image column in every row, so the texts line up */
+/** The same image column in every row, so the texts line up: wide enough
+ *  for the banner preview (56 px high, 680:240) and its remove button */
 const MediaSlot = styled("div", {
-  base: { width: "168px", flexShrink: 0 },
+  base: { width: "208px", flexShrink: 0 },
 });
 
 const MediaText = styled("div", {
