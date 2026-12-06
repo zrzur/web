@@ -11,6 +11,8 @@ import {
   createMemo,
   createSignal,
   on,
+  onCleanup,
+  onMount,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -173,10 +175,56 @@ export function Friends() {
     </Tabs>
   );
 
-  const searchEl = () => (
-    <Search style={{ "flex-shrink": 1, "min-width": "120px" }}>
+  // The header reads its own width: beside the server list and the
+  // conversations the page is narrow even on a wide screen. Narrow, the
+  // search is a button that opens the field in the header in place of the
+  // filters; the filters are never cut (owner, 2026-12-06).
+  const [width, setWidth] = createSignal(Infinity);
+  let base: HTMLDivElement | undefined;
+  onMount(() => {
+    if (!base || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    observer.observe(base);
+    onCleanup(() => observer.disconnect());
+  });
+  const narrow = () => width() < 720;
+  const [searchOpen, setSearchOpen] = createSignal(false);
+  // a search with words in it stays open
+  const showField = () => !narrow() || searchOpen() || !!query();
+  let searchInput: HTMLInputElement | undefined;
+  const openSearch = () => {
+    setSearchOpen(true);
+    requestAnimationFrame(() => searchInput?.focus());
+  };
+  const closeSearch = () => {
+    setQuery("");
+    setSearchOpen(false);
+  };
+
+  const searchEl = (header?: boolean) => (
+    <Search
+      style={
+        header && narrow()
+          ? { flex: "1 1 auto", width: "auto", "min-width": 0 }
+          : { "flex-shrink": 1, "min-width": "120px" }
+      }
+    >
       <Icon name="magnifying-glass" size={16} />
       <input
+        ref={(el) => {
+          if (header) searchInput = el;
+        }}
+        onBlur={() => {
+          if (!query()) setSearchOpen(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && header && narrow()) {
+            e.preventDefault();
+            closeSearch();
+          }
+        }}
         type="search"
         placeholder={t`Search`}
         aria-label={t`Search friends`}
@@ -188,7 +236,7 @@ export function Friends() {
           type="button"
           aria-label={t`Clear search`}
           onMouseDown={(e) => e.preventDefault()}
-          onClick={() => setQuery("")}
+          onClick={() => (header && narrow() ? closeSearch() : setQuery(""))}
         >
           <Icon name="x" size={14} />
         </button>
@@ -197,7 +245,7 @@ export function Friends() {
   );
 
   return (
-    <Base>
+    <Base ref={base}>
       <Header placement="primary">
         <HeaderIcon>
           <Icon name="users" size={22} />
@@ -207,23 +255,46 @@ export function Friends() {
         </Title>
         <Show when={!phone()} fallback={<Spacer />}>
           <Divider />
-          {tabsEl()}
-          <Spacer />
-          <HeaderSearch>{searchEl()}</HeaderSearch>
+          <Show
+            when={narrow() && showField()}
+            fallback={
+              <>
+                {tabsEl()}
+                <Spacer />
+                <Show
+                  when={showField()}
+                  fallback={
+                    <IconButton
+                      variant="toolbar"
+                      size="sm"
+                      aria-label={t`Search friends`}
+                      use:floating={{
+                        tooltip: { placement: "bottom", content: t`Search` },
+                      }}
+                      onPress={openSearch}
+                    >
+                      <Icon name="magnifying-glass" size={18} />
+                    </IconButton>
+                  }
+                >
+                  {searchEl(true)}
+                </Show>
+              </>
+            }
+          >
+            {searchEl(true)}
+          </Show>
         </Show>
         <Button size="sm" onPress={addFriend} aria-label={t`Add friend`}>
           <Icon name="user-plus" size={16} />
-          <WideOnly>
-            <Trans>Add friend</Trans>
-          </WideOnly>
+          <Show when={width() >= 900}>
+            <WideOnly>
+              <Trans>Add friend</Trans>
+            </WideOnly>
+          </Show>
         </Button>
       </Header>
       {/* phones: the filters and the search get their own rows under the title */}
-      {/* a narrow page beside the lists: the search takes its own row, so
-          the four filters stay whole in the header */}
-      <Show when={!phone()}>
-        <SearchRow>{searchEl()}</SearchRow>
-      </Show>
       <Show when={phone()}>
         <PhoneFilters>
           {tabsEl()}
@@ -556,41 +627,11 @@ function Person(props: {
   );
 }
 
-/**
- * The header decides by its own width, not the screen's: beside the server
- * list and the conversations the page can be narrow on a wide screen, and
- * the filters were cut to "Onli" (owner, 2026-12-06)
- */
-const wholeTabs = css({
-  flexShrink: 0,
-  // only when even the filters alone do not fit: they scroll sideways
-  "@container friends (max-width: 479px)": { flexShrink: 1 },
-});
-
-const HeaderSearch = styled("div", {
-  base: {
-    display: "contents",
-    "@container friends (max-width: 719px)": { display: "none" },
-  },
-});
-
-const SearchRow = styled("div", {
-  base: {
-    display: "none",
-    padding: "8px 16px",
-    borderBottom: "1px solid var(--z-border-subtle)",
-    "& > label": { width: "100%", marginInlineStart: 0 },
-    "& > label:focus-within, & > label:has(input:not(:placeholder-shown))": {
-      width: "100%",
-    },
-    "@container friends (max-width: 719px)": { display: "flex" },
-  },
-});
+/** the four filters keep their words; the search gives way instead */
+const wholeTabs = css({ flexShrink: 0 });
 
 const Base = styled("div", {
   base: {
-    containerType: "inline-size",
-    containerName: "friends",
     width: "100%",
     minWidth: 0,
     minHeight: 0,
@@ -604,7 +645,7 @@ const Base = styled("div", {
 const WideOnly = styled("span", {
   // beside a narrow window's filters and the search the words cut the
   // filters off; the icon (and its label) stay
-  base: { "@container friends (max-width: 899px)": { display: "none" } },
+  base: { "@media (max-width: 599px)": { display: "none" } },
 });
 
 const Scroll = styled("div", {
