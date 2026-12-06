@@ -178,7 +178,9 @@ const Base = styled("div", {
     borderRadius: "var(--z-radius-sm, 6px)",
     boxShadow: "var(--z-popover-lift)",
     border: "1px solid var(--z-popover-border)",
-    background: "var(--z-popover-bg)",
+    // the dock's colour and the sheen: one step above the hovered row
+    background:
+      "var(--z-float-sheen, none), var(--z-dock-bg, var(--z-popover-bg))",
   },
 });
 

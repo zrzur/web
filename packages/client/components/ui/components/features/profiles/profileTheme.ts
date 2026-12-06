@@ -243,10 +243,11 @@ export function createProfileTheme(
       "--profile-accent": theme.ink,
       "--profile-ring": theme.top,
       // chips and fields: the darker see-through tint of the chosen colours
-      "--profile-chip": away(theme.chipAmount),
-      "--profile-chip-hover": away(theme.chipAmount * 1.5),
-      // the panel of a linked service: the same tint, so its text reads as chips do
-      "--profile-panel": away(theme.chipAmount),
+      // glass (owner, 2026-12-06): a see-through layer of the profile's ink
+      // over its colours, blurred, with a fine light edge
+      "--profile-chip": ink(0.08),
+      "--profile-chip-hover": ink(0.13),
+      "--profile-panel": ink(0.07),
       "--profile-banner-bg": ink(0.04),
       "--profile-banner-fallback": "none",
       // shared controls inside the card read the same colours

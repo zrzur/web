@@ -99,6 +99,8 @@ export const chip = cva({
     borderRadius: "var(--z-radius-sm, 6px)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     background: "var(--profile-chip, var(--z-bg-input))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     font: "inherit",
     fontSize: "12px",
     lineHeight: "16px",
@@ -150,6 +152,8 @@ export const itemBox = cva({
     borderRadius: "var(--z-radius, 10px)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     background: "var(--profile-chip, var(--z-bg-input))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
   },
   variants: {
     tile: {
@@ -192,6 +196,8 @@ export const panel = cva({
     borderRadius: "var(--z-radius, 10px)",
     background:
       "var(--profile-panel, var(--z-dialog-card, var(--z-bg-raised)))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
   },
 });
 
@@ -218,6 +224,8 @@ const Bars = styled("div", {
       height: "16px",
       borderRadius: "var(--z-radius-sm, 6px)",
       background: "var(--profile-chip, var(--z-bg-input))",
+      backdropFilter: "var(--profile-glass-blur, none)",
+      boxShadow: "var(--profile-glass-edge, none)",
     },
     "& i:first-child": { width: "40%" },
     "& i:nth-child(3)": { width: "72%" },

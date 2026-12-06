@@ -27,12 +27,18 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Segmented choices fill their frame; key chips have no box inside a box.
 - Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
 - Reduce motion is honoured everywhere.
+- The boxes inside a profile (notes, linked accounts, Steam, actions) are glass: see-through, blurred, with a fine light edge. Only in profiles.
+- The delete window has a red trash mark in its title and shows the message alone (no reactions) in a box that fades out when the message is long.
+- A hovered message and its toolbar share one colour; the search field wears the message box's colour.
+- Pictures and videos in the viewer have rounded corners and lift off the dimmed page.
 
 ### Fixed
 
 - Ctrl+Shift+9 (events) works while typing in the message box.
 - The account banner shows whole; the banner's remove button no longer covers its text.
 - Arabic: names and statuses read in their own direction.
+- Arabic: a Latin name in a dropdown (a microphone, say) is shortened at its end, not its start.
+- Language flags fill their frame; no gap above them.
 - Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.
 - The server owner no longer sees Report server.
 

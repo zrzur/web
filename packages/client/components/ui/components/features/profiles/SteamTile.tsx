@@ -111,6 +111,8 @@ const Box = styled("span", {
     borderRadius: "var(--z-radius-sm)",
     // on a themed profile: the same darker tint as its chips
     background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink, var(--z-fg-primary))",
 
     "&[data-fill]": { width: "100%", height: "100%" },

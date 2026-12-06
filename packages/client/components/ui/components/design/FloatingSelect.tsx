@@ -241,7 +241,9 @@ export function FloatingSelect(props: FloatingSelectProps) {
           {...others}
           aria-labelledby={labelledBy()}
         >
-          <SelectValue id={valueId}>{selectedText() || "—"}</SelectValue>
+          <SelectValue id={valueId} dir="auto">
+            {selectedText() || "—"}
+          </SelectValue>
           <Icon name="caret-down" size={16} />
         </SelectTrigger>
       </Field>
@@ -350,6 +352,9 @@ const SelectValue = styled("span", {
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
+    // dir="auto": a Latin name (a microphone, say) in Arabic is cut at its
+    // end, not its start; it still sits on the right as Arabic does
+    _rtl: { textAlign: "right" },
   },
 });
 

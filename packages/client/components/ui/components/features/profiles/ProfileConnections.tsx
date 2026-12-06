@@ -65,7 +65,9 @@ export function connectionInterests(
  * media proxy: the viewer's browser never contacts the service. Links open
  * only that service's own pages, through the link warning.
  */
-export function ProfileConnectionPanel(props: { connection: ProfileConnection }) {
+export function ProfileConnectionPanel(props: {
+  connection: ProfileConnection;
+}) {
   return (
     <div class={panel()} data-testid={`profile-${props.connection.service}`}>
       <Switch>
@@ -298,7 +300,10 @@ function GithubPanel(props: { connection: ProfileConnection }) {
           aria-expanded={open()}
           onClick={() => setOpen(!open())}
         >
-          <Show when={open()} fallback={<Trans>Show all {list().length}</Trans>}>
+          <Show
+            when={open()}
+            fallback={<Trans>Show all {list().length}</Trans>}
+          >
             <Trans>Show less</Trans>
           </Show>
         </More>
@@ -415,6 +420,8 @@ const RepoIcon = styled("span", {
     height: "24px",
     borderRadius: "var(--z-radius-sm)",
     background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink-2, var(--z-fg-secondary))",
   },
 });
@@ -448,6 +455,8 @@ const Badge = styled("span", {
     height: "36px",
     borderRadius: "var(--z-radius-sm)",
     background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink, var(--z-fg-primary))",
   },
 });
@@ -478,6 +487,8 @@ const CopyButton = styled("button", {
     borderRadius: "var(--z-radius-sm, 6px)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     background: "var(--profile-chip, var(--z-bg-input))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink, var(--z-fg-primary))",
     cursor: "pointer",
     "--z-icon-color": "currentColor",

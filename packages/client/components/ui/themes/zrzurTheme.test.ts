@@ -115,7 +115,10 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
   it("keeps selected rows neutral — violet is not a selected wash", () => {
     const z = tokens(true);
     expect(z["--z-nav-hover"]).toContain("white");
-    expect(z["--z-message-hover"]).toContain("white");
+    // a hint of the toolbar's indigo, so the hovered row and its toolbar
+    // read as one (owner, 2026-12-06)
+    expect(z["--z-message-hover"]).toContain("#A9B0E8");
+    expect(z["--z-message-hover"]).not.toContain("E0195F");
     expect(z["--z-nav-selected"]).toBe("#303348");
     expect(z["--z-nav-selected"]).not.toContain("E0195F");
     expect(z["--z-hover"]).toBe("var(--z-nav-hover)");

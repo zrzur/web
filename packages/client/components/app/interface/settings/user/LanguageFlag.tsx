@@ -123,6 +123,7 @@ function ArabLeague() {
 
 const Flag = styled("span", {
   base: {
+    position: "relative",
     flexShrink: 0,
     display: "inline-grid",
     placeItems: "center",
@@ -135,7 +136,11 @@ const Flag = styled("span", {
     outlineOffset: "-1px",
     background: "var(--z-bg-raised)",
 
+    // laid exactly over the frame: as a grid item the picture kept its own
+    // square size and sat at the top, leaving a band above the flag
     "& img, & svg": {
+      position: "absolute",
+      inset: 0,
       display: "block",
       width: "100%",
       height: "100%",
@@ -143,6 +148,10 @@ const Flag = styled("span", {
       // units high: cover crops only the empty rows above and below
       objectFit: "cover",
     },
+    // Twemoji rounds its flags' corners (4 of 36 units), which showed as a
+    // gap at the top and the edges (owner, 2026-12-06): a little larger, so
+    // the frame cuts the rounding off and the flag fills it edge to edge
+    "& img": { transform: "scale(1.12)" },
   },
 });
 

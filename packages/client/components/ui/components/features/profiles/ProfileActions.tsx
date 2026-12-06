@@ -388,6 +388,8 @@ const edgeButton = cva({
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     color: "var(--profile-ink, var(--z-fg-primary))",
     background: "var(--profile-chip, var(--z-bg-input))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     _hover: { background: "var(--profile-chip-hover, var(--z-nav-hover))" },
     _active: { background: "var(--profile-chip-hover, var(--z-nav-selected))" },
     _phone: { width: "44px", height: "44px" },
@@ -452,6 +454,8 @@ const MessageBox = styled("div", {
     paddingInlineEnd: "4px",
     borderRadius: "var(--z-radius, 10px)",
     background: "var(--profile-chip, var(--z-bg-input))",
+    backdropFilter: "var(--profile-glass-blur, none)",
+    boxShadow: "var(--profile-glass-edge, none)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     transition: "border-color 0.12s ease",
 

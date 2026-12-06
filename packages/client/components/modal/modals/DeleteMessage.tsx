@@ -2,6 +2,7 @@ import { Trans } from "@lingui/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
 import { Dialog, DialogProps } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Message } from "@revolt/app";
 import { styled } from "styled-system/jsx";
@@ -26,8 +27,15 @@ export function DeleteMessageModal(
       tone="danger"
       show={props.show}
       onClose={props.onClose}
-      title={<Trans>Delete message</Trans>}
-      size="sm"
+      title={
+        <Title>
+          <TrashMark aria-hidden="true">
+            <Icon name="trash" size={18} />
+          </TrashMark>
+          <Trans>Delete message</Trans>
+        </Title>
+      }
+      size="md"
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
@@ -40,7 +48,9 @@ export function DeleteMessageModal(
     >
       <Trans>Are you sure you want to delete this?</Trans>
       <MessagePreview>
-        <Message isLink="hide" message={props.message} />
+        <Fade>
+          <Message isLink="hide" message={props.message} />
+        </Fade>
       </MessagePreview>
     </Dialog>
   );
@@ -58,11 +68,35 @@ const MessagePreview = styled("div", {
     paddingBlock: "6px",
     paddingInlineEnd: "12px",
     gap: "var(--message-group-spacing)",
-    maxHeight: "240px",
-    overflow: "hidden",
     borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
     border: "1px solid var(--z-card-border, var(--z-border-soft))",
     background: "var(--z-card-bg)",
     pointerEvents: "none",
+  },
+});
+
+/** a long message fades out at the bottom instead of a hard cut */
+const Fade = styled("div", {
+  base: {
+    maxHeight: "220px",
+    overflow: "hidden",
+    maskImage: "linear-gradient(180deg, #000 calc(100% - 40px), transparent)",
+  },
+});
+
+const Title = styled("span", {
+  base: { display: "inline-flex", alignItems: "center", gap: "10px" },
+});
+
+/** the trash, in the red of the Delete button, so the window says what it does */
+const TrashMark = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: "10px",
+    background: "color-mix(in srgb, var(--z-danger, #e5484d) 14%, transparent)",
+    "--z-icon-color": "var(--z-danger, #e5484d)",
   },
 });

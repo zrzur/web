@@ -237,6 +237,10 @@ const Image = cva({
     objectPosition: "center",
 
     background: "rgba(0, 0, 0, 0.6)",
+    // the corners of every other box in the app, and a soft lift off the
+    // dimmed page (owner, 2026-12-06: the pictures too)
+    borderRadius: "var(--z-radius, 10px)",
+    boxShadow: "0 24px 64px rgb(0 0 0 / 0.5)",
   },
 });
 
@@ -254,6 +258,10 @@ const Video = cva({
     objectPosition: "center",
 
     background: "rgba(0, 0, 0, 0.6)",
+    // the corners of every other box in the app, and a soft lift off the
+    // dimmed page (owner, 2026-12-06: the pictures too)
+    borderRadius: "var(--z-radius, 10px)",
+    boxShadow: "0 24px 64px rgb(0 0 0 / 0.5)",
   },
 });
 

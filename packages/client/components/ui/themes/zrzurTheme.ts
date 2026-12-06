@@ -840,8 +840,10 @@ export function createZrzurSemanticVariables(
         ? d.selected
         : "color-mix(in srgb, white 9%, transparent)"
       : "color-mix(in srgb, black 6.5%, transparent)",
+    // a breath of the theme's own lavender, not grey, so the hovered row and
+    // its toolbar read as one family (owner, 2026-12-06)
     "--z-message-hover": dark
-      ? "color-mix(in srgb, white 3.5%, transparent)"
+      ? "color-mix(in srgb, #A9B0E8 5%, transparent)"
       : "color-mix(in srgb, black 3%, transparent)",
     "--z-hover": "var(--z-nav-hover)",
     "--z-selected": "var(--z-nav-selected)",

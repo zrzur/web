@@ -547,17 +547,20 @@ export function Message(props: Props) {
           attachments={props.message.attachments}
           message={props.message}
         />
-        <Reactions
-          reactions={props.message.reactions}
-          interactions={props.message.interactions}
-          userId={client().user!.id}
-          readOnly={
-            !!props.message.channel && threadIsReadOnly(props.message.channel)
-          }
-          addReaction={react}
-          removeReaction={unreact}
-        />
-        <ThreadChip message={props.message} />
+        {/* a preview (the delete window) shows the message alone */}
+        <Show when={props.isLink !== "hide"}>
+          <Reactions
+            reactions={props.message.reactions}
+            interactions={props.message.interactions}
+            userId={client().user!.id}
+            readOnly={
+              !!props.message.channel && threadIsReadOnly(props.message.channel)
+            }
+            addReaction={react}
+            removeReaction={unreact}
+          />
+          <ThreadChip message={props.message} />
+        </Show>
       </MessageContainer>
     </MessageContext>
   );
