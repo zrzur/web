@@ -19,7 +19,7 @@ const { createServer } = require("node:http");
 const { contentSecurityPolicy, keepPolicyFresh } = require("./csp.js");
 const { createHash } = require("node:crypto");
 const { readFileSync, statSync, existsSync } = require("node:fs");
-const { join, extname, resolve, sep } = require("node:path");
+const { join, extname, resolve, sep, relative } = require("node:path");
 const { gzipSync } = require("node:zlib");
 
 const ROOT = resolve(process.argv[2] || "dist_injected");
@@ -113,7 +113,9 @@ const server = createServer((req, res) => {
   }
 
   let file = resolveFile(path);
-  let servedPath = path;
+  // the cache rule and the headers follow the file that is really served,
+  // not the raw request path ("/assets/..%2findex.html" is index.html)
+  let servedPath = file ? "/" + relative(ROOT, file).split(sep).join("/") : path;
   if (!file) {
     // a missing asset is a real 404; anything else is a client-side route
     if (/\.[a-z0-9]+$/i.test(path) && !path.endsWith(".html")) {
