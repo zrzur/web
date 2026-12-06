@@ -19,6 +19,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The page behind a dialog dims, also when animations are turned off.
 - Settings are in clear groups, the profile starts with who you are, the settings menu has one icon style, and settings open below the title bar.
 - The language page lists seven languages (English, Arabic, German, French, Spanish, Russian, Simplified Chinese), each with its flag; Arabic has the flag of the Arab League. The other translations stay in the app for later.
+- French, Spanish, Russian and Simplified Chinese are now complete: every one of the 7,550 strings is translated, and CI fails if any offered language misses a string.
 - Zrzur Plus: a comparison of Free and Plus in two plain columns. Billing history: each payment in one ordered row with its amount, a status, the invoice and the receipt.
 - Keys in games: one short line per setting, the privacy note at the top, an hourglass for the release delay.
 - Your room (temporary voice rooms): the limit, Locked and Hidden in one box, each row with its icon in the same place.

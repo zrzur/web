@@ -42167,7 +42167,7 @@ msgstr "إدارة الفعاليات"
 
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "Plan events and change or cancel every event of the server"
-msgstr "تخطيط الفعاليات وتعديل أي فعالية في الخادم أو إلغاؤها"
+msgstr "تخطيط الفعاليات وتعديل أي فعالية في السيرفر أو إلغاؤها"
 
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "You can't start polls in this channel."

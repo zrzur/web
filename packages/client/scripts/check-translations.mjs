@@ -1,4 +1,5 @@
-// Fails when an English string has no Arabic or German text.
+// Fails when an English string has no text in one of the offered languages
+// (OFFERED_LANGUAGES in components/i18n/Languages.ts).
 // Reads the committed catalogs; obsolete entries (#~) do not count.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -41,7 +42,7 @@ function parse(locale) {
 
 const english = parse("en");
 let failed = 0;
-for (const locale of ["ar", "de"]) {
+for (const locale of ["ar", "de", "fr", "es", "ru", "zh-Hans"]) {
   const target = parse(locale);
   const missing = [...english.keys()].filter((id) => !target.get(id)?.trim());
   console.log(`${locale}: ${english.size - missing.length} of ${english.size}`);
