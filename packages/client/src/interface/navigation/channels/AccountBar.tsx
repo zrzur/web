@@ -199,7 +199,8 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
                 </MentionCount>
               </Show>
             </button>
-            <ControlGroup
+            <div
+              class={controlGroup()}
               use:floating={{
                 contextMenu: () => <DeviceMenu kind="audioinput" />,
               }}
@@ -253,9 +254,10 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
               >
                 <Icon name="caret-up" size={12} />
               </button>
-            </ControlGroup>
+            </div>
 
-            <ControlGroup
+            <div
+              class={controlGroup()}
               use:floating={{
                 contextMenu: () => <DeviceMenu kind="audiooutput" />,
               }}
@@ -325,7 +327,7 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
               >
                 <Icon name="caret-up" size={12} />
               </button>
-            </ControlGroup>
+            </div>
             <button
               class={cx(controlButton(), touchHitArea)}
               aria-label={t`User settings`}
@@ -1103,7 +1105,7 @@ const Controls = styled("div", {
 });
 
 /** A button with the small arrow beside it that opens its menu */
-const ControlGroup = styled("div", {
+const controlGroup = cva({
   base: { display: "flex", alignItems: "center" },
 });
 
