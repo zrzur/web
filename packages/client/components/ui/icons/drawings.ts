@@ -35,7 +35,7 @@ const table = {
   "arrows-in-line-vertical":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M14.23 17.995c-.01-.75-.526-3.234 0-3.76.527-.527 3.01-.01 3.76 0M21 20.999l-6.385-6.383M9.77 17.994c.01-.75.525-3.233-.001-3.76-.527-.526-3.01-.01-3.76.001M3 20.998l6.386-6.384M6.007 9.761c.75.01 3.234.522 3.76-.005s.006-3.01-.006-3.76m-.384 3.371L3.002 3.002M17.992 9.761c-.75.01-3.234.522-3.76-.005s-.006-3.01.006-3.76m.384 3.371 6.375-6.365"/>',
   "arrows-in":
-    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M3 8.5h2.5a3 3 0 0 0 3-3V3m7 0v2.5a3 3 0 0 0 3 3H21M3 15.5h2.5a3 3 0 0 1 3 3V21m12.5-5.5h-2.5a3 3 0 0 0-3 3V21"/>',
+    '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M3 8.5h2.5a3 3 0 0 0 3-3V3m7 0v2.5a3 3 0 0 0 3 3H21m-18 7h2.5a3 3 0 0 1 3 3V21M21 15.5h-2.5a3 3 0 0 0-3 3V21"/>',
   "arrows-out-line-vertical":
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8 3.098s-3.966-.356-4.612.29S3.098 8 3.098 8M8 20.902s-3.966.356-4.612-.29S3.098 16 3.098 16M16 3.098s3.966-.356 4.612.29.29 4.612.29 4.612M16 20.902s3.966.356 4.612-.29.29-4.612.29-4.612M14.01 9.998l6.053-6.051M9.997 14.002 3.64 20.381M9.997 10.002 3.846 3.86M13.98 14.002l6.548 6.496"/>',
   "arrows-out":
