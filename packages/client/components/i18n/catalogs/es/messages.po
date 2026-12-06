@@ -40393,3 +40393,7 @@ msgstr "No hay mensajes recientes en este hilo."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Iniciado por <0>{0}</0>"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Administrar cuentas"

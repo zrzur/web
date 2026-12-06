@@ -40393,3 +40393,7 @@ msgstr "В этой ветке нет недавних сообщений."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Начал(а) <0>{0}</0>"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Управление аккаунтами"

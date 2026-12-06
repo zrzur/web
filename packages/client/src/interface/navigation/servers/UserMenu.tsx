@@ -1,6 +1,6 @@
 import { autoUpdate, flip, offset, shift, size } from "@floating-ui/dom";
 import { useLingui } from "@lingui/solid/macro";
-import { useClient, useUser } from "@revolt/client";
+import { useClient, useClientLifecycle, useUser } from "@revolt/client";
 import {
   presencePatch,
   statusLine,
@@ -11,6 +11,7 @@ import { useError } from "@revolt/i18n";
 import { TextWithEmoji } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
+import { MAX_ACCOUNTS } from "@revolt/state/stores/Auth";
 import { Avatar, UserStatus } from "@revolt/ui";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
@@ -46,6 +47,10 @@ export function UserMenu(props: Props) {
   const client = useClient();
   const user = useUser();
   const state = useState();
+  const controller = useClientLifecycle();
+  const [accountsOpen, setAccountsOpen] = createSignal(false);
+  // the account being opened, while the page reloads into it
+  const [switching, setSwitching] = createSignal<string>();
   const [show, setShow] = createSignal(false);
   const [menu, setMenu] = createSignal<HTMLDivElement>();
   const [pending, setPending] = createSignal<Presence>();
@@ -73,6 +78,7 @@ export function UserMenu(props: Props) {
 
   function close(restoreFocus = false) {
     setShow(false);
+    setAccountsOpen(false);
     if (restoreFocus) props.anchor()?.focus({ preventScroll: true });
   }
   const updater = createPresenceUpdater({
@@ -259,6 +265,7 @@ export function UserMenu(props: Props) {
             left: `${position.x ?? 0}px`,
           }}
         >
+          <Banner aria-hidden="true" />
           <Header>
             <AvatarDecoration
               decoration={user()?.style?.decoration}
@@ -360,29 +367,123 @@ export function UserMenu(props: Props) {
             </Action>
           </Show>
           <Divider />
-          {/* other accounts on this device (as Discord) */}
           <Action
             type="button"
             role="menuitem"
             onClick={() => {
               close();
-              openModal({ type: "switch_accounts" });
+              openModal({
+                type: "settings",
+                config: "user",
+                context: { page: "profile" },
+              });
             }}
+            data-testid="menu-edit-profile"
+          >
+            <ActionIcon>
+              <Icon name="user-circle" size={16} />
+            </ActionIcon>
+            <ActionText>{t`Edit profile`}</ActionText>
+          </Action>
+          <Divider />
+          {/* other accounts on this device */}
+          <Action
+            type="button"
+            role="menuitem"
+            aria-haspopup="menu"
+            aria-expanded={accountsOpen()}
+            onClick={() => setAccountsOpen((open) => !open)}
             data-testid="menu-switch-accounts"
           >
             <ActionIcon>
               <Icon name="users" size={16} />
             </ActionIcon>
             <ActionText>{t`Switch accounts`}</ActionText>
+            <Chevron data-open={accountsOpen()}>
+              <Icon name="caret-down" size={14} />
+            </Chevron>
           </Action>
-          <Show when={state.settings.getValue("advanced:copy_id")}>
-            <Action type="button" role="menuitem" onClick={() => void copyId()}>
-              <ActionIcon>
-                <Icon name="copy" size={16} />
-              </ActionIcon>
-              <ActionText>{t`Copy user ID`}</ActionText>
-            </Action>
+          <Show when={accountsOpen()}>
+            <Accounts role="group" aria-label={t`Switch accounts`}>
+              <For each={state.auth.getAccounts()}>
+                {(account) => {
+                  const isActive = () =>
+                    account.session.userId === state.auth.getSession()?.userId;
+                  return (
+                    <Action
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={isActive()}
+                      disabled={!!switching()}
+                      data-testid="menu-account"
+                      onClick={() => {
+                        if (isActive()) return close(true);
+                        setSwitching(account.session.userId);
+                        // the page reloads into the other account
+                        void controller.switchAccount(account.session.userId);
+                      }}
+                    >
+                      <Avatar
+                        size={24}
+                        src={account.avatar}
+                        fallback={account.name ?? account.username ?? "?"}
+                      />
+                      <ActionText>
+                        <bdi>{account.name ?? account.username ?? "…"}</bdi>
+                      </ActionText>
+                      <Show when={isActive()}>
+                        <Icon name="check" size={16} />
+                      </Show>
+                    </Action>
+                  );
+                }}
+              </For>
+              <Show
+                when={state.auth.canAddAccount()}
+                fallback={
+                  <Notice>
+                    {t`You can be signed in to up to ${MAX_ACCOUNTS} accounts on one device.`}
+                  </Notice>
+                }
+              >
+                <Action
+                  type="button"
+                  role="menuitem"
+                  disabled={!!switching()}
+                  data-testid="menu-add-account"
+                  onClick={() => {
+                    setSwitching("add");
+                    void controller.addAccount();
+                  }}
+                >
+                  <ActionIcon>
+                    <Icon name="plus" size={16} />
+                  </ActionIcon>
+                  <ActionText>{t`Add an account`}</ActionText>
+                </Action>
+              </Show>
+              <Action
+                type="button"
+                role="menuitem"
+                data-testid="menu-manage-accounts"
+                onClick={() => {
+                  close();
+                  openModal({ type: "switch_accounts" });
+                }}
+              >
+                <ActionIcon>
+                  <Icon name="gear-six" size={16} />
+                </ActionIcon>
+                <ActionText>{t`Manage accounts`}</ActionText>
+              </Action>
+            </Accounts>
           </Show>
+          <Action type="button" role="menuitem" onClick={() => void copyId()}>
+            <ActionIcon>
+              <Icon name="copy" size={16} />
+            </ActionIcon>
+            <ActionText>{t`Copy user ID`}</ActionText>
+          </Action>
         </Panel>
       </Show>
     </Portal>
@@ -392,7 +493,7 @@ export function UserMenu(props: Props) {
 const Panel = styled("div", {
   base: {
     zIndex: 1000,
-    width: "min(240px, calc(100vw - 24px))",
+    width: "min(280px, calc(100vw - 24px))",
     padding: "6px",
     overflowY: "auto",
     overscrollBehavior: "contain",
@@ -403,6 +504,34 @@ const Panel = styled("div", {
     boxShadow: "var(--z-popover-lift)",
     outline: "none",
     "--z-icon-color": "var(--z-fg-secondary)",
+  },
+});
+/** An accent strip above who you are, like a profile banner */
+const Banner = styled("div", {
+  base: {
+    height: "36px",
+    marginBottom: "-14px",
+    borderStartStartRadius: "var(--z-radius, 10px)",
+    borderStartEndRadius: "var(--z-radius, 10px)",
+    background:
+      "linear-gradient(135deg, var(--z-accent-fill, var(--z-accent)), color-mix(in srgb, var(--z-accent) 35%, var(--z-bg-raised, transparent)))",
+  },
+});
+const Accounts = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    marginInlineStart: "14px",
+    paddingInlineStart: "6px",
+    borderInlineStart: "1px solid var(--z-border-subtle)",
+  },
+});
+const Chevron = styled("span", {
+  base: {
+    marginInlineStart: "auto",
+    display: "grid",
+    transition: "transform .15s ease",
+    "&[data-open='true']": { transform: "rotate(180deg)" },
   },
 });
 /** Who you are: a quiet card, not a button */

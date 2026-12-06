@@ -42052,3 +42052,7 @@ msgstr "In diesem Thread gibt es keine neuen Nachrichten."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Gestartet von <0>{0}</0>"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Konten verwalten"
