@@ -14043,7 +14043,7 @@ msgstr "Give to another owner"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "Give wing"
+msgstr "Give a Feather"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -19439,7 +19439,7 @@ msgstr "Move up"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "Move wing"
+msgstr "Move Feather"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -36320,7 +36320,7 @@ msgstr "Up to {0}."
 #. placeholder {1}: feather()
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "Up to {0}. With Feather: {1}."
-msgstr "Up to {0}. With Feather: {1}."
+msgstr "Up to {0}. With Plus: {1}."
 
 #: components/app/interface/channels/text/MessageSelectionBar.tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -38797,7 +38797,7 @@ msgstr "with {0} others"
 #. placeholder {0}: best()
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "With Feather: up to {0}."
-msgstr "With Feather: up to {0}."
+msgstr "With Plus: up to {0}."
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
