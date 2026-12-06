@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "972b681ff1c64ca56d10126678e15688dc91485ddf39632e91805f6fcd0d73e5",
-      "bytes": 267550,
+      "sha256": "560d0df5283b88d75eb05d776a25d9287d03f3198b74baab2bd150e05eb10c12",
+      "bytes": 267787,
       "category": "public-documentation"
     },
     {
@@ -7960,8 +7960,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/MessageToolbar.tsx",
-      "sha256": "34912f57e8f00567a8c42f1a2933d9cef64a3e3a5bfadb62854d259322273760",
-      "bytes": 6192,
+      "sha256": "bd87a1f6601e106ab4ff245ddf5a651f8a48907116597336527f0fcc4d4eb474",
+      "bytes": 6310,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9232,8 +9232,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/Tooltip.tsx",
-      "sha256": "4de0c0d87760482d36127719f6eaa25377e8c4cc36c12efe7282990145146908",
-      "bytes": 1755,
+      "sha256": "f04a6b906fc56f6a2753aedc30cfba612010a6fced49627626fa937029a80e6d",
+      "bytes": 1669,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11188,8 +11188,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "25af1bbcfc6f379aabb83c2536d7a47a23e8b55a766f7cb9c2520ec1e3e475cb",
-      "bytes": 42007,
+      "sha256": "6b038f7f6c89d8b3c2bb4afd89a171b2b20d7e28d1948b74eb101953fa9059d7",
+      "bytes": 42156,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39586,8 +39586,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/servers/UserMenu.tsx",
-      "sha256": "4ab0952f9da6e8e6fa472de2beb84a22f8e299aeb23995dd692c08dd73148103",
-      "bytes": 15893,
+      "sha256": "865cc02f8ad10d929071ce14cea4ca27aadf5b78b27c5242221382bb7790bb89",
+      "bytes": 16136,
       "category": "product-source-or-build-manifest"
     },
     {
