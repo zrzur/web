@@ -2,7 +2,6 @@ import { Match, Switch, createResource, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Client } from "@zrzur/sdk/solid";
-import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
@@ -89,7 +88,7 @@ export function VoiceSignIn() {
   const me = () => client().user;
 
   return (
-    <Base>
+    <main style={BASE_STYLE}>
       <Switch>
         <Match when={!code() || info.error}>
           <Dialog
@@ -163,9 +162,9 @@ export function VoiceSignIn() {
             >
               <Body data-voice-sign-in>
                 <Pair aria-hidden="true">
-                  <Mark>
+                  <div style={MARK_STYLE}>
                     <Icon name="headphones" size={34} />
-                  </Mark>
+                  </div>
                   <Dots>
                     <span />
                     <span />
@@ -205,30 +204,28 @@ export function VoiceSignIn() {
           )}
         </Match>
       </Switch>
-    </Base>
+    </main>
   );
 }
 
-const Base = styled("main", {
-  base: {
-    width: "100%",
-    minHeight: 0,
-    display: "flex",
-    justifyContent: "center",
-    padding: "32px 16px",
-    color: "var(--z-fg-primary)",
-  },
-});
+// Inline, not styled(): the app's one CSS file is installed with the shell,
+// and this page is rarely opened
+const BASE_STYLE = {
+  width: "100%",
+  "min-height": "0",
+  display: "flex",
+  "justify-content": "center",
+  padding: "32px 16px",
+  color: "var(--z-fg-primary)",
+};
 
 /** Zrzur Voice's mark beside your picture */
-const Mark = styled("div", {
-  base: {
-    width: "64px",
-    height: "64px",
-    borderRadius: "18px",
-    display: "grid",
-    placeItems: "center",
-    background: "var(--z-bg-raised)",
-    color: "var(--z-accent, #E0195F)",
-  },
-});
+const MARK_STYLE = {
+  width: "64px",
+  height: "64px",
+  "border-radius": "18px",
+  display: "grid",
+  "place-items": "center",
+  background: "var(--z-bg-raised)",
+  color: "var(--z-accent, #E0195F)",
+};
