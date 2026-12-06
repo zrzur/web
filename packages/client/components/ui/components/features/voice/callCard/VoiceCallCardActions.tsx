@@ -264,7 +264,8 @@ const control = cva({
   variants: {
     size: {
       xs: { width: "34px", height: "34px" },
-      sm: { width: "48px", height: "48px" },
+      // rounded squares in the call's bar, circles in the small card
+      sm: { width: "48px", height: "48px", borderRadius: "14px" },
     },
     tone: {
       neutral: {
@@ -321,25 +322,25 @@ const Actions = styled("div", {
 
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    padding: "8px",
+    gap: "8px",
     width: "fit-content",
     maxWidth: "100%",
     alignSelf: "center",
     justifyContent: "center",
     flexWrap: "wrap",
 
-    borderRadius: "var(--borderRadius-full)",
-    border: "1px solid var(--z-border-subtle)",
-    background: "var(--z-bg-raised)",
-    boxShadow: "var(--z-shadow-md)",
+    // the call's own bar: the buttons stand on their own over the call,
+    // no capsule around them
+    padding: 0,
   },
   variants: {
     compact: {
       true: {
         gap: "6px",
         padding: "4px",
-        boxShadow: "none",
+        borderRadius: "var(--borderRadius-full)",
+        border: "1px solid var(--z-border-subtle)",
+        background: "var(--z-bg-raised)",
       },
     },
   },

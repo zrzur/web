@@ -58,8 +58,9 @@ export function VoiceRoomChat(props: Props) {
     ),
   );
 
-  const title = () =>
-    chat().linked ? `#${channel().name}` : t`This room's messages`;
+  // one line, as the channel header: the chat's own name (the room's when it
+  // shows the room's own messages)
+  const title = () => channel().name;
 
   return (
     <Panel
@@ -68,12 +69,9 @@ export function VoiceRoomChat(props: Props) {
       aria-label={t`Room chat`}
     >
       <Top>
-        <Icon name="chat-circle" size={18} />
-        <Title>
-          <span>
-            <Trans>Room chat</Trans>
-          </span>
-          <strong dir="auto">{title()}</strong>
+        <Icon name={chat().linked ? "hash" : "chat-circle"} size={20} />
+        <Title dir="auto" title={title()}>
+          {title()}
         </Title>
         <Show when={chat().linked}>
           <TopButton
@@ -173,37 +171,30 @@ const Top = styled("div", {
     flex: "none",
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "10px",
     minHeight: "48px",
     paddingBlock: "6px",
-    paddingInline: "14px 8px",
+    paddingInline: "16px 8px",
     borderBottom: "1px solid var(--z-border-subtle)",
     color: "var(--z-fg-primary)",
     "--z-icon-color": "var(--z-fg-muted)",
   },
 });
 
-const Title = styled("div", {
+const Title = styled("h2", {
   base: {
     flex: 1,
     minWidth: 0,
-    display: "flex",
-    flexDirection: "column",
-    lineHeight: "18px",
-    "& > span": {
-      fontSize: "12px",
-      color: "var(--z-fg-muted)",
-    },
-    "& > strong": {
-      fontSize: "14px",
-      fontWeight: 600,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-      // a channel name in another script keeps its own direction, the row
-      // still starts at the reader's side
-      textAlign: "start",
-    },
+    margin: 0,
+    fontSize: "15px",
+    lineHeight: "20px",
+    fontWeight: 600,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    // a name in another script keeps its own direction, the row still
+    // starts at the reader's side
+    textAlign: "start",
   },
 });
 
