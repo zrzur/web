@@ -379,292 +379,299 @@ export function TextChannel(props: ChannelPageProps) {
     props.channel.isThread ? writeAccess(props.channel) : "allowed";
 
   return (
-    <>
-      {/* phones: the details screen has its own top line (back, search,
+    <Split>
+      <Column>
+        {/* phones: the details screen has its own top line (back, search,
           notifications, settings); the channel's line would be a second one */}
-      <Show
-        when={
-          !(layout() === "phone" && sidebarState().state === "details") &&
-          !callCoversHeader()
-        }
-      >
-        <Header placement="primary">
-          <ChannelHeader
-            channel={props.channel}
-            sidebarState={sidebarState}
-            setSidebarState={setSidebarState}
-          />
-        </Header>
-      </Show>
-      <Content>
-        <main class={main()}>
-          <Show
-            when={canConnect()}
-            fallback={
-              <BelowFloatingHeader>
-                <div>
-                  <NewMessages
-                    lastId={lastId}
-                    jumpBack={() => navigate(lastId()!)}
-                    dismiss={() => setLastId()}
-                  />
-                </div>
-              </BelowFloatingHeader>
-            }
-          >
+        <Show
+          when={
+            !(layout() === "phone" && sidebarState().state === "details") &&
+            !callCoversHeader()
+          }
+        >
+          <Header placement="primary">
+            <ChannelHeader
+              channel={props.channel}
+              sidebarState={sidebarState}
+              setSidebarState={setSidebarState}
+            />
+          </Header>
+        </Show>
+        <Content>
+          <main class={main()}>
             <Show
-              when={conversation()}
-              fallback={<VoiceChannelCallCardMount channel={props.channel} />}
+              when={canConnect()}
+              fallback={
+                <BelowFloatingHeader>
+                  <div>
+                    <NewMessages
+                      lastId={lastId}
+                      jumpBack={() => navigate(lastId()!)}
+                      dismiss={() => setLastId()}
+                    />
+                  </div>
+                </BelowFloatingHeader>
+              }
             >
-              <DmCallGate channel={props.channel} />
+              <Show
+                when={conversation()}
+                fallback={<VoiceChannelCallCardMount channel={props.channel} />}
+              >
+                <DmCallGate channel={props.channel} />
+              </Show>
             </Show>
-          </Show>
 
-          <Messages
-            channel={props.channel}
-            lastReadId={lastId}
-            pendingMessages={(pendingProps) => (
-              <>
-                <DraftMessages
-                  channel={props.channel}
-                  tail={pendingProps.tail}
-                  sentIds={pendingProps.ids}
-                />
-                <EphemeralMessages
-                  channelId={props.channel.id}
-                  serverId={props.channel.serverId}
-                />
-              </>
-            )}
-            highlightedMessageId={highlightMessageId}
-            clearHighlightedMessage={() => navigate(".")}
-            jumpToBottomRef={(ref) => (jumpToBottomRef = ref)}
-            jumpToMessageRef={(ref) => (jumpToMessageRef = ref)}
-            onJump={makeWayForJump}
-            atPresent={[atEnd, setEnd]}
-          />
+            <Messages
+              channel={props.channel}
+              lastReadId={lastId}
+              pendingMessages={(pendingProps) => (
+                <>
+                  <DraftMessages
+                    channel={props.channel}
+                    tail={pendingProps.tail}
+                    sentIds={pendingProps.ids}
+                  />
+                  <EphemeralMessages
+                    channelId={props.channel.id}
+                    serverId={props.channel.serverId}
+                  />
+                </>
+              )}
+              highlightedMessageId={highlightMessageId}
+              clearHighlightedMessage={() => navigate(".")}
+              jumpToBottomRef={(ref) => (jumpToBottomRef = ref)}
+              jumpToMessageRef={(ref) => (jumpToMessageRef = ref)}
+              onJump={makeWayForJump}
+              atPresent={[atEnd, setEnd]}
+            />
 
-          <InteractionModal />
+            <InteractionModal />
 
-          {/* nobody writes to an official account; replies go to a ticket */}
-          <Show
-            when={
-              props.channel.thread?.archived &&
-              !props.channel.thread?.locked &&
-              threadBlock() === "allowed"
-            }
-          >
-            <ThreadNotice>
-              <Trans>This thread is archived. A new message reopens it.</Trans>
-            </ThreadNotice>
-          </Show>
-          <Show
-            when={!isOfficialChannel(props.channel)}
-            fallback={<OfficialBanner />}
-          >
+            {/* nobody writes to an official account; replies go to a ticket */}
             <Show
               when={
-                !props.channel.thread?.locked ||
-                props.channel.havePermission("ManageMessages")
-              }
-              fallback={
-                <ThreadNotice>
-                  <Trans>
-                    This thread is locked. Only moderators can write.
-                  </Trans>
-                </ThreadNotice>
+                props.channel.thread?.archived &&
+                !props.channel.thread?.locked &&
+                threadBlock() === "allowed"
               }
             >
-              {/* a bot link opened for a conversation with history: Start
+              <ThreadNotice>
+                <Trans>
+                  This thread is archived. A new message reopens it.
+                </Trans>
+              </ThreadNotice>
+            </Show>
+            <Show
+              when={!isOfficialChannel(props.channel)}
+              fallback={<OfficialBanner />}
+            >
+              <Show
+                when={
+                  !props.channel.thread?.locked ||
+                  props.channel.havePermission("ManageMessages")
+                }
+                fallback={
+                  <ThreadNotice>
+                    <Trans>
+                      This thread is locked. Only moderators can write.
+                    </Trans>
+                  </ThreadNotice>
+                }
+              >
+                {/* a bot link opened for a conversation with history: Start
                   sits here, the card with it is far up */}
-              <Show when={startPlace(client(), props.channel) === "bar"}>
-                <BotStartBar
-                  channel={props.channel}
-                  onStart={() => jumpToBottomRef?.()}
-                />
+                <Show when={startPlace(client(), props.channel) === "bar"}>
+                  <BotStartBar
+                    channel={props.channel}
+                    onStart={() => jumpToBottomRef?.()}
+                  />
+                </Show>
+                <Switch
+                  fallback={
+                    <MessageComposition
+                      channel={props.channel}
+                      onMessageSend={() => jumpToBottomRef?.()}
+                    />
+                  }
+                >
+                  <Match when={isSelecting(props.channel.id)}>
+                    <MessageSelectionBar channel={props.channel} />
+                  </Match>
+                  <Match
+                    when={
+                      botDms() &&
+                      dmBot(props.channel) &&
+                      props.channel.recipient?.relationship === "Blocked"
+                    }
+                  >
+                    <BotStopped channel={props.channel} />
+                  </Match>
+                  <Match
+                    when={
+                      threadBlock() === "switched-off" &&
+                      props.channel.parent?.isForum
+                    }
+                  >
+                    <ThreadNotice>
+                      <Trans>
+                        Forums are off in this server. This post can only be
+                        read.
+                      </Trans>
+                    </ThreadNotice>
+                  </Match>
+                  <Match when={threadBlock() === "switched-off"}>
+                    <ThreadNotice>
+                      <Trans>
+                        Threads are off in this server. This thread can only be
+                        read.
+                      </Trans>
+                    </ThreadNotice>
+                  </Match>
+                  <Match when={threadBlock() === "no-permission"}>
+                    <ThreadNotice>
+                      <Trans>You can't write in this thread.</Trans>
+                    </ThreadNotice>
+                  </Match>
+                </Switch>
               </Show>
+            </Show>
+          </main>
+          <MotionPresence
+            area="panels"
+            appear={false}
+            when={
+              (!overlaySidebar() &&
+                !threadBeside() &&
+                state.layout.getSectionState(
+                  LAYOUT_SECTIONS.MEMBER_SIDEBAR,
+                  true,
+                ) &&
+                canIHasSidebar(props.channel)) ||
+              sidebarState().state !== "default"
+            }
+          >
+            <div
+              ref={sidebarScrollTargetElement}
+              use:scrollable={{
+                direction: "y",
+                showOnHover: true,
+                class: sidebar({ overlay: overlaySidebar() }),
+              }}
+              style={{
+                width:
+                  sidebarState().state === "search" ||
+                  sidebarState().state === "pins" ||
+                  sidebarState().state === "threads" ||
+                  sidebarState().state === "details"
+                    ? "var(--z-wide-sidebar, min(360px, 100%))"
+                    : "",
+              }}
+            >
               <Switch
                 fallback={
-                  <MessageComposition
+                  <MemberSidebar
                     channel={props.channel}
-                    onMessageSend={() => jumpToBottomRef?.()}
+                    scrollTargetElement={sidebarScrollTargetElement}
+                    isLargeServer={isLargeServer(props.channel.server)}
                   />
                 }
               >
-                <Match when={isSelecting(props.channel.id)}>
-                  <MessageSelectionBar channel={props.channel} />
+                <Match when={sidebarState().state === "details"}>
+                  <Suspense>
+                    <ChannelDetailsPhone
+                      channel={props.channel}
+                      tab={(sidebarState() as { tab: DetailsTab }).tab}
+                      setSidebarState={setSidebarState}
+                      scrollTargetElement={sidebarScrollTargetElement}
+                      isLargeServer={isLargeServer(props.channel.server)}
+                      onJump={(message) => {
+                        makeWayForJump();
+                        // the details' cards are buttons: the message already
+                        // in the address is gone to again from here
+                        if (message.id === highlightMessageId()) {
+                          jumpToMessageRef?.(message.id);
+                        }
+                      }}
+                    />
+                  </Suspense>
                 </Match>
-                <Match
-                  when={
-                    botDms() &&
-                    dmBot(props.channel) &&
-                    props.channel.recipient?.relationship === "Blocked"
-                  }
-                >
-                  <BotStopped channel={props.channel} />
-                </Match>
-                <Match
-                  when={
-                    threadBlock() === "switched-off" &&
-                    props.channel.parent?.isForum
-                  }
-                >
-                  <ThreadNotice>
-                    <Trans>
-                      Forums are off in this server. This post can only be read.
-                    </Trans>
-                  </ThreadNotice>
-                </Match>
-                <Match when={threadBlock() === "switched-off"}>
-                  <ThreadNotice>
-                    <Trans>
-                      Threads are off in this server. This thread can only be
-                      read.
-                    </Trans>
-                  </ThreadNotice>
-                </Match>
-                <Match when={threadBlock() === "no-permission"}>
-                  <ThreadNotice>
-                    <Trans>You can't write in this thread.</Trans>
-                  </ThreadNotice>
-                </Match>
-              </Switch>
-            </Show>
-          </Show>
-        </main>
-        <MotionPresence
-          area="panels"
-          appear={false}
-          when={
-            (!overlaySidebar() &&
-              !threadBeside() &&
-              state.layout.getSectionState(
-                LAYOUT_SECTIONS.MEMBER_SIDEBAR,
-                true,
-              ) &&
-              canIHasSidebar(props.channel)) ||
-            sidebarState().state !== "default"
-          }
-        >
-          <div
-            ref={sidebarScrollTargetElement}
-            use:scrollable={{
-              direction: "y",
-              showOnHover: true,
-              class: sidebar({ overlay: overlaySidebar() }),
-            }}
-            style={{
-              width:
-                sidebarState().state === "search" ||
-                sidebarState().state === "pins" ||
-                sidebarState().state === "threads" ||
-                sidebarState().state === "details"
-                  ? "var(--z-wide-sidebar, min(360px, 100%))"
-                  : "",
-            }}
-          >
-            <Switch
-              fallback={
-                <MemberSidebar
-                  channel={props.channel}
-                  scrollTargetElement={sidebarScrollTargetElement}
-                  isLargeServer={isLargeServer(props.channel.server)}
-                />
-              }
-            >
-              <Match when={sidebarState().state === "details"}>
-                <Suspense>
-                  <ChannelDetailsPhone
-                    channel={props.channel}
-                    tab={(sidebarState() as { tab: DetailsTab }).tab}
-                    setSidebarState={setSidebarState}
-                    scrollTargetElement={sidebarScrollTargetElement}
-                    isLargeServer={isLargeServer(props.channel.server)}
-                    onJump={(message) => {
-                      makeWayForJump();
-                      // the details' cards are buttons: the message already
-                      // in the address is gone to again from here
-                      if (message.id === highlightMessageId()) {
-                        jumpToMessageRef?.(message.id);
-                      }
-                    }}
-                  />
-                </Suspense>
-              </Match>
-              <Match when={sidebarState().state === "search"}>
-                <WideSidebarContainer>
-                  {/* phones: the search field is the page's top row and
+                <Match when={sidebarState().state === "search"}>
+                  <WideSidebarContainer>
+                    {/* phones: the search field is the page's top row and
                       says what this is; "Search results" over a page with no
                       results yet was a second, wrong title */}
-                  <Show when={layout() !== "phone"}>
+                    <Show when={layout() !== "phone"}>
+                      <SidebarTitle>
+                        <Text class="label" size="large">
+                          <Trans>Search results</Trans>
+                        </Text>
+                      </SidebarTitle>
+                    </Show>
+                    <Suspense>
+                      <TextSearchSidebar
+                        channel={props.channel}
+                        query={{
+                          query: (sidebarState() as { query: string }).query,
+                        }}
+                        onQuery={(query) =>
+                          setSidebarState({ state: "search", query })
+                        }
+                      />
+                    </Suspense>
+                  </WideSidebarContainer>
+                </Match>
+                <Match when={sidebarState().state === "threads"}>
+                  <WideSidebarContainer>
                     <SidebarTitle>
                       <Text class="label" size="large">
-                        <Trans>Search results</Trans>
+                        <Trans>Threads</Trans>
                       </Text>
                     </SidebarTitle>
-                  </Show>
-                  <Suspense>
-                    <TextSearchSidebar
-                      channel={props.channel}
-                      query={{
-                        query: (sidebarState() as { query: string }).query,
-                      }}
-                      onQuery={(query) =>
-                        setSidebarState({ state: "search", query })
-                      }
-                    />
-                  </Suspense>
-                </WideSidebarContainer>
-              </Match>
-              <Match when={sidebarState().state === "threads"}>
-                <WideSidebarContainer>
-                  <SidebarTitle>
-                    <Text class="label" size="large">
-                      <Trans>Threads</Trans>
-                    </Text>
-                  </SidebarTitle>
-                  <Suspense>
-                    <ThreadsPanel channel={props.channel} />
-                  </Suspense>
-                </WideSidebarContainer>
-              </Match>
-              <Match when={sidebarState().state === "pins"}>
-                <WideSidebarContainer>
-                  <SidebarTitle>
-                    <Text class="label" size="large">
-                      <Trans>Pinned messages</Trans>
-                    </Text>
-                  </SidebarTitle>
-                  <Suspense>
-                    <TextSearchSidebar
-                      channel={props.channel}
-                      query={{ pinned: true, sort: "Latest" }}
-                    />
-                  </Suspense>
-                </WideSidebarContainer>
-              </Match>
-            </Switch>
+                    <Suspense>
+                      <ThreadsPanel channel={props.channel} />
+                    </Suspense>
+                  </WideSidebarContainer>
+                </Match>
+                <Match when={sidebarState().state === "pins"}>
+                  <WideSidebarContainer>
+                    <SidebarTitle>
+                      <Text class="label" size="large">
+                        <Trans>Pinned messages</Trans>
+                      </Text>
+                    </SidebarTitle>
+                    <Suspense>
+                      <TextSearchSidebar
+                        channel={props.channel}
+                        query={{ pinned: true, sort: "Latest" }}
+                      />
+                    </Suspense>
+                  </WideSidebarContainer>
+                </Match>
+              </Switch>
 
-            <Show when={sidebarState().state !== "default"}>
-              <Keybind
-                keybind={KeybindAction.CLOSE_SIDEBAR}
-                onPressed={() => setSidebarState({ state: "default" })}
-              />
-            </Show>
-          </div>
-        </MotionPresence>
-        <Show when={threadBeside()} keyed>
-          {(thread) => (
-            <Suspense>
-              <ThreadBeside
-                thread={thread}
-                onClose={() => closeThreadBeside(props.channel.id)}
-              />
-            </Suspense>
-          )}
-        </Show>
-      </Content>
-    </>
+              <Show when={sidebarState().state !== "default"}>
+                <Keybind
+                  keybind={KeybindAction.CLOSE_SIDEBAR}
+                  onPressed={() => setSidebarState({ state: "default" })}
+                />
+              </Show>
+            </div>
+          </MotionPresence>
+        </Content>
+      </Column>
+      {/* a thread beside the channel runs from the top, its title level with
+          the channel's, a line between them */}
+      <Show when={threadBeside()} keyed>
+        {(thread) => (
+          <Suspense>
+            <ThreadBeside
+              thread={thread}
+              onClose={() => closeThreadBeside(props.channel.id)}
+            />
+          </Suspense>
+        )}
+      </Show>
+    </Split>
   );
 }
 
@@ -685,6 +692,28 @@ const ThreadNotice = styled("div", {
 /**
  * Main content row layout
  */
+/** The channel and, on desktop, a thread beside it */
+const Split = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "row",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+  },
+});
+
+/** The channel: its header over its messages */
+const Column = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+  },
+});
+
 const Content = styled("div", {
   base: {
     position: "relative",

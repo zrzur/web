@@ -178,8 +178,9 @@ const Top = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "10px",
-    minHeight: "48px",
-    paddingBlock: "6px",
+    // level with the channel's header beside it (Header)
+    height: "var(--z-header-height, 56px)",
+    boxSizing: "border-box",
     paddingInline: "16px 8px",
     borderBottom: "1px solid var(--z-border-subtle)",
     color: "var(--z-fg-primary)",
