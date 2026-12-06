@@ -25,6 +25,7 @@ import {
 } from "./kit";
 import { toneOf, useLabels } from "./labels";
 import { Card, Field } from "./parts";
+import { EntityLink } from "./serverMore";
 import {
   type SafetyActionKind,
   type SafetyAppeal,
@@ -43,6 +44,14 @@ const DECIDED =
   "ActionTaken,NoViolation,Duplicate,Closed,Appealed,AppealResolved";
 
 /** Where a case may go next (the server's own table) */
+/** The page of the panel that shows what a report is about */
+const TARGET_PAGE: Record<string, string | undefined> = {
+  User: "users",
+  Server: "servers",
+  Bot: "bots",
+  Application: "bots",
+};
+
 const MOVES: Partial<Record<SafetyStatus, SafetyStatus[]>> = {
   Submitted: ["UnderReview", "Queued", "Escalated", "NoViolation"],
   Queued: ["UnderReview", "Escalated", "NoViolation"],
@@ -350,13 +359,60 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
                       <Trans>About</Trans>
                     </dt>
                     <dd>
-                      {L.targetKind(d.case.target.kind)} {d.case.target.id}
+                      {L.targetKind(d.case.target.kind)}{" "}
+                      <Show
+                        when={TARGET_PAGE[d.case.target.kind]}
+                        fallback={d.case.target.id}
+                      >
+                        {(page) => (
+                          <EntityLink
+                            to={`${page()}/${d.case.target.id}`}
+                            go={props.go}
+                            testid="admin-case-target"
+                          >
+                            {d.case.target.id}
+                          </EntityLink>
+                        )}
+                      </Show>
                     </dd>
                     <Show when={d.case.target_owner_id}>
                       <dt>
                         <Trans>Responsible account</Trans>
                       </dt>
-                      <dd>{d.case.target_owner_id}</dd>
+                      <dd>
+                        <EntityLink
+                          to={`users/${d.case.target_owner_id}`}
+                          go={props.go}
+                        >
+                          {d.case.target_owner_id}
+                        </EntityLink>
+                      </dd>
+                    </Show>
+                    <Show when={d.case.server_id}>
+                      <dt>
+                        <Trans>Server</Trans>
+                      </dt>
+                      <dd>
+                        <EntityLink
+                          to={`servers/${d.case.server_id}`}
+                          go={props.go}
+                        >
+                          {d.case.server_id}
+                        </EntityLink>
+                      </dd>
+                    </Show>
+                    <Show when={d.case.reporter_id?.length === 26}>
+                      <dt>
+                        <Trans>Reported by</Trans>
+                      </dt>
+                      <dd>
+                        <EntityLink
+                          to={`users/${d.case.reporter_id}`}
+                          go={props.go}
+                        >
+                          {d.case.reporter_id}
+                        </EntityLink>
+                      </dd>
                     </Show>
                     <dt>
                       <Trans>Rule</Trans>

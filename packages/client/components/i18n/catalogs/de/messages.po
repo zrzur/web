@@ -42067,3 +42067,54 @@ msgstr "Klang-Einstellungen"
 #: components/app/interface/settings/user/SaveData.tsx
 msgid "Your own camera is sent smaller."
 msgstr "Deine eigene Kamera wird kleiner gesendet."
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "Dieser Server hat keine Einladungen."
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "Keine Meldungen zu diesem Server."
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "Server, die ihm gehören"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "Weitere Server, in denen er ist"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "Bots, die ihm gehören"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr "Server und Bots"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr "Nicht gelistet"
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr "Ein gewöhnlicher Server"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr "Thread"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr "Gemeldet von"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr "{count} Berechtigungen"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr "{count} Mitglieder"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "Nur unter den ersten {0} Mitgliedern gezählt."

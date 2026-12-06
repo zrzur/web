@@ -40408,3 +40408,54 @@ msgstr "声音设置"
 #: components/app/interface/settings/user/SaveData.tsx
 msgid "Your own camera is sent smaller."
 msgstr "你自己的摄像头会以较小的画面发送。"
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "此服务器没有邀请。"
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "没有关于此服务器的举报。"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "其拥有的服务器"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "其所在的其他服务器"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "其拥有的机器人"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr "服务器和机器人"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr "未列出"
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr "普通服务器"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr "主题帖"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr "举报人"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr "{count} 项权限"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr "{count} 名成员"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "仅统计前 {0} 名成员。"
