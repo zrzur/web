@@ -38,12 +38,12 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { anyTextMatches, compareNames } from "@revolt/common/lib/arabicFold";
+import { SearchField as Search } from "./channels/text/SearchBox";
 import { HeaderIcon } from "./common/CommonHeader";
 import {
   ListCount as Count,
   ListDivider as Divider,
   ListPhoneFilters as PhoneFilters,
-  ListSearch as Search,
   ListSpacer as Spacer,
   ListTab as Tab,
   ListTabs as Tabs,
@@ -153,7 +153,12 @@ export function Friends() {
   const phone = () => layout() !== "desktop";
 
   const tabsEl = () => (
-    <Tabs role="tablist" aria-label={t`Friends filter`}>
+    // the four filters keep their words; the search gives way instead
+    <Tabs
+      role="tablist"
+      aria-label={t`Friends filter`}
+      style={{ "flex-shrink": 0 }}
+    >
       <For each={tabs}>
         {(tab) => (
           <Tab
@@ -173,7 +178,7 @@ export function Friends() {
   );
 
   const searchEl = () => (
-    <Search>
+    <Search style={{ "flex-shrink": 1, "min-width": "96px" }}>
       <Icon name="magnifying-glass" size={16} />
       <input
         type="search"
@@ -182,6 +187,16 @@ export function Friends() {
         value={query()}
         onInput={(e) => setQuery(e.currentTarget.value)}
       />
+      <Show when={query()}>
+        <button
+          type="button"
+          aria-label={t`Clear search`}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => setQuery("")}
+        >
+          <Icon name="x" size={14} />
+        </button>
+      </Show>
     </Search>
   );
 
@@ -553,7 +568,9 @@ const Base = styled("div", {
 
 /** the button keeps its icon on a phone; the words return on wider screens */
 const WideOnly = styled("span", {
-  base: { "@media (max-width: 599px)": { display: "none" } },
+  // beside a narrow window's filters and the search the words cut the
+  // filters off; the icon (and its label) stay
+  base: { "@media (max-width: 1099px)": { display: "none" } },
 });
 
 const Scroll = styled("div", {

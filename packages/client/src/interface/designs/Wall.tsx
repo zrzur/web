@@ -1469,6 +1469,11 @@ const Deck = styled("button", {
       transition: "transform 320ms cubic-bezier(0.2, 0, 0, 1)",
       _motionReduce: { transition: "none" },
     },
+    // the fanned cards show the colours only: no face on them (owner,
+    // 2026-12-06: "remove the eyes from the boxes"), and the lines move up
+    // into the room the picture left
+    "& [data-spot]": { display: "none" },
+    "& [data-compact] > div:last-child": { paddingBlockStart: "14px" },
     "& > div > div:nth-child(1)": { transform: "rotate(-14deg)" },
     "& > div > div:nth-child(2)": { transform: "rotate(12deg)" },
     "&:hover > div > div:nth-child(1)": {

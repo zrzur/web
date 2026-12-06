@@ -101,11 +101,8 @@ export function createSidebarDrag(options: {
   root: () => HTMLElement | undefined;
   /** whether anything may be moved now */
   enabled: () => boolean;
-  /**
-   * a drag of this kind started or ended; a channel also says whether it
-   * is a text or a voice channel (only the empty group it fits shows)
-   */
-  onActive: (kind: Kind | undefined, channel?: "text" | "voice") => void;
+  /** a drag of this kind started or ended (the empty groups show for it) */
+  onActive: (kind: Kind | undefined) => void;
   /** the hand let go somewhere new */
   onDrop: (drop: SidebarDrop) => void;
 }) {
@@ -341,14 +338,7 @@ export function createSidebarDrag(options: {
     glide(() => {
       root.setAttribute("data-dragging", kind);
       node.setAttribute("data-drag-slot", "");
-      options.onActive(
-        kind,
-        kind === "channel"
-          ? node.getAttribute(DRAG_ATTRS.kind) === "voice"
-            ? "voice"
-            : "text"
-          : undefined,
-      );
+      options.onActive(kind);
       keepInPlace(root, node, before);
     });
 
@@ -791,16 +781,6 @@ export const sidebarDragStyles = css({
   "&[data-dragging='category'] [data-drag-slot]::after": {
     inset: "auto 0 0 0",
     height: "34px",
-  },
-
-  // the server's own empty group that shows for a moving channel: a quiet
-  // dashed place to drop it out of its category, not an empty heading
-  "&[data-dragging='channel'] [data-drag-list='default']:empty": {
-    minHeight: "36px",
-    marginInlineEnd: "8px",
-    borderRadius: "8px",
-    border: "1.5px dashed color-mix(in srgb, var(--z-accent) 35%, transparent)",
-    background: "color-mix(in srgb, var(--z-accent) 5%, transparent)",
   },
 
   // a category moves: every category folds to its name

@@ -425,7 +425,10 @@ const BottomBar = styled("aside", {
     boxSizing: "border-box",
     borderRadius: "var(--z-shape-card, 14px)",
     border: "1px solid var(--z-designs-edge)",
-    background: "var(--z-bg-floating, var(--z-designs-well))",
+    // a step darker than the other floating boxes: on the bright design
+    // cards it stood out too light (owner, 2026-12-06)
+    background:
+      "color-mix(in srgb, var(--z-bg-floating, var(--z-designs-well)) 65%, var(--z-designs-page, var(--z-bg-frame)))",
     boxShadow: "0 12px 32px rgb(0 0 0 / 0.45)",
   },
 });

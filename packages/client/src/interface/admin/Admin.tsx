@@ -3,6 +3,7 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createResource,
   createSignal,
   onCleanup,
@@ -11,8 +12,8 @@ import {
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { useDevice } from "@revolt/common";
 import { useClient } from "@revolt/client";
+import { useDevice } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -27,28 +28,28 @@ import {
   sessionEnded,
   timeLeft,
 } from "./adminApi";
+import { AnnouncementsSection } from "./announcementsView";
 import { BadgesSection } from "./badgesView";
 import { BotsSection } from "./botsView";
-import { EmailsSection } from "./emailsView";
-import { Stack, type UploadTag } from "./kit";
-import { AnnouncementsSection } from "./announcementsView";
-import { AuditSection, BillingSection } from "./manageViews";
-import { Actions, Card, PersonBadge, SignIn } from "./parts";
-import { ReportsSection } from "./reportsView";
+import { DataSection } from "./dataView";
 import { DiscoverSection } from "./discoverView";
+import { EmailsSection } from "./emailsView";
+import { type UploadTag, Stack } from "./kit";
+import { AuditSection, BillingSection } from "./manageViews";
+import { OfficialSection } from "./officialView";
+import { OverviewSection, ServicesSection } from "./overviewView";
+import { Actions, Card, PersonBadge, SignIn } from "./parts";
+import { RanksSection } from "./ranksView";
+import { ReportsSection } from "./reportsView";
 import { DesignsSection } from "./reviewViews";
 import { SearchSection } from "./searchView";
+import { useSectionName } from "./sectionNames";
 import {
-  GROUP_ORDER,
   type SectionGroup,
   type SectionId,
+  GROUP_ORDER,
   visibleSections,
 } from "./sections";
-import { OfficialSection } from "./officialView";
-import { useSectionName } from "./sectionNames";
-import { OverviewSection, ServicesSection } from "./overviewView";
-import { DataSection } from "./dataView";
-import { RanksSection } from "./ranksView";
 import { GateSection } from "./sectionViews";
 import { ServersSection } from "./serversView";
 import { TicketsSection } from "./ticketsView";
@@ -77,6 +78,14 @@ export function Admin() {
     window.history.length > 1 ? navigate(-1) : navigate("/app");
 
   const [access] = createResource(() => accessApi(client()).access());
+
+  // someone without a staff rank who types /admin is taken back to the app,
+  // as if there were no such page: nothing of the panel shows to them
+  // (owner, 2026-12-06). The server refuses every panel request anyway.
+  createEffect(() => {
+    const a = access.loading ? undefined : access();
+    if (a && !a.staff) navigate("/app", { replace: true });
+  });
   const [session, setSession] = createSignal<Session>();
   const [busy, setBusy] = createSignal(false);
   const [signInError, setSignInError] = createSignal<string>();
@@ -127,7 +136,8 @@ export function Admin() {
         // counted on this device's clock (its time may differ from the
         // server's): ten minutes at most, whatever the server says
         expiresAt:
-          Date.now() + Math.min(opened.idle_timeout_ms || SESSION_MS, SESSION_MS),
+          Date.now() +
+          Math.min(opened.idle_timeout_ms || SESSION_MS, SESSION_MS),
       });
       setEnded(false);
     } catch (error) {
@@ -233,8 +243,8 @@ export function Admin() {
               <Icon name="desktop" size={28} />
               <p>
                 <Trans>
-                  The admin panel opens on a computer only: in a browser or
-                  the desktop app.
+                  The admin panel opens on a computer only: in a browser or the
+                  desktop app.
                 </Trans>
               </p>
               <Actions>
@@ -245,10 +255,10 @@ export function Admin() {
             </Card>
           </Centre>
         </Match>
+        {/* nothing shows until the rank is known: the panel is not shown to
+            those it is not for, not even its loading line */}
         <Match when={access.loading}>
-          <Centre>
-            <Trans>Loading…</Trans>
-          </Centre>
+          <Centre />
         </Match>
         <Match when={access.error || !access()}>
           <Centre>
@@ -260,7 +270,7 @@ export function Admin() {
           </Centre>
         </Match>
         <Match when={!access()!.staff}>
-          <Closed reason="not-staff" />
+          <Centre />
         </Match>
         <Match when={!access()!.totp}>
           <Closed reason="no-totp" />
@@ -350,11 +360,11 @@ export function Admin() {
                               <span class="label">
                                 {sectionName(section.id)}
                               </span>
-                              <Show
-                                when={waitingIn(counts.latest, section.id)}
-                              >
+                              <Show when={waitingIn(counts.latest, section.id)}>
                                 {(n) => (
-                                  <b data-testid={`admin-menu-count-${section.id}`}>
+                                  <b
+                                    data-testid={`admin-menu-count-${section.id}`}
+                                  >
                                     {n() > 99 ? "99+" : n()}
                                   </b>
                                 )}
@@ -471,17 +481,12 @@ export function Admin() {
 }
 
 /** Why someone can't use the panel, in plain words */
-function Closed(props: { reason: "not-staff" | "no-totp" | "gate" }) {
+function Closed(props: { reason: "no-totp" | "gate" }) {
   return (
     <Centre>
       <Card data-testid={`admin-closed-${props.reason}`}>
         <Icon name="lock-simple" size={28} />
         <Switch>
-          <Match when={props.reason === "not-staff"}>
-            <p>
-              <Trans>The admin panel is for the Zrzur Team only.</Trans>
-            </p>
-          </Match>
           <Match when={props.reason === "no-totp"}>
             <p>
               <Trans>
@@ -699,10 +704,11 @@ const Main = styled("div", {
     overflowY: "auto",
     // what people type runs in its own direction: an English line in the
     // Arabic panel starts on the left, an Arabic one on the right
-    "& textarea, & input:not([type]), & input[type=text], & input[type=search]": {
-      unicodeBidi: "plaintext",
-      textAlign: "start",
-    },
+    "& textarea, & input:not([type]), & input[type=text], & input[type=search]":
+      {
+        unicodeBidi: "plaintext",
+        textAlign: "start",
+      },
     padding: "24px 32px 48px",
     display: "flex",
     flexDirection: "column",

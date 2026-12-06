@@ -338,11 +338,8 @@ export const ServerSidebar = (props: Props) => {
   const noOrdering = () => !props.server.havePermission("ManageChannel");
 
   const [list, setList] = createSignal<HTMLDivElement>();
-  /**
-   * A channel is being dragged, and of which kind: the server's own empty
-   * group for that kind shows (a text channel never shows the voice one)
-   */
-  const [dragging, setDragging] = createSignal<"text" | "voice">();
+  /** A channel is being dragged: the empty Text and Voice groups show */
+  const [dragging, setDragging] = createSignal(false);
 
   const storedCategoryIds = () =>
     (props.server.categories ?? []).map((category) => category.id);
@@ -404,8 +401,7 @@ export const ServerSidebar = (props: Props) => {
   const sidebarDrag = createSidebarDrag({
     root: list,
     enabled: canReorder,
-    onActive: (kind, channel) =>
-      setDragging(kind === "channel" ? channel : undefined),
+    onActive: (kind) => setDragging(kind === "channel"),
     onDrop: drop,
   });
   onCleanup(() => sidebarDrag.dispose());
@@ -753,7 +749,7 @@ function Category(
     category: CategoryData;
     channelId: string | undefined;
     noOrdering: Accessor<boolean>;
-    dragging: Accessor<"text" | "voice" | undefined>;
+    dragging: Accessor<boolean>;
   } & Pick<Props, "menuGenerator">,
 ) {
   const state = useState();
@@ -801,14 +797,13 @@ function Category(
       toggle: () => state.layout.toggleSectionState(sectionId(), true),
     });
 
-  // The server's own Text or Voice group with nothing in it stays out of sight
-  // until a drag needs it. Create channel is still on every category, in the
-  // menu of this list and in Server settings.
-  const dropFits = () =>
-    !!props.channelType && props.dragging() === props.channelType.toLowerCase();
+  // The server's own Text or Voice group with nothing in it stays out of
+  // sight, while something is dragged too: its heading showed at the top
+  // whenever anything moved (owner, 2026-12-06: "two things appear that I
+  // did not add"). Create channel is still on every category, in the menu of
+  // this list and in Server settings.
   const hidden = () =>
     !!props.channelType &&
-    !dropFits() &&
     !props.category.channels.some((channel) =>
       props.channelType === "Voice" ? channel.isVoice : !channel.isVoice,
     );
@@ -860,9 +855,8 @@ function Category(
       <Show
         when={
           props.channelType
-            ? // only while a channel of this kind is dragged: somewhere to
-              // drop it out of its category
-              dropFits()
+            ? // the server's own groups have no heading of their own
+              false
             : props.category.id !== "default"
         }
       >
