@@ -17,7 +17,7 @@ vi.mock("@revolt/app/menus/ContextMenu", () => ({
   ContextMenuDivider: () => <hr />,
   ContextMenuButton: (props: Record<string, unknown>) => (
     <button
-      role={props.role as string}
+      role={props.role as "menuitemradio"}
       aria-checked={props["aria-checked"] as boolean}
       aria-disabled={props["aria-disabled"] as boolean}
       data-device={props["data-device"] as string}
@@ -47,7 +47,7 @@ vi.mock("@revolt/rtc", () => ({
 const [devices, setDevices] = createSignal<
   { deviceId: string; label: string }[]
 >([]);
-const useMediaDevices = vi.fn(() => devices);
+const useMediaDevices = vi.fn((_kind: string) => devices);
 vi.mock("@revolt/app/interface/settings/user/voice/mediaDevices", () => ({
   useMediaDevices: (kind: string) => useMediaDevices(kind),
 }));
