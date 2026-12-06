@@ -40395,5 +40395,5 @@ msgid "Started by <0>{0}</0>"
 msgstr "Начал(а) <0>{0}</0>"
 
 #: components/app/interface/settings/user/SaveData.tsx
-msgid "Your own camera is sent smaller the next time you turn it on."
-msgstr "Ваша камера будет передаваться в меньшем размере при следующем включении."
+msgid "Your own camera is sent smaller."
+msgstr "Ваша камера передаётся в меньшем размере."

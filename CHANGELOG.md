@@ -67,6 +67,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 ### Fixed
 
 - Save data now also covers the GIF picker (still pictures only, no moving previews), small icons and avatars shown in role lists, invites and bans, display-name fonts (not downloaded), your own camera in calls (sent smaller) and the small floating call card (it no longer receives a camera or screen you did not tap).
+- Save data also changes a camera that is already running (and restores it when switched off), skips the screen-share still upload, and shows custom emoji small in the message box.
 - Leaving a call lets go of the soundboard's decoded sounds and the audio device it held.
 - Ctrl+Shift+9 (events) works while typing in the message box.
 - The account banner shows whole; the banner's remove button no longer covers its text.

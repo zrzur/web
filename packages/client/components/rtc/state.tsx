@@ -31,6 +31,7 @@ import { Channel } from "@zrzur/sdk/solid";
 import type {
   LocalAudioTrack,
   LocalTrackPublication,
+  LocalVideoTrack,
   Room,
 } from "livekit-client";
 
@@ -469,6 +470,16 @@ class Voice {
       this.#setBitrate(bitrate);
       if (this.state() !== "CONNECTED" || !room) return;
       void this.applyVoiceBitrate(room, bitrate);
+    });
+
+    // Save data turned on or off while the camera runs: the running camera
+    // changes size too (a camera turned on later is sent at the right size
+    // from the start, see toggleCamera)
+    createEffect(() => {
+      const room = this.room();
+      const saving = saveData();
+      if (this.state() !== "CONNECTED" || !room) return;
+      untrack(() => void this.applyCameraSize(room, saving));
     });
 
     // The voice server does not report a mute or a deafen: tell the server,
@@ -1313,6 +1324,7 @@ class Voice {
         small?.capture,
         small?.publish,
       );
+      if (turningOn) this.#cameraSmall = !!small;
 
       this.#setVideo(room.localParticipant.isCameraEnabled);
     } catch (e) {
@@ -1718,6 +1730,59 @@ class Voice {
   }
   get videoPermission() {
     return !!this.channel()?.havePermission("Video");
+  }
+
+  /** Whether the running camera was last set to the saving size */
+  #cameraSmall = false;
+  /** The camera's bitrate caps before Save data lowered them */
+  #cameraCaps?: (number | undefined)[];
+
+  /**
+   * Make the camera that is already sending match Save data: 360p while it
+   * is on, the call's usual 720p when it is off. The capture is restarted at
+   * the new size (the same published track, no new publication) and the
+   * encoder's cap follows.
+   */
+  private async applyCameraSize(room: Room, saving: boolean) {
+    const track = room.localParticipant.getTrackPublication(
+      TrackSource.Camera,
+    )?.track;
+    const lk = this.#lk;
+    if (!track || !lk || !("restartTrack" in track)) {
+      // no camera running: the next one starts at the right size
+      this.#cameraSmall = saving;
+      return;
+    }
+    if (this.#cameraSmall === saving) return;
+    this.#cameraSmall = saving;
+    const preset = saving ? lk.VideoPresets.h360 : lk.VideoPresets.h720;
+    try {
+      await (track as LocalVideoTrack).restartTrack({
+        resolution: preset.resolution,
+      });
+      const sender = track.sender;
+      if (!sender) return;
+      const parameters = sender.getParameters();
+      const encodings = parameters.encodings ?? [];
+      if (saving) {
+        this.#cameraCaps = encodings.map((e) => e.maxBitrate);
+        for (const e of encodings)
+          e.maxBitrate = Math.min(
+            e.maxBitrate ?? Infinity,
+            lk.VideoPresets.h360.encoding.maxBitrate,
+          );
+      } else {
+        encodings.forEach((e, i) => {
+          const before = this.#cameraCaps?.[i];
+          if (before !== undefined) e.maxBitrate = before;
+        });
+        this.#cameraCaps = undefined;
+      }
+      await sender.setParameters(parameters);
+    } catch (error) {
+      this.#cameraSmall = !saving;
+      console.warn("[rtc] camera size not changed", error);
+    }
   }
 
   /**

@@ -94,11 +94,7 @@ export function SaveDataSettings() {
     },
     {
       icon: "video-camera",
-      text: () => (
-        <Trans>
-          Your own camera is sent smaller the next time you turn it on.
-        </Trans>
-      ),
+      text: () => <Trans>Your own camera is sent smaller.</Trans>,
     },
     {
       icon: "microphone",

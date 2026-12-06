@@ -1,3 +1,4 @@
+import { customEmojiUrl } from "@revolt/common/lib/saveData";
 import { userHandle } from "@revolt/common/lib/userTag";
 import { useFloating } from "solid-floating-ui";
 import {
@@ -469,7 +470,10 @@ export function TextEditor(props: Props) {
                       action.range.from,
                       schema.nodes.rfm_custom_emoji.createAndFill({
                         id: match.id,
-                        src: `${client().configuration?.features.autumn.url}/emojis/${match.id}`,
+                        src: customEmojiUrl(
+                          client().configuration?.features.autumn.url ?? "",
+                          match.id,
+                        ),
                       })!,
                     );
                   }

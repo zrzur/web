@@ -273,6 +273,16 @@ export function cameraSendWhenSaving<R, E>(
   };
 }
 
+/**
+ * The address of a custom emoji: its small still preview while saving where
+ * the media server makes one, the ordinary file otherwise. Messages, the
+ * composer's emoji and the editor all ask here.
+ */
+export function customEmojiUrl(mediaUrl: string, id: string) {
+  const url = `${mediaUrl}/emojis/${id}`;
+  return saveData() && smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
+}
+
 /** The tap-to-load key of one person's camera or screen in a call */
 export const callVideoKey = (identity: string, source: string) =>
   `call:${identity}:${source}`;

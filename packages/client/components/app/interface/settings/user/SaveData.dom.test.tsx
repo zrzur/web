@@ -85,7 +85,7 @@ describe("the Save data page", () => {
       "Avatars, server icons and banners load as previews, never as the animated original.",
       "Animated decorations, nameplates and profile effects stay still.",
       "Nothing is downloaded ahead for screens you have not opened.",
-      "Your own camera is sent smaller the next time you turn it on.",
+      "Your own camera is sent smaller.",
       "In calls your voice is sent at a lower bitrate, and other people's cameras and screens wait for a tap.",
     ]);
   });
@@ -95,9 +95,7 @@ describe("the Save data page", () => {
     const lines = [
       ...document.querySelectorAll("[data-save-data-changes] [data-row-title]"),
     ].map((line) => line.textContent);
-    expect(lines).toContain(
-      "Your own camera is sent smaller the next time you turn it on.",
-    );
+    expect(lines).toContain("Your own camera is sent smaller.");
   });
 
   it("shows the list whether the switch is on or off", () => {

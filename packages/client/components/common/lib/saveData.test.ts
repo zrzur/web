@@ -342,6 +342,20 @@ describe("someone else's camera or screen in a call", () => {
   });
 });
 
+describe("custom emoji addresses", () => {
+  it("are small while saving where the server makes small previews", async () => {
+    const { lib } = await load();
+    const url = "https://files.test";
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+    await lib.learnSmallPreviews(url, async () => ({ small_previews: true }));
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+    lib.setSaveData(true);
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1?size=small`);
+    lib.setSaveData(false);
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+  });
+});
+
 describe("your own camera while saving", () => {
   const h360 = {
     resolution: { width: 640, height: 360 },

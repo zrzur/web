@@ -8,8 +8,9 @@ import { createEffect, createRoot, onCleanup } from "solid-js";
 import type { Channel, Client } from "@zrzur/sdk/solid";
 import type { Room } from "livekit-client";
 
+import { saveData } from "../common/lib/saveData";
 import { TrackSource } from "./livekitConstants";
-import { startPreviewCapture } from "./streamPreview";
+import { sendsStreamPreview, startPreviewCapture } from "./streamPreview";
 import {
   SoundboardPlayer,
   fetchStage,
@@ -102,7 +103,9 @@ export function attachVoiceExtras(
     // the people who hover it before joining
     createEffect(() => {
       const room = view.room();
+      // Save data: no still of your screen is uploaded
       if (!view.screenshare() || !room || !channel.isVoiceRoom) return;
+      if (!sendsStreamPreview(saveData())) return;
       const track = room.localParticipant.getTrackPublication(
         TrackSource.ScreenShare,
       )?.track?.mediaStreamTrack;
