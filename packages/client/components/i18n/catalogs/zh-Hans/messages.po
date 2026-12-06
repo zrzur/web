@@ -40393,3 +40393,7 @@ msgstr "此子区中没有最近的消息。"
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "由 <0>{0}</0> 发起"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller the next time you turn it on."
+msgstr "下次打开时，你自己的摄像头会以较小的画面发送。"

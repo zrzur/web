@@ -255,6 +255,24 @@ export function holdsRemoteVideo(saving: boolean) {
   return saving;
 }
 
+/**
+ * How your own camera is captured and sent while saving: at the LiveKit
+ * 360p preset (about a third of the usual 720p bitrate). Nothing changes
+ * when the mode is off.
+ * @param saving Save data is on
+ * @param small The 360p preset (its resolution and encoding)
+ */
+export function cameraSendWhenSaving<R, E>(
+  saving: boolean,
+  small: { resolution: R; encoding: E } | undefined,
+) {
+  if (!saving || !small) return undefined;
+  return {
+    capture: { resolution: small.resolution },
+    publish: { videoEncoding: small.encoding },
+  };
+}
+
 /** The tap-to-load key of one person's camera or screen in a call */
 export const callVideoKey = (identity: string, source: string) =>
   `call:${identity}:${source}`;

@@ -329,6 +329,36 @@ describe("small previews", () => {
   });
 });
 
+describe("someone else's camera or screen in a call", () => {
+  it("is held only while saving, until tapped, and never for yourself", async () => {
+    const { lib } = await load();
+    expect(lib.callVideoHeld(false, false, "u1", "camera")).toBe(false);
+    expect(lib.callVideoHeld(true, false, "u1", "camera")).toBe(true);
+    expect(lib.callVideoHeld(true, true, "u1", "camera")).toBe(false);
+    lib.markLoadedByTap(lib.callVideoKey("u1", "camera"));
+    expect(lib.callVideoHeld(true, false, "u1", "camera")).toBe(false);
+    // a tap on the camera does not open the same person's screen share
+    expect(lib.callVideoHeld(true, false, "u1", "screen_share")).toBe(true);
+  });
+});
+
+describe("your own camera while saving", () => {
+  const h360 = {
+    resolution: { width: 640, height: 360 },
+    encoding: { maxBitrate: 500_000 },
+  };
+
+  it("is sent at 360p only while the mode is on", async () => {
+    const { lib } = await load();
+    expect(lib.cameraSendWhenSaving(false, h360)).toBeUndefined();
+    expect(lib.cameraSendWhenSaving(true, undefined)).toBeUndefined();
+    expect(lib.cameraSendWhenSaving(true, h360)).toEqual({
+      capture: { resolution: h360.resolution },
+      publish: { videoEncoding: h360.encoding },
+    });
+  });
+});
+
 describe("how an uploaded picture is shown", () => {
   const big = { size: 8_500_000, contentType: "image/jpeg" };
   const tiny = { size: 60_000, contentType: "image/jpeg" };

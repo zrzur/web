@@ -42052,3 +42052,7 @@ msgstr "In diesem Thread gibt es keine neuen Nachrichten."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Gestartet von <0>{0}</0>"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller the next time you turn it on."
+msgstr "Deine eigene Kamera wird beim nächsten Einschalten kleiner gesendet."

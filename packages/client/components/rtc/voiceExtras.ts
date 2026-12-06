@@ -96,7 +96,7 @@ export function attachVoiceExtras(
     createEffect(() => {
       if (deafened() || soundboardChoices().muted) player?.stopAll();
     });
-    onCleanup(() => player?.stopAll());
+    onCleanup(() => player?.release());
 
     // while you share your screen, a small still of it every 30 seconds for
     // the people who hover it before joining

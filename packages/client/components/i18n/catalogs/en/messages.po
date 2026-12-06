@@ -41988,3 +41988,7 @@ msgstr "There are no recent messages in this thread."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Started by <0>{0}</0>"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller the next time you turn it on."
+msgstr "Your own camera is sent smaller the next time you turn it on."

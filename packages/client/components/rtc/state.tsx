@@ -1,7 +1,11 @@
 import { t } from "@lingui/core/macro";
 
 import { lazy } from "@revolt/common/lib/lazyPart";
-import { saveData, voiceBitrateWhenSaving } from "@revolt/common/lib/saveData";
+import {
+  cameraSendWhenSaving,
+  saveData,
+  voiceBitrateWhenSaving,
+} from "@revolt/common/lib/saveData";
 import {
   Accessor,
   batch,
@@ -1297,8 +1301,17 @@ class Voice {
       if (room.state !== RoomState.Connected) return;
       if (!this.videoPermission && !room.localParticipant.isCameraEnabled)
         return;
+      const turningOn = !room.localParticipant.isCameraEnabled;
+      // Save data: the camera is captured and sent at 360p (about a third of
+      // the 720p default's bitrate); takes effect each time it is turned on
+      const small = cameraSendWhenSaving(
+        turningOn && saveData(),
+        this.#lk?.VideoPresets.h360,
+      );
       await room.localParticipant.setCameraEnabled(
-        !room.localParticipant.isCameraEnabled,
+        turningOn,
+        small?.capture,
+        small?.publish,
       );
 
       this.#setVideo(room.localParticipant.isCameraEnabled);

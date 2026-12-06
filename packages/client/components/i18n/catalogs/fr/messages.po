@@ -40393,3 +40393,7 @@ msgstr "Aucun message récent dans ce fil."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Lancé par <0>{0}</0>"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller the next time you turn it on."
+msgstr "Votre propre caméra est envoyée en plus petit la prochaine fois que vous l'activez."
