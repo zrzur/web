@@ -1372,8 +1372,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/UserSettings.tsx",
-      "sha256": "0955aadc0d463409bd41e8fe93d0e86a20a6f38781814a5e5fe0de404539815d",
-      "bytes": 24350,
+      "sha256": "c8002f42dce0f4befb88ef1c41e7d628ed3d300d4000ccc9f50af0f24c1c8db5",
+      "bytes": 24687,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9664,8 +9664,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/drawings.ts",
-      "sha256": "93bc46bab1ea2d386a958f59dcfdeb035de59bd76275f042e24fe73fabd0df2d",
-      "bytes": 93732,
+      "sha256": "8a05f6e6becaa2d06026c97fbd79f890c73729e9439f839c33ee6ba866ccf83b",
+      "bytes": 93727,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9676,8 +9676,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/hugeicons/ZRZUR-OWN.md",
-      "sha256": "750e426d58ebe24d7aa450a0b8ae84549a712b6c67b62867aeec5e1b3711c82b",
-      "bytes": 550,
+      "sha256": "3f2d995b88285bcad194b524744c5698da911d9fa92442b199ea1116182c219c",
+      "bytes": 736,
       "category": "public-documentation"
     },
     {
@@ -10276,8 +10276,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/hugeicons/keyboard.svg",
-      "sha256": "88d1cdd3e8c747805251cad2613f2ab2350e816252d63847924722fb922aeb12",
-      "bytes": 1133,
+      "sha256": "464a08f7c0f132b9cf637f86e2a147fd5c92532ea92ea8c460c56e7dc832b80d",
+      "bytes": 1198,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -35488,8 +35488,8 @@
     },
     {
       "path": "packages/client/scripts/hugeicons-map.mjs",
-      "sha256": "77528d880c8144e5e949fddedc4012ac0fc3d1d75e0e8977e08054cb0aafa900",
-      "bytes": 7169,
+      "sha256": "3184c5669247ea67877733c342f6fb2f0b734fe7861b4a61f14ab7b584cf0892",
+      "bytes": 7278,
       "category": "product-source-or-build-manifest"
     },
     {
