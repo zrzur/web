@@ -148,6 +148,15 @@ export function ServerChannels(
   const [about, setAbout] = createSignal("");
   const [adult, setAdult] = createSignal(false);
   const mayEdit = () => props.owner || can(props, "platform.servers.restrict");
+  const kindName = (kind: string) =>
+    ({
+      Text: t`Text`,
+      Voice: t`Voice`,
+      Announcement: t`Announcement`,
+      Forum: t`Forum`,
+      Thread: t`Thread`,
+      Ticket: t`Ticket`,
+    })[kind] ?? kind;
 
   type Channel = NonNullable<ServerDetail["channel_list"]>[number];
   function edit(c: Channel) {
@@ -210,6 +219,24 @@ export function ServerChannels(
     });
   }
 
+  // channels under their category, in the server's order; the rest last
+  const groups = () => {
+    const all = props.server.channel_list ?? [];
+    const byId = new Map(all.map((c) => [c.id, c]));
+    const seen = new Set<string>();
+    const out: { title: string | null; channels: Channel[] }[] = [];
+    for (const category of props.server.categories ?? []) {
+      const channels = category.channels
+        .map((id) => byId.get(id))
+        .filter((c): c is Channel => !!c);
+      channels.forEach((c) => seen.add(c.id));
+      out.push({ title: category.title, channels });
+    }
+    const rest = all.filter((c) => !seen.has(c.id));
+    if (rest.length) out.unshift({ title: null, channels: rest });
+    return out;
+  };
+
   function remove(c: Channel) {
     props.ask({
       title: t`Delete a channel`,
@@ -229,39 +256,50 @@ export function ServerChannels(
         </Muted>
       }
     >
-      <Rows data-testid="admin-server-channels">
-        <For each={props.server.channel_list}>
-          {(c) => (
-            <li>
-              <div>
-                <Icon name={c.kind === "Voice" ? "speaker-high" : "hash"} size={16} />
-                <span class="grow">
-                  <strong>
-                    <bdi>{c.name}</bdi>
-                  </strong>
-                  <Show when={c.description}>
-                    <br />
-                    <small dir="auto">{c.description}</small>
-                  </Show>
-                </span>
-                <Show when={c.nsfw}>
-                  <Status tone="bad">18+</Status>
-                </Show>
-                <Show when={mayEdit()}>
-                  <ActionButton testid="admin-channel-edit" onClick={() => edit(c)}>
-                    <Trans>Change</Trans>
-                  </ActionButton>
-                </Show>
-                <Show when={props.owner}>
-                  <ActionButton danger onClick={() => remove(c)}>
-                    <Trans>Delete</Trans>
-                  </ActionButton>
-                </Show>
-              </div>
-            </li>
-          )}
-        </For>
-      </Rows>
+      <For each={groups()}>
+        {(group) => (
+          <>
+            <Show when={group.title !== null}>
+              <GroupTitle>
+                <bdi>{group.title}</bdi>
+              </GroupTitle>
+            </Show>
+            <Rows data-testid="admin-server-channels">
+              <For each={group.channels}>
+                  {(c) => (
+                    <li>
+                      <div>
+                        <Icon name={c.kind === "Voice" ? "speaker-high" : "hash"} size={16} />
+                        <span class="grow">
+                          <strong>
+                            <bdi>{c.name}</bdi>
+                          </strong>
+                          <Show when={c.description}>
+                            <br />
+                            <small dir="auto">{c.description}</small>
+                          </Show>
+                        </span>
+                        <Show when={c.nsfw}>
+                          <Status tone="bad">18+</Status>
+                        </Show>
+                        <Show when={mayEdit()}>
+                          <ActionButton testid="admin-channel-edit" onClick={() => edit(c)}>
+                            <Trans>Change</Trans>
+                          </ActionButton>
+                        </Show>
+                        <Show when={props.owner}>
+                          <ActionButton danger onClick={() => remove(c)}>
+                            <Trans>Delete</Trans>
+                          </ActionButton>
+                        </Show>
+                      </div>
+                    </li>
+                  )}
+                </For>
+            </Rows>
+          </>
+        )}
+      </For>
     </Show>
   );
 }
@@ -273,10 +311,21 @@ export function ServerRoles(
   const { t } = useLingui();
   const staff = useStaff(props);
   const [roles, reload] = useLoad(props, () => props.server.id, (id) => staff.serverRoles(id));
+  const [census] = useLoad(props, () => props.server.id, (id) => staff.serverCensus(id));
   const [name, setName] = createSignal("");
   const [colour, setColour] = createSignal("");
   const mayEdit = () => props.owner || can(props, "platform.servers.restrict");
   const colourOk = () => !colour() || /^#[0-9a-fA-F]{6}$/.test(colour());
+
+  const permissionsText = (bits?: number) => {
+    const count = countBits(bits);
+    return t`${count} permissions`;
+  };
+  const membersText = (roleId: string) => {
+    const c = census();
+    const count = `${c?.role_members[roleId] ?? 0}${c?.complete ? "" : "+"}`;
+    return t`${count} members`;
+  };
 
   function edit(role: { id: string; name: string; colour?: string | null }) {
     setName(role.name);
@@ -361,6 +410,10 @@ export function ServerRoles(
                       <Status>
                         <Trans>Shown apart</Trans>
                       </Status>
+                    </Show>
+                    <Status>{permissionsText(role.permissions_allow)}</Status>
+                    <Show when={census()}>
+                      <Status>{membersText(role.id)}</Status>
                     </Show>
                     <Show when={mayEdit()}>
                       <ActionButton testid="admin-role-edit" onClick={() => edit(role)}>
@@ -558,6 +611,27 @@ const MembersBox = styled("div", {
     },
   },
 });
+
+const GroupTitle = styled("h4", {
+  base: {
+    margin: "10px 0 4px",
+    fontSize: "12px",
+    textTransform: "uppercase",
+    color: "var(--z-fg-muted)",
+  },
+});
+
+/** How many permission bits a role allows */
+export function countBits(bits: number | undefined): number {
+  if (!bits) return 0;
+  let n = BigInt(Math.trunc(bits));
+  let count = 0;
+  while (n > 0n) {
+    count += Number(n & 1n);
+    n >>= 1n;
+  }
+  return count;
+}
 
 const Swatch = styled("span", {
   base: {

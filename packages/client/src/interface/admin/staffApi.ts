@@ -430,10 +430,69 @@ export type ServerDetail = ServerRow & {
     name: string;
     kind: string;
     nsfw?: boolean;
+    /** Hidden from everyone by default */
+    private?: boolean;
     description?: string | null;
   }[];
+  /** The server's categories, in order (older servers: none) */
+  categories?: { id: string; title: string; channels: string[] }[];
   channels_by_type: { kind: string; count: number }[];
   reports_about: number;
+};
+/** One invite of a server (`GET /staff/servers/<id>/invites`) */
+export type ServerInvite = {
+  code: string;
+  channel_id: string;
+  creator_id: string;
+  creator_username: string | null;
+  uses: number;
+  max_uses: number | null;
+  expires_at: number | null;
+  vanity: boolean;
+  created_at: number | null;
+};
+/** Bots and role member counts (`GET /staff/servers/<id>/census`) */
+export type ServerCensus = {
+  scanned: number;
+  /** All members were read: the counts are exact */
+  complete: boolean;
+  role_members: Record<string, number>;
+  bots: {
+    id: string;
+    username: string;
+    discriminator: string;
+    owner_id: string | null;
+    joined_at: number;
+  }[];
+};
+/** A report in a short list (`GET /staff/servers/<id>/reports`) */
+export type CaseRow = {
+  id: string;
+  reference: string;
+  category: string;
+  status: string;
+  priority: string;
+  created_at: number;
+};
+/** Servers and bots of an account (`GET /staff/users/<id>/overview`) */
+export type UserServer = {
+  id: string;
+  name: string;
+  icon: string | null;
+  owner: boolean;
+  flags: number;
+};
+export type UserOverview = {
+  owned: UserServer[];
+  member_of: UserServer[];
+  member_of_total: number;
+  bots: {
+    id: string;
+    username: string;
+    discriminator: string;
+    public: boolean;
+    discoverable: boolean;
+  }[];
 };
 /** One member of a server (`GET /staff/servers/<id>/members`) */
 export type ServerMember = {
@@ -1384,6 +1443,14 @@ export function staffApi(api: AdminApi) {
       call<ServerRow[]>("get", `/staff/servers${q({ q: search, before })}`),
     server: (serverId: string) =>
       call<ServerDetail>("get", `/staff/servers/${id(serverId)}`),
+    serverInvites: (serverId: string) =>
+      call<ServerInvite[]>("get", `/staff/servers/${id(serverId)}/invites`),
+    serverCensus: (serverId: string) =>
+      call<ServerCensus>("get", `/staff/servers/${id(serverId)}/census`),
+    serverReports: (serverId: string) =>
+      call<CaseRow[]>("get", `/staff/servers/${id(serverId)}/reports`),
+    userOverview: (userId: string) =>
+      call<UserOverview>("get", `/staff/users/${id(userId)}/overview`),
     /** Owner only: a new server for `owner` */
     createServer: (name: string, owner: string, reason: string, description?: string) =>
       call<{ id: string; name: string; owner: string }>("post", "/staff/servers/create", {

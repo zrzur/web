@@ -25531,3 +25531,59 @@ msgstr ""
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Listed"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr ""

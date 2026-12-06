@@ -40393,3 +40393,55 @@ msgstr "В этой ветке нет недавних сообщений."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Начал(а) <0>{0}</0>"
+
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "У этого сервера нет приглашений."
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "Жалоб на этот сервер нет."
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "Серверы, которыми он владеет"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "Другие серверы, в которых он состоит"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "Боты, которыми он владеет"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr "Серверы и боты"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr "Не в списке"
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr "Обычный сервер"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr "Ветка"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr "Пожаловался"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr "Разрешений: {count}"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr "Участников: {count}"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "Подсчёт только среди первых {0} участников."

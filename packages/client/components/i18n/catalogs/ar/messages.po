@@ -42249,3 +42249,55 @@ msgstr "لا توجد رسائل حديثة في هذا الخيط."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "بدأه <0>{0}</0>"
+
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "لا توجد دعوات لهذا الخادم."
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "لا توجد بلاغات عن هذا الخادم."
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "الخوادم التي يملكها"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "خوادم أخرى هو عضو فيها"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "البوتات التي يملكها"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr "الخوادم والبوتات"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr "غير مُدرج"
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr "خادم عادي"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr "خيط"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr "أبلغ عنه"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr "{count} صلاحية"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr "{count} أعضاء"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "العدّ من بين أول {0} عضو فقط."

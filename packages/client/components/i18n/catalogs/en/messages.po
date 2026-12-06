@@ -41988,3 +41988,59 @@ msgstr "There are no recent messages in this thread."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Started by <0>{0}</0>"
+
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "This server has no invites."
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "No reports about this server."
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "Servers they own"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "Other servers they are in"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "Bots they own"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr "Servers and bots"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Listed"
+msgstr "Listed"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr "Not listed"
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr "An ordinary server"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr "Thread"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr "Reported by"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr "{count} permissions"
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr "{count} members"
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "Counted among the first {0} members only."

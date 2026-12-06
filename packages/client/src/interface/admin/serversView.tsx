@@ -32,6 +32,12 @@ import {
 } from "./serverParts";
 import { Card, Field } from "./parts";
 import {
+  EntityLink,
+  ServerBots,
+  ServerInvites,
+  ServerReports,
+} from "./serverMore";
+import {
   type ServerAction,
   type ServerDetail,
   type ServerRow,
@@ -89,9 +95,9 @@ export function ServersSection(props: SectionProps) {
   const [about, setAbout] = createSignal<string>();
   const [newIcon, setNewIcon] = createSignal<File>();
   const [newBanner, setNewBanner] = createSignal<File>();
-  const [tab, setTab] = createSignal<"about" | "channels" | "roles" | "members">(
-    "about",
-  );
+  const [tab, setTab] = createSignal<
+    "about" | "channels" | "roles" | "members" | "invites" | "bots" | "reports"
+  >("about");
   // another server opens on its first tab
   createEffect(on(openId, () => setTab("about"), { defer: true }));
 
@@ -332,6 +338,17 @@ export function ServersSection(props: SectionProps) {
                   { id: "channels", label: t`Channels`, count: s.channel_list?.length ?? s.channels },
                   { id: "roles", label: t`Roles`, count: s.roles },
                   { id: "members", label: t`Members`, count: s.members },
+                  { id: "invites", label: t`Invites` },
+                  { id: "bots", label: t`Bots` },
+                  ...(can(props, "platform.reports.read")
+                    ? [
+                        {
+                          id: "reports" as const,
+                          label: t`Reports`,
+                          count: s.reports_about,
+                        },
+                      ]
+                    : []),
                 ]}
               />
               <Show when={tab() === "channels"}>
@@ -347,6 +364,15 @@ export function ServersSection(props: SectionProps) {
               </Show>
               <Show when={tab() === "members"}>
                 <ServerMembers {...props} server={s} />
+              </Show>
+              <Show when={tab() === "invites"}>
+                <ServerInvites {...props} serverId={s.id} />
+              </Show>
+              <Show when={tab() === "bots"}>
+                <ServerBots {...props} serverId={s.id} />
+              </Show>
+              <Show when={tab() === "reports"}>
+                <ServerReports {...props} serverId={s.id} />
               </Show>
               <Show when={tab() === "about"}>
               <Box title={t`As members see it`}>
@@ -464,7 +490,15 @@ export function ServersSection(props: SectionProps) {
                   <dt>
                     <Trans>Owner</Trans>
                   </dt>
-                  <dd>{who(s.owner_username, s.owner_id)}</dd>
+                  <dd>
+                    <EntityLink
+                      to={`users/${s.owner_id}`}
+                      go={props.go}
+                      testid="admin-server-owner"
+                    >
+                      {who(s.owner_username, s.owner_id)}
+                    </EntityLink>
+                  </dd>
                   <dt>
                     <Trans>Members</Trans>
                   </dt>
@@ -485,6 +519,19 @@ export function ServersSection(props: SectionProps) {
                     <Trans>Reports about it</Trans>
                   </dt>
                   <dd>{s.reports_about}</dd>
+                  <dt>
+                    <Trans>On Discover</Trans>
+                  </dt>
+                  <dd>{s.discoverable ? t`Listed` : t`Not listed`}</dd>
+                  <dt>
+                    <Trans>Status</Trans>
+                  </dt>
+                  <dd>
+                    <ServerMarks server={s} />
+                    <Show when={!s.flags && !s.nsfw}>
+                      <Trans>An ordinary server</Trans>
+                    </Show>
+                  </dd>
                 </Facts>
                 <Muted>
                   <Trans>
