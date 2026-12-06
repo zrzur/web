@@ -15,7 +15,7 @@ import {
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { User } from "@zrzur/sdk/solid";
-import { cva } from "styled-system/css";
+import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { UserContextMenu } from "@revolt/app";
@@ -154,11 +154,7 @@ export function Friends() {
 
   const tabsEl = () => (
     // the four filters keep their words; the search gives way instead
-    <Tabs
-      role="tablist"
-      aria-label={t`Friends filter`}
-      style={{ "flex-shrink": 0 }}
-    >
+    <Tabs role="tablist" aria-label={t`Friends filter`} class={wholeTabs}>
       <For each={tabs}>
         {(tab) => (
           <Tab
@@ -178,7 +174,7 @@ export function Friends() {
   );
 
   const searchEl = () => (
-    <Search style={{ "flex-shrink": 1, "min-width": "96px" }}>
+    <Search style={{ "flex-shrink": 1, "min-width": "120px" }}>
       <Icon name="magnifying-glass" size={16} />
       <input
         type="search"
@@ -213,7 +209,7 @@ export function Friends() {
           <Divider />
           {tabsEl()}
           <Spacer />
-          {searchEl()}
+          <HeaderSearch>{searchEl()}</HeaderSearch>
         </Show>
         <Button size="sm" onPress={addFriend} aria-label={t`Add friend`}>
           <Icon name="user-plus" size={16} />
@@ -223,6 +219,11 @@ export function Friends() {
         </Button>
       </Header>
       {/* phones: the filters and the search get their own rows under the title */}
+      {/* a narrow page beside the lists: the search takes its own row, so
+          the four filters stay whole in the header */}
+      <Show when={!phone()}>
+        <SearchRow>{searchEl()}</SearchRow>
+      </Show>
       <Show when={phone()}>
         <PhoneFilters>
           {tabsEl()}
@@ -555,8 +556,41 @@ function Person(props: {
   );
 }
 
+/**
+ * The header decides by its own width, not the screen's: beside the server
+ * list and the conversations the page can be narrow on a wide screen, and
+ * the filters were cut to "Onli" (owner, 2026-12-06)
+ */
+const wholeTabs = css({
+  flexShrink: 0,
+  // only when even the filters alone do not fit: they scroll sideways
+  "@container friends (max-width: 479px)": { flexShrink: 1 },
+});
+
+const HeaderSearch = styled("div", {
+  base: {
+    display: "contents",
+    "@container friends (max-width: 719px)": { display: "none" },
+  },
+});
+
+const SearchRow = styled("div", {
+  base: {
+    display: "none",
+    padding: "8px 16px",
+    borderBottom: "1px solid var(--z-border-subtle)",
+    "& > label": { width: "100%", marginInlineStart: 0 },
+    "& > label:focus-within, & > label:has(input:not(:placeholder-shown))": {
+      width: "100%",
+    },
+    "@container friends (max-width: 719px)": { display: "flex" },
+  },
+});
+
 const Base = styled("div", {
   base: {
+    containerType: "inline-size",
+    containerName: "friends",
     width: "100%",
     minWidth: 0,
     minHeight: 0,
@@ -570,7 +604,7 @@ const Base = styled("div", {
 const WideOnly = styled("span", {
   // beside a narrow window's filters and the search the words cut the
   // filters off; the icon (and its label) stay
-  base: { "@media (max-width: 1099px)": { display: "none" } },
+  base: { "@container friends (max-width: 899px)": { display: "none" } },
 });
 
 const Scroll = styled("div", {
