@@ -3,7 +3,7 @@
 // instead of after it.
 import { type Messages, i18n } from "@lingui/core";
 
-import { Language, Languages } from "./Languages";
+import { Language, Languages, detectableLanguage } from "./Languages";
 
 const downloads = new Map<string, Promise<Messages>>();
 
@@ -111,9 +111,11 @@ export function importCatalog(key: Language): Promise<Messages> {
  * @returns Preferred language
  */
 export function browserPreferredLanguage() {
-  const languages = Object.keys(Languages).map(
-    (x) => [x, Languages[x as keyof typeof Languages]] as const,
-  );
+  // only the languages Zrzur offers: a device in another one starts in
+  // English (the others are not listed in the picker for now)
+  const languages = Object.keys(Languages)
+    .filter(detectableLanguage)
+    .map((x) => [x, Languages[x as keyof typeof Languages]] as const);
 
   // Get the user's system language. Check for exact
   // matches first, otherwise check for partial matches
