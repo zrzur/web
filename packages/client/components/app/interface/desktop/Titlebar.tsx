@@ -247,7 +247,7 @@ export function Titlebar(props: { bare?: boolean }) {
             <Icon name="minus" size={16} />
           </Action>
           <Action
-            aria-label={isMaximised() ? "Restore" : "Maximise"}
+            aria-label={isMaximised() ? t`Restore down` : t`Maximise`}
             style={{ "-webkit-app-region": "no-drag" }}
             onClick={maximise}
           >

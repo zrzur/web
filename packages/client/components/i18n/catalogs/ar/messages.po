@@ -41911,3 +41911,11 @@ msgstr "اسمح فقط إن كنت اخترت للتو «المتابعة عب�
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "هذا الطلب من شبكة أخرى. افتحه على الكمبيوتر الذي يعمل عليه Zrzur Voice."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "تكبير"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "استعادة الحجم"

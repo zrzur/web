@@ -48,9 +48,18 @@ const internalLink = cva({
     cursor: "pointer",
     fontWeight: 600,
     borderRadius: "var(--borderRadius-lg)",
-    fill: "var(--z-on-accent, var(--md-sys-color-on-primary))",
-    color: "var(--z-on-accent, var(--md-sys-color-on-primary))",
-    background: "var(--z-accent-fill, var(--md-sys-color-primary))",
+    // a quiet tint like a person's mention, filled only under the pointer:
+    // a sentence with three channels in it was three loud pink blocks
+    fill: "var(--z-mention-text, var(--z-accent-text))",
+    color: "var(--z-mention-text, var(--z-accent-text))",
+    background: "var(--z-mention-pill, var(--z-accent-muted))",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: {
+      fill: "var(--z-on-accent, var(--md-sys-color-on-primary))",
+      color: "var(--z-on-accent, var(--md-sys-color-on-primary))",
+      background: "var(--z-accent-fill, var(--md-sys-color-primary))",
+    },
   },
 });
 

@@ -41650,3 +41650,11 @@ msgstr "Allow only if you just chose “Continue with Zrzur” in Zrzur Voice on
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "This request comes from another network. Open it on the computer where Zrzur Voice is running."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "Maximise"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "Restore down"

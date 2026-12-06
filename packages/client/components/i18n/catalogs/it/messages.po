@@ -25189,3 +25189,11 @@ msgstr ""
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "Ingrandisci"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "Ripristina giù"

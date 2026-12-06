@@ -40023,3 +40023,11 @@ msgstr "Permítelo solo si acabas de elegir «Continuar con Zrzur» en Zrzur Voi
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Esta solicitud viene de otra red. Ábrela en el ordenador donde se está ejecutando Zrzur Voice."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "Maximizar"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "Restaurar"
