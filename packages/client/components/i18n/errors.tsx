@@ -629,6 +629,63 @@ export function useError() {
         if (voice.type === "VoiceNotAgreed")
           return t`Someone in it did not agree to be recorded. Nothing was saved.`;
       }
+
+      // server levels (proposal 0007) and tournaments (proposal 0006): not
+      // in the SDK's error list yet
+      {
+        const extra = err as unknown as {
+          type: string;
+          level?: number;
+          max?: number;
+          reason?: string;
+        };
+        if (extra.type === "LevelRequired") {
+          const level = extra.level ?? 3;
+          return t`This needs a server at level ${level}. Supercharge the server with Wings to unlock it.`;
+        }
+        if (extra.type === "TournamentsDisabled")
+          return t`Tournaments are turned off in this server.`;
+        if (extra.type === "TooManyTournaments")
+          return extra.max
+            ? t`This server already has ${extra.max} tournaments that are not over. Finish or cancel one first.`
+            : t`This server has as many tournaments as it can run at once. Finish or cancel one first.`;
+        if (extra.type === "TournamentIneligible")
+          switch (extra.reason) {
+            case "members_only":
+              return t`Only members of this server can take part.`;
+            case "account_age":
+              return t`Your account is too new to take part in this tournament.`;
+            case "bot":
+              return t`Bots can't take part in tournaments.`;
+            case "closed":
+              return t`Registration is closed.`;
+            default:
+              return t`You can't take part in this tournament.`;
+          }
+        if (extra.type === "TournamentConflict")
+          switch (extra.reason) {
+            case "already_registered":
+              return t`You're already in this tournament.`;
+            case "not_registered":
+              return t`You're not in this tournament.`;
+            case "team_full":
+              return t`The team is full.`;
+            case "team_incomplete":
+              return t`The team doesn't have all its players yet.`;
+            case "not_invited":
+              return t`This invitation is no longer open.`;
+            case "not_enough_participants":
+              return t`There aren't enough participants to start.`;
+            case "matches_open":
+              return t`Some matches are not decided yet.`;
+            case "not_captain":
+              return t`Only the team's captain can do this.`;
+            default:
+              return t`This can't be done at this stage of the tournament.`;
+          }
+        if (extra.type === "TournamentInvalid")
+          return t`Something you entered isn't valid. Check it and try again.`;
+      }
       switch (err.type) {
         case "AlreadyFriends":
           return t`Already friends with this user.`;
