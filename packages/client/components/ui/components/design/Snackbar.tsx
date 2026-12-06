@@ -253,7 +253,7 @@ const Toast = styled("div", {
     boxSizing: "border-box",
     borderRadius: "10px",
     border: "1px solid var(--z-popover-border)",
-    background: "var(--z-popover-bg)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     color: "var(--z-fg-primary)",
     boxShadow: "var(--z-popover-lift)",
     pointerEvents: "all",

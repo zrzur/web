@@ -192,7 +192,7 @@ const Card = styled("div", {
     overflow: "hidden",
 
     color: "var(--profile-ink, var(--z-fg-primary))",
-    background: "var(--z-popover-bg)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     border: "1px solid var(--z-popover-border)",
     borderRadius: "14px",
     boxShadow: "var(--z-popover-lift)",

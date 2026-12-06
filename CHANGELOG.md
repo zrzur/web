@@ -4,6 +4,38 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
+
+### Added
+
+- A private profile shows others only the plain picture, the name and the username: no banner, decoration, colours, badges, pronouns, online dot or status.
+- Desktop settings: the game overlay (on, over every app, only who is speaking, corner, a "Try it" preview) and links to the other desktop-related settings.
+- Appearance: eight dark themes to choose from.
+- Enter in a confirmation window presses its main button, for example "Delete" when deleting a message.
+
+### Changed
+
+- Every small box (menus, context menus, tooltips, dropdowns, dialogs, the voice and account panels and the message box) wears one colour with the settings cards' second tone, a light top fading into the base. The voice and account panels are a step darker.
+- The page behind a dialog dims, also when animations are turned off.
+- Settings are in clear groups, the profile starts with who you are, the settings menu has one icon style, and settings open below the title bar.
+- The language page lists seven languages (English, Arabic, German, French, Spanish, Russian, Simplified Chinese), each with its flag; Arabic has the flag of the Arab League. The other translations stay in the app for later.
+- Zrzur Plus: a comparison of Free and Plus in two plain columns. Billing history: each payment in one ordered row with its amount, a status, the invoice and the receipt.
+- Keys in games: one short line per setting, the privacy note at the top, an hourglass for the release delay.
+- Your room (temporary voice rooms): the limit, Locked and Hidden in one box, each row with its icon in the same place.
+- Offline: only "Zrzur is reconnecting…" with a turning ring in the title bar; no panel.
+- Icons: one style across the settings; message icons no longer look like an eye; a new keyboard drawing.
+- Segmented choices fill their frame; key chips have no box inside a box.
+- Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
+- Reduce motion is honoured everywhere.
+
+### Fixed
+
+- Ctrl+Shift+9 (events) works while typing in the message box.
+- The account banner shows whole; the banner's remove button no longer covers its text.
+- Arabic: names and statuses read in their own direction.
+- Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.
+- The server owner no longer sees Report server.
+
 ## [26.3.6] - 2026-12-04
 
 Tickets in seven languages, Ignore, official servers for verified bots, the staff admin panel, voice that rejoins after a network drop, private calls that end after three minutes alone, and settings grouped like Discord.

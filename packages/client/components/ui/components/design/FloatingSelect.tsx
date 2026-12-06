@@ -368,7 +368,7 @@ const DropdownMenu = styled("div", {
     scrollbarWidth: "thin",
     borderRadius: "12px",
     padding: "6px",
-    background: "var(--z-popover-bg)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     color: "var(--z-fg-primary)",
     border: "1px solid var(--z-popover-border)",
     boxShadow: "var(--z-popover-lift)",

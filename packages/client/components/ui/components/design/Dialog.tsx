@@ -518,6 +518,9 @@ const Scrim = styled("div", {
     maxHeight: "100%",
     paddingBottom: "env(keyboard-inset-height)",
 
+    // the dim itself, not only the fade's end: with reduced motion the
+    // animation is off and the page behind a dialog stayed undimmed
+    background: "var(--background)",
     animationName: "scrimFadeIn",
     animationDuration: "0.12s",
     animationFillMode: "forwards",
@@ -621,7 +624,7 @@ const Container = styled("div", {
 
     color: "var(--z-fg-primary)",
     background:
-      "var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
+      "var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
     // inside a dialog everything is as on the Settings page: its boxes,
     // dividers, labels, icons and buttons (owner, 2026-11-20); the window
     // keeps only its own border and shadow, as it floats

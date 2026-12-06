@@ -1259,7 +1259,7 @@ const surface = {
   borderRadius: "var(--z-dock-radius, 12px)",
   border: "1px solid var(--z-dock-border)",
   boxShadow: "var(--z-dock-lift)",
-  background: "var(--z-dock-bg)",
+  background: "var(--z-float-sheen, none), var(--z-dock-bg)",
   // the channel's column is tight: without this the list shrinks below its rows
   flexShrink: 0,
 } as const;

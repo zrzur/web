@@ -67,12 +67,10 @@ export function GameKeysOptions() {
     toggleDeafen: () => t`Deafen or undeafen`,
   };
   const lines: Record<GameKeyAction, () => string> = {
-    talk: () =>
-      t`Others hear you while you hold it. Without a key here, your push-to-talk key is used.`,
+    talk: () => t`Others hear you while you hold it.`,
     mute: () => t`Your microphone is off while you hold it.`,
     toggleMute: () => t`One press mutes you, the next unmutes.`,
-    toggleDeafen: () =>
-      t`One press turns the call's sound off, the next turns it back on.`,
+    toggleDeafen: () => t`One press turns the call's sound off, the next on.`,
   };
   const icons: Record<GameKeyAction, string> = {
     talk: "microphone",
@@ -238,8 +236,8 @@ export function GameKeysOptions() {
           }
         >
           <Trans>
-            Zrzur hears these keys while a game or another app is in front. The
-            game still gets every key.
+            Zrzur hears only the keys you choose here, also while a game is in
+            front. Nothing is recorded or sent.
           </Trans>
         </Show>
       }
@@ -297,22 +295,16 @@ export function GameKeysOptions() {
                   </Match>
                 </Switch>
               </StatusLine>
-              <Trans>
-                Zrzur reacts only to the keys you choose here. It records
-                nothing and sends nothing.
-              </Trans>
               <Show when={status()?.wayland}>
-                {" "}
                 <Trans>
                   On Wayland, keys are heard only in games that run through
                   XWayland.
                 </Trans>
               </Show>
               <Show when={status()?.platform === "win32"}>
-                {" "}
                 <Trans>
-                  A game started as administrator hides its keys from other
-                  apps; start Zrzur as administrator too to use them there.
+                  For a game run as administrator, run Zrzur as administrator
+                  too.
                 </Trans>
               </Show>
             </>
@@ -403,7 +395,7 @@ export function GameKeysOptions() {
         </For>
       </Show>
       <SettingsRow
-        icon={<Icon name="timer" size={20} />}
+        icon={<Icon name="hourglass" size={20} />}
         title={<Trans>Release delay</Trans>}
         description={
           <Trans>Keeps the mic open a moment after you let go.</Trans>
@@ -439,8 +431,7 @@ export function GameKeysOptions() {
                 when={testing()}
                 fallback={
                   <Trans>
-                    Shows whether Zrzur hears a key while another window is in
-                    front. Works outside a call.
+                    Checks your keys while another window is in front.
                   </Trans>
                 }
               >

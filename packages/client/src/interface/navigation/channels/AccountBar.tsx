@@ -927,7 +927,7 @@ const Bar = styled("div", {
     overflow: "visible",
     borderRadius: "var(--z-dock-radius, 12px)",
     // same chrome as the message composer (--z-dock-*)
-    background: "var(--z-dock-bg)",
+    background: "var(--z-float-sheen, none), var(--z-dock-bg)",
     border: "1px solid var(--z-dock-border)",
     boxShadow: "var(--z-dock-lift)",
     boxSizing: "border-box",

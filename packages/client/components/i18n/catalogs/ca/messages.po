@@ -25274,22 +25274,27 @@ msgstr ""
 msgid "Zrzur is reconnecting…"
 msgstr ""
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Monthly"
+
+
+
+
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Others hear you while you hold it."
 msgstr ""
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Yearly"
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "One press turns the call's sound off, the next on."
 msgstr ""
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "/year"
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
 msgstr ""
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Next feather"
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "For a game run as administrator, run Zrzur as administrator too."
 msgstr ""
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Every feather collected"
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Checks your keys while another window is in front."
 msgstr ""

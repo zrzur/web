@@ -24,7 +24,7 @@ export const TooltipBase = styled("div", {
     fontWeight: 500,
     lineHeight: "20px",
     color: "var(--z-fg-primary, white)",
-    background: "var(--z-popover-bg)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     border: "1px solid var(--z-popover-border)",
     boxShadow: "var(--z-popover-lift)",
     pointerEvents: "none",

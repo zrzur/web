@@ -385,7 +385,7 @@ const Panel = styled("div", {
     overscrollBehavior: "contain",
     borderRadius: "calc(var(--z-radius, 10px) + 4px)",
     border: "1px solid var(--z-popover-border)",
-    background: "var(--z-popover-bg)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     color: "var(--z-fg-primary)",
     boxShadow: "var(--z-popover-lift)",
     outline: "none",

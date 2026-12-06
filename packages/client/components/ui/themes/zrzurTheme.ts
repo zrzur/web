@@ -802,8 +802,10 @@ export function createZrzurSemanticVariables(
     "--z-titlebar-height": "32px",
     // account panel + composer: the input surface in the brand set,
     // one step off the shell otherwise
+    // (owner, 2026-12-06: the voice and account panels were too light; one
+    // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? d.bgInput
+      ? "#20222F"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
@@ -929,6 +931,13 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: "the Server info colour is the right one, make all
     // of them that"); the crisp border and the lift still lift it off the page
     "--z-bg-popover": "var(--z-dialog-bg, var(--z-bg-shell))",
+    // the second tone of every box (owner, 2026-12-06: "blend another colour
+    // in, as the settings boxes have"): the settings card's light top that
+    // fades into the base, laid over menus, dialogs, tooltips, dropdowns and
+    // the dock. An image layer, so the colour tokens stay plain colours
+    "--z-float-sheen": dark
+      ? "linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.012))"
+      : "none",
     "--z-bg-modal": bgChat,
     "--z-bg-input": dark
       ? brandShell

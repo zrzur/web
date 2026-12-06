@@ -46,12 +46,23 @@ export function DeleteMessageModal(
   );
 }
 
+/**
+ * The message in a box of its own, as boxes sit on a settings page (owner,
+ * 2026-12-06: the delete window wants the settings' two tones)
+ */
 const MessagePreview = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    paddingBlock: "var(--gap-md)",
+    marginTop: "12px",
+    paddingBlock: "6px",
+    paddingInlineEnd: "12px",
     gap: "var(--message-group-spacing)",
+    maxHeight: "240px",
+    overflow: "hidden",
+    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
+    border: "1px solid var(--z-card-border, var(--z-border-soft))",
+    background: "var(--z-card-bg)",
     pointerEvents: "none",
   },
 });

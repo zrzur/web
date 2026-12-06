@@ -34,7 +34,7 @@ const Base = styled("div", {
     border:
       "1px solid var(--z-popover-border, color-mix(in srgb, var(--z-fg-primary) 11%, transparent))",
     background:
-      "var(--z-popover-bg, var(--z-bg-raised, var(--md-sys-color-surface-container)))",
+      "var(--z-float-sheen, none), var(--z-popover-bg, var(--z-bg-raised, var(--md-sys-color-surface-container)))",
     boxShadow:
       "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
     color: "var(--z-fg-primary, var(--md-sys-color-on-surface))",

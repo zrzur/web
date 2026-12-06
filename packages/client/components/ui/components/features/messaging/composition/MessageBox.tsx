@@ -140,7 +140,7 @@ const Base = styled("div", {
     borderRadius: "var(--z-dock-radius, 12px)",
     border: "1px solid var(--z-dock-border)",
     boxShadow: "var(--z-dock-lift)",
-    background: "var(--z-dock-bg)",
+    background: "var(--z-float-sheen, none), var(--z-dock-bg)",
     transition:
       "border-color var(--z-motion-fast, 120ms) ease, box-shadow var(--z-motion-base, 220ms) var(--z-ease-standard, ease)",
     _motionReduce: { transition: "none" },

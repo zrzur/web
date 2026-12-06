@@ -425,7 +425,8 @@ const SheetPanel = styled("div", {
     borderRadius: "20px 20px 0 0",
     // one step above the page, the surface dialogs' sheets use: it was the
     // page's own colour, so only the line told the sheet from the page
-    background: "var(--z-dialog-bg, var(--z-bg-floating, var(--z-bg-raised)))",
+    background:
+      "var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-bg-floating, var(--z-bg-raised)))",
     boxShadow: "0 -18px 48px -12px rgba(0, 0, 0, 0.55)",
 
     // the menu fills the sheet: no second card inside it

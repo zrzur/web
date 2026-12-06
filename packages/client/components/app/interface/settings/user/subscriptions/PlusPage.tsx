@@ -1,4 +1,4 @@
-import { For, JSX, Show } from "solid-js";
+import { For, JSX, Show, createUniqueId } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -58,18 +58,6 @@ export function PlusPage() {
       .at(-1)?.months;
   const currentArt = () =>
     tenure().find((step) => step.months === currentStep())?.art ?? "plus";
-  /** the next feather to earn, undefined once all are there */
-  const nextStep = () => tenure().find((step) => step.months > months());
-  /** how far along from the last feather to the next one, 0 to 1 */
-  const progress = () => {
-    const next = nextStep();
-    if (!next) return 1;
-    const from = currentStep() ?? 0;
-    return Math.min(
-      1,
-      Math.max(0.04, (months() - from) / (next.months - from || 1)),
-    );
-  };
   const yearPrice = () =>
     formatPrice(plusYear()?.price ?? 0, plans().currency, locale());
   const mb = (bytes: number) => formatMegabytes(bytes, locale());
@@ -195,62 +183,40 @@ export function PlusPage() {
         <TestModeNotice />
       </Show>
 
-      <Card data-active={plusActive()}>
+      <Hero>
         <HeroTop>
           <HeroBadge aria-hidden="true">
-            <DrawnFeather art={currentArt()} size={64} />
+            <DrawnFeather art="plus" size={64} />
           </HeroBadge>
-          <HeroText>
+          <div>
             <HeroTitle>
               <Trans>Zrzur Feather</Trans>
             </HeroTitle>
             <HeroTagline>
               <Trans>For the people who keep Zrzur flying.</Trans>
             </HeroTagline>
-          </HeroText>
-          <Show when={plusActive()}>
-            <StatusPill data-ending={!!subscription()?.cancel_at_period_end}>
-              <i aria-hidden="true" />
-              <Trans>Active</Trans>
-            </StatusPill>
-          </Show>
+          </div>
         </HeroTop>
         <HeroBottom>
           <Show
             when={plusActive()}
             fallback={
               <>
-                {/* the plans, side by side as on a price list */}
-                <Plans>
-                  <Plan>
-                    <PlanName>
-                      <Trans>Monthly</Trans>
-                    </PlanName>
-                    <Price>
-                      <PriceValue>{price()}</PriceValue>
-                      <span>
-                        <Trans>/month</Trans>
-                      </span>
-                    </Price>
-                  </Plan>
-                  <Show when={plusYear()}>
-                    <Plan>
-                      <PlanName>
-                        <Trans>Yearly</Trans>
-                        <Saving>−{plusYear()!.saving}%</Saving>
-                      </PlanName>
-                      <Price>
-                        <PriceValue>{yearPrice()}</PriceValue>
-                        <span>
-                          <Trans>/year</Trans>
-                        </span>
-                      </Price>
-                    </Plan>
-                  </Show>
-                </Plans>
+                <Price>
+                  <PriceValue>{price()}</PriceValue>
+                  <span>
+                    <Trans>/month</Trans>
+                  </span>
+                </Price>
                 <PriceNote>
                   <Trans>Cancel any time</Trans>
                 </PriceNote>
+                <Show when={plusYear()}>
+                  <YearLine>
+                    {t`or ${yearPrice()} a year`}
+                    <Saving>−{plusYear()!.saving}%</Saving>
+                  </YearLine>
+                </Show>
                 <Actions>
                   <PinkButton
                     type="button"
@@ -270,52 +236,13 @@ export function PlusPage() {
               </>
             }
           >
-            {/* the membership at a glance, as on a member card */}
-            <Facts>
-              <Show when={subscription()}>
-                {(sub) => (
-                  <Fact>
-                    <dt>
-                      <Trans>Member since</Trans>
-                    </dt>
-                    <dd>{dayjs(sub().started_at).format("LL")}</dd>
-                  </Fact>
-                )}
-              </Show>
-              <Show when={status()}>
-                <Fact>
-                  <dt>
-                    <Trans>Status</Trans>
-                  </dt>
-                  <dd>{status()}</dd>
-                </Fact>
-              </Show>
-              <Fact>
-                <dt>
-                  <Trans>Next feather</Trans>
-                </dt>
-                <Show
-                  when={nextStep()}
-                  fallback={
-                    <dd>
-                      <Trans>Every feather collected</Trans>
-                    </dd>
-                  }
-                >
-                  {(next) => (
-                    <dd>
-                      <NextFeather>
-                        <DrawnFeather art={next().art} size={18} />
-                        {next().label()}
-                      </NextFeather>
-                      <Meter aria-hidden="true">
-                        <span style={{ width: `${progress() * 100}%` }} />
-                      </Meter>
-                    </dd>
-                  )}
-                </Show>
-              </Fact>
-            </Facts>
+            <ActiveLine>
+              <DrawnFeather art={currentArt()} size={30} />
+              <span>
+                <Trans>You have Zrzur Feather</Trans>
+              </span>
+              <ActiveDate>{status()}</ActiveDate>
+            </ActiveLine>
             <Actions>
               <PinkButton
                 type="button"
@@ -334,9 +261,10 @@ export function PlusPage() {
             </Actions>
           </Show>
         </HeroBottom>
-      </Card>
+        <InkStroke />
+      </Hero>
 
-      {/* what Plus gives against what everyone has, as a plan comparison */}
+      {/* what Plus gives next to what everyone has: two plain columns */}
       <Compare role="table" aria-label={t`Zrzur Feather`}>
         <CompareRow role="row" data-head>
           <span role="columnheader" />
@@ -344,7 +272,6 @@ export function PlusPage() {
             <Trans>Free</Trans>
           </span>
           <span role="columnheader" data-plus>
-            <DrawnFeather art={currentArt()} size={16} />
             <Trans>Zrzur Feather</Trans>
           </span>
         </CompareRow>
@@ -555,235 +482,59 @@ const Page = styled("div", {
   },
 });
 
+const Hero = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+    padding: "8px 4px 0",
+  },
+});
+
 /**
- * The member card (owner, 2026-12-06: the page should read as a
- * subscription): the card colour of the settings, a crimson glow from the
- * top corner, and a hairline of the Plus colour around it
+ * One stroke of crimson ink under the top, as a quill leaves it: a drop
+ * where the nib lands, full in the middle, thinning out to nothing
  */
-const Card = styled("section", {
+function InkStroke() {
+  const id = `ink${createUniqueId().replace(/[^A-Za-z0-9_-]/g, "")}`;
+  return (
+    <InkLine aria-hidden="true">
+      <svg viewBox="0 0 600 12" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF6B8E" />
+            <stop offset=".35" stop-color="#D92654" />
+            <stop offset="1" stop-color="#D92654" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M6 6.4C40 3.6 120 3.9 260 4.9C390 5.8 500 6.2 600 6.1C500 6.5 390 7 260 7.4C120 7.9 40 8.6 6 6.4Z"
+          fill={`url(#${id})`}
+        />
+      </svg>
+      <span />
+    </InkLine>
+  );
+}
+
+const InkLine = styled("div", {
   base: {
     position: "relative",
-    overflow: "hidden",
-    isolation: "isolate",
-    display: "flex",
-    flexDirection: "column",
-    gap: "20px",
-    padding: "24px",
-    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
-    border:
-      "1px solid color-mix(in srgb, var(--z-premium) 30%, var(--z-card-border, var(--z-border-soft)))",
-    background:
-      "radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--z-premium) 15%, transparent), transparent 55%), var(--z-card-bg)",
-    _rtl: {
-      background:
-        "radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--z-premium) 15%, transparent), transparent 55%), var(--z-card-bg)",
-    },
-    // a faint feather of light along the top edge
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      insetInline: "24px",
-      top: 0,
-      height: "1px",
-      zIndex: -1,
-      background:
-        "linear-gradient(90deg, transparent, color-mix(in srgb, var(--z-premium-light, #FF6B8E) 70%, transparent), transparent)",
-    },
-    "@media (max-width: 600px)": { padding: "18px" },
-  },
-});
-
-const HeroText = styled("div", { base: { flex: 1, minWidth: 0 } });
-
-/** "Active", a green light; amber while it is cancelled and runs out */
-const StatusPill = styled("span", {
-  base: {
-    flexShrink: 0,
-    alignSelf: "flex-start",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    height: "26px",
-    paddingInline: "10px",
-    borderRadius: "var(--z-shape-pill, 999px)",
-    fontSize: "12px",
-    fontWeight: 700,
-    color: "#3FB68B",
-    background: "color-mix(in srgb, #3FB68B 14%, transparent)",
-    "& i": {
-      width: "7px",
-      height: "7px",
-      borderRadius: "50%",
-      background: "currentColor",
-      boxShadow: "0 0 0 3px color-mix(in srgb, currentColor 22%, transparent)",
-    },
-    "&[data-ending=true]": {
-      color: "#E8A93B",
-      background: "color-mix(in srgb, #E8A93B 14%, transparent)",
-    },
-  },
-});
-
-/** the plans to choose from, each in its own small frame */
-const Plans = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(170px, 220px))",
-    gap: "10px",
-    width: "100%",
-  },
-});
-
-const Plan = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-    padding: "12px 14px",
-    borderRadius: "var(--z-radius, 10px)",
-    border: "1px solid color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 3%, transparent)",
-  },
-});
-
-const PlanName = styled("span", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    fontSize: "12px",
-    fontWeight: 700,
-    textTransform: "uppercase",
-    letterSpacing: "0.06em",
-    color: "var(--z-fg-muted)",
-  },
-});
-
-/** the membership in three short facts */
-const Facts = styled("dl", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-    gap: "1px",
-    width: "100%",
-    margin: 0,
-    borderRadius: "var(--z-radius, 10px)",
-    overflow: "hidden",
-    // the gaps between the cells draw the hairlines
-    background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-    border: "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-  },
-});
-
-const Fact = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-    padding: "12px 14px",
-    background: "var(--z-card-bg)",
-    "& dt": {
-      fontSize: "11px",
-      fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: "0.06em",
-      color: "var(--z-fg-muted)",
-    },
-    "& dd": {
-      margin: 0,
-      fontSize: "14px",
-      fontWeight: 600,
-      lineHeight: "1.4",
-      color: "var(--z-fg-primary)",
-    },
-  },
-});
-
-const NextFeather = styled("span", {
-  base: { display: "inline-flex", alignItems: "center", gap: "6px" },
-});
-
-/** how close the next feather is */
-const Meter = styled("span", {
-  base: {
-    display: "block",
-    height: "4px",
-    marginTop: "8px",
-    borderRadius: "4px",
-    overflow: "hidden",
-    background: "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+    height: "12px",
+    marginTop: "4px",
+    "& svg": { display: "block", width: "100%", height: "12px" },
+    // the drop where the nib first touched
     "& span": {
-      display: "block",
-      height: "100%",
-      borderRadius: "inherit",
-      background: "var(--z-premium-gradient)",
+      position: "absolute",
+      insetInlineStart: 0,
+      top: "3px",
+      width: "6px",
+      height: "6px",
+      borderRadius: "50%",
+      background:
+        "radial-gradient(circle at 35% 35%, #FF9AB0, #D92654 60%, #8A0F31)",
     },
-  },
-});
-
-/** Free against Feather, the Feather column lit in the Plus colour */
-const Compare = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
-    border: "1px solid var(--z-card-border, var(--z-border-soft))",
-    background: "var(--z-card-bg)",
-    overflow: "hidden",
-  },
-});
-
-const CompareRow = styled("div", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) 130px 160px",
-    alignItems: "stretch",
-    "@media (max-width: 600px)": {
-      gridTemplateColumns: "minmax(0, 1fr) 84px 104px",
-    },
-    "&:not(:last-child) > span": {
-      borderBottom:
-        "1px solid color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    },
-    "& > span": {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: "6px",
-      minHeight: "52px",
-      padding: "8px 12px",
-      fontSize: "13px",
-      textAlign: "center",
-      color: "var(--z-fg-muted)",
-      fontVariantNumeric: "tabular-nums",
-    },
-    "& > span[role=rowheader]": {
-      justifyContent: "flex-start",
-      gap: "12px",
-      paddingInlineStart: "16px",
-      textAlign: "start",
-      fontSize: "14px",
-      fontWeight: 600,
-      color: "var(--z-fg-primary)",
-    },
-    // the Feather column: a band of the Plus colour from top to bottom
-    "& > span[data-plus]": {
-      fontWeight: 700,
-      color: "var(--z-fg-primary)",
-      background: "color-mix(in srgb, var(--z-premium) 9%, transparent)",
-      "--z-icon-color": "var(--z-premium-text)",
-    },
-    "&[data-head] > span": {
-      minHeight: "44px",
-      fontSize: "12px",
-      fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: "0.06em",
-    },
-    "&[data-head] > span[data-plus]": {
-      color: "var(--z-premium-text)",
-      background: "color-mix(in srgb, var(--z-premium) 16%, transparent)",
-    },
+    _rtl: { "& svg": { transform: "scaleX(-1)" } },
   },
 });
 
@@ -868,6 +619,26 @@ const Actions = styled("div", {
   },
 });
 
+const ActiveLine = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "8px",
+    fontWeight: 600,
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-premium-text)",
+    "& svg": {
+      filter:
+        "drop-shadow(0 3px 8px color-mix(in srgb, var(--z-premium) 40%, transparent))",
+    },
+  },
+});
+
+const ActiveDate = styled("span", {
+  base: { fontWeight: 400, color: "var(--z-fg-muted)", fontSize: "13px" },
+});
+
 const Fine = styled("p", {
   base: { margin: 0, fontSize: "12px", color: "var(--z-fg-muted)" },
 });
@@ -896,6 +667,7 @@ const GiftNote = styled("div", {
   },
 });
 
+/** An open comparison table with a restrained premium accent. */
 /** the tenure feathers in a row, lit up to where you are */
 const Journey = styled("div", {
   base: {
@@ -976,6 +748,18 @@ const Journey = styled("div", {
   },
 });
 
+const YearLine = styled("span", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    marginBlockStart: "2px",
+    fontSize: "12px",
+    fontWeight: 500,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
 /** the year's saving, a small crimson mark */
 const Saving = styled("b", {
   base: {
@@ -997,6 +781,67 @@ const PerkIcon = styled("span", {
     width: "24px",
     height: "24px",
     "--z-icon-color": "var(--z-premium-text)",
+  },
+});
+
+/**
+ * Free next to Feather, in the settings card's one colour (owner,
+ * 2026-12-06: the section all one colour, no coloured band, no capitals)
+ */
+const Compare = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
+    border: "1px solid var(--z-card-border, var(--z-border-soft))",
+    background: "var(--z-card-bg)",
+    overflow: "hidden",
+  },
+});
+
+const CompareRow = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) 120px 140px",
+    alignItems: "center",
+    minHeight: "52px",
+    paddingInline: "16px 8px",
+    "@media (max-width: 600px)": {
+      gridTemplateColumns: "minmax(0, 1fr) 80px 100px",
+    },
+    "&:not(:last-child)": {
+      borderBottom: "1px solid var(--z-card-border, var(--z-border-soft))",
+    },
+    "& > span": {
+      padding: "8px",
+      fontSize: "13px",
+      textAlign: "center",
+      color: "var(--z-fg-muted)",
+      fontVariantNumeric: "tabular-nums",
+    },
+    "& > span[role=rowheader]": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      paddingInlineStart: 0,
+      textAlign: "start",
+      fontSize: "14px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+    "& > span[data-plus]": {
+      fontSize: "14px",
+      fontWeight: 700,
+      color: "var(--z-fg-primary)",
+      "--z-icon-color": "var(--z-premium-text)",
+    },
+    "&[data-head]": { minHeight: "40px" },
+    "&[data-head] > span": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "&[data-head] > span[data-plus]": { color: "var(--z-premium-text)" },
   },
 });
 

@@ -41879,22 +41879,27 @@ msgstr "Benachrichtigungen, während Zrzur offen oder im Infobereich ist."
 msgid "Zrzur is reconnecting…"
 msgstr "Zrzur verbindet sich wieder…"
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Monthly"
-msgstr "Monatlich"
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Yearly"
-msgstr "Jährlich"
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "/year"
-msgstr "/Jahr"
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Next feather"
-msgstr "Nächste Feder"
 
-#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
-msgid "Every feather collected"
-msgstr "Alle Federn gesammelt"
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Others hear you while you hold it."
+msgstr "Andere hören dich, solange du sie hältst."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "One press turns the call's sound off, the next on."
+msgstr "Ein Druck schaltet den Ton des Anrufs aus, der nächste wieder ein."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
+msgstr "Zrzur hört nur auf die Tasten, die du hier wählst, auch wenn ein Spiel vorne ist. Nichts wird aufgezeichnet oder gesendet."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "For a game run as administrator, run Zrzur as administrator too."
+msgstr "Läuft ein Spiel als Administrator, starte auch Zrzur als Administrator."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Checks your keys while another window is in front."
+msgstr "Prüft deine Tasten, während ein anderes Fenster vorne ist."

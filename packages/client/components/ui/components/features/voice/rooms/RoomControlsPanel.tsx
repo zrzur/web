@@ -199,12 +199,8 @@ export default function RoomControlsPanel(props: {
       data-testid={testId}
       onClick={() => void run(testId, change)}
     >
-      <Icon
-        name={
-          isOn() ? icon : icon === "lock-simple" ? "lock-simple-open" : "eye"
-        }
-        size={20}
-      />
+      {/* one icon per row, so the rows line up; the switch tells the state */}
+      <Icon name={icon} size={20} />
       <SwitchText>
         <strong>{title}</strong>
         <span>{line()}</span>
@@ -275,61 +271,67 @@ export default function RoomControlsPanel(props: {
         </Small>
       </NameRow>
 
-      <LimitRow>
-        <span id="room-limit-label">
-          <Trans>People at most</Trans>
-        </span>
-        <Stepper role="group" aria-labelledby="room-limit-label">
-          <Step
-            type="button"
-            aria-label={t`Fewer people`}
-            aria-disabled={busy() || limit() === 0}
-            data-testid="room-limit-less"
-            onClick={() => !busy() && limit() > 0 && setLimit(limit() - 1)}
-          >
-            <Icon name="minus" size={16} />
-          </Step>
-          <LimitValue data-testid="room-limit" aria-live="polite">
-            {limit() || t`No limit`}
-          </LimitValue>
-          <Step
-            type="button"
-            aria-label={t`More people`}
-            aria-disabled={busy() || limit() >= 99}
-            data-testid="room-limit-more"
-            onClick={() =>
-              !busy() &&
-              limit() < 99 &&
-              setLimit(limit() === 0 ? 2 : limit() + 1)
-            }
-          >
-            <Icon name="plus" size={16} />
-          </Step>
-        </Stepper>
-      </LimitRow>
+      {/* the room's settings in one box, as on a settings page */}
+      <Settings>
+        <LimitRow>
+          <Icon name="users-three" size={20} />
+          <SwitchText>
+            <strong id="room-limit-label">
+              <Trans>People at most</Trans>
+            </strong>
+            <span data-testid="room-limit" aria-live="polite">
+              {limit() || t`No limit`}
+            </span>
+          </SwitchText>
+          <Stepper role="group" aria-labelledby="room-limit-label">
+            <Step
+              type="button"
+              aria-label={t`Fewer people`}
+              aria-disabled={busy() || limit() === 0}
+              data-testid="room-limit-less"
+              onClick={() => !busy() && limit() > 0 && setLimit(limit() - 1)}
+            >
+              <Icon name="minus" size={16} />
+            </Step>
+            <Step
+              type="button"
+              aria-label={t`More people`}
+              aria-disabled={busy() || limit() >= 99}
+              data-testid="room-limit-more"
+              onClick={() =>
+                !busy() &&
+                limit() < 99 &&
+                setLimit(limit() === 0 ? 2 : limit() + 1)
+              }
+            >
+              <Icon name="plus" size={16} />
+            </Step>
+          </Stepper>
+        </LimitRow>
 
-      {switchRow(
-        "lock-simple",
-        t`Locked`,
-        () =>
-          locked()
-            ? t`Only you and the people you let in can join. People already inside stay.`
-            : t`Anyone in the server who can see the room can join.`,
-        locked,
-        () => props.channel.editRoom({ locked: !locked() }),
-        "room-lock",
-      )}
-      {switchRow(
-        "eye-slash",
-        t`Hidden`,
-        () =>
-          hidden()
-            ? t`Only you and the people you let in can see the room.`
-            : t`The room shows in the channel list.`,
-        hidden,
-        () => props.channel.editRoom({ hidden: !hidden() }),
-        "room-hide",
-      )}
+        {switchRow(
+          "lock-simple",
+          t`Locked`,
+          () =>
+            locked()
+              ? t`Only you and the people you let in can join. People already inside stay.`
+              : t`Anyone in the server who can see the room can join.`,
+          locked,
+          () => props.channel.editRoom({ locked: !locked() }),
+          "room-lock",
+        )}
+        {switchRow(
+          "eye-slash",
+          t`Hidden`,
+          () =>
+            hidden()
+              ? t`Only you and the people you let in can see the room.`
+              : t`The room shows in the channel list.`,
+          hidden,
+          () => props.channel.editRoom({ hidden: !hidden() }),
+          "room-hide",
+        )}
+      </Settings>
 
       <Show when={inside().length}>
         <Group>
@@ -710,13 +712,29 @@ const Small = styled("button", {
   },
 });
 
+/** the limit, lock and hidden rows: one box, a hairline between rows */
+const Settings = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "10px",
+    border: "1px solid var(--z-card-border, var(--z-border-soft))",
+    background: "var(--z-card-bg)",
+    overflow: "hidden",
+    "& > * + *": {
+      borderTop: "1px solid var(--z-card-border, var(--z-border-soft))",
+    },
+  },
+});
+
 const LimitRow = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    justifyContent: "space-between",
-    gap: "8px",
-    color: "var(--z-fg-secondary)",
+    gap: "12px",
+    minHeight: "52px",
+    padding: "8px 12px",
+    "--z-icon-color": "var(--z-fg-secondary)",
   },
 });
 
@@ -745,32 +763,28 @@ const Step = styled("button", {
   },
 });
 
-const LimitValue = styled("span", {
-  base: {
-    minWidth: "72px",
-    textAlign: "center",
-    color: "var(--z-fg-primary)",
-    fontWeight: 600,
-    fontVariantNumeric: "tabular-nums",
-  },
-});
-
 const SwitchRow = styled("button", {
   base: {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    padding: "8px",
+    minHeight: "52px",
+    padding: "8px 12px",
     border: "none",
-    borderRadius: "8px",
+    borderRadius: 0,
     background: "none",
     color: "inherit",
     fontFamily: "inherit",
     textAlign: "start",
     cursor: "pointer",
     "--z-icon-color": "var(--z-fg-secondary)",
-    _hover: { background: "var(--z-nav-hover)" },
-    _focusVisible: { outline: "2px solid var(--z-focus)" },
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
+    },
     "&[aria-disabled='true']": { opacity: 0.6, cursor: "progress" },
   },
 });
