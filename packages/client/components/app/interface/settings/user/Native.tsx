@@ -1,15 +1,19 @@
-import { Show, createSignal, onMount } from "solid-js";
+import { Show, createResource, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
 import {
   Button,
   Column,
+  FloatingSelect,
+  MenuItem,
   SettingsRow,
   SettingsSection,
   Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+
+import { useSettingsNavigation } from "../Settings";
 
 declare type DesktopConfig = {
   firstLaunch: boolean;
@@ -24,7 +28,18 @@ declare type DesktopConfig = {
   };
   /** the app's language, for the shell's own words (newer desktop apps) */
   language?: string;
+  /** the game overlay (Zrzur Desktop on Windows): shown over games */
+  overlay?: boolean;
+  /** ... and over every other app too */
+  overlayAlways?: boolean;
+  /** ... listing only who is speaking */
+  overlaySpeakingOnly?: boolean;
+  /** 0 top left, 1 top right, 2 bottom left, 3 bottom right */
+  overlayCorner?: number;
 };
+
+/** What the desktop app says about its overlay (`overlay.state()`) */
+type OverlayState = { available?: boolean };
 
 declare global {
   interface Window {
@@ -62,6 +77,12 @@ declare global {
       setBadgeCount?(count: number): void;
       /** Bring the window back (hidden to the tray, minimised) and in front */
       focusWindow?(): void;
+      /** The game overlay (Zrzur Desktop with an overlay, newer apps) */
+      overlay?: {
+        state(): Promise<unknown>;
+        /** sample people in the chosen corner for ten seconds */
+        preview?(): Promise<unknown>;
+      };
     };
 
     desktopConfig: {
@@ -73,7 +94,10 @@ declare global {
   }
 }
 
-type Switchable = keyof Omit<DesktopConfig, "windowState" | "firstLaunch">;
+type Switchable = keyof Omit<
+  DesktopConfig,
+  "windowState" | "firstLaunch" | "language" | "overlayCorner"
+>;
 
 /**
  * Desktop Configuration Page: the same sections, rows and switches as every
@@ -81,6 +105,19 @@ type Switchable = keyof Omit<DesktopConfig, "windowState" | "firstLaunch">;
  */
 export default function Native() {
   const { t } = useLingui();
+  const { navigate } = useSettingsNavigation();
+  // the overlay's rows only where the app has one (Windows, Zrzur Desktop
+  // with the overlay); an older app or another system shows none
+  const [overlay] = createResource(async () => {
+    try {
+      const state = (await window.native.overlay?.state()) as
+        | OverlayState
+        | undefined;
+      return state?.available === true;
+    } catch {
+      return false;
+    }
+  });
   const [autostart, setAutostart] = createSignal(false);
   const [config, setConfig] = createSignal(window.desktopConfig.get());
 
@@ -106,7 +143,10 @@ export default function Native() {
     config().customFrame !== started.customFrame ||
     config().hardwareAcceleration !== started.hardwareAcceleration;
 
-  const toggle = (key: Switchable) => () => set({ [key]: !config()[key] });
+  // the overlay is on unless the person turned it off (the app's default)
+  const isOn = (key: Switchable) =>
+    key === "overlay" ? config()[key] !== false : !!config()[key];
+  const toggle = (key: Switchable) => () => set({ [key]: !isOn(key) });
 
   /** One setting with a switch, as on the other settings pages */
   const SwitchRow = (props: {
@@ -122,7 +162,7 @@ export default function Native() {
       onClick={toggle(props.key)}
       control={(ids) => (
         <Toggle
-          checked={!!config()[props.key]}
+          checked={isOn(props.key)}
           onChange={toggle(props.key)}
           aria-labelledby={ids.labelId}
           aria-describedby={ids.descriptionId}
@@ -204,6 +244,74 @@ export default function Native() {
         />
       </SettingsSection>
 
+      <Show when={overlay()}>
+        <SettingsSection
+          title={<Trans>Game overlay</Trans>}
+          description={
+            <Trans>
+              Who is in your call, in a corner over your game. It shows while
+              someone else is in the call with you.
+            </Trans>
+          }
+        >
+          <SwitchRow
+            key="overlay"
+            icon="game-controller"
+            title={t`Show the overlay over games`}
+            description={t`Names and pictures of the people in your call, with a ring around whoever speaks.`}
+          />
+          <Show when={isOn("overlay")}>
+            <SwitchRow
+              key="overlayAlways"
+              icon="app-window"
+              title={t`Also over other apps`}
+              description={t`Shows over every app in front, not only games.`}
+            />
+            <SwitchRow
+              key="overlaySpeakingOnly"
+              icon="waveform"
+              title={t`Only who is speaking`}
+              description={t`Lists a person only while they talk.`}
+            />
+            <SettingsRow
+              icon={<Icon name="squares-four" size={20} />}
+              title={t`Corner`}
+              control={(ids) => (
+                <FloatingSelect
+                  aria-labelledby={ids.labelId}
+                  value={String(config().overlayCorner ?? 0)}
+                  onChange={(e) =>
+                    set({ overlayCorner: Number(e.currentTarget.value) })
+                  }
+                >
+                  <MenuItem value="0">{t`Top left`}</MenuItem>
+                  <MenuItem value="1">{t`Top right`}</MenuItem>
+                  <MenuItem value="2">{t`Bottom left`}</MenuItem>
+                  <MenuItem value="3">{t`Bottom right`}</MenuItem>
+                </FloatingSelect>
+              )}
+            />
+            <Show when={window.native.overlay?.preview}>
+              <SettingsRow
+                icon={<Icon name="eye" size={20} />}
+                title={t`Try it`}
+                description={t`Shows sample people in that corner for ten seconds.`}
+                control={() => (
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    onPress={() => void window.native.overlay?.preview?.()}
+                    data-testid="desktop-overlay-preview"
+                  >
+                    <Trans>Show</Trans>
+                  </Button>
+                )}
+              />
+            </Show>
+          </Show>
+        </SettingsSection>
+      </Show>
+
       <SettingsSection title={<Trans>Typing and performance</Trans>}>
         <SwitchRow
           key="spellchecker"
@@ -216,6 +324,35 @@ export default function Native() {
           icon="cpu"
           title={t`Hardware acceleration`}
           description={t`Uses the graphics card for a smoother app. Turn it off if a game stutters or the window flickers. Changes after a restart.`}
+        />
+      </SettingsSection>
+
+      <SettingsSection
+        title={<Trans>More for the desktop app</Trans>}
+        description={
+          <Trans>These live with the settings they belong to.</Trans>
+        }
+      >
+        <SettingsRow
+          icon={<Icon name="keyboard" size={20} />}
+          title={t`Keys in games`}
+          description={t`Mute, deafen and push to talk while a game is in front.`}
+          onClick={() => navigate("voice")}
+          navigational
+        />
+        <SettingsRow
+          icon={<Icon name="pulse" size={20} />}
+          title={t`Games and apps on this computer`}
+          description={t`Which games and apps Zrzur recognises and shares as your activity.`}
+          onClick={() => navigate("activity")}
+          navigational
+        />
+        <SettingsRow
+          icon={<Icon name="bell" size={20} />}
+          title={t`Desktop notifications`}
+          description={t`Notifications while Zrzur is open or in the tray.`}
+          onClick={() => navigate("notifications")}
+          navigational
         />
       </SettingsSection>
 

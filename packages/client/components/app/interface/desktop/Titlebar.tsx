@@ -13,7 +13,7 @@ import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useClientLifecycle } from "@revolt/client";
-import { State, TransitionType } from "@revolt/client/Controller";
+import { State } from "@revolt/client/Controller";
 import { useLocation, useSmartParams } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
 import { Icon, IconName } from "@revolt/ui/icons/Icon";
@@ -190,43 +190,19 @@ export function Titlebar(props: { bare?: boolean }) {
               </Context>
             }
           >
-            <Match when={!online()}>
-              <Status>
-                {t`Device is offline`}
-                <a
-                  style={{ "-webkit-app-region": "no-drag" }}
-                  onClick={() =>
-                    lifecycle.transition({ type: TransitionType.Retry })
-                  }
-                >
-                  {t`Reconnect now`}
-                </a>
+            {/* the connection dropped: only that Zrzur is on its way back,
+                with a turning ring (owner, 2026-12-06). It retries by itself,
+                at once when the network returns, so there is nothing to press */}
+            <Match when={lifecycle.state() === State.Connecting && online()}>
+              <Status role="status">
+                <Turning aria-hidden="true" />
+                {t`Connecting…`}
               </Status>
             </Match>
-            <Match when={lifecycle.state() === State.Connecting}>
-              <Status>{t`Connecting…`}</Status>
-            </Match>
-            <Match when={lifecycle.state() === State.Reconnecting}>
-              <Status>{t`Reconnecting…`}</Status>
-            </Match>
-            <Match
-              when={
-                lifecycle.state() === State.Disconnected ||
-                lifecycle.state() === State.Offline
-              }
-            >
-              <Status>
-                {lifecycle.state() === State.Offline
-                  ? t`Device is offline`
-                  : t`Disconnected`}
-                <a
-                  style={{ "-webkit-app-region": "no-drag" }}
-                  onClick={() =>
-                    lifecycle.transition({ type: TransitionType.Retry })
-                  }
-                >
-                  {t`Reconnect now`}
-                </a>
+            <Match when={isDisconnected()}>
+              <Status role="status">
+                <Turning aria-hidden="true" />
+                {t`Zrzur is reconnecting…`}
               </Status>
             </Match>
           </Switch>
@@ -384,6 +360,23 @@ const Context = styled("div", {
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
+    },
+  },
+});
+
+/** A small ring that turns while Zrzur reconnects */
+const Turning = styled("span", {
+  base: {
+    flexShrink: 0,
+    width: "12px",
+    height: "12px",
+    borderRadius: "50%",
+    border:
+      "2px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
+    borderTopColor: "var(--z-fg-primary)",
+    animation: "zSpin 0.9s linear infinite",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "zSpin 2.4s linear infinite",
     },
   },
 });

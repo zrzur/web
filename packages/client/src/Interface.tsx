@@ -387,11 +387,11 @@ const Layout = styled("div", {
     _phone: { position: "relative" },
   },
   variants: {
+    // a dropped connection no longer paints the frame (owner, 2026-12-06:
+    // only the turning "reconnecting" line in the title bar)
     disconnected: {
       true: {
-        color: "var(--md-sys-color-on-primary-container)",
-        background: "var(--md-sys-color-primary-container)",
-        backgroundImage: "none",
+        color: "var(--z-fg-muted, var(--md-sys-color-outline))",
       },
       false: {
         color: "var(--z-fg-muted, var(--md-sys-color-outline))",
