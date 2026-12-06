@@ -268,6 +268,13 @@ describe("our own links", () => {
     expect(inAppPath("https://cdn.zrzur.com/icons/x", options)).toBeNull();
     expect(inAppPath("https://example.com/server/x", options)).toBeNull();
     expect(inAppPath("https://a:b@app.zrzur.com/server/x", options)).toBeNull();
+    // a path with an empty first segment is a protocol-relative address
+    expect(
+      inAppPath("https://app.zrzur.com//evil.example/x", options),
+    ).toBeNull();
+    expect(
+      inAppPath("https://app.zrzur.com/\\evil.example/x", options),
+    ).toBeNull();
   });
 });
 

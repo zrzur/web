@@ -31,7 +31,9 @@ export function docsRoute(index, path) {
   const clean = path.replace(/\/+$/, "") || "/";
   if (clean === "/") return { kind: "page", id: index.pages[0].id, home: true };
   const inApp = /^\/developers\/docs(\/.*)?$/.exec(clean);
-  if (inApp) return { kind: "moved", to: inApp[1] ?? "/" };
+  // one leading slash only: "//host" would be read as another site
+  if (inApp)
+    return { kind: "moved", to: `/${(inApp[1] ?? "").replace(/^[/\\]+/, "")}` };
   const id = /^\/([a-z0-9-]+)$/.exec(clean)?.[1];
   if (id === index.pages[0].id) return { kind: "moved", to: "/" };
   if (id && index.pages.some((page) => page.id === id))

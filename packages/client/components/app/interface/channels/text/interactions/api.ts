@@ -73,7 +73,8 @@ export const oauthApi = {
         state: value("state"),
         code_challenge: value("code_challenge"),
         code_challenge_method: value("code_challenge_method"),
-        permissions: query.has("permissions")
+        // an empty value is absent, as when approving (OAuth.tsx)
+        permissions: query.get("permissions")
           ? Number(query.get("permissions"))
           : undefined,
       }),
