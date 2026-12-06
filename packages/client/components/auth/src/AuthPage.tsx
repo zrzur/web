@@ -30,6 +30,13 @@ const Root = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-frame)",
     overflow: "hidden",
+    // the fields in the mobile app's colour: the page's ink with 5 % of the
+    // text colour (dark: #181921 on #0D0E16), the same 9 % hairline (owner,
+    // 2026-12-06: "take the inner colour from the mobile version")
+    "--z-field-bg":
+      "color-mix(in srgb, var(--z-fg-primary) 5%, var(--z-bg-frame))",
+    "--z-field-border":
+      "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
   },
 });
 
@@ -70,13 +77,15 @@ const SkyBand = styled("div", {
     top: 0,
     height: "320px",
     overflow: "hidden",
-    _phone: { height: "176px" },
+    // phones: a plain sign-in page, as in the mobile app
+    _phone: { display: "none" },
   },
 });
 
 /** The lockup: the mark, unchanged, and the name as text */
 const Brand = styled("div", {
   base: {
+    _phone: { visibility: "hidden" },
     display: "flex",
     alignItems: "center",
     gap: "8px",
@@ -115,9 +124,8 @@ const AccountSwitch = styled("div", {
     alignItems: "center",
     justifyContent: "center",
     gap: "4px 8px",
-    paddingBlockStart: "20px",
-    borderBlockStart:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    // one quiet line under the form, no rule above it (as in the mobile app)
+    paddingBlockStart: "4px",
     color: "var(--z-fg-secondary)",
     fontSize: "14px",
     lineHeight: "20px",
@@ -151,7 +159,22 @@ const FlowWrap = styled("div", {
     justifyContent: "center",
     minHeight: 0,
     paddingBlock: "40px 32px",
-    _phone: { alignItems: "flex-start", paddingBlock: "32px 16px" },
+    // phones: centred in the height, as in the mobile app
+    _phone: { paddingBlock: "24px" },
+  },
+});
+
+/** Phones: the mark, centred over the form (the mobile app's sign-in) */
+const PhoneLogo = styled("div", {
+  base: {
+    display: "none",
+    _phone: {
+      display: "flex",
+      justifyContent: "center",
+      width: "100%",
+      marginBlockEnd: "28px",
+      "& img": { display: "block" },
+    },
   },
 });
 
@@ -315,6 +338,16 @@ export function AuthPage(props: { children?: JSX.Element }) {
 
           <FlowWrap>
             <FlowStack>
+              <Show when={!window.native}>
+                <PhoneLogo aria-hidden="true">
+                  <img
+                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
+                    alt=""
+                    width={56}
+                    height={56}
+                  />
+                </PhoneLogo>
+              </Show>
               <div ref={flowElement} style={{ width: "100%" }}>
                 <FlowBase>
                   {props.children}

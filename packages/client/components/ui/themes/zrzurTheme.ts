@@ -769,15 +769,13 @@ export function createZrzurSemanticVariables(
     "--z-popover-lift": dark
       ? "0 12px 32px rgb(0 0 0 / 0.45)"
       : "0 12px 32px rgb(28 23 36 / 0.16)",
-    // one box everywhere (owner, 2026-11-04), a hairline and a soft lift.
-    // Dark: a step darker than the page or window it sits on, so the boxes
-    // inside read as boxes (owner, 2026-12-06: "darken the inner boxes, so
-    // they differ"; they were the page's own colour). A background, not a
-    // colour: for a flat value use --z-card-solid
-    "--z-card-solid": dark
-      ? "color-mix(in srgb, var(--z-bg-frame) 65%, var(--z-bg-sidebar))"
-      : "var(--z-bg-raised)",
-    "--z-card-bg": "var(--z-card-solid)",
+    // one box everywhere (owner, 2026-11-04): the page's ink, a breath lighter
+    // at the top, a hairline and a soft lift. A background, not a colour:
+    // for a flat value use --z-card-solid
+    "--z-card-solid": dark ? "var(--z-bg-sidebar)" : "var(--z-bg-raised)",
+    "--z-card-bg": dark
+      ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
+      : "var(--z-card-solid)",
     "--z-card-border":
       "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     "--z-card-lift": dark

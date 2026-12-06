@@ -95,8 +95,7 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     const z = tokens(true);
     expect(z["--z-field-bg"]).toBe("var(--z-bg-input)");
     expect(z["--z-card-bg"]).toContain("var(--z-card-solid)");
-    // a step darker than the surface it sits on
-    expect(z["--z-card-solid"]).toContain("var(--z-bg-frame)");
+    expect(z["--z-card-solid"]).toBe("var(--z-bg-sidebar)");
     expect(z["--z-tile-bg"]).toBe("var(--z-bg-input)");
   });
 
