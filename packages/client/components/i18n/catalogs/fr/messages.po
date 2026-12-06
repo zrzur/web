@@ -31461,7 +31461,6 @@ msgstr "Salon textuel"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: src/interface/channels/voice/VoiceChannel.tsx
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Text channels"
 msgstr "Salons textuels"
@@ -40332,3 +40331,42 @@ msgstr "Quel est ton pseudo en jeu ?"
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
 msgstr "Concevez chaque message que le serveur écrit dans un ticket : à son ouverture, ce que le membre a rempli, quand l’équipe lui fait un rappel et à sa fermeture."
+
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr "Discussion du salon"
+
+#: components/app/interface/settings/channel/Overview.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "This room's messages"
+msgstr "Messages de ce salon"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr "Ouvrir le salon"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr "Fermer la discussion du salon"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "La discussion liée à ce salon ne peut pas t’être affichée. Voici les messages du salon lui-même."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Discussion dans Zrzur Voice"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr "Un salon que tu ne peux pas voir"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "La discussion que voient toutes les personnes de l’appel : dans Zrzur Voice et ici, à côté du salon. Choisis un salon textuel pour partager une même discussion entre plusieurs salons."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Les salons créés ici utilisent la même discussion."

@@ -32431,7 +32431,6 @@ msgstr "قناة نصية"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: src/interface/channels/voice/VoiceChannel.tsx
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Text channels"
 msgstr "القنوات النصية"
@@ -42188,3 +42187,42 @@ msgstr "الأكثر أصواتاً"
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "You can't vote in this channel"
 msgstr "لا يمكنك التصويت في هذه القناة"
+
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr "دردشة الغرفة"
+
+#: components/app/interface/settings/channel/Overview.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "This room's messages"
+msgstr "رسائل هذه الغرفة"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr "فتح القناة"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr "إغلاق دردشة الغرفة"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "لا يمكن أن تُعرض لك الدردشة المرتبطة بهذه الغرفة. هذه رسائل الغرفة نفسها."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "الدردشة في Zrzur Voice"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr "قناة لا يمكنك رؤيتها"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "الدردشة التي يراها كل من في المكالمة: في Zrzur Voice وبجانب الغرفة هنا. اختر قناة نصية لتشترك عدة غرف في دردشة واحدة."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "الغرف التي تُنشأ هنا تستخدم الدردشة نفسها."

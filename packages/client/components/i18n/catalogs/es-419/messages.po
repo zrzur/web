@@ -25397,3 +25397,42 @@ msgstr ""
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "You can't vote in this channel"
 msgstr ""
+
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr ""
+
+#: components/app/interface/settings/channel/Overview.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "This room's messages"
+msgstr ""
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr ""
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr ""
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr ""
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr ""
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr ""
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr ""
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr ""

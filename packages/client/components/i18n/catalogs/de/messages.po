@@ -32311,7 +32311,6 @@ msgstr "Textkanal"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: src/interface/channels/voice/VoiceChannel.tsx
 #: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Text channels"
 msgstr "Textkanäle"
@@ -41991,3 +41990,42 @@ msgstr "Die meisten Stimmen"
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "You can't vote in this channel"
 msgstr "Du kannst in diesem Kanal nicht abstimmen"
+
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr "Raum-Chat"
+
+#: components/app/interface/settings/channel/Overview.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "This room's messages"
+msgstr "Nachrichten dieses Raums"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr "Kanal öffnen"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr "Raum-Chat schließen"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "Der mit diesem Raum verknüpfte Chat kann dir nicht angezeigt werden. Das hier sind die eigenen Nachrichten des Raums."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Chat in Zrzur Voice"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr "Ein Kanal, den du nicht sehen kannst"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "Der Chat, den alle im Anruf sehen: in Zrzur Voice und hier neben dem Raum. Wähle einen Textkanal, damit sich mehrere Räume einen Chat teilen."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Räume, die hier entstehen, nutzen denselben Chat."

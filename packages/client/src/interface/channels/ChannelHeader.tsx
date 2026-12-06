@@ -87,6 +87,14 @@ interface Props {
    * Set sidebar state
    */
   setSidebarState?: Setter<SidebarState>;
+
+  /**
+   * A voice room's chat (VoiceChannel): whether it is open, and the switch
+   */
+  roomChat?: {
+    open: Accessor<boolean>;
+    toggle: () => void;
+  };
 }
 
 /**
@@ -451,6 +459,26 @@ export function ChannelHeader(props: Props) {
               </Symbol>
             </IconButton>
           </Show>
+        </Show>
+
+        <Show when={props.roomChat}>
+          <IconButton
+            variant="toolbar"
+            size="xs"
+            onPress={() => props.roomChat!.toggle()}
+            aria-label={t`Room chat`}
+            aria-pressed={props.roomChat!.open()}
+            data-room-chat-toggle
+            use:floating={{
+              tooltip: {
+                placement: "bottom",
+                content: t`Room chat`,
+                aria: t`Room chat`,
+              },
+            }}
+          >
+            <Icon name="chat-circle" size={20} />
+          </IconButton>
         </Show>
 
         <Show when={!phone() && dmPerson()}>
