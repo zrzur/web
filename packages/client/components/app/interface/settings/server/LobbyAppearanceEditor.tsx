@@ -108,7 +108,8 @@ export function LobbyAppearanceEditor(props: {
         label: t`New members shown`,
         min: 1,
         max: 24,
-        fallback: 12,
+        // the lobby's own default (Lobby.tsx): two rows of three
+        fallback: 6,
         format: (n: number) => String(n),
       },
     ] as const;

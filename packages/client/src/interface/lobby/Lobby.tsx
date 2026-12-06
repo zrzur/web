@@ -203,11 +203,14 @@ function Lobby(props: { server: Server }) {
       .slice(0, appearance().channel_limit ?? AUTO_CHANNELS);
   });
 
-  // where this member left off: unread mentions first, then unread channels
+  // where this member left off: unread mentions first, then unread channels.
+  // A main channel already shows its own dot or count there, so it is not
+  // listed twice (owner, 2026-12-06: general sat in both boxes)
   const jumpBack = createMemo(() =>
     props.server.channels
       .filter((c) => !c.isVoice && readable(c))
       .filter((c) => c.unread || c.mentions?.size)
+      .filter((c) => !shows("Channels") || !mainChannels().includes(c))
       .sort(
         (a, b) =>
           (b.mentions?.size ?? 0) - (a.mentions?.size ?? 0) ||
@@ -256,7 +259,7 @@ function Lobby(props: { server: Server }) {
     if (hello)
       list.push({
         id: "hello",
-        label: t`Say hello in #${hello.name}`,
+        label: tag(t`Say hello in #${hello.name}`, hello.name),
         done: steps.done().includes("hello"),
         run: () => (steps.mark("hello"), open(hello.id)),
       });
@@ -465,7 +468,7 @@ function Lobby(props: { server: Server }) {
               </div>
             </NewsBody>
             <TextLink type="button" onClick={() => open(newsChannel()!.id)}>
-              {t`Read in #${newsChannel()!.name}`}
+              {tag(t`Read in #${newsChannel()!.name}`, newsChannel()!.name)}
               <Icon name="caret-right" size={14} data-chevron />
             </TextLink>
           </Card>
@@ -591,7 +594,9 @@ function Lobby(props: { server: Server }) {
             </Small>
           </CardHead>
           <Arrivals>
-            <For each={newcomers().slice(0, appearance().newcomer_limit ?? 12)}>
+            {/* two full rows of three by default: the count above says how
+                many came, and the side column no longer outgrows the page */}
+            <For each={newcomers().slice(0, appearance().newcomer_limit ?? 6)}>
               {(member) => {
                 const name = () =>
                   member.displayName ?? member.user?.displayName ?? "";
@@ -615,7 +620,7 @@ function Lobby(props: { server: Server }) {
           <Show when={intro()}>
             {(hello) => (
               <TextLink type="button" onClick={() => open(hello().id)}>
-                {t`Welcome them in #${hello().name}`}
+                {tag(t`Welcome them in #${hello().name}`, hello().name)}
                 <Icon name="caret-right" size={14} data-chevron />
               </TextLink>
             )}
@@ -681,7 +686,6 @@ function Lobby(props: { server: Server }) {
           <Icon name="house" size={20} />
           {t`Lobby`}
         </LobbyTitle>
-        <Small data-end>{props.server.name}</Small>
       </Header>
       <Hero>
         <Show
@@ -706,7 +710,9 @@ function Lobby(props: { server: Server }) {
         </Show>
         <Glass data-flat={props.server.banner ? undefined : ""}>
           <Identity>
-            <IconFrame>
+            <IconFrame
+              data-empty={props.server.animatedIconURL ? undefined : ""}
+            >
               <Avatar
                 size={76}
                 shape="square"
@@ -851,26 +857,27 @@ function Lobby(props: { server: Server }) {
           )}
         </Show>
 
-        <Show when={jumpBack().length}>
-          <Card>
-            <CardTitle>{t`Jump back in`}</CardTitle>
-            <Tiles>
-              <For each={jumpBack()}>
-                {(c) => (
-                  <ChannelTile
-                    channel={c}
-                    onOpen={open}
-                    ago={ago}
-                    live={live}
-                  />
-                )}
-              </For>
-            </Tiles>
-          </Card>
-        </Show>
-
         <Columns data-columns>
           <Column>
+            {/* in the reading column, so one unread channel is a tile of the
+                usual width and not a bar across the whole page */}
+            <Show when={jumpBack().length}>
+              <Card>
+                <CardTitle>{t`Jump back in`}</CardTitle>
+                <Tiles>
+                  <For each={jumpBack()}>
+                    {(c) => (
+                      <ChannelTile
+                        channel={c}
+                        onOpen={open}
+                        ago={ago}
+                        live={live}
+                      />
+                    )}
+                  </For>
+                </Tiles>
+              </Card>
+            </Show>
             <For each={sections().filter((section) => !SIDE.includes(section))}>
               {(section) => SECTIONS[section]?.()}
             </For>
@@ -901,6 +908,15 @@ function Lobby(props: { server: Server }) {
       </Content>
     </Page>
   );
+}
+
+/**
+ * "#name" kept as one piece in any direction: in Arabic the # of a Latin
+ * channel name otherwise jumped behind it ("rules#"). The sentence keeps its
+ * translation; only the channel reference is isolated (FSI ... PDI).
+ */
+function tag(sentence: string, name: string) {
+  return sentence.replace(`#${name}`, `\u2068#${name}\u2069`);
 }
 
 /** Lines of a description shown before "Show more" (at 24 px a line) */
@@ -987,7 +1003,14 @@ function ChannelTile(props: {
       </TileText>
       <Show
         when={mentions()}
-        fallback={<Icon name="caret-right" size={16} data-chevron />}
+        fallback={
+          <>
+            <Show when={props.channel.unread}>
+              <UnreadDot aria-hidden="true" />
+            </Show>
+            <Icon name="caret-right" size={16} data-chevron />
+          </>
+        }
       >
         <Badge>{mentions()}</Badge>
       </Show>
@@ -1173,8 +1196,11 @@ const IconFrame = styled("div", {
     display: "flex",
     flexShrink: 0,
     // a server with no picture shows initials: without its own colour the
-    // box melts into the page and only its top edge shows on the banner
-    background: "var(--z-nav-selected)",
+    // box melts into the page and only its top edge shows on the banner.
+    // With a picture the frame stays clear: its colour showed as a light
+    // hairline around the picture's corners
+    background: "var(--z-bg-chat)",
+    "&[data-empty]": { background: "var(--z-nav-selected)" },
     overflow: "hidden",
     borderRadius: "20px",
     boxShadow: "0 0 0 6px var(--z-bg-chat)",
@@ -1358,10 +1384,11 @@ const Greeting = styled("p", {
   base: {
     margin: 0,
     padding: "0 2px",
+    // a quiet line under the hero, not a heading of its own
     fontSize: "15px",
-    fontWeight: 600,
+    fontWeight: 500,
     lineHeight: "22px",
-    color: "var(--z-fg-primary)",
+    color: "var(--z-fg-secondary)",
   },
 });
 
@@ -1409,12 +1436,6 @@ const Small = styled("span", {
   base: {
     fontSize: "13px",
     color: "var(--z-fg-muted)",
-    "&[data-end]": {
-      marginInlineStart: "auto",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
   },
 });
 
@@ -1444,8 +1465,10 @@ const Progress = styled("div", {
   base: {
     display: "grid",
     placeItems: "center",
-    width: "40px",
-    height: "40px",
+    // small enough that the card's title row keeps the other cards' height
+    width: "32px",
+    height: "32px",
+    marginBlock: "-6px",
     borderRadius: "50%",
     background:
       "conic-gradient(var(--lobby-accent, var(--lobby-accent-fallback)) var(--done), color-mix(in srgb, var(--z-fg-primary) 12%, transparent) 0)",
@@ -1454,11 +1477,12 @@ const Progress = styled("div", {
     "& > span": {
       display: "grid",
       placeItems: "center",
-      width: "30px",
-      height: "30px",
+      width: "26px",
+      height: "26px",
       borderRadius: "50%",
-      background: "var(--z-bg-raised)",
-      fontSize: "11px",
+      // the card's own colour, so the ring reads as cut out of it
+      background: "var(--z-card-solid, var(--z-bg-raised))",
+      fontSize: "10px",
       fontWeight: 800,
       color: "var(--z-fg-secondary)",
     },
@@ -1566,7 +1590,9 @@ const TextLink = styled("button", {
 const Tiles = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
+    // auto-fill: one or two tiles keep a tile's width instead of stretching
+    // across the card
+    gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))",
     gap: "8px",
   },
 });
@@ -1598,11 +1624,19 @@ const Tile = styled("button", {
       outlineOffset: "2px",
     },
     "& [data-chevron]": { color: "var(--z-fg-muted)", flexShrink: 0 },
-    "&[data-unread]": {
-      borderColor:
-        "color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 35%, transparent)",
-    },
+    // unread: a white dot as in the channel list, not a coloured frame
+    // (owner, 2026-12-06: the pink frame read as a fault)
     "&[data-unread] strong": { color: "var(--z-fg-primary)" },
+  },
+});
+
+const UnreadDot = styled("span", {
+  base: {
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+    flexShrink: 0,
+    background: "var(--z-fg-primary)",
   },
 });
 
@@ -1651,7 +1685,8 @@ const Faces = styled("span", {
     "& > *": {
       marginInlineStart: "-8px",
       borderRadius: "50%",
-      boxShadow: "0 0 0 2px var(--z-bg-raised)",
+      // cut out of the tile they sit on
+      boxShadow: "0 0 0 2px var(--z-tile-bg, var(--z-card-solid))",
     },
   },
 });
@@ -1698,10 +1733,12 @@ const Arrival = styled("button", {
     flexDirection: "column",
     alignItems: "center",
     gap: "8px",
+    // a face and a name on the card itself, no box in the box; it lights up
+    // under the pointer like the team rows
     padding: "10px 6px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
+    borderRadius: "var(--z-shape-control, 10px)",
+    border: "none",
+    background: "none",
     color: "var(--z-fg-secondary)",
     fontSize: "12px",
     fontWeight: 600,
@@ -1710,7 +1747,6 @@ const Arrival = styled("button", {
     transition: "background 0.12s ease, border-color 0.12s ease",
     _hover: {
       background: "var(--z-nav-hover)",
-      borderColor: "var(--z-border-subtle)",
       color: "var(--z-fg-primary)",
     },
     _focusVisible: {
@@ -1748,9 +1784,6 @@ const Search = styled("input", {
 /** Native disclosure rows: keyboard and screen readers work as is */
 const Questions = styled("div", {
   base: {
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    borderRadius: "var(--z-box-radius)",
     display: "flex",
     flexDirection: "column",
     gap: "6px",
@@ -1841,15 +1874,12 @@ const Hint = styled("p", {
     alignItems: "center",
     gap: "10px",
     margin: 0,
-    padding: "14px 16px",
-    borderRadius: "var(--lobby-radius, 14px)",
-    border:
-      "1px dashed color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 35%, var(--z-border-subtle))",
-    background:
-      "color-mix(in srgb, var(--lobby-accent, var(--lobby-accent-fallback)) 6%, transparent)",
-    fontSize: "14px",
+    // a quiet note for the managers at the foot of the page: no frame, no
+    // tint (owner, 2026-12-06: coloured frames read as faults)
+    padding: "4px 2px 0",
+    fontSize: "13px",
     lineHeight: "20px",
-    color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--lobby-heading-colour, var(--z-accent-text))",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "currentColor",
   },
 });
