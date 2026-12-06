@@ -1,0 +1,669 @@
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import type { Server } from "@zrzur/sdk/solid";
+import { styled } from "styled-system/jsx";
+
+import { useClient } from "@revolt/client";
+import { useInstance } from "@revolt/instance";
+import { useNavigate } from "@revolt/routing";
+import { Button, Header } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { Bracket } from "./Bracket";
+import { currentMatchOf } from "./bracketLayout";
+import { CommentaryBadge } from "./Commentary";
+import { EntryPanel } from "./EntryPanel";
+import { useTournamentLabels } from "./labels";
+import { upsert, useTournamentData } from "./live";
+import { MatchRow, MatchView } from "./MatchView";
+import { OrganiserTools, Participants, TournamentLog } from "./Organiser";
+import {
+  BackLink,
+  Body,
+  Box,
+  Facts,
+  Note,
+  Page,
+  Problem,
+  StatusChip,
+  Tabs,
+  Title,
+  TournamentError,
+} from "./parts";
+import {
+  type Participant,
+  type Match as TMatch,
+  canManageTournaments,
+  fileUrl,
+} from "./tournamentApi";
+import { entryOf, placesTaken } from "./tournamentRules";
+
+type Tab = "bracket" | "matches" | "participants" | "manage" | "log";
+
+/**
+ * A tournament's page: what it is (game, format, dates, region, prize,
+ * rules), you in it, and the live bracket, matches, participants, and for
+ * organisers the tools and the log. A match opens in place
+ * (`/<t>/matches/<m>`).
+ */
+export function TournamentDetail(props: {
+  server: Server;
+  tournamentId: string;
+  matchId?: string;
+  tab?: string;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const instance = useInstance();
+  const navigate = useNavigate();
+  const labels = useTournamentLabels();
+
+  const data = useTournamentData(
+    client,
+    () => props.server.id,
+    () => props.tournamentId,
+  );
+
+  // countdowns stay right while the page is open
+  const [now, setNow] = createSignal(Date.now());
+  const timer = setInterval(() => setNow(Date.now()), 1000);
+  onCleanup(() => clearInterval(timer));
+
+  const me = () => client().user?.id;
+  const tournament = () => data.tournament();
+  const participants = () => data.participants() ?? [];
+  const matches = () => data.matches() ?? [];
+  const organiser = () =>
+    data.view().organiser ?? canManageTournaments(props.server);
+  const referee = () =>
+    data.view().referee ??
+    (organiser() || (!!me() && (tournament()?.referees ?? []).includes(me()!)));
+  const entry = (): Participant | undefined =>
+    entryOf(participants(), me()) ?? data.view().entry ?? undefined;
+  const current = () => currentMatchOf(matches(), entry()?._id);
+
+  const base = () =>
+    `/server/${props.server.id}/tournaments/${props.tournamentId}`;
+  const [tab, setTab] = createSignal<Tab>("bracket");
+  createEffect(
+    on(
+      () => props.tab,
+      (value) => {
+        if (
+          value &&
+          ["bracket", "matches", "participants", "manage", "log"].includes(
+            value,
+          )
+        )
+          setTab(value as Tab);
+      },
+    ),
+  );
+  // the bracket waits for the start; until then the entries matter more
+  createEffect(
+    on(
+      () => tournament()?.status,
+      (status, before) => {
+        if (before || props.tab) return;
+        if (status && ["Draft", "Registration", "CheckIn"].includes(status))
+          setTab(organiser() && status === "Draft" ? "manage" : "participants");
+      },
+    ),
+  );
+
+  const names = createMemo(
+    () => new Map(participants().map((p) => [p._id, p.name])),
+  );
+  const name = (id?: string | null) =>
+    id ? (names().get(id) ?? t`Unknown entry`) : t`To be decided`;
+
+  // people by their display name, asked for once each
+  const asked = new Set<string>();
+  const userName = (id: string) => {
+    const user = client().users.get(id);
+    if (!user && !asked.has(id)) {
+      asked.add(id);
+      void client()
+        .users.fetch(id)
+        .catch(() => undefined);
+    }
+    return user?.displayName ?? user?.username ?? t`Someone`;
+  };
+
+  const openMatch = (match: TMatch) =>
+    navigate(`${base()}/matches/${match._id}`);
+  const opened = () => matches().find((m) => m._id === props.matchId);
+
+  const icon = () =>
+    fileUrl(instance.mediaUrl, tournament()?.game.icon, "icons");
+  const champion = () => {
+    const id = tournament()?.champion;
+    return id ? name(id) : undefined;
+  };
+  const taken = () =>
+    data.view().registered ??
+    (data.participants() ? placesTaken(participants()) : undefined);
+  const waiting = () =>
+    data.view().waitlisted ??
+    participants().filter((p) => p.status === "Waitlisted").length;
+  const [rulesOpen, setRulesOpen] = createSignal(false);
+
+  const onEntry = (value?: Participant) => {
+    if (value && data.participants())
+      data.setParticipants(upsert(participants(), value));
+    void data.reloadParticipants();
+  };
+
+  const tabs = (): { id: Tab; label: string }[] => [
+    { id: "bracket", label: t`Bracket` },
+    { id: "matches", label: t`Matches` },
+    { id: "participants", label: t`Participants` },
+    ...(organiser() ? [{ id: "manage" as Tab, label: t`Manage` }] : []),
+    ...(organiser() || referee() ? [{ id: "log" as Tab, label: t`Log` }] : []),
+  ];
+  const sortedMatches = createMemo(() => {
+    const rank = {
+      Disputed: 0,
+      Running: 1,
+      Ready: 2,
+      Pending: 3,
+      Done: 4,
+    } as const;
+    return [...matches()]
+      .filter((m) => m.a || m.b || m.status !== "Done")
+      .sort(
+        (a, b) =>
+          rank[a.status] - rank[b.status] ||
+          a.round - b.round ||
+          a.position - b.position,
+      );
+  });
+  const disputed = () =>
+    matches().filter((m) => m.status === "Disputed").length;
+
+  return (
+    <Page data-testid="tournament-detail">
+      <Header placement="primary">
+        <Title>
+          <BackLink
+            href={
+              props.matchId ? base() : `/server/${props.server.id}/tournaments`
+            }
+            onClick={(event) => {
+              event.preventDefault();
+              navigate(
+                props.matchId
+                  ? base()
+                  : `/server/${props.server.id}/tournaments`,
+              );
+            }}
+            data-testid="tournament-back"
+          >
+            <span>
+              {props.matchId
+                ? (tournament()?.name ?? t`Tournaments`)
+                : t`Tournaments`}
+            </span>
+            <Icon name="caret-right" size={16} />
+          </BackLink>
+          <h1 dir="auto">
+            {props.matchId
+              ? opened()
+                ? `${name(opened()!.a)} – ${name(opened()!.b)}`
+                : t`Match`
+              : (tournament()?.name ?? "")}
+          </h1>
+        </Title>
+      </Header>
+      <Body data-wide={tab() === "bracket" && !props.matchId ? "" : undefined}>
+        <Switch>
+          <Match when={data.deleted()}>
+            <Problem role="alert" data-testid="tournament-gone">
+              <Trans>This tournament was deleted.</Trans>
+            </Problem>
+          </Match>
+          <Match when={data.error() && !tournament()}>
+            <Problem role="alert" data-testid="tournament-error">
+              <TournamentError error={data.error()} server={props.server} />
+              <Button size="sm" variant="tonal" onPress={data.reload}>
+                <Trans>Try again</Trans>
+              </Button>
+            </Problem>
+          </Match>
+          <Match when={!tournament()}>
+            <Skeleton aria-hidden="true" />
+          </Match>
+          <Match when={props.matchId}>
+            <Show
+              when={opened()}
+              fallback={
+                <Show
+                  when={data.matches()}
+                  fallback={<Skeleton aria-hidden="true" />}
+                >
+                  <Problem role="alert">
+                    <Trans>This match is not part of the tournament.</Trans>
+                  </Problem>
+                </Show>
+              }
+            >
+              {(match) => (
+                <MatchView
+                  server={props.server}
+                  tournament={tournament()!}
+                  match={match()}
+                  participants={participants()}
+                  entry={entry()}
+                  referee={referee()}
+                  organiser={organiser()}
+                  now={now()}
+                  name={name}
+                  userName={userName}
+                  onChanged={(value) =>
+                    data.setMatches(upsert(matches(), value))
+                  }
+                />
+              )}
+            </Show>
+          </Match>
+          <Match when={tournament()}>
+            {(value) => (
+              <>
+                {/* what it is */}
+                <Hero data-testid="tournament-header">
+                  <GameMark aria-hidden="true">
+                    <Show
+                      when={icon()}
+                      fallback={<Icon name="game-controller" size={28} />}
+                    >
+                      <img src={icon()} alt="" />
+                    </Show>
+                  </GameMark>
+                  <HeroText>
+                    <HeroTop>
+                      <span dir="auto">{value().game.name}</span>
+                      <StatusChip
+                        status={value().status}
+                        label={labels.status(value().status)}
+                      />
+                      <CommentaryBadge tournament={value()} />
+                    </HeroTop>
+                    <h2 dir="auto">{value().name}</h2>
+                    <Show when={champion()}>
+                      <Champion data-testid="tournament-champion">
+                        <Icon name="trophy" size={16} />
+                        <Trans>
+                          Champion: <bdi>{champion()}</bdi>
+                        </Trans>
+                      </Champion>
+                    </Show>
+                    <Facts>
+                      <div>
+                        <dt>{t`Format`}</dt>
+                        <dd>{labels.format(value().format)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t`Starts`}</dt>
+                        <dd>{labels.when(value().starts_at, true)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t`Registration`}</dt>
+                        <dd>
+                          {labels.when(value().registration_opens_at)} –{" "}
+                          {labels.when(value().registration_closes_at)}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t`Places`}</dt>
+                        <dd data-testid="tournament-places">
+                          {taken() !== undefined
+                            ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
+                            : labels.number(value().max_participants)}
+                          <Show when={waiting()}>
+                            {" · "}
+                            {t`${labels.number(waiting())} waiting`}
+                          </Show>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t`Entries`}</dt>
+                        <dd>
+                          {value().team_size > 1
+                            ? t`Teams of ${value().team_size}`
+                            : t`Solo`}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t`Matches`}</dt>
+                        <dd>
+                          {t`Best of ${value().best_of.default}`}
+                          <Show
+                            when={
+                              value().best_of.final &&
+                              value().best_of.final !== value().best_of.default
+                            }
+                          >
+                            {" · "}
+                            {t`final best of ${value().best_of.final!}`}
+                          </Show>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t`Check-in`}</dt>
+                        <dd>
+                          {value().checkin_minutes
+                            ? t`${value().checkin_minutes} minutes before the start`
+                            : t`No check-in`}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t`Region`}</dt>
+                        <dd>{labels.region(value().region)}</dd>
+                      </div>
+                      <Show when={value().prize}>
+                        <div>
+                          <dt>{t`Prize`}</dt>
+                          <dd dir="auto">{value().prize}</dd>
+                        </div>
+                      </Show>
+                    </Facts>
+                    <Show when={value().rules}>
+                      <Rules>
+                        <button
+                          type="button"
+                          aria-expanded={rulesOpen()}
+                          onClick={() => setRulesOpen(!rulesOpen())}
+                          data-testid="rules-toggle"
+                        >
+                          <Icon
+                            name={rulesOpen() ? "caret-up" : "caret-down"}
+                            size={16}
+                          />
+                          <Trans>Rules</Trans>
+                        </button>
+                        <Show when={rulesOpen()}>
+                          <p dir="auto" data-testid="rules">
+                            {value().rules}
+                          </p>
+                        </Show>
+                      </Rules>
+                    </Show>
+                  </HeroText>
+                </Hero>
+
+                <Show when={value().status === "Cancelled"}>
+                  <Problem role="status">
+                    <Trans>This tournament was cancelled.</Trans>
+                  </Problem>
+                </Show>
+                <Show when={value().status === "Draft"}>
+                  <Note>
+                    <Trans>
+                      A draft: only organisers see it until registration opens.
+                    </Trans>
+                  </Note>
+                </Show>
+
+                <Show when={value().status !== "Cancelled"}>
+                  <EntryPanel
+                    server={props.server}
+                    tournament={value()}
+                    participants={participants()}
+                    entry={entry()}
+                    current={current()}
+                    now={now()}
+                    name={userName}
+                    onChanged={onEntry}
+                    onOpenMatch={openMatch}
+                  />
+                </Show>
+
+                <Tabs role="tablist" aria-label={t`Tournament`}>
+                  <For each={tabs()}>
+                    {(item) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={tab() === item.id}
+                        data-testid={`tournament-tab-${item.id}`}
+                        onClick={() => setTab(item.id)}
+                      >
+                        {item.label}
+                        <Show
+                          when={
+                            item.id === "matches" && referee() && disputed()
+                          }
+                        >
+                          <Alert aria-label={t`${disputed()} disputed`}>
+                            {disputed()}
+                          </Alert>
+                        </Show>
+                      </button>
+                    )}
+                  </For>
+                </Tabs>
+
+                <Switch>
+                  <Match when={tab() === "bracket"}>
+                    <Show
+                      when={data.matches()}
+                      fallback={<Skeleton aria-hidden="true" />}
+                    >
+                      <Bracket
+                        tournament={value()}
+                        matches={matches()}
+                        standings={data.standings()}
+                        name={name}
+                        mine={entry()?._id}
+                        hrefOf={(match) => `${base()}/matches/${match._id}`}
+                        onOpen={openMatch}
+                      />
+                    </Show>
+                  </Match>
+                  <Match when={tab() === "matches"}>
+                    <Show
+                      when={sortedMatches().length}
+                      fallback={
+                        <Note>
+                          <Trans>
+                            The matches are drawn when the tournament starts.
+                          </Trans>
+                        </Note>
+                      }
+                    >
+                      <MatchList data-testid="match-list">
+                        <For each={sortedMatches()}>
+                          {(match) => (
+                            <MatchRow
+                              match={match}
+                              name={name}
+                              mine={entry()?._id}
+                              onOpen={openMatch}
+                            />
+                          )}
+                        </For>
+                      </MatchList>
+                    </Show>
+                  </Match>
+                  <Match when={tab() === "participants"}>
+                    <Show
+                      when={data.participants()}
+                      fallback={<Skeleton aria-hidden="true" />}
+                    >
+                      <Participants
+                        server={props.server}
+                        tournament={value()}
+                        participants={participants()}
+                        canRule={referee()}
+                        userName={userName}
+                        mine={entry()?._id}
+                        onChanged={() => void data.reloadParticipants()}
+                      />
+                    </Show>
+                  </Match>
+                  <Match when={tab() === "manage" && organiser()}>
+                    <OrganiserTools
+                      server={props.server}
+                      tournament={value()}
+                      participants={participants()}
+                      onTournament={(next) => data.setTournament(next)}
+                      onParticipants={() => void data.reloadParticipants()}
+                    />
+                  </Match>
+                  <Match when={tab() === "log" && (organiser() || referee())}>
+                    <TournamentLog
+                      server={props.server}
+                      tournament={value()}
+                      userName={userName}
+                      targetName={(id) =>
+                        names().get(id) ??
+                        (matches().some((m) => m._id === id)
+                          ? t`a match`
+                          : undefined)
+                      }
+                    />
+                  </Match>
+                </Switch>
+              </>
+            )}
+          </Match>
+        </Switch>
+      </Body>
+    </Page>
+  );
+}
+
+const Hero = styled(Box, {
+  base: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: "16px",
+    _phone: { flexDirection: "column" },
+  },
+});
+
+const GameMark = styled("span", {
+  base: {
+    flex: "none",
+    display: "grid",
+    placeItems: "center",
+    width: "64px",
+    height: "64px",
+    borderRadius: "16px",
+    overflow: "hidden",
+    background: "var(--z-bg-input)",
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "& img": { width: "100%", height: "100%", objectFit: "cover" },
+  },
+});
+
+const HeroText = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& > h2": {
+      margin: 0,
+      fontSize: "22px",
+      fontWeight: 700,
+      lineHeight: "28px",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+const HeroTop = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const Champion = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    fontSize: "15px",
+    fontWeight: 650,
+    "--z-icon-color": "var(--z-accent)",
+  },
+});
+
+const Rules = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& button": {
+      alignSelf: "flex-start",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      border: 0,
+      padding: 0,
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      font: "inherit",
+      fontSize: "14px",
+      fontWeight: 600,
+      cursor: "pointer",
+      _hover: { color: "var(--z-fg-primary)" },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+    },
+    "& p": {
+      margin: 0,
+      whiteSpace: "pre-wrap",
+      fontSize: "14px",
+      lineHeight: "22px",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+const Alert = styled("span", {
+  base: {
+    minWidth: "18px",
+    height: "18px",
+    paddingInline: "5px",
+    borderRadius: "999px",
+    display: "inline-grid",
+    placeItems: "center",
+    fontSize: "11px",
+    fontWeight: 700,
+    background: "var(--z-warning, var(--md-sys-color-error))",
+    color: "var(--z-bg-chat)",
+  },
+});
+
+const MatchList = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
+});
+
+const Skeleton = styled("div", {
+  base: {
+    height: "160px",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-bg-raised)",
+    animation: "pulse 1.6s ease-in-out infinite",
+    _motionReduce: { animation: "none" },
+  },
+});

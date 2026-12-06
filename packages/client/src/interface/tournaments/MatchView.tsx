@@ -1,0 +1,957 @@
+import { For, Show, createSignal } from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import type { Server } from "@zrzur/sdk/solid";
+import { styled } from "styled-system/jsx";
+
+import { useClient } from "@revolt/client";
+import { useInstance } from "@revolt/instance";
+import { useModals } from "@revolt/modal";
+import { useNavigate } from "@revolt/routing";
+import { Button, MenuItem, TextField } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { bracketOf } from "./bracketLayout";
+import { CommentaryBadge } from "./Commentary";
+import { useTournamentLabels } from "./labels";
+import {
+  Actions,
+  Box,
+  BoxHead,
+  Chip,
+  Field,
+  FormGrid,
+  Note,
+  NumberInput,
+  Problem,
+  Select,
+  TournamentError,
+} from "./parts";
+import {
+  type Match,
+  type MatchReport,
+  type MatchSlot,
+  type Participant,
+  type Tournament,
+  fileUrl,
+  stampMs,
+  tournamentApi,
+} from "./tournamentApi";
+import { clock, scoreProblem } from "./tournamentRules";
+
+/** Screenshots a report may carry (the server's limit) */
+const MAX_EVIDENCE = 4;
+
+/**
+ * One match: both sides, best of, ready, the score each side reports with
+ * screenshots, the dispute and the referee's decision, the stream and the
+ * match rooms
+ */
+export function MatchView(props: {
+  server: Server;
+  tournament: Tournament;
+  match: Match;
+  participants: Participant[];
+  /** The viewer's own entry */
+  entry?: Participant;
+  referee: boolean;
+  organiser: boolean;
+  now: number;
+  name: (participant?: string | null) => string;
+  userName: (user: string) => string;
+  onChanged: (match: Match) => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const instance = useInstance();
+  const { openModal } = useModals();
+  const navigate = useNavigate();
+  const labels = useTournamentLabels();
+  const api = () => tournamentApi(client());
+  const me = () => client().user?.id;
+
+  const [pending, setPending] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+  async function run(action: () => Promise<Match | Tournament | void>) {
+    if (pending()) return;
+    setPending(true);
+    setError(undefined);
+    try {
+      const value = await action();
+      if (value && "round" in value) props.onChanged(value);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const participant = (slot: MatchSlot) =>
+    props.participants.find((p) => p._id === props.match[slot]);
+  /** The side the viewer reports for: captain of a side, or the solo player */
+  const mySide = (): MatchSlot | undefined => {
+    if (!props.entry || props.entry.captain !== me()) return undefined;
+    if (props.match.a === props.entry._id) return "a";
+    if (props.match.b === props.entry._id) return "b";
+    return undefined;
+  };
+  const playing = () =>
+    ["Ready", "Running", "Disputed"].includes(props.match.status);
+  const ready = (slot: MatchSlot) =>
+    slot === "a" ? !!props.match.ready_a : !!props.match.ready_b;
+  const report = (slot: MatchSlot) => props.match.reports?.[slot] ?? undefined;
+  const isFinal = () => {
+    const part = bracketOf(props.match.bracket);
+    return part.kind === "GrandFinal";
+  };
+  const noShowLeft = () => {
+    const at = stampMs(props.match.ready_at);
+    if (Number.isNaN(at) || props.match.status !== "Ready") return undefined;
+    return at + props.tournament.no_show_minutes * 60_000 - props.now;
+  };
+  const commentator = () =>
+    !!me() && (props.tournament.commentary?.commentators ?? []).includes(me()!);
+
+  // report form
+  const [scoreA, setScoreA] = createSignal(0);
+  const [scoreB, setScoreB] = createSignal(0);
+  const [evidence, setEvidence] = createSignal<{ id: string; name: string }[]>(
+    [],
+  );
+  const [uploading, setUploading] = createSignal(false);
+  const [triedReport, setTriedReport] = createSignal(false);
+  const reportProblem = () =>
+    scoreProblem(props.match.best_of, scoreA(), scoreB());
+  const problemText = (problem?: string) =>
+    problem === "tie"
+      ? t`A match has a winner: the scores can't be level.`
+      : problem === "tooMany"
+        ? t`More games than a best of ${props.match.best_of} has.`
+        : problem === "short"
+          ? t`The winner needs ${Math.floor(props.match.best_of / 2) + 1} wins in a best of ${props.match.best_of}.`
+          : problem === "negative"
+            ? t`Scores are whole numbers, 0 or more.`
+            : undefined;
+
+  async function addEvidence(files: FileList | null) {
+    if (!files?.length) return;
+    setUploading(true);
+    setError(undefined);
+    try {
+      for (const file of [...files].slice(
+        0,
+        MAX_EVIDENCE - evidence().length,
+      )) {
+        const id = await client().uploadFile(
+          "attachments",
+          file,
+          instance.mediaUrl,
+        );
+        setEvidence([...evidence(), { id, name: file.name }]);
+      }
+    } catch (err) {
+      setError(err);
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  const sendReport = () => {
+    setTriedReport(true);
+    if (reportProblem()) return;
+    void run(() =>
+      api().report(props.server.id, props.tournament._id, props.match._id, {
+        score_a: scoreA(),
+        score_b: scoreB(),
+        evidence: evidence().map((file) => file.id),
+      }),
+    );
+  };
+
+  // referee form
+  const [refA, setRefA] = createSignal(0);
+  const [refB, setRefB] = createSignal(0);
+  const [refWinner, setRefWinner] = createSignal<MatchSlot>("a");
+  const [refReason, setRefReason] = createSignal("");
+  const [triedResolve, setTriedResolve] = createSignal(false);
+  const resolveProblem = () => {
+    if (!refReason().trim()) return t`Say why, for the log.`;
+    if (refA() < 0 || refB() < 0) return problemText("negative");
+    if (refWinner() === "a" && refA() < refB())
+      return t`The winner's score is lower than the other side's.`;
+    if (refWinner() === "b" && refB() < refA())
+      return t`The winner's score is lower than the other side's.`;
+    return undefined;
+  };
+  const resolve = () => {
+    setTriedResolve(true);
+    if (resolveProblem()) return;
+    const winner = props.match[refWinner()];
+    if (!winner) return;
+    void run(() =>
+      api().resolve(props.server.id, props.tournament._id, props.match._id, {
+        score_a: refA(),
+        score_b: refB(),
+        winner,
+        reason: refReason().trim(),
+      }),
+    );
+  };
+
+  const [stream, setStream] = createSignal(props.match.stream_url ?? "");
+  const streamProblem = () =>
+    stream().trim() && !/^https:\/\/\S+$/i.test(stream().trim())
+      ? t`A stream address starts with https://`
+      : undefined;
+
+  const channelHref = (id?: string | null) =>
+    id && client().channels.get(id)
+      ? `/server/${props.server.id}/channel/${id}`
+      : undefined;
+
+  const side = (slot: MatchSlot) => {
+    const p = participant(slot);
+    const result = props.match.result;
+    return (
+      <SideCard
+        data-won={result && p && result.winner === p._id ? "" : undefined}
+        data-mine={p && p._id === props.entry?._id ? "" : undefined}
+        data-testid={`match-side-${slot}`}
+      >
+        <SideName dir="auto">{p ? p.name : t`To be decided`}</SideName>
+        <Show when={p && props.tournament.team_size > 1}>
+          <Members>
+            <For each={p!.members}>
+              {(member) => <span dir="auto">{props.userName(member)}</span>}
+            </For>
+          </Members>
+        </Show>
+        <Show when={result}>
+          <Score>{slot === "a" ? result!.score_a : result!.score_b}</Score>
+        </Show>
+        <Show when={props.match.status === "Ready" && p}>
+          <Chip data-tone={ready(slot) ? undefined : "warning"}>
+            {ready(slot) ? t`Ready` : t`Not ready yet`}
+          </Chip>
+        </Show>
+        <Show when={p && mySide() && mySide() !== slot}>
+          <Button
+            size="xs"
+            variant="text"
+            onPress={() =>
+              openModal({
+                type: "report_content",
+                client: client(),
+                target: {
+                  kind: "User",
+                  id: p!.captain,
+                  label: `${p!.name} · ${props.tournament.name}`,
+                },
+              })
+            }
+          >
+            <Icon name="flag" size={14} />
+            <Trans>Report</Trans>
+          </Button>
+        </Show>
+      </SideCard>
+    );
+  };
+
+  const reportLine = (slot: MatchSlot, value: MatchReport) => (
+    <ReportRow data-testid={`report-${slot}`}>
+      <strong dir="auto">{participant(slot)?.name ?? "?"}</strong>
+      <span>{t`reported ${value.score_a}–${value.score_b}`}</span>
+      <Note>
+        {props.userName(value.by)} · {labels.when(value.at)}
+      </Note>
+      <Show when={value.evidence.length}>
+        <Shots>
+          <For each={value.evidence}>
+            {(file, index) => (
+              <a
+                href={fileUrl(instance.mediaUrl, file)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t`Screenshot ${index() + 1}`}
+              >
+                <img
+                  src={fileUrl(instance.mediaUrl, file)}
+                  alt={t`Screenshot ${index() + 1}`}
+                  loading="lazy"
+                />
+              </a>
+            )}
+          </For>
+        </Shots>
+      </Show>
+    </ReportRow>
+  );
+
+  return (
+    <Stack data-testid="match-view">
+      <Box>
+        <BoxHead>
+          <h2>
+            {labels.part(bracketOf(props.match.bracket))} ·{" "}
+            {t`Round ${props.match.round}`}
+          </h2>
+          <Chip
+            data-testid="match-status"
+            data-tone={
+              props.match.status === "Disputed" ? "warning" : undefined
+            }
+          >
+            {labels.matchStatus(props.match.status)}
+          </Chip>
+          <Chip>{t`Best of ${props.match.best_of}`}</Chip>
+        </BoxHead>
+        <CommentaryBadge
+          tournament={props.tournament}
+          match={props.match._id}
+        />
+        <Sides>
+          {side("a")}
+          <Versus aria-hidden="true">
+            <Trans context="tournament match">vs</Trans>
+          </Versus>
+          {side("b")}
+        </Sides>
+        <Show when={props.match.result}>
+          {(result) => (
+            <Note data-testid="match-result">
+              {t`${props.name(result().winner)} won ${Math.max(result().score_a, result().score_b)}–${Math.min(result().score_a, result().score_b)}.`}{" "}
+              {labels.decided(result().decided)}
+            </Note>
+          )}
+        </Show>
+        <Show when={isFinal() && props.tournament.status === "Finished"}>
+          <Note>
+            <Icon name="trophy" size={14} />{" "}
+            <Trans>The grand final decided the champion.</Trans>
+          </Note>
+        </Show>
+
+        {/* rooms, stream */}
+        <Actions>
+          <Show when={channelHref(props.match.text_channel)}>
+            {(href) => (
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => navigate(href())}
+              >
+                <Icon name="hash" size={16} />
+                <Trans>Match chat</Trans>
+              </Button>
+            )}
+          </Show>
+          <Show when={channelHref(props.match.voice_channel)}>
+            {(href) => (
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => navigate(href())}
+              >
+                <Icon name="speaker-high" size={16} />
+                <Trans>Match voice</Trans>
+              </Button>
+            )}
+          </Show>
+          <Show when={props.match.stream_url}>
+            <StreamLink
+              href={props.match.stream_url!}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="match-stream"
+            >
+              <Icon name="video-camera" size={16} />
+              <Trans>Watch the stream</Trans>
+              <Icon name="arrow-square-out" size={14} />
+            </StreamLink>
+          </Show>
+          <Show
+            when={
+              (commentator() || props.organiser) &&
+              props.tournament.commentary?.enabled &&
+              props.tournament.commentary.match !== props.match._id &&
+              playing()
+            }
+          >
+            <Button
+              size="sm"
+              variant="tonal"
+              isDisabled={pending()}
+              data-testid="commentary-point"
+              onPress={() =>
+                void run(() =>
+                  api().commentaryMatch(
+                    props.server.id,
+                    props.tournament._id,
+                    props.match._id,
+                  ),
+                )
+              }
+            >
+              <Icon name="microphone" size={16} />
+              <Trans>Comment on this match</Trans>
+            </Button>
+          </Show>
+        </Actions>
+      </Box>
+
+      {/* ready */}
+      <Show when={props.match.status === "Ready" && mySide()}>
+        <Box data-testid="match-ready">
+          <Show
+            when={!ready(mySide()!)}
+            fallback={
+              <Note>
+                <Trans>
+                  You said you're ready. The match starts when both sides are.
+                </Trans>
+              </Note>
+            }
+          >
+            <p>
+              <Trans>
+                Your match is ready. Say so when your side is there.
+              </Trans>
+            </p>
+            <Actions>
+              <Button
+                size="sm"
+                variant="filled"
+                isDisabled={pending()}
+                data-testid="ready-button"
+                onPress={() =>
+                  void run(() =>
+                    api().ready(
+                      props.server.id,
+                      props.tournament._id,
+                      props.match._id,
+                    ),
+                  )
+                }
+              >
+                <Icon name="check" size={16} />
+                <Trans>We're ready</Trans>
+              </Button>
+              <Show when={noShowLeft() !== undefined}>
+                <Note>{t`A side not ready in ${clock(noShowLeft()!)} loses by no-show.`}</Note>
+              </Show>
+            </Actions>
+          </Show>
+        </Box>
+      </Show>
+
+      {/* dispute */}
+      <Show when={props.match.status === "Disputed"}>
+        <Problem role="status" data-testid="match-disputed">
+          <strong>
+            <Trans>
+              The reports don't match. A referee looks at both and decides.
+            </Trans>
+          </strong>
+          <Show when={!report("a") && !report("b")}>
+            <span>
+              <Trans>Neither side showed up in time.</Trans>
+            </span>
+          </Show>
+        </Problem>
+      </Show>
+
+      {/* reports */}
+      <Show when={report("a") || report("b")}>
+        <Box>
+          <h2>
+            <Trans>Reports</Trans>
+          </h2>
+          <Show when={report("a")}>{(value) => reportLine("a", value())}</Show>
+          <Show when={report("b")}>{(value) => reportLine("b", value())}</Show>
+          <Show
+            when={
+              (report("a") ? 1 : 0) + (report("b") ? 1 : 0) === 1 &&
+              props.match.status !== "Done"
+            }
+          >
+            <Note>
+              <Trans>
+                Waiting for the other side's report. The same score from both
+                decides the match.
+              </Trans>
+            </Note>
+          </Show>
+        </Box>
+      </Show>
+
+      {/* report your score */}
+      <Show
+        when={
+          mySide() &&
+          ["Ready", "Running", "Disputed"].includes(props.match.status) &&
+          props.match.a &&
+          props.match.b
+        }
+      >
+        <Box data-testid="report-form">
+          <h2>
+            <Show
+              when={report(mySide()!)}
+              fallback={<Trans>Report the score</Trans>}
+            >
+              <Trans>Change your report</Trans>
+            </Show>
+          </h2>
+          <FormGrid>
+            <Field>
+              <span dir="auto">{participant("a")?.name}</span>
+              <NumberInput
+                type="number"
+                min={0}
+                max={props.match.best_of}
+                value={scoreA()}
+                aria-invalid={triedReport() && !!reportProblem()}
+                data-testid="report-score-a"
+                onInput={(event) =>
+                  setScoreA(event.currentTarget.valueAsNumber || 0)
+                }
+              />
+            </Field>
+            <Field>
+              <span dir="auto">{participant("b")?.name}</span>
+              <NumberInput
+                type="number"
+                min={0}
+                max={props.match.best_of}
+                value={scoreB()}
+                aria-invalid={triedReport() && !!reportProblem()}
+                data-testid="report-score-b"
+                onInput={(event) =>
+                  setScoreB(event.currentTarget.valueAsNumber || 0)
+                }
+              />
+            </Field>
+          </FormGrid>
+          <Show when={triedReport() && reportProblem()}>
+            <Note role="alert" data-testid="report-problem">
+              {problemText(reportProblem())}
+            </Note>
+          </Show>
+          <Field>
+            <span>
+              <Trans>Screenshots (optional)</Trans>
+            </span>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              multiple
+              disabled={uploading() || evidence().length >= MAX_EVIDENCE}
+              aria-label={t`Add screenshots`}
+              onChange={(event) => void addEvidence(event.currentTarget.files)}
+            />
+            <small>{t`Up to ${MAX_EVIDENCE}. They help a referee if the reports differ.`}</small>
+          </Field>
+          <Show when={evidence().length}>
+            <Files>
+              <For each={evidence()}>
+                {(file) => (
+                  <li>
+                    <Icon name="image" size={14} />
+                    <span dir="auto">{file.name}</span>
+                    <button
+                      type="button"
+                      aria-label={t`Remove ${file.name}`}
+                      onClick={() =>
+                        setEvidence(evidence().filter((f) => f.id !== file.id))
+                      }
+                    >
+                      <Icon name="x" size={14} />
+                    </button>
+                  </li>
+                )}
+              </For>
+            </Files>
+          </Show>
+          <Actions>
+            <Button
+              size="sm"
+              variant="filled"
+              isDisabled={pending() || uploading()}
+              data-testid="report-send"
+              onPress={sendReport}
+            >
+              <Trans>Send report</Trans>
+            </Button>
+          </Actions>
+        </Box>
+      </Show>
+
+      {/* referee */}
+      <Show
+        when={
+          props.referee &&
+          props.match.a &&
+          props.match.b &&
+          props.tournament.status === "Running"
+        }
+      >
+        <Box data-testid="resolve-form">
+          <h2>
+            <Show
+              when={props.match.status === "Done"}
+              fallback={<Trans>Decide as referee</Trans>}
+            >
+              <Trans>Change the result as referee</Trans>
+            </Show>
+          </h2>
+          <Note>
+            <Trans>
+              Your decision ends any dispute and is written in the tournament's
+              log.
+            </Trans>
+          </Note>
+          <FormGrid>
+            <Field>
+              <span dir="auto">{participant("a")?.name}</span>
+              <NumberInput
+                type="number"
+                min={0}
+                value={refA()}
+                data-testid="resolve-score-a"
+                onInput={(event) =>
+                  setRefA(event.currentTarget.valueAsNumber || 0)
+                }
+              />
+            </Field>
+            <Field>
+              <span dir="auto">{participant("b")?.name}</span>
+              <NumberInput
+                type="number"
+                min={0}
+                value={refB()}
+                data-testid="resolve-score-b"
+                onInput={(event) =>
+                  setRefB(event.currentTarget.valueAsNumber || 0)
+                }
+              />
+            </Field>
+            <Field>
+              <span>
+                <Trans>Winner</Trans>
+              </span>
+              <Select
+                value={refWinner()}
+                data-testid="resolve-winner"
+                onChange={(event) =>
+                  setRefWinner(event.currentTarget.value as MatchSlot)
+                }
+              >
+                <MenuItem value="a">{participant("a")?.name}</MenuItem>
+                <MenuItem value="b">{participant("b")?.name}</MenuItem>
+              </Select>
+            </Field>
+            <div>
+              <TextField
+                label={t`Reason`}
+                value={refReason()}
+                maxlength={500}
+                data-testid="resolve-reason"
+                onInput={(event) => setRefReason(event.currentTarget.value)}
+              />
+            </div>
+          </FormGrid>
+          <Show when={triedResolve() && resolveProblem()}>
+            <Note role="alert" data-testid="resolve-problem">
+              {resolveProblem()}
+            </Note>
+          </Show>
+          <Actions>
+            <Button
+              size="sm"
+              variant="filled"
+              isDisabled={pending()}
+              data-testid="resolve-send"
+              onPress={resolve}
+            >
+              <Trans>Set the result</Trans>
+            </Button>
+          </Actions>
+        </Box>
+      </Show>
+
+      {/* stream */}
+      <Show
+        when={
+          (props.referee || props.organiser) && props.match.status !== "Done"
+        }
+      >
+        <Box>
+          <h2>
+            <Trans>Stream</Trans>
+          </h2>
+          <TextField
+            label={t`Stream address`}
+            value={stream()}
+            placeholder="https://"
+            type="url"
+            maxlength={256}
+            error={streamProblem() ?? false}
+            onInput={(event) => setStream(event.currentTarget.value)}
+          />
+          <Actions>
+            <Button
+              size="sm"
+              variant="tonal"
+              isDisabled={pending() || !!streamProblem()}
+              onPress={() =>
+                void run(() =>
+                  api().stream(
+                    props.server.id,
+                    props.tournament._id,
+                    props.match._id,
+                    stream(),
+                  ),
+                )
+              }
+            >
+              {stream().trim() ? t`Save stream` : t`Remove stream`}
+            </Button>
+          </Actions>
+        </Box>
+      </Show>
+
+      <Show when={error()}>
+        <Problem role="alert" data-testid="match-error">
+          <TournamentError error={error()} server={props.server} />
+        </Problem>
+      </Show>
+    </Stack>
+  );
+}
+
+/** One match in a list: both sides, score, status */
+export function MatchRow(props: {
+  match: Match;
+  name: (participant?: string | null) => string;
+  mine?: string;
+  onOpen: (match: Match) => void;
+}) {
+  const { t } = useLingui();
+  const labels = useTournamentLabels();
+  const result = () => props.match.result;
+  return (
+    <Row
+      type="button"
+      data-status={props.match.status}
+      data-mine={
+        props.mine &&
+        (props.match.a === props.mine || props.match.b === props.mine)
+          ? ""
+          : undefined
+      }
+      data-testid="match-row"
+      onClick={() => props.onOpen(props.match)}
+    >
+      <small>
+        {labels.part(bracketOf(props.match.bracket))} ·{" "}
+        {t`Round ${props.match.round}`}
+      </small>
+      <span dir="auto">{props.name(props.match.a)}</span>
+      <b>
+        {result()
+          ? `${result()!.score_a}–${result()!.score_b}`
+          : t({ message: "vs", context: "tournament match" })}
+      </b>
+      <span dir="auto">{props.name(props.match.b)}</span>
+      <Chip
+        data-tone={props.match.status === "Disputed" ? "warning" : undefined}
+      >
+        {labels.matchStatus(props.match.status)}
+      </Chip>
+    </Row>
+  );
+}
+
+const Stack = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 },
+});
+
+const Sides = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
+    alignItems: "stretch",
+    gap: "12px",
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+const SideCard = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "6px",
+    padding: "12px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "var(--z-bg-input)",
+    minWidth: 0,
+    "&[data-won]": { boxShadow: "inset 0 0 0 1px var(--z-accent)" },
+    "&[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+const SideName = styled("strong", {
+  base: { fontSize: "16px", fontWeight: 650, overflowWrap: "anywhere" },
+});
+
+const Members = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "4px 8px",
+    fontSize: "12px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const Score = styled("span", {
+  base: {
+    fontSize: "28px",
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
+const Versus = styled("span", {
+  base: {
+    alignSelf: "center",
+    fontSize: "13px",
+    fontWeight: 650,
+    color: "var(--z-fg-muted)",
+    _phone: { justifySelf: "center" },
+  },
+});
+
+const StreamLink = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    minHeight: "32px",
+    paddingInline: "12px",
+    borderRadius: "999px",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-primary)",
+    fontSize: "14px",
+    fontWeight: 600,
+    textDecoration: "none",
+    _hover: { background: "var(--z-nav-hover)" },
+    _focusVisible: { outline: "2px solid var(--z-focus)" },
+  },
+});
+
+const ReportRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "baseline",
+    gap: "4px 8px",
+    fontSize: "14px",
+    paddingBlock: "8px",
+    borderBottom: "1px solid var(--z-border-subtle)",
+    "&:last-of-type": { borderBottom: 0 },
+  },
+});
+
+const Shots = styled("div", {
+  base: {
+    flexBasis: "100%",
+    display: "flex",
+    gap: "8px",
+    flexWrap: "wrap",
+    "& img": {
+      width: "96px",
+      height: "64px",
+      objectFit: "cover",
+      borderRadius: "6px",
+      border: "1px solid var(--z-border-subtle)",
+    },
+  },
+});
+
+const Files = styled("ul", {
+  base: {
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    fontSize: "13px",
+    "& li": { display: "flex", alignItems: "center", gap: "6px" },
+    "& li span": {
+      flex: 1,
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& button": {
+      border: 0,
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      cursor: "pointer",
+      display: "inline-grid",
+      placeItems: "center",
+      width: "28px",
+      height: "28px",
+      borderRadius: "6px",
+      _hover: { background: "var(--z-nav-hover)" },
+    },
+  },
+});
+
+const Row = styled("button", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr) auto",
+    gridTemplateRows: "auto auto",
+    alignItems: "center",
+    gap: "4px 12px",
+    width: "100%",
+    padding: "10px 12px",
+    border: "var(--z-box-border)",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "var(--z-box-bg)",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    fontSize: "14px",
+    textAlign: "start",
+    cursor: "pointer",
+    "& small": {
+      gridColumn: "1 / -1",
+      fontSize: "12px",
+      color: "var(--z-fg-muted)",
+    },
+    "& span": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& span:nth-of-type(1)": { textAlign: "end" },
+    "& b": { fontVariantNumeric: "tabular-nums" },
+    _hover: { background: "var(--z-bg-raised)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    "&[data-mine]": { boxShadow: "inset 3px 0 0 var(--z-accent)" },
+    _rtl: { "&[data-mine]": { boxShadow: "inset -3px 0 0 var(--z-accent)" } },
+    "&[data-status=Disputed]": {
+      borderColor: "var(--z-warning, var(--md-sys-color-error))",
+    },
+  },
+});

@@ -1,0 +1,533 @@
+import { type JSX, Show, createSignal, onCleanup } from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
+
+import type { Server } from "@zrzur/sdk/solid";
+
+import { TranslatedError } from "@revolt/i18n/errors";
+import { useModals } from "@revolt/modal";
+import { Button, FloatingSelect } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { TOP_LEVEL, levelRequired } from "./serverSettings";
+import type { TournamentStatus } from "./tournamentApi";
+
+/**
+ * The small parts every tournament page shares. Same surfaces, borders,
+ * corners and sizes as the Events pages (`--z-box-*`, `--z-fg-*`); no colour
+ * of their own except the live dot and the states the app already colours.
+ */
+
+/** The server's answer when tournaments are off there */
+export const isTournamentsDisabled = (error: unknown) =>
+  (error as { type?: string } | undefined)?.type === "TournamentsDisabled";
+
+/**
+ * A small "Level 3" lock beside an option the server's level does not
+ * include yet (proposal 0007); it opens the server's Wings page
+ */
+export function LevelLock(props: {
+  server?: Server;
+  level?: number;
+  /** Inside Settings: go to the Wings page there */
+  onOpen?: () => void;
+}) {
+  const { t } = useLingui();
+  const { openModal } = useModals();
+  const level = () => props.level ?? TOP_LEVEL;
+  return (
+    <Lock
+      type="button"
+      data-testid="level-lock"
+      title={t`Needs a server at level ${level()}. Open Wings`}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (props.onOpen) return props.onOpen();
+        if (props.server)
+          openModal({
+            type: "settings",
+            config: "server",
+            context: props.server,
+            initialPage: "wings",
+          });
+      }}
+    >
+      <Icon name="lock-simple" size={12} />
+      <span>{t`Level ${level()}`}</span>
+    </Lock>
+  );
+}
+
+const Lock = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    flex: "none",
+    minHeight: "20px",
+    paddingInline: "6px",
+    border: "1px solid var(--z-border-subtle)",
+    borderRadius: "999px",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-secondary)",
+    font: "inherit",
+    fontSize: "11px",
+    fontWeight: 650,
+    lineHeight: "16px",
+    cursor: "pointer",
+    "--z-icon-color": "currentColor",
+    _hover: { color: "var(--z-fg-primary)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "1px",
+    },
+  },
+});
+
+/** An error in plain words; "turned off" and "needs a level" get their own line */
+export function TournamentError(props: { error: unknown; server?: Server }) {
+  return (
+    <Show
+      when={isTournamentsDisabled(props.error)}
+      fallback={
+        <span>
+          <TranslatedError error={props.error} />
+          <Show when={levelRequired(props.error)}>
+            {(need) => (
+              <>
+                {" "}
+                <LevelLock server={props.server} level={need().level} />
+              </>
+            )}
+          </Show>
+        </span>
+      }
+    >
+      <span data-testid="tournaments-disabled">
+        <Trans>
+          Tournaments are turned off in this server. Someone who can manage the
+          server can turn them on in Server settings → Tournaments.
+        </Trans>
+      </span>
+    </Show>
+  );
+}
+
+/**
+ * A button that asks once more before it acts: the first press turns it
+ * into "Press again to confirm" for a few seconds
+ */
+export function ConfirmButton(props: {
+  children: JSX.Element;
+  confirm?: string;
+  onConfirm: () => void | Promise<void>;
+  disabled?: boolean;
+  danger?: boolean;
+  testId?: string;
+}) {
+  const { t } = useLingui();
+  const [armed, setArmed] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
+  return (
+    <Button
+      size="sm"
+      variant={armed() || props.danger ? "_error" : "tonal"}
+      isDisabled={props.disabled}
+      data-testid={props.testId}
+      data-armed={armed() ? "" : undefined}
+      onPress={() => {
+        if (!armed()) {
+          setArmed(true);
+          clearTimeout(timer);
+          timer = setTimeout(() => setArmed(false), 5000);
+          return;
+        }
+        clearTimeout(timer);
+        setArmed(false);
+        void props.onConfirm();
+      }}
+    >
+      <Show when={armed()} fallback={props.children}>
+        {props.confirm ?? t`Press again to confirm`}
+      </Show>
+    </Button>
+  );
+}
+
+/** The status as a small chip; live gets the live dot */
+export function StatusChip(props: { status: TournamentStatus; label: string }) {
+  return (
+    <Chip data-status={props.status} data-testid="tournament-status">
+      <Show when={props.status === "Running"}>
+        <LiveDot aria-hidden="true" />
+      </Show>
+      {props.label}
+    </Chip>
+  );
+}
+
+export const Chip = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    flex: "none",
+    minHeight: "24px",
+    paddingInline: "8px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 600,
+    lineHeight: "16px",
+    whiteSpace: "nowrap",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-secondary)",
+    "&[data-status=Registration], &[data-status=CheckIn]": {
+      color: "var(--z-fg-primary)",
+    },
+    "&[data-status=Running]": { color: "var(--z-fg-primary)" },
+    "&[data-status=Cancelled]": { color: "var(--z-fg-muted)" },
+    "&[data-tone=warning]": { color: "var(--z-warning, var(--z-fg-primary))" },
+    "&[data-tone=danger]": { color: "var(--md-sys-color-error)" },
+  },
+});
+
+export const LiveDot = styled("span", {
+  base: {
+    flexShrink: 0,
+    width: "8px",
+    height: "8px",
+    borderRadius: "999px",
+    background: "var(--z-live)",
+  },
+});
+
+export const Page = styled("div", {
+  base: {
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    minWidth: 0,
+    height: "100%",
+    background: "var(--z-bg-chat)",
+    color: "var(--z-fg-primary)",
+  },
+});
+
+export const Title = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flex: "1 1 auto",
+    minWidth: 0,
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "& h1": {
+      margin: 0,
+      minWidth: 0,
+      fontSize: "18px",
+      fontWeight: 650,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+  },
+});
+
+export const Body = styled("div", {
+  base: {
+    flex: 1,
+    minHeight: 0,
+    overflowY: "auto",
+    overflowX: "hidden",
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    width: "100%",
+    maxWidth: "1008px",
+    marginInline: "auto",
+    padding: "24px",
+    _phone: { padding: "12px 16px" },
+    "&[data-wide]": { maxWidth: "none" },
+  },
+});
+
+export const BackLink = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    flex: "none",
+    color: "var(--z-fg-secondary)",
+    fontSize: "15px",
+    textDecoration: "none",
+    borderRadius: "var(--z-radius-sm, 6px)",
+    "&:hover": { color: "var(--z-fg-primary)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    _phone: { minHeight: "44px" },
+    // the arrow points back the way you read
+    _rtl: { "& svg": { transform: "scaleX(-1)" } },
+  },
+});
+
+/** A group of things, as the groups in Settings */
+export const Box = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    minWidth: 0,
+    padding: "16px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    "& > h2, & > header h2": {
+      margin: 0,
+      fontSize: "15px",
+      fontWeight: 650,
+      color: "var(--z-fg-primary)",
+    },
+    "& p": { margin: 0 },
+  },
+});
+
+export const BoxHead = styled("header", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+    "& > h2": {
+      margin: 0,
+      flex: 1,
+      minWidth: 0,
+      fontSize: "15px",
+      fontWeight: 650,
+    },
+  },
+});
+
+export const Note = styled("p", {
+  base: {
+    margin: 0,
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+export const Problem = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "8px",
+    padding: "12px 16px",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
+    fontSize: "14px",
+    lineHeight: "20px",
+  },
+});
+
+export const Actions = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+  },
+});
+
+/** Facts in two columns: what, then its value */
+export const Facts = styled("dl", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+    gap: "12px 16px",
+    margin: 0,
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
+    "& dt": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& dd": {
+      margin: 0,
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+/** Filter tabs inside a page (the same look as the list tabs) */
+export const Tabs = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "4px",
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    "&::-webkit-scrollbar": { display: "none" },
+    "& button": {
+      flex: "none",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      minHeight: "32px",
+      paddingInline: "12px",
+      border: 0,
+      borderRadius: "8px",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      font: "inherit",
+      fontSize: "14px",
+      fontWeight: 600,
+      cursor: "pointer",
+      _hover: {
+        background: "var(--z-nav-hover)",
+        color: "var(--z-fg-primary)",
+      },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+      "&[aria-selected=true]": {
+        background: "var(--z-nav-active)",
+        color: "var(--z-fg-primary)",
+      },
+      _phone: { minHeight: "40px" },
+    },
+  },
+});
+
+/** The app's select (a FloatingSelect) for numbers and ids alike */
+export function Select(props: {
+  value: string | number;
+  disabled?: boolean;
+  onChange: (event: { currentTarget: { value: string } }) => void;
+  children: JSX.Element;
+  "data-testid"?: string;
+  "aria-label"?: string;
+}) {
+  return (
+    <FloatingSelect
+      value={String(props.value)}
+      disabled={props.disabled}
+      aria-label={props["aria-label"]}
+      data-testid={props["data-testid"]}
+      onChange={(event) => props.onChange(event)}
+    >
+      {props.children}
+    </FloatingSelect>
+  );
+}
+
+/** A label over a field */
+export const Field = styled("label", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    minWidth: 0,
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    "& small": {
+      fontSize: "12px",
+      fontWeight: 400,
+      color: "var(--z-fg-muted)",
+    },
+    "& [data-problem]": {
+      fontSize: "12px",
+      fontWeight: 500,
+      color: "var(--md-sys-color-error)",
+    },
+  },
+});
+
+/** A plain number field, for scores and counts */
+export const NumberInput = styled("input", {
+  base: {
+    width: "100%",
+    minHeight: "40px",
+    paddingInline: "12px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    border: "1px solid var(--z-border-strong)",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    fontSize: "14px",
+    fontVariantNumeric: "tabular-nums",
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "1px",
+    },
+    "&[aria-invalid=true]": { borderColor: "var(--md-sys-color-error)" },
+  },
+});
+
+/** Two-column form rows that fall to one column on phones */
+export const FormGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "16px",
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+    "& > [data-span]": { gridColumn: "1 / -1" },
+  },
+});
+
+/**
+ * The limit of a field at the server's level, from the server's perks:
+ * "Up to 64; 1024 with Level 3" and the lock, or nothing when the server
+ * sent no limit
+ */
+export function LimitHint(props: {
+  max?: number;
+  top?: number;
+  raised: boolean;
+  server?: Server;
+  testId?: string;
+}) {
+  const { t, i18n } = useLingui();
+  const number = (value: number) =>
+    new Intl.NumberFormat(i18n().locale).format(value);
+  return (
+    <Show when={props.max !== undefined}>
+      <Hint data-testid={props.testId}>
+        <span>
+          <Show
+            when={props.raised && props.top !== undefined}
+            fallback={<>{t`Up to ${number(props.max!)}`}</>}
+          >
+            {t`Up to ${number(props.max!)}; ${number(props.top!)} with Level 3`}
+          </Show>
+        </span>
+        <Show when={props.raised}>
+          <LevelLock server={props.server} />
+        </Show>
+      </Hint>
+    </Show>
+  );
+}
+
+const Hint = styled("small", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "6px",
+  },
+});

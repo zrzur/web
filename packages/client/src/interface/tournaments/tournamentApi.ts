@@ -1,0 +1,601 @@
+import type { Client } from "@zrzur/sdk/solid";
+
+/**
+ * Zrzur Tournaments: the types and routes of proposal 0006 (workspace
+ * `docs/proposals/0006-tournaments.md`). The SDK does not know them yet, so
+ * the routes go through `client.api.raw` and the gateway events through
+ * `client.events.on("event")`. Nothing here decides anything: the server
+ * checks every route and every right.
+ */
+
+export type TournamentFormat =
+  | "SingleElimination"
+  | "DoubleElimination"
+  | "RoundRobin"
+  | "GroupsKnockout";
+export const FORMATS: TournamentFormat[] = [
+  "SingleElimination",
+  "DoubleElimination",
+  "RoundRobin",
+  "GroupsKnockout",
+];
+
+export type TournamentRegion = "All" | "Gulf" | "Levant" | "Egypt" | "Maghreb";
+export const REGIONS: TournamentRegion[] = [
+  "All",
+  "Gulf",
+  "Levant",
+  "Egypt",
+  "Maghreb",
+];
+
+export type TournamentStatus =
+  | "Draft"
+  | "Registration"
+  | "CheckIn"
+  | "Running"
+  | "Finished"
+  | "Cancelled";
+
+export type ParticipantStatus =
+  | "Pending"
+  | "Registered"
+  | "Waitlisted"
+  | "CheckedIn"
+  | "Eliminated"
+  | "Disqualified"
+  | "Withdrawn";
+
+export type MatchStatus = "Pending" | "Ready" | "Running" | "Disputed" | "Done";
+
+export type MatchDecided =
+  | "Agreed"
+  | "Referee"
+  | "NoShow"
+  | "Bye"
+  | "Disqualified";
+
+/** Best of 1, 3, 5 or 7 games */
+export type BestOf = 1 | 3 | 5 | 7;
+export const BEST_OF: BestOf[] = [1, 3, 5, 7];
+
+/** A file as the API sends it (`File` in the API document) */
+export type FileLike = { _id: string; tag?: string } | string;
+
+/** A timestamp: ISO 8601 (as the API sends dates) or milliseconds */
+export type Stamp = string | number;
+
+export type Tournament = {
+  _id: string;
+  server: string;
+  creator: string;
+  name: string;
+  game: { name: string; icon?: FileLike | null };
+  format: TournamentFormat;
+  team_size: number;
+  max_participants: number;
+  registration_opens_at: Stamp;
+  registration_closes_at: Stamp;
+  starts_at: Stamp;
+  checkin_minutes: number;
+  best_of: { default: BestOf; final?: BestOf | null };
+  groups?: { count: number; advance: number } | null;
+  rules: string;
+  region: TournamentRegion;
+  prize?: string | null;
+  eligibility: {
+    members_only: boolean;
+    min_account_age_days: number;
+    approval_required: boolean;
+  };
+  public: boolean;
+  announce_channel?: string | null;
+  referees: string[];
+  participant_role?: string | null;
+  champion_role?: string | null;
+  status: TournamentStatus;
+  champion?: string | null;
+  no_show_minutes: number;
+  /** Seeds follow the organiser's order (`PUT .../seeds`); else drawn at random */
+  manual_seeding?: boolean;
+  /** Category of the match rooms, while there are any */
+  room_category?: string | null;
+  /** The commentary room: an Arabic live broadcast of the tournament */
+  commentary?: TournamentCommentary | null;
+  created_at?: Stamp;
+  updated_at?: Stamp;
+  /** Entries with a place (from the tournament view or Discover) */
+  participant_count?: number;
+  /** Discover: the server it runs in, when the answer carries it */
+  server_name?: string;
+  server_icon?: FileLike | null;
+};
+
+/**
+ * One or two commentators talk in a voice room; everyone else listens
+ * (no Speak, no video) and reacts in the room's chat
+ */
+export type TournamentCommentary = {
+  enabled: boolean;
+  /** 1 or 2 people */
+  commentators: string[];
+  /** The match being commented on */
+  match?: string | null;
+  /** The voice room, once Zrzur made it */
+  channel?: string | null;
+};
+
+export type Participant = {
+  _id: string;
+  tournament: string;
+  server?: string;
+  name: string;
+  captain: string;
+  members: string[];
+  invited: string[];
+  status: ParticipantStatus;
+  /** An organiser approved it (tournaments with approval) */
+  approved?: boolean;
+  waitlist_at?: Stamp | null;
+  checked_in_at?: Stamp | null;
+  seed?: number | null;
+  /** Group (groups → knockout, 0-based), once it started */
+  group?: number | null;
+  dq_reason?: string | null;
+  created_at?: Stamp;
+};
+
+export type MatchSlot = "a" | "b";
+
+export type MatchReport = {
+  score_a: number;
+  score_b: number;
+  evidence: FileLike[];
+  by: string;
+  at: Stamp;
+};
+
+/**
+ * The part of the tournament a match belongs to. The API spells a group as
+ * `Group{index}`; `bracketOf` reads every way that may arrive in JSON.
+ */
+export type RawBracket =
+  | "Winners"
+  | "Losers"
+  | "GrandFinal"
+  | "League"
+  | string
+  | { Group: number | { index: number } }
+  | { type: string; index?: number };
+
+export type Match = {
+  _id: string;
+  tournament: string;
+  bracket: RawBracket;
+  round: number;
+  position: number;
+  best_of: BestOf;
+  a?: string | null;
+  b?: string | null;
+  next_win?: { match: string; slot: MatchSlot | string } | null;
+  next_lose?: { match: string; slot: MatchSlot | string } | null;
+  status: MatchStatus;
+  reports?: { a?: MatchReport | null; b?: MatchReport | null };
+  result?: {
+    score_a: number;
+    score_b: number;
+    winner: string;
+    decided: MatchDecided;
+  } | null;
+  ready_at?: Stamp | null;
+  /** Each side said it is ready */
+  ready_a?: boolean;
+  ready_b?: boolean;
+  text_channel?: string | null;
+  voice_channel?: string | null;
+  stream_url?: string | null;
+  updated_at?: Stamp;
+};
+
+/** `GET /<t>`: the tournament with what the viewer may do there */
+export type TournamentView = {
+  tournament: Tournament;
+  /** Entries with a place */
+  registered?: number;
+  /** Entries on the waitlist */
+  waitlisted?: number;
+  /** The viewer's own entry */
+  entry?: Participant | null;
+  /** The viewer organises it (Manage Tournaments) */
+  organiser?: boolean;
+  /** The viewer referees it (named, or an organiser) */
+  referee?: boolean;
+};
+
+/** A row of the server's standings (league, or one group) */
+export type ServerStanding = {
+  participant: string;
+  played: number;
+  wins: number;
+  losses: number;
+  score_for: number;
+  score_against: number;
+};
+
+/** `GET /<t>/matches` */
+export type MatchList = {
+  matches: Match[];
+  /** The league's standings, or each group's (index = group) */
+  standings: ServerStanding[][];
+};
+
+export type LogEntry = {
+  _id: string;
+  tournament: string;
+  actor: string;
+  action: string;
+  target?: string | null;
+  reason?: string | null;
+  at: Stamp;
+};
+
+/** `GET /discover/tournaments/summary` */
+export type DiscoverSummary = {
+  starting_today: number;
+  open_registration: number;
+  live_now: number;
+};
+
+/** One tournament someone took part in, for their profile */
+export type ProfileEntry = {
+  tournament: string;
+  server?: string;
+  name: string;
+  game?: string;
+  status?: TournamentStatus;
+  /** How they did: their entry's status */
+  result?: ParticipantStatus;
+  /** Their entry won it */
+  champion?: boolean;
+  /** The team's name (team tournaments) */
+  team?: string;
+  starts_at?: Stamp;
+  at?: Stamp;
+};
+
+/** A tournament someone won: belongs to the server that ran it, never a Zrzur badge */
+export type Trophy = ProfileEntry;
+
+/** What a create or edit sends (every field of the contract a person sets) */
+export type TournamentBody = {
+  name: string;
+  game_name: string;
+  /** Id of an uploaded icon (tag `icons`) */
+  game_icon?: string;
+  format: TournamentFormat;
+  team_size: number;
+  max_participants: number;
+  registration_opens_at: string;
+  registration_closes_at: string;
+  starts_at: string;
+  checkin_minutes: number;
+  best_of: { default: BestOf; final?: BestOf };
+  groups?: { count: number; advance: number };
+  rules: string;
+  region: TournamentRegion;
+  prize?: string | null;
+  eligibility: {
+    members_only: boolean;
+    min_account_age_days: number;
+    approval_required: boolean;
+  };
+  public: boolean;
+  announce_channel?: string;
+  participant_role?: string;
+  champion_role?: string;
+  no_show_minutes: number;
+  commentary?: { enabled: boolean; commentators: string[] };
+};
+
+/** Fields an edit can remove */
+export type RemovableField =
+  | "GameIcon"
+  | "Prize"
+  | "AnnounceChannel"
+  | "ParticipantRole"
+  | "ChampionRole"
+  | "Groups";
+
+/** `POST /<t>/state {to}` */
+export type StateStep = "open" | "checkin" | "start" | "finish" | "cancel";
+
+/** The new server permission (bit 51) */
+export const MANAGE_TOURNAMENTS = 2n ** 51n;
+
+/** Whether the signed-in account may create and run tournaments here */
+export function canManageTournaments(server?: { permission: bigint }): boolean {
+  if (!server) return false;
+  return (server.permission & MANAGE_TOURNAMENTS) === MANAGE_TOURNAMENTS;
+}
+
+/** A file id, whether the API sent the id or the whole file */
+export const fileId = (file?: FileLike | null) =>
+  !file ? undefined : typeof file === "string" ? file : file._id;
+
+/** Where a file can be seen */
+export function fileUrl(
+  mediaUrl: string,
+  file: FileLike | null | undefined,
+  tag = "attachments",
+) {
+  const id = fileId(file);
+  if (!id) return undefined;
+  const kind = typeof file === "object" && file?.tag ? file.tag : tag;
+  return `${mediaUrl}/${kind}/${encodeURIComponent(id)}`;
+}
+
+/** A timestamp as milliseconds (NaN when there is none) */
+export const stampMs = (value?: Stamp | null) =>
+  value === undefined || value === null
+    ? NaN
+    : typeof value === "number"
+      ? value
+      : Date.parse(value);
+
+const id = encodeURIComponent;
+
+const q = (params: Record<string, string | number | undefined | null>) => {
+  const parts = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && v !== "")
+    .map(([k, v]) => `${id(k)}=${id(String(v))}`);
+  return parts.length ? `?${parts.join("&")}` : "";
+};
+
+/** A list, whether the server sends it bare or inside an object */
+function listOf<T>(answer: unknown, key: string): T[] {
+  if (Array.isArray(answer)) return answer as T[];
+  const inner = (answer as Record<string, unknown> | null)?.[key];
+  return Array.isArray(inner) ? (inner as T[]) : [];
+}
+
+/** Every route of the feature, for one client */
+export function tournamentApi(client: Client) {
+  const call = <T>(
+    method: "get" | "post" | "put" | "patch" | "delete",
+    path: string,
+    body?: unknown,
+  ) => client.api.raw<T>(method, path, body);
+  const base = (server: string) => `/servers/${id(server)}/tournaments`;
+  const one = (server: string, t: string) => `${base(server)}/${id(t)}`;
+
+  return {
+    list: async (
+      server: string,
+      filter: { status?: TournamentStatus; before?: string } = {},
+    ) =>
+      listOf<Tournament>(
+        await call("get", `${base(server)}${q(filter)}`),
+        "tournaments",
+      ),
+    create: (server: string, body: TournamentBody) =>
+      call<Tournament>("post", base(server), body),
+    get: async (server: string, t: string) =>
+      viewOf(await call("get", one(server, t))),
+    edit: (
+      server: string,
+      t: string,
+      body: Partial<TournamentBody> & { remove?: RemovableField[] },
+    ) => call<Tournament>("patch", one(server, t), body),
+    state: (server: string, t: string, to: StateStep) =>
+      call<Tournament>("post", `${one(server, t)}/state`, { to }),
+    referees: (server: string, t: string, referees: string[]) =>
+      call<Tournament>("put", `${one(server, t)}/referees`, { referees }),
+
+    register: (server: string, t: string, teamName?: string) =>
+      call<Participant>(
+        "post",
+        `${one(server, t)}/register`,
+        teamName ? { team_name: teamName } : {},
+      ),
+    withdraw: (server: string, t: string) =>
+      call<void>("delete", `${one(server, t)}/register`),
+    invite: (server: string, t: string, p: string, user: string) =>
+      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/invite`, {
+        user,
+      }),
+    accept: (server: string, t: string, p: string) =>
+      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/accept`),
+    leave: (server: string, t: string, p: string) =>
+      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/leave`),
+    checkIn: (server: string, t: string) =>
+      call<Participant>("post", `${one(server, t)}/checkin`),
+
+    participants: async (
+      server: string,
+      t: string,
+      filter: { status?: ParticipantStatus; after?: string } = {},
+    ) =>
+      listOf<Participant>(
+        await call("get", `${one(server, t)}/participants${q(filter)}`),
+        "participants",
+      ),
+    approve: (server: string, t: string, p: string) =>
+      call<Participant>(
+        "post",
+        `${one(server, t)}/participants/${id(p)}/approve`,
+      ),
+    reject: (server: string, t: string, p: string, reason?: string) =>
+      call<Participant>(
+        "post",
+        `${one(server, t)}/participants/${id(p)}/reject`,
+        reason ? { reason } : {},
+      ),
+    disqualify: (server: string, t: string, p: string, reason: string) =>
+      call<Participant>(
+        "post",
+        `${one(server, t)}/participants/${id(p)}/disqualify`,
+        { reason },
+      ),
+    seeds: (server: string, t: string, order: string[]) =>
+      call<void>("put", `${one(server, t)}/seeds`, { order }),
+
+    matches: async (server: string, t: string): Promise<MatchList> => {
+      const answer = await call("get", `${one(server, t)}/matches`);
+      return {
+        matches: listOf<Match>(answer, "matches"),
+        standings: Array.isArray(
+          (answer as { standings?: unknown } | null)?.standings,
+        )
+          ? (answer as MatchList).standings
+          : [],
+      };
+    },
+    ready: (server: string, t: string, m: string) =>
+      call<Match>("post", `${one(server, t)}/matches/${id(m)}/ready`),
+    report: (
+      server: string,
+      t: string,
+      m: string,
+      body: { score_a: number; score_b: number; evidence?: string[] },
+    ) => call<Match>("post", `${one(server, t)}/matches/${id(m)}/report`, body),
+    resolve: (
+      server: string,
+      t: string,
+      m: string,
+      body: {
+        score_a: number;
+        score_b: number;
+        winner: string;
+        reason: string;
+      },
+    ) =>
+      call<Match>("post", `${one(server, t)}/matches/${id(m)}/resolve`, body),
+    /** An empty address takes the stream away */
+    stream: (server: string, t: string, m: string, url: string) =>
+      call<Match>("post", `${one(server, t)}/matches/${id(m)}/stream`, {
+        url: url.trim() ? url.trim() : null,
+      }),
+    /** Point the commentary room at another match (organiser or commentator) */
+    commentaryMatch: (server: string, t: string, match: string) =>
+      call<Tournament>("post", `${one(server, t)}/commentary/match`, { match }),
+    log: async (server: string, t: string, before?: string) =>
+      listOf<LogEntry>(
+        await call("get", `${one(server, t)}/log${q({ before })}`),
+        "log",
+      ),
+
+    discover: async (filter: {
+      game?: string;
+      region?: TournamentRegion;
+      status?: TournamentStatus;
+      after?: string;
+    }) =>
+      listOf<unknown>(
+        await call("get", `/discover/tournaments${q(filter)}`),
+        "tournaments",
+      ).map(discoverItemOf),
+    discoverSummary: () =>
+      call<DiscoverSummary>("get", "/discover/tournaments/summary"),
+
+    profile: async (user: string, after?: string) =>
+      profileOf(
+        await call("get", `/users/${id(user)}/tournaments${q({ after })}`),
+      ),
+  };
+}
+
+export type TournamentApi = ReturnType<typeof tournamentApi>;
+
+/**
+ * Every participant of a tournament, page by page (the bracket names
+ * participants by id). Stops at an empty page or a page with nothing new.
+ */
+export async function allParticipants(
+  api: TournamentApi,
+  server: string,
+  t: string,
+  maxPages = 30,
+): Promise<Participant[]> {
+  const out: Participant[] = [];
+  const seen = new Set<string>();
+  let after: string | undefined;
+  for (let page = 0; page < maxPages; page++) {
+    const list = await api.participants(server, t, { after });
+    const fresh = list.filter((p) => !seen.has(p._id));
+    if (!fresh.length) break;
+    for (const p of fresh) {
+      seen.add(p._id);
+      out.push(p);
+    }
+    after = fresh[fresh.length - 1]._id;
+  }
+  return out;
+}
+
+/** `GET /<t>` sends a view; an older answer is the bare tournament */
+export function viewOf(answer: unknown): TournamentView {
+  const record = (answer ?? {}) as Record<string, unknown>;
+  if (record.tournament && typeof record.tournament === "object") {
+    const view = record as unknown as TournamentView;
+    return {
+      ...view,
+      tournament: {
+        ...view.tournament,
+        participant_count: view.registered ?? view.tournament.participant_count,
+      },
+    };
+  }
+  return { tournament: answer as Tournament };
+}
+
+/** One Discover item as a tournament that knows its server's name */
+export function discoverItemOf(item: unknown): Tournament {
+  const record = (item ?? {}) as Record<string, unknown>;
+  if (record.tournament && typeof record.tournament === "object") {
+    return {
+      ...(record.tournament as Tournament),
+      server_name: record.server_name as string | undefined,
+      server_icon: record.server_icon as FileLike | undefined,
+      participant_count: record.registered as number | undefined,
+    };
+  }
+  return item as Tournament;
+}
+
+/** A profile's answer: entries and trophies */
+export function profileOf(answer: unknown): {
+  entries: ProfileEntry[];
+  trophies: Trophy[];
+} {
+  const record = (answer ?? {}) as Record<string, unknown>;
+  const read = (item: Record<string, unknown>) => {
+    const t = (
+      item.tournament && typeof item.tournament === "object"
+        ? item.tournament
+        : {}
+    ) as Partial<Tournament>;
+    const p = (
+      item.participant && typeof item.participant === "object"
+        ? item.participant
+        : {}
+    ) as Partial<Participant>;
+    return {
+      tournament:
+        typeof item.tournament === "string" ? item.tournament : (t._id ?? ""),
+      server: t.server ?? p.server,
+      name: t.name ?? "",
+      game: t.game?.name,
+      status: t.status,
+      result: p.status,
+      champion: item.champion === true,
+      team: (t.team_size ?? 1) > 1 ? p.name : undefined,
+      starts_at: t.starts_at,
+      at: t.updated_at,
+    };
+  };
+  const list = (key: string) =>
+    Array.isArray(record[key])
+      ? (record[key] as Record<string, unknown>[]).map(read)
+      : [];
+  return { entries: list("entries"), trophies: list("trophies") };
+}

@@ -47,6 +47,11 @@ const EventsPage = lazy(() =>
     default: m.EventsPage,
   })),
 );
+const TournamentsPage = lazy(() =>
+  import("./interface/tournaments/TournamentsPage").then((m) => ({
+    default: m.TournamentsPage,
+  })),
+);
 const EventLinkPage = lazy(() =>
   import("./interface/events/EventLinkPage").then((m) => ({
     default: m.EventLinkPage,
@@ -125,10 +130,7 @@ const appRoutes = () => (
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/voice-sign-in" component={VoiceSignIn} />
       <Route path="/connections/steam/return" component={SteamReturn} />
-      <Route
-        path="/connections/:service/return"
-        component={ServiceReturn}
-      />
+      <Route path="/connections/:service/return" component={ServiceReturn} />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
       <Route path="/settings/:page" component={SettingsRedirect} />
@@ -143,6 +145,7 @@ const appRoutes = () => (
         <Route path="/channel/:channel/*" component={ChannelPage} />
         <Route path="/lobby" component={LobbyPage} />
         <Route path="/events/:event?" component={EventsPage} />
+        <Route path="/tournaments/:a?/:b?/:c?" component={TournamentsPage} />
         <Route path="/*" component={ServerHome} />
       </Route>
       <Route path="/channel/:channel/*" component={ChannelPage} />
