@@ -57,6 +57,8 @@ import {
 } from "@revolt/app/interface/discover/sites";
 import { discoverBase, isDiscoverSite } from "../siteHost";
 import { OfficialServerLink } from "./OfficialServerLink";
+import { DiscoverTournaments } from "./tournaments/DiscoverTournaments";
+import { tournamentsAvailable } from "./tournaments/serverSettings";
 
 /**
  * Discover is served by the Zrzur API itself (`/discover/*`); it never
@@ -118,6 +120,10 @@ export function Discover() {
   };
   const first = () => segments()[0];
   const kind = (): DiscoverKind => (first() === "bots" ? "bots" : "servers");
+  /** Public tournaments: signed in, in the app, on a node that has them */
+  const showTournaments = () =>
+    !site && isLoggedIn() && tournamentsAvailable(client());
+  const tournamentsTab = () => first() === "tournaments" && showTournaments();
   const topicPage = () =>
     CATEGORIES.servers.find((item) => item.id === first())?.id;
   const languagePage = () =>
@@ -125,7 +131,14 @@ export function Discover() {
   const serverSlug = () => {
     const [a, b] = segments();
     if (a === "servers") return b;
-    if (a && a !== "bots" && !topicPage() && !languagePage()) return a;
+    if (
+      a &&
+      a !== "bots" &&
+      a !== "tournaments" &&
+      !topicPage() &&
+      !languagePage()
+    )
+      return a;
     return undefined;
   };
   const detailId = () => (first() === "bots" ? segments()[1] : undefined);
@@ -850,10 +863,27 @@ export function Discover() {
   /** One lit bird per community on the page */
   const listed = () => popular().length + featured().length;
 
-  const tabs = (): { id: DiscoverKind; icon: IconName; label: string }[] => [
+  const tabs = (): {
+    id: DiscoverKind | "tournaments";
+    icon: IconName;
+    label: string;
+  }[] => [
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
+    ...(showTournaments()
+      ? [
+          {
+            id: "tournaments" as const,
+            icon: "trophy" as const,
+            label: t`Tournaments`,
+          },
+        ]
+      : []),
   ];
+  const tabHref = (id: DiscoverKind | "tournaments") =>
+    id === "tournaments" ? `${base}/tournaments` : href(id);
+  const tabOpen = (id: DiscoverKind | "tournaments") =>
+    tournamentsTab() ? id === "tournaments" : kind() === id;
 
   const resultsTitle = () =>
     typed().trim() || q()
@@ -890,18 +920,18 @@ export function Discover() {
           {(item) => (
             <a
               role="tab"
-              href={href(item.id)}
-              aria-selected={kind() === item.id}
+              href={tabHref(item.id)}
+              aria-selected={tabOpen(item.id)}
               onClick={(event) => {
                 event.preventDefault();
-                navigate(href(item.id));
+                navigate(tabHref(item.id));
               }}
               onKeyDown={(event) => {
                 // links only take Enter; a tab takes Space too
                 if (event.key !== " ") return;
                 event.preventDefault();
                 forgetOrigin();
-                navigate(href(item.id));
+                navigate(tabHref(item.id));
               }}
             >
               <Icon name={item.icon} size={20} />
@@ -912,46 +942,48 @@ export function Discover() {
       </Tabs>
 
       {/* phones: an icon first, the field when tapped */}
-      <SearchToggle
-        ref={searchToggle}
-        type="button"
-        aria-label={searchLabel()}
-        aria-expanded={searchOpen()}
-        onClick={() => {
-          setSearchOpen(!searchOpen());
-          if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
-        }}
-      >
-        <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
-      </SearchToggle>
-
-      <Find role="search">
-        <Icon name="magnifying-glass" size={16} />
-        <input
-          ref={searchInput}
-          type="search"
-          value={typed()}
-          placeholder={searchLabel()}
+      <Show when={!tournamentsTab()}>
+        <SearchToggle
+          ref={searchToggle}
+          type="button"
           aria-label={searchLabel()}
-          maxLength={64}
-          enterkeyhint="search"
-          onInput={(e) => onType(e.currentTarget.value)}
-          onKeyDown={onSearchKey}
-        />
-        <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
-          <button
-            type="button"
-            aria-label={t`Clear search`}
-            onClick={(event) => {
-              event.preventDefault();
-              onType("");
-              searchInput?.focus();
-            }}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </Show>
-      </Find>
+          aria-expanded={searchOpen()}
+          onClick={() => {
+            setSearchOpen(!searchOpen());
+            if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
+          }}
+        >
+          <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
+        </SearchToggle>
+
+        <Find role="search">
+          <Icon name="magnifying-glass" size={16} />
+          <input
+            ref={searchInput}
+            type="search"
+            value={typed()}
+            placeholder={searchLabel()}
+            aria-label={searchLabel()}
+            maxLength={64}
+            enterkeyhint="search"
+            onInput={(e) => onType(e.currentTarget.value)}
+            onKeyDown={onSearchKey}
+          />
+          <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
+            <button
+              type="button"
+              aria-label={t`Clear search`}
+              onClick={(event) => {
+                event.preventDefault();
+                onType("");
+                searchInput?.focus();
+              }}
+            >
+              <Icon name="x" size={16} />
+            </button>
+          </Show>
+        </Find>
+      </Show>
     </Bar>
   );
 
@@ -1070,281 +1102,288 @@ export function Discover() {
           <TopMark ref={topMark} aria-hidden="true" />
           {/* one bar for every view: the field keeps its focus between them */}
           {discoverBar()}
-          <Show
-            when={!pageId()}
-            fallback={
-              <Show when={serverSlug()} fallback={botPage()}>
-                <ServerPage
-                  slug={serverSlug()!}
-                  site={site}
-                  base={base}
-                  takeFocus={(returnTo?.nth ?? -1) >= 0}
-                />
-              </Show>
-            }
-          >
-            {/* with a search or a filter the sky steps aside */}
-            <Show when={!showResults()}>
-              <Hero lit={listed()}>
-                <h1 tabIndex={-1} data-view-heading>
-                  <Show
-                    when={kind() === "servers"}
-                    fallback={
-                      <Trans>
-                        Find the right <em>bot</em>
-                      </Trans>
-                    }
-                  >
-                    <Trans>
-                      Find your <em>community</em>
-                    </Trans>
-                  </Show>
-                </h1>
-                <p>
-                  <Show
-                    when={kind() === "servers"}
-                    fallback={
-                      <Trans>
-                        See what each bot does and which permissions it asks
-                        for.
-                      </Trans>
-                    }
-                  >
-                    <Trans>Communities reviewed by the Zrzur team.</Trans>
-                  </Show>
-                </p>
-              </Hero>
-            </Show>
-
-            <MainList>
-              {/* the topics as big words: the current one lit */}
-              <Words
-                data-words
-                aria-label={t`Categories`}
-                // a word half out of the row comes in with the keyboard
-                onFocusIn={(event) =>
-                  (event.target as HTMLElement).scrollIntoView({
-                    block: "nearest",
-                    inline: "nearest",
-                  })
-                }
-              >
-                <a
-                  href={href(kind())}
-                  aria-current={
-                    !category() && !tag() && !typing() ? "true" : undefined
-                  }
-                  onClick={(event) => {
-                    event.preventDefault();
-                    clearAll();
-                  }}
-                >
-                  <Trans>All</Trans>
-                </a>
-                <For each={CATEGORIES[kind()]}>
-                  {(item) => (
-                    <a
-                      href={href(kind(), { category: item.id })}
-                      aria-current={category() === item.id ? "true" : undefined}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        pickCategory(item.id);
-                      }}
-                    >
-                      {labels.category(item.id)}
-                    </a>
-                  )}
-                </For>
-                <Show when={tag()}>
-                  <button
-                    type="button"
-                    dir="auto"
-                    aria-current="true"
-                    aria-label={t`Remove filter`}
-                    onClick={() => filter({ tag: undefined })}
-                  >
-                    #{tag()}
-                    <Icon name="x" size={16} />
-                  </button>
+          <Show when={!tournamentsTab()} fallback={<DiscoverTournaments />}>
+            <Show
+              when={!pageId()}
+              fallback={
+                <Show when={serverSlug()} fallback={botPage()}>
+                  <ServerPage
+                    slug={serverSlug()!}
+                    site={site}
+                    base={base}
+                    takeFocus={(returnTo?.nth ?? -1) >= 0}
+                  />
                 </Show>
-              </Words>
-
-              <Show
-                when={!showResults()}
-                fallback={
-                  <>
-                    <ResultsHead>
-                      <div>
-                        <h2 dir="auto" tabIndex={-1} data-view-heading>
-                          {resultsTitle()}
-                        </h2>
-                        <ResultCount aria-live="polite">
-                          <Show when={shown().length}>
-                            <Plural
-                              value={shown().length}
-                              one="# result"
-                              other="# results"
-                            />
-                          </Show>
-                        </ResultCount>
-                      </div>
-                      <SortChoice
-                        aria-label={t`Sort`}
-                        value={sort()}
-                        onChange={(value) => filter({ sort: value }, true)}
-                        options={[
-                          { value: "popular", label: t`Popular` },
-                          { value: "new", label: t`New` },
-                        ]}
-                      />
-                    </ResultsHead>
-
-                    <Rows aria-busy={waiting()}>
-                      {cards(shown)}
-                      <Show when={waiting() && !shown().length}>
-                        <Skeletons count={6} />
-                      </Show>
-                    </Rows>
-
-                    <Show when={!waiting() && !failed() && !shown().length}>
-                      <Empty data-empty>
-                        <strong>
-                          <Trans>Nothing matches your search.</Trans>
-                        </strong>
-                        <span>
-                          <Trans>Try another word, tag or category.</Trans>
-                        </span>
-                        <PrimaryButton
-                          type="button"
-                          data-variant="secondary"
-                          onClick={clearAll}
-                        >
-                          <Trans>Clear filters</Trans>
-                        </PrimaryButton>
-                      </Empty>
-                      <Show when={popular().length}>
-                        <Section
-                          icon="lightning"
-                          title={
-                            kind() === "servers" ? (
-                              <Trans>Popular communities</Trans>
-                            ) : (
-                              <Trans>Popular bots</Trans>
-                            )
-                          }
-                        >
-                          <Rows>{cards(() => popular().slice(0, 4))}</Rows>
-                        </Section>
-                      </Show>
+              }
+            >
+              {/* with a search or a filter the sky steps aside */}
+              <Show when={!showResults()}>
+                <Hero lit={listed()}>
+                  <h1 tabIndex={-1} data-view-heading>
+                    <Show
+                      when={kind() === "servers"}
+                      fallback={
+                        <Trans>
+                          Find the right <em>bot</em>
+                        </Trans>
+                      }
+                    >
+                      <Trans>
+                        Find your <em>community</em>
+                      </Trans>
                     </Show>
+                  </h1>
+                  <p>
+                    <Show
+                      when={kind() === "servers"}
+                      fallback={
+                        <Trans>
+                          See what each bot does and which permissions it asks
+                          for.
+                        </Trans>
+                      }
+                    >
+                      <Trans>Communities reviewed by the Zrzur team.</Trans>
+                    </Show>
+                  </p>
+                </Hero>
+              </Show>
 
-                    <Show when={hasMore()}>
-                      <More>
-                        <PrimaryButton
-                          type="button"
-                          data-variant="secondary"
-                          data-size="large"
-                          disabled={loading()}
-                          onClick={(e) => loadMore(e.currentTarget)}
-                        >
-                          <Show
-                            when={loading()}
-                            fallback={<Trans>Load more</Trans>}
+              <MainList>
+                {/* the topics as big words: the current one lit */}
+                <Words
+                  data-words
+                  aria-label={t`Categories`}
+                  // a word half out of the row comes in with the keyboard
+                  onFocusIn={(event) =>
+                    (event.target as HTMLElement).scrollIntoView({
+                      block: "nearest",
+                      inline: "nearest",
+                    })
+                  }
+                >
+                  <a
+                    href={href(kind())}
+                    aria-current={
+                      !category() && !tag() && !typing() ? "true" : undefined
+                    }
+                    onClick={(event) => {
+                      event.preventDefault();
+                      clearAll();
+                    }}
+                  >
+                    <Trans>All</Trans>
+                  </a>
+                  <For each={CATEGORIES[kind()]}>
+                    {(item) => (
+                      <a
+                        href={href(kind(), { category: item.id })}
+                        aria-current={
+                          category() === item.id ? "true" : undefined
+                        }
+                        onClick={(event) => {
+                          event.preventDefault();
+                          pickCategory(item.id);
+                        }}
+                      >
+                        {labels.category(item.id)}
+                      </a>
+                    )}
+                  </For>
+                  <Show when={tag()}>
+                    <button
+                      type="button"
+                      dir="auto"
+                      aria-current="true"
+                      aria-label={t`Remove filter`}
+                      onClick={() => filter({ tag: undefined })}
+                    >
+                      #{tag()}
+                      <Icon name="x" size={16} />
+                    </button>
+                  </Show>
+                </Words>
+
+                <Show
+                  when={!showResults()}
+                  fallback={
+                    <>
+                      <ResultsHead>
+                        <div>
+                          <h2 dir="auto" tabIndex={-1} data-view-heading>
+                            {resultsTitle()}
+                          </h2>
+                          <ResultCount aria-live="polite">
+                            <Show when={shown().length}>
+                              <Plural
+                                value={shown().length}
+                                one="# result"
+                                other="# results"
+                              />
+                            </Show>
+                          </ResultCount>
+                        </div>
+                        <SortChoice
+                          aria-label={t`Sort`}
+                          value={sort()}
+                          onChange={(value) => filter({ sort: value }, true)}
+                          options={[
+                            { value: "popular", label: t`Popular` },
+                            { value: "new", label: t`New` },
+                          ]}
+                        />
+                      </ResultsHead>
+
+                      <Rows aria-busy={waiting()}>
+                        {cards(shown)}
+                        <Show when={waiting() && !shown().length}>
+                          <Skeletons count={6} />
+                        </Show>
+                      </Rows>
+
+                      <Show when={!waiting() && !failed() && !shown().length}>
+                        <Empty data-empty>
+                          <strong>
+                            <Trans>Nothing matches your search.</Trans>
+                          </strong>
+                          <span>
+                            <Trans>Try another word, tag or category.</Trans>
+                          </span>
+                          <PrimaryButton
+                            type="button"
+                            data-variant="secondary"
+                            onClick={clearAll}
                           >
-                            <Trans>Loading…</Trans>
-                          </Show>
-                        </PrimaryButton>
-                      </More>
-                    </Show>
-                  </>
-                }
-              >
-                {/* Paid places, and a free one offered to owners; only a
+                            <Trans>Clear filters</Trans>
+                          </PrimaryButton>
+                        </Empty>
+                        <Show when={popular().length}>
+                          <Section
+                            icon="lightning"
+                            title={
+                              kind() === "servers" ? (
+                                <Trans>Popular communities</Trans>
+                              ) : (
+                                <Trans>Popular bots</Trans>
+                              )
+                            }
+                          >
+                            <Rows>{cards(() => popular().slice(0, 4))}</Rows>
+                          </Section>
+                        </Show>
+                      </Show>
+
+                      <Show when={hasMore()}>
+                        <More>
+                          <PrimaryButton
+                            type="button"
+                            data-variant="secondary"
+                            data-size="large"
+                            disabled={loading()}
+                            onClick={(e) => loadMore(e.currentTarget)}
+                          >
+                            <Show
+                              when={loading()}
+                              fallback={<Trans>Load more</Trans>}
+                            >
+                              <Trans>Loading…</Trans>
+                            </Show>
+                          </PrimaryButton>
+                        </More>
+                      </Show>
+                    </>
+                  }
+                >
+                  {/* Paid places, and a free one offered to owners; only a
                       row that is on sale has the heading */}
-                <Show when={paidPlaces().length || freeSlot()}>
-                  <Show when={promotedRow()} fallback={paidRow()}>
-                    <Section icon="megaphone" title={<Trans>Top row</Trans>}>
-                      {paidRow()}
+                  <Show when={paidPlaces().length || freeSlot()}>
+                    <Show when={promotedRow()} fallback={paidRow()}>
+                      <Section icon="megaphone" title={<Trans>Top row</Trans>}>
+                        {paidRow()}
+                      </Section>
+                    </Show>
+                  </Show>
+
+                  {/* Featured, then everything */}
+                  <Show when={page().picked.length}>
+                    <Section
+                      icon="seal-check"
+                      title={<Trans>Hand-picked</Trans>}
+                    >
+                      <Rows>{cards(() => page().picked)}</Rows>
                     </Section>
                   </Show>
-                </Show>
 
-                {/* Featured, then everything */}
-                <Show when={page().picked.length}>
-                  <Section icon="seal-check" title={<Trans>Hand-picked</Trans>}>
-                    <Rows>{cards(() => page().picked)}</Rows>
-                  </Section>
-                </Show>
+                  <Show when={page().list.length}>
+                    <Section
+                      icon="squares-four"
+                      title={
+                        kind() === "servers" ? (
+                          <Trans>All servers</Trans>
+                        ) : (
+                          <Trans>All bots</Trans>
+                        )
+                      }
+                      // only when the first page may not be everything
+                      more={
+                        popular().length >= PAGE_SIZE
+                          ? () => navigate(href(kind(), { all: true }))
+                          : undefined
+                      }
+                    >
+                      <Rows>{cards(() => page().list)}</Rows>
+                    </Section>
+                  </Show>
 
-                <Show when={page().list.length}>
-                  <Section
-                    icon="squares-four"
-                    title={
-                      kind() === "servers" ? (
-                        <Trans>All servers</Trans>
-                      ) : (
-                        <Trans>All bots</Trans>
-                      )
-                    }
-                    // only when the first page may not be everything
-                    more={
-                      popular().length >= PAGE_SIZE
-                        ? () => navigate(href(kind(), { all: true }))
-                        : undefined
+                  <Show
+                    when={
+                      loading() && !page().list.length && !page().picked.length
                     }
                   >
-                    <Rows>{cards(() => page().list)}</Rows>
-                  </Section>
-                </Show>
+                    <Rows>
+                      <Skeletons count={8} />
+                    </Rows>
+                  </Show>
 
-                <Show
-                  when={
-                    loading() && !page().list.length && !page().picked.length
-                  }
-                >
-                  <Rows>
-                    <Skeletons count={8} />
-                  </Rows>
+                  <Show
+                    when={
+                      !loading() &&
+                      !failed() &&
+                      !popular().length &&
+                      !featured().length
+                    }
+                  >
+                    <Empty data-empty>
+                      <strong>
+                        <Show
+                          when={kind() === "servers"}
+                          fallback={<Trans>No bots are listed yet.</Trans>}
+                        >
+                          <Trans>No servers are listed yet.</Trans>
+                        </Show>
+                      </strong>
+                    </Empty>
+                  </Show>
+                  {ownersCard()}
                 </Show>
+              </MainList>
 
-                <Show
-                  when={
-                    !loading() &&
-                    !failed() &&
-                    !popular().length &&
-                    !featured().length
-                  }
-                >
-                  <Empty data-empty>
-                    <strong>
-                      <Show
-                        when={kind() === "servers"}
-                        fallback={<Trans>No bots are listed yet.</Trans>}
-                      >
-                        <Trans>No servers are listed yet.</Trans>
-                      </Show>
-                    </strong>
-                  </Empty>
-                </Show>
-                {ownersCard()}
+              <Show when={failed()}>
+                <Empty data-empty>
+                  <strong>
+                    <Trans>Discover couldn't be loaded right now.</Trans>
+                  </strong>
+                  <PrimaryButton
+                    type="button"
+                    data-variant="secondary"
+                    onClick={() => load(true)}
+                  >
+                    <Trans>Try again</Trans>
+                  </PrimaryButton>
+                </Empty>
               </Show>
-            </MainList>
-
-            <Show when={failed()}>
-              <Empty data-empty>
-                <strong>
-                  <Trans>Discover couldn't be loaded right now.</Trans>
-                </strong>
-                <PrimaryButton
-                  type="button"
-                  data-variant="secondary"
-                  onClick={() => load(true)}
-                >
-                  <Trans>Try again</Trans>
-                </PrimaryButton>
-              </Empty>
+              <OfficialServerLink server="discover" />
             </Show>
-            <OfficialServerLink server="discover" />
           </Show>
         </Content>
       </Scroll>
