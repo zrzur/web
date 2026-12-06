@@ -522,7 +522,10 @@ function Member(props: {
               placement="top-start"
               aria={status()!}
             >
-              <OverflowingText class={typography({ class: "_status" })}>
+              <OverflowingText
+                class={typography({ class: "_status" })}
+                dir="auto"
+              >
                 <TextWithEmoji content={status()!} />
               </OverflowingText>
             </Tooltip>

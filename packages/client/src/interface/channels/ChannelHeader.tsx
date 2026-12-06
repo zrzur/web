@@ -363,7 +363,7 @@ export function ChannelHeader(props: Props) {
                   },
                 }}
               >
-                <OverflowingText class={channelTopic}>
+                <OverflowingText class={channelTopic} dir="auto">
                   <TextWithEmoji
                     content={props.channel.description?.split("\n").shift()}
                   />

@@ -59,6 +59,8 @@ export function Username(props: Props) {
 
   return (
     <span
+      // a name reads in its own direction: in Arabic "_0" showed as "0_"
+      dir="auto"
       {...remote}
       class={`${typography({ class: "label", size: "large" })} ${nameRoom}`}
       data-name-room=""
