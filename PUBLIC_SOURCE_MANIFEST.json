@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "da95a6f622e9a8ba9333ad86ad45620cf3bd9a6ad9258a1b60596d334c9343cc",
-      "bytes": 263485,
+      "sha256": "fab646060f2c219d01a3999aa096fc7c60719108b299f5002f79355152f81891",
+      "bytes": 263672,
       "category": "public-documentation"
     },
     {
@@ -3664,8 +3664,8 @@
     },
     {
       "path": "packages/client/components/client/OverlayWorker.tsx",
-      "sha256": "17e91c423049f0118ce6a3738344804170a4e0d5a9e136986e5912b8018ed183",
-      "bytes": 1481,
+      "sha256": "66668970e40dece4e0fbda5d712142ed2f1615ca8f6e090596a1eaf6a0b760d4",
+      "bytes": 1877,
       "category": "product-source-or-build-manifest"
     },
     {
