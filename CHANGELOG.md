@@ -89,6 +89,10 @@ A design pass over the whole app: one colour family for every box, settings in c
 
 - Desktop overlay: it empties when the call's connection is lost, and a page that starts tells the app there is no call, so the overlay no longer keeps people after a reload.
 
+### Security
+
+- Container images are published only from the main branch.
+
 ## [26.3.6] - 2026-12-04
 
 Tickets in seven languages, Ignore, official servers for verified bots, the staff admin panel, voice that rejoins after a network drop, private calls that end after three minutes alone, and settings grouped like Discord.
