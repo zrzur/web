@@ -259,6 +259,9 @@ describe("a shared screen in a direct message call", () => {
   it("hides and shows the strip with one button", () => {
     mount();
     const toggle = $("button[aria-label='Hide others']")!;
+    // in the stage's corner, not over the picture (owner, 2026-12-06)
+    expect(toggle.closest("[data-dm-call-corner]")).not.toBeNull();
+    expect(toggle.closest("[data-dm-call-focus]")).toBeNull();
     toggle.click();
     expect($("[data-dm-call-strip]")!.hasAttribute("data-hidden")).toBe(true);
     $("button[aria-label='Show others']")!.click();

@@ -25,6 +25,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Offline: only "Zrzur is reconnecting…" with a turning ring in the title bar; no panel.
 - Screen sharing keeps the quality you picked: a weak connection no longer lowers or pauses a screen share, sent or watched, and viewers get the one picture the sharer sends. Servers at level 3 can share at 1080p and 120 FPS. A weak connection may make a share stutter instead of shrinking it.
 - Connection details: three signal bars beside the title instead of a coloured "Good" pill.
+- Show others / Hide others is a button beside Full screen (in a direct message call, in the stage's corner), shown only while one tile is large. The round button in the middle of the picture's bottom edge is gone.
 - Icons: one style across the settings; message icons no longer look like an eye; a new keyboard drawing.
 - Segmented choices fill their frame; key chips have no box inside a box.
 - Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.

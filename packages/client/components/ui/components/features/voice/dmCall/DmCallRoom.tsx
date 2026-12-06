@@ -42,11 +42,7 @@ import { useState } from "@revolt/state";
 import { Avatar } from "@revolt/ui/components/design/Avatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import {
-  FocusedParticipant,
-  OthersToggle,
-  watchCallSize,
-} from "../callCard/CallFocus";
+import { FocusedParticipant, watchCallSize } from "../callCard/CallFocus";
 import { IosShareNote } from "../callCard/IosShareNote";
 import { ParticipantTile } from "../callCard/ParticipantTile";
 import { toggleScreenFullscreen } from "../callCard/screenFullscreen";
@@ -289,11 +285,30 @@ function FoldedBar(props: { channel: Channel }) {
   );
 }
 
-/** Full screen (while a screen is shared) and fold, in the stage's corner */
+/**
+ * Hide or show the others (while one tile is large), full screen (while a
+ * screen is shared) and fold, in the stage's corner
+ */
 function StageCorner(props: { sharing: boolean; fullscreen: () => void }) {
   const { t } = useLingui();
+  const voice = useVoice();
+  const othersLabel = () => (voice.showBar() ? t`Hide others` : t`Show others`);
   return (
     <div class="z-dmcall-corner" data-dm-call-corner>
+      <Show when={voice.focusId()}>
+        <button
+          type="button"
+          aria-label={othersLabel()}
+          aria-pressed={voice.showBar()}
+          data-call-others-toggle
+          onClick={() => voice.toggleShowBar()}
+          use:floating={{
+            tooltip: { placement: "bottom", content: othersLabel() },
+          }}
+        >
+          <Icon name="users" size={18} />
+        </button>
+      </Show>
       <Show when={props.sharing}>
         <button
           type="button"
@@ -595,12 +610,9 @@ function FocusView(props: {
   return (
     <div ref={ref} class="z-dmcall-focus" data-dm-call-focus>
       <FocusedParticipant />
-      {/* a phone keeps the faces in view, small: the button that hid them
-          made the call large and small again for nothing, over the screen
-          (owner, 2026-11-29) */}
-      <Show when={!props.phone}>
-        <OthersToggle />
-      </Show>
+      {/* a phone keeps the faces in view, small (owner, 2026-11-29); on a
+          computer the button that hides them is in the stage's corner
+          (StageCorner), not over the picture (owner, 2026-12-06) */}
       <div
         class="z-dmcall-tiles z-dmcall-strip"
         data-dm-call-strip

@@ -147,6 +147,7 @@ export function VoiceCallCardActiveRoom() {
           <VoiceCallCardActions size="sm" />
         </Show>
         <VoiceCallControlHolder right collapsed={collapsed()}>
+          <OthersToggle />
           <LayoutButtons />
         </VoiceCallControlHolder>
       </VoiceCallControls>
@@ -239,7 +240,6 @@ function Participants() {
     <Call ref={callRef} class={voice.focusId() ? "" : scrollableStyles()}>
       <InRoom>
         <FocusedParticipant />
-        <OthersToggle />
         <Grid
           focus={!!voice.focusId()}
           show={voice.showBar()}
