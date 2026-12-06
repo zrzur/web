@@ -12,6 +12,7 @@ import { useModals } from "@revolt/modal";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { SettingsConfiguration } from ".";
+import { tournamentsAvailable } from "../../../../src/interface/tournaments/serverSettings";
 import { JoinRequests } from "./server/JoinRequests";
 import { LobbySettings } from "./server/LobbySettings";
 import { ServerCard } from "./server/ServerCard";
@@ -37,8 +38,8 @@ import {
   SafetyPage,
   SoundboardPage,
   TicketsPage,
+  TournamentsPage,
 } from "./server/pages";
-import { serverTickets } from "./server/tickets/store";
 import {
   type PageId,
   pageKeywords,
@@ -49,6 +50,7 @@ import {
 } from "./server/registry";
 import { ServerRoleEditor } from "./server/roles/ServerRoleEditor";
 import { EveryoneRoleEditor } from "./server/roles/ViewAsRoleRow";
+import { serverTickets } from "./server/tickets/store";
 import { BackCard } from "./user/_AccountCard";
 
 // charts and their strings load only when the page opens
@@ -200,6 +202,8 @@ const Config: SettingsConfiguration<Server> = {
         return <FeaturesPage server={server} />;
       case "tickets":
         return <TicketsPage server={server} />;
+      case "tournaments":
+        return <TournamentsPage server={server} />;
       case "insights":
         // its own loading line while the chunk arrives, so the rest of
         // settings never waits on it
@@ -266,8 +270,8 @@ const Config: SettingsConfiguration<Server> = {
     // a feature's own page shows once it is switched on in Features
     const client = useClient();
     const ticketsOn = () =>
-      (serverTickets(client(), server)?.enabled ??
-        server.tickets?.enabled) === true;
+      (serverTickets(client(), server)?.enabled ?? server.tickets?.enabled) ===
+      true;
     const lobbyOn = () => server.lobby?.enabled === true;
 
     // Few, full pages, each one click away in the sidebar (owner,
@@ -324,8 +328,8 @@ const Config: SettingsConfiguration<Server> = {
               "sliders-horizontal",
               <Trans>Features</Trans>,
               <Trans>
-                System messages, threads, and switching on events, the lobby
-                and tickets.
+                System messages, threads, and switching on events, the lobby and
+                tickets.
               </Trans>,
             ),
             page(
@@ -336,6 +340,15 @@ const Config: SettingsConfiguration<Server> = {
                 Ticket rooms, panels, kinds, the first message and every rule.
               </Trans>,
               !ticketsOn(),
+            ),
+            page(
+              "tournaments",
+              "trophy",
+              <Trans>Tournaments</Trans>,
+              <Trans>
+                Switching tournaments on, and what new ones start with.
+              </Trans>,
+              !(manage() && tournamentsAvailable(client())),
             ),
             page(
               "insights",
