@@ -26,15 +26,19 @@ export function ProfileIdentity(props: {
   user: User;
   member?: ServerMember;
   size: "card" | "full";
+  /** A private profile: the plain name, no style, badges or pronouns */
+  locked?: boolean;
 }) {
   const { t } = useLingui();
   const [copied, setCopied] = createSignal(false);
 
   const name = () => props.member?.displayName ?? props.user.displayName;
-  const pronouns = () => props.member?.pronouns ?? props.user.pronouns;
-  const badges = () => profileBadgeIds(props.user);
+  const pronouns = () =>
+    props.locked ? undefined : (props.member?.pronouns ?? props.user.pronouns);
+  const badges = () => (props.locked ? [] : profileBadgeIds(props.user));
 
-  const style = () => profileNameStyle(userStyleOf(props.user));
+  const style = () =>
+    props.locked ? undefined : profileNameStyle(userStyleOf(props.user));
 
   // "Copied!" only when the browser took it; a refusal is no page error
   async function copy() {

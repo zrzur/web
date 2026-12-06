@@ -27,8 +27,9 @@ import { ProfileInterests } from "./ProfileInterests";
 import { ProfileJoined } from "./ProfileJoined";
 import { ProfileLinks } from "./ProfileLinks";
 import { ProfileRoles } from "./ProfileRoles";
-import { type FullProfile, profileGames } from "./linkedGames";
+import { profileGames } from "./linkedGames";
 import { profileConnections } from "./linkedServices";
+import { profileLocked } from "./privateProfile";
 import {
   type ProfileSize,
   ProfileSizeContext,
@@ -74,8 +75,7 @@ export function ProfileBody(props: {
   const size = (): ProfileSize => (props.full ? "full" : "card");
   // a private account (or a profile kept to fewer people): the server sent
   // nothing of it, and the card says so instead of showing empty parts
-  const locked = () =>
-    !props.user.self && !!(props.profile as FullProfile | undefined)?.private;
+  const locked = () => profileLocked(props.user, props.profile);
 
   // how wide the content is: a framed profile on a phone is narrower, and
   // the tiles in a row follow it (profileSize.ts)

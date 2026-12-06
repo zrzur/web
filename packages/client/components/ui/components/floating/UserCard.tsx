@@ -19,8 +19,9 @@ import { ProfileEffect } from "../features/profiles/effects/ProfileEffect";
 import { FramedCard } from "../features/profiles/frames/ProfileFrame";
 import { fetchFullProfile } from "../features/profiles/linkedGames";
 import { mutualFor } from "../features/profiles/mutualCache";
-import { PROFILE_FRESH_MS } from "../features/profiles/warmProfile";
+import { profileLocked } from "../features/profiles/privateProfile";
 import { createProfileTheme } from "../features/profiles/profileTheme";
+import { PROFILE_FRESH_MS } from "../features/profiles/warmProfile";
 
 /**
  * Profile popout shown next to a name or avatar
@@ -83,14 +84,17 @@ export function UserCard(
     openFull(event);
   }
 
+  // a private profile seen from outside: plain, without the person's looks
+  const locked = () => profileLocked(props.user, profile());
+
   // the person's chosen colours, or their banner's, colour the whole card
   const theme = createProfileTheme(
-    () => profile()?.bannerURL,
+    () => (locked() ? undefined : profile()?.bannerURL),
     () => props.user.id,
-    () => themeColours(userStyleOf(props.user)),
+    () => (locked() ? undefined : themeColours(userStyleOf(props.user))),
   );
 
-  const style = () => userStyleOf(props.user);
+  const style = () => (locked() ? undefined : userStyleOf(props.user));
 
   return (
     <Show when={!isMobile}>
@@ -100,10 +104,7 @@ export function UserCard(
         file={style()?.profile_frame_file}
       >
         <Card role="dialog" aria-label={props.user.displayName} style={theme()}>
-          <ProfileEffect
-            effect={userStyleOf(props.user)?.effect}
-            file={userStyleOf(props.user)?.effect_file}
-          />
+          <ProfileEffect effect={style()?.effect} file={style()?.effect_file} />
 
           {/* the directive takes the class (see HomeSidebarPhone): beside a
             class attribute its own classes were lost and a long profile
@@ -113,6 +114,7 @@ export function UserCard(
               size="card"
               user={props.user}
               member={props.member}
+              locked={locked()}
               bannerUrl={profile()?.animatedBannerURL}
               onClick={clickBanner}
               onClickAvatar={clickBanner}
@@ -137,6 +139,7 @@ export function UserCard(
                 user={props.user}
                 member={props.member}
                 size="card"
+                locked={locked()}
               />
               {/* a bot's main action: under the name */}
               <Show when={props.user.bot && !props.user.self}>
