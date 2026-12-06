@@ -25439,3 +25439,23 @@ msgstr ""
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Optimise for"
 msgstr "Optimizar para"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Open the thread as a page"
+msgstr ""
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Close thread"
+msgstr ""
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "Open thread {0}"
+msgstr ""
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "There are no recent messages in this thread."
+msgstr ""
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Started by <0>{0}</0>"
+msgstr ""

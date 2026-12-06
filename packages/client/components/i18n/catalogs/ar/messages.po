@@ -42229,3 +42229,23 @@ msgstr "الغرف التي تُنشأ هنا تستخدم الدردشة نفس
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Optimise for"
 msgstr "الأنسب لـ"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Open the thread as a page"
+msgstr "فتح الخيط كصفحة"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Close thread"
+msgstr "إغلاق الخيط"
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "Open thread {0}"
+msgstr "فتح الخيط {0}"
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "There are no recent messages in this thread."
+msgstr "لا توجد رسائل حديثة في هذا الخيط."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Started by <0>{0}</0>"
+msgstr "بدأه <0>{0}</0>"

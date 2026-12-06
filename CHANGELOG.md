@@ -12,6 +12,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Desktop settings: the game overlay (on, over every app, only who is speaking, corner, a "Try it" preview) and links to the other desktop-related settings.
 - Appearance: eight dark themes to choose from.
 - Enter in a confirmation window presses its main button, for example "Delete" when deleting a message.
+- Threads open beside their channel on the computer, so you read and answer the thread without leaving the conversation (on phones and tablets they still open as a page; the button at the top of the panel opens one as a page too). Under the message it started from, a thread shows a card with its name, how many messages it has and its newest message, joined to the message by a line. A thread starts with its name in big, who started it and the message it came from.
 - Every voice room has its chat beside the call (on phones in place of the call, which goes on in the small card): the room's own messages, or a text channel the server links to the room in its settings ("Chat in Zrzur Voice"), the same chat Zrzur Voice shows. A linked channel you can't see falls back to the room's own messages, with a note.
 
 ### Changed

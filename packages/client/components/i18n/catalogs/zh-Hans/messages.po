@@ -40373,3 +40373,23 @@ msgstr "在此创建的房间使用同一个聊天。"
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Optimise for"
 msgstr "优化用途"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Open the thread as a page"
+msgstr "以页面打开子区"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Close thread"
+msgstr "关闭子区"
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "Open thread {0}"
+msgstr "打开子区 {0}"
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "There are no recent messages in this thread."
+msgstr "此子区中没有最近的消息。"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Started by <0>{0}</0>"
+msgstr "由 <0>{0}</0> 发起"

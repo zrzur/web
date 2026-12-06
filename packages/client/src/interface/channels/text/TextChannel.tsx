@@ -20,6 +20,7 @@ import { decodeTime, ulid } from "ulid";
 import { DraftMessages, Messages } from "@revolt/app";
 import { useClient } from "@revolt/client";
 import { pageFocused } from "@revolt/client/pageFocus";
+import { closeThreadBeside, threadBesideOf } from "@revolt/client/threadPanel";
 import { useDevice } from "@revolt/common";
 import { Keybind, KeybindAction, createKeybind } from "@revolt/keybinds";
 import { useNavigate, useSmartParams } from "@revolt/routing";
@@ -105,6 +106,13 @@ const TextSearchSidebar = lazyRetry(
 // The list of a channel's threads, opened from the header: loads on first use
 const ThreadsPanel = lazyRetry(
   () => import("./ThreadsPanel").then((m) => ({ default: m.ThreadsPanel })),
+  () => null,
+);
+
+// A thread beside its channel (desktop), opened from the thread's card under
+// its message or from the list of threads: loads on first use
+const ThreadBeside = lazyRetry(
+  () => import("./ThreadBeside").then((m) => ({ default: m.ThreadBeside })),
   () => null,
 );
 
@@ -341,6 +349,31 @@ export function TextChannel(props: ChannelPageProps) {
     ),
   );
 
+  // The thread open beside this channel: desktop only, where the panel fits
+  // beside the conversation (phones and tablets open threads as a page)
+  const threadBeside = () => {
+    if (overlaySidebar()) return undefined;
+    const id = threadBesideOf(props.channel.id);
+    return id ? client().channels.get(id) : undefined;
+  };
+
+  // one panel at a time: a thread takes the place of the member list,
+  // search, pins and the thread list, and opening one of those closes it
+  createEffect(
+    on(
+      () => threadBeside()?.id,
+      (id) => id && setSidebarState({ state: "default" }),
+      { defer: true },
+    ),
+  );
+  createEffect(
+    on(
+      () => sidebarState().state,
+      (state) => state !== "default" && closeThreadBeside(props.channel.id),
+      { defer: true },
+    ),
+  );
+
   /** Whether this person may write here, when this is a thread */
   const threadBlock = () =>
     props.channel.isThread ? writeAccess(props.channel) : "allowed";
@@ -504,6 +537,7 @@ export function TextChannel(props: ChannelPageProps) {
           appear={false}
           when={
             (!overlaySidebar() &&
+              !threadBeside() &&
               state.layout.getSectionState(
                 LAYOUT_SECTIONS.MEMBER_SIDEBAR,
                 true,
@@ -619,6 +653,16 @@ export function TextChannel(props: ChannelPageProps) {
             </Show>
           </div>
         </MotionPresence>
+        <Show when={threadBeside()} keyed>
+          {(thread) => (
+            <Suspense>
+              <ThreadBeside
+                thread={thread}
+                onClose={() => closeThreadBeside(props.channel.id)}
+              />
+            </Suspense>
+          )}
+        </Show>
       </Content>
     </>
   );

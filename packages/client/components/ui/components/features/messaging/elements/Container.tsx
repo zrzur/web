@@ -42,6 +42,12 @@ interface CommonProps {
    * Whether this message should be treated as a link
    */
   isLink?: boolean | "hide";
+
+  /**
+   * The message started a thread: a line runs from the avatar down to the
+   * thread's card under the message
+   */
+  threadSpine?: boolean;
 }
 
 type Props = CommonProps & {
@@ -270,6 +276,29 @@ const Info = styled("div", {
     tail: {
       true: {
         padding: 0,
+      },
+    },
+    spine: {
+      true: {
+        position: "relative",
+        // from under the avatar down to the middle of the thread's card,
+        // then across to it (the card is 52 px high and ends the
+        // message). Phones keep the card alone: the column is too narrow.
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          insetInlineStart: "29px",
+          // across the gap to the text column, where the card starts
+          insetInlineEnd: "calc(-1 * var(--gap-md))",
+          top: "48px",
+          // half the card (52 px high, ThreadChip)
+          bottom: "26px",
+          borderInlineStart: "2px solid var(--z-border-subtle)",
+          borderBlockEnd: "2px solid var(--z-border-subtle)",
+          borderEndStartRadius: "10px",
+          pointerEvents: "none",
+        },
+        _phone: { "&::after": { display: "none" } },
       },
     },
     compact: {
@@ -537,7 +566,11 @@ export function MessageContainer(props: Props) {
       <div class={body()}>
         {props.header}
         <Row>
-          <Info tail={props.tail} compact={props.compact}>
+          <Info
+            tail={props.tail}
+            compact={props.compact}
+            spine={!!props.threadSpine && !props.tail && !props.compact}
+          >
             <Switch fallback={props.avatar}>
               {props.infoMatch ?? <Match when={false} children={null} />}
               <Match when={props.compact}>

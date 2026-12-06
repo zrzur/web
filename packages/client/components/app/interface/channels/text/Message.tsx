@@ -53,6 +53,7 @@ import {
   floatingUserMenusFromMessage,
 } from "../../../menus/UserContextMenu";
 
+import { findThread } from "@revolt/client/threads";
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { EditMessage } from "./EditMessage";
@@ -293,6 +294,14 @@ export function Message(props: Props) {
         highlight={props.highlight}
         editing={props.editing}
         isLink={props.isLink}
+        threadSpine={
+          props.isLink !== "hide" &&
+          !!findThread(
+            client().channels,
+            props.message.channelId,
+            props.message.id,
+          )
+        }
         tail={props.tail || state.settings.getValue("appearance:compact_mode")}
         header={
           <>
