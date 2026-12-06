@@ -29,7 +29,7 @@ export function Feedback() {
           onClick={() => navigate("feedback/report")}
         />
         <SettingsRow
-          icon={<Icon name="chat-circle-dots" size={20} />}
+          icon={<Icon name="chat-centered-text" size={20} />}
           title={<Trans>Suggest a feature or send feedback</Trans>}
           description={
             <Trans>

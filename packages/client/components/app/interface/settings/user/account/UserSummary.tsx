@@ -105,6 +105,13 @@ const Banner = styled("div", {
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
+
+    // the banner whole, in its own 680:240 shape (owner, 2026-12-06: a
+    // 96 px strip showed only a cut of it)
+    "&[data-has-image=true]": {
+      height: "auto",
+      aspectRatio: "680 / 240",
+    },
   },
 });
 

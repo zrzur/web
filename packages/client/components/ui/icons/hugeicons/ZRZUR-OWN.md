@@ -7,3 +7,4 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `game-controller.svg`: a rounded gamepad with a cross pad and two buttons, for games.
 - `feather.svg`: a quill feather with its shaft and two barbs, for Zrzur's Feathers (server boosts).
 - `keyboard.svg`: a plain keyboard (two rows of keys and a space bar, no cable), for keyboard shortcuts; Hugeicons' keyboard has a cable on top that reads as a robot's antenna at 20 px.
+- `app-window.svg`: an app window with a title bar and three dots, for the "Zrzur title bar" desktop setting; no window drawing fit it.

@@ -10,19 +10,19 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import type { IconName } from "@revolt/ui/icons/registry";
 
 import {
-  EVENT_NOTICES_KEY,
-  EVENT_NOTICE_KINDS,
   type EventNoticeKind,
   type EventNoticeSwitches,
+  EVENT_NOTICES_KEY,
+  EVENT_NOTICE_KINDS,
   parseEventNotices,
   serializeEventNotices,
 } from "./eventNoticeSwitches";
 
 const ICONS: Record<EventNoticeKind, IconName> = {
-  reminders: "bell",
+  reminders: "clock",
   changes: "calendar",
   invitations: "users",
-  seats: "check",
+  seats: "check-circle",
 };
 
 /**

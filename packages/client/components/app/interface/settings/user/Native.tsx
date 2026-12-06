@@ -198,7 +198,7 @@ export default function Native() {
         />
         <SwitchRow
           key="customFrame"
-          icon="squares-four"
+          icon="app-window"
           title={t`Zrzur title bar`}
           description={t`Zrzur draws its own title bar instead of the system's. Changes after a restart.`}
         />
@@ -213,7 +213,7 @@ export default function Native() {
         />
         <SwitchRow
           key="hardwareAcceleration"
-          icon="lightning"
+          icon="cpu"
           title={t`Hardware acceleration`}
           description={t`Uses the graphics card for a smoother app. Turn it off if a game stutters or the window flickers. Changes after a restart.`}
         />

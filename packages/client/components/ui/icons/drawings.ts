@@ -4,6 +4,8 @@
  * change the SVG file and re-run it. Icon.tsx draws them.
  */
 const table = {
+  "app-window":
+    '<path stroke=currentColor d="M2.5 12c0-4.478 0-6.718 1.391-8.109S7.521 2.5 12 2.5c4.478 0 6.718 0 8.109 1.391S21.5 7.521 21.5 12c0 4.478 0 6.718-1.391 8.109S16.479 21.5 12 21.5c-4.478 0-6.718 0-8.109-1.391S2.5 16.479 2.5 12Z" class=z-shape /><path stroke=currentColor stroke-linejoin=round d="M2.5 8h19"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M6 5.25h.01M9 5.25h.01M12 5.25h.01"/>',
   archive:
     '<path stroke=currentColor stroke-linecap=round d="M13 2h-2C7.229 2 5.343 2 4.172 3.172S3 6.229 3 10v4c0 3.771 0 5.657 1.172 6.828S7.229 22 11 22h2c3.771 0 5.657 0 6.828-1.172S21 17.771 21 14v-4c0-3.771 0-5.657-1.172-6.828S16.771 2 13 2Z" class=z-shape /><path stroke=currentColor stroke-linecap=round d="M21 12H3M15 7H9M15 17H9"/>',
   "arrow-bend-up-left":
@@ -187,7 +189,7 @@ const table = {
   info: '<circle cx=12 cy=12 r=10 stroke=currentColor stroke-linecap=round stroke-linejoin=round class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M12 16v-4M12.125 8.25H12m.25 0a.25.25 0 1 0-.5 0 .25.25 0 0 0 .5 0"/>',
   key: '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M15.5 14.5a6 6 0 1 0-5.47-3.53L2.5 18.5v3h3v-2h2v-2h2l3.53-3.53c.754.34 1.59.53 2.47.53" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m17.5 6.5-1 1"/>',
   keyboard:
-    '<path stroke=currentColor stroke-linecap=round d="M14.5 5h-5c-3.287 0-4.931 0-6.038.908a4 4 0 0 0-.554.554C2 7.57 2 9.212 2 12.5c0 3.287 0 4.931.908 6.038a4 4 0 0 0 .554.554C4.57 20 6.212 20 9.5 20h5c3.288 0 4.931 0 6.038-.908q.304-.25.554-.554C22 17.43 22 15.788 22 12.5c0-3.287 0-4.931-.908-6.038a4 4 0 0 0-.554-.554C19.43 5 17.788 5 14.5 5Z" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M6.5 9.5h1M11.5 9.5h1M16.5 9.5h1M9 12.5h1M14 12.5h1M8 16h8"/>',
+    '<path stroke=currentColor stroke-linecap=round d="M15 5H9C5.7 5 4.05 5 3.025 6.025S2 8.7 2 12s0 4.95 1.025 5.975S5.7 19 9 19h6c3.3 0 4.95 0 5.975-1.025S22 15.3 22 12s0-4.95-1.025-5.975S18.3 5 15 5Z" class=z-shape /><path stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=2 d="M6 9h.01M9 9h.01M12 9h.01M15 9h.01M18 9h.01M7.5 12h.01M10.5 12h.01M13.5 12h.01M16.5 12h.01"/><path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M8 15.5h8"/>',
   leaf: '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="M7.646 15.71A6 6 0 0 1 7 13c0-3.215 2.5-5.5 6-6 4.082-.583 5.833-2.833 7-4 3.5 13-3 16-7 16a6 6 0 0 1-3-.803"/><path stroke=currentColor stroke-linecap=round d="M3 21c.5-3 2.458-4.864 7-6 3.217-.804 5.463-2.82 7-4.945"/>',
   lightning:
     '<path stroke=currentColor stroke-linecap=round stroke-linejoin=round d="m5.226 11.33 6.998-8.983c.547-.703 1.573-.266 1.573.67V9.97c0 .56.402 1.015.899 1.015H18.1c.773 0 1.185 1.03.674 1.686l-6.998 8.983c-.547.702-1.573.265-1.573-.671V14.03c0-.56-.403-1.015-.899-1.015H5.9c-.773 0-1.185-1.03-.674-1.686" class=z-shape />',

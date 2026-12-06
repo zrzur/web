@@ -117,7 +117,7 @@ export default function Notifications(props: { isDesktop: boolean }) {
           </Show>
 
           <SettingsRow
-            icon={<Icon name="bell-ringing" size={20} />}
+            icon={<Icon name="paper-plane-tilt" size={20} />}
             title={<Trans>Test notification</Trans>}
             description={<Trans>Send one to this device now.</Trans>}
             control={() => (

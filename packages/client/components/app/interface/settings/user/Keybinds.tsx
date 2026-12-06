@@ -909,7 +909,9 @@ const KEYS_BUTTON = {
   "justify-content": "center",
   gap: "4px",
   "border-radius": "8px",
-  border: "1px solid var(--z-border-subtle)",
+  // no frame around the key caps: a box in a box (owner, 2026-12-06); the
+  // caps alone, like the fixed shortcuts; the pointer and focus show it
+  border: "1px solid transparent",
   background: "transparent",
   color: "var(--z-fg-primary)",
   font: "inherit",
@@ -922,7 +924,17 @@ const RECORDING = {
   color: "var(--z-accent)",
 } satisfies JSX.CSSProperties;
 // phones: a 44 px target (the same rule other screens use)
-const PHONE_TARGET = css({ minHeight: "32px", _phone: { minHeight: "44px" } });
+const PHONE_TARGET = css({
+  minHeight: "32px",
+  _phone: { minHeight: "44px" },
+  "&:hover": {
+    background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+  },
+  "&:focus-visible": {
+    outline: "2px solid var(--z-accent)",
+    outlineOffset: "1px",
+  },
+});
 
 /** One combo as key caps, always left to right (keys are not text) */
 function Keys(props: { keys: string[] }) {

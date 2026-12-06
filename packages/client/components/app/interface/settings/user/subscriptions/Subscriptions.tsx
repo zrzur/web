@@ -116,7 +116,7 @@ export function Subscriptions() {
             }
           />
           <SettingsRow
-            icon={<Icon name="eye-slash" size={20} />}
+            icon={<Icon name="seal-check" size={20} />}
             title={<Trans>Show Feather badge</Trans>}
             description={
               <Trans>
@@ -247,7 +247,7 @@ export function Subscriptions() {
             />
           </Show>
           <SettingsRow
-            icon={<Icon name="eye-slash" size={20} />}
+            icon={<Icon name="seal-check" size={20} />}
             title={<Trans>Show Feather badge</Trans>}
             description={
               <Trans>
@@ -462,8 +462,20 @@ export function Subscriptions() {
   );
 }
 
+/** the Plus mark in the 24 px box every row icon sits in, so titles line up */
 function PlusIcon() {
-  return <BadgeMark id="plus" />;
+  return (
+    <span
+      style={{
+        display: "inline-grid",
+        "place-items": "center",
+        width: "24px",
+        height: "24px",
+      }}
+    >
+      <BadgeMark id="plus" />
+    </span>
+  );
 }
 
 const Page = styled("div", {

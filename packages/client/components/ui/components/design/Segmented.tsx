@@ -73,11 +73,11 @@ const Group = styled("div", {
     gap: "2px",
     padding: "3px",
     borderRadius: "10px",
-    // soft track, same family as text fields
-    background: "var(--z-field-bg, var(--z-bg-input, var(--z-bg-app)))",
-    border:
-      "1px solid var(--z-field-border, color-mix(in srgb, var(--z-fg-primary) 9%, transparent))",
-    boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
+    // a light tint of whatever it sits on, so it belongs to its card (owner,
+    // 2026-12-06: the dark field-coloured track did not match the box
+    // around it); the same hairline as the card's own rows
+    background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+    border: "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
   },
 });
 
@@ -106,11 +106,10 @@ const Item = styled("button", {
     "&:hover": {
       color: "var(--z-fg-primary)",
     },
-    // the choice is raised out of the track like a button
+    // the choice: a stronger tint of the same colour, no lift or shadow
     "&[aria-checked='true']": {
       color: "var(--z-fg-primary)",
-      background: "var(--z-tab-active-bg)",
-      boxShadow: "var(--z-tab-active-lift)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 11%, transparent)",
       "--z-icon-color": "var(--z-fg-primary)",
     },
     "&:focus-visible": {
