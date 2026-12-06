@@ -72,10 +72,10 @@ export function voiceOccupancy(channel: Channel) {
 }
 
 /**
- * Highest user limit the channel settings slider offers: 100, the size of
+ * Highest user limit the channel settings slider offers: 99, the size of
  * the biggest room Zrzur is made for (owner, 2026-12-06).
  */
-export const MAX_VOICE_USER_LIMIT = 100;
+export const MAX_VOICE_USER_LIMIT = 99;
 
 /**
  * The voice change that sets a room size; no size (or 0) takes the limit

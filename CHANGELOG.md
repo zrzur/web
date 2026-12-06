@@ -58,7 +58,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Windows: Cancel and the other side buttons are plain text buttons; segmented choices (gift length, filters) sit in the box colour with a quiet raised choice.
 - A role without a colour shows a plain grey dot. The custom invite link lists what is still missing as rows with a mark each, without a paragraph. A webhook's picture is as big as a bot's. Upload hints under pictures read "512 × 512 px · up to 2.5 MB" and wrap evenly.
 - The GIF window without GIFs is a small note, without a search field.
-- A voice room's limit goes up to 100 people.
+- A voice room's limit goes up to 99 people, the most a voice room holds (the server refuses the 100th person).
 
 ### Fixed
 
