@@ -712,6 +712,8 @@ export function useError() {
             return t`You can't start posts in this forum.`;
           if (err.permission === "SendMessageInThreads")
             return t`You can't write in this thread.`;
+          if (err.permission === "CreatePolls")
+            return t`You can't start polls in this channel.`;
           return t`You do not have permission to do this.`;
         case "MissingUserPermission":
           return t`You do not have permission to do this.`;

@@ -5,6 +5,7 @@ import { RESERVED_KEYS } from "../../../../plugin-sdk/src/manifest";
 import {
   EVENTS_PLUGIN_KEYS,
   eventKey,
+  eventLetterAllowed,
   eventLink,
   eventPhase,
   eventWhen,
@@ -151,5 +152,11 @@ describe("event times", () => {
     expect(eventsShortcutAllowed(true, false)).toBe(true);
     expect(eventsShortcutAllowed(false, true)).toBe(false);
     expect(eventsShortcutAllowed(false, false)).toBe(true);
+  });
+
+  it("types the plain letters in a text field instead of acting on them", () => {
+    expect(eventLetterAllowed(true, false)).toBe(false);
+    expect(eventLetterAllowed(false, true)).toBe(false);
+    expect(eventLetterAllowed(false, false)).toBe(true);
   });
 });

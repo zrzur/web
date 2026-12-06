@@ -1,4 +1,4 @@
-import { For, Show, createResource, createSignal } from "solid-js";
+import { For, Show, createResource, createSignal, onCleanup } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import type { API } from "@zrzur/sdk/solid";
@@ -21,7 +21,12 @@ import {
 import { hour12From } from "@revolt/ui/components/design/dateTime";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { invitationLink, linkBase, shareLink } from "./eventLinks";
+import {
+  eventAppOrigin,
+  invitationLink,
+  linkBase,
+  shareLink,
+} from "./eventLinks";
 
 type Invitation = API.ServerEventInvitation;
 
@@ -54,7 +59,8 @@ export function EventShare(props: {
   const [uses, setUses] = createSignal("0");
   const [expires, setExpires] = createSignal("0");
 
-  const base = () => linkBase(client().configuration?.app || location.origin);
+  const base = () =>
+    linkBase(eventAppOrigin(client().configuration?.app, location.origin));
   const link = () => props.event.link ?? undefined;
   const publicAllowed = () =>
     (
@@ -70,21 +76,28 @@ export function EventShare(props: {
     (id) => client().serverEvents.fetchInvitations(props.serverId, id),
   );
 
+  /** Run a change; true when it went through */
   async function act(action: () => Promise<unknown>) {
     setError(undefined);
     setBusy(true);
     try {
       await action();
+      return true;
     } catch (failure) {
       setError(failure);
+      return false;
     } finally {
       setBusy(false);
     }
   }
 
+  // one "Copied" at a time; a new copy starts its own few seconds
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(copiedTimer));
   async function copy(key: string, text: string) {
     setCopied((await copyText(text)) ? key : `failed:${key}`);
-    setTimeout(() => setCopied(undefined), 2500);
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => setCopied(undefined), 2500);
   }
 
   const setLink = (data: { name?: string; public?: boolean }) =>
@@ -165,8 +178,9 @@ export function EventShare(props: {
                 variant="tonal"
                 isDisabled={busy() || typedName() === (link()?.name ?? "")}
                 onPress={() =>
-                  void setLink({ name: typedName() }).then(() =>
-                    setName(undefined),
+                  // a refused name stays in the field, to be corrected
+                  void setLink({ name: typedName() }).then(
+                    (done) => done && setName(undefined),
                   )
                 }
                 data-testid="event-link-name-save"

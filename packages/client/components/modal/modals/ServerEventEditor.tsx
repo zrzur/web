@@ -4,6 +4,7 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createResource,
   createSignal,
@@ -78,20 +79,60 @@ const MAX_HELPERS = 10;
 /** Seats an event can have at most (the server decides; this is the field) */
 const MAX_SEATS = 10000;
 
-/** Problems found before anything is sent, in plain words */
+/** How far ahead an event can start (the server's MAX_DAYS_AHEAD) */
+const MAX_DAYS_AHEAD = 365;
+
+/** Problems found before anything is sent, in plain words (the server's checks) */
 export function eventTimeProblem(
   start: Date | undefined,
   end: Date | undefined,
   now: Date,
   startChanged: boolean,
-): "start-missing" | "start-past" | "end-before" | "end-long" | undefined {
+):
+  | "start-missing"
+  | "start-past"
+  | "start-far"
+  | "end-before"
+  | "end-long"
+  | "end-past"
+  | undefined {
   if (!start) return "start-missing";
   if (startChanged && start.getTime() < now.getTime() - 5 * 60_000)
     return "start-past";
+  if (
+    startChanged &&
+    start.getTime() > now.getTime() + MAX_DAYS_AHEAD * 24 * 60 * 60_000
+  )
+    return "start-far";
   if (end && end.getTime() <= start.getTime()) return "end-before";
   if (end && end.getTime() - start.getTime() > 31 * 24 * 60 * 60_000)
     return "end-long";
+  if (end && end.getTime() <= now.getTime()) return "end-past";
   return undefined;
+}
+
+/**
+ * A place may be any text, but a link only http or https, as the server
+ * checks it: "Room 5: second floor" is text, "javascript:…" is refused
+ */
+export function locationIsSafe(location: string): boolean {
+  const lower = location.trim().toLowerCase();
+  const colon = lower.indexOf(":");
+  if (colon < 0) return true;
+  const scheme = lower.slice(0, colon);
+  const rest = lower.slice(colon + 1);
+  if (!/^[a-z][a-z0-9+.-]*$/.test(scheme)) return true;
+  if (scheme === "http" || scheme === "https") return true;
+  const dangerous = [
+    "javascript",
+    "data",
+    "vbscript",
+    "file",
+    "blob",
+    "about",
+    "intent",
+  ].includes(scheme);
+  return !(dangerous || rest.startsWith("//") || !rest.startsWith(" "));
 }
 
 /**
@@ -144,9 +185,15 @@ export function ServerEventEditorModal(
   const [helpers, setHelpers] = createSignal<string[]>(
     existing?.co_organisers ?? [],
   );
+  // a role deleted since is no longer offered, and is not sent back
   const [roles, setRoles] = createSignal<string[]>(
-    existing?.visible_roles ?? [],
+    (existing?.visible_roles ?? []).filter((id) =>
+      props.server.orderedRoles.some((role) => role.id === id),
+    ),
   );
+  // only a manager of the server's events chooses helpers (the server
+  // refuses the list from anyone else, a helper included)
+  const canManage = () => props.server.havePermission("ManageEvents");
   const [limited, setLimited] = createSignal(existing?.capacity != null);
   const [seats, setSeats] = createSignal(String(existing?.capacity ?? 20));
   const [waitlist, setWaitlist] = createSignal(existing?.waitlist !== false);
@@ -189,13 +236,23 @@ export function ServerEventEditorModal(
   };
   /** Fill the form from a ready start; the person changes what they like */
   function useTemplate(id: string) {
+    const before = EVENT_TEMPLATES.find((entry) => entry.id === template());
+    const [oldTitle, oldDescription] = before
+      ? templateText(before.id)
+      : ["", ""];
     setTemplate(id);
     const chosen = EVENT_TEMPLATES.find((entry) => entry.id === id);
+    const [title, description] = chosen ? templateText(chosen.id) : ["", ""];
+    // the words change only where they are still the ready ones (or empty):
+    // what the person wrote stays
+    const untouched = (value: string, ready: string) =>
+      !value.trim() || value === ready;
+    if (untouched(group.controls.title.value, oldTitle))
+      group.controls.title.setValue(title);
+    if (untouched(group.controls.description.value, oldDescription))
+      group.controls.description.setValue(description);
     if (!chosen) return;
-    const [title, description] = templateText(chosen.id);
-    group.controls.title.setValue(title);
-    group.controls.description.setValue(description);
-    setKind(chosen.place);
+    changeKind(chosen.place);
     setRepeat(chosen.repeat ?? "None");
     setHasEnd(true);
     const from = start() ?? initialStart;
@@ -224,11 +281,19 @@ export function ServerEventEditorModal(
         (kind() === "Voice" ? entry.isVoice : !entry.isVoice),
     );
 
-  // the first channel of the kind, until one is picked
-  const chosenChannel = () =>
-    channels().some((entry) => entry.id === channel())
-      ? channel()
-      : (channels()[0]?.id ?? "");
+  /** Another kind of place starts again from that kind's first channel */
+  function changeKind(next: PlaceKind) {
+    if (next !== kind()) setChannel("");
+    setKind(next);
+  }
+
+  // the first channel of the kind, until one is picked; an event's own
+  // channel that was deleted or hidden since is not swapped for another in
+  // silence: the person is asked to choose
+  const chosenChannel = () => {
+    if (channels().some((entry) => entry.id === channel())) return channel();
+    return channel() ? "" : (channels()[0]?.id ?? "");
+  };
 
   const place = (): API.ServerEventPlace | undefined => {
     if (kind() === "External") {
@@ -245,6 +310,14 @@ export function ServerEventEditorModal(
         return t`Choose when it starts.`;
       case "start-past":
         return t`The start time has passed. Choose a later time.`;
+      case "start-far":
+        return t`An event can start up to a year from now.`;
+      case "end-past":
+        return t`The end time has passed. Choose a later time.`;
+      case "title":
+        return t`Write a title.`;
+      case "location":
+        return t`A link here starts with http:// or https://.`;
       case "end-before":
         return t`The end must be after the start.`;
       case "end-long":
@@ -273,11 +346,26 @@ export function ServerEventEditorModal(
     }
   }
 
+  // the typed address is asked about once typing pauses, not at every key
+  const [quietLocation, setQuietLocation] = createSignal(
+    group.controls.location.value.trim(),
+  );
+  createEffect(() => {
+    const typed = group.controls.location.value.trim();
+    const timer = setTimeout(() => setQuietLocation(typed), 500);
+    onCleanup(() => clearTimeout(timer));
+  });
+
   // other events of the server at this time and place: a warning, no block
   const [clashes] = createResource(
     () => {
       const startsAt = start();
-      const where = place();
+      const where =
+        kind() === "External"
+          ? quietLocation()
+            ? { type: "External" as const, location: quietLocation() }
+            : undefined
+          : place();
       if (!startsAt || !where) return undefined;
       return {
         starts_at: startsAt.toISOString(),
@@ -322,8 +410,19 @@ export function ServerEventEditorModal(
       new Date(),
       startChanged,
     );
+    if (!group.controls.title.value.trim()) {
+      setProblem("title");
+      return;
+    }
     if (timeProblem) {
       setProblem(timeProblem);
+      return;
+    }
+    if (
+      kind() === "External" &&
+      !locationIsSafe(group.controls.location.value)
+    ) {
+      setProblem("location");
       return;
     }
     const where = place();
@@ -376,7 +475,8 @@ export function ServerEventEditorModal(
         };
         if (description) changes.description = description;
         else if (existing.description) remove.push("Description");
-        if (startChanged && existing.status === "Scheduled")
+        // a draft moves too; only a running event keeps its start
+        if (startChanged && existing.status !== "Active")
           changes.starts_at = startsAt!.toISOString();
         if (endsAt) changes.ends_at = endsAt.toISOString();
         else if (existing.ends_at) remove.push("EndsAt");
@@ -389,7 +489,13 @@ export function ServerEventEditorModal(
           changes.visible_roles = visibility() === "Roles" ? roles() : [];
           changes.invited = visibility() === "Invited" ? invited() : [];
         }
-        changes.co_organisers = helpers();
+        const before = existing.co_organisers ?? [];
+        if (
+          canManage() &&
+          (helpers().length !== before.length ||
+            helpers().some((id) => !before.includes(id)))
+        )
+          changes.co_organisers = helpers();
         changes.reminders = reminders();
         changes.attendee_list = attendeeList();
         if (limited()) {
@@ -417,7 +523,8 @@ export function ServerEventEditorModal(
           visibility: visibility(),
           visible_roles: visibility() === "Roles" ? roles() : undefined,
           invited: visibility() === "Invited" ? invited() : undefined,
-          co_organisers: helpers().length ? helpers() : undefined,
+          co_organisers:
+            canManage() && helpers().length ? helpers() : undefined,
           attendee_list: attendeeList(),
           reminders: reminders(),
           capacity: limited() ? seatCount() : undefined,
@@ -446,6 +553,7 @@ export function ServerEventEditorModal(
     outputQuality: 0.9,
   });
   const [coverTooBig, setCoverTooBig] = createSignal(false);
+  const [coverWrongType, setCoverWrongType] = createSignal(false);
   const coverLimit = () =>
     instance.limits().file_upload_size_limits["banners"] as number | undefined;
   function pickCover() {
@@ -455,8 +563,12 @@ export function ServerEventEditorModal(
     const files = [...(event.currentTarget.files ?? [])];
     event.currentTarget.value = "";
     if (!files.length) return;
-    if (!ALLOWED_IMAGE_TYPES.includes(files[0].type)) return;
     setCoverTooBig(false);
+    setCoverWrongType(false);
+    if (!ALLOWED_IMAGE_TYPES.includes(files[0].type)) {
+      setCoverWrongType(true);
+      return;
+    }
     coverCrop(
       files,
       (result) => {
@@ -638,6 +750,13 @@ export function ServerEventEditorModal(
                 min={existing?.status === "Active" ? undefined : new Date()}
                 hour12={hour12()}
                 testId="server-event-start"
+                // a running event keeps its start (the server refuses it)
+                disabled={existing?.status === "Active"}
+                helper={
+                  existing?.status === "Active"
+                    ? t`It has started, so the start stays as it is.`
+                    : undefined
+                }
                 onChange={(value) => {
                   // keep the length when the start moves
                   const length =
@@ -705,7 +824,7 @@ export function ServerEventEditorModal(
                   context: "scheduled events",
                 })}
                 value={kind()}
-                onChange={setKind}
+                onChange={changeKind}
                 options={[
                   {
                     value: "Voice",
@@ -854,6 +973,14 @@ export function ServerEventEditorModal(
                   </Button>
                 </Show>
               </CoverActions>
+              <Show when={coverWrongType()}>
+                <Hint role="alert">
+                  <Trans>
+                    This file is not a picture. Choose a PNG, JPEG, GIF or WebP
+                    file.
+                  </Trans>
+                </Hint>
+              </Show>
               <Show when={coverTooBig()}>
                 <Hint role="alert">
                   <Trans>
@@ -981,27 +1108,29 @@ export function ServerEventEditorModal(
             </SettingsFormPanel>
           </SettingsSection>
 
-          <SettingsSection
-            title={<Trans>Helpers</Trans>}
-            description={
-              <Trans>
-                Helpers can change this event and manage who comes, without
-                managing the server's other events.
-              </Trans>
-            }
-          >
-            <SettingsFormPanel>
-              <MemberPicker
-                server={props.server}
-                label={t`Add a helper`}
-                value={helpers()}
-                onChange={setHelpers}
-                max={MAX_HELPERS}
-                exclude={[existing?.creator ?? client().user?.id ?? ""]}
-                testId="server-event-helpers"
-              />
-            </SettingsFormPanel>
-          </SettingsSection>
+          <Show when={canManage()}>
+            <SettingsSection
+              title={<Trans>Helpers</Trans>}
+              description={
+                <Trans>
+                  Helpers can change this event and manage who comes, without
+                  managing the server's other events.
+                </Trans>
+              }
+            >
+              <SettingsFormPanel>
+                <MemberPicker
+                  server={props.server}
+                  label={t`Add a helper`}
+                  value={helpers()}
+                  onChange={setHelpers}
+                  max={MAX_HELPERS}
+                  exclude={[existing?.creator ?? client().user?.id ?? ""]}
+                  testId="server-event-helpers"
+                />
+              </SettingsFormPanel>
+            </SettingsSection>
+          </Show>
 
           <SettingsSection title={<Trans>Seats</Trans>}>
             <SettingsRow

@@ -3,9 +3,11 @@ import {
   Match,
   Show,
   Switch,
+  createEffect,
   createMemo,
   createResource,
   createSignal,
+  on,
   onCleanup,
 } from "solid-js";
 
@@ -45,7 +47,7 @@ import { type PlaceFilter, eventMatches } from "./calendarDays";
 import { EventCalendar } from "./EventCalendar";
 import { EventCard, EventGroup, EventHero } from "./EventCard";
 import { EventDetail } from "./EventDetail";
-import { eventKey, eventWhen, eventsShortcutAllowed } from "./eventFormat";
+import { eventKey, eventLetterAllowed, eventWhen } from "./eventFormat";
 import { eventsEnabled, serverEventsOn } from "./EventsLink";
 import { settled } from "./settled";
 
@@ -149,6 +151,16 @@ function Events(props: { server: Server; focus?: string }) {
     () => [props.server.id, canManage()] as const,
     ([id, drafts]) => client().serverEvents.fetchForServer(id, { drafts }),
   );
+  // after a reconnect the list may have missed changes: load it again
+  createEffect(
+    on(
+      () => client().serverEvents.isLoaded(props.server.id),
+      (now, before) => {
+        if (before && !now) void refetch();
+      },
+      { defer: true },
+    ),
+  );
   // the last three months, loaded when the tab is first opened
   const [past] = createResource(
     () => (tab() === "past" ? props.server.id : undefined),
@@ -191,8 +203,19 @@ function Events(props: { server: Server; focus?: string }) {
   // the event of the address, once it is known
   const opened = () => {
     if (!props.focus) return undefined;
-    return client().serverEvents.get(props.focus) ?? settled(focused);
+    const kept = client().serverEvents.get(props.focus);
+    if (kept) return kept;
+    // the answer for the event before it shows no longer once another opens
+    const fetched = settled(focused);
+    return fetched?._id === props.focus && !gone() ? fetched : undefined;
   };
+  // a fetched event is kept; when it leaves the store (deleted, or no longer
+  // yours to see) its page says so instead of showing it as it was
+  const gone = () =>
+    !!props.focus &&
+    !focused.loading &&
+    settled(focused)?._id === props.focus &&
+    !client().serverEvents.get(props.focus);
   const schedule = () =>
     openModal({ type: "server_event", server: props.server });
 
@@ -202,8 +225,7 @@ function Events(props: { server: Server; focus?: string }) {
     const dialogOpen = !!document.querySelector(
       "[role=dialog][aria-modal=true]",
     );
-    if (!eventsShortcutAllowed(isTypingTarget(event.target), dialogOpen))
-      return;
+    if (!eventLetterAllowed(isTypingTarget(event.target), dialogOpen)) return;
     event.preventDefault();
     schedule();
   };
@@ -363,15 +385,27 @@ function Events(props: { server: Server; focus?: string }) {
         <Switch>
           <Match when={props.focus}>
             <Switch>
-              <Match when={opened()}>
-                {(event) => (
+              {/* keyed by the event: another event opens with a fresh page
+                  (no confirmation, reason or list left from the one before) */}
+              <Match when={opened()?._id} keyed>
+                {(_id: string) => (
                   <EventDetail
-                    event={event()}
+                    event={opened()!}
                     server={props.server}
                     now={now()}
                     onDeleted={onDeleted}
                   />
                 )}
+              </Match>
+              <Match when={gone()}>
+                <Problem role="alert" data-testid="events-gone">
+                  <strong>
+                    <Trans>
+                      This event is not there any more, or you can't see where
+                      it takes place.
+                    </Trans>
+                  </strong>
+                </Problem>
               </Match>
               <Match when={focused.error}>
                 <Problem role="alert">
@@ -424,6 +458,7 @@ function Events(props: { server: Server; focus?: string }) {
                   load={(from, to) =>
                     client().serverEvents.fetchRange(props.server.id, from, to)
                   }
+                  known={() => client().serverEvents.forServer(props.server.id)}
                   filter={found}
                   day={(list) => (
                     <EventGroup>

@@ -40236,3 +40236,67 @@ msgstr "Zrzur ne demande jamais ton mot de passe Discord et n’est pas affilié
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Zrzur Desktop on {os}"
 msgstr "Zrzur Desktop sur {os}"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr "Un événement peut commencer au plus tard dans un an."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr "L’heure de fin est passée. Choisissez une heure plus tardive."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr "Écrivez un titre."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr "Ici, un lien commence par http:// ou https://."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr "Ce fichier n’est pas une image. Choisissez un fichier PNG, JPEG, GIF ou WebP."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr "Il a commencé, le début reste donc tel quel."
+
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "Voir l’événement"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Create polls"
+msgstr "Créer des sondages"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Start a poll for others to vote on"
+msgstr "Lancer un sondage auquel les autres votent"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Manage events"
+msgstr "Gérer les événements"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr "Planifier des événements et modifier ou annuler tous ceux du serveur"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't start polls in this channel."
+msgstr "Vous ne pouvez pas lancer de sondage dans ce salon."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "Une réponse avec un emoji a aussi besoin de texte."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Two answers say the same thing."
+msgstr "Deux réponses disent la même chose."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr "Le plus de votes"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "Vous ne pouvez pas voter dans ce salon"

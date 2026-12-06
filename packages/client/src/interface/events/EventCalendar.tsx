@@ -7,6 +7,7 @@ import {
   createMemo,
   createResource,
   createSignal,
+  onCleanup,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -51,13 +52,19 @@ export function EventCalendar(props: {
   day: (events: Event[]) => JSX.Element;
   /** Leave events out (search, place) */
   filter?: (event: Event) => boolean;
+  /** Events known without asking (made or changed since the load) */
+  known?: () => Event[];
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
   const locale = () => i18n().locale ?? "en";
   const weekStart = () => weekStartsOn(locale());
-  const today = () => dayKey(new Date());
+  // today moves on at midnight while the calendar stays open
+  const [clock, setClock] = createSignal(Date.now());
+  const ticker = setInterval(() => setClock(Date.now()), 60_000);
+  onCleanup(() => clearInterval(ticker));
+  const today = () => dayKey(new Date(clock()));
 
   const [view, setView] = createSignal<CalendarView>("month");
   const [anchor, setAnchor] = createSignal(new Date());
@@ -69,17 +76,24 @@ export function EventCalendar(props: {
     async ([from, to]) =>
       (await props.load(from, to)).map((event) => event._id),
   );
-  // read from the collection, so an answer or a change shows at once
-  const events = createMemo(() =>
-    (settled(loaded) ?? [])
+  // read from the collection, so an answer or a change shows at once; an
+  // event made after the load (it arrived over the gateway) shows too
+  const events = createMemo(() => {
+    const { from, to } = range();
+    const ids = new Set(settled(loaded) ?? []);
+    for (const event of props.known?.() ?? []) {
+      const starts = Date.parse(event.starts_at);
+      if (starts >= from.getTime() && starts < to.getTime()) ids.add(event._id);
+    }
+    return [...ids]
       .map((id) => client().serverEvents.get(id))
       .filter(
         (event): event is Event =>
           !!event &&
           event.status !== "Draft" &&
           (props.filter?.(event) ?? true),
-      ),
-  );
+      );
+  });
   const byDay = createMemo(() => eventsByDay(events()));
   const weeks = createMemo(() => {
     const days = range().days;

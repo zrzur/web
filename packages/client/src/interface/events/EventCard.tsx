@@ -19,8 +19,8 @@ import { Button, SettingsRow, SettingsSection } from "@revolt/ui";
 import { hour12From } from "@revolt/ui/components/design/dateTime";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { seatState } from "./EventAnswer";
 import { DateMark } from "./dateMark";
+import { seatState } from "./EventAnswer";
 import { eventDay, eventPhase, eventTimes, startsIn } from "./eventFormat";
 import { Stamp } from "./Ticket";
 
@@ -364,11 +364,11 @@ export function JoinButton(props: {
 
   function go() {
     const id = channelId();
-    if (id) {
+    const channel = id ? client().channels.get(id) : undefined;
+    if (id && channel) {
       // phones: the channel slides over the channel list, as when chosen there
       state.appDrawer()?.setShown(true);
-      const channel = client().channels.get(id);
-      if (props.event.place.type === "Voice" && channel) {
+      if (props.event.place.type === "Voice") {
         if (voice.channel()?.id !== id) void voice.connect(channel);
       }
       navigate(`/server/${props.server.id}/channel/${id}`);
@@ -379,7 +379,10 @@ export function JoinButton(props: {
   }
 
   return (
-    <Show when={channelId() || props.link}>
+    // a channel that is gone or out of sight is not offered as a way in
+    <Show
+      when={(channelId() && client().channels.get(channelId()!)) || props.link}
+    >
       <Button
         size={props.size ?? "sm"}
         variant="filled"

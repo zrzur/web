@@ -92,6 +92,10 @@ export function CreatePollModal(
         return t`Add at least two answers.`;
       case "answer":
         return t`An answer can be at most ${ANSWER_MAX} characters.`;
+      case "emoji-only":
+        return t`An answer with an emoji needs words too.`;
+      case "same":
+        return t`Two answers say the same thing.`;
       default:
         return undefined;
     }

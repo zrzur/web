@@ -223,14 +223,24 @@ describe("parseOwnLink reads every link the app makes", () => {
 describe("our own links", () => {
   it("knows our domains, and nothing that only looks like them", async () => {
     const { isOwnDomain } = await import("./ownLink");
-    for (const ok of ["https://zrzur.com", "https://app.zrzur.com/x", "https://cdn.zrzur.com/a"])
+    for (const ok of [
+      "https://zrzur.com",
+      "https://app.zrzur.com/x",
+      "https://cdn.zrzur.com/a",
+    ])
       expect(isOwnDomain(ok), ok).toBe(true);
     for (const no of [
-      "http://app.zrzur.com/x", "https://zrzur.com.evil.io", "https://evilzrzur.com", "https://user:pass@app.zrzur.com",
-      "https://zrzur.cc.example.com", "javascript:alert(1)", "not a link",
+      "http://app.zrzur.com/x",
+      "https://zrzur.com.evil.io",
+      "https://evilzrzur.com",
+      "https://user:pass@app.zrzur.com",
+      "https://zrzur.cc.example.com",
+      "javascript:alert(1)",
+      "not a link",
       // the invite domain: its invite and bot links open in the app
       // (inAppPath below); anything else there keeps the warning
-      "https://zrzur.cc/melzo", "https://zrzur.cc/Dm8w7T5p/extra",
+      "https://zrzur.cc/melzo",
+      "https://zrzur.cc/Dm8w7T5p/extra",
     ])
       expect(isOwnDomain(no), no).toBe(false);
   });
@@ -238,14 +248,68 @@ describe("our own links", () => {
   it("opens the app's pages and our invite and bot links inside the app", async () => {
     const { inAppPath } = await import("./ownLink");
     const options = { appOrigins: [] };
-    expect(inAppPath("https://app.zrzur.com/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4", options))
-      .toBe("/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4");
-    expect(inAppPath("https://app.zrzur.com/discover/servers/01M801TVCKQS6WSR61GT4KD0MY", options)).toBe("/discover/servers/01M801TVCKQS6WSR61GT4KD0MY");
+    expect(
+      inAppPath(
+        "https://app.zrzur.com/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4",
+        options,
+      ),
+    ).toBe(
+      "/server/01M7R6QRNYYA4K72SB43GX5GAA/channel/01M7R8TWHBV0XZSDM271ZMA7QN/01M8H22VPAXJDPR2TPAZ3VPHH4",
+    );
+    expect(
+      inAppPath(
+        "https://app.zrzur.com/discover/servers/01M801TVCKQS6WSR61GT4KD0MY",
+        options,
+      ),
+    ).toBe("/discover/servers/01M801TVCKQS6WSR61GT4KD0MY");
     expect(inAppPath("https://zrzur.cc/melzo", options)).toBe("/invite/melzo");
     // the website, the CDN and other sites are not pages of the app
     expect(inAppPath("https://zrzur.com/blog", options)).toBeNull();
     expect(inAppPath("https://cdn.zrzur.com/icons/x", options)).toBeNull();
     expect(inAppPath("https://example.com/server/x", options)).toBeNull();
     expect(inAppPath("https://a:b@app.zrzur.com/server/x", options)).toBeNull();
+  });
+});
+
+describe("parseOwnLink: event links", () => {
+  const SERVER = "01M8MVRMH9RT1VYRA90QW8C773";
+  const EVENT = "01M8MWNMXF70F5EC6T3YKYYDY4";
+
+  it("reads an event's address in the app", () => {
+    expect(
+      parse(`https://app.zrzur.com/server/${SERVER}/events/${EVENT}`),
+    ).toEqual({
+      kind: "event",
+      server: SERVER,
+      id: EVENT,
+      path: `/server/${SERVER}/events/${EVENT}`,
+    });
+  });
+
+  it("reads a short share link, with or without a name", () => {
+    expect(parse("https://zrzur.cc/e/quiz-night-k7m2x9pq")).toEqual({
+      kind: "event",
+      share: "quiz-night-k7m2x9pq",
+      path: "/e/quiz-night-k7m2x9pq",
+    });
+    expect(parse("https://app.zrzur.com/e/k7m2x9pq")).toMatchObject({
+      kind: "event",
+      share: "k7m2x9pq",
+    });
+    // an Arabic name, as the browser sends it
+    expect(
+      parse(`https://zrzur.cc/e/${encodeURIComponent("سهرة")}-k7m2x9pq`),
+    ).toMatchObject({ kind: "event", share: "سهرة-k7m2x9pq" });
+  });
+
+  it.each([
+    `https://app.zrzur.com/server/${SERVER}/events`,
+    `https://app.zrzur.com/server/${SERVER}/events/not-an-id`,
+    `https://evil.com/server/${SERVER}/events/${EVENT}`,
+    "https://zrzur.cc/e/join/k7m2x9pqk7m2x9pq",
+    "https://zrzur.cc/e/too-short",
+    "https://zrzur.cc/e/k7m2x9pq/",
+  ])("leaves %s a normal link", (href) => {
+    expect(parse(href)).toBeNull();
   });
 });

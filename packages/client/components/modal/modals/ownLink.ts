@@ -1,3 +1,5 @@
+import { isSharePath } from "../../../src/interface/events/eventLinks";
+
 import { isInviteCode } from "./inviteLink";
 
 /**
@@ -7,7 +9,15 @@ import { isInviteCode } from "./inviteLink";
  */
 export type OwnLink =
   | { kind: "invite"; code: string; path: string }
-  | { kind: "bot"; id: string; permissions?: number; path: string };
+  | { kind: "bot"; id: string; permissions?: number; path: string }
+  /** An event: by its address in the app, or by its share link (`share`) */
+  | {
+      kind: "event";
+      server?: string;
+      id?: string;
+      share?: string;
+      path: string;
+    };
 
 export type OwnLinkOptions = {
   /** Short invite origin (VITE_INVITE_ORIGIN); zrzur.cc is always known */
@@ -22,7 +32,7 @@ const SHORT_ORIGIN = "https://zrzur.cc";
 /** Zrzur's own web apps, stable and beta */
 const APP_ORIGINS = ["https://app.zrzur.com", "https://beta.zrzur.com"];
 
-/** A bot id: a ULID (Crockford base 32, upper case) */
+/** A bot, server or event id: a ULID (Crockford base 32, upper case) */
 const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
 /**
@@ -98,6 +108,19 @@ function botLink(id: string, query: URLSearchParams): OwnLink | null {
     : { kind: "bot", id, path: `/bot/${id}` };
 }
 
+/** An event's share link: `/e/<name>-<code>` (the name may be Arabic) */
+function eventShareLink(raw: string): OwnLink | null {
+  let share: string;
+  try {
+    share = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  return isSharePath(share)
+    ? { kind: "event", share, path: `/e/${encodeURIComponent(share)}` }
+    : null;
+}
+
 function inviteLink(code: string): OwnLink | null {
   return isInviteCode(code)
     ? { kind: "invite", code, path: `/invite/${code}` }
@@ -158,6 +181,10 @@ export function parseOwnLink(
       const bot = botLink(rest[1], url.searchParams);
       if (bot) return bot;
     }
+    if (rest.length === 2 && rest[0] === "e" && !trailingSlash) {
+      const event = eventShareLink(rest[1]);
+      if (event) return event;
+    }
     if (
       rest.length === 1 &&
       !trailingSlash &&
@@ -177,7 +204,23 @@ export function parseOwnLink(
     if (prefixed !== host && !appHosts.has(prefixed)) return null;
     rest = rest.slice(2);
   }
+  // an event of a server: /server/{id}/events/{id}
+  if (
+    rest.length === 4 &&
+    rest[0] === "server" &&
+    rest[2] === "events" &&
+    RE_BOT_ID.test(rest[1]) &&
+    RE_BOT_ID.test(rest[3])
+  ) {
+    return {
+      kind: "event",
+      server: rest[1],
+      id: rest[3],
+      path: `/server/${rest[1]}/events/${rest[3]}`,
+    };
+  }
   if (rest.length !== 2) return null;
+  if (rest[0] === "e") return eventShareLink(rest[1]);
   if (rest[0] === "invite") return inviteLink(rest[1]);
   if (rest[0] === "bot" || rest[0] === "b") {
     return botLink(rest[1], url.searchParams);
@@ -211,7 +254,10 @@ export function isOwnDomain(href: string | URL): boolean {
  * site). Invite and bot links in every form, and any page of the app's own
  * origins, open here instead of in the browser.
  */
-export function inAppPath(href: string | URL, options: OwnLinkOptions = {}): string | null {
+export function inAppPath(
+  href: string | URL,
+  options: OwnLinkOptions = {},
+): string | null {
   const own = parseOwnLink(href, options);
   if (own) return own.path;
   let url: URL;
@@ -224,7 +270,8 @@ export function inAppPath(href: string | URL, options: OwnLinkOptions = {}): str
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   const origins = [
     ...APP_ORIGINS,
-    ...(options.appOrigins ?? (typeof window !== "undefined" ? [window.location.origin] : [])),
+    ...(options.appOrigins ??
+      (typeof window !== "undefined" ? [window.location.origin] : [])),
   ].filter(Boolean);
   if (!origins.includes(url.origin)) return null;
   return `${url.pathname}${url.search}${url.hash}` || "/";

@@ -5,7 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { TranslatedError } from "@revolt/i18n/errors";
-import { SettingsRow, SettingsSection, Toggle } from "@revolt/ui";
+import { Button, SettingsRow, SettingsSection, Toggle } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 import type { IconName } from "@revolt/ui/icons/registry";
 
@@ -32,7 +32,7 @@ const ICONS: Record<EventNoticeKind, IconName> = {
 export default function EventNotices() {
   const client = useClient();
   const [error, setError] = createSignal<unknown>();
-  const [switches, { mutate }] = createResource(async () => {
+  const [switches, { mutate, refetch }] = createResource(async () => {
     const response = (await client().api.post("/sync/settings/fetch", {
       keys: [EVENT_NOTICES_KEY],
     })) as Record<string, [number, string] | undefined>;
@@ -41,55 +41,85 @@ export default function EventNotices() {
   const enabled = () =>
     client().configuration?.features?.server_events === true;
 
-  async function set(kind: EventNoticeKind, on: boolean) {
-    const before = switches();
-    if (!before) return;
-    const next: EventNoticeSwitches = { ...before, [kind]: on };
+  // the switches are saved one after another, each with all four: a quick
+  // second press neither overtakes the first nor is undone by its failure
+  let queue: Promise<unknown> = Promise.resolve();
+  let saved: EventNoticeSwitches | undefined;
+  function set(kind: EventNoticeKind, on: boolean) {
+    const current = switches.error ? undefined : switches();
+    if (!current) return;
+    saved ??= current;
+    const next: EventNoticeSwitches = { ...current, [kind]: on };
     setError(undefined);
     mutate(next);
-    try {
-      await client().api.post(
-        "/sync/settings/set",
-        { [EVENT_NOTICES_KEY]: serializeEventNotices(next) },
-        { query: { timestamp: Date.now() } },
-      );
-    } catch (failure) {
-      // not saved: the switch goes back
-      mutate(before);
-      setError(failure);
-    }
+    queue = queue.then(async () => {
+      try {
+        await client().api.post(
+          "/sync/settings/set",
+          { [EVENT_NOTICES_KEY]: serializeEventNotices(next) },
+          { query: { timestamp: Date.now() } },
+        );
+        saved = next;
+      } catch (failure) {
+        // not saved: the switches show what is saved
+        mutate(saved);
+        setError(failure);
+      }
+    });
   }
 
   return (
-    <Show when={enabled() && switches()}>
-      <SettingsSection
-        title={<Trans context="notification settings">Events</Trans>}
-      >
-        <For each={EVENT_NOTICE_KINDS}>
-          {(kind) => (
-            <SettingsRow
-              icon={<Icon name={ICONS[kind]} size={20} />}
-              title={<Title kind={kind} />}
-              description={<Description kind={kind} />}
-              onClick={() => void set(kind, !switches()![kind])}
-              control={(ids) => (
-                <Toggle
-                  checked={switches()![kind]}
-                  onChange={(value: boolean) => void set(kind, value)}
-                  aria-labelledby={ids.labelId}
-                  aria-describedby={ids.descriptionId}
-                  data-testid={`event-notices-${kind}`}
-                />
-              )}
-            />
-          )}
-        </For>
-        <Show when={error()}>
+    <Show when={enabled()}>
+      {/* a load that failed says so, with a way to try again */}
+      <Show when={switches.error}>
+        <SettingsSection
+          title={<Trans context="notification settings">Events</Trans>}
+        >
           <Problem role="alert">
-            <TranslatedError error={error()} />
+            <TranslatedError error={switches.error} />
           </Problem>
-        </Show>
-      </SettingsSection>
+          <Button
+            size="sm"
+            variant="tonal"
+            onPress={() => {
+              saved = undefined;
+              void refetch();
+            }}
+          >
+            <Trans>Try again</Trans>
+          </Button>
+        </SettingsSection>
+      </Show>
+      <Show when={!switches.error && switches()}>
+        <SettingsSection
+          title={<Trans context="notification settings">Events</Trans>}
+        >
+          <For each={EVENT_NOTICE_KINDS}>
+            {(kind) => (
+              <SettingsRow
+                icon={<Icon name={ICONS[kind]} size={20} />}
+                title={<Title kind={kind} />}
+                description={<Description kind={kind} />}
+                onClick={() => set(kind, !switches()![kind])}
+                control={(ids) => (
+                  <Toggle
+                    checked={switches()![kind]}
+                    onChange={(value: boolean) => set(kind, value)}
+                    aria-labelledby={ids.labelId}
+                    aria-describedby={ids.descriptionId}
+                    data-testid={`event-notices-${kind}`}
+                  />
+                )}
+              />
+            )}
+          </For>
+          <Show when={error()}>
+            <Problem role="alert">
+              <TranslatedError error={error()} />
+            </Problem>
+          </Show>
+        </SettingsSection>
+      </Show>
     </Show>
   );
 }

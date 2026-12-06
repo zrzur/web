@@ -143,9 +143,10 @@ export default function Native() {
     config().customFrame !== started.customFrame ||
     config().hardwareAcceleration !== started.hardwareAcceleration;
 
-  // the overlay is on unless the person turned it off (the app's default)
+  // the app's defaults: the overlay off until the person turns it on, and
+  // then only who is speaking unless they choose otherwise
   const isOn = (key: Switchable) =>
-    key === "overlay" ? config()[key] !== false : !!config()[key];
+    key === "overlaySpeakingOnly" ? config()[key] !== false : !!config()[key];
   const toggle = (key: Switchable) => () => set({ [key]: !isOn(key) });
 
   /** One setting with a switch, as on the other settings pages */

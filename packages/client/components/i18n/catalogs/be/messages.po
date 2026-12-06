@@ -25321,3 +25321,67 @@ msgstr ""
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Zrzur Desktop on {os}"
 msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr ""
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr ""
+
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Create polls"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Start a poll for others to vote on"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Manage events"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't start polls in this channel."
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "An answer with an emoji needs words too."
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Two answers say the same thing."
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr ""
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr ""

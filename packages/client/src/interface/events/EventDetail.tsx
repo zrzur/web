@@ -6,6 +6,7 @@ import {
   createEffect,
   createSignal,
   on,
+  onCleanup,
 } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
@@ -35,7 +36,13 @@ import { EventAnswer, SeatBar, seatState } from "./EventAnswer";
 import { JoinButton, eventPath } from "./EventCard";
 import { EventCover } from "./eventCovers";
 import { eventLink, eventPhase, eventWhen, startsIn } from "./eventFormat";
-import { eventIcs, icsFileName, linkBase, shareLink } from "./eventLinks";
+import {
+  eventAppOrigin,
+  eventIcs,
+  icsFileName,
+  linkBase,
+  shareLink,
+} from "./eventLinks";
 import { EventShare } from "./EventShare";
 import { EventStats } from "./EventStats";
 
@@ -66,6 +73,9 @@ export function EventDetail(props: Props) {
   const [error, setError] = createSignal<unknown>();
   const [busy, setBusy] = createSignal(false);
   const [copied, setCopied] = createSignal<"yes" | "failed">();
+  // one "Copied" at a time; a second press starts its own few seconds
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(copiedTimer));
   const [confirm, setConfirm] = createSignal<
     "cancel" | "series" | "delete" | "delete-series"
   >();
@@ -154,7 +164,7 @@ export function EventDetail(props: Props) {
   /** The link that opens this event: its share link when it has one */
   function linkOfEvent() {
     // the app address of this Zrzur, not the page the app happens to run on
-    const origin = client().configuration?.app || location.origin;
+    const origin = eventAppOrigin(client().configuration?.app, location.origin);
     return props.event.link
       ? shareLink(linkBase(origin), props.event.link)
       : eventLink(origin.replace(/\/$/, ""), props.server.id, props.event._id);
@@ -175,11 +185,29 @@ export function EventDetail(props: Props) {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 
-  function share() {
+  async function share() {
+    // an organiser shares the short link (zrzur.cc/e/…): the event gets
+    // one the first time it is shared; anyone else, or if that fails, the
+    // app's address of the event, which the chat shows as the event's card
+    if (!props.event.link && organiser() && props.event.status !== "Draft") {
+      try {
+        await client().serverEvents.setLink(
+          props.server.id,
+          props.event._id,
+          {},
+        );
+      } catch {
+        /* the long address still works */
+      }
+    }
     const url = linkOfEvent();
     const done = (state: "yes" | "failed") => {
       setCopied(state);
-      setTimeout(() => setCopied(undefined), state === "yes" ? 2000 : 6000);
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(
+        () => setCopied(undefined),
+        state === "yes" ? 2000 : 6000,
+      );
     };
     if (!navigator.clipboard) return done("failed");
     navigator.clipboard.writeText(url).then(
@@ -379,7 +407,7 @@ export function EventDetail(props: Props) {
                 ) : undefined
               }
               navigational
-              onClick={share}
+              onClick={() => void share()}
             />
             <Show when={upcoming()}>
               <SettingsRow
@@ -857,7 +885,11 @@ function People(props: {
     return list;
   };
 
+  // only the newest request fills the list: an older answer (another
+  // filter, another event) that comes late is dropped
+  let request = 0;
   async function load(more = false) {
+    const mine = ++request;
     setLoading(true);
     setError(undefined);
     try {
@@ -871,6 +903,7 @@ function People(props: {
           reason: reason().trim() || undefined,
         },
       );
+      if (mine !== request) return;
       setNeedsReason(false);
       const list = more ? [...people(), ...page.attendees] : page.attendees;
       // the waiting list reads in the order people joined it
@@ -883,6 +916,7 @@ function People(props: {
       );
       setNext(page.next ?? undefined);
     } catch (failure) {
+      if (mine !== request) return;
       if (errorType(failure) === "ServerEventReasonRequired") {
         setNeedsReason(true);
         setPeople([]);
@@ -890,7 +924,7 @@ function People(props: {
         setError(failure);
       }
     } finally {
-      setLoading(false);
+      if (mine === request) setLoading(false);
     }
   }
 

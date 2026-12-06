@@ -475,6 +475,14 @@ export function ChannelPermissionsEditor(props: Props) {
       },
     },
     {
+      key: "CreatePolls",
+      value: 2n ** 50n,
+      title: t`Create polls`,
+      description: {
+        Any: t`Start a poll for others to vote on`,
+      },
+    },
+    {
       key: "UseExternalEmojis",
       value: 2n ** 41n,
       title: t`Use emojis from other servers`,
@@ -603,6 +611,14 @@ export function ChannelPermissionsEditor(props: Props) {
       title: t`Manage soundboard`,
       description: {
         Server: t`Add and remove the server's sounds`,
+      },
+    },
+    {
+      key: "ManageEvents",
+      value: 2n ** 49n,
+      title: t`Manage events`,
+      description: {
+        Server: t`Plan events and change or cancel every event of the server`,
       },
     },
     {

@@ -63,10 +63,31 @@ export function MyEventsPage() {
   const [loaded, { refetch }] = createResource(
     () => (eventsEnabled(client()) ? "go" : undefined),
     async () => {
-      const mine = await client().serverEvents.fetchMine({ limit: 200 });
-      return mine.events.map((event) => event._id);
+      // what is coming up soon, and everything you answered however far
+      // ahead (the first list stops at the 200 soonest)
+      const from = new Date(Date.now() - 31 * 24 * 60 * 60_000);
+      const to = new Date(Date.now() + 366 * 24 * 60 * 60_000);
+      const [coming, answered] = await Promise.all([
+        client().serverEvents.fetchMine({ limit: 200 }),
+        client().serverEvents.fetchMine({
+          answer: "Any",
+          from: from.toISOString(),
+          to: to.toISOString(),
+          limit: 200,
+        }),
+      ]);
+      return [
+        ...new Set(
+          [...coming.events, ...answered.events].map((event) => event._id),
+        ),
+      ];
     },
   );
+  /** Upcoming events of your servers known without asking (made since) */
+  const known = () =>
+    client()
+      .servers.toList()
+      .flatMap((server) => client().serverEvents.forServer(server.id));
 
   /** Your part in an event, as it stands now (answers change while open) */
   const takingPart = (event: API.ServerEvent) => {
@@ -74,14 +95,21 @@ export function MyEventsPage() {
     return !!answer && answer.answer !== "NotGoing";
   };
   const events = () =>
-    (settled(loaded) ?? [])
+    [
+      ...new Set([
+        ...(settled(loaded) ?? []),
+        ...(settled(loaded) ? known().map((event) => event._id) : []),
+      ]),
+    ]
       .map((id) => client().serverEvents.get(id))
       .filter(
         (event): event is API.ServerEvent =>
           !!event &&
           (event.status === "Scheduled" || event.status === "Active") &&
           !!client().servers.get(event.server),
-      );
+      )
+      // soonest first, whichever list an event came from
+      .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
   const shown = () =>
     (which() === "mine" ? events().filter(takingPart) : events()).filter(found);
   const all = () =>
@@ -168,6 +196,7 @@ export function MyEventsPage() {
                     })
                   ).events
                 }
+                known={known}
                 filter={(event) =>
                   found(event) && !!client().servers.get(event.server)
                 }

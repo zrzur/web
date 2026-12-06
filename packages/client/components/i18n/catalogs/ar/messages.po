@@ -42124,3 +42124,67 @@ msgstr "لا يطلب زرزور كلمة مرور Discord أبدًا، ولا �
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Zrzur Desktop on {os}"
 msgstr "زرزور لسطح المكتب على {os}"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr "يمكن أن تبدأ الفعالية خلال سنة من الآن على الأكثر."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr "وقت الانتهاء مضى. اختر وقتاً لاحقاً."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr "اكتب عنواناً."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr "الرابط هنا يبدأ بـ http:// أو https://."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr "هذا الملف ليس صورة. اختر ملف PNG أو JPEG أو GIF أو WebP."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr "بدأت الفعالية، لذلك يبقى وقت البدء كما هو."
+
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "عرض الفعالية"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Create polls"
+msgstr "إنشاء استطلاعات"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Start a poll for others to vote on"
+msgstr "بدء استطلاع يصوّت عليه الآخرون"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Manage events"
+msgstr "إدارة الفعاليات"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr "تخطيط الفعاليات وتعديل أي فعالية في الخادم أو إلغاؤها"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't start polls in this channel."
+msgstr "لا يمكنك بدء استطلاعات في هذه القناة."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "الإجابة التي فيها رمز تعبيري تحتاج إلى نص أيضاً."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Two answers say the same thing."
+msgstr "هناك إجابتان متطابقتان."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr "الأكثر أصواتاً"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "لا يمكنك التصويت في هذه القناة"

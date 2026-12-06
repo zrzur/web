@@ -9,6 +9,7 @@ import {
   pollPercents,
   pollSummary,
   pollTotal,
+  pollWinners,
   pollsEnabled,
   toDataPoll,
   voteAction,
@@ -44,6 +45,26 @@ describe("draftProblem", () => {
       ...Array.from({ length: ANSWERS_MAX + 1 }, (_, i) => `${i}`),
     );
     expect(draftProblem("q", many)).toBe("answers");
+  });
+
+  it("names an answer with an emoji and no words, which would vanish", () => {
+    const list = [...answers("a", "b"), { key: "k9", text: " ", emoji: "🍕" }];
+    expect(draftProblem("q", list)).toBe("emoji-only");
+  });
+
+  it("refuses two answers that say the same thing", () => {
+    expect(draftProblem("q", answers("Pizza", " pizza "))).toBe("same");
+  });
+});
+
+describe("pollWinners", () => {
+  const poll = (...counts: number[]) => ({
+    answers: counts.map((count, id) => ({ id, text: `${id}`, count })),
+  });
+  it("marks the most votes, ties included, and nothing without a vote", () => {
+    expect(pollWinners(poll(1, 4, 2))).toEqual([1]);
+    expect(pollWinners(poll(3, 3, 0))).toEqual([0, 1]);
+    expect(pollWinners(poll(0, 0))).toEqual([]);
   });
 });
 

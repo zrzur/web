@@ -12,7 +12,7 @@ import { Button } from "@revolt/ui";
 import { hour12From } from "@revolt/ui/components/design/dateTime";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { eventTimes } from "./eventFormat";
+import { eventWhen } from "./eventFormat";
 import { isInvitationCode, isSharePath } from "./eventLinks";
 import { Ticket, TicketStub } from "./Ticket";
 
@@ -88,7 +88,9 @@ export function EventLinkPage() {
               <Line>
                 <Icon name="calendar" size={16} />
                 <time datetime={preview()!.starts_at}>
-                  {eventTimes(
+                  {/* the day and the time zone too: whoever opens a link
+                      may live elsewhere and see nothing else of the event */}
+                  {eventWhen(
                     preview()!,
                     i18n().locale ?? "en",
                     hour12From(timeLocale()[1].formats?.LT),
@@ -198,8 +200,7 @@ export function EventInvitationPage() {
               when={problem() === "member"}
               fallback={
                 <Trans>
-                  It ran out or was taken away. Ask the organiser for a new
-                  one.
+                  It ran out or was taken away. Ask the organiser for a new one.
                 </Trans>
               }
             >
@@ -253,7 +254,10 @@ const Body = styled("div", {
       overflowWrap: "anywhere",
       color: "var(--z-header-primary, var(--z-fg-primary))",
     },
-    _phone: { padding: "16px", "& h1": { fontSize: "18px", lineHeight: "26px" } },
+    _phone: {
+      padding: "16px",
+      "& h1": { fontSize: "18px", lineHeight: "26px" },
+    },
   },
 });
 

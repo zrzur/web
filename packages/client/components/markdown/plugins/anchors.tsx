@@ -7,13 +7,19 @@ import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useClient } from "@revolt/client";
 import { DefaultHost, useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { inAppPath, isOwnDomain, parseOwnLink } from "@revolt/modal/modals/ownLink";
+import {
+  inAppPath,
+  isOwnDomain,
+  parseOwnLink,
+} from "@revolt/modal/modals/ownLink";
 import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
 import { Invite } from "@revolt/ui/components/features/messaging/elements/Invite";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
+
+import { EventLinkCard } from "../../../src/interface/events/EventLinkCard";
 
 import {
   chat as MdChat,
@@ -110,7 +116,7 @@ export function RenderAnchor(
       return <span>{remoteProps.children}</span>;
     }
 
-    // Our own invite and bot links, in every form (zrzur.cc/{code},
+    // Our own invite, bot and event links, in every form (zrzur.cc/{code},
     // zrzur.cc/b/{id}, …/invite/{code}, …/bot/{id}): the server or bot card
     // only for a chat message that is nothing but the link; anywhere else
     // (a sentence, a list, a description or bio) a link that opens it in
@@ -129,6 +135,16 @@ export function RenderAnchor(
       if (plain && own.kind === "invite") return <Invite code={own.code} />;
       if (plain && own.kind === "bot") {
         return <BotInvite id={own.id} permissions={own.permissions} />;
+      }
+      if (plain && own.kind === "event") {
+        return (
+          <EventLinkCard
+            server={own.server}
+            id={own.id}
+            share={own.share}
+            path={own.path}
+          />
+        );
       }
       return (
         <LinkComponent
@@ -285,7 +301,9 @@ export function RenderAnchor(
     }
 
     // any other page of the app opens here
-    const appPath = inAppPath(url, { appOrigins: [instance.origin, window.location.origin] });
+    const appPath = inAppPath(url, {
+      appOrigins: [instance.origin, window.location.origin],
+    });
     if (appPath)
       return (
         <LinkComponent

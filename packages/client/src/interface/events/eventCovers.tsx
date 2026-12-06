@@ -144,7 +144,11 @@ export async function coverFile(kind: CoverKind): Promise<File> {
         0.92,
       ),
     );
-    return new File([blob], `event-cover-${kind}.webp`, { type: blob.type });
+    // a browser without WebP gives a PNG: the name says what it holds
+    const extension = blob.type === "image/webp" ? "webp" : "png";
+    return new File([blob], `event-cover-${kind}.${extension}`, {
+      type: blob.type || "image/png",
+    });
   } finally {
     URL.revokeObjectURL(source);
   }

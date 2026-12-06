@@ -497,12 +497,14 @@ export function MessageComposition(props: Props) {
     props.channel.announcement &&
     !props.channel.havePermission("ManageMessages");
 
-  // Polls: on for this server, and the person may post rich content here
+  // Polls: on for this server, the person may post rich content here, and
+  // the server lets them start polls (Create polls, a role's or a channel's)
   const canPoll = createMemo(
     () =>
       pollsEnabled(client()) &&
       props.channel.havePermission("SendMessage") &&
       props.channel.havePermission("SendEmbeds") &&
+      props.channel.havePermission("CreatePolls") &&
       !isTimedOut() &&
       !announcementOnly(),
   );

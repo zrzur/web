@@ -40236,3 +40236,67 @@ msgstr "Zrzur 绝不会索要你的 Discord 密码，也与 Discord 无关。"
 #: components/app/interface/settings/user/Sessions.tsx
 msgid "Zrzur Desktop on {os}"
 msgstr "Zrzur 桌面版（{os}）"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr "活动最晚可在一年后开始。"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr "结束时间已过。请选择更晚的时间。"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr "请填写标题。"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr "此处的链接须以 http:// 或 https:// 开头。"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr "此文件不是图片。请选择 PNG、JPEG、GIF 或 WebP 文件。"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr "活动已开始，开始时间保持不变。"
+
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "查看活动"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Create polls"
+msgstr "创建投票"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Start a poll for others to vote on"
+msgstr "发起供他人投票的投票"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Manage events"
+msgstr "管理活动"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr "策划活动，并修改或取消服务器的所有活动"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't start polls in this channel."
+msgstr "你不能在此频道发起投票。"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "带表情的答案也需要文字。"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Two answers say the same thing."
+msgstr "有两个答案相同。"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr "得票最多"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "你不能在此频道投票"
