@@ -69,6 +69,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - A link that points at this app's own address followed by a double slash now keeps the leaving-the-app warning.
 - The developer documentation site no longer forwards odd addresses to other sites.
 - A server's public page no longer shows "not found" for its correctly written address after someone asked for it in another letter case.
+- "Sign in with Zrzur" lists the bot's default permissions when the link has an empty permissions value, so what the page shows is what you approve.
 
 ### Fixed
 
