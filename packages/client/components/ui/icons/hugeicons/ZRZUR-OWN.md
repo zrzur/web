@@ -6,3 +6,4 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `ticket.svg`: a solid admission ticket with a notch on each side and a tear line of three cut-out dashes, for tickets (filled in every Appearance style).
 - `game-controller.svg`: a rounded gamepad with a cross pad and two buttons, for games.
 - `feather.svg`: a quill feather with its shaft and two barbs, for Zrzur's Feathers (server boosts).
+- `keyboard.svg`: a plain keyboard (two rows of keys and a space bar, no cable), for keyboard shortcuts; Hugeicons' keyboard has a cable on top that reads as a robot's antenna at 20 px.

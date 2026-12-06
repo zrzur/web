@@ -100,7 +100,8 @@ export const hugeiconsMap = {
   at: "AtIcon",
   envelope: "Mail01Icon",
   desktop: "LaptopIcon",
-  keyboard: "KeyboardIcon",
+  // keyboard: Zrzur's own drawing (hugeicons/ZRZUR-OWN.md); Hugeicons' has a
+  // cable on top that reads as a robot's antenna at 20 px
   "grid-nine": "Grid3x3Icon",
   list: "Menu01Icon",
   gif: "Gif01Icon",
