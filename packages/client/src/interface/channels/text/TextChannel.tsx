@@ -703,7 +703,10 @@ const Split = styled("div", {
   },
   variants: {
     // with a thread beside it: two cards with a gap between them
-    beside: { true: { gap: "8px" } },
+    // the gap between them in the app's darkest colour (the server rail)
+    beside: {
+      true: { gap: "8px", background: "var(--z-bg-rail, var(--z-bg-app))" },
+    },
   },
 });
 
@@ -719,9 +722,12 @@ const Column = styled("div", {
   variants: {
     beside: {
       true: {
-        borderRadius: "var(--z-radius-lg, 12px)",
-        border: "1px solid var(--z-border-subtle)",
+        // rounded only where it meets the thread, no outline
+        borderStartEndRadius: "var(--z-radius-lg, 12px)",
+        borderEndEndRadius: "var(--z-radius-lg, 12px)",
         overflow: "hidden",
+        // its own surface, so only the gap shows the dark colour
+        background: "var(--z-bg-shell, var(--z-bg-chat))",
       },
     },
   },
