@@ -4,6 +4,8 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.4.0] - 2026-12-06
+
 A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
 
 ### Added
@@ -69,11 +71,8 @@ A design pass over the whole app: one colour family for every box, settings in c
 
 ### Security
 
-- A link that points at this app's own address followed by a double slash now keeps the leaving-the-app warning.
-- The developer documentation site no longer forwards odd addresses to other sites.
-- A server's public page no longer shows "not found" for its correctly written address after someone asked for it in another letter case.
-- "Sign in with Zrzur" lists the bot's default permissions when the link has an empty permissions value, so what the page shows is what you approve.
-- A plugin the reviewers revoked or suspended now stops in an open app within minutes (or when you return to the tab), without a reload.
+- Several security fixes in the app, its links, the developer documentation, the server pages, the "Sign in with Zrzur" consent page and plugins. Details are shared privately with server operators.
+- Container images are published only from the main branch.
 
 ### Fixed
 
@@ -99,13 +98,13 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Event links: an event link sent alone in a message shows the event (day, title, status, server and place, View event) instead of a website preview; short `/e/` links and app links both count, and a gone event says so.
 - Polls: starting a poll needs the new Create polls permission (on for everyone by default, so nothing changes until a server turns it off; needs the server update that brings the permission). The permission editor lists Create polls and Manage events. A poll names its winning answers, keeps Arabic text right-to-left, says when you can't vote in the channel, and refuses an answer that is only an emoji or two answers that are the same.
 - Desktop overlay: off until you turn it on in settings, and then shows only who is speaking.
-### Fixed
-
 - Desktop overlay: it empties when the call's connection is lost, and a page that starts tells the app there is no call, so the overlay no longer keeps people after a reload.
-
-### Security
-
-- Container images are published only from the main branch.
+- The admin panel at `/admin` is closed to anyone who isn't staff: typing the address leads back to the app. When the panel can't reach the server it offers Try again, and its two-factor notice opens your account settings.
+- Dragging a channel no longer shows the built-in Text channels and Voice channels headings.
+- Volume sliders that go up to 300% mark where 100% is.
+- Friends: the search box matches the chat's search; on a narrow window it is a button beside the tabs, and the tabs always show whole.
+- Collection cards in Designs no longer show faces; the dock under them is darker.
+- Dates and times follow the chosen language even when the languages are switched quickly.
 
 ## [26.3.6] - 2026-12-04
 
@@ -1728,7 +1727,8 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
-[Unreleased]: https://github.com/zrzur/web/compare/v26.3.6...HEAD
+[Unreleased]: https://github.com/zrzur/web/compare/v26.4.0...HEAD
+[26.4.0]: https://github.com/zrzur/web/releases/tag/v26.4.0
 [26.3.6]: https://github.com/zrzur/web/releases/tag/v26.3.6
 [26.3.5]: https://github.com/zrzur/web/releases/tag/v26.3.5
 [26.3.4]: https://github.com/zrzur/web/releases/tag/v26.3.4
