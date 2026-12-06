@@ -924,10 +924,11 @@ export function createZrzurSemanticVariables(
       "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
     "--z-dock-lift": "none",
     "--z-dock-focus-lift": "0 0 0 1px var(--z-accent)",
-    // menus, sub-menus, tooltips, pickers and dialogs share one deep floating
-    // ink with a crisp border (it gives the app its
-    // weight; a lighter card-coloured float was tried and rejected)
-    "--z-bg-popover": "var(--z-bg-floating)",
+    // menus, sub-menus, tooltips, pickers and dropdowns wear the dialog's
+    // colour, so every small box that opens is one family with the windows
+    // (owner, 2026-12-06: "the Server info colour is the right one, make all
+    // of them that"); the crisp border and the lift still lift it off the page
+    "--z-bg-popover": "var(--z-dialog-bg, var(--z-bg-shell))",
     "--z-bg-modal": bgChat,
     "--z-bg-input": dark
       ? brandShell

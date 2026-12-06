@@ -145,15 +145,20 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
   it("floats menus, sub-menus, tooltips and dialogs on one navy sheet", () => {
     // owner palette 2026-11-01: menus and dialogs share #1F2130 with a
     // #2E3145 border (the flat rail ink read too dark); every floating
-    // surface shares it so a menu and its sub-menu always match
-    expect(tokens(true)["--z-bg-popover"]).toBe("var(--z-bg-floating)");
+    // surface shares it so a menu and its sub-menu always match. Owner,
+    // 2026-12-06: menus, tooltips and dropdowns take the dialogs' colour
+    expect(tokens(true)["--z-bg-popover"]).toBe(
+      "var(--z-dialog-bg, var(--z-bg-shell))",
+    );
     expect(tokens(true)["--z-bg-floating"]).toBe("#1F2130");
     expect(tokens(true)["--z-popover-border"]).toBe("#2E3145");
     expect(tokens(true)["--z-popover-bg"]).toBe(
       "var(--z-bg-popover, var(--z-bg-raised))",
     );
-    // light mode floats on white
-    expect(tokens(false)["--z-bg-popover"]).toBe("var(--z-bg-floating)");
+    // light mode: the dialogs' colour too
+    expect(tokens(false)["--z-bg-popover"]).toBe(
+      "var(--z-dialog-bg, var(--z-bg-shell))",
+    );
     expect(tokens(false)["--z-bg-floating"]).toBe("#FFFFFF");
   });
 

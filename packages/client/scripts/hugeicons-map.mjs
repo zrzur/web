@@ -192,7 +192,6 @@ export const hugeiconsMap = {
   robot: "RoboticIcon",
   coin: "Coins01Icon",
   calendar: "Calendar03Icon",
-  "chat-circle-dots": "BubbleChatPreviewIcon",
   "paint-brush": "PaintBrush01Icon",
   megaphone: "Megaphone01Icon",
   cpu: "CpuIcon",

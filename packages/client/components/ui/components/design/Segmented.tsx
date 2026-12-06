@@ -71,7 +71,9 @@ const Group = styled("div", {
   base: {
     display: "inline-flex",
     gap: "2px",
-    padding: "3px",
+    // the choice fills the frame: a 2 px rim all round, corners that follow
+    // the frame (owner, 2026-12-06: the pill did not fill its box)
+    padding: "2px",
     borderRadius: "10px",
     // a light tint of whatever it sits on, so it belongs to its card (owner,
     // 2026-12-06: the dark field-coloured track did not match the box
@@ -87,12 +89,12 @@ const Item = styled("button", {
     alignItems: "center",
     justifyContent: "center",
     gap: "6px",
-    height: "28px",
+    height: "30px",
     paddingInline: "12px",
     // short labels ("All") still make a full-size target on phones
     _phone: { minWidth: "44px" },
     border: "none",
-    borderRadius: "7px",
+    borderRadius: "8px",
     background: "transparent",
     color: "var(--z-fg-secondary)",
     fontSize: "13px",
