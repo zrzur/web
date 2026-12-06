@@ -622,6 +622,14 @@ export function ChannelPermissionsEditor(props: Props) {
       },
     },
     {
+      key: "ManageTournaments",
+      value: 2n ** 51n,
+      title: t`Manage tournaments`,
+      description: {
+        Server: t`Create, edit, seed and run tournaments, and approve or turn away players`,
+      },
+    },
+    {
       heading: t`Mentions`,
       key: "MentionEveryone",
       value: 2n ** 37n,
