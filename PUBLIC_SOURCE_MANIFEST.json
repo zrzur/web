@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "ae5a7e9938d00ff7c64922824f14278995d15ee82014c42e10a9c1e660c67c12",
-      "bytes": 270623,
+      "sha256": "865e874ec76d89147a9d461c18d81a3c10affab54910ff8e2e53216f7837ea08",
+      "bytes": 270908,
       "category": "public-documentation"
     },
     {
@@ -2362,8 +2362,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/account/UserSummary.tsx",
-      "sha256": "8d54a88a09a65abb1534e464b35ee4481657abaf4b0f5fc62d0d98397656874d",
-      "bytes": 4900,
+      "sha256": "5c63515dbdcbe2edc52f3418e0dbf9ab291afcb66ddf53ea1d4d003dfd67fb51",
+      "bytes": 5119,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5836,8 +5836,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/GiftPlus.tsx",
-      "sha256": "59b71a56d867b9f5f083053085615eee1c165f9a844b56f8e90dc2b3c1dee2be",
-      "bytes": 11046,
+      "sha256": "810ffa3d161bc87f123fc71d117c178ac02bba9c120a8bedcdfdebf0d785728c",
+      "bytes": 11288,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6058,14 +6058,14 @@
     },
     {
       "path": "packages/client/components/modal/modals/ServerEventEditor.dom.test.tsx",
-      "sha256": "af38ee030e4de4e5c0e94d606f4b444eb79eddad3c94cb1cb14449d64d495ab8",
-      "bytes": 11038,
+      "sha256": "b72a2b66aae103f0d0c74d8c1be205efe014c4a8407526cb9c3d89f8085f84cf",
+      "bytes": 11040,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/modal/modals/ServerEventEditor.tsx",
-      "sha256": "14b6ef98b86153c18984e2d5e4c12e7e6b8df97c4e95f1a2f8ca5362c86dc3a1",
-      "bytes": 42985,
+      "sha256": "1ab5af51e26660ad309235a789c4d41524a1f911884f7de58c04a62fc9f95da5",
+      "bytes": 43349,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6130,8 +6130,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SwitchAccounts.tsx",
-      "sha256": "84e50af7765c49099a1bec0d736fda4f016c6a14da9b0f00df63f8935e9f36af",
-      "bytes": 7608,
+      "sha256": "1591467b336e85bd2fc686cb62673af50950a8ddd0c1a063e361a19f625c4ca7",
+      "bytes": 8254,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7275,6 +7275,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/design/ChoiceCards.tsx",
+      "sha256": "443c1773a625e7e837f2659f99f5d986cc51eeb4b09a4e02e6d849b2cecabb45",
+      "bytes": 5244,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/ui/components/design/ColourPicker.tsx",
       "sha256": "b664223bb2e0d575fb892c64ee1e4675dbee0c58784b2708c9e40bb42483a486",
       "bytes": 5900,
@@ -7594,8 +7600,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/index.ts",
-      "sha256": "108782aa2bf9d532e4e4e7c62eac7fa2ccf5547c75a5442a16b673810b45b1c6",
-      "bytes": 2625,
+      "sha256": "4608ab7ce2f38b64263e4a93c0fa49d487f1678732b63a397fd07d3479dea9b0",
+      "bytes": 2670,
       "category": "product-source-or-build-manifest"
     },
     {
