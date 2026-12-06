@@ -40393,3 +40393,15 @@ msgstr "Aucun message récent dans ce fil."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "Lancé par <0>{0}</0>"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Gérer les comptes"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "Réglages du micro"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "Réglages du son"

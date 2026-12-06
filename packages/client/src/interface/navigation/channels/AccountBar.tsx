@@ -15,6 +15,9 @@ import { Portal } from "solid-js/web";
 import { openMentions } from "../MentionsPanel";
 import { UserMenu } from "../servers/UserMenu";
 import { pendingPresence } from "../servers/presenceUpdate";
+import { DeviceMenu } from "./DeviceMenu";
+import { withShortcut } from "./deviceChoices";
+import { shortcutText } from "./shortcutText";
 
 import { useLingui } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
@@ -196,83 +199,133 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
                 </MentionCount>
               </Show>
             </button>
-            <button
-              class={cx(controlButton(), touchHitArea)}
-              // off a call the two controls still need different names
-              aria-label={voice.unmuted() || offCall() ? t`Mute` : t`Unmute`}
-              aria-description={
-                offCall() ? t`Not connected to voice` : undefined
-              }
-              aria-pressed={offCall() ? undefined : !voice.unmuted()}
-              data-active={voice.unmuted() ? "true" : "false"}
-              data-danger={offCall() || voice.unmuted() ? "false" : "true"}
-              disabled={!voice.speakingPermission}
-              onClick={() => voice.toggleMute()}
+            <ControlGroup
               use:floating={{
-                tooltip: {
-                  placement: "top",
-                  content: offCall()
-                    ? t`Not connected to voice`
-                    : voice.speakingPermission
-                      ? voice.unmuted()
-                        ? t`Mute`
-                        : t`Unmute`
-                      : t`Missing permission`,
-                },
+                contextMenu: () => <DeviceMenu kind="audioinput" />,
               }}
             >
-              <Show
-                when={offCall() || voice.unmuted()}
-                fallback={<Icon name="microphone-slash" size={20} />}
+              <button
+                class={cx(controlButton(), touchHitArea)}
+                // off a call the two controls still need different names
+                aria-label={voice.unmuted() || offCall() ? t`Mute` : t`Unmute`}
+                aria-description={
+                  offCall() ? t`Not connected to voice` : undefined
+                }
+                aria-pressed={offCall() ? undefined : !voice.unmuted()}
+                data-active={voice.unmuted() ? "true" : "false"}
+                data-danger={offCall() || voice.unmuted() ? "false" : "true"}
+                disabled={!voice.speakingPermission}
+                onClick={() => voice.toggleMute()}
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: offCall()
+                      ? t`Not connected to voice`
+                      : voice.speakingPermission
+                        ? voice.unmuted()
+                          ? withShortcut(t`Mute`, shortcutText("toggle_mute"))
+                          : withShortcut(t`Unmute`, shortcutText("toggle_mute"))
+                        : t`Missing permission`,
+                  },
+                }}
               >
-                <Icon name="microphone" size={20} />
-              </Show>
-            </button>
+                <Show
+                  when={offCall() || voice.unmuted()}
+                  fallback={<Icon name="microphone-slash" size={20} />}
+                >
+                  <Icon name="microphone" size={20} />
+                </Show>
+              </button>
 
-            <button
-              class={cx(controlButton(), touchHitArea)}
-              aria-label={
-                voice.deafen() && !offCall() ? t`Undeafen` : t`Deafen`
-              }
-              aria-description={
-                offCall() ? t`Not connected to voice` : undefined
-              }
-              aria-pressed={
-                offCall()
-                  ? undefined
-                  : voice.deafen() || !voice.listenPermission
-              }
-              data-active={
-                voice.deafen() || !voice.listenPermission ? "false" : "true"
-              }
-              data-danger={
-                !offCall() && (voice.deafen() || !voice.listenPermission)
-                  ? "true"
-                  : "false"
-              }
-              disabled={!voice.listenPermission}
-              onClick={() => voice.toggleDeafen()}
+              <button
+                class={cx(chevronButton(), touchHitArea)}
+                aria-label={t`Microphone settings`}
+                aria-haspopup="menu"
+                data-device-chevron="audioinput"
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: t`Microphone settings`,
+                  },
+                  contextMenu: () => <DeviceMenu kind="audioinput" />,
+                  contextMenuHandler: "click",
+                }}
+              >
+                <Icon name="caret-up" size={12} />
+              </button>
+            </ControlGroup>
+
+            <ControlGroup
               use:floating={{
-                tooltip: {
-                  placement: "top",
-                  content: offCall()
-                    ? t`Not connected to voice`
-                    : voice.listenPermission
-                      ? voice.deafen()
-                        ? t`Undeafen`
-                        : t`Deafen`
-                      : t`Missing permission`,
-                },
+                contextMenu: () => <DeviceMenu kind="audiooutput" />,
               }}
             >
-              <Show
-                when={!offCall() && (voice.deafen() || !voice.listenPermission)}
-                fallback={<Icon name="headphones" size={20} />}
+              <button
+                class={cx(controlButton(), touchHitArea)}
+                aria-label={
+                  voice.deafen() && !offCall() ? t`Undeafen` : t`Deafen`
+                }
+                aria-description={
+                  offCall() ? t`Not connected to voice` : undefined
+                }
+                aria-pressed={
+                  offCall()
+                    ? undefined
+                    : voice.deafen() || !voice.listenPermission
+                }
+                data-active={
+                  voice.deafen() || !voice.listenPermission ? "false" : "true"
+                }
+                data-danger={
+                  !offCall() && (voice.deafen() || !voice.listenPermission)
+                    ? "true"
+                    : "false"
+                }
+                disabled={!voice.listenPermission}
+                onClick={() => voice.toggleDeafen()}
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: offCall()
+                      ? t`Not connected to voice`
+                      : voice.listenPermission
+                        ? voice.deafen()
+                          ? withShortcut(
+                              t`Undeafen`,
+                              shortcutText("toggle_deafen"),
+                            )
+                          : withShortcut(
+                              t`Deafen`,
+                              shortcutText("toggle_deafen"),
+                            )
+                        : t`Missing permission`,
+                  },
+                }}
               >
-                <Icon name="headphones-slash" size={20} />
-              </Show>
-            </button>
+                <Show
+                  when={
+                    !offCall() && (voice.deafen() || !voice.listenPermission)
+                  }
+                  fallback={<Icon name="headphones" size={20} />}
+                >
+                  <Icon name="headphones-slash" size={20} />
+                </Show>
+              </button>
 
+              <button
+                class={cx(chevronButton(), touchHitArea)}
+                aria-label={t`Sound settings`}
+                aria-haspopup="menu"
+                data-device-chevron="audiooutput"
+                use:floating={{
+                  tooltip: { placement: "top", content: t`Sound settings` },
+                  contextMenu: () => <DeviceMenu kind="audiooutput" />,
+                  contextMenuHandler: "click",
+                }}
+              >
+                <Icon name="caret-up" size={12} />
+              </button>
+            </ControlGroup>
             <button
               class={cx(controlButton(), touchHitArea)}
               aria-label={t`User settings`}
@@ -1046,6 +1099,36 @@ const Controls = styled("div", {
     alignItems: "center",
     gap: "2px",
     flexShrink: 0,
+  },
+});
+
+/** A button with the small arrow beside it that opens its menu */
+const ControlGroup = styled("div", {
+  base: { display: "flex", alignItems: "center" },
+});
+
+/** The small arrow beside the microphone and headphones */
+const chevronButton = cva({
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "16px",
+    height: "32px",
+    marginInlineStart: "-4px",
+    padding: 0,
+    border: "none",
+    borderRadius: "6px",
+    background: "transparent",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "currentColor",
+    cursor: "pointer",
+    transition: "background-color 0.12s ease, color 0.12s ease",
+    _hover: {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    },
+    _focusVisible: { outline: "none", boxShadow: "var(--z-focus-ring)" },
   },
 });
 

@@ -42249,3 +42249,15 @@ msgstr "لا توجد رسائل حديثة في هذا الخيط."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "Started by <0>{0}</0>"
 msgstr "بدأه <0>{0}</0>"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "إدارة الحسابات"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "إعدادات الميكروفون"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "إعدادات الصوت"

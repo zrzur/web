@@ -52,7 +52,7 @@ function onMenuKeyDown(e: KeyboardEvent) {
   const menu = e.currentTarget as HTMLElement;
   const items = [
     ...menu.querySelectorAll<HTMLElement>(
-      "[role='menuitem']:not([aria-disabled='true']), input, select",
+      "[role='menuitem']:not([aria-disabled='true']), [role='menuitemradio']:not([aria-disabled='true']), input, select",
     ),
   ];
   if (!items.length) return;
