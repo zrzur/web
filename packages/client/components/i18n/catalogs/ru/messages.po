@@ -40397,3 +40397,11 @@ msgstr "Начал(а) <0>{0}</0>"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Manage accounts"
 msgstr "Управление аккаунтами"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "Настройки микрофона"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "Настройки звука"

@@ -42056,3 +42056,11 @@ msgstr "Gestartet von <0>{0}</0>"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Manage accounts"
 msgstr "Konten verwalten"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "Mikrofon-Einstellungen"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "Klang-Einstellungen"

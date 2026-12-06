@@ -40397,3 +40397,11 @@ msgstr "由 <0>{0}</0> 发起"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Manage accounts"
 msgstr "管理账号"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "麦克风设置"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "声音设置"
