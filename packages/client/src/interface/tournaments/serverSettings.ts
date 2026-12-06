@@ -182,14 +182,20 @@ function ask(client: Client, serverId: string) {
   listen(client);
   if (asked.has(serverId)) return;
   asked.add(serverId);
-  client.api
-    .raw<{ tournaments?: unknown; perks?: unknown }>(
+  const id = encodeURIComponent(serverId);
+  Promise.all([
+    client.api.raw<{ tournaments?: unknown; perks?: unknown }>(
       "get",
-      `/servers/${encodeURIComponent(serverId)}`,
-    )
-    .then((server) => {
+      `/servers/${id}`,
+    ),
+    // the perks have their own route; an older server has none (no locks)
+    client.api
+      .raw<unknown>("get", `/servers/${id}/perks`)
+      .catch(() => undefined),
+  ])
+    .then(([server, perks]) => {
       keepSettings(serverId, settingsOf(server?.tournaments));
-      keepPerks(serverId, perksOf(server?.perks));
+      keepPerks(serverId, perksOf(perks ?? server?.perks));
     })
     .catch(() => asked.delete(serverId));
 }

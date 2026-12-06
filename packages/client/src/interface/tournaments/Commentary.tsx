@@ -19,9 +19,14 @@ import type { Tournament } from "./tournamentApi";
  */
 export function commentaryLive(tournament: Tournament, match?: string) {
   const commentary = tournament.commentary;
-  if (!commentary?.enabled || !commentary.channel) return false;
+  if (!commentary?.enabled || !commentaryChannel(tournament)) return false;
   if (tournament.status !== "Running") return false;
   return match === undefined || commentary.match === match;
+}
+
+/** The commentary voice room, while it exists */
+export function commentaryChannel(tournament: Tournament) {
+  return tournament.commentary_channel ?? tournament.commentary?.channel;
 }
 
 /** Whether the room has no seat left for one more listener */
@@ -51,10 +56,10 @@ export function CommentaryBadge(props: {
   const voice = useVoice();
   const navigate = useNavigate();
 
-  const channel = () =>
-    props.tournament.commentary?.channel
-      ? client().channels.get(props.tournament.commentary.channel)
-      : undefined;
+  const channel = () => {
+    const id = commentaryChannel(props.tournament);
+    return id ? client().channels.get(id) : undefined;
+  };
   const listening = () => !!channel() && voice.channel()?.id === channel()!.id;
   const full = () =>
     !listening() &&

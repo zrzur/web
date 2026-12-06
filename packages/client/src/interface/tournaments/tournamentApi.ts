@@ -102,6 +102,8 @@ export type Tournament = {
   room_category?: string | null;
   /** The commentary room: an Arabic live broadcast of the tournament */
   commentary?: TournamentCommentary | null;
+  /** The commentary voice room, while it exists */
+  commentary_channel?: string | null;
   created_at?: Stamp;
   updated_at?: Stamp;
   /** Entries with a place (from the tournament view or Discover) */
@@ -109,6 +111,8 @@ export type Tournament = {
   /** Discover: the server it runs in, when the answer carries it */
   server_name?: string;
   server_icon?: FileLike | null;
+  /** Discover: shown first (the server's level includes it) */
+  featured?: boolean;
 };
 
 /**
@@ -556,6 +560,7 @@ export function discoverItemOf(item: unknown): Tournament {
       ...(record.tournament as Tournament),
       server_name: record.server_name as string | undefined,
       server_icon: record.server_icon as FileLike | undefined,
+      featured: record.featured === true,
       participant_count: record.registered as number | undefined,
     };
   }

@@ -18,10 +18,19 @@ import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 
-import { Message as MessageInterface } from "@zrzur/sdk/solid";
+import {
+  type TextSystemMessage,
+  Message as MessageInterface,
+} from "@zrzur/sdk/solid";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
+
+import { Icon } from "@revolt/ui/icons/Icon";
 import { decodeTime } from "ulid";
+import {
+  tournamentKindOf,
+  TournamentSystemMessage,
+} from "../../../../../src/interface/tournaments/TournamentSystemMessage";
 
 import { useClient } from "@revolt/client";
 import { isOnlyGifLink, isOnlyMediaLink } from "@revolt/common/lib/gifs";
@@ -143,6 +152,14 @@ export function Message(props: Props) {
   const state = useState();
   const { t } = useLingui();
   const client = useClient();
+
+  // tournament kinds the SDK does not know yet (it turns them into text)
+  const tournamentKind = () => {
+    const system = props.message.systemMessage;
+    return system?.type === "text"
+      ? tournamentKindOf((system as TextSystemMessage).content)
+      : undefined;
+  };
 
   const [isHovering, setIsHovering] = createSignal(false);
   const [reactPicker, setReactPicker] = createSignal<MediaPickerProps>();
@@ -475,15 +492,34 @@ export function Message(props: Props) {
         }
         infoMatch={
           <Match when={props.message.systemMessage}>
-            <SystemMessageIcon
-              systemMessage={props.message.systemMessage!}
-              createdAt={props.message.createdAt}
-              isServer={!!props.message.server}
-            />
+            <Show
+              when={!tournamentKind()}
+              fallback={
+                <TournamentIcon>
+                  <Icon name="trophy" size={16} />
+                </TournamentIcon>
+              }
+            >
+              <SystemMessageIcon
+                systemMessage={props.message.systemMessage!}
+                createdAt={props.message.createdAt}
+                isServer={!!props.message.server}
+              />
+            </Show>
           </Match>
         }
       >
-        <Show when={props.message.systemMessage}>
+        <Show when={tournamentKind()}>
+          {(kind) => (
+            <TournamentSystemMessage
+              kind={kind()}
+              channelId={props.message.channelId}
+              messageId={props.message.id}
+              serverId={props.message.server?.id}
+            />
+          )}
+        </Show>
+        <Show when={props.message.systemMessage && !tournamentKind()}>
           <SystemMessage
             systemMessage={props.message.systemMessage!}
             menuGenerator={(user) =>
@@ -578,6 +614,14 @@ export function Message(props: Props) {
 /**
  * New user indicator
  */
+const TournamentIcon = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "center",
+    "--z-icon-color": "var(--z-fg-secondary)",
+  },
+});
+
 const NewUser = styled("div", {
   base: {
     fill: "var(--md-sys-color-primary)",
