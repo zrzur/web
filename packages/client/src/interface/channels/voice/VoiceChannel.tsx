@@ -171,12 +171,12 @@ const Split = styled("div", {
 });
 
 /**
- * The call's own colour: the app's darkest ink lifted a step and a little
- * more of its navy, so it stays in the palette, sits darker than the chat
- * beside it and the gap around the cards still shows
+ * The call's own colour: our dark chat surface sunk most of the way to the
+ * rail (the app's darkest), a shade above it so the gap around the cards
+ * still shows
  */
 const CALL_BG =
-  "oklch(from var(--z-bg-rail, var(--z-bg-app)) calc(l + 0.025) calc(c + 0.02) h)";
+  "color-mix(in srgb, var(--z-bg-shell, var(--z-bg-chat)) 30%, var(--z-bg-rail, var(--z-bg-app)))";
 
 /** The room: its header over the call, one surface (no header box) */
 const Column = styled("div", {
