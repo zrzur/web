@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "2e866519266e522636d05b1784220ed9ffd606c2bfbda7a688cb6db1324a7134",
-      "bytes": 275617,
+      "sha256": "5c5a75756e122752c7bbba7f97a34a47ab45977dda166beb3296e05284446cd4",
+      "bytes": 275683,
       "category": "public-documentation"
     },
     {
@@ -6712,8 +6712,8 @@
     },
     {
       "path": "packages/client/components/rtc/moderation.ts",
-      "sha256": "8ae353610b8ae5dee0ca4580d865a2a2c8700a0ffdbe89a480728cba592b8883",
-      "bytes": 3959,
+      "sha256": "82825b69a5246b278b677c3fe3a97270dd0929030d80feb3ef979dc4b5588845",
+      "bytes": 3957,
       "category": "product-source-or-build-manifest"
     },
     {
