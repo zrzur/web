@@ -16,6 +16,7 @@ import { styled } from "styled-system/jsx";
 
 import { Column, Dialog, DialogProps, IconButton, Text } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
+import { useStillMotion } from "@revolt/ui/motion";
 
 import { MessageContextMenu } from "@revolt/app";
 import { Modals } from "../types";
@@ -24,6 +25,7 @@ export function ImageViewerModal(
   props: DialogProps & Modals & { type: "image_viewer" },
 ) {
   const [ref, setRef] = createSignal<HTMLElement>();
+  const still = useStillMotion();
 
   let panzoom: PanzoomObject;
 
@@ -99,11 +101,11 @@ export function ImageViewerModal(
                 paddingLeft: "calc(20px + var(--z-safe-left))",
                 paddingRight: "calc(20px + var(--z-safe-right))",
               })}
-              initial={{ opacity: 0, scale: 1.1 }}
+              initial={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1 }}
+              exit={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
               transition={{
-                duration: 0.3,
+                duration: still() ? 0 : 0.3,
                 easing: [0.17, 0.67, 0.58, 0.98],
               }}
             >

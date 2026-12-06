@@ -121,6 +121,17 @@ mdui-circular-progress {
   }
 }
 
+/* ... and the same when Reduce motion is on in the app's own settings
+   (LoadTheme.tsx sets the attribute) */
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* Dialog surface consistency when CSS vars lag */
 .z-dialog .dialog,
 .dialog.z-dialog {

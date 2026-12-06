@@ -42,6 +42,7 @@ vi.mock("@revolt/ui/motion", async () => {
   const { Show } = await import("solid-js");
   return {
     useMotion: () => ({ play: () => Promise.resolve(), duration: () => 0 }),
+    useStillMotion: () => () => true,
     MotionPresence: (props: any) => (
       <Show when={props.when}>
         {typeof props.children === "function"

@@ -10,6 +10,7 @@ import {
 import { useState } from "@revolt/state";
 import { DialogProps } from "@revolt/ui";
 import { SlideDrawer } from "@revolt/ui/components/navigation/SlideDrawer";
+import { useStillMotion } from "@revolt/ui/motion";
 
 import { backCloses } from "@revolt/common/lib/backCloses";
 import { Modals } from "../types";
@@ -21,6 +22,8 @@ export function SettingsModal(
   props: DialogProps & Modals & { type: "settings" },
 ) {
   const { setDiagDrawer } = useState();
+  // the in-app Animations setting and Reduce motion (it zoomed anyway)
+  const still = useStillMotion();
   // phones: Back closes the settings; it used to leave the page under them
   backCloses(
     () => !!props.show,
@@ -57,11 +60,11 @@ export function SettingsModal(
             <Motion.div
               ref={rootRef}
               class={settingsOverlay}
-              initial={{ opacity: 0, scale: 1.1 }}
+              initial={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1 }}
+              exit={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
               transition={{
-                duration: 0.3,
+                duration: still() ? 0 : 0.3,
                 easing: [0.17, 0.67, 0.58, 0.98],
               }}
             >

@@ -194,6 +194,17 @@ function settle(animation: Animation) {
 }
 
 /**
+ * Whether movement should stay still: the in-app Animations setting is off
+ * (or auto on a low-power device) or Reduce motion is on. For the few places
+ * that animate with solid-motionone instead of playMotion (design audit #4:
+ * they zoomed and slid whatever the settings said).
+ */
+export function useStillMotion() {
+  const state = useState();
+  return () => !state.motion.active || state.motion.reduced;
+}
+
+/**
  * Animation helpers bound to the app's motion settings
  */
 export function useMotion() {

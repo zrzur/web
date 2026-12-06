@@ -15,6 +15,7 @@ import { styled } from "styled-system/jsx";
 
 import { iconSize, symbolSize, Text } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { useStillMotion } from "@revolt/ui/motion";
 
 import Breakpoint from "../../common/Breakpoint";
 
@@ -301,6 +302,7 @@ export function ContextMenuSubMenu(
   },
 ) {
   const [anchor, setAnchor] = createSignal<HTMLDivElement>();
+  const still = useStillMotion();
   const [ref, setRef] = createSignal<HTMLDivElement>();
 
   const [show, setShow] = createSignal<"hide" | "show" | boolean>(false);
@@ -403,10 +405,10 @@ export function ContextMenuSubMenu(
                 left: `${position.x ?? 0}px`,
                 "z-index": 1000,
               }}
-              initial={{ opacity: 0, x: -4 }}
+              initial={still() ? { opacity: 0 } : { opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.12, easing: "ease-out" }}
+              transition={{ duration: still() ? 0 : 0.12, easing: "ease-out" }}
               onMouseLeave={() =>
                 setShow((show) => (show === true ? false : show))
               }

@@ -72,6 +72,15 @@ export function LoadTheme() {
       document.body.style.setProperty(key, value);
   });
 
+  // Reduce motion chosen in the app (not only in the system): the same
+  // instant finish for every CSS animation and transition (zrzur-controls.css)
+  createEffect(() => {
+    document.documentElement.toggleAttribute(
+      "data-reduce-motion",
+      state.motion.reduced,
+    );
+  });
+
   // the reading aids of a theme such as High Contrast
   createEffect(() => {
     const css = themeAccessibilityCss(state.theme.activeTheme);
