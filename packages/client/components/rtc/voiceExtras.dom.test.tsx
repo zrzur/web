@@ -9,6 +9,7 @@ vi.mock("./soundboardPlayer", () => ({
     play = play;
     stopAll = stopAll;
     forget = forget;
+    release = vi.fn();
   },
   soundGain: (own: number, listener: number) => (own / 100) * listener,
   soundUrl: (media: string, id: string) => `${media}/sounds/${id}/original`,

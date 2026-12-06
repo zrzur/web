@@ -42266,19 +42266,19 @@ msgid "Your own camera is sent smaller."
 msgstr "تُرسَل كاميراك بحجم أصغر."
 #: src/interface/admin/serverMore.tsx
 msgid "This server has no invites."
-msgstr "لا توجد دعوات لهذا الخادم."
+msgstr "لا توجد دعوات لهذا السيرفر."
 
 #: src/interface/admin/serverMore.tsx
 msgid "No reports about this server."
-msgstr "لا توجد بلاغات عن هذا الخادم."
+msgstr "لا توجد بلاغات عن هذا السيرفر."
 
 #: src/interface/admin/serverMore.tsx
 msgid "Servers they own"
-msgstr "الخوادم التي يملكها"
+msgstr "السيرفرات التي يملكها"
 
 #: src/interface/admin/serverMore.tsx
 msgid "Other servers they are in"
-msgstr "خوادم أخرى هو عضو فيها"
+msgstr "سيرفرات أخرى هو عضو فيها"
 
 #: src/interface/admin/serverMore.tsx
 msgid "Bots they own"
@@ -42286,7 +42286,7 @@ msgstr "البوتات التي يملكها"
 
 #: src/interface/admin/serverMore.tsx
 msgid "Servers and bots"
-msgstr "الخوادم والبوتات"
+msgstr "السيرفرات والبوتات"
 
 #: src/interface/admin/serverMore.tsx
 msgid "Not listed"
@@ -42294,7 +42294,7 @@ msgstr "غير مُدرج"
 
 #: src/interface/admin/serverMore.tsx
 msgid "An ordinary server"
-msgstr "خادم عادي"
+msgstr "سيرفر عادي"
 
 #: src/interface/admin/serverMore.tsx
 msgid "Thread"
