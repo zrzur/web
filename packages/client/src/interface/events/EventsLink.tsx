@@ -42,8 +42,8 @@ export function serverEventsOn(
  * "Events" row at the top of a server's channel list, with the number of
  * events coming up, and the "Happening now" banner under it while one
  * runs; only in a server whose managers turned events on. Ctrl+Shift+9
- * opens the events while the server is open (not while typing or with a
- * dialog open).
+ * opens the events while the server is open, also from the message box
+ * (not with a dialog open).
  */
 export function EventsLink(props: { server: Server }) {
   const { t } = useLingui();

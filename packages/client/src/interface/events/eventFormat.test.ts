@@ -147,8 +147,8 @@ describe("event times", () => {
     expect(eventKey({ ...plain, code: "KeyG", repeat: true })).toBeUndefined();
   });
 
-  it("stays out of text fields and open dialogs", () => {
-    expect(eventsShortcutAllowed(true, false)).toBe(false);
+  it("works from the message box but stays out of open dialogs", () => {
+    expect(eventsShortcutAllowed(true, false)).toBe(true);
     expect(eventsShortcutAllowed(false, true)).toBe(false);
     expect(eventsShortcutAllowed(false, false)).toBe(true);
   });

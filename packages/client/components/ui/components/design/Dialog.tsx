@@ -258,6 +258,31 @@ export function Dialog(props: Props) {
         e.preventDefault();
         e.stopPropagation();
         props.onClose();
+      } else if (
+        e.key === "Enter" &&
+        !e.repeat &&
+        !e.shiftKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        document.activeElement === dialogElement
+      ) {
+        // a question with nothing to type ("Delete message?"): Enter
+        // answers with the main button, the last one (owner, 2026-12-06:
+        // the keys must work everywhere). A focused field or button keeps
+        // its own Enter.
+        const main = Array.from(
+          dialogElement?.querySelectorAll<HTMLButtonElement>(
+            "[data-dialog-actions] button",
+          ) ?? [],
+        )
+          .filter((b) => !b.disabled && b.getClientRects().length > 0)
+          .pop();
+        if (main) {
+          e.preventDefault();
+          e.stopPropagation();
+          main.click();
+        }
       } else if (e.key === "Tab") {
         const elements = focusable();
         const first = elements[0];

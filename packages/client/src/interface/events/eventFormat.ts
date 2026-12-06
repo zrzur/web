@@ -201,7 +201,13 @@ export function eventKey(
   return undefined;
 }
 
-/** The shortcut leaves text fields and open dialogs alone */
-export function eventsShortcutAllowed(typing: boolean, modalOpen: boolean) {
-  return !typing && !modalOpen;
+/**
+ * The shortcut works in the message box too (it types nothing, and the box
+ * has the focus nearly always: owner, 2026-12-06, "every shortcut must
+ * work"), but leaves open dialogs alone
+ * @param _typing Whether a text field has the focus (no longer stops it)
+ * @param modalOpen Whether a dialog is open
+ */
+export function eventsShortcutAllowed(_typing: boolean, modalOpen: boolean) {
+  return !modalOpen;
 }
