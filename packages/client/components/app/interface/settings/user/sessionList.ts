@@ -68,6 +68,7 @@ const BROWSERS: Record<string, string> = {
   vivaldi: "Vivaldi",
   brave: "Brave",
   electron: "Zrzur",
+  "zrzur-desktop": "Zrzur Desktop",
 };
 
 const SYSTEMS: Record<string, string> = {

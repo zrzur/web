@@ -121,6 +121,8 @@ function SessionName(props: { name?: string }) {
     const device = sessionDevice(props.name ?? "");
     if (!device) return props.name ?? "";
     const { browser: name, os } = device;
+    // signed in from the desktop app (DESKTOP_DEVICE)
+    if (name === "Zrzur Desktop") return t`Zrzur Desktop on ${os}`;
     return t`Zrzur for Web (${name} on ${os})`;
   };
   return <bdi>{label()}</bdi>;

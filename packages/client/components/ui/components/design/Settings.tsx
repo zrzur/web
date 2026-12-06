@@ -218,11 +218,13 @@ const Choice = styled("label", {
     _motionReduce: { transition: "none" },
     _hover: { background: "var(--z-nav-hover)" },
 
-    // the current choice is raised, never tinted (brand.md §6); the radio's
-    // own colour says which
+    // the current choice has the accent rim and a breath of it inside, as
+    // ChoiceCards: the lighter raised box stood out of the dark page
+    // (owner, 2026-12-06: one design for every choice)
     "&[data-checked='true']": {
-      borderColor: "var(--z-border-strong)",
-      background: "var(--z-nav-selected)",
+      borderColor: "var(--z-accent)",
+      background:
+        "color-mix(in srgb, var(--z-accent) 7%, var(--z-card-bg, var(--z-box-bg)))",
     },
     "&:has(input:focus-visible)": {
       outline: "2px solid var(--z-focus)",

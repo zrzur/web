@@ -297,7 +297,11 @@ export default function InsightsPage(props: { server: Server }) {
                           <Line>
                             <span>
                               {number().format(index() + 1)}.{" "}
-                              {channelName(row.channel)}
+                              {/* isolated in the page's direction: an
+                                  Arabic name keeps its # in front */}
+                              <span style={{ "unicode-bidi": "isolate" }}>
+                                {channelName(row.channel)}
+                              </span>
                             </span>
                             <strong>{maybe(row.messages)}</strong>
                           </Line>

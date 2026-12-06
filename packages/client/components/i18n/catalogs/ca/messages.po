@@ -25318,3 +25318,7 @@ msgstr ""
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
 msgstr ""
+
+#: components/app/interface/settings/user/Sessions.tsx
+msgid "Zrzur Desktop on {os}"
+msgstr ""

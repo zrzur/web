@@ -40232,3 +40232,7 @@ msgstr "Сообщения, участники, боты, эмодзи и фай
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
 msgstr "Zrzur никогда не просит пароль от Discord и не связан с Discord."
+
+#: components/app/interface/settings/user/Sessions.tsx
+msgid "Zrzur Desktop on {os}"
+msgstr "Zrzur Desktop на {os}"

@@ -40232,3 +40232,7 @@ msgstr "消息、成员、机器人、表情和文件。"
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
 msgstr "Zrzur 绝不会索要你的 Discord 密码，也与 Discord 无关。"
+
+#: components/app/interface/settings/user/Sessions.tsx
+msgid "Zrzur Desktop on {os}"
+msgstr "Zrzur 桌面版（{os}）"

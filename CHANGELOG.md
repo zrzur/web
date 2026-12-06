@@ -33,7 +33,11 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The boxes inside windows (delete, reminders, interests, add a bot) are the same box as in the invite window. Cancel in the reminder window is a plain button.
 - The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.
 - A hovered message and its toolbar share one colour; the search field wears the message box's colour.
-- One Report button everywhere (Discover, a server's page, a bot's page, designs, the gallery): a flag and a word in a light frame, red on hover.
+- One Report button everywhere (Discover, a server's page, a bot's page, designs, the gallery): a flag and a word without a frame, red on hover.
+- The Ad label on Discover is one small pill; it opens "Why am I seeing this?" itself, without a ? beside it.
+- The desktop app's sign-ins are listed as "Zrzur Desktop on Windows" under Sessions, not as a web browser.
+- A chosen card (Access, Overview) has the accent rim on the box colour instead of a lavender fill.
+- Insights: an Arabic channel name keeps its # in front.
 - The gift window: the search and the friend list share one box of the window's colour, friends are separated by space and a hairline, and the chosen friend has the accent rim and a filled check.
 - Make your server: fewer words; the choices are the app's boxes; "copy a Discord server" is one quiet row with its own picture. The Discord copy window says what comes over and what stays behind in one line each.
 - The Designs page loads about three times faster and scrolls without stutter: tiles measure themselves together with the page's layout instead of one by one, and the large profile cards in the gallery are drawn as they come near the screen or while the page is idle.

@@ -122,19 +122,21 @@ export function AdLabel(props: { kind?: "servers" | "bots"; name?: string }) {
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <Tag>
-        <AdWord />
-      </Tag>
+      {/* the word itself opens the note: no "?" beside it (owner,
+          2026-12-06); the question stays in its name and tip */}
       <WhyButton
         ref={button}
         type="button"
         data-testid="ad-why"
-        aria-label={t`Why am I seeing this?`}
+        title={t`Why am I seeing this?`}
         aria-expanded={open()}
         aria-controls={noteId}
         onClick={toggle}
       >
-        <span aria-hidden="true">?</span>
+        <AdWord />
+        <Hidden>
+          <Trans>Why am I seeing this?</Trans>
+        </Hidden>
       </WhyButton>
       <Show when={open() && pos()}>
         <Portal>
@@ -169,47 +171,52 @@ export function AdLabel(props: { kind?: "servers" | "bots"; name?: string }) {
 }
 
 const Wrap = styled("span", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "4px",
-    height: "24px",
-    borderRadius: "999px",
-    _phone: { height: "28px" },
-    // solid, so the word reaches AA over any banner artwork
-    background: "var(--dz-surface-solid, var(--z-bg-raised))",
-    border: "1px solid var(--z-border-strong, var(--dz-edge))",
-    color: "var(--z-fg-primary)",
-    paddingInlineStart: "8px",
-  },
+  base: { display: "inline-flex", alignItems: "center" },
 });
 
-const Tag = styled("span", {
-  base: { fontSize: "12px", fontWeight: 700, lineHeight: 1 },
-});
-
+/** "Ad" in the same pill as the tier beside it, and the way to the note */
 const WhyButton = styled("button", {
   base: {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    width: "24px",
     height: "24px",
-    border: "none",
+    paddingInline: "8px",
     borderRadius: "999px",
-    background: "transparent",
-    color: "var(--z-fg-secondary)",
+    // the same plate as the tier pill beside it (Cards Pill)
+    background: "var(--dz-glass, var(--z-bg-raised))",
+    border: "1px solid var(--dz-edge)",
+    color: "var(--z-fg-primary)",
     font: "inherit",
     fontSize: "12px",
     fontWeight: 700,
+    lineHeight: 1,
     cursor: "pointer",
-    _hover: { color: "var(--z-fg-primary)" },
+    _hover: {
+      background:
+        "color-mix(in srgb, var(--z-fg-primary) 10%, var(--dz-glass, var(--z-bg-raised)))",
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "1px",
     },
-    // phones: a 44 px tap target (phone rules) on the same small chip
-    _phone: { width: "44px", height: "44px", marginBlock: "-8px" },
+    position: "relative",
+    // phones: a 44 px tap area round the small pill
+    _phone: {
+      "&::after": { content: "''", position: "absolute", inset: "-10px -4px" },
+    },
+  },
+});
+
+/** read out, not drawn */
+const Hidden = styled("span", {
+  base: {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    overflow: "hidden",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
   },
 });
 
