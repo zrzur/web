@@ -338,8 +338,11 @@ export const ServerSidebar = (props: Props) => {
   const noOrdering = () => !props.server.havePermission("ManageChannel");
 
   const [list, setList] = createSignal<HTMLDivElement>();
-  /** A channel is being dragged: the empty Text and Voice groups show */
-  const [dragging, setDragging] = createSignal(false);
+  /**
+   * A channel is being dragged, and of which kind: the server's own empty
+   * group for that kind shows (a text channel never shows the voice one)
+   */
+  const [dragging, setDragging] = createSignal<"text" | "voice">();
 
   const storedCategoryIds = () =>
     (props.server.categories ?? []).map((category) => category.id);
@@ -401,7 +404,8 @@ export const ServerSidebar = (props: Props) => {
   const sidebarDrag = createSidebarDrag({
     root: list,
     enabled: canReorder,
-    onActive: (kind) => setDragging(kind === "channel"),
+    onActive: (kind, channel) =>
+      setDragging(kind === "channel" ? channel : undefined),
     onDrop: drop,
   });
   onCleanup(() => sidebarDrag.dispose());
@@ -749,7 +753,7 @@ function Category(
     category: CategoryData;
     channelId: string | undefined;
     noOrdering: Accessor<boolean>;
-    dragging: Accessor<boolean>;
+    dragging: Accessor<"text" | "voice" | undefined>;
   } & Pick<Props, "menuGenerator">,
 ) {
   const state = useState();
@@ -800,9 +804,11 @@ function Category(
   // The server's own Text or Voice group with nothing in it stays out of sight
   // until a drag needs it. Create channel is still on every category, in the
   // menu of this list and in Server settings.
+  const dropFits = () =>
+    !!props.channelType && props.dragging() === props.channelType.toLowerCase();
   const hidden = () =>
     !!props.channelType &&
-    !props.dragging() &&
+    !dropFits() &&
     !props.category.channels.some((channel) =>
       props.channelType === "Voice" ? channel.isVoice : !channel.isVoice,
     );
@@ -854,9 +860,9 @@ function Category(
       <Show
         when={
           props.channelType
-            ? // only while a channel is dragged: somewhere to drop it out
-              // of its category
-              props.dragging()
+            ? // only while a channel of this kind is dragged: somewhere to
+              // drop it out of its category
+              dropFits()
             : props.category.id !== "default"
         }
       >

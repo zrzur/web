@@ -1689,7 +1689,7 @@ const Words = styled("nav", {
       font: "inherit",
       // the size of a section title, not of the page title: at 22 px the
       // words took three heavy rows (owner test, 2026-12-06)
-      fontSize: "17px",
+      fontSize: "18px",
       lineHeight: "24px",
       fontWeight: 600,
       textDecoration: "none",
