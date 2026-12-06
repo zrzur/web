@@ -124,7 +124,10 @@ describe("the call's connection details", () => {
     expect(text("server")).toBe("Frankfurt (fra)");
     expect(text("ping")).toBe("42 ms");
     expect(text("transport")).toBe("UDP");
-    expect(text("level")).toBe("Good");
+    const level = document.querySelector("[data-testid=level]");
+    expect(level?.getAttribute("data-level")).toBe("good");
+    expect(level?.getAttribute("aria-label")).toBe("Good");
+    expect(level?.textContent).toBe("");
     expect(text("since")).toBe("1:05");
 
     await vi.advanceTimersByTimeAsync(1000);

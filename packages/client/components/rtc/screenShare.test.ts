@@ -74,17 +74,23 @@ describe("screenShareQualities", () => {
     expect(screenShareQualities(plus)["720p30"]!.contentHint).toBe("motion");
   });
 
-  it("gives weak viewers smaller layers below every quality", () => {
-    const q = screenShareQualities(plus);
-    expect(q["720p30"]!.layers.map((l) => l.height)).toEqual([360]);
-    expect(q["1080p60"]!.layers.map((l) => l.height)).toEqual([360, 720]);
-    for (const quality of Object.values(q))
-      for (const layer of quality.layers) {
-        expect(layer.width).toBeLessThan(quality.width);
-        expect(layer.encoding.maxBitrate).toBeLessThan(
-          quality.encoding.maxBitrate,
-        );
-      }
+  it("offers 1080p at 120 FPS where the server's level allows 120", () => {
+    const level3 = screenShareQualities({
+      resolution: [1920, 1080],
+      framerate: 120,
+    });
+    expect(Object.keys(level3)).toEqual([
+      "720p30",
+      "1080p30",
+      "1080p60",
+      "1080p120",
+    ]);
+    expect(level3["1080p120"]!.encoding).toEqual({
+      maxBitrate: 12_000_000,
+      maxFramerate: 120,
+    });
+    expect(level3["1080p120"]!.frameRate).toBe(120);
+    expect(screenShareQualities(plus)["1080p120"]).toBeUndefined();
   });
 
   it("never offers more than the plan allows", () => {
@@ -112,6 +118,10 @@ describe("resolveQuality", () => {
     expect(resolveQuality(screenShareQualities(plus), "1080p60").name).toBe(
       "1080p60",
     );
+    // 120 chosen on a level 3 server, shared later where 60 is the most
+    expect(resolveQuality(screenShareQualities(plus), "1080p120").name).toBe(
+      "1080p60",
+    );
   });
 });
 
@@ -127,8 +137,8 @@ describe("capture and publish options", () => {
     });
     expect(publishOptions(high)).toEqual({
       screenShareEncoding: { maxBitrate: 5_000_000, maxFramerate: 30 },
-      simulcast: true,
-      screenShareSimulcastLayers: high.layers,
+      // one layer: viewers are never moved down to a smaller copy
+      simulcast: false,
       degradationPreference: "maintain-framerate",
     });
   });

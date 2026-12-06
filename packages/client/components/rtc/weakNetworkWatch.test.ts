@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   DEFAULT_WEAK_NETWORK,
@@ -7,6 +7,7 @@ import {
 } from "./weakNetwork";
 import {
   type Reading,
+  applyVideoPlan,
   emptyReading,
   readReport,
   sampleFrom,
@@ -141,5 +142,63 @@ describe("a clean call over time", () => {
       before = now;
       expect(state.level).toBe("good");
     }
+  });
+});
+
+describe("a weak connection and screen shares", () => {
+  it("lowers cameras but never a screen share, sent or received", async () => {
+    const video = (source: string) => ({
+      kind: "video",
+      source,
+      isSubscribed: true,
+      setEnabled: vi.fn(),
+      setVideoQuality: vi.fn(),
+    });
+    const own = (source: string) => ({
+      kind: "video",
+      source,
+      track: {
+        pauseUpstream: vi.fn(async () => {}),
+        resumeUpstream: vi.fn(async () => {}),
+        setPublishingQuality: vi.fn(),
+      },
+    });
+    const camera = video("camera");
+    const share = video("screen_share");
+    const myCamera = own("camera");
+    const myShare = own("screen_share");
+    const room = {
+      remoteParticipants: new Map([
+        [
+          "a",
+          {
+            trackPublications: new Map([
+              ["1", camera],
+              ["2", share],
+            ]),
+          },
+        ],
+      ]),
+      localParticipant: {
+        trackPublications: new Map([
+          ["3", myCamera],
+          ["4", myShare],
+        ]),
+      },
+    };
+    applyVideoPlan(
+      room as never,
+      {
+        remoteVideo: "off",
+        ownVideo: "paused",
+      } as never,
+    );
+    await Promise.resolve();
+    expect(camera.setEnabled).toHaveBeenCalledWith(false);
+    expect(myCamera.track.pauseUpstream).toHaveBeenCalled();
+    expect(share.setEnabled).not.toHaveBeenCalled();
+    expect(share.setVideoQuality).not.toHaveBeenCalled();
+    expect(myShare.track.pauseUpstream).not.toHaveBeenCalled();
+    expect(myShare.track.setPublishingQuality).not.toHaveBeenCalled();
   });
 });

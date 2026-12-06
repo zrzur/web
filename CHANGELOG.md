@@ -23,6 +23,8 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Keys in games: one short line per setting, the privacy note at the top, an hourglass for the release delay.
 - Your room (temporary voice rooms): the limit, Locked and Hidden in one box, each row with its icon in the same place.
 - Offline: only "Zrzur is reconnecting…" with a turning ring in the title bar; no panel.
+- Screen sharing keeps the quality you picked: a weak connection no longer lowers or pauses a screen share, sent or watched, and viewers get the one picture the sharer sends. Servers at level 3 can share at 1080p and 120 FPS. A weak connection may make a share stutter instead of shrinking it.
+- Connection details: three signal bars beside the title instead of a coloured "Good" pill.
 - Icons: one style across the settings; message icons no longer look like an eye; a new keyboard drawing.
 - Segmented choices fill their frame; key chips have no box inside a box.
 - Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
