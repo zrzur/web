@@ -155,13 +155,16 @@ const Panel = styled("section", {
     minHeight: 0,
     width: "var(--z-wide-sidebar, min(380px, 100%))",
     background: "var(--z-bg-shell)",
-    borderInlineStart: "1px solid var(--z-border-subtle)",
-    // narrow layouts: the whole width, in place of the call; no stray line
-    // down its side
+    // desktop: a card of its own beside the room, rounded only where it
+    // meets it (VoiceChannel)
+    borderStartStartRadius: "var(--z-radius-lg, 12px)",
+    borderEndStartRadius: "var(--z-radius-lg, 12px)",
+    overflow: "hidden",
+    // narrow layouts: the whole width, in place of the call
     "&[data-full]": {
       flexGrow: 1,
       width: "100%",
-      borderInlineStart: "none",
+      borderRadius: 0,
     },
   },
 });
@@ -172,8 +175,9 @@ const Top = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "10px",
-    minHeight: "48px",
-    paddingBlock: "6px",
+    // level with the room's header beside it (Header)
+    height: "var(--z-header-height, 56px)",
+    boxSizing: "border-box",
     paddingInline: "16px 8px",
     borderBottom: "1px solid var(--z-border-subtle)",
     color: "var(--z-fg-primary)",

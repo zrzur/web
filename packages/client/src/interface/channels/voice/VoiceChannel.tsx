@@ -106,37 +106,88 @@ export function VoiceChannel(props: ChannelPageProps) {
     );
   });
 
+  // desktop: the chat is a card of its own beside the call, from the top
+  const chatBeside = () => wide() && chatOpen();
+
   return (
-    <>
-      <Show
-        when={phoneCall()}
-        fallback={
-          <Header placement="primary">
-            <ChannelHeader channel={props.channel} roomChat={roomChat} />
-          </Header>
-        }
-      >
-        <CallTop {...props} onChat={() => setChatOpen(true)} />
+    <Split beside={chatBeside()}>
+      <Column beside={chatBeside()}>
+        <Show
+          when={phoneCall()}
+          fallback={
+            <Header placement="primary">
+              <ChannelHeader channel={props.channel} roomChat={roomChat} />
+            </Header>
+          }
+        >
+          <CallTop {...props} onChat={() => setChatOpen(true)} />
+        </Show>
+        <Row>
+          <Show when={!chatFull()}>
+            <Stage data-voice-stage={props.channel.id}>
+              <Show when={inThisCall()} fallback={<Unavailable {...props} />}>
+                <VoiceChannelCallCardMount channel={props.channel} stage />
+              </Show>
+            </Stage>
+          </Show>
+          <Show when={chatFull()}>
+            <VoiceRoomChat
+              channel={props.channel}
+              full
+              onClose={() => setChatOpen(false)}
+            />
+          </Show>
+        </Row>
+      </Column>
+      <Show when={chatBeside()}>
+        <VoiceRoomChat
+          channel={props.channel}
+          full={false}
+          onClose={() => setChatOpen(false)}
+        />
       </Show>
-      <Row>
-        <Show when={!chatFull()}>
-          <Stage data-voice-stage={props.channel.id}>
-            <Show when={inThisCall()} fallback={<Unavailable {...props} />}>
-              <VoiceChannelCallCardMount channel={props.channel} stage />
-            </Show>
-          </Stage>
-        </Show>
-        <Show when={chatOpen()}>
-          <VoiceRoomChat
-            channel={props.channel}
-            full={chatFull()}
-            onClose={() => setChatOpen(false)}
-          />
-        </Show>
-      </Row>
-    </>
+    </Split>
   );
 }
+
+/** The room and, on desktop, its chat beside it */
+const Split = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "row",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+  },
+  variants: {
+    // two cards, the gap between them in the app's darkest colour
+    beside: {
+      true: { gap: "8px", background: "var(--z-bg-rail, var(--z-bg-app))" },
+    },
+  },
+});
+
+/** The room: its header over the call */
+const Column = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+  },
+  variants: {
+    beside: {
+      true: {
+        // rounded only where it meets the chat, its own surface
+        borderStartEndRadius: "var(--z-radius-lg, 12px)",
+        borderEndEndRadius: "var(--z-radius-lg, 12px)",
+        overflow: "hidden",
+        background: "var(--z-bg-shell, var(--z-bg-chat))",
+      },
+    },
+  },
+});
 
 /**
  * Phones, in the call: back to the channel list, the room's name, then the
