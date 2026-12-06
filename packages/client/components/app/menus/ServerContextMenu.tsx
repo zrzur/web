@@ -544,20 +544,22 @@ export function ServerContextMenu(props: {
           <Trans>Open server settings</Trans>
         </ContextMenuButton>
       </Show>
-      <Show
-        when={
-          permissionInviteOthers() ||
-          permissionEditIdentity() ||
-          permissionServerSettings()
-        }
-      >
-        <ContextMenuDivider />
-      </Show>
-
-      <ContextMenuButton icon={MdReport} onClick={report} destructive>
-        <Trans>Report server</Trans>
-      </ContextMenuButton>
+      {/* the owner neither reports nor leaves their own server (it used to
+          offer "Report server" to the owner) */}
       <Show when={!props.server.owner?.self}>
+        <Show
+          when={
+            permissionInviteOthers() ||
+            permissionEditIdentity() ||
+            permissionServerSettings()
+          }
+        >
+          <ContextMenuDivider />
+        </Show>
+
+        <ContextMenuButton icon={MdReport} onClick={report} destructive>
+          <Trans>Report server</Trans>
+        </ContextMenuButton>
         <ContextMenuButton icon={MdLogout} onClick={leave} destructive>
           <Trans>Leave server</Trans>
         </ContextMenuButton>
