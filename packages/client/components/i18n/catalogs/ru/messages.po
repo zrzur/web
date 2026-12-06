@@ -800,7 +800,7 @@ msgstr ""
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "У {0} теперь есть Zrzur Feather. Пользователь увидит вашу заметку в своих подписках."
+msgstr "У {0} теперь есть Zrzur Plus. Пользователь увидит вашу заметку в своих подписках."
 
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
@@ -1200,12 +1200,12 @@ msgstr "{0} не сможет взаимодействовать с сервер
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "Крылья: {0} · ещё {1} до уровня {2}"
+msgstr "Перья: {0} · ещё {1} до уровня {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "Крылья: {0} · достигнут высший уровень"
+msgstr "Перья: {0} · достигнут высший уровень"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1337,7 +1337,7 @@ msgstr "{count} мес."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "Крылья: {count}, {name}"
+msgstr "Перья: {count}, {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
@@ -5563,7 +5563,7 @@ msgstr "Загрузки побольше, трансляции получше �
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "Загрузки побольше, сообщения подлиннее, более чёткие трансляции и бесплатное Крыло — за {0} в месяц."
+msgstr "Загрузки побольше, сообщения подлиннее, более чёткие трансляции и бесплатное Перо — за {0} в месяц."
 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
@@ -5866,7 +5866,7 @@ msgstr "Боты этого делать не могут."
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "У ботов не может быть Feather."
+msgstr "У ботов не может быть Plus."
 
 #: components/modal/modals/billingErrors.ts
 #~ msgid "Bots can't have Plus."
@@ -6449,7 +6449,7 @@ msgstr "Отмена в любой момент"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "Отменить можно в любой момент в разделе «Настройки» → «Подписки». Feather сохраняется до конца оплаченного месяца."
+msgstr "Отменить можно в любой момент в разделе «Настройки» → «Подписки». Plus сохраняется до конца оплаченного месяца."
 
 #: components/modal/modals/PlusCheckout.tsx
 #~ msgid "Cancel any time in Settings, Subscriptions. You keep Plus until the end of the month you paid for."
@@ -6465,7 +6465,7 @@ msgstr "Отменить событие"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "Отменить Feather"
+msgstr "Отменить Plus"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -6544,7 +6544,7 @@ msgstr "Отменено, действует до {date}"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "Отменено. Feather сохраняется до {0}."
+msgstr "Отменено. Plus сохраняется до {0}."
 
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
@@ -11135,7 +11135,7 @@ msgstr "Каждая страница настроек при открытии."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Каждое Крыло повышает уровень сервера. Переносите их когда угодно; они уходят с сервера вместе с вами."
+msgstr "Каждое Перо повышает уровень сервера. Переносите их когда угодно; они уходят с сервера вместе с вами."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -12310,20 +12310,20 @@ msgstr "Избранное"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
-msgstr "Feather"
+msgstr "Plus"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "Значок Feather"
+msgstr "Значок Plus"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "С Feather идёт бесплатное Крыло"
+msgstr "С Plus идёт бесплатное Перо"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "Подарок Feather для {name} на {0} мес."
+msgstr "Подарок Plus для {name} на {0} мес."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #~ msgid "Feather renewal, {name}"
@@ -13211,7 +13211,7 @@ msgstr "Из {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "От {0} Крыльев"
+msgstr "От {0} Перьев"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -13436,7 +13436,7 @@ msgstr "События шлюза"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "Подарено Крыльев"
+msgstr "Подарено Перьев"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -13516,7 +13516,7 @@ msgstr ""
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "Получить Feather за {0}/мес."
+msgstr "Получить Plus за {0}/мес."
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -13551,7 +13551,7 @@ msgstr "Скачайте приложение для Windows, macOS и Linux, ч
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "Получить Zrzur Feather"
+msgstr "Получить Zrzur Plus"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -13609,11 +13609,11 @@ msgstr "GIF пока недоступны"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "Подарить Feather другу"
+msgstr "Подарить Plus другу"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "Подарите Feather другу: один платёж, сразу на его аккаунт, с вашей запиской. 1 месяц, 3 месяца или год."
+msgstr "Подарите Plus другу: один платёж, сразу на его аккаунт, с вашей запиской. 1 месяц, 3 месяца или год."
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -13641,7 +13641,7 @@ msgstr "Подарок отправлен"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "Подаренный Feather действует до {date}"
+msgstr "Подаренный Plus действует до {date}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Gifted Plus, ends on {date}"
@@ -13693,7 +13693,7 @@ msgstr ""
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "Подарить Крыло"
+msgstr "Подарить Перо"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -13775,12 +13775,12 @@ msgstr ""
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "Подарить Крыло"
+msgstr "Подарить Перо"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Подарить Крылья"
+msgstr "Подарить Перья"
 
 #: components/modal/modals/SuperchargeServer.tsx
 #~ msgid "Give your free feather"
@@ -13788,7 +13788,7 @@ msgstr "Подарить Крылья"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "Подарить своё бесплатное Крыло"
+msgstr "Подарить своё бесплатное Перо"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15236,11 +15236,11 @@ msgstr ""
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "Включённые Крылья"
+msgstr "Включённые Перья"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "Входит в Feather"
+msgstr "Входит в Plus"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #~ msgid "Included with Plus"
@@ -16070,7 +16070,7 @@ msgstr "Хранить зашифрованные записи"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "Сохранить Feather"
+msgstr "Сохранить Plus"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -18233,7 +18233,7 @@ msgstr ""
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Участники дарят серверу Крылья. Чем больше Крыльев, тем выше уровни и их преимущества для всех."
+msgstr "Участники дарят серверу Перья. Чем больше Перьев, тем выше уровни и их преимущества для всех."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -19001,7 +19001,7 @@ msgstr "Вверх"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "Переместить крыло"
+msgstr "Переместить перо"
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Moves, allowed"
@@ -20665,7 +20665,7 @@ msgstr "Вебхуков пока нет."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "Крыльев пока нет"
+msgstr "Перьев пока нет"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -21698,7 +21698,7 @@ msgstr ""
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "Один платёж, сразу на их учётную запись, с вашим сообщением. Если у человека уже есть Feather, время добавится."
+msgstr "Один платёж, сразу на их учётную запись, с вашим сообщением. Если у человека уже есть Plus, время добавится."
 
 #: components/modal/modals/GiftPlus.tsx
 #~ msgid "One payment, straight onto their account, with a note from you. If they already have Plus, the time is added on."
@@ -22194,7 +22194,7 @@ msgstr "Открыть настройки категории"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Откройте меню сервера и выберите «Подарить Крылья». Каждое стоит {0} в месяц."
+msgstr "Откройте меню сервера и выберите «Подарить Перья». Каждое стоит {0} в месяц."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -23193,7 +23193,7 @@ msgstr "Платёж прошёл, но это уже невозможно бы�
 
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Payments and Feather"
-msgstr "Платежи и Feather"
+msgstr "Платежи и Plus"
 
 #: src/interface/Friends.tsx
 msgid "Pending"
@@ -24917,7 +24917,7 @@ msgstr "Лимиты запросов"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "Достигните уровня {0}, чтобы открыть ({1} Крыльев)"
+msgstr "Достигните уровня {0}, чтобы открыть ({1} Перьев)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -27915,7 +27915,7 @@ msgstr ""
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "Посмотреть Feather"
+msgstr "Посмотреть Plus"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -28973,7 +28973,7 @@ msgstr "Показать код"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "Показывать значок Feather"
+msgstr "Показывать значок Plus"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -30079,7 +30079,7 @@ msgstr "Включить камеру"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "Подключить Feather"
+msgstr "Подключить Plus"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -30794,7 +30794,7 @@ msgstr "Сторонник"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "Поддерживает Zrzur активной подпиской Feather."
+msgstr "Поддерживает Zrzur активной подпиской Plus."
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Supports Zrzur with an active Plus subscription."
@@ -32070,11 +32070,11 @@ msgstr "Не удалось загрузить события."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "Значок Feather рядом с вашим именем в профиле."
+msgstr "Значок Plus рядом с вашим именем в профиле."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "Лаунж Feather в Zrzur HQ"
+msgstr "Лаунж Plus в Zrzur HQ"
 
 #: src/interface/designs/FrameGuide.tsx
 msgid "The file"
@@ -32665,7 +32665,7 @@ msgstr "На звуковой панели уже есть звуки: {0}. Сн
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "Звуковая панель заполнена. Удалите звук или добавьте серверу Крылья, чтобы было больше места."
+msgstr "Звуковая панель заполнена. Удалите звук или добавьте серверу Перья, чтобы было больше места."
 
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
 msgid "The sounds could not load. Close them and open them again."
@@ -33814,7 +33814,7 @@ msgstr ""
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "Уровень этого сервера: {0}, Крыльев: {1}."
+msgstr "Уровень этого сервера: {0}, Перьев: {1}."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -33849,7 +33849,7 @@ msgstr ""
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "Для собственной ссылки этому серверу нужен более высокий уровень Крыльев."
+msgstr "Для собственной ссылки этому серверу нужен более высокий уровень Перьев."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -37678,18 +37678,18 @@ msgstr "Окна, которые открываются поверх прило�
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "Крыло, {name}"
+msgstr "Перо, {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Wings"
-msgstr "Крылья"
+msgstr "Перья"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Крылья"
+msgstr "Перья"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings & perks"
@@ -37698,7 +37698,7 @@ msgstr "Крылья"
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "Крылья для {0}"
+msgstr "Перья для {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -37707,16 +37707,16 @@ msgstr "Крылья для {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "Уровень Крыльев: {0}"
+msgstr "Уровень Перьев: {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "Продление Крыльев, {name}"
+msgstr "Продление Перьев, {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Крылья: {0}"
+msgstr "Перья: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Winner's Cup"
@@ -38468,7 +38468,7 @@ msgstr "У вас нет разрешения делать это."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "У вас нет Feather"
+msgstr "У вас нет Plus"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -38548,7 +38548,7 @@ msgstr ""
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "У вас столько Крыльев, сколько может быть у одного участника."
+msgstr "У вас столько Перьев, сколько может быть у одного участника."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -38584,7 +38584,7 @@ msgstr ""
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "У вас есть Zrzur Feather"
+msgstr "У вас есть Zrzur Plus"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "You have Zrzur Plus"
@@ -38919,7 +38919,7 @@ msgstr "Вы отправили слишком много запросов в д
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "Вы использовали все свои Крылья. Можно подарить до {max}."
+msgstr "Вы использовали все свои Перья. Можно подарить до {max}."
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -39248,7 +39248,7 @@ msgstr "Ваши интересы"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "Ваш последний платёж не прошёл. Обновите способ оплаты; Feather действует до {0}, пока платёж повторяется."
+msgstr "Ваш последний платёж не прошёл. Обновите способ оплаты; Plus действует до {0}, пока платёж повторяется."
 
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
@@ -39721,16 +39721,16 @@ msgstr "Zrzur рисует собственную строку заголовк�
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "Zrzur Feather"
+msgstr "Zrzur Plus"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "Zrzur Feather, ежемесячно"
+msgstr "Zrzur Plus, ежемесячно"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "Zrzur Feather, ежемесячное продление"
+msgstr "Zrzur Plus, ежемесячное продление"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."

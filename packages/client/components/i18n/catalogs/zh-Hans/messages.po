@@ -800,7 +800,7 @@ msgstr ""
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "{0} 现在拥有 Zrzur Feather，对方会在订阅页面看到你的留言。"
+msgstr "{0} 现在拥有 Zrzur Plus，对方会在订阅页面看到你的留言。"
 
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
@@ -5866,7 +5866,7 @@ msgstr "机器人无法执行此操作。"
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "机器人不能拥有 Feather。"
+msgstr "机器人不能拥有 Plus。"
 
 #: components/modal/modals/billingErrors.ts
 #~ msgid "Bots can't have Plus."
@@ -6449,7 +6449,7 @@ msgstr "可随时取消"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "可随时在“设置”的“订阅”中取消。你可以继续享有 Feather，直到已付费月份结束。"
+msgstr "可随时在“设置”的“订阅”中取消。你可以继续享有 Plus，直到已付费月份结束。"
 
 #: components/modal/modals/PlusCheckout.tsx
 #~ msgid "Cancel any time in Settings, Subscriptions. You keep Plus until the end of the month you paid for."
@@ -6465,7 +6465,7 @@ msgstr "取消活动"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "取消 Feather"
+msgstr "取消 Plus"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -6544,7 +6544,7 @@ msgstr "已取消，于 {date} 结束"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "已取消。你可以继续享有 Feather，直到 {0}。"
+msgstr "已取消。你可以继续享有 Plus，直到 {0}。"
 
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
@@ -12310,20 +12310,20 @@ msgstr "收藏"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
-msgstr "Feather"
+msgstr "Plus"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "Feather 徽章"
+msgstr "Plus 徽章"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "Feather 附赠一个免费羽翼"
+msgstr "Plus 附赠一个免费羽翼"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "赠送给 {name} 的 Feather，{0} 个月"
+msgstr "赠送给 {name} 的 Plus，{0} 个月"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #~ msgid "Feather renewal, {name}"
@@ -13516,7 +13516,7 @@ msgstr ""
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "以每月 {0} 获取 Feather"
+msgstr "以每月 {0} 获取 Plus"
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -13551,7 +13551,7 @@ msgstr "获取适用于 Windows、macOS 和 Linux 的桌面应用，让你的对
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "获取 Zrzur Feather"
+msgstr "获取 Zrzur Plus"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -13609,11 +13609,11 @@ msgstr "暂不支持 GIF"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "送好友一份 Feather"
+msgstr "送好友一份 Plus"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "送好友一份 Feather：一次付款，直接发放到对方账号，并附上你的留言。可选 1 个月、3 个月或一年。"
+msgstr "送好友一份 Plus：一次付款，直接发放到对方账号，并附上你的留言。可选 1 个月、3 个月或一年。"
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -13641,7 +13641,7 @@ msgstr "礼物已发送"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "赠送的 Feather，{date} 结束"
+msgstr "赠送的 Plus，{date} 结束"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Gifted Plus, ends on {date}"
@@ -15240,7 +15240,7 @@ msgstr "包含的羽翼"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "Feather 已包含"
+msgstr "Plus 已包含"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #~ msgid "Included with Plus"
@@ -16070,7 +16070,7 @@ msgstr "保留加密的聊天记录"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "保留 Feather"
+msgstr "保留 Plus"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -21698,7 +21698,7 @@ msgstr ""
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "一次付款，直接发放到对方账号，并附上你的留言。如果对方已有 Feather，则会顺延时间。"
+msgstr "一次付款，直接发放到对方账号，并附上你的留言。如果对方已有 Plus，则会顺延时间。"
 
 #: components/modal/modals/GiftPlus.tsx
 #~ msgid "One payment, straight onto their account, with a note from you. If they already have Plus, the time is added on."
@@ -23193,7 +23193,7 @@ msgstr "付款已成功，但已无法再送达，因此已退款。"
 
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Payments and Feather"
-msgstr "付款与 Feather"
+msgstr "付款与 Plus"
 
 #: src/interface/Friends.tsx
 msgid "Pending"
@@ -27915,7 +27915,7 @@ msgstr ""
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "了解 Feather"
+msgstr "了解 Plus"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -28973,7 +28973,7 @@ msgstr "显示代码"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "显示 Feather 徽章"
+msgstr "显示 Plus 徽章"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -30079,7 +30079,7 @@ msgstr "开启摄像头"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "开始使用 Feather"
+msgstr "开始使用 Plus"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -30794,7 +30794,7 @@ msgstr "支持者"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "通过有效的 Feather 订阅支持 Zrzur。"
+msgstr "通过有效的 Plus 订阅支持 Zrzur。"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Supports Zrzur with an active Plus subscription."
@@ -32070,11 +32070,11 @@ msgstr "无法加载活动。"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "你个人资料中名字旁边的 Feather 徽章。"
+msgstr "你个人资料中名字旁边的 Plus 徽章。"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "Zrzur HQ 中的 Feather 休息室"
+msgstr "Zrzur HQ 中的 Plus 休息室"
 
 #: src/interface/designs/FrameGuide.tsx
 msgid "The file"
@@ -38468,7 +38468,7 @@ msgstr "你无权执行此操作。"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "你没有 Feather"
+msgstr "你没有 Plus"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -38584,7 +38584,7 @@ msgstr ""
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "你拥有 Zrzur Feather"
+msgstr "你拥有 Zrzur Plus"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "You have Zrzur Plus"
@@ -39248,7 +39248,7 @@ msgstr "你的兴趣"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "你上一次付款未成功。请更新付款方式；在重新尝试付款期间，Feather 会持续到 {0}。"
+msgstr "你上一次付款未成功。请更新付款方式；在重新尝试付款期间，Plus 会持续到 {0}。"
 
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
@@ -39721,16 +39721,16 @@ msgstr "Zrzur 使用自己的标题栏，而不是系统标题栏。重启后生
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "Zrzur Feather"
+msgstr "Zrzur Plus"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "Zrzur Feather，按月"
+msgstr "Zrzur Plus，按月"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "Zrzur Feather，按月续订"
+msgstr "Zrzur Plus，按月续订"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."
