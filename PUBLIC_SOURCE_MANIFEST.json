@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b62ca5c111dd230e7028750c2d1a7b3c7599dbfb92a4f0d97f6887d390780ffd",
-      "bytes": 275016,
+      "sha256": "779272f02d435a5389d7259f06fe6862f62cf20ac58af49590438c002caa2756",
+      "bytes": 275402,
       "category": "public-documentation"
     },
     {
@@ -6778,14 +6778,14 @@
     },
     {
       "path": "packages/client/components/rtc/screenShare.test.ts",
-      "sha256": "149b8326496a7815708e42cec8eddf81a67bd2d896b63e5ce90697e0d804f738",
-      "bytes": 14625,
+      "sha256": "4f14ed75bbf6335a2fa6fbb2847999175e5d54515e6104aa42c73657b844f126",
+      "bytes": 14839,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/screenShare.ts",
-      "sha256": "4f26cfc4876a5a56c49a23942f28302ebb84b62ca0fe7e68bc78d3dba42dceec",
-      "bytes": 17609,
+      "sha256": "759a7976db81c5ad2597c4c85059c294d3aab3f9d64039224669f5196ec9c077",
+      "bytes": 17297,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6958,14 +6958,14 @@
     },
     {
       "path": "packages/client/components/rtc/weakNetworkWatch.test.ts",
-      "sha256": "435e0bb86bb8b186d395af98edc35b15deb19b0caf8bf58f946e5cd023d7a961",
-      "bytes": 4744,
+      "sha256": "639057c3a34e293b0791a7996ea0108c54c87ddda409845e3632f93363a7148a",
+      "bytes": 6383,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/rtc/weakNetworkWatch.ts",
-      "sha256": "d1db408dfe52822c062b4fc02d9dc0ef83f394f408e62d448c991c2be754b234",
-      "bytes": 12008,
+      "sha256": "c4839d184a802217fbdab515bd14e8c69944eb54bafd1ff374a5f8551ba47594",
+      "bytes": 12414,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9046,14 +9046,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/connection/ConnectionDetailsPanel.dom.test.tsx",
-      "sha256": "55e13e0a49d6ecaa4961af247d5c23d7153372d40d1047fde8abd01f687af6a4",
-      "bytes": 4516,
+      "sha256": "a22191075c955bbf6afad76e8a0d4f8a3cedc06459b3bdf00c5377878983fcb1",
+      "bytes": 4702,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx",
-      "sha256": "25539a70e89d9f8c7098b647dbfe63eb3ed27a757cf26fdde94d9ae9c446e42e",
-      "bytes": 13282,
+      "sha256": "95ba8b504a6b2d205a72552fce09b05f7a738d52a1d37b6d2743c8e1ea6e96c5",
+      "bytes": 13822,
       "category": "product-source-or-build-manifest"
     },
     {
