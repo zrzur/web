@@ -51,20 +51,7 @@ export function SettingsModal(
 
   return (
     <Portal mount={document.getElementById("floating")!}>
-      <div
-        style={{
-          "z-index": 100,
-          position: "fixed",
-          width: "100%",
-          // what is seen, not the screen with the browser's bar hidden: with
-          // 100vh the end of the settings lay under the bottom edge on phones
-          // and could not be reached (owner, 2026-11-18)
-          height: "100dvh",
-          left: 0,
-          top: 0,
-          "pointer-events": "none",
-        }}
-      >
+      <div class={settingsLayer}>
         <Presence>
           <Show when={props?.show}>
             <Motion.div
@@ -97,6 +84,29 @@ export function SettingsModal(
   );
 }
 
+// below the title bar, which stays in reach: on the desktop app its
+// minimise, maximise and close buttons were hidden under the settings
+const settingsLayer = css({
+  zIndex: 100,
+  position: "fixed",
+  insetInlineStart: 0,
+  width: "100%",
+  top: "var(--z-settings-top)",
+  // what is seen, not the screen with the browser's bar hidden: with 100vh
+  // the end of the settings lay under the bottom edge on phones and could
+  // not be reached (owner, 2026-11-18)
+  height: "calc(100dvh - var(--z-settings-top))",
+  // the opening zoom stays inside, clear of the title bar
+  overflow: "hidden",
+  pointerEvents: "none",
+  "--z-settings-top":
+    "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
+
+  _phone: {
+    "--z-settings-top": "0px",
+  },
+});
+
 const settingsOverlay =
   "settings_overlay " +
   css({
@@ -113,9 +123,8 @@ const settingsOverlay =
     // (physical sides on purpose: the cut-outs do not mirror in Arabic)
     paddingLeft: "var(--z-safe-left)",
     paddingRight: "var(--z-safe-right)",
-    // same gap as the main app's top bar
-    "--z-settings-frame-gap":
-      "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
+    // the title bar is above the layer (settingsLayer)
+    "--z-settings-frame-gap": "0px",
 
     _phone: {
       "--z-settings-frame-gap": "var(--z-safe-top)",
