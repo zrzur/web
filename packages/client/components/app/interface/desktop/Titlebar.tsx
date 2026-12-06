@@ -128,6 +128,12 @@ export function Titlebar(props: { bare?: boolean }) {
         return { name: t`Friends`, icon: "users" };
       if (location.pathname.startsWith("/discover"))
         return { name: t`Discover`, icon: "compass" };
+      if (location.pathname.startsWith("/events"))
+        return { name: t`My events`, icon: "calendar" };
+      if (location.pathname.startsWith("/admin"))
+        return { name: t`Admin panel`, icon: "shield-check" };
+      if (location.pathname.startsWith("/designs/studio"))
+        return { name: t`Creator Studio`, icon: "upload-simple" };
       if (location.pathname.startsWith("/designs"))
         return { name: t`Designs`, icon: "palette" };
       if (location.pathname.startsWith("/you"))
