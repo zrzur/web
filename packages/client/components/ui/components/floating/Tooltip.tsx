@@ -29,14 +29,14 @@ export const TooltipBase = styled("div", {
     boxShadow: "var(--z-popover-lift)",
     pointerEvents: "none",
 
-    // a badge's box alone is glass (owner, 2026-12-06: "only the small box
-    // that opens on a badge"); every other tooltip keeps the site colour
+    // a badge's box is the profile's dark glass, the same as the status
+    // bubble beside it (ProfileBanner); every other tooltip keeps the site
+    // colour (owner, 2026-12-06: "like its siblings in the profile")
     "&:has([data-badge-tip])": {
-      background:
-        "linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), color-mix(in srgb, var(--z-popover-bg) 62%, transparent)",
-      border: "1px solid rgb(255 255 255 / 0.14)",
-      backdropFilter: "blur(16px) saturate(150%)",
-      boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.08), var(--z-popover-lift)",
+      border: "1px solid rgb(255 255 255 / 18%)",
+      background: "color-mix(in srgb, #000 42%, transparent)",
+      backdropFilter: "blur(12px) saturate(1.4)",
+      boxShadow: "none",
     },
   },
 });

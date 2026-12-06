@@ -27,7 +27,8 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Segmented choices fill their frame; key chips have no box inside a box.
 - Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
 - Reduce motion is honoured everywhere.
-- The small box that opens on a badge is glass: see-through, blurred, with a fine light edge. The rest of the profile keeps its two tones.
+- The small box that opens on a badge is the profile's dark glass, the same as the status bubble beside it. The rest of the profile keeps its two tones.
+- Menus, tooltips, dialogs and the message toolbar are a step darker: their light top is half as strong, and the toolbar wears the menu's colour (measured: the toolbar stood 1.26:1 off the page, now 1.06:1 like the menus).
 - Windows that delete or remove show an icon beside their main button: the trash beside Delete, a ban mark beside Ban, a person leaving beside Kick and Remove, a door beside Leave and Log out. The delete window shows the message alone (no reactions) in a box that fades out when the message is long.
 - The boxes inside windows (delete, reminders, interests, add a bot) are the same box as in the invite window. Cancel in the reminder window is a plain button.
 - The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.

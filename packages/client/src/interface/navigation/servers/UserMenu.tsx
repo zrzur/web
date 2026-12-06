@@ -293,6 +293,12 @@ export function UserMenu(props: Props) {
                 type="button"
                 role="menuitemradio"
                 aria-label={choice.label}
+                // the hint (what the status does) is read out too
+                aria-description={
+                  "hint" in choice
+                    ? (choice as { hint: string }).hint
+                    : undefined
+                }
                 aria-checked={shown() === choice.value}
                 data-presence={choice.value}
                 data-selected={shown() === choice.value}

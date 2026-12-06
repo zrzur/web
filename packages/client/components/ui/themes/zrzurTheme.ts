@@ -936,9 +936,11 @@ export function createZrzurSemanticVariables(
     // the second tone of every box (owner, 2026-12-06: "blend another colour
     // in, as the settings boxes have"): the settings card's light top that
     // fades into the base, laid over menus, dialogs, tooltips, dropdowns and
-    // the dock. An image layer, so the colour tokens stay plain colours
+    // the dock. An image layer, so the colour tokens stay plain colours.
+    // Half as strong since (owner, 2026-12-06: the boxes read too light; a
+    // colour test put the menus' top 1.13:1 off the page, now about 1.06)
     "--z-float-sheen": dark
-      ? "linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.012))"
+      ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
       : "none",
     "--z-bg-modal": bgChat,
     "--z-bg-input": dark
