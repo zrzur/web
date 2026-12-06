@@ -4,14 +4,14 @@
  * the DOM, the API client or tokens; they ask the host, and the host
  * checks the granted permissions on every call.
  */
-import { createSignal } from "solid-js";
 import type { Client } from "@zrzur/sdk/solid";
+import { createSignal } from "solid-js";
 
 import {
   type Manifest,
   type PanelBlock,
-  type PluginEvent,
   type Platform,
+  type PluginEvent,
   CONTRAST_PAIRS,
   PLUGIN_API_VERSION,
   THEME_TOKENS,
@@ -50,6 +50,13 @@ const QUARANTINE_WINDOW_MS = 10 * 60_000;
 /** Start-ups that never became healthy before Safe Mode turns on */
 const CRASH_LOOP_BOOTS = 2;
 const HEALTHY_AFTER_MS = 20_000;
+/**
+ * How often an open app asks the server again which installs are still
+ * allowed (a plugin the reviewers revoked or suspended stops, no reload
+ * needed), and the shortest gap when the tab only comes back to the front
+ */
+const RECHECK_MS = 5 * 60_000;
+const RECHECK_MIN_GAP_MS = 30_000;
 
 const PREFS_KEY = "zrzur:plugins:v1";
 const BOOT_KEY = "zrzur:plugins:boot";
@@ -176,7 +183,20 @@ export class PluginHost {
   private previews = new Map<string, { manifest: Manifest; code?: string }>();
   private keyListener = (event: KeyboardEvent) => this.onKey(event);
   private healthyTimer?: ReturnType<typeof setTimeout>;
+  private recheckTimer?: ReturnType<typeof setInterval>;
+  private lastRefresh = 0;
   private disposed = false;
+  private recheck = () => {
+    if (this.disposed) return;
+    void this.refresh().catch(() => void 0);
+  };
+  private onVisible = () => {
+    if (
+      document.visibilityState === "visible" &&
+      Date.now() - this.lastRefresh >= RECHECK_MIN_GAP_MS
+    )
+      this.recheck();
+  };
   private markClean = () => writeJson(BOOT_KEY, { unhealthy: 0, running: [] });
 
   /** live instances (diagnostics; there should only ever be one) */
@@ -220,6 +240,8 @@ export class PluginHost {
     writeJson(BOOT_KEY, { unhealthy: boot.unhealthy + 1, running: [] });
     this.healthyTimer = setTimeout(this.markClean, HEALTHY_AFTER_MS);
     window.addEventListener("pagehide", this.markClean);
+    this.recheckTimer = setInterval(this.recheck, RECHECK_MS);
+    document.addEventListener("visibilitychange", this.onVisible);
     await this.refresh();
     return { autoSafeMode: auto };
   }
@@ -227,6 +249,7 @@ export class PluginHost {
   /** Fetch installs from the server and make the running set match */
   async refresh() {
     if (!pluginsEnabled(this.deps.client())) return [];
+    this.lastRefresh = Date.now();
     const views = await pluginApi.installs(this.deps.client());
     this.installs = new Map(views.map((v) => [v.plugin._id, v]));
     this.touch();
@@ -813,7 +836,9 @@ export class PluginHost {
         const [kind, name] = args.map((a) => str(a, 40));
         // events have dotted names (`channel.switch`); handlers don't
         if (kind === "event") {
-          if (!plugin.manifest.contributes?.events?.includes(name as PluginEvent)) {
+          if (
+            !plugin.manifest.contributes?.events?.includes(name as PluginEvent)
+          ) {
             throw new Error("undeclared event");
           }
           return true;
@@ -961,6 +986,8 @@ export class PluginHost {
     if (!this.disposed) PluginHost.live--;
     this.disposed = true;
     clearTimeout(this.healthyTimer);
+    clearInterval(this.recheckTimer);
+    document.removeEventListener("visibilitychange", this.onVisible);
     window.removeEventListener("keydown", this.keyListener, true);
     window.removeEventListener("pagehide", this.markClean);
     for (const id of [...this.running.keys()]) await this.stop(id);
