@@ -40103,3 +40103,107 @@ msgstr "外观和语言"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Calls & notifications"
 msgstr "通话和通知"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Game overlay"
+msgstr "游戏叠加层"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
+msgstr "通话中的人会显示在游戏画面的一角。只要还有其他人与你在通话中，它就会显示。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Show the overlay over games"
+msgstr "在游戏上显示叠加层"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names and pictures of the people in your call, with a ring around whoever speaks."
+msgstr "显示通话中各人的名字和头像，正在说话的人周围有一圈光环。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Also over other apps"
+msgstr "也显示在其他应用上"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows over every app in front, not only games."
+msgstr "显示在任何前台应用上，不只是游戏。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Only who is speaking"
+msgstr "只显示正在说话的人"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Lists a person only while they talk."
+msgstr "只在某人说话时显示此人。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Corner"
+msgstr "位置"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top left"
+msgstr "左上角"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top right"
+msgstr "右上角"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom left"
+msgstr "左下角"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom right"
+msgstr "右下角"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Try it"
+msgstr "试一试"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows sample people in that corner for ten seconds."
+msgstr "在该位置显示示例人物十秒钟。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "More for the desktop app"
+msgstr "桌面应用的更多设置"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "These live with the settings they belong to."
+msgstr "这些设置位于各自所属的页面中。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Mute, deafen and push to talk while a game is in front."
+msgstr "游戏在前台时也可静音、关闭声音和按键说话。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Which games and apps Zrzur recognises and shares as your activity."
+msgstr "Zrzur 能识别并作为你的动态分享的游戏和应用。"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Notifications while Zrzur is open or in the tray."
+msgstr "Zrzur 打开或在托盘中时的通知。"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur is reconnecting…"
+msgstr "Zrzur 正在重新连接…"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Monthly"
+msgstr "按月"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Yearly"
+msgstr "按年"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "/year"
+msgstr "/年"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Next feather"
+msgstr "下一根羽毛"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Every feather collected"
+msgstr "已集齐所有羽毛"

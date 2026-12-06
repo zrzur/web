@@ -16,6 +16,8 @@ import { withdrawOrder } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useBillingError } from "@revolt/modal/modals/billingErrors";
 import { Button, SettingsSection } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+import type { IconName } from "@revolt/ui/icons/registry";
 
 /**
  * Every payment and renewal, newest first
@@ -56,6 +58,14 @@ export function BillingHistory(props: { version: number }) {
       setBusy(false);
     }
   }
+
+  /** The picture beside a payment: what kind of thing it bought */
+  const iconOf = (order: Order): IconName => {
+    const type = order.product.type as string;
+    if (type === "PlusGift") return "gift";
+    if (type.startsWith("Discover")) return "rocket-launch";
+    return "feather";
+  };
 
   const what = (order: Order) => {
     const product = order.product;
@@ -138,35 +148,50 @@ export function BillingHistory(props: { version: number }) {
           <For each={orders()}>
             {(order) => (
               <Row>
-                <What>
-                  <span>{what(order)}</span>
-                  <small>
-                    {dayjs(order.paid_at ?? order.created_at).format("LLL")}
-                    <Show when={order.test}>
-                      <Test>
-                        <Trans>Test</Trans>
-                      </Test>
-                    </Show>
-                  </small>
-                </What>
-                <Amount data-status={order.status}>
-                  <bdi>
-                    {formatPrice(order.amount, order.currency, i18n().locale)}
-                  </bdi>
-                  <small>{status(order)}</small>
+                <Tile aria-hidden="true">
+                  <Icon name={iconOf(order)} size={18} />
+                </Tile>
+                <Main>
+                  <Top>
+                    <What>
+                      <span>{what(order)}</span>
+                      <small>
+                        {dayjs(order.paid_at ?? order.created_at).format("LLL")}
+                        <Show when={order.test}>
+                          <Test>
+                            <Trans>Test</Trans>
+                          </Test>
+                        </Show>
+                      </small>
+                    </What>
+                    <Amount>
+                      <bdi>
+                        {formatPrice(
+                          order.amount,
+                          order.currency,
+                          i18n().locale,
+                        )}
+                      </bdi>
+                      <Status data-status={order.status}>
+                        {status(order)}
+                      </Status>
+                    </Amount>
+                  </Top>
                   <Show
                     when={
                       isProviderUrl(order.invoice_url) ||
-                      isProviderUrl(order.receipt_url)
+                      isProviderUrl(order.receipt_url) ||
+                      withdrawUntil(order)
                     }
                   >
-                    <Links>
+                    <Actions>
                       <Show when={isProviderUrl(order.invoice_url)}>
                         <a
                           href={order.invoice_url}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
+                          <Icon name="file-text" size={14} />
                           <Trans>Invoice</Trans>
                         </a>
                       </Show>
@@ -176,42 +201,45 @@ export function BillingHistory(props: { version: number }) {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
+                          <Icon name="download-simple" size={14} />
                           <Trans>Receipt</Trans>
                         </a>
                       </Show>
-                    </Links>
-                  </Show>
-                  <Show when={withdrawUntil(order)}>
-                    <Withdraw>
-                      <Show when={confirming() === order._id}>
-                        <small>
-                          <Trans>
-                            Withdraw now? What it bought ends today, and you get
-                            back the part you haven't used.
-                          </Trans>
-                        </small>
+                      <Show when={withdrawUntil(order)}>
+                        <Withdraw>
+                          <small>
+                            <Trans>
+                              Until {dayjs(withdrawUntil(order)).format("LL")}
+                            </Trans>
+                          </small>
+                          <Button
+                            size="sm"
+                            variant={
+                              confirming() === order._id ? "tonal" : "text"
+                            }
+                            isDisabled={busy()}
+                            onPress={() => void withdraw(order)}
+                          >
+                            <Show
+                              when={confirming() === order._id}
+                              fallback={<Trans>Withdraw from contract</Trans>}
+                            >
+                              <Trans>Yes, withdraw</Trans>
+                            </Show>
+                          </Button>
+                        </Withdraw>
                       </Show>
-                      <Button
-                        size="sm"
-                        variant={confirming() === order._id ? "tonal" : "text"}
-                        isDisabled={busy()}
-                        onPress={() => void withdraw(order)}
-                      >
-                        <Show
-                          when={confirming() === order._id}
-                          fallback={<Trans>Withdraw from contract</Trans>}
-                        >
-                          <Trans>Yes, withdraw</Trans>
-                        </Show>
-                      </Button>
-                      <small>
+                    </Actions>
+                    <Show when={confirming() === order._id}>
+                      <Confirm>
                         <Trans>
-                          Until {dayjs(withdrawUntil(order)).format("LL")}
+                          Withdraw now? What it bought ends today, and you get
+                          back the part you haven't used.
                         </Trans>
-                      </small>
-                    </Withdraw>
+                      </Confirm>
+                    </Show>
                   </Show>
-                </Amount>
+                </Main>
               </Row>
             )}
           </For>
@@ -229,15 +257,49 @@ const List = styled("div", {
   base: { display: "flex", flexDirection: "column" },
 });
 
+/** One payment: an icon, what and when, the amount and its state, links */
 const Row = styled("div", {
   base: {
     display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
+    alignItems: "flex-start",
     gap: "12px",
-    padding: "10px 16px",
+    padding: "14px 16px",
     borderBottom: "1px solid var(--z-border-subtle)",
     "&:last-child": { borderBottom: "none" },
+  },
+});
+
+const Tile = styled("div", {
+  base: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    width: "36px",
+    height: "36px",
+    borderRadius: "10px",
+    color: "var(--z-premium, var(--z-accent))",
+    background:
+      "color-mix(in srgb, var(--z-premium, var(--z-accent)) 12%, transparent)",
+    "--z-icon-color": "var(--z-premium, var(--z-accent))",
+  },
+});
+
+const Main = styled("div", {
+  base: {
+    flexGrow: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+  },
+});
+
+const Top = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: "12px",
   },
 });
 
@@ -245,9 +307,11 @@ const What = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
+    gap: "2px",
     minWidth: 0,
-    "& span": {
+    "& > span": {
       fontSize: "14px",
+      fontWeight: 600,
       color: "var(--z-fg-primary)",
       overflow: "hidden",
       textOverflow: "ellipsis",
@@ -265,11 +329,11 @@ const What = styled("div", {
 
 const Test = styled("span", {
   base: {
-    padding: "0 6px",
+    padding: "1px 6px",
     borderRadius: "var(--z-shape-pill)",
-    fontSize: "10px !important",
+    fontSize: "10px",
     fontWeight: 700,
-    color: "var(--z-status-warning, #F3B96B) !important",
+    color: "var(--z-status-warning, #F3B96B)",
     background: "rgb(240 178 50 / 14%)",
   },
 });
@@ -279,38 +343,89 @@ const Amount = styled("div", {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-end",
+    gap: "4px",
     flexShrink: 0,
     "& bdi": {
-      fontSize: "14px",
-      fontWeight: 600,
+      fontSize: "15px",
+      fontWeight: 700,
       color: "var(--z-fg-primary)",
+      fontVariantNumeric: "tabular-nums",
     },
-    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
-    "&[data-status=Refunded] small, &[data-status=Cancelled] small, &[data-status=Failed] small, &[data-status=Disputed] small":
+  },
+});
+
+/** The state as a small pill: green paid, red failed, quiet otherwise */
+const Status = styled("span", {
+  base: {
+    padding: "2px 8px",
+    borderRadius: "var(--z-shape-pill)",
+    fontSize: "11px",
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    color: "var(--z-fg-secondary)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    "&[data-status=Paid]": {
+      color: "var(--z-status-success, #55DCC8)",
+      background:
+        "color-mix(in srgb, var(--z-status-success, #55DCC8) 14%, transparent)",
+    },
+    "&[data-status=Refunded], &[data-status=PartiallyRefunded], &[data-status=Cancelled], &[data-status=Failed], &[data-status=Disputed]":
       {
         color: "var(--z-danger, #F27488)",
+        background:
+          "color-mix(in srgb, var(--z-danger, #F27488) 14%, transparent)",
       },
-    "&[data-status=Paid] small": { color: "var(--z-status-success, #55DCC8)" },
+  },
+});
+
+/** Invoice, receipt and the right to withdraw, on one line under the payment */
+const Actions = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "8px",
+    "& > a": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      height: "28px",
+      paddingInline: "10px",
+      borderRadius: "8px",
+      fontSize: "12px",
+      fontWeight: 600,
+      textDecoration: "none",
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      border:
+        "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      "--z-icon-color": "var(--z-fg-secondary)",
+      transition: "background-color 0.12s ease",
+      "&:hover": {
+        background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+      },
+      "&:focus-visible": {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "1px",
+      },
+    },
   },
 });
 
 const Withdraw = styled("div", {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-end",
-    gap: "2px",
-    marginBlockStart: "4px",
-    maxWidth: "260px",
-    textAlign: "end",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    marginInlineStart: "auto",
+    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });
 
-const Links = styled("span", {
+const Confirm = styled("p", {
   base: {
-    display: "flex",
-    gap: "10px",
+    margin: 0,
     fontSize: "12px",
-    "& a": { color: "var(--z-accent, var(--z-premium))" },
+    color: "var(--z-fg-secondary)",
   },
 });

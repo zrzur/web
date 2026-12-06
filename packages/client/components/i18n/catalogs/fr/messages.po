@@ -40103,3 +40103,107 @@ msgstr "Apparence et langue"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Calls & notifications"
 msgstr "Appels et notifications"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Game overlay"
+msgstr "Overlay en jeu"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
+msgstr "Les personnes de ton appel, dans un coin au-dessus de ton jeu. Il s’affiche tant que quelqu’un d’autre est dans l’appel avec toi."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Show the overlay over games"
+msgstr "Afficher l’overlay en jeu"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names and pictures of the people in your call, with a ring around whoever speaks."
+msgstr "Les noms et photos des personnes de ton appel, avec un anneau autour de qui parle."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Also over other apps"
+msgstr "Aussi au-dessus des autres applis"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows over every app in front, not only games."
+msgstr "S’affiche au-dessus de toute appli au premier plan, pas seulement des jeux."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Only who is speaking"
+msgstr "Seulement qui parle"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Lists a person only while they talk."
+msgstr "N’affiche une personne que pendant qu’elle parle."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Corner"
+msgstr "Coin"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top left"
+msgstr "En haut à gauche"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top right"
+msgstr "En haut à droite"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Try it"
+msgstr "Essayer"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows sample people in that corner for ten seconds."
+msgstr "Affiche des personnes d’exemple dans ce coin pendant dix secondes."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "More for the desktop app"
+msgstr "Plus pour l’appli de bureau"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "These live with the settings they belong to."
+msgstr "Ils se trouvent avec les réglages auxquels ils appartiennent."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Mute, deafen and push to talk while a game is in front."
+msgstr "Couper le micro, le son et parler en appuyant pendant qu’un jeu est au premier plan."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Which games and apps Zrzur recognises and shares as your activity."
+msgstr "Les jeux et applis que Zrzur reconnaît et partage comme ton activité."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Notifications while Zrzur is open or in the tray."
+msgstr "Les notifications quand Zrzur est ouvert ou dans la zone de notification."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur is reconnecting…"
+msgstr "Zrzur se reconnecte…"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Monthly"
+msgstr "Mensuel"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Yearly"
+msgstr "Annuel"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "/year"
+msgstr "/an"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Next feather"
+msgstr "Prochaine plume"
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Every feather collected"
+msgstr "Toutes les plumes obtenues"
