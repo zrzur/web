@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "560d0df5283b88d75eb05d776a25d9287d03f3198b74baab2bd150e05eb10c12",
-      "bytes": 267787,
+      "sha256": "82a013d2ccc209ba36f0bc7ff1b285b2f7a438045fe22b7cb24b707ca5531255",
+      "bytes": 269143,
       "category": "public-documentation"
     },
     {
@@ -1552,8 +1552,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/EventsLobbySwitches.tsx",
-      "sha256": "aeec202ccfc2fa0b50bf75d5900c6bd98e8ed11204aac86867a04ec48044d473",
-      "bytes": 5346,
+      "sha256": "2f5db39e6f8b8e165747bba263de82bad3af6462f8b4a9f8a9c0c3f491e2dcc6",
+      "bytes": 5406,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1582,14 +1582,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/OnJoinSettings.tsx",
-      "sha256": "47fb4fb8c58513c2554112f72530de5289b6188fd512a7fc6b8317ab7f4401d7",
-      "bytes": 16096,
+      "sha256": "5803bfdc0aafc5b2e62158ecc0702af05ed656169948ce380b79225efa164cb7",
+      "bytes": 16071,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/Overview.tsx",
-      "sha256": "f6b64f9eefeb0ccfe52a7a24db700b842db2cd19cf5cc462e119ddc6248b574f",
-      "bytes": 8463,
+      "sha256": "515cd347f0e46e8be45aff3473e04a0de6703e74533ec48a4567b601bd2eece7",
+      "bytes": 8500,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1606,8 +1606,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerApps.tsx",
-      "sha256": "e8e651fb581aab0ea62fd391ab89ab137df3aaf4baeb61ada096ecf9357d1c7f",
-      "bytes": 4529,
+      "sha256": "4c064abf1ee30c40ea0c817e3237b5759346297c224da1e51efd0a918d0a36ff",
+      "bytes": 4729,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1642,20 +1642,20 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ServerVerification.tsx",
-      "sha256": "e14b956250029ee38b17bc2832034c238f2e47335449601cef22c52998f37283",
-      "bytes": 2350,
+      "sha256": "e4c43279941c3d41c86e95d26e4153c7236b21f3a207db11bea73e3c8a4ddee3",
+      "bytes": 2353,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/ThreadFeatures.tsx",
-      "sha256": "3d16d4364880a1fd94e80b2936e3c95f29909a67d331b2768a258f3a4859914b",
-      "bytes": 2592,
+      "sha256": "9b718a85eb6596e0a597e910c2d4563b0868da35ace0c0245e1d5fd14b9fbad4",
+      "bytes": 2589,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/TicketsSettings.tsx",
-      "sha256": "f5018614e3e10b9fe70b9a1d541fc968a57aa6d07685ef0030cbfd5a97713ee9",
-      "bytes": 32393,
+      "sha256": "7fa1e5adec1c08218de03f3aab7ee7b3a6d319dd9fb7046891acf7d3433b3679",
+      "bytes": 32421,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1792,20 +1792,20 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/channels/ChannelsSettings.tsx",
-      "sha256": "191775f7e44097b747061b2e71e77faa52dab90ca4968b52c1b225c62eb7901e",
-      "bytes": 16265,
+      "sha256": "401afcd81588a521ec8409444493f766a36ded41e4e976418bcbba7953356734",
+      "bytes": 16408,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/channels/channelLabel.test.ts",
-      "sha256": "526858017e629867a11ce0d6ce0339870a1bb70e5a49a74d3ade9d1ea373ff83",
-      "bytes": 295,
+      "sha256": "1c0e8d05dd8835d5c61e464edebd5dbd6005b5302d6b4693462bfdc235570290",
+      "bytes": 427,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/channels/channelLabel.ts",
-      "sha256": "400c2663ae8b4f05c9875a2ff4e0b9069a2ffa5bf99e59d091b263eccee5a926",
-      "bytes": 226,
+      "sha256": "2026fe744870b5ffd5546d5afdd2c55c52a3edc7d1f8fe1a1d3693cd9a6ccbed",
+      "bytes": 335,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1834,8 +1834,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/insights/InsightsPage.tsx",
-      "sha256": "57844021378e82d6521e9632889b1ca8c1d9a468e9bede46c387590e21cae2f2",
-      "bytes": 15786,
+      "sha256": "2c0e01d106c8a1bd4ff95719abeedbd7003736444135faca426914e33a59121c",
+      "bytes": 16004,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1852,8 +1852,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/invites/ListServerInvites.tsx",
-      "sha256": "c2168ad59257d5f7446911fa996dbc3361ab1832429f9701ada9921d3f3eea66",
-      "bytes": 7469,
+      "sha256": "5058af6fe45cdb94e061e3b45bce98d619fd2f05697092cc421cf9297990eb90",
+      "bytes": 7650,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2092,14 +2092,14 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/tickets/TicketPanels.tsx",
-      "sha256": "db9ff0dea3c0ae00ffcf94ccb7d12f5bd38ca5c0cd514db278b34b5dd1602a51",
-      "bytes": 13367,
+      "sha256": "8edab4ea969bc5a1a154ea032a3e3c49a6e4cee0d403283aa9af67ebd408a59c",
+      "bytes": 13442,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/tickets/TicketRooms.tsx",
-      "sha256": "26c690895af53c0021b823edcae8ee265c7192e7d7f1ca125e47908c948a8361",
-      "bytes": 7265,
+      "sha256": "0694711eee632435ad66d6d638e619a0ab172e1e1f923682a97ea0272c6d62c2",
+      "bytes": 7278,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2170,8 +2170,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/webhooks/ServerWebhooks.tsx",
-      "sha256": "d75496174e762f53769f1e3eed4794b599292ef65a59b69442e6f2b9dc5b1998",
-      "bytes": 22419,
+      "sha256": "d12831744fd9a52c7d8f605d8592cfeac39bd9afeeb0cfea76e200009ad19e2d",
+      "bytes": 24688,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3160,8 +3160,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/subscriptions/PlusPage.tsx",
-      "sha256": "9716ae48644a6b58a2ff18f929d0dad7189cc21f30907ff0807c875c735effc3",
-      "bytes": 26445,
+      "sha256": "befcd002cb0aa02d1377e4399825ea572bfde1d4e20461cd2013a3430c142491",
+      "bytes": 27475,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5836,8 +5836,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/GiftPlus.tsx",
-      "sha256": "0f3020de1729725b985ddee009869af8c50b336bfd462978732022ab6338eabb",
-      "bytes": 10301,
+      "sha256": "59b71a56d867b9f5f083053085615eee1c165f9a844b56f8e90dc2b3c1dee2be",
+      "bytes": 11046,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5938,8 +5938,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/PaymentMethodPicker.tsx",
-      "sha256": "3b6a99c68154eb33a2f1e5dc03872f14b37f0c5b0c51f23b1bddc7677290d73f",
-      "bytes": 3677,
+      "sha256": "b852e889a677ffd02476524b8b437b1a0a01d8b237fc7883c3de48419902371a",
+      "bytes": 3897,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5950,8 +5950,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/PlusCheckout.tsx",
-      "sha256": "c6a30fd0ae81b35ff0fe5d9054fa899c5592b74bc2519b910474fe3ded8ea90f",
-      "bytes": 8374,
+      "sha256": "d9368ceffda6d9d62023b586d2bfd0e4b2d8a8b85db378a7169b24cfe445f654",
+      "bytes": 8452,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7450,8 +7450,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/Settings.tsx",
-      "sha256": "237ef1cadc5694c78c834e83683a43920f04035cae785e8a5ab602f429a13071",
-      "bytes": 13261,
+      "sha256": "9599f539c8b612720aace45b8c644d115a753d01120ef53e70eb23a339478f90",
+      "bytes": 13691,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7594,8 +7594,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/index.ts",
-      "sha256": "70473b3ad85dca9b1a075d6f122e15873a8d84615eed139a13687b5024f99feb",
-      "bytes": 2609,
+      "sha256": "108782aa2bf9d532e4e4e7c62eac7fa2ccf5547c75a5442a16b673810b45b1c6",
+      "bytes": 2625,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7804,8 +7804,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx",
-      "sha256": "26665587bf0d9b29609abe69104e18163d0e695d40db1c0114c767f0143a9c41",
-      "bytes": 14894,
+      "sha256": "e387b84a725ee82ffbbcd05301d863e1b774609b1b37181ee77820a853dd04f7",
+      "bytes": 15048,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39502,8 +39502,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "b60e9140cbd76174dff860c2b10daae49b37cf24411bfd11a949f14ffc034f57",
-      "bytes": 47224,
+      "sha256": "f13673cba0155cfb364fa540af1e0da00e0e0ca640917e891c11fe101d429821",
+      "bytes": 47523,
       "category": "product-source-or-build-manifest"
     },
     {
