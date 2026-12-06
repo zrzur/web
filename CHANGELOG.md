@@ -64,6 +64,10 @@ A design pass over the whole app: one colour family for every box, settings in c
 - A voice room's limit goes up to 99 people, the most a voice room holds (the server refuses the 100th person).
 - A member's roles window has the invite window's search field and its roles in one box; the server identity window shows the picture in a box with Change and Remove, and the names side by side.
 
+### Security
+
+- A link that points at this app's own address followed by a double slash now keeps the leaving-the-app warning.
+
 ### Fixed
 
 - Ctrl+Shift+9 (events) works while typing in the message box.

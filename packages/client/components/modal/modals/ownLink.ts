@@ -274,5 +274,7 @@ export function inAppPath(
       (typeof window !== "undefined" ? [window.location.origin] : [])),
   ].filter(Boolean);
   if (!origins.includes(url.origin)) return null;
+  // "//host/…" is a protocol-relative address, not a path of this app
+  if (url.pathname.startsWith("//")) return null;
   return `${url.pathname}${url.search}${url.hash}` || "/";
 }
