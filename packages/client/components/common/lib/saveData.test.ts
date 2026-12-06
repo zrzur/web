@@ -382,6 +382,37 @@ describe("avatars, icons and banners where small previews are made", () => {
     undo();
   });
 
+  it("come small by their preview address too (role icons, invites, bans)", async () => {
+    class WithPreview {
+      constructor(readonly tag: string) {}
+      get previewUrl() {
+        return `https://files.test/${this.tag}/1`;
+      }
+      createFileURL() {
+        return this.previewUrl;
+      }
+    }
+    const { lib } = await load();
+    await lib.learnSmallPreviews("https://files.test", async () => ({
+      small_previews: true,
+    }));
+    const undo = lib.stillFileUrlsWhenSaving(WithPreview.prototype);
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1",
+    );
+    lib.setSaveData(true);
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1?size=small",
+    );
+    expect(new WithPreview("attachments").previewUrl).toBe(
+      "https://files.test/attachments/1",
+    );
+    undo();
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1",
+    );
+  });
+
   it("leave attachments to the message that shows them", async () => {
     const { lib } = await load();
     await lib.learnSmallPreviews("https://files.test", async () => ({

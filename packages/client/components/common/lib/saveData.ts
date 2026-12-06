@@ -396,6 +396,7 @@ export function pictureShown(
 
 type FileLike = {
   tag?: string;
+  readonly previewUrl?: string;
   createFileURL(forceAnimation?: boolean): string | undefined;
 };
 
@@ -430,7 +431,28 @@ export function stillFileUrlsWhenSaving(prototype: FileLike) {
     const mediaUrl = url.slice(0, url.lastIndexOf(`/${this.tag}/`));
     return smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
   };
+  // `previewUrl` is the other way the app addresses an avatar, icon or
+  // banner (role icons, invites, bans, join requests, bot pages); the same
+  // small answer applies there
+  const previewDescriptor = Object.getOwnPropertyDescriptor(
+    prototype,
+    "previewUrl",
+  );
+  const previewGet = previewDescriptor?.get;
+  if (previewGet) {
+    Object.defineProperty(prototype, "previewUrl", {
+      ...previewDescriptor,
+      get(this: FileLike) {
+        const url = previewGet.call(this) as string;
+        if (!saveData() || !SMALL_EVERYWHERE.has(this.tag ?? "")) return url;
+        const mediaUrl = url.slice(0, url.lastIndexOf(`/${this.tag}/`));
+        return smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
+      },
+    });
+  }
   return () => {
     prototype.createFileURL = original;
+    if (previewDescriptor)
+      Object.defineProperty(prototype, "previewUrl", previewDescriptor);
   };
 }
