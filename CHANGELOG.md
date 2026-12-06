@@ -84,6 +84,9 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Event links: an event link sent alone in a message shows the event (day, title, status, server and place, View event) instead of a website preview; short `/e/` links and app links both count, and a gone event says so.
 - Polls: starting a poll needs the new Create polls permission (on for everyone by default, so nothing changes until a server turns it off; needs the server update that brings the permission). The permission editor lists Create polls and Manage events. A poll names its winning answers, keeps Arabic text right-to-left, says when you can't vote in the channel, and refuses an answer that is only an emoji or two answers that are the same.
 - Desktop overlay: off until you turn it on in settings, and then shows only who is speaking.
+### Fixed
+
+- Desktop overlay: it empties when the call's connection is lost, and a page that starts tells the app there is no call, so the overlay no longer keeps people after a reload.
 
 ## [26.3.6] - 2026-12-04
 

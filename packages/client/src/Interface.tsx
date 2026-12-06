@@ -28,6 +28,7 @@ import {
 } from "@revolt/client/ActivityWorker";
 import { State } from "@revolt/client/Controller";
 import { NotificationsWorker } from "@revolt/client/NotificationsWorker";
+import { OverlayWorker } from "@revolt/client/OverlayWorker";
 import { useDevice } from "@revolt/common";
 import { notePlace } from "@revolt/keybinds/recentPlaces";
 import { useModals } from "@revolt/modal";
@@ -332,6 +333,7 @@ const Interface = (props: { children?: JSX.Element }) => {
 
         <NotificationsWorker />
         <ActivityWorker />
+        <OverlayWorker />
         {/* the small "Streamer mode" sign at the top, loaded the first time
             the mode is on */}
         <Show when={state.settings.streamerMode}>
