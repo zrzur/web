@@ -379,7 +379,10 @@ export function TextChannel(props: ChannelPageProps) {
     props.channel.isThread ? writeAccess(props.channel) : "allowed";
 
   return (
-    <Split beside={!!threadBeside()}>
+    <Split
+      beside={!!threadBeside()}
+      data-split-beside={!!threadBeside() ? "" : undefined}
+    >
       <Column beside={!!threadBeside()}>
         {/* phones: the details screen has its own top line (back, search,
           notifications, settings); the channel's line would be a second one */}

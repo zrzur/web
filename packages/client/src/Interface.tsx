@@ -410,6 +410,9 @@ const Content = styled("div", {
     // chat + member list: same surface as channel header / members (no wash)
     background: "var(--z-bg-shell, var(--z-bg-chat))",
     borderTop: "1px solid var(--z-border-subtle)",
+    // a thread or a room's chat beside its channel: two rounded cards, no
+    // line running over them
+    "&:has([data-split-beside])": { borderTopWidth: 0 },
     display: "flex",
     width: "100%",
     minWidth: 0,

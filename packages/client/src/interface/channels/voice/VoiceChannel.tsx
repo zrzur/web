@@ -110,12 +110,15 @@ export function VoiceChannel(props: ChannelPageProps) {
   const chatBeside = () => wide() && chatOpen();
 
   return (
-    <Split beside={chatBeside()}>
+    <Split
+      beside={chatBeside()}
+      data-split-beside={chatBeside() ? "" : undefined}
+    >
       <Column beside={chatBeside()}>
         <Show
           when={phoneCall()}
           fallback={
-            <Header placement="primary">
+            <Header placement="primary" data-voice-header="">
               <ChannelHeader channel={props.channel} roomChat={roomChat} />
             </Header>
           }
@@ -167,7 +170,14 @@ const Split = styled("div", {
   },
 });
 
-/** The room: its header over the call */
+/**
+ * The call's own colour: darker than the chat beside it, lighter than the
+ * gap around the cards, so the gap shows from top to bottom
+ */
+const CALL_BG =
+  "color-mix(in srgb, var(--z-bg-shell, var(--z-bg-chat)) 50%, var(--z-bg-rail, var(--z-bg-app)))";
+
+/** The room: its header over the call, one surface (no header box) */
 const Column = styled("div", {
   base: {
     display: "flex",
@@ -175,6 +185,12 @@ const Column = styled("div", {
     flexGrow: 1,
     minWidth: 0,
     minHeight: 0,
+    background: CALL_BG,
+    // the header sits on the call itself: no band of its own, no line
+    "& > [data-voice-header]": {
+      backgroundColor: "transparent",
+      borderBottomColor: "transparent",
+    },
   },
   variants: {
     beside: {
@@ -183,7 +199,6 @@ const Column = styled("div", {
         borderStartEndRadius: "var(--z-radius-lg, 12px)",
         borderEndEndRadius: "var(--z-radius-lg, 12px)",
         overflow: "hidden",
-        background: "var(--z-bg-shell, var(--z-bg-chat))",
       },
     },
   },
@@ -542,7 +557,7 @@ const Stage = styled("div", {
     minHeight: 0,
     minWidth: 0,
     display: "flex",
-    background: "var(--z-bg-app)",
+    background: CALL_BG,
   },
 });
 
