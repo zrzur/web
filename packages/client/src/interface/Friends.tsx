@@ -480,7 +480,9 @@ function Person(props: {
               }}
               onPress={() => props.user.addFriend()}
             >
-              <Icon name="check" size={18} />
+              <span data-tone="accept">
+                <Icon name="check" size={18} />
+              </span>
             </IconButton>
             <IconButton
               variant="toolbar"
@@ -491,7 +493,9 @@ function Person(props: {
               }}
               onPress={() => props.user.removeFriend()}
             >
-              <Icon name="x" size={18} />
+              <span data-tone="decline">
+                <Icon name="x" size={18} />
+              </span>
             </IconButton>
           </Match>
           <Match when={props.kind === "outgoing"}>
@@ -504,7 +508,9 @@ function Person(props: {
               }}
               onPress={() => props.user.removeFriend()}
             >
-              <Icon name="x" size={18} />
+              <span data-tone="decline">
+                <Icon name="x" size={18} />
+              </span>
             </IconButton>
           </Match>
           <Match when={props.kind === "blocked"}>
@@ -714,6 +720,14 @@ const Actions = styled("div", {
     "& button:hover": {
       background: "var(--z-btn-surface-hover) !important",
       "--z-icon-color": "var(--z-accent)",
+    },
+    // accept and decline say what they do before the click
+    "& [data-tone]": { display: "contents" },
+    "& button:hover [data-tone=accept]": {
+      "--z-icon-color": "var(--z-status-success)",
+    },
+    "& button:hover [data-tone=decline]": {
+      "--z-icon-color": "var(--z-danger)",
     },
     "& button:active": { boxShadow: "var(--z-btn-pressed)" },
     // phones: bare icons, no ring round them (design pack, 2026-11-17);

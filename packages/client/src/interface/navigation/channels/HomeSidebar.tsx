@@ -394,13 +394,21 @@ const ButtonTitle = styled("div", {
   },
 });
 
+// the same red count as on the server rail and the Pending tab: one
+// meaning, one look (it was pink here, red there)
 const PendingBadge = styled("div", {
   base: {
-    ...typography.raw({ class: "label", size: "small" }),
-    padding: "2px 6px",
-    color: "var(--z-on-mention-badge, #FFFFFF)",
-    background: "var(--z-mention-badge, #C2337A)",
-    borderRadius: "var(--z-shape-chip, 6px)",
+    minWidth: "18px",
+    height: "16px",
+    paddingInline: "5px",
+    borderRadius: "8px",
+    display: "grid",
+    placeItems: "center",
+    fontSize: "11px",
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+    color: "var(--z-on-danger, #FFFFFF)",
+    background: "var(--z-danger-strong, var(--z-badge))",
   },
 });
 
