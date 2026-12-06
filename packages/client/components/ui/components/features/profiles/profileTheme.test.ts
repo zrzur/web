@@ -108,16 +108,14 @@ describe("profile colours", () => {
 });
 
 describe("the Interests panel on a chosen theme", () => {
-  it("is glass: a faint see-through layer of the card's ink", () => {
+  it("is tinted darker than the card, so light text only gains contrast", () => {
     const style = createProfileTheme(
       () => undefined,
       () => undefined,
       () => ({ top: "#1c8577", bottom: "#3f6ba4" }),
     )() as Record<string, string>;
-    // owner, 2026-12-06: the boxes inside a profile are glass
-    expect(style["--profile-panel"]).toMatch(/ \/ 7%\)$/);
-    expect(style["--profile-chip"]).toMatch(/ \/ 8%\)$/);
-    expect(style["--profile-chip-hover"]).toMatch(/ \/ 13%\)$/);
+    expect(style["--profile-panel"]).toBe(style["--profile-chip"]);
+    expect(style["--profile-panel"]).toMatch(/^rgb\(0 0 0 \/ \d+%\)$/);
   });
 
   it("keeps the app's own panel when no theme is chosen", () => {

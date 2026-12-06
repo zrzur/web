@@ -420,8 +420,6 @@ const RepoIcon = styled("span", {
     height: "24px",
     borderRadius: "var(--z-radius-sm)",
     background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
-    backdropFilter: "var(--profile-glass-blur, none)",
-    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink-2, var(--z-fg-secondary))",
   },
 });
@@ -455,8 +453,6 @@ const Badge = styled("span", {
     height: "36px",
     borderRadius: "var(--z-radius-sm)",
     background: "var(--profile-chip, var(--z-float-tile, var(--z-bg-raised)))",
-    backdropFilter: "var(--profile-glass-blur, none)",
-    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink, var(--z-fg-primary))",
   },
 });
@@ -487,8 +483,6 @@ const CopyButton = styled("button", {
     borderRadius: "var(--z-radius-sm, 6px)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     background: "var(--profile-chip, var(--z-bg-input))",
-    backdropFilter: "var(--profile-glass-blur, none)",
-    boxShadow: "var(--profile-glass-edge, none)",
     color: "var(--profile-ink, var(--z-fg-primary))",
     cursor: "pointer",
     "--z-icon-color": "currentColor",

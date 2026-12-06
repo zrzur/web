@@ -83,6 +83,7 @@ export function StaffEraseDialog(props: {
       actions={[
         { text: <Trans>Cancel</Trans>, onClick: () => void close() },
         {
+          icon: "trash",
           text: <Trans>Delete for everyone</Trans>,
           variant: "destructive",
           isLoading: busy(),

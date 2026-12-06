@@ -86,6 +86,7 @@ export function DeleteChannelModal(
             </Switch>
           ),
           variant: "destructive",
+          icon: group() ? "sign-out" : dm() ? undefined : "trash",
           isLoading: deleteChannel.isPending,
           onClick: () => deleteChannel.mutateAsync(),
         },

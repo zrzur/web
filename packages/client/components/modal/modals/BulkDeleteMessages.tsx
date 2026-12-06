@@ -110,6 +110,7 @@ export function BulkDeleteMessagesModal(
             />
           ),
           variant: "destructive",
+          icon: "trash",
           onClick: remove,
           isDisabled: !plan().ids.length || recent.loading,
           isLoading: pending(),

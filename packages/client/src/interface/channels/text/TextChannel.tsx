@@ -19,6 +19,7 @@ import { decodeTime, ulid } from "ulid";
 
 import { DraftMessages, Messages } from "@revolt/app";
 import { useClient } from "@revolt/client";
+import { pageFocused } from "@revolt/client/pageFocus";
 import { useDevice } from "@revolt/common";
 import { Keybind, KeybindAction, createKeybind } from "@revolt/keybinds";
 import { useNavigate, useSmartParams } from "@revolt/routing";
@@ -222,7 +223,7 @@ export function TextChannel(props: ChannelPageProps) {
       () => props.channel.unread && atEnd(),
       (unread) => {
         if (unread) {
-          if (document.hasFocus()) {
+          if (pageFocused()) {
             // acknowledge the message
             props.channel.ack();
           } else {

@@ -25297,3 +25297,11 @@ msgstr "For a game run as administrator, run Zrzur as administrator too."
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Checks your keys while another window is in front."
 msgstr "Checks your keys while another window is in front."
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "No notifications or sounds"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "Only mentions notify you"

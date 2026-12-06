@@ -40,6 +40,12 @@ export interface DialogAction {
   /** Shows a spinner and blocks the action while true */
   isLoading?: boolean;
   /**
+   * An icon beside the words, for an action that destroys or removes:
+   * the trash beside Delete (owner, 2026-12-06: the icon goes beside the
+   * Delete button, never in a tile by the title)
+   */
+  icon?: IconName;
+  /**
    * Visual weight. When omitted the last action is primary (destructive in
    * a danger dialog) and the others are neutral secondary buttons.
    */
@@ -331,9 +337,10 @@ export function Dialog(props: Props) {
     return "text" as const;
   };
 
-  // The buttons carry words only, as a system dialog's do: the tone still
-  // makes a danger dialog's main action red (owner, 2026-11-27: icons in
-  // the buttons looked machine-made)
+  // The buttons carry words, as a system dialog's do; only an action that
+  // destroys or removes shows its icon beside the words (owner, 2026-12-06:
+  // the trash beside Delete). The tone still makes a danger dialog's main
+  // action red.
 
   /** The buttons of the actions, in the order given */
   const actionButtons = () => (
@@ -360,6 +367,9 @@ export function Dialog(props: Props) {
         >
           <Show when={action.isLoading}>
             <Spinner aria-hidden="true" />
+          </Show>
+          <Show when={!action.isLoading && action.icon}>
+            {(name) => <Icon name={name()} size={16} />}
           </Show>
           <Show when={action.variant === "warning"} fallback={action.text}>
             <WarningLabel>{action.text}</WarningLabel>

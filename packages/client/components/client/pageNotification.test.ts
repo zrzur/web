@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   type NotificationHost,
   canNotifyAfterProbe,
+  closeNotificationsFor,
   repairedDesktopState,
   showPageNotification,
 } from "./pageNotification";
@@ -30,6 +31,10 @@ class WorkingNotification {
   }
   addEventListener(name: string, fn: () => void) {
     this.listeners[name] = fn;
+  }
+  closed = false;
+  close() {
+    this.closed = true;
   }
 }
 
@@ -148,5 +153,47 @@ describe("repairedDesktopState", () => {
   it("leaves every other choice alone", () => {
     for (const state of ["default", "allowed", "denied"] as const)
       expect(repairedDesktopState(state, phone)).toBe(state);
+  });
+});
+
+describe("closeNotificationsFor", () => {
+  it("closes the page's notifications of a conversation once it is read", async () => {
+    const host = {
+      Notification: WorkingNotification,
+    } as unknown as NotificationHost;
+    const before = WorkingNotification.made.length;
+    for (const tag of ["R1", "R1", "R2"]) {
+      await showPageNotification(host, {
+        title: "@ali",
+        options: { ...options, tag },
+        path: "/channel/" + tag,
+        onClick: vi.fn(),
+      });
+    }
+    expect(WorkingNotification.made.length - before).toBe(3);
+    expect(await closeNotificationsFor(host, "R1")).toBe(2);
+    // the other conversation stays, and nothing is closed twice
+    expect(await closeNotificationsFor(host, "R1")).toBe(0);
+    expect(await closeNotificationsFor(host, "R2")).toBe(1);
+  });
+
+  it("closes the service worker's ones too (web push on phones)", async () => {
+    const close = vi.fn();
+    const getNotifications = vi.fn(async () => [{ close }, { close }]);
+    const host = {
+      serviceWorker: {
+        getRegistration: vi.fn(async () => ({
+          showNotification: vi.fn(),
+          getNotifications,
+        })),
+      },
+    } as unknown as NotificationHost;
+    expect(await closeNotificationsFor(host, "C9")).toBe(2);
+    expect(getNotifications).toHaveBeenCalledWith({ tag: "C9" });
+    expect(close).toHaveBeenCalledTimes(2);
+  });
+
+  it("does nothing where there is no way to show one", async () => {
+    expect(await closeNotificationsFor({} as NotificationHost, "N1")).toBe(0);
   });
 });

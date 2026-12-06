@@ -185,10 +185,10 @@ const RoleChoice = styled("button", {
     minHeight: "48px",
     paddingInline: "12px",
     textAlign: "start",
-    borderRadius: "12px",
-    // the same card as the rest of the dialog family
-    border: "1px solid var(--z-card-border, var(--z-border-subtle))",
-    background: "var(--z-card-bg, var(--z-bg-raised))",
+    // the one box of the app, as in the invite window
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     fontFamily: "inherit",
     fontSize: "14px",

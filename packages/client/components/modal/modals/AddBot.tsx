@@ -407,10 +407,12 @@ const description = cva({
   base: {
     maxHeight: "96px",
     padding: "10px 12px",
-    borderRadius: "var(--z-radius, 10px)",
+    // the one box of the app, as in the invite window
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
-    background: "var(--z-bg-raised)",
+    background: "var(--z-box-bg)",
   },
 });
 

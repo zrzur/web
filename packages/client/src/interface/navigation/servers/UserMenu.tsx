@@ -191,10 +191,14 @@ export function UserMenu(props: Props) {
     {
       value: "Focus" as const,
       label: t`Focus`,
+      hint: t`Only mentions notify you`,
     },
     {
       value: "Busy" as const,
       label: t`Do not disturb`,
+      // what the status does, so missing notifications are no surprise
+      // (owner, 2026-12-06: "no notifications come" was Do not disturb)
+      hint: t`No notifications or sounds`,
     },
     {
       value: "Invisible" as const,
@@ -300,6 +304,9 @@ export function UserMenu(props: Props) {
                 </Dot>
                 <ChoiceText>
                   <strong>{choice.label}</strong>
+                  <Show when={"hint" in choice && choice.hint}>
+                    <span>{(choice as { hint: string }).hint}</span>
+                  </Show>
                 </ChoiceText>
                 <Show when={shown() === choice.value}>
                   <Icon name="check" size={16} />

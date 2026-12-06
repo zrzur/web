@@ -22,7 +22,12 @@ import {
   openFromNotification,
   skipDesktopNotification,
 } from "./notificationRules";
-import { browserHost, showPageNotification } from "./pageNotification";
+import { pageFocused } from "./pageFocus";
+import {
+  browserHost,
+  closeNotificationsFor,
+  showPageNotification,
+} from "./pageNotification";
 import { isPendingRequest } from "./shield";
 
 /**
@@ -52,7 +57,7 @@ export function NotificationsWorker() {
         authorId: message.authorId,
         channelId: message.channelId,
         viewingChannelId: params().channelId,
-        focused: document.hasFocus(),
+        focused: pageFocused(),
         visible: document.visibilityState === "visible",
       })
     )
@@ -291,9 +296,21 @@ export function NotificationsWorker() {
     navigator.serviceWorker?.removeEventListener("message", onWorkerMessage),
   );
 
+  /**
+   * A conversation was read, here or on another device of this account
+   * (the server sends every session the read mark): its notifications go
+   */
+  function onRead(channel: { id: string }) {
+    void closeNotificationsFor(browserHost(), channel.id);
+  }
+
   createEffect(() => {
     client().addListener("messageCreate", onMessage);
-    onCleanup(() => client().removeListener("messageCreate", onMessage));
+    client().addListener("channelAcknowledged", onRead);
+    onCleanup(() => {
+      client().removeListener("messageCreate", onMessage);
+      client().removeListener("channelAcknowledged", onRead);
+    });
   });
 
   /**

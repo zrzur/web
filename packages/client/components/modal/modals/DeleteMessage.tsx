@@ -2,7 +2,6 @@ import { Trans } from "@lingui/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
 
 import { Dialog, DialogProps } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Message } from "@revolt/app";
 import { styled } from "styled-system/jsx";
@@ -27,18 +26,12 @@ export function DeleteMessageModal(
       tone="danger"
       show={props.show}
       onClose={props.onClose}
-      title={
-        <Title>
-          <TrashMark aria-hidden="true">
-            <Icon name="trash" size={18} />
-          </TrashMark>
-          <Trans>Delete message</Trans>
-        </Title>
-      }
+      title={<Trans>Delete message</Trans>}
       size="md"
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
+          icon: "trash",
           text: <Trans>Delete</Trans>,
           variant: "destructive",
           onClick: () => deleteMessage.mutateAsync(),
@@ -68,9 +61,10 @@ const MessagePreview = styled("div", {
     paddingBlock: "6px",
     paddingInlineEnd: "12px",
     gap: "var(--message-group-spacing)",
-    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
-    border: "1px solid var(--z-card-border, var(--z-border-soft))",
-    background: "var(--z-card-bg)",
+    // the one box of the app, as in the invite window
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
     pointerEvents: "none",
   },
 });
@@ -81,22 +75,5 @@ const Fade = styled("div", {
     maxHeight: "220px",
     overflow: "hidden",
     maskImage: "linear-gradient(180deg, #000 calc(100% - 40px), transparent)",
-  },
-});
-
-const Title = styled("span", {
-  base: { display: "inline-flex", alignItems: "center", gap: "10px" },
-});
-
-/** the trash, in the red of the Delete button, so the window says what it does */
-const TrashMark = styled("span", {
-  base: {
-    display: "grid",
-    placeItems: "center",
-    width: "32px",
-    height: "32px",
-    borderRadius: "10px",
-    background: "color-mix(in srgb, var(--z-danger, #e5484d) 14%, transparent)",
-    "--z-icon-color": "var(--z-danger, #e5484d)",
   },
 });

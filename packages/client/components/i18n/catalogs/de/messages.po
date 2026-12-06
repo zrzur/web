@@ -41903,3 +41903,11 @@ msgstr "Läuft ein Spiel als Administrator, starte auch Zrzur als Administrator.
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Checks your keys while another window is in front."
 msgstr "Prüft deine Tasten, während ein anderes Fenster vorne ist."
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "Keine Benachrichtigungen oder Töne"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "Nur Erwähnungen benachrichtigen dich"

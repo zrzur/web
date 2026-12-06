@@ -46,6 +46,7 @@ export function DeleteBotModal(
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
+          icon: "trash",
           text: <Trans>Delete</Trans>,
           variant: "destructive",
           onClick: () => deleteBot.mutateAsync(),

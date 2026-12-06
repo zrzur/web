@@ -127,7 +127,7 @@ export function RemindMessageModal(
         error() ? <TranslatedError error={error()} /> : (problem() ?? undefined)
       }
       actions={[
-        { text: <Trans>Cancel</Trans> },
+        { text: <Trans>Cancel</Trans>, variant: "text" },
         ...(custom()
           ? [
               {
@@ -230,9 +230,10 @@ const Choice = styled("button", {
     width: "100%",
     minHeight: "44px",
     padding: "8px 12px",
-    border: "1px solid var(--z-card-border, var(--z-border-soft))",
-    borderRadius: "var(--z-radius, 10px)",
-    background: "var(--z-card-bg)",
+    // the one box of the app, as in the invite window
+    border: "var(--z-box-border)",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     font: "inherit",
     fontSize: "15px",

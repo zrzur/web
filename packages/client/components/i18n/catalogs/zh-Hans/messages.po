@@ -40212,3 +40212,11 @@ msgstr "如果游戏以管理员身份运行，请也以管理员身份运行 Zr
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Checks your keys while another window is in front."
 msgstr "在其他窗口位于前台时检查你的按键。"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "无通知和声音"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "仅提及会通知你"

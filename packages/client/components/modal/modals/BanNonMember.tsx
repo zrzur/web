@@ -44,6 +44,7 @@ export function BanNonMemberModal(
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
+          icon: "prohibit",
           text: <Trans>Ban</Trans>,
           variant: "destructive",
           onClick: () => {

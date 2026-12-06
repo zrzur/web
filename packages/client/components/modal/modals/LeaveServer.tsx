@@ -43,6 +43,7 @@ export function LeaveServerModal(
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
+          icon: "sign-out",
           text: <Trans>Leave</Trans>,
           variant: "destructive",
           onClick: () => {

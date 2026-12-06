@@ -31,6 +31,7 @@ export function RemoveMemberModal(
       actions={[
         { text: <Trans>Cancel</Trans>, variant: "text" },
         {
+          icon: "user-minus",
           text: <Trans>Remove</Trans>,
           variant: "destructive",
           onClick: () => removeMember.mutateAsync(props.user.id),

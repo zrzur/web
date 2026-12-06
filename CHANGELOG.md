@@ -27,8 +27,10 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Segmented choices fill their frame; key chips have no box inside a box.
 - Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
 - Reduce motion is honoured everywhere.
-- The boxes inside a profile (notes, linked accounts, Steam, actions) are glass: see-through, blurred, with a fine light edge. Only in profiles.
-- The delete window has a red trash mark in its title and shows the message alone (no reactions) in a box that fades out when the message is long.
+- The small box that opens on a badge is glass: see-through, blurred, with a fine light edge. The rest of the profile keeps its two tones.
+- Windows that delete or remove show an icon beside their main button: the trash beside Delete, a ban mark beside Ban, a person leaving beside Kick and Remove, a door beside Leave and Log out. The delete window shows the message alone (no reactions) in a box that fades out when the message is long.
+- The boxes inside windows (delete, reminders, interests, add a bot) are the same box as in the invite window. Cancel in the reminder window is a plain button.
+- The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.
 - A hovered message and its toolbar share one colour; the search field wears the message box's colour.
 - Pictures and videos in the viewer have rounded corners and lift off the dimmed page.
 
@@ -39,6 +41,8 @@ A design pass over the whole app: one colour family for every box, settings in c
 - Arabic: names and statuses read in their own direction.
 - Arabic: a Latin name in a dropdown (a microphone, say) is shortened at its end, not its start.
 - Language flags fill their frame; no gap above them.
+- Notifications: a conversation read here or on another device takes its notifications away, also from the Windows notification centre and from the phone (web push).
+- The macOS desktop app no longer relies only on its web view's focus answer when it marks what you read: a visible window that has not lost focus counts as looking (to be confirmed on a Mac).
 - Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.
 - The server owner no longer sees Report server.
 

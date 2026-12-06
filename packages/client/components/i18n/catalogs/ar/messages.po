@@ -42100,3 +42100,11 @@ msgstr "إذا شغّلت اللعبة كمسؤول، فشغّل زرزور كم
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Checks your keys while another window is in front."
 msgstr "يتحقق من مفاتيحك بينما نافذة أخرى في المقدمة."
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "لا إشعارات ولا أصوات"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "تصلك إشعارات الإشارات فقط"

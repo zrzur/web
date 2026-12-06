@@ -10,6 +10,7 @@ import {
   attachInteractions,
 } from "@revolt/app/interface/channels/text/interactions";
 import { useClient } from "@revolt/client";
+import { pageFocused } from "@revolt/client/pageFocus";
 
 import { MessageComposition } from "./Composition";
 
@@ -26,8 +27,7 @@ export function ChannelChat(props: { channel: Channel }) {
   let jumpToBottom: (() => void) | undefined;
 
   const ack = () => {
-    if (props.channel.unread && atEnd() && document.hasFocus())
-      props.channel.ack();
+    if (props.channel.unread && atEnd() && pageFocused()) props.channel.ack();
   };
   createEffect(on(() => [props.channel.unread, atEnd()], ack));
   window.addEventListener("focus", ack);

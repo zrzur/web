@@ -173,14 +173,6 @@ const Layout = styled("div", {
     // (solid: the avatar ring uses it to cut the avatar out of the banner)
     "--profile-surface":
       "var(--z-dialog-bg, var(--z-bg-modal, var(--z-bg-raised)))",
-    // glass inside a profile only (owner, 2026-12-06): every box in the
-    // profile is a see-through layer of the card's own colour, blurred
-    "--profile-chip": "rgb(255 255 255 / 0.06)",
-    "--profile-chip-hover": "rgb(255 255 255 / 0.1)",
-    "--profile-panel": "rgb(255 255 255 / 0.05)",
-    "--profile-glass-blur": "blur(14px) saturate(140%)",
-    "--profile-glass-edge":
-      "inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07)",
 
     position: "relative",
     display: "flex",

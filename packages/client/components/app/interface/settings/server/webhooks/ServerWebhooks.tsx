@@ -639,7 +639,11 @@ export function WebhooksPanel(props: { server?: Server; channel?: Channel }) {
           title={<Trans>Delete this webhook?</Trans>}
           actions={[
             { text: <Trans>Cancel</Trans> },
-            { text: <Trans>Delete</Trans>, onClick: confirmRemove },
+            {
+              icon: "trash",
+              text: <Trans>Delete</Trans>,
+              onClick: confirmRemove,
+            },
           ]}
         >
           <Trans>

@@ -70,8 +70,6 @@ const Field = styled("textarea", {
     borderRadius: "var(--z-radius, 10px)",
     border: "1px solid var(--profile-line, var(--z-border-subtle))",
     background: "var(--profile-chip, var(--z-bg-input))",
-    backdropFilter: "var(--profile-glass-blur, none)",
-    boxShadow: "var(--profile-glass-edge, none)",
     font: "inherit",
     fontSize: "13px",
     lineHeight: "20px",
