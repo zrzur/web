@@ -6,6 +6,7 @@ import {
   encodeStill,
   nextFrame,
   previewSize,
+  sendsStreamPreview,
   toBase64,
 } from "./streamPreview";
 
@@ -72,5 +73,12 @@ describe("waiting for a frame", () => {
     const start = Date.now();
     await nextFrame(video, 20);
     expect(Date.now() - start).toBeGreaterThanOrEqual(15);
+  });
+});
+
+describe("stream preview and Save data", () => {
+  it("uploads no still of your screen while saving data", () => {
+    expect(sendsStreamPreview(false)).toBe(true);
+    expect(sendsStreamPreview(true)).toBe(false);
   });
 });

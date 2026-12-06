@@ -25470,4 +25470,6 @@ msgstr ""
 
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Sound settings"
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
 msgstr ""

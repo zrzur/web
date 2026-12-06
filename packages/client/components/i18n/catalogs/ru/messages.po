@@ -40405,3 +40405,6 @@ msgstr "Настройки микрофона"
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Sound settings"
 msgstr "Настройки звука"
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
+msgstr "Ваша камера передаётся в меньшем размере."

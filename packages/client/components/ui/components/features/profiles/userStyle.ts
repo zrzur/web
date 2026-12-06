@@ -1,5 +1,7 @@
 import { type JSX, createSignal } from "solid-js";
 
+import { saveData } from "../../../../common/lib/saveData";
+
 /**
  * A user's chosen look, as stored by the API on the user object
  * (`style`). The server only accepts the ids and `#rrggbb` colours below,
@@ -305,7 +307,10 @@ export function nameStyle(
   const css: JSX.CSSProperties = {};
   const font = NAME_FONTS.find((f) => f.id === style.name_font);
   if (font && font.id !== "default") {
-    loadNameFont(font);
+    // Save data: the font file is not downloaded; the name shows in the
+    // fallback face of its family (system serif, monospace, the app's
+    // own Arabic face)
+    if (!saveData()) loadNameFont(font);
     if (font.family !== "inherit") css["font-family"] = font.family;
     if (font.weight) css["font-weight"] = font.weight;
     Object.assign(css, font.extra);

@@ -255,6 +255,57 @@ export function holdsRemoteVideo(saving: boolean) {
   return saving;
 }
 
+/**
+ * How your own camera is captured and sent while saving: at the LiveKit
+ * 360p preset (about a third of the usual 720p bitrate). Nothing changes
+ * when the mode is off.
+ * @param saving Save data is on
+ * @param small The 360p preset (its resolution and encoding)
+ */
+export function cameraSendWhenSaving<R, E>(
+  saving: boolean,
+  small: { resolution: R; encoding: E } | undefined,
+) {
+  if (!saving || !small) return undefined;
+  return {
+    capture: { resolution: small.resolution },
+    publish: { videoEncoding: small.encoding },
+  };
+}
+
+/**
+ * The address of a custom emoji: its small still preview while saving where
+ * the media server makes one, the ordinary file otherwise. Messages, the
+ * composer's emoji and the editor all ask here.
+ */
+export function customEmojiUrl(mediaUrl: string, id: string) {
+  const url = `${mediaUrl}/emojis/${id}`;
+  return saveData() && smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
+}
+
+/** The tap-to-load key of one person's camera or screen in a call */
+export const callVideoKey = (identity: string, source: string) =>
+  `call:${identity}:${source}`;
+
+/**
+ * Whether someone's camera or screen in a call is held back right now: it is
+ * not yours, Save data is on and nobody tapped it yet. Every place that
+ * shows call video asks this (the tile and the small floating call), so none
+ * of them subscribes to a track the tile is holding.
+ */
+export function callVideoHeld(
+  saving: boolean,
+  isLocal: boolean,
+  identity: string,
+  source: string,
+) {
+  return (
+    !isLocal &&
+    holdsRemoteVideo(saving) &&
+    !wasLoadedByTap(callVideoKey(identity, source))
+  );
+}
+
 /** Human size for a placeholder: "480 KB", "2.3 MB" (digits stay Western) */
 export function shortSize(bytes?: number) {
   if (!bytes || bytes <= 0) return undefined;
@@ -373,6 +424,7 @@ export function pictureShown(
 
 type FileLike = {
   tag?: string;
+  readonly previewUrl?: string;
   createFileURL(forceAnimation?: boolean): string | undefined;
 };
 
@@ -407,7 +459,28 @@ export function stillFileUrlsWhenSaving(prototype: FileLike) {
     const mediaUrl = url.slice(0, url.lastIndexOf(`/${this.tag}/`));
     return smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
   };
+  // `previewUrl` is the other way the app addresses an avatar, icon or
+  // banner (role icons, invites, bans, join requests, bot pages); the same
+  // small answer applies there
+  const previewDescriptor = Object.getOwnPropertyDescriptor(
+    prototype,
+    "previewUrl",
+  );
+  const previewGet = previewDescriptor?.get;
+  if (previewGet) {
+    Object.defineProperty(prototype, "previewUrl", {
+      ...previewDescriptor,
+      get(this: FileLike) {
+        const url = previewGet.call(this) as string;
+        if (!saveData() || !SMALL_EVERYWHERE.has(this.tag ?? "")) return url;
+        const mediaUrl = url.slice(0, url.lastIndexOf(`/${this.tag}/`));
+        return smallPreviews(mediaUrl) ? smallPreviewUrl(url) : url;
+      },
+    });
+  }
   return () => {
     prototype.createFileURL = original;
+    if (previewDescriptor)
+      Object.defineProperty(prototype, "previewUrl", previewDescriptor);
   };
 }

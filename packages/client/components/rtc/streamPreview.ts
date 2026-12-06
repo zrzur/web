@@ -80,6 +80,12 @@ export function nextFrame(video: HTMLVideoElement, timeoutMs = 1000) {
 }
 
 /**
+ * Whether your screen share's still is uploaded for the people who hover the
+ * room: not while Save data is on (they see the placeholder instead)
+ */
+export const sendsStreamPreview = (saving: boolean) => !saving;
+
+/**
  * Take stills of a screen share track until stopped
  * @param track The local screen share video track
  * @param send Sends one still (base64 JPEG)

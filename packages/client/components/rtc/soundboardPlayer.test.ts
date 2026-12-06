@@ -28,6 +28,7 @@ function fakeContext() {
     state: "running",
     destination: {},
     resume: vi.fn(async () => undefined),
+    suspend: vi.fn(async () => undefined),
     // a sound of n bytes decodes to n seconds at 100 samples a second
     decodeAudioData: vi.fn(async (bytes: ArrayBuffer) => {
       decoded++;
@@ -68,6 +69,7 @@ function fakeContext() {
     started,
     stopped,
     decoded: () => decoded,
+    raw: context,
   };
 }
 
@@ -146,6 +148,21 @@ describe("soundboard player", () => {
     await player.play("s", "u", 1);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(player.cached).toBe(1);
+  });
+
+  it("lets go of the sounds and the audio device when the call is over", async () => {
+    const audio = fakeContext();
+    const fetch = vi.fn(async () => new ArrayBuffer(2));
+    const player = new SoundboardPlayer(fetch, () => audio.context);
+    await player.play("s1", "u", 1);
+    expect(player.cached).toBe(1);
+    player.release();
+    expect(player.cached).toBe(0);
+    expect(player.cachedBytes).toBe(0);
+    expect(audio.raw.suspend).toHaveBeenCalledOnce();
+    // the next call plays again, from a fresh download
+    await player.play("s1", "u", 1);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it("mixes the sound's own volume with the listener's", () => {

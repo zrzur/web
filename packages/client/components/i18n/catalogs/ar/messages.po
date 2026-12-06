@@ -42261,3 +42261,6 @@ msgstr "إعدادات الميكروفون"
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Sound settings"
 msgstr "إعدادات الصوت"
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
+msgstr "تُرسَل كاميراك بحجم أصغر."

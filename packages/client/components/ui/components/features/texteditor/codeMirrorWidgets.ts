@@ -18,6 +18,7 @@ import {
 import { userInformation } from "@revolt/markdown/users";
 import { useSmartParams } from "@revolt/routing";
 
+import { customEmojiUrl } from "@revolt/common/lib/saveData";
 import { useInstance } from "@revolt/instance";
 import { parseUnicodeEmoji } from "@revolt/markdown/plugins/unicodeEmoji";
 import { useState } from "@revolt/state";
@@ -74,7 +75,7 @@ export function codeMirrorWidgets() {
         );
       } else if (emojiId) {
         widget = new EmojiWidget(
-          `${instance.mediaUrl}/emojis/${emojiId}`,
+          customEmojiUrl(instance.mediaUrl, emojiId),
           `:${instance.client.emojis.get(emojiId)?.name ?? emojiId}:`,
         );
       } else if (userId) {
