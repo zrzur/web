@@ -40031,3 +40031,67 @@ msgstr "Agrandir"
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Restore down"
 msgstr "Niveau inférieur"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Obsidian Rose"
+msgstr "Rose obsidienne"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Near-black stone with soft rose actions and warm gold highlights."
+msgstr "Pierre presque noire, actions rose doux et touches or chaud."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Midnight Purple"
+msgstr "Violet minuit"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep violet panels with lavender actions and pink highlights."
+msgstr "Panneaux violet profond, actions lavande et touches roses."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Nebula"
+msgstr "Nébuleuse"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep space indigo with orchid actions and icy blue highlights."
+msgstr "Indigo de l’espace profond, actions orchidée et touches bleu glacier."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Royal Navy"
+msgstr "Bleu marine royal"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark navy panels with bright blue actions and gold highlights."
+msgstr "Panneaux bleu marine foncé, actions bleu vif et touches dorées."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep Ocean"
+msgstr "Océan profond"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark sea teal with turquoise actions and coral highlights."
+msgstr "Bleu-vert de mer sombre, actions turquoise et touches corail."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Emerald Night"
+msgstr "Nuit émeraude"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Night green panels with emerald actions and gold highlights."
+msgstr "Panneaux vert nuit, actions émeraude et touches dorées."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Crimson Eclipse"
+msgstr "Éclipse pourpre"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark wine panels with crimson actions and amber highlights."
+msgstr "Panneaux lie-de-vin sombre, actions pourpres et touches ambrées."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Amber Noir"
+msgstr "Ambre noir"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Warm black with amber actions and coral highlights."
+msgstr "Noir chaud, actions ambrées et touches corail."

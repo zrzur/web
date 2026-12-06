@@ -53,7 +53,7 @@ const ACCENTS = [
 
 /**
  * Appearance Studio, top to bottom:
- * theme (4 packs and 3 library themes) and mode → accent → layout → fonts → emoji →
+ * theme (4 packs, then library themes: accessible, light and dark) and mode → accent → layout → fonts → emoji →
  * animations → saved themes. Icons are fixed Outline (Kontur).
  */
 export function AppearanceMenu() {
@@ -93,6 +93,38 @@ export function AppearanceMenu() {
       "desert-dawn": {
         name: t`Desert Dawn`,
         description: t`A warm dark theme in sand and copper tones, easy on the eyes in the evening.`,
+      },
+      "obsidian-rose": {
+        name: t`Obsidian Rose`,
+        description: t`Near-black stone with soft rose actions and warm gold highlights.`,
+      },
+      "midnight-purple": {
+        name: t`Midnight Purple`,
+        description: t`Deep violet panels with lavender actions and pink highlights.`,
+      },
+      nebula: {
+        name: t`Nebula`,
+        description: t`Deep space indigo with orchid actions and icy blue highlights.`,
+      },
+      "royal-navy": {
+        name: t`Royal Navy`,
+        description: t`Dark navy panels with bright blue actions and gold highlights.`,
+      },
+      "deep-ocean": {
+        name: t`Deep Ocean`,
+        description: t`Dark sea teal with turquoise actions and coral highlights.`,
+      },
+      "emerald-night": {
+        name: t`Emerald Night`,
+        description: t`Night green panels with emerald actions and gold highlights.`,
+      },
+      "crimson-eclipse": {
+        name: t`Crimson Eclipse`,
+        description: t`Dark wine panels with crimson actions and amber highlights.`,
+      },
+      "amber-noir": {
+        name: t`Amber Noir`,
+        description: t`Warm black with amber actions and coral highlights.`,
       },
     })[id] ?? { name, description };
 

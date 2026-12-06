@@ -100,11 +100,19 @@ describe("theme library", () => {
     ).toEqual({});
   });
 
-  it("lists the themes that were plugins on the Appearance page", () => {
+  it("lists the themes that were plugins and the dark collection on the Appearance page", () => {
     expect(LISTED_THEME_PRESETS.map((p) => p.id)).toEqual([
       "high-contrast",
       "paper",
       "desert-dawn",
+      "obsidian-rose",
+      "midnight-purple",
+      "nebula",
+      "royal-navy",
+      "deep-ocean",
+      "emerald-night",
+      "crimson-eclipse",
+      "amber-noir",
     ]);
     for (const preset of LISTED_THEME_PRESETS) {
       expect(getAppearancePreset(preset.id)).toBe(preset);

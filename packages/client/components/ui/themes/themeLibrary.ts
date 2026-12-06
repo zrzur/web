@@ -159,6 +159,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "obsidian-rose",
     name: "Obsidian Rose",
+    description: "Near-black stone with soft rose actions and warm gold highlights.",
     collection: "luxury",
     mode: "dark",
     rail: "#0B0A0D",
@@ -283,6 +284,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "midnight-purple",
     name: "Midnight Purple",
+    description: "Deep violet panels with lavender actions and pink highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#0E0A18",
@@ -314,6 +316,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "royal-navy",
     name: "Royal Navy",
+    description: "Dark navy panels with bright blue actions and gold highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#070C1A",
@@ -345,6 +348,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "deep-ocean",
     name: "Deep Ocean",
+    description: "Dark sea teal with turquoise actions and coral highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#051216",
@@ -376,6 +380,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "nebula",
     name: "Nebula",
+    description: "Deep space indigo with orchid actions and icy blue highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#0C0B1D",
@@ -407,6 +412,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "emerald-night",
     name: "Emerald Night",
+    description: "Night green panels with emerald actions and gold highlights.",
     collection: "warm",
     mode: "dark",
     rail: "#070F0C",
@@ -469,6 +475,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "crimson-eclipse",
     name: "Crimson Eclipse",
+    description: "Dark wine panels with crimson actions and amber highlights.",
     collection: "warm",
     mode: "dark",
     rail: "#12070A",
@@ -500,6 +507,7 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "amber-noir",
     name: "Amber Noir",
+    description: "Warm black with amber actions and coral highlights.",
     collection: "warm",
     mode: "dark",
     rail: "#0F0C08",
