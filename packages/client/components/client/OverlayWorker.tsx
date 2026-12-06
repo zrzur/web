@@ -1,4 +1,4 @@
-import { Show, Suspense } from "solid-js";
+import { Show, Suspense, createEffect } from "solid-js";
 
 import { lazy } from "@revolt/common/lib/lazyPart";
 import { useVoice } from "@revolt/rtc";
@@ -44,8 +44,16 @@ const OverlayFeed = lazy(() => import("./OverlayFeed"));
 export function OverlayWorker() {
   const overlay = desktopOverlay();
   const voice = useVoice();
+  // a room that lost its connection (and is not rejoining) is no call any
+  // more: its people would stay on the overlay
+  const inCall = () => !!voice.room() && voice.state() !== "DISCONNECTED";
+  // no call: say so, also when this page starts (the app may still show a
+  // call from before a reload)
+  createEffect(() => {
+    if (overlay && !inCall()) overlay.update(null);
+  });
   return (
-    <Show when={overlay && voice.room()}>
+    <Show when={overlay && inCall()}>
       <Suspense>
         <OverlayFeed overlay={overlay!} />
       </Suspense>
