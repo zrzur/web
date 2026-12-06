@@ -15,6 +15,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
+import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -77,7 +78,9 @@ export function Admin() {
   const goBack = () =>
     window.history.length > 1 ? navigate(-1) : navigate("/app");
 
-  const [access] = createResource(() => accessApi(client()).access());
+  const [access, { refetch: retryAccess }] = createResource(() =>
+    accessApi(client()).access(),
+  );
 
   // someone without a staff rank who types /admin is taken back to the app,
   // as if there were no such page: nothing of the panel shows to them
@@ -266,6 +269,11 @@ export function Admin() {
               <p>
                 <Trans>The admin panel could not be reached. Try again.</Trans>
               </p>
+              <Actions>
+                <button type="button" data-primary onClick={retryAccess}>
+                  <Trans>Try again</Trans>
+                </button>
+              </Actions>
             </Card>
           </Centre>
         </Match>
@@ -482,6 +490,7 @@ export function Admin() {
 
 /** Why someone can't use the panel, in plain words */
 function Closed(props: { reason: "no-totp" | "gate" }) {
+  const { openModal } = useModals();
   return (
     <Centre>
       <Card data-testid={`admin-closed-${props.reason}`}>
@@ -495,6 +504,22 @@ function Closed(props: { reason: "no-totp" | "gate" }) {
                 open.
               </Trans>
             </p>
+            {/* straight to the page where it is turned on */}
+            <Actions>
+              <button
+                type="button"
+                data-primary
+                onClick={() =>
+                  openModal({
+                    type: "settings",
+                    config: "user",
+                    context: { page: "account" },
+                  })
+                }
+              >
+                <Trans>Open settings</Trans>
+              </button>
+            </Actions>
           </Match>
           <Match when={props.reason === "gate"}>
             <p>

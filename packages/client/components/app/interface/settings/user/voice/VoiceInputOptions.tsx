@@ -62,7 +62,9 @@ export function SelectInput(props: { kind: MediaDeviceKind }) {
   const activeId = createMemo(() => state.voice[setKey()] ?? "default");
 
   const devices = createMemo(() => {
-    const devs = available().filter((dev) => dev.label.split(":").pop() !== stoatSinkName);
+    const devs = available().filter(
+      (dev) => dev.label.split(":").pop() !== stoatSinkName,
+    );
 
     const ordered: { id: string; label: string }[] = [];
     const def = devs.find((d) => d.deviceId === "default");
@@ -139,6 +141,7 @@ function VolumeSliders() {
               aria-label={t`Input volume`}
               min={0}
               max={3}
+              mark={1}
               step={0.1}
               value={state.voice.inputVolume}
               onInput={(event) =>
@@ -158,6 +161,7 @@ function VolumeSliders() {
               aria-label={t`Output volume`}
               min={0}
               max={3}
+              mark={1}
               step={0.1}
               value={state.voice.outputVolume}
               onInput={(event) =>

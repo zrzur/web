@@ -1,4 +1,4 @@
-import { type JSX, createMemo, splitProps } from "solid-js";
+import { type JSX, Show, createMemo, splitProps } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
@@ -11,6 +11,11 @@ type Props = Omit<
   step?: number;
   value: number;
   tickmarks?: boolean;
+  /**
+   * A value to mark on the line, such as 1 (100 %) on a volume that goes up
+   * to 300 %, so the normal level can be found at a glance
+   */
+  mark?: number;
   labelFormatter?: (value: number) => string;
   onChange?: (event: { currentTarget: { value: number } }) => void;
   onInput?: (event: { currentTarget: { value: number } }) => void;
@@ -26,6 +31,7 @@ export function Slider(props: Props) {
     "step",
     "value",
     "tickmarks",
+    "mark",
     "labelFormatter",
     "onChange",
     "onInput",
@@ -38,6 +44,12 @@ export function Slider(props: Props) {
     const span = max() - min() || 1;
     return ((Number(local.value) - min()) / span) * 100;
   });
+
+  const markPct = () => {
+    if (local.mark === undefined) return undefined;
+    const span = max() - min() || 1;
+    return ((local.mark - min()) / span) * 100;
+  };
 
   const label = createMemo(() =>
     local.labelFormatter
@@ -69,6 +81,17 @@ export function Slider(props: Props) {
           onInput={(e) => emit(local.onInput, e)}
           onChange={(e) => emit(local.onChange, e)}
         />
+        <Show when={markPct()}>
+          {(at) => (
+            <Mark
+              aria-hidden="true"
+              style={{
+                // the knob's centre runs from 9 px in to 9 px before the end
+                "inset-inline-start": `calc(9px + (100% - 18px) * ${at() / 100})`,
+              }}
+            />
+          )}
+        </Show>
       </Track>
       <Value>{label()}</Value>
     </Wrap>
@@ -160,6 +183,22 @@ const Range = styled("input", {
     },
   },
 });
+// a short upright tick across the line, under the knob when it sits there
+const Mark = styled("span", {
+  base: {
+    position: "absolute",
+    top: "50%",
+    width: "2px",
+    height: "12px",
+    marginInlineStart: "-1px",
+    transform: "translateY(-50%)",
+    borderRadius: "1px",
+    background: "var(--z-fg-secondary)",
+    opacity: 0.7,
+    pointerEvents: "none",
+  },
+});
+
 const Value = styled("span", {
   base: {
     minWidth: "40px",

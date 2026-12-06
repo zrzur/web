@@ -113,6 +113,7 @@ export function DeviceMenu(props: { kind: "audioinput" | "audiooutput" }) {
           aria-labelledby={`z-vol-${props.kind}`}
           min={0}
           max={3}
+          mark={1}
           step={0.1}
           value={input() ? state.voice.inputVolume : state.voice.outputVolume}
           onInput={(event) => {
