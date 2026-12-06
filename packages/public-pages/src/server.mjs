@@ -207,7 +207,7 @@ async function dataUrl(url) {
 /** What a page shows, from the API or the built-in list */
 async function pageData(route) {
   if (route.kind === "server")
-    return cached(`server:${route.slug.toLowerCase()}`, 120_000, () =>
+    return cached(`server:${route.slug}`, 120_000, () =>
       api(`/discover/servers/${encodeURIComponent(route.slug)}`),
     );
   if (route.kind === "design") {
