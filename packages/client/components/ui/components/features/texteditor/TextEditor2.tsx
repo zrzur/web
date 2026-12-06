@@ -465,9 +465,10 @@ const editor = css({
 
     padding: "0.5px 4px",
 
-    color: "#c9d1d9",
+    // the same quiet tint as sent messages (markdown/elements.ts)
+    color: "var(--z-fg-primary)",
     caretColor: "currentColor",
-    background: "#0d1117",
+    background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
   },
 
   // adapted from elements.ts

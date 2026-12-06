@@ -42,14 +42,23 @@ async function timeLocaleData(target: string) {
   return load ? (await load()).default : (dayjs.Ls[target] ?? dayjs.Ls.en);
 }
 
+/**
+ * Each load gets a number: the start-up language (the browser's) loads its
+ * dates from a file, the saved one may already be in the app (Arabic), so
+ * the older load could finish last and win ("6. Dezember" in Arabic)
+ */
+let latestTimeLoad = 0;
+
 export async function loadTimeLocale(
   language: LanguageEntry,
   localeOptions: LocaleOptions,
   useLocale?: ILocale,
 ) {
+  const mine = ++latestTimeLoad;
   const target = language.dayjs ?? language.i18n;
   const locale =
     useLocale ?? LOCALE_OVERRIDES[target] ?? (await timeLocaleData(target));
+  if (mine !== latestTimeLoad) return;
 
   // merge options for calendar
   (locale as unknown as { calendar: Record<string, string> }).calendar = {

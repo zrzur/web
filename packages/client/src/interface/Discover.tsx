@@ -1521,16 +1521,21 @@ const Find = styled("label", {
     paddingInline: "12px",
     boxSizing: "border-box",
     borderRadius: "var(--z-shape-field, 10px)",
-    // sits on the sky: a veil of the text colour, so the page shows through
+    // sits on the sky: a solid field of the page's colour with a touch of
+    // the text colour, so the birds pass behind it, not through the words
+    position: "relative",
+    zIndex: 1,
     border:
       "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    background:
+      "color-mix(in srgb, var(--z-fg-primary) 5%, var(--dz-page, var(--z-bg-frame)))",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
     transition: "border-color 120ms cubic-bezier(0.2, 0, 0, 1)",
     _hover: {
       borderColor: "color-mix(in srgb, var(--z-fg-primary) 20%, transparent)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-fg-primary) 8%, var(--dz-page, var(--z-bg-frame)))",
     },
     _focusWithin: {
       borderColor: "var(--z-focus)",
@@ -1662,7 +1667,7 @@ const Words = styled("nav", {
     top: "64px",
     zIndex: 3,
     display: "flex",
-    gap: "4px 24px",
+    gap: "0 20px",
     minWidth: 0,
     marginBlock: "8px 0",
     paddingBlock: "4px",
@@ -1682,9 +1687,11 @@ const Words = styled("nav", {
       background: "none",
       color: "var(--z-fg-muted)",
       font: "inherit",
-      fontSize: "22px",
-      lineHeight: "30px",
-      fontWeight: 700,
+      // the size of a section title, not of the page title: at 22 px the
+      // words took three heavy rows (owner test, 2026-12-06)
+      fontSize: "17px",
+      lineHeight: "24px",
+      fontWeight: 600,
       textDecoration: "none",
       whiteSpace: "nowrap",
       cursor: "pointer",
@@ -1698,8 +1705,8 @@ const Words = styled("nav", {
       },
       // a short word ("All") still gets a 44 px target
       _phone: {
-        fontSize: "18px",
-        lineHeight: "26px",
+        fontSize: "16px",
+        lineHeight: "24px",
         minWidth: "44px",
         justifyContent: "center",
       },
