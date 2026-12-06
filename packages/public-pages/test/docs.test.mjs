@@ -71,6 +71,18 @@ test("addresses copied from inside the app lose /developers/docs", () => {
   });
 });
 
+test("a moved address is always a path of this site, never another host", () => {
+  for (const path of [
+    "/developers/docs//example.invalid",
+    "/developers/docs///example.invalid/x",
+    "/developers/docs/%5Cexample.invalid",
+  ]) {
+    const route = docsRoute(index, path);
+    assert.equal(route.kind, "moved", path);
+    assert.match(route.to, /^\/(?![/\\])/, path);
+  }
+});
+
 test("an address with no page is missing, never the front page", () => {
   for (const path of [
     "/nothing",
