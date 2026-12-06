@@ -2896,8 +2896,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/UserProfileEditor.tsx",
-      "sha256": "aadd8fb350c0af1c18d371633d8bb583e69ce9d6ab7a4ddd19f648c1919b7a8e",
-      "bytes": 31304,
+      "sha256": "f665515cb50b00e5514e63dc062278a9db62e7d15222440e0c31f28eb1c9614b",
+      "bytes": 31388,
       "category": "product-source-or-build-manifest"
     },
     {
