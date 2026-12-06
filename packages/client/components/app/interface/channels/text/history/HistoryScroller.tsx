@@ -433,13 +433,19 @@ export function HistoryScroller(props: Props) {
    *   when the top row on screen grows or shrinks (a late image, a row drawn
    *   for the first time), the rows under it, which the reader is looking
    *   at, stay where they are. Holding its top edge moved all of them.
+   * - `sameTask`: the rows were measured earlier in this same task (a
+   *   commit), so the reader cannot have scrolled since: any change of the
+   *   scroll position is the list's. Removing the newest rows shortens the
+   *   list, and the browser first clamps the position to the new height;
+   *   taken for the reader's scroll, that clamp was kept and the view jumped
+   *   by up to two screens while scrolling up quickly (measured: 1831 px).
    */
-  function restoreAnchors() {
+  function restoreAnchors(sameTask = false) {
     const rows = rowsElement();
     if (!rows) return;
     const viewTop = scroller.getBoundingClientRect().top;
     // content moves down the screen as scrollTop goes down (column-reverse)
-    const scrolled = anchorsAt - scroller.scrollTop;
+    const scrolled = sameTask ? 0 : anchorsAt - scroller.scrollTop;
     for (const anchor of anchors) {
       if (anchor.el.parentElement !== rows) continue;
       const delta =
@@ -559,7 +565,7 @@ export function HistoryScroller(props: Props) {
           markFresh(known, reader);
           if (wasAtBottom) scroller.scrollTop = 0;
           else {
-            restoreAnchors();
+            restoreAnchors(true);
             if (touchScrolling()) holdUnderTouch();
           }
         };

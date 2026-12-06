@@ -326,7 +326,10 @@ export function Dialog(props: Props) {
     const list = actions();
     if (index === list.length - 1)
       return props.tone === "danger" ? "destructive" : "primary";
-    return "secondary";
+    // every other button is plain, so each window has one filled button
+    // and Cancel looks the same everywhere (owner, 2026-12-06: Cancel was
+    // a framed grey button in some windows and plain in others)
+    return "text";
   };
 
   const buttonVariant = (v: ReturnType<typeof actionVariant>) => {

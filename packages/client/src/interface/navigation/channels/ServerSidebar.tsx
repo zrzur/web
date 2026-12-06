@@ -65,7 +65,10 @@ import {
   touchHitAreaSolo,
 } from "@revolt/ui/components/utils/touchHitArea";
 
-import { isPrivateCategory } from "@revolt/app/interface/settings/category/category";
+import {
+  isPrivateCategory,
+  isPrivateChannel,
+} from "@revolt/app/interface/settings/category/category";
 import { chevron_right as MdChevronRight } from "@revolt/ui/icons/legacy";
 
 import { isTicketRoom } from "@revolt/app/interface/settings/server/tickets/store";
@@ -761,7 +764,11 @@ function Category(
     props.channelType
       ? `${props.server.id}:default:${props.channelType}`
       : props.category.id;
-  const isOpen = () => state.layout.getSectionState(sectionId(), true);
+  // channels without a category sit at the top with no title over them
+  // (owner, 2026-12-06: a "Text channels" title there was wrong), so the
+  // group can't be closed either
+  const isOpen = () =>
+    !!props.channelType || state.layout.getSectionState(sectionId(), true);
 
   // expand and collapse animate the channel rows
   let section: HTMLDivElement | undefined;
@@ -846,7 +853,11 @@ function Category(
     >
       <Show
         when={
-          (props.category.id !== "default" || props.channelType) && !hidden()
+          props.channelType
+            ? // only while a channel is dragged: somewhere to drop it out
+              // of its category
+              props.dragging()
+            : props.category.id !== "default"
         }
       >
         <SectionHeader {...{ [DRAG_ATTRS.face]: "" }}>
@@ -1094,6 +1105,15 @@ function Entry(
       : !props.channel.havePermission("SendMessage"),
   );
 
+  // hidden from people with no role: the same small lock as a private
+  // category's, so private rooms read as private everywhere (owner,
+  // 2026-12-06)
+  const hidden = createMemo(
+    () =>
+      !!props.channel.server &&
+      isPrivateChannel(props.channel.server.defaultPermissions, props.channel),
+  );
+
   const inCall = () => props.channel.id === voice.channel()?.id;
 
   // a voice room you can't join: the row shows it, a tap does nothing
@@ -1295,8 +1315,12 @@ function Entry(
                   />
                 </Match>
               </Switch>
-              <Show when={locked()}>
-                <span class={lockBadge} role="img" aria-label={lockedLabel()}>
+              <Show when={locked() || hidden()}>
+                <span
+                  class={lockBadge}
+                  role="img"
+                  aria-label={locked() ? lockedLabel() : t`Private channel`}
+                >
                   <SidebarIcon name="lock" size={10} />
                 </span>
               </Show>

@@ -266,8 +266,10 @@ const Dot = styled("span", {
     height: "12px",
     borderRadius: "50%",
     flexShrink: 0,
+    // a role with no colour: a plain grey dot, as on the member chips
+    // (a dashed ring looked like a loading spinner; owner, 2026-12-06)
     "&[data-empty=true]": {
-      border: "2px dashed var(--z-fg-muted)",
+      background: "var(--z-fg-muted) !important",
     },
   },
 });

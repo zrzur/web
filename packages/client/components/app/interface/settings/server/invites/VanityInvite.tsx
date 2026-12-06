@@ -213,68 +213,71 @@ export function VanityInvite(props: { server: Server }) {
             />
           </Match>
           <Match when={!unlocked() && !current() && !noRule()}>
-            <SettingsFormPanel>
-              <Why data-testid="vanity-why">
-                <WhyTitle>
-                  <Trans>This server can't have a custom link yet</Trans>
-                </WhyTitle>
-                <Need data-met={membersOk()} data-testid="vanity-need-members">
+            {/* three rows in one column, each with its mark where the
+                lock is: the two needs and the Wings way round (owner,
+                2026-12-06: the box was not in order) */}
+            <SettingsRow
+              data-testid="vanity-need-members"
+              icon={
+                <Met data-met={membersOk()}>
                   <Icon
                     name={membersOk() ? "check-circle" : "x-circle"}
                     size={20}
                   />
-                  <span>
-                    <Trans>
-                      Members: {number(eligibility()?.members ?? 0)} of{" "}
-                      {minMembers()}
-                    </Trans>
-                  </span>
-                </Need>
-                <Need
-                  data-met={activityOk()}
-                  data-testid="vanity-need-activity"
-                >
+                </Met>
+              }
+              title={
+                <Trans>
+                  Members: {number(eligibility()?.members ?? 0)} of{" "}
+                  {minMembers()}
+                </Trans>
+              }
+            />
+            <SettingsRow
+              data-testid="vanity-need-activity"
+              icon={
+                <Met data-met={activityOk()}>
                   <Icon
                     name={activityOk() ? "check-circle" : "x-circle"}
                     size={20}
                   />
-                  <span>
-                    <Trans>
-                      Activity: {number(eligibility()?.messages ?? 0)} of{" "}
-                      {minMessages()} messages from{" "}
-                      {number(eligibility()?.authors ?? 0)} of {minAuthors()}{" "}
-                      members in the last {days()} days
-                    </Trans>
-                  </span>
-                </Need>
-              </Why>
-              <Show when={wingsPath()}>
-                <SettingsRow
-                  icon={<Icon name="lock-simple" size={20} />}
-                  title={
-                    <Trans>
-                      Or reach Wings level {required()!.level} (
-                      {required()!.supercharges} Wings)
-                    </Trans>
-                  }
-                  description={
-                    <Trans>
-                      This server is at level {level()} with{" "}
-                      {props.server.supercharge?.count ?? 0} Wings.
-                    </Trans>
-                  }
-                  control={() => (
-                    <Button
-                      size="sm"
-                      variant="tonal"
-                      onPress={() => navigate("wings")}
-                    >
-                      <Trans>See levels</Trans>
-                    </Button>
-                  )}
-                />
-              </Show>
-            </SettingsFormPanel>
+                </Met>
+              }
+              title={
+                <Trans>
+                  Activity: {number(eligibility()?.messages ?? 0)} of{" "}
+                  {minMessages()} messages from{" "}
+                  {number(eligibility()?.authors ?? 0)} of {minAuthors()}{" "}
+                  members in the last {days()} days
+                </Trans>
+              }
+            />
+            <Show when={wingsPath()}>
+              <SettingsRow
+                icon={<Icon name="lock-simple" size={20} />}
+                title={
+                  <Trans>
+                    Or reach Wings level {required()!.level} (
+                    {required()!.supercharges} Wings)
+                  </Trans>
+                }
+                description={
+                  <Trans>
+                    This server is at level {level()} with{" "}
+                    {props.server.supercharge?.count ?? 0} Wings.
+                  </Trans>
+                }
+                control={() => (
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    onPress={() => navigate("wings")}
+                  >
+                    <Trans>See levels</Trans>
+                  </Button>
+                )}
+              />
+            </Show>
           </Match>
           <Match when={noRule() && !legacyUnlocked() && !current()}>
             <SettingsRow
@@ -456,32 +459,12 @@ const Actions = styled("div", {
   },
 });
 
-const Why = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "12px" },
-});
-
-const WhyTitle = styled("span", {
+/** a need's mark: red until it is met, then green */
+const Met = styled("span", {
   base: {
-    fontSize: "14px",
-    fontWeight: 600,
-    lineHeight: "20px",
-    color: "var(--z-fg-primary)",
-  },
-});
-
-const Need = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-start",
-    gap: "8px",
-    fontSize: "13px",
-    lineHeight: "20px",
-    color: "var(--z-fg-secondary)",
+    display: "inline-flex",
     "--z-icon-color": "var(--z-danger)",
-    "&[data-met='true']": {
-      color: "var(--z-fg-primary)",
-      "--z-icon-color": "var(--z-status-success)",
-    },
+    "&[data-met='true']": { "--z-icon-color": "var(--z-status-success)" },
   },
 });
 

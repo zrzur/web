@@ -37,6 +37,14 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The + in the emoji picker opens the server's Emoji page, ready to upload, instead of the server overview.
 - Server settings: the short notes under a group (Features, Tickets, Access) are plain muted text like every other note, not small bold white lines. The Channels page has New category and New channel as one pair of buttons, without the wrong "Text channels" title over counts that include voice rooms. A webhook row has small icon buttons with tooltips (copy, edit, send a test, new address, delete), as the emoji and invite rows do. A bot's date reads like the webhook dates ("Dec 5, 2026"). The server picture's size line has the same form as the banner's. A voice room is listed without a # in Insights and on invites.
 - Zrzur Plus: the gift button is the same size and shape as the pink button beside it, in a soft pink. The gift window's note field looks like its search field; the start-now consent is in the size and colour of the notes around it.
+- The login, sign-up and password pages are one window like the app's dialogs, with a centred title. Resend verification and Forgot password? sit in one quiet row under the fields; "New to Zrzur? Create account" is at the foot of the window instead of the top corner.
+- Switch accounts is one list in a box: each account with its picture, a mark on the one in use, a small log-out button and "Add an account" as the last row. It is reached from the account menu only; My account no longer repeats it.
+- A private channel or voice room shows the lock in the sidebar, not only a private category.
+- Channels outside a category sit at the top of the list without a "Text channels" heading, in the sidebar and in server settings.
+- Windows: Cancel and the other side buttons are plain text buttons; segmented choices (gift length, filters) sit in the box colour with a quiet raised choice.
+- A role without a colour shows a plain grey dot. The custom invite link lists what is still missing as rows with a mark each, without a paragraph. A webhook's picture is as big as a bot's. Upload hints under pictures read "512 × 512 px · up to 2.5 MB" and wrap evenly.
+- The GIF window without GIFs is a small note, without a search field.
+- A voice room's limit goes up to 100 people.
 
 ### Fixed
 
@@ -51,6 +59,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The macOS desktop app no longer relies only on its web view's focus answer when it marks what you read: a visible window that has not lost focus counts as looking (to be confirmed on a Mac).
 - Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.
 - The server owner no longer sees Report server.
+- Scrolling quickly through old messages no longer jumps: when the list let go of the newest messages, the view moved by up to two screens (measured 1831 px); it now stays on the message you were reading.
 
 ## [26.3.6] - 2026-12-04
 

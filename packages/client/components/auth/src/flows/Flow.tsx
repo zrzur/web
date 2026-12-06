@@ -19,11 +19,15 @@ export const FlowBase = styled("div", {
     flexDirection: "column",
     gap: "24px",
     width: "100%",
-    padding: "24px",
+    padding: "32px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-bg-sidebar)",
-    border: "1px solid var(--z-border-soft)",
-    borderRadius: "14px",
+    // the same window as every dialog in the app (owner, 2026-12-06: "the
+    // login page and its box, one design with the boxes that open")
+    background:
+      "var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
+    border: "1px solid var(--z-popover-border, var(--z-border-strong))",
+    borderRadius: "16px",
+    boxShadow: "var(--z-popover-lift)",
 
     "@media (max-width: 480px)": {
       padding: 0,
@@ -36,19 +40,22 @@ export const FlowBase = styled("div", {
 
 const Heading = styled("div", {
   base: {
+    textAlign: "center",
+    textWrap: "balance",
+
     "& h1": {
       margin: 0,
       color: "var(--z-header-primary, var(--z-fg-primary))",
-      fontSize: "22px",
+      fontSize: "24px",
       fontWeight: 700,
-      lineHeight: "30px",
+      lineHeight: "32px",
     },
 
     "& p": {
-      margin: "4px 0 0",
+      margin: "6px 0 0",
       color: "var(--z-fg-secondary)",
       fontSize: "15px",
-      lineHeight: "24px",
+      lineHeight: "22px",
     },
   },
 });
@@ -188,6 +195,41 @@ export const FlowLinks = styled("nav", {
         outlineOffset: "2px",
       },
     },
+  },
+});
+
+/**
+ * Two small links on one row right under a form's fields, at its two ends
+ * (resend the email, forgot password): help that is there without a list
+ * of links under the button
+ */
+export const FlowHelpRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: "4px 16px",
+    marginBlockStart: "-4px",
+
+    "& a": {
+      display: "inline-flex",
+      alignItems: "center",
+      minHeight: "24px",
+      borderRadius: "var(--z-radius-xs, 4px)",
+      color: "var(--z-fg-secondary)",
+      fontSize: "13px",
+      lineHeight: "20px",
+      fontWeight: 500,
+      textDecoration: "none",
+      _phone: { minHeight: "44px" },
+      _hover: { color: "var(--z-fg-primary)", textDecoration: "underline" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
+    },
+    // the way back into an account, the one people look for, comes last
+    "& a:last-child": { color: "var(--z-link)" },
   },
 });
 

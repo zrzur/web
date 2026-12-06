@@ -173,8 +173,9 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
                 />
               }
               caption={
+                // the same line as the server picture's
                 <Trans>
-                  Square, up to{" "}
+                  512 × 512 px · up to{" "}
                   {humanFileSize(
                     instance.limits().file_upload_size_limits["icons"],
                   )}

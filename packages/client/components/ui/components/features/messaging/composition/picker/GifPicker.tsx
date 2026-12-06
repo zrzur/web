@@ -149,47 +149,50 @@ export function GifPicker() {
       data-unavailable={!klipyEnabled()}
       aria-label={t`GIF picker`}
     >
-      <div class="z-picker-search">
-        <Show
-          when={!browsing()}
-          fallback={<Icon name="magnifying-glass" size={18} />}
-        >
-          <button
-            type="button"
-            class="z-picker-icon-button"
-            aria-label={t`Back to categories`}
-            onClick={reset}
+      {/* no search over nothing: without GIFs only the note shows */}
+      <Show when={klipyEnabled()}>
+        <div class="z-picker-search">
+          <Show
+            when={!browsing()}
+            fallback={<Icon name="magnifying-glass" size={18} />}
           >
-            <Icon name="arrow-left" size={18} />
-          </button>
-        </Show>
-        {/* KLIPY requires this exact placeholder */}
-        <input
-          ref={input}
-          type="search"
-          aria-label={t`Search KLIPY`}
-          placeholder={t`Search KLIPY`}
-          autocomplete="off"
-          spellcheck={false}
-          autofocus={!isMobile}
-          disabled={!klipyEnabled()}
-          value={filter()}
-          onInput={(e) => {
-            setTrending(false);
-            setFilter(e.currentTarget.value);
-          }}
-        />
-        <Show when={filter()}>
-          <button
-            type="button"
-            class="z-picker-icon-button"
-            aria-label={t`Clear search`}
-            onClick={reset}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </Show>
-      </div>
+            <button
+              type="button"
+              class="z-picker-icon-button"
+              aria-label={t`Back to categories`}
+              onClick={reset}
+            >
+              <Icon name="arrow-left" size={18} />
+            </button>
+          </Show>
+          {/* KLIPY requires this exact placeholder */}
+          <input
+            ref={input}
+            type="search"
+            aria-label={t`Search KLIPY`}
+            placeholder={t`Search KLIPY`}
+            autocomplete="off"
+            spellcheck={false}
+            autofocus={!isMobile}
+            disabled={!klipyEnabled()}
+            value={filter()}
+            onInput={(e) => {
+              setTrending(false);
+              setFilter(e.currentTarget.value);
+            }}
+          />
+          <Show when={filter()}>
+            <button
+              type="button"
+              class="z-picker-icon-button"
+              aria-label={t`Clear search`}
+              onClick={reset}
+            >
+              <Icon name="x" size={16} />
+            </button>
+          </Show>
+        </div>
+      </Show>
 
       <div
         class="z-picker-scroll"

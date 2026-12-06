@@ -75,11 +75,10 @@ const Group = styled("div", {
     // the frame (owner, 2026-12-06: the pill did not fill its box)
     padding: "2px",
     borderRadius: "10px",
-    // a light tint of whatever it sits on, so it belongs to its card (owner,
-    // 2026-12-06: the dark field-coloured track did not match the box
-    // around it); the same hairline as the card's own rows
-    background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
-    border: "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    // the one box of the app, as in the invite window (owner, 2026-12-06:
+    // the light grey track fitted nothing, the dark field colour neither)
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
   },
 });
 
@@ -111,7 +110,8 @@ const Item = styled("button", {
     // the choice: a stronger tint of the same colour, no lift or shadow
     "&[aria-checked='true']": {
       color: "var(--z-fg-primary)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 11%, transparent)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+      boxShadow: "0 1px 2px rgb(0 0 0 / 25%)",
       "--z-icon-color": "var(--z-fg-primary)",
     },
     "&:focus-visible": {

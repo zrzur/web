@@ -104,44 +104,42 @@ const TopbarActions = styled("div", {
   },
 });
 
+/**
+ * The other way in, at the foot of the card: "New to Zrzur? Create account"
+ * (it sat in the top corner, far from the form: owner, 2026-12-06)
+ */
 const AccountSwitch = styled("div", {
   base: {
     display: "flex",
-    "&[hidden]": { display: "none" },
+    flexWrap: "wrap",
     alignItems: "center",
-    gap: "12px",
-    fontSize: "13px",
+    justifyContent: "center",
+    gap: "4px 8px",
+    paddingBlockStart: "20px",
+    borderBlockStart:
+      "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "14px",
     lineHeight: "20px",
-    whiteSpace: "nowrap",
-
-    "& span": {
-      color: "var(--z-fg-secondary)",
-    },
 
     "& a": {
       display: "inline-flex",
       alignItems: "center",
-      // 44 px tap target on phones (phone rules)
+      minHeight: "24px",
       _phone: { minHeight: "44px" },
-      minHeight: "36px",
-      boxSizing: "border-box",
-      paddingInline: "12px",
-      // sits on the sky: a solid fill keeps the words clear of the birds
-      background: "var(--z-bg-frame)",
-      color: "var(--z-fg-primary)",
-      border: "1px solid var(--z-btn-outline-border)",
-      borderRadius: "10px",
+      borderRadius: "var(--z-radius-xs, 4px)",
+      color: "var(--z-link)",
       fontWeight: 600,
       textDecoration: "none",
-      transition: "background-color 120ms ease",
-      _motionReduce: { transition: "none" },
+      _hover: { textDecoration: "underline" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
     },
 
-    "& a:hover": { background: "var(--z-nav-hover)" },
-    "& a:active": { background: "var(--z-nav-selected)" },
-
-    "@media (max-width: 600px)": {
-      "& span": { display: "none" },
+    "@media (max-width: 480px)": {
+      paddingBlockStart: "16px",
     },
   },
 });
@@ -163,7 +161,7 @@ const FlowStack = styled("div", {
     flexDirection: "column",
     alignItems: "flex-start",
     width: "100%",
-    maxWidth: "400px",
+    maxWidth: "424px",
     margin: "auto 0",
   },
 });
@@ -230,6 +228,11 @@ export function AuthPage(props: { children?: JSX.Element }) {
   const location = useLocation();
   const { lifecycle } = useClientLifecycle();
   const isCreate = () => location.pathname.includes("/login/create");
+  const showSwitch = () =>
+    (isCreate() || /\/login(\/auth)?\/?$/.test(location.pathname)) &&
+    ![State.Onboarding, State.AgeRequired, State.LoggingIn].includes(
+      lifecycle.state(),
+    );
 
   const reduceMotion =
     typeof window !== "undefined" &&
@@ -280,107 +283,100 @@ export function AuthPage(props: { children?: JSX.Element }) {
           <SkyBand>
             <Sky />
           </SkyBand>
-            <Topbar>
-              {/* the desktop app's title bar already carries the logo: one
+          <Topbar>
+            {/* the desktop app's title bar already carries the logo: one
                   logo, not two (owner, 2026-11-13); the spacer keeps the
                   buttons at the end of the row */}
-              <Show when={!window.native} fallback={<span aria-hidden="true" />}>
-                <Brand data-auth-brand>
-                  <img
-                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                    alt=""
-                    width={32}
-                    height={32}
-                  />
-                  <BrandName />
-                </Brand>
-              </Show>
+            <Show when={!window.native} fallback={<span aria-hidden="true" />}>
+              <Brand data-auth-brand>
+                <img
+                  src={brandMarkSrc(state.theme.activeTheme.darkMode)}
+                  alt=""
+                  width={32}
+                  height={32}
+                />
+                <BrandName />
+              </Brand>
+            </Show>
 
-              <TopbarActions>
-                {/* signed in already (username or age step): no switching */}
-                <AccountSwitch
-                  hidden={[State.Onboarding, State.AgeRequired].includes(
-                    lifecycle.state(),
-                  )}
-                >
-                  <Show
-                    when={isCreate()}
-                    fallback={
-                      <>
+            <TopbarActions>
+              <IconButton
+                aria-label={t`Toggle colour theme`}
+                onPress={() =>
+                  state.theme.setMode(
+                    state.theme.activeTheme.darkMode ? "light" : "dark",
+                  )
+                }
+              >
+                <MdDarkMode {...iconSize("20px")} />
+              </IconButton>
+            </TopbarActions>
+          </Topbar>
+
+          <FlowWrap>
+            <FlowStack>
+              <div ref={flowElement} style={{ width: "100%" }}>
+                <FlowBase>
+                  {props.children}
+                  {/* only where an account is chosen: logging in and
+                        creating one; signed in already (username or age
+                        step) or logging in right now: no switching */}
+                  <Show when={showSwitch()}>
+                    <AccountSwitch>
+                      <Show
+                        when={isCreate()}
+                        fallback={
+                          <>
+                            <span>
+                              <Trans>New to Zrzur?</Trans>
+                            </span>
+                            <A href="/login/create">
+                              <Trans>Create account</Trans>
+                            </A>
+                          </>
+                        }
+                      >
                         <span>
-                          <Trans>New to Zrzur?</Trans>
+                          <Trans>Already have an account?</Trans>
                         </span>
-                        <A href="/login/create">
-                          <Trans>Create account</Trans>
+                        <A href="/login/auth">
+                          <Trans>Log in</Trans>
                         </A>
-                      </>
-                    }
-                  >
-                    <span>
-                      <Trans>Already have an account?</Trans>
-                    </span>
-                    <A href="/login/auth">
-                      <Trans>Log in</Trans>
-                    </A>
+                      </Show>
+                    </AccountSwitch>
                   </Show>
-                </AccountSwitch>
+                </FlowBase>
+              </div>
+            </FlowStack>
+          </FlowWrap>
 
-                <IconButton
-                  aria-label={t`Toggle colour theme`}
-                  onPress={() =>
-                    state.theme.setMode(
-                      state.theme.activeTheme.darkMode ? "light" : "dark",
-                    )
-                  }
-                >
-                  <MdDarkMode {...iconSize("20px")} />
-                </IconButton>
-              </TopbarActions>
-            </Topbar>
-
-            <FlowWrap>
-              <FlowStack>
-                <div ref={flowElement} style={{ width: "100%" }}>
-                  <FlowBase>{props.children}</FlowBase>
-                </div>
-              </FlowStack>
-            </FlowWrap>
-
-            <Footer>
-              <nav aria-label={t`Legal`}>
-                {/* the legal pages and the guide live on the website */}
-                <a
-                  href="https://zrzur.com/legal/terms"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Terms</Trans>
-                </a>
-                <a
-                  href="https://zrzur.com/legal/privacy"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Privacy</Trans>
-                </a>
-                <a
-                  href="https://zrzur.com/guide"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Help</Trans>
-                </a>
-              </nav>
-              <Socials aria-label={t`Social links`}>
-                <a
-                  href={SOURCE_CODE_URL}
-                  target="_blank"
-                  aria-label="GitHub"
-                >
-                  <GitHub width={20} height={20} />
-                </a>
-              </Socials>
-            </Footer>
+          <Footer>
+            <nav aria-label={t`Legal`}>
+              {/* the legal pages and the guide live on the website */}
+              <a
+                href="https://zrzur.com/legal/terms"
+                target="_blank"
+                rel="noopener"
+              >
+                <Trans>Terms</Trans>
+              </a>
+              <a
+                href="https://zrzur.com/legal/privacy"
+                target="_blank"
+                rel="noopener"
+              >
+                <Trans>Privacy</Trans>
+              </a>
+              <a href="https://zrzur.com/guide" target="_blank" rel="noopener">
+                <Trans>Help</Trans>
+              </a>
+            </nav>
+            <Socials aria-label={t`Social links`}>
+              <a href={SOURCE_CODE_URL} target="_blank" aria-label="GitHub">
+                <GitHub width={20} height={20} />
+              </a>
+            </Socials>
+          </Footer>
         </Page>
       </PageViewport>
     </Root>

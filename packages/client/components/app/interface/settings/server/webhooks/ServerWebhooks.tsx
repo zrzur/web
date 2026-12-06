@@ -438,7 +438,7 @@ export function WebhooksPanel(props: { server?: Server; channel?: Channel }) {
                           <Avatar
                             src={webhook.avatarURL}
                             fallback={webhook.name}
-                            size={24}
+                            size={32}
                           />
                         }
                         title={webhook.name}

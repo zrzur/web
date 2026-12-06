@@ -1,12 +1,12 @@
 import { For, Show, createSignal } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
 import { useState } from "@revolt/state";
 import { MAX_ACCOUNTS } from "@revolt/state/stores/Auth";
-import { Avatar, Button, Dialog, DialogProps } from "@revolt/ui";
+import { Avatar, Dialog, DialogProps, IconButton } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Modals } from "../types";
@@ -18,6 +18,7 @@ import { Modals } from "../types";
 export function SwitchAccountsModal(
   props: DialogProps & Modals & { type: "switch_accounts" },
 ) {
+  const { t } = useLingui();
   const state = useState();
   const controller = useClientLifecycle();
   // the account being opened or logged out of, while that runs
@@ -58,21 +59,10 @@ export function SwitchAccountsModal(
           notifications.
         </Trans>
       }
-      actions={[
-        { text: <Trans>Close</Trans>, variant: "text" },
-        {
-          text: <Trans>Add an account</Trans>,
-          variant: "primary",
-          isDisabled: !state.auth.canAddAccount() || !!busy(),
-          isLoading: busy() === "add",
-          onClick: () => {
-            setBusy("add");
-            void controller.addAccount();
-            return false;
-          },
-        },
-      ]}
     >
+      {/* one box like the invite window's: a row per account, a hairline
+          between them, and adding one as the last row (owner, 2026-12-06:
+          the window wants a design of its own) */}
       <List role="list" data-testid="account-list">
         <For each={accounts()}>
           {(account) => {
@@ -105,19 +95,41 @@ export function SwitchAccountsModal(
                     <Icon name="check-circle" size={20} />
                   </Show>
                 </Pick>
-                <Button
-                  size="sm"
-                  variant="text"
-                  isDisabled={!!busy()}
-                  data-testid="account-logout"
-                  onPress={() => void logOut(account.session.userId)}
-                >
-                  <Trans>Log out</Trans>
-                </Button>
+                <LogOut>
+                  <IconButton
+                    variant="toolbar"
+                    size="xs"
+                    aria-label={t`Log out`}
+                    use:floating={{
+                      tooltip: { placement: "top", content: t`Log out` },
+                    }}
+                    isDisabled={!!busy()}
+                    data-testid="account-logout"
+                    onPress={() => void logOut(account.session.userId)}
+                  >
+                    <Icon name="sign-out" size={18} />
+                  </IconButton>
+                </LogOut>
               </Row>
             );
           }}
         </For>
+        <Show when={state.auth.canAddAccount()}>
+          <Add
+            type="button"
+            disabled={!!busy()}
+            data-testid="account-add"
+            onClick={() => {
+              setBusy("add");
+              void controller.addAccount();
+            }}
+          >
+            <span>
+              <Icon name="plus" size={18} />
+            </span>
+            <Trans>Add an account</Trans>
+          </Add>
+        </Show>
       </List>
       <Show when={!state.auth.canAddAccount()}>
         <Note>
@@ -134,7 +146,14 @@ const List = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
+    padding: "4px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    "& > * + *": {
+      borderBlockStart:
+        "1px solid color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    },
   },
 });
 
@@ -142,11 +161,55 @@ const Row = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "4px",
     paddingInlineEnd: "6px",
-    borderRadius: "var(--z-box-radius, 14px)",
-    "&[data-active='true']": {
-      background: "var(--z-nav-selected)",
+  },
+});
+
+/** log out turns red on hover, colour only */
+const LogOut = styled("span", {
+  base: {
+    display: "contents",
+    "& button:hover": {
+      "--z-icon-color": "var(--z-icon-danger) !important",
+      "--colour": "var(--z-danger) !important",
+    },
+  },
+});
+
+/** the last row: a + in the avatar's place, the words in the name's */
+const Add = styled("button", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    minHeight: "52px",
+    padding: "8px 10px",
+    border: "none",
+    borderRadius: "10px",
+    background: "transparent",
+    color: "var(--z-fg-secondary)",
+    fontSize: "15px",
+    fontWeight: 600,
+    textAlign: "start",
+    cursor: "pointer",
+    "& > span": {
+      display: "grid",
+      placeItems: "center",
+      width: "36px",
+      height: "36px",
+      borderRadius: "50%",
+      border: "1px dashed var(--z-border-strong)",
+      "--z-icon-color": "currentColor",
+    },
+    "&:hover": {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    },
+    "&:disabled": { cursor: "progress", opacity: 0.6 },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
     },
   },
 });
@@ -161,14 +224,14 @@ const Pick = styled("button", {
     minHeight: "52px",
     padding: "8px 10px",
     border: "none",
-    borderRadius: "var(--z-box-radius, 14px)",
+    borderRadius: "10px",
     background: "transparent",
     color: "var(--z-fg-primary)",
     textAlign: "start",
     cursor: "pointer",
     "--z-icon-color": "var(--z-accent)",
     "&:not([aria-current]):hover": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
     },
     "&[aria-current]": { cursor: "default" },
     "&:disabled": { cursor: "progress" },

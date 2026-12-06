@@ -22,6 +22,7 @@ import { takePendingInvite } from "../invite/inviteLogic";
 import {
   AuthButton,
   FlowActions,
+  FlowHelpRow,
   FlowLinks,
   FlowText,
   FlowTitle,
@@ -210,15 +211,15 @@ export default function FlowLogin() {
               }
             >
               <Fields fields={["email", "password"]} />
+              <FlowHelpRow role="navigation" aria-label={t`Account help`}>
+                <A href="/login/resend">
+                  <Trans>Resend verification</Trans>
+                </A>
+                <A href="/login/reset">
+                  <Trans>Forgot password?</Trans>
+                </A>
+              </FlowHelpRow>
             </Form>
-            <FlowLinks aria-label={t`Account help`}>
-              <A href="/login/reset">
-                <Trans>Forgot password?</Trans>
-              </A>
-              <A href="/login/resend">
-                <Trans>Resend verification</Trans>
-              </A>
-            </FlowLinks>
             {/* adding an account: the ones already signed in here stay a
                 tap away */}
             <Show when={state.auth.getAccounts().length}>

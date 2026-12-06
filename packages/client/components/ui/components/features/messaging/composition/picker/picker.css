@@ -33,6 +33,13 @@
   font-size: 14px;
   isolation: isolate;
 }
+/* GIFs not available: a small note, not a tall empty box (owner, 2026-12-06) */
+.z-media-picker:has(.z-gif-picker[data-unavailable="true"]) {
+  height: auto;
+}
+.z-gif-picker[data-unavailable="true"] .z-picker-scroll {
+  padding-block: 32px;
+}
 .z-media-picker *,
 .z-media-picker *::before,
 .z-media-picker *::after {
