@@ -60,6 +60,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 - A role without a colour shows a plain grey dot. The custom invite link lists what is still missing as rows with a mark each, without a paragraph. A webhook's picture is as big as a bot's. Upload hints under pictures read "512 × 512 px · up to 2.5 MB" and wrap evenly.
 - The GIF window without GIFs is a small note, without a search field.
 - A voice room's limit goes up to 99 people, the most a voice room holds (the server refuses the 100th person).
+- A member's roles window has the invite window's search field and its roles in one box; the server identity window shows the picture in a box with Change and Remove, and the names side by side.
 
 ### Fixed
 
