@@ -33,6 +33,10 @@ A design pass over the whole app: one colour family for every box, settings in c
 - The boxes inside windows (delete, reminders, interests, add a bot) are the same box as in the invite window. Cancel in the reminder window is a plain button.
 - The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.
 - A hovered message and its toolbar share one colour; the search field wears the message box's colour.
+- One Report button everywhere (Discover, a server's page, a bot's page, designs, the gallery): a flag and a word in a light frame, red on hover.
+- The gift window: the search and the friend list share one box of the window's colour, friends are separated by space and a hairline, and the chosen friend has the accent rim and a filled check.
+- Make your server: fewer words; the choices are the app's boxes; "copy a Discord server" is one quiet row with its own picture. The Discord copy window says what comes over and what stays behind in one line each.
+- The Designs page loads about three times faster and scrolls without stutter: tiles measure themselves together with the page's layout instead of one by one, and the large profile cards in the gallery are drawn as they come near the screen or while the page is idle.
 - Pictures and videos in the viewer have rounded corners and lift off the dimmed page.
 - The + in the emoji picker opens the server's Emoji page, ready to upload, instead of the server overview.
 - Server settings: the short notes under a group (Features, Tickets, Access) are plain muted text like every other note, not small bold white lines. The Channels page has New category and New channel as one pair of buttons, without the wrong "Text channels" title over counts that include voice rooms. A webhook row has small icon buttons with tooltips (copy, edit, send a test, new address, delete), as the emoji and invite rows do. A bot's date reads like the webhook dates ("Dec 5, 2026"). The server picture's size line has the same form as the banner's. A voice room is listed without a # in Insights and on invites.

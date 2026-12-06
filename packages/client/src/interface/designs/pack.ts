@@ -236,12 +236,6 @@ export function watchWall(grid: HTMLElement) {
       spanOf(style.gridColumnStart) ?? spanOf(style.gridColumnEnd) ?? 1;
     const fit = el.hasAttribute("data-fit");
     const rows = spanOf(style.gridRowStart) ?? spanOf(style.gridRowEnd) ?? 1;
-    // placed by us from now on, at the top corner of the wall
-    el.style.position = "absolute";
-    el.style.top = "0";
-    // the physical left: a right-to-left page is mirrored in the x we give
-    el.style.left = "0";
-    el.style.margin = "0";
     return {
       cols,
       span: full ? "full" : span,
@@ -270,6 +264,9 @@ export function watchWall(grid: HTMLElement) {
       return;
     }
 
+    // every style read first, then the writes: one style pass for the
+    // whole wall, not one per piece
+    const fresh: HTMLElement[] = [];
     const pieces = children.map((el) => {
       let piece = known.get(el);
       // new, or the wall has another column count (a span may differ)
@@ -278,9 +275,18 @@ export function watchWall(grid: HTMLElement) {
         piece = read(el);
         known.set(el, piece);
         if (piece.fixed === undefined) piece.height = height;
+        fresh.push(el);
       }
       return piece;
     });
+    for (const el of fresh) {
+      // placed by us from now on, at the top corner of the wall
+      el.style.position = "absolute";
+      el.style.top = "0";
+      // the physical left: a right-to-left page is mirrored in the x we give
+      el.style.left = "0";
+      el.style.margin = "0";
+    }
 
     const widthOf = (piece: Known) => {
       const span = piece.span === "full" ? cols : Math.min(piece.span, cols);

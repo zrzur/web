@@ -6,7 +6,7 @@ import { styled } from "styled-system/jsx";
 import type { API } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
-import { Avatar } from "@revolt/ui";
+import { Avatar, ReportButton } from "@revolt/ui";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -29,7 +29,6 @@ import {
   Muted,
   Page,
   PrimaryButton,
-  QuietButton,
   SecondaryButton,
   SidePart,
   SkeletonLine,
@@ -414,14 +413,9 @@ export function BotPage(props: {
                 </Show>
 
                 <SidePart>
-                  <QuietButton
-                    type="button"
-                    data-report
-                    onClick={props.onReport}
-                  >
-                    <Icon name="flag" size={16} />
+                  <ReportButton data-report onClick={props.onReport}>
                     <Trans>Report bot</Trans>
-                  </QuietButton>
+                  </ReportButton>
                 </SidePart>
               </Aside>
             </Columns>

@@ -42108,3 +42108,15 @@ msgstr "لا إشعارات ولا أصوات"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions notify you"
 msgstr "تصلك إشعارات الإشارات فقط"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles and their colours."
+msgstr "الفئات والقنوات والأدوار وألوانها."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots, emoji and files."
+msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
+msgstr "لا يطلب زرزور كلمة مرور Discord أبدًا، ولا علاقة له بـ Discord."

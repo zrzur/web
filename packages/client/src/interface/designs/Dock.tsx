@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { Button } from "@revolt/ui";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
+import { measureSoon } from "@revolt/ui/components/features/profiles/watchSize";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Mirror } from "./Mirror";
@@ -69,29 +70,40 @@ function Side() {
   onMount(() => {
     const scroll = panel?.closest<HTMLElement>("[data-designs-scroll]");
     if (!panel || !scroll) return;
-    let frame = 0;
+    // every read here goes with the page's other measures of the frame
+    // (measureSoon): a gallery building its tiles is laid out once a frame,
+    // not once for each read
+    let fitting = false;
+    let gone = false;
     const fit = () => {
-      frame = 0;
+      fitting = false;
+      if (gone) return;
       const room =
         scroll.getBoundingClientRect().bottom -
         panel!.getBoundingClientRect().top -
         16;
-      if (room > 120) panel!.style.maxHeight = `${Math.floor(room)}px`;
+      if (room > 120)
+        return () => (panel!.style.maxHeight = `${Math.floor(room)}px`);
     };
     const later = () => {
-      if (!frame) frame = requestAnimationFrame(fit);
+      if (fitting) return;
+      fitting = true;
+      measureSoon(fit);
     };
     // the panel starts where the gallery beside it starts (its row of
     // kinds), not up by the page's title (owner, 2026-11-30); a page with
     // no gallery start (a design, a creator) has it at the top
     const column = panel.parentElement;
-    let levelling = 0;
+    let levelling = false;
     // at most once a frame, however much the pages change
     const level = () => {
-      if (!levelling) levelling = requestAnimationFrame(levelNow);
+      if (levelling) return;
+      levelling = true;
+      measureSoon(levelNow);
     };
     const levelNow = () => {
-      levelling = 0;
+      levelling = false;
+      if (gone) return;
       const start = column?.querySelector<HTMLElement>("[data-designs-start]");
       const offset =
         start && column
@@ -99,21 +111,22 @@ function Side() {
             column.getBoundingClientRect().top
           : 0;
       const margin = `${Math.max(0, Math.round(offset))}px`;
-      if (panel!.style.marginTop !== margin) panel!.style.marginTop = margin;
-      later();
+      return () => {
+        if (panel!.style.marginTop !== margin) panel!.style.marginTop = margin;
+        later();
+      };
     };
     const levels = new ResizeObserver(level);
     if (column) levels.observe(column);
     // another page in the column: look for its start again
     const pages = new MutationObserver(level);
     if (column) pages.observe(column, { childList: true, subtree: true });
-    levelNow();
-    fit();
+    level();
+    later();
     scroll.addEventListener("scroll", later, { passive: true });
     window.addEventListener("resize", later);
     onCleanup(() => {
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(levelling);
+      gone = true;
       levels.disconnect();
       pages.disconnect();
       scroll.removeEventListener("scroll", later);

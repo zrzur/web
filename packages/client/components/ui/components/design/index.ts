@@ -61,6 +61,7 @@ export { MenuItem } from "./Menu";
 export { MenuButton } from "./MenuButton";
 export { Radio2 } from "./Radio";
 export { ReleaseBadge } from "./ReleaseBadge";
+export { ReportButton } from "./ReportButton";
 export { Ripple } from "./Ripple";
 export { Segmented } from "./Segmented";
 export {

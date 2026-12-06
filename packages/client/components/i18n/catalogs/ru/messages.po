@@ -40220,3 +40220,15 @@ msgstr "Без уведомлений и звуков"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions notify you"
 msgstr "Уведомляют только упоминания"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles and their colours."
+msgstr "Категории, каналы, роли и их цвета."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots, emoji and files."
+msgstr "Сообщения, участники, боты, эмодзи и файлы."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
+msgstr "Zrzur никогда не просит пароль от Discord и не связан с Discord."

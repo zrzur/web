@@ -41847,3 +41847,15 @@ msgstr "No notifications or sounds"
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Only mentions notify you"
 msgstr "Only mentions notify you"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles and their colours."
+msgstr "Categories, channels, roles and their colours."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots, emoji and files."
+msgstr "Messages, members, bots, emoji and files."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
+msgstr "Zrzur never asks for your Discord password and is not affiliated with Discord."

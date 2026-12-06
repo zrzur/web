@@ -4,6 +4,7 @@ import { Trans } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { chip } from "./ProfileCard";
+import { measureSoon } from "./watchSize";
 
 const GAP = 8;
 /** Room the +N more chip takes in any language */
@@ -48,7 +49,8 @@ export function ProfileChipRow<T>(props: {
       used += width + GAP;
       count++;
     }
-    setFit(Math.max(count, 1));
+    const fits = Math.max(count, 1);
+    return () => setFit(fits);
   }
 
   createEffect(
@@ -57,7 +59,8 @@ export function ProfileChipRow<T>(props: {
       () => {
         setFit(undefined);
         setOpen(false);
-        requestAnimationFrame(measure);
+        // with every other box's measure in the same frame
+        measureSoon(measure);
       },
     ),
   );

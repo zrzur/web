@@ -179,50 +179,60 @@ export function GiftPlusModal(
           <Label>
             <Trans>Who is it for?</Trans>
           </Label>
-          <Search
-            type="search"
-            value={filter()}
-            placeholder={t`Search friends`}
-            aria-label={t`Search friends`}
-            onInput={(e) => setFilter(e.currentTarget.value)}
-          />
-          <Friends role="radiogroup" aria-label={t`Friends`}>
-            <Show
-              when={friends().length}
-              fallback={
-                <Empty>
-                  <Trans>
-                    No friends to show. Add someone as a friend first.
-                  </Trans>
-                </Empty>
-              }
-            >
-              <For each={friends()}>
-                {(user) => (
-                  <Friend
-                    type="button"
-                    role="radio"
-                    aria-checked={recipient() === user.id}
-                    data-selected={recipient() === user.id}
-                    onClick={() => setRecipient(user.id)}
-                  >
-                    <Avatar
-                      src={user.animatedAvatarURL}
-                      fallback={user.displayName}
-                      size={28}
-                    />
-                    <FriendName>
-                      <span>{user.displayName}</span>
-                      <small>{user.username}</small>
-                    </FriendName>
-                    <Show when={recipient() === user.id}>
-                      <Icon name="check-circle" size={18} />
-                    </Show>
-                  </Friend>
-                )}
-              </For>
-            </Show>
-          </Friends>
+          {/* search and list are one box, as in the other windows: the
+              field no longer sits in a lighter tone over a darker list
+              (owner, 2026-12-06) */}
+          <Picker>
+            <SearchRow>
+              <Icon name="magnifying-glass" size={16} />
+              <Search
+                type="search"
+                value={filter()}
+                placeholder={t`Search friends`}
+                aria-label={t`Search friends`}
+                onInput={(e) => setFilter(e.currentTarget.value)}
+              />
+            </SearchRow>
+            <Friends role="radiogroup" aria-label={t`Friends`}>
+              <Show
+                when={friends().length}
+                fallback={
+                  <Empty>
+                    <Trans>
+                      No friends to show. Add someone as a friend first.
+                    </Trans>
+                  </Empty>
+                }
+              >
+                <For each={friends()}>
+                  {(user) => (
+                    <Friend
+                      type="button"
+                      role="radio"
+                      aria-checked={recipient() === user.id}
+                      data-selected={recipient() === user.id}
+                      onClick={() => setRecipient(user.id)}
+                    >
+                      <Avatar
+                        src={user.animatedAvatarURL}
+                        fallback={user.displayName}
+                        size={28}
+                      />
+                      <FriendName>
+                        <span>{user.displayName}</span>
+                        <small>{user.username}</small>
+                      </FriendName>
+                      <Show when={recipient() === user.id}>
+                        <Chosen aria-hidden="true">
+                          <Icon name="check" size={12} />
+                        </Chosen>
+                      </Show>
+                    </Friend>
+                  )}
+                </For>
+              </Show>
+            </Friends>
+          </Picker>
 
           <Label>
             <Trans>How long?</Trans>
@@ -301,32 +311,66 @@ const Label = styled("label", {
   },
 });
 
-const Search = styled("input", {
+/** one box: the search on top, the friends under it */
+const Picker = styled("div", {
   base: {
-    height: "34px",
-    padding: "0 10px",
-    borderRadius: "8px",
-    border: "1px solid var(--z-field-border)",
-    background: "var(--z-field-bg)",
-    boxShadow: "var(--z-field-shadow)",
-    color: "var(--z-fg-primary)",
-    fontSize: "14px",
-    outline: "none",
-    "&:focus-visible": { borderColor: "var(--z-premium)" },
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
   },
 });
 
+const SearchRow = styled("label", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    paddingInline: "12px",
+    borderBlockEnd:
+      "1px solid color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "&:focus-within": { "--z-icon-color": "var(--z-fg-secondary)" },
+  },
+});
+
+const Search = styled("input", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    height: "40px",
+    padding: 0,
+    border: "none",
+    background: "transparent",
+    color: "var(--z-fg-primary)",
+    fontSize: "14px",
+    outline: "none",
+    "&::placeholder": { color: "var(--z-fg-muted)" },
+  },
+});
+
+/** rows with room between them and a hairline, so each friend stands apart */
 const Friends = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "2px",
-    maxHeight: "200px",
+    gap: "4px",
+    maxHeight: "208px",
     overflowY: "auto",
-    padding: "4px",
-    borderRadius: "var(--z-box-radius)",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
+    padding: "6px",
+    "& > button + button": {
+      position: "relative",
+      "&::before": {
+        content: '""',
+        position: "absolute",
+        insetInline: "10px",
+        insetBlockStart: "-3px",
+        height: "1px",
+        background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      },
+    },
   },
 });
 
@@ -334,19 +378,40 @@ const Friend = styled("button", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    padding: "6px 8px",
-    border: "none",
-    borderRadius: "8px",
+    gap: "12px",
+    minHeight: "48px",
+    padding: "6px 10px",
+    border: "1px solid transparent",
+    borderRadius: "10px",
     background: "transparent",
     color: "var(--z-fg-primary)",
     cursor: "pointer",
     textAlign: "start",
-    "&:hover": { background: "var(--z-bg-raised)" },
-    "&[data-selected=true]": {
-      background: "color-mix(in srgb, var(--z-premium) 14%, transparent)",
-      "& svg": { color: "var(--z-premium)" },
+    "&:hover": {
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
     },
+    "&[data-selected=true]": {
+      borderColor: "var(--z-accent)",
+      background: "color-mix(in srgb, var(--z-accent) 7%, transparent)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
+    },
+  },
+});
+
+/** the friend chosen: the filled mark of the other choices */
+const Chosen = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "20px",
+    height: "20px",
+    borderRadius: "50%",
+    background: "var(--z-accent)",
+    "--z-icon-color": "var(--z-on-accent, #fff)",
   },
 });
 
@@ -357,6 +422,7 @@ const FriendName = styled("span", {
     display: "flex",
     flexDirection: "column",
     fontSize: "14px",
+    "& > span": { fontWeight: 600 },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });
@@ -378,7 +444,7 @@ const Note = styled("textarea", {
     fontSize: "14px",
     fontFamily: "inherit",
     outline: "none",
-    "&:focus-visible": { borderColor: "var(--z-premium)" },
+    "&:focus-visible": { borderColor: "var(--z-accent)" },
   },
 });
 

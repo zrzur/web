@@ -36,6 +36,7 @@ import {
   ProfileWidthContext,
 } from "./profileSize";
 import { showsJoined, visibleSections } from "./sections";
+import { watchSize } from "./watchSize";
 
 // a bot's About, maker and commands: loaded when a bot's card first opens
 const ProfileBotAbout = lazy(() => import("./ProfileBotAbout"));
@@ -80,16 +81,12 @@ export function ProfileBody(props: {
   // how wide the content is: a framed profile on a phone is narrower, and
   // the tiles in a row follow it (profileSize.ts)
   const [width, setWidth] = createSignal<number>();
-  let observer: ResizeObserver | undefined;
-  onCleanup(() => observer?.disconnect());
+  let unwatch: (() => void) | undefined;
+  onCleanup(() => unwatch?.());
+  // with the page's layout: never read on its own, out of step
   const measure = (card: HTMLDivElement) => {
-    queueMicrotask(() => setWidth(card.clientWidth || undefined));
-    if (typeof ResizeObserver === "undefined") return;
-    observer?.disconnect();
-    observer = new ResizeObserver(() =>
-      setWidth(card.clientWidth || undefined),
-    );
-    observer.observe(card);
+    unwatch?.();
+    unwatch = watchSize(card, (size) => setWidth(size.width || undefined));
   };
 
   return (

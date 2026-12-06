@@ -20,8 +20,15 @@ beforeEach(() => {
     addEventListener() {},
     removeEventListener() {},
   })) as never;
+  // like the browser's: the first size comes as soon as a box is watched
   globalThis.ResizeObserver ??= class {
-    observe() {}
+    call: ResizeObserverCallback;
+    constructor(call: ResizeObserverCallback) {
+      this.call = call;
+    }
+    observe(target: Element) {
+      this.call([{ target } as ResizeObserverEntry], this as never);
+    }
     unobserve() {}
     disconnect() {}
   } as never;

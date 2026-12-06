@@ -17,7 +17,7 @@ import { styled } from "styled-system/jsx";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
-import { Avatar } from "@revolt/ui";
+import { Avatar, ReportButton } from "@revolt/ui";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -473,14 +473,9 @@ export function ServerPage(props: {
                   </SidePart>
 
                   <SidePart>
-                    <QuietButton
-                      type="button"
-                      data-report
-                      onClick={() => report(item())}
-                    >
-                      <Icon name="flag" size={16} />
+                    <ReportButton data-report onClick={() => report(item())}>
                       <Trans>Report server</Trans>
-                    </QuietButton>
+                    </ReportButton>
                   </SidePart>
                 </Aside>
               </Columns>

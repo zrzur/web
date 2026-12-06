@@ -682,6 +682,7 @@ function DesignTile(props: {
                   <ProfilePreview
                     user={me()}
                     style={{ ...userStyleOf(me()), ...props.tile.wear }}
+                    lazy
                   />
                   {/* a whole set: its nameplate too, as a member list
                       shows it (the card shows the rest) */}
@@ -725,6 +726,7 @@ function DesignTile(props: {
                 <ProfilePreview
                   user={me()}
                   style={{ ...userStyleOf(me()), ...props.tile.wear }}
+                  lazy
                 />
               )}
             </Show>

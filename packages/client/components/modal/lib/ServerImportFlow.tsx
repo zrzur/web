@@ -258,12 +258,8 @@ export function createServerImport(options: {
   /** The line under the title, where the dialog shows its description */
   const description = (): JSX.Element => (
     <Switch>
-      <Match when={stage() === "link"}>
-        <Trans>
-          Zrzur builds them from a server template that you make in Discord.
-          Zrzur never asks for your Discord password.
-        </Trans>
-      </Match>
+      {/* the link step needs no line: its three steps say it (owner,
+          2026-12-06: "too much text") */}
       <Match when={stage() === "preview"}>
         <Trans>Nothing exists yet. Check it, then build.</Trans>
       </Match>
@@ -446,27 +442,21 @@ export function createServerImport(options: {
             icon={<Icon name="check-circle" size={20} />}
             title={<Trans>Comes over</Trans>}
             description={
-              <Trans>
-                Categories, text and voice channels, topics, order, roles and
-                colours. Permissions as closely as Zrzur can match them.
-              </Trans>
+              <Trans>Categories, channels, roles and their colours.</Trans>
             }
           />
           <SettingsRow
             icon={<Icon name="minus-circle" size={20} />}
             title={<Trans>Stays behind</Trans>}
             description={
-              <Trans>
-                Messages, members, bots, emoji, files and pins. Forum,
-                announcement and stage channels are not in a template.
-              </Trans>
+              <Trans>Messages, members, bots, emoji and files.</Trans>
             }
           />
         </SettingsSection>
         <Fine>
           <Trans>
-            Zrzur keeps only what becomes your server. Nothing changes in
-            Discord. Zrzur is not affiliated with Discord.
+            Zrzur never asks for your Discord password and is not affiliated
+            with Discord.
           </Trans>
         </Fine>
       </Stack>
