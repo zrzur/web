@@ -262,8 +262,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "49bc2cb601e7cf93e097151b5c2be26b7efb74e038b8d9de1f010755edc73263",
-      "bytes": 275851,
+      "sha256": "9396a1bb7b068281e21bd54aaaad600abe097499d697c6dbc90606124825d1f9",
+      "bytes": 276046,
       "category": "public-documentation"
     },
     {
@@ -6076,8 +6076,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ServerIdentity.tsx",
-      "sha256": "532364086fc1b1c188c9f1df26e68d8fd17ea4f5c4dbb849d45b5a4f2ba9db90",
-      "bytes": 8926,
+      "sha256": "70c47682983679fa599be6dfcd3b347b61a33ce3a00687b56c85a8df493d10d1",
+      "bytes": 10597,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6166,8 +6166,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/UserProfileRoles.tsx",
-      "sha256": "6b230d67f07942294f9ae1e3e26f0684425e6e010f8806d1a675c9c5849d3868",
-      "bytes": 8498,
+      "sha256": "21930b22bda09052aceb2d8259041864a1210266a6b18a5d54a9bd973b3b9bdc",
+      "bytes": 9313,
       "category": "product-source-or-build-manifest"
     },
     {
