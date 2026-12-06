@@ -480,13 +480,12 @@ const Start = styled("section", {
 const Ways = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "12px",
+    // as many as fit at a readable width, by the space the page really has
+    // (the window's width counted the side lists too: three squeezed
+    // columns with words broken over four lines, owner 2026-12-06)
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+    gap: "10px",
     width: "100%",
-    "@media (max-width: 900px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      gap: "8px",
-    },
   },
 });
 
@@ -498,9 +497,9 @@ const WayButton = styled("button", {
     minHeight: "64px",
     padding: "12px",
     boxSizing: "border-box",
-    border: "1px solid var(--z-border-soft)",
-    borderRadius: "14px",
-    background: "transparent",
+    border: "var(--z-box-border)",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     font: "inherit",
     textAlign: "start",
@@ -532,9 +531,7 @@ const WayButton = styled("button", {
       width: "24px",
       justifyContent: "center",
     },
-    "& > :last-child": {
-      "@media (min-width: 901px)": { display: "none" },
-    },
+    "& > :last-child": { flexShrink: 0, color: "var(--z-fg-muted)" },
   },
 });
 

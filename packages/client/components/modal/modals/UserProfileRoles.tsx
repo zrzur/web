@@ -150,68 +150,49 @@ const Picker = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "8px", minWidth: 0 },
 });
 
-/** the search: the same recessed field as the invite window's */
+/** the search: the shape of the app's other search fields */
 const Search = styled("label", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    flexShrink: 0,
-    height: "44px",
-    paddingInline: "14px",
-    borderRadius: "var(--z-radius, 10px)",
-    border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
-    background: "var(--z-field-bg)",
-    boxShadow: "var(--z-field-shadow)",
-    color: "var(--z-fg-muted)",
-    cursor: "text",
-    transition:
-      "border-color 0.12s ease, box-shadow 0.22s ease, color 0.12s ease",
-    "--z-icon-color": "currentColor",
-    _hover: {
-      borderColor: "color-mix(in srgb, var(--z-fg-primary) 18%, transparent)",
-    },
-    // the shared field focus: a crisp ring, no coloured glow
+    gap: "8px",
+    height: "36px",
+    paddingInline: "10px",
+    borderRadius: "var(--z-radius-md, 8px)",
+    border: "1px solid var(--z-border-subtle)",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-fg-muted)",
     _focusWithin: {
-      borderColor: "var(--z-accent)",
-      boxShadow: "var(--z-field-focus-shadow)",
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "-1px",
     },
     "& input": {
       flex: 1,
       minWidth: 0,
       height: "100%",
-      padding: 0,
       border: "none",
       outline: "none",
       background: "transparent",
-      color: "var(--z-fg-primary)",
+      color: "inherit",
       font: "inherit",
       fontSize: "14px",
+      "&::placeholder": { color: "var(--z-fg-muted)" },
+      "&::-webkit-search-cancel-button": { display: "none" },
     },
-    "& input::placeholder": { color: "var(--z-fg-muted)" },
-    "& input::-webkit-search-cancel-button": { display: "none" },
-    _motionReduce: { transition: "none" },
+    _phone: { height: "44px" },
   },
 });
 
-/** the roles as one group of rows, like the invite window's friends and a
- * Settings group: the box colour, split by hairlines */
 const List = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
+    gap: "2px",
     maxHeight: "min(56vh, 440px)",
     overflowY: "auto",
-    overscrollBehavior: "contain",
-    padding: "4px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-    "& > *": { flexShrink: 0 },
-    "& > * + *": {
-      boxShadow: "0 -1px 0 var(--z-border-subtle)",
-    },
+    marginInline: "-4px",
+    paddingInline: "4px",
   },
 });
 
@@ -220,7 +201,7 @@ const itemBase = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
-  minHeight: "40px",
+  minHeight: "36px",
   width: "100%",
   paddingInline: "10px",
   border: "none",
@@ -249,9 +230,7 @@ const ItemButton = styled("button", {
   base: {
     ...itemBase,
     cursor: "pointer",
-    _hover: {
-      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    },
+    _hover: { background: "var(--z-bg-raised)" },
     _focusVisible: {
       outline: "2px solid var(--z-focus, var(--z-accent))",
       outlineOffset: "-2px",

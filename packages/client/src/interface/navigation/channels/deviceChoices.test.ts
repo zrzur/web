@@ -16,9 +16,28 @@ describe("audioDeviceChoices", () => {
       "Default",
     );
     expect(list).toEqual([
-      { id: "default", label: "Default - Built-in" },
+      { id: "default", label: "Default", detail: "Built-in" },
       { id: "a", label: "USB mic" },
       { id: "b", label: "b" },
+    ]);
+  });
+
+  it("drops USB ids and the Windows communications entry", () => {
+    const list = audioDeviceChoices(
+      [
+        dev("default", "Standard - Microphone (PD100X) (352f:010c)"),
+        dev(
+          "communications",
+          "Kommunikation - Microphone (PD100X) (352f:010c)",
+        ),
+        dev("a", "Microphone (PD100X) (352f:010c)"),
+        dev("", ""),
+      ],
+      "Default",
+    );
+    expect(list).toEqual([
+      { id: "default", label: "Default", detail: "Microphone (PD100X)" },
+      { id: "a", label: "Microphone (PD100X)" },
     ]);
   });
 

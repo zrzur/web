@@ -8,9 +8,10 @@ import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Card that holds every logged-out flow, so login, sign-up, reset and
- * verify share one width, padding, type scale and action layout. On
- * phones the page itself is the surface, so the card drops its frame.
+ * Column that holds every logged-out flow, so login, sign-up, reset and
+ * verify share one width, type scale and action layout. The page itself is
+ * the surface at every size, as in the mobile app: no card around the form
+ * (owner, 2026-12-06: "without a box is nicer, like our mobile design").
  */
 export const FlowBase = styled("div", {
   base: {
@@ -19,22 +20,9 @@ export const FlowBase = styled("div", {
     flexDirection: "column",
     gap: "24px",
     width: "100%",
-    padding: "32px",
+    padding: 0,
     color: "var(--z-fg-primary)",
-    // the same window as every dialog in the app (owner, 2026-12-06: "the
-    // login page and its box, one design with the boxes that open")
-    background:
-      "var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
-    border: "1px solid var(--z-popover-border, var(--z-border-strong))",
-    borderRadius: "16px",
-    boxShadow: "var(--z-popover-lift)",
-
-    "@media (max-width: 480px)": {
-      padding: 0,
-      background: "transparent",
-      border: "none",
-      boxShadow: "none",
-    },
+    background: "transparent",
   },
 });
 

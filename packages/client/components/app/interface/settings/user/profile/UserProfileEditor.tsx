@@ -33,6 +33,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import {
   NAME_FONTS,
   nameStyle,
@@ -96,9 +97,10 @@ export function UserProfileEditor(props: Props) {
   const editGroup = createFormGroup({
     displayName: createFormControl(props.user.displayName),
     // username: createFormControl(props.user.username),
-    avatar: createFormControl<string | File[] | null>(
-      props.user.animatedAvatarURL,
-    ),
+    // only a picture of their own: without one the field offers an upload,
+    // not "remove" for the server's stand-in (which is the old pre-Zrzur
+    // picture; the app shows the pack's face instead)
+    avatar: createFormControl<string | File[] | null>(ownAvatar(props.user)),
     pronouns: createFormControl<string>(props.user.pronouns),
     banner: createFormControl<string | File[] | null>(null),
     bio: createFormControl(""),
@@ -143,7 +145,7 @@ export function UserProfileEditor(props: Props) {
 
   function onReset() {
     editGroup.controls.displayName.setValue(props.user.displayName);
-    editGroup.controls.avatar.setValue(props.user.animatedAvatarURL);
+    editGroup.controls.avatar.setValue(ownAvatar(props.user));
     editGroup.controls.pronouns.setValue(props.user.pronouns || "");
     editGroup.controls.style.setValue({ ...userStyleOf(props.user) });
 
@@ -309,7 +311,10 @@ export function UserProfileEditor(props: Props) {
     return url;
   }
 
-  const avatarUrl = previewUrl(() => editGroup.controls.avatar.value);
+  const chosenAvatar = previewUrl(() => editGroup.controls.avatar.value);
+  // the previews show what others will see: the picture, or the default face
+  const avatarUrl = () =>
+    chosenAvatar() ?? withDefaultAvatar(props.user.defaultAvatarURL);
   const style = () => editGroup.controls.style.value;
   function setStyle(patch: Partial<UserStyle>) {
     editGroup.controls.style.setValue({ ...style(), ...patch });
@@ -1031,3 +1036,8 @@ const ThemeBlock = styled("div", {
     padding: "16px",
   },
 });
+
+/** The account's own picture, or nothing when it uses the default one */
+function ownAvatar(user: User): string | null {
+  return user.avatar ? user.animatedAvatarURL : null;
+}

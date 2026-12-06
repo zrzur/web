@@ -62,7 +62,10 @@ export function DeviceMenu(props: { kind: "audioinput" | "audiooutput" }) {
   }
 
   return (
-    <ContextMenu data-device-menu={props.kind}>
+    <ContextMenu
+      data-device-menu={props.kind}
+      style={{ width: "300px", "max-width": "calc(100vw - 16px)" }}
+    >
       <Title>{input() ? t`Microphone` : t`Speaker`}</Title>
       <For each={choices()}>
         {(choice) => (
@@ -78,8 +81,14 @@ export function DeviceMenu(props: { kind: "audioinput" | "audiooutput" }) {
               ) : undefined
             }
             onClick={() => choose(choice.id)}
+            title={choice.detail ?? choice.label}
           >
-            {choice.label}
+            <DeviceName>
+              <span>{choice.label}</span>
+              <Show when={choice.detail}>
+                <small>{choice.detail}</small>
+              </Show>
+            </DeviceName>
           </ContextMenuButton>
         )}
       </For>
@@ -88,7 +97,11 @@ export function DeviceMenu(props: { kind: "audioinput" | "audiooutput" }) {
           {t`This browser plays calls on the device's own speaker choice.`}
         </Note>
       </Show>
-      <Show when={namesHidden(choices())}>
+      <Show
+        when={
+          namesHidden(choices()) || available().some((device) => !device.label)
+        }
+      >
         <Note>{t`Device names appear after you allow access once.`}</Note>
       </Show>
       <ContextMenuDivider />
@@ -135,6 +148,31 @@ const Title = styled("div", {
     color: "var(--z-fg-muted)",
     textTransform: "uppercase",
     letterSpacing: "0.04em",
+  },
+});
+
+/**
+ * A device on one line, cut with "…" when long (the full name shows on
+ * hover); the default entry names the device it is now on a second line
+ */
+const DeviceName = styled("span", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "1px",
+    maxWidth: "220px",
+    minWidth: 0,
+    "& > span, & > small": {
+      display: "block",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& > small": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      color: "var(--z-fg-muted)",
+    },
   },
 });
 

@@ -1,9 +1,23 @@
-/** One device in a list to pick from */
-export type DeviceChoice = { id: string; label: string };
+/** One device in a list to pick from; `detail` names what "default" is now */
+export type DeviceChoice = { id: string; label: string; detail?: string };
 
 /**
- * The devices of one kind as a list to pick from: "default" first (named
- * after what the system calls it, if known), then the others. Zrzur's own
+ * A device name as people say it: without the USB ids Windows adds
+ * ("Microphone (PD100X) (352f:010c)" → "Microphone (PD100X)") and, for the
+ * system's default entry, without its "Default - " / "Standard - " prefix
+ */
+export function cleanDeviceName(label: string, isDefault = false): string {
+  let name = label.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i, "").trim();
+  if (isDefault) {
+    const dash = name.indexOf(" - ");
+    if (dash > 0 && dash < 24) name = name.slice(dash + 3).trim();
+  }
+  return name;
+}
+
+/**
+ * The devices of one kind as a list to pick from: "default" first (with
+ * the device it stands for, if known), then the others. Zrzur's own
  * virtual microphone is not a choice.
  *
  * @param hiddenName name (after the last ":") of the devices to leave out
@@ -17,14 +31,25 @@ export function audioDeviceChoices(
     (device) => !hiddenName || device.label.split(":").pop() !== hiddenName,
   );
   const fallback = list.find((device) => device.deviceId === "default");
+  const current = fallback?.label ? cleanDeviceName(fallback.label, true) : "";
   const choices: DeviceChoice[] = [
-    { id: "default", label: fallback?.label || defaultLabel },
+    current
+      ? { id: "default", label: defaultLabel, detail: current }
+      : { id: "default", label: defaultLabel },
   ];
+  // Windows also lists a "communications" device: one more name for a
+  // device already in the list, which only made the menu longer
   for (const device of list)
-    if (device.deviceId !== "default")
+    // (before access is allowed some browsers list devices with no id at
+    // all: an empty row nobody can pick)
+    if (
+      device.deviceId &&
+      device.deviceId !== "default" &&
+      device.deviceId !== "communications"
+    )
       choices.push({
         id: device.deviceId,
-        label: device.label || device.deviceId,
+        label: device.label ? cleanDeviceName(device.label) : device.deviceId,
       });
   return choices;
 }

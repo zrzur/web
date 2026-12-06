@@ -118,7 +118,17 @@ export function VoiceChannel(props: ChannelPageProps) {
         <Show
           when={phoneCall()}
           fallback={
-            <Header placement="primary" data-voice-header="">
+            <Header
+              placement="primary"
+              data-voice-header=""
+              // on the element itself: the rule on Column below did not win
+              // in the production build, and the line came back (owner,
+              // 2026-12-06: "remove the line above the call")
+              style={{
+                "border-bottom": "none",
+                "background-color": "transparent",
+              }}
+            >
               <ChannelHeader channel={props.channel} roomChat={roomChat} />
             </Header>
           }
