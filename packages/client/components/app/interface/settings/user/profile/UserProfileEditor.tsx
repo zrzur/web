@@ -378,6 +378,58 @@ export function UserProfileEditor(props: Props) {
         }}
       >
         <Sections>
+          {/* who you are first: name, pronouns, bio and the username;
+              then pictures and looks (owner, 2026-12-06) */}
+          <SettingsSection title={<Trans>About</Trans>}>
+            <FormPanel>
+              <Form2.TextField
+                minlength={2}
+                maxlength={32}
+                counter
+                name="displayName"
+                control={editGroup.controls.displayName}
+                label={t`Display name`}
+                placeholder={props.user.username}
+              />
+              <Form2.TextField
+                minlength={1}
+                maxlength={24}
+                counter
+                name="pronouns"
+                control={editGroup.controls.pronouns}
+                label={t`Pronouns`}
+                placeholder={t`e.g. she/her, they/them`}
+              />
+              <BioField>
+                <BioLabel>
+                  <Trans>Bio</Trans>
+                </BioLabel>
+                <Form2.TextEditor
+                  ariaLabel={t`Bio`}
+                  initialValue={initialBio()}
+                  control={editGroup.controls.bio}
+                  placeholder={t`Something cool about me...`}
+                />
+              </BioField>
+            </FormPanel>
+          </SettingsSection>
+
+          <Show when={!props.user.bot}>
+            <SettingsSection>
+              <SettingsRow
+                icon={<Icon name="at" size={20} />}
+                title={<Trans>Username</Trans>}
+                description={
+                  <Trans>
+                    {userHandle(props.user)}. Change it in My Account.
+                  </Trans>
+                }
+                onClick={() => settingsNavigation?.navigate("account")}
+                navigational
+              />
+            </SettingsSection>
+          </Show>
+
           <SettingsSection title={<Trans>Images</Trans>}>
             <MediaRow>
               <MediaSlot>
@@ -581,57 +633,7 @@ export function UserProfileEditor(props: Props) {
             </SettingsSection>
           </Show>
 
-          <SettingsSection title={<Trans>About</Trans>}>
-            <FormPanel>
-              <Form2.TextField
-                minlength={2}
-                maxlength={32}
-                counter
-                name="displayName"
-                control={editGroup.controls.displayName}
-                label={t`Display name`}
-                placeholder={props.user.username}
-              />
-              <Form2.TextField
-                minlength={1}
-                maxlength={24}
-                counter
-                name="pronouns"
-                control={editGroup.controls.pronouns}
-                label={t`Pronouns`}
-                placeholder={t`e.g. she/her, they/them`}
-              />
-              <BioField>
-                <BioLabel>
-                  <Trans>Bio</Trans>
-                </BioLabel>
-                <Form2.TextEditor
-                  ariaLabel={t`Bio`}
-                  initialValue={initialBio()}
-                  control={editGroup.controls.bio}
-                  placeholder={t`Something cool about me...`}
-                />
-              </BioField>
-            </FormPanel>
-          </SettingsSection>
-
           {props.children?.(editGroup)}
-
-          <Show when={!props.user.bot}>
-            <SettingsSection>
-              <SettingsRow
-                icon={<Icon name="at" size={20} />}
-                title={<Trans>Username</Trans>}
-                description={
-                  <Trans>
-                    {userHandle(props.user)}. Change it in My Account.
-                  </Trans>
-                }
-                onClick={() => settingsNavigation?.navigate("account")}
-                navigational
-              />
-            </SettingsSection>
-          </Show>
 
           <Show when={editGroup.isDirty || saving() || error()}>
             <SaveBar role="region" aria-label={t`Unsaved changes`}>

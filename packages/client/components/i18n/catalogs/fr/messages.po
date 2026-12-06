@@ -40095,3 +40095,11 @@ msgstr "Ambre noir"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr "Noir chaud, actions ambrées et touches corail."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Apparence et langue"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Appels et notifications"

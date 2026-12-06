@@ -25177,3 +25177,11 @@ msgstr ""
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr ""
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr ""

@@ -10623,11 +10623,11 @@ msgstr "Desktop"
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app, during a call: works in games and other apps. Change it in voice settings."
-msgstr "Desktop-App, während eines Anrufs: funktioniert in Spielen und anderen Apps. Ändern in den Spracheinstellungen."
+msgstr "Desktop-App, während eines Anrufs: funktioniert in Spielen und anderen Apps. Ändern unter „Stimme & Video“."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Desktop app, during a push-to-talk call, once turned on in voice settings."
-msgstr "Desktop-App, in einem Push-to-Talk-Anruf, sobald es in den Spracheinstellungen eingeschaltet ist."
+msgstr "Desktop-App, in einem Push-to-Talk-Anruf, sobald es unter „Stimme & Video“ eingeschaltet ist."
 
 #: components/app/interface/settings/user/notifications/Notifications.tsx
 msgid "Desktop notifications"
@@ -21967,7 +21967,7 @@ msgstr "Aus. Beim Beitritt wird nichts gepostet."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Off. Turn it on in voice settings."
-msgstr "Aus. Schalte es in den Spracheinstellungen ein."
+msgstr "Aus. Schalte es unter „Stimme & Video“ ein."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Off. Your keys work only while the Zrzur window is active."
@@ -22196,7 +22196,7 @@ msgstr "An: Alle sehen eine Zeile „Lobby“, und der Server öffnet sich darau
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "On. Change the key in voice settings."
-msgstr "An. Ändere die Taste in den Spracheinstellungen."
+msgstr "An. Ändere die Taste unter „Stimme & Video“."
 
 #: components/app/interface/settings/server/OnJoinSettings.tsx
 msgid "On. When many people join at once, the first ten of each minute are welcomed."
@@ -37260,7 +37260,7 @@ msgstr "SPRACHE"
 #: components/app/interface/settings/user/voice/VoiceSettings.tsx
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Voice & Video"
-msgstr "Sprache & Video"
+msgstr "Stimme & Video"
 
 #: components/app/interface/settings/user/voice/PushToTalkOptions.tsx
 msgid "Voice activity"
@@ -37376,7 +37376,7 @@ msgstr "Sprachserver"
 
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 msgid "Voice settings"
-msgstr "Spracheinstellungen"
+msgstr "Einstellungen für Stimme & Video"
 
 #: components/app/menus/VoiceParticipantContextMenu.tsx
 msgid "Voice state updated."
@@ -41786,3 +41786,11 @@ msgstr "Bernstein Noir"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr "Warmes Schwarz mit Bernstein für Aktionen und Koralle für Hervorhebungen."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Aussehen & Sprache"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Anrufe & Benachrichtigungen"

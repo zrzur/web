@@ -29,10 +29,8 @@ import { BotIcon } from "@revolt/ui/icons/BotIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
-  account_circle as MdAccountCircle,
   campaign as MdCampaign,
   keyboard as MdKeybinds,
-  language as MdLanguage,
   logout as MdLogout,
   mic as MdMic,
   notifications as MdNotifications,
@@ -479,13 +477,14 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             {
               id: "account",
               pages: ["sessions"],
-              icon: <Icon name="user" size={20} />,
+              // the account and the profile had two look-alike people
+              icon: <Icon name="user-gear" size={20} />,
               title: <Trans>My account</Trans>,
             },
             {
               id: "profile",
               pages: ["server-profiles", "badges"],
-              icon: <MdAccountCircle {...iconSize(20)} />,
+              icon: <Icon name="user-edit" size={20} />,
               title: <Trans>Profile</Trans>,
             },
             {
@@ -544,15 +543,27 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             },
           ],
         },
+        // The app's own settings, in three small groups instead of one long
+        // list (owner, 2026-12-06): how it looks and speaks, calls and
+        // notifications, and this device.
         {
-          // how the app looks, sounds and behaves on this device
-          title: <Trans>App settings</Trans>,
+          title: <Trans>Look & language</Trans>,
           entries: [
             {
               id: "appearance",
               icon: <MdPalette {...iconSize(20)} />,
               title: <Trans>Appearance</Trans>,
             },
+            {
+              id: "language",
+              icon: <Icon name="translate" size={20} />,
+              title: <Trans>Language</Trans>,
+            },
+          ],
+        },
+        {
+          title: <Trans>Calls & notifications</Trans>,
+          entries: [
             {
               id: "voice",
               icon: <MdMic {...iconSize(20)} />,
@@ -567,6 +578,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <MdNotifications {...iconSize(20)} />,
               title: <Trans>Notifications</Trans>,
             },
+          ],
+        },
+        {
+          // what is set for this computer or phone only
+          title: <Trans>This device</Trans>,
+          entries: [
             {
               id: "keybinds",
               // a phone has no keyboard to press them on: the page would
@@ -576,11 +593,6 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               ).matches,
               icon: <MdKeybinds {...iconSize(20)} />,
               title: <Trans>Keyboard shortcuts</Trans>,
-            },
-            {
-              id: "language",
-              icon: <MdLanguage {...iconSize(20)} />,
-              title: <Trans>Language</Trans>,
             },
             {
               id: "data",

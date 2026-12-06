@@ -41722,3 +41722,11 @@ msgstr "Amber Noir"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr "Warm black with amber actions and coral highlights."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Look & language"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Calls & notifications"

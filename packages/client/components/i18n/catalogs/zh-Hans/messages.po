@@ -40095,3 +40095,11 @@ msgstr "琥珀黑"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr "暖黑色，琥珀色操作，珊瑚色高亮。"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "外观和语言"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "通话和通知"

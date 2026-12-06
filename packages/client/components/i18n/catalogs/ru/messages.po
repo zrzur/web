@@ -40095,3 +40095,11 @@ msgstr "Янтарный нуар"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
 msgstr "Тёплый чёрный, янтарные кнопки и коралловые выделения."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Вид и язык"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Звонки и уведомления"
