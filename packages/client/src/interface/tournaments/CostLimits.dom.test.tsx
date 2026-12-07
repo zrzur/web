@@ -485,6 +485,61 @@ describe("archived tournament", () => {
     expect($("tournament-error")).toBeNull();
   });
 
+  it("shows each group's final table on its own", async () => {
+    const row = (participant: string, wins: number) => ({
+      participant,
+      played: 2,
+      wins,
+      losses: 2 - wins,
+      score_for: wins * 2,
+      score_against: 2,
+    });
+    answer = ({ method, path }) => {
+      if (method !== "get") return undefined;
+      if (path === "/servers/S1/tournaments/T1")
+        return {
+          tournament: tournament({
+            status: "Finished",
+            format: "GroupsKnockout",
+            archived: true,
+            champion: "PD",
+          }),
+        };
+      if (path === "/servers/S1/tournaments/T1/matches")
+        return {
+          matches: [],
+          standings: [
+            [row("PA", 1), row("PB", 2)],
+            [row("PC", 0), row("PD", 2)],
+          ],
+        };
+      if (path.startsWith("/servers/S1/tournaments/T1/participants"))
+        return ["PA", "PB", "PC", "PD"].map((id, i) => ({
+          _id: id,
+          tournament: "T1",
+          name: ["Alpha", "Bravo", "Charlie", "Delta"][i],
+          captain: id,
+          members: [id],
+          invited: [],
+          status: "Eliminated",
+        }));
+      if (path.startsWith("/servers/S1/tournaments/T1/")) return [];
+      return undefined;
+    };
+    const { TournamentDetail } = await import("./TournamentDetail");
+    mount(() => <TournamentDetail server={server} tournamentId="T1" />);
+    await vi.waitFor(() => expect($$("archived-table").length).toBe(2));
+    const [first, second] = $$("archived-table");
+    expect(first.querySelector("h3")!.textContent).toBe("Group A");
+    expect(second.querySelector("h3")!.textContent).toBe("Group B");
+    const names = (table: Element) =>
+      Array.from(table.querySelectorAll('[data-testid="archived-row"]')).map(
+        (r) => r.querySelector(".name")!.textContent,
+      );
+    expect(names(first)).toEqual(["Bravo", "Alpha"]);
+    expect(names(second)).toEqual(["Delta", "Charlie"]);
+  });
+
   it("opens a match link of an archived tournament without an error", async () => {
     answer = ({ method, path }) =>
       method === "get" && path === "/servers/S1/tournaments/T1"

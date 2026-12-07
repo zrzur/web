@@ -42746,3 +42746,11 @@ msgstr "El historial completo de este torneo (partidas, registro y votos) ya no 
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Time left:"
 msgstr "Tiempo restante:"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "La sala de comentarios ya no existe, así que la emisión no se puede reabrir."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "La sala de comentarios está desactivada en este torneo."

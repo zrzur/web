@@ -147,7 +147,9 @@ describe("useError rate limits", () => {
       { type: "RateLimited", retry_after: 1_200_000, global: false },
       1_200_000,
     );
-    expect(translate(error)).toBe("Too many attempts. Try again in 20 minutes.");
+    expect(translate(error)).toBe(
+      "Too many attempts. Try again in 20 minutes.",
+    );
     expect(
       translate({ type: "RateLimited", retry_after: 45_000, global: false }),
     ).toBe("Too many attempts. Try again in 1 minute.");
@@ -162,7 +164,9 @@ describe("useError rate limits", () => {
 
 describe("admin actions", () => {
   it("asks for an authenticator app", () => {
-    const error = new ApiError(403, "POST", "/admin/x", { type: "MfaRequired" });
+    const error = new ApiError(403, "POST", "/admin/x", {
+      type: "MfaRequired",
+    });
     expect(translate(error)).toBe(
       "This admin action needs an authenticator app. Turn one on in Settings > My account, then try again.",
     );
@@ -242,5 +246,27 @@ describe("a translated message with its cause", () => {
     const raw = new Error("technical");
     raw.name = "TypeError";
     expect(errorTitle(raw)).toBeUndefined();
+  });
+});
+
+describe("commentary room", () => {
+  it("says why a closed broadcast cannot be reopened", () => {
+    const error = new ApiError(
+      409,
+      "POST",
+      "/servers/1/tournaments/2/commentary/open",
+      { type: "TournamentConflict", reason: "no_room" },
+    );
+    expect(translate(error)).toBe(
+      "The commentary room isn't there any more, so the broadcast can't be reopened.",
+    );
+    expect(
+      translate(
+        new ApiError(409, "POST", "/servers/1/tournaments/2/commentary/open", {
+          type: "TournamentConflict",
+          reason: "commentary_off",
+        }),
+      ),
+    ).toBe("The commentary room is turned off for this tournament.");
   });
 });

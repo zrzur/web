@@ -44186,3 +44186,11 @@ msgstr "The full history of this tournament (matches, log and votes) is no longe
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Time left:"
 msgstr "Time left:"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "The commentary room isn't there any more, so the broadcast can't be reopened."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "The commentary room is turned off for this tournament."

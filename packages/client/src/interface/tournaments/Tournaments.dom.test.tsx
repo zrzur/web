@@ -759,6 +759,54 @@ describe("MVP vote", () => {
 });
 
 describe("public tournament page", () => {
+  it("shows an archived tournament's group tables instead of a bracket", async () => {
+    params.id = "T1";
+    const row = (participant: string, wins: number) => ({
+      participant,
+      played: 1,
+      wins,
+      losses: 1 - wins,
+      score_for: wins,
+      score_against: 1 - wins,
+    });
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({
+              status: "Finished",
+              format: "GroupsKnockout",
+              archived: true,
+              champion: "PA",
+            }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "PA", name: "Alpha", status: "CheckedIn" },
+              { _id: "PB", name: "Bravo", status: "Eliminated" },
+              { _id: "PC", name: "Charlie", status: "Eliminated" },
+              { _id: "PD", name: "Delta", status: "Eliminated" },
+            ],
+            matches: [],
+            standings: [
+              [row("PB", 0), row("PA", 1)],
+              [row("PC", 1), row("PD", 0)],
+            ],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($$("archived-table").length).toBe(2));
+    expect($("bracket")).toBeNull();
+    expect($("bracket-empty")).toBeNull();
+    const tables = $$("archived-table");
+    expect(tables[0].querySelector("h3")?.textContent).toBe("Group A");
+    expect(tables[0].textContent?.indexOf("Alpha")).toBeLessThan(
+      tables[0].textContent!.indexOf("Bravo"),
+    );
+    expect(tables[1].textContent?.indexOf("Charlie")).toBeLessThan(
+      tables[1].textContent!.indexOf("Delta"),
+    );
+  });
+
   it("shows the bracket with entry names, signed out", async () => {
     params.id = "T1";
     answer = ({ path }) =>

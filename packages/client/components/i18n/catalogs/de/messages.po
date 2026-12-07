@@ -44246,3 +44246,11 @@ msgstr "Der vollständige Verlauf dieses Turniers (Matches, Protokoll und Abstim
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Time left:"
 msgstr "Verbleibend:"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "Den Kommentarraum gibt es nicht mehr, daher kann die Übertragung nicht wieder geöffnet werden."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "Der Kommentarraum ist für dieses Turnier ausgeschaltet."

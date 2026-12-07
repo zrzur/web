@@ -691,6 +691,10 @@ export function useError() {
               return t`This tournament has no map veto.`;
             case "match_in_play":
               return t`Swap players between matches, not while one is being played.`;
+            case "no_room":
+              return t`The commentary room isn't there any more, so the broadcast can't be reopened.`;
+            case "commentary_off":
+              return t`The commentary room is turned off for this tournament.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }

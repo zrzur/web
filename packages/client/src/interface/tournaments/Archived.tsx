@@ -8,6 +8,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { useTournamentLabels } from "./labels";
 import { Box, LevelLock, Note } from "./parts";
 import { TOP_LEVEL, serverPerks } from "./serverSettings";
 import { finalStandings } from "./standings";
@@ -49,7 +50,8 @@ export function ArchivedStandings(props: {
   mine?: string;
 }) {
   const { t } = useLingui();
-  const rows = createMemo(() =>
+  const labels = useTournamentLabels();
+  const tables = createMemo(() =>
     finalStandings(
       props.tournament.champion,
       props.participants,
@@ -57,7 +59,6 @@ export function ArchivedStandings(props: {
       (p) => props.name(p),
     ),
   );
-  const scored = () => rows().some((row) => row.won !== undefined);
 
   return (
     <Box data-testid="archived-standings">
@@ -85,38 +86,66 @@ export function ArchivedStandings(props: {
         </Trophies>
       </Show>
       <Show
-        when={rows().length}
+        when={tables().length}
         fallback={
           <Note>
             <Trans>No standings were kept for this tournament.</Trans>
           </Note>
         }
       >
-        <Rows>
-          <For each={rows()}>
-            {(row) => (
-              <li
-                data-testid="archived-row"
-                data-mine={row.participant === props.mine ? "" : undefined}
-              >
-                <span class="place">{row.place ?? "–"}</span>
-                <bdi class="name">{props.name(row.participant)}</bdi>
-                <Show when={row.place === 1 && props.tournament.champion}>
-                  <Icon name="trophy" size={14} />
-                </Show>
-                <Show when={scored() && row.won !== undefined}>
-                  <span class="score">
-                    {t`${row.won!} W · ${row.lost ?? 0} L`}
-                  </span>
-                </Show>
-              </li>
-            )}
-          </For>
-        </Rows>
+        <For each={tables()}>
+          {(table) => (
+            <Group data-testid="archived-table">
+              <Show when={table.group !== undefined}>
+                <h3>{labels.part({ kind: "Group", index: table.group! })}</h3>
+              </Show>
+              <Rows>
+                <For each={table.rows}>
+                  {(row) => (
+                    <li
+                      data-testid="archived-row"
+                      data-mine={
+                        row.participant === props.mine ? "" : undefined
+                      }
+                    >
+                      <span class="place">{row.place ?? "–"}</span>
+                      <bdi class="name">{props.name(row.participant)}</bdi>
+                      <Show
+                        when={row.participant === props.tournament.champion}
+                      >
+                        <Icon name="trophy" size={14} />
+                      </Show>
+                      <Show when={row.won !== undefined}>
+                        <span class="score">
+                          {t`${row.won!} W · ${row.lost ?? 0} L`}
+                        </span>
+                      </Show>
+                    </li>
+                  )}
+                </For>
+              </Rows>
+            </Group>
+          )}
+        </For>
       </Show>
     </Box>
   );
 }
+
+/** One table: the league, or one group with its name */
+const Group = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    "& h3": {
+      margin: 0,
+      fontSize: "13px",
+      fontWeight: 650,
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
 
 const Trophies = styled("div", {
   base: {

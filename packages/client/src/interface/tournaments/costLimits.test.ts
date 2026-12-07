@@ -175,7 +175,7 @@ describe("archived standings", () => {
     }) as Participant;
 
   it("puts the champion first and keeps who played, without places", () => {
-    const rows = finalStandings(
+    const tables = finalStandings(
       "B",
       [
         entry("A", { seed: 2 }),
@@ -187,51 +187,65 @@ describe("archived standings", () => {
       ],
       [],
     );
-    expect(rows).toEqual([
-      { participant: "B", place: 1 },
-      { participant: "A" },
-      { participant: "F" },
-      { participant: "C" },
+    expect(tables).toEqual([
+      {
+        rows: [
+          { participant: "B", place: 1 },
+          { participant: "A" },
+          { participant: "F" },
+          { participant: "C" },
+        ],
+      },
     ]);
+    expect(finalStandings(undefined, [], [])).toEqual([]);
   });
 
-  it("uses the server's table when it still sent one", () => {
-    const rows = finalStandings(
+  const row = (
+    participant: string,
+    wins: number,
+    forA: number,
+    against: number,
+  ) => ({
+    participant,
+    played: 2,
+    wins,
+    losses: 2 - wins,
+    score_for: forA,
+    score_against: against,
+  });
+
+  it("ranks a league's table, the champion first", () => {
+    const tables = finalStandings(
       "B",
       [],
-      [
-        [
-          {
-            participant: "A",
-            played: 2,
-            wins: 2,
-            losses: 0,
-            score_for: 4,
-            score_against: 1,
-          },
-          {
-            participant: "B",
-            played: 2,
-            wins: 1,
-            losses: 1,
-            score_for: 3,
-            score_against: 3,
-          },
-          {
-            participant: "C",
-            played: 2,
-            wins: 1,
-            losses: 1,
-            score_for: 2,
-            score_against: 3,
-          },
-        ],
-      ],
+      [[row("A", 2, 4, 1), row("B", 1, 3, 3), row("C", 1, 2, 3)]],
     );
-    expect(rows.map((r) => [r.participant, r.place, r.won])).toEqual([
+    expect(tables).toHaveLength(1);
+    expect(tables[0].group).toBeUndefined();
+    expect(tables[0].rows.map((r) => [r.participant, r.place, r.won])).toEqual([
       ["B", 1, 1],
       ["A", 2, 2],
       ["C", 3, 1],
+    ]);
+  });
+
+  it("keeps each group's table on its own (a list of tables, not rows)", () => {
+    const tables = finalStandings(
+      "D",
+      [],
+      [
+        [row("B", 1, 3, 3), row("A", 2, 4, 1)],
+        [row("C", 0, 1, 4), row("D", 2, 4, 1)],
+      ],
+    );
+    expect(tables.map((t) => t.group)).toEqual([0, 1]);
+    expect(tables[0].rows.map((r) => [r.participant, r.place])).toEqual([
+      ["A", 1],
+      ["B", 2],
+    ]);
+    expect(tables[1].rows.map((r) => [r.participant, r.place])).toEqual([
+      ["D", 1],
+      ["C", 2],
     ]);
   });
 });

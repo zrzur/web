@@ -44443,3 +44443,11 @@ msgstr "لم يعد السجل الكامل لهذه البطولة (المبا�
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Time left:"
 msgstr "الوقت المتبقي:"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "لم تعد غرفة التعليق موجودة، لذلك لا يمكن إعادة فتح البث."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "غرفة التعليق متوقفة في هذه البطولة."

@@ -42746,3 +42746,11 @@ msgstr "Полная история этого турнира (матчи, жу�
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Time left:"
 msgstr "Осталось:"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "Комнаты комментаторов больше нет, поэтому эфир нельзя открыть снова."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "Комната комментаторов в этом турнире выключена."

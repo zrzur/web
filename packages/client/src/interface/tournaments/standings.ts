@@ -138,41 +138,58 @@ export function signed(value: number): string {
 /** One row of an archived tournament's final standings */
 export type FinalRow = {
   participant: string;
-  /** 1 for the champion; undefined when the place is no longer known */
+  /** Place in its table; undefined when it is no longer known */
   place?: number;
   won?: number;
   lost?: number;
 };
 
+/** One final table: the league, or one group (`group` = its index) */
+export type FinalTable = { group?: number; rows: FinalRow[] };
+
 /**
  * The final standings of an archived tournament (proposal 0007: the free
- * plan keeps the summary, standings and trophies, not the matches). The
- * server's table wins when it still sent one (league, groups); otherwise
- * the champion comes first and everyone else who played follows, by seed,
- * then name, with no place (it was decided in the matches that are gone).
+ * plan keeps the summary, standings and trophies, not the matches).
+ * `table` is what the server keeps: a list of tables, one for a league and
+ * one per group (index = group); each is shown on its own, ranked by wins,
+ * then score difference, and in a league the champion first. Without any
+ * table the champion comes first and everyone else who played follows, by
+ * seed, then name, with no place (it was decided in the matches that are
+ * gone).
  */
 export function finalStandings(
   champion: string | null | undefined,
   participants: Participant[],
   table: ServerStanding[][],
   names: (participant: string) => string = (p) => p,
-): FinalRow[] {
-  const flat = table.flat();
-  if (flat.length) {
-    const rows = [...flat].sort(
-      (a, b) =>
-        Number(b.participant === champion) -
-          Number(a.participant === champion) ||
-        b.wins - a.wins ||
-        b.score_for - b.score_against - (a.score_for - a.score_against) ||
-        names(a.participant).localeCompare(names(b.participant)),
-    );
-    return rows.map((row, index) => ({
-      participant: row.participant,
-      place: index + 1,
-      won: row.wins,
-      lost: row.losses,
-    }));
+): FinalTable[] {
+  const tables = table.filter((rows) => Array.isArray(rows) && rows.length);
+  if (tables.length) {
+    const groups = table.length > 1;
+    return table
+      .map((rows, index) => ({ rows: rows ?? [], index }))
+      .filter(({ rows }) => rows.length)
+      .map(({ rows, index }) => {
+        const sorted = [...rows].sort(
+          (a, b) =>
+            (groups
+              ? 0
+              : Number(b.participant === champion) -
+                Number(a.participant === champion)) ||
+            b.wins - a.wins ||
+            b.score_for - b.score_against - (a.score_for - a.score_against) ||
+            names(a.participant).localeCompare(names(b.participant)),
+        );
+        return {
+          group: groups ? index : undefined,
+          rows: sorted.map((row, place) => ({
+            participant: row.participant,
+            place: place + 1,
+            won: row.wins,
+            lost: row.losses,
+          })),
+        };
+      });
   }
   const played = participants.filter(
     (p) =>
@@ -187,8 +204,9 @@ export function finalStandings(
         (b.seed ?? Number.MAX_SAFE_INTEGER) ||
       names(a._id).localeCompare(names(b._id)),
   );
-  return [
+  const rows: FinalRow[] = [
     ...(champion ? [{ participant: champion, place: 1 }] : []),
     ...played.map((p) => ({ participant: p._id })),
   ];
+  return rows.length ? [{ rows }] : [];
 }
