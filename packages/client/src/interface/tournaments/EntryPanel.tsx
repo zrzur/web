@@ -553,6 +553,5 @@ const Current = styled("button", {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
-    _rtl: { "& > svg:last-child": { transform: "scaleX(-1)" } },
   },
 });

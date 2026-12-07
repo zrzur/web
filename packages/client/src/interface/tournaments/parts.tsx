@@ -271,8 +271,6 @@ export const BackLink = styled("a", {
       outlineOffset: "2px",
     },
     _phone: { minHeight: "44px" },
-    // the arrow points back the way you read
-    _rtl: { "& svg": { transform: "scaleX(-1)" } },
   },
 });
 

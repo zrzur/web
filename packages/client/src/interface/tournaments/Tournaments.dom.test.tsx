@@ -227,9 +227,10 @@ function mount(view: () => JSX.Element) {
 const $ = (id: string) => document.querySelector(`[data-testid="${id}"]`);
 const $$ = (id: string) =>
   Array.from(document.querySelectorAll(`[data-testid="${id}"]`));
-const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+const tick = () => new Promise((resolve) => setTimeout(resolve, 2));
+/** Lets the fake API answer and Solid render (generous: the full suite is slow) */
 const settle = async () => {
-  for (let i = 0; i < 5; i++) await tick();
+  for (let i = 0; i < 25; i++) await tick();
 };
 const type = (el: Element | null, value: string) => {
   (el as HTMLInputElement).value = value;
@@ -250,7 +251,7 @@ describe("tournament list", () => {
         : undefined;
     const { TournamentList } = await import("./TournamentList");
     mount(() => <TournamentList server={server} />);
-    await settle();
+    await vi.waitFor(() => expect($$("tournament-card").length).toBe(1));
     const names = () => $$("tournament-card").map((card) => card.textContent);
     expect(names().join()).toContain("Open one");
     expect(names().join()).not.toContain("Live one");
