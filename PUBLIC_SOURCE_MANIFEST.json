@@ -4456,8 +4456,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "35dcfa9b536938bb30655e10c609e1545a7b54adcaa216bb7e217f4c813f346c",
-      "bytes": 1924601,
+      "sha256": "77dda83f9fa0579efdec66745c1adf31dce241d6756b64177ebbbeb02fe884eb",
+      "bytes": 1924607,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11584,14 +11584,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "632e0c2eca210360760f9e5fa5cafc616ac2de07ddb160ed13f02e5b3c511856",
-      "bytes": 14956,
+      "sha256": "6ea953ad1d74fdb7e6ef9294683cd6f4a6b173c0dc1d77caebd856a354eac61a",
+      "bytes": 15017,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "b82bf6b6ec1221e29e2d1903950a224ead2f8aba2a33591df1b6569b82140e26",
-      "bytes": 44291,
+      "sha256": "a87a3e05e9737f69040be845518b674344603c25a89c67e7c9c5908ec18def95",
+      "bytes": 44534,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -37156,8 +37156,8 @@
     },
     {
       "path": "packages/client/scripts/i18n/ui-2026120701.json",
-      "sha256": "399ed519dc70f421273b6ed67e01159316e88738924cbca70397f781271561ee",
-      "bytes": 88167,
+      "sha256": "bb3d74ef83d000b71f488ab69483d7a1aea419bb159fa0982d8186fb6e1bf834",
+      "bytes": 88173,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40456,8 +40456,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/EntryPanel.tsx",
-      "sha256": "4acefcc39083983eac8f242ca76bde5cc48cba71c98636805f04ab8c667e9cc6",
-      "bytes": 36081,
+      "sha256": "6dcfaaacb8d0609eaee76cdd5b1016062e73d573003222a547c1d117e968004e",
+      "bytes": 36179,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40540,8 +40540,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentsLink.tsx",
-      "sha256": "49208d8a1847fef80552cb0a612946ea6cf8ca344805bc3e94e8d8d325b1a57f",
-      "bytes": 3754,
+      "sha256": "e7db1de652fe65ba004013465013e76bf1ae4cad3b21b947d19f2b5d90212381",
+      "bytes": 3082,
       "category": "product-source-or-build-manifest"
     },
     {
