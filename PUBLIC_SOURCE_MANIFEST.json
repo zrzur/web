@@ -3490,8 +3490,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/plurals.test.ts",
-      "sha256": "2af61cae6d0183398638f34c8102f1a2eca58ec2eb2940aa4e2d5aec879bd8c7",
-      "bytes": 6206,
+      "sha256": "700e222b04623c067adb11044b0af2e6d3b720d0ba45710219acdd9b450e51cd",
+      "bytes": 8120,
       "category": "synthetic-test-source-or-fixture"
     },
     {
