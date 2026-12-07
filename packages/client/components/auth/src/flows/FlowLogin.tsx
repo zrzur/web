@@ -210,7 +210,13 @@ export default function FlowLogin() {
                 </FlowActions>
               }
             >
-              <Fields fields={["email", "password"]} />
+              {/* "username": password managers fill the sign-in name here */}
+              <Fields
+                fields={[
+                  { field: "email", autocomplete: "username" },
+                  "password",
+                ]}
+              />
               <FlowHelpRow role="navigation" aria-label={t`Account help`}>
                 <A href="/login/resend">
                   <Trans>Resend verification</Trans>

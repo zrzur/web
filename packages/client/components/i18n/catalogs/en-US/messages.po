@@ -25274,10 +25274,6 @@ msgid "Zrzur is reconnecting…"
 msgstr "Zrzur is reconnecting…"
 
 
-
-
-
-
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Others hear you while you hold it."
 msgstr "Others hear you while you hold it."
@@ -25424,6 +25420,7 @@ msgstr "The chat everyone in the call sees: in Zrzur Voice and beside the room h
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
 msgstr "Rooms made here use the same chat."
+
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Optimise for"
 msgstr "Optimize for"
@@ -25459,6 +25456,7 @@ msgstr "Microphone settings"
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Sound settings"
 msgstr "Sound settings"
+
 #: components/app/interface/settings/user/SaveData.tsx
 msgid "Your own camera is sent smaller."
 #: src/interface/admin/serverMore.tsx
@@ -25515,4 +25513,20 @@ msgstr ""
 
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
 msgstr ""

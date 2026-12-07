@@ -25274,10 +25274,6 @@ msgid "Zrzur is reconnecting…"
 msgstr ""
 
 
-
-
-
-
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Others hear you while you hold it."
 msgstr ""
@@ -25513,4 +25509,20 @@ msgstr ""
 
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
 msgstr ""

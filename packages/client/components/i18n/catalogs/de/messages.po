@@ -27590,7 +27590,7 @@ msgstr "Priorität"
 #: components/app/interface/settings/UserSettings.tsx
 #: components/auth/src/AuthPage.tsx
 msgid "Privacy"
-msgstr "Privatsphäre"
+msgstr "Datenschutz"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Privacy & safety"
@@ -46590,3 +46590,19 @@ msgstr "Team ansehen"
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Featured on Discover"
 msgstr "Empfohlen in Entdecken"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Dein Passwort"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Mindestens 10 Zeichen"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Dein Benutzername"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Dein Einladungscode"

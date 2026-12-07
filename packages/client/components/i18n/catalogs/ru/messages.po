@@ -8260,7 +8260,7 @@ msgstr "Проверьте подключение и попробуйте сно
 #: components/auth/src/flows/FlowCheck.tsx
 #: components/auth/src/invite/InvitePage.tsx
 msgid "Check your email"
-msgstr "Проверьте почту! (Надеемся, она у вас не голубиная)"
+msgstr "Проверьте почту"
 
 #: components/modal/modals/EditEmail.tsx
 msgid "Check your inbox"
@@ -8430,7 +8430,7 @@ msgstr "Выбрать картинку игры"
 
 #: components/auth/src/flows/FlowConfirmReset.tsx
 msgid "Choose a new password for your Zrzur account."
-msgstr "Выберите новый пароль для своей учетной записи Zrzur ."
+msgstr "Выберите новый пароль для своего аккаунта Zrzur."
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Choose a password"
@@ -8478,7 +8478,7 @@ msgstr "Сначала выберите подкоманду."
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Choose a username"
-msgstr "Введие своё имя пользователя"
+msgstr "Выберите имя пользователя"
 
 #: components/app/interface/settings/channel/ForumTags.tsx
 #: components/modal/modals/CustomStatus.tsx
@@ -32634,7 +32634,7 @@ msgstr "Что-то не работает"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Something went wrong"
-msgstr "Что-то пошло не так. Попробуйте ещё раз"
+msgstr "Что-то пошло не так"
 
 #: components/app/interface/settings/user/plugins/text.ts
 #~ msgid "Something went wrong ({id})."
@@ -38324,10 +38324,11 @@ msgstr "Попробуйте текст"
 #: components/app/interface/settings/server/apps/ServerAppPage.tsx
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
+#: components/app/interface/settings/user/ConnectedApps.tsx
+#: components/app/interface/settings/user/Sessions.tsx
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #: components/app/interface/settings/user/bots/PrivilegedIntents.tsx
-#: components/app/interface/settings/user/ConnectedApps.tsx
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/myData/MyData.tsx
 #: components/app/interface/settings/user/notifications/EventNotices.tsx
@@ -38338,7 +38339,6 @@ msgstr "Попробуйте текст"
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
-#: components/app/interface/settings/user/Sessions.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/auth/src/invite/InvitePage.tsx
@@ -38347,6 +38347,8 @@ msgstr "Попробуйте текст"
 #: components/ui/components/features/messaging/elements/MediaPlayer.tsx
 #: components/ui/components/features/messaging/elements/VoiceMessage.tsx
 #: components/ui/components/utils/PageBoundary.tsx
+#: src/interface/Designs.tsx
+#: src/interface/Discover.tsx
 #: src/interface/admin/Admin.tsx
 #: src/interface/admin/manageViews.tsx
 #: src/interface/applications/ApplicationsPage.tsx
@@ -38354,20 +38356,18 @@ msgstr "Попробуйте текст"
 #: src/interface/channels/text/ChannelDetailsPhone.tsx
 #: src/interface/channels/text/ThreadsPanel.tsx
 #: src/interface/channels/voice/VoiceChannel.tsx
-#: src/interface/Designs.tsx
 #: src/interface/designs/parts.tsx
 #: src/interface/developers/docs/DocsPortal.tsx
-#: src/interface/Discover.tsx
 #: src/interface/events/EventCalendar.tsx
-#: src/interface/events/EventsPage.tsx
 #: src/interface/events/EventStats.tsx
+#: src/interface/events/EventsPage.tsx
 #: src/interface/events/MyEventsPage.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
 #: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentList.tsx
 msgid "Try again"
-msgstr "Время ожидания истекло"
+msgstr "Попробовать снова"
 
 #: components/app/interface/discover/ServerPage.tsx
 msgid "Try again later, or look at similar communities."
@@ -40738,7 +40738,7 @@ msgstr "Приветствие и прощание"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Welcome back"
-msgstr "С возвращением!"
+msgstr "С возвращением"
 
 #: src/interface/Home.tsx
 msgid "Welcome back to Zrzur."
@@ -40973,7 +40973,7 @@ msgstr "Что видят другие сейчас"
 
 #: components/auth/src/flows/Form.tsx
 msgid "What should people call you?"
-msgstr "Как вас называть?"
+msgstr "Как к вам обращаться?"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "What stays free"
@@ -43378,7 +43378,7 @@ msgstr "Ваш адрес эл. почты подтверждён"
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
-msgstr "Почта подтвердится, когда вы придумаете пароль. Он понадобится для входа на других устройствах."
+msgstr "Адрес почты подтвердится, как только вы придумаете пароль. Он понадобится для входа на других устройствах."
 
 #: components/auth/src/flows/FlowCreate.tsx
 #~ msgid "Your email stays private"
@@ -43705,7 +43705,7 @@ msgstr "Сеанс завершился через десять минут. Во
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
-msgstr "Сеанс завершён — возможно, вы вышли из аккаунта на другом устройстве. Войдите снова, чтобы продолжить. Если это были не вы, рекомендуем сменить пароль."
+msgstr "Сеанс завершён — возможно, вы вышли из аккаунта на другом устройстве. Войдите снова, чтобы продолжить."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 #~ msgid "Your shortcuts"
@@ -44950,3 +44950,19 @@ msgstr "Вы подарили этой команде ×{0}"
 #: components/app/interface/teams/TeamPage.tsx
 msgid "Your tag"
 msgstr "Ваш тег"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Ваш пароль"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Не менее 10 символов"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Ваше имя пользователя"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Ваш код приглашения"

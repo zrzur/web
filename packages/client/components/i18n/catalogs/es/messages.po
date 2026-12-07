@@ -14415,7 +14415,7 @@ msgstr "Olvidar mi elección en este dispositivo"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Forgot password?"
-msgstr "¿Te has olvidado de la contraseña?"
+msgstr "¿Olvidaste tu contraseña?"
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 #: components/app/interface/settings/server/TicketsSettings.tsx
@@ -40571,7 +40571,7 @@ msgstr "Copiaremos:"
 
 #: components/auth/src/flows/FlowReset.tsx
 msgid "We'll email you a secure link to choose a new password."
-msgstr "Te enviaremos un enlace seguro por correo electrónico para eligir una nueva contraseña."
+msgstr "Te enviaremos por correo un enlace seguro para elegir una contraseña nueva."
 
 #: components/app/interface/settings/user/myData/MyData.tsx
 msgid "We're preparing your copy."
@@ -40738,7 +40738,7 @@ msgstr "Bienvenida y despedida"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Welcome back"
-msgstr "Bienvenido de vuelta"
+msgstr "Hola de nuevo"
 
 #: src/interface/Home.tsx
 msgid "Welcome back to Zrzur."
@@ -44950,3 +44950,19 @@ msgstr "Diste a este equipo ×{0}"
 #: components/app/interface/teams/TeamPage.tsx
 msgid "Your tag"
 msgstr "Tu etiqueta"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Tu contraseña"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Al menos 10 caracteres"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Tu nombre de usuario"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Tu código de invitación"

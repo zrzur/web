@@ -47,6 +47,9 @@ const PageViewport = styled("div", {
     minHeight: 0,
     overflowX: "hidden",
     overflowY: "auto",
+    // a field scrolled into view (on-screen keyboard, Tab) keeps some air
+    // above and below instead of sitting on the edge
+    scrollPaddingBlock: "24px",
   },
 });
 
@@ -158,9 +161,8 @@ const FlowWrap = styled("div", {
     alignItems: "center",
     justifyContent: "center",
     minHeight: 0,
-    paddingBlock: "40px 32px",
-    // phones: centred in the height, as in the mobile app
-    _phone: { paddingBlock: "24px" },
+    paddingBlock: "48px 40px",
+    _phone: { alignItems: "flex-start", paddingBlock: "24px 16px" },
   },
 });
 
@@ -178,13 +180,14 @@ const PhoneLogo = styled("div", {
   },
 });
 
+/** The card's column: about 600 px, the whole width on phones */
 const FlowStack = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
     width: "100%",
-    maxWidth: "424px",
+    maxWidth: "600px",
     margin: "auto 0",
   },
 });
@@ -273,11 +276,14 @@ export function AuthPage(props: { children?: JSX.Element }) {
         if (shouldAnimate && !reduceMotion) {
           requestAnimationFrame(() => {
             activeFlowAnimation?.cancel();
+            // the next step comes in from the end of the line: the right in
+            // left-to-right text, the left in Arabic
+            const fromX = document.documentElement.dir === "rtl" ? -20 : 20;
             activeFlowAnimation = flowElement?.animate(
               [
                 {
                   opacity: 0,
-                  transform: "translate3d(20px, 6px, 0)",
+                  transform: `translate3d(${fromX}px, 6px, 0)`,
                 },
                 {
                   opacity: 1,
