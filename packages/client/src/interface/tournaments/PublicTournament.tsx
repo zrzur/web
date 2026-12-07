@@ -206,7 +206,9 @@ export function PublicTournamentPage() {
                   <Show when={value().tournament.prize}>
                     <div>
                       <dt>{t`Prize`}</dt>
-                      <dd dir="auto">{value().tournament.prize}</dd>
+                      <dd>
+                        <bdi>{value().tournament.prize}</bdi>
+                      </dd>
                     </div>
                   </Show>
                 </Facts>

@@ -77,9 +77,12 @@ vi.mock("@revolt/state", () => ({
     layout: { setNextPath: () => undefined },
   }),
 }));
-vi.mock("@revolt/rtc", () => ({
-  useVoice: () => ({ channel: () => undefined, connect: vi.fn() }),
-}));
+const voice = {
+  channel: () => undefined as any,
+  voiceOnly: () => false,
+  connect: vi.fn(),
+};
+vi.mock("@revolt/rtc", () => ({ useVoice: () => voice }));
 vi.mock("@revolt/i18n/errors", () => ({
   TranslatedError: (props: { error: any }) => (
     <span data-testid="translated-error">
@@ -88,6 +91,29 @@ vi.mock("@revolt/i18n/errors", () => ({
   ),
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
+vi.mock("@revolt/modal/modals/CropProcess", () => ({
+  cropProcess: () => undefined,
+}));
+vi.mock("@revolt/ui/components/utils/files", () => ({
+  // the app's picker: clears, then hands over the file, as the real one does
+  FileInput: (props: any) => (
+    <div data-testid="game-picture" data-file={String(props.file ?? "")}>
+      <button
+        type="button"
+        data-testid="game-picture-pick"
+        onClick={() => {
+          props.onFiles(null);
+          props.onFiles([new File(["x"], "game.png", { type: "image/png" })]);
+        }}
+      />
+      <button
+        type="button"
+        data-testid="game-picture-clear"
+        onClick={() => props.onFiles(null)}
+      />
+    </div>
+  ),
+}));
 vi.mock("../events/MemberPicker", () => ({
   MemberPicker: (props: any) => <div data-testid={props.testId} />,
 }));
@@ -387,6 +413,36 @@ describe("commentary room on air", () => {
     mount(() => <CommentaryStrip channel={room} />);
     await settle();
     expect($("commentary-strip")).toBeNull();
+  });
+});
+
+describe("commentary listener with the voice only", () => {
+  afterEach(() => {
+    voice.channel = () => undefined;
+    voice.voiceOnly = () => false;
+  });
+
+  it("says Zrzur shows the voice only when the join answer had no video", async () => {
+    voice.channel = () => room;
+    voice.voiceOnly = () => true;
+    serve(onAir({ on_air_since: new Date(Date.now() - HOUR).toISOString() }));
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() =>
+      expect($("commentary-voice-only")?.textContent).toBe(
+        "Zrzur is showing the voice only right now: too many people are watching.",
+      ),
+    );
+  });
+
+  it("says nothing with video, or in another room", async () => {
+    voice.channel = () => ({ id: "other" });
+    voice.voiceOnly = () => true;
+    serve(onAir({ on_air_since: new Date(Date.now() - HOUR).toISOString() }));
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() => expect($("commentary-strip")).not.toBeNull());
+    expect($("commentary-voice-only")).toBeNull();
   });
 });
 

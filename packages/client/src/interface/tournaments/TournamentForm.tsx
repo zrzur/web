@@ -15,6 +15,8 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
+import { useModals } from "@revolt/modal";
+import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { useNavigate } from "@revolt/routing";
 import {
   Button,
@@ -24,6 +26,7 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
+import { FileInput } from "@revolt/ui/components/utils/files";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -111,6 +114,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const { t } = useLingui();
   const client = useClient();
   const instance = useInstance();
+  const { openModal } = useModals();
   const navigate = useNavigate();
   const labels = useTournamentLabels();
   const api = () => tournamentApi(client());
@@ -212,6 +216,38 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const shownProblem = (key: keyof TournamentDraft) =>
     tried() || left().has(key) ? problems()[key] : undefined;
   const valid = () => Object.keys(problems()).length === 0;
+
+  /** The game picture shown in the picker: the new one, or the saved one */
+  const gamePicture = () =>
+    iconPreview() ??
+    (draft().gameIcon
+      ? fileUrl(
+          instance.mediaUrl,
+          original()?.game.icon ?? draft().gameIcon,
+          "icons",
+        )
+      : null) ??
+    null;
+
+  /**
+   * The picker clears before it hands over a new file, in the same turn:
+   * only a clear that no file follows removes the picture
+   */
+  let picks = 0;
+  function pickGamePicture(files: File[] | null) {
+    const file = files?.[0];
+    if (file) {
+      picks++;
+      void uploadIcon(file);
+      return;
+    }
+    const at = picks;
+    queueMicrotask(() => {
+      if (picks !== at) return;
+      set("gameIcon", undefined);
+      setIconPreview(undefined);
+    });
+  }
 
   async function uploadIcon(file?: File) {
     if (!file) return;
@@ -405,43 +441,26 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <Trans>Game picture</Trans>
                       </span>
                       <IconRow>
-                        <GameIcon aria-hidden="true">
-                          <Show
-                            when={
-                              iconPreview() ??
-                              (draft().gameIcon &&
-                                fileUrl(
-                                  instance.mediaUrl,
-                                  original()?.game.icon ?? draft().gameIcon,
-                                  "icons",
-                                ))
-                            }
-                            fallback={<Icon name="game-controller" size={20} />}
-                          >
-                            {(src) => <img src={src()} alt="" />}
-                          </Show>
-                        </GameIcon>
-                        <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp,image/gif"
-                          aria-label={t`Choose a game picture`}
-                          disabled={uploading()}
-                          onChange={(event) =>
-                            void uploadIcon(event.currentTarget.files?.[0])
+                        <FileInput
+                          accept="image/*"
+                          file={gamePicture()}
+                          onFiles={pickGamePicture}
+                          label={t`Choose a game picture`}
+                          removeCorner
+                          imageJustify={false}
+                          imageHeight={56}
+                          maxSize={
+                            instance.limits?.()?.file_upload_size_limits?.icons
                           }
+                          process={cropProcess({
+                            ratio: 1,
+                            ratioLabel: t`Square`,
+                            openModal,
+                            allowModeToggle: false,
+                          })}
+                          required={false}
+                          disabled={uploading()}
                         />
-                        <Show when={draft().gameIcon}>
-                          <Button
-                            size="xs"
-                            variant="text"
-                            onPress={() => {
-                              set("gameIcon", undefined);
-                              setIconPreview(undefined);
-                            }}
-                          >
-                            <Trans>Remove</Trans>
-                          </Button>
-                        </Show>
                       </IconRow>
                     </Field>
                   </FormGrid>
@@ -1341,21 +1360,6 @@ const IconRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    "& input": { fontSize: "13px", minWidth: 0 },
-  },
-});
-
-const GameIcon = styled("span", {
-  base: {
-    flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "40px",
-    height: "40px",
-    borderRadius: "10px",
-    overflow: "hidden",
-    background: "var(--z-bg-input)",
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
   },
 });
 

@@ -307,9 +307,9 @@ export function TournamentCard(props: {
           </Show>
         </CardFacts>
         <Show when={props.tournament.prize}>
-          <Prize dir="auto">
+          <Prize>
             <Icon name="medal" size={14} />
-            {props.tournament.prize}
+            <bdi>{props.tournament.prize}</bdi>
           </Prize>
         </Show>
       </CardText>

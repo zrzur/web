@@ -78,6 +78,29 @@ vi.mock("@revolt/i18n/errors", () => ({
   ),
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
+vi.mock("@revolt/modal/modals/CropProcess", () => ({
+  cropProcess: () => undefined,
+}));
+vi.mock("@revolt/ui/components/utils/files", () => ({
+  // the app's picker: clears, then hands over the file, as the real one does
+  FileInput: (props: any) => (
+    <div data-testid="game-picture" data-file={String(props.file ?? "")}>
+      <button
+        type="button"
+        data-testid="game-picture-pick"
+        onClick={() => {
+          props.onFiles(null);
+          props.onFiles([new File(["x"], "game.png", { type: "image/png" })]);
+        }}
+      />
+      <button
+        type="button"
+        data-testid="game-picture-clear"
+        onClick={() => props.onFiles(null)}
+      />
+    </div>
+  ),
+}));
 vi.mock("../events/MemberPicker", () => ({
   MemberPicker: (props: any) => <div data-testid={props.testId} />,
 }));
@@ -355,6 +378,39 @@ describe("tournament form", () => {
     const double = $("format-DoubleElimination")!;
     expect(double.querySelector('[data-testid="level-lock"]')).not.toBeNull();
     expect($("format-RoundRobin")!.getAttribute("aria-disabled")).toBe("false");
+  });
+});
+
+describe("game picture", () => {
+  it("uses the app's image picker: a new picture uploads, a clear removes it", async () => {
+    const created = URL.createObjectURL;
+    URL.createObjectURL = () => "blob:game";
+    try {
+      answer = ({ path }) =>
+        path === "/servers/S1" ? { tournaments: { enabled: true } } : undefined;
+      const { TournamentForm } = await import("./TournamentForm");
+      mount(() => <TournamentForm server={server} />);
+      await vi.waitFor(() => expect($("game-picture")).not.toBeNull());
+      expect(document.querySelector('input[type="file"]')).toBeNull();
+      ($("game-picture-pick") as HTMLElement).click();
+      await vi.waitFor(() =>
+        expect($("game-picture")!.getAttribute("data-file")).toBe("blob:game"),
+      );
+      expect(fake.uploadFile).toHaveBeenCalledWith(
+        "icons",
+        expect.any(File),
+        "https://media.test",
+      );
+      // the clear before the file did not remove it
+      await settle();
+      expect($("game-picture")!.getAttribute("data-file")).toBe("blob:game");
+      ($("game-picture-clear") as HTMLElement).click();
+      await vi.waitFor(() =>
+        expect($("game-picture")!.getAttribute("data-file")).toBe(""),
+      );
+    } finally {
+      URL.createObjectURL = created;
+    }
   });
 });
 

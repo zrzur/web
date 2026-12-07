@@ -627,8 +627,8 @@ export function Participants(props: {
                 <Show when={entry.seed}>
                   <b title={t`Seed`}>{entry.seed}</b>
                 </Show>
-                <span dir="auto">
-                  <strong>{entry.name}</strong>
+                <span>
+                  <strong dir="auto">{entry.name}</strong>
                   <Show when={props.tournament.team_size > 1}>
                     <Note>
                       {entry.members
@@ -738,7 +738,9 @@ export function EntryAnswers(props: {
         <For each={rows()}>
           {(row) => (
             <div>
-              <dt dir="auto">{row.label}</dt>
+              <dt>
+                <bdi>{row.label}</bdi>
+              </dt>
               <dd dir="auto">{row.value}</dd>
             </div>
           )}
@@ -880,8 +882,8 @@ const List = styled("ul", {
       fontSize: "14px",
     },
     "& > li:last-child": { borderBottom: 0 },
-    "& > li > span": {
-      flex: 1,
+    "& > li > span:first-of-type": {
+      flex: "1 1 220px",
       minWidth: 0,
       display: "flex",
       flexDirection: "column",

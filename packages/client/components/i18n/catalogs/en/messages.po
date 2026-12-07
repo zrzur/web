@@ -44218,3 +44218,7 @@ msgstr "This server already has {0, plural, one {# tournament} other {# tourname
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
 msgstr "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Zrzur is showing the voice only right now: too many people are watching."

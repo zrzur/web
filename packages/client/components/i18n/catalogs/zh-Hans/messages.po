@@ -42778,3 +42778,7 @@ msgstr "此服务器已有 {0, plural, other {# 场未结束的锦标赛}}。请
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
 msgstr "此服务器等级最多允许 {maxPlaces, plural, other {# 个名额}}。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "观看人数过多，Zrzur 目前只提供语音。"

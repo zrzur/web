@@ -16,7 +16,9 @@ import {
   screenShareQualities,
   senderLiveStats,
   setDisplayMediaCap,
+  shareBitrateOf,
   shareCapOf,
+  voiceOnlyOf,
   watchRetiredCodecs,
 } from "./screenShare";
 
@@ -475,5 +477,37 @@ describe("commentary room share cap (proposal 0007)", () => {
     ).toEqual({ resolution: [1280, 720], framerate: 30 });
     const plan = { resolution: [0, 0] as [number, number], framerate: 60 };
     expect(capShareLimits(plan, undefined)).toBe(plan);
+  });
+});
+
+describe("commentary room: the bitrate cap and voice only", () => {
+  it("reads screen_max_bitrate and video from the join answer", () => {
+    expect(shareBitrateOf({ screen_max_bitrate: 2_000_000 })).toBe(2_000_000);
+    expect(shareBitrateOf({ screen_max_bitrate: 0 })).toBeUndefined();
+    expect(shareBitrateOf({})).toBeUndefined();
+    expect(voiceOnlyOf({ video: false })).toBe(true);
+    expect(voiceOnlyOf({ video: true })).toBe(false);
+    // an answer that does not say it is a call with video
+    expect(voiceOnlyOf({})).toBe(false);
+  });
+
+  it("no quality sends more than the room's bitrate", () => {
+    const limits = capShareLimits(
+      { resolution: [0, 0], framerate: 120 },
+      1080,
+      3_000_000,
+    );
+    const qualities = screenShareQualities(limits);
+    expect(Object.keys(qualities).length).toBeGreaterThan(0);
+    for (const quality of Object.values(qualities))
+      expect(quality!.encoding.maxBitrate).toBeLessThanOrEqual(3_000_000);
+    // below the cap a quality keeps its own
+    expect(qualities["720p30"]!.encoding.maxBitrate).toBe(2_500_000);
+    expect(qualities["1080p60"]!.encoding.maxBitrate).toBe(3_000_000);
+  });
+
+  it("without a bitrate the qualities stay as they were", () => {
+    const qualities = screenShareQualities(capShareLimits(plus, undefined));
+    expect(qualities["1080p60"]!.encoding.maxBitrate).toBe(8_000_000);
   });
 });

@@ -42778,3 +42778,7 @@ msgstr "На этом сервере уже {0, plural, one {# незаверш�
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
 msgstr "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Сейчас Zrzur передаёт только звук: смотрящих слишком много."

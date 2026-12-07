@@ -423,7 +423,9 @@ export function TournamentDetail(props: {
                       <Show when={value().prize}>
                         <div>
                           <dt>{t`Prize`}</dt>
-                          <dd dir="auto">{value().prize}</dd>
+                          <dd>
+                            <bdi>{value().prize}</bdi>
+                          </dd>
                         </div>
                       </Show>
                     </Facts>

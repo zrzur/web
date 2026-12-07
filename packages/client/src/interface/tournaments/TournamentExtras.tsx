@@ -139,7 +139,7 @@ export function MoreFacts(props: { tournament: Tournament }) {
         {(veto) => (
           <div>
             <dt>{t`Map veto`}</dt>
-            <dd dir="auto" title={veto().maps.join(" · ")}>
+            <dd title={veto().maps.join(" · ")}>
               {t`${plural(veto().maps.length, { one: "# map", other: "# maps" })}, ${plural(veto().bans, { one: "# ban", other: "# bans" })}`}
             </dd>
           </div>

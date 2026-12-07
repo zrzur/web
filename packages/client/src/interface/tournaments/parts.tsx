@@ -386,6 +386,7 @@ export const Tabs = styled("div", {
     overflowX: "auto",
     scrollbarWidth: "none",
     "&::-webkit-scrollbar": { display: "none" },
+    _phone: { flexWrap: "wrap", overflowX: "visible" },
     "& button": {
       flex: "none",
       display: "inline-flex",

@@ -43843,7 +43843,7 @@ msgstr "اقترح {0} الموعد {1}."
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# ban in all} other {# bans in all}}"
-msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
+msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظرات إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
@@ -44411,7 +44411,7 @@ msgstr "{0, plural, zero {# يوم لكل جولة} one {يوم واحد لكل 
 #. placeholder {1}: veto().bans
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
-msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظر} many {# حظرًا} other {# حظر}}"
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظرات} many {# حظرًا} other {# حظر}}"
 
 #. placeholder {0}: draft().vetoMaps.length
 #: src/interface/tournaments/TournamentForm.tsx
@@ -44475,3 +44475,7 @@ msgstr "لدى هذا السيرفر {0, plural, zero {# بطولة لم تنت�
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
 msgstr "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlaces, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا."

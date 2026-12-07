@@ -6,6 +6,7 @@ import type { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { useVoice } from "@revolt/rtc";
 import type { ShareCap } from "@revolt/rtc/screenShare";
 import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -45,6 +46,10 @@ export function findCommentaryTournament(
 export function CommentaryStrip(props: { channel: Channel }) {
   const { t } = useLingui();
   const client = useClient();
+  const voice = useVoice();
+  /** Zrzur sends this listener the voice only: too many are watching */
+  const voiceOnly = () =>
+    voice.voiceOnly?.() === true && voice.channel()?.id === props.channel.id;
 
   const serverId = () => props.channel.serverId;
   const [tournament, setTournament] = createSignal<Tournament>();
@@ -199,6 +204,13 @@ export function CommentaryStrip(props: { channel: Channel }) {
                   </span>
                 </Show>
               </Line>
+              <Show when={voiceOnly()}>
+                <Calm data-testid="commentary-voice-only">
+                  <span>
+                    {t`Zrzur is showing the voice only right now: too many people are watching.`}
+                  </span>
+                </Calm>
+              </Show>
               <Show when={air().closing}>
                 <Calm data-testid="commentary-closing">
                   <span>
