@@ -972,8 +972,6 @@ const Current = styled("button", {
     "&[data-status=Disputed]": {
       borderColor: "var(--z-card-border)",
       background: "var(--z-box-solid)",
-      boxShadow: "inset 3px 0 0 var(--z-warning)",
-      _rtl: { boxShadow: "inset -3px 0 0 var(--z-warning)" },
     },
     "&[data-status=Pending]": {
       borderColor: "var(--z-border-strong)",

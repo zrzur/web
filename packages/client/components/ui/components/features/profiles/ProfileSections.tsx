@@ -140,24 +140,9 @@ export function ProfileBody(props: {
                 </Suspense>
               </Show>
               <ProfileRoles member={props.member} full={props.full} />
-              <Show when={!props.bot && !props.user.bot}>
-                <Suspense>
-                  <ProfileTeams
-                    user={props.user}
-                    full={props.full}
-                    onClose={props.onClose}
-                  />
-                </Suspense>
-              </Show>
-              <Show when={!props.bot}>
-                <Suspense>
-                  <ProfileTournaments
-                    user={props.user}
-                    full={props.full}
-                    onClose={props.onClose}
-                  />
-                </Suspense>
-              </Show>
+              {/* no teams and no tournaments on a profile (owner, 2026-12-07:
+                  a profile is the person; teams live on the team page and
+                  tournaments on their server) */}
               <Show when={!props.user.self}>
                 {/* each part that downloads on its own waits in its own place:
                   without a Suspense here the wait went up to the page, and

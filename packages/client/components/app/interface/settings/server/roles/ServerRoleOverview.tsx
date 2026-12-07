@@ -18,6 +18,7 @@ import { createDragHandle } from "@revolt/ui/components/utils/Draggable";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useSettingsNavigation } from "../../Settings";
+import { RolesArt } from "./RolesArt";
 import {
   dismissNotice,
   everyoneCanMasquerade,
@@ -102,15 +103,21 @@ export function ServerRoleOverview(props: { context: Server }) {
         <Show
           when={props.context.orderedRoles.length}
           fallback={
-            <SettingsRow
-              icon={<Icon name="shield-check" size={20} />}
-              title={<Trans>No roles yet</Trans>}
-              description={
+            <NoRoles data-testid="no-roles">
+              <RolesArt />
+              <h3>
+                <Trans>No roles yet</Trans>
+              </h3>
+              <p>
                 <Trans>
                   Roles group members and give them permissions and a colour.
                 </Trans>
-              }
-            />
+              </p>
+              <Button size="md" onPress={createRole}>
+                <Icon name="plus" size={16} />
+                <Trans>Create role</Trans>
+              </Button>
+            </NoRoles>
           }
         >
           <Draggable
@@ -226,6 +233,34 @@ export function ServerRoleOverview(props: { context: Server }) {
     </Column>
   );
 }
+
+/** The empty roles page: the drawing, a word on roles and the way to start */
+const NoRoles = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "8px",
+    paddingBlock: "24px 32px",
+    paddingInline: "16px",
+    textAlign: "center",
+    "& svg": { marginBlockEnd: "8px" },
+    "& h3": {
+      margin: 0,
+      color: "var(--z-header-primary, var(--z-fg-primary))",
+      fontSize: "20px",
+      fontWeight: 700,
+      lineHeight: "28px",
+    },
+    "& p": {
+      margin: "0 0 12px",
+      maxWidth: "380px",
+      color: "var(--z-fg-secondary)",
+      fontSize: "14px",
+      lineHeight: "22px",
+    },
+  },
+});
 
 const RoleMarker = styled("span", {
   base: {

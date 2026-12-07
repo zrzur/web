@@ -258,12 +258,12 @@ export const Chip = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
-    gap: "5px",
+    gap: "6px",
     flex: "none",
     minHeight: "22px",
-    paddingInline: "7px 8px",
-    borderRadius: "6px",
-    border: "none",
+    paddingInline: "8px",
+    borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
     fontSize: "12px",
     fontWeight: 600,
     lineHeight: "16px",
@@ -271,35 +271,43 @@ export const Chip = styled("span", {
     // centred on the letters (see LiveBadge)
     textBoxTrim: "trim-both",
     textBoxEdge: "cap alphabetic",
+    background: "transparent",
+    color: "var(--z-fg-secondary)",
     cursor: "default",
     userSelect: "none",
-    // one formula for every state: its colour at 14 % behind, the words a
-    // light tone of it, the icon the colour itself
     "--chip-dot": "var(--z-fg-muted)",
-    background:
-      "color-mix(in srgb, var(--chip-dot) 14%, transparent)",
-    color: "color-mix(in srgb, var(--chip-dot) 45%, var(--z-fg-primary))",
+    // the state's icon takes the state's colour
     "--z-icon-color": "var(--chip-dot)",
     "& svg": { flex: "none" },
-    "&:not([data-status]):not([data-tone])": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
-      color: "var(--z-fg-secondary)",
-    },
     "&[data-status=Registration], &[data-status=CheckIn]": {
+      color: "var(--z-fg-primary)",
       "--chip-dot": "var(--z-accent)",
     },
-    "&[data-status=Finished], &[data-status=Draft]": {
-      "--chip-dot": "var(--z-fg-secondary)",
+    "&[data-status=Running]": { color: "var(--z-fg-primary)" },
+    "&[data-status=Finished]": { "--chip-dot": "var(--z-fg-secondary)" },
+    // cancelled reads as the danger tone it is (layout spec §6)
+    "&[data-status=Cancelled]": {
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      borderColor: "color-mix(in srgb, var(--z-danger) 45%, transparent)",
+      "--chip-dot": "var(--z-danger)",
     },
-    "&[data-status=Cancelled]": { "--chip-dot": "var(--z-danger)" },
     "&[data-tone=success]": {
+      color: "var(--z-fg-primary)",
       "--chip-dot": "var(--z-status-success, var(--z-accent))",
     },
-    "&[data-tone=warning]": { "--chip-dot": "var(--z-warning)" },
-    "&[data-tone=danger]": { "--chip-dot": "var(--z-danger)" },
-    "&[data-tone=quiet]": { "--chip-dot": "var(--z-fg-muted)" },
+    "&[data-tone=warning]": {
+      color: "var(--z-fg-primary)",
+      "--chip-dot": "var(--z-warning)",
+    },
+    "&[data-tone=danger]": {
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      "--chip-dot": "var(--z-danger)",
+    },
+    "&[data-tone=quiet]": { color: "var(--z-fg-muted)" },
     "&[data-tone=champion]": {
-      "--chip-dot": "var(--z-premium, var(--z-warning))",
+      color: "var(--z-premium, var(--z-fg-primary))",
+      borderColor: "currentColor",
+      "--z-icon-color": "currentColor",
     },
   },
 });

@@ -626,8 +626,6 @@ const Box = styled("a", {
     // warning colour on its start edge marks it (owner, 2026-12-07: whole
     // yellow outlines read as alarms)
     "&[data-status=Disputed]": {
-      boxShadow: "inset 3px 0 0 var(--z-warning)",
-      _rtl: { boxShadow: "inset -3px 0 0 var(--z-warning)" },
     },
   },
 });

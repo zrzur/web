@@ -813,9 +813,10 @@ export function createZrzurSemanticVariables(
       ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
       : "none",
     "--z-card-hover-lift": "none",
-    // the glow in a box's heart: raspberry and violet, very low
+    // the glow in a box's heart: none (owner, 2026-12-07: the added red
+    // read as a stain; the box is its two navy tones only)
     "--z-box-glow": brandShell
-      ? "color-mix(in srgb, color-mix(in srgb, var(--z-accent) 45%, #7B61FF) 9%, transparent)"
+      ? "transparent"
       : "transparent",
     // a box under the pointer: the same two tones, a breath brighter,
     // never a flat colour (a flat hover read as another box)
@@ -831,8 +832,9 @@ export function createZrzurSemanticVariables(
     // the current tab / choice, raised out of its track
     // one step above the box, so the current choice shows inside a box too
     "--z-tab-active-bg": brandShell ? "var(--z-slate-1)" : "var(--z-bg-raised)",
-    "--z-tab-active-lift":
-      "0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    // no frame around the current tab: a soft fill says it (owner,
+    // 2026-12-07: squares appeared around tabs on a click)
+    "--z-tab-active-lift": "none",
     /*
      * Three steps of ink (brand.md): frame (rail) darkest, channel list one
      * up, chat lightest, so the panels separate without lines.

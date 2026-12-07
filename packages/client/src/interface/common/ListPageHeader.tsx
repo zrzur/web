@@ -73,9 +73,10 @@ export const ListTab = styled("button", {
     whiteSpace: "nowrap",
     flexShrink: 0,
 
+    // a hover you can see, a step under the current tab's fill
     "&:hover": {
       color: "var(--z-fg-primary)",
-      background: "var(--z-nav-hover)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
     },
     // the current tab is raised like a button
     "&[aria-selected='true']": {
