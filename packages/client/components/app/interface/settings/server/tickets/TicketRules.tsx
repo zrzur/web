@@ -16,7 +16,7 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { perkLocked } from "../../../../../../src/interface/tournaments/serverSettings";
-import { fetchAllMembers } from "../members/fetchMemberPage";
+import { fetchServerBots } from "../members/fetchMemberPage";
 import { PerkNote, useServerPerks } from "./perks";
 
 type RulesDraft = {
@@ -84,13 +84,10 @@ export function TicketRules<D extends RulesDraft>(props: {
   const [bots] = createResource(
     () => props.server.id,
     async () =>
-      (await fetchAllMembers(client(), props.server))
-        .filter((member) => member.user?.bot)
-        .map((member) => ({
-          id: member.id.user,
-          name:
-            member.displayName ?? member.user?.displayName ?? member.id.user,
-        })),
+      (await fetchServerBots(client(), props.server)).bots.map((member) => ({
+        id: member.id.user,
+        name: member.displayName ?? member.user?.displayName ?? member.id.user,
+      })),
   );
 
   const textChannels = () =>

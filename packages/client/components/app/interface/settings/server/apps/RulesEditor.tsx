@@ -1,4 +1,11 @@
-import { For, Show, createMemo, createResource, createSignal } from "solid-js";
+import {
+  For,
+  Show,
+  createMemo,
+  createResource,
+  createSignal,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -6,10 +13,16 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
-import { Button, FloatingSelect, MenuItem, Segmented } from "@revolt/ui";
+import {
+  Button,
+  FloatingSelect,
+  MenuItem,
+  Segmented,
+  TextField,
+} from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { fetchAllMembers } from "../members/fetchMemberPage";
+import { fetchMemberPage } from "../members/fetchMemberPage";
 
 import {
   type Rule,
@@ -18,6 +31,9 @@ import {
   setRule,
   sortRules,
 } from "./rules";
+
+/** Members offered before anyone searches */
+const MEMBER_PAGE = 100;
 
 /**
  * The rules of one scope (the whole app, or one command): each one a role,
@@ -47,10 +63,28 @@ export function RulesEditor(props: {
   const [target, setTarget] = createSignal("");
   const [allow, setAllow] = createSignal<"allow" | "deny">("allow");
 
-  // members are only fetched when someone wants a rule for one
+  // members are only fetched when someone wants a rule for one: a first
+  // page, and whom the search finds. Never all of them: on a big server
+  // that froze the tab.
+  const [memberSearch, setMemberSearch] = createSignal("");
+  const [memberTerm, setMemberTerm] = createSignal("");
+  let searchTimer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(searchTimer));
   const [members] = createResource(
-    () => (kind() === "Member" ? props.server : undefined),
-    (server) => fetchAllMembers(client(), server).catch(() => []),
+    () => (kind() === "Member" ? { term: memberTerm() } : undefined),
+    async ({ term }) => {
+      try {
+        return term.length >= 2
+          ? (await props.server.queryMembersExperimental(term)).members
+          : (
+              await fetchMemberPage(client(), props.server, {
+                limit: MEMBER_PAGE,
+              })
+            ).members;
+      } catch {
+        return [];
+      }
+    },
   );
 
   async function save(next: Rule[]) {
@@ -212,6 +246,23 @@ export function RulesEditor(props: {
         </Rows>
       </Show>
 
+      <Show when={kind() === "Member"}>
+        <TextField
+          type="search"
+          aria-label={t`Search members`}
+          placeholder={t`Search members`}
+          value={memberSearch()}
+          onInput={(e) => {
+            const value = e.currentTarget.value;
+            setMemberSearch(value);
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+              setTarget("");
+              setMemberTerm(value.trim());
+            }, 300);
+          }}
+        />
+      </Show>
       <AddRow>
         <FloatingSelect
           label={t`Rule for`}
@@ -219,6 +270,9 @@ export function RulesEditor(props: {
           onChange={(e) => {
             setKind(e.currentTarget.value as RuleType);
             setTarget("");
+            clearTimeout(searchTimer);
+            setMemberSearch("");
+            setMemberTerm("");
           }}
         >
           <MenuItem value="Role">{t`A role`}</MenuItem>
