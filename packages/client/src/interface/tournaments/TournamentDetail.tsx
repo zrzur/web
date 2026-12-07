@@ -56,7 +56,12 @@ import {
   MvpPanel,
   ShareButton,
 } from "./TournamentExtras";
-import { ownEntry, placesTaken, withInvitingTeam } from "./tournamentRules";
+import {
+  hasFinal,
+  ownEntry,
+  placesTaken,
+  withInvitingTeam,
+} from "./tournamentRules";
 
 type Tab =
   | "bracket"
@@ -100,14 +105,20 @@ export function TournamentDetail(props: {
   createEffect(
     on(data.deleted, (gone) => {
       if (!gone) return;
+      // the toast first, on the app's own layer, so it outlives this page;
+      // then leave once it is on screen
       snackbar?.show({
         message: t`This tournament was deleted.`,
         closeable: true,
+        replaceActive: true,
       });
-      navigate(
-        client().servers.get(props.server.id)
-          ? `/server/${props.server.id}/tournaments`
-          : "/app",
+      const server = props.server.id;
+      requestAnimationFrame(() =>
+        navigate(
+          client().servers.get(server)
+            ? `/server/${server}/tournaments`
+            : "/app",
+        ),
       );
     }),
   );
@@ -450,6 +461,7 @@ export function TournamentDetail(props: {
                             <Show
                               when={
                                 value().best_of.final &&
+                              hasFinal(value().format) &&
                                 value().best_of.final !==
                                   value().best_of.default
                               }

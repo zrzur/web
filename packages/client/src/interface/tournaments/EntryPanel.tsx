@@ -24,7 +24,6 @@ import {
   Problem,
   Select,
   TournamentError,
-  entryTone,
 } from "./parts";
 import {
   type Match,
@@ -42,6 +41,7 @@ import {
   invitesFor,
   registrationMissing,
   registrationOpen,
+  substituteFor,
   substituteInvitesFor,
   waitlistPosition,
 } from "./tournamentRules";
@@ -98,6 +98,8 @@ export function EntryPanel(props: {
   // the server takes a check-in only in the CheckIn status
   const checkInOpen = () => props.tournament.status === "CheckIn";
   const captain = () => !!props.entry && props.entry.captain === me();
+  /** The team you are a substitute for */
+  const standingBy = () => substituteFor(props.participants, me());
   /** The other side of your match, once it is known */
   const opponent = (match: Match) => {
     const other = match.a === props.entry?._id ? match.b : match.a;
@@ -159,34 +161,43 @@ export function EntryPanel(props: {
           <Trans>You</Trans>
         </h2>
         <Show when={props.entry}>
-          {(entry) => (
-            <Show
-              when={props.tournament.champion === entry()._id}
-              fallback={
-                <Chip
-                  data-testid="entry-status"
-                  data-dot=""
-                  data-tone={entryTone(entry().status)}
-                >
-                  {labels.participantStatus(entry().status)}
-                </Chip>
-              }
-            >
+          {(entry) => {
+            const status = () => labels.entryStatus(entry(), props.tournament);
+            return (
               <Chip
                 data-testid="entry-status"
-                data-tone="champion"
-                data-champion=""
+                data-dot={status().tone === "champion" ? undefined : ""}
+                data-tone={status().tone}
               >
-                <Icon name="trophy" size={14} />
-                {t`Champion`}
+                <Show when={status().tone === "champion"}>
+                  <Icon name="trophy" size={14} />
+                </Show>
+                {status().label}
               </Chip>
-            </Show>
-          )}
+            );
+          }}
+        </Show>
+        <Show when={!props.entry && standingBy()}>
+          <Chip data-testid="entry-status" data-dot="" data-tone="success">
+            {t({ message: "Substitute", context: "tournament entry" })}
+          </Chip>
         </Show>
       </BoxHead>
 
+      {/* a substitute: in a team's squad, not an entry of their own */}
+      <Show when={!props.entry && standingBy()}>
+        {(team) => (
+          <Note data-testid="entry-substitute">
+            <Trans>
+              You're a substitute for <bdi>{team().name}</bdi>. The captain
+              can swap you in between matches.
+            </Trans>
+          </Note>
+        )}
+      </Show>
+
       {/* not in it yet */}
-      <Show when={!props.entry}>
+      <Show when={!props.entry && !standingBy()}>
         <Show
           when={open()}
           fallback={

@@ -8,10 +8,9 @@ import { useClient } from "@revolt/client";
 import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { CommentaryBadge } from "./Commentary";
-import { Cards, Empty, Skeleton, TournamentCard } from "./TournamentList";
+import { DiscoverCard } from "./DiscoverCard";
 import { useTournamentLabels } from "./labels";
-import { TournamentError } from "./parts";
+import { SelectHeight, TournamentError } from "./parts";
 import {
   type DiscoverSummary,
   type Tournament,
@@ -126,14 +125,11 @@ export function DiscoverTournaments() {
   const rest = () => items().filter((item) => !item.featured);
 
   const card = (item: Tournament) => (
-    <CardWrap>
-      <TournamentCard
-        tournament={item}
-        href={href(item)}
-        serverName={item.server_name}
-      />
-      <CommentaryBadge tournament={item} compact />
-    </CardWrap>
+    <DiscoverCard
+      tournament={item}
+      href={href(item)}
+      serverName={item.server_name}
+    />
   );
 
   return (
@@ -182,6 +178,7 @@ export function DiscoverTournaments() {
             }}
           />
         </label>
+        <SelectHeight>
         <FloatingSelect
           aria-label={t`Region`}
           value={region()}
@@ -197,6 +194,8 @@ export function DiscoverTournaments() {
             )}
           </For>
         </FloatingSelect>
+        </SelectHeight>
+        <SelectHeight>
         <FloatingSelect
           aria-label={t`Status`}
           value={status()}
@@ -213,6 +212,7 @@ export function DiscoverTournaments() {
             )}
           </For>
         </FloatingSelect>
+        </SelectHeight>
       </Filters>
 
       <Show when={error()}>
@@ -228,11 +228,11 @@ export function DiscoverTournaments() {
         <Show
           when={!loading() || items().length}
           fallback={
-            <Cards aria-busy="true">
-              <Skeleton />
-              <Skeleton />
-              <Skeleton />
-            </Cards>
+            <Wall aria-busy="true">
+              <For each={[0, 1, 2, 3, 4, 5, 6, 7]}>
+                {() => <Skeleton data-skeleton aria-hidden="true" />}
+              </For>
+            </Wall>
           }
         >
           <Show
@@ -267,18 +267,18 @@ export function DiscoverTournaments() {
                 <Icon name="star" size={16} />
                 <Trans>Featured</Trans>
               </h2>
-              <Cards data-testid="discover-featured">
+              <Wall data-testid="discover-featured">
                 <For each={featured()}>{card}</For>
-              </Cards>
+              </Wall>
               <Show when={rest().length}>
                 <h2>
                   <Trans>All tournaments</Trans>
                 </h2>
               </Show>
             </Show>
-            <Cards data-testid="discover-list">
+            <Wall data-testid="discover-list">
               <For each={rest()}>{card}</For>
-            </Cards>
+            </Wall>
             <Show when={more()}>
               <More>
                 <Button
@@ -359,12 +359,12 @@ const Filters = styled("div", {
       gap: "8px",
       flex: "1 1 220px",
       minWidth: 0,
-      minHeight: "var(--z-control-lg, 40px)",
-      paddingInline: "12px",
+      paddingInline: "14px",
       borderRadius: "var(--z-shape-field, var(--z-radius))",
       border: "1px solid var(--z-field-border, var(--z-border-strong))",
       background: "var(--z-field-bg, var(--z-bg-input))",
       "--z-icon-color": "var(--z-fg-muted)",
+      minHeight: "var(--z-control-xl, 44px)",
       transition:
         "border-color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease)",
       _focusWithin: {
@@ -386,13 +386,50 @@ const Filters = styled("div", {
   },
 });
 
-const CardWrap = styled("div", {
+/** Discover's wall (Discover.tsx `Rows`): 4, 3, 2, 1 columns, one card size */
+const Wall = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    "@media (min-width: 900px) and (max-width: 1099px)": {
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    },
+    "@media (min-width: 601px) and (max-width: 899px)": {
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    },
+    gridAutoRows: "1fr",
+    gap: "8px",
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)", gridAutoRows: "auto" },
+    "--card-h": "300px",
+  },
+});
+
+/** Discover's card skeleton: the banner, then a quiet body */
+const Skeleton = styled("div", {
+  base: {
+    height: "var(--card-h)",
+    minHeight: "220px",
+    borderRadius: "var(--z-shape-card)",
+    border: "1px solid var(--dz-edge, var(--z-border-subtle))",
+    background:
+      "linear-gradient(var(--dz-glass-hover, var(--z-bg-raised)) 100px, var(--z-card-bg) 100px)",
+  },
+});
+
+/** Discover's empty state: dashed, centred, one line and one action */
+const Empty = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "6px",
-    minWidth: 0,
-    "& > [data-testid=commentary-badge]": { alignSelf: "flex-start" },
+    alignItems: "center",
+    gap: "8px",
+    padding: "48px 16px",
+    textAlign: "center",
+    borderRadius: "var(--z-shape-card)",
+    border: "1px dashed var(--z-border-strong, var(--dz-edge))",
+    background: "transparent",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& strong": { fontSize: "16px", color: "var(--z-fg-primary)" },
   },
 });
 

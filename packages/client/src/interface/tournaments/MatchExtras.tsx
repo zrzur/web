@@ -10,10 +10,10 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTournamentLabels } from "./labels";
 import {
-  Actions,
   Box,
   BoxHead,
   Chip,
+  ControlRow,
   Note,
   Problem,
   TournamentError,
@@ -279,7 +279,7 @@ export function SchedulePanel(props: Props) {
             <Trans>Match time</Trans>
           </h2>
           <Show when={!Number.isNaN(scheduled())}>
-            <Chip data-testid="schedule-agreed">
+            <Chip data-testid="schedule-agreed" data-tone="success">
               <Icon name="check" size={12} />
               <Trans>Agreed</Trans>
             </Chip>
@@ -333,7 +333,8 @@ export function SchedulePanel(props: Props) {
           )}
         </Show>
         <Show when={canSet()}>
-          <Pick>
+          {/* one row, one height: the field's message goes under the row */}
+          <ControlRow>
             <DateTimeField
               label={
                 props.referee
@@ -344,22 +345,25 @@ export function SchedulePanel(props: Props) {
               }
               value={at()}
               min={new Date(Math.max(props.now, window()?.from ?? 0))}
-              error={problem() ?? false}
+              error={false}
               testId="schedule-at"
               onChange={setAt}
             />
-            <Actions>
-              <Button
-                size="sm"
-                variant={props.referee ? "filled" : "tonal"}
-                isDisabled={pending() || !!problem()}
-                data-testid="schedule-send"
-                onPress={() => void send(at())}
-              >
-                {props.referee ? t`Set the time` : t`Propose`}
-              </Button>
-            </Actions>
-          </Pick>
+            <Button
+              size="xl"
+              variant={props.referee || !proposal() ? "filled" : "tonal"}
+              isDisabled={pending() || !!problem()}
+              data-testid="schedule-send"
+              onPress={() => void send(at())}
+            >
+              {props.referee ? t`Set the time` : t`Propose`}
+            </Button>
+          </ControlRow>
+          <Show when={problem()}>
+            <Problem role="alert" data-testid="schedule-problem">
+              {problem()}
+            </Problem>
+          </Show>
           <Note>
             <Show
               when={props.referee}
@@ -469,12 +473,3 @@ const Proposal = styled("div", {
   },
 });
 
-const Pick = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    flexWrap: "wrap",
-    gap: "8px 12px",
-    "& > :first-child": { flex: "1 1 280px" },
-  },
-});

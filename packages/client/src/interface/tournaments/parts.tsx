@@ -173,23 +173,6 @@ export function StatusChip(props: { status: TournamentStatus; label: string }) {
   );
 }
 
-/** Tone of an entry's status: how it reads at a glance */
-export function entryTone(status: string) {
-  switch (status) {
-    case "Registered":
-    case "CheckedIn":
-      return "success";
-    case "Pending":
-    case "Waitlisted":
-      return "warning";
-    case "Disqualified":
-      return "danger";
-    default:
-      // eliminated, withdrawn: over, not wrong
-      return "quiet";
-  }
-}
-
 /**
  * A status label. Chips are outlined and never filled, with a dot of the
  * state's colour, so they never read as buttons (filled, tonal or plain)
@@ -345,7 +328,7 @@ export const Box = styled("section", {
     gap: "12px",
     minWidth: 0,
     padding: "16px",
-    borderRadius: "var(--z-box-radius)",
+    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
     "& > h2, & > header h2": {
@@ -529,37 +512,71 @@ export function Select(props: {
   "aria-label"?: string;
 }) {
   return (
-    <FloatingSelect
-      value={String(props.value)}
-      disabled={props.disabled}
-      aria-label={props["aria-label"]}
-      data-testid={props["data-testid"]}
-      onChange={(event) => props.onChange(event)}
-    >
-      {props.children}
-    </FloatingSelect>
+    <SelectHeight>
+      <FloatingSelect
+        value={String(props.value)}
+        disabled={props.disabled}
+        aria-label={props["aria-label"]}
+        data-testid={props["data-testid"]}
+        onChange={(event) => props.onChange(event)}
+      >
+        {props.children}
+      </FloatingSelect>
+    </SelectHeight>
   );
 }
+
+/** A select as tall as a text field, with the field's corners (§1) */
+export const SelectHeight = styled("div", {
+  base: {
+    display: "contents",
+    "& button[aria-haspopup]": {
+      minHeight: "var(--z-control-xl, 44px)",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      paddingInline: "14px 12px",
+    },
+  },
+});
+
+/**
+ * Controls side by side (tournaments-layout.md §1): one height, bottoms in
+ * line, the first one takes the room. A button here is `size="xl"`, the
+ * fields' height. Helper and error text go after the row, never inside it.
+ */
+export const ControlRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    minWidth: 0,
+    "& > :first-child": { flex: "1 1 240px", minWidth: 0 },
+    "& > :not(:first-child)": { flex: "none" },
+    _phone: { "& > :not(:first-child)": { flex: "1 1 auto" } },
+  },
+});
 
 /** A label over a field */
 export const Field = styled("label", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "6px",
+    gap: "8px",
     minWidth: 0,
     fontSize: "13px",
     fontWeight: 600,
+    lineHeight: "20px",
     color: "var(--z-fg-secondary)",
     "& small": {
       fontSize: "12px",
       fontWeight: 400,
+      lineHeight: "16px",
       color: "var(--z-fg-muted)",
     },
     "& [data-problem]": {
       fontSize: "12px",
       fontWeight: 500,
-      color: "var(--md-sys-color-error)",
+      color: "var(--z-danger, var(--md-sys-color-error))",
     },
   },
 });

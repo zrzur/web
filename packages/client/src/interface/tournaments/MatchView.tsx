@@ -21,6 +21,7 @@ import {
   Box,
   BoxHead,
   Chip,
+  ControlRow,
   Field,
   Note,
   Problem,
@@ -461,9 +462,16 @@ export function MatchView(props: {
             }
           >
             <p>
-              <Trans>
-                Your match is ready. Say so when your side is there.
-              </Trans>
+              <Show
+                when={props.tournament.team_size > 1}
+                fallback={
+                  <Trans>Your match is ready. Say so when you're there.</Trans>
+                }
+              >
+                <Trans>
+                  Your match is ready. Say so when your team is there.
+                </Trans>
+              </Show>
             </p>
             <Actions>
               <Button
@@ -482,7 +490,12 @@ export function MatchView(props: {
                 }
               >
                 <Icon name="check" size={16} />
-                <Trans>We're ready</Trans>
+                <Show
+                  when={props.tournament.team_size > 1}
+                  fallback={<Trans>I'm ready</Trans>}
+                >
+                  <Trans>We're ready</Trans>
+                </Show>
               </Button>
               <Show when={noShowLeft() !== undefined}>
                 <Note>{t`A side not ready in ${labels.countdown(noShowLeft()!)} loses by no-show.`}</Note>
@@ -609,7 +622,7 @@ export function MatchView(props: {
             />
             <Upload>
               <Button
-                size="sm"
+                size="xl"
                 variant="tonal"
                 isDisabled={uploading() || evidence().length >= MAX_EVIDENCE}
                 data-testid="report-add-files"
@@ -757,37 +770,72 @@ export function MatchView(props: {
           <h2>
             <Trans>Stream</Trans>
           </h2>
-          <TextField
-            label={t`Stream address`}
-            value={stream()}
-            placeholder="https://"
-            type="url"
-            maxlength={256}
-            error={streamProblem() ?? false}
-            onInput={(event) => {
-              streamTyped = true;
-              setStream(event.currentTarget.value);
-            }}
-          />
-          <Actions>
+          <ControlRow>
+            <TextField
+              label={t`Stream address`}
+              value={stream()}
+              placeholder="https://"
+              type="url"
+              maxlength={256}
+              data-testid="stream-address"
+              onInput={(event) => {
+                streamTyped = true;
+                setStream(event.currentTarget.value);
+              }}
+            />
             <Button
-              size="sm"
+              size="xl"
               variant="tonal"
-              isDisabled={pending() || !!streamProblem()}
+              isDisabled={
+                pending() ||
+                !!streamProblem() ||
+                !stream().trim() ||
+                stream().trim() === (props.match.stream_url ?? "")
+              }
+              data-testid="stream-save"
               onPress={() =>
                 void run(() =>
                   api().stream(
                     props.server.id,
                     props.tournament._id,
                     props.match._id,
-                    stream(),
+                    stream().trim(),
                   ),
                 )
               }
             >
-              {stream().trim() ? t`Save stream` : t`Remove stream`}
+              {t`Save stream`}
             </Button>
-          </Actions>
+          </ControlRow>
+          <Show when={streamProblem()}>
+            <Problem role="alert">{streamProblem()}</Problem>
+          </Show>
+          {/* removing only makes sense once there is a stream */}
+          <Show when={props.match.stream_url}>
+            <Actions>
+              <Button
+                size="sm"
+                variant="text"
+                isDisabled={pending()}
+                data-testid="stream-remove"
+                onPress={() => {
+                  streamTyped = false;
+                  setStream("");
+                  void run(() =>
+                    api().stream(
+                      props.server.id,
+                      props.tournament._id,
+                      props.match._id,
+                      "",
+                    ),
+                  );
+                }}
+              >
+                <Icon name="x" size={16} />
+                {t`Remove stream`}
+              </Button>
+            </Actions>
+          </Show>
         </Box>
       </Show>
 
@@ -925,7 +973,7 @@ const ScoreColon = styled("span", {
     height: "56px",
     display: "grid",
     placeItems: "center",
-    fontSize: "26px",
+    fontSize: "24px",
     fontWeight: 700,
     color: "var(--z-fg-muted)",
   },

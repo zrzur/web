@@ -159,7 +159,7 @@ const Box = styled("div", {
     display: "grid",
     gridTemplateColumns: "auto minmax(0, 1fr) auto",
     alignItems: "center",
-    minHeight: "var(--z-control-lg, 40px)",
+    minHeight: "var(--z-control-xl, 44px)",
     borderRadius: "var(--z-shape-field, var(--z-radius))",
     border: "1px solid var(--z-field-border, var(--z-border-strong))",
     background: "var(--z-field-bg, var(--z-bg-input))",
@@ -187,7 +187,7 @@ const Box = styled("div", {
     },
     "[data-size=lg] &": {
       minHeight: "56px",
-      "& input": { fontSize: "26px", fontWeight: 700 },
+      "& input": { fontSize: "24px", fontWeight: 700 },
     },
   },
 });

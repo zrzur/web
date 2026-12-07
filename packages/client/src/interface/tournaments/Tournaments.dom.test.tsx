@@ -1414,7 +1414,7 @@ describe("tournament log", () => {
     const text = $("tournament-log")!.textContent!;
     expect(text).toContain("the start moved back");
     expect(text).toContain("Sam joined as a substitute");
-    expect(text).toContain("today's on-air time is used up");
+    expect(text).toContain("today's commentary time is used up");
     expect(text).not.toContain("time_limit");
     ($("log-more") as HTMLElement).click();
     await vi.waitFor(() =>

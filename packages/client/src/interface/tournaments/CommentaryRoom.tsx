@@ -154,7 +154,28 @@ export function CommentaryStrip(props: { channel: Channel }) {
     else void loadView(current.server, current._id);
   });
 
-  // a new broadcast (reopened) or a close forgets the announced end
+  // the organisers switched the commentary off: its room goes away, so the
+  // call in it ends too instead of showing "connected" to a room that is gone
+  createEffect(
+    on(
+      () => {
+        const value = tournament();
+        return (
+          !!value &&
+          (value.commentary?.enabled === false ||
+            (value.commentary !== undefined &&
+              commentaryChannel(value) !== props.channel.id))
+        );
+      },
+      (off) => {
+        if (off && voice.channel()?.id === props.channel.id)
+          voice.disconnect();
+      },
+      { defer: true },
+    ),
+  );
+
+  // a new commentary session (reopened) or a close forgets the announced end
   createEffect(
     on(
       () => [
@@ -204,8 +225,8 @@ export function CommentaryStrip(props: { channel: Channel }) {
   // line still says Level 3 has no limit
   const limitLine = () =>
     hours()
-      ? t`Free servers broadcast for up to ${plural(hours()!, { one: "# hour", other: "# hours" })} a day; Level 3 has no limit.`
-      : t`Level 3 has no broadcast limit.`;
+      ? t`On free servers the commentary runs up to ${plural(hours()!, { one: "# hour", other: "# hours" })} a day; Level 3 has no limit.`
+      : t`Level 3 has no commentary time limit.`;
 
   return (
     <Show when={tournament() && (air().since !== undefined || air().ended)}>
@@ -239,7 +260,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
               <Show when={air().closing}>
                 <Calm data-testid="commentary-closing">
                   <span>
-                    {t`The broadcast closes in ${plural(minutesLeft(air().left ?? 0), { one: "# minute", other: "# minutes" })}.`}{" "}
+                    {t`The commentary closes in ${plural(minutesLeft(air().left ?? 0), { one: "# minute", other: "# minutes" })}.`}{" "}
                     <Show when={limited()}>{limitLine()}</Show>
                   </span>
                   <Show when={limited()}>
@@ -253,7 +274,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
           <Line data-testid="commentary-ended">
             <Icon name="microphone-slash" size={16} />
             <strong>
-              <Trans>The broadcast ended</Trans>
+              <Trans>The commentary has closed</Trans>
             </strong>
           </Line>
           <Switch
@@ -266,7 +287,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
             <Match when={reason() === "daily_limit"}>
               <Calm data-testid="commentary-used-up">
                 <span>
-                  {t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`}
+                  {t`Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit.`}
                 </span>
                 <LevelLock server={server()} />
               </Calm>
@@ -278,7 +299,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
             </Match>
             <Match when={reason() === "tournament_over"}>
               <Calm data-testid="commentary-over">
-                <span>{t`The tournament is over, so the broadcast ended.`}</span>
+                <span>{t`The tournament has finished, so the commentary closed.`}</span>
               </Calm>
             </Match>
           </Switch>
@@ -292,7 +313,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
                 onPress={() => void reopen()}
               >
                 <Icon name="microphone" size={14} />
-                <Trans>Reopen the broadcast</Trans>
+                <Trans>Reopen the commentary</Trans>
               </Button>
             </div>
           </Show>

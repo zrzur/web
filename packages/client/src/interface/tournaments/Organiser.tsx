@@ -694,7 +694,12 @@ export function Participants(props: {
                       />
                     </Show>
                   </span>
-                  <Chip>{labels.participantStatus(entry.status)}</Chip>
+                  <Chip
+                    data-dot=""
+                    data-tone={labels.entryStatus(entry, props.tournament).tone}
+                  >
+                    {labels.entryStatus(entry, props.tournament).label}
+                  </Chip>
                   <Show
                     when={
                       props.canRule &&
@@ -861,7 +866,7 @@ export function TournamentLog(props: {
     if (entry.action === "Commentary") {
       if (entry.reason === "open") return t`opened the commentary room`;
       if (entry.reason === "time_limit")
-        return t`closed the commentary room: today's on-air time is used up`;
+        return t`closed the commentary room: today's commentary time is used up`;
       if (!entry.target) return t`changed the commentary`;
     }
     return (

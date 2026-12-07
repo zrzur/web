@@ -76,6 +76,7 @@ import {
   defaultDraft,
   draftFrom,
   draftProblems,
+  hasFinal,
   mapsOf,
   newQuestionId,
   roundsScheduled,
@@ -645,6 +646,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         </For>
                       </Select>
                     </Field>
+                    <Show when={hasFinal(draft().format)}>
                     <Field>
                       <span>
                         <Trans>The final</Trans>
@@ -670,6 +672,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         </For>
                       </Select>
                     </Field>
+                    </Show>
                   </FormGrid>
                 </Box>
 
@@ -1083,7 +1086,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </For>
                         </Select>
                         <small>
-                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. Side A bans first; the sides take turns.`}
+                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. The side listed first in each match bans first, then the sides take turns.`}
                         </small>
                         {problemLine("vetoBans")}
                       </Field>
