@@ -274,7 +274,7 @@ export function SuperchargeTeamModal(
                 <p>
                   {perkLines(entry.limits)
                     .filter((line) => !line.off)
-                    .map((line) => line.value)
+                    .map((line) => line.short)
                     .join(t`, `)}
                 </p>
               </li>

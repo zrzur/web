@@ -43119,4 +43119,10 @@ msgstr "Region"
 msgid "Teams looking for <0>players</0>"
 msgstr "Teams suchen <0>Spieler</0>"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# Co-Kapitän} other {# Co-Kapitäne}}"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# Mitglied} other {# Mitglieder}}"

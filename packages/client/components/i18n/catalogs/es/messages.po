@@ -1407,6 +1407,10 @@ msgstr "{by} cambió la prioridad a {0}"
 msgid "{by} took the ticket"
 msgstr "{by} se hizo cargo del ticket"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# cocapitán} other {# cocapitanes}}"
+
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# línea} other {# líneas}}"
@@ -1443,6 +1447,10 @@ msgstr "{feathers, plural, one {# Pluma} other {# Plumas}}"
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{inside} in the room now"
 msgstr "{inside} en la sala ahora"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# miembro} other {# miembros}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
@@ -12832,9 +12840,9 @@ msgid "Feather"
 msgstr "Plus"
 
 #: components/app/interface/teams/labels.tsx
-#~ msgctxt "team badge"
-#~ msgid "Feather"
-#~ msgstr "Pluma"
+msgctxt "team badge"
+msgid "Feather"
+msgstr "Pluma"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -13623,8 +13631,8 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "Encontró un error real que el equipo de Zrzur verificó."
 
 #: components/app/interface/teams/TeamPage.tsx
-#~ msgid "Founded"
-#~ msgstr "Fundado"
+msgid "Founded"
+msgstr "Fundado"
 
 #: components/app/interface/teams/TeamPage.tsx
 msgctxt "team fact"

@@ -1407,6 +1407,10 @@ msgstr "{by} установил(а) приоритет: {0}"
 msgid "{by} took the ticket"
 msgstr "{by} взял(а) тикет"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# вице-капитан} few {# вице-капитана} many {# вице-капитанов} other {# вице-капитана}}"
+
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}"
@@ -1443,6 +1447,10 @@ msgstr "{feathers, plural, one {# Перо} few {# Пера} many {# Перье�
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{inside} in the room now"
 msgstr "Сейчас в комнате: {inside}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# участник} few {# участника} many {# участников} other {# участника}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
@@ -12832,9 +12840,9 @@ msgid "Feather"
 msgstr "Plus"
 
 #: components/app/interface/teams/labels.tsx
-#~ msgctxt "team badge"
-#~ msgid "Feather"
-#~ msgstr "Перо"
+msgctxt "team badge"
+msgid "Feather"
+msgstr "Перо"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -13623,8 +13631,8 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "Найдена настоящая ошибка, подтверждённая командой Zrzur."
 
 #: components/app/interface/teams/TeamPage.tsx
-#~ msgid "Founded"
-#~ msgstr "Основана"
+msgid "Founded"
+msgstr "Основана"
 
 #: components/app/interface/teams/TeamPage.tsx
 msgctxt "team fact"

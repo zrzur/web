@@ -1407,6 +1407,10 @@ msgstr "{by} 将优先级设为 {0}"
 msgid "{by} took the ticket"
 msgstr "{by} 认领了工单"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, other {# 名副队长}}"
+
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, other {# 行}}"
@@ -1443,6 +1447,10 @@ msgstr "{feathers, plural, other {# 个羽毛}}"
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{inside} in the room now"
 msgstr "房间里现有 {inside} 人"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, other {# 名成员}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
@@ -12832,9 +12840,9 @@ msgid "Feather"
 msgstr "Plus"
 
 #: components/app/interface/teams/labels.tsx
-#~ msgctxt "team badge"
-#~ msgid "Feather"
-#~ msgstr "羽毛"
+msgctxt "team badge"
+msgid "Feather"
+msgstr "羽毛"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -13623,8 +13631,8 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "发现了一个经 Zrzur 团队确认的真实漏洞。"
 
 #: components/app/interface/teams/TeamPage.tsx
-#~ msgid "Founded"
-#~ msgstr "成立于"
+msgid "Founded"
+msgstr "成立于"
 
 #: components/app/interface/teams/TeamPage.tsx
 msgctxt "team fact"
