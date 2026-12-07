@@ -42739,3 +42739,25 @@ msgstr "Bilanz"
 msgid "Teams aren't available here."
 msgstr "Teams sind hier nicht verfügbar."
 
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "Größere Logos mit Feather"
+
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "Dieses Bild ist {0} groß. Ein Teamlogo darf höchstens {1} groß sein."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "Dieses Bild ist zu groß für ein Teamlogo."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "Dieses Bild ist zu groß. Ein Teamlogo darf höchstens {0} groß sein."

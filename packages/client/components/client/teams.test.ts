@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  FREE_LOGO_SIZE,
   FREE_TEAM_LIMITS,
   PLUS_TEAM_LIMITS,
   TAG_PATTERN,
   canRecruit,
   canRemove,
+  logoLimit,
+  logoRefusal,
+  logoTooLarge,
   memberOf,
   normaliseTag,
+  sizeLabel,
   sortMembers,
   teamDraftProblems,
   teamLimits,
@@ -115,5 +120,54 @@ describe("answers", () => {
       team: "T",
       user: "U",
     });
+  });
+});
+
+describe("logo size (team_logo_size)", () => {
+  it("reads the team's size, 0 meaning no limit", () => {
+    expect(teamLimits({ perks: { team_logo_size: 2_500_000 } }).logo_size).toBe(
+      2_500_000,
+    );
+    expect(logoLimit({ perks: { team_logo_size: 1_048_576 } })).toBe(1_048_576);
+    expect(logoLimit({ perks: { plus: true, team_logo_size: 0 } })).toBe(
+      undefined,
+    );
+  });
+
+  it("takes the free 1 MB only for a new team without Plus", () => {
+    expect(FREE_LOGO_SIZE).toBe(1_048_576);
+    expect(logoLimit(undefined)).toBe(FREE_LOGO_SIZE);
+    expect(logoLimit(undefined, true)).toBeUndefined();
+    // an older server that does not send it: as before, no client check
+    expect(logoLimit({ plus: false })).toBeUndefined();
+  });
+
+  it("refuses only what is over the limit", () => {
+    expect(logoTooLarge({ size: 1_048_577 }, 1_048_576)).toBe(true);
+    expect(logoTooLarge({ size: 1_048_576 }, 1_048_576)).toBe(false);
+    expect(logoTooLarge({ size: 9e9 }, undefined)).toBe(false);
+  });
+
+  it("names sizes as people read them", () => {
+    expect(sizeLabel(1_048_576, "en")).toBe("1 MB");
+    expect(sizeLabel(2_500_000, "en")).toBe("2.5 MB");
+    expect(sizeLabel(2_500_000, "de")).toBe("2,5 MB");
+    expect(sizeLabel(2_000_000, "ar")).toBe("2 MB");
+    expect(sizeLabel(512_000, "en")).toBe("512 KB");
+  });
+
+  it("reads the server's TeamLogoTooLarge", () => {
+    expect(
+      logoRefusal({
+        type: "TeamLogoTooLarge",
+        max: 1_048_576,
+        plus_max: 2_500_000,
+      }),
+    ).toEqual({ max: 1_048_576, plusMax: 2_500_000 });
+    expect(logoRefusal({ type: "TeamLogoTooLarge", max: 5 })).toEqual({
+      max: 5,
+      plusMax: undefined,
+    });
+    expect(logoRefusal({ type: "PlusRequired" })).toBeUndefined();
   });
 });

@@ -21,7 +21,11 @@ import {
   TEAM_LANGUAGES,
   TEAM_LIMITS,
   TEAM_REGIONS,
+  logoLimit,
+  logoRefusal,
+  logoTooLarge,
   normaliseTag,
+  sizeLabel,
   teamApi,
   teamDraftProblems,
   teamFileId,
@@ -109,7 +113,7 @@ function draftOf(team: Team): Draft {
  * the captain's Plus; without it they show the Feather hint.
  */
 export function TeamForm(props: { teamId?: string }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
   const labels = useTeamLabels();
@@ -127,6 +131,13 @@ export function TeamForm(props: { teamId?: string }) {
     banner?: string;
   }>({});
   const [tried, setTried] = createSignal(false);
+  /** A logo refused for its size: before the upload, or by the server */
+  const [logoProblem, setLogoProblem] = createSignal<{
+    size?: number;
+    max?: number;
+    /** Plus would allow a larger one */
+    plus: boolean;
+  }>();
   const [game, setGame] = createSignal("");
 
   createEffect(
@@ -164,8 +175,26 @@ export function TeamForm(props: { teamId?: string }) {
     tried() || key !== "name" ? problems()[key] : undefined;
   const valid = () => Object.keys(problems()).length === 0;
 
+  /** Whether the captain has Plus: the team's word first, else their own */
+  const plusNow = () =>
+    original()?.perks?.plus ?? original()?.plus ?? plusActive();
+  /** The largest logo the captain may pick now (proposal 0008, Limits) */
+  const logoMax = () => logoLimit(original(), plusActive());
+
   async function upload(kind: "logo" | "banner", file?: File) {
     if (!file) return;
+    if (kind === "logo") {
+      setLogoProblem(undefined);
+      // refused here, before anything is sent
+      if (logoTooLarge(file, logoMax())) {
+        setLogoProblem({
+          size: file.size,
+          max: logoMax(),
+          plus: !plusNow(),
+        });
+        return;
+      }
+    }
     setUploading(kind);
     setError(undefined);
     try {
@@ -240,6 +269,17 @@ export function TeamForm(props: { teamId?: string }) {
       noteTeam(saved);
       navigate(`/team/${saved._id ?? original()?._id}`);
     } catch (err) {
+      const refused = logoRefusal(err);
+      if (refused) {
+        // the server gave the file back: pick another one
+        set("logo", teamFileId(original()?.logo));
+        setPreviews({ ...previews(), logo: undefined });
+        setLogoProblem({
+          max: refused.max,
+          plus: refused.plusMax !== undefined && !plusNow(),
+        });
+        return;
+      }
       setError(err);
     } finally {
       setPending(false);
@@ -304,12 +344,14 @@ export function TeamForm(props: { teamId?: string }) {
                               ? "image/*"
                               : "image/png,image/jpeg,image/webp"
                           }
-                          onChange={(event) =>
-                            void upload(
-                              "logo",
-                              event.currentTarget.files?.[0] ?? undefined,
-                            )
-                          }
+                          onChange={(event) => {
+                            const file =
+                              event.currentTarget.files?.[0] ?? undefined;
+                            // the same file can be picked again after a refusal
+                            event.currentTarget.value = "";
+                            void upload("logo", file);
+                          }}
+                          data-testid="team-logo-input"
                         />
                         <Icon name="upload-simple" size={16} />
                         <Show
@@ -339,7 +381,43 @@ export function TeamForm(props: { teamId?: string }) {
                       >
                         <Trans>A still or animated picture.</Trans>
                       </Show>
+                      <Show when={logoMax()}>
+                        {(max) => (
+                          <> {t`Up to ${sizeLabel(max(), i18n().locale)}.`}</>
+                        )}
+                      </Show>
                     </Note>
+                    <Show when={logoProblem()}>
+                      {(problem) => (
+                        <LogoProblem
+                          role="alert"
+                          data-testid="team-logo-problem"
+                        >
+                          <span>
+                            <Show
+                              when={problem().max}
+                              fallback={t`This picture is too large for a team logo.`}
+                            >
+                              {(max) => (
+                                <Show
+                                  when={problem().size}
+                                  fallback={t`This picture is too large. A team logo can be at most ${sizeLabel(max(), i18n().locale)}.`}
+                                >
+                                  {(size) =>
+                                    t`This picture is ${sizeLabel(size(), i18n().locale)}. A team logo can be at most ${sizeLabel(max(), i18n().locale)}.`
+                                  }
+                                </Show>
+                              )}
+                            </Show>
+                          </span>
+                          <Show when={problem().plus}>
+                            <FeatherHint testId="team-logo-hint">
+                              <Trans>Larger logos with Feather</Trans>
+                            </FeatherHint>
+                          </Show>
+                        </LogoProblem>
+                      )}
+                    </Show>
                   </div>
                 </LogoRow>
                 <FormGrid>
@@ -764,6 +842,20 @@ const Stack = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "20px",
+  },
+});
+
+/** A refused logo: the reason and, without Plus, the Feather hint */
+const LogoProblem = styled("p", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "4px 8px",
+    margin: "4px 0 0",
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--md-sys-color-error)",
   },
 });
 

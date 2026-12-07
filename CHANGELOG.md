@@ -8,6 +8,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 - Teams (proposal 0008): create a team with a logo, name, tag, description, games, region and languages; its page shows the members with their roles, the record, the trophies and Join or Apply. Captains and co-captains invite players, answer applications and manage roles; the captain edits, hands over or disbands the team. The team's tag shows beside a person's name in chats, member lists and the profile (left to right inside Arabic), chosen under Profile → Team tag. Profiles list a person's teams, Discover has a Teams tab with "Recruiting now" and filters for game, region and language, and invites and answers arrive as notifications. A banner, a tag colour, more members, co-captains and questions come with the captain's Feather; without it the page shows the usual Feather hint.
 - Teams are hidden when the server turns them off (`features.teams` in the root config): the Discover tab, the Teams section of profiles, the tag setting, the tags beside names and invite notices; `/teams` and `/team/<t>` show that Teams aren't available. Trophies show the tournament's name.
+- A team logo is at most the plan's size (`team_logo_size`, 1 MB on the free plan): a larger picture is refused before it is uploaded, naming the limit, with the Feather hint when Feather allows more; the server's refusal (`TeamLogoTooLarge`) reads the same.
 
 ## [26.4.0] - 2026-12-06
 

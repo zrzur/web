@@ -42935,3 +42935,25 @@ msgstr "السجل"
 #: components/app/interface/teams/TeamsRoutes.tsx
 msgid "Teams aren't available here."
 msgstr "الفرق غير متاحة هنا."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "شعارات أكبر مع ريشة"
+
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "حجم هذه الصورة {0}. يمكن أن يكون شعار الفريق {1} على الأكثر."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "هذه الصورة أكبر من أن تكون شعارًا للفريق."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "هذه الصورة كبيرة جدًا. يمكن أن يكون شعار الفريق {0} على الأكثر."

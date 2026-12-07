@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@zrzur/sdk/solid";
 import { createMemo, Match, Show, Switch } from "solid-js";
+import { sizeLabel } from "../client/teams";
 
 const RE_BREAK = /\s*\n\s*/g;
 
@@ -642,6 +643,10 @@ export function useError() {
         switch (team.type) {
           case "PlusRequired":
             return t`This needs the captain's Feather.`;
+          case "TeamLogoTooLarge":
+            return typeof team.max === "number"
+              ? t`This picture is too large. A team logo can be at most ${sizeLabel(team.max, i18n().locale)}.`
+              : t`This picture is too large for a team logo.`;
           case "TeamsDisabled":
             return t`Teams are off at the moment.`;
           case "TeamNameTaken":
