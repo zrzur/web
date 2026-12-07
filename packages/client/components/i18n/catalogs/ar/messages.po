@@ -174,6 +174,11 @@ msgstr "{0, plural, zero {لا طلبات بانتظار المراجعة} one {
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, zero {لا رسائل محجوبة} one {رسالة محجوبة واحدة} two {رسالتان محجوبتان} few {# رسائل محجوبة} many {# رسالة محجوبة} other {# رسالة محجوبة}}"
 
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, zero {# يوم لكل جولة} one {يوم واحد لكل جولة} two {يومان لكل جولة} few {# أيام لكل جولة} many {# يومًا لكل جولة} other {# يوم لكل جولة}}، ويختار اللاعبون الوقت"
+
 #. placeholder {0}: failed()
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}"
@@ -203,6 +208,17 @@ msgstr "{0, plural, zero {لا تثبيتات بعد.} one {تثبيت واحد.
 #: src/interface/tournaments/DiscoverTournaments.tsx
 msgid "{0, plural, one {# live now} other {# live now}}"
 msgstr "{0, plural, zero {لا شيء مباشر الآن} one {واحدة مباشرة الآن} two {اثنتان مباشرتان الآن} few {# مباشرة الآن} many {# مباشرة الآن} other {# مباشرة الآن}}"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظرات} many {# حظرًا} other {# حظر}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
 
 #. placeholder {0}: onlineNow()
 #: src/interface/Discover.tsx
@@ -248,6 +264,11 @@ msgstr "{0, plural, zero {لن تُحذف أي رسالة.} one {ستُحذف ر
 #: src/interface/channels/text/ThreadsPanel.tsx
 msgid "{0, plural, one {# message} other {# messages}}"
 msgstr "{0, plural, zero {لا رسائل} one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالةً} other {# رسالة}}"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "قبل البداية بـ{0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
 
 #. placeholder {0}: friends()
 #: components/ui/components/features/profiles/ProfileMutuals.tsx
@@ -378,6 +399,16 @@ msgstr "{0, plural, zero {لا فعاليات قادمة} one {فعالية قا
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, zero {لا أصوات} one {صوت واحد} two {صوتان} few {# أصوات} many {# صوتًا} other {# صوت}}"
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+msgstr "{0, plural, zero {لا يمكن للشخص أن يكون في أي فريق.} one {يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {يمكن للشخص أن يكون في فريقين كحد أقصى.} few {يمكن للشخص أن يكون في # فرق كحد أقصى.} many {يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {بعد الرفض، يمكنك التقديم مجددًا بعد يوم واحد.} two {بعد الرفض، يمكنك التقديم مجددًا بعد يومين.} few {بعد الرفض، يمكنك التقديم مجددًا بعد # أيام.} many {بعد الرفض، يمكنك التقديم مجددًا بعد # يومًا.} other {بعد الرفض، يمكنك التقديم مجددًا بعد # يوم.}}"
+
 #. placeholder {0}: pickedItems().length
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}"
@@ -403,6 +434,16 @@ msgstr "{0, plural, zero {نشر لا تصاميم} one {نشر تصميم وا�
 msgid "{0, plural, one {Save # draft} other {Save # drafts}}"
 msgstr "{0, plural, zero {حفظ لا مسودات} one {حفظ مسودة واحدة} two {حفظ مسودتين} few {حفظ # مسودات} many {حفظ # مسودة} other {حفظ # مسودة}}"
 
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
+msgstr "{0, plural, zero {بلا ألعاب.} one {لعبة واحدة كحد أقصى.} two {لعبتان كحد أقصى.} few {حتى # ألعاب.} many {حتى # لعبةً.} other {حتى # لعبة.}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+msgstr "{0, plural, zero {بلا أسئلة مع ريشة} one {سؤال واحد كحد أقصى مع ريشة} two {حتى سؤالين مع ريشة} few {حتى # أسئلة مع ريشة} many {حتى # سؤالًا مع ريشة} other {حتى # سؤال مع ريشة}}"
+
 #. placeholder {0}: invitation.uses
 #: src/interface/events/EventShare.tsx
 msgid "{0, plural, one {Used # time} other {Used # times}}"
@@ -413,10 +454,20 @@ msgstr "{0, plural, zero {لم يُستخدم} one {استُخدم مرة واح
 msgid "{0, plural, one {With # file} other {With # files}}"
 msgstr "{0, plural, zero {بلا ملفات} one {مع ملف واحد} two {مع ملفين} few {مع # ملفات} many {مع # ملفًا} other {مع # ملف}}"
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+msgstr "{0, plural, zero {ستصبح القائد. لا يمكن للشخص أن يكون في أي فريق.} one {ستصبح القائد. يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {ستصبح القائد. يمكن للشخص أن يكون في فريقين كحد أقصى.} few {ستصبح القائد. يمكن للشخص أن يكون في # فرق كحد أقصى.} many {ستصبح القائد. يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {ستصبح القائد. يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
+
 #. placeholder {0}: homeNotifications()
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "{0, plural, one {You have # pending friend request.} other {You have # pending friend requests.}}"
 msgstr "{0, plural, zero {ليست لديك طلبات صداقة معلّقة.} one {لديك طلب صداقة معلّق واحد.} two {لديك طلبا صداقة معلّقان.} few {لديك # طلبات صداقة معلّقة.} many {لديك # طلب صداقة معلّقًا.} other {لديك # طلب صداقة معلّق.}}"
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+msgstr "{0, plural, zero {ليس لديك دعوات إلى فرق.} one {لديك دعوة واحدة إلى فريق.} two {لديك دعوتان إلى فرق.} few {لديك # دعوات إلى فرق.} many {لديك # دعوةً إلى فرق.} other {لديك # دعوة إلى فرق.}}"
 
 #. placeholder {0}: date(grant.granted_at)
 #. placeholder {1}: date( grant.revoked_at ?? grant.expires_at ?? undefined, )
@@ -579,8 +630,8 @@ msgstr "تعذّر فتح {0}."
 
 #. placeholder {0}: labels.number(days())
 #: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "{0} أيام لكل جولة، ويختار اللاعبون الوقت"
+#~ msgid "{0} days each, players pick the time"
+#~ msgstr "{0} أيام لكل جولة، ويختار اللاعبون الوقت"
 
 #. placeholder {0}: left.value
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
@@ -817,13 +868,13 @@ msgstr "جعل {0} ‏{1} مالكًا جديدًا للمجموعة"
 #. placeholder {0}: labels.number(veto().maps.length)
 #. placeholder {1}: labels.number(veto().bans)
 #: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "{0} خرائط، {1} حظر"
+#~ msgid "{0} maps, {1} bans"
+#~ msgstr "{0} خرائط، {1} حظر"
 
 #. placeholder {0}: labels.number(draft().vetoMaps.length)
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
+#~ msgid "{0} maps. Side A bans first; the sides take turns."
+#~ msgstr "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
 
 #. placeholder {0}: new Intl.NumberFormat(i18n().locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
@@ -850,8 +901,8 @@ msgstr "بقيت {0} دقيقة"
 
 #. placeholder {0}: value().checkin_minutes
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "قبل البداية بـ{0} دقيقة"
+#~ msgid "{0} minutes before the start"
+#~ msgstr "قبل البداية بـ{0} دقيقة"
 
 #. placeholder {0}: list().length - CELL_EVENTS
 #: src/interface/events/EventCalendar.tsx
@@ -865,8 +916,8 @@ msgid "{0} more for Level {1}"
 msgstr "باقي {0} للوصول إلى المستوى {1}"
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "{0} more signed in. Only the open one gets notifications."
-msgstr "{0} حساب آخر مسجَّل الدخول. الحساب المفتوح وحده يتلقى الإشعارات."
+#~ msgid "{0} more signed in. Only the open one gets notifications."
+#~ msgstr "{0} حساب آخر مسجَّل الدخول. الحساب المفتوح وحده يتلقى الإشعارات."
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -889,6 +940,26 @@ msgstr "{0} لا تستجيب"
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
 msgstr "صار لدى {0} اشتراك ريشة زرزور الآن. سيرى رسالتك في صفحة الاشتراكات."
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "لُعبت {0} من {1, plural, zero {# مباراة} one {مباراة واحدة} two {مباراتين} few {# مباريات} many {# مباراة} other {# مباراة}}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: limits().members
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1, plural, one {# member} other {# members}}"
+msgstr "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} من {1, plural, zero {# لاعب} one {لاعب واحد} two {لاعبَين} few {# لاعبين} many {# لاعبًا} other {# لاعب}}"
 
 #. placeholder {0}: draft.options.length
 #. placeholder {0}: labels.number(props.members.length)
@@ -941,14 +1012,14 @@ msgstr "{0} من {1} حقول"
 #. placeholder {0}: done()
 #. placeholder {1}: matches().length
 #: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "لُعبت {0} من {1} مباراة"
+#~ msgid "{0} of {1} matches played"
+#~ msgstr "لُعبت {0} من {1} مباراة"
 
 #. placeholder {0}: labels.number(members().length)
 #. placeholder {1}: labels.number(limits().members)
 #: components/app/interface/teams/TeamPage.tsx
-msgid "{0} of {1} members"
-msgstr "{0} من {1} أعضاء"
+#~ msgid "{0} of {1} members"
+#~ msgstr "{0} من {1} أعضاء"
 
 #. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
 #. placeholder {1}: num(a.live_checks.length)
@@ -977,8 +1048,8 @@ msgstr "{0} من {1} قطعة مستخدمة"
 #. placeholder {0}: labels.number(taken)
 #. placeholder {1}: labels.number(max)
 #: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "{0} من {1} مقعدًا"
+#~ msgid "{0} of {1} places"
+#~ msgstr "{0} من {1} مقعدًا"
 
 #. placeholder {0}: left()
 #. placeholder {1}: tier.capacity
@@ -991,8 +1062,8 @@ msgstr "متبقٍ {0} من {1} أماكن"
 #. placeholder {1}: props.tournament.team_size
 #: src/interface/tournaments/EntryPanel.tsx
 #: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "{0} من {1} لاعبين"
+#~ msgid "{0} of {1} players"
+#~ msgstr "{0} من {1} لاعبين"
 
 #. placeholder {0}: used().rows
 #. placeholder {1}: LIMITS.rows
@@ -1074,13 +1145,18 @@ msgstr "{0} من {1} بالانتظار."
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-msgid "{0} of {MAX_FIELDS} fields"
-msgstr "{0} من {MAX_FIELDS} حقول"
+#~ msgid "{0} of {MAX_FIELDS} fields"
+#~ msgstr "{0} من {MAX_FIELDS} حقول"
 
 #. placeholder {0}: chosen().length
 #: components/app/interface/settings/user/profile/ProfileExtras.tsx
 #~ msgid "{0} of {MAX_INTERESTS} chosen."
 #~ msgstr "تم اختيار {0} من {MAX_INTERESTS}."
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} من {max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
 
 #. placeholder {0}: tierName("TopRow")
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -1138,8 +1214,8 @@ msgstr "ثبّت {0} رسالة"
 
 #. placeholder {0}: labels.number(max)
 #: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "{0} مقعدًا"
+#~ msgid "{0} places"
+#~ msgstr "{0} مقعدًا"
 
 #. placeholder {0}: name()
 #: components/plugins/PluginHostRoot.tsx
@@ -1312,7 +1388,15 @@ msgstr "{0} مستخدم"
 msgid "{0} uses"
 msgstr "استُخدم {0} مرة"
 
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} فوز · {1} خسارة"
+
 #. placeholder {0}: labels.number(waiting())
+#. placeholder {0}: labels.number(waiting(value()))
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "{0} waiting"
 msgstr "{0} بالانتظار"
@@ -1372,6 +1456,11 @@ msgstr "{0} من الأجنحة · يتبقى {1} للمستوى {2}"
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
 msgstr "{0} من الأجنحة · بلغ أعلى مستوى"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "{0} مع المستوى 3"
 
 #. placeholder {0}: labels.number(listeners().top!)
 #: src/interface/tournaments/TournamentForm.tsx
@@ -1529,10 +1618,22 @@ msgstr "{count} صلاحية"
 msgid "{count} Wings, {name}"
 msgstr "{count} أجنحة، {name}"
 
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {الحساب: عمره أقل من يوم} one {الحساب: عمره يوم واحد} two {الحساب: عمره يومان} few {الحساب: عمره # أيام} many {الحساب: عمره # يومًا} other {الحساب: عمره # يوم}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {عضو منذ أقل من يوم} one {عضو منذ يوم واحد} two {عضو منذ يومين} few {عضو منذ # أيام} many {عضو منذ # يومًا} other {عضو منذ # يوم}}"
+
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, zero {لا أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} {time}"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
@@ -1542,9 +1643,25 @@ msgstr "{feathers, plural, zero {لا ريش} one {ريشة واحدة} two {ر�
 msgid "{inside} in the room now"
 msgstr "{inside} في الغرفة الآن"
 
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {عمر حسابك يوم واحد على الأقل.} two {عمر حسابك يومان على الأقل.} few {عمر حسابك # أيام على الأقل.} many {عمر حسابك # يومًا على الأقل.} other {عمر حسابك # يوم على الأقل.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {أنت عضو منذ يوم واحد على الأقل.} two {أنت عضو منذ يومين على الأقل.} few {أنت عضو منذ # أيام على الأقل.} many {أنت عضو منذ # يومًا على الأقل.} other {أنت عضو منذ # يوم على الأقل.}}"
+
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# ban in all} other {# bans in all}}"
 msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
@@ -1555,8 +1672,8 @@ msgid "{n, plural, one {Players pick a time, # day per round} other {Players pic
 msgstr "{n, plural, zero {يختار اللاعبون الوقت} one {يختار اللاعبون الوقت، يوم واحد لكل جولة} two {يختار اللاعبون الوقت، يومان لكل جولة} few {يختار اللاعبون الوقت، # أيام لكل جولة} many {يختار اللاعبون الوقت، # يومًا لكل جولة} other {يختار اللاعبون الوقت، # يوم لكل جولة}}"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} دقيقة"
+#~ msgid "{n} minutes"
+#~ msgstr "{n} دقيقة"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "{NAME_TOKEN} stands for the member. Empty: the room carries the member's name alone."
@@ -1654,6 +1771,14 @@ msgstr "{value, plural, zero {لا شيء} one {آخر رسالة} two {آخر �
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 msgid "{value} dB"
 msgstr "{value} ديسيبل"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: لا"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: نعم"
 
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "{who}'s camera"
@@ -1828,6 +1953,11 @@ msgstr "دعاك <0>{0}</0> إلى فريقه."
 #: components/app/interface/channels/text/CompositionInfo.tsx
 msgid "<0>{0}</0> is typing…"
 msgstr "<0>{0}</0> يكتب…"
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "<0>{0}</0> متبقية اليوم"
 
 #. placeholder {0}: name()
 #: components/app/interface/settings/user/ConnectedApps.tsx
@@ -2419,8 +2549,8 @@ msgstr "أرسل إليك صديق رابطًا؟ الصقه هنا."
 #~ msgstr "مجرّة من حولك."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-msgstr "اللعبة التي تعمل بصلاحيات المسؤول تحجب مفاتيحها عن التطبيقات الأخرى؛ شغّل زرزور بصلاحيات المسؤول أيضًا لتعمل مفاتيحك فيها."
+#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+#~ msgstr "اللعبة التي تعمل بصلاحيات المسؤول تحجب مفاتيحها عن التطبيقات الأخرى؛ شغّل زرزور بصلاحيات المسؤول أيضًا لتعمل مفاتيحك فيها."
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2527,8 +2657,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "تحتوي الرسالة على قائمة واحدة لإجراءات التذكرة."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "A message holds one menu."
-msgstr "الرسالة تحمل قائمة واحدة فقط."
+#~ msgid "A message holds one menu."
+#~ msgstr "الرسالة تحمل قائمة واحدة فقط."
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -2539,8 +2669,8 @@ msgid "A message to everyone goes out as an announcement, in every language, fro
 msgstr "الرسالة إلى الجميع تُرسل إعلانًا بكل اللغات من صفحة الإعلانات."
 
 #: src/interface/admin/officialView.tsx
-msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
-msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+#~ msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+#~ msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
@@ -2627,8 +2757,8 @@ msgstr "اللوحة رسالة ينشرها السيرفر في قناة، أن
 
 #. placeholder {0}: TEAM_LIMITS.teamsPerUser
 #: components/app/interface/teams/MyTeams.tsx
-msgid "A person can be in up to {0} teams."
-msgstr "يمكن للشخص أن يكون في {0} فرق كحد أقصى."
+#~ msgid "A person can be in up to {0} teams."
+#~ msgstr "يمكن للشخص أن يكون في {0} فرق كحد أقصى."
 
 #: components/app/interface/settings/user/badges/ProgramChecklist.tsx
 msgid "a person checks it"
@@ -2803,7 +2933,7 @@ msgstr "عملية حسابية قصيرة"
 msgid "A shorter profile shows less here"
 msgstr "الملف الأقصر يُظهر هذا الجزء بشكل أقل"
 
-#. placeholder {0}: clock(noShowLeft()!)
+#. placeholder {0}: labels.countdown(noShowLeft()!)
 #: src/interface/tournaments/MatchView.tsx
 msgid "A side not ready in {0} loses by no-show."
 msgstr "الطرف غير الجاهز خلال {0} يخسر لعدم الحضور."
@@ -3282,8 +3412,8 @@ msgstr "الحساب والخصوصية والمظهر والمزيد"
 
 #. placeholder {0}: labels.number(accountDays())
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "Account: {0} days old"
-msgstr "الحساب: عمره {0} يومًا"
+#~ msgid "Account: {0} days old"
+#~ msgstr "الحساب: عمره {0} يومًا"
 
 #: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/overviewView.tsx
@@ -3463,8 +3593,8 @@ msgid "Add a button"
 msgstr "إضافة زر"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "Add a button or a menu that opens a ticket."
-msgstr "أضف زرًا أو قائمة تفتح تذكرة."
+#~ msgid "Add a button or a menu that opens a ticket."
+#~ msgstr "أضف زرًا أو قائمة تفتح تذكرة."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -4025,8 +4155,8 @@ msgstr "بعد الرفض، يجب الانتظار قبل تقديم طلب ج�
 
 #. placeholder {0}: number(form.cooldown_days)
 #: src/interface/applications/labels.tsx
-msgid "After a refusal, you can apply again after {0} days."
-msgstr "بعد الرفض، يمكنك التقديم مجددًا بعد {0} يومًا."
+#~ msgid "After a refusal, you can apply again after {0} days."
+#~ msgstr "بعد الرفض، يمكنك التقديم مجددًا بعد {0} يومًا."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "After approval the bot shows a check in its Bot label. It ends if the bot changes hands, is suspended or is deleted."
@@ -4474,8 +4604,8 @@ msgid "Already has an account"
 msgstr "لديه حساب بالفعل"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Already have a community somewhere else?"
-msgstr "لديك مجتمع في مكان آخر؟"
+#~ msgid "Already have a community somewhere else?"
+#~ msgstr "لديك مجتمع في مكان آخر؟"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -5070,8 +5200,8 @@ msgstr "حُظر التطبيق من الأنشطة"
 #~ msgstr "قد تكشف أسماء التطبيقات أمورًا خاصة عنك. أوقف أيًّا منها أو غيّر اسمه."
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "App settings"
-msgstr "إعدادات التطبيق"
+#~ msgid "App settings"
+#~ msgstr "إعدادات التطبيق"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -5189,6 +5319,7 @@ msgstr "طلب"
 #~ msgstr "معرّف التطبيق (وهو معرّف مستخدم البوت أيضًا)"
 
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Application sent"
 msgstr "أُرسل الطلب"
 
@@ -7087,8 +7218,16 @@ msgstr "الأزرار والقوائم والنماذج"
 
 #. placeholder {0}: personName(client(), props.server.id, application().decided_by!)
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "By {0}"
-msgstr "بواسطة {0}"
+#~ msgid "By {0}"
+#~ msgstr "بواسطة {0}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "بواسطة {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "بواسطة {who} · {at}"
 
 #. placeholder {0}: creatorName(creator())
 #. placeholder {0}: props.tile.maker
@@ -7644,8 +7783,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "الفئات والقنوات والأدوار وألوانها."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-msgstr "الفئات والقنوات النصية والصوتية ووصفها وترتيبها، والأدوار وألوانها. الصلاحيات بأقرب ما يطابقها في زرزور."
+#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+#~ msgstr "الفئات والقنوات النصية والصوتية ووصفها وترتيبها، والأدوار وألوانها. الصلاحيات بأقرب ما يطابقها في زرزور."
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -7695,6 +7834,8 @@ msgstr "البطل"
 
 #. placeholder {0}: champion()
 #. placeholder {0}: name(id())
+#. placeholder {0}: props.name(props.tournament.champion)
+#: src/interface/tournaments/Archived.tsx
 #: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Champion: <0>{0}</0>"
@@ -8374,7 +8515,7 @@ msgstr "تأكيد الحضور"
 msgid "Check-in is off, or 5 to 180 minutes."
 msgstr "تأكيد الحضور مُطفأ، أو من 5 إلى 180 دقيقة."
 
-#. placeholder {0}: clock(window()!.opens - props.now)
+#. placeholder {0}: labels.countdown(window()!.opens - props.now)
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Check-in opens in {0}."
 msgstr "يُفتح تأكيد الحضور بعد {0}."
@@ -8942,8 +9083,8 @@ msgid "Client secret"
 msgstr "المفتاح السري للعميل (Client secret)"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Client settings"
-msgstr "إعدادات التطبيق"
+#~ msgid "Client settings"
+#~ msgstr "إعدادات التطبيق"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -9135,7 +9276,7 @@ msgstr "التذاكر المغلقة تذهب إلى"
 msgid "Closed: the owners and the founder only"
 msgstr "مغلقة: المالكون والمؤسس فقط"
 
-#. placeholder {0}: clock(window()!.closes - props.now)
+#. placeholder {0}: labels.countdown(window()!.closes - props.now)
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Closes in {0}"
 msgstr "يُغلق بعد {0}"
@@ -11761,8 +11902,8 @@ msgid "Design"
 msgstr "التصميم"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-msgstr "صمّم كل رسالة يكتبها السيرفر في التذكرة: عند فتحها، وما عبّأه العضو، وعندما يذكّره الفريق، وعند إغلاقها."
+#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+#~ msgstr "صمّم كل رسالة يكتبها السيرفر في التذكرة: عند فتحها، وما عبّأه العضو، وعندما يذكّره الفريق، وعند إغلاقها."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11789,8 +11930,8 @@ msgid "Design the lobby"
 msgstr "صمّم الردهة"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-msgstr "صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات."
+#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+#~ msgstr "صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات."
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11958,8 +12099,8 @@ msgid "Device (optional)"
 msgstr "الجهاز (اختياري)"
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Device is offline"
-msgstr "الجهاز غير متصل"
+#~ msgid "Device is offline"
+#~ msgstr "الجهاز غير متصل"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -14262,6 +14403,11 @@ msgstr "النهائي: الأفضل من {0}"
 msgid "Final results"
 msgstr "النتائج النهائية"
 
+#: src/interface/tournaments/Archived.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Final standings"
+msgstr "الترتيب النهائي"
+
 #: src/interface/admin/dataView.tsx
 msgid "Find"
 msgstr "بحث"
@@ -14422,8 +14568,8 @@ msgid "First in line"
 msgstr "في أول الدور"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-msgid "First message"
-msgstr "أول رسالة"
+#~ msgid "First message"
+#~ msgstr "أول رسالة"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -14911,6 +15057,11 @@ msgstr "روابط احتيالية"
 #: src/interface/designs/DesignPage.tsx
 msgid "Free"
 msgstr "مجاني"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "تبث السيرفرات المجانية حتى {0, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}} في اليوم، ولا حدّ في المستوى 3."
 
 #: src/interface/designs/Looks.tsx
 msgid "Fresh mint"
@@ -16266,8 +16417,8 @@ msgid "Help"
 msgstr "المساعدة"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Help & safety"
-msgstr "المساعدة والأمان"
+#~ msgid "Help & safety"
+#~ msgstr "المساعدة والأمان"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -17892,6 +18043,7 @@ msgstr "التذبذب (Jitter)"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/Invite.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
@@ -18472,6 +18624,10 @@ msgstr "الصور الكبيرة تنتظر ضغطة منك. الصور الص�
 msgid "Large space"
 msgstr "مسافة كبيرة"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "شعارات أكبر مع ريشة"
+
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Larger than {COMMUNITY_MAX_DIMENSION} px"
 msgstr "أكبر من {COMMUNITY_MAX_DIMENSION} بكسل"
@@ -18846,6 +19002,14 @@ msgstr "المستوى {0}"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Level {0} unlocked for everyone here"
 msgstr "المستوى {0} مفتوح لكل من هنا"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "لا حدّ للبث في المستوى 3."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "المستوى 3 يحتفظ بكل شيء."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Level Rise"
@@ -20464,8 +20628,8 @@ msgstr "عدد الأعضاء"
 
 #. placeholder {0}: labels.number(memberDays())
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "Member for {0} days"
-msgstr "عضو منذ {0} يومًا"
+#~ msgid "Member for {0} days"
+#~ msgstr "عضو منذ {0} يومًا"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 msgid "Member joined"
@@ -20980,16 +21144,16 @@ msgid "Messages, images, GIFs and links"
 msgstr "رسائل وصور وصور متحركة وروابط"
 
 #: src/interface/admin
-msgid "Messages, last 30 days"
-msgstr "الرسائل، آخر 30 يومًا"
+#~ msgid "Messages, last 30 days"
+#~ msgstr "الرسائل، آخر 30 يومًا"
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji and files."
 msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات والرسائل المثبّتة. قنوات المنتدى والإعلانات والمنصّة ليست ضمن القالب."
+#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+#~ msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات والرسائل المثبّتة. قنوات المنتدى والإعلانات والمنصّة ليست ضمن القالب."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -21644,6 +21808,11 @@ msgstr "أفضل لاعب"
 msgid "MVP · {0}"
 msgstr "أفضل لاعب · {0}"
 
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "أفضل لاعب: <0>{0}</0>"
+
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 #: components/app/interface/settings/UserSettings.tsx
@@ -22034,8 +22203,8 @@ msgid "New accounts"
 msgstr "حسابات جديدة"
 
 #: src/interface/admin
-msgid "New accounts, last 30 days"
-msgstr "الحسابات الجديدة، آخر 30 يومًا"
+#~ msgid "New accounts, last 30 days"
+#~ msgstr "الحسابات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "New address"
@@ -22261,8 +22430,8 @@ msgid "New servers"
 msgstr "سيرفرات جديدة"
 
 #: src/interface/admin
-msgid "New servers, last 30 days"
-msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+#~ msgid "New servers, last 30 days"
+#~ msgstr "السيرفرات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 #: src/interface/lobby/Lobby.tsx
@@ -22471,7 +22640,6 @@ msgstr "لا"
 #: src/interface/admin/ranksView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/usersView.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 #: src/interface/channels/text/searchLabels.ts
 #: src/interface/developers/docs/Directives.tsx
 msgid "No"
@@ -23279,6 +23447,10 @@ msgstr "دون مسافات في البداية أو النهاية."
 #: components/modal/modals/CreateBot.tsx
 msgid "No spam: send messages only when people ask for them or expect them."
 msgstr "لا رسائل مزعجة: أرسل الرسائل فقط حين يطلبها الناس أو يتوقعونها."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "لم يُحفظ ترتيب لهذه البطولة."
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "No sudden burst of joins or new accounts"
@@ -24403,6 +24575,10 @@ msgstr "يحصل البوت في السيرفر على:"
 msgid "On a server's events, if you manage events."
 msgstr "في فعاليات السيرفر، إن كنت تدير الفعاليات."
 
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "على الهواء"
+
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "On dark"
 #~ msgstr "على خلفية داكنة"
@@ -24440,6 +24616,11 @@ msgstr "على iPhone وiPad تتوقف مشاركة الشاشة بمجرد م�
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "On the event's page."
 msgstr "في صفحة الفعالية."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "في الخطة المجانية يُحفظ السجل الكامل للبطولة (المباريات والسجل والتصويت) مدة {0, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}. ويبقى الملخص والترتيب النهائي والجوائز."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 #~ msgid "On the message with the keyboard focus. Reach it with ↑ and ↓."
@@ -24566,8 +24747,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "ضغطة تُطفئ صوت المكالمة، والتالية تعيده."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "One press turns the call's sound off, the next turns it back on."
-msgstr "ضغطة توقف صوت المكالمة، والضغطة التالية تعيده."
+#~ msgid "One press turns the call's sound off, the next turns it back on."
+#~ msgstr "ضغطة توقف صوت المكالمة، والضغطة التالية تعيده."
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -25536,8 +25717,12 @@ msgid "Opens"
 msgstr "يفتح"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "يُفتح قبل البداية بـ{n} دقيقة"
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "يُفتح قبل البداية بـ{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+#~ msgid "Opens {n} minutes before the start"
+#~ msgstr "يُفتح قبل البداية بـ{n} دقيقة"
 
 #: components/modal/modals/InstallApp.tsx
 msgid "Opens faster every time"
@@ -25741,8 +25926,8 @@ msgid "Others hear you while you hold it."
 msgstr "يسمعك الآخرون ما دمت تضغط عليه."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-msgstr "يسمعك الآخرون ما دمت تضغطه. إن لم تختر مفتاحًا هنا يُستخدم مفتاح «اضغط للتحدث»."
+#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+#~ msgstr "يسمعك الآخرون ما دمت تضغطه. إن لم تختر مفتاحًا هنا يُستخدم مفتاح «اضغط للتحدث»."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -27012,7 +27197,7 @@ msgstr "تشغيل المعاينة"
 msgid "Play starts"
 msgstr "بداية اللعب"
 
-#. placeholder {0}: clock(startsIn())
+#. placeholder {0}: labels.countdown(startsIn())
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Play starts in {0}."
 msgstr "يبدأ اللعب بعد {0}."
@@ -28150,8 +28335,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "أسئلة يجيب عنها اللاعبون عند التسجيل، مثل الاسم داخل اللعبة أو التصنيف. يرى المنظمون والحكام الإجابات."
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Questions when opening (optional)"
-msgstr "أسئلة عند الفتح (اختياري)"
+#~ msgid "Questions when opening (optional)"
+#~ msgstr "أسئلة عند الفتح (اختياري)"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -28568,8 +28753,8 @@ msgstr "ننصح به"
 #~ msgstr "المقاس المقترح: 960 × 540 بكسل (16:9). بحد أقصى {0}. قد تُقص الأطراف فوق قائمة القنوات، فاجعل التفاصيل المهمة في المنتصف."
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Reconnect now"
-msgstr "أعد الاتصال الآن"
+#~ msgid "Reconnect now"
+#~ msgstr "أعد الاتصال الآن"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -29074,7 +29259,6 @@ msgstr "سيرفر خارجي"
 #: src/interface/admin/ticketFiles.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/Designs.tsx
-#: src/interface/tournaments/TournamentForm.tsx
 msgid "Remove"
 msgstr "إزالة"
 
@@ -29428,8 +29612,8 @@ msgid "Remove this kind"
 msgstr "إزالة هذا النوع"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Remove this question"
-msgstr "احذف هذا السؤال"
+#~ msgid "Remove this question"
+#~ msgstr "احذف هذا السؤال"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -29557,6 +29741,10 @@ msgstr "يتجدد في {date}"
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Reopen"
 msgstr "إعادة فتح"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "أعد فتح البث"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Reopen the ticket"
@@ -31372,6 +31560,11 @@ msgstr "شاشة {0}"
 msgid "Screen share"
 msgstr "مشاركة الشاشة"
 
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "مشاركة الشاشة في غرفة التعليق: حتى {0}"
+
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Screen share settings"
 msgstr "إعدادات مشاركة الشاشة"
@@ -32153,7 +32346,7 @@ msgid "Sent"
 msgstr "أُرسلت"
 
 #. placeholder {0}: date(application.submitted_at)
-#. placeholder {0}: date(sentAt(application()))
+#. placeholder {0}: isolate(date(sentAt(application())))
 #. placeholder {0}: sentAt()
 #: components/app/interface/channels/text/ForwardedFrame.tsx
 #: components/app/interface/settings/user/badges/MyApplications.tsx
@@ -32375,8 +32568,8 @@ msgstr "أخطاء السيرفر"
 #~ msgstr "ايقونة السيرفر"
 
 #: src/interface/admin/serversView.tsx
-msgid "Server id"
-msgstr "معرّف السيرفر"
+#~ msgid "Server id"
+#~ msgstr "معرّف السيرفر"
 
 #: components/modal/modals/ServerInfo.tsx
 msgid "Server ID"
@@ -32553,8 +32746,8 @@ msgid "Services"
 msgstr "الخدمات"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Sessions"
-msgstr "الجلسات"
+#~ msgid "Sessions"
+#~ msgstr "الجلسات"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -33109,8 +33302,8 @@ msgid "Showing your activity now"
 msgstr "يعرض نشاطك الآن"
 
 #: src/interface/admin/manageViews.tsx
-msgid "Shown"
-msgstr "معروض"
+#~ msgid "Shown"
+#~ msgstr "معروض"
 
 #: src/interface/admin/serverParts.tsx
 msgid "Shown apart"
@@ -33133,8 +33326,8 @@ msgid "Shown by owner"
 msgstr "أظهرها صاحبها"
 
 #: src/interface/admin/manageViews.tsx
-msgid "Shown for"
-msgstr "يُعرض لمدة"
+#~ msgid "Shown for"
+#~ msgstr "يُعرض لمدة"
 
 #: src/interface/admin/announcementsView.tsx
 msgid "Shown for (days, 1 to 365)"
@@ -33237,8 +33430,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "تعرض الموقع الذي تختاره، لا الصفحة ولا عنوانها أبداً."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-msgstr "يبيّن هل يسمع زرزور المفتاح ونافذة أخرى في المقدمة. يعمل خارج المكالمة أيضًا."
+#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+#~ msgstr "يبيّن هل يسمع زرزور المفتاح ونافذة أخرى في المقدمة. يعمل خارج المكالمة أيضًا."
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -33656,6 +33849,10 @@ msgid "Someone else changed this design first. Reload and try again."
 msgstr "غيّر شخص آخر هذا التصميم قبلك. أعد التحميل وحاول مجددًا."
 
 #: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "عدّل شخص آخر هذه البطولة للتو. حاول مجددًا."
+
+#: components/i18n/errors.tsx
 msgid "Someone else from the team has taken this ticket."
 msgstr "شخص آخر من الفريق استلم هذه التذكرة."
 
@@ -34005,6 +34202,7 @@ msgstr "الفريق"
 #: components/modal/lib/CreateServerFlow.tsx
 #: components/modal/lib/ServerImportFlow.tsx
 #: components/modal/modals/ServerIdentity.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Square"
 msgstr "مربعة"
 
@@ -34020,13 +34218,13 @@ msgstr "مربعة"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-msgid "Square, 512 × 512 px, up to {0}."
-msgstr "مربعة، 512 × 512 بكسل، حتى {0}."
+#~ msgid "Square, 512 × 512 px, up to {0}."
+#~ msgstr "مربعة، 512 × 512 بكسل، حتى {0}."
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-msgid "Square, up to {0}"
-msgstr "مربعة، حتى {0}"
+#~ msgid "Square, up to {0}"
+#~ msgstr "مربعة، حتى {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -34713,8 +34911,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "تم التقديم. سيراجعها أحد مراجعي زرزور، وسترى النتيجة هنا."
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Subscriptions"
-msgstr "الاشتراكات"
+#~ msgid "Subscriptions"
+#~ msgstr "الاشتراكات"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -35951,8 +36149,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "تعذّر الوصول إلى لوحة الإدارة. حاول مرة أخرى."
 
 #: src/interface/admin/Admin.tsx
-msgid "The admin panel is for the Zrzur Team only."
-msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
+#~ msgid "The admin panel is for the Zrzur Team only."
+#~ msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -36147,6 +36345,20 @@ msgstr "ضُخّم عدد سيرفرات البوت بسيرفرات لا تُح
 msgid "The bracket is drawn when the tournament starts."
 msgstr "تُسحب الشجرة عند بدء البطولة."
 
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "ينتهي البث خلال {0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "انتهى البث"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "نفد وقت البث لهذا اليوم، ويُفتح مجددًا غدًا. ولا حدّ في المستوى 3."
+
 #: components/app/interface/settings/user/voice/CameraTestOptions.tsx
 msgid "The camera could not be opened. Check that the browser may use it and that no other app holds it."
 msgstr "تعذّر فتح الكاميرا. تأكد من أن المتصفح مسموح له باستخدامها وأن تطبيقًا آخر لا يستخدمها."
@@ -36258,6 +36470,14 @@ msgstr "الأوامر تعمل وتؤدي ما تقوله"
 #: components/i18n/errors.tsx
 msgid "The commentary room is full. Try again in a moment."
 msgstr "غرفة التعليق ممتلئة. حاول مجددًا بعد قليل."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "غرفة التعليق متوقفة في هذه البطولة."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "لم تعد غرفة التعليق موجودة، لذلك لا يمكن إعادة فتح البث."
 
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 msgid "The community gallery couldn't be loaded."
@@ -36470,6 +36690,10 @@ msgstr "يوضع الإطار فوق البطاقة كما هو. لذا يجب �
 #: src/interface/designs/FrameGuide.tsx
 #~ msgid "The frame lies over the card as it is. The avatar, the name and the text area must stay fully transparent, or the upload is refused."
 #~ msgstr "يوضع الإطار فوق البطاقة كما هو. لذا يجب أن تبقى الصورة الرمزية والاسم ومنطقة النص شفافة تمامًا، وإلا رُفض الرفع."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "لم يعد السجل الكامل لهذه البطولة (المباريات والسجل والتصويت) محفوظًا. ويبقى الملخص والترتيب النهائي والجوائز."
 
 #: src/interface/tournaments/labels.tsx
 msgid "The game's name can be 48 characters at most."
@@ -36908,10 +37132,15 @@ msgstr "الأدوار التي ترى التذاكر وتردّ عليها."
 msgid "The roles you choose, and the organisers."
 msgstr "الأدوار التي تختارها، والمنظِّمون."
 
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "تتسع الغرفة لـ{0, plural, zero {# مستمع} one {مستمع واحد} two {مستمعَين} few {# مستمعين} many {# مستمعًا} other {# مستمع}}."
+
 #. placeholder {0}: labels.number(listeners().max!)
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "تتسع الغرفة لـ{0} مستمع."
+#~ msgid "The room holds {0} listeners."
+#~ msgstr "تتسع الغرفة لـ{0} مستمع."
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "The room shows in the channel list."
@@ -38128,8 +38357,8 @@ msgid "This is not valid JSON."
 msgstr "هذا ليس JSON صالحًا."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "This is taking longer than usual."
-msgstr "يستغرق هذا وقتًا أطول من المعتاد."
+#~ msgid "This is taking longer than usual."
+#~ msgstr "يستغرق هذا وقتًا أطول من المعتاد."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -38346,6 +38575,24 @@ msgstr "لا تسمح إعدادات الخصوصية لدى هذا الشخص �
 msgid "This person's privacy settings don't let you send them a friend request."
 msgstr "إعدادات الخصوصية لدى هذا الشخص لا تسمح لك بإرسال طلب صداقة إليه."
 
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "حجم هذه الصورة {0}. يمكن أن يكون شعار الفريق {1} على الأكثر."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "هذه الصورة أكبر من أن تكون شعارًا للفريق."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "هذه الصورة كبيرة جدًا. يمكن أن يكون شعار الفريق {0} على الأكثر."
+
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "This picture is too large. Choose a smaller one."
 msgstr "هذه الصورة كبيرة جدًا. اختر صورة أصغر."
@@ -38438,6 +38685,11 @@ msgstr "رسائل هذه الغرفة"
 #~ msgid "This section is being built (plan step {0})."
 #~ msgstr "هذا القسم قيد البناء (الخطوة {0} من الخطة)."
 
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "لدى هذا السيرفر {0, plural, zero {# بطولة لم تنتهِ} one {بطولة واحدة لم تنتهِ} two {بطولتان لم تنتهيا} few {# بطولات لم تنتهِ} many {# بطولة لم تنتهِ} other {# بطولة لم تنتهِ}}. أنهِ واحدة أو ألغِها أولًا."
+
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "This server already has {0} event drafts. Publish or delete one first."
@@ -38445,8 +38697,8 @@ msgstr "في هذا السيرفر {0} مسودة فعالية بالفعل. ا�
 
 #. placeholder {0}: extra.max
 #: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا."
+#~ msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
+#~ msgstr "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا."
 
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
@@ -38471,8 +38723,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "يطلب هذا السيرفر تأكيد بريدك الإلكتروني قبل أن تتحدث فيه."
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-msgid "This server can't have a custom link yet"
-msgstr "لا يمكن لهذا السيرفر الحصول على رابط مخصص بعد"
+#~ msgid "This server can't have a custom link yet"
+#~ msgstr "لا يمكن لهذا السيرفر الحصول على رابط مخصص بعد"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -38658,8 +38910,12 @@ msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "يسمح مستوى هذا السيرفر بفرق حتى {maxTeam}."
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا."
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlaces, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+#~ msgid "This server's level allows up to {maxPlaces} places."
+#~ msgstr "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا."
 
 #: components/i18n/errors.tsx
 msgid "This sign up is marked as spam."
@@ -39537,8 +39793,8 @@ msgstr "يجرّب ميزات زرزور قبل الجميع."
 #~ msgstr "أوراق استوائية"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "Troubleshooting"
-msgstr "استكشاف الأخطاء وإصلاحها"
+#~ msgid "Troubleshooting"
+#~ msgstr "استكشاف الأخطاء وإصلاحها"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -40339,6 +40595,12 @@ msgstr "أعلى وأسفل"
 msgid "Up late, {name}?"
 msgstr "ساهر حتى الآن يا {name}؟"
 
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة"
+
 #. placeholder {0}: humanFileSize(avatarLimit())
 #. placeholder {0}: number(props.max!)
 #: components/modal/modals/ServerIdentity.tsx
@@ -40349,8 +40611,8 @@ msgstr "حتى {0}"
 
 #. placeholder {0}: TEAM_LIMITS.games
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Up to {0} games."
-msgstr "حتى {0} ألعاب."
+#~ msgid "Up to {0} games."
+#~ msgstr "حتى {0} ألعاب."
 
 #. placeholder {0}: megabytes()
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
@@ -40365,13 +40627,13 @@ msgstr "حتى {0} ميغابايت"
 #. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
 #: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0} members and {1} co-captains with Feather"
-msgstr "حتى {0} أعضاء و{1} نواب للقائد مع ريشة"
+#~ msgid "Up to {0} members and {1} co-captains with Feather"
+#~ msgstr "حتى {0} أعضاء و{1} نواب للقائد مع ريشة"
 
 #. placeholder {0}: PLUS_TEAM_LIMITS.questions
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Up to {0} questions with Feather"
-msgstr "حتى {0} أسئلة مع ريشة"
+#~ msgid "Up to {0} questions with Feather"
+#~ msgstr "حتى {0} أسئلة مع ريشة"
 
 #. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {0}: answer()!.max_active_plus
@@ -40387,7 +40649,9 @@ msgid "Up to {0}; {1} with Level 3"
 msgstr "حتى {0}؛ و{1} مع المستوى 3"
 
 #. placeholder {0}: best()
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Up to {0}."
 msgstr "حتى {0}."
 
@@ -41348,6 +41612,7 @@ msgstr "ضوء بنفسجي للسهرات الطويلة."
 #~ msgid "Visibility"
 #~ msgstr "الظهور"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "فتح"
@@ -42246,8 +42511,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "ما هو، ولماذا يناسب هذا البرنامج؟"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "What is your in-game name?"
-msgstr "ما اسمك داخل اللعبة؟"
+#~ msgid "What is your in-game name?"
+#~ msgstr "ما اسمك داخل اللعبة؟"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -43220,8 +43485,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "دون وقت انتهاء، تنتهي الفعالية بعد 12 ساعة من بدئها أو حين ينهيها أحد المشرفين."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-msgid "Without category"
-msgstr "بلا فئة"
+#~ msgid "Without category"
+#~ msgstr "بلا فئة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -43478,7 +43743,6 @@ msgstr "نعم"
 #: src/interface/admin/discoverView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/usersView.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 #: src/interface/channels/text/searchLabels.ts
 #: src/interface/developers/docs/Directives.tsx
 msgid "Yes"
@@ -43640,8 +43904,8 @@ msgstr "أنت موقوف مؤقتًا ولا يمكنك إرسال الرسائ
 
 #. placeholder {0}: TEAM_LIMITS.teamsPerUser
 #: components/app/interface/teams/TeamForm.tsx
-msgid "You become the captain. A person can be in up to {0} teams."
-msgstr "ستصبح القائد. يمكن للشخص أن يكون في {0} فرق كحد أقصى."
+#~ msgid "You become the captain. A person can be in up to {0} teams."
+#~ msgstr "ستصبح القائد. يمكن للشخص أن يكون في {0} فرق كحد أقصى."
 
 #: components/i18n/errors.tsx
 msgid "You can add up to {max} files to one message."
@@ -43992,8 +44256,8 @@ msgstr "لا تصلك إشعارات أو تنبيهات أو مكالمات م�
 
 #. placeholder {0}: pending.length
 #: components/app/interface/teams/TeamInviteNotices.tsx
-msgid "You have {0} team invites."
-msgstr "لديك {0} دعوات إلى فرق."
+#~ msgid "You have {0} team invites."
+#~ msgstr "لديك {0} دعوات إلى فرق."
 
 #: components/i18n/errors.tsx
 msgid "You have {max} friends, the most one person can have. Remove a friend first."
@@ -44025,8 +44289,8 @@ msgstr "وصلت إلى الحد الأقصى من الأجنحة المسموح
 
 #. placeholder {0}: number(min_member_days)
 #: src/interface/applications/labels.tsx
-msgid "You have been a member for at least {0} days."
-msgstr "أنت عضو منذ {0} يومًا على الأقل."
+#~ msgid "You have been a member for at least {0} days."
+#~ msgstr "أنت عضو منذ {0} يومًا على الأقل."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -44126,8 +44390,8 @@ msgid "You joined voice from another tab or device."
 msgstr "انضممت إلى الصوت من علامة تبويب أخرى أو جهاز آخر."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "You may be experiencing connection issues."
-msgstr "قد تكون هناك مشكلة في اتصالك."
+#~ msgid "You may be experiencing connection issues."
+#~ msgstr "قد تكون هناك مشكلة في اتصالك."
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -44557,8 +44821,8 @@ msgstr "ليس لحسابك رتبة في الفريق."
 
 #. placeholder {0}: number(min_account_age_days)
 #: src/interface/applications/labels.tsx
-msgid "Your account is at least {0} days old."
-msgstr "عمر حسابك {0} يومًا على الأقل."
+#~ msgid "Your account is at least {0} days old."
+#~ msgstr "عمر حسابك {0} يومًا على الأقل."
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Your account is banned"
@@ -44618,8 +44882,8 @@ msgid "Your answer"
 msgstr "إجابتك"
 
 #: src/interface/admin/ticketsView.tsx
-msgid "Your answer or note"
-msgstr "ردك أو ملاحظتك"
+#~ msgid "Your answer or note"
+#~ msgstr "ردك أو ملاحظتك"
 
 #. placeholder {0}: name()
 #: components/app/interface/channels/text/interactions/InteractionModal.tsx
@@ -45169,8 +45433,8 @@ msgid "Your server is under review"
 msgstr "سيرفرك قيد المراجعة"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-msgstr "سيرفرك هو مكانك أنت وأصدقائك. ابدأ من الصفر أو اختر قالبًا جاهزًا."
+#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+#~ msgstr "سيرفرك هو مكانك أنت وأصدقائك. ابدأ من الصفر أو اختر قالبًا جاهزًا."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -45364,8 +45628,8 @@ msgid "Zrzur (on schedule)"
 msgstr "زرزور (حسب الموعد)"
 
 #: src/interface/admin
-msgid "Zrzur admin panel"
-msgstr "لوحة إدارة زرزور"
+#~ msgid "Zrzur admin panel"
+#~ msgstr "لوحة إدارة زرزور"
 
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Zrzur also works with:"
@@ -45405,8 +45669,8 @@ msgstr "شارات زرزور"
 #~ msgstr "أزرق زرزور الفاتح"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-msgstr "يبنيها زرزور من قالب سيرفر تنشئه أنت في Discord. لا يطلب زرزور كلمة مرور Discord أبدًا."
+#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+#~ msgstr "يبنيها زرزور من قالب سيرفر تنشئه أنت في Discord. لا يطلب زرزور كلمة مرور Discord أبدًا."
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #~ msgid "Zrzur can now also show game pictures and up to 60 of your latest achievements with the day you unlocked them (no time of day). The unlock days show when you played. Nothing new shows until you agree."
@@ -45514,8 +45778,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "يسمع زرزور المفاتيح التي تختارها هنا فقط، حتى واللعبة في المقدمة. لا يُسجَّل شيء ولا يُرسَل."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-msgstr "يسمع زرزور هذه المفاتيح ولعبة أو تطبيق آخر في المقدمة. وتصل كل المفاتيح إلى اللعبة كما هي."
+#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+#~ msgstr "يسمع زرزور هذه المفاتيح ولعبة أو تطبيق آخر في المقدمة. وتصل كل المفاتيح إلى اللعبة كما هي."
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -45524,6 +45788,10 @@ msgstr "الصفحة الرئيسية لزرزور"
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."
 msgstr "يبني زرزورَ متطوعون. تُراجَع الطلبات حين يتاح متطوّع، ولا نعد بمدة محددة للمراجعة."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "زرزور مشغول الآن. حاول مجددًا لاحقًا."
 
 #: components/app/interface/settings/channel/LinkedChannel.tsx
 #~ msgid "Zrzur is not affiliated with Discord."
@@ -45546,6 +45814,10 @@ msgstr "زرزور مخصص لمن بلغ 16 عاماً فأكثر. لم نحت�
 msgid "Zrzur is reconnecting…"
 msgstr "زرزور يعيد الاتصال…"
 
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا."
+
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 #~ msgid "Zrzur keeps no history: an activity exists only while you are online and goes when you go offline."
 #~ msgstr "لا يحتفظ زرزور بأي سجل: يوجد النشاط ما دمت متصلاً فقط، ويزول حين تصبح غير متصل."
@@ -45555,8 +45827,8 @@ msgstr "زرزور يعيد الاتصال…"
 #~ msgstr "يحتفظ زرزور ببصمته فقط، لذا لا يمكن عرضه مرة أخرى. أعد تعيينه للحصول على رمز جديد."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-msgstr "لا يحتفظ زرزور إلا بما يصير سيرفرك. لا يتغير شيء في Discord. زرزور غير تابع لـ Discord."
+#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+#~ msgstr "لا يحتفظ زرزور إلا بما يصير سيرفرك. لا يتغير شيء في Discord. زرزور غير تابع لـ Discord."
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -45617,8 +45889,8 @@ msgid "Zrzur Plus, one year"
 msgstr "زرزور بلس، سنة كاملة"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-msgstr "يستجيب زرزور فقط للمفاتيح التي تختارها هنا. لا يسجّل شيئًا ولا يرسل شيئًا."
+#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+#~ msgstr "يستجيب زرزور فقط للمفاتيح التي تختارها هنا. لا يسجّل شيئًا ولا يرسل شيئًا."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -45719,6 +45991,10 @@ msgstr "زرزور، مباشرةً على <0>سطح مكتبك.</0>"
 msgid "zrzur.cc/{0} is already taken. Pick another name."
 msgstr "الرابط zrzur.cc/{0} مستخدم بالفعل. اختر اسمًا آخر."
 
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "غرف البث المباشر في زرزور ممتلئة الآن. حاول مجددًا لاحقًا."
+
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Feather and teal for anything live."
 #~ msgstr "مظهر زرزور الخاص: لوحات داكنة هادئة من عائلة أردوازية واحدة، والوردي لريشة، والفيروزي لكل ما هو مباشر."
@@ -45738,271 +46014,3 @@ msgstr "الرابط zrzur.cc/{0} مستخدم بالفعل. اختر اسمًا
 #: src/interface/designs/FrameGuide.tsx
 #~ msgid "Zrzur's own pixel frames are drawn at 4 px on tall windows, 3 px below 1080 px and 2 px below 640 px and on phones. At 4 px they reach 96 px above the card, 72 px below and 56 px beside it."
 #~ msgstr "تُرسم إطارات زرزور البكسلية الخاصة بحجم 4 بكسل في النوافذ الطويلة، و3 بكسل إذا قل ارتفاع النافذة عن 1080 بكسل، و2 بكسل إذا قل عن 640 بكسل وعلى الهواتف. وبحجم 4 بكسل تمتد 96 بكسل فوق البطاقة، و72 بكسل تحتها، و56 بكسل على جانبيها."
-
-#: components/app/interface/teams/TeamForm.tsx
-msgid "Larger logos with Feather"
-msgstr "شعارات أكبر مع ريشة"
-
-#. placeholder {0}: sizeLabel(size(), i18n().locale)
-#. placeholder {1}: sizeLabel(max(), i18n().locale)
-#: components/app/interface/teams/TeamForm.tsx
-msgid "This picture is {0}. A team logo can be at most {1}."
-msgstr "حجم هذه الصورة {0}. يمكن أن يكون شعار الفريق {1} على الأكثر."
-
-#: components/app/interface/teams/TeamForm.tsx
-#: components/i18n/errors.tsx
-msgid "This picture is too large for a team logo."
-msgstr "هذه الصورة أكبر من أن تكون شعارًا للفريق."
-
-#. placeholder {0}: sizeLabel(max(), i18n().locale)
-#. placeholder {0}: sizeLabel(team.max, i18n().locale)
-#: components/app/interface/teams/TeamForm.tsx
-#: components/i18n/errors.tsx
-msgid "This picture is too large. A team logo can be at most {0}."
-msgstr "هذه الصورة كبيرة جدًا. يمكن أن يكون شعار الفريق {0} على الأكثر."
-
-#. placeholder {0}: TEAM_LIMITS.teamsPerUser
-#: components/app/interface/teams/MyTeams.tsx
-msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
-msgstr "{0, plural, zero {لا يمكن للشخص أن يكون في أي فريق.} one {يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {يمكن للشخص أن يكون في فريقين كحد أقصى.} few {يمكن للشخص أن يكون في # فرق كحد أقصى.} many {يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
-
-#. placeholder {0}: TEAM_LIMITS.games
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
-msgstr "{0, plural, zero {بلا ألعاب.} one {لعبة واحدة كحد أقصى.} two {لعبتان كحد أقصى.} few {حتى # ألعاب.} many {حتى # لعبةً.} other {حتى # لعبة.}}"
-
-#. placeholder {0}: PLUS_TEAM_LIMITS.questions
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
-msgstr "{0, plural, zero {بلا أسئلة مع ريشة} one {سؤال واحد كحد أقصى مع ريشة} two {حتى سؤالين مع ريشة} few {حتى # أسئلة مع ريشة} many {حتى # سؤالًا مع ريشة} other {حتى # سؤال مع ريشة}}"
-
-#. placeholder {0}: TEAM_LIMITS.teamsPerUser
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
-msgstr "{0, plural, zero {ستصبح القائد. لا يمكن للشخص أن يكون في أي فريق.} one {ستصبح القائد. يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {ستصبح القائد. يمكن للشخص أن يكون في فريقين كحد أقصى.} few {ستصبح القائد. يمكن للشخص أن يكون في # فرق كحد أقصى.} many {ستصبح القائد. يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {ستصبح القائد. يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
-
-#. placeholder {0}: pending.length
-#: components/app/interface/teams/TeamInviteNotices.tsx
-msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
-msgstr "{0, plural, zero {ليس لديك دعوات إلى فرق.} one {لديك دعوة واحدة إلى فريق.} two {لديك دعوتان إلى فرق.} few {لديك # دعوات إلى فرق.} many {لديك # دعوةً إلى فرق.} other {لديك # دعوة إلى فرق.}}"
-
-#. placeholder {0}: labels.number(members().length)
-#. placeholder {1}: limits().members
-#: components/app/interface/teams/TeamPage.tsx
-msgid "{0} of {1, plural, one {# member} other {# members}}"
-msgstr "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}"
-
-#. placeholder {0}: PLUS_TEAM_LIMITS.members
-#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
-#: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
-msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة"
-
-#. placeholder {0}: form.cooldown_days
-#: src/interface/applications/labels.tsx
-msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
-msgstr "{0, plural, one {بعد الرفض، يمكنك التقديم مجددًا بعد يوم واحد.} two {بعد الرفض، يمكنك التقديم مجددًا بعد يومين.} few {بعد الرفض، يمكنك التقديم مجددًا بعد # أيام.} many {بعد الرفض، يمكنك التقديم مجددًا بعد # يومًا.} other {بعد الرفض، يمكنك التقديم مجددًا بعد # يوم.}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
-msgstr "{days, plural, =0 {الحساب: عمره أقل من يوم} one {الحساب: عمره يوم واحد} two {الحساب: عمره يومان} few {الحساب: عمره # أيام} many {الحساب: عمره # يومًا} other {الحساب: عمره # يوم}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
-msgstr "{days, plural, =0 {عضو منذ أقل من يوم} one {عضو منذ يوم واحد} two {عضو منذ يومين} few {عضو منذ # أيام} many {عضو منذ # يومًا} other {عضو منذ # يوم}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
-msgstr "{min_account_age_days, plural, one {عمر حسابك يوم واحد على الأقل.} two {عمر حسابك يومان على الأقل.} few {عمر حسابك # أيام على الأقل.} many {عمر حسابك # يومًا على الأقل.} other {عمر حسابك # يوم على الأقل.}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
-msgstr "{min_member_days, plural, one {أنت عضو منذ يوم واحد على الأقل.} two {أنت عضو منذ يومين على الأقل.} few {أنت عضو منذ # أيام على الأقل.} many {أنت عضو منذ # يومًا على الأقل.} other {أنت عضو منذ # يوم على الأقل.}}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "{voter}: no"
-msgstr "{voter}: لا"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "{voter}: yes"
-msgstr "{voter}: نعم"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "By {who}"
-msgstr "بواسطة {who}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "By {who} · {at}"
-msgstr "بواسطة {who} · {at}"
-
-#. placeholder {0}: row.won
-#. placeholder {1}: row.lost ?? 0
-#: src/interface/tournaments/Archived.tsx
-msgid "{0} W · {1} L"
-msgstr "{0} فوز · {1} خسارة"
-
-#. placeholder {0}: label(top())
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "{0} with Level 3"
-msgstr "{0} مع المستوى 3"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "Final standings"
-msgstr "الترتيب النهائي"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "Level 3 keeps everything."
-msgstr "المستوى 3 يحتفظ بكل شيء."
-
-#. placeholder {0}: props.userName(props.tournament.mvp!)
-#: src/interface/tournaments/Archived.tsx
-msgid "MVP: <0>{0}</0>"
-msgstr "أفضل لاعب: <0>{0}</0>"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "No standings were kept for this tournament."
-msgstr "لم يُحفظ ترتيب لهذه البطولة."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "On air"
-msgstr "على الهواء"
-
-#. placeholder {0}: days()
-#: src/interface/tournaments/Archived.tsx
-msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
-msgstr "في الخطة المجانية يُحفظ السجل الكامل للبطولة (المباريات والسجل والتصويت) مدة {0, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}. ويبقى الملخص والترتيب النهائي والجوائز."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Reopen the broadcast"
-msgstr "أعد فتح البث"
-
-#. placeholder {0}: label(props.cap)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Screen share in the commentary room: up to {0}"
-msgstr "مشاركة الشاشة في غرفة التعليق: حتى {0}"
-
-#. placeholder {0}: minutesLeft(air().left ?? 0)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
-msgstr "ينتهي البث خلال {0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast ended"
-msgstr "انتهى البث"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
-msgstr "لم يعد السجل الكامل لهذه البطولة (المباريات والسجل والتصويت) محفوظًا. ويبقى الملخص والترتيب النهائي والجوائز."
-
-#: components/i18n/errors.tsx
-msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
-msgstr "لم تعد غرفة التعليق موجودة، لذلك لا يمكن إعادة فتح البث."
-
-#: components/i18n/errors.tsx
-msgid "The commentary room is turned off for this tournament."
-msgstr "غرفة التعليق متوقفة في هذه البطولة."
-
-#. placeholder {0}: clockOf(air().left!)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "<0>{0}</0> left today"
-msgstr "<0>{0}</0> متبقية اليوم"
-
-#. placeholder {0}: hours()
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
-msgstr "تبث السيرفرات المجانية حتى {0, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}} في اليوم، ولا حدّ في المستوى 3."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Level 3 has no broadcast limit."
-msgstr "لا حدّ للبث في المستوى 3."
-
-#: components/i18n/errors.tsx
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
-msgstr "نفد وقت البث لهذا اليوم، ويُفتح مجددًا غدًا. ولا حدّ في المستوى 3."
-
-#: components/i18n/errors.tsx
-msgid "Zrzur is busy right now. Try again later."
-msgstr "زرزور مشغول الآن. حاول مجددًا لاحقًا."
-
-#: components/i18n/errors.tsx
-msgid "Zrzur's live rooms are full right now. Try again later."
-msgstr "غرف البث المباشر في زرزور ممتلئة الآن. حاول مجددًا لاحقًا."
-
-#. placeholder {0}: days()
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
-msgstr "{0, plural, zero {# يوم لكل جولة} one {يوم واحد لكل جولة} two {يومان لكل جولة} few {# أيام لكل جولة} many {# يومًا لكل جولة} other {# يوم لكل جولة}}، ويختار اللاعبون الوقت"
-
-#. placeholder {0}: veto().maps.length
-#. placeholder {1}: veto().bans
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
-msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظرات} many {# حظرًا} other {# حظر}}"
-
-#. placeholder {0}: draft().vetoMaps.length
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
-msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
-
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
-msgstr "قبل البداية بـ{0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
-
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
-msgstr "لُعبت {0} من {1, plural, zero {# مباراة} one {مباراة واحدة} two {مباراتين} few {# مباريات} many {# مباراة} other {# مباراة}}"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1, plural, one {# player} other {# players}}"
-msgstr "{0} من {1, plural, zero {# لاعب} one {لاعب واحد} two {لاعبَين} few {# لاعبين} many {# لاعبًا} other {# لاعب}}"
-
-#. placeholder {0}: labels.number(taken)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {max, plural, one {# place} other {# places}}"
-msgstr "{0} من {max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
-
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{max, plural, one {# place} other {# places}}"
-msgstr "{max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
-
-#: src/interface/tournaments/labels.tsx
-msgid "{days, plural, one {# day} other {# days}} {time}"
-msgstr "{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} {time}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n, plural, one {# minute} other {# minutes}}"
-msgstr "{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
-msgstr "يُفتح قبل البداية بـ{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
-
-#: components/i18n/errors.tsx
-msgid "Someone else changed this tournament just now. Try again."
-msgstr "عدّل شخص آخر هذه البطولة للتو. حاول مجددًا."
-
-#. placeholder {0}: listeners().max
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
-msgstr "تتسع الغرفة لـ{0, plural, zero {# مستمع} one {مستمع واحد} two {مستمعَين} few {# مستمعين} many {# مستمعًا} other {# مستمع}}."
-
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
-msgstr "لدى هذا السيرفر {0, plural, zero {# بطولة لم تنتهِ} one {بطولة واحدة لم تنتهِ} two {بطولتان لم تنتهيا} few {# بطولات لم تنتهِ} many {# بطولة لم تنتهِ} other {# بطولة لم تنتهِ}}. أنهِ واحدة أو ألغِها أولًا."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
-msgstr "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlaces, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Zrzur is showing the voice only right now: too many people are watching."
-msgstr "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا."
