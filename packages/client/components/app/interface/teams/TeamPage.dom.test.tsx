@@ -11,11 +11,20 @@ const raw = vi.fn(async (method: string, path: string, body?: unknown) => {
   if (!route) throw { type: "NotFound" };
   return route(body);
 });
-const people: Record<string, { id: string; displayName: string }> = {
+const people: Record<
+  string,
+  { id: string; displayName: string; username?: string }
+> = {
   ME: { id: "ME", displayName: "Maher" },
   CAP: { id: "CAP", displayName: "Sara" },
   CO: { id: "CO", displayName: "Omar" },
 };
+// a member of a server you share, not in the app's cache until asked
+const LAYLA = { id: "FAR", displayName: "Layla", username: "layla" };
+const queryMembers = vi.fn(async (name: string) => ({
+  members: [],
+  users: "layla".includes(name.toLowerCase()) ? [LAYLA] : [],
+}));
 const client = {
   api: { raw },
   user: people.ME,
@@ -25,6 +34,9 @@ const client = {
     fetch: vi.fn(async () => undefined),
     getOrCreate: vi.fn(),
     toList: () => Object.values(people),
+  },
+  servers: {
+    toList: () => [{ id: "S1", queryMembersExperimental: queryMembers }],
   },
 };
 vi.mock("@revolt/client", () => ({ useClient: () => () => client }));
@@ -88,7 +100,13 @@ vi.mock("@revolt/i18n/errors", () => ({
   ),
 }));
 
-import { resetTeamTags } from "@revolt/client/teamTags";
+import { css } from "styled-system/css";
+
+import {
+  onTeamEvent,
+  resetTeamTags,
+  teamOfChat,
+} from "@revolt/client/teamTags";
 
 import { TeamPage } from "./TeamPage";
 
@@ -109,7 +127,13 @@ const TEAM = {
   },
   record: { tournaments: 4, wins: 1, matches_won: 9, matches_lost: 3 },
   trophies: [
-    { tournament: "TR1", server: "S1", placed: 1, at: 0, tournament_name: "Winter Cup" },
+    {
+      tournament: "TR1",
+      server: "S1",
+      placed: 1,
+      at: 0,
+      tournament_name: "Winter Cup",
+    },
   ],
 };
 const MEMBERS = [
@@ -141,6 +165,7 @@ beforeEach(() => {
   document.body.replaceChildren(document.createElement("div"));
   resetTeamTags();
   raw.mockClear();
+  queryMembers.mockClear();
   navigate.mockReset();
   routes = {
     "get /teams/T1": () => TEAM,
@@ -257,6 +282,96 @@ describe("TeamPage", () => {
     expect(byTest("team-feather-hint")?.textContent).toContain("Feather");
     expect(byTest("team-disband")).not.toBeNull();
     expect(byTest("team-applications-empty")).not.toBeNull();
+  });
+
+  it("keeps the Overview and Manage tabs their height in the scrolling page", async () => {
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+    ];
+    show("manage");
+    await settle();
+    const tabs = byTest("team-tab-manage")!.parentElement!;
+    expect(tabs.getAttribute("role")).toBe("tablist");
+    // a flex item with its own overflow shrinks to 0 in the Body: not this one
+    expect(tabs.classList.contains(css({ flexShrink: 0 }))).toBe(true);
+  });
+
+  it("keeps each name beside its picture in both directions", async () => {
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+      { _id: { team: "T1", user: "CO" }, role: "Member", joined_at: 2 },
+    ];
+    routes["get /teams/T1/requests?status=Pending"] = () => [
+      {
+        _id: "R9",
+        team: "T1",
+        user: "CAP",
+        kind: "Invite",
+        by: "ME",
+        status: "Pending",
+      },
+    ];
+    show("manage");
+    await settle();
+    const names = [...document.querySelectorAll<HTMLElement>("[data-name]")];
+    expect(names.length).toBeGreaterThan(2);
+    for (const name of names) {
+      // the row keeps the page's direction; only the name is isolated
+      expect(name.hasAttribute("dir")).toBe(false);
+      expect(name.querySelector("bdi")).not.toBeNull();
+    }
+    expect(
+      byTest("team-sent-invites")?.querySelector("[data-name] bdi")
+        ?.textContent,
+    ).toBe("Sara");
+  });
+
+  it("finds people of your servers the app has not met yet", async () => {
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+    ];
+    show("manage");
+    await settle();
+    const field = document.querySelector<HTMLInputElement>(
+      "input[data-testid=team-invite-search]",
+    )!;
+    field.value = "lay";
+    field.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    await new Promise((done) => setTimeout(done, 300));
+    await settle();
+    expect(queryMembers).toHaveBeenCalledWith("lay");
+    const row = document.querySelector("[data-invite-candidate=FAR]");
+    expect(row?.textContent).toContain("Layla");
+    expect(byTest("team-invite-none")).toBeNull();
+  });
+
+  it("leaves the page and forgets the team once it is disbanded", async () => {
+    routes["get /teams/T1"] = () => ({ ...TEAM, captain: "ME", chat: "C1" });
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+    ];
+    routes["delete /teams/T1"] = () => ({});
+    const heard: string[] = [];
+    const stop = onTeamEvent((event) => heard.push(event.kind));
+    show("manage");
+    await settle();
+    // the team chat is known as the team's while the team lives
+    expect(teamOfChat(undefined, "C1")?._id).toBe("T1");
+    const name = document.querySelector<HTMLInputElement>(
+      "input[data-testid=team-disband-name]",
+    )!;
+    name.value = "Zrzur Falcons";
+    name.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    await settle();
+    byTest("team-disband-confirm")!.click();
+    await settle();
+    expect(raw).toHaveBeenCalledWith("delete", "/teams/T1", {
+      name: "Zrzur Falcons",
+    });
+    expect(navigate).toHaveBeenCalledWith("/teams", { replace: true });
+    expect(heard).toContain("delete");
+    expect(teamOfChat(undefined, "C1")).toBeUndefined();
+    stop();
   });
 
   it("shows the server's answer when the team is gone", async () => {

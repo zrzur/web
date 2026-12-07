@@ -331,6 +331,9 @@ export const Tabs = styled("div", {
     alignItems: "center",
     gap: "4px",
     minWidth: 0,
+    // a flex item of the scrolling Body: with its own overflow its least
+    // height is 0, so a long page squeezed it to nothing; keep its height
+    flexShrink: 0,
     overflowX: "auto",
     scrollbarWidth: "none",
     "&::-webkit-scrollbar": { display: "none" },
@@ -419,6 +422,14 @@ export const PersonRow = styled("li", {
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
+      // the row keeps the page's direction, so the name stays beside the
+      // picture; the name itself is isolated (<bdi>) in its own direction
+      textAlign: "start",
+      "& > bdi": {
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+      },
     },
     "& [data-sub]": {
       fontSize: "12px",

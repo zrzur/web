@@ -865,8 +865,8 @@ msgid "{0} more for Level {1}"
 msgstr "{0} more for Level {1}"
 
 #: components/app/interface/settings/user/Account.tsx
-#~ msgid "{0} more signed in. Only the open one gets notifications."
-#~ msgstr "{0} more signed in. Only the open one gets notifications."
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "{0} more signed in. Only the open one gets notifications."
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -1074,8 +1074,8 @@ msgstr "{0} of {1} waiting."
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-#~ msgid "{0} of {MAX_FIELDS} fields"
-#~ msgstr "{0} of {MAX_FIELDS} fields"
+msgid "{0} of {MAX_FIELDS} fields"
+msgstr "{0} of {MAX_FIELDS} fields"
 
 #. placeholder {0}: chosen().length
 #: components/app/interface/settings/user/profile/ProfileExtras.tsx
@@ -2413,8 +2413,8 @@ msgstr "A friend sent you a link? Paste it here."
 #~ msgstr "A galaxy around you."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-#~ msgstr "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+msgstr "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2521,8 +2521,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "A message holds one menu of ticket actions."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "A message holds one menu."
-#~ msgstr "A message holds one menu."
+msgid "A message holds one menu."
+msgstr "A message holds one menu."
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -3449,8 +3449,8 @@ msgid "Add a button"
 msgstr "Add a button"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "Add a button or a menu that opens a ticket."
-#~ msgstr "Add a button or a menu that opens a ticket."
+msgid "Add a button or a menu that opens a ticket."
+msgstr "Add a button or a menu that opens a ticket."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -4456,8 +4456,8 @@ msgid "Already has an account"
 msgstr "Already has an account"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Already have a community somewhere else?"
-#~ msgstr "Already have a community somewhere else?"
+msgid "Already have a community somewhere else?"
+msgstr "Already have a community somewhere else?"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -5048,8 +5048,8 @@ msgstr "App blocked from activities"
 #~ msgstr "App names can say private things about you. Turn off or rename any."
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "App settings"
-#~ msgstr "App settings"
+msgid "App settings"
+msgstr "App settings"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -7613,8 +7613,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "Categories, channels, roles and their colours."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-#~ msgstr "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+msgstr "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -8911,8 +8911,8 @@ msgid "Client secret"
 msgstr "Client secret"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Client settings"
-#~ msgstr "Client settings"
+msgid "Client settings"
+msgstr "Client settings"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -11730,8 +11730,8 @@ msgid "Design"
 msgstr "Design"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-#~ msgstr "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+msgstr "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11758,8 +11758,8 @@ msgid "Design the lobby"
 msgstr "Design the lobby"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-#~ msgstr "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+msgstr "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11927,8 +11927,8 @@ msgid "Device (optional)"
 msgstr "Device (optional)"
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Device is offline"
-#~ msgstr "Device is offline"
+msgid "Device is offline"
+msgstr "Device is offline"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -14384,8 +14384,8 @@ msgid "First in line"
 msgstr "First in line"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-#~ msgid "First message"
-#~ msgstr "First message"
+msgid "First message"
+msgstr "First message"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -16222,8 +16222,8 @@ msgid "Help"
 msgstr "Help"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Help & safety"
-#~ msgstr "Help & safety"
+msgid "Help & safety"
+msgstr "Help & safety"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -20929,8 +20929,8 @@ msgid "Messages, members, bots, emoji and files."
 msgstr "Messages, members, bots, emoji and files."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-#~ msgstr "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+msgstr "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -24495,8 +24495,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "One press turns the call's sound off, the next on."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "One press turns the call's sound off, the next turns it back on."
-#~ msgstr "One press turns the call's sound off, the next turns it back on."
+msgid "One press turns the call's sound off, the next turns it back on."
+msgstr "One press turns the call's sound off, the next turns it back on."
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -25650,8 +25650,8 @@ msgid "Others hear you while you hold it."
 msgstr "Others hear you while you hold it."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-#~ msgstr "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+msgstr "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -28059,8 +28059,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Questions when opening (optional)"
-#~ msgstr "Questions when opening (optional)"
+msgid "Questions when opening (optional)"
+msgstr "Questions when opening (optional)"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -28477,8 +28477,8 @@ msgstr "Recommended"
 #~ msgstr "Recommended: 960 × 540 px (16:9). Up to {0}. Edges may be cropped above the channel list; keep important details in the center."
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Reconnect now"
-#~ msgstr "Reconnect now"
+msgid "Reconnect now"
+msgstr "Reconnect now"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -29331,8 +29331,8 @@ msgid "Remove this kind"
 msgstr "Remove this kind"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Remove this question"
-#~ msgstr "Remove this question"
+msgid "Remove this question"
+msgstr "Remove this question"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -32452,8 +32452,8 @@ msgid "Services"
 msgstr "Services"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Sessions"
-#~ msgstr "Sessions"
+msgid "Sessions"
+msgstr "Sessions"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -33128,8 +33128,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "Shows the site you choose, never the page or its title."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-#~ msgstr "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+msgstr "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -33911,13 +33911,13 @@ msgstr "Square"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-#~ msgid "Square, 512 × 512 px, up to {0}."
-#~ msgstr "Square, 512 × 512 px, up to {0}."
+msgid "Square, 512 × 512 px, up to {0}."
+msgstr "Square, 512 × 512 px, up to {0}."
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-#~ msgid "Square, up to {0}"
-#~ msgstr "Square, up to {0}"
+msgid "Square, up to {0}"
+msgstr "Square, up to {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -34604,8 +34604,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Subscriptions"
-#~ msgstr "Subscriptions"
+msgid "Subscriptions"
+msgstr "Subscriptions"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -35832,8 +35832,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "The admin panel could not be reached. Try again."
 
 #: src/interface/admin/Admin.tsx
-#~ msgid "The admin panel is for the Zrzur Team only."
-#~ msgstr "The admin panel is for the Zrzur Team only."
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "The admin panel is for the Zrzur Team only."
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -37985,8 +37985,8 @@ msgid "This is not valid JSON."
 msgstr "This is not valid JSON."
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "This is taking longer than usual."
-#~ msgstr "This is taking longer than usual."
+msgid "This is taking longer than usual."
+msgstr "This is taking longer than usual."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -38323,8 +38323,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "This server asks you to verify your email address before you talk here."
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-#~ msgid "This server can't have a custom link yet"
-#~ msgstr "This server can't have a custom link yet"
+msgid "This server can't have a custom link yet"
+msgstr "This server can't have a custom link yet"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -39385,8 +39385,8 @@ msgstr "Tries Zrzur features before everyone else."
 #~ msgstr "Tropical Leaves"
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "Troubleshooting"
-#~ msgstr "Troubleshooting"
+msgid "Troubleshooting"
+msgstr "Troubleshooting"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -42094,8 +42094,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "What is it, and why does it fit this program?"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "What is your in-game name?"
-#~ msgstr "What is your in-game name?"
+msgid "What is your in-game name?"
+msgstr "What is your in-game name?"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -43068,8 +43068,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Without an end time it ends 12 hours after it starts, or when a manager ends it."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-#~ msgid "Without category"
-#~ msgstr "Without category"
+msgid "Without category"
+msgstr "Without category"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -43974,8 +43974,8 @@ msgid "You joined voice from another tab or device."
 msgstr "You joined voice from another tab or device."
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "You may be experiencing connection issues."
-#~ msgstr "You may be experiencing connection issues."
+msgid "You may be experiencing connection issues."
+msgstr "You may be experiencing connection issues."
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -45013,8 +45013,8 @@ msgid "Your server is under review"
 msgstr "Your server is under review"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-#~ msgstr "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+msgstr "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -45245,8 +45245,8 @@ msgstr "Zrzur badges"
 #~ msgstr "Zrzur Blue Light"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-#~ msgstr "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+msgstr "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #~ msgid "Zrzur can now also show game pictures and up to 60 of your latest achievements with the day you unlocked them (no time of day). The unlock days show when you played. Nothing new shows until you agree."
@@ -45354,8 +45354,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-#~ msgstr "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+msgstr "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -45395,8 +45395,8 @@ msgstr "Zrzur is reconnecting…"
 #~ msgstr "Zrzur keeps only a fingerprint of it, so it can't be shown again. Reset it to get a new one."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-#~ msgstr "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+msgstr "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -45457,8 +45457,8 @@ msgid "Zrzur Plus, one year"
 msgstr "Zrzur Plus, one year"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-#~ msgstr "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+msgstr "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -45578,3 +45578,62 @@ msgstr "zrzur.cc/{0} is already taken. Pick another name."
 #: src/interface/designs/FrameGuide.tsx
 #~ msgid "Zrzur's own pixel frames are drawn at 4 px on tall windows, 3 px below 1080 px and 2 px below 640 px and on phones. At 4 px they reach 96 px above the card, 72 px below and 56 px beside it."
 #~ msgstr "Zrzur's own pixel frames are drawn at 4 px on tall windows, 3 px below 1080 px and 2 px below 640 px and on phones. At 4 px they reach 96 px above the card, 72 px below and 56 px beside it."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "Larger logos with Feather"
+
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "This picture is {0}. A team logo can be at most {1}."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "This picture is too large for a team logo."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "This picture is too large. A team logo can be at most {0}."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+msgstr "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
+msgstr "{0, plural, one {Up to # game.} other {Up to # games.}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+msgstr "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+msgstr "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+msgstr "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: limits().members
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1, plural, one {# member} other {# members}}"
+msgstr "{0} of {1, plural, one {# member} other {# members}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+msgstr "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"

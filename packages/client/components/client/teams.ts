@@ -83,6 +83,11 @@ export type TeamLimits = {
   tag_colour: boolean;
   animated_logo: boolean;
   featured: boolean;
+  /**
+   * The largest logo in bytes (`team_logo_size`; 0 = no limit beyond the
+   * upload limit). Undefined when the server did not say.
+   */
+  logo_size?: number;
 };
 
 export type Team = {
@@ -225,11 +230,71 @@ export function teamLimits(
     tag_colour: banner,
     animated_logo: flag("team_animated_logo"),
     featured: flag("team_featured"),
+    logo_size: count("team_logo_size"),
   };
   const known = Object.fromEntries(
     Object.entries(read).filter(([, value]) => value !== undefined),
   ) as Partial<TeamLimits>;
   return { ...base, ...known, ...(team?.limits ?? {}) };
+}
+
+/**
+ * The free logo size (proposal 0008, Limits: "at most 1 MB"), used only
+ * before a team exists: a new team has no perks yet to say it
+ */
+export const FREE_LOGO_SIZE = 1_048_576;
+
+/**
+ * The largest logo a captain may pick, in bytes; undefined when nothing
+ * is known (the server still checks). A team's own `team_logo_size` wins;
+ * a team being created without Plus takes the free size.
+ */
+export function logoLimit(
+  team: Pick<Team, "limits" | "plus" | "perks"> | undefined,
+  captainPlus?: boolean,
+): number | undefined {
+  const size = teamLimits(team, captainPlus).logo_size;
+  if (size !== undefined) return size > 0 ? size : undefined;
+  return !team && !captainPlus ? FREE_LOGO_SIZE : undefined;
+}
+
+/** Whether a picked logo is too large for the limit */
+export const logoTooLarge = (file: { size: number }, max?: number) =>
+  max !== undefined && max > 0 && file.size > max;
+
+/**
+ * A size in megabytes as people read it: 1 MiB is "1 MB", 2,500,000 bytes
+ * "2.5 MB"; under a megabyte in KB. Western digits, the reader's separator.
+ */
+export function sizeLabel(bytes: number, locale?: string) {
+  const format = (value: number) =>
+    new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 1,
+      numberingSystem: "latn",
+    }).format(value);
+  const MIB = 1_048_576;
+  if (bytes >= 1_000_000)
+    return `${format(bytes % MIB === 0 ? bytes / MIB : bytes / 1_000_000)} MB`;
+  return `${format(Math.max(1, Math.round(bytes / 1000)))} KB`;
+}
+
+/**
+ * `TeamLogoTooLarge {max, plus_max?}`: the server refused the logo;
+ * `plusMax` is set when Plus would allow a larger one (0 = no limit)
+ */
+export function logoRefusal(
+  error: unknown,
+): { max?: number; plusMax?: number } | undefined {
+  const value = error as {
+    type?: string;
+    max?: unknown;
+    plus_max?: unknown;
+  } | null;
+  if (value?.type !== "TeamLogoTooLarge") return undefined;
+  return {
+    max: typeof value.max === "number" ? value.max : undefined,
+    plusMax: typeof value.plus_max === "number" ? value.plus_max : undefined,
+  };
 }
 
 /** Whether the captain's Plus counts for the team now */

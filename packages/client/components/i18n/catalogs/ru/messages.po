@@ -946,8 +946,8 @@ msgstr "Сыграно матчей: {0} из {1}"
 #. placeholder {0}: labels.number(members().length)
 #. placeholder {1}: labels.number(limits().members)
 #: components/app/interface/teams/TeamPage.tsx
-msgid "{0} of {1} members"
-msgstr "{0} из {1} участников"
+#~ msgid "{0} of {1} members"
+#~ msgstr "{0} из {1} участников"
 
 #. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
 #. placeholder {1}: num(a.live_checks.length)
@@ -2571,8 +2571,8 @@ msgstr "Панель — это сообщение вашего оформлен
 
 #. placeholder {0}: TEAM_LIMITS.teamsPerUser
 #: components/app/interface/teams/MyTeams.tsx
-msgid "A person can be in up to {0} teams."
-msgstr "Человек может состоять не более чем в {0} командах."
+#~ msgid "A person can be in up to {0} teams."
+#~ msgstr "Человек может состоять не более чем в {0} командах."
 
 #: components/app/interface/settings/user/badges/ProgramChecklist.tsx
 msgid "a person checks it"
@@ -38804,8 +38804,8 @@ msgstr "До {0}"
 
 #. placeholder {0}: TEAM_LIMITS.games
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Up to {0} games."
-msgstr "До {0} игр."
+#~ msgid "Up to {0} games."
+#~ msgstr "До {0} игр."
 
 #. placeholder {0}: megabytes()
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
@@ -38820,13 +38820,13 @@ msgstr "До {0} МБ"
 #. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
 #: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0} members and {1} co-captains with Feather"
-msgstr "До {0} участников и {1} сокапитанов с Feather"
+#~ msgid "Up to {0} members and {1} co-captains with Feather"
+#~ msgstr "До {0} участников и {1} сокапитанов с Feather"
 
 #. placeholder {0}: PLUS_TEAM_LIMITS.questions
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Up to {0} questions with Feather"
-msgstr "До {0} вопросов с Feather"
+#~ msgid "Up to {0} questions with Feather"
+#~ msgstr "До {0} вопросов с Feather"
 
 #. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {0}: answer()!.max_active_plus
@@ -41931,8 +41931,8 @@ msgstr "У вас тайм-аут. Самое время сделать пере
 
 #. placeholder {0}: TEAM_LIMITS.teamsPerUser
 #: components/app/interface/teams/TeamForm.tsx
-msgid "You become the captain. A person can be in up to {0} teams."
-msgstr "Вы станете капитаном. Человек может состоять не более чем в {0} командах."
+#~ msgid "You become the captain. A person can be in up to {0} teams."
+#~ msgstr "Вы станете капитаном. Человек может состоять не более чем в {0} командах."
 
 #: components/i18n/errors.tsx
 msgid "You can add up to {max} files to one message."
@@ -42288,8 +42288,8 @@ msgstr "От людей, которых вы игнорируете, не при
 
 #. placeholder {0}: pending.length
 #: components/app/interface/teams/TeamInviteNotices.tsx
-msgid "You have {0} team invites."
-msgstr "У вас приглашений в команды: {0}."
+#~ msgid "You have {0} team invites."
+#~ msgstr "У вас приглашений в команды: {0}."
 
 #: components/i18n/errors.tsx
 msgid "You have {max} friends, the most one person can have. Remove a friend first."
@@ -43900,3 +43900,62 @@ msgstr "zrzur.cc/{0} уже занято. Выберите другое имя."
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "Логотипы крупнее с Feather"
+
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "Размер этого изображения {0}. Логотип команды может быть не больше {1}."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "Это изображение слишком большое для логотипа команды."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "Это изображение слишком большое. Логотип команды может быть не больше {0}."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+msgstr "{0, plural, one {Человек может состоять не более чем в # команде.} few {Человек может состоять не более чем в # командах.} many {Человек может состоять не более чем в # командах.} other {Человек может состоять не более чем в # команды.}}"
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
+msgstr "{0, plural, one {До # игры.} few {До # игр.} many {До # игр.} other {До # игры.}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+msgstr "{0, plural, one {До # вопроса с Feather} few {До # вопросов с Feather} many {До # вопросов с Feather} other {До # вопроса с Feather}}"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+msgstr "{0, plural, one {Вы станете капитаном. Человек может состоять не более чем в # команде.} few {Вы станете капитаном. Человек может состоять не более чем в # командах.} many {Вы станете капитаном. Человек может состоять не более чем в # командах.} other {Вы станете капитаном. Человек может состоять не более чем в # команды.}}"
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+msgstr "{0, plural, one {У вас # приглашение в команду.} few {У вас # приглашения в команды.} many {У вас # приглашений в команды.} other {У вас # приглашения в команды.}}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: limits().members
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1, plural, one {# member} other {# members}}"
+msgstr "{0} из {1, plural, one {# участника} few {# участников} many {# участников} other {# участника}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+msgstr "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с Feather"

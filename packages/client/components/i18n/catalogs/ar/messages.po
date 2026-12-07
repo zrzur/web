@@ -865,8 +865,8 @@ msgid "{0} more for Level {1}"
 msgstr "باقي {0} للوصول إلى المستوى {1}"
 
 #: components/app/interface/settings/user/Account.tsx
-#~ msgid "{0} more signed in. Only the open one gets notifications."
-#~ msgstr "{0} حساب آخر مسجَّل الدخول. الحساب المفتوح وحده يتلقى الإشعارات."
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "{0} حساب آخر مسجَّل الدخول. الحساب المفتوح وحده يتلقى الإشعارات."
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -1074,8 +1074,8 @@ msgstr "{0} من {1} بالانتظار."
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-#~ msgid "{0} of {MAX_FIELDS} fields"
-#~ msgstr "{0} من {MAX_FIELDS} حقول"
+msgid "{0} of {MAX_FIELDS} fields"
+msgstr "{0} من {MAX_FIELDS} حقول"
 
 #. placeholder {0}: chosen().length
 #: components/app/interface/settings/user/profile/ProfileExtras.tsx
@@ -2419,8 +2419,8 @@ msgstr "أرسل إليك صديق رابطًا؟ الصقه هنا."
 #~ msgstr "مجرّة من حولك."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-#~ msgstr "اللعبة التي تعمل بصلاحيات المسؤول تحجب مفاتيحها عن التطبيقات الأخرى؛ شغّل زرزور بصلاحيات المسؤول أيضًا لتعمل مفاتيحك فيها."
+msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+msgstr "اللعبة التي تعمل بصلاحيات المسؤول تحجب مفاتيحها عن التطبيقات الأخرى؛ شغّل زرزور بصلاحيات المسؤول أيضًا لتعمل مفاتيحك فيها."
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2527,8 +2527,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "تحتوي الرسالة على قائمة واحدة لإجراءات التذكرة."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "A message holds one menu."
-#~ msgstr "الرسالة تحمل قائمة واحدة فقط."
+msgid "A message holds one menu."
+msgstr "الرسالة تحمل قائمة واحدة فقط."
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -2539,8 +2539,8 @@ msgid "A message to everyone goes out as an announcement, in every language, fro
 msgstr "الرسالة إلى الجميع تُرسل إعلانًا بكل اللغات من صفحة الإعلانات."
 
 #: src/interface/admin/officialView.tsx
-#~ msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
-#~ msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
@@ -3463,8 +3463,8 @@ msgid "Add a button"
 msgstr "إضافة زر"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "Add a button or a menu that opens a ticket."
-#~ msgstr "أضف زرًا أو قائمة تفتح تذكرة."
+msgid "Add a button or a menu that opens a ticket."
+msgstr "أضف زرًا أو قائمة تفتح تذكرة."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -4474,8 +4474,8 @@ msgid "Already has an account"
 msgstr "لديه حساب بالفعل"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Already have a community somewhere else?"
-#~ msgstr "لديك مجتمع في مكان آخر؟"
+msgid "Already have a community somewhere else?"
+msgstr "لديك مجتمع في مكان آخر؟"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -5070,8 +5070,8 @@ msgstr "حُظر التطبيق من الأنشطة"
 #~ msgstr "قد تكشف أسماء التطبيقات أمورًا خاصة عنك. أوقف أيًّا منها أو غيّر اسمه."
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "App settings"
-#~ msgstr "إعدادات التطبيق"
+msgid "App settings"
+msgstr "إعدادات التطبيق"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -7644,8 +7644,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "الفئات والقنوات والأدوار وألوانها."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-#~ msgstr "الفئات والقنوات النصية والصوتية ووصفها وترتيبها، والأدوار وألوانها. الصلاحيات بأقرب ما يطابقها في زرزور."
+msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+msgstr "الفئات والقنوات النصية والصوتية ووصفها وترتيبها، والأدوار وألوانها. الصلاحيات بأقرب ما يطابقها في زرزور."
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -8942,8 +8942,8 @@ msgid "Client secret"
 msgstr "المفتاح السري للعميل (Client secret)"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Client settings"
-#~ msgstr "إعدادات التطبيق"
+msgid "Client settings"
+msgstr "إعدادات التطبيق"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -11761,8 +11761,8 @@ msgid "Design"
 msgstr "التصميم"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-#~ msgstr "صمّم كل رسالة يكتبها السيرفر في التذكرة: عند فتحها، وما عبّأه العضو، وعندما يذكّره الفريق، وعند إغلاقها."
+msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+msgstr "صمّم كل رسالة يكتبها السيرفر في التذكرة: عند فتحها، وما عبّأه العضو، وعندما يذكّره الفريق، وعند إغلاقها."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11789,8 +11789,8 @@ msgid "Design the lobby"
 msgstr "صمّم الردهة"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-#~ msgstr "صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات."
+msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+msgstr "صمّم ما يكتبه السيرفر عند فتح تذكرة. بدون تصميم تُستخدم الرسالة العادية من الإعدادات."
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11958,8 +11958,8 @@ msgid "Device (optional)"
 msgstr "الجهاز (اختياري)"
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Device is offline"
-#~ msgstr "الجهاز غير متصل"
+msgid "Device is offline"
+msgstr "الجهاز غير متصل"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -14422,8 +14422,8 @@ msgid "First in line"
 msgstr "في أول الدور"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-#~ msgid "First message"
-#~ msgstr "أول رسالة"
+msgid "First message"
+msgstr "أول رسالة"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -16266,8 +16266,8 @@ msgid "Help"
 msgstr "المساعدة"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Help & safety"
-#~ msgstr "المساعدة والأمان"
+msgid "Help & safety"
+msgstr "المساعدة والأمان"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -20980,16 +20980,16 @@ msgid "Messages, images, GIFs and links"
 msgstr "رسائل وصور وصور متحركة وروابط"
 
 #: src/interface/admin
-#~ msgid "Messages, last 30 days"
-#~ msgstr "الرسائل، آخر 30 يومًا"
+msgid "Messages, last 30 days"
+msgstr "الرسائل، آخر 30 يومًا"
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji and files."
 msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-#~ msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات والرسائل المثبّتة. قنوات المنتدى والإعلانات والمنصّة ليست ضمن القالب."
+msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+msgstr "الرسائل والأعضاء والبوتات والإيموجي والملفات والرسائل المثبّتة. قنوات المنتدى والإعلانات والمنصّة ليست ضمن القالب."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -22034,8 +22034,8 @@ msgid "New accounts"
 msgstr "حسابات جديدة"
 
 #: src/interface/admin
-#~ msgid "New accounts, last 30 days"
-#~ msgstr "الحسابات الجديدة، آخر 30 يومًا"
+msgid "New accounts, last 30 days"
+msgstr "الحسابات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "New address"
@@ -22261,8 +22261,8 @@ msgid "New servers"
 msgstr "سيرفرات جديدة"
 
 #: src/interface/admin
-#~ msgid "New servers, last 30 days"
-#~ msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+msgid "New servers, last 30 days"
+msgstr "السيرفرات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 #: src/interface/lobby/Lobby.tsx
@@ -24566,8 +24566,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "ضغطة تُطفئ صوت المكالمة، والتالية تعيده."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "One press turns the call's sound off, the next turns it back on."
-#~ msgstr "ضغطة توقف صوت المكالمة، والضغطة التالية تعيده."
+msgid "One press turns the call's sound off, the next turns it back on."
+msgstr "ضغطة توقف صوت المكالمة، والضغطة التالية تعيده."
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -25741,8 +25741,8 @@ msgid "Others hear you while you hold it."
 msgstr "يسمعك الآخرون ما دمت تضغط عليه."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-#~ msgstr "يسمعك الآخرون ما دمت تضغطه. إن لم تختر مفتاحًا هنا يُستخدم مفتاح «اضغط للتحدث»."
+msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+msgstr "يسمعك الآخرون ما دمت تضغطه. إن لم تختر مفتاحًا هنا يُستخدم مفتاح «اضغط للتحدث»."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -28150,8 +28150,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "أسئلة يجيب عنها اللاعبون عند التسجيل، مثل الاسم داخل اللعبة أو التصنيف. يرى المنظمون والحكام الإجابات."
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Questions when opening (optional)"
-#~ msgstr "أسئلة عند الفتح (اختياري)"
+msgid "Questions when opening (optional)"
+msgstr "أسئلة عند الفتح (اختياري)"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -28568,8 +28568,8 @@ msgstr "ننصح به"
 #~ msgstr "المقاس المقترح: 960 × 540 بكسل (16:9). بحد أقصى {0}. قد تُقص الأطراف فوق قائمة القنوات، فاجعل التفاصيل المهمة في المنتصف."
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Reconnect now"
-#~ msgstr "أعد الاتصال الآن"
+msgid "Reconnect now"
+msgstr "أعد الاتصال الآن"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -29428,8 +29428,8 @@ msgid "Remove this kind"
 msgstr "إزالة هذا النوع"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Remove this question"
-#~ msgstr "احذف هذا السؤال"
+msgid "Remove this question"
+msgstr "احذف هذا السؤال"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -32375,8 +32375,8 @@ msgstr "أخطاء السيرفر"
 #~ msgstr "ايقونة السيرفر"
 
 #: src/interface/admin/serversView.tsx
-#~ msgid "Server id"
-#~ msgstr "معرّف السيرفر"
+msgid "Server id"
+msgstr "معرّف السيرفر"
 
 #: components/modal/modals/ServerInfo.tsx
 msgid "Server ID"
@@ -32553,8 +32553,8 @@ msgid "Services"
 msgstr "الخدمات"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Sessions"
-#~ msgstr "الجلسات"
+msgid "Sessions"
+msgstr "الجلسات"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -33109,8 +33109,8 @@ msgid "Showing your activity now"
 msgstr "يعرض نشاطك الآن"
 
 #: src/interface/admin/manageViews.tsx
-#~ msgid "Shown"
-#~ msgstr "معروض"
+msgid "Shown"
+msgstr "معروض"
 
 #: src/interface/admin/serverParts.tsx
 msgid "Shown apart"
@@ -33133,8 +33133,8 @@ msgid "Shown by owner"
 msgstr "أظهرها صاحبها"
 
 #: src/interface/admin/manageViews.tsx
-#~ msgid "Shown for"
-#~ msgstr "يُعرض لمدة"
+msgid "Shown for"
+msgstr "يُعرض لمدة"
 
 #: src/interface/admin/announcementsView.tsx
 msgid "Shown for (days, 1 to 365)"
@@ -33237,8 +33237,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "تعرض الموقع الذي تختاره، لا الصفحة ولا عنوانها أبداً."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-#~ msgstr "يبيّن هل يسمع زرزور المفتاح ونافذة أخرى في المقدمة. يعمل خارج المكالمة أيضًا."
+msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+msgstr "يبيّن هل يسمع زرزور المفتاح ونافذة أخرى في المقدمة. يعمل خارج المكالمة أيضًا."
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -34020,13 +34020,13 @@ msgstr "مربعة"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-#~ msgid "Square, 512 × 512 px, up to {0}."
-#~ msgstr "مربعة، 512 × 512 بكسل، حتى {0}."
+msgid "Square, 512 × 512 px, up to {0}."
+msgstr "مربعة، 512 × 512 بكسل، حتى {0}."
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-#~ msgid "Square, up to {0}"
-#~ msgstr "مربعة، حتى {0}"
+msgid "Square, up to {0}"
+msgstr "مربعة، حتى {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -34713,8 +34713,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "تم التقديم. سيراجعها أحد مراجعي زرزور، وسترى النتيجة هنا."
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Subscriptions"
-#~ msgstr "الاشتراكات"
+msgid "Subscriptions"
+msgstr "الاشتراكات"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -35951,8 +35951,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "تعذّر الوصول إلى لوحة الإدارة. حاول مرة أخرى."
 
 #: src/interface/admin/Admin.tsx
-#~ msgid "The admin panel is for the Zrzur Team only."
-#~ msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "لوحة الإدارة مخصصة لفريق زرزور فقط."
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -38128,8 +38128,8 @@ msgid "This is not valid JSON."
 msgstr "هذا ليس JSON صالحًا."
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "This is taking longer than usual."
-#~ msgstr "يستغرق هذا وقتًا أطول من المعتاد."
+msgid "This is taking longer than usual."
+msgstr "يستغرق هذا وقتًا أطول من المعتاد."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -38471,8 +38471,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "يطلب هذا السيرفر تأكيد بريدك الإلكتروني قبل أن تتحدث فيه."
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-#~ msgid "This server can't have a custom link yet"
-#~ msgstr "لا يمكن لهذا السيرفر الحصول على رابط مخصص بعد"
+msgid "This server can't have a custom link yet"
+msgstr "لا يمكن لهذا السيرفر الحصول على رابط مخصص بعد"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -39537,8 +39537,8 @@ msgstr "يجرّب ميزات زرزور قبل الجميع."
 #~ msgstr "أوراق استوائية"
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "Troubleshooting"
-#~ msgstr "استكشاف الأخطاء وإصلاحها"
+msgid "Troubleshooting"
+msgstr "استكشاف الأخطاء وإصلاحها"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -42246,8 +42246,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "ما هو، ولماذا يناسب هذا البرنامج؟"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "What is your in-game name?"
-#~ msgstr "ما اسمك داخل اللعبة؟"
+msgid "What is your in-game name?"
+msgstr "ما اسمك داخل اللعبة؟"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -43220,8 +43220,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "دون وقت انتهاء، تنتهي الفعالية بعد 12 ساعة من بدئها أو حين ينهيها أحد المشرفين."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-#~ msgid "Without category"
-#~ msgstr "بلا فئة"
+msgid "Without category"
+msgstr "بلا فئة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -44126,8 +44126,8 @@ msgid "You joined voice from another tab or device."
 msgstr "انضممت إلى الصوت من علامة تبويب أخرى أو جهاز آخر."
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "You may be experiencing connection issues."
-#~ msgstr "قد تكون هناك مشكلة في اتصالك."
+msgid "You may be experiencing connection issues."
+msgstr "قد تكون هناك مشكلة في اتصالك."
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -44618,8 +44618,8 @@ msgid "Your answer"
 msgstr "إجابتك"
 
 #: src/interface/admin/ticketsView.tsx
-#~ msgid "Your answer or note"
-#~ msgstr "ردك أو ملاحظتك"
+msgid "Your answer or note"
+msgstr "ردك أو ملاحظتك"
 
 #. placeholder {0}: name()
 #: components/app/interface/channels/text/interactions/InteractionModal.tsx
@@ -45169,8 +45169,8 @@ msgid "Your server is under review"
 msgstr "سيرفرك قيد المراجعة"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-#~ msgstr "سيرفرك هو مكانك أنت وأصدقائك. ابدأ من الصفر أو اختر قالبًا جاهزًا."
+msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+msgstr "سيرفرك هو مكانك أنت وأصدقائك. ابدأ من الصفر أو اختر قالبًا جاهزًا."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -45364,8 +45364,8 @@ msgid "Zrzur (on schedule)"
 msgstr "زرزور (حسب الموعد)"
 
 #: src/interface/admin
-#~ msgid "Zrzur admin panel"
-#~ msgstr "لوحة إدارة زرزور"
+msgid "Zrzur admin panel"
+msgstr "لوحة إدارة زرزور"
 
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Zrzur also works with:"
@@ -45405,8 +45405,8 @@ msgstr "شارات زرزور"
 #~ msgstr "أزرق زرزور الفاتح"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-#~ msgstr "يبنيها زرزور من قالب سيرفر تنشئه أنت في Discord. لا يطلب زرزور كلمة مرور Discord أبدًا."
+msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+msgstr "يبنيها زرزور من قالب سيرفر تنشئه أنت في Discord. لا يطلب زرزور كلمة مرور Discord أبدًا."
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #~ msgid "Zrzur can now also show game pictures and up to 60 of your latest achievements with the day you unlocked them (no time of day). The unlock days show when you played. Nothing new shows until you agree."
@@ -45514,8 +45514,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "يسمع زرزور المفاتيح التي تختارها هنا فقط، حتى واللعبة في المقدمة. لا يُسجَّل شيء ولا يُرسَل."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-#~ msgstr "يسمع زرزور هذه المفاتيح ولعبة أو تطبيق آخر في المقدمة. وتصل كل المفاتيح إلى اللعبة كما هي."
+msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+msgstr "يسمع زرزور هذه المفاتيح ولعبة أو تطبيق آخر في المقدمة. وتصل كل المفاتيح إلى اللعبة كما هي."
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -45555,8 +45555,8 @@ msgstr "زرزور يعيد الاتصال…"
 #~ msgstr "يحتفظ زرزور ببصمته فقط، لذا لا يمكن عرضه مرة أخرى. أعد تعيينه للحصول على رمز جديد."
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-#~ msgstr "لا يحتفظ زرزور إلا بما يصير سيرفرك. لا يتغير شيء في Discord. زرزور غير تابع لـ Discord."
+msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+msgstr "لا يحتفظ زرزور إلا بما يصير سيرفرك. لا يتغير شيء في Discord. زرزور غير تابع لـ Discord."
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -45617,8 +45617,8 @@ msgid "Zrzur Plus, one year"
 msgstr "زرزور بلس، سنة كاملة"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-#~ msgstr "يستجيب زرزور فقط للمفاتيح التي تختارها هنا. لا يسجّل شيئًا ولا يرسل شيئًا."
+msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+msgstr "يستجيب زرزور فقط للمفاتيح التي تختارها هنا. لا يسجّل شيئًا ولا يرسل شيئًا."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -45738,3 +45738,62 @@ msgstr "الرابط zrzur.cc/{0} مستخدم بالفعل. اختر اسمًا
 #: src/interface/designs/FrameGuide.tsx
 #~ msgid "Zrzur's own pixel frames are drawn at 4 px on tall windows, 3 px below 1080 px and 2 px below 640 px and on phones. At 4 px they reach 96 px above the card, 72 px below and 56 px beside it."
 #~ msgstr "تُرسم إطارات زرزور البكسلية الخاصة بحجم 4 بكسل في النوافذ الطويلة، و3 بكسل إذا قل ارتفاع النافذة عن 1080 بكسل، و2 بكسل إذا قل عن 640 بكسل وعلى الهواتف. وبحجم 4 بكسل تمتد 96 بكسل فوق البطاقة، و72 بكسل تحتها، و56 بكسل على جانبيها."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "شعارات أكبر مع ريشة"
+
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "حجم هذه الصورة {0}. يمكن أن يكون شعار الفريق {1} على الأكثر."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "هذه الصورة أكبر من أن تكون شعارًا للفريق."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "هذه الصورة كبيرة جدًا. يمكن أن يكون شعار الفريق {0} على الأكثر."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+msgstr "{0, plural, zero {لا يمكن للشخص أن يكون في أي فريق.} one {يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {يمكن للشخص أن يكون في فريقين كحد أقصى.} few {يمكن للشخص أن يكون في # فرق كحد أقصى.} many {يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
+msgstr "{0, plural, zero {بلا ألعاب.} one {لعبة واحدة كحد أقصى.} two {لعبتان كحد أقصى.} few {حتى # ألعاب.} many {حتى # لعبةً.} other {حتى # لعبة.}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+msgstr "{0, plural, zero {بلا أسئلة مع ريشة} one {سؤال واحد كحد أقصى مع ريشة} two {حتى سؤالين مع ريشة} few {حتى # أسئلة مع ريشة} many {حتى # سؤالًا مع ريشة} other {حتى # سؤال مع ريشة}}"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+msgstr "{0, plural, zero {ستصبح القائد. لا يمكن للشخص أن يكون في أي فريق.} one {ستصبح القائد. يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {ستصبح القائد. يمكن للشخص أن يكون في فريقين كحد أقصى.} few {ستصبح القائد. يمكن للشخص أن يكون في # فرق كحد أقصى.} many {ستصبح القائد. يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {ستصبح القائد. يمكن للشخص أن يكون في # فريق كحد أقصى.}}"
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+msgstr "{0, plural, zero {ليس لديك دعوات إلى فرق.} one {لديك دعوة واحدة إلى فريق.} two {لديك دعوتان إلى فرق.} few {لديك # دعوات إلى فرق.} many {لديك # دعوةً إلى فرق.} other {لديك # دعوة إلى فرق.}}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: limits().members
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1, plural, one {# member} other {# members}}"
+msgstr "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة"

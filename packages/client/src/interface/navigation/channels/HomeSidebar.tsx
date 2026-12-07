@@ -42,6 +42,8 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { groupIconURL } from "@revolt/client/teamTags";
+import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
 import { SidebarBase } from "./common";
 
@@ -332,22 +334,18 @@ const HomeSidebarWide = (props: Props) => {
               itemSize={{ height: 48 }}
             >
               {(item) => (
-                <div
-                  style={{
-                    ...item.style,
-                    width: "100%",
-                    "padding-block": "3px",
-                  }}
-                >
-                  <Entry
-                    // @ts-expect-error missing type on Entry
-                    role="listitem"
-                    tabIndex={item.tabIndex}
-                    channel={item.item}
-                    active={item.item.id === props.channelId}
-                    isMobile={isMobile}
-                  />
-                </div>
+                <ConversationSlot item={item}>
+                  {(channel) => (
+                    <Entry
+                      // @ts-expect-error missing type on Entry
+                      role="listitem"
+                      tabIndex={item.tabIndex}
+                      channel={channel()}
+                      active={channel().id === props.channelId}
+                      isMobile={isMobile}
+                    />
+                  )}
+                </ConversationSlot>
               )}
             </VirtualContainer>
           </Deferred>
@@ -452,6 +450,7 @@ function Entry(
   const [local, remote] = splitProps(props, ["channel", "active", "isMobile"]);
 
   const { t } = useLingui();
+  const client = useClient();
 
   /**
    * Determine user status if present
@@ -500,7 +499,7 @@ function Entry(
               size={32}
               shape="rounded-square"
               fallback={local.channel.name}
-              src={local.channel.iconURL}
+              src={groupIconURL(client(), local.channel)}
               primaryContrast
             />
           </Match>

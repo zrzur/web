@@ -23,6 +23,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - An MVP vote after the final; the most valuable player gets a star on their profile.
 - Substitutes: up to two per team, swapped in by the captain between matches.
 - Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
+- A team logo is at most the plan's size (`team_logo_size`, 1 MB on the free plan): a larger picture is refused before it is uploaded, naming the limit, with the Feather hint when Feather allows more; the server's refusal (`TeamLogoTooLarge`) reads the same.
 
 ## [26.4.0] - 2026-12-06
 

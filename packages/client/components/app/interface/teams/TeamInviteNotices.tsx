@@ -1,5 +1,6 @@
 import { onCleanup, onMount } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 
 import { useClient } from "@revolt/client";
@@ -117,7 +118,10 @@ export function TeamInviteNotices() {
         void tell(pending[0]);
       } else if (pending.length > 1)
         snackbar.show({
-          message: t`You have ${pending.length} team invites.`,
+          message: t`${plural(pending.length, {
+            one: "You have # team invite.",
+            other: "You have # team invites.",
+          })}`,
           action: t`View invites`,
           onAction: () => navigate("/teams"),
           closeable: true,
