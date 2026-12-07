@@ -1605,9 +1605,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/settings/server/ServerApps.dom.test.tsx",
+      "sha256": "5f41b8d9c7486816767208982f5ff157c45e623681f65c5313815b5d29ab1ee8",
+      "bytes": 4201,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/app/interface/settings/server/ServerApps.tsx",
-      "sha256": "e8e651fb581aab0ea62fd391ab89ab137df3aaf4baeb61ada096ecf9357d1c7f",
-      "bytes": 4529,
+      "sha256": "3d8579192454ed0170ee132fe2d086fd3fc859088c371b55f6b7500ba5366cf9",
+      "bytes": 5184,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1684,8 +1690,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/apps/RulesEditor.tsx",
-      "sha256": "1a5bfc932ed62e4ef2d4f429ce1e8d24acf98dd14c15d2d256bff51b3f057229",
-      "bytes": 9391,
+      "sha256": "4275e26ef3ab85051b93f2bb633db27a9cffd6ead934a14424feade61799d0b6",
+      "bytes": 10757,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1918,9 +1924,15 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/members/fetchMemberPage.ts",
-      "sha256": "aa9cf179b5a1f40473d89f145a1d4e2f5d4fef384a7895c5f913c098a90d7245",
-      "bytes": 1636,
+      "sha256": "4d4ceb969a6c6ab71ec1e50c1c0248a6e7664f178dc60902e7b084cfe9a570f0",
+      "bytes": 3226,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/server/members/fetchServerBots.test.ts",
+      "sha256": "617c65983742a129e35595101f75cb8f68916b26fd5b82a6e86d1fdaea1a9d08",
+      "bytes": 2821,
+      "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/settings/server/members/memberPages.test.ts",
@@ -2104,8 +2116,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/tickets/TicketRules.tsx",
-      "sha256": "d56f698157c1b0b62afba334a46be16dd03e2c24920aa1d5961871fe82790c10",
-      "bytes": 14589,
+      "sha256": "081c61ff800859b96178ea6634611c71d391a167791e7299574c0c415674a3f7",
+      "bytes": 14533,
       "category": "product-source-or-build-manifest"
     },
     {
