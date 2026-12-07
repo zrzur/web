@@ -347,7 +347,6 @@ function Review(props: { server: Server; focus?: string }) {
           <ListDivider />
           {tabsEl()}
           <ListSpacer />
-          {formFilter()}
         </Show>
       </Header>
       <Show when={!props.focus && phone()}>
@@ -357,6 +356,11 @@ function Review(props: { server: Server; focus?: string }) {
         </ListPhoneFilters>
       </Show>
       <Body>
+        {/* the form filter over the list, so the tabs keep the header to
+            themselves and "All" is never cut off (owner, 2026-12-08) */}
+        <Show when={!props.focus && !phone() && forms().length > 1}>
+          <Toolbar>{formFilter()}</Toolbar>
+        </Show>
         <Switch>
           <Match when={formsState() === "loading"}>
             <Rows
@@ -574,6 +578,14 @@ const BackLink = styled("a", {
       outlineOffset: "2px",
     },
     _phone: { minHeight: "44px" },
+  },
+});
+
+const Toolbar = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "flex-end",
+    marginBlockEnd: "-12px",
   },
 });
 

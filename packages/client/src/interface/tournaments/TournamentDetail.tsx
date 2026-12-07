@@ -442,10 +442,12 @@ export function TournamentDetail(props: {
                     <HeroText>
                       <HeroTop>
                         <GameName dir="auto">{gameName(value())}</GameName>
-                        <StatusChip
-                          status={value().status}
-                          label={labels.status(value().status)}
-                        />
+                        <Show when={value().status === "Running"}>
+                          <StatusChip
+                            status={value().status}
+                            label={labels.status(value().status)}
+                          />
+                        </Show>
                         <CommentaryBadge tournament={value()} />
                       </HeroTop>
                       <h2>
@@ -455,106 +457,106 @@ export function TournamentDetail(props: {
                     </HeroText>
                   </HeroBody>
 
-                  <Stats>
+                  <Stats data-testid="tournament-stats">
                     <Stat>
-                      <StatIcon>
-                        <Icon name="calendar" size={18} />
-                      </StatIcon>
-                      <StatText>
-                        <span>{t`Starts`}</span>
-                        <strong>{labels.when(value().starts_at, true)}</strong>
-                        <small data-testid="tournament-zone">
-                          <Show
-                            when={
-                              !playingNow() &&
-                              new Date(value().starts_at).getTime() > now()
-                            }
-                            fallback={labels.zone()}
-                          >
-                            {t`Starts in ${labels.countdown(new Date(value().starts_at).getTime() - now())}`}
-                          </Show>
-                        </small>
-                      </StatText>
+                      <StatHead>
+                        <StatIcon>
+                          <Icon name="calendar" size={16} />
+                        </StatIcon>
+                        {t`Starts`}
+                      </StatHead>
+                      <strong>{labels.day(value().starts_at)}</strong>
+                      <small>
+                        {labels.time(value().starts_at)} · {labels.zone()}
+                      </small>
+                      <Show
+                        when={
+                          !playingNow() &&
+                          new Date(value().starts_at).getTime() > now()
+                        }
+                      >
+                        <em data-testid="tournament-zone">
+                          {t`Starts in ${labels.countdown(new Date(value().starts_at).getTime() - now())}`}
+                        </em>
+                      </Show>
                     </Stat>
                     <Stat>
-                      <StatIcon>
-                        <Icon name="users-three" size={18} />
-                      </StatIcon>
-                      <StatText>
-                        <span>{t`Places`}</span>
-                        <strong data-testid="tournament-places">
-                          {taken() !== undefined
-                            ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
-                            : labels.number(value().max_participants)}
-                          <Show when={waiting()}>
-                            {" · "}
-                            {plural(waiting(), {
-                              one: "# waiting",
-                              other: "# waiting",
-                            })}
-                          </Show>
-                        </strong>
-                        <Fill aria-hidden="true">
-                          <i
-                            style={{
-                              width: `${Math.min(100, Math.round(((taken() ?? 0) / Math.max(1, value().max_participants)) * 100))}%`,
-                            }}
-                          />
-                        </Fill>
-                      </StatText>
-                    </Stat>
-                    <Stat>
-                      <StatIcon>
-                        <FormatGlyph format={value().format} />
-                      </StatIcon>
-                      <StatText>
-                        <span>{t`Format`}</span>
-                        <strong>{labels.format(value().format)}</strong>
+                      <StatHead>
+                        <StatIcon>
+                          <Icon name="users-three" size={16} />
+                        </StatIcon>
+                        {t`Places`}
+                      </StatHead>
+                      <strong data-testid="tournament-places">
+                        {taken() !== undefined
+                          ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
+                          : labels.number(value().max_participants)}
+                      </strong>
+                      <Fill aria-hidden="true">
+                        <i
+                          style={{
+                            width: `${Math.min(100, Math.round(((taken() ?? 0) / Math.max(1, value().max_participants)) * 100))}%`,
+                          }}
+                        />
+                      </Fill>
+                      <Show when={waiting()}>
                         <small>
-                          {value().team_size > 1
-                            ? t`Teams of ${value().team_size}`
-                            : t`Solo`}
+                          {plural(waiting(), {
+                            one: "# waiting",
+                            other: "# waiting",
+                          })}
                         </small>
-                      </StatText>
+                      </Show>
+                    </Stat>
+                    <Stat>
+                      <StatHead>
+                        <StatIcon>
+                          <FormatGlyph format={value().format} />
+                        </StatIcon>
+                        {t`Format`}
+                      </StatHead>
+                      <strong>{labels.format(value().format)}</strong>
+                      <small>
+                        {value().team_size > 1
+                          ? t`Teams of ${value().team_size}`
+                          : t`Solo`}
+                      </small>
                     </Stat>
                     <Show
                       when={value().prize}
                       fallback={
                         <Stat>
-                          <StatIcon>
-                            <Icon name="game-controller" size={18} />
-                          </StatIcon>
-                          <StatText>
-                            <span>{t`Matches`}</span>
-                            <strong>
-                              {t`Best of ${value().best_of.default}`}
-                            </strong>
-                            <Show
-                              when={
-                                value().best_of.final &&
-                                hasFinal(value().format) &&
-                                value().best_of.final !==
-                                  value().best_of.default
-                              }
-                            >
-                              <small>
-                                {t`Final: best of ${value().best_of.final!}`}
-                              </small>
-                            </Show>
-                          </StatText>
+                          <StatHead>
+                            <StatIcon>
+                              <Icon name="game-controller" size={16} />
+                            </StatIcon>
+                            {t`Matches`}
+                          </StatHead>
+                          <strong>{t`Best of ${value().best_of.default}`}</strong>
+                          <Show
+                            when={
+                              value().best_of.final &&
+                              hasFinal(value().format) &&
+                              value().best_of.final !== value().best_of.default
+                            }
+                          >
+                            <small>
+                              {t`Final: best of ${value().best_of.final!}`}
+                            </small>
+                          </Show>
                         </Stat>
                       }
                     >
                       <Stat data-prize="">
-                        <StatIcon>
-                          <Icon name="trophy" size={18} />
-                        </StatIcon>
-                        <StatText>
-                          <span>{t`Prize`}</span>
-                          <strong>
-                            <bdi>{value().prize}</bdi>
-                          </strong>
-                        </StatText>
+                        <StatHead>
+                          <StatIcon>
+                            <Icon name="trophy" size={16} />
+                          </StatIcon>
+                          {t`Prize`}
+                        </StatHead>
+                        <strong>
+                          <bdi>{value().prize}</bdi>
+                        </strong>
                       </Stat>
                     </Show>
                   </Stats>
@@ -945,81 +947,99 @@ const HeroFacts = styled(Facts, {
   },
 });
 
-/** The four numbers that matter, as tiles under the name */
+/**
+ * The four numbers that matter, in one strip under the name: four cells
+ * divided by hairlines, each a small heading (icon and word), the value and
+ * a line under it (owner, 2026-12-08: the separate tiles did not look right)
+ */
 const Stats = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-    gap: "10px",
-    padding: "0 24px 20px",
+    margin: "0 24px 20px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    background: "color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent)",
+    "& > div + div": {
+      borderInlineStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    },
     "@media (max-width: 1100px)": {
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+      "& > div:nth-child(3)": { borderInlineStart: "none" },
+      "& > div:nth-child(n + 3)": {
+        borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      },
     },
-    _phone: { padding: "0 16px 16px", gap: "8px" },
+    _phone: { margin: "0 16px 16px" },
   },
 });
 
 const Stat = styled("div", {
   base: {
     display: "flex",
+    flexDirection: "column",
     alignItems: "flex-start",
-    gap: "12px",
+    gap: "4px",
     minWidth: 0,
-    padding: "14px",
-    borderRadius: "var(--z-shape-inner, 12px)",
-    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
-    background: "var(--z-field-bg, var(--z-bg-input))",
-    // phones: the icon above the words, so a date keeps the whole width
-    _phone: { flexDirection: "column", padding: "12px", gap: "8px" },
+    padding: "14px 16px 16px",
+    _phone: { padding: "12px" },
+    "& > strong": {
+      marginTop: "6px",
+      maxWidth: "100%",
+      fontSize: "16px",
+      lineHeight: "24px",
+      fontWeight: 700,
+      color: "var(--z-fg-primary)",
+      overflowWrap: "anywhere",
+      fontVariantNumeric: "tabular-nums",
+    },
+    "& > small": {
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "var(--z-fg-secondary)",
+      fontVariantNumeric: "tabular-nums",
+    },
+    // the countdown: the one line in colour, it is what people look for
+    "& > em": {
+      marginTop: "2px",
+      fontStyle: "normal",
+      fontSize: "12px",
+      lineHeight: "16px",
+      fontWeight: 600,
+      color: "var(--z-accent-text, #FF7AA8)",
+      fontVariantNumeric: "tabular-nums",
+    },
+  },
+});
+
+/** The cell's heading: the icon in its tile and the word */
+const StatHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "12px",
+    lineHeight: "16px",
+    fontWeight: 600,
+    color: "var(--z-fg-muted)",
   },
 });
 
 const StatIcon = styled("span", {
   base: {
     flex: "none",
-    width: "36px",
-    height: "36px",
+    width: "28px",
+    height: "28px",
     display: "grid",
     placeItems: "center",
-    borderRadius: "var(--z-shape-control, 10px)",
+    borderRadius: "var(--z-radius-sm, 8px)",
     background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    boxShadow:
-      "inset 0 1px 0 color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "currentColor",
-    "& svg": { width: "20px", height: "20px" },
+    "& > svg": { width: "18px", height: "18px" },
     "[data-prize] &": {
       color: "var(--z-premium, #F5C04A)",
-      background: "color-mix(in srgb, var(--z-premium, #F5C04A) 12%, transparent)",
-    },
-  },
-});
-
-const StatText = styled("div", {
-  base: {
-    flex: 1,
-    minWidth: 0,
-    display: "flex",
-    flexDirection: "column",
-    gap: "2px",
-    "& > span": {
-      fontSize: "12px",
-      lineHeight: "16px",
-      fontWeight: 600,
-      color: "var(--z-fg-muted)",
-    },
-    "& > strong": {
-      fontSize: "15px",
-      lineHeight: "20px",
-      fontWeight: 650,
-      color: "var(--z-fg-primary)",
-      overflowWrap: "anywhere",
-    },
-    "& > small": {
-      fontSize: "12px",
-      lineHeight: "16px",
-      color: "var(--z-fg-secondary)",
-      fontVariantNumeric: "tabular-nums",
+      background: "color-mix(in srgb, var(--z-premium, #F5C04A) 14%, transparent)",
     },
   },
 });
@@ -1028,8 +1048,9 @@ const StatText = styled("div", {
 const Fill = styled("span", {
   base: {
     display: "block",
+    alignSelf: "stretch",
     height: "4px",
-    marginTop: "6px",
+    marginBlock: "4px 2px",
     borderRadius: "999px",
     background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
     overflow: "hidden",

@@ -195,6 +195,33 @@ export function useTournamentLabels() {
     );
   };
 
+  /** Only the day: "Mon, Dec 14" (the year when it is not this year) */
+  const day = (value?: Stamp | null) => {
+    const ms = stampMs(value);
+    if (Number.isNaN(ms)) return "";
+    const date = new Date(ms);
+    return new Intl.DateTimeFormat(i18n().locale, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      ...(date.getFullYear() !== new Date().getFullYear()
+        ? { year: "numeric" }
+        : {}),
+    }).format(date);
+  };
+
+  /** Only the time: "8:00 PM", on one line */
+  const time = (value?: Stamp | null) => {
+    const ms = stampMs(value);
+    if (Number.isNaN(ms)) return "";
+    return keepTimeTogether(
+      new Intl.DateTimeFormat(i18n().locale, {
+        hour: "numeric",
+        minute: "2-digit",
+      }).formatToParts(new Date(ms)),
+    );
+  };
+
   /**
    * From one moment to another, the day said once when it is the same day:
    * "Mon, Dec 7, 2:44 – 5:43 PM". A date never breaks inside itself; the
@@ -302,6 +329,8 @@ export function useTournamentLabels() {
     problem,
     vetoAction,
     when,
+    day,
+    time,
     range,
     countdown: countdownText,
     zone,

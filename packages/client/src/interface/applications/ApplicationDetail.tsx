@@ -138,6 +138,9 @@ export function ApplicationDetail(props: {
   const decision = () => (
     <Box aria-label={t`Decision`} data-testid="application-decision">
       <BoxTitle>
+        <TitleIcon>
+          <Icon name="gavel" size={16} />
+        </TitleIcon>
         <Trans>Decision</Trans>
       </BoxTitle>
       <Show
@@ -262,6 +265,9 @@ export function ApplicationDetail(props: {
           <Box aria-label={t`Votes`}>
             <BoxHead>
               <BoxTitle>
+                <TitleIcon>
+                  <Icon name="poll" size={16} />
+                </TitleIcon>
                 <Trans>Votes</Trans>
               </BoxTitle>
               <Show when={votesLocked() && belowTop(perks())}>
@@ -323,6 +329,9 @@ export function ApplicationDetail(props: {
         <Main>
           <Box aria-label={t`Answers`}>
             <BoxTitle>
+              <TitleIcon>
+                <Icon name="chat-centered-text" size={16} />
+              </TitleIcon>
               <Trans>Answers</Trans>
             </BoxTitle>
             <Answers>
@@ -351,8 +360,10 @@ export function ApplicationDetail(props: {
           <Show when={!votesLocked()}>
             <Box aria-label={t`Private notes`}>
               <BoxHead>
-                <Icon name="lock-simple" size={16} />
                 <BoxTitle>
+                  <TitleIcon>
+                    <Icon name="lock-simple" size={16} />
+                  </TitleIcon>
                   <Trans>Private notes</Trans>
                 </BoxTitle>
               </BoxHead>
@@ -531,11 +542,13 @@ const Box = styled("section", {
     flexDirection: "column",
     gap: "12px",
     minWidth: 0,
-    padding: "16px",
+    padding: "20px",
     borderRadius: "var(--z-shape-card, var(--z-box-radius))",
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
-    "&[data-hero]": { gap: "16px", padding: "20px" },
+    boxShadow: "var(--z-card-lift)",
+    "&[data-hero]": { gap: "16px" },
+    _phone: { padding: "16px" },
   },
 });
 
@@ -549,12 +562,31 @@ const BoxHead = styled("header", {
   },
 });
 
+/** A box's title with its icon in a quiet tile, as the tournaments' boxes */
 const BoxTitle = styled("h2", {
   base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
     margin: 0,
     fontSize: "15px",
+    lineHeight: "20px",
     fontWeight: 650,
     color: "var(--z-fg-primary)",
+  },
+});
+
+const TitleIcon = styled("span", {
+  base: {
+    flex: "none",
+    width: "30px",
+    height: "30px",
+    display: "grid",
+    placeItems: "center",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
   },
 });
 

@@ -5,7 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { TranslatedError } from "@revolt/i18n/errors";
-import { Button, Dialog, DialogProps, useSnackbar } from "@revolt/ui";
+import { Avatar, Button, Dialog, DialogProps, useSnackbar } from "@revolt/ui";
 
 import {
   type Application,
@@ -110,6 +110,18 @@ export function MyApplicationsModal(
             <For each={list()}>
               {(application) => (
                 <Row data-testid={`my-application-${application._id}`}>
+                  <Avatar
+                    size={40}
+                    shape="rounded-square"
+                    src={
+                      client().servers.get(application.server)
+                        ?.animatedIconURL ??
+                      client().servers.get(application.server)?.iconURL
+                    }
+                    fallback={
+                      client().servers.get(application.server)?.name ?? "?"
+                    }
+                  />
                   <RowText>
                     <strong dir="auto">
                       {application.title ||
@@ -119,17 +131,22 @@ export function MyApplicationsModal(
                           context: "server applications",
                         })}
                     </strong>
-                    <small>
-                      {[
-                        application.title
-                          ? client().servers.get(application.server)?.name
-                          : undefined,
-                        when(application),
-                      ]
-                        .filter(Boolean)
-                        .map((part) => isolate(part!))
-                        .join(" · ")}
-                    </small>
+                    <Meta>
+                      <Status data-status={application.status}>
+                        {labels.status(application.status)}
+                      </Status>
+                      <small>
+                        {[
+                          application.title
+                            ? client().servers.get(application.server)?.name
+                            : undefined,
+                          when(application),
+                        ]
+                          .filter(Boolean)
+                          .map((part) => isolate(part!))
+                          .join(" · ")}
+                      </small>
+                    </Meta>
                     <Show
                       when={
                         application.status !== "Pending" && application.reason
@@ -138,13 +155,10 @@ export function MyApplicationsModal(
                       <Reason dir="auto">{application.reason}</Reason>
                     </Show>
                   </RowText>
-                  <Status data-status={application.status}>
-                    {labels.status(application.status)}
-                  </Status>
                   <Show when={application.status === "Pending"}>
                     <Button
                       size="sm"
-                      variant="text"
+                      variant="tonal"
                       isDisabled={!!busy()}
                       onPress={() => void withdraw(application)}
                     >
@@ -175,34 +189,23 @@ const Stack = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
 });
 
+/** Each application its own card on the field colour, as in Apply */
 const Rows = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    overflow: "hidden",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-  },
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
 
 const Row = styled("div", {
   base: {
-    position: "relative",
     display: "flex",
     alignItems: "center",
-    gap: "12px",
-    minHeight: "56px",
-    paddingBlock: "10px",
-    paddingInline: "16px",
-    "& + &::before": {
-      content: "''",
-      position: "absolute",
-      top: 0,
-      insetInline: "16px",
-      height: "1px",
-      background: "var(--z-border-subtle)",
-    },
+    gap: "14px",
+    minHeight: "68px",
+    padding: "14px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+    background: "var(--z-field-bg, var(--z-bg-input))",
+    "& > :first-child": { flex: "none" },
+    _phone: { flexWrap: "wrap" },
   },
 });
 
@@ -215,11 +218,27 @@ const RowText = styled("div", {
     gap: "2px",
     "& strong": {
       fontSize: "14px",
-      fontWeight: 600,
+      lineHeight: "20px",
+      fontWeight: 650,
       color: "var(--z-fg-primary)",
       overflowWrap: "anywhere",
     },
-    "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
+    "& small": {
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+/** The state, then where and when */
+const Meta = styled("span", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "4px 8px",
+    marginTop: "4px",
   },
 });
 
