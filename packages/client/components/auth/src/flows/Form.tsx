@@ -33,20 +33,27 @@ const FormStack = styled("div", {
 /** The captcha loads only on forms that use it (sign-up, reset, resend) */
 const Turnstile = lazy(() => import("./Turnstile"));
 
-/** Error from the server, shown above the actions and read out at once */
+/**
+ * Error from the server, inside the card above the actions and read out at
+ * once: a quiet danger wash with a hairline, the icon in the danger colour,
+ * the words in the normal text colour (readable on both themes)
+ */
 const ErrorContainer = styled("div", {
   base: {
     display: "flex",
     alignItems: "flex-start",
-    gap: "8px",
-    padding: "12px",
+    gap: "10px",
+    padding: "12px 16px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-danger-muted, var(--z-box-bg))",
+    border: "1px solid color-mix(in srgb, var(--z-danger) 45%, transparent)",
+    borderRadius: "12px",
     fontSize: "14px",
     lineHeight: "20px",
+    "&:lang(ar)": { lineHeight: "22px" },
     "--z-icon-color": "var(--z-danger)",
+    animation: "authHintIn 160ms var(--z-ease-standard, ease)",
+    _motionReduce: { animation: "none" },
 
     "& > .z-icon": { flexShrink: 0, marginTop: "2px" },
     "& a": { color: "var(--z-link, var(--md-sys-color-primary))" },
@@ -73,10 +80,13 @@ const useFieldConfiguration = () => {
   const { t } = useLingui();
 
   return {
+    // placeholders are a short example or hint, never a sentence with a
+    // full stop (the label above says what the field is)
     email: {
       type: "email" as const,
       name: () => t`Email`,
-      placeholder: () => t`Please enter your email.`,
+      // an address looks the same in every language
+      placeholder: () => "you@example.com",
       autocomplete: "email",
       autocapitalize: "none" as const,
       spellcheck: false,
@@ -89,7 +99,7 @@ const useFieldConfiguration = () => {
       "toggle-password": true,
       autocomplete: "current-password",
       name: () => t`Password`,
-      placeholder: () => t`Enter your current password.`,
+      placeholder: () => t`Your password`,
     },
     // same minimum as the server (MIN_PASSWORD_LENGTH)
     "new-password": {
@@ -98,7 +108,7 @@ const useFieldConfiguration = () => {
       autocomplete: "new-password",
       "toggle-password": true,
       name: () => t`New password`,
-      placeholder: () => t`Enter a new password.`,
+      placeholder: () => t`At least 10 characters`,
     },
     "log-out": {
       name: () => t`Log out of all other sessions`,
@@ -110,14 +120,16 @@ const useFieldConfiguration = () => {
       autocapitalize: "none" as const,
       spellcheck: false,
       name: () => t`Username`,
-      placeholder: () => t`Enter your preferred username.`,
+      placeholder: () => t`Your username`,
     },
     invite: {
       minLength: 1,
       type: "text" as const,
       autocomplete: "off",
+      autocapitalize: "none" as const,
+      spellcheck: false,
       name: () => t`Invite code`,
-      placeholder: () => t`Enter your invite code.`,
+      placeholder: () => t`Your invite code`,
     },
     // same limits as the server (2 to 32 characters)
     "display-name": {
@@ -148,6 +160,8 @@ interface FieldPreset {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value?: any;
   disabled?: boolean;
+  /** Replaces the field's autocomplete token (e.g. "username" to log in) */
+  autocomplete?: string;
   /**
    * Shown as a note under the field while it has focus; on wide windows it
    * sits beside the card instead, clear of password manager suggestions
@@ -181,12 +195,13 @@ const HintCard = styled("div", {
     lineHeight: "20px",
     animation: "authHintIn 160ms cubic-bezier(0.2, 0, 0, 1)",
 
-    "@media (min-width: 1180px)": {
+    // room beside a 600 px card for the note (300 px) and the gaps
+    "@media (min-width: 1440px)": {
       position: "absolute",
       zIndex: 5,
       top: 0,
       // past the card's own padding, then a gap
-      insetInlineStart: "calc(100% + 24px + 16px)",
+      insetInlineStart: "calc(100% + 48px + 16px)",
       width: "300px",
       marginBlockStart: 0,
       background: "var(--z-popover-bg, var(--z-bg-raised))",
@@ -304,6 +319,7 @@ export function Fields(props: FieldProps) {
           <TextField
             required
             {...config}
+            autocomplete={preset.autocomplete ?? config.autocomplete}
             name={preset.field}
             label={name()}
             placeholder={placeholder()}
@@ -527,7 +543,7 @@ export function Form(props: Props) {
               setFieldErrors(({ [name]: _, ...rest }) => rest),
           }}
         >
-          <FormStack>
+          <FormStack class="z-auth-form">
             {props.children}
             {/* role="alert" reads it out as soon as it appears */}
             <Show when={error()}>

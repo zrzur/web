@@ -8,28 +8,116 @@ import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Card that holds every logged-out flow, so login, sign-up, reset and
- * verify share one width, padding, type scale and action layout. On
- * phones the page itself is the surface, so the card drops its frame.
+ * Card that holds every logged-out flow, so login, sign-up, reset, verify
+ * and the code step share one width, padding, type scale and action layout
+ * (owner reference, 2026-12-07: the form in a box, about 600 px wide).
+ *
+ * The card's surface is one step lighter than the page, with the shared
+ * box hairline and a soft light along its top edge. Inside it the fields
+ * and the primary button grow to 64 px. Phones keep the card at full width
+ * with less padding; very narrow screens drop the frame, so the page itself
+ * is the surface and every pixel goes to the form.
  */
 export const FlowBase = styled("div", {
   base: {
+    position: "relative",
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
-    gap: "24px",
+    gap: "32px",
     width: "100%",
-    padding: "24px",
+    padding: "48px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-bg-sidebar)",
+    background: "var(--z-card-solid, var(--z-bg-sidebar))",
     border: "1px solid var(--z-border-soft)",
-    borderRadius: "14px",
+    borderRadius: "var(--z-radius-lg, 16px)",
+    // the shared box lift: an inset light line and a soft shadow below
+    boxShadow: "var(--z-card-lift)",
+    // a gentle rise the first time the card appears; route changes inside
+    // it slide on their own (AuthPage)
+    animation: "authCardIn 360ms var(--z-ease-standard, ease) both",
+    _motionReduce: { animation: "none" },
 
-    "@media (max-width: 480px)": {
-      padding: 0,
+    // a soft highlight on the top edge, brightest in the middle (invisible
+    // on the light theme's white card, where the hairline does the work)
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      insetInline: "32px",
+      top: "-1px",
+      height: "1px",
+      background:
+        "linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent)",
+      pointerEvents: "none",
+    },
+
+    // fields: 64 px, radius 12, label above, filled surface
+    "& .z-auth-form": { gap: "24px" },
+    "& .z-text-field": { gap: "10px" },
+    "& .z-text-field label": {
+      fontSize: "14px",
+      lineHeight: "20px",
+    },
+    "& .z-text-field [data-invalid]": {
+      minHeight: "64px",
+      paddingInline: "20px",
+      borderRadius: "12px",
+    },
+    "& .z-text-field input": {
+      fontSize: "16px",
+      lineHeight: "24px",
+      paddingBlock: "19px",
+      // an address typed in Arabic keeps its order (an "@" or a full stop
+      // at the end stays at the end): the text takes its direction from its
+      // own first letter, and still sits at the right, under its label
+      _rtl: {
+        unicodeBidi: "plaintext",
+        textAlign: "right",
+      },
+    },
+    // the eye: a 40 px target inside the field
+    "& .z-text-field [data-invalid] > button": {
+      width: "40px",
+      height: "40px",
+      marginInlineEnd: "-10px",
+      marginBlock: 0,
+      borderRadius: "10px",
+    },
+    "& .z-text-field [role='alert']": {
+      fontSize: "13px",
+      lineHeight: "18px",
+    },
+
+    // the primary action: as tall as the fields
+    "& .z-auth-button > button": {
+      height: "64px",
+      borderRadius: "12px",
+      fontSize: "16px",
+    },
+    "& [data-back]": { minHeight: "64px", borderRadius: "12px" },
+
+    // phones: full width, smaller padding, 56 px controls
+    "@media (max-width: 640px)": {
+      gap: "28px",
+      padding: "32px 24px",
+      "&::before": { insetInline: "24px" },
+      "& .z-auth-form": { gap: "20px" },
+      "& .z-text-field [data-invalid]": {
+        minHeight: "56px",
+        paddingInline: "16px",
+      },
+      "& .z-text-field input": { paddingBlock: "15px" },
+      "& .z-auth-button > button": { height: "56px" },
+      "& [data-back]": { minHeight: "56px" },
+    },
+
+    // very narrow screens: no frame, the page is the surface
+    "@media (max-width: 360px)": {
+      padding: "8px 0",
       background: "transparent",
       border: "none",
       boxShadow: "none",
+      "&::before": { display: "none" },
     },
   },
 });
@@ -39,16 +127,25 @@ const Heading = styled("div", {
     "& h1": {
       margin: 0,
       color: "var(--z-header-primary, var(--z-fg-primary))",
-      fontSize: "22px",
+      fontSize: "32px",
       fontWeight: 700,
-      lineHeight: "30px",
+      lineHeight: "40px",
+      textWrap: "balance",
+      "@media (max-width: 640px)": { fontSize: "26px", lineHeight: "34px" },
+      // Arabic letters need more room above and below
+      "&:lang(ar)": {
+        lineHeight: "48px",
+        "@media (max-width: 640px)": { lineHeight: "40px" },
+      },
     },
 
     "& p": {
-      margin: "4px 0 0",
+      margin: "8px 0 0",
       color: "var(--z-fg-secondary)",
-      fontSize: "15px",
+      fontSize: "16px",
       lineHeight: "24px",
+      textWrap: "pretty",
+      "&:lang(ar)": { lineHeight: "28px" },
     },
   },
 });
@@ -66,6 +163,8 @@ const Actions = styled("div", {
     marginTop: "8px",
 
     "& > :not([data-back])": { flex: "1 1 auto", minWidth: 0 },
+    // a long label (German) wraps instead of pushing the card wider
+    "@media (max-width: 360px)": { flexWrap: "wrap-reverse" },
   },
 });
 
@@ -146,17 +245,19 @@ export const FlowLinks = styled("nav", {
     display: "flex",
     flexWrap: "wrap",
     justifyContent: "center",
-    gap: "4px 16px",
+    gap: "4px 24px",
     width: "100%",
+    // the card's gap is for blocks; these links belong to the form above
+    marginTop: "-8px",
 
     "& a": {
       display: "inline-flex",
       alignItems: "center",
-      minHeight: "32px",
+      minHeight: "36px",
       paddingInline: "4px",
       borderRadius: "var(--z-radius-xs, 4px)",
       color: "var(--z-link)",
-      fontSize: "14px",
+      fontSize: "15px",
       fontWeight: 500,
       textDecoration: "none",
       _phone: { minHeight: "44px" },
@@ -171,14 +272,14 @@ export const FlowLinks = styled("nav", {
     "& button": {
       display: "inline-flex",
       alignItems: "center",
-      minHeight: "32px",
+      minHeight: "36px",
       paddingInline: "4px",
       border: "none",
       background: "transparent",
       borderRadius: "var(--z-radius-xs, 4px)",
       color: "var(--z-link)",
       font: "inherit",
-      fontSize: "14px",
+      fontSize: "15px",
       fontWeight: 500,
       cursor: "pointer",
       _phone: { minHeight: "44px" },
@@ -197,7 +298,8 @@ export const FlowText = styled("p", {
     margin: 0,
     color: "var(--z-fg-secondary)",
     fontSize: "15px",
-    lineHeight: "22px",
+    lineHeight: "24px",
+    "&:lang(ar)": { lineHeight: "26px" },
   },
 });
 
@@ -251,7 +353,7 @@ export function AuthButton(props: {
     props.status === "submitting" || props.status === "success";
 
   return (
-    <ButtonSlot>
+    <ButtonSlot class="z-auth-button">
       <Button
         type={props.type ?? "button"}
         size="xl"

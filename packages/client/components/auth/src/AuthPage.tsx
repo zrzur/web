@@ -40,6 +40,9 @@ const PageViewport = styled("div", {
     minHeight: 0,
     overflowX: "hidden",
     overflowY: "auto",
+    // a field scrolled into view (on-screen keyboard, Tab) keeps some air
+    // above and below instead of sitting on the edge
+    scrollPaddingBlock: "24px",
   },
 });
 
@@ -152,18 +155,19 @@ const FlowWrap = styled("div", {
     alignItems: "center",
     justifyContent: "center",
     minHeight: 0,
-    paddingBlock: "40px 32px",
-    _phone: { alignItems: "flex-start", paddingBlock: "32px 16px" },
+    paddingBlock: "48px 40px",
+    _phone: { alignItems: "flex-start", paddingBlock: "24px 16px" },
   },
 });
 
+/** The card's column: about 600 px, the whole width on phones */
 const FlowStack = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
     width: "100%",
-    maxWidth: "400px",
+    maxWidth: "600px",
     margin: "auto 0",
   },
 });
@@ -247,11 +251,14 @@ export function AuthPage(props: { children?: JSX.Element }) {
         if (shouldAnimate && !reduceMotion) {
           requestAnimationFrame(() => {
             activeFlowAnimation?.cancel();
+            // the next step comes in from the end of the line: the right in
+            // left-to-right text, the left in Arabic
+            const fromX = document.documentElement.dir === "rtl" ? -20 : 20;
             activeFlowAnimation = flowElement?.animate(
               [
                 {
                   opacity: 0,
-                  transform: "translate3d(20px, 6px, 0)",
+                  transform: `translate3d(${fromX}px, 6px, 0)`,
                 },
                 {
                   opacity: 1,
@@ -280,107 +287,99 @@ export function AuthPage(props: { children?: JSX.Element }) {
           <SkyBand>
             <Sky />
           </SkyBand>
-            <Topbar>
-              {/* the desktop app's title bar already carries the logo: one
+          <Topbar>
+            {/* the desktop app's title bar already carries the logo: one
                   logo, not two (owner, 2026-11-13); the spacer keeps the
                   buttons at the end of the row */}
-              <Show when={!window.native} fallback={<span aria-hidden="true" />}>
-                <Brand data-auth-brand>
-                  <img
-                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                    alt=""
-                    width={32}
-                    height={32}
-                  />
-                  <BrandName />
-                </Brand>
-              </Show>
+            <Show when={!window.native} fallback={<span aria-hidden="true" />}>
+              <Brand data-auth-brand>
+                <img
+                  src={brandMarkSrc(state.theme.activeTheme.darkMode)}
+                  alt=""
+                  width={32}
+                  height={32}
+                />
+                <BrandName />
+              </Brand>
+            </Show>
 
-              <TopbarActions>
-                {/* signed in already (username or age step): no switching */}
-                <AccountSwitch
-                  hidden={[State.Onboarding, State.AgeRequired].includes(
-                    lifecycle.state(),
-                  )}
-                >
-                  <Show
-                    when={isCreate()}
-                    fallback={
-                      <>
-                        <span>
-                          <Trans>New to Zrzur?</Trans>
-                        </span>
-                        <A href="/login/create">
-                          <Trans>Create account</Trans>
-                        </A>
-                      </>
-                    }
-                  >
-                    <span>
-                      <Trans>Already have an account?</Trans>
-                    </span>
-                    <A href="/login/auth">
-                      <Trans>Log in</Trans>
-                    </A>
-                  </Show>
-                </AccountSwitch>
-
-                <IconButton
-                  aria-label={t`Toggle colour theme`}
-                  onPress={() =>
-                    state.theme.setMode(
-                      state.theme.activeTheme.darkMode ? "light" : "dark",
-                    )
+            <TopbarActions>
+              {/* signed in already (username or age step): no switching */}
+              <AccountSwitch
+                hidden={[State.Onboarding, State.AgeRequired].includes(
+                  lifecycle.state(),
+                )}
+              >
+                <Show
+                  when={isCreate()}
+                  fallback={
+                    <>
+                      <span>
+                        <Trans>New to Zrzur?</Trans>
+                      </span>
+                      <A href="/login/create">
+                        <Trans>Create account</Trans>
+                      </A>
+                    </>
                   }
                 >
-                  <MdDarkMode {...iconSize("20px")} />
-                </IconButton>
-              </TopbarActions>
-            </Topbar>
+                  <span>
+                    <Trans>Already have an account?</Trans>
+                  </span>
+                  <A href="/login/auth">
+                    <Trans>Log in</Trans>
+                  </A>
+                </Show>
+              </AccountSwitch>
 
-            <FlowWrap>
-              <FlowStack>
-                <div ref={flowElement} style={{ width: "100%" }}>
-                  <FlowBase>{props.children}</FlowBase>
-                </div>
-              </FlowStack>
-            </FlowWrap>
+              <IconButton
+                aria-label={t`Toggle colour theme`}
+                onPress={() =>
+                  state.theme.setMode(
+                    state.theme.activeTheme.darkMode ? "light" : "dark",
+                  )
+                }
+              >
+                <MdDarkMode {...iconSize("20px")} />
+              </IconButton>
+            </TopbarActions>
+          </Topbar>
 
-            <Footer>
-              <nav aria-label={t`Legal`}>
-                {/* the legal pages and the guide live on the website */}
-                <a
-                  href="https://zrzur.com/legal/terms"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Terms</Trans>
-                </a>
-                <a
-                  href="https://zrzur.com/legal/privacy"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Privacy</Trans>
-                </a>
-                <a
-                  href="https://zrzur.com/guide"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <Trans>Help</Trans>
-                </a>
-              </nav>
-              <Socials aria-label={t`Social links`}>
-                <a
-                  href={SOURCE_CODE_URL}
-                  target="_blank"
-                  aria-label="GitHub"
-                >
-                  <GitHub width={20} height={20} />
-                </a>
-              </Socials>
-            </Footer>
+          <FlowWrap>
+            <FlowStack>
+              <div ref={flowElement} style={{ width: "100%" }}>
+                <FlowBase>{props.children}</FlowBase>
+              </div>
+            </FlowStack>
+          </FlowWrap>
+
+          <Footer>
+            <nav aria-label={t`Legal`}>
+              {/* the legal pages and the guide live on the website */}
+              <a
+                href="https://zrzur.com/legal/terms"
+                target="_blank"
+                rel="noopener"
+              >
+                <Trans>Terms</Trans>
+              </a>
+              <a
+                href="https://zrzur.com/legal/privacy"
+                target="_blank"
+                rel="noopener"
+              >
+                <Trans>Privacy</Trans>
+              </a>
+              <a href="https://zrzur.com/guide" target="_blank" rel="noopener">
+                <Trans>Help</Trans>
+              </a>
+            </nav>
+            <Socials aria-label={t`Social links`}>
+              <a href={SOURCE_CODE_URL} target="_blank" aria-label="GitHub">
+                <GitHub width={20} height={20} />
+              </a>
+            </Socials>
+          </Footer>
         </Page>
       </PageViewport>
     </Root>

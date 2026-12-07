@@ -209,7 +209,13 @@ export default function FlowLogin() {
                 </FlowActions>
               }
             >
-              <Fields fields={["email", "password"]} />
+              {/* "username": password managers fill the sign-in name here */}
+              <Fields
+                fields={[
+                  { field: "email", autocomplete: "username" },
+                  "password",
+                ]}
+              />
             </Form>
             <FlowLinks aria-label={t`Account help`}>
               <A href="/login/reset">

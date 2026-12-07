@@ -141,6 +141,17 @@ export default defineConfig({
           "0%, 100%": { opacity: 1 },
           "50%": { opacity: 0.55 },
         },
+        // the sign-in card rises into place once (reduced motion: none)
+        authCardIn: {
+          "0%": {
+            opacity: 0,
+            transform: "translateY(12px) scale(0.985)",
+          },
+          "100%": {
+            opacity: 1,
+            transform: "none",
+          },
+        },
         authHintIn: {
           "0%": {
             opacity: 0,
