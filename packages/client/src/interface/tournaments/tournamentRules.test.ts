@@ -28,6 +28,7 @@ import {
   nextWeekly,
   noShowFrom,
   ownEntry,
+  withInvitingTeam,
   registrationMissing,
   registrationOpen,
   roundWindow,
@@ -544,6 +545,22 @@ describe("your entry", () => {
     expect(ownEntry([], { ...team, members: ["cap", "me"] }, "me")?._id).toBe(
       "T",
     );
+  });
+
+  it("shows the invitation of a team that is not in the list yet", () => {
+    expect(withInvitingTeam([], team, "me").map((p) => p._id)).toEqual(["T"]);
+    expect(withInvitingTeam([team], team, "me")).toHaveLength(1);
+    expect(withInvitingTeam([], team, "other")).toEqual([]);
+    expect(
+      withInvitingTeam([], { ...team, members: ["cap", "me"] }, "me"),
+    ).toEqual([]);
+    expect(
+      withInvitingTeam(
+        [],
+        { ...team, invited: [], invited_substitutes: ["me"] },
+        "me",
+      ).map((p) => p._id),
+    ).toEqual(["T"]);
   });
 });
 

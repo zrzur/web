@@ -57,7 +57,7 @@ import {
   MvpPanel,
   ShareButton,
 } from "./TournamentExtras";
-import { ownEntry, placesTaken } from "./tournamentRules";
+import { ownEntry, placesTaken, withInvitingTeam } from "./tournamentRules";
 
 type Tab =
   | "bracket"
@@ -527,7 +527,11 @@ export function TournamentDetail(props: {
                   <EntryPanel
                     server={props.server}
                     tournament={value()}
-                    participants={participants()}
+                    participants={withInvitingTeam(
+                      participants(),
+                      data.view().entry,
+                      me(),
+                    )}
                     entry={entry()}
                     current={current()}
                     now={now()}
