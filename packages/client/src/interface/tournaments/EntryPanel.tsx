@@ -5,7 +5,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { Button, TextField } from "@revolt/ui";
+import { Button, Checkbox, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -29,9 +29,12 @@ import {
   tournamentApi,
 } from "./tournamentApi";
 import {
+  ANSWER_MAX,
+  answersOf,
   checkInWindow,
   clock,
   invitesFor,
+  registrationMissing,
   registrationOpen,
   waitlistPosition,
 } from "./tournamentRules";
@@ -59,6 +62,8 @@ export function EntryPanel(props: {
   const me = () => client().user?.id;
 
   const [teamName, setTeamName] = createSignal("");
+  const [answers, setAnswers] = createSignal<Record<string, string>>({});
+  const [accepted, setAccepted] = createSignal(false);
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
 
@@ -104,14 +109,18 @@ export function EntryPanel(props: {
       props.tournament.team_size;
   const startsIn = () => stampMs(props.tournament.starts_at) - props.now;
 
+  const questions = () => props.tournament.questions ?? [];
+  /** What still keeps the register button off: a required answer, the rules */
+  const missing = () =>
+    registrationMissing(props.tournament, answers(), accepted());
   const register = () =>
     run(
       () =>
-        api().register(
-          props.server.id,
-          props.tournament._id,
-          solo() ? undefined : teamName().trim(),
-        ),
+        api().register(props.server.id, props.tournament._id, {
+          teamName: solo() ? undefined : teamName().trim(),
+          answers: answersOf(questions(), answers()),
+          acceptRules: accepted(),
+        }),
       (entry) => props.onChanged(entry),
     );
 
@@ -146,6 +155,40 @@ export function EntryPanel(props: {
             </Note>
           }
         >
+          <Show when={questions().length || props.tournament.rules_acceptance}>
+            <Questions data-testid="entry-questions">
+              <For each={questions()}>
+                {(question) => (
+                  <TextField
+                    label={
+                      question.required
+                        ? question.label
+                        : t`${question.label} (optional)`
+                    }
+                    value={answers()[question.id] ?? ""}
+                    maxlength={ANSWER_MAX}
+                    required={question.required}
+                    onInput={(event) =>
+                      setAnswers({
+                        ...answers(),
+                        [question.id]: event.currentTarget.value,
+                      })
+                    }
+                    data-testid={`answer-${question.id}`}
+                  />
+                )}
+              </For>
+              <Show when={props.tournament.rules_acceptance}>
+                <Checkbox
+                  checked={accepted()}
+                  onChange={(event) => setAccepted(event.currentTarget.checked)}
+                  data-testid="accept-rules"
+                >
+                  <Trans>I have read the rules and accept them.</Trans>
+                </Checkbox>
+              </Show>
+            </Questions>
+          </Show>
           <Show
             when={solo()}
             fallback={
@@ -160,7 +203,7 @@ export function EntryPanel(props: {
                 <Button
                   size="sm"
                   variant="filled"
-                  isDisabled={pending() || !teamName().trim()}
+                  isDisabled={pending() || !teamName().trim() || missing()}
                   onPress={() => void register()}
                   data-testid="register-team"
                 >
@@ -174,7 +217,7 @@ export function EntryPanel(props: {
               <Button
                 size="sm"
                 variant="filled"
-                isDisabled={pending()}
+                isDisabled={pending() || missing()}
                 onPress={() => void register()}
                 data-testid="register"
               >
@@ -459,6 +502,10 @@ export function EntryPanel(props: {
     </Box>
   );
 }
+
+const Questions = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "12px" },
+});
 
 const TeamForm = styled("div", {
   base: {

@@ -214,6 +214,7 @@ export function OrganiserTools(props: {
                       {t`${entry.members.length} of ${props.tournament.team_size} players`}
                     </Note>
                   </Show>
+                  <EntryAnswers tournament={props.tournament} entry={entry} />
                   <Actions>
                     <Button
                       size="xs"
@@ -541,6 +542,9 @@ export function Participants(props: {
                   <Show when={entry.dq_reason}>
                     <Note dir="auto">{entry.dq_reason}</Note>
                   </Show>
+                  <Show when={props.canRule}>
+                    <EntryAnswers tournament={props.tournament} entry={entry} />
+                  </Show>
                 </span>
                 <Chip>{labels.participantStatus(entry.status)}</Chip>
                 <Show
@@ -607,6 +611,47 @@ export function Participants(props: {
   );
 }
 
+/**
+ * An entry's answers to the registration questions, and when it accepted
+ * the rules (organisers and referees only: the API sends them to them)
+ */
+export function EntryAnswers(props: {
+  tournament: Tournament;
+  entry: Participant;
+}) {
+  const { t } = useLingui();
+  const labels = useTournamentLabels();
+  const rows = () =>
+    (props.entry.answers ?? []).map((answer) => ({
+      label:
+        props.tournament.questions?.find((q) => q.id === answer.question)
+          ?.label ?? answer.question,
+      value: answer.value,
+    }));
+  return (
+    <Show when={rows().length || props.entry.rules_accepted_at}>
+      <Answers data-testid="entry-answers">
+        <For each={rows()}>
+          {(row) => (
+            <div>
+              <dt dir="auto">{row.label}</dt>
+              <dd dir="auto">{row.value}</dd>
+            </div>
+          )}
+        </For>
+        <Show when={props.entry.rules_accepted_at}>
+          {(at) => (
+            <div>
+              <dt>{t`Rules`}</dt>
+              <dd>{t`Accepted ${labels.when(at())}`}</dd>
+            </div>
+          )}
+        </Show>
+      </Answers>
+    </Show>
+  );
+}
+
 /** Every decision of organisers and referees, newest first */
 export function TournamentLog(props: {
   server: Server;
@@ -640,7 +685,25 @@ export function TournamentLog(props: {
       Promote: t`moved an entry up from the waitlist`,
       Stream: t`set a match stream`,
       Commentary: t`pointed the commentary at a match`,
+      Veto: t`banned or picked a map`,
+      Schedule: t`set a match time`,
+      Clone: t`made a new edition`,
+      Mvp: t`closed the MVP vote`,
+      Substitute: t`changed a team's substitutes`,
     })[entry.action] ?? entry.action;
+  /** What the log says about it: machine-written reasons in the reader's words */
+  const reason = (entry: LogEntry) => {
+    if (!entry.reason) return undefined;
+    if (entry.action === "Veto") {
+      const [action, ...map] = entry.reason.split(" ");
+      return action === "Ban" || action === "Pick" || action === "Decider"
+        ? `${labels.vetoAction(action)}: ${map.join(" ")}`
+        : undefined;
+    }
+    if (["Schedule", "Substitute", "Clone", "Mvp"].includes(entry.action))
+      return undefined;
+    return `“${entry.reason}”`;
+  };
 
   return (
     <Box data-testid="tournament-log">
@@ -676,8 +739,8 @@ export function TournamentLog(props: {
                       <bdi>{props.targetName(entry.target!)}</bdi>
                     </Show>
                   </span>
-                  <Show when={entry.reason}>
-                    <Note dir="auto">“{entry.reason}”</Note>
+                  <Show when={reason(entry)}>
+                    <Note dir="auto">{reason(entry)}</Note>
                   </Show>
                 </li>
               )}
@@ -727,6 +790,24 @@ const List = styled("ul", {
       color: "var(--z-fg-secondary)",
     },
     "& > li[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+const Answers = styled("dl", {
+  base: {
+    margin: "4px 0 0",
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "4px 16px",
+    fontSize: "12px",
+    "& > div": { display: "flex", gap: "6px", minWidth: 0 },
+    "& dt": { color: "var(--z-fg-muted)" },
+    "& dt::after": { content: '":"' },
+    "& dd": {
+      margin: 0,
+      color: "var(--z-fg-secondary)",
+      overflowWrap: "anywhere",
+    },
   },
 });
 

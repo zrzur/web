@@ -638,6 +638,7 @@ export function useError() {
           level?: number;
           max?: number;
           reason?: string;
+          field?: string;
         };
         if (extra.type === "LevelRequired") {
           const level = extra.level ?? 3;
@@ -680,11 +681,43 @@ export function useError() {
               return t`Some matches are not decided yet.`;
             case "not_captain":
               return t`Only the team's captain can do this.`;
+            case "not_your_turn":
+              return t`It's the other side's turn in the veto.`;
+            case "veto_over":
+              return t`The veto is already over.`;
+            case "no_veto":
+              return t`This tournament has no map veto.`;
+            case "match_in_play":
+              return t`Swap players between matches, not while one is being played.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }
         if (extra.type === "TournamentInvalid")
-          return t`Something you entered isn't valid. Check it and try again.`;
+          switch (`${extra.field}:${extra.reason}`) {
+            case "accept_rules:required":
+              return t`Accept the rules to register.`;
+            case "answers:required":
+              return t`Answer the required questions to register.`;
+            case "answers:too_long":
+              return t`An answer can be 100 characters at most.`;
+            case "at:past":
+              return t`Pick a time that hasn't passed yet.`;
+            case "at:out_of_round":
+              return t`Pick a time inside this round's days.`;
+            case "user:yourself":
+              return t`You can't vote for yourself.`;
+            case "user:not_a_player":
+            case "out:not_a_player":
+              return t`They didn't play in this tournament.`;
+            case "user:not_a_member":
+              return t`They're not a member of this server.`;
+            case "in:not_a_substitute":
+              return t`They're not one of the team's substitutes.`;
+            case "map:unknown":
+              return t`That map is already gone from the veto.`;
+            default:
+              return t`Something you entered isn't valid. Check it and try again.`;
+          }
       }
       switch (err.type) {
         case "AlreadyFriends":

@@ -60,6 +60,8 @@ export type ServerPerks = {
   tournament_match_rooms?: boolean;
   /** Featured on Discover's tournament row */
   tournament_featured?: boolean;
+  /** A new edition every week after the final */
+  tournament_repeat?: boolean;
   ticket_panels?: number;
   ticket_types?: number;
   ticket_forms?: boolean;

@@ -2,8 +2,10 @@ import {
   type BestOf,
   type Participant,
   type Tournament,
+  type TournamentAnswer,
   type TournamentBody,
   type TournamentFormat,
+  type TournamentQuestion,
   type TournamentRegion,
   stampMs,
 } from "./tournamentApi";
@@ -154,6 +156,18 @@ export type TournamentDraft = {
   /** The commentary room, and its one or two commentators */
   commentary: boolean;
   commentators: string[];
+  /** Asked at registration (up to 5) */
+  questions: TournamentQuestion[];
+  /** Registering means accepting the rules */
+  rulesAcceptance: boolean;
+  /** Map veto: on, the maps and the bans of each side */
+  veto: boolean;
+  vetoMaps: string[];
+  vetoBans: number;
+  /** League and group play: days a round lasts (0: no schedule) */
+  roundDays: number;
+  /** A new edition a week after each final (level 3) */
+  repeatWeekly: boolean;
 };
 
 /** The contract's limits */
@@ -170,6 +184,12 @@ export const LIMITS = {
   accountAge: [0, 3650],
   noShow: [5, 60],
   commentators: 2,
+  questions: 5,
+  questionLabel: 48,
+  vetoMaps: [2, 15],
+  vetoMap: 32,
+  vetoBans: [0, 6],
+  roundDays: [1, 14],
 } as const;
 
 /** The server's defaults a new tournament starts from (its settings page) */
@@ -221,6 +241,13 @@ export function defaultDraft(
     noShowMinutes: 10,
     commentary: false,
     commentators: [],
+    questions: [],
+    rulesAcceptance: false,
+    veto: false,
+    vetoMaps: [],
+    vetoBans: 0,
+    roundDays: 0,
+    repeatWeekly: false,
   };
 }
 
@@ -254,6 +281,13 @@ export function draftFrom(t: Tournament): TournamentDraft {
     noShowMinutes: t.no_show_minutes,
     commentary: t.commentary?.enabled === true,
     commentators: t.commentary?.commentators ?? [],
+    questions: (t.questions ?? []).map((q) => ({ ...q })),
+    rulesAcceptance: t.rules_acceptance === true,
+    veto: !!t.veto,
+    vetoMaps: t.veto?.maps ?? [],
+    vetoBans: t.veto?.bans ?? 0,
+    roundDays: t.round_days ?? 0,
+    repeatWeekly: t.repeat_weekly === true,
   };
 }
 
@@ -274,7 +308,12 @@ export type DraftProblem =
   | "prize"
   | "accountAge"
   | "noShow"
-  | "commentators";
+  | "commentators"
+  | "questions"
+  | "rulesAcceptance"
+  | "vetoMaps"
+  | "vetoBans"
+  | "roundDays";
 
 /** Field → what is wrong with it (empty when the form can be sent) */
 export function draftProblems(
@@ -312,6 +351,38 @@ export function draftProblems(
     (d.commentators.length < 1 || d.commentators.length > LIMITS.commentators)
   )
     out.commentators = "commentators";
+  if (
+    d.questions.length > LIMITS.questions ||
+    d.questions.some(
+      (q) => !q.label.trim() || q.label.trim().length > LIMITS.questionLabel,
+    )
+  )
+    out.questions = "questions";
+  if (d.rulesAcceptance && !d.rules.trim())
+    out.rulesAcceptance = "rulesAcceptance";
+  if (d.veto) {
+    const maps = d.vetoMaps.map((m) => m.trim()).filter(Boolean);
+    const unique = new Set(maps.map((m) => m.toLowerCase()));
+    const longest = Math.max(d.bestOf, d.finalBestOf ?? 0);
+    if (
+      maps.length < LIMITS.vetoMaps[0] ||
+      maps.length > LIMITS.vetoMaps[1] ||
+      unique.size !== maps.length ||
+      maps.some((m) => m.length > LIMITS.vetoMap)
+    )
+      out.vetoMaps = "vetoMaps";
+    else if (
+      !within(d.vetoBans, LIMITS.vetoBans) ||
+      maps.length < d.vetoBans + longest
+    )
+      out.vetoBans = "vetoBans";
+  }
+  if (
+    roundsScheduled(d.format) &&
+    d.roundDays !== 0 &&
+    !within(d.roundDays, LIMITS.roundDays)
+  )
+    out.roundDays = "roundDays";
   return out;
 }
 
@@ -352,7 +423,45 @@ export function bodyOf(d: TournamentDraft): TournamentBody {
       enabled: d.commentary,
       commentators: d.commentary ? d.commentators : [],
     },
+    questions: d.questions.map((q) => ({
+      id: q.id,
+      label: q.label.trim(),
+      required: q.required,
+    })),
+    rules_acceptance: d.rulesAcceptance,
+    ...(d.veto
+      ? {
+          veto: {
+            maps: d.vetoMaps.map((m) => m.trim()).filter(Boolean),
+            bans: d.vetoBans,
+          },
+        }
+      : {}),
+    ...(roundsScheduled(d.format) && d.roundDays
+      ? { round_days: d.roundDays }
+      : {}),
+    repeat_weekly: d.repeatWeekly,
   };
+}
+
+/** Formats whose rounds last days and whose players pick a time */
+export const roundsScheduled = (format: TournamentFormat) =>
+  format === "RoundRobin" || format === "GroupsKnockout";
+
+/** A question id of its own (`q1`…), kept when the label changes */
+export function newQuestionId(questions: TournamentQuestion[]): string {
+  const taken = new Set(questions.map((q) => q.id));
+  let n = 1;
+  while (taken.has(`q${n}`)) n++;
+  return `q${n}`;
+}
+
+/** Maps typed one per line (or with commas), without empty lines */
+export function mapsOf(text: string): string[] {
+  return text
+    .split(/[\n,،]/)
+    .map((m) => m.trim())
+    .filter(Boolean);
 }
 
 /** Which steps an organiser may take by hand from a status */
@@ -390,6 +499,32 @@ export function moveSeed(order: string[], from: number, to: number): string[] {
   const [item] = next.splice(from, 1);
   next.splice(to, 0, item);
   return next;
+}
+
+/** Longest answer to a registration question */
+export const ANSWER_MAX = 100;
+
+/** The answers a registration sends: filled ones, trimmed, in question order */
+export function answersOf(
+  questions: TournamentQuestion[],
+  values: Record<string, string>,
+): TournamentAnswer[] {
+  return questions
+    .map((q) => ({ question: q.id, value: (values[q.id] ?? "").trim() }))
+    .filter((a) => a.value.length > 0)
+    .map((a) => ({ ...a, value: a.value.slice(0, ANSWER_MAX) }));
+}
+
+/** Whether a registration still lacks a required answer or the rules' tick */
+export function registrationMissing(
+  t: Pick<Tournament, "questions" | "rules_acceptance">,
+  values: Record<string, string>,
+  accepted: boolean,
+): boolean {
+  if (t.rules_acceptance && !accepted) return true;
+  return (t.questions ?? []).some(
+    (q) => q.required && !(values[q.id] ?? "").trim(),
+  );
 }
 
 /** Highest score a report can carry (the API's own cap) */

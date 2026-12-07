@@ -8,6 +8,7 @@ import {
   on,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -53,7 +54,7 @@ import {
 import {
   type BestOf,
   type RemovableField,
-  type Tournament,
+  type TournamentBody,
   type TournamentFormat,
   BEST_OF,
   FORMATS,
@@ -69,7 +70,31 @@ import {
   defaultDraft,
   draftFrom,
   draftProblems,
+  mapsOf,
+  newQuestionId,
+  roundsScheduled,
 } from "./tournamentRules";
+
+/** What only changes before a tournament runs (the API refuses it after) */
+const STRUCTURAL = [
+  "format",
+  "team_size",
+  "max_participants",
+  "registration_opens_at",
+  "registration_closes_at",
+  "starts_at",
+  "checkin_minutes",
+  "best_of",
+  "groups",
+  "questions",
+  "veto",
+  "round_days",
+] as const;
+
+/** Days a league round can last */
+const ROUND_DAY_CHOICES = [1, 2, 3, 4, 5, 7, 10, 14];
+/** Bans the veto can have, both sides together */
+const VETO_BAN_CHOICES = [0, 1, 2, 3, 4, 5, 6];
 
 /** Check-in lengths offered (0 = no check-in) */
 const CHECKIN_CHOICES = [0, 5, 10, 15, 30, 45, 60, 90, 120, 180];
@@ -105,7 +130,9 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
     on(
       () => existing()?.tournament,
       (value) => {
-        if (value) setDraft(draftFrom(value));
+        if (!value) return;
+        setDraft(draftFrom(value));
+        setMapsText((value.veto?.maps ?? []).join("\n"));
       },
     ),
   );
@@ -121,6 +148,8 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const [error, setError] = createSignal<unknown>();
   const [uploading, setUploading] = createSignal(false);
   const [iconPreview, setIconPreview] = createSignal<string>();
+  /** The veto's maps as typed (one per line) */
+  const [mapsText, setMapsText] = createSignal("");
 
   const set = <K extends keyof TournamentDraft>(
     key: K,
@@ -141,6 +170,18 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const belowTop = () => (perks().level ?? TOP_LEVEL) < TOP_LEVEL;
   const commentators = () => limitOf(perks(), "tournament_commentators");
   const listeners = () => limitOf(perks(), "tournament_listeners");
+  /** Weekly editions need level 3; one already on stays editable */
+  const repeatLocked = () =>
+    perks().tournament_repeat === false && !original()?.repeat_weekly;
+
+  const setQuestion = (
+    index: number,
+    change: Partial<TournamentDraft["questions"][number]>,
+  ) =>
+    set(
+      "questions",
+      draft().questions.map((q, i) => (i === index ? { ...q, ...change } : q)),
+    );
 
   const problems = () => {
     const out: Partial<Record<keyof TournamentDraft, string>> = {};
@@ -195,7 +236,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
     setError(undefined);
     try {
       const body = bodyOf(draft());
-      let saved: Tournament;
+      let saved: string;
       if (original()) {
         const remove: RemovableField[] = [];
         const before = original()!;
@@ -207,30 +248,40 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
           remove.push("ParticipantRole");
         if (before.champion_role && !body.champion_role)
           remove.push("ChampionRole");
-        if (before.groups && !body.groups) remove.push("Groups");
+        const sent: Partial<TournamentBody> = { ...body };
+        if (locked()) {
+          // under way: the structure stays, and the server refuses any of it
+          for (const key of STRUCTURAL) delete sent[key];
+        } else {
+          if (before.groups && !body.groups) remove.push("Groups");
+          if (before.veto && !body.veto) remove.push("Veto");
+          if (before.round_days && !body.round_days) remove.push("RoundDays");
+        }
         // an icon already there is sent back as it is
         if (
-          body.game_icon &&
-          body.game_icon ===
+          sent.game_icon &&
+          sent.game_icon ===
             (typeof before.game.icon === "string"
               ? before.game.icon
               : before.game.icon?._id)
         )
-          delete body.game_icon;
-        saved = await api().edit(props.server.id, before._id, {
-          ...body,
+          delete sent.game_icon;
+        await api().edit(props.server.id, before._id, {
+          ...sent,
           ...(remove.length ? { remove } : {}),
         });
+        saved = before._id;
       } else {
-        saved = await api().create(props.server.id, body);
+        const created = await api().create(props.server.id, body);
+        saved = created._id;
         // the server's default referees, when it has any
         const referees = settings()?.referees ?? [];
         if (referees.length)
           await api()
-            .referees(props.server.id, saved._id, referees)
+            .referees(props.server.id, saved, referees)
             .catch(() => undefined);
       }
-      navigate(`/server/${props.server.id}/tournaments/${saved._id ?? ""}`);
+      navigate(`/server/${props.server.id}/tournaments/${saved}`);
     } catch (err) {
       setError(err);
     } finally {
@@ -684,7 +735,55 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         </Trans>
                       </small>
                     </Field>
+                    <Show when={roundsScheduled(draft().format)}>
+                      <Field>
+                        <span>
+                          <Trans>Match times</Trans>
+                        </span>
+                        <Select
+                          value={draft().roundDays}
+                          disabled={locked()}
+                          data-testid="field-round-days"
+                          onChange={(event) =>
+                            set("roundDays", Number(event.currentTarget.value))
+                          }
+                        >
+                          <MenuItem value="0">
+                            {t`All at the start, one round after another`}
+                          </MenuItem>
+                          <For each={ROUND_DAY_CHOICES}>
+                            {(n) => (
+                              <MenuItem value={String(n)}>
+                                {t`${plural(n, { one: "Players pick a time, # day per round", other: "Players pick a time, # days per round" })}`}
+                              </MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <small>
+                          <Trans>
+                            Captains agree on a time for each match inside its
+                            round; organisers and referees can set it.
+                          </Trans>
+                        </small>
+                        {problemLine("roundDays")}
+                      </Field>
+                    </Show>
                   </FormGrid>
+                  <LockedLine>
+                    {row(
+                      t`Run it every week`,
+                      t`A week after the final, a new edition with the same settings opens by itself.`,
+                      () => draft().repeatWeekly,
+                      (value) => {
+                        if (repeatLocked()) return;
+                        set("repeatWeekly", value);
+                      },
+                      "field-repeat",
+                    )}
+                    <Show when={repeatLocked()}>
+                      <LevelLock server={props.server} />
+                    </Show>
+                  </LockedLine>
                 </Box>
 
                 {/* who may take part */}
@@ -798,6 +897,166 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       money prizes in tournaments.
                     </Trans>
                   </Note>
+                </Box>
+
+                {/* what registering asks */}
+                <Box data-testid="form-registration">
+                  <h2>
+                    <Trans>Registration</Trans>
+                  </h2>
+                  {row(
+                    t`Players accept the rules`,
+                    t`Registering needs a tick on "I have read the rules and accept them".`,
+                    () => draft().rulesAcceptance,
+                    (value) => set("rulesAcceptance", value),
+                    "field-rules-acceptance",
+                  )}
+                  {problemLine("rulesAcceptance")}
+                  <Note>
+                    <Trans>
+                      Questions players answer when they register, such as an
+                      in-game name or a rank. Organisers and referees see the
+                      answers.
+                    </Trans>
+                  </Note>
+                  <For each={draft().questions}>
+                    {(question, index) => (
+                      <QuestionRow data-testid="question-row">
+                        <TextField
+                          label={t`Question ${index() + 1}`}
+                          value={question.label}
+                          maxlength={LIMITS.questionLabel}
+                          disabled={locked()}
+                          placeholder={t`e.g. Your in-game name`}
+                          onInput={(event) =>
+                            setQuestion(index(), {
+                              label: event.currentTarget.value,
+                            })
+                          }
+                          data-testid={`question-${index()}`}
+                        />
+                        <label>
+                          <Toggle
+                            checked={question.required}
+                            disabled={locked()}
+                            onChange={(value) =>
+                              setQuestion(index(), { required: value })
+                            }
+                            aria-label={t`Required`}
+                          />
+                          <span>
+                            <Trans>Required</Trans>
+                          </span>
+                        </label>
+                        <Button
+                          size="xs"
+                          variant="text"
+                          isDisabled={locked()}
+                          aria-label={t`Remove question`}
+                          onPress={() =>
+                            set(
+                              "questions",
+                              draft().questions.filter((_, i) => i !== index()),
+                            )
+                          }
+                        >
+                          <Icon name="trash" size={16} />
+                        </Button>
+                      </QuestionRow>
+                    )}
+                  </For>
+                  {problemLine("questions")}
+                  <Show
+                    when={
+                      draft().questions.length < LIMITS.questions && !locked()
+                    }
+                  >
+                    <div>
+                      <Button
+                        size="sm"
+                        variant="tonal"
+                        data-testid="question-add"
+                        onPress={() =>
+                          set("questions", [
+                            ...draft().questions,
+                            {
+                              id: newQuestionId(draft().questions),
+                              label: "",
+                              required: true,
+                            },
+                          ])
+                        }
+                      >
+                        <Icon name="plus" size={16} />
+                        <Trans>Add a question</Trans>
+                      </Button>
+                    </div>
+                  </Show>
+                </Box>
+
+                {/* the map veto before each match */}
+                <Box data-testid="form-veto">
+                  <h2>
+                    <Trans>Map veto</Trans>
+                  </h2>
+                  {row(
+                    t`Veto before each match`,
+                    t`The two captains ban maps in turn, then pick one for each game. The last map left decides.`,
+                    () => draft().veto,
+                    (value) => {
+                      if (locked()) return;
+                      set("veto", value);
+                    },
+                    "field-veto",
+                  )}
+                  <Show when={draft().veto}>
+                    <FormGrid>
+                      <TextField
+                        label={t`Maps (one per line)`}
+                        value={mapsText()}
+                        autosize
+                        min-rows={3}
+                        max-rows={15}
+                        disabled={locked()}
+                        placeholder={t`e.g. Ascent, Bind, Haven… or characters`}
+                        onInput={(event) => {
+                          setMapsText(event.currentTarget.value);
+                          set("vetoMaps", mapsOf(event.currentTarget.value));
+                        }}
+                        onBlur={() => touch("vetoMaps")}
+                        error={shownProblem("vetoMaps")}
+                        data-testid="field-veto-maps"
+                      />
+                      <Field>
+                        <span>
+                          <Trans>Bans</Trans>
+                        </span>
+                        <Select
+                          value={draft().vetoBans}
+                          disabled={locked()}
+                          data-testid="field-veto-bans"
+                          onChange={(event) => {
+                            set("vetoBans", Number(event.currentTarget.value));
+                            touch("vetoBans");
+                          }}
+                        >
+                          <For each={VETO_BAN_CHOICES}>
+                            {(n) => (
+                              <MenuItem value={String(n)}>
+                                {n === 0
+                                  ? t`No bans: pick only`
+                                  : t`${plural(n, { one: "# ban in all", other: "# bans in all" })}`}
+                              </MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <small>
+                          {t`${labels.number(draft().vetoMaps.length)} maps. Side A bans first; the sides take turns.`}
+                        </small>
+                        {problemLine("vetoBans")}
+                      </Field>
+                    </FormGrid>
+                  </Show>
                 </Box>
 
                 {/* where it shows in the server */}
@@ -1092,6 +1351,24 @@ const GameIcon = styled("span", {
     overflow: "hidden",
     background: "var(--z-bg-input)",
     "& img": { width: "100%", height: "100%", objectFit: "cover" },
+  },
+});
+
+const QuestionRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "12px",
+    flexWrap: "wrap",
+    "& > :first-child": { flex: "1 1 240px" },
+    "& > label": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "8px",
+      minHeight: "40px",
+      fontSize: "13px",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
 

@@ -115,6 +115,18 @@ vi.mock("@revolt/ui", () => {
         {props.children}
       </div>
     ),
+    Checkbox: (props: any) => (
+      <input
+        type="checkbox"
+        data-testid={props["data-testid"]}
+        checked={props.checked}
+        onChange={(e) =>
+          props.onChange?.({
+            currentTarget: { checked: e.currentTarget.checked },
+          })
+        }
+      />
+    ),
     MenuItem: (props: any) => (
       <button type="button" data-value={props.value}>
         {props.children}
@@ -337,6 +349,45 @@ describe("entry panel", () => {
       "/servers/S1/tournaments/T1/register",
     );
     expect(onChanged).toHaveBeenCalled();
+  });
+
+  it("asks the questions and the rules before it registers", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/register")
+        ? { ...participants[0], status: "Registered" }
+        : undefined;
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({
+          rules: "Be nice.",
+          rules_acceptance: true,
+          questions: [
+            { id: "q1", label: "In-game name", required: true },
+            { id: "q2", label: "Rank", required: false },
+          ],
+        })}
+        participants={[]}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    const button = () => $("register") as HTMLButtonElement;
+    expect(document.body.textContent).toContain("Rank (optional)");
+    expect(button().disabled).toBe(true);
+    type($("answer-q1"), "  Falcon ");
+    expect(button().disabled).toBe(true);
+    ($("accept-rules") as HTMLElement).click();
+    expect(button().disabled).toBe(false);
+    button().click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/register"))?.body).toEqual({
+      answers: [{ question: "q1", value: "Falcon" }],
+      accept_rules: true,
+    });
   });
 
   it("offers check-in with a countdown while the window is open", async () => {

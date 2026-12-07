@@ -113,6 +113,46 @@ export type Tournament = {
   server_icon?: FileLike | null;
   /** Discover: shown first (the server's level includes it) */
   featured?: boolean;
+  /** When the final was played */
+  ended_at?: Stamp | null;
+  /** Up to 5 questions asked at registration */
+  questions?: TournamentQuestion[];
+  /** Registering means ticking "I accept the rules" */
+  rules_acceptance?: boolean;
+  /** Map (or character) veto before each match */
+  veto?: TournamentVeto | null;
+  /** League and group play: days each round lasts (players pick a time) */
+  round_days?: number | null;
+  /** A new edition is made a week after each final (level 3) */
+  repeat_weekly?: boolean;
+  /** The edition this one was copied from, and the one copied from it */
+  copied_from?: string | null;
+  next_edition?: string | null;
+  /** The most valuable player, once the vote closed */
+  mvp?: string | null;
+  mvp_closed?: boolean;
+};
+
+/** A question asked at registration (`id` stays, the label can change) */
+export type TournamentQuestion = {
+  id: string;
+  label: string;
+  required: boolean;
+};
+
+/** An entry's answer to one question */
+export type TournamentAnswer = { question: string; value: string };
+
+/** The maps (or characters) of the veto, and how many each side bans */
+export type TournamentVeto = { maps: string[]; bans: number };
+
+export type VetoAction = "Ban" | "Pick" | "Decider";
+
+/** One step of a match's veto; the decider has no side */
+export type VetoStep = {
+  slot?: MatchSlot | null;
+  action: VetoAction;
+  map: string;
 };
 
 /**
@@ -146,6 +186,12 @@ export type Participant = {
   /** Group (groups → knockout, 0-based), once it started */
   group?: number | null;
   dq_reason?: string | null;
+  /** Answers to the registration questions (organisers and referees see them) */
+  answers?: TournamentAnswer[];
+  /** When the captain accepted the rules */
+  rules_accepted_at?: Stamp | null;
+  /** Up to 2 substitutes the captain can swap in between matches */
+  substitutes?: string[];
   created_at?: Stamp;
 };
 
@@ -198,6 +244,12 @@ export type Match = {
   text_channel?: string | null;
   voice_channel?: string | null;
   stream_url?: string | null;
+  /** The veto so far, in order */
+  veto?: VetoStep[];
+  /** League and group play: the agreed time */
+  scheduled_at?: Stamp | null;
+  /** A time one captain proposed and the other has not agreed yet */
+  proposal?: { at: Stamp; slot: MatchSlot } | null;
   updated_at?: Stamp;
 };
 
@@ -299,6 +351,11 @@ export type TournamentBody = {
   champion_role?: string;
   no_show_minutes: number;
   commentary?: { enabled: boolean; commentators: string[] };
+  questions?: TournamentQuestion[];
+  rules_acceptance?: boolean;
+  veto?: TournamentVeto;
+  round_days?: number;
+  repeat_weekly?: boolean;
 };
 
 /** Fields an edit can remove */
@@ -308,7 +365,10 @@ export type RemovableField =
   | "AnnounceChannel"
   | "ParticipantRole"
   | "ChampionRole"
-  | "Groups";
+  | "Groups"
+  | "Commentary"
+  | "Veto"
+  | "RoundDays";
 
 /** `POST /<t>/state {to}` */
 export type StateStep = "open" | "checkin" | "start" | "finish" | "cancel";
@@ -362,6 +422,35 @@ function listOf<T>(answer: unknown, key: string): T[] {
   return Array.isArray(inner) ? (inner as T[]) : [];
 }
 
+/** `GET /<t>/mvp`: the vote for the most valuable player */
+export type MvpVote = {
+  counts: { user: string; votes: number }[];
+  /** Whom the viewer voted for */
+  mine?: string | null;
+  closes_at: Stamp;
+  mvp?: string | null;
+};
+
+/** A public tournament: the bracket with entry names, no member data */
+export type PublicTournament = {
+  tournament: Tournament;
+  server_name: string;
+  server_icon?: FileLike | null;
+  entries: {
+    _id: string;
+    name: string;
+    status: ParticipantStatus;
+    seed?: number | null;
+    group?: number | null;
+  }[];
+  matches: Match[];
+  standings: ServerStanding[][];
+};
+
+/** Where the public calendar file of a tournament is (no account needed) */
+export const publicCalendarPath = (t: string) =>
+  `/discover/tournaments/${encodeURIComponent(t)}/calendar.ics`;
+
 /** Every route of the feature, for one client */
 export function tournamentApi(client: Client) {
   const call = <T>(
@@ -395,12 +484,20 @@ export function tournamentApi(client: Client) {
     referees: (server: string, t: string, referees: string[]) =>
       call<Tournament>("put", `${one(server, t)}/referees`, { referees }),
 
-    register: (server: string, t: string, teamName?: string) =>
-      call<Participant>(
-        "post",
-        `${one(server, t)}/register`,
-        teamName ? { team_name: teamName } : {},
-      ),
+    register: (
+      server: string,
+      t: string,
+      entry: {
+        teamName?: string;
+        answers?: TournamentAnswer[];
+        acceptRules?: boolean;
+      } = {},
+    ) =>
+      call<Participant>("post", `${one(server, t)}/register`, {
+        ...(entry.teamName ? { team_name: entry.teamName } : {}),
+        answers: entry.answers ?? [],
+        accept_rules: entry.acceptRules === true,
+      }),
     withdraw: (server: string, t: string) =>
       call<void>("delete", `${one(server, t)}/register`),
     invite: (server: string, t: string, p: string, user: string) =>
@@ -482,6 +579,52 @@ export function tournamentApi(client: Client) {
     /** Point the commentary room at another match (organiser or commentator) */
     commentaryMatch: (server: string, t: string, match: string) =>
       call<Tournament>("post", `${one(server, t)}/commentary/match`, { match }),
+    /** League and group play: propose, agree or (organiser) set a time */
+    schedule: (server: string, t: string, m: string, at: Date) =>
+      call<Match>("post", `${one(server, t)}/matches/${id(m)}/schedule`, {
+        at: at.toISOString(),
+      }),
+    /** The captain whose turn it is bans or picks a map */
+    veto: (server: string, t: string, m: string, map: string) =>
+      call<Match>("post", `${one(server, t)}/matches/${id(m)}/veto`, { map }),
+    /** A new edition: the same settings, a week later (or at `startsAt`) */
+    clone: async (server: string, t: string, startsAt?: Date) =>
+      viewOf(
+        await call("post", `${one(server, t)}/clone`, {
+          ...(startsAt ? { starts_at: startsAt.toISOString() } : {}),
+        }),
+      ),
+    addSubstitute: (server: string, t: string, p: string, user: string) =>
+      call<Participant>(
+        "post",
+        `${one(server, t)}/teams/${id(p)}/substitutes`,
+        { user },
+      ),
+    removeSubstitute: (server: string, t: string, p: string, sub: string) =>
+      call<Participant>(
+        "delete",
+        `${one(server, t)}/teams/${id(p)}/substitutes/${id(sub)}`,
+      ),
+    /** The captain swaps a player out and a substitute in */
+    swap: (server: string, t: string, p: string, out: string, into: string) =>
+      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/swap`, {
+        out,
+        in: into,
+      }),
+    mvp: (server: string, t: string) =>
+      call<MvpVote>("get", `${one(server, t)}/mvp`),
+    voteMvp: (server: string, t: string, user: string) =>
+      call<MvpVote>("post", `${one(server, t)}/mvp`, { user }),
+    /** The calendar file (signed in: it adds your own scheduled matches) */
+    calendar: (server: string, t: string) =>
+      client.api.raw<string>(
+        "get",
+        `${one(server, t)}/calendar.ics`,
+        undefined,
+        {
+          responseType: "text",
+        },
+      ),
     log: async (server: string, t: string, before?: string) =>
       listOf<LogEntry>(
         await call("get", `${one(server, t)}/log${q({ before })}`),
@@ -498,6 +641,9 @@ export function tournamentApi(client: Client) {
         await call("get", `/discover/tournaments${q(filter)}`),
         "tournaments",
       ).map(discoverItemOf),
+    /** The read-only page anyone can open (`/t/<id>`), no account needed */
+    publicTournament: (t: string) =>
+      call<PublicTournament>("get", `/discover/tournaments/${id(t)}`),
     discoverSummary: () =>
       call<DiscoverSummary>("get", "/discover/tournaments/summary"),
 

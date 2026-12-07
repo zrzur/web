@@ -9,6 +9,7 @@ import {
   type TournamentFormat,
   type TournamentRegion,
   type TournamentStatus,
+  type VetoAction,
   stampMs,
 } from "./tournamentApi";
 import type { DraftProblem } from "./tournamentRules";
@@ -136,7 +137,19 @@ export function useTournamentLabels() {
       accountAge: t`0 to 3650 days.`,
       noShow: t`5 to 60 minutes.`,
       commentators: t`Name one or two commentators.`,
+      questions: t`Up to 5 questions, each with a label of 48 characters at most.`,
+      rulesAcceptance: t`Write the rules first: players can't accept empty rules.`,
+      vetoMaps: t`2 to 15 maps, each named once, 32 characters at most.`,
+      vetoBans: t`Too many bans: after them every game of the longest series still needs a map.`,
+      roundDays: t`A round lasts 1 to 14 days.`,
     })[value];
+
+  const vetoAction = (value: VetoAction) =>
+    ({
+      Ban: t({ message: "Banned", context: "map veto" }),
+      Pick: t({ message: "Picked", context: "map veto" }),
+      Decider: t({ message: "Decider", context: "map veto" }),
+    })[value] ?? value;
 
   /** A moment in the reader's language: "Sat, 14 Dec, 20:00" */
   const when = (value?: Stamp | null, withYear = false) => {
@@ -166,6 +179,7 @@ export function useTournamentLabels() {
     part,
     round,
     problem,
+    vetoAction,
     when,
     number,
   };

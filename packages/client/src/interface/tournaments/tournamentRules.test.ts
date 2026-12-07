@@ -6,6 +6,7 @@ import { tournamentKindOf } from "./systemKinds";
 import type { Participant, Tournament } from "./tournamentApi";
 import {
   LIMITS,
+  answersOf,
   bodyOf,
   checkInWindow,
   clock,
@@ -13,8 +14,11 @@ import {
   draftProblems,
   entryOf,
   listOf,
+  mapsOf,
   moveSeed,
+  newQuestionId,
   nextSteps,
+  registrationMissing,
   registrationOpen,
   scoreProblem,
   waitlistPosition,
@@ -149,6 +153,114 @@ describe("the form", () => {
     expect("prize" in body).toBe(false);
     expect("groups" in body).toBe(false);
     expect(body.commentary).toEqual({ enabled: true, commentators: ["u1"] });
+  });
+});
+
+describe("registration questions", () => {
+  const questions = [
+    { id: "q1", label: "Name", required: true },
+    { id: "q2", label: "Rank", required: false },
+  ];
+
+  it("sends filled answers only, trimmed and in order", () => {
+    expect(answersOf(questions, { q2: " Gold ", q1: "x".repeat(120) })).toEqual(
+      [
+        { question: "q1", value: "x".repeat(100) },
+        { question: "q2", value: "Gold" },
+      ],
+    );
+    expect(answersOf(questions, { q1: "   " })).toEqual([]);
+  });
+
+  it("waits for required answers and the rules' tick", () => {
+    const t = { questions, rules_acceptance: true };
+    expect(registrationMissing(t, { q1: "a" }, false)).toBe(true);
+    expect(registrationMissing(t, { q1: " " }, true)).toBe(true);
+    expect(registrationMissing(t, { q1: "a" }, true)).toBe(false);
+    expect(registrationMissing({}, {}, false)).toBe(false);
+  });
+
+  it("gives new questions ids of their own", () => {
+    expect(newQuestionId([])).toBe("q1");
+    expect(newQuestionId([{ id: "q1", label: "", required: true }])).toBe("q2");
+    expect(
+      newQuestionId([
+        { id: "q2", label: "", required: true },
+        { id: "q3", label: "", required: true },
+      ]),
+    ).toBe("q1");
+  });
+
+  it("checks questions, the rules, the veto and round days in the form", () => {
+    const d = defaultDraft(NOW);
+    expect(
+      draftProblems({
+        ...d,
+        questions: [{ id: "q1", label: " ", required: true }],
+      }).questions,
+    ).toBe("questions");
+    expect(draftProblems({ ...d, rulesAcceptance: true }).rulesAcceptance).toBe(
+      "rulesAcceptance",
+    );
+    expect(
+      draftProblems({ ...d, veto: true, vetoMaps: ["A", "a"] }).vetoMaps,
+    ).toBe("vetoMaps");
+    // best of 3 in the final: 3 maps and 1 ban do not fit
+    expect(
+      draftProblems({
+        ...d,
+        finalBestOf: 3,
+        veto: true,
+        vetoMaps: ["A", "B", "C"],
+        vetoBans: 1,
+      }).vetoBans,
+    ).toBe("vetoBans");
+    expect(
+      draftProblems({
+        ...d,
+        finalBestOf: 3,
+        veto: true,
+        vetoMaps: ["A", "B", "C", "D"],
+        vetoBans: 1,
+      }),
+    ).toEqual({ name: "name", game: "game" });
+    expect(
+      draftProblems({ ...d, format: "RoundRobin", roundDays: 20 }).roundDays,
+    ).toBe("roundDays");
+  });
+
+  it("sends questions, the veto and round days by the contract's names", () => {
+    const body = bodyOf({
+      ...defaultDraft(NOW),
+      format: "RoundRobin",
+      questions: [{ id: "q1", label: " Name ", required: true }],
+      rulesAcceptance: true,
+      veto: true,
+      vetoMaps: ["A", " B ", ""],
+      vetoBans: 0,
+      roundDays: 3,
+      repeatWeekly: true,
+    });
+    expect(body).toMatchObject({
+      questions: [{ id: "q1", label: "Name", required: true }],
+      rules_acceptance: true,
+      veto: { maps: ["A", "B"], bans: 0 },
+      round_days: 3,
+      repeat_weekly: true,
+    });
+    // knockouts have no round days, and no veto when it is off
+    const knockout = bodyOf({ ...defaultDraft(NOW), roundDays: 3 });
+    expect(knockout.round_days).toBeUndefined();
+    expect(knockout.veto).toBeUndefined();
+  });
+
+  it("reads maps one per line or with commas", () => {
+    expect(mapsOf("Ascent\n Bind ,Haven،Split\n\n")).toEqual([
+      "Ascent",
+      "Bind",
+      "Haven",
+      "Split",
+    ]);
   });
 });
 
