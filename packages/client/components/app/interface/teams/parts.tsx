@@ -64,7 +64,7 @@ const Lock = styled("span", {
     fontSize: "13px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--z-wings, var(--z-fg-secondary))",
+    "--z-icon-color": "var(--z-fg-secondary)",
     "& button": {
       padding: 0,
       border: "none",
@@ -185,27 +185,36 @@ const EmptyLine = styled("p", {
   },
 });
 
+/**
+ * A fact or state beside the team: outlined, never filled (a filled shape is
+ * a button), as the tournaments' chips (docs/design/tournaments-layout.md §6)
+ */
 export const Chip = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
     flex: "none",
-    minHeight: "24px",
+    minHeight: "22px",
     paddingInline: "8px",
     borderRadius: "999px",
     fontSize: "12px",
     fontWeight: 600,
     lineHeight: "16px",
     whiteSpace: "nowrap",
-    background: "var(--z-bg-input)",
+    background: "transparent",
+    border: "1px solid var(--z-border-strong)",
     color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--z-fg-secondary)",
-    "&[data-tone=open]": { color: "var(--z-fg-primary)" },
+    "--z-icon-color": "var(--z-fg-muted)",
+    "&[data-tone=open]": {
+      color: "var(--z-fg-primary)",
+      "--z-icon-color": "var(--z-accent)",
+    },
+    // a team's level: the accent, not the premium gold
     "&[data-tone=wings]": {
       color: "var(--z-fg-primary)",
-      background: "color-mix(in srgb, var(--z-wings) 16%, var(--z-bg-input))",
-      "--z-icon-color": "var(--z-wings)",
+      borderColor: "color-mix(in srgb, var(--z-accent) 55%, transparent)",
+      "--z-icon-color": "var(--z-accent)",
     },
   },
 });

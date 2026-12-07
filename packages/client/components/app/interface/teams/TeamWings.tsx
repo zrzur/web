@@ -7,7 +7,6 @@ import { type Team, type TeamPerks, nextTeamLevel } from "@revolt/client/teams";
 import { useModals } from "@revolt/modal";
 import { Button } from "@revolt/ui";
 import { useTeamPerkLines } from "@revolt/ui/components/features/profiles/teamPerkList";
-import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { Box, BoxHead, Note } from "./parts";
@@ -54,7 +53,7 @@ export function TeamWings(props: {
           </Trans>
         </Note>
         <Progress>
-          <FeatherIcon size={20} />
+          <Icon name="feather" size={20} />
           <div>
             <strong data-testid="team-level">
               <Show when={level()} fallback={<Trans>No level yet</Trans>}>
@@ -164,7 +163,8 @@ const Bar = styled("div", {
       display: "block",
       height: "100%",
       borderRadius: "inherit",
-      background: "var(--z-wings-gradient, var(--z-wings, var(--z-accent)))",
+      // team levels are not premium gold (that is Plus and champions only)
+      background: "var(--z-accent)",
     },
   },
 });
@@ -175,8 +175,10 @@ const Grid = styled("div", {
     gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
     gap: "12px",
     "@media (max-width: 900px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+    // an unlocked level in the success colour, never gold
     "& > section[data-unlocked=true]": {
-      borderColor: "color-mix(in srgb, var(--z-wings) 55%, transparent)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success) 45%, transparent)",
     },
     "& h3": { margin: 0, flex: 1, fontSize: "15px", fontWeight: 700 },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
@@ -207,7 +209,9 @@ const Perks = styled("ul", {
       overflowWrap: "anywhere",
     },
     "& li .z-icon": { "--z-icon-color": "var(--z-fg-muted)" },
-    "&[data-unlocked=true] li .z-icon": { "--z-icon-color": "var(--z-wings)" },
+    "&[data-unlocked=true] li .z-icon": {
+      "--z-icon-color": "var(--z-status-success)",
+    },
     "& li[data-off=true]": { opacity: 0.45 },
   },
 });

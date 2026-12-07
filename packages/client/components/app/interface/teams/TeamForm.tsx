@@ -473,6 +473,7 @@ export function TeamForm(props: { teamId?: string }) {
                     label={t`Tag`}
                     value={draft().tag}
                     maxlength={TEAM_LIMITS.tagMax}
+                    counter
                     required
                     dir="ltr"
                     placeholder="ZRZ"
@@ -577,9 +578,11 @@ export function TeamForm(props: { teamId?: string }) {
                         <Show when={draft().tagColour}>
                           <Button
                             size="sm"
-                            variant="text"
+                            variant="tonal"
+                            data-testid="team-colour-default"
                             onPress={() => set("tagColour", "")}
                           >
+                            <Icon name="arrow-counter-clockwise" size={16} />
                             <Trans>Default colour</Trans>
                           </Button>
                         </Show>
@@ -973,11 +976,16 @@ const LogoProblem = styled("p", {
 });
 
 /** The badge icons, one button each; the chosen one in the tag colour */
+/** The 24 badges in an even grid: 12 × 2, on phones 8 × 3 */
 const BadgePicker = styled("div", {
   base: {
-    display: "flex",
-    flexWrap: "wrap",
+    display: "grid",
+    gridTemplateColumns: "repeat(12, 36px)",
     gap: "6px",
+    justifyContent: "start",
+    "@media (max-width: 640px)": {
+      gridTemplateColumns: "repeat(8, minmax(0, 44px))",
+    },
     "& button": {
       display: "grid",
       placeItems: "center",
@@ -999,7 +1007,7 @@ const BadgePicker = styled("div", {
         background:
           "color-mix(in srgb, var(--team-tag, var(--z-accent)) 14%, transparent)",
       },
-      _phone: { width: "44px", height: "44px" },
+      "@media (max-width: 640px)": { width: "100%", height: "44px" },
     },
   },
 });
@@ -1022,7 +1030,8 @@ const FileButton = styled("label", {
     gap: "6px",
     minHeight: "32px",
     paddingInline: "12px",
-    borderRadius: "999px",
+    // the app's Button shape (sm, tonal), not a pill
+    borderRadius: "var(--z-radius, 10px)",
     background: "var(--z-btn-surface-bg)",
     border: "1px solid var(--z-btn-surface-border)",
     color: "var(--z-fg-primary)",

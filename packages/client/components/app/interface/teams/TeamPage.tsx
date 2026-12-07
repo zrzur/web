@@ -284,7 +284,15 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                       <TeamTag team={shownTeam()} inert />
                     </Show>
                   </NameLine>
-                  <Actions>
+                  <Meta>
+                    <Show when={myRole()}>
+                      <Chip data-testid="team-my-role">
+                        <Show when={myRole() === "Captain"}>
+                          <Icon name="crown" size={14} />
+                        </Show>
+                        {labels.role(myRole()!)}
+                      </Chip>
+                    </Show>
                     <Show when={level()}>
                       <Chip data-tone="wings" data-testid="team-level-chip">
                         <Icon name="feather" size={14} />
@@ -310,7 +318,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                         <Trans>Recruiting</Trans>
                       </Chip>
                     </Show>
-                  </Actions>
+                  </Meta>
                 </div>
               </Identity>
 
@@ -367,11 +375,6 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                     </Button>
                   </Match>
                 </Switch>
-                <Show when={myRole()}>
-                  <Chip data-testid="team-my-role">
-                    {labels.role(myRole()!)}
-                  </Chip>
-                </Show>
                 <Show when={isCaptain()}>
                   <Button
                     size="sm"
@@ -535,21 +538,12 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
 
 /** About, record, trophies and the roster: what everyone sees */
 function TeamOverview(props: { team: Team; members: TeamMember[] }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const { openModal } = useModals();
   const labels = useTeamLabels();
 
-  const founded = () => {
-    const at = props.team.created_at;
-    if (at === undefined) return undefined;
-    const date = new Date(typeof at === "number" ? at : Date.parse(at));
-    return Number.isNaN(date.getTime())
-      ? undefined
-      : new Intl.DateTimeFormat(i18n().locale, { dateStyle: "medium" }).format(
-          date,
-        );
-  };
+  const founded = () => labels.date(props.team.created_at) || undefined;
 
   return (
     <>
@@ -572,9 +566,7 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
         <Facts>
           <Show when={props.team.games.length}>
             <div>
-              <dt>
-                <Trans>Games</Trans>
-              </dt>
+              <dt>{t({ message: "Games", context: "team fact" })}</dt>
               <dd dir="auto" data-testid="team-games">
                 {props.team.games.join(" · ")}
               </dd>
@@ -582,17 +574,13 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
           </Show>
           <Show when={props.team.region}>
             <div>
-              <dt>
-                <Trans>Region</Trans>
-              </dt>
+              <dt>{t({ message: "Region", context: "team fact" })}</dt>
               <dd>{labels.region(props.team.region)}</dd>
             </div>
           </Show>
           <Show when={props.team.languages.length}>
             <div>
-              <dt>
-                <Trans>Languages</Trans>
-              </dt>
+              <dt>{t({ message: "Languages", context: "team fact" })}</dt>
               <dd data-testid="team-languages">
                 {props.team.languages.map(labels.language).join(" · ")}
               </dd>
@@ -600,9 +588,7 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
           </Show>
           <Show when={founded()}>
             <div>
-              <dt>
-                <Trans>Founded</Trans>
-              </dt>
+              <dt>{t({ message: "Founded", context: "team fact" })}</dt>
               <dd>{founded()}</dd>
             </div>
           </Show>
@@ -870,7 +856,8 @@ const NameLine = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     "& h2": {
       margin: 0,
@@ -920,5 +907,16 @@ const TrophyMark = styled("span", {
     background: "var(--z-bg-input)",
     "--z-icon-color": "var(--z-fg-secondary)",
     "&[data-place='1']": { "--z-icon-color": "var(--z-warning)" },
+  },
+});
+
+/** The facts under the name: role, level, region, members, recruiting */
+const Meta = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "8px",
+    marginBlockStart: "6px",
   },
 });

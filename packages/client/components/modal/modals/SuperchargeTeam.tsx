@@ -2,6 +2,7 @@ import { For, Show, createResource, createSignal, onMount } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { isolate } from "@revolt/common/lib/isolate";
+import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
@@ -20,52 +21,21 @@ import {
   teamFileUrl,
   teamLimits,
 } from "@revolt/client/teams";
-import { Dialog, DialogProps } from "@revolt/ui";
+import { Button, Dialog, DialogProps } from "@revolt/ui";
 import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
 import { useTeamPerkLines } from "@revolt/ui/components/features/profiles/teamPerkList";
-import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
-import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
-import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
 
 import { useModals } from "..";
 import { Modals } from "../types";
 
 import { useBillingError } from "./billingErrors";
-import {
-  Close,
-  Content,
-  ErrorLine,
-  FeatherFlight,
-  GiveButton,
-  GiveWrap,
-  Glow,
-  Hero,
-  HeroSub,
-  HeroTitle,
-  IconFrame,
-  LevelCard,
-  LevelFan,
-  LevelHead,
-  LevelName,
-  LevelSeal,
-  Levels,
-  Marker,
-  Mine,
-  MiniBar,
-  Note,
-  Tally,
-  TextButton,
-  Track,
-  TrackFill,
-  WaveLine,
-} from "./SuperchargeServer";
 
 /**
- * Wings for a team (proposal 0008): any member gives the team Wings, the
- * same way members give a server Wings, and the team levels up: the tag
- * and its badge, then the banner, the tag colour and the animated logo,
- * then the "Recruiting now" highlight. The server window's look and parts.
+ * Wings for a team (proposal 0008): the app's own window with one gold
+ * accent (the progress). Wings are not bought for a team: a free one is
+ * placed, or one of yours moves here from a server or another team
+ * (POST /billing/supercharges). Then what each level brings.
  */
 export function SuperchargeTeamModal(
   props: DialogProps & Modals & { type: "supercharge_team" },
@@ -97,25 +67,25 @@ export function SuperchargeTeamModal(
   const levels = () => perks()?.levels ?? [];
   const count = () => perks()?.wings ?? props.team.wings ?? 0;
   const level = () => perks()?.level ?? props.team.level ?? 0;
-  const top = () => levels().at(-1)?.wings ?? 1;
   const next = () => (perks() ? nextTeamLevel(perks()!) : undefined);
-  const ring = () => {
+  const progress = () => {
     const goal = next()?.wings;
-    if (!goal) return 100;
-    const from =
-      levels()
-        .filter((entry) => entry.wings <= count())
-        .at(-1)?.wings ?? 0;
-    return Math.round(((count() - from) / Math.max(1, goal - from)) * 100);
+    return goal ? Math.min(100, (count() / goal) * 100) : 100;
   };
 
-  // your Wings: the ones on this team, and a free one not placed yet
+  // your Wings: the ones on this team, a free one, the ones elsewhere
   type Placed = { _id: string; server_id?: string | null; team_id?: string };
   const mine = () => (billingOverview()?.supercharges ?? []) as Placed[];
   const mineHere = () =>
     mine().filter((item) => item.team_id === props.team._id);
   const unplaced = () =>
     mine().filter((item) => !item.server_id && !item.team_id);
+  const elsewhere = () =>
+    mine().filter(
+      (item) =>
+        (item.server_id || item.team_id) && item.team_id !== props.team._id,
+    );
+  const pick = () => unplaced()[0] ?? elsewhere()[0];
 
   async function run(action: () => Promise<unknown>) {
     setPending(true);
@@ -131,17 +101,6 @@ export function SuperchargeTeamModal(
     }
   }
 
-  const [flight, setFlight] = createSignal(0);
-  const celebrate = () => setFlight((n) => n + 1);
-
-  // Wings are not bought for a team: a free one is placed, or one of yours
-  // moves here from a server or another team (POST /billing/supercharges)
-  const elsewhere = () =>
-    mine().filter(
-      (item) =>
-        (item.server_id || item.team_id) && item.team_id !== props.team._id,
-    );
-  const pick = () => unplaced()[0] ?? elsewhere()[0];
   const give = () =>
     run(async () => {
       const wing = pick();
@@ -152,7 +111,6 @@ export function SuperchargeTeamModal(
           supercharge: wing._id,
         }),
       );
-      celebrate();
     });
 
   const takeBack = () =>
@@ -168,24 +126,44 @@ export function SuperchargeTeamModal(
 
   return (
     <Dialog
-      tone="premium"
-      iconName="feather"
       show={props.show}
       onClose={props.onClose}
-      width={660}
-      bare
+      size="md"
+      showClose
+      title={<Trans>Wings for {isolate(props.team.name)}</Trans>}
+      error={error()}
+      actions={[
+        { text: <Trans>Close</Trans>, variant: "text" },
+        {
+          text: (
+            <Show
+              when={unplaced().length}
+              fallback={
+                <Show
+                  when={elsewhere().length}
+                  fallback={<Trans>Give a Wing</Trans>}
+                >
+                  <Trans>Move wing</Trans>
+                </Show>
+              }
+            >
+              <Trans>Give your free Wing</Trans>
+            </Show>
+          ),
+          isLoading: pending(),
+          isDisabled: !pick(),
+          onClick: () => {
+            void give();
+            return false;
+          },
+        },
+      ]}
     >
-      <Hero data-level={level()}>
-        <Glow aria-hidden="true" />
-        <FeatherField tone="gold" drift />
-        <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
-          <Icon name="x" size={18} />
-        </Close>
-
-        <IconFrame data-level={level()} style={{ "--ring": `${ring()}%` }}>
+      <Body data-testid="team-wings-window">
+        <Head>
           <TeamAvatar
             team={props.team}
-            size={60}
+            size={48}
             colourAllowed={limits().tag_colour}
             url={teamFileUrl(
               client().configuration?.features.autumn.url,
@@ -193,225 +171,215 @@ export function SuperchargeTeamModal(
               "icons",
             )}
           />
-          <Show when={level()}>
-            <LevelSeal aria-hidden="true">
-              <FeatherIcon size={14} tone="plain" />
-              {level()}
-            </LevelSeal>
-          </Show>
-        </IconFrame>
-
-        <HeroTitle>
-          <Trans>Wings for {isolate(props.team.name)}</Trans>
-        </HeroTitle>
-        <HeroSub>
-          <Show
-            when={level()}
-            fallback={
-              <Trans>Members give the team Wings to level it up.</Trans>
-            }
-          >
-            <Trans>Team level {level()} unlocked</Trans>
-          </Show>
-        </HeroSub>
-
-        <Track>
-          <TrackFill
-            style={{ width: `${Math.min(100, (count() / top()) * 100)}%` }}
-          />
-          <For each={levels()}>
-            {(entry) => (
-              <Marker
-                data-reached={count() >= entry.wings}
-                style={{
-                  "inset-inline-start": `${(entry.wings / top()) * 100}%`,
-                }}
-              >
-                <i data-count={entry.level}>
-                  <For each={Array.from({ length: entry.level })}>
-                    {() => <DrawnFeather tone="gold" size={38} />}
-                  </For>
-                </i>
-                <span>
-                  <Trans>Level {entry.level}</Trans>
-                </span>
-              </Marker>
-            )}
-          </For>
-        </Track>
-
-        <Tally>
-          <strong>
-            {(() => {
-              const wings = count();
-              return <Plural value={wings} one="# Wing" other="# Wings" />;
-            })()}
-          </strong>
-          <Show
-            when={next()}
-            fallback={
-              <em>
-                <Trans>Highest level!</Trans>
-              </em>
-            }
-          >
+          <div>
+            <strong data-testid="team-wings-level">
+              <Show when={level()} fallback={<Trans>No level yet</Trans>}>
+                <Trans>Team level {level()}</Trans>
+              </Show>
+            </strong>
             <span>
-              <Trans>
-                {next()!.wings - count()} more for Level {next()!.level}
-              </Trans>
-            </span>
-          </Show>
-        </Tally>
-        <WaveEdge fill="var(--z-bg-raised)" />
-      </Hero>
-
-      <Content>
-        <Show when={error()}>
-          <ErrorLine role="alert">
-            <Icon name="warning-circle" size={16} />
-            {error()}
-          </ErrorLine>
-        </Show>
-
-        <GiveWrap>
-          <Show when={flight()} keyed>
-            {(_count) => <FeatherFlight />}
-          </Show>
-          <GiveButton
-            type="button"
-            data-testid="team-give-wing"
-            disabled={pending() || !pick()}
-            onClick={() => void give()}
-          >
-            <FeatherIcon size={18} tone="plain" />
-            <span>
+              <Plural value={count()} one="# Wing" other="# Wings" />
               <Show
-                when={unplaced().length}
+                when={next()}
                 fallback={
-                  <Show
-                    when={elsewhere().length}
-                    fallback={<Trans>Give a Wing</Trans>}
-                  >
-                    <Trans>Move wing</Trans>
-                  </Show>
+                  <>
+                    {" · "}
+                    <Trans>highest level reached</Trans>
+                  </>
                 }
               >
-                <Trans>Give your free Wing</Trans>
+                {" · "}
+                <Trans>
+                  {Math.max(0, next()!.wings - count())} more to level{" "}
+                  {next()!.level}
+                </Trans>
               </Show>
             </span>
-          </GiveButton>
-        </GiveWrap>
+          </div>
+        </Head>
+        <Bar aria-hidden="true">
+          <i style={{ width: `${progress()}%` }} />
+        </Bar>
+
         <Show when={!pick()}>
-          <Note data-testid="team-wings-how">
+          <Hint data-testid="team-wings-how">
             <Trans>
-              A team gets Wings you already have: Plus comes with a free one,
-              and you can move one here from a server.
+              Give the free Wing that comes with Plus, or move one of yours
+              here.
             </Trans>
-          </Note>
+          </Hint>
         </Show>
 
         <Show when={mineHere().length}>
           <Mine>
-            <DrawnFeather tone="gold" size={20} />
+            <Icon name="feather" size={16} />
             <span>
               <Trans>You gave this team ×{mineHere().length}</Trans>
             </span>
-            <TextButton
-              type="button"
-              disabled={pending()}
+            <Button
+              size="sm"
+              variant="text"
+              isDisabled={pending()}
               data-testid="team-take-wing"
-              onClick={() => void takeBack()}
+              onPress={() => void takeBack()}
             >
               <Trans>Take one back</Trans>
-            </TextButton>
+            </Button>
           </Mine>
         </Show>
 
         <Show when={!plusActive()}>
-          <TextButton
-            type="button"
-            onClick={() => {
-              props.onClose();
-              openModal({
-                type: "settings",
-                config: "user",
-                context: { page: "plus" },
-              });
-            }}
-          >
-            <Trans>Feather comes with a free Wing</Trans>
-          </TextButton>
+          <div>
+            <Button
+              size="sm"
+              variant="text"
+              onPress={() => {
+                props.onClose();
+                openModal({
+                  type: "settings",
+                  config: "user",
+                  context: { page: "plus" },
+                });
+              }}
+            >
+              <Trans>Feather comes with a free Wing</Trans>
+            </Button>
+          </div>
         </Show>
 
         <Levels>
           <For each={levels()}>
-            {(entry) => {
-              const unlocked = () => level() >= entry.level;
-              return (
-                <LevelCard data-unlocked={unlocked()}>
-                  <LevelHead>
-                    <LevelFan aria-hidden="true" data-count={entry.level}>
-                      <For each={Array.from({ length: entry.level })}>
-                        {() => <DrawnFeather tone="gold" size={36} />}
-                      </For>
-                    </LevelFan>
-                    <LevelName>
-                      <strong>
-                        <Trans>Level {entry.level}</Trans>
-                      </strong>
-                      <Show
-                        when={unlocked()}
-                        fallback={
-                          <>
-                            <span>
-                              <Trans>
-                                {Math.max(0, entry.wings - count())} more to
-                                unlock
-                              </Trans>
-                            </span>
-                            <MiniBar>
-                              <i
-                                style={{
-                                  width: `${Math.min(100, (count() / entry.wings) * 100)}%`,
-                                }}
-                              />
-                            </MiniBar>
-                          </>
-                        }
-                      >
-                        <em>
-                          <Icon name="check" size={12} />
-                          <Trans>Unlocked</Trans>
-                        </em>
-                      </Show>
-                    </LevelName>
-                  </LevelHead>
-                  <WaveLine>
-                    <WaveEdge
-                      fill="transparent"
-                      height={12}
-                      line={unlocked() ? 0.95 : 0.22}
-                    />
-                  </WaveLine>
-                  <ul>
-                    <For each={perkLines(entry.limits)}>
-                      {(perk) => (
-                        <li data-off={!!perk.off}>
-                          <Icon name={perk.icon} size={18} />
-                          <div>
-                            <bdi>{perk.value}</bdi>
-                            <small>{perk.label}</small>
-                          </div>
-                        </li>
-                      )}
-                    </For>
-                  </ul>
-                </LevelCard>
-              );
-            }}
+            {(entry) => (
+              <li data-unlocked={level() >= entry.level}>
+                <div>
+                  <strong>
+                    <Trans>Level {entry.level}</Trans>
+                  </strong>
+                  <small>
+                    <Show
+                      when={level() >= entry.level}
+                      fallback={
+                        <Plural
+                          value={entry.wings}
+                          one="From # Wing"
+                          other="From # Wings"
+                        />
+                      }
+                    >
+                      <Icon name="check" size={12} />
+                      <Trans>Unlocked</Trans>
+                    </Show>
+                  </small>
+                </div>
+                <p>
+                  {perkLines(entry.limits)
+                    .filter((line) => !line.off)
+                    .map((line) => line.value)
+                    .join(t`, `)}
+                </p>
+              </li>
+            )}
           </For>
         </Levels>
-      </Content>
+      </Body>
     </Dialog>
   );
 }
+
+const Body = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "12px" },
+});
+
+const Head = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    "& > div": { display: "flex", flexDirection: "column", gap: "2px" },
+    "& strong": { fontSize: "15px", fontWeight: 650 },
+    "& span": {
+      fontSize: "13px",
+      color: "var(--z-fg-secondary)",
+      fontVariantNumeric: "tabular-nums",
+    },
+  },
+});
+
+/** The one gold accent: how far the next level is */
+const Bar = styled("div", {
+  base: {
+    height: "6px",
+    borderRadius: "999px",
+    overflow: "hidden",
+    background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    "& i": {
+      display: "block",
+      height: "100%",
+      borderRadius: "inherit",
+      background: "var(--z-premium)",
+    },
+  },
+});
+
+const Hint = styled("p", {
+  base: {
+    margin: 0,
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const Mine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "13px",
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "& span": { flex: 1 },
+  },
+});
+
+const Levels = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    "& li": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "4px",
+      padding: "12px",
+      borderRadius: "var(--z-radius, 10px)",
+      border: "1px solid var(--z-border-strong)",
+    },
+    "& li > div": {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
+    },
+    "& strong": { fontSize: "14px", fontWeight: 650 },
+    "& small": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "4px",
+      fontSize: "12px",
+      color: "var(--z-fg-muted)",
+    },
+    "& li[data-unlocked=true] small": {
+      color: "var(--z-status-success)",
+      "--z-icon-color": "var(--z-status-success)",
+    },
+    "& p": {
+      margin: 0,
+      fontSize: "13px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});

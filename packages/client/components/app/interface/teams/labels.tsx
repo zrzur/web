@@ -74,8 +74,11 @@ export function useTeamLabels() {
     const when = new Date(value);
     if (Number.isNaN(when.getTime())) return "";
     try {
+      // one date format for teams and tournaments: «7 ديسمبر 2026»
       return new Intl.DateTimeFormat(i18n().locale, {
-        dateStyle: "medium",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
       }).format(when);
     } catch {
       return when.toDateString();
