@@ -7690,8 +7690,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/NumberStepper.tsx",
-      "sha256": "bfff7cddec751ad5f5944ede69b15acb00e5d65e6d2c58450de807fc0c836c8d",
-      "bytes": 6643,
+      "sha256": "13bc13523d89fbb2971eecd3e2ae34b8d8d937e4e79aa0df6d368cde86b4e187",
+      "bytes": 7356,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11554,8 +11554,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/nightPackage.test.ts",
-      "sha256": "e866a70badacde3d9b8b0da2b0e71016841ec43119867b3896fc5dc7d4f88f65",
-      "bytes": 3022,
+      "sha256": "a0ee4798b1433fe9a703130db4280445d036a20c7796c2198d80221570ebc018",
+      "bytes": 3160,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -11608,14 +11608,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "6ea953ad1d74fdb7e6ef9294683cd6f4a6b173c0dc1d77caebd856a354eac61a",
-      "bytes": 15017,
+      "sha256": "64d05f08724e6f70af499c79e9a35612a4a1f9da6370ed290d3d8a04cc98539a",
+      "bytes": 15103,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "20c5b6aca97ba841cc9be60072cd6e49ac7aeb7caf7b7e43bcb354e84896b6c0",
-      "bytes": 45836,
+      "sha256": "b86b3e8cc63bfafeb5c5d1ca4f8c9af795215f29f31375c4e064b18189b7612a",
+      "bytes": 46339,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40654,8 +40654,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/parts.tsx",
-      "sha256": "3745809022d2f61924a62cf70b7d83268e3402c1efc11bf4f5140640a44a9d1c",
-      "bytes": 23259,
+      "sha256": "28afdb6e70130f34327400a14112de04e819c7ed6df0b7abb79bc4847d7378e5",
+      "bytes": 23342,
       "category": "product-source-or-build-manifest"
     },
     {
