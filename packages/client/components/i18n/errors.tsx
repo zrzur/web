@@ -639,13 +639,17 @@ export function useError() {
           max?: number;
           reason?: string;
           field?: string;
+          instance?: boolean;
         };
         if (extra.type === "LevelRequired") {
           const level = extra.level ?? 3;
           return t`This needs a server at level ${level}. Supercharge the server with Wings to unlock it.`;
         }
         if (extra.type === "CommentaryRoomFull")
-          return t`The commentary room is full. Try again in a moment.`;
+          // Zrzur's own capacity, not the server's level: no level helps
+          return extra.instance === true
+            ? t`Zrzur's live rooms are full right now. Try again later.`
+            : t`The commentary room is full. Try again in a moment.`;
         if (extra.type === "TournamentsDisabled")
           return t`Tournaments are turned off in this server.`;
         if (extra.type === "TooManyTournaments")
@@ -695,6 +699,10 @@ export function useError() {
               return t`The commentary room isn't there any more, so the broadcast can't be reopened.`;
             case "commentary_off":
               return t`The commentary room is turned off for this tournament.`;
+            case "daily_limit":
+              return t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`;
+            case "instance_busy":
+              return t`Zrzur is busy right now. Try again later.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }

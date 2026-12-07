@@ -42694,11 +42694,6 @@ msgstr "{0} avec le niveau 3"
 msgid "Final standings"
 msgstr "Classement final"
 
-#. placeholder {0}: hours() ?? 0
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
-msgstr "Les serveurs gratuits diffusent jusqu'à {0, plural, one {# heure} other {# heures}} d'affilée ; le niveau 3 n'a pas de limite."
-
 #: src/interface/tournaments/Archived.tsx
 msgid "Level 3 keeps everything."
 msgstr "Le niveau 3 conserve tout."
@@ -42743,10 +42738,6 @@ msgstr "La diffusion est terminée"
 msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
 msgstr "L'historique complet de ce tournoi (matchs, journal et votes) n'est plus conservé. Le résumé, le classement final et les trophées restent."
 
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Time left:"
-msgstr "Temps restant :"
-
 #: components/i18n/errors.tsx
 msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
 msgstr "Le salon de commentaire n'existe plus, la diffusion ne peut donc pas être rouverte."
@@ -42754,3 +42745,30 @@ msgstr "Le salon de commentaire n'existe plus, la diffusion ne peut donc pas êt
 #: components/i18n/errors.tsx
 msgid "The commentary room is turned off for this tournament."
 msgstr "Le salon de commentaire est désactivé pour ce tournoi."
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "<0>{0}</0> restantes aujourd'hui"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Les serveurs gratuits diffusent jusqu'à {0, plural, one {# heure} other {# heures}} par jour ; le niveau 3 n'a pas de limite."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "Le niveau 3 n'a pas de limite de diffusion."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Le temps de diffusion du jour est épuisé ; il revient demain. Le niveau 3 n'a pas de limite."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur est très sollicité en ce moment. Réessaie plus tard."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus tard."

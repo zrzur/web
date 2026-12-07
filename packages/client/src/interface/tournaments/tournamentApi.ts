@@ -182,6 +182,11 @@ export type TournamentCommentary = {
   on_air_since?: Stamp | null;
   /** Set when the time limit closed the room; cleared when it is reopened */
   closed_at?: Stamp | null;
+  /**
+   * When the room closes, while on air on a limited server: the free
+   * broadcast time is counted per server per day (UTC)
+   */
+  closes_at?: Stamp | null;
 };
 
 export type Participant = {

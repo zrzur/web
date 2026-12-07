@@ -249,7 +249,9 @@ describe("commentary room on air", () => {
     mount(() => <CommentaryStrip channel={room} />);
     await vi.waitFor(() => expect($("commentary-on-air")).not.toBeNull());
     expect($("commentary-on-air")!.textContent).toMatch(/On air 1:00:0\d/);
-    expect($("commentary-time-left")!.textContent).toMatch(/1:59:5\d/);
+    expect($("commentary-time-left")!.textContent).toMatch(
+      /1:59:5\d left today/,
+    );
     expect($("commentary-closing")).toBeNull();
   });
 
@@ -281,10 +283,28 @@ describe("commentary room on air", () => {
     expect($("commentary-closing")!.textContent).toContain(
       "The broadcast closes in 8 minutes.",
     );
-    expect($("commentary-closing")!.textContent).toContain("3 hours");
+    expect($("commentary-closing")!.textContent).toContain(
+      "Free servers broadcast for up to 3 hours a day; Level 3 has no limit.",
+    );
     expect(
       $("commentary-closing")!.querySelector('[data-testid="level-lock"]'),
     ).not.toBeNull();
+  });
+
+  it("counts the time left from the server's closes_at (the day's time)", async () => {
+    serve(
+      onAir({
+        on_air_since: new Date(Date.now() - HOUR).toISOString(),
+        closes_at: new Date(Date.now() + 6 * 60_000).toISOString(),
+      }),
+    );
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() => expect($("commentary-closing")).not.toBeNull());
+    expect($("commentary-time-left")!.textContent).toMatch(
+      /[56]:\d\d left today/,
+    );
+    expect($("commentary-closing")!.textContent).toContain("6 minutes");
   });
 
   it("shows the notice when the server says the room is closing", async () => {
@@ -320,6 +340,9 @@ describe("commentary room on air", () => {
     mount(() => <CommentaryStrip channel={room} />);
     await vi.waitFor(() => expect($("commentary-ended")).not.toBeNull());
     expect($("commentary-ended")!.textContent).toContain("The broadcast ended");
+    expect($("commentary-used-up")!.textContent).toContain(
+      "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.",
+    );
     expect(
       $("commentary-strip")!.querySelector('[data-testid="level-lock"]'),
     ).not.toBeNull();

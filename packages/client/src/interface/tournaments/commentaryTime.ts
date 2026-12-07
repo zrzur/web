@@ -2,9 +2,10 @@ import { type Tournament, stampMs } from "./tournamentApi";
 
 /**
  * How long the commentary room has been on air, and when a free server's
- * time limit closes it (proposal 0007, "Server cost"): a free broadcast
- * closes after `tournament_commentary_hours` hours on air; Level 3 (0) has
- * no limit. Every field the server did not send leaves its part out, so an
+ * time limit closes it (proposal 0007, "Server cost"): a free server
+ * broadcasts `tournament_commentary_hours` hours a day (UTC); Level 3 (0)
+ * has no limit. The server says when the room closes (`closes_at`); the
+ * sum `on_air_since + hours` is only the fallback for an older server. Every field the server did not send leaves its part out, so an
  * older server shows what it showed before.
  */
 export type OnAir = {
@@ -20,6 +21,8 @@ export type OnAir = {
   closing: boolean;
   /** The time limit closed the room */
   ended: boolean;
+  /** The server gave a closing time: the server is limited */
+  limited: boolean;
 };
 
 /** The notice shows this long before the close */
@@ -45,8 +48,12 @@ export function onAirOf(
     since !== undefined && hours && hours > 0
       ? since + hours * 60 * 60 * 1000
       : undefined;
+  const rawCloses = commentary?.closes_at
+    ? stampMs(commentary.closes_at)
+    : Number.NaN;
   // the server's own word wins over the local sum
-  const closesAt = announced ?? limit;
+  const closesAt =
+    announced ?? (Number.isFinite(rawCloses) ? rawCloses : undefined) ?? limit;
   const left = closesAt !== undefined ? Math.max(0, closesAt - now) : undefined;
   return {
     since,
@@ -58,6 +65,7 @@ export function onAirOf(
       (announced !== undefined ||
         (left !== undefined && left <= CLOSING_NOTICE_MS)),
     ended,
+    limited: Number.isFinite(rawCloses) || announced !== undefined,
   };
 }
 

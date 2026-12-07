@@ -42694,11 +42694,6 @@ msgstr "{0} на уровне 3"
 msgid "Final standings"
 msgstr "Итоговая таблица"
 
-#. placeholder {0}: hours() ?? 0
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
-msgstr "Бесплатные серверы ведут эфир до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} подряд; на уровне 3 ограничения нет."
-
 #: src/interface/tournaments/Archived.tsx
 msgid "Level 3 keeps everything."
 msgstr "На уровне 3 сохраняется всё."
@@ -42743,10 +42738,6 @@ msgstr "Эфир завершён"
 msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
 msgstr "Полная история этого турнира (матчи, журнал и голосования) больше не хранится. Итоги, итоговая таблица и трофеи остаются."
 
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Time left:"
-msgstr "Осталось:"
-
 #: components/i18n/errors.tsx
 msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
 msgstr "Комнаты комментаторов больше нет, поэтому эфир нельзя открыть снова."
@@ -42754,3 +42745,30 @@ msgstr "Комнаты комментаторов больше нет, поэт�
 #: components/i18n/errors.tsx
 msgid "The commentary room is turned off for this tournament."
 msgstr "Комната комментаторов в этом турнире выключена."
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "Сегодня осталось <0>{0}</0>"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Бесплатные серверы ведут эфир до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничения нет."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "На уровне 3 эфир не ограничен."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Время эфира на сегодня исчерпано; завтра оно появится снова. На уровне 3 ограничения нет."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur сейчас перегружен. Попробуйте позже."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Прямые эфиры Zrzur сейчас заполнены. Попробуйте позже."

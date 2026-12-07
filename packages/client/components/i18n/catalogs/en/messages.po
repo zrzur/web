@@ -44134,11 +44134,6 @@ msgstr "{0} with Level 3"
 msgid "Final standings"
 msgstr "Final standings"
 
-#. placeholder {0}: hours() ?? 0
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
-msgstr "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
-
 #: src/interface/tournaments/Archived.tsx
 msgid "Level 3 keeps everything."
 msgstr "Level 3 keeps everything."
@@ -44183,10 +44178,6 @@ msgstr "The broadcast ended"
 msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
 msgstr "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
 
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Time left:"
-msgstr "Time left:"
-
 #: components/i18n/errors.tsx
 msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
 msgstr "The commentary room isn't there any more, so the broadcast can't be reopened."
@@ -44194,3 +44185,30 @@ msgstr "The commentary room isn't there any more, so the broadcast can't be reop
 #: components/i18n/errors.tsx
 msgid "The commentary room is turned off for this tournament."
 msgstr "The commentary room is turned off for this tournament."
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "<0>{0}</0> left today"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "Level 3 has no broadcast limit."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur is busy right now. Try again later."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Zrzur's live rooms are full right now. Try again later."

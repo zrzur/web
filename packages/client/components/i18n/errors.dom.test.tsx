@@ -270,3 +270,38 @@ describe("commentary room", () => {
     ).toBe("The commentary room is turned off for this tournament.");
   });
 });
+
+describe("commentary daily limit and Zrzur's capacity", () => {
+  const open = (reason: string) =>
+    new ApiError(409, "POST", "/servers/1/tournaments/2/commentary/open", {
+      type: "TournamentConflict",
+      reason,
+    });
+
+  it("says the day's broadcast time is used up", () => {
+    expect(translate(open("daily_limit"))).toBe(
+      "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.",
+    );
+  });
+
+  it("says Zrzur is busy", () => {
+    expect(translate(open("instance_busy"))).toBe(
+      "Zrzur is busy right now. Try again later.",
+    );
+  });
+
+  it("tells Zrzur's full live rooms from a full room", () => {
+    const join = (body: object) =>
+      new ApiError(409, "POST", "/channels/1/join_call", {
+        type: "CommentaryRoomFull",
+        max: 25,
+        ...body,
+      });
+    expect(translate(join({ instance: true }))).toBe(
+      "Zrzur's live rooms are full right now. Try again later.",
+    );
+    expect(translate(join({}))).toBe(
+      "The commentary room is full. Try again in a moment.",
+    );
+  });
+});

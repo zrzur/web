@@ -88,7 +88,32 @@ describe("on air", () => {
       left: undefined,
       closing: false,
       ended: false,
+      limited: false,
     });
+  });
+
+  it("takes the server's closes_at over on_air_since + hours (a day's time)", () => {
+    // on air for an hour, but the day's free time ends in five minutes
+    const air = onAirOf(
+      tournament({
+        on_air_since: NOW - HOUR,
+        closes_at: new Date(NOW + 5 * 60_000).toISOString(),
+      }),
+      3,
+      NOW,
+    );
+    expect(air.closesAt).toBe(NOW + 5 * 60_000);
+    expect(air.left).toBe(5 * 60_000);
+    expect(air.closing).toBe(true);
+    expect(air.limited).toBe(true);
+    // without the hours the server's time still counts
+    expect(
+      onAirOf(
+        tournament({ on_air_since: NOW - HOUR, closes_at: NOW + HOUR }),
+        undefined,
+        NOW,
+      ).left,
+    ).toBe(HOUR);
   });
 
   it("writes a running clock and whole minutes", () => {

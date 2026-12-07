@@ -146,7 +146,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
   const hours = () => perks().tournament_commentary_hours;
   const air = () => onAirOf(tournament(), hours(), now(), announced());
   /** A free server: the broadcast has a time limit */
-  const limited = () => (hours() ?? 0) > 0;
+  const limited = () => (hours() ?? 0) > 0 || air().limited;
   const server = () => client().servers.get(serverId() ?? "");
   const allowed = () => canReopen(tournament(), client().user?.id, view());
 
@@ -170,8 +170,12 @@ export function CommentaryStrip(props: { channel: Channel }) {
     }
   };
 
+  // the free time is per server per day (UTC); without the number the
+  // line still says Level 3 has no limit
   const limitLine = () =>
-    t`Free servers broadcast for up to ${plural(hours() ?? 0, { one: "# hour", other: "# hours" })} at a time; Level 3 has no limit.`;
+    hours()
+      ? t`Free servers broadcast for up to ${plural(hours()!, { one: "# hour", other: "# hours" })} a day; Level 3 has no limit.`
+      : t`Level 3 has no broadcast limit.`;
 
   return (
     <Show when={tournament() && (air().since !== undefined || air().ended)}>
@@ -189,7 +193,9 @@ export function CommentaryStrip(props: { channel: Channel }) {
                 <Show when={limited() && air().left !== undefined}>
                   <span aria-hidden="true">·</span>
                   <span data-testid="commentary-time-left">
-                    {t`Time left:`} <bdi dir="ltr">{clockOf(air().left!)}</bdi>
+                    <Trans>
+                      <bdi dir="ltr">{clockOf(air().left!)}</bdi> left today
+                    </Trans>
                   </span>
                 </Show>
               </Line>
@@ -214,8 +220,10 @@ export function CommentaryStrip(props: { channel: Channel }) {
             </strong>
           </Line>
           <Show when={limited()}>
-            <Calm>
-              <span>{limitLine()}</span>
+            <Calm data-testid="commentary-used-up">
+              <span>
+                {t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`}
+              </span>
               <LevelLock server={server()} />
             </Calm>
           </Show>
