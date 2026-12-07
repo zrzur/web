@@ -3616,8 +3616,8 @@
     },
     {
       "path": "packages/client/components/auth/src/AuthPage.tsx",
-      "sha256": "90f1f45cd8988917226788e382a5e5ce175a864a6edb83015e8af7816bf6d54b",
-      "bytes": 12465,
+      "sha256": "123579aaf58796195dfc98903bab83734dce9c4f41071d59b808096bfd3ed52f",
+      "bytes": 12459,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3628,8 +3628,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/Flow.tsx",
-      "sha256": "e6d84cb4ee13dc7f6b34930b254c09e6af3ec7273280da5a8570c567e2e60908",
-      "bytes": 12583,
+      "sha256": "0ae5a0be9b4dfa3659b5fa8cc9e2b3196e5caf876213cc71d8831c2ebb68d7d1",
+      "bytes": 13127,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3664,8 +3664,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowLogin.tsx",
-      "sha256": "d7385a1de14d5092eb1080d864a414f98b3dbca3047fd67f2493726baf46f198",
-      "bytes": 11824,
+      "sha256": "c8d41fc03067cbd6d200977cc4a34515af0f99364c3198410f50c0608849992d",
+      "bytes": 12066,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3712,8 +3712,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/Form.tsx",
-      "sha256": "63f9bfa59c2309b2b3e31870313c3ef80e8d63fadae74a6be3d594a523152ffc",
-      "bytes": 15987,
+      "sha256": "d433f5cdf25ce86d7ff755a81b95f7472fec46a65b7608838b03218ae09a6c0b",
+      "bytes": 16132,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7786,8 +7786,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/TextField.tsx",
-      "sha256": "325b8fd27d1d4e6947a9cbf66403f194585fa14f1c920a37d9f345532fb535a2",
-      "bytes": 10626,
+      "sha256": "aff45db4c22cac4c1c5e2c6cb928b3e177b00fb1da3ab0e4250f6024a37bd9b9",
+      "bytes": 10789,
       "category": "product-source-or-build-manifest"
     },
     {
