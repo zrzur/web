@@ -4,6 +4,10 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Teams (proposal 0008): create a team with a logo, name, tag, description, games, region and languages; its page shows the members with their roles, the record, the trophies and Join or Apply. Captains and co-captains invite players, answer applications and manage roles; the captain edits, hands over or disbands the team. The team's tag shows beside a person's name in chats, member lists and the profile (left to right inside Arabic), chosen under Profile → Team tag. Profiles list a person's teams, Discover has a Teams tab with "Recruiting now" and filters for game, region and language, and invites and answers arrive as notifications. A banner, a tag colour, more members, co-captains and questions come with the captain's Feather; without it the page shows the usual Feather hint.
+
 ## [26.4.0] - 2026-12-06
 
 A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
