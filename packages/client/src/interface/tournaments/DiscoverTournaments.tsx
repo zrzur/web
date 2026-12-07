@@ -166,7 +166,9 @@ export function DiscoverTournaments() {
         <label>
           <Icon name="magnifying-glass" size={16} />
           <input
-            type="search"
+            type="text"
+            enterkeyhint="search"
+            autocomplete="off"
             value={typed()}
             maxLength={48}
             placeholder={t`Game`}
@@ -357,13 +359,19 @@ const Filters = styled("div", {
       gap: "8px",
       flex: "1 1 220px",
       minWidth: 0,
-      minHeight: "40px",
+      minHeight: "var(--z-control-lg, 40px)",
       paddingInline: "12px",
-      borderRadius: "var(--z-radius-sm, 8px)",
-      border: "1px solid var(--z-border-strong)",
-      background: "var(--z-bg-input)",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      border: "1px solid var(--z-field-border, var(--z-border-strong))",
+      background: "var(--z-field-bg, var(--z-bg-input))",
       "--z-icon-color": "var(--z-fg-muted)",
-      _focusWithin: { outline: "2px solid var(--z-focus)" },
+      transition:
+        "border-color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease)",
+      _focusWithin: {
+        borderColor: "var(--z-accent)",
+        boxShadow: "var(--z-field-focus-shadow, none)",
+        "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
+      },
     },
     "& input": {
       flex: 1,

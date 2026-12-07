@@ -172,6 +172,35 @@ vi.mock("@revolt/ui", () => {
         {props.children}
       </button>
     ),
+    NumberStepper: (props: any) => (
+      <label>
+        {props.label}
+        <input
+          role="spinbutton"
+          data-testid={props["data-testid"]}
+          value={props.value ?? ""}
+          onInput={(e) => {
+            const text = e.currentTarget.value;
+            props.onChange?.(text === "" ? undefined : Number(text));
+          }}
+        />
+      </label>
+    ),
+    Segmented: (props: any) => (
+      <div role="radiogroup" aria-label={props["aria-label"]}>
+        {props.options.map((option: any) => (
+          <button
+            type="button"
+            role="radio"
+            data-value={option.value}
+            aria-checked={option.value === props.value}
+            onClick={() => props.onChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    ),
   };
 });
 

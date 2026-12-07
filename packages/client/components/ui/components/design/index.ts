@@ -36,6 +36,7 @@ export { COLOUR_PALETTE, ColourPicker } from "./ColourPicker";
 export { ColourWell } from "./ColourWell";
 export { DataTable } from "./DataTable";
 export { DateTimeField } from "./DateTimeField";
+export { NumberStepper } from "./NumberStepper";
 export {
   type DialogProps,
   type DialogTone,

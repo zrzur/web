@@ -150,6 +150,13 @@ vi.mock("@revolt/ui", () => ({
   ),
   Checkbox: (props: any) => <input type="checkbox" checked={props.checked} />,
   MenuItem: (props: any) => <span>{props.children}</span>,
+  NumberStepper: (props: any) => (
+    <input
+      role="spinbutton"
+      data-testid={props["data-testid"]}
+      value={props.value ?? ""}
+    />
+  ),
 }));
 
 /* ---------- fixtures ---------- */

@@ -24,6 +24,7 @@ import {
   DateTimeField,
   Header,
   MenuItem,
+  NumberStepper,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -42,7 +43,6 @@ import {
   LevelLock,
   LimitHint,
   Note,
-  NumberInput,
   Page,
   Problem,
   Select,
@@ -542,20 +542,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Players per entry</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Players per entry`}
                         min={LIMITS.teamSize[0]}
                         max={teamSize().max ?? LIMITS.teamSize[1]}
                         value={draft().teamSize}
                         disabled={locked()}
                         aria-invalid={!!shownProblem("teamSize")}
                         data-testid="field-team-size"
-                        onInput={(event) =>
-                          set(
-                            "teamSize",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("teamSize", n ?? 0)}
                         onBlur={() => touch("teamSize")}
                       />
                       <small>
@@ -570,20 +565,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Places</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Places`}
                         min={LIMITS.maxParticipants[0]}
                         max={places().max ?? LIMITS.maxParticipants[1]}
                         value={draft().maxParticipants}
                         disabled={locked()}
                         aria-invalid={!!shownProblem("maxParticipants")}
                         data-testid="field-max"
-                        onInput={(event) =>
-                          set(
-                            "maxParticipants",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("maxParticipants", n ?? 0)}
                         onBlur={() => touch("maxParticipants")}
                       />
                       <small>
@@ -599,20 +589,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <span>
                           <Trans>Groups</Trans>
                         </span>
-                        <NumberInput
-                          type="number"
+                        <NumberStepper
+                          aria-label={t`Groups`}
                           min={LIMITS.groups[0]}
                           max={LIMITS.groups[1]}
                           value={draft().groupCount}
                           disabled={locked()}
                           aria-invalid={!!shownProblem("groupCount")}
                           data-testid="field-groups"
-                          onInput={(event) =>
-                            set(
-                              "groupCount",
-                              event.currentTarget.valueAsNumber || 0,
-                            )
-                          }
+                          onChange={(n) => set("groupCount", n ?? 0)}
                           onBlur={() => touch("groupCount")}
                         />
                         {problemLine("groupCount")}
@@ -621,20 +606,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <span>
                           <Trans>Go on from each group</Trans>
                         </span>
-                        <NumberInput
-                          type="number"
+                        <NumberStepper
+                          aria-label={t`Go on from each group`}
                           min={LIMITS.advance[0]}
                           max={LIMITS.advance[1]}
                           value={draft().groupAdvance}
                           disabled={locked()}
                           aria-invalid={!!shownProblem("groupAdvance")}
                           data-testid="field-advance"
-                          onInput={(event) =>
-                            set(
-                              "groupAdvance",
-                              event.currentTarget.valueAsNumber || 0,
-                            )
-                          }
+                          onChange={(n) => set("groupAdvance", n ?? 0)}
                           onBlur={() => touch("groupAdvance")}
                         />
                         {problemLine("groupAdvance")}
@@ -865,18 +845,13 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Account at least this many days old</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Account at least this many days old`}
                         min={0}
                         max={LIMITS.accountAge[1]}
                         value={draft().minAccountAgeDays}
                         aria-invalid={!!shownProblem("minAccountAgeDays")}
-                        onInput={(event) =>
-                          set(
-                            "minAccountAgeDays",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("minAccountAgeDays", n ?? 0)}
                         onBlur={() => touch("minAccountAgeDays")}
                       />
                       <small>

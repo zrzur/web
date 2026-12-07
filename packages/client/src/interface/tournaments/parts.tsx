@@ -505,27 +505,6 @@ export const Field = styled("label", {
   },
 });
 
-/** A plain number field, for scores and counts */
-export const NumberInput = styled("input", {
-  base: {
-    width: "100%",
-    minHeight: "40px",
-    paddingInline: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    border: "1px solid var(--z-border-strong)",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-primary)",
-    font: "inherit",
-    fontSize: "14px",
-    fontVariantNumeric: "tabular-nums",
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "1px",
-    },
-    "&[aria-invalid=true]": { borderColor: "var(--md-sys-color-error)" },
-  },
-});
-
 /** Two-column form rows that fall to one column on phones */
 export const FormGrid = styled("div", {
   base: {

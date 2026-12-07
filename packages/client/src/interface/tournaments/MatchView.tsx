@@ -8,7 +8,7 @@ import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
-import { Button, MenuItem, TextField } from "@revolt/ui";
+import { Button, NumberStepper, Segmented, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { bracketOf } from "./bracketLayout";
@@ -21,11 +21,8 @@ import {
   BoxHead,
   Chip,
   Field,
-  FormGrid,
   Note,
-  NumberInput,
   Problem,
-  Select,
   TournamentError,
 } from "./parts";
 import {
@@ -132,6 +129,12 @@ export function MatchView(props: {
     [],
   );
   const [uploading, setUploading] = createSignal(false);
+  let fileInput: HTMLInputElement | undefined;
+  /** The most games one side can win */
+  const scoreMax = () =>
+    props.match.best_of <= 1
+      ? MAX_SCORE
+      : Math.floor(props.match.best_of / 2) + 1;
   const [triedReport, setTriedReport] = createSignal(false);
   const reportProblem = () =>
     scoreProblem(props.match.best_of, scoreA(), scoreB());
@@ -569,44 +572,17 @@ export function MatchView(props: {
               <Trans>Change your report</Trans>
             </Show>
           </h2>
-          <FormGrid>
-            <Field>
-              <span dir="auto">{participant("a")?.name}</span>
-              <NumberInput
-                type="number"
-                min={0}
-                max={
-                  props.match.best_of <= 1
-                    ? MAX_SCORE
-                    : Math.floor(props.match.best_of / 2) + 1
-                }
-                value={scoreA()}
-                aria-invalid={triedReport() && !!reportProblem()}
-                data-testid="report-score-a"
-                onInput={(event) =>
-                  setScoreA(event.currentTarget.valueAsNumber || 0)
-                }
-              />
-            </Field>
-            <Field>
-              <span dir="auto">{participant("b")?.name}</span>
-              <NumberInput
-                type="number"
-                min={0}
-                max={
-                  props.match.best_of <= 1
-                    ? MAX_SCORE
-                    : Math.floor(props.match.best_of / 2) + 1
-                }
-                value={scoreB()}
-                aria-invalid={triedReport() && !!reportProblem()}
-                data-testid="report-score-b"
-                onInput={(event) =>
-                  setScoreB(event.currentTarget.valueAsNumber || 0)
-                }
-              />
-            </Field>
-          </FormGrid>
+          <ScoreEntry
+            nameA={participant("a")?.name}
+            nameB={participant("b")?.name}
+            a={scoreA()}
+            b={scoreB()}
+            max={scoreMax()}
+            invalid={triedReport() && !!reportProblem()}
+            onA={setScoreA}
+            onB={setScoreB}
+            id="report-score"
+          />
           <Show when={triedReport() && reportProblem()}>
             <Note role="alert" data-testid="report-problem">
               {problemText(reportProblem())}
@@ -617,14 +593,32 @@ export function MatchView(props: {
               <Trans>Screenshots (optional)</Trans>
             </span>
             <input
+              ref={fileInput}
               type="file"
+              hidden
               accept="image/png,image/jpeg,image/webp"
               multiple
-              disabled={uploading() || evidence().length >= MAX_EVIDENCE}
-              aria-label={t`Add screenshots`}
-              onChange={(event) => void addEvidence(event.currentTarget.files)}
+              data-testid="report-files"
+              onChange={(event) => {
+                void addEvidence(event.currentTarget.files);
+                event.currentTarget.value = "";
+              }}
             />
-            <small>{t`Up to ${MAX_EVIDENCE}. They help a referee if the reports differ.`}</small>
+            <Upload>
+              <Button
+                size="sm"
+                variant="tonal"
+                isDisabled={uploading() || evidence().length >= MAX_EVIDENCE}
+                data-testid="report-add-files"
+                onPress={() => fileInput?.click()}
+              >
+                <Icon name="upload-simple" size={16} />
+                <Show when={uploading()} fallback={t`Add screenshots`}>
+                  {t`Uploading…`}
+                </Show>
+              </Button>
+              <small>{t`Up to ${MAX_EVIDENCE}. They help a referee if the reports differ.`}</small>
+            </Upload>
           </Field>
           <Show when={evidence().length}>
             <Files>
@@ -688,56 +682,49 @@ export function MatchView(props: {
               log.
             </Trans>
           </Note>
-          <FormGrid>
-            <Field>
-              <span dir="auto">{participant("a")?.name}</span>
-              <NumberInput
-                type="number"
-                min={0}
-                value={refA()}
-                data-testid="resolve-score-a"
-                onInput={(event) =>
-                  setRefA(event.currentTarget.valueAsNumber || 0)
-                }
-              />
-            </Field>
-            <Field>
-              <span dir="auto">{participant("b")?.name}</span>
-              <NumberInput
-                type="number"
-                min={0}
-                value={refB()}
-                data-testid="resolve-score-b"
-                onInput={(event) =>
-                  setRefB(event.currentTarget.valueAsNumber || 0)
-                }
-              />
-            </Field>
-            <Field>
-              <span>
-                <Trans>Winner</Trans>
-              </span>
-              <Select
-                value={refWinner()}
-                data-testid="resolve-winner"
-                onChange={(event) =>
-                  setRefWinner(event.currentTarget.value as MatchSlot)
-                }
-              >
-                <MenuItem value="a">{participant("a")?.name}</MenuItem>
-                <MenuItem value="b">{participant("b")?.name}</MenuItem>
-              </Select>
-            </Field>
-            <div>
-              <TextField
-                label={t`Reason`}
-                value={refReason()}
-                maxlength={500}
-                data-testid="resolve-reason"
-                onInput={(event) => setRefReason(event.currentTarget.value)}
-              />
-            </div>
-          </FormGrid>
+          <ScoreEntry
+            nameA={participant("a")?.name}
+            nameB={participant("b")?.name}
+            a={refA()}
+            b={refB()}
+            max={MAX_SCORE}
+            onA={(n) => {
+              setRefA(n);
+              if (n !== refB()) setRefWinner(n > refB() ? "a" : "b");
+            }}
+            onB={(n) => {
+              setRefB(n);
+              if (n !== refA()) setRefWinner(n > refA() ? "b" : "a");
+            }}
+            id="resolve-score"
+          />
+          <Field data-testid="resolve-winner">
+            <span id="resolve-winner-label">
+              <Trans>Winner</Trans>
+            </span>
+            <Segmented
+              value={refWinner()}
+              aria-labelledby="resolve-winner-label"
+              onChange={setRefWinner}
+              options={[
+                {
+                  value: "a" as MatchSlot,
+                  label: <span dir="auto">{participant("a")?.name}</span>,
+                },
+                {
+                  value: "b" as MatchSlot,
+                  label: <span dir="auto">{participant("b")?.name}</span>,
+                },
+              ]}
+            />
+          </Field>
+          <TextField
+            label={t`Reason`}
+            value={refReason()}
+            maxlength={500}
+            data-testid="resolve-reason"
+            onInput={(event) => setRefReason(event.currentTarget.value)}
+          />
           <Show when={triedResolve() && resolveProblem()}>
             <Note role="alert" data-testid="resolve-problem">
               {resolveProblem()}
@@ -852,6 +839,104 @@ export function MatchRow(props: {
     </Row>
   );
 }
+
+/**
+ * Score entry laid out like a scoreboard: each side's name over its
+ * stepper, a colon between them. Side A comes first in reading order, so
+ * it sits on the right in Arabic, as the sides do in the header.
+ */
+function ScoreEntry(props: {
+  nameA?: string;
+  nameB?: string;
+  a: number;
+  b: number;
+  max: number;
+  invalid?: boolean;
+  onA: (score: number) => void;
+  onB: (score: number) => void;
+  /** Test ids: `<id>-a`, `<id>-b` */
+  id: string;
+}) {
+  const side = (slot: MatchSlot) => (
+    <ScoreSide>
+      <ScoreName dir="auto" title={slot === "a" ? props.nameA : props.nameB}>
+        {slot === "a" ? props.nameA : props.nameB}
+      </ScoreName>
+      <NumberStepper
+        size="lg"
+        min={0}
+        max={props.max}
+        value={slot === "a" ? props.a : props.b}
+        aria-label={slot === "a" ? props.nameA : props.nameB}
+        aria-invalid={props.invalid}
+        data-testid={`${props.id}-${slot}`}
+        id={`${props.id}-${slot}`}
+        onChange={(n) => (slot === "a" ? props.onA : props.onB)(n ?? 0)}
+      />
+    </ScoreSide>
+  );
+  return (
+    <Scoreboard>
+      {side("a")}
+      <ScoreColon aria-hidden="true">:</ScoreColon>
+      {side("b")}
+    </Scoreboard>
+  );
+}
+
+const Scoreboard = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
+    alignItems: "end",
+    gap: "12px",
+    padding: "12px",
+    borderRadius: "var(--z-radius, 10px)",
+    background: "var(--z-tile-bg, var(--z-bg-input))",
+  },
+});
+
+const ScoreSide = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    minWidth: 0,
+  },
+});
+
+const ScoreName = styled("span", {
+  base: {
+    fontSize: "14px",
+    fontWeight: 650,
+    lineHeight: 1.5,
+    textAlign: "center",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+});
+
+const ScoreColon = styled("span", {
+  base: {
+    height: "56px",
+    display: "grid",
+    placeItems: "center",
+    fontSize: "26px",
+    fontWeight: 700,
+    color: "var(--z-fg-muted)",
+  },
+});
+
+const Upload = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "8px 12px",
+    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
+  },
+});
 
 const Stack = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 },
