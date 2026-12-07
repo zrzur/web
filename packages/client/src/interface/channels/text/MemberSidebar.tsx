@@ -470,12 +470,12 @@ function Member(props: {
                   "min-width": "0",
                 }}
               >
-                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Username
                   username={user().username}
                   colour={user().colour!}
                   userStyle={(props.user ?? props.member?.user)?.style}
                 />
+                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Show when={(props.user ?? props.member?.user)?.bot}>
                   <BotLabel
                     official={(props.user ?? props.member?.user)?.officialBot}

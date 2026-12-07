@@ -6,6 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const raw = vi.fn();
 const client = { api: { raw }, configuration: { features: { teams: true } } };
 vi.mock("@revolt/client", () => ({ useClient: () => () => client }));
+// the app's floating layer (the team card); a stand-in here
+const floating = vi.fn();
+(globalThis as Record<string, unknown>).floating = floating;
 
 import {
   installTeamCapture,
@@ -37,8 +40,8 @@ function show(userId: string, dir: "rtl" | "ltr" = "ltr") {
     () => (
       <I18nProvider i18n={i18n}>
         <p>
-          <TeamTag userId={userId} />
           <span>ماهر</span>
+          <TeamTag userId={userId} />
         </p>
       </I18nProvider>
     ),
@@ -97,9 +100,12 @@ describe("TeamTag", () => {
     const shown = tag()!;
     expect(shown.querySelector("bdi")?.getAttribute("dir")).toBe("ltr");
     expect(shown.getAttribute("aria-label")).toBe("Team Zrzur Falcons");
-    expect(shown.getAttribute("href")).toBe("/team/T1");
-    // before the name, as "[ZRZ] Maher"
-    expect(shown.nextElementSibling?.textContent).toBe("ماهر");
+    // a button that opens the team's card
+    expect(shown.tagName).toBe("BUTTON");
+    expect(shown.getAttribute("aria-haspopup")).toBe("dialog");
+    expect(floating).toHaveBeenCalled();
+    // after the name, as Discord's server tags: "Maher [ZRZ]"
+    expect(shown.previousElementSibling?.textContent).toBe("ماهر");
   });
 
   it("follows TeamUpdate, UserUpdate and TeamDelete", () => {
@@ -167,6 +173,65 @@ describe("TeamTag", () => {
     });
     show("U1");
     expect(tag()?.style.getPropertyValue("--team-tag")).toBe("#55dcc8");
+  });
+});
+
+describe("TeamTag, the server's team_tag", () => {
+  it("draws the badge and the colour the server sends", () => {
+    noteUser("U1", {
+      _id: "U1",
+      username: "maher",
+      team_tag: { team: "T1", tag: "ZRZ", badge: "crown", colour: "#e0195f" },
+    });
+    show("U1");
+    expect(tag()?.textContent).toBe("ZRZ");
+    expect(
+      tag()
+        ?.querySelector("[data-team-badge]")
+        ?.getAttribute("data-team-badge"),
+    ).toBe("crown");
+    expect(tag()?.style.getPropertyValue("--team-tag")).toBe("#e0195f");
+    expect(raw).not.toHaveBeenCalled();
+  });
+
+  it("shows nothing while the team is below the tag's level", () => {
+    // the person wears the team, but the server shows no tag for it
+    noteUser("U1", {
+      _id: "U1",
+      username: "maher",
+      shown_team: "T1",
+      team_tag: null,
+    });
+    show("U1");
+    expect(tag()).toBeNull();
+    expect(shownTeamOf("U1")).toBe("T1");
+  });
+
+  it("asks an older server's team for its level", async () => {
+    raw.mockResolvedValue(team("ZRZ", { perks: { level: 0 } }));
+    noteUser("U1", { _id: "U1", username: "maher", shown_team: "T1" });
+    show("U1");
+    await settle();
+    expect(tag()).toBeNull();
+  });
+
+  it("follows a UserUpdate that changes the tag", () => {
+    noteUser("U1", { _id: "U1", username: "maher", team_tag: null });
+    show("U1");
+    expect(tag()).toBeNull();
+    readTeamEvent({
+      type: "UserUpdate",
+      id: "U1",
+      data: { team_tag: { team: "T2", tag: "FLC", badge: "bolt" } },
+    });
+    expect(tag()?.textContent).toBe("FLC");
+    readTeamEvent({
+      type: "UserUpdate",
+      id: "U1",
+      data: {},
+      clear: ["TeamTag"],
+    });
+    expect(tag()).toBeNull();
   });
 });
 
