@@ -287,25 +287,27 @@ export function OrganiserTools(props: {
                       and questions. Entries and results don't carry over.
                     </Trans>
                   </Note>
-                  <ControlRow>
-                    <DateTimeField
-                      label={t`The new edition starts`}
-                      value={againAt()}
-                      min={new Date()}
-                      testId="run-again-at"
-                      onChange={setAgainAt}
-                    />
-                    <Button
-                      size="xl"
-                      variant="filled"
-                      isDisabled={pending() || againAt().getTime() < Date.now()}
-                      data-testid="run-again-button"
-                      onPress={() => void runAgain()}
-                    >
-                      <Icon name="arrows-clockwise" size={16} />
-                      <Trans>Run again</Trans>
-                    </Button>
-                  </ControlRow>
+                  <DateTimeField
+                    label={t`The new edition starts`}
+                    value={againAt()}
+                    min={new Date()}
+                    testId="run-again-at"
+                    onChange={setAgainAt}
+                    action={
+                      <Button
+                        size="xl"
+                        variant="filled"
+                        isDisabled={
+                          pending() || againAt().getTime() < Date.now()
+                        }
+                        data-testid="run-again-button"
+                        onPress={() => void runAgain()}
+                      >
+                        <Icon name="arrows-clockwise" size={16} />
+                        <Trans>Run again</Trans>
+                      </Button>
+                    }
+                  />
                 </>
               }
             >

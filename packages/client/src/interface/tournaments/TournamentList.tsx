@@ -1,10 +1,12 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
+import { Dynamic } from "solid-js/web";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { useDevice } from "@revolt/common";
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
@@ -12,6 +14,12 @@ import { Button, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { HeaderIcon } from "../common/CommonHeader";
+import {
+  ListDivider,
+  ListSpacer,
+  ListTab,
+  ListTabs,
+} from "../common/ListPageHeader";
 
 import { GameArt, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
@@ -45,6 +53,9 @@ export function TournamentList(props: { server: Server }) {
   const client = useClient();
   const navigate = useNavigate();
   const state = useState();
+  // no device context (tests, a preview): the computer layout
+  const device = useDevice();
+  const phone = () => (device?.layout() ?? "desktop") !== "desktop";
   const labels = useTournamentLabels();
 
   const [tab, setTab] = createSignal<ListKind>("upcoming");
@@ -84,6 +95,40 @@ export function TournamentList(props: { server: Server }) {
 
   const create = () => navigate(`/server/${props.server.id}/tournaments/new`);
 
+  const tabItems = (header: boolean) => (
+      <For
+        each={
+          [
+            ["upcoming", t`Upcoming`],
+            ["live", t({ message: "Live", context: "tournament status" })],
+            [
+              "finished",
+              t({ message: "Finished", context: "tournament list" }),
+            ],
+          ] as const
+        }
+      >
+        {([id, label]) => (
+          <Dynamic
+            component={header ? ListTab : "button"}
+            type="button"
+            role="tab"
+            id={`tournaments-tab-${id}`}
+            aria-selected={tab() === id}
+            aria-controls="tournaments-panel"
+            tabIndex={tab() === id ? 0 : -1}
+            data-testid={`tournaments-tab-${id}`}
+            onClick={() => setTab(id)}
+          >
+            {label}
+            <Show when={count(id)}>
+              <Small>{countLabel(id)}</Small>
+            </Show>
+          </Dynamic>
+        )}
+      </For>
+  );
+
   return (
     <Page data-testid="tournaments-page">
       <Header placement="primary">
@@ -98,6 +143,19 @@ export function TournamentList(props: { server: Server }) {
           </Show>
           <h1>{t`Tournaments`}</h1>
         </Title>
+        {/* the tabs live in the header beside the title on computers, as on
+            Applications (owner, 2026-12-08) */}
+        <Show when={!phone()} fallback={<ListSpacer />}>
+          <ListDivider />
+          <ListTabs
+            role="tablist"
+            aria-label={t`Which tournaments`}
+            onKeyDown={moveWithArrows}
+          >
+            {tabItems(true)}
+          </ListTabs>
+          <ListSpacer />
+        </Show>
         <Show when={organiser()}>
           <Button
             size="sm"
@@ -112,42 +170,15 @@ export function TournamentList(props: { server: Server }) {
         </Show>
       </Header>
       <Body>
-        <Tabs
-          role="tablist"
-          aria-label={t`Which tournaments`}
-          onKeyDown={moveWithArrows}
-        >
-          <For
-            each={
-              [
-                ["upcoming", t`Upcoming`],
-                ["live", t({ message: "Live", context: "tournament status" })],
-                [
-                  "finished",
-                  t({ message: "Finished", context: "tournament list" }),
-                ],
-              ] as const
-            }
+        <Show when={phone()}>
+          <Tabs
+            role="tablist"
+            aria-label={t`Which tournaments`}
+            onKeyDown={moveWithArrows}
           >
-            {([id, label]) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tournaments-tab-${id}`}
-                aria-selected={tab() === id}
-                aria-controls="tournaments-panel"
-                tabIndex={tab() === id ? 0 : -1}
-                data-testid={`tournaments-tab-${id}`}
-                onClick={() => setTab(id)}
-              >
-                {label}
-                <Show when={count(id)}>
-                  <Small>{countLabel(id)}</Small>
-                </Show>
-              </button>
-            )}
-          </For>
-        </Tabs>
+            {tabItems(false)}
+          </Tabs>
+        </Show>
         <div
           role="tabpanel"
           id="tournaments-panel"

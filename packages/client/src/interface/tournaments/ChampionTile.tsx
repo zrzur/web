@@ -50,8 +50,10 @@ export const initialsOf = (value: string) =>
 
 /**
  * The champion's tile, first on a finished tournament, in the app and on
- * the public page alike (layout spec §6): a soft gold tint, the trophy, the
- * champion's picture, name, the final's score, the prize and the MVP
+ * the public page alike: a box like every other, lit with a little gold
+ * from its corner (owner, 2026-12-08: the gold-filled box looked wrong);
+ * the champion's picture ringed in gold with the trophy on it, the name,
+ * the prize and the MVP, and the final's score on the end side.
  */
 export function ChampionTile(props: {
   name: string;
@@ -67,9 +69,6 @@ export function ChampionTile(props: {
       data-testid={props["data-testid"]}
       style={{ "--gold": ZRZUR_WINGS.solid }}
     >
-      <Mark aria-hidden="true">
-        <Icon name="trophy" size={22} />
-      </Mark>
       <Avatar aria-hidden="true">
         <Show
           when={props.avatar}
@@ -77,78 +76,127 @@ export function ChampionTile(props: {
         >
           {(src) => <img src={src()} alt="" />}
         </Show>
+        <Badge>
+          <Icon name="trophy" size={13} />
+        </Badge>
       </Avatar>
       <Text>
         <small>{t`Champion`}</small>
         <strong>
           <bdi>{props.name}</bdi>
         </strong>
-        <Meta>
-          <Show when={props.final}>
-            {(final) => (
-              <span data-testid="champion-final">
-                <Trans>
-                  Final <b>{final().score}</b> against{" "}
-                  <bdi>{final().opponent}</bdi>
-                </Trans>
-              </span>
-            )}
-          </Show>
-          <Show when={props.prize}>
-            <span>
-              <Icon name="medal" size={14} />
-              <bdi>{props.prize}</bdi>
-            </span>
-          </Show>
-          {props.mvp}
-        </Meta>
+        <Show when={props.prize || props.mvp}>
+          <Meta>
+            <Show when={props.prize}>
+              <Prize>
+                <Icon name="medal" size={14} />
+                <bdi>{props.prize}</bdi>
+              </Prize>
+            </Show>
+            {props.mvp}
+          </Meta>
+        </Show>
       </Text>
+      <Show when={props.final}>
+        {(final) => (
+          <Final data-testid="champion-final">
+            <Trans>
+              Final <b>{final().score}</b> against{" "}
+              <bdi>{final().opponent}</bdi>
+            </Trans>
+          </Final>
+        )}
+      </Show>
     </Tile>
   );
 }
 
 const Tile = styled("section", {
   base: {
+    position: "relative",
+    overflow: "hidden",
     display: "flex",
     alignItems: "center",
     gap: "16px",
-    padding: "16px",
-    borderRadius: "10px",
-    border: "1px solid color-mix(in srgb, var(--gold) 35%, transparent)",
-    background: "color-mix(in srgb, var(--gold) 10%, var(--z-box-solid))",
-    _phone: { gap: "12px", padding: "12px" },
-  },
-});
-
-const Mark = styled("span", {
-  base: {
-    flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "44px",
-    height: "44px",
-    borderRadius: "10px",
-    background: "color-mix(in srgb, var(--gold) 18%, transparent)",
-    "--z-icon-color": "var(--gold)",
-    _phone: { display: "none" },
+    padding: "20px",
+    borderRadius: "var(--z-shape-card, 16px)",
+    border: "var(--z-box-border, 1px solid var(--z-card-border))",
+    background: "var(--z-box-bg, var(--z-card-bg))",
+    boxShadow: "var(--z-card-lift)",
+    isolation: "isolate",
+    // the gold light from the start corner and along the top edge
+    _before: {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+      zIndex: -1,
+      pointerEvents: "none",
+      background:
+        "radial-gradient(90% 160% at 0% 0%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 60%)",
+    },
+    _rtl: {
+      _before: {
+        background:
+          "radial-gradient(90% 160% at 100% 0%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 60%)",
+      },
+      _after: {
+        background:
+          "linear-gradient(270deg, color-mix(in srgb, var(--gold) 55%, transparent), transparent 70%)",
+      },
+    },
+    _after: {
+      content: '""',
+      position: "absolute",
+      insetInline: 0,
+      top: 0,
+      height: "1px",
+      pointerEvents: "none",
+      background:
+        "linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent), transparent 70%)",
+    },
+    _phone: { gap: "12px", padding: "16px", flexWrap: "wrap" },
   },
 });
 
 const Avatar = styled("span", {
   base: {
+    position: "relative",
     flex: "none",
     display: "grid",
     placeItems: "center",
-    width: "40px",
-    height: "40px",
+    width: "56px",
+    height: "56px",
     borderRadius: "999px",
-    overflow: "hidden",
     background: "var(--z-tile-bg, var(--z-bg-raised))",
-    boxShadow: "0 0 0 2px color-mix(in srgb, var(--gold) 60%, transparent)",
-    fontSize: "14px",
+    boxShadow:
+      "0 0 0 2px var(--z-box-solid), 0 0 0 4px color-mix(in srgb, var(--gold) 75%, transparent)",
+    fontSize: "18px",
     fontWeight: 700,
     color: "var(--z-fg-primary)",
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
+    "& img": {
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      borderRadius: "inherit",
+    },
+  },
+});
+
+/** The trophy on the picture's lower end corner */
+const Badge = styled("span", {
+  base: {
+    position: "absolute",
+    insetInlineEnd: "-4px",
+    bottom: "-4px",
+    display: "grid",
+    placeItems: "center",
+    width: "22px",
+    height: "22px",
+    borderRadius: "999px",
+    background: "var(--gold)",
+    boxShadow: "0 0 0 3px var(--z-box-solid)",
+    color: "#1A1408",
+    "--z-icon-color": "currentColor",
   },
 });
 
@@ -161,13 +209,14 @@ const Text = styled("div", {
     gap: "2px",
     "& > small": {
       fontSize: "12px",
-      fontWeight: 600,
-      color: "var(--z-fg-secondary)",
+      lineHeight: "16px",
+      fontWeight: 700,
+      color: "var(--gold)",
     },
     "& > strong": {
-      fontSize: "18px",
-      fontWeight: 700,
-      lineHeight: 1.35,
+      fontSize: "20px",
+      fontWeight: 750,
+      lineHeight: "28px",
       overflowWrap: "anywhere",
     },
   },
@@ -177,13 +226,57 @@ const Meta = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "4px 16px",
-    marginTop: "4px",
+    alignItems: "center",
+    gap: "6px 12px",
+    marginTop: "6px",
     fontSize: "13px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
+  },
+});
+
+/** The prize, as a small gold tag */
+const Prize = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    height: "24px",
+    paddingInline: "8px 10px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "color-mix(in srgb, var(--gold) 12%, transparent)",
+    color: "var(--z-fg-primary)",
+    fontSize: "12px",
+    fontWeight: 600,
     "--z-icon-color": "var(--gold)",
-    "& > span": { display: "inline-flex", alignItems: "center", gap: "6px" },
-    "& b": { fontVariantNumeric: "tabular-nums", color: "var(--z-fg-primary)" },
+  },
+});
+
+/** The final: one sentence, the score in full colour */
+const Final = styled("p", {
+  base: {
+    flex: "none",
+    margin: 0,
+    maxWidth: "260px",
+    paddingInlineStart: "16px",
+    borderInlineStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "& b": {
+      fontSize: "15px",
+      fontWeight: 700,
+      fontVariantNumeric: "tabular-nums",
+      color: "var(--z-fg-primary)",
+    },
+    "& bdi": { color: "var(--z-fg-primary)", fontWeight: 600 },
+    _phone: {
+      flexBasis: "100%",
+      maxWidth: "none",
+      paddingInlineStart: 0,
+      paddingTop: "12px",
+      borderInlineStart: "none",
+      borderTop: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    },
   },
 });

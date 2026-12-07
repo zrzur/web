@@ -116,6 +116,7 @@ vi.mock("@revolt/ui", () => {
     </button>
   );
   return {
+    Avatar: (props: any) => <span data-avatar={props.fallback} />,
     Button,
     Header: (props: any) => <header>{props.children}</header>,
     TextField: (props: any) => (

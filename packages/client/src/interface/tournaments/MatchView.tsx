@@ -8,7 +8,13 @@ import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
-import { Button, NumberStepper, Segmented, TextField } from "@revolt/ui";
+import {
+  Avatar,
+  Button,
+  NumberStepper,
+  Segmented,
+  TextField,
+} from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { bracketOf } from "./bracketLayout";
@@ -241,6 +247,12 @@ export function MatchView(props: {
       ? `/server/${props.server.id}/channel/${id}`
       : undefined;
 
+  /** A person's picture (their own, else the default one) */
+  const pictureOf = (id: string) => {
+    const user = client().users.get(id);
+    return user?.animatedAvatarURL ?? user?.avatarURL;
+  };
+
   const side = (slot: MatchSlot) => {
     const p = participant(slot);
     const result = props.match.result;
@@ -250,16 +262,47 @@ export function MatchView(props: {
         data-mine={p && p._id === props.entry?._id ? "" : undefined}
         data-testid={`match-side-${slot}`}
       >
-        <SideName dir="auto">{p ? p.name : t`To be decided`}</SideName>
-        <Show when={p && props.tournament.team_size > 1}>
-          <Members>
-            <For each={p!.members}>
-              {(member) => <span dir="auto">{props.userName(member)}</span>}
-            </For>
-          </Members>
-        </Show>
-        <Show when={result}>
-          <Score>{slot === "a" ? result!.score_a : result!.score_b}</Score>
+        <SideTop>
+          <Avatar
+            size={52}
+            src={p ? pictureOf(p.captain) : undefined}
+            fallback={p ? p.name : "?"}
+          />
+          <SideText>
+            <SideName dir="auto">{p ? p.name : t`To be decided`}</SideName>
+            <Show
+              when={p && props.tournament.team_size > 1}
+              fallback={
+                <Show when={p}>
+                  <small>@{client().users.get(p!.captain)?.username ?? ""}</small>
+                </Show>
+              }
+            >
+              <Members>
+                <For each={p!.members}>
+                  {(member) => (
+                    <span>
+                      <Avatar
+                        size={20}
+                        src={pictureOf(member)}
+                        fallback={props.userName(member)}
+                      />
+                      <bdi>{props.userName(member)}</bdi>
+                    </span>
+                  )}
+                </For>
+              </Members>
+            </Show>
+          </SideText>
+          <Show when={result}>
+            <Score>{slot === "a" ? result!.score_a : result!.score_b}</Score>
+          </Show>
+        </SideTop>
+        <Show when={result && p && result.winner === p._id}>
+          <Chip data-tone="success">
+            <Icon name="trophy" size={14} />
+            {t`Winner`}
+          </Chip>
         </Show>
         <Show when={props.match.status === "Ready" && p}>
           <Chip data-tone={ready(slot) ? undefined : "warning"}>
@@ -1006,40 +1049,85 @@ const Sides = styled("div", {
   },
 });
 
+/**
+ * Each side of the match: the picture, the name and who plays, the score
+ * at the end; the same quiet inner box as the tournament's numbers (owner,
+ * 2026-12-08: the dark square cards did not match)
+ */
 const SideCard = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    gap: "6px",
-    padding: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    background: "var(--z-bg-input)",
+    gap: "12px",
+    padding: "16px",
     minWidth: 0,
-    "&[data-won]": { boxShadow: "inset 0 0 0 1px var(--z-accent)" },
-    "&[data-mine]": { background: "var(--z-nav-active)" },
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    background: "color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent)",
+    "&[data-won]": {
+      borderColor: "color-mix(in srgb, var(--z-accent) 70%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-accent) 5%, color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent))",
+    },
+  },
+});
+
+const SideTop = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    width: "100%",
+    minWidth: 0,
+    "& > :first-child": { flex: "none" },
+  },
+});
+
+const SideText = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    "& > small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
   },
 });
 
 const SideName = styled("strong", {
-  base: { fontSize: "16px", fontWeight: 650, overflowWrap: "anywhere" },
+  base: {
+    fontSize: "16px",
+    lineHeight: "24px",
+    fontWeight: 700,
+    overflowWrap: "anywhere",
+    textAlign: "start",
+  },
 });
 
+/** Who plays for a team: each with their small picture */
 const Members = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "4px 8px",
-    fontSize: "12px",
+    gap: "4px 12px",
+    fontSize: "13px",
     color: "var(--z-fg-secondary)",
+    "& > span": { display: "inline-flex", alignItems: "center", gap: "6px" },
   },
 });
 
 const Score = styled("span", {
   base: {
+    flex: "none",
+    minWidth: "40px",
+    textAlign: "end",
     fontSize: "28px",
-    fontWeight: 700,
+    lineHeight: "36px",
+    fontWeight: 750,
     fontVariantNumeric: "tabular-nums",
+    color: "var(--z-fg-muted)",
+    "[data-won] &": { color: "var(--z-fg-primary)" },
   },
 });
 

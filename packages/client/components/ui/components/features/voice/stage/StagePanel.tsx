@@ -99,7 +99,6 @@ export default function StagePanel(props: { channel: Channel }) {
           fallback={
             <Title>
               <Kicker>
-                <Live />
                 <Trans>Stage</Trans>
                 <Count data-stage-speaker-count>
                   <Trans>Speakers: {roles().speakers.length}</Trans>
@@ -363,26 +362,34 @@ export default function StagePanel(props: { channel: Channel }) {
   );
 }
 
+/**
+ * The stage as a slim bar over the call, not a box (owner, 2026-12-08: the
+ * box on top looked wrong): the topic and counts at the start, the actions
+ * at the end on the same line, a hairline under it; speakers and raised
+ * hands get their own line only when there are some
+ */
 const Panel = styled("section", {
   base: {
     // phones: every control is at least 44 px tall
     _phone: { "& button": { minHeight: "44px" } },
     display: "flex",
-    flexDirection: "column",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "10px 16px",
     flexShrink: 0,
-    padding: "14px 16px 12px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    // the same surface as the call tiles below it (ParticipantTile)
-    background: "var(--z-box-bg)",
+    padding: "4px 4px 14px",
+    borderBottom: "1px solid var(--z-border-subtle)",
     color: "var(--z-fg-primary)",
     "--z-icon-color": "var(--z-icon-muted)",
     "& button": { gap: "6px" },
+    "& > ul, & > p": { flexBasis: "100%", margin: 0 },
   },
 });
 
 const Head = styled("div", {
   base: {
+    flex: "1 1 200px",
+    minWidth: 0,
     display: "flex",
     alignItems: "center",
     flexWrap: "wrap",
@@ -391,14 +398,17 @@ const Head = styled("div", {
   },
 });
 
-/** The stage's mark in the app's colour: a bare icon, as icons are everywhere else */
+/** The stage's mark: a quiet tile in the accent */
 const Mark = styled("span", {
   base: {
     flexShrink: 0,
-    display: "inline-flex",
-    alignSelf: "flex-start",
-    marginTop: "2px",
-    "--z-icon-color": "var(--z-accent)",
+    display: "grid",
+    placeItems: "center",
+    width: "40px",
+    height: "40px",
+    borderRadius: "var(--z-shape-control, 10px)",
+    background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
+    "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
   },
 });
 
@@ -424,22 +434,13 @@ const Kicker = styled("span", {
   },
 });
 
-/** The stage is on: the same dot as a live call */
-const Live = styled("span", {
-  base: {
-    width: "6px",
-    height: "6px",
-    borderRadius: "999px",
-    background: "var(--z-accent)",
-  },
-});
-
 const Topic = styled("h2", {
   base: {
+    order: -1,
     margin: 0,
-    fontSize: "16px",
-    lineHeight: "22px",
-    fontWeight: 600,
+    fontSize: "15px",
+    lineHeight: "20px",
+    fontWeight: 650,
     overflowWrap: "anywhere",
   },
 });
@@ -457,7 +458,7 @@ const Speakers = styled("ul", {
     display: "flex",
     flexWrap: "wrap",
     gap: "8px",
-    margin: "12px 0 0",
+    margin: 0,
     padding: 0,
     listStyle: "none",
   },
@@ -473,9 +474,8 @@ const Speaker = styled("li", {
     minHeight: "32px",
     paddingBlock: "4px",
     paddingInline: "4px 12px",
-    borderRadius: "999px",
-    background: "var(--z-bg-raised)",
-    border: "1px solid var(--z-border-subtle)",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     "& button": { marginInlineEnd: "-6px" },
   },
 });
@@ -485,7 +485,7 @@ const Hands = styled("ul", {
     display: "flex",
     flexDirection: "column",
     gap: "6px",
-    margin: "12px 0 0",
+    margin: 0,
     padding: 0,
     listStyle: "none",
   },
@@ -522,13 +522,12 @@ const Name = styled("span", {
 
 const Foot = styled("div", {
   base: {
+    flex: "0 1 auto",
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px 16px",
-    marginTop: "12px",
-    paddingTop: "12px",
-    borderTop: "1px solid var(--z-border-subtle)",
+    marginInlineStart: "auto",
   },
 });
 
@@ -548,8 +547,16 @@ const Count = styled("span", {
 /** The pencil beside the topic, as round as the icon buttons */
 const EditTopic = styled("span", {
   base: {
-    alignSelf: "flex-start",
-    "& button": { width: "36px", minWidth: "36px", paddingInline: 0 },
+    flex: "none",
+    "& button": {
+      width: "32px",
+      minWidth: "32px",
+      height: "32px",
+      paddingInline: 0,
+      borderRadius: "var(--z-shape-control, 10px)",
+      color: "var(--z-fg-secondary)",
+      "--z-icon-color": "currentColor",
+    },
   },
 });
 
@@ -602,7 +609,7 @@ const Actions = styled("div", {
     alignItems: "center",
     justifyContent: "flex-end",
     gap: "8px",
-    flex: "1 1 auto",
+    flex: "0 1 auto",
     "&:empty": { display: "none" },
     _phone: {
       flexBasis: "100%",
@@ -626,7 +633,7 @@ const Confirm = styled("div", {
 
 const ErrorLine = styled("p", {
   base: {
-    margin: "8px 0 0",
+    margin: 0,
     fontSize: "13px",
     lineHeight: "18px",
     color: "var(--z-danger)",

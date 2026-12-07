@@ -741,7 +741,12 @@ export function ChannelHeader(props: Props) {
         <Show when={searchValue() !== null}>
           <Show
             when={
-              layout() === "desktop" || props.sidebarState!().state === "search"
+              // desktop: the field, except while pins or threads are open
+              // beside the conversation; then only the icon, so the header
+              // keeps its room (owner, 2026-12-08)
+              (layout() === "desktop" &&
+                !["pins", "threads"].includes(props.sidebarState!().state)) ||
+              props.sidebarState!().state === "search"
             }
             fallback={
               <IconButton

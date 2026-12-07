@@ -1,4 +1,11 @@
-import { For, Show, createMemo, createSignal, createUniqueId } from "solid-js";
+import {
+  For,
+  type JSX,
+  Show,
+  createMemo,
+  createSignal,
+  createUniqueId,
+} from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
@@ -37,6 +44,11 @@ type Props = {
   disabled?: boolean;
   /** Test id prefix for the parts (`-date`, `-time`) */
   testId?: string;
+  /**
+   * A button on the fields' line, at their height (owner, 2026-12-08: a
+   * button beside the field sat lower, under the time zone line)
+   */
+  action?: JSX.Element;
   onChange: (value: Date) => void;
 };
 
@@ -213,6 +225,7 @@ export function DateTimeField(props: Props) {
             )}
           </For>
         </FloatingSelect>
+        <Show when={props.action}>{props.action}</Show>
       </Row>
       <Zone
         data-testid={props.testId ? `${props.testId}-zone` : undefined}
@@ -336,6 +349,15 @@ const Row = styled("div", {
     gridTemplateColumns: "minmax(0, 3fr) minmax(0, 2fr)",
     alignItems: "start",
     gap: "8px",
+    // with a button: day, time, then the button at its own width
+    "&:has(> :nth-child(3))": {
+      gridTemplateColumns: "minmax(0, 3fr) minmax(0, 2fr) auto",
+      gap: "8px 12px",
+      _phone: {
+        gridTemplateColumns: "minmax(0, 3fr) minmax(0, 2fr)",
+        "& > :nth-child(3)": { gridColumn: "1 / -1" },
+      },
+    },
   },
 });
 

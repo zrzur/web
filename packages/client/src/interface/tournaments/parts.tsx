@@ -174,7 +174,7 @@ const STATUS_ICON: Partial<Record<TournamentStatus, IconName>> = {
   Draft: "pencil-simple",
   Registration: "user-plus",
   CheckIn: "check",
-  Finished: "flag",
+  Finished: "seal-check",
   Cancelled: "x",
 };
 
@@ -306,9 +306,11 @@ export const Chip = styled("span", {
       "--chip-dot": "var(--z-danger)",
     },
     "&[data-tone=quiet]": { color: "var(--z-fg-muted)" },
+    // the champion in the reward gold (the Wings colour), never the pink
     "&[data-tone=champion]": {
-      color: "var(--z-premium, var(--z-fg-primary))",
-      "--z-icon-color": "currentColor",
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-gold, #FFD66B) 13%, transparent)",
+      "--chip-dot": "var(--z-gold, #FFD66B)",
     },
   },
 });
@@ -539,17 +541,23 @@ export const Facts = styled("dl", {
  */
 export const SubFilters = styled("div", {
   base: {
-    display: "flex",
+    // one segmented control: a quiet track, the chosen part raised (owner,
+    // 2026-12-08: the round outlined pills with a pink fill did not match)
+    display: "inline-flex",
     flexWrap: "wrap",
-    gap: "8px",
+    alignSelf: "flex-start",
+    gap: "2px",
+    padding: "3px",
+    borderRadius: "var(--z-shape-control, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
     "& > button": {
       display: "inline-flex",
       alignItems: "center",
       gap: "6px",
-      minHeight: "32px",
+      minHeight: "30px",
       paddingInline: "12px",
-      borderRadius: "999px",
-      border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      borderRadius: "var(--z-radius-sm, 8px)",
+      border: "none",
       background: "transparent",
       color: "var(--z-fg-secondary)",
       font: "inherit",
@@ -562,15 +570,16 @@ export const SubFilters = styled("div", {
         fontVariantNumeric: "tabular-nums",
       },
       "@media (hover: hover)": {
-        _hover: { background: "var(--z-nav-hover)" },
+        _hover: { color: "var(--z-fg-primary)" },
       },
       _focusVisible: {
         outline: "2px solid var(--z-focus, var(--z-accent))",
         outlineOffset: "2px",
       },
       "&[aria-checked=true]": {
-        background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
-        borderColor: "color-mix(in srgb, var(--z-accent) 50%, transparent)",
+        background: "var(--z-nav-selected, var(--z-bg-raised))",
+        boxShadow:
+          "0 1px 2px rgb(0 0 0 / 0.25), inset 0 1px 0 color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
         color: "var(--z-fg-primary)",
       },
     },

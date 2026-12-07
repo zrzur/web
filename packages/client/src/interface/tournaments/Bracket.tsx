@@ -502,6 +502,8 @@ const Scroller = styled("div", {
     overflowX: "auto",
     overflowY: "hidden",
     paddingBlockEnd: "8px",
+    // room for the first round's label and the cards' shadow
+    paddingInline: "4px",
     borderRadius: "var(--z-box-radius)",
     scrollbarWidth: "thin",
     // a fade on each side the tree goes on past; the mask uses physical
@@ -595,21 +597,36 @@ const Lines = styled("svg", {
   },
 });
 
+/**
+ * A match card: the same box as everywhere, rounded like the other inner
+ * boxes (owner, 2026-12-08: the small square cards looked wrong), each side
+ * a row with the score in its own cell at the end
+ */
 const Box = styled("a", {
   base: {
     position: "absolute",
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    // a plain edge on every screen (the box token drops it on phones)
-    border: "1px solid var(--z-border-subtle)",
-    background: "var(--z-box-bg)",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "var(--z-box-border, 1px solid var(--z-card-border))",
+    background: "var(--z-box-bg, var(--z-card-bg))",
+    boxShadow: "var(--z-card-lift)",
     color: "inherit",
     textDecoration: "none",
     overflow: "hidden",
-    _hover: { background: "var(--z-card-bg-hover)" },
-    "&:not([href])": { _hover: { background: "var(--z-box-bg)" } },
+    transition: "border-color 120ms ease, transform 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: {
+      background: "var(--z-card-bg-hover, var(--z-box-bg))",
+      borderColor: "var(--z-border-strong)",
+    },
+    "&:not([href])": {
+      _hover: {
+        background: "var(--z-box-bg)",
+        borderColor: "var(--z-card-border)",
+      },
+    },
     // in the list of rounds: in the flow, full width, each side a 44 px row
     "&[data-flow]": {
       position: "relative",
@@ -622,46 +639,52 @@ const Box = styled("a", {
     "&[data-status=Ready], &[data-status=Running]": {
       borderColor: "var(--z-accent)",
     },
-    // a disputed match keeps the box's own border; a thin bar of the
-    // warning colour on its start edge marks it (owner, 2026-12-07: whole
-    // yellow outlines read as alarms)
-    "&[data-status=Disputed]": {
-    },
   },
 });
 
 const SideRow = styled("span", {
   base: {
     display: "flex",
-    alignItems: "center",
-    gap: "8px",
+    alignItems: "stretch",
     flex: 1,
     minHeight: 0,
-    paddingInline: "10px",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
     "& + &": { borderTop: "1px solid var(--z-border-subtle)" },
-    "& span": {
+    "& > small": {
+      alignSelf: "center",
+      marginInlineStart: "10px",
+    },
+    "& > span": {
       flex: 1,
       minWidth: 0,
+      alignSelf: "center",
+      paddingInline: "10px",
       textAlign: "start",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
     },
-    "& b": {
+    // the score in its own cell at the end
+    "& > b": {
       flex: "none",
-      minWidth: "20px",
-      textAlign: "end",
+      display: "grid",
+      placeItems: "center",
+      minWidth: "34px",
       fontVariantNumeric: "tabular-nums",
-      fontWeight: 500,
+      fontWeight: 600,
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+      borderInlineStart: "1px solid var(--z-border-subtle)",
     },
-    // the winner: a brighter row, bold name and score; nothing filled
+    // the winner: full colour, bold, the score cell in the accent
     "&[data-won]": {
       color: "var(--z-fg-primary)",
       fontWeight: 650,
-      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-      "& b": { fontWeight: 700 },
+      "& > b": {
+        fontWeight: 750,
+        color: "var(--z-accent-text, var(--z-accent))",
+        background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
+      },
     },
     "&[data-lost]": { color: "var(--z-fg-muted)" },
     "&[data-empty]": { fontStyle: "italic", color: "var(--z-fg-muted)" },
