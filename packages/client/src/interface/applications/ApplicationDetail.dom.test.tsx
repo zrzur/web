@@ -261,12 +261,8 @@ describe("an application as a reviewer sees it", () => {
       member: { joined_at: new Date(Date.now() - 60_000).toISOString() },
       reviewer: true,
     });
-    expect(q("application-account-age")!.textContent).toBe(
-      "Account: less than a day old",
-    );
-    expect(q("application-member-for")!.textContent).toBe(
-      "Member for less than a day",
-    );
+    expect(q("application-account-age")!.textContent).toBe("Less than a day");
+    expect(q("application-member-for")!.textContent).toBe("Less than a day");
   });
 
   it("counts days in the plural forms", () => {
@@ -275,10 +271,8 @@ describe("an application as a reviewer sees it", () => {
       member: { joined_at: new Date(Date.now() - DAY - 1000).toISOString() },
       reviewer: true,
     });
-    expect(q("application-account-age")!.textContent).toBe(
-      "Account: 7 days old",
-    );
-    expect(q("application-member-for")!.textContent).toBe("Member for 1 day");
+    expect(q("application-account-age")!.textContent).toBe("7 days");
+    expect(q("application-member-for")!.textContent).toBe("1 day");
   });
 
   it("locks votes and notes below Level 3", () => {

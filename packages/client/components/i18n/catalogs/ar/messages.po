@@ -42888,3 +42888,22 @@ msgstr "بواسطة {who}"
 #: src/interface/applications/ApplicationDetail.tsx
 msgid "By {who} · {at}"
 msgstr "بواسطة {who} · {at}"
+
+#: src/interface/applications/labels.tsx
+msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+msgstr "{value, plural, =0 {أقل من يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "Account age"
+msgstr "عمر الحساب"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "In this server"
+msgstr "في هذا السيرفر"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application sent"
+msgid "Sent"
+msgstr "أُرسل"

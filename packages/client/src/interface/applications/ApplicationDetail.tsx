@@ -8,6 +8,7 @@ import { useClient } from "@revolt/client";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { Markdown } from "@revolt/markdown";
 import { Avatar, Button, Dialog, TextField } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { LevelLock } from "../perks/LevelLock";
 import { belowTop, perkLocked, serverPerks } from "../perks/serverPerks";
@@ -26,12 +27,18 @@ import {
 import { isolate, useApplicationLabels } from "./labels";
 import { personAvatar, personName } from "./people";
 import { daysSince, tally } from "./rules";
+import { StatusChip } from "./StatusChip";
 
 /**
  * One application as a reviewer sees it: who applied (their account and
  * member age and roles), the answers, the votes and private notes of the
  * reviewers (Level 3), and accepting or refusing with a reason. The
  * applicant never sees votes or notes; the server keeps them from them.
+ *
+ * Layout: the applicant across the top; below it the answers and the notes
+ * (what is read), and beside them the decision and the votes (what is
+ * done), as the tournaments page puts its actions beside the facts. One
+ * column on narrow screens, the decision first.
  */
 export function ApplicationDetail(props: {
   server: Server;
@@ -127,48 +134,112 @@ export function ApplicationDetail(props: {
       .filter(Boolean)
       .join(", ");
 
+  /** The decision: the two buttons while it waits, then who decided */
+  const decision = () => (
+    <Box aria-label={t`Decision`} data-testid="application-decision">
+      <BoxTitle>
+        <Trans>Decision</Trans>
+      </BoxTitle>
+      <Show
+        when={pending()}
+        fallback={
+          <>
+            <StatusChip data-status={application().status}>
+              {labels.status(application().status)}
+            </StatusChip>
+            <Muted data-testid="application-decision-byline">
+              {decisionByline()}
+            </Muted>
+            <Show when={application().reason}>
+              <Quote dir="auto">{application().reason}</Quote>
+            </Show>
+          </>
+        }
+      >
+        <Show when={props.form?.roles_on_accept.length}>
+          <Muted>
+            {t`Accepting gives: ${roleNames(props.form!.roles_on_accept)}`}
+          </Muted>
+        </Show>
+        <DecideButtons>
+          <Button
+            size="sm"
+            variant="filled"
+            isDisabled={busy()}
+            data-testid="application-accept"
+            onPress={() => setDeciding("accept")}
+          >
+            <Icon name="check" size={18} />
+            <Trans>Accept</Trans>
+          </Button>
+          <Button
+            size="sm"
+            variant="tonal"
+            isDisabled={busy()}
+            data-testid="application-refuse"
+            onPress={() => setDeciding("refuse")}
+          >
+            <Icon name="x" size={18} />
+            <Trans>Refuse</Trans>
+          </Button>
+        </DecideButtons>
+      </Show>
+    </Box>
+  );
+
   return (
     <Detail data-testid="application-detail">
-      <Card>
+      <Box data-hero="">
         <Person>
           <Avatar
-            size={48}
+            size={56}
             src={personAvatar(client(), props.server.id, application().user)}
             fallback={name()}
           />
           <PersonText>
             <strong dir="auto">{name()}</strong>
-            <small>
-              {[
-                application().title ? isolate(application().title!) : "",
-                t`Sent ${isolate(date(sentAt(application())))}`,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </small>
+            <Show when={application().title}>
+              <small dir="auto">{application().title}</small>
+            </Show>
           </PersonText>
-          <Status data-status={application().status}>
+          <StatusChip data-status={application().status}>
             {labels.status(application().status)}
-          </Status>
+          </StatusChip>
         </Person>
         <Facts>
+          <div>
+            <dt>
+              <Trans context="application sent">Sent</Trans>
+            </dt>
+            <dd>{isolate(date(sentAt(application())))}</dd>
+          </div>
           <Show when={!Number.isNaN(accountDays())}>
-            <span data-testid="application-account-age">
-              {labels.accountAge(accountDays())}
-            </span>
+            <div>
+              <dt>
+                <Trans context="application facts">Account age</Trans>
+              </dt>
+              <dd data-testid="application-account-age">
+                {labels.days(accountDays())}
+              </dd>
+            </div>
           </Show>
-          <Show
-            when={!Number.isNaN(memberDays())}
-            fallback={
-              <span>
-                <Trans>Not a member of this server any more</Trans>
-              </span>
-            }
-          >
-            <span data-testid="application-member-for">
-              {labels.memberFor(memberDays())}
-            </span>
-          </Show>
+          <div>
+            <dt>
+              <Trans context="application facts">In this server</Trans>
+            </dt>
+            <Show
+              when={!Number.isNaN(memberDays())}
+              fallback={
+                <dd>
+                  <Trans>Not a member of this server any more</Trans>
+                </dd>
+              }
+            >
+              <dd data-testid="application-member-for">
+                {labels.days(memberDays())}
+              </dd>
+            </Show>
+          </div>
         </Facts>
         <Show when={roles().length}>
           <Roles aria-label={t`Roles`}>
@@ -182,190 +253,177 @@ export function ApplicationDetail(props: {
             </For>
           </Roles>
         </Show>
-      </Card>
+      </Box>
 
-      <Section aria-label={t`Answers`}>
-        <SectionTitle>
-          <Trans>Answers</Trans>
-        </SectionTitle>
-        <Answers>
-          <For each={application().answers}>
-            {(answer) => (
-              <Answer>
-                <dt dir="auto">{answer.label}</dt>
-                <dd dir="auto">
-                  <Show
-                    when={answer.value.trim()}
-                    fallback={
-                      <Muted>
-                        <Trans>No answer</Trans>
-                      </Muted>
-                    }
-                  >
-                    <Markdown content={answer.value} />
-                  </Show>
-                </dd>
-              </Answer>
-            )}
-          </For>
-        </Answers>
-      </Section>
+      <Columns>
+        <Side>
+          {decision()}
 
-      <Section aria-label={t`Votes`}>
-        <SectionHead>
-          <SectionTitle>
-            <Trans>Votes</Trans>
-          </SectionTitle>
-          <Show when={votesLocked() && belowTop(perks())}>
-            <LevelLock server={props.server} />
-          </Show>
-        </SectionHead>
-        <Show
-          when={!votesLocked()}
-          fallback={
-            <Muted>
-              <Trans>
-                Reviewers' votes and private notes come with Level 3.
-              </Trans>
-            </Muted>
-          }
-        >
-          <VoteRow>
-            <Button
-              size="sm"
-              variant={myVote() === "Yes" ? "filled" : "tonal"}
-              isDisabled={busy() || !pending()}
-              aria-pressed={myVote() === "Yes"}
-              data-testid="application-vote-yes"
-              onPress={() => void vote("Yes")}
+          <Box aria-label={t`Votes`}>
+            <BoxHead>
+              <BoxTitle>
+                <Trans>Votes</Trans>
+              </BoxTitle>
+              <Show when={votesLocked() && belowTop(perks())}>
+                <LevelLock server={props.server} />
+              </Show>
+            </BoxHead>
+            <Show
+              when={!votesLocked()}
+              fallback={
+                <Muted>
+                  <Trans>
+                    Reviewers' votes and private notes come with Level 3.
+                  </Trans>
+                </Muted>
+              }
             >
-              {t`Yes · ${labels.number(votes().yes)}`}
-            </Button>
-            <Button
-              size="sm"
-              variant={myVote() === "No" ? "filled" : "tonal"}
-              isDisabled={busy() || !pending()}
-              aria-pressed={myVote() === "No"}
-              data-testid="application-vote-no"
-              onPress={() => void vote("No")}
-            >
-              {t`No · ${labels.number(votes().no)}`}
-            </Button>
-          </VoteRow>
-          <Show when={application().votes?.length}>
-            <Muted data-testid="application-voters">
-              {(application().votes ?? [])
-                .map((v) => {
-                  const voter = isolate(
-                    personName(client(), props.server.id, v.user),
-                  );
-                  return v.vote === "Yes" ? t`${voter}: yes` : t`${voter}: no`;
-                })
-                .join(" · ")}
-            </Muted>
-          </Show>
-        </Show>
-      </Section>
+              <VoteRow>
+                <VoteButton
+                  type="button"
+                  data-vote="yes"
+                  disabled={busy() || !pending()}
+                  aria-pressed={myVote() === "Yes"}
+                  data-testid="application-vote-yes"
+                  onClick={() => void vote("Yes")}
+                >
+                  <Icon name="check" size={18} />
+                  {t`Yes · ${labels.number(votes().yes)}`}
+                </VoteButton>
+                <VoteButton
+                  type="button"
+                  data-vote="no"
+                  disabled={busy() || !pending()}
+                  aria-pressed={myVote() === "No"}
+                  data-testid="application-vote-no"
+                  onClick={() => void vote("No")}
+                >
+                  <Icon name="x" size={18} />
+                  {t`No · ${labels.number(votes().no)}`}
+                </VoteButton>
+              </VoteRow>
+              <Show when={application().votes?.length}>
+                <Muted data-testid="application-voters">
+                  {(application().votes ?? [])
+                    .map((v) => {
+                      const voter = isolate(
+                        personName(client(), props.server.id, v.user),
+                      );
+                      return v.vote === "Yes"
+                        ? t`${voter}: yes`
+                        : t`${voter}: no`;
+                    })
+                    .join(" · ")}
+                </Muted>
+              </Show>
+            </Show>
+          </Box>
+        </Side>
 
-      <Show when={!votesLocked()}>
-        <Section aria-label={t`Private notes`}>
-          <SectionTitle>
-            <Trans>Private notes</Trans>
-          </SectionTitle>
-          <Muted>
-            <Trans>Only reviewers see these. The applicant never does.</Trans>
-          </Muted>
-          <Show when={application().notes?.length}>
-            <Notes>
-              <For each={application().notes}>
-                {(item) => (
-                  <li>
-                    <NoteHead>
-                      <strong dir="auto">
-                        {personName(client(), props.server.id, item.user)}
-                      </strong>
-                      <small>{date(stampMs(item.at))}</small>
-                    </NoteHead>
-                    <NoteText dir="auto">{item.text}</NoteText>
-                  </li>
+        <Main>
+          <Box aria-label={t`Answers`}>
+            <BoxTitle>
+              <Trans>Answers</Trans>
+            </BoxTitle>
+            <Answers>
+              <For each={application().answers}>
+                {(answer) => (
+                  <Answer>
+                    <dt dir="auto">{answer.label}</dt>
+                    <dd dir="auto">
+                      <Show
+                        when={answer.value.trim()}
+                        fallback={
+                          <Muted>
+                            <Trans>No answer</Trans>
+                          </Muted>
+                        }
+                      >
+                        <Markdown content={answer.value} />
+                      </Show>
+                    </dd>
+                  </Answer>
                 )}
               </For>
-            </Notes>
-          </Show>
-          <NoteForm>
-            <TextField
-              aria-label={t`Write a private note`}
-              placeholder={t`Write a private note`}
-              autosize
-              maxlength={MAX_NOTE}
-              counter
-              value={note()}
-              disabled={busy()}
-              onInput={(e) => setNote(e.currentTarget.value)}
-            />
-            <Button
-              size="sm"
-              variant="tonal"
-              isDisabled={busy() || !note().trim()}
-              data-testid="application-note-add"
-              onPress={() => void addNote()}
-            >
-              <Trans>Add note</Trans>
-            </Button>
-          </NoteForm>
-        </Section>
-      </Show>
+            </Answers>
+          </Box>
 
-      <Show
-        when={pending()}
-        fallback={
-          <Section aria-label={t`Decision`}>
-            <SectionTitle>
-              <Trans>Decision</Trans>
-            </SectionTitle>
-            <Muted data-testid="application-decision-byline">
-              {decisionByline()}
-            </Muted>
-            <Show when={application().reason}>
-              <NoteText dir="auto">{application().reason}</NoteText>
-            </Show>
-          </Section>
-        }
-      >
-        <Decide>
-          <Show when={props.form?.roles_on_accept.length}>
-            <Muted>
-              {t`Accepting gives: ${roleNames(props.form!.roles_on_accept)}`}
-            </Muted>
+          <Show when={!votesLocked()}>
+            <Box aria-label={t`Private notes`}>
+              <BoxHead>
+                <Icon name="lock-simple" size={16} />
+                <BoxTitle>
+                  <Trans>Private notes</Trans>
+                </BoxTitle>
+              </BoxHead>
+              <Muted>
+                <Trans>
+                  Only reviewers see these. The applicant never does.
+                </Trans>
+              </Muted>
+              <Show when={application().notes?.length}>
+                <Notes>
+                  <For each={application().notes}>
+                    {(item) => (
+                      <li>
+                        <Avatar
+                          size={28}
+                          src={personAvatar(
+                            client(),
+                            props.server.id,
+                            item.user,
+                          )}
+                          fallback={personName(
+                            client(),
+                            props.server.id,
+                            item.user,
+                          )}
+                        />
+                        <div>
+                          <NoteHead>
+                            <strong dir="auto">
+                              {personName(client(), props.server.id, item.user)}
+                            </strong>
+                            <small>{date(stampMs(item.at))}</small>
+                          </NoteHead>
+                          <NoteText dir="auto">{item.text}</NoteText>
+                        </div>
+                      </li>
+                    )}
+                  </For>
+                </Notes>
+              </Show>
+              <NoteForm>
+                <TextField
+                  aria-label={t`Write a private note`}
+                  placeholder={t`Write a private note`}
+                  autosize
+                  maxlength={MAX_NOTE}
+                  counter
+                  value={note()}
+                  disabled={busy()}
+                  onInput={(e) => setNote(e.currentTarget.value)}
+                />
+                <Button
+                  size="sm"
+                  variant={note().trim() ? "filled" : "tonal"}
+                  isDisabled={busy() || !note().trim()}
+                  data-testid="application-note-add"
+                  onPress={() => void addNote()}
+                >
+                  <Trans>Add note</Trans>
+                </Button>
+              </NoteForm>
+            </Box>
           </Show>
-          <DecideButtons>
-            <Button
-              size="sm"
-              variant="tonal"
-              isDisabled={busy()}
-              data-testid="application-refuse"
-              onPress={() => setDeciding("refuse")}
-            >
-              <Trans>Refuse</Trans>
-            </Button>
-            <Button
-              size="sm"
-              variant="filled"
-              isDisabled={busy()}
-              data-testid="application-accept"
-              onPress={() => setDeciding("accept")}
-            >
-              <Trans>Accept</Trans>
-            </Button>
-          </DecideButtons>
-        </Decide>
-      </Show>
 
-      <Show when={error()}>
-        <Problem role="alert">
-          <TranslatedError error={error()} />
-        </Problem>
-      </Show>
+          <Show when={error()}>
+            <Problem role="alert">
+              <TranslatedError error={error()} />
+            </Problem>
+          </Show>
+        </Main>
+      </Columns>
 
       <Dialog
         size="sm"
@@ -421,23 +479,87 @@ export function ApplicationDetail(props: {
 }
 
 const Detail = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "20px" },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    // fields sit below the card, not above it (owner, 2026-12-07: the light
+    // field colour read as a pale patch); the card's edge keeps them found
+    "--z-field-bg": "color-mix(in srgb, var(--z-bg-app) 70%, var(--z-bg-chat))",
+  },
 });
 
-const Card = styled("div", {
+/** The answers and notes beside the decision and votes; one column narrow */
+const Columns = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) 300px",
+    gridTemplateAreas: '"main side"',
+    alignItems: "start",
+    gap: "16px",
+    "@media (max-width: 860px)": {
+      gridTemplateColumns: "minmax(0, 1fr)",
+      gridTemplateAreas: '"side" "main"',
+    },
+  },
+});
+
+const Main = styled("div", {
+  base: {
+    gridArea: "main",
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    minWidth: 0,
+  },
+});
+
+const Side = styled("div", {
+  base: {
+    gridArea: "side",
+    display: "flex",
+    flexDirection: "column",
+    gap: "16px",
+    minWidth: 0,
+  },
+});
+
+/** A group of things, as the groups in Settings and on a tournament */
+const Box = styled("section", {
   base: {
     display: "flex",
     flexDirection: "column",
     gap: "12px",
+    minWidth: 0,
     padding: "16px",
-    borderRadius: "var(--z-box-radius)",
+    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
+    "&[data-hero]": { gap: "16px", padding: "20px" },
+  },
+});
+
+const BoxHead = styled("header", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& > h2": { flex: 1, minWidth: 0 },
+  },
+});
+
+const BoxTitle = styled("h2", {
+  base: {
+    margin: 0,
+    fontSize: "15px",
+    fontWeight: 650,
+    color: "var(--z-fg-primary)",
   },
 });
 
 const Person = styled("div", {
-  base: { display: "flex", alignItems: "center", gap: "12px", minWidth: 0 },
+  base: { display: "flex", alignItems: "center", gap: "14px", minWidth: 0 },
 });
 
 const PersonText = styled("div", {
@@ -448,41 +570,52 @@ const PersonText = styled("div", {
     flexDirection: "column",
     gap: "2px",
     "& strong": {
-      fontSize: "16px",
-      fontWeight: 650,
+      fontSize: "18px",
+      fontWeight: 700,
+      lineHeight: "24px",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
     },
-    "& small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
+    "& small": {
+      fontSize: "13px",
+      color: "var(--z-fg-secondary)",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
   },
 });
 
-export const Status = styled("span", {
-  base: {
-    flex: "none",
-    paddingInline: "8px",
-    minHeight: "20px",
-    display: "inline-flex",
-    alignItems: "center",
-    borderRadius: "999px",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-secondary)",
-    fontSize: "12px",
-    fontWeight: 600,
-    "&[data-status=Accepted]": { color: "var(--z-success, #55DCC8)" },
-    "&[data-status=Refused]": { color: "var(--z-danger)" },
-    "&[data-status=Pending]": { color: "var(--z-fg-primary)" },
-  },
-});
+/** The old name, for the screens that still import it */
+export { StatusChip };
+export const Status = StatusChip;
 
-const Facts = styled("div", {
+const Facts = styled("dl", {
   base: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "4px 16px",
-    fontSize: "13px",
-    color: "var(--z-fg-secondary)",
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))",
+    gap: "12px 16px",
+    margin: 0,
+    paddingTop: "16px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
+    "& dt": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& dd": {
+      margin: 0,
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+      overflowWrap: "anywhere",
+    },
   },
 });
 
@@ -496,10 +629,11 @@ const RoleChip = styled("span", {
     alignItems: "center",
     gap: "6px",
     minHeight: "24px",
-    paddingInline: "8px",
+    paddingInline: "10px",
     borderRadius: "999px",
     border: "1px solid var(--z-border-subtle)",
     fontSize: "12px",
+    fontWeight: 600,
     color: "var(--z-fg-primary)",
   },
 });
@@ -513,32 +647,11 @@ const RoleDot = styled("span", {
   },
 });
 
-const Section = styled("section", {
-  base: { display: "flex", flexDirection: "column", gap: "8px" },
-});
-
-const SectionHead = styled("div", {
-  base: { display: "flex", alignItems: "center", gap: "8px" },
-});
-
-const SectionTitle = styled("h2", {
-  base: {
-    margin: 0,
-    fontSize: "13px",
-    fontWeight: 700,
-    color: "var(--z-fg-secondary)",
-  },
-});
-
 const Answers = styled("dl", {
   base: {
     display: "flex",
     flexDirection: "column",
     margin: 0,
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-    overflow: "hidden",
   },
 });
 
@@ -547,16 +660,11 @@ const Answer = styled("div", {
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
-    padding: "12px 16px",
-    "& + &::before": {
-      content: "''",
-      position: "absolute",
-      top: 0,
-      insetInline: "16px",
-      height: "1px",
-      background: "var(--z-border-subtle)",
-    },
+    gap: "6px",
+    paddingBlock: "12px",
+    "&:first-child": { paddingTop: 0 },
+    "&:last-child": { paddingBottom: 0 },
+    "& + &": { borderTop: "1px solid var(--z-border-subtle)" },
     "& dt": {
       fontSize: "13px",
       fontWeight: 600,
@@ -565,8 +673,8 @@ const Answer = styled("div", {
     },
     "& dd": {
       margin: 0,
-      fontSize: "14px",
-      lineHeight: "20px",
+      fontSize: "15px",
+      lineHeight: "22px",
       color: "var(--z-fg-primary)",
       whiteSpace: "pre-wrap",
       overflowWrap: "anywhere",
@@ -575,21 +683,79 @@ const Answer = styled("div", {
 });
 
 const Muted = styled("span", {
-  base: { fontSize: "13px", color: "var(--z-fg-secondary)" },
+  base: {
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+  },
 });
 
 const VoteRow = styled("div", {
-  base: { display: "flex", flexWrap: "wrap", gap: "8px" },
+  base: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" },
+});
+
+/**
+ * A vote: both sides look alike until chosen; the chosen one takes the
+ * colour of what it means (yes the success tone, no the danger tone)
+ */
+const VoteButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "6px",
+    height: "40px",
+    paddingInline: "12px",
+    borderRadius: "var(--z-radius-md, 10px)",
+    border: "1px solid var(--z-border-subtle)",
+    background: "transparent",
+    color: "var(--z-fg-primary)",
+    fontFamily: "inherit",
+    fontSize: "14px",
+    fontWeight: 600,
+    fontVariantNumeric: "tabular-nums",
+    cursor: "pointer",
+    "--z-icon-color": "var(--z-fg-muted)",
+    _hover: { background: "var(--z-nav-hover)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    _disabled: {
+      cursor: "default",
+      opacity: 0.6,
+      _hover: { background: "transparent" },
+    },
+    "&[data-vote=yes][aria-pressed=true]": {
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success, var(--z-success)) 55%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-status-success, var(--z-success)) 14%, transparent)",
+      "--z-icon-color": "var(--z-status-success, var(--z-success))",
+    },
+    "&[data-vote=no][aria-pressed=true]": {
+      borderColor: "color-mix(in srgb, var(--z-danger) 55%, transparent)",
+      background: "color-mix(in srgb, var(--z-danger) 14%, transparent)",
+      "--z-icon-color": "var(--z-danger)",
+    },
+  },
 });
 
 const Notes = styled("ul", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "10px",
+    gap: "12px",
     margin: 0,
     padding: 0,
     listStyle: "none",
+    "& > li": {
+      display: "flex",
+      alignItems: "flex-start",
+      gap: "10px",
+      minWidth: 0,
+    },
+    "& > li > div": { flex: 1, minWidth: 0 },
   },
 });
 
@@ -598,14 +764,26 @@ const NoteHead = styled("div", {
     display: "flex",
     alignItems: "baseline",
     gap: "8px",
-    "& strong": { fontSize: "13px", fontWeight: 600 },
-    "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
+    "& strong": { fontSize: "13px", fontWeight: 650 },
+    "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });
 
 const NoteText = styled("p", {
   base: {
     margin: 0,
+    fontSize: "14px",
+    lineHeight: "20px",
+    whiteSpace: "pre-wrap",
+    overflowWrap: "anywhere",
+  },
+});
+
+const Quote = styled("p", {
+  base: {
+    margin: 0,
+    paddingInlineStart: "12px",
+    borderInlineStart: "2px solid var(--z-border-subtle)",
     fontSize: "14px",
     lineHeight: "20px",
     whiteSpace: "pre-wrap",
@@ -623,19 +801,13 @@ const NoteForm = styled("div", {
   },
 });
 
-const Decide = styled("div", {
-  base: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "12px",
-    paddingTop: "4px",
-  },
-});
-
 const DecideButtons = styled("div", {
-  base: { display: "flex", gap: "8px", marginInlineStart: "auto" },
+  base: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "8px",
+    "& > *": { width: "100%" },
+  },
 });
 
 const Problem = styled("p", {

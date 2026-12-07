@@ -42631,3 +42631,22 @@ msgstr "By {who}"
 #: src/interface/applications/ApplicationDetail.tsx
 msgid "By {who} · {at}"
 msgstr "By {who} · {at}"
+
+#: src/interface/applications/labels.tsx
+msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+msgstr "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "Account age"
+msgstr "Account age"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "In this server"
+msgstr "In this server"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application sent"
+msgid "Sent"
+msgstr "Sent"

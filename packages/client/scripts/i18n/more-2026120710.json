@@ -1,0 +1,11 @@
+{
+  "{value, plural, =0 {Less than a day} one {# day} other {# days}}": [
+    "{value, plural, =0 {Moins d’un jour} one {# jour} other {# jours}}",
+    "{value, plural, =0 {Menos de un día} one {# día} other {# días}}",
+    "{value, plural, =0 {Меньше дня} one {# день} few {# дня} many {# дней} other {# дня}}",
+    "{value, plural, =0 {不到一天} other {# 天}}"
+  ],
+  "application sent::Sent": ["Envoyée", "Enviada", "Отправлена", "提交时间"],
+  "application facts::Account age": ["Âge du compte", "Antigüedad de la cuenta", "Возраст аккаунта", "账号年龄"],
+  "application facts::In this server": ["Sur ce serveur", "En este servidor", "На этом сервере", "在此服务器"]
+}

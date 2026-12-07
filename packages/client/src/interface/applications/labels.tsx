@@ -40,6 +40,14 @@ export function useApplicationLabels() {
       other: "Member for # days",
     })}`;
 
+  /** A span of whole days on its own, for a fact under its label */
+  const days = (value: number) =>
+    t`${plural(value, {
+      0: "Less than a day",
+      one: "# day",
+      other: "# days",
+    })}`;
+
   const status = (value: ApplicationStatus) => {
     switch (value) {
       case "Pending":
@@ -111,6 +119,7 @@ export function useApplicationLabels() {
     date,
     accountAge,
     memberFor,
+    days,
     status,
     formProblem,
     rules,

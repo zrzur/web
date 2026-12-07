@@ -133,7 +133,7 @@ export function ApplicationsSettings(props: { server: Server }) {
       <Column gap="lg">
         <SettingsSection>
           <SettingsRow
-            icon={<Icon name="clipboard-check" size={20} />}
+            icon={<Icon name="inbox-check" size={20} />}
             title={<Trans>Applications in this server</Trans>}
             description={
               <Trans>
