@@ -2794,8 +2794,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/notifications/Notifications.tsx",
-      "sha256": "ca03deb67c798d6e68d8d2d7683d8bcab9935a364bea045d59ca63ae199e7e65",
-      "bytes": 4862,
+      "sha256": "93603a6dc8e7e07e93c436580f62f0b032f147c4e08ac70a3a41ba37950007ec",
+      "bytes": 5019,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3844,8 +3844,8 @@
     },
     {
       "path": "packages/client/components/client/NotificationsController.ts",
-      "sha256": "c61637798daada112ad00741a35b67f532c72bd7bbed5cfa0e51042c5ba64375",
-      "bytes": 9227,
+      "sha256": "1f2f31ecfe5741a93fb0306e6fa3023c706e32694999754c43186cb9c8cbbab5",
+      "bytes": 9313,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7588,8 +7588,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/Dialog.tsx",
-      "sha256": "bf5f959058d819be3a7147ad5a22dc34dfad22e8d2a1c3b32c7166ad4bdafc09",
-      "bytes": 32320,
+      "sha256": "1e7cf3ebe85a5d4dab2989ac12b67bcd446875e00ad3854316a85715f6db32b7",
+      "bytes": 32564,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11614,8 +11614,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "9756fdf0f67ddf5b257d79fe8303b10c037fdf7e752002c21b267ae522e5c7ad",
-      "bytes": 46616,
+      "sha256": "431e7528a67de567a7b61070cc6e8159d68d46af24e4fc53101e24a2ef5ce6d3",
+      "bytes": 46957,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40510,8 +40510,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/ChampionTile.tsx",
-      "sha256": "05d32f52710e59bffc5bf8b46bf39d6093a51c3e7154f9c5142b2f017698af55",
-      "bytes": 7559,
+      "sha256": "5f08fad540d38760a026c8b5dd542799ca2ce45e8299e895e7ccaed00a1c425f",
+      "bytes": 8557,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40600,8 +40600,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentDetail.tsx",
-      "sha256": "906f606a2c04a5a08836d5cd497528f7dbde12fbb1f9efa49be43fe99760980a",
-      "bytes": 42097,
+      "sha256": "dc760e510c3b1ed71ddd9aa5553d96841bf040ab7f2dfac42a2e506d65081a24",
+      "bytes": 42426,
       "category": "product-source-or-build-manifest"
     },
     {
