@@ -13263,7 +13263,6 @@ msgid "Entire screen"
 msgstr "整个屏幕"
 
 #: src/interface/tournaments/PublicTournament.tsx
-#: src/interface/tournaments/TournamentDetail.tsx
 msgid "Entries"
 msgstr "报名"
 
@@ -33806,6 +33805,11 @@ msgstr "开始"
 #: components/modal/modals/PromoteServer.tsx
 msgid "Starts about {0}"
 msgstr "约 {0} 开始"
+
+#. placeholder {0}: labels.countdown(new Date(value().starts_at).getTime() - now())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Starts in {0}"
+msgstr "{0}后开始"
 
 #: src/interface/events/EventDetail.tsx
 msgid "Starts it before its time; people are told."

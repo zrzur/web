@@ -13263,7 +13263,6 @@ msgid "Entire screen"
 msgstr "Весь экран"
 
 #: src/interface/tournaments/PublicTournament.tsx
-#: src/interface/tournaments/TournamentDetail.tsx
 msgid "Entries"
 msgstr "Заявки"
 
@@ -33806,6 +33805,11 @@ msgstr "Начало"
 #: components/modal/modals/PromoteServer.tsx
 msgid "Starts about {0}"
 msgstr "Начало около {0}"
+
+#. placeholder {0}: labels.countdown(new Date(value().starts_at).getTime() - now())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Starts in {0}"
+msgstr "Начало через {0}"
 
 #: src/interface/events/EventDetail.tsx
 msgid "Starts it before its time; people are told."

@@ -27,6 +27,7 @@ import { currentMatchOf } from "./bracketLayout";
 import { ChampionTile, finalOf } from "./ChampionTile";
 import { CommentaryBadge } from "./Commentary";
 import { EntryPanel } from "./EntryPanel";
+import { FormatGlyph } from "./FormatGlyph";
 import { GameArt, GameCover, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { upsert, useTournamentData } from "./live";
@@ -230,6 +231,8 @@ export function TournamentDetail(props: {
     data.view().waitlisted ??
     participants().filter((p) => p.status === "Waitlisted").length;
   const [rulesOpen, setRulesOpen] = createSignal(false);
+  const playingNow = () =>
+    ["Running", "Finished", "Cancelled"].includes(tournament()?.status ?? "");
 
   const onEntry = (value?: Participant) => {
     if (value && data.participants())
@@ -413,15 +416,28 @@ export function TournamentDetail(props: {
                   />
                 </Show>
 
-                {/* what it is */}
-                <Hero
-                  data-testid="tournament-header"
-                  data-cover={value().game_ref?.cover ? "" : undefined}
-                >
+                {/* what it is (owner, 2026-12-07: "use every part of it"):
+                    the game's picture as a band with the actions on it, the
+                    mark and the name, four numbers that matter, then the
+                    rest of the details and the rules */}
+                <Hero data-testid="tournament-header" data-cover="">
                   <GameCover tournament={value()} />
+                  <HeroActions data-testid="hero-actions">
+                    <Show
+                      when={
+                        !["Finished", "Cancelled"].includes(value().status)
+                      }
+                    >
+                      <CalendarButton
+                        server={props.server}
+                        tournament={value()}
+                      />
+                    </Show>
+                    <ShareButton tournament={value()} />
+                  </HeroActions>
                   <HeroBody>
                     <HeroArt>
-                      <GameArt tournament={value()} size={72} radius="14px" />
+                      <GameArt tournament={value()} size={84} radius="16px" />
                     </HeroArt>
                     <HeroText>
                       <HeroTop>
@@ -435,52 +451,126 @@ export function TournamentDetail(props: {
                       <h2>
                         <bdi>{value().name}</bdi>
                       </h2>
-                      <HeroFacts data-open={details() ? "" : undefined}>
-                        <div>
-                          <dt>{t`Starts`}</dt>
-                          <dd>
-                            {labels.when(value().starts_at, true)}
-                            <small data-testid="tournament-zone">
-                              {labels.zone()}
-                            </small>
-                          </dd>
-                        </div>
-                        <div data-extra="">
-                          <dt>{t`Registration`}</dt>
-                          <dd>
-                            {labels.range(
-                              value().registration_opens_at,
-                              value().registration_closes_at,
-                            )}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{t`Places`}</dt>
-                          <dd data-testid="tournament-places">
-                            {taken() !== undefined
-                              ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
-                              : labels.number(value().max_participants)}
-                            <Show when={waiting()}>
-                              {" · "}
-                              {plural(waiting(), {
-                                one: "# waiting",
-                                other: "# waiting",
-                              })}
+                      <Editions server={props.server} tournament={value()} />
+                    </HeroText>
+                  </HeroBody>
+
+                  <Stats>
+                    <Stat>
+                      <StatIcon>
+                        <Icon name="calendar" size={18} />
+                      </StatIcon>
+                      <StatText>
+                        <span>{t`Starts`}</span>
+                        <strong>{labels.when(value().starts_at, true)}</strong>
+                        <small data-testid="tournament-zone">
+                          <Show
+                            when={
+                              !playingNow() &&
+                              new Date(value().starts_at).getTime() > now()
+                            }
+                            fallback={labels.zone()}
+                          >
+                            {t`Starts in ${labels.countdown(new Date(value().starts_at).getTime() - now())}`}
+                          </Show>
+                        </small>
+                      </StatText>
+                    </Stat>
+                    <Stat>
+                      <StatIcon>
+                        <Icon name="users-three" size={18} />
+                      </StatIcon>
+                      <StatText>
+                        <span>{t`Places`}</span>
+                        <strong data-testid="tournament-places">
+                          {taken() !== undefined
+                            ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
+                            : labels.number(value().max_participants)}
+                          <Show when={waiting()}>
+                            {" · "}
+                            {plural(waiting(), {
+                              one: "# waiting",
+                              other: "# waiting",
+                            })}
+                          </Show>
+                        </strong>
+                        <Fill aria-hidden="true">
+                          <i
+                            style={{
+                              width: `${Math.min(100, Math.round(((taken() ?? 0) / Math.max(1, value().max_participants)) * 100))}%`,
+                            }}
+                          />
+                        </Fill>
+                      </StatText>
+                    </Stat>
+                    <Stat>
+                      <StatIcon>
+                        <FormatGlyph format={value().format} />
+                      </StatIcon>
+                      <StatText>
+                        <span>{t`Format`}</span>
+                        <strong>{labels.format(value().format)}</strong>
+                        <small>
+                          {value().team_size > 1
+                            ? t`Teams of ${value().team_size}`
+                            : t`Solo`}
+                        </small>
+                      </StatText>
+                    </Stat>
+                    <Show
+                      when={value().prize}
+                      fallback={
+                        <Stat>
+                          <StatIcon>
+                            <Icon name="game-controller" size={18} />
+                          </StatIcon>
+                          <StatText>
+                            <span>{t`Matches`}</span>
+                            <strong>
+                              {t`Best of ${value().best_of.default}`}
+                            </strong>
+                            <Show
+                              when={
+                                value().best_of.final &&
+                                hasFinal(value().format) &&
+                                value().best_of.final !==
+                                  value().best_of.default
+                              }
+                            >
+                              <small>
+                                {t`Final: best of ${value().best_of.final!}`}
+                              </small>
                             </Show>
-                          </dd>
-                        </div>
-                        <div>
-                          <dt>{t`Format`}</dt>
-                          <dd>{labels.format(value().format)}</dd>
-                        </div>
-                        <div data-extra="">
-                          <dt>{t`Entries`}</dt>
-                          <dd>
-                            {value().team_size > 1
-                              ? t`Teams of ${value().team_size}`
-                              : t`Solo`}
-                          </dd>
-                        </div>
+                          </StatText>
+                        </Stat>
+                      }
+                    >
+                      <Stat data-prize="">
+                        <StatIcon>
+                          <Icon name="trophy" size={18} />
+                        </StatIcon>
+                        <StatText>
+                          <span>{t`Prize`}</span>
+                          <strong>
+                            <bdi>{value().prize}</bdi>
+                          </strong>
+                        </StatText>
+                      </Stat>
+                    </Show>
+                  </Stats>
+
+                  <MoreDetails>
+                    <HeroFacts data-open={details() ? "" : undefined}>
+                      <div data-extra="">
+                        <dt>{t`Registration`}</dt>
+                        <dd>
+                          {labels.range(
+                            value().registration_opens_at,
+                            value().registration_closes_at,
+                          )}
+                        </dd>
+                      </div>
+                      <Show when={value().prize}>
                         <div data-extra="">
                           <dt>{t`Matches`}</dt>
                           <dd>
@@ -500,77 +590,59 @@ export function TournamentDetail(props: {
                             </Show>
                           </dd>
                         </div>
-                        <div data-extra="">
-                          <dt>{t`Check-in`}</dt>
-                          <dd>
-                            {value().checkin_minutes
-                              ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
-                              : t`No check-in`}
-                          </dd>
-                        </div>
-                        <div data-extra="">
-                          <dt>{t`Region`}</dt>
-                          <dd>{labels.region(value().region)}</dd>
-                        </div>
-                        <MoreFacts tournament={value()} />
-                        <Show when={value().prize}>
-                          <div data-extra="">
-                            <dt>{t`Prize`}</dt>
-                            <dd>
-                              <bdi>{value().prize}</bdi>
-                            </dd>
-                          </div>
-                        </Show>
-                      </HeroFacts>
-                      <DetailsToggle
+                      </Show>
+                      <div data-extra="">
+                        <dt>{t`Check-in`}</dt>
+                        <dd>
+                          {value().checkin_minutes
+                            ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
+                            : t`No check-in`}
+                        </dd>
+                      </div>
+                      <div data-extra="">
+                        <dt>{t`Region`}</dt>
+                        <dd>{labels.region(value().region)}</dd>
+                      </div>
+                      <MoreFacts tournament={value()} />
+                    </HeroFacts>
+                    <DetailsToggle
+                      type="button"
+                      aria-expanded={details()}
+                      data-testid="hero-details"
+                      onClick={() => setDetails(!details())}
+                    >
+                      <Icon
+                        name={details() ? "caret-up" : "caret-down"}
+                        size={16}
+                      />
+                      {details() ? t`Fewer details` : t`Details`}
+                    </DetailsToggle>
+                  </MoreDetails>
+
+                  <Show when={value().rules}>
+                    <Rules data-open={rulesOpen() ? "" : undefined}>
+                      <button
                         type="button"
-                        aria-expanded={details()}
-                        data-testid="hero-details"
-                        onClick={() => setDetails(!details())}
+                        aria-expanded={rulesOpen()}
+                        onClick={() => setRulesOpen(!rulesOpen())}
+                        data-testid="rules-toggle"
                       >
+                        <Icon name="books" size={18} />
+                        <span>
+                          <Trans>Rules</Trans>
+                        </span>
                         <Icon
-                          name={details() ? "caret-up" : "caret-down"}
+                          name={rulesOpen() ? "caret-up" : "caret-down"}
                           size={16}
                         />
-                        {details() ? t`Fewer details` : t`Details`}
-                      </DetailsToggle>
-                      <HeroActions>
-                        <Show
-                          when={
-                            !["Finished", "Cancelled"].includes(value().status)
-                          }
-                        >
-                          <CalendarButton
-                            server={props.server}
-                            tournament={value()}
-                          />
-                        </Show>
-                        <ShareButton tournament={value()} />
-                        <Editions server={props.server} tournament={value()} />
-                      </HeroActions>
-                      <Show when={value().rules}>
-                        <Rules>
-                          <button
-                            type="button"
-                            aria-expanded={rulesOpen()}
-                            onClick={() => setRulesOpen(!rulesOpen())}
-                            data-testid="rules-toggle"
-                          >
-                            <Icon
-                              name={rulesOpen() ? "caret-up" : "caret-down"}
-                              size={16}
-                            />
-                            <Trans>Rules</Trans>
-                          </button>
-                          <Show when={rulesOpen()}>
-                            <p dir="auto" data-testid="rules">
-                              {value().rules}
-                            </p>
-                          </Show>
-                        </Rules>
+                      </button>
+                      <Show when={rulesOpen()}>
+                        <p dir="auto" data-testid="rules">
+                          {value().rules}
+                        </p>
                       </Show>
-                    </HeroText>
-                  </HeroBody>
+                    </Rules>
+                  </Show>
                 </Hero>
 
                 <Show when={value().status === "Cancelled"}>
@@ -781,6 +853,7 @@ export function TournamentDetail(props: {
 
 const Hero = styled(Box, {
   base: {
+    position: "relative",
     gap: 0,
     padding: 0,
     overflow: "hidden",
@@ -791,10 +864,15 @@ const HeroBody = styled("div", {
   base: {
     position: "relative",
     display: "flex",
-    alignItems: "flex-start",
-    gap: "16px",
-    padding: "20px",
-    _phone: { flexDirection: "column", gap: "12px", padding: "16px" },
+    alignItems: "flex-end",
+    gap: "18px",
+    padding: "0 24px 20px",
+    _phone: {
+      flexDirection: "column",
+      alignItems: "flex-start",
+      gap: "12px",
+      padding: "0 16px 16px",
+    },
   },
 });
 
@@ -803,10 +881,10 @@ const HeroArt = styled("div", {
   base: {
     flex: "none",
     display: "flex",
-    "[data-cover] &": {
-      borderRadius: "17px",
-      boxShadow: "0 0 0 4px var(--z-box-solid)",
-    },
+    // the mark stands on the band's lower edge, ringed in the box colour
+    borderRadius: "19px",
+    boxShadow:
+      "0 0 0 4px var(--z-box-solid), 0 10px 24px rgb(0 0 0 / 0.35)",
   },
 });
 
@@ -816,28 +894,18 @@ const HeroText = styled("div", {
     minWidth: 0,
     display: "flex",
     flexDirection: "column",
-    gap: "10px",
+    gap: "6px",
+    paddingBlockEnd: "2px",
     "& > h2": {
       margin: 0,
-      fontSize: "24px",
-      fontWeight: 700,
-      lineHeight: 1.3,
+      fontSize: "28px",
+      fontWeight: 750,
+      lineHeight: 1.25,
       overflowWrap: "anywhere",
       _phone: { fontSize: "20px" },
     },
     // Arabic needs more room between lines than Latin
     "&:lang(ar) > h2, & > h2:lang(ar)": { lineHeight: 1.5 },
-    // over a cover only the game's mark overlaps the picture; the name,
-    // the status and the title start under it (owner, 2026-12-07)
-    "[data-cover] &": {
-      paddingBlockStart: "52px",
-      _phone: { paddingBlockStart: 0 },
-    },
-    "& > dl": {
-      paddingBlockStart: "14px",
-      borderBlockStart:
-        "1px solid var(--z-border-subtle, var(--z-card-border))",
-    },
   },
 });
 
@@ -869,10 +937,122 @@ const GameName = styled("span", {
  */
 const HeroFacts = styled(Facts, {
   base: {
+    gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
     _phone: {
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
       "&:not([data-open]) > [data-extra]": { display: "none" },
     },
+  },
+});
+
+/** The four numbers that matter, as tiles under the name */
+const Stats = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    gap: "10px",
+    padding: "0 24px 20px",
+    "@media (max-width: 1100px)": {
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    },
+    _phone: { padding: "0 16px 16px", gap: "8px" },
+  },
+});
+
+const Stat = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+    minWidth: 0,
+    padding: "14px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+    background: "var(--z-field-bg, var(--z-bg-input))",
+    // phones: the icon above the words, so a date keeps the whole width
+    _phone: { flexDirection: "column", padding: "12px", gap: "8px" },
+  },
+});
+
+const StatIcon = styled("span", {
+  base: {
+    flex: "none",
+    width: "36px",
+    height: "36px",
+    display: "grid",
+    placeItems: "center",
+    borderRadius: "var(--z-shape-control, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    boxShadow:
+      "inset 0 1px 0 color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
+    "& svg": { width: "20px", height: "20px" },
+    "[data-prize] &": {
+      color: "var(--z-premium, #F5C04A)",
+      background: "color-mix(in srgb, var(--z-premium, #F5C04A) 12%, transparent)",
+    },
+  },
+});
+
+const StatText = styled("div", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    "& > span": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& > strong": {
+      fontSize: "15px",
+      lineHeight: "20px",
+      fontWeight: 650,
+      color: "var(--z-fg-primary)",
+      overflowWrap: "anywhere",
+    },
+    "& > small": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      color: "var(--z-fg-secondary)",
+      fontVariantNumeric: "tabular-nums",
+    },
+  },
+});
+
+/** How full it is */
+const Fill = styled("span", {
+  base: {
+    display: "block",
+    height: "4px",
+    marginTop: "6px",
+    borderRadius: "999px",
+    background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+    overflow: "hidden",
+    "& > i": {
+      display: "block",
+      height: "100%",
+      borderRadius: "inherit",
+      background: "var(--z-accent)",
+      transition: "width 300ms ease",
+    },
+  },
+});
+
+/** The rest of the details, under a hairline */
+const MoreDetails = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    margin: "0 24px",
+    padding: "16px 0 20px",
+    borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    _phone: { margin: "0 16px", padding: "12px 0 12px" },
   },
 });
 
@@ -897,43 +1077,70 @@ const DetailsToggle = styled("button", {
   },
 });
 
+/** On the band's top end: add to calendar, the file, the link */
 const HeroActions = styled("div", {
   base: {
+    position: "absolute",
+    top: "14px",
+    insetInlineEnd: "14px",
+    zIndex: 1,
     display: "flex",
     alignItems: "center",
     flexWrap: "wrap",
-    gap: "8px 12px",
-    "& > small": { fontSize: "12px", color: "var(--z-fg-muted)" },
+    justifyContent: "flex-end",
+    gap: "8px",
+    maxWidth: "calc(100% - 28px)",
+    // glass buttons, so they read on any picture
+    "& button": {
+      background: "rgb(10 11 18 / 0.55) !important",
+      backdropFilter: "blur(10px) saturate(1.2)",
+      border: "1px solid rgb(255 255 255 / 0.14) !important",
+      color: "#FFFFFF !important",
+      "--z-icon-color": "#FFFFFF",
+      _hover: { background: "rgb(10 11 18 / 0.72) !important" },
+    },
+    _phone: { top: "10px", insetInlineEnd: "10px" },
   },
 });
 
+/** The rules: a full-width row at the foot of the box that opens */
 const Rules = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
-    "& button": {
-      alignSelf: "flex-start",
-      display: "inline-flex",
+    borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    "& > button": {
+      display: "flex",
       alignItems: "center",
-      gap: "6px",
+      gap: "10px",
+      width: "100%",
+      minHeight: "52px",
       border: 0,
-      padding: 0,
+      padding: "0 24px",
       background: "transparent",
-      color: "var(--z-fg-secondary)",
+      color: "var(--z-fg-primary)",
       font: "inherit",
       fontSize: "14px",
-      fontWeight: 600,
+      fontWeight: 650,
       cursor: "pointer",
-      _hover: { color: "var(--z-fg-primary)" },
-      _focusVisible: { outline: "2px solid var(--z-focus)" },
+      textAlign: "start",
+      "--z-icon-color": "var(--z-fg-secondary)",
+      "& > span:not([aria-hidden])": { flex: 1, textAlign: "start" },
+      _hover: {
+        background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+      },
+      _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: "-2px" },
+      _phone: { padding: "0 16px" },
     },
     "& p": {
       margin: 0,
+      padding: "0 24px 20px",
       whiteSpace: "pre-wrap",
       fontSize: "14px",
       lineHeight: "22px",
+      color: "var(--z-fg-secondary)",
       overflowWrap: "anywhere",
+      _phone: { padding: "0 16px 16px" },
     },
   },
 });

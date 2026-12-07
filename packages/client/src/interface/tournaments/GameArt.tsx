@@ -271,34 +271,70 @@ const Mark = styled("span", {
  * tournament without it shows no strip at all
  */
 export function GameCover(props: { tournament: WithGame }) {
+  const instance = useInstance();
   const [failed, setFailed] = createSignal(false);
+  // the catalogue's wide art, sharp; else the tournament's own picture,
+  // blurred into a wash; else the game's colour (owner, 2026-12-07: every
+  // tournament has its band)
   const cover = () => props.tournament.game_ref?.cover;
+  // no picture of its own: the catalogue's, as the mark beside it shows
+  const [found, setFound] = createSignal<Game>();
+  createEffect(
+    on(
+      () => gameName(props.tournament),
+      (name) => {
+        setFound(undefined);
+        if (cover() || !instance.client?.user) return;
+        void catalogueGame(
+          (query) => tournamentApi(instance.client).searchGames(query, 5),
+          name,
+        ).then((game) => {
+          if (game && gameName(props.tournament) === name) setFound(game);
+        });
+      },
+    ),
+  );
+  const soft = () =>
+    found()?.cover ??
+    gamePictures(props.tournament, instance.mediaUrl, "icon")[0] ??
+    found()?.icon;
   createEffect(on(cover, () => setFailed(false), { defer: true }));
+  const sharp = () => !!cover() && !failed();
+  const src = () => (sharp() ? cover() : soft());
+  // the catalogue's wide art found by name is as good as a picked game's
+  const soften = () => !sharp() && !(found()?.cover && src() === found()?.cover);
   return (
-    <Show when={cover() && !failed()}>
-      <Cover data-testid="game-cover" aria-hidden="true">
-        <img
-          src={cover()!}
-          alt=""
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-        />
-      </Cover>
-    </Show>
+    <Cover
+      data-testid={sharp() ? "game-cover" : "game-band"}
+      data-soft={soften() ? "" : undefined}
+      aria-hidden="true"
+      style={{ "--cover-fallback": gameBanner(gameName(props.tournament)) }}
+    >
+      <Show when={src()} keyed>
+        {(url) => (
+          <img
+            src={url}
+            alt=""
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => sharp() && setFailed(true)}
+          />
+        )}
+      </Show>
+    </Cover>
   );
 }
 
 const Cover = styled("div", {
   base: {
     position: "relative",
-    height: "132px",
-    marginBlockEnd: "-48px",
+    height: "150px",
+    marginBlockEnd: "-46px",
     overflow: "hidden",
     borderStartStartRadius: "inherit",
     borderStartEndRadius: "inherit",
-    background: "var(--z-tile-bg, var(--z-bg-input))",
-    _phone: { height: "104px", marginBlockEnd: "-40px" },
+    background: "var(--cover-fallback, var(--z-bg-input))",
+    _phone: { height: "112px", marginBlockEnd: "-36px" },
     "& img": {
       width: "100%",
       height: "100%",
@@ -306,15 +342,20 @@ const Cover = styled("div", {
       objectPosition: "center 30%",
       display: "block",
     },
-    // the art fades into the card, so the text under it stays readable
+    // no wide art: the square picture, blown up and blurred into colour
+    "&[data-soft] img": {
+      filter: "blur(28px) saturate(1.35)",
+      transform: "scale(1.5)",
+      opacity: 0.75,
+    },
+    // the art melts into the box (a mask, so no seam against the box's
+    // own two-tone fill); a light shade on top keeps the buttons readable
+    maskImage: "linear-gradient(to bottom, black 25%, transparent 100%)",
     _after: {
       content: '""',
       position: "absolute",
       inset: 0,
-      background:
-        // the flat box colour: --z-box-bg is itself a gradient, and a
-        // gradient inside a gradient is dropped
-        "linear-gradient(to bottom, transparent 20%, var(--z-box-solid) 100%)",
+      background: "linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 45%)",
     },
   },
 });

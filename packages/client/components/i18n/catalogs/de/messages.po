@@ -46719,3 +46719,8 @@ msgstr "Sei bereit, wenn das Spiel beginnt."
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "You're checked in"
 msgstr "Du bist eingecheckt"
+
+#. placeholder {0}: labels.countdown(new Date(value().starts_at).getTime() - now())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Starts in {0}"
+msgstr "Beginnt in {0}"

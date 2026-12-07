@@ -46880,3 +46880,8 @@ msgstr "كن جاهزًا عند بدء اللعب."
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "You're checked in"
 msgstr "أكّدتَ حضورك"
+
+#. placeholder {0}: labels.countdown(new Date(value().starts_at).getTime() - now())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Starts in {0}"
+msgstr "يبدأ بعد {0}"
