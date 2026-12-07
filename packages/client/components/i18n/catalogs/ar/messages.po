@@ -46040,7 +46040,7 @@ msgstr "يُعتمد ترتيبك. الأقوى أولًا."
 
 #: components/app/interface/settings/user/SaveData.tsx
 msgid "Your own camera is sent smaller."
-msgstr "تُرسَل كاميراك بحجم أصغر."
+msgstr "تُرسَل كاميرتك أنت بحجم أصغر."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your own message."
