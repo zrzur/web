@@ -1194,12 +1194,12 @@ msgstr "لن يتمكن {0} من التفاعل مع السيرفر حتى ين�
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} من الأجنحة · يتبقى {1} للمستوى {2}"
+msgstr "الريش: {0} · يتبقى {1} للمستوى {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} من الأجنحة · بلغ أعلى مستوى"
+msgstr "الريش: {0} · بلغ أعلى مستوى"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1325,7 +1325,7 @@ msgstr "{count} أشهر"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} أجنحة، {name}"
+msgstr "الريش: {count}، {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
@@ -5622,7 +5622,7 @@ msgstr "رفع ملفات أكبر وبث أفضل، وتُبقي زرزور م�
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وجناح مجاني، مقابل {0} شهرياً."
+msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وريشة مجانية، مقابل {0} شهرياً."
 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
@@ -11390,7 +11390,7 @@ msgstr "كل صفحة إعدادات عند فتحها."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "كل جناح يُحسب في مستوى السيرفر. انقله متى شئت، وهو يخرج معك إذا غادرت السيرفر."
+msgstr "كل ريشة تُحسب في مستوى السيرفر. انقلها متى شئت، وهي تخرج معك إذا غادرت السيرفر."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -12629,7 +12629,7 @@ msgstr "شارة ريشة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "ريشة تأتي مع جناح مجاني"
+msgstr "بلس يأتي مع ريشة مجانية"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -13533,7 +13533,7 @@ msgstr "من {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "ابتداءً من {0} من الأجنحة"
+msgstr "ابتداءً من {0} من الريش"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -13766,7 +13766,7 @@ msgstr "أحداث البوابة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "أهدوا أجنحة"
+msgstr "أهدوا ريشًا"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -14003,7 +14003,7 @@ msgstr "منح رتبة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "أهدِ جناحاً"
+msgstr "أهدِ ريشة"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -14087,7 +14087,7 @@ msgstr "انقله إلى مالك آخر"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "إهداء جناح"
+msgstr "أهدِ ريشة"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -14096,11 +14096,11 @@ msgstr "إهداء جناح"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "أهدِ أجنحة"
+msgstr "أهدِ ريشة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "أهدِ جناحك المجاني"
+msgstr "أهدِ ريشتك المجانية"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15611,7 +15611,7 @@ msgstr "ضمّ صوتي"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "الأجنحة المشمولة"
+msgstr "الريش المشمول"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
@@ -18708,7 +18708,7 @@ msgstr "الأعضاء الموجودون"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "يمنح الأعضاء السيرفر أجنحة. المزيد من الأجنحة يفتح مستويات أعلى ومزاياها للجميع."
+msgstr "يهدي الأعضاء السيرفرَ ريشًا. وكلما زاد الريش فُتحت مستويات أعلى ومزاياها للجميع."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -19498,7 +19498,7 @@ msgstr "نقل للأعلى"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "نقل الجناح"
+msgstr "نقل الريشة"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -21246,7 +21246,7 @@ msgstr "لا توجد خطافات بعد."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "لا توجد أجنحة بعد"
+msgstr "لا ريش بعد"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -22814,7 +22814,7 @@ msgstr "فتح إعدادات فئة"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "افتح قائمة السيرفر واختر «أهدِ أجنحة». كل جناح بـ {0} شهرياً."
+msgstr "افتح قائمة السيرفر واختر «أهدِ ريشة». كل ريشة بـ {0} شهرياً."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -23248,7 +23248,7 @@ msgstr "أو اجعل قناة لديك غرفة تذاكر"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "أو بلّغ مستوى الأجنحة {0} ({1} من الأجنحة)"
+msgstr "أو بلّغ مستوى الريش {0} ({1} من الريش)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -25691,7 +25691,7 @@ msgstr "حدود المعدل"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "بلّغ المستوى {0} لفتحه ({1} من الأجنحة)"
+msgstr "بلّغ المستوى {0} لفتحه ({1} من الريش)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -26027,7 +26027,7 @@ msgstr "مسجَّل من سيرفر يعمل"
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Recording needs Wings on this server."
-msgstr "يحتاج التسجيل إلى أجنحة في هذا السيرفر."
+msgstr "يحتاج التسجيل إلى ريش في هذا السيرفر."
 
 #. placeholder {0}: clock(left().recording_seconds_left)
 #. placeholder {1}: clock(left().recording_seconds_per_month)
@@ -33674,7 +33674,7 @@ msgstr "بلغ عدد الأصوات في لوحة الأصوات الحد ال�
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف أجنحة إلى السيرفر لمزيد من الأصوات."
+msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف ريشًا إلى السيرفر لمزيد من الأصوات."
 
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
 msgid "The sounds could not load. Close them and open them again."
@@ -34877,7 +34877,7 @@ msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لب
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الأجنحة."
+msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الريش."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -34912,7 +34912,7 @@ msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه 
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "يحتاج هذا السيرفر إلى مستوى أجنحة أعلى للحصول على رابط مخصص."
+msgstr "يحتاج هذا السيرفر إلى مستوى ريش أعلى للحصول على رابط مخصص."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -38879,7 +38879,7 @@ msgstr "النوافذ التي تُفتح فوق التطبيق."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "جناح، {name}"
+msgstr "ريشة، {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
@@ -38890,12 +38890,12 @@ msgstr "ريش"
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "أجنحة"
+msgstr "ريش"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "أجنحة لـ {0}"
+msgstr "ريش لـ {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -38904,7 +38904,7 @@ msgstr "أجنحة لـ {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "أجنحة المستوى {0}"
+msgstr "مستوى الريش {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -38912,12 +38912,12 @@ msgstr "أجنحة المستوى {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "تجديد الأجنحة، {name}"
+msgstr "تجديد الريش، {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "الأجنحة: {0}"
+msgstr "الريش: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Winner's Cup"
@@ -39699,7 +39699,7 @@ msgstr "لك مقعد محفوظ. غيّر إجابتك متى شئت."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "وصلت إلى الحد الأقصى من الأجنحة المسموح بها للعضو الواحد."
+msgstr "وصلت إلى الحد الأقصى من الريش المسموح به للعضو الواحد."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -40098,7 +40098,7 @@ msgstr "أرسلت طلبات صداقة كثيرة جدًا، الحد الأق
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "{max, plural, one {استخدمت كل أجنحتك. يمكنك منح جناح واحد فقط.} two {استخدمت كل أجنحتك. يمكنك منح جناحين كحد أقصى.} few {استخدمت كل أجنحتك. يمكنك منح حتى # أجنحة.} many {استخدمت كل أجنحتك. يمكنك منح حتى # جناحًا.} other {استخدمت كل أجنحتك. يمكنك منح حتى # جناح.}}"
+msgstr "{max, plural, one {استخدمت كل ريشك. يمكنك منح ريشة واحدة فقط.} two {استخدمت كل ريشك. يمكنك منح ريشتين كحد أقصى.} few {استخدمت كل ريشك. يمكنك منح حتى # ريشات.} many {استخدمت كل ريشك. يمكنك منح حتى # ريشة.} other {استخدمت كل ريشك. يمكنك منح حتى # ريشة.}}"
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -43314,3 +43314,5 @@ msgstr "المنطقة"
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for <0>players</0>"
 msgstr "فرق تبحث عن <0>لاعبين</0>"
+
+

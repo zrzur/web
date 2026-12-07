@@ -14052,7 +14052,7 @@ msgstr "Give a Feather"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Give Feathers"
+msgstr "Give a Feather"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
@@ -22735,7 +22735,7 @@ msgstr "Open a category's settings"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Open a server's menu and choose Give Feathers. Each one is {0} a month."
+msgstr "Open a server's menu and choose Give a Feather. Each one is {0} a month."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -42997,11 +42997,11 @@ msgstr "The team colour on the tag"
 
 #: components/i18n/errors.tsx
 msgid "This needs a higher Wings level."
-msgstr "This needs a higher Feathers level."
+msgstr "This needs a higher Feather level."
 
 #: components/i18n/errors.tsx
 msgid "This needs Wings level {level}."
-msgstr "This needs Feathers level {level}."
+msgstr "This needs Feather level {level}."
 
 #: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "This team can't be seen."
@@ -43123,7 +43123,7 @@ msgstr "Games"
 
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give the free Wing that comes with Plus, or move one of yours here."
-msgstr "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Give the free Feather that comes with Plus, or move one of yours here."
 
 #: components/app/interface/teams/TeamPage.tsx
 msgctxt "team fact"
