@@ -57,6 +57,11 @@ const EventsPage = lazy(() =>
     default: m.EventsPage,
   })),
 );
+const ApplicationsPage = lazy(() =>
+  import("./interface/applications/ApplicationsPage").then((m) => ({
+    default: m.ApplicationsPage,
+  })),
+);
 const EventLinkPage = lazy(() =>
   import("./interface/events/EventLinkPage").then((m) => ({
     default: m.EventLinkPage,
@@ -152,6 +157,10 @@ const appRoutes = () => (
         <Route path="/channel/:channel/*" component={ChannelPage} />
         <Route path="/lobby" component={LobbyPage} />
         <Route path="/events/:event?" component={EventsPage} />
+        <Route
+          path="/applications/:application?"
+          component={ApplicationsPage}
+        />
         <Route path="/*" component={ServerHome} />
       </Route>
       <Route path="/channel/:channel/*" component={ChannelPage} />

@@ -18,6 +18,7 @@ import { Avatar, Column, Text, Time } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { styled } from "styled-system/jsx";
 
+import { ApplicationMenuItems } from "../../../src/interface/applications/MenuItems";
 import {
   markServerRead,
   serverHasNews,
@@ -529,6 +530,7 @@ export function ServerContextMenu(props: {
         </ContextMenuButton>
         <ContextMenuDivider />
       </Show>
+      <ApplicationMenuItems server={props.server} />
       <Show when={permissionInviteOthers() && !sheet}>
         <ContextMenuButton icon={MdPersonAdd} onClick={createInvite}>
           <Trans>Create invite</Trans>

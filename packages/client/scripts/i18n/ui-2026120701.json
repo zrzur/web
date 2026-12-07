@@ -562,5 +562,501 @@
   "Your teams": [
     "فرقك",
     "Deine Teams"
+  ],
+  "{0, plural, one {# application waiting} other {# applications waiting}}": [
+    "{0, plural, zero {لا طلبات بانتظار المراجعة} one {طلب واحد بانتظار المراجعة} two {طلبان بانتظار المراجعة} few {# طلبات بانتظار المراجعة} many {# طلبًا بانتظار المراجعة} other {# طلب بانتظار المراجعة}}",
+    "{0, plural, one {# Bewerbung wartet} other {# Bewerbungen warten}}"
+  ],
+  "{0, plural, one {# question} other {# questions}}": [
+    "{0, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}}",
+    "{0, plural, one {# Frage} other {# Fragen}}"
+  ],
+  "{0} of {1} fields": [
+    "{0} من {1} حقول",
+    "{0} von {1} Feldern"
+  ],
+  "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen.": [
+    "رسالة فيها عنوان النموذج ووصفه وزر للتقديم. نشرها مرة أخرى ينقلها إلى القناة المختارة.",
+    "Eine Nachricht mit Titel, Beschreibung und einem Bewerben-Button. Erneutes Posten verschiebt sie in den gewählten Kanal."
+  ],
+  "Accept this application?": [
+    "أتقبل هذا الطلب؟",
+    "Diese Bewerbung annehmen?"
+  ],
+  "application status::Accepted": [
+    "مقبول",
+    "Angenommen"
+  ],
+  "Accepting gives: {0}": [
+    "القبول يمنح: {0}",
+    "Annehmen vergibt: {0}"
+  ],
+  "Account age in days (at least)": [
+    "عمر الحساب بالأيام (على الأقل)",
+    "Kontoalter in Tagen (mindestens)"
+  ],
+  "Account: {0} days old": [
+    "الحساب: عمره {0} يومًا",
+    "Konto: {0} Tage alt"
+  ],
+  "Add at least one question.": [
+    "أضف سؤالًا واحدًا على الأقل.",
+    "Füge mindestens eine Frage hinzu."
+  ],
+  "After a refusal, you can apply again after {0} days.": [
+    "بعد الرفض، يمكنك التقديم مجددًا بعد {0} يومًا.",
+    "Nach einer Ablehnung kannst du dich nach {0} Tagen erneut bewerben."
+  ],
+  "All forms": [
+    "كل النماذج",
+    "Alle Formulare"
+  ],
+  "An application form can't ask for files.": [
+    "لا يمكن لنموذج التقديم أن يطلب ملفات.",
+    "Ein Bewerbungsformular kann keine Dateien abfragen."
+  ],
+  "server applications::Application": [
+    "طلب",
+    "Bewerbung"
+  ],
+  "server applications::Applications": [
+    "الطلبات",
+    "Bewerbungen"
+  ],
+  "Applications are not available on this Zrzur server.": [
+    "الطلبات غير متاحة على سيرفر زرزور هذا.",
+    "Bewerbungen sind auf diesem Zrzur-Server nicht verfügbar."
+  ],
+  "Applications are off in this server.": [
+    "الطلبات معطّلة في هذا السيرفر.",
+    "Bewerbungen sind auf diesem Server ausgeschaltet."
+  ],
+  "Applications in this server": [
+    "الطلبات في هذا السيرفر",
+    "Bewerbungen auf diesem Server"
+  ],
+  "Applications you sent to servers, and what was decided.": [
+    "الطلبات التي أرسلتها إلى السيرفرات، وما تقرّر بشأنها.",
+    "Bewerbungen, die du an Server geschickt hast, und was entschieden wurde."
+  ],
+  "server applications::Apply": [
+    "قدِّم طلبًا",
+    "Bewerben"
+  ],
+  "Besides the server's reviewers, members with these roles decide applications to this form.": [
+    "إلى جانب مراجعي السيرفر، يبتّ الأعضاء الذين يحملون هذه الأدوار في طلبات هذا النموذج.",
+    "Neben den Prüfern des Servers entscheiden Mitglieder mit diesen Rollen über Bewerbungen für dieses Formular."
+  ],
+  "Bots can't apply.": [
+    "لا يمكن للبوتات التقديم.",
+    "Bots können sich nicht bewerben."
+  ],
+  "Button label": [
+    "نص الزر",
+    "Button-Text"
+  ],
+  "By {0}": [
+    "بواسطة {0}",
+    "Von {0}"
+  ],
+  "Days as a member (at least)": [
+    "أيام العضوية (على الأقل)",
+    "Tage als Mitglied (mindestens)"
+  ],
+  "Days before applying again after a refusal": [
+    "أيام الانتظار قبل التقديم مجددًا بعد الرفض",
+    "Tage bis zur erneuten Bewerbung nach einer Ablehnung"
+  ],
+  "Delete form": [
+    "حذف النموذج",
+    "Formular löschen"
+  ],
+  "Delete this form": [
+    "حذف هذا النموذج",
+    "Dieses Formular löschen"
+  ],
+  "Delete this form?": [
+    "أتحذف هذا النموذج؟",
+    "Dieses Formular löschen?"
+  ],
+  "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button.": [
+    "لكل نموذج أسئلته والأدوار التي يمنحها ومن يحق له التقديم. انشر لوحته في قناة ليجد الأعضاء زر التقديم.",
+    "Jedes Formular hat seine Fragen, die Rollen, die es vergibt, und wer sich bewerben darf. Poste sein Panel in einem Kanal, damit Mitglieder den Bewerben-Button finden."
+  ],
+  "Filter applications": [
+    "تصفية الطلبات",
+    "Bewerbungen filtern"
+  ],
+  "Forms": [
+    "النماذج",
+    "Formulare"
+  ],
+  "Forms members fill in to apply, who reviews them, and the roles given on acceptance.": [
+    "نماذج يملؤها الأعضاء للتقديم، ومن يراجعها، والأدوار الممنوحة عند القبول.",
+    "Formulare, mit denen sich Mitglieder bewerben, wer sie prüft und welche Rollen bei Annahme vergeben werden."
+  ],
+  "Its panel message and every application sent with it are deleted.": [
+    "تُحذف رسالة لوحته وكل الطلبات المرسلة به.",
+    "Seine Panel-Nachricht und alle damit gesendeten Bewerbungen werden gelöscht."
+  ],
+  "Its panel message and every application sent with it are deleted. This can't be undone.": [
+    "تُحذف رسالة لوحته وكل الطلبات المرسلة به. لا يمكن التراجع عن ذلك.",
+    "Seine Panel-Nachricht und alle damit gesendeten Bewerbungen werden gelöscht. Das lässt sich nicht rückgängig machen."
+  ],
+  "Make a form for what people can apply for: staff, a team, a partnership.": [
+    "أنشئ نموذجًا لما يمكن التقديم إليه: فريق الإشراف، أو فريق، أو شراكة.",
+    "Erstelle ein Formular für das, worauf man sich bewerben kann: Staff, ein Team, eine Partnerschaft."
+  ],
+  "Member for {0} days": [
+    "عضو منذ {0} يومًا",
+    "Seit {0} Tagen Mitglied"
+  ],
+  "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles.": [
+    "يملأ الأعضاء نماذجك للتقديم، مثلًا للانضمام إلى فريق الإشراف. يقبل المراجعون أو يرفضون، والقبول يمنح أدوارًا.",
+    "Mitglieder füllen deine Formulare aus, um sich zu bewerben, etwa für das Staff-Team. Prüfer nehmen an oder lehnen ab, und Annehmen vergibt Rollen."
+  ],
+  "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers.": [
+    "يقرأ الأعضاء الذين يحملون هذه الأدوار الطلبات ويبتّون فيها. ومن يستطيع إدارة السيرفر يستطيع ذلك دائمًا. ويمكن لكل نموذج إضافة مراجعين خاصين به.",
+    "Mitglieder mit diesen Rollen lesen Bewerbungen und entscheiden darüber. Wer den Server verwalten kann, darf das immer. Ein Formular kann eigene Prüfer hinzufügen."
+  ],
+  "More roles are given than the server's level allows.": [
+    "عدد الأدوار الممنوحة أكبر مما يسمح به مستوى السيرفر.",
+    "Es werden mehr Rollen vergeben, als die Stufe des Servers erlaubt."
+  ],
+  "server applications::My applications": [
+    "طلباتي",
+    "Meine Bewerbungen"
+  ],
+  "Needs a server at level {0}. Open Wings": [
+    "يتطلب سيرفرًا في المستوى {0}. افتح الأجنحة",
+    "Braucht einen Server auf Stufe {0}. Flügel öffnen"
+  ],
+  "New applications and every decision are written here.": [
+    "تُكتب هنا الطلبات الجديدة وكل قرار.",
+    "Neue Bewerbungen und jede Entscheidung werden hier festgehalten."
+  ],
+  "New form": [
+    "نموذج جديد",
+    "Neues Formular"
+  ],
+  "No · {0}": [
+    "لا · {0}",
+    "Nein · {0}"
+  ],
+  "No answer": [
+    "لا إجابة",
+    "Keine Antwort"
+  ],
+  "No applications are waiting": [
+    "لا طلبات بانتظار المراجعة",
+    "Keine Bewerbungen warten"
+  ],
+  "No applications here": [
+    "لا طلبات هنا",
+    "Hier gibt es keine Bewerbungen"
+  ],
+  "No forms yet": [
+    "لا نماذج بعد",
+    "Noch keine Formulare"
+  ],
+  "No log channel": [
+    "دون قناة سجلات",
+    "Kein Log-Kanal"
+  ],
+  "Not a member of this server any more": [
+    "لم يعد عضوًا في هذا السيرفر",
+    "Nicht mehr Mitglied dieses Servers"
+  ],
+  "One of the roles can't be used here.": [
+    "لا يمكن استخدام أحد الأدوار هنا.",
+    "Eine der Rollen kann hier nicht verwendet werden."
+  ],
+  "Only members with one of these roles (optional)": [
+    "الأعضاء الذين يحملون أحد هذه الأدوار فقط (اختياري)",
+    "Nur Mitglieder mit einer dieser Rollen (optional)"
+  ],
+  "Only people who can manage the server change forms.": [
+    "لا يغيّر النماذج إلا من يستطيع إدارة السيرفر.",
+    "Nur wer den Server verwalten kann, ändert Formulare."
+  ],
+  "Only reviewers see these. The applicant never does.": [
+    "لا يراها إلا المراجعون، ولا يراها مقدّم الطلب أبدًا.",
+    "Nur Prüfer sehen das. Die bewerbende Person nie."
+  ],
+  "Only the reviewers of this form do this.": [
+    "لا يفعل هذا إلا مراجعو هذا النموذج.",
+    "Das tun nur die Prüfer dieses Formulars."
+  ],
+  "Only this server's reviewers see its applications.": [
+    "لا يرى طلبات هذا السيرفر إلا مراجعوه.",
+    "Nur die Prüfer dieses Servers sehen seine Bewerbungen."
+  ],
+  "Panel in #{0}": [
+    "اللوحة في #{0}",
+    "Panel in #{0}"
+  ],
+  "Panel message": [
+    "رسالة اللوحة",
+    "Panel-Nachricht"
+  ],
+  "People who don't meet these see why before they start.": [
+    "من لا يستوفي هذه الشروط يرى السبب قبل أن يبدأ.",
+    "Wer das nicht erfüllt, sieht den Grund, bevor er anfängt."
+  ],
+  "Post again": [
+    "انشر مجددًا",
+    "Erneut posten"
+  ],
+  "Post panel": [
+    "انشر اللوحة",
+    "Panel posten"
+  ],
+  "Private notes": [
+    "ملاحظات خاصة",
+    "Private Notizen"
+  ],
+  "server applications::Questions": [
+    "الأسئلة",
+    "Fragen"
+  ],
+  "Refuse this application?": [
+    "أترفض هذا الطلب؟",
+    "Diese Bewerbung ablehnen?"
+  ],
+  "application status::Refused": [
+    "مرفوض",
+    "Abgelehnt"
+  ],
+  "Review applications": [
+    "مراجعة الطلبات",
+    "Bewerbungen prüfen"
+  ],
+  "Reviewers": [
+    "المراجعون",
+    "Prüfer"
+  ],
+  "Reviewers of this form": [
+    "مراجعو هذا النموذج",
+    "Prüfer dieses Formulars"
+  ],
+  "Reviewers' votes and private notes come with Level 3.": [
+    "تصويت المراجعين وملاحظاتهم الخاصة متاحة في المستوى 3.",
+    "Stimmen und private Notizen der Prüfer gibt es ab Stufe 3."
+  ],
+  "Some text is too long.": [
+    "بعض النص طويل جدًا.",
+    "Ein Text ist zu lang."
+  ],
+  "Something in the form isn't right. Check it and try again.": [
+    "في النموذج خطأ ما. راجعه وحاول مجددًا.",
+    "Etwas im Formular stimmt nicht. Prüfe es und versuche es erneut."
+  ],
+  "Staff application": [
+    "طلب انضمام إلى فريق الإشراف",
+    "Staff-Bewerbung"
+  ],
+  "Text, choices, a checkbox, members, roles or channels. Drag to reorder.": [
+    "نص، أو خيارات، أو مربع اختيار، أو أعضاء، أو أدوار، أو قنوات. اسحب لإعادة الترتيب.",
+    "Text, Auswahl, ein Kontrollkästchen, Mitglieder, Rollen oder Kanäle. Zum Sortieren ziehen."
+  ],
+  "That channel is not in this server.": [
+    "هذه القناة ليست في هذا السيرفر.",
+    "Dieser Kanal ist nicht auf diesem Server."
+  ],
+  "That's more than a form allows.": [
+    "هذا أكثر مما يسمح به النموذج.",
+    "Das ist mehr, als ein Formular erlaubt."
+  ],
+  "The applicant gets a message with your reason, and must wait before applying again.": [
+    "تصل إلى مقدّم الطلب رسالة بسببك، وعليه الانتظار قبل التقديم مجددًا.",
+    "Die bewerbende Person bekommt eine Nachricht mit deinem Grund und muss warten, bevor sie sich erneut bewirbt."
+  ],
+  "The applicant is not in the server any more.": [
+    "مقدّم الطلب لم يعد في السيرفر.",
+    "Die bewerbende Person ist nicht mehr auf dem Server."
+  ],
+  "The applications could not be loaded.": [
+    "تعذّر تحميل الطلبات.",
+    "Die Bewerbungen konnten nicht geladen werden."
+  ],
+  "The description is at most 1000 characters.": [
+    "الوصف 1000 حرف على الأكثر.",
+    "Die Beschreibung hat höchstens 1000 Zeichen."
+  ],
+  "The panel was posted.": [
+    "نُشرت اللوحة.",
+    "Das Panel wurde gepostet."
+  ],
+  "The questions you add show here.": [
+    "تظهر هنا الأسئلة التي تضيفها.",
+    "Die Fragen, die du hinzufügst, erscheinen hier."
+  ],
+  "The roles of the form are given and the applicant gets a message.": [
+    "تُمنح أدوار النموذج وتصل إلى مقدّم الطلب رسالة.",
+    "Die Rollen des Formulars werden vergeben und die bewerbende Person bekommt eine Nachricht."
+  ],
+  "The title is at most 64 characters.": [
+    "العنوان 64 حرفًا على الأكثر.",
+    "Der Titel hat höchstens 64 Zeichen."
+  ],
+  "These roles are given at once, and the applicant gets a message.": [
+    "تُمنح هذه الأدوار فورًا، وتصل إلى مقدّم الطلب رسالة.",
+    "Diese Rollen werden sofort vergeben und die bewerbende Person bekommt eine Nachricht."
+  ],
+  "This application changed meanwhile. Reload and try again.": [
+    "تغيّر هذا الطلب في الأثناء. أعد التحميل وحاول مجددًا.",
+    "Diese Bewerbung hat sich inzwischen geändert. Lade neu und versuche es erneut."
+  ],
+  "This application could not be loaded.": [
+    "تعذّر تحميل هذا الطلب.",
+    "Diese Bewerbung konnte nicht geladen werden."
+  ],
+  "This application was already decided or withdrawn.": [
+    "سبق البتّ في هذا الطلب أو سحبه.",
+    "Über diese Bewerbung wurde schon entschieden oder sie wurde zurückgezogen."
+  ],
+  "This form has more questions than the server's level allows.": [
+    "في هذا النموذج أسئلة أكثر مما يسمح به مستوى السيرفر.",
+    "Dieses Formular hat mehr Fragen, als die Stufe des Servers erlaubt."
+  ],
+  "This form has too many applications waiting. Try again later.": [
+    "لهذا النموذج طلبات كثيرة بانتظار المراجعة. حاول لاحقًا.",
+    "Bei diesem Formular warten zu viele Bewerbungen. Versuche es später erneut."
+  ],
+  "This form is closed for now.": [
+    "هذا النموذج مغلق حاليًا.",
+    "Dieses Formular ist gerade geschlossen."
+  ],
+  "This form is not there any more.": [
+    "هذا النموذج لم يعد موجودًا.",
+    "Dieses Formular gibt es nicht mehr."
+  ],
+  "This form is only for members with certain roles.": [
+    "هذا النموذج مخصص للأعضاء الذين يحملون أدوارًا معيّنة.",
+    "Dieses Formular ist nur für Mitglieder mit bestimmten Rollen."
+  ],
+  "This needs Wings Level {0} on this server.": [
+    "يتطلب هذا مستوى الأجنحة {0} في هذا السيرفر.",
+    "Dafür braucht dieser Server Flügel-Stufe {0}."
+  ],
+  "This server has no open forms right now.": [
+    "لا نماذج مفتوحة في هذا السيرفر حاليًا.",
+    "Dieser Server hat gerade keine offenen Formulare."
+  ],
+  "This server has no roles yet.": [
+    "لا أدوار في هذا السيرفر بعد.",
+    "Dieser Server hat noch keine Rollen."
+  ],
+  "Untitled form": [
+    "نموذج بلا عنوان",
+    "Formular ohne Titel"
+  ],
+  "Untitled question": [
+    "سؤال بلا عنوان",
+    "Frage ohne Titel"
+  ],
+  "application status::Waiting": [
+    "بانتظار المراجعة",
+    "Wartet"
+  ],
+  "Waiting applications at most": [
+    "الحد الأقصى للطلبات المنتظرة",
+    "Höchstens wartende Bewerbungen"
+  ],
+  "What do you want to apply for?": [
+    "إلامَ تريد التقديم؟",
+    "Worauf möchtest du dich bewerben?"
+  ],
+  "What this is for and what you expect.": [
+    "الغرض من هذا وما تتوقعه.",
+    "Wofür das ist und was du erwartest."
+  ],
+  "When accepted": [
+    "عند القبول",
+    "Bei Annahme"
+  ],
+  "When closed, nobody can apply with this form.": [
+    "عند إغلاقه، لا يستطيع أحد التقديم بهذا النموذج.",
+    "Geschlossen kann sich niemand mit diesem Formular bewerben."
+  ],
+  "When members apply with one of the server's forms, their applications show up here.": [
+    "حين يقدّم الأعضاء طلبًا بأحد نماذج السيرفر، تظهر طلباتهم هنا.",
+    "Wenn sich Mitglieder mit einem Formular des Servers bewerben, erscheinen ihre Bewerbungen hier."
+  ],
+  "Who can apply": [
+    "من يحق له التقديم",
+    "Wer sich bewerben kann"
+  ],
+  "application status::Withdrawn": [
+    "مسحوب",
+    "Zurückgezogen"
+  ],
+  "Write a private note": [
+    "اكتب ملاحظة خاصة",
+    "Schreib eine private Notiz"
+  ],
+  "Yes · {0}": [
+    "نعم · {0}",
+    "Ja · {0}"
+  ],
+  "Yes {0} · No {1}": [
+    "نعم {0} · لا {1}",
+    "Ja {0} · Nein {1}"
+  ],
+  "You already have an application waiting with this form.": [
+    "لديك طلب بهذا النموذج بانتظار المراجعة.",
+    "Du hast bei diesem Formular schon eine wartende Bewerbung."
+  ],
+  "You can apply with this form again on {date}.": [
+    "يمكنك التقديم بهذا النموذج مجددًا في {date}.",
+    "Du kannst dich mit diesem Formular am {date} erneut bewerben."
+  ],
+  "You can't apply while you are timed out.": [
+    "لا يمكنك التقديم وأنت في مهلة إيقاف.",
+    "Während eines Timeouts kannst du dich nicht bewerben."
+  ],
+  "You can't apply with this form again yet.": [
+    "لا يمكنك التقديم بهذا النموذج مجددًا بعد.",
+    "Du kannst dich mit diesem Formular noch nicht erneut bewerben."
+  ],
+  "You can't apply with this form.": [
+    "لا يمكنك التقديم بهذا النموذج.",
+    "Du kannst dich mit diesem Formular nicht bewerben."
+  ],
+  "You can't decide your own application.": [
+    "لا يمكنك البتّ في طلبك أنت.",
+    "Über deine eigene Bewerbung kannst du nicht entscheiden."
+  ],
+  "You have been a member for at least {0} days.": [
+    "أنت عضو منذ {0} يومًا على الأقل.",
+    "Du bist seit mindestens {0} Tagen Mitglied."
+  ],
+  "You have one of these roles: {roles}": [
+    "لديك أحد هذه الأدوار: {roles}",
+    "Du hast eine dieser Rollen: {roles}"
+  ],
+  "You haven't been in this server long enough to apply.": [
+    "لم تمضِ في هذا السيرفر مدة كافية للتقديم.",
+    "Du bist noch nicht lange genug auf diesem Server, um dich zu bewerben."
+  ],
+  "You haven't sent any applications yet.": [
+    "لم ترسل أي طلب بعد.",
+    "Du hast noch keine Bewerbungen geschickt."
+  ],
+  "Your account is at least {0} days old.": [
+    "عمر حسابك {0} يومًا على الأقل.",
+    "Dein Konto ist mindestens {0} Tage alt."
+  ],
+  "Your account is too new to apply with this form.": [
+    "حسابك جديد جدًا للتقديم بهذا النموذج.",
+    "Dein Konto ist zu neu, um dich mit diesem Formular zu bewerben."
+  ],
+  "Your application was sent. You'll get a message when it's decided.": [
+    "أُرسل طلبك. ستصلك رسالة حين يُبتّ فيه.",
+    "Deine Bewerbung wurde gesendet. Du bekommst eine Nachricht, sobald entschieden ist."
+  ],
+  "Your application was withdrawn.": [
+    "سُحب طلبك.",
+    "Deine Bewerbung wurde zurückgezogen."
   ]
 }

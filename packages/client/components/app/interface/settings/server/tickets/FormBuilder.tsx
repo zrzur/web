@@ -1,4 +1,13 @@
-import { For, Index, Match, Show, Switch } from "solid-js";
+import {
+  type Accessor,
+  type JSX,
+  For,
+  Index,
+  Match,
+  Show,
+  Switch,
+  createMemo,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -10,6 +19,10 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
+import {
+  Draggable,
+  createDragHandle,
+} from "@revolt/ui/components/utils/Draggable";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { openLocalForm } from "../../../channels/text/interactions/store";
@@ -56,6 +69,14 @@ export function FormBuilder(props: {
   disabled?: boolean;
   /** A channel the preview form can be shown over */
   channelId?: string;
+  /** Fields allowed (tickets: MAX_FIELDS) */
+  maxFields?: number;
+  /** Fields and words allowed together (tickets: MAX_BLOCKS) */
+  maxBlocks?: number;
+  /** Blocks are dragged to reorder (by a handle), besides the arrows */
+  draggable?: boolean;
+  /** The title is set elsewhere (it is the title of what owns the form) */
+  hideTitle?: boolean;
 }) {
   const { t } = useLingui();
 
@@ -75,7 +96,18 @@ export function FormBuilder(props: {
     second: t`Second choice`,
   });
 
+  const maxFields = () => props.maxFields ?? MAX_FIELDS;
+  const maxBlocks = () => props.maxBlocks ?? MAX_BLOCKS;
   const blocks = () => props.value.components;
+  // one lasting object per place: the drag list keeps a row while its
+  // object stays, so typing in a block does not rebuild it
+  const slotCache: { id: string }[] = [];
+  const slots = createMemo(() =>
+    Array.from(
+      { length: blocks().length },
+      (_, i) => (slotCache[i] ??= { id: `p${i}` }),
+    ),
+  );
   const fields = () => blocks().filter((b) => b.type === "Field").length;
   const setBlocks = (components: ComponentBlock[]) =>
     props.onChange({ ...props.value, components });
@@ -97,6 +129,102 @@ export function FormBuilder(props: {
       range: t`A field asks for more than it offers, or its least is above its most.`,
     });
 
+  const renderCard = (
+    block: Accessor<ComponentBlock>,
+    index: number,
+    handle?: JSX.Element,
+  ) => (
+    <Card>
+      <Head>
+        {handle}
+        <Icon
+          name={
+            block().type === "Field"
+              ? (kinds().find(
+                  ([k]) => k === kindOf((block() as Field).component),
+                )?.[2] ?? "text-t")
+              : "text-aa"
+          }
+          size={16}
+        />
+        <strong>
+          <Show
+            when={block().type === "Field"}
+            fallback={<Trans>Words above the fields</Trans>}
+          >
+            <Trans>Field {index + 1}</Trans>
+          </Show>
+        </strong>
+        <Tools>
+          <Tool
+            type="button"
+            aria-label={t`Move up`}
+            title={t`Move up`}
+            disabled={props.disabled || index === 0}
+            onClick={() => move(index, -1)}
+          >
+            <Icon name="caret-up" size={16} />
+          </Tool>
+          <Tool
+            type="button"
+            aria-label={t`Move down`}
+            title={t`Move down`}
+            disabled={props.disabled || index === blocks().length - 1}
+            onClick={() => move(index, 1)}
+          >
+            <Icon name="caret-down" size={16} />
+          </Tool>
+          <Tool
+            type="button"
+            data-danger=""
+            aria-label={t`Remove`}
+            title={t`Remove`}
+            disabled={props.disabled}
+            onClick={() => setBlocks(blocks().filter((_, i) => i !== index))}
+          >
+            <Icon name="trash" size={16} />
+          </Tool>
+        </Tools>
+      </Head>
+      <Switch>
+        <Match
+          when={
+            block().type === "Text" &&
+            (block() as Extract<ComponentBlock, { type: "Text" }>)
+          }
+        >
+          {(text) => (
+            <TextField
+              aria-label={t`Words above the fields`}
+              autosize
+              min-rows={2}
+              maxlength={1000}
+              disabled={props.disabled}
+              value={text().content}
+              onInput={(e) =>
+                setBlock(index, {
+                  type: "Text",
+                  content: e.currentTarget.value,
+                })
+              }
+            />
+          )}
+        </Match>
+        <Match when={block().type === "Field" && (block() as Field)}>
+          {(field) => (
+            <FieldEditor
+              field={field()}
+              kinds={kinds()}
+              disabled={props.disabled}
+              choiceWords={choiceWords()}
+              onChange={(next) => setBlock(index, next)}
+            />
+          )}
+        </Match>
+      </Switch>
+    </Card>
+  );
+
   function tryIt() {
     if (!props.channelId) return;
     openLocalForm(props.channelId, cleanForm(props.value), async () => {
@@ -106,114 +234,53 @@ export function FormBuilder(props: {
 
   return (
     <Builder>
-      <TextField
-        label={t`Title of the form`}
-        maxlength={45}
-        disabled={props.disabled}
-        value={props.value.title}
-        placeholder={t`Tell us more`}
-        onInput={(e) =>
-          props.onChange({ ...props.value, title: e.currentTarget.value })
-        }
-      />
+      <Show when={!props.hideTitle}>
+        <TextField
+          label={t`Title of the form`}
+          maxlength={45}
+          disabled={props.disabled}
+          value={props.value.title}
+          placeholder={t`Tell us more`}
+          onInput={(e) =>
+            props.onChange({ ...props.value, title: e.currentTarget.value })
+          }
+        />
+      </Show>
 
-      <Index each={blocks()}>
-        {(block, index) => (
-          <Card>
-            <Head>
-              <Icon
-                name={
-                  block().type === "Field"
-                    ? (kinds().find(
-                        ([k]) => k === kindOf((block() as Field).component),
-                      )?.[2] ?? "text-t")
-                    : "text-aa"
-                }
-                size={16}
-              />
-              <strong>
-                <Show
-                  when={block().type === "Field"}
-                  fallback={<Trans>Words above the fields</Trans>}
-                >
-                  <Trans>Field {index + 1}</Trans>
-                </Show>
-              </strong>
-              <Tools>
-                <Tool
-                  type="button"
-                  aria-label={t`Move up`}
-                  title={t`Move up`}
-                  disabled={props.disabled || index === 0}
-                  onClick={() => move(index, -1)}
-                >
-                  <Icon name="caret-up" size={16} />
-                </Tool>
-                <Tool
-                  type="button"
-                  aria-label={t`Move down`}
-                  title={t`Move down`}
-                  disabled={props.disabled || index === blocks().length - 1}
-                  onClick={() => move(index, 1)}
-                >
-                  <Icon name="caret-down" size={16} />
-                </Tool>
-                <Tool
-                  type="button"
-                  data-danger=""
-                  aria-label={t`Remove`}
-                  title={t`Remove`}
-                  disabled={props.disabled}
-                  onClick={() =>
-                    setBlocks(blocks().filter((_, i) => i !== index))
-                  }
-                >
-                  <Icon name="trash" size={16} />
-                </Tool>
-              </Tools>
-            </Head>
-            <Switch>
-              <Match
-                when={
-                  block().type === "Text" &&
-                  (block() as Extract<ComponentBlock, { type: "Text" }>)
-                }
+      <Show
+        when={props.draggable}
+        fallback={<Index each={blocks()}>{renderCard}</Index>}
+      >
+        <Draggable<{ id: string }>
+          dragHandles
+          disabled={props.disabled}
+          items={slots()}
+          onChange={(ids) =>
+            setBlocks(
+              ids
+                .map((id) => blocks()[Number(id.slice(1))])
+                .filter((block) => !!block),
+            )
+          }
+        >
+          {(entry) => {
+            const index = Number(entry.item.id.slice(1));
+            return renderCard(
+              () => blocks()[index] ?? EMPTY_TEXT,
+              index,
+              <Handle
+                {...createDragHandle(entry.dragDisabled, entry.setDragDisabled)}
+                aria-label={t`Drag to reorder`}
               >
-                {(text) => (
-                  <TextField
-                    aria-label={t`Words above the fields`}
-                    autosize
-                    min-rows={2}
-                    maxlength={1000}
-                    disabled={props.disabled}
-                    value={text().content}
-                    onInput={(e) =>
-                      setBlock(index, {
-                        type: "Text",
-                        content: e.currentTarget.value,
-                      })
-                    }
-                  />
-                )}
-              </Match>
-              <Match when={block().type === "Field" && (block() as Field)}>
-                {(field) => (
-                  <FieldEditor
-                    field={field()}
-                    kinds={kinds()}
-                    disabled={props.disabled}
-                    choiceWords={choiceWords()}
-                    onChange={(next) => setBlock(index, next)}
-                  />
-                )}
-              </Match>
-            </Switch>
-          </Card>
-        )}
-      </Index>
+                <Icon name="dots-six-vertical" size={16} />
+              </Handle>,
+            );
+          }}
+        </Draggable>
+      </Show>
 
       <AddRow>
-        <Show when={fields() < MAX_FIELDS && blocks().length < MAX_BLOCKS}>
+        <Show when={fields() < maxFields() && blocks().length < maxBlocks()}>
           <FloatingSelect
             aria-label={t`Add a field`}
             value=""
@@ -237,7 +304,7 @@ export function FormBuilder(props: {
             </For>
           </FloatingSelect>
         </Show>
-        <Show when={blocks().length < MAX_BLOCKS}>
+        <Show when={blocks().length < maxBlocks()}>
           <Button
             size="sm"
             variant="text"
@@ -261,7 +328,7 @@ export function FormBuilder(props: {
           </Button>
         </Show>
       </AddRow>
-      <Meter>{t`${fields()} of ${MAX_FIELDS} fields`}</Meter>
+      <Meter>{t`${fields()} of ${maxFields()} fields`}</Meter>
 
       <Show when={issues().length}>
         <Issues role="status">
@@ -604,6 +671,31 @@ function FieldEditor(props: {
 
 const Builder = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
+});
+
+/** In place of a block that is being taken away */
+const EMPTY_TEXT: ComponentBlock = {
+  type: "Text",
+  content: "",
+} as ComponentBlock;
+
+const Handle = styled("button", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "24px",
+    height: "24px",
+    padding: 0,
+    border: "none",
+    background: "none",
+    color: "var(--z-icon-muted)",
+    cursor: "grab",
+    "--z-icon-color": "currentColor",
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      borderRadius: "6px",
+    },
+  },
 });
 
 const Card = styled("div", {

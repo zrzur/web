@@ -27,15 +27,21 @@ import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { inAppPath, isOwnDomain } from "@revolt/modal/modals/ownLink";
-import { useNavigate } from "@solidjs/router";
 import { useState } from "@revolt/state";
 import { Attachment, SnackbarContext } from "@revolt/ui";
+import { useNavigate } from "@solidjs/router";
 
+import { useApply } from "../../../../../../src/interface/applications/useApply";
+import { applicationFormOf, isApplicationAction } from "./applicationActions";
 import { useInteractionErrorText } from "./errorText";
 import { Gallery, Thumbnail, Veil } from "./MediaBlocks";
 import { type Restriction, restrictionAllows } from "./restriction";
 import { interactionState, useComponent } from "./store";
-import { SYSTEM_AUTHOR, isTicketAction, runTicketAction } from "./ticketActions";
+import {
+  SYSTEM_AUTHOR,
+  isTicketAction,
+  runTicketAction,
+} from "./ticketActions";
 import type {
   ButtonStyle,
   ChannelKind,
@@ -304,6 +310,7 @@ function ComponentView(props: {
   const client = useClient();
   const state = useState();
   const modals = useModals();
+  const apply = useApply();
   const { openModal } = modals;
   const { t } = useLingui();
   // none outside the app (a preview drawn on its own)
@@ -348,7 +355,13 @@ function ComponentView(props: {
       return;
     }
     const path = inAppPath(url);
-    if (path && navigate && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+    if (
+      path &&
+      navigate &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey
+    ) {
       event.preventDefault();
       navigate(path);
       return;
@@ -362,12 +375,22 @@ function ComponentView(props: {
   const busy = () =>
     nativeBusy() ||
     ("custom_id" in props.component &&
-    !!props.component.custom_id &&
-    !!interactionState.busy[`${props.messageId}:${props.component.custom_id}`]);
+      !!props.component.custom_id &&
+      !!interactionState.busy[
+        `${props.messageId}:${props.component.custom_id}`
+      ]);
 
   const use = (values?: string[]) => {
     const customId = (props.component as { custom_id?: string }).custom_id;
     if (!customId || props.preview) return;
+    if (props.native && props.serverId && isApplicationAction(customId)) {
+      apply(
+        props.serverId,
+        applicationFormOf(customId, values),
+        props.channelId,
+      ).catch((error) => modals.showError(error));
+      return;
+    }
     if (props.native && props.serverId && isTicketAction(customId)) {
       if (nativeBusy()) return;
       setNativeBusy(true);
@@ -454,7 +477,14 @@ function ComponentView(props: {
                 >
                   <ButtonContent
                     emoji={button().emoji}
-                    label={button().label}
+                    label={
+                      // a panel's default word, in the reader's language
+                      props.native &&
+                      button().label === "Apply" &&
+                      isApplicationAction(button().custom_id ?? "")
+                        ? t({ message: "Apply", context: "server applications" })
+                        : button().label
+                    }
                   />
                   <Show when={busy()}>
                     <Spinner aria-hidden="true" data-spinner />

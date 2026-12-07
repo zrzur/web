@@ -28,6 +28,7 @@ import { ThreadFeatures } from "./ThreadFeatures";
 import { TicketsSettings } from "./TicketsSettings";
 import { VerifiedServerApplication } from "./VerifiedServerApplication";
 import { canSeeMembers } from "./access";
+import { ApplicationsSettings } from "./applications/ApplicationsSettings";
 import { AuditLog } from "./audit/AuditLog";
 import { ListServerBans } from "./bans/ListBans";
 import { ChannelExtras } from "./channels/ChannelExtras";
@@ -133,6 +134,19 @@ export function TicketsPage(props: { server: Server }) {
       <PageStack>
         <Anchor id="tickets" needs={missing(props.server, "ManageServer")}>
           <TicketsSettings server={props.server} />
+        </Anchor>
+      </PageStack>
+    </PageSave>
+  );
+}
+
+/** Applications: its switch, reviewers, log channel and forms */
+export function ApplicationsPage(props: { server: Server }) {
+  return (
+    <PageSave>
+      <PageStack>
+        <Anchor id="applications" needs={missing(props.server, "ManageServer")}>
+          <ApplicationsSettings server={props.server} />
         </Anchor>
       </PageStack>
     </PageSave>

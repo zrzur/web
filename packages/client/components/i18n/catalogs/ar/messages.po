@@ -2194,8 +2194,8 @@ msgid "A message to everyone goes out as an announcement, in every language, fro
 msgstr "الرسالة إلى الجميع تُرسل إعلانًا بكل اللغات من صفحة الإعلانات."
 
 #: src/interface/admin/officialView.tsx
-#~ msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
-#~ msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
+msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
+msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "A minimised window is not listed. Open it first."
@@ -3923,8 +3923,8 @@ msgid "Always there"
 msgstr "موجود دائمًا"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Amber Noir"
-#~ msgstr "العنبر الداكن"
+msgid "Amber Noir"
+msgstr "العنبر الداكن"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "AMOLED"
@@ -9586,8 +9586,8 @@ msgid "Crest window: may be drawn on"
 msgstr "نافذة الشعار: يجوز الرسم فيها"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Crimson Eclipse"
-#~ msgstr "الكسوف القرمزي"
+msgid "Crimson Eclipse"
+msgstr "الكسوف القرمزي"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Crisp and smooth for everyone watching. A 1080p60 stream sends about four times the data of 720p30 through our voice servers."
@@ -10054,8 +10054,8 @@ msgstr "إطارات ولوحات أسماء ومؤثرات من صنع مصمم
 #~ msgstr "ضوء الأعماق"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Deep Ocean"
-#~ msgstr "أعماق المحيط"
+msgid "Deep Ocean"
+msgstr "أعماق المحيط"
 
 #: src/interface/designs/Looks.tsx
 msgid "Deep sea"
@@ -11709,8 +11709,8 @@ msgstr "جمر"
 #~ msgstr "جمر"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Emerald Night"
-#~ msgstr "ليلة الزمرد"
+msgid "Emerald Night"
+msgstr "ليلة الزمرد"
 
 #: components/app/interface/settings/server/pages.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -19073,8 +19073,8 @@ msgid "Messages, images, GIFs and links"
 msgstr "رسائل وصور وصور متحركة وروابط"
 
 #: src/interface/admin
-#~ msgid "Messages, last 30 days"
-#~ msgstr "الرسائل، آخر 30 يومًا"
+msgid "Messages, last 30 days"
+msgstr "الرسائل، آخر 30 يومًا"
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
@@ -19146,8 +19146,8 @@ msgid "Midnight Pulse"
 msgstr "نبض منتصف الليل"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Midnight Purple"
-#~ msgstr "بنفسجي منتصف الليل"
+msgid "Midnight Purple"
+msgstr "بنفسجي منتصف الليل"
 
 #: src/interface/admin/reportsView.tsx
 #: src/interface/admin/ticketsView.tsx
@@ -19898,8 +19898,8 @@ msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "قريب من الأسود لشاشات OLED. درجات ناعمة لراحة العين."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Nebula"
-#~ msgstr "السديم"
+msgid "Nebula"
+msgstr "السديم"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/TicketPanels.tsx
@@ -20017,8 +20017,8 @@ msgid "New accounts"
 msgstr "حسابات جديدة"
 
 #: src/interface/admin
-#~ msgid "New accounts, last 30 days"
-#~ msgstr "الحسابات الجديدة، آخر 30 يومًا"
+msgid "New accounts, last 30 days"
+msgstr "الحسابات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "New address"
@@ -20235,8 +20235,8 @@ msgid "New servers"
 msgstr "سيرفرات جديدة"
 
 #: src/interface/admin
-#~ msgid "New servers, last 30 days"
-#~ msgstr "السيرفرات الجديدة، آخر 30 يومًا"
+msgid "New servers, last 30 days"
+msgstr "السيرفرات الجديدة، آخر 30 يومًا"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 #: src/interface/lobby/Lobby.tsx
@@ -21952,8 +21952,8 @@ msgid "Objects"
 msgstr "الأشياء"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Obsidian Rose"
-#~ msgstr "وردة الأوبسيديان"
+msgid "Obsidian Rose"
+msgstr "وردة الأوبسيديان"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 #: components/app/interface/settings/user/profile/styleLabels.tsx
@@ -27756,8 +27756,8 @@ msgstr "المسار"
 #~ msgstr "عدد الصفوف في الصفحة:"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Royal Navy"
-#~ msgstr "الكحلي الملكي"
+msgid "Royal Navy"
+msgstr "الكحلي الملكي"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Royal navy with bright blue."
@@ -29396,8 +29396,8 @@ msgstr "أخطاء السيرفر"
 #~ msgstr "ايقونة السيرفر"
 
 #: src/interface/admin/serversView.tsx
-#~ msgid "Server id"
-#~ msgstr "معرّف السيرفر"
+msgid "Server id"
+msgstr "معرّف السيرفر"
 
 #: components/modal/modals/ServerInfo.tsx
 msgid "Server ID"
@@ -30064,8 +30064,8 @@ msgid "Showing your activity now"
 msgstr "يعرض نشاطك الآن"
 
 #: src/interface/admin/manageViews.tsx
-#~ msgid "Shown"
-#~ msgstr "معروض"
+msgid "Shown"
+msgstr "معروض"
 
 #: src/interface/admin/serverParts.tsx
 msgid "Shown apart"
@@ -30088,8 +30088,8 @@ msgid "Shown by owner"
 msgstr "أظهرها صاحبها"
 
 #: src/interface/admin/manageViews.tsx
-#~ msgid "Shown for"
-#~ msgstr "يُعرض لمدة"
+msgid "Shown for"
+msgstr "يُعرض لمدة"
 
 #: src/interface/admin/announcementsView.tsx
 msgid "Shown for (days, 1 to 365)"
@@ -40211,8 +40211,8 @@ msgid "Your answer"
 msgstr "إجابتك"
 
 #: src/interface/admin/ticketsView.tsx
-#~ msgid "Your answer or note"
-#~ msgstr "ردك أو ملاحظتك"
+msgid "Your answer or note"
+msgstr "ردك أو ملاحظتك"
 
 #. placeholder {0}: name()
 #: components/app/interface/channels/text/interactions/InteractionModal.tsx
@@ -40870,8 +40870,8 @@ msgstr "زرزور"
 #~ msgstr "زرزور — الموقع الرسمي"
 
 #: src/interface/admin
-#~ msgid "Zrzur admin panel"
-#~ msgstr "لوحة إدارة زرزور"
+msgid "Zrzur admin panel"
+msgstr "لوحة إدارة زرزور"
 
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "Zrzur also works with:"
@@ -41544,42 +41544,6 @@ msgstr "خياراتك"
 msgid "A field asks for more than it offers, or its least is above its most."
 msgstr "أحد الحقول يطلب أكثر مما يعرضه، أو حدّه الأدنى أعلى من حدّه الأقصى."
 
-#: src/interface/admin/serversView.tsx
-msgid "Server id"
-msgstr "معرّف السيرفر"
-
-#: src/interface/admin/manageViews.tsx
-msgid "Shown"
-msgstr "معروض"
-
-#: src/interface/admin/manageViews.tsx
-msgid "Shown for"
-msgstr "يُعرض لمدة"
-
-#: src/interface/admin/ticketsView.tsx
-msgid "Your answer or note"
-msgstr "ردك أو ملاحظتك"
-
-#: src/interface/admin
-msgid "Messages, last 30 days"
-msgstr "الرسائل، آخر 30 يومًا"
-
-#: src/interface/admin
-msgid "New accounts, last 30 days"
-msgstr "الحسابات الجديدة، آخر 30 يومًا"
-
-#: src/interface/admin
-msgid "New servers, last 30 days"
-msgstr "السيرفرات الجديدة، آخر 30 يومًا"
-
-#: src/interface/admin
-msgid "Zrzur admin panel"
-msgstr "لوحة إدارة زرزور"
-
-#: src/interface/admin/officialView.tsx
-msgid "A message to everyone reaches every account. Use it for things that matter to all, like a change of the rules."
-msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
-
 msgid "Owner or Leadership: given directly"
 msgstr "المالك أو القيادة: يُمنح مباشرةً"
 
@@ -41920,64 +41884,32 @@ msgid "Restore down"
 msgstr "استعادة الحجم"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Obsidian Rose"
-msgstr "وردة الأوبسيديان"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Near-black stone with soft rose actions and warm gold highlights."
 msgstr "حجر شبه أسود مع أزرار وردية ناعمة وإبرازات ذهبية دافئة."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Midnight Purple"
-msgstr "بنفسجي منتصف الليل"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep violet panels with lavender actions and pink highlights."
 msgstr "لوحات بنفسجية عميقة مع أزرار بلون الخزامى وإبرازات وردية."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Nebula"
-msgstr "السديم"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep space indigo with orchid actions and icy blue highlights."
 msgstr "نيلي الفضاء العميق مع أزرار بلون الأوركيد وإبرازات زرقاء جليدية."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Royal Navy"
-msgstr "الكحلي الملكي"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark navy panels with bright blue actions and gold highlights."
 msgstr "لوحات كحلية داكنة مع أزرار زرقاء ساطعة وإبرازات ذهبية."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Deep Ocean"
-msgstr "أعماق المحيط"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark sea teal with turquoise actions and coral highlights."
 msgstr "أزرق مخضر بلون البحر الداكن مع أزرار فيروزية وإبرازات مرجانية."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Emerald Night"
-msgstr "ليلة الزمرد"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Night green panels with emerald actions and gold highlights."
 msgstr "لوحات خضراء ليلية مع أزرار زمردية وإبرازات ذهبية."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Crimson Eclipse"
-msgstr "الكسوف القرمزي"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark wine panels with crimson actions and amber highlights."
 msgstr "لوحات بلون النبيذ الداكن مع أزرار قرمزية وإبرازات كهرمانية."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Amber Noir"
-msgstr "العنبر الداكن"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
@@ -42074,11 +42006,6 @@ msgstr "الإشعارات أثناء فتح زرزور أو وجوده في ش�
 #: components/app/interface/desktop/Titlebar.tsx
 msgid "Zrzur is reconnecting…"
 msgstr "زرزور يعيد الاتصال…"
-
-
-
-
-
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 msgid "Others hear you while you hold it."
@@ -42935,3 +42862,535 @@ msgstr "السجل"
 #: components/app/interface/teams/TeamsRoutes.tsx
 msgid "Teams aren't available here."
 msgstr "الفرق غير متاحة هنا."
+
+#. placeholder {0}: waiting()
+#: src/interface/applications/MenuItems.tsx
+msgid "{0, plural, one {# application waiting} other {# applications waiting}}"
+msgstr "{0, plural, zero {لا طلبات بانتظار المراجعة} one {طلب واحد بانتظار المراجعة} two {طلبان بانتظار المراجعة} few {# طلبات بانتظار المراجعة} many {# طلبًا بانتظار المراجعة} other {# طلب بانتظار المراجعة}}"
+
+#. placeholder {0}: questionsOf(form.form).length
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "{0, plural, one {# question} other {# questions}}"
+msgstr "{0, plural, zero {لا أسئلة} one {سؤال واحد} two {سؤالان} few {# أسئلة} many {# سؤالًا} other {# سؤال}}"
+
+#. placeholder {0}: fields()
+#. placeholder {1}: maxFields()
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} fields"
+msgstr "{0} من {1} حقول"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
+msgstr "رسالة فيها عنوان النموذج ووصفه وزر للتقديم. نشرها مرة أخرى ينقلها إلى القناة المختارة."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accept this application?"
+msgstr "أتقبل هذا الطلب؟"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Accepted"
+msgstr "مقبول"
+
+#. placeholder {0}: roleNames(props.form!.roles_on_accept)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accepting gives: {0}"
+msgstr "القبول يمنح: {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Account age in days (at least)"
+msgstr "عمر الحساب بالأيام (على الأقل)"
+
+#. placeholder {0}: labels.number(accountDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Account: {0} days old"
+msgstr "الحساب: عمره {0} يومًا"
+
+#: src/interface/applications/labels.tsx
+msgid "Add at least one question."
+msgstr "أضف سؤالًا واحدًا على الأقل."
+
+#. placeholder {0}: number(form.cooldown_days)
+#: src/interface/applications/labels.tsx
+msgid "After a refusal, you can apply again after {0} days."
+msgstr "بعد الرفض، يمكنك التقديم مجددًا بعد {0} يومًا."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "All forms"
+msgstr "كل النماذج"
+
+#: src/interface/applications/labels.tsx
+msgid "An application form can't ask for files."
+msgstr "لا يمكن لنموذج التقديم أن يطلب ملفات."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Application"
+msgstr "طلب"
+
+#: components/app/interface/settings/ServerSettings.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Applications"
+msgstr "الطلبات"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications are not available on this Zrzur server."
+msgstr "الطلبات غير متاحة على سيرفر زرزور هذا."
+
+#: components/i18n/errors.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Applications are off in this server."
+msgstr "الطلبات معطّلة في هذا السيرفر."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications in this server"
+msgstr "الطلبات في هذا السيرفر"
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Applications you sent to servers, and what was decided."
+msgstr "الطلبات التي أرسلتها إلى السيرفرات، وما تقرّر بشأنها."
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+#: components/modal/modals/ApplyApplication.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "Apply"
+msgstr "قدِّم طلبًا"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Besides the server's reviewers, members with these roles decide applications to this form."
+msgstr "إلى جانب مراجعي السيرفر، يبتّ الأعضاء الذين يحملون هذه الأدوار في طلبات هذا النموذج."
+
+#: components/i18n/errors.tsx
+msgid "Bots can't apply."
+msgstr "لا يمكن للبوتات التقديم."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Button label"
+msgstr "نص الزر"
+
+#. placeholder {0}: personName(client(), props.server.id, application().decided_by!)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {0}"
+msgstr "بواسطة {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days as a member (at least)"
+msgstr "أيام العضوية (على الأقل)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days before applying again after a refusal"
+msgstr "أيام الانتظار قبل التقديم مجددًا بعد الرفض"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete form"
+msgstr "حذف النموذج"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form"
+msgstr "حذف هذا النموذج"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form?"
+msgstr "أتحذف هذا النموذج؟"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button."
+msgstr "لكل نموذج أسئلته والأدوار التي يمنحها ومن يحق له التقديم. انشر لوحته في قناة ليجد الأعضاء زر التقديم."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Filter applications"
+msgstr "تصفية الطلبات"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/modal/modals/ApplyApplication.tsx
+msgid "Forms"
+msgstr "النماذج"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Forms members fill in to apply, who reviews them, and the roles given on acceptance."
+msgstr "نماذج يملؤها الأعضاء للتقديم، ومن يراجعها، والأدوار الممنوحة عند القبول."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted."
+msgstr "تُحذف رسالة لوحته وكل الطلبات المرسلة به."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted. This can't be undone."
+msgstr "تُحذف رسالة لوحته وكل الطلبات المرسلة به. لا يمكن التراجع عن ذلك."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Make a form for what people can apply for: staff, a team, a partnership."
+msgstr "أنشئ نموذجًا لما يمكن التقديم إليه: فريق الإشراف، أو فريق، أو شراكة."
+
+#. placeholder {0}: labels.number(memberDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Member for {0} days"
+msgstr "عضو منذ {0} يومًا"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles."
+msgstr "يملأ الأعضاء نماذجك للتقديم، مثلًا للانضمام إلى فريق الإشراف. يقبل المراجعون أو يرفضون، والقبول يمنح أدوارًا."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers."
+msgstr "يقرأ الأعضاء الذين يحملون هذه الأدوار الطلبات ويبتّون فيها. ومن يستطيع إدارة السيرفر يستطيع ذلك دائمًا. ويمكن لكل نموذج إضافة مراجعين خاصين به."
+
+#: src/interface/applications/labels.tsx
+msgid "More roles are given than the server's level allows."
+msgstr "عدد الأدوار الممنوحة أكبر مما يسمح به مستوى السيرفر."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "My applications"
+msgstr "طلباتي"
+
+#. placeholder {0}: level()
+#: src/interface/perks/LevelLock.tsx
+msgid "Needs a server at level {0}. Open Wings"
+msgstr "يتطلب سيرفرًا في المستوى {0}. افتح الأجنحة"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "New applications and every decision are written here."
+msgstr "تُكتب هنا الطلبات الجديدة وكل قرار."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "New form"
+msgstr "نموذج جديد"
+
+#. placeholder {0}: labels.number(votes().no)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No · {0}"
+msgstr "لا · {0}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No answer"
+msgstr "لا إجابة"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications are waiting"
+msgstr "لا طلبات بانتظار المراجعة"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications here"
+msgstr "لا طلبات هنا"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No forms yet"
+msgstr "لا نماذج بعد"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No log channel"
+msgstr "دون قناة سجلات"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Not a member of this server any more"
+msgstr "لم يعد عضوًا في هذا السيرفر"
+
+#: components/i18n/errors.tsx
+msgid "One of the roles can't be used here."
+msgstr "لا يمكن استخدام أحد الأدوار هنا."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only members with one of these roles (optional)"
+msgstr "الأعضاء الذين يحملون أحد هذه الأدوار فقط (اختياري)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only people who can manage the server change forms."
+msgstr "لا يغيّر النماذج إلا من يستطيع إدارة السيرفر."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Only reviewers see these. The applicant never does."
+msgstr "لا يراها إلا المراجعون، ولا يراها مقدّم الطلب أبدًا."
+
+#: components/i18n/errors.tsx
+msgid "Only the reviewers of this form do this."
+msgstr "لا يفعل هذا إلا مراجعو هذا النموذج."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Only this server's reviewers see its applications."
+msgstr "لا يرى طلبات هذا السيرفر إلا مراجعوه."
+
+#. placeholder {0}: props.server.channels.find((c) => c.id === form.panel!.channel)?.name ?? "…"
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Panel in #{0}"
+msgstr "اللوحة في #{0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Panel message"
+msgstr "رسالة اللوحة"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "People who don't meet these see why before they start."
+msgstr "من لا يستوفي هذه الشروط يرى السبب قبل أن يبدأ."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post again"
+msgstr "انشر مجددًا"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post panel"
+msgstr "انشر اللوحة"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Private notes"
+msgstr "ملاحظات خاصة"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgctxt "server applications"
+msgid "Questions"
+msgstr "الأسئلة"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Refuse this application?"
+msgstr "أترفض هذا الطلب؟"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Refused"
+msgstr "مرفوض"
+
+#: src/interface/applications/MenuItems.tsx
+msgid "Review applications"
+msgstr "مراجعة الطلبات"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Reviewers"
+msgstr "المراجعون"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Reviewers of this form"
+msgstr "مراجعو هذا النموذج"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Reviewers' votes and private notes come with Level 3."
+msgstr "تصويت المراجعين وملاحظاتهم الخاصة متاحة في المستوى 3."
+
+#: components/i18n/errors.tsx
+msgid "Some text is too long."
+msgstr "بعض النص طويل جدًا."
+
+#: components/i18n/errors.tsx
+msgid "Something in the form isn't right. Check it and try again."
+msgstr "في النموذج خطأ ما. راجعه وحاول مجددًا."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Staff application"
+msgstr "طلب انضمام إلى فريق الإشراف"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, a checkbox, members, roles or channels. Drag to reorder."
+msgstr "نص، أو خيارات، أو مربع اختيار، أو أعضاء، أو أدوار، أو قنوات. اسحب لإعادة الترتيب."
+
+#: components/i18n/errors.tsx
+msgid "That channel is not in this server."
+msgstr "هذه القناة ليست في هذا السيرفر."
+
+#: components/i18n/errors.tsx
+msgid "That's more than a form allows."
+msgstr "هذا أكثر مما يسمح به النموذج."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The applicant gets a message with your reason, and must wait before applying again."
+msgstr "تصل إلى مقدّم الطلب رسالة بسببك، وعليه الانتظار قبل التقديم مجددًا."
+
+#: components/i18n/errors.tsx
+msgid "The applicant is not in the server any more."
+msgstr "مقدّم الطلب لم يعد في السيرفر."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "The applications could not be loaded."
+msgstr "تعذّر تحميل الطلبات."
+
+#: src/interface/applications/labels.tsx
+msgid "The description is at most 1000 characters."
+msgstr "الوصف 1000 حرف على الأكثر."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The panel was posted."
+msgstr "نُشرت اللوحة."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The questions you add show here."
+msgstr "تظهر هنا الأسئلة التي تضيفها."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The roles of the form are given and the applicant gets a message."
+msgstr "تُمنح أدوار النموذج وتصل إلى مقدّم الطلب رسالة."
+
+#: src/interface/applications/labels.tsx
+msgid "The title is at most 64 characters."
+msgstr "العنوان 64 حرفًا على الأكثر."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "These roles are given at once, and the applicant gets a message."
+msgstr "تُمنح هذه الأدوار فورًا، وتصل إلى مقدّم الطلب رسالة."
+
+#: components/i18n/errors.tsx
+msgid "This application changed meanwhile. Reload and try again."
+msgstr "تغيّر هذا الطلب في الأثناء. أعد التحميل وحاول مجددًا."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "This application could not be loaded."
+msgstr "تعذّر تحميل هذا الطلب."
+
+#: components/i18n/errors.tsx
+msgid "This application was already decided or withdrawn."
+msgstr "سبق البتّ في هذا الطلب أو سحبه."
+
+#: src/interface/applications/labels.tsx
+msgid "This form has more questions than the server's level allows."
+msgstr "في هذا النموذج أسئلة أكثر مما يسمح به مستوى السيرفر."
+
+#: components/i18n/errors.tsx
+msgid "This form has too many applications waiting. Try again later."
+msgstr "لهذا النموذج طلبات كثيرة بانتظار المراجعة. حاول لاحقًا."
+
+#: components/i18n/errors.tsx
+msgid "This form is closed for now."
+msgstr "هذا النموذج مغلق حاليًا."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "This form is not there any more."
+msgstr "هذا النموذج لم يعد موجودًا."
+
+#: components/i18n/errors.tsx
+msgid "This form is only for members with certain roles."
+msgstr "هذا النموذج مخصص للأعضاء الذين يحملون أدوارًا معيّنة."
+
+#. placeholder {0}: app.level ?? 3
+#: components/i18n/errors.tsx
+msgid "This needs Wings Level {0} on this server."
+msgstr "يتطلب هذا مستوى الأجنحة {0} في هذا السيرفر."
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "This server has no open forms right now."
+msgstr "لا نماذج مفتوحة في هذا السيرفر حاليًا."
+
+#: components/app/interface/settings/server/applications/RoleChips.tsx
+msgid "This server has no roles yet."
+msgstr "لا أدوار في هذا السيرفر بعد."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled form"
+msgstr "نموذج بلا عنوان"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled question"
+msgstr "سؤال بلا عنوان"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Waiting"
+msgstr "بانتظار المراجعة"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Waiting applications at most"
+msgstr "الحد الأقصى للطلبات المنتظرة"
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "What do you want to apply for?"
+msgstr "إلامَ تريد التقديم؟"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "What this is for and what you expect."
+msgstr "الغرض من هذا وما تتوقعه."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When accepted"
+msgstr "عند القبول"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When closed, nobody can apply with this form."
+msgstr "عند إغلاقه، لا يستطيع أحد التقديم بهذا النموذج."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "When members apply with one of the server's forms, their applications show up here."
+msgstr "حين يقدّم الأعضاء طلبًا بأحد نماذج السيرفر، تظهر طلباتهم هنا."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Who can apply"
+msgstr "من يحق له التقديم"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Write a private note"
+msgstr "اكتب ملاحظة خاصة"
+
+#. placeholder {0}: labels.number(votes().yes)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Yes · {0}"
+msgstr "نعم · {0}"
+
+#. placeholder {0}: labels.number(tally(application.votes).yes)
+#. placeholder {1}: labels.number(tally(application.votes).no)
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Yes {0} · No {1}"
+msgstr "نعم {0} · لا {1}"
+
+#: components/i18n/errors.tsx
+msgid "You already have an application waiting with this form."
+msgstr "لديك طلب بهذا النموذج بانتظار المراجعة."
+
+#: components/i18n/errors.tsx
+msgid "You can apply with this form again on {date}."
+msgstr "يمكنك التقديم بهذا النموذج مجددًا في {date}."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply while you are timed out."
+msgstr "لا يمكنك التقديم وأنت في مهلة إيقاف."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form again yet."
+msgstr "لا يمكنك التقديم بهذا النموذج مجددًا بعد."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form."
+msgstr "لا يمكنك التقديم بهذا النموذج."
+
+#: components/i18n/errors.tsx
+msgid "You can't decide your own application."
+msgstr "لا يمكنك البتّ في طلبك أنت."
+
+#. placeholder {0}: number(min_member_days)
+#: src/interface/applications/labels.tsx
+msgid "You have been a member for at least {0} days."
+msgstr "أنت عضو منذ {0} يومًا على الأقل."
+
+#: src/interface/applications/labels.tsx
+msgid "You have one of these roles: {roles}"
+msgstr "لديك أحد هذه الأدوار: {roles}"
+
+#: components/i18n/errors.tsx
+msgid "You haven't been in this server long enough to apply."
+msgstr "لم تمضِ في هذا السيرفر مدة كافية للتقديم."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "You haven't sent any applications yet."
+msgstr "لم ترسل أي طلب بعد."
+
+#. placeholder {0}: number(min_account_age_days)
+#: src/interface/applications/labels.tsx
+msgid "Your account is at least {0} days old."
+msgstr "عمر حسابك {0} يومًا على الأقل."
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to apply with this form."
+msgstr "حسابك جديد جدًا للتقديم بهذا النموذج."
+
+#: src/interface/applications/useApply.ts
+msgid "Your application was sent. You'll get a message when it's decided."
+msgstr "أُرسل طلبك. ستصلك رسالة حين يُبتّ فيه."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Your application was withdrawn."
+msgstr "سُحب طلبك."
