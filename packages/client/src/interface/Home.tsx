@@ -7,6 +7,7 @@ import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useUser } from "@revolt/client";
+import { groupIconURL } from "@revolt/client/teamTags";
 import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -191,7 +192,7 @@ export function HomePage() {
                         size={32}
                         src={
                           channel.animatedIconURL ??
-                          channel.iconURL ??
+                          groupIconURL(client(), channel) ??
                           channel.recipient?.animatedAvatarURL
                         }
                         fallback={conversationName(channel)}

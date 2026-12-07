@@ -10,6 +10,7 @@ import {
   onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -26,7 +27,7 @@ import {
   teamFileUrl,
   teamLimits,
 } from "@revolt/client/teams";
-import { onTeamEvent, setShownTeamOf } from "@revolt/client/teamTags";
+import { noteTeam, onTeamEvent, setShownTeamOf } from "@revolt/client/teamTags";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { Avatar, Button, Header, TextField } from "@revolt/ui";
@@ -95,6 +96,8 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
           .catch(() => [] as TeamRequest[]),
       ]);
       if (ask !== latest) return;
+      // kept for the tag beside names and the team chat's picture
+      noteTeam(read);
       setTeam(read);
       setMembers(people);
       setMine(
@@ -238,10 +241,10 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                     </Show>
                     <Chip data-testid="team-member-count">
                       <Icon name="users" size={14} />
-                      <Trans>
-                        {labels.number(members().length)} of{" "}
-                        {labels.number(limits().members)} members
-                      </Trans>
+                      {t`${labels.number(members().length)} of ${plural(
+                        limits().members,
+                        { one: "# member", other: "# members" },
+                      )}`}
                     </Chip>
                     <Show when={team()!.recruiting.open}>
                       <Chip data-tone="open" data-testid="team-recruiting">
@@ -558,8 +561,8 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
                     <Icon name="medal" size={20} />
                   </TrophyMark>
                   <div data-who>
-                    <span data-name dir="auto">
-                      {trophy.tournament_name || t`Tournament`}
+                    <span data-name>
+                      <bdi>{trophy.tournament_name || t`Tournament`}</bdi>
                     </span>
                     <span data-sub>
                       {labels.placed(trophy.placed)}
@@ -603,14 +606,13 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
                       <PersonButton
                         type="button"
                         data-name
-                        dir="auto"
                         disabled={!user()}
                         onClick={() =>
                           user() &&
                           openModal({ type: "user_profile", user: user()! })
                         }
                       >
-                        {nameOf(user())}
+                        <bdi>{nameOf(user())}</bdi>
                       </PersonButton>
                     </div>
                     <Chip data-role={member.role}>

@@ -2,7 +2,14 @@ import { createStore, reconcile } from "solid-js/store";
 
 import type { Client } from "@zrzur/sdk/solid";
 
-import { type Team, type TeamRequest, teamApi, teamOf } from "./teams";
+import {
+  type Team,
+  type TeamRequest,
+  teamApi,
+  teamFileUrl,
+  teamOf,
+  teamsAvailable,
+} from "./teams";
 
 /**
  * The team tag beside a name (proposal 0008): which team each person shows
@@ -23,6 +30,10 @@ const [shown, setShown] = createStore<Record<string, string | null>>({});
 const [teams, setTeams] = createStore<Record<string, Team | null>>({});
 /** team id → its tag, as users carry it (`shown_team: {id, tag}`) */
 const [tags, setTags] = createStore<Record<string, string>>({});
+/** a team chat's channel id → its team (null: the team is gone) */
+const [chats, setChats] = createStore<Record<string, string | null>>({});
+/** clients whose own teams were asked for (to know their team chats) */
+let mineAsked = new WeakSet<object>();
 
 const asking = new Map<string, Promise<void>>();
 
@@ -92,13 +103,71 @@ export function noteTeam(team: Team) {
   if (!team._id) return;
   setTeams(team._id, reconcile(team));
   if (team.tag) setTags(team._id, team.tag);
+  // only members get `chat`
+  if (team.chat) setChats(team.chat, team._id);
 }
 
-/** Forget a team (disbanded): its tag goes from every name */
+/** Forget a team (disbanded): its tag goes from every name, its chat too */
 export function forgetTeam(team: string) {
   setTeams(team, null);
+  setTags(team, undefined!);
+  asking.delete(team);
   for (const [user, value] of Object.entries(shown))
     if (value === team) setShown(user, null);
+  for (const [chat, value] of Object.entries(chats))
+    if (value === team) setChats(chat, null);
+}
+
+/**
+ * A team is gone (you disbanded it): forget it now and tell every page,
+ * as the gateway's `TeamDelete` does, without waiting for it
+ */
+export function teamGone(team: string) {
+  forgetTeam(team);
+  for (const listener of [...listeners]) listener({ kind: "delete", team });
+}
+
+/**
+ * The team whose chat a group is (reactive). Your own teams are asked for
+ * once per client, so a team chat is known before its team page is opened.
+ */
+export function teamOfChat(
+  client: Client | undefined,
+  channel: string,
+): Team | undefined {
+  const id = chats[channel];
+  if (
+    id === undefined &&
+    client?.user?.id &&
+    !mineAsked.has(client) &&
+    teamsAvailable(client)
+  ) {
+    mineAsked.add(client);
+    teamApi(client)
+      .userTeams(client.user.id)
+      .then((mine) => mine.forEach((entry) => noteTeam(entry.team)))
+      .catch(() => mineAsked.delete(client));
+  }
+  return id ? (teams[id] ?? undefined) : undefined;
+}
+
+/**
+ * The picture of a group: a team chat shows its team's logo, when the team
+ * has one; else the group's own icon
+ */
+export function groupIconURL(
+  client: Client | undefined,
+  channel: { id: string; type: string; iconURL?: string },
+): string | undefined {
+  if (channel.type !== "Group") return channel.iconURL;
+  const team = teamOfChat(client, channel.id);
+  return (
+    teamFileUrl(
+      client?.configuration?.features.autumn.url,
+      team?.logo,
+      "icons",
+    ) ?? channel.iconURL
+  );
 }
 
 /** The team a user shows, if known (reactive) */
@@ -260,6 +329,8 @@ export function resetTeamTags() {
   setShown(reconcile({}));
   setTeams(reconcile({}));
   setTags(reconcile({}));
+  setChats(reconcile({}));
+  mineAsked = new WeakSet<object>();
   asking.clear();
   listeners.clear();
 }

@@ -1,0 +1,44 @@
+{
+  "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}": [
+    "{0, plural, one {Une personne peut être dans # équipe au maximum.} other {Une personne peut être dans # équipes au maximum.}}",
+    "{0, plural, one {Una persona puede estar en # equipo como máximo.} other {Una persona puede estar en hasta # equipos.}}",
+    "{0, plural, one {Человек может состоять не более чем в # команде.} few {Человек может состоять не более чем в # командах.} many {Человек может состоять не более чем в # командах.} other {Человек может состоять не более чем в # команды.}}",
+    "{0, plural, other {每人最多可加入 # 个队伍。}}"
+  ],
+  "{0, plural, one {Up to # game.} other {Up to # games.}}": [
+    "{0, plural, one {Jusqu'à # jeu.} other {Jusqu'à # jeux.}}",
+    "{0, plural, one {Hasta # juego.} other {Hasta # juegos.}}",
+    "{0, plural, one {До # игры.} few {До # игр.} many {До # игр.} other {До # игры.}}",
+    "{0, plural, other {最多 # 款游戏。}}"
+  ],
+  "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}": [
+    "{0, plural, one {Jusqu'à # question avec Feather} other {Jusqu'à # questions avec Feather}}",
+    "{0, plural, one {Hasta # pregunta con Feather} other {Hasta # preguntas con Feather}}",
+    "{0, plural, one {До # вопроса с Feather} few {До # вопросов с Feather} many {До # вопросов с Feather} other {До # вопроса с Feather}}",
+    "{0, plural, other {使用 Feather 最多 # 个问题}}"
+  ],
+  "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}": [
+    "{0, plural, one {Tu deviens capitaine. Une personne peut être dans # équipe au maximum.} other {Tu deviens capitaine. Une personne peut être dans # équipes au maximum.}}",
+    "{0, plural, one {Serás el capitán. Una persona puede estar en # equipo como máximo.} other {Serás el capitán. Una persona puede estar en hasta # equipos.}}",
+    "{0, plural, one {Вы станете капитаном. Человек может состоять не более чем в # команде.} few {Вы станете капитаном. Человек может состоять не более чем в # командах.} many {Вы станете капитаном. Человек может состоять не более чем в # командах.} other {Вы станете капитаном. Человек может состоять не более чем в # команды.}}",
+    "{0, plural, other {你将成为队长。每人最多可加入 # 个队伍。}}"
+  ],
+  "{0, plural, one {You have # team invite.} other {You have # team invites.}}": [
+    "{0, plural, one {Tu as # invitation d'équipe.} other {Tu as # invitations d'équipe.}}",
+    "{0, plural, one {Tienes # invitación de equipo.} other {Tienes # invitaciones de equipo.}}",
+    "{0, plural, one {У вас # приглашение в команду.} few {У вас # приглашения в команды.} many {У вас # приглашений в команды.} other {У вас # приглашения в команды.}}",
+    "{0, plural, other {你有 # 个队伍邀请。}}"
+  ],
+  "{0} of {1, plural, one {# member} other {# members}}": [
+    "{0} sur {1, plural, one {# membre} other {# membres}}",
+    "{0} de {1, plural, one {# miembro} other {# miembros}}",
+    "{0} из {1, plural, one {# участника} few {# участников} many {# участников} other {# участника}}",
+    "{0}/{1, plural, other {# 名成员}}"
+  ],
+  "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather": [
+    "Jusqu'à {0, plural, one {# membre} other {# membres}} et {1, plural, one {# co-capitaine} other {# co-capitaines}} avec Feather",
+    "Hasta {0, plural, one {# miembro} other {# miembros}} y {1, plural, one {# cocapitán} other {# cocapitanes}} con Feather",
+    "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с Feather",
+    "使用 Feather 最多 {0, plural, other {# 名成员}}和 {1, plural, other {# 名副队长}}"
+  ]
+}

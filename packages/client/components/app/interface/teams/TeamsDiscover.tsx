@@ -7,6 +7,7 @@ import {
   createEffect,
   createSignal,
   on,
+  onMount,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -21,6 +22,7 @@ import {
 import { useClient } from "@revolt/client";
 import {
   type Team,
+  type TeamRequest,
   TEAM_LANGUAGES,
   TEAM_REGIONS,
   teamApi,
@@ -63,6 +65,29 @@ export function recruitingOrder(teams: Team[]) {
     ...teams.filter((team) => team.featured),
     ...teams.filter((team) => !team.featured),
   ];
+}
+
+/** Where the reader stands with a team on Discover */
+export type TeamStanding = "member" | "applied" | "invited" | "none";
+
+/**
+ * Your own state with a team: Discover lists only `chat` for the teams you
+ * are in (the server's rule), the captain is on the team itself, and your
+ * pending requests say the rest
+ */
+export function teamStanding(
+  team: Pick<Team, "_id" | "captain" | "chat">,
+  me: string | undefined,
+  requests: Pick<TeamRequest, "team" | "kind" | "status">[],
+): TeamStanding {
+  if (team.chat || (me && team.captain === me)) return "member";
+  const pending = requests.filter(
+    (request) => request.team === team._id && request.status === "Pending",
+  );
+  if (pending.some((request) => request.kind === "Invite")) return "invited";
+  if (pending.some((request) => request.kind === "Application"))
+    return "applied";
+  return "none";
 }
 
 /**
@@ -137,6 +162,17 @@ export function TeamsDiscover(props: {
       { defer: true },
     ),
   );
+
+  // your invites and applications, so a card shows where you stand
+  const [mine, setMine] = createSignal<TeamRequest[]>([]);
+  onMount(() =>
+    teamApi(client())
+      .myRequests()
+      .then(setMine)
+      .catch(() => undefined),
+  );
+  const standing = (team: Team) =>
+    teamStanding(team, client().user?.id, mine());
 
   const open = (team: Team) => navigate(`/team/${team._id}`);
 
@@ -228,12 +264,24 @@ export function TeamsDiscover(props: {
                     <PrimaryButton
                       type="button"
                       data-variant="secondary"
+                      data-standing={standing(team)}
                       onClick={(event) => {
                         event.stopPropagation();
                         open(team);
                       }}
                     >
-                      <Trans>Apply to join</Trans>
+                      <Switch fallback={<Trans>Apply to join</Trans>}>
+                        <Match when={standing(team) === "member"}>
+                          {/* as a server you are in: you go to it */}
+                          <Trans>Visit</Trans>
+                        </Match>
+                        <Match when={standing(team) === "invited"}>
+                          <Trans>Join</Trans>
+                        </Match>
+                        <Match when={standing(team) === "applied"}>
+                          <Trans>Application sent</Trans>
+                        </Match>
+                      </Switch>
                     </PrimaryButton>
                   }
                 />

@@ -10,6 +10,7 @@ import { styled } from "styled-system/jsx";
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { ServerFolderContextMenu } from "@revolt/app/menus";
 import { useClient } from "@revolt/client";
+import { groupIconURL } from "@revolt/client/teamTags";
 import { CONFIGURATION } from "@revolt/common";
 import { brandMarkSrc } from "@revolt/common/lib/brandMark";
 import { KeybindAction, createKeybind } from "@revolt/keybinds";
@@ -301,7 +302,7 @@ export const ServerList = (props: Props) => {
                   // Rail DM tile: animated → static → recipient (was broken src TODO).
                   src={
                     conversation.animatedIconURL ??
-                    conversation.iconURL ??
+                    groupIconURL(client(), conversation) ??
                     conversation.recipient?.animatedAvatarURL
                   }
                   holepunch={conversation.unread ? "top-right" : "none"}

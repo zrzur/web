@@ -1,0 +1,30 @@
+{
+  "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}": [
+    "{0, plural, zero {لا يمكن للشخص أن يكون في أي فريق.} one {يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {يمكن للشخص أن يكون في فريقين كحد أقصى.} few {يمكن للشخص أن يكون في # فرق كحد أقصى.} many {يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {يمكن للشخص أن يكون في # فريق كحد أقصى.}}",
+    "{0, plural, one {Eine Person kann in höchstens # Team sein.} other {Eine Person kann in bis zu # Teams sein.}}"
+  ],
+  "{0, plural, one {Up to # game.} other {Up to # games.}}": [
+    "{0, plural, zero {بلا ألعاب.} one {لعبة واحدة كحد أقصى.} two {لعبتان كحد أقصى.} few {حتى # ألعاب.} many {حتى # لعبةً.} other {حتى # لعبة.}}",
+    "{0, plural, one {Höchstens # Spiel.} other {Bis zu # Spiele.}}"
+  ],
+  "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}": [
+    "{0, plural, zero {بلا أسئلة مع ريشة} one {سؤال واحد كحد أقصى مع ريشة} two {حتى سؤالين مع ريشة} few {حتى # أسئلة مع ريشة} many {حتى # سؤالًا مع ريشة} other {حتى # سؤال مع ريشة}}",
+    "{0, plural, one {Bis zu # Frage mit Feather} other {Bis zu # Fragen mit Feather}}"
+  ],
+  "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}": [
+    "{0, plural, zero {ستصبح القائد. لا يمكن للشخص أن يكون في أي فريق.} one {ستصبح القائد. يمكن للشخص أن يكون في فريق واحد كحد أقصى.} two {ستصبح القائد. يمكن للشخص أن يكون في فريقين كحد أقصى.} few {ستصبح القائد. يمكن للشخص أن يكون في # فرق كحد أقصى.} many {ستصبح القائد. يمكن للشخص أن يكون في # فريقًا كحد أقصى.} other {ستصبح القائد. يمكن للشخص أن يكون في # فريق كحد أقصى.}}",
+    "{0, plural, one {Du wirst Kapitän. Eine Person kann in höchstens # Team sein.} other {Du wirst Kapitän. Eine Person kann in bis zu # Teams sein.}}"
+  ],
+  "{0, plural, one {You have # team invite.} other {You have # team invites.}}": [
+    "{0, plural, zero {ليس لديك دعوات إلى فرق.} one {لديك دعوة واحدة إلى فريق.} two {لديك دعوتان إلى فرق.} few {لديك # دعوات إلى فرق.} many {لديك # دعوةً إلى فرق.} other {لديك # دعوة إلى فرق.}}",
+    "{0, plural, one {Du hast # Team-Einladung.} other {Du hast # Team-Einladungen.}}"
+  ],
+  "{0} of {1, plural, one {# member} other {# members}}": [
+    "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}",
+    "{0} von {1, plural, one {# Mitglied} other {# Mitgliedern}}"
+  ],
+  "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather": [
+    "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة",
+    "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} mit Feather"
+  ]
+}

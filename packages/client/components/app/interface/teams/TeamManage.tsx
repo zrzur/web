@@ -5,8 +5,10 @@ import {
   createMemo,
   createSignal,
   on,
+  onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { User } from "@zrzur/sdk/solid";
 
@@ -26,6 +28,8 @@ import {
   teamApi,
   teamHasPlus,
 } from "@revolt/client/teams";
+import { teamGone } from "@revolt/client/teamTags";
+import { hasSearchText } from "@revolt/common/lib/arabicFold";
 import { useNavigate } from "@revolt/routing";
 import {
   Avatar,
@@ -49,7 +53,12 @@ import {
   PersonRow,
   TeamProblem,
 } from "./parts";
-import { nameOf, personOf } from "./people";
+import {
+  inviteCandidates,
+  nameOf,
+  personOf,
+  searchServerMembers,
+} from "./people";
 
 /**
  * Running a team (proposal 0008, Roles): the roster with its roles,
@@ -139,10 +148,13 @@ export function TeamManage(props: {
               {labels.number(props.limits.cocaptains)}.
             </Trans>{" "}
             <FeatherHint>
-              <Trans>
-                Up to {PLUS_TEAM_LIMITS.members} members and{" "}
-                {PLUS_TEAM_LIMITS.cocaptains} co-captains with Feather
-              </Trans>
+              {t`Up to ${plural(PLUS_TEAM_LIMITS.members, {
+                one: "# member",
+                other: "# members",
+              })} and ${plural(PLUS_TEAM_LIMITS.cocaptains, {
+                one: "# co-captain",
+                other: "# co-captains",
+              })} with Feather`}
             </FeatherHint>
           </Note>
         </Show>
@@ -159,8 +171,8 @@ export function TeamManage(props: {
                     fallback={nameOf(user())}
                   />
                   <div data-who>
-                    <span data-name dir="auto">
-                      {nameOf(user())}
+                    <span data-name>
+                      <bdi>{nameOf(user())}</bdi>
                     </span>
                     <span data-sub>{labels.role(member.role)}</span>
                   </div>
@@ -297,8 +309,8 @@ export function TeamManage(props: {
                         fallback={nameOf(user())}
                       />
                       <div data-who>
-                        <span data-name dir="auto">
-                          {nameOf(user())}
+                        <span data-name>
+                          <bdi>{nameOf(user())}</bdi>
                         </span>
                         <span data-sub>
                           {labels.requestStatus(request.status)}
@@ -316,7 +328,11 @@ export function TeamManage(props: {
       <Show when={captain()}>
         <Disband
           team={props.team}
-          onDisbanded={() => navigate("/teams")}
+          onDisbanded={() => {
+            // away from the page first, then every list forgets the team
+            navigate("/teams", { replace: true });
+            teamGone(props.team._id);
+          }}
           onError={setError}
         />
       </Show>
@@ -324,7 +340,11 @@ export function TeamManage(props: {
   );
 }
 
-/** Find a person to invite: friends first, then everyone the app knows */
+/**
+ * Find a person to invite: friends first, then everyone the app knows, then
+ * the members of your servers as the server's member search finds them (a
+ * server's members are not in the app until its member list was opened)
+ */
 function InviteBox(props: {
   team: Team;
   members: TeamMember[];
@@ -337,33 +357,41 @@ function InviteBox(props: {
   const { t } = useLingui();
   const client = useClient();
   const [query, setQuery] = createSignal("");
+  const [found, setFound] = createSignal<User[]>([]);
+  const [searching, setSearching] = createSignal(false);
+
+  // one round of server searches after the typing rests; the last one counts
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let asked = 0;
+  onCleanup(() => clearTimeout(timer));
+  const search = (text: string) => {
+    setQuery(text);
+    clearTimeout(timer);
+    const name = text.trim();
+    const mine = ++asked;
+    setFound([]);
+    if (!hasSearchText(name)) {
+      setSearching(false);
+      return;
+    }
+    setSearching(true);
+    timer = setTimeout(async () => {
+      const users = await searchServerMembers(client(), name);
+      if (mine !== asked) return;
+      setFound(users);
+      setSearching(false);
+    }, 250);
+  };
 
   const candidates = createMemo(() => {
-    const text = query().trim().toLowerCase();
-    if (!text) return [] as User[];
+    const text = query().trim();
+    if (!hasSearchText(text)) return [] as User[];
     const taken = new Set([
       ...props.members.map((member) => member._id.user),
       ...props.invited,
       client().user?.id,
     ]);
-    return client()
-      .users.toList()
-      .filter(
-        (user) =>
-          !user.bot &&
-          !taken.has(user.id) &&
-          user.relationship !== "Blocked" &&
-          user.relationship !== "BlockedOther" &&
-          [user.username, user.displayName ?? ""].some((name) =>
-            name.toLowerCase().includes(text),
-          ),
-      )
-      .sort(
-        (a, b) =>
-          Number(b.relationship === "Friend") -
-          Number(a.relationship === "Friend"),
-      )
-      .slice(0, 8);
+    return inviteCandidates(client().users.toList(), text, taken, found());
   });
 
   return (
@@ -388,14 +416,14 @@ function InviteBox(props: {
           label={t`Name`}
           value={query()}
           placeholder={t`Search your friends and people you know`}
-          onInput={(event) => setQuery(event.currentTarget.value)}
+          onInput={(event) => search(event.currentTarget.value)}
           data-testid="team-invite-search"
         />
         <Show
           when={candidates().length}
           fallback={
-            <Show when={query().trim()}>
-              <Note>
+            <Show when={query().trim() && !searching()}>
+              <Note data-testid="team-invite-none">
                 <Trans>
                   No one found. Only people you share a server or a chat with
                   can be found here.
@@ -414,11 +442,11 @@ function InviteBox(props: {
                     fallback={nameOf(user)}
                   />
                   <div data-who>
-                    <span data-name dir="auto">
-                      {nameOf(user)}
+                    <span data-name>
+                      <bdi>{nameOf(user)}</bdi>
                     </span>
-                    <span data-sub dir="auto">
-                      {user.username}
+                    <span data-sub>
+                      <bdi>{user.username}</bdi>
                     </span>
                   </div>
                   <Button
@@ -427,7 +455,7 @@ function InviteBox(props: {
                     isDisabled={props.busy}
                     onPress={() => {
                       props.onInvite(user.id);
-                      setQuery("");
+                      search("");
                     }}
                   >
                     <Trans>Invite</Trans>
@@ -461,8 +489,8 @@ function ApplicationRow(props: {
     <PersonRow data-application={props.request._id}>
       <Avatar size={32} src={user()?.avatarURL} fallback={nameOf(user())} />
       <div data-who>
-        <span data-name dir="auto">
-          {nameOf(user())}
+        <span data-name>
+          <bdi>{nameOf(user())}</bdi>
         </span>
         <Show when={props.request.message}>
           <span data-sub dir="auto">

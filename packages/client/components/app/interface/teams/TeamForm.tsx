@@ -8,7 +8,7 @@ import {
   on,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -632,7 +632,11 @@ export function TeamForm(props: { teamId?: string }) {
                     </GameRow>
                   </Show>
                   <small>
-                    <Trans>Up to {TEAM_LIMITS.games} games.</Trans>
+                    <Plural
+                      value={TEAM_LIMITS.games}
+                      one="Up to # game."
+                      other="Up to # games."
+                    />
                   </small>
                 </FieldGroup>
                 <FormGrid>
@@ -768,10 +772,11 @@ export function TeamForm(props: { teamId?: string }) {
                     </Show>
                     <Show when={hint()}>
                       <FeatherHint testId="team-questions-hint">
-                        <Trans>
-                          Up to {PLUS_TEAM_LIMITS.questions} questions with
-                          Feather
-                        </Trans>
+                        <Plural
+                          value={PLUS_TEAM_LIMITS.questions}
+                          one="Up to # question with Feather"
+                          other="Up to # questions with Feather"
+                        />
                       </FeatherHint>
                     </Show>
                   </Actions>
@@ -781,10 +786,11 @@ export function TeamForm(props: { teamId?: string }) {
               <Show when={!original()}>
                 <Note>
                   <Icon name="info" size={14} />{" "}
-                  <Trans>
-                    You become the captain. A person can be in up to{" "}
-                    {TEAM_LIMITS.teamsPerUser} teams.
-                  </Trans>
+                  <Plural
+                    value={TEAM_LIMITS.teamsPerUser}
+                    one="You become the captain. A person can be in up to # team."
+                    other="You become the captain. A person can be in up to # teams."
+                  />
                 </Note>
               </Show>
               <Show when={error()}>

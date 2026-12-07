@@ -1,6 +1,6 @@
 import { For, Show, createSignal, onCleanup, onMount } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -67,7 +67,20 @@ export function MyTeams() {
     }
   }
   onMount(() => void load());
-  onCleanup(onTeamEvent(() => void load()));
+  onCleanup(
+    onTeamEvent((event) => {
+      // a disbanded team leaves the list at once, before the new answer
+      if (event.kind === "delete") {
+        setTeams((current) =>
+          current?.filter((entry) => entry.team._id !== event.team),
+        );
+        setRequests((current) =>
+          current.filter((request) => request.team !== event.team),
+        );
+      }
+      void load();
+    }),
+  );
 
   const invites = () =>
     requests().filter(
@@ -252,9 +265,11 @@ export function MyTeams() {
           </Show>
           <Show when={atLimit()}>
             <Note>
-              <Trans>
-                A person can be in up to {TEAM_LIMITS.teamsPerUser} teams.
-              </Trans>
+              <Plural
+                value={TEAM_LIMITS.teamsPerUser}
+                one="A person can be in up to # team."
+                other="A person can be in up to # teams."
+              />
             </Note>
           </Show>
         </Box>
