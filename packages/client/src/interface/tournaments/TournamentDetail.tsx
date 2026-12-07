@@ -371,154 +371,155 @@ export function TournamentDetail(props: {
                 >
                   <GameCover tournament={value()} />
                   <HeroBody>
-                  <HeroArt>
-                    <GameArt tournament={value()} size={72} radius="14px" />
-                  </HeroArt>
-                  <HeroText>
-                    <HeroTop>
-                      <GameName dir="auto">{gameName(value())}</GameName>
-                      <StatusChip
-                        status={value().status}
-                        label={labels.status(value().status)}
-                      />
-                      <CommentaryBadge tournament={value()} />
-                    </HeroTop>
-                    <h2 dir="auto">{value().name}</h2>
-                    <Show when={champion()}>
-                      <Champion data-testid="tournament-champion">
-                        <ChampionMark aria-hidden="true">
-                          <Icon name="trophy" size={22} />
-                        </ChampionMark>
-                        <ChampionText>
-                          <small>{t`Champion`}</small>
-                          <strong dir="auto">{champion()}</strong>
-                        </ChampionText>
-                        <Show when={value().mvp}>
-                          {(mvp) => (
-                            <ChampionMvp data-testid="tournament-mvp">
-                              <Icon name="star" size={14} />
-                              <span>{t`MVP`}</span>
-                              <bdi>{userName(mvp())}</bdi>
-                            </ChampionMvp>
-                          )}
-                        </Show>
-                      </Champion>
-                    </Show>
-                    <Facts>
-                      <div>
-                        <dt>{t`Format`}</dt>
-                        <dd>{labels.format(value().format)}</dd>
-                      </div>
-                      <div>
-                        <dt>{t`Starts`}</dt>
-                        <dd>{labels.when(value().starts_at, true)}</dd>
-                      </div>
-                      <div>
-                        <dt>{t`Registration`}</dt>
-                        <dd>
-                          {labels.when(value().registration_opens_at)} –{" "}
-                          {labels.when(value().registration_closes_at)}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{t`Places`}</dt>
-                        <dd data-testid="tournament-places">
-                          {taken() !== undefined
-                            ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
-                            : labels.number(value().max_participants)}
-                          <Show when={waiting()}>
-                            {" · "}
-                            {plural(waiting(), {
-                              one: "# waiting",
-                              other: "# waiting",
-                            })}
+                    <HeroArt>
+                      <GameArt tournament={value()} size={72} radius="14px" />
+                    </HeroArt>
+                    <HeroText>
+                      <HeroTop>
+                        <GameName dir="auto">{gameName(value())}</GameName>
+                        <StatusChip
+                          status={value().status}
+                          label={labels.status(value().status)}
+                        />
+                        <CommentaryBadge tournament={value()} />
+                      </HeroTop>
+                      <h2 dir="auto">{value().name}</h2>
+                      <Show when={champion()}>
+                        <Champion data-testid="tournament-champion">
+                          <ChampionMark aria-hidden="true">
+                            <Icon name="trophy" size={22} />
+                          </ChampionMark>
+                          <ChampionText>
+                            <small>{t`Champion`}</small>
+                            <strong dir="auto">{champion()}</strong>
+                          </ChampionText>
+                          <Show when={value().mvp}>
+                            {(mvp) => (
+                              <ChampionMvp data-testid="tournament-mvp">
+                                <Icon name="star" size={14} />
+                                <span>{t`MVP`}</span>
+                                <bdi>{userName(mvp())}</bdi>
+                              </ChampionMvp>
+                            )}
                           </Show>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{t`Entries`}</dt>
-                        <dd>
-                          {value().team_size > 1
-                            ? t`Teams of ${value().team_size}`
-                            : t`Solo`}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{t`Matches`}</dt>
-                        <dd>
-                          {t`Best of ${value().best_of.default}`}
-                          <Show
-                            when={
-                              value().best_of.final &&
-                              value().best_of.final !== value().best_of.default
-                            }
-                          >
-                            {" · "}
-                            {t`final best of ${value().best_of.final!}`}
-                          </Show>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{t`Check-in`}</dt>
-                        <dd>
-                          {value().checkin_minutes
-                            ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
-                            : t`No check-in`}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>{t`Region`}</dt>
-                        <dd>{labels.region(value().region)}</dd>
-                      </div>
-                      <MoreFacts tournament={value()} />
-                      <Show when={value().prize}>
+                        </Champion>
+                      </Show>
+                      <Facts>
                         <div>
-                          <dt>{t`Prize`}</dt>
+                          <dt>{t`Format`}</dt>
+                          <dd>{labels.format(value().format)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t`Starts`}</dt>
+                          <dd>{labels.when(value().starts_at, true)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t`Registration`}</dt>
                           <dd>
-                            <bdi>{value().prize}</bdi>
+                            {labels.when(value().registration_opens_at)} –{" "}
+                            {labels.when(value().registration_closes_at)}
                           </dd>
                         </div>
-                      </Show>
-                    </Facts>
-                    <HeroActions>
-                      <Show
-                        when={
-                          !["Finished", "Cancelled"].includes(value().status)
-                        }
-                      >
-                        <CalendarButton
-                          server={props.server}
-                          tournament={value()}
-                        />
-                      </Show>
-                      <ShareButton tournament={value()} />
-                      <small data-testid="tournament-zone">
-                        {labels.zone()}
-                      </small>
-                      <Editions server={props.server} tournament={value()} />
-                    </HeroActions>
-                    <Show when={value().rules}>
-                      <Rules>
-                        <button
-                          type="button"
-                          aria-expanded={rulesOpen()}
-                          onClick={() => setRulesOpen(!rulesOpen())}
-                          data-testid="rules-toggle"
-                        >
-                          <Icon
-                            name={rulesOpen() ? "caret-up" : "caret-down"}
-                            size={16}
-                          />
-                          <Trans>Rules</Trans>
-                        </button>
-                        <Show when={rulesOpen()}>
-                          <p dir="auto" data-testid="rules">
-                            {value().rules}
-                          </p>
+                        <div>
+                          <dt>{t`Places`}</dt>
+                          <dd data-testid="tournament-places">
+                            {taken() !== undefined
+                              ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
+                              : labels.number(value().max_participants)}
+                            <Show when={waiting()}>
+                              {" · "}
+                              {plural(waiting(), {
+                                one: "# waiting",
+                                other: "# waiting",
+                              })}
+                            </Show>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{t`Entries`}</dt>
+                          <dd>
+                            {value().team_size > 1
+                              ? t`Teams of ${value().team_size}`
+                              : t`Solo`}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{t`Matches`}</dt>
+                          <dd>
+                            {t`Best of ${value().best_of.default}`}
+                            <Show
+                              when={
+                                value().best_of.final &&
+                                value().best_of.final !==
+                                  value().best_of.default
+                              }
+                            >
+                              {" · "}
+                              {t`final best of ${value().best_of.final!}`}
+                            </Show>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{t`Check-in`}</dt>
+                          <dd>
+                            {value().checkin_minutes
+                              ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
+                              : t`No check-in`}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{t`Region`}</dt>
+                          <dd>{labels.region(value().region)}</dd>
+                        </div>
+                        <MoreFacts tournament={value()} />
+                        <Show when={value().prize}>
+                          <div>
+                            <dt>{t`Prize`}</dt>
+                            <dd>
+                              <bdi>{value().prize}</bdi>
+                            </dd>
+                          </div>
                         </Show>
-                      </Rules>
-                    </Show>
-                  </HeroText>
+                      </Facts>
+                      <HeroActions>
+                        <Show
+                          when={
+                            !["Finished", "Cancelled"].includes(value().status)
+                          }
+                        >
+                          <CalendarButton
+                            server={props.server}
+                            tournament={value()}
+                          />
+                        </Show>
+                        <ShareButton tournament={value()} />
+                        <small data-testid="tournament-zone">
+                          {labels.zone()}
+                        </small>
+                        <Editions server={props.server} tournament={value()} />
+                      </HeroActions>
+                      <Show when={value().rules}>
+                        <Rules>
+                          <button
+                            type="button"
+                            aria-expanded={rulesOpen()}
+                            onClick={() => setRulesOpen(!rulesOpen())}
+                            data-testid="rules-toggle"
+                          >
+                            <Icon
+                              name={rulesOpen() ? "caret-up" : "caret-down"}
+                              size={16}
+                            />
+                            <Trans>Rules</Trans>
+                          </button>
+                          <Show when={rulesOpen()}>
+                            <p dir="auto" data-testid="rules">
+                              {value().rules}
+                            </p>
+                          </Show>
+                        </Rules>
+                      </Show>
+                    </HeroText>
                   </HeroBody>
                 </Hero>
 
@@ -635,6 +636,9 @@ export function TournamentDetail(props: {
                           standings={data.standings()}
                           name={name}
                           mine={entry()?._id}
+                          seedOf={(id) =>
+                            participants().find((p) => p._id === id)?.seed
+                          }
                           hrefOf={(match) => `${base()}/matches/${match._id}`}
                           onOpen={openMatch}
                         />
@@ -764,7 +768,8 @@ const HeroText = styled("div", {
     "&:lang(ar) > h2, & > h2:lang(ar)": { lineHeight: 1.5 },
     "& > dl": {
       paddingBlockStart: "14px",
-      borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      borderBlockStart:
+        "1px solid var(--z-border-subtle, var(--z-card-border))",
     },
   },
 });

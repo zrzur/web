@@ -9,6 +9,8 @@ import { useClient } from "@revolt/client";
 import { Button, Checkbox, MenuItem, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { GameArt } from "./GameArt";
+
 import { MemberPicker } from "../events/MemberPicker";
 
 import { useTournamentLabels } from "./labels";
@@ -18,11 +20,11 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
-  entryTone,
   Note,
   Problem,
   Select,
   TournamentError,
+  entryTone,
 } from "./parts";
 import {
   type Match,
@@ -96,6 +98,13 @@ export function EntryPanel(props: {
   // the server takes a check-in only in the CheckIn status
   const checkInOpen = () => props.tournament.status === "CheckIn";
   const captain = () => !!props.entry && props.entry.captain === me();
+  /** The other side of your match, once it is known */
+  const opponent = (match: Match) => {
+    const other = match.a === props.entry?._id ? match.b : match.a;
+    return other
+      ? props.participants.find((p) => p._id === other)?.name
+      : undefined;
+  };
   const invites = () => invitesFor(props.participants, me());
   /** Open invitations to you: to play (registration open) or to stand by */
   const invitations = () => [
@@ -739,17 +748,33 @@ export function EntryPanel(props: {
                 <Current
                   type="button"
                   data-testid="current-match"
+                  data-status={match().status}
                   onClick={() => props.onOpenMatch(match())}
                 >
-                  <Icon name="game-controller" size={16} />
+                  <GameArt
+                    tournament={props.tournament}
+                    size={40}
+                    radius="8px"
+                  />
                   <span>
-                    {match().status === "Disputed"
-                      ? t`Your match is disputed: a referee decides.`
-                      : match().status === "Pending"
-                        ? t`Your next match waits for its other side.`
-                        : t`Your match is ready. Open it to play and report the score.`}
+                    <strong>
+                      {match().status === "Disputed"
+                        ? t`Your match is disputed: a referee decides.`
+                        : match().status === "Pending"
+                          ? t`Your next match waits for its other side.`
+                          : t`Your match is ready. Open it to play and report the score.`}
+                    </strong>
+                    <Show when={opponent(match())}>
+                      {(name) => (
+                        <small>
+                          <Trans>
+                            Against <bdi>{name()}</bdi>
+                          </Trans>
+                        </small>
+                      )}
+                    </Show>
                   </span>
-                  <Icon name="caret-right" size={16} />
+                  <Icon name="caret-right" size={18} />
                 </Current>
               )}
             </Show>
@@ -917,18 +942,38 @@ const Current = styled("button", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "12px",
     padding: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
+    borderRadius: "var(--z-radius, 10px)",
     border: "1px solid var(--z-accent)",
-    background: "var(--z-bg-input)",
+    background: "color-mix(in srgb, var(--z-accent) 8%, var(--z-box-bg))",
     color: "var(--z-fg-primary)",
     font: "inherit",
     fontSize: "14px",
-    fontWeight: 600,
     textAlign: "start",
     cursor: "pointer",
-    "& > span": { flex: 1, minWidth: 0 },
+    transition: "background var(--z-motion-fast, 120ms) ease",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-accent) 14%, var(--z-box-bg))",
+    },
+    "&[data-status=Disputed]": {
+      borderColor: "var(--z-warning)",
+      background: "color-mix(in srgb, var(--z-warning) 8%, var(--z-box-bg))",
+    },
+    "&[data-status=Pending]": {
+      borderColor: "var(--z-border-strong)",
+      background: "var(--z-box-bg)",
+    },
+    "& > span": {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
+    "& strong": { fontWeight: 650, lineHeight: 1.45 },
+    "& small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
+    "--z-icon-color": "var(--z-fg-secondary)",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

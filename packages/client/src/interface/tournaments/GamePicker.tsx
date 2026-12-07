@@ -1,10 +1,4 @@
-import {
-  For,
-  Show,
-  createSignal,
-  createUniqueId,
-  onCleanup,
-} from "solid-js";
+import { For, Show, createSignal, createUniqueId, onCleanup } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -48,7 +42,8 @@ export function GamePicker(props: {
   function typed(value: string) {
     props.onName(value);
     // a name changed by hand is no longer the catalogue's game
-    if (props.picked && value.trim() !== props.picked.name) props.onPick(undefined);
+    if (props.picked && value.trim() !== props.picked.name)
+      props.onPick(undefined);
     clearTimeout(wait);
     const query = value.trim();
     if (query.length < 2) {

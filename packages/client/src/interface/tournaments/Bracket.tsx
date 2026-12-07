@@ -1,4 +1,12 @@
-import { For, Index, Show, createMemo } from "solid-js";
+import {
+  For,
+  Index,
+  Show,
+  createMemo,
+  createSignal,
+  onCleanup,
+  onMount,
+} from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -31,6 +39,8 @@ export function Bracket(props: {
   name: (participant?: string | null) => string;
   /** The viewer's own entry, marked wherever it plays */
   mine?: string;
+  /** An entry's seed, shown beside its name in the tree */
+  seedOf?: (participant: string) => number | null | undefined;
   /** Without these the bracket only shows (the public page) */
   hrefOf?: (match: Match) => string;
   onOpen?: (match: Match) => void;
@@ -90,10 +100,35 @@ function Tree(props: PartProps) {
   const columns = () => props.section.rounds.length;
   const head = 28;
 
+  // fades at the edges say there is more of the tree to scroll to
+  let scroller!: HTMLDivElement;
+  const [edges, setEdges] = createSignal({ start: false, end: false });
+  function measure() {
+    if (!scroller) return;
+    const room = scroller.scrollWidth - scroller.clientWidth;
+    // scrollLeft runs negative in right-to-left
+    const done = Math.abs(scroller.scrollLeft);
+    setEdges({ start: room > 1 && done > 1, end: room > 1 && done < room - 1 });
+  }
+  onMount(() => {
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(measure);
+    watch.observe(scroller);
+    onCleanup(() => watch.disconnect());
+  });
+
   return (
     <Part data-testid={`bracket-part-${props.section.key}`}>
       <h3>{labels.part(props.section.part)}</h3>
-      <Scroller tabIndex={0} aria-label={labels.part(props.section.part)}>
+      <Scroller
+        ref={scroller}
+        tabIndex={0}
+        aria-label={labels.part(props.section.part)}
+        data-more-start={edges().start ? "" : undefined}
+        data-more-end={edges().end ? "" : undefined}
+        onScroll={measure}
+      >
         <Canvas
           style={{
             width: `${layout().width}px`,
@@ -103,6 +138,12 @@ function Tree(props: PartProps) {
           <For each={props.section.rounds}>
             {(_, column) => (
               <RoundHead
+                data-final={
+                  column() === columns() - 1 &&
+                  props.section.part.kind !== "Losers"
+                    ? ""
+                    : undefined
+                }
                 style={{
                   "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
                   width: `${TREE_SIZE.card}px`,
@@ -139,6 +180,7 @@ function Tree(props: PartProps) {
                 match={node().match}
                 name={props.name}
                 mine={props.mine}
+                seedOf={props.seedOf}
                 href={props.hrefOf?.(node().match)}
                 onOpen={props.onOpen}
                 style={{
@@ -161,6 +203,7 @@ function MatchBox(props: {
   match: Match;
   name: (participant?: string | null) => string;
   mine?: string;
+  seedOf?: (participant: string) => number | null | undefined;
   href?: string;
   onOpen?: (match: Match) => void;
   style: Record<string, string>;
@@ -185,6 +228,7 @@ function MatchBox(props: {
       won: !!result && !!id && result.winner === id,
       lost: !!result && !!id && result.winner !== id,
       mine: !!id && id === props.mine,
+      seed: id ? (props.seedOf?.(id) ?? undefined) : undefined,
     };
   };
   return (
@@ -208,6 +252,9 @@ function MatchBox(props: {
             data-mine={side(slot).mine ? "" : undefined}
             data-empty={side(slot).id ? undefined : ""}
           >
+            <Show when={side(slot).seed}>
+              {(seed) => <Seed title={t`Seed ${seed()}`}>{seed()}</Seed>}
+            </Show>
             <span dir="auto">{side(slot).name}</span>
             <Show when={side(slot).score !== undefined}>
               <b>{side(slot).score}</b>
@@ -369,12 +416,31 @@ const Part = styled("section", {
   },
 });
 
+const fade = "32px";
+
 const Scroller = styled("div", {
   base: {
     overflowX: "auto",
     overflowY: "hidden",
     paddingBlockEnd: "8px",
     borderRadius: "var(--z-box-radius)",
+    scrollbarWidth: "thin",
+    // a fade on each side the tree goes on past; the mask uses physical
+    // sides, so in right-to-left "start" is the right edge
+    "--fade-left": "0px",
+    "--fade-right": "0px",
+    "&[data-more-start]": { "--fade-left": fade },
+    "&[data-more-end]": { "--fade-right": fade },
+    _rtl: {
+      "&[data-more-start]": { "--fade-left": "0px", "--fade-right": fade },
+      "&[data-more-end]": { "--fade-right": "0px", "--fade-left": fade },
+      "&[data-more-start][data-more-end]": {
+        "--fade-left": fade,
+        "--fade-right": fade,
+      },
+    },
+    maskImage:
+      "linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%)",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
@@ -397,6 +463,19 @@ const RoundHead = styled("span", {
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
+    "&[data-final]": { color: "var(--z-premium, var(--z-fg-primary))" },
+  },
+});
+
+const Seed = styled("small", {
+  base: {
+    flex: "none",
+    minWidth: "14px",
+    fontSize: "11px",
+    fontWeight: 600,
+    textAlign: "center",
+    color: "var(--z-fg-muted)",
+    fontVariantNumeric: "tabular-nums",
   },
 });
 
@@ -413,7 +492,8 @@ const Lines = styled("svg", {
       stroke: "var(--z-border-strong)",
       strokeWidth: 1.5,
     },
-    "& path[data-done]": { stroke: "var(--z-fg-muted)" },
+    // the way a winner went on is drawn brighter
+    "& path[data-done]": { stroke: "var(--z-fg-secondary)" },
   },
 });
 
@@ -462,8 +542,24 @@ const SideRow = styled("span", {
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
     },
-    "& b": { fontVariantNumeric: "tabular-nums", fontWeight: 650 },
-    "&[data-won]": { color: "var(--z-fg-primary)", fontWeight: 650 },
+    "& b": {
+      flex: "none",
+      minWidth: "20px",
+      paddingInline: "4px",
+      borderRadius: "4px",
+      textAlign: "center",
+      fontVariantNumeric: "tabular-nums",
+      fontWeight: 650,
+    },
+    // the winner: full colour, bold, the score on an accent tile
+    "&[data-won]": {
+      color: "var(--z-fg-primary)",
+      fontWeight: 650,
+      "& b": {
+        background: "var(--z-accent)",
+        color: "var(--z-on-accent, #fff)",
+      },
+    },
     "&[data-lost]": { color: "var(--z-fg-muted)" },
     "&[data-empty]": { fontStyle: "italic", color: "var(--z-fg-muted)" },
     "&[data-mine]": { boxShadow: "inset 3px 0 0 var(--z-accent)" },

@@ -291,6 +291,9 @@ export function PublicTournamentPage() {
                     matches={value().matches}
                     standings={value().standings}
                     name={name}
+                    seedOf={(id) =>
+                      value().entries.find((e) => e._id === id)?.seed
+                    }
                   />
                 </Box>
               </Show>
