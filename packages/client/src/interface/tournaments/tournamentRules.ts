@@ -151,6 +151,30 @@ export function ownEntry(
   );
 }
 
+/**
+ * The list with the team that invited you added: a team that is not complete
+ * yet is not in the list members see, only in your own view of the
+ * tournament (`entry`), so the invitation would not show otherwise
+ */
+export function withInvitingTeam(
+  participants: Participant[],
+  viewEntry: Participant | null | undefined,
+  me?: string,
+): Participant[] {
+  if (
+    !me ||
+    !viewEntry ||
+    viewEntry.members.includes(me) ||
+    !(
+      viewEntry.invited.includes(me) ||
+      (viewEntry.invited_substitutes ?? []).includes(me)
+    ) ||
+    participants.some((p) => p._id === viewEntry._id)
+  )
+    return participants;
+  return [...participants, viewEntry];
+}
+
 /** Teams that invited the viewer and wait for an answer */
 /**
  * Teams that asked you to be one of their substitutes (an answer while
