@@ -148,6 +148,7 @@ const DisplayNameGroup = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     // only as wide as the name: the badges follow right after it
     flex: "0 1 auto",

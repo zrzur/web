@@ -193,6 +193,7 @@ const Preview = styled("span", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minHeight: "22px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
@@ -204,6 +205,7 @@ const Named = styled("span", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     "& bdi": {
       overflow: "hidden",
@@ -220,7 +222,7 @@ const Locked = styled("span", {
     alignItems: "center",
     gap: "4px",
     color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--z-wings, var(--z-fg-secondary))",
+    "--z-icon-color": "var(--z-fg-secondary)",
     "& button": {
       padding: 0,
       border: "none",

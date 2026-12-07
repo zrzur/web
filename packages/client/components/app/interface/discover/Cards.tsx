@@ -542,6 +542,7 @@ const Name = styled("h3", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     fontSize: "15px",
     fontWeight: 600,

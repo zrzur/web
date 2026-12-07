@@ -518,7 +518,7 @@ export function SuperchargeServerModal(
 const WINGS = "var(--z-wings)";
 const GIVE_GRADIENT = "var(--z-wings-gradient)";
 
-export const Hero = styled("div", {
+const Hero = styled("div", {
   base: {
     flexShrink: 0,
     position: "relative",
@@ -536,7 +536,7 @@ export const Hero = styled("div", {
 });
 
 /** soft light from above */
-export const Glow = styled("div", {
+const Glow = styled("div", {
   base: {
     position: "absolute",
     inset: 0,
@@ -546,7 +546,7 @@ export const Glow = styled("div", {
   },
 });
 
-export const Close = styled("button", {
+const Close = styled("button", {
   base: {
     position: "absolute",
     top: "12px",
@@ -564,7 +564,7 @@ export const Close = styled("button", {
   },
 });
 
-export const IconFrame = styled("div", {
+const IconFrame = styled("div", {
   base: {
     position: "relative",
     padding: "4px",
@@ -584,7 +584,7 @@ export const IconFrame = styled("div", {
   },
 });
 
-export const LevelSeal = styled("span", {
+const LevelSeal = styled("span", {
   base: {
     position: "absolute",
     bottom: "-8px",
@@ -603,7 +603,7 @@ export const LevelSeal = styled("span", {
   },
 });
 
-export const HeroTitle = styled("h2", {
+const HeroTitle = styled("h2", {
   base: {
     margin: "6px 0 0",
     fontSize: "22px",
@@ -613,7 +613,7 @@ export const HeroTitle = styled("h2", {
   },
 });
 
-export const HeroSub = styled("p", {
+const HeroSub = styled("p", {
   base: {
     margin: 0,
     maxWidth: "46ch",
@@ -623,7 +623,7 @@ export const HeroSub = styled("p", {
 });
 
 /** the road to level 3: a dark groove outlined in white */
-export const Track = styled("div", {
+const Track = styled("div", {
   base: {
     position: "relative",
     alignSelf: "stretch",
@@ -635,7 +635,7 @@ export const Track = styled("div", {
   },
 });
 
-export const TrackFill = styled("div", {
+const TrackFill = styled("div", {
   base: {
     position: "absolute",
     insetBlock: 0,
@@ -663,7 +663,7 @@ export const TrackFill = styled("div", {
  * A level stop on the line: the level's feathers fanned out, as on the level
  * cards below. Gold and lit once the level is reached, faded before.
  */
-export const Marker = styled("div", {
+const Marker = styled("div", {
   base: {
     position: "absolute",
     zIndex: 1,
@@ -709,7 +709,7 @@ export const Marker = styled("div", {
   },
 });
 
-export const Tally = styled("div", {
+const Tally = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
@@ -727,7 +727,7 @@ export const Tally = styled("div", {
   },
 });
 
-export const Content = styled("div", {
+const Content = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
@@ -737,7 +737,7 @@ export const Content = styled("div", {
   },
 });
 
-export const ErrorLine = styled("div", {
+const ErrorLine = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
@@ -752,7 +752,7 @@ export const ErrorLine = styled("div", {
   },
 });
 
-export const GiveButton = styled("button", {
+const GiveButton = styled("button", {
   base: {
     display: "flex",
     alignItems: "center",
@@ -787,7 +787,7 @@ export const GiveButton = styled("button", {
   },
 });
 
-export const Divider = styled("i", {
+const Divider = styled("i", {
   base: {
     width: "1px",
     height: "20px",
@@ -795,7 +795,7 @@ export const Divider = styled("i", {
   },
 });
 
-export const Note = styled("p", {
+const Note = styled("p", {
   base: {
     margin: 0,
     textAlign: "center",
@@ -804,7 +804,7 @@ export const Note = styled("p", {
   },
 });
 
-export const Mine = styled("div", {
+const Mine = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
@@ -823,7 +823,7 @@ export const Mine = styled("div", {
   },
 });
 
-export const TextButton = styled("button", {
+const TextButton = styled("button", {
   base: {
     border: "none",
     background: "none",
@@ -858,7 +858,7 @@ const Upsell = styled("button", {
   },
 });
 
-export const Levels = styled("div", {
+const Levels = styled("div", {
   base: {
     display: "grid",
     // the three levels side by side; one under the other only on phones
@@ -884,7 +884,7 @@ const FreeLine = styled("div", {
 });
 
 /** two tones: a coloured head, a plain body, a white wave between */
-export const LevelCard = styled("div", {
+const LevelCard = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
@@ -934,7 +934,7 @@ export const LevelCard = styled("div", {
 
 /** the coloured top of a level card; ends in the same white wave as the hero */
 /** where the white wave line sits, over the cut edge of the head */
-export const WaveLine = styled("div", {
+const WaveLine = styled("div", {
   base: {
     position: "relative",
     height: 0,
@@ -943,7 +943,7 @@ export const WaveLine = styled("div", {
   },
 });
 
-export const LevelHead = styled("div", {
+const LevelHead = styled("div", {
   base: {
     // cut along the same wave the line follows
     maskImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C 90 4, 170 30, 260 18 S 430 2, 520 16 S 590 26, 600 20 L600 41 L0 41 Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000)`,
@@ -994,7 +994,7 @@ export const LevelHead = styled("div", {
 });
 
 /** a level wears as many feathers as its number, fanned at the end */
-export const LevelFan = styled("div", {
+const LevelFan = styled("div", {
   base: {
     position: "absolute",
     zIndex: -1,
@@ -1015,7 +1015,7 @@ export const LevelFan = styled("div", {
   },
 });
 
-export const LevelName = styled("div", {
+const LevelName = styled("div", {
   base: {
     width: "100%",
     display: "flex",
@@ -1026,7 +1026,7 @@ export const LevelName = styled("div", {
 });
 
 /** how far a locked level is: a thin white line filling up */
-export const MiniBar = styled("div", {
+const MiniBar = styled("div", {
   base: {
     height: "4px",
     marginTop: "3px",
@@ -1042,7 +1042,7 @@ export const MiniBar = styled("div", {
   },
 });
 
-export const People = styled("div", {
+const People = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
@@ -1051,15 +1051,15 @@ export const People = styled("div", {
   },
 });
 
-export const PeopleTitle = styled("div", {
+const PeopleTitle = styled("div", {
   base: { fontSize: "12px", fontWeight: 700, color: "var(--z-fg-muted)" },
 });
 
-export const PeopleList = styled("div", {
+const PeopleList = styled("div", {
   base: { display: "flex", flexWrap: "wrap", gap: "6px" },
 });
 
-export const Person = styled("div", {
+const Person = styled("div", {
   base: {
     display: "inline-flex",
     alignItems: "center",
@@ -1074,7 +1074,7 @@ export const Person = styled("div", {
 });
 
 /** Where the button sits, so the feathers can fly up out of it */
-export const GiveWrap = styled("div", {
+const GiveWrap = styled("div", {
   base: { position: "relative", display: "flex", flexDirection: "column" },
 });
 
@@ -1082,7 +1082,7 @@ export const GiveWrap = styled("div", {
  * A handful of Zrzur's drawn feathers rising from the button, once, when a
  * Feather was given. Nothing moves for people who turned motion off.
  */
-export function FeatherFlight() {
+function FeatherFlight() {
   const reduced =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

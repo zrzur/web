@@ -173,7 +173,10 @@ const pill = css({
   gap: "3px",
   flexShrink: 0,
   height: "18px",
+  // always apart from the name before it, on either side in RTL; a row that
+  // already spaces its items with a gap sets --team-tag-space to 0
   margin: 0,
+  marginInlineStart: "var(--team-tag-space, 6px)",
   paddingInline: "5px 6px",
   borderRadius: "6px",
   verticalAlign: "middle",
@@ -217,5 +220,4 @@ const pill = css({
       },
     },
   },
-  "&[data-spaced]": { marginInlineStart: "6px" },
 });

@@ -267,6 +267,7 @@ const Name = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     maxWidth: "100%",
     fontSize: "16px",

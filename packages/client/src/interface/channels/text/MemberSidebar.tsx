@@ -468,6 +468,7 @@ function Member(props: {
                   "align-items": "center",
                   gap: "5px",
                   "min-width": "0",
+                  "--team-tag-space": "0px",
                 }}
               >
                 <Username
