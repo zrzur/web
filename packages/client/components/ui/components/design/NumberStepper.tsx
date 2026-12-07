@@ -205,7 +205,7 @@ const Step = styled("button", {
     height: "32px",
     marginInline: "6px",
     border: 0,
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-control, 10px)",
     background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     color: "var(--z-fg-secondary)",
     cursor: "pointer",

@@ -710,12 +710,19 @@ export function EntryPanel(props: {
                     entry().status !== "CheckedIn" && !entry().checked_in_at
                   }
                   fallback={
-                    <span data-testid="checked-in">
-                      <Icon name="check-circle" size={16} />
-                      <Trans>
-                        You're checked in. Be ready when play starts.
-                      </Trans>
-                    </span>
+                    <StateLine data-testid="checked-in">
+                      <StateTile data-tone="success">
+                        <Icon name="check" size={20} />
+                      </StateTile>
+                      <StateText>
+                        <strong>
+                          <Trans>You're checked in</Trans>
+                        </strong>
+                        <small>
+                          <Trans>Be ready when play starts.</Trans>
+                        </small>
+                      </StateText>
+                    </StateLine>
                   }
                 >
                   <Show
@@ -929,17 +936,68 @@ const Team = styled("div", {
   },
 });
 
+/**
+ * Check-in, as a small well in the box (owner, 2026-12-07: "check-in is not
+ * right yet"): the state in a tile, its words, and the action at the end
+ */
 const CheckIn = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
     gap: "12px",
     flexWrap: "wrap",
-    padding: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    background: "var(--z-bg-input)",
+    padding: "12px 14px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+    background: "var(--z-field-bg, var(--z-bg-input))",
     fontSize: "14px",
+    lineHeight: "20px",
     "& > span": { display: "inline-flex", alignItems: "center", gap: "6px" },
+  },
+});
+
+/** A state: its tile, then a bold line and a quiet one */
+const StateLine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    minWidth: 0,
+    flex: 1,
+  },
+});
+
+const StateTile = styled("span", {
+  base: {
+    flex: "none",
+    width: "40px",
+    height: "40px",
+    display: "grid !important",
+    placeItems: "center",
+    borderRadius: "var(--z-shape-control, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "&[data-tone=success]": {
+      background:
+        "color-mix(in srgb, var(--z-status-success, #55DCC8) 14%, transparent)",
+      "--z-icon-color": "var(--z-status-success, #55DCC8)",
+    },
+  },
+});
+
+const StateText = styled("span", {
+  base: {
+    display: "flex !important",
+    flexDirection: "column",
+    alignItems: "flex-start !important",
+    gap: "2px !important",
+    minWidth: 0,
+    "& strong": { fontSize: "14px", lineHeight: "20px", fontWeight: 650 },
+    "& small": {
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "var(--z-fg-secondary)",
+    },
   },
 });
 

@@ -712,7 +712,7 @@ export function UserContextMenu(props: {
           <ContextMenuButton
             symbol={
               <IconSlot>
-                <Symbol size={16}>timer</Symbol>
+                <Symbol size={16}>schedule</Symbol>
               </IconSlot>
             }
             onClick={timeoutMember}

@@ -46872,3 +46872,11 @@ msgstr "إغلاق الرسائل المثبّتة"
 #: src/interface/channels/text/TextChannel.tsx
 msgid "Close threads"
 msgstr "إغلاق الخيوط"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Be ready when play starts."
+msgstr "كن جاهزًا عند بدء اللعب."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in"
+msgstr "أكّدتَ حضورك"

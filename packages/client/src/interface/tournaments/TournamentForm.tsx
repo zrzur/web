@@ -31,6 +31,8 @@ import {
 import { FileInput } from "@revolt/ui/components/utils/files";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { FormatGlyph } from "./FormatGlyph";
+
 import { MemberPicker } from "../events/MemberPicker";
 
 import { GamePicker } from "./GamePicker";
@@ -438,6 +440,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* what and which game */}
                 <Box>
                   <h2>
+                    <Icon name="trophy" size={18} />
                     <Trans>The tournament</Trans>
                   </h2>
                   <FormGrid>
@@ -505,6 +508,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* how it is played */}
                 <Box>
                   <h2>
+                    <Icon name="bracket" size={18} />
                     <Trans>Format</Trans>
                   </h2>
                   <Formats
@@ -526,6 +530,12 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                             set("format", format);
                           }}
                         >
+                          <Glyph>
+                            <FormatGlyph format={format} />
+                          </Glyph>
+                          <Mark aria-hidden="true">
+                            <Icon name="check" size={12} />
+                          </Mark>
                           <span>
                             <strong>{labels.format(format)}</strong>
                             <Show when={!formatAllowed(format)}>
@@ -686,6 +696,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* when */}
                 <Box>
                   <h2>
+                    <Icon name="calendar" size={18} />
                     <Trans>Dates</Trans>
                   </h2>
                   <Show when={locked()}>
@@ -836,6 +847,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* who may take part */}
                 <Box>
                   <h2>
+                    <Icon name="users-three" size={18} />
                     <Trans>Who can take part</Trans>
                   </h2>
                   {row(
@@ -909,6 +921,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* rules and prize */}
                 <Box>
                   <h2>
+                    <Icon name="medal" size={18} />
                     <Trans>Rules and prize</Trans>
                   </h2>
                   <TextField
@@ -944,6 +957,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* what registering asks */}
                 <Box data-testid="form-registration">
                   <h2>
+                    <Icon name="list-checks" size={18} />
                     <Trans>Registration</Trans>
                   </h2>
                   {row(
@@ -1039,6 +1053,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* the map veto before each match */}
                 <Box data-testid="form-veto">
                   <h2>
+                    <Icon name="prohibit" size={18} />
                     <Trans>Map veto</Trans>
                   </h2>
                   {row(
@@ -1108,6 +1123,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* where it shows in the server */}
                 <Box>
                   <h2>
+                    <Icon name="megaphone" size={18} />
                     <Trans>In this server</Trans>
                   </h2>
                   <FormGrid>
@@ -1231,6 +1247,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 {/* the commentary room */}
                 <Box>
                   <h2>
+                    <Icon name="microphone" size={18} />
                     <Trans>Commentary room</Trans>
                   </h2>
                   {row(
@@ -1322,43 +1339,113 @@ const Stack = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "16px" },
 });
 
+// two by two: four formats make a square, no orphan on a row of its own
 const Formats = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-    gap: "8px",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "10px",
+    "@media (max-width: 560px)": { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
 
+/** The format's drawing, in a tile at the card's start */
+const Glyph = styled("span", {
+  base: {
+    gridArea: "glyph",
+    alignSelf: "start",
+    width: "44px",
+    height: "44px",
+    display: "grid !important",
+    placeItems: "center",
+    borderRadius: "var(--z-shape-control, 10px)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    boxShadow:
+      "inset 0 1px 0 color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    color: "var(--z-fg-secondary)",
+    transition: "color 120ms ease, background 120ms ease",
+  },
+});
+
+/** The chosen card's round mark at the top end corner */
+const Mark = styled("span", {
+  base: {
+    position: "absolute",
+    top: "12px",
+    insetInlineEnd: "12px",
+    width: "18px",
+    height: "18px",
+    display: "grid !important",
+    placeItems: "center",
+    borderRadius: "999px",
+    border: "1.5px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
+    color: "transparent",
+    "--z-icon-color": "currentColor",
+  },
+});
+
+/**
+ * One format to choose: its drawing in a tile, the name and one line, a
+ * round mark at the corner that fills when chosen (owner, 2026-12-07: the
+ * flat near-square cards looked unfinished)
+ */
 const FormatCard = styled("button", {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "4px",
-    padding: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    border: "1px solid var(--z-border-subtle)",
-    background: "var(--z-bg-input)",
+    position: "relative",
+    display: "grid",
+    gridTemplateColumns: "44px minmax(0, 1fr)",
+    gridTemplateAreas: '"glyph name" "glyph text"',
+    columnGap: "14px",
+    rowGap: "4px",
+    alignContent: "start",
+    padding: "14px",
+    paddingInlineEnd: "40px",
+    minHeight: "76px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+    background: "var(--z-field-bg, var(--z-bg-input))",
     color: "var(--z-fg-primary)",
     font: "inherit",
     textAlign: "start",
     cursor: "pointer",
-    "& > span": { display: "flex", alignItems: "center", gap: "8px" },
-    "& strong": { fontSize: "14px", fontWeight: 650 },
-    "& small": {
-      fontSize: "12px",
-      color: "var(--z-fg-secondary)",
-      lineHeight: "16px",
+    transition:
+      "border-color 120ms ease, background 120ms ease, box-shadow 120ms ease",
+    "& > span:not([aria-hidden]):not(:first-child)": {
+      gridArea: "name",
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      minWidth: 0,
     },
-    _hover: { borderColor: "var(--z-border-strong)" },
+    "& strong": { fontSize: "14px", lineHeight: "20px", fontWeight: 650 },
+    "& small": {
+      gridArea: "text",
+      fontSize: "13px",
+      color: "var(--z-fg-secondary)",
+      lineHeight: "17px",
+    },
+    _hover: {
+      borderColor: "var(--z-field-border-hover, var(--z-border-strong))",
+      "& > span:first-child": { color: "var(--z-fg-primary)" },
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
-      outlineOffset: "1px",
+      outlineOffset: "2px",
     },
     "&[aria-checked=true]": {
       borderColor: "var(--z-accent)",
-      boxShadow: "inset 0 0 0 1px var(--z-accent)",
+      background:
+        "color-mix(in srgb, var(--z-accent) 6%, var(--z-field-bg, var(--z-bg-input)))",
+      boxShadow: "0 0 0 1px var(--z-accent)",
+      "& > span:first-child": {
+        color: "var(--z-accent-text, var(--z-accent))",
+        background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+      },
+      "& > span[aria-hidden]": {
+        borderColor: "var(--z-accent)",
+        background: "var(--z-accent)",
+        color: "#FFFFFF",
+      },
     },
     "&[aria-disabled=true]": { cursor: "not-allowed", opacity: 0.7 },
   },

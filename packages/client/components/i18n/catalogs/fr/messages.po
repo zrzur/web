@@ -6353,6 +6353,10 @@ msgstr "BattleTag de Battle.net. La déconnexion le supprime aussitôt."
 msgid "Be careful with links and never share personal information or photos."
 msgstr "Méfiez-vous des liens et ne partagez jamais d'informations personnelles ni de photos."
 
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Be ready when play starts."
+msgstr "Sois prêt quand le jeu commence."
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Beach Day"
 #~ msgstr "Journée à la plage"
@@ -43731,6 +43735,10 @@ msgstr "Vous faites déjà partie de ce groupe."
 #: components/modal/modals/Invite.tsx
 msgid "You're already part of this server."
 msgstr "Vous faites déjà partie de ce serveur."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in"
+msgstr "Tu es enregistré"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "You're checked in. Be ready when play starts."

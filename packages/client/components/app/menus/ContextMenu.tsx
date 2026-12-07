@@ -230,7 +230,7 @@ export const ContextMenuItem = styled("a", {
         "&:hover, &:focus-visible": {
           color: "var(--z-danger, var(--md-sys-color-error))",
           "--z-icon-color": "var(--z-icon-danger)",
-          background: "color-mix(in srgb, var(--z-danger) 16%, transparent)",
+          background: "color-mix(in srgb, var(--z-danger) 11%, transparent)",
         },
       },
     },

@@ -925,7 +925,10 @@ export function createZrzurSemanticVariables(
     "--z-radius": `${theme.radius ?? 10}px`,
     // fixed radius scale: fields (xs), small controls, cards/dialogs, panels, pills
     "--z-radius-xs": "4px",
-    "--z-radius-sm": "6px",
+    // one family of corners (owner, 2026-12-07: "everything the same
+    // angle as the filled button"): small 8, controls 10, inner boxes 12,
+    // cards and dialogs 16
+    "--z-radius-sm": "8px",
     "--z-radius-md": "10px",
     "--z-radius-lg": "16px",
     "--z-radius-xl": "16px",
@@ -943,7 +946,9 @@ export function createZrzurSemanticVariables(
     "--z-shape-field": "var(--z-radius)",
     "--z-shape-track": "var(--z-radius)",
     "--z-shape-track-item": "calc(var(--z-radius) - 3px)",
-    "--z-shape-card": "calc(var(--z-radius) + 4px)",
+    "--z-shape-card": "calc(var(--z-radius) + 6px)",
+    // a box inside a box (choices, wells, notes)
+    "--z-shape-inner": "calc(var(--z-radius) + 2px)",
     "--z-shape-dialog": "calc(var(--z-radius) + 6px)",
     // menus, dropdowns, pickers and tooltips sit between a card and a field
     "--z-shape-menu": "calc(var(--z-radius) + 2px)",

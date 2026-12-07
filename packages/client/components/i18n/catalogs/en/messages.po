@@ -46712,3 +46712,11 @@ msgstr "Close pinned messages"
 #: src/interface/channels/text/TextChannel.tsx
 msgid "Close threads"
 msgstr "Close threads"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Be ready when play starts."
+msgstr "Be ready when play starts."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in"
+msgstr "You're checked in"

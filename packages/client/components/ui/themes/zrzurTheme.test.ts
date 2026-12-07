@@ -306,7 +306,7 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     expect(z["--z-shape-button"]).toBe("var(--z-radius)");
     expect(z["--z-shape-chip"]).toBe("var(--z-radius-sm)");
     expect(z["--z-shape-field"]).toBe("var(--z-radius)");
-    expect(z["--z-shape-card"]).toBe("calc(var(--z-radius) + 4px)");
+    expect(z["--z-shape-card"]).toBe("calc(var(--z-radius) + 6px)");
     expect(z["--z-shape-dialog"]).toBe("calc(var(--z-radius) + 6px)");
     for (const size of ["xs", "sm", "md", "lg", "xl"])
       expect(z[`--z-control-${size}`]).toMatch(/^[0-9]+px$/);
