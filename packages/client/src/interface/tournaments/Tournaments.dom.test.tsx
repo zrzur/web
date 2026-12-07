@@ -798,6 +798,19 @@ describe("match page", () => {
       />
     ));
     await settle();
+    // the viewer plays in it: the server would refuse (own_match)
+    expect($("resolve-form")).toBeNull();
+    dispose?.();
+    mount(() => (
+      <MatchView
+        {...base(done, {
+          referee: true,
+          entry: undefined,
+          matches: [done, match({ _id: "M2", round: 2, status: "Pending" })],
+        })}
+      />
+    ));
+    await settle();
     expect($("resolve-form")).not.toBeNull();
   });
 

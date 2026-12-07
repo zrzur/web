@@ -195,9 +195,15 @@ export function TournamentDetail(props: {
     const id = tournament()?.champion;
     return id ? name(id) : undefined;
   };
+  // once play has started the server's count leaves out the entries that
+  // are out, so the places would read "1 of 4" at the end: count them here
+  const playing = () =>
+    ["Running", "Finished"].includes(tournament()?.status ?? "");
   const taken = () =>
-    data.view().registered ??
-    (data.participants() ? placesTaken(participants()) : undefined);
+    playing() && data.participants()
+      ? placesTaken(participants())
+      : (data.view().registered ??
+        (data.participants() ? placesTaken(participants()) : undefined));
   const waiting = () =>
     data.view().waitlisted ??
     participants().filter((p) => p.status === "Waitlisted").length;

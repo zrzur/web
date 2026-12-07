@@ -104,6 +104,10 @@ export function MatchView(props: {
     if (props.match.b === props.entry._id) return "b";
     return undefined;
   };
+  /** The viewer's own entry plays in this match (captain or not) */
+  const inThisMatch = () =>
+    !!props.entry &&
+    (props.match.a === props.entry._id || props.match.b === props.entry._id);
   const playing = () =>
     ["Ready", "Running", "Disputed"].includes(props.match.status);
   const ready = (slot: MatchSlot) =>
@@ -657,10 +661,12 @@ export function MatchView(props: {
         </Box>
       </Show>
 
-      {/* referee: a decided match only while what it fed is undecided */}
+      {/* referee: a decided match only while what it fed is undecided; not
+          in a match you play in (the server refuses it: own_match) */}
       <Show
         when={
           props.referee &&
+          !inThisMatch() &&
           props.match.a &&
           props.match.b &&
           props.tournament.status === "Running" &&

@@ -13133,7 +13133,7 @@ msgstr "أنيق"
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament entry"
 msgid "Eliminated"
-msgstr "خرج"
+msgstr "أُقصي"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Elite Bug Hunter"
@@ -46214,5 +46214,3 @@ msgstr "اكتب سببًا."
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر."
-
-
