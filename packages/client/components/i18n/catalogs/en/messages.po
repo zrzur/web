@@ -42058,3 +42058,614 @@ msgstr "{count} members"
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
 msgstr "Counted among the first {0} members only."
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: labels.number(limits().members)
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1} members"
+msgstr "{0} of {1} members"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{by} invited you to the team {name}."
+msgstr "{by} invited you to the team {name}."
+
+#. placeholder {0}: request.reason
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application: {0}"
+msgstr "{name} said no to your application: {0}"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application."
+msgstr "{name} said no to your application."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A person can be in up to {0} teams."
+msgstr "A person can be in up to {0} teams."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A question has at most 100 characters."
+msgstr "A question has at most 100 characters."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still or animated picture."
+msgstr "A still or animated picture."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still picture."
+msgstr "A still picture."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "a team"
+msgstr "a team"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A team"
+msgstr "A team"
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team lists at most 5 games."
+msgstr "A team lists at most 5 games."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team name has 2 to 32 characters."
+msgstr "A team name has 2 to 32 characters."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "About the team"
+msgstr "About the team"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Accepted"
+msgstr "Accepted"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Add a game"
+msgstr "Add a game"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "All regions"
+msgstr "All regions"
+
+#: components/i18n/errors.tsx
+msgid "Another team already has this name or tag."
+msgstr "Another team already has this name or tag."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any language"
+msgstr "Any language"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any region"
+msgstr "Any region"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Application sent"
+msgstr "Application sent"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Applications sent"
+msgstr "Applications sent"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Apply to {0}"
+msgstr "Apply to {0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Apply to join"
+msgstr "Apply to join"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "Banner and tag colour with Feather"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Beside your name:"
+msgstr "Beside your name:"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Captain"
+msgstr "Captain"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Champion"
+msgstr "Champion"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "Co-captain"
+
+#. placeholder {0}: labels.number(coCaptains())
+#. placeholder {1}: labels.number(props.limits.cocaptains)
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Co-captains: {0} of {1}."
+msgstr "Co-captains: {0} of {1}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create a team"
+msgstr "Create a team"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create team"
+msgstr "Create team"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Default colour"
+msgstr "Default colour"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband"
+msgstr "Disband"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband the team"
+msgstr "Disband the team"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "Don't show a tag"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "e.g. EA SPORTS FC, Valorant, Chess"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "e.g. We play weekday evenings and need a goalkeeper."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Edit team"
+msgstr "Edit team"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Egypt"
+msgstr "Egypt"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Filter teams"
+msgstr "Filter teams"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Find a team"
+msgstr "Find a team"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Founded"
+msgstr "Founded"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Gulf"
+msgstr "Gulf"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invite players"
+msgstr "Invite players"
+
+#. placeholder {0}: nameOf(by())
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Invited by <0>{0}</0>"
+msgstr "Invited by <0>{0}</0>"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invites sent"
+msgstr "Invites sent"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Invites, applications, and creating a team."
+msgstr "Invites, applications, and creating a team."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "Join or create a team to show its tag."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Leave team"
+msgstr "Leave team"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Levant"
+msgstr "Levant"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "Maghreb"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Make captain"
+msgstr "Make captain"
+
+#: components/i18n/errors.tsx
+msgid "Make someone else captain before you leave."
+msgstr "Make someone else captain before you leave."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches lost"
+msgstr "Matches lost"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches won"
+msgstr "Matches won"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Member"
+msgstr "Member"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Message (optional)"
+msgstr "Message (optional)"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "My teams"
+msgstr "My teams"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Name and tag"
+msgstr "Name and tag"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No applications are waiting."
+msgstr "No applications are waiting."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No members yet."
+msgstr "No members yet."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "No one found. Only people you share a server or a chat with can be found here."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No tag beside your name."
+msgstr "No tag beside your name."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team is recruiting right now."
+msgstr "No team is recruiting right now."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team matches these filters."
+msgstr "No team matches these filters."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No trophies yet."
+msgstr "No trophies yet."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Note for players (optional)"
+msgstr "Note for players (optional)"
+
+#: components/i18n/errors.tsx
+msgid "Only the captain can do this."
+msgstr "Only the captain can do this."
+
+#: components/i18n/errors.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "Only the captain or a co-captain can do this."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Open for applications"
+msgstr "Open for applications"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Open team"
+msgstr "Open team"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Place {value}"
+msgstr "Place {value}"
+
+#: components/app/interface/teams/parts.tsx
+msgid "Press again to confirm"
+msgstr "Press again to confirm"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "Press again: {0} becomes captain"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Recruiting"
+msgstr "Recruiting"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Recruiting now"
+msgstr "Recruiting now"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Refused"
+msgstr "Refused"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "Region"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove {name}"
+msgstr "Remove {name}"
+
+#. placeholder {0}: index + 1
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove question {0}"
+msgstr "Remove question {0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Report team"
+msgstr "Report team"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Role of {0}"
+msgstr "Role of {0}"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Runner-up"
+msgstr "Runner-up"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Say who you are and what you play."
+msgstr "Say who you are and what you play."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Search your friends and people you know"
+msgstr "Search your friends and people you know"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "Show tag"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag"
+msgstr "Tag"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag colour"
+msgstr "Tag colour"
+
+#. placeholder {0}: team()!.name
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team {0}"
+msgstr "Team {0}"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team banner"
+msgstr "Team banner"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team chat"
+msgstr "Team chat"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Team invite"
+msgstr "Team invite"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team name"
+msgstr "Team name"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "Team tag"
+
+#. placeholder {0}: team()!.tag
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "Team tag {0}"
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+#: src/interface/Discover.tsx
+msgid "Teams"
+msgstr "Teams"
+
+#: components/i18n/errors.tsx
+msgid "Teams are off at the moment."
+msgstr "Teams are off at the moment."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "Teams looking for players. Open one to apply."
+
+#: components/app/interface/teams/labels.tsx
+msgid "The description is too long."
+msgstr "The description is too long."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "The tag of one of your teams beside your name, in chats, member lists and your profile."
+
+#: components/i18n/errors.tsx
+msgid "The team chat couldn't be changed."
+msgstr "The team chat couldn't be changed."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team is full."
+msgstr "The team is full."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "The team, its tag and its record are gone for everyone. This can't be undone."
+
+#: components/i18n/errors.tsx
+msgid "There are too many of these."
+msgstr "There are too many of these."
+
+#: components/i18n/errors.tsx
+msgid "There's already a request waiting."
+msgstr "There's already a request waiting."
+
+#: components/i18n/errors.tsx
+msgid "This can't be done right now."
+msgstr "This can't be done right now."
+
+#: components/i18n/errors.tsx
+msgid "This has characters a team can't use."
+msgstr "This has characters a team can't use."
+
+#: components/i18n/errors.tsx
+msgid "This is too long or too short."
+msgstr "This is too long or too short."
+
+#: components/i18n/errors.tsx
+msgid "This name or tag can't be used. Choose another one."
+msgstr "This name or tag can't be used. Choose another one."
+
+#: components/i18n/errors.tsx
+msgid "This needs the captain's Feather."
+msgstr "This needs the captain's Feather."
+
+#: components/i18n/errors.tsx
+msgid "This person isn't in the team."
+msgstr "This person isn't in the team."
+
+#: components/i18n/errors.tsx
+msgid "This request has expired."
+msgstr "This request has expired."
+
+#: components/i18n/errors.tsx
+msgid "This request was already answered."
+msgstr "This request was already answered."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "This team is full: it has {0} members."
+msgstr "This team is full: it has {0} members."
+
+#: components/i18n/errors.tsx
+msgid "This team is full."
+msgstr "This team is full."
+
+#: components/i18n/errors.tsx
+msgid "This team isn't looking for players right now."
+msgstr "This team isn't looking for players right now."
+
+#: components/i18n/errors.tsx
+msgid "This team said no recently. Try again later."
+msgstr "This team said no recently. Try again later."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournament wins"
+msgstr "Tournament wins"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournaments"
+msgstr "Tournaments"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Type the team's name to confirm"
+msgstr "Type the team's name to confirm"
+
+#: components/i18n/errors.tsx
+msgid "Type the team's name to confirm."
+msgstr "Type the team's name to confirm."
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} games."
+msgstr "Up to {0} games."
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "Up to {0} members and {1} co-captains with Feather"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "Up to {0} questions with Feather"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload banner"
+msgstr "Upload banner"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload logo"
+msgstr "Upload logo"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invite"
+msgstr "View invite"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invites"
+msgstr "View invites"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "Waiting"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "What you play, when you play and what you are looking for."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "You become the captain. A person can be in up to {0} teams."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "You can be in up to {0} teams."
+msgstr "You can be in up to {0} teams."
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You have {0} team invites."
+msgstr "You have {0} team invites."
+
+#: components/i18n/errors.tsx
+msgid "You're already in this team."
+msgstr "You're already in this team."
+
+#: components/i18n/errors.tsx
+msgid "You're in as many teams as you can be."
+msgstr "You're in as many teams as you can be."
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "You're not in a team yet. Create one, or find one that is recruiting."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You're now in the team {name}."
+msgstr "You're now in the team {name}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "Your teams"
