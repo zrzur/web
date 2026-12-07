@@ -8697,7 +8697,7 @@ msgstr "آخر فحص <0/>. الإصدار {0}"
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament entry"
 msgid "Checked in"
-msgstr "أكّد حضوره"
+msgstr "الحضور مؤكَّد"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Checkered Ring"

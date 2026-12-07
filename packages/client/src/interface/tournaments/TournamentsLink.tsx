@@ -1,6 +1,5 @@
 import { Show } from "solid-js";
 
-import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -16,8 +15,8 @@ import { tournamentsOn } from "./serverSettings";
 /**
  * "Tournaments" row at the top of a server's channel list, beside Events
  * and the Lobby, only while the server has tournaments turned on. The
- * number counts what is coming up or live; a live tournament lights the
- * dot.
+ * green dot shows while a tournament is live (owner, 2026-12-07: the
+ * number pill beside it read as noise).
  */
 export function TournamentsLink(props: { server: Server }) {
   const { t } = useLingui();
@@ -48,20 +47,12 @@ export function TournamentsLink(props: { server: Server }) {
       >
         <Icon name="trophy" size={20} />
         <Label>{t`Tournaments`}</Label>
-        <Show when={open().length}>
-          <Count
-            data-testid="tournaments-count"
-            data-live={live() ? "" : undefined}
-            aria-label={t`${plural(open().length, {
-              one: "# tournament coming up or live",
-              other: "# tournaments coming up or live",
-            })}`}
-          >
-            <Show when={live()}>
-              <Dot aria-hidden="true" />
-            </Show>
-            {open().length}
-          </Count>
+        <Show when={live()}>
+          <Dot
+            role="img"
+            data-testid="tournaments-live"
+            aria-label={t({ message: "Live", context: "tournament status" })}
+          />
         </Show>
       </Row>
     </Show>
@@ -104,28 +95,11 @@ const Label = styled("span", {
   },
 });
 
-const Count = styled("span", {
-  base: {
-    minWidth: "20px",
-    height: "20px",
-    paddingInline: "8px",
-    borderRadius: "999px",
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "4px",
-    fontSize: "12px",
-    fontWeight: 700,
-    fontVariantNumeric: "tabular-nums",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-primary)",
-  },
-});
-
 const Dot = styled("span", {
   base: {
-    width: "6px",
-    height: "6px",
+    width: "8px",
+    height: "8px",
+    flexShrink: 0,
     borderRadius: "999px",
     background: "var(--z-live)",
   },

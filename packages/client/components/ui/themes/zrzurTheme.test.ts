@@ -114,7 +114,8 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
 
   it("keeps selected rows neutral — violet is not a selected wash", () => {
     const z = tokens(true);
-    expect(z["--z-nav-hover"]).toContain("white");
+    // Night: a navy step between the page and the selected row
+    expect(z["--z-nav-hover"]).toBe("#181A29");
     // a hint of the toolbar's indigo, so the hovered row and its toolbar
     // read as one (owner, 2026-12-06)
     expect(z["--z-message-hover"]).toContain("#A9B0E8");

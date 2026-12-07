@@ -780,7 +780,7 @@ export function EntryPanel(props: {
                     size={40}
                     radius="8px"
                   />
-                  <span>
+                  <CurrentText>
                     <strong>
                       {match().status === "Disputed"
                         ? t`Your match is disputed: a referee decides.`
@@ -797,7 +797,7 @@ export function EntryPanel(props: {
                         </small>
                       )}
                     </Show>
-                  </span>
+                  </CurrentText>
                   <Icon name="caret-right" size={18} />
                 </Current>
               )}
@@ -981,13 +981,6 @@ const Current = styled("button", {
       borderColor: "var(--z-border-strong)",
       background: "var(--z-box-bg)",
     },
-    "& > span": {
-      flex: 1,
-      minWidth: 0,
-      display: "flex",
-      flexDirection: "column",
-      gap: "2px",
-    },
     "& strong": { fontWeight: 650, lineHeight: 1.45 },
     "& small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
     "--z-icon-color": "var(--z-fg-secondary)",
@@ -995,5 +988,16 @@ const Current = styled("button", {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
+  },
+});
+
+// the text beside the game tile; the tile keeps its own size
+const CurrentText = styled("span", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
   },
 });

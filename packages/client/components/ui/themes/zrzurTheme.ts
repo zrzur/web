@@ -52,7 +52,9 @@ export const ZRZUR_UNIFIED_DARK = {
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
-  hover: "#161827",
+  // row hover in the lists: a navy step between the page and the selected
+  // row (owner, 2026-12-07: the white wash read lighter than selected)
+  hover: "#181A29",
   selected: "#1D1F31",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
@@ -791,19 +793,20 @@ export function createZrzurSemanticVariables(
         ? "var(--z-bg-raised)"
         : "var(--z-bg-sidebar)"
       : "var(--z-bg-raised)",
-    // Night: flat, one colour (owner, 2026-12-07: the welcome box's light top
-    // and shadow looked foreign to the page; boxes are a fill and a hairline)
-    "--z-card-bg":
-      dark && !brandShell
+    // Night: two tones of the package, the box step at the top fading
+    // towards the page (owner, 2026-12-07: the blended boxes were the look;
+    // the welcome box was strange only because it had no fill of its own)
+    "--z-card-bg": brandShell
+      ? "linear-gradient(180deg, var(--z-card-solid), color-mix(in srgb, var(--z-card-solid) 30%, var(--z-bg-sidebar)))"
+      : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
     "--z-card-border":
       "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-    // only what floats has a shadow; a box on the page has none in Night
-    "--z-card-lift":
-      dark && !brandShell
-        ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
-        : "none",
+    // a hairline of light on the top edge and a soft shadow under the box
+    "--z-card-lift": dark
+      ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
+      : "none",
     "--z-card-hover-lift": "none",
     // nested tiles inside a card
     "--z-tile-bg": "var(--z-bg-input)",
@@ -857,7 +860,9 @@ export function createZrzurSemanticVariables(
      * actions / focus only, never a purple wash on every active channel.
      */
     "--z-nav-hover": dark
-      ? "color-mix(in srgb, white 6%, transparent)"
+      ? brandShell
+        ? d.hover
+        : "color-mix(in srgb, white 6%, transparent)"
       : "color-mix(in srgb, black 4.5%, transparent)",
     "--z-nav-selected": dark
       ? brandShell
@@ -974,11 +979,9 @@ export function createZrzurSemanticVariables(
     // the dock. An image layer, so the colour tokens stay plain colours.
     // Half as strong since (owner, 2026-12-06: the boxes read too light; a
     // colour test put the menus' top 1.13:1 off the page, now about 1.06)
-    // Night is flat everywhere (2026-12-07): menus, dialogs and the dock too
-    "--z-float-sheen":
-      dark && !brandShell
-        ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
-        : "none",
+    "--z-float-sheen": dark
+      ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
+      : "none",
     "--z-bg-modal": bgChat,
     "--z-bg-input": dark
       ? brandShell
