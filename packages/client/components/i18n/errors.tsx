@@ -643,6 +643,13 @@ export function useError() {
         switch (team.type) {
           case "PlusRequired":
             return t`This needs the captain's Feather.`;
+          // a server's or a team's Wings level (proposal 0007, 0008)
+          case "LevelRequired": {
+            const level = (err as unknown as { level?: number }).level;
+            return typeof level === "number"
+              ? t`This needs Wings level ${level}.`
+              : t`This needs a higher Wings level.`;
+          }
           case "TeamLogoTooLarge":
             return typeof team.max === "number"
               ? t`This picture is too large. A team logo can be at most ${sizeLabel(team.max, i18n().locale)}.`

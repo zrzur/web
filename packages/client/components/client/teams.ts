@@ -72,13 +72,18 @@ export type TeamRecruiting = {
 };
 
 /**
- * What a team may do at the moment: from the captain's Plus (proposal
- * 0008, Limits). The server sends it; `teamLimits` fills the gaps.
+ * What a team may do at the moment: from the Wings its members gave it
+ * (proposal 0008, "paid side is Wings"). The server sends it; `teamLimits`
+ * fills the gaps.
  */
 export type TeamLimits = {
   members: number;
   cocaptains: number;
   questions: number;
+  /** The tag beside its members' names */
+  tag: boolean;
+  /** A badge icon in the tag */
+  badge: boolean;
   banner: boolean;
   tag_colour: boolean;
   animated_logo: boolean;
@@ -97,6 +102,8 @@ export type Team = {
   logo?: TeamFileLike | null;
   banner?: TeamFileLike | null;
   tag_colour?: string | null;
+  /** The badge icon of the tag, one of `TEAM_BADGES` */
+  tag_badge?: string | null;
   description?: string;
   games: string[];
   region?: TeamRegion | string;
@@ -109,19 +116,23 @@ export type Team = {
   updated_at?: string | number;
   /** How many members it has, when the answer carries it */
   member_count?: number;
-  /** Whether the captain has Plus now (paid looks shown) */
+  /** Its Wings level, 0 to 3 */
+  level?: number;
+  /** How many Wings its members gave it */
+  wings?: number;
+  /** Older answers: whether the captain has Plus */
   plus?: boolean;
   limits?: Partial<TeamLimits>;
   /**
-   * What the team may do now, from its captain's plan: `plus`, and the
-   * limits by config key (`team_members`, `team_cocaptains`,
-   * `team_banner`, `team_animated_logo`, `team_questions`, `team_featured`,
-   * `teams_per_user`)
+   * What the team may do now, by config key (`team_members`, `team_tag`,
+   * `team_banner`, `team_tag_colour`, `team_animated_logo`,
+   * `team_questions`, `team_featured`, `team_logo_size`), flat or under
+   * `limits`, with its `level`
    */
-  perks?: { plus?: boolean } & Record<string, unknown>;
+  perks?: { plus?: boolean; level?: number } & Record<string, unknown>;
   /** The team's group chat (only its members get it) */
   chat?: string | null;
-  /** Discover: highlighted in "Recruiting now" (captain's Plus) */
+  /** Discover: highlighted in "Recruiting now" (team level 3) */
   featured?: boolean;
 };
 
@@ -162,6 +173,7 @@ export type TeamDraftBody = {
   logo?: string;
   banner?: string;
   tag_colour?: string;
+  tag_badge?: string;
   recruiting?: Partial<TeamRecruiting>;
   remove?: ("Logo" | "Banner" | "TagColour" | "Description")[];
 };
@@ -184,78 +196,162 @@ export const TEAM_LIMITS = {
   teamsPerUser: 3,
 } as const;
 
-/** Free and Plus values (proposal 0008, Limits); the server's answer wins */
-export const FREE_TEAM_LIMITS: TeamLimits = {
-  members: 10,
-  cocaptains: 1,
-  questions: 1,
-  banner: false,
-  tag_colour: false,
-  animated_logo: false,
-  featured: false,
-};
-export const PLUS_TEAM_LIMITS: TeamLimits = {
-  members: 50,
-  cocaptains: 5,
-  questions: 3,
-  banner: true,
-  tag_colour: true,
-  animated_logo: true,
-  featured: true,
-};
+/** A Wings level and how many Wings reach it */
+export type TeamLevel = { level: number; wings: number };
 
 /**
- * The limits of a team now: what the server sent, else the free or Plus
- * values by whether the captain has Plus (`plus`, or `captainPlus` when the
- * viewer is the captain and knows their own Plus)
+ * The team levels (proposal 0008: the server thresholds, level 1 = 2
+ * Wings, 2 = 7, 3 = 14); the server's `levels` win
  */
-export function teamLimits(
-  team: Pick<Team, "limits" | "plus" | "perks"> | undefined,
-  captainPlus?: boolean,
-): TeamLimits {
-  const perks = team?.perks ?? {};
-  const plus = perks.plus ?? team?.plus ?? captainPlus;
-  const base = plus ? PLUS_TEAM_LIMITS : FREE_TEAM_LIMITS;
-  const count = (key: string) =>
-    typeof perks[key] === "number" ? (perks[key] as number) : undefined;
-  const flag = (key: string) =>
-    typeof perks[key] === "boolean" ? (perks[key] as boolean) : undefined;
-  const banner = flag("team_banner");
-  const read: Partial<TeamLimits> = {
-    members: count("team_members"),
-    cocaptains: count("team_cocaptains"),
-    questions: count("team_questions"),
-    banner,
-    // the banner and the tag colour come together (proposal 0008, Limits)
-    tag_colour: banner,
-    animated_logo: flag("team_animated_logo"),
-    featured: flag("team_featured"),
-    logo_size: count("team_logo_size"),
+export const TEAM_LEVELS: TeamLevel[] = [
+  { level: 1, wings: 2 },
+  { level: 2, wings: 7 },
+  { level: 3, wings: 14 },
+];
+
+/** What a level unlocks, by name */
+export type TeamFeature = Exclude<keyof TeamLimits, "logo_size" | "questions">;
+
+/**
+ * The level that unlocks each look by default (proposal 0008): the tag and
+ * its badge at 1; banner, tag colour, animated logo and the larger roster
+ * at 2; the "Recruiting now" highlight at 3. Config may change them.
+ */
+export const TEAM_FEATURE_LEVEL: Record<TeamFeature, number> = {
+  tag: 1,
+  badge: 1,
+  banner: 2,
+  tag_colour: 2,
+  animated_logo: 2,
+  members: 2,
+  cocaptains: 2,
+  featured: 3,
+};
+
+/** The limits at a level, by the defaults */
+export function teamLevelLimits(level: number): TeamLimits {
+  const at = (feature: TeamFeature) => level >= TEAM_FEATURE_LEVEL[feature];
+  return {
+    members: at("members") ? 50 : 10,
+    cocaptains: at("cocaptains") ? 5 : 1,
+    questions: at("members") ? 3 : 1,
+    tag: at("tag"),
+    badge: at("badge"),
+    banner: at("banner"),
+    tag_colour: at("tag_colour"),
+    animated_logo: at("animated_logo"),
+    featured: at("featured"),
   };
-  const known = Object.fromEntries(
-    Object.entries(read).filter(([, value]) => value !== undefined),
-  ) as Partial<TeamLimits>;
-  return { ...base, ...known, ...(team?.limits ?? {}) };
+}
+
+/** A team with no Wings */
+export const FREE_TEAM_LIMITS: TeamLimits = teamLevelLimits(0);
+/** A team at the top level */
+export const TOP_TEAM_LIMITS: TeamLimits = teamLevelLimits(3);
+
+/** The keys of the server's limits, as `TeamLimits` names them */
+const LIMIT_KEYS: Record<string, keyof TeamLimits> = {
+  team_members: "members",
+  team_cocaptains: "cocaptains",
+  team_questions: "questions",
+  team_tag: "tag",
+  team_tag_badge: "badge",
+  team_banner: "banner",
+  team_tag_colour: "tag_colour",
+  team_animated_logo: "animated_logo",
+  team_featured: "featured",
+  team_logo_size: "logo_size",
+};
+
+/** The server's limits (`{team_tag: true, …}`) by our names */
+export function readTeamLimits(raw: unknown): Partial<TeamLimits> {
+  const source = (raw ?? {}) as Record<string, unknown>;
+  const read: Partial<Record<keyof TeamLimits, unknown>> = {};
+  for (const [key, name] of Object.entries(LIMIT_KEYS)) {
+    const value = source[key];
+    if (typeof value === "number" || typeof value === "boolean")
+      read[name] = value;
+  }
+  // a server that keeps one switch for both looks
+  if (read.tag_colour === undefined && typeof read.banner === "boolean")
+    read.tag_colour = read.banner;
+  if (read.badge === undefined && typeof read.tag === "boolean")
+    read.badge = read.tag;
+  return read as Partial<TeamLimits>;
+}
+
+type PerksSource = Pick<Team, "limits" | "plus" | "perks" | "level">;
+
+/** A team's Wings level, when it is known */
+export function teamLevelOf(team?: PerksSource): number | undefined {
+  if (typeof team?.level === "number") return team.level;
+  if (typeof team?.perks?.level === "number") return team.perks.level;
+  return undefined;
+}
+
+/**
+ * The limits of a team now: what the server sent, else the defaults of its
+ * level. An older answer (no level, the captain's Plus) still reads.
+ */
+export function teamLimits(team?: PerksSource): TeamLimits {
+  const perks = team?.perks ?? {};
+  const level = teamLevelOf(team);
+  const legacyPlus = perks.plus ?? team?.plus;
+  const base =
+    level !== undefined
+      ? teamLevelLimits(level)
+      : legacyPlus
+        ? TOP_TEAM_LIMITS
+        : // an older answer: tags were free, and the server sends a
+          // banner or a colour only while the team may show them
+          {
+            ...FREE_TEAM_LIMITS,
+            tag: true,
+            badge: true,
+            banner: true,
+            tag_colour: true,
+          };
+  const nested =
+    perks.limits && typeof perks.limits === "object" ? perks.limits : perks;
+  return { ...base, ...readTeamLimits(nested), ...(team?.limits ?? {}) };
+}
+
+/**
+ * The level that unlocks a look: from the server's levels when it sent
+ * them (the lowest whose limits allow it), else the default
+ */
+export function unlockLevel(
+  feature: TeamFeature,
+  levels?: { level: number; limits?: Partial<TeamLimits> }[],
+): number {
+  const known = (levels ?? [])
+    .filter((entry) => entry.limits && feature in entry.limits)
+    .sort((a, b) => a.level - b.level);
+  if (known.length) {
+    const first = known.find((entry) => {
+      const value = entry.limits![feature];
+      return value === true || (typeof value === "number" && value > 10);
+    });
+    if (first) return first.level;
+  }
+  return TEAM_FEATURE_LEVEL[feature];
 }
 
 /**
  * The free logo size (proposal 0008, Limits: "at most 1 MB"), used only
- * before a team exists: a new team has no perks yet to say it
+ * before a team exists: a new team has no level yet to say it
  */
 export const FREE_LOGO_SIZE = 1_048_576;
 
 /**
- * The largest logo a captain may pick, in bytes; undefined when nothing
- * is known (the server still checks). A team's own `team_logo_size` wins;
- * a team being created without Plus takes the free size.
+ * The largest logo that may be picked, in bytes; undefined when nothing is
+ * known (the server still checks). A team's own `team_logo_size` wins; a
+ * team being created takes the free size.
  */
-export function logoLimit(
-  team: Pick<Team, "limits" | "plus" | "perks"> | undefined,
-  captainPlus?: boolean,
-): number | undefined {
-  const size = teamLimits(team, captainPlus).logo_size;
+export function logoLimit(team?: PerksSource): number | undefined {
+  const size = teamLimits(team).logo_size;
   if (size !== undefined) return size > 0 ? size : undefined;
-  return !team && !captainPlus ? FREE_LOGO_SIZE : undefined;
+  return !team ? FREE_LOGO_SIZE : undefined;
 }
 
 /** Whether a picked logo is too large for the limit */
@@ -279,27 +375,28 @@ export function sizeLabel(bytes: number, locale?: string) {
 }
 
 /**
- * `TeamLogoTooLarge {max, plus_max?}`: the server refused the logo;
- * `plusMax` is set when Plus would allow a larger one (0 = no limit)
+ * `TeamLogoTooLarge {max, level_max?}`: the server refused the logo;
+ * `higherMax` is set when a higher team level would allow a larger one
+ * (0 = no limit), `level` the level that would
  */
 export function logoRefusal(
   error: unknown,
-): { max?: number; plusMax?: number } | undefined {
+): { max?: number; higherMax?: number; level?: number } | undefined {
   const value = error as {
     type?: string;
     max?: unknown;
+    level_max?: unknown;
     plus_max?: unknown;
+    level?: unknown;
   } | null;
   if (value?.type !== "TeamLogoTooLarge") return undefined;
+  const higher = value.level_max ?? value.plus_max;
   return {
     max: typeof value.max === "number" ? value.max : undefined,
-    plusMax: typeof value.plus_max === "number" ? value.plus_max : undefined,
+    higherMax: typeof higher === "number" ? higher : undefined,
+    level: typeof value.level === "number" ? value.level : undefined,
   };
 }
-
-/** Whether the captain's Plus counts for the team now */
-export const teamHasPlus = (team?: Pick<Team, "perks" | "plus">) =>
-  !!(team?.perks?.plus ?? team?.plus);
 
 /** Letters A–Z, Arabic letters and digits; 2 to 4 of them */
 export const TAG_PATTERN = /^[A-Z0-9ء-ي٠-٩]{2,4}$/u;
@@ -396,6 +493,128 @@ export function sortMembers<
   );
 }
 
+/**
+ * The badge icons a tag may carry (a fixed set, as Discord's server tags):
+ * the server keeps the name, `TeamBadge` draws it
+ */
+export const TEAM_BADGES = [
+  "shield",
+  "sword",
+  "crown",
+  "star",
+  "flame",
+  "bolt",
+  "skull",
+  "heart",
+  "leaf",
+  "moon",
+  "gem",
+  "feather",
+] as const;
+export type TeamBadgeName = (typeof TEAM_BADGES)[number];
+
+/** A badge the client can draw, else the default one */
+export const teamBadgeOf = (value?: string | null): TeamBadgeName =>
+  (TEAM_BADGES as readonly string[]).includes(value ?? "")
+    ? (value as TeamBadgeName)
+    : "shield";
+
+/**
+ * Calm tones for a team without a colour of its own: picked by its id, so
+ * a team keeps the same one everywhere. All carry white text.
+ */
+export const TEAM_TONES = [
+  "#c2185b",
+  "#6d4fd8",
+  "#1f6fd1",
+  "#0f8a7e",
+  "#c25a12",
+  "#a23aa8",
+  "#2f7d3d",
+  "#b4342d",
+];
+
+const hash = (value: string) => {
+  let h = 0;
+  for (const char of value) h = (h * 31 + char.codePointAt(0)!) >>> 0;
+  return h;
+};
+
+/** `#rrggbb`, or nothing */
+export const isHexColour = (value?: string | null): value is string =>
+  !!value && /^#[0-9a-f]{6}$/i.test(value);
+
+/**
+ * A team's colour: its tag colour while its level allows one, else its own
+ * tone from `TEAM_TONES`
+ */
+export function teamColour(
+  team: { _id?: string; name?: string; tag_colour?: string | null },
+  colourAllowed = true,
+): string {
+  if (colourAllowed && isHexColour(team.tag_colour)) return team.tag_colour;
+  return TEAM_TONES[hash(team._id || team.name || "") % TEAM_TONES.length];
+}
+
+/** One or two letters for a team without a logo */
+export function teamMonogram(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  const first = (word: string) => [...word][0] ?? "";
+  if (!words.length) return "?";
+  const letters =
+    words.length > 1 ? first(words[0]) + first(words[1]) : first(words[0]);
+  return letters.toLocaleUpperCase();
+}
+
+/** One level as `GET /teams/<t>/perks` lists it */
+export type TeamLevelInfo = TeamLevel & { limits: Partial<TeamLimits> };
+
+/**
+ * A team's Wings (`GET /teams/<t>/perks`): its level, its Wings, what it
+ * may do now and what every level unlocks
+ */
+export type TeamPerks = {
+  level: number;
+  wings: number;
+  limits: Partial<TeamLimits>;
+  levels: TeamLevelInfo[];
+  /** Wings you gave it, when the answer says */
+  mine?: number;
+};
+
+/** Read the perks answer leniently (names as the server's perks) */
+export function readTeamPerks(answer: unknown): TeamPerks {
+  const raw = (answer ?? {}) as Record<string, unknown>;
+  const num = (...values: unknown[]) =>
+    values.find((value): value is number => typeof value === "number");
+  const supercharge = (raw.supercharge ?? {}) as Record<string, unknown>;
+  const levels = (Array.isArray(raw.levels) ? raw.levels : [])
+    .map((entry: Record<string, unknown>) => ({
+      level: num(entry.level) ?? 0,
+      wings: num(entry.wings, entry.supercharges, entry.count) ?? 0,
+      limits: readTeamLimits(entry.limits ?? entry.perks ?? entry),
+    }))
+    .filter((entry) => entry.level > 0)
+    .sort((a, b) => a.level - b.level);
+  return {
+    level: num(raw.level, supercharge.level) ?? 0,
+    wings: num(raw.wings, raw.count, raw.supercharges, supercharge.count) ?? 0,
+    limits: readTeamLimits(raw.limits ?? raw),
+    levels: levels.length
+      ? levels
+      : TEAM_LEVELS.map((entry) => ({
+          ...entry,
+          limits: teamLevelLimits(entry.level),
+        })),
+    mine: num(raw.mine, raw.my_wings),
+  };
+}
+
+/** The next level and the Wings it needs (undefined at the top) */
+export function nextTeamLevel(perks: Pick<TeamPerks, "wings" | "levels">) {
+  return perks.levels.find((entry) => entry.wings > perks.wings);
+}
+
 type Raw = Record<string, unknown>;
 
 /** A list, whether the server sends it bare or inside an object */
@@ -481,6 +700,25 @@ function keepUsers(client: Client, answer: unknown) {
   }
 }
 
+/** What the app says when you answered a request here (TeamInviteNotices) */
+export const TEAM_REQUEST_ANSWERED = "zrzur:team-request-answered";
+
+/** Tell the page a request was answered here, without waiting for the gateway */
+const answered =
+  (request: string, status: TeamRequestStatus) =>
+  <T>(value: T): T => {
+    try {
+      globalThis.dispatchEvent?.(
+        new CustomEvent(TEAM_REQUEST_ANSWERED, {
+          detail: { id: request, status },
+        }),
+      );
+    } catch {
+      // no window (tests of the routes alone)
+    }
+    return value;
+  };
+
 /** Every route of the feature, for one client */
 export function teamApi(client: Client) {
   const call = <T>(
@@ -496,13 +734,14 @@ export function teamApi(client: Client) {
      * (recruiting, the paid looks) follows as a change to it
      */
     create: async (body: TeamDraftBody) => {
-      const { recruiting, banner, tag_colour, ...first } = body;
+      const { recruiting, banner, tag_colour, tag_badge, ...first } = body;
       delete first.remove;
       const team = teamOf(await call("post", "/teams", first));
       const rest: TeamDraftBody = {};
       if (recruiting) rest.recruiting = recruiting;
       if (banner) rest.banner = banner;
       if (tag_colour) rest.tag_colour = tag_colour;
+      if (tag_badge) rest.tag_badge = tag_badge;
       return Object.keys(rest).length
         ? teamOf(await call("patch", one(team._id), rest))
         : team;
@@ -517,6 +756,10 @@ export function teamApi(client: Client) {
     /** Captain only; the team's name confirms it */
     disband: (team: string, name: string) =>
       call("delete", one(team), { name }),
+
+    /** Its Wings: level, Wings, and what every level unlocks */
+    perks: async (team: string) =>
+      readTeamPerks(await call("get", `${one(team)}/perks`)),
 
     members: async (team: string) => {
       const answer = await call("get", `${one(team)}/members`);
@@ -582,13 +825,19 @@ export function teamApi(client: Client) {
     },
     /** Accept an invite to you */
     acceptInvite: (request: string) =>
-      call("post", `/team-requests/${enc(request)}/accept`),
+      call("post", `/team-requests/${enc(request)}/accept`).then(
+        answered(request, "Accepted"),
+      ),
     /** Decline an invite to you (the team cannot invite again for 7 days) */
     decline: (request: string) =>
-      call("post", `/team-requests/${enc(request)}/decline`),
+      call("post", `/team-requests/${enc(request)}/decline`).then(
+        answered(request, "Refused"),
+      ),
     /** Take back your application (or, recruiting, an invite you sent) */
     withdraw: (request: string) =>
-      call("delete", `/team-requests/${enc(request)}`),
+      call("delete", `/team-requests/${enc(request)}`).then(
+        answered(request, "Withdrawn"),
+      ),
 
     /** The tag beside your name: a team you are in, or none */
     setShownTeam: (team: string | null) =>

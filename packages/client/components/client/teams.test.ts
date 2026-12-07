@@ -3,29 +3,75 @@ import { describe, expect, it } from "vitest";
 import {
   FREE_LOGO_SIZE,
   FREE_TEAM_LIMITS,
-  PLUS_TEAM_LIMITS,
   TAG_PATTERN,
+  TEAM_LEVELS,
+  TOP_TEAM_LIMITS,
   canRecruit,
   canRemove,
   logoLimit,
   logoRefusal,
   logoTooLarge,
   memberOf,
+  nextTeamLevel,
   normaliseTag,
+  readTeamPerks,
   sizeLabel,
   sortMembers,
+  teamBadgeOf,
+  teamColour,
   teamDraftProblems,
   teamLimits,
+  teamMonogram,
   teamOf,
+  unlockLevel,
 } from "./teams";
 
 describe("team limits", () => {
-  it("are the free ones without Plus and the Plus ones with it", () => {
-    expect(teamLimits(undefined)).toEqual(FREE_TEAM_LIMITS);
-    expect(teamLimits({ plus: true })).toEqual(PLUS_TEAM_LIMITS);
-    expect(teamLimits(undefined, true)).toEqual(PLUS_TEAM_LIMITS);
+  it("follow the team's Wings level", () => {
+    expect(teamLimits({ level: 0 })).toEqual(FREE_TEAM_LIMITS);
+    expect(teamLimits({ level: 3 })).toEqual(TOP_TEAM_LIMITS);
     expect(FREE_TEAM_LIMITS.members).toBe(10);
-    expect(PLUS_TEAM_LIMITS.members).toBe(50);
+    expect(TOP_TEAM_LIMITS.members).toBe(50);
+    // the tag and its badge at 1; banner, colour, animated logo at 2
+    const one = teamLimits({ level: 1 });
+    expect([one.tag, one.badge, one.banner, one.tag_colour]).toEqual([
+      true,
+      true,
+      false,
+      false,
+    ]);
+    const two = teamLimits({ level: 2 });
+    expect([
+      two.banner,
+      two.tag_colour,
+      two.animated_logo,
+      two.featured,
+    ]).toEqual([true, true, true, false]);
+    expect(teamLimits({ level: 3 }).featured).toBe(true);
+    expect(TEAM_LEVELS.map((entry) => entry.wings)).toEqual([2, 7, 14]);
+  });
+
+  it("read the server's perks, flat or under limits", () => {
+    expect(teamLimits({ perks: { level: 0, team_tag: true } }).tag).toBe(true);
+    expect(
+      teamLimits({ perks: { level: 3, limits: { team_banner: false } } })
+        .banner,
+    ).toBe(false);
+    // an older answer (the captain's Plus, no level) keeps tags
+    expect(teamLimits(undefined).tag).toBe(true);
+    expect(teamLimits({ plus: true })).toEqual(TOP_TEAM_LIMITS);
+  });
+
+  it("name the level that unlocks a look", () => {
+    expect(unlockLevel("tag")).toBe(1);
+    expect(unlockLevel("banner")).toBe(2);
+    expect(unlockLevel("featured")).toBe(3);
+    expect(
+      unlockLevel("banner", [
+        { level: 1, limits: { banner: true } },
+        { level: 2, limits: { banner: true } },
+      ]),
+    ).toBe(1);
   });
 
   it("take what the server sent first", () => {
@@ -129,15 +175,14 @@ describe("logo size (team_logo_size)", () => {
       2_500_000,
     );
     expect(logoLimit({ perks: { team_logo_size: 1_048_576 } })).toBe(1_048_576);
-    expect(logoLimit({ perks: { plus: true, team_logo_size: 0 } })).toBe(
+    expect(logoLimit({ perks: { level: 3, team_logo_size: 0 } })).toBe(
       undefined,
     );
   });
 
-  it("takes the free 1 MB only for a new team without Plus", () => {
+  it("takes the free 1 MB only for a new team", () => {
     expect(FREE_LOGO_SIZE).toBe(1_048_576);
     expect(logoLimit(undefined)).toBe(FREE_LOGO_SIZE);
-    expect(logoLimit(undefined, true)).toBeUndefined();
     // an older server that does not send it: as before, no client check
     expect(logoLimit({ plus: false })).toBeUndefined();
   });
@@ -163,11 +208,65 @@ describe("logo size (team_logo_size)", () => {
         max: 1_048_576,
         plus_max: 2_500_000,
       }),
-    ).toEqual({ max: 1_048_576, plusMax: 2_500_000 });
+    ).toEqual({ max: 1_048_576, higherMax: 2_500_000, level: undefined });
+    expect(
+      logoRefusal({ type: "TeamLogoTooLarge", max: 5, level_max: 9, level: 2 }),
+    ).toEqual({ max: 5, higherMax: 9, level: 2 });
     expect(logoRefusal({ type: "TeamLogoTooLarge", max: 5 })).toEqual({
       max: 5,
-      plusMax: undefined,
+      higherMax: undefined,
+      level: undefined,
     });
     expect(logoRefusal({ type: "PlusRequired" })).toBeUndefined();
+  });
+});
+
+describe("team Wings (GET /teams/<t>/perks)", () => {
+  it("reads the level, the Wings and every level", () => {
+    const perks = readTeamPerks({
+      level: 1,
+      wings: 3,
+      limits: { team_tag: true, team_banner: false },
+      levels: [
+        { level: 2, wings: 7, limits: { team_banner: true } },
+        { level: 1, wings: 2, limits: { team_tag: true } },
+      ],
+    });
+    expect(perks.level).toBe(1);
+    expect(perks.wings).toBe(3);
+    expect(perks.limits.tag).toBe(true);
+    expect(perks.limits.banner).toBe(false);
+    expect(perks.levels.map((entry) => entry.level)).toEqual([1, 2]);
+    expect(nextTeamLevel(perks)?.level).toBe(2);
+  });
+
+  it("falls back to the default levels", () => {
+    const perks = readTeamPerks({ supercharge: { count: 14, level: 3 } });
+    expect(perks.wings).toBe(14);
+    expect(perks.levels.map((entry) => entry.wings)).toEqual([2, 7, 14]);
+    expect(nextTeamLevel(perks)).toBeUndefined();
+  });
+});
+
+describe("team looks", () => {
+  it("keeps a team's colour, or gives it its own tone", () => {
+    expect(teamColour({ _id: "T", tag_colour: "#112233" })).toBe("#112233");
+    expect(teamColour({ _id: "T", tag_colour: "#112233" }, false)).not.toBe(
+      "#112233",
+    );
+    expect(teamColour({ _id: "T" })).toBe(teamColour({ _id: "T" }));
+  });
+
+  it("draws a monogram from the name", () => {
+    expect(teamMonogram("night owls")).toBe("NO");
+    expect(teamMonogram("Zrzur")).toBe("Z");
+    expect(teamMonogram("صقور الشام")).toBe("صا");
+    expect(teamMonogram("  ")).toBe("?");
+  });
+
+  it("knows its badges", () => {
+    expect(teamBadgeOf("crown")).toBe("crown");
+    expect(teamBadgeOf("nope")).toBe("shield");
+    expect(teamBadgeOf(null)).toBe("shield");
   });
 });
