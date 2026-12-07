@@ -42678,3 +42678,71 @@ msgstr "zrzur.cc/{0} 已被占用。请选择其他名称。"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} 胜 · {1} 负"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "等级 3 可达 {0}"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Final standings"
+msgstr "最终排名"
+
+#. placeholder {0}: hours() ?? 0
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
+msgstr "免费服务器每次最多直播 {0, plural, other {# 小时}}；等级 3 不限时长。"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "等级 3 会保留全部内容。"
+
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "MVP：<0>{0}</0>"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "此锦标赛未保留排名。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "直播中"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "免费方案会将锦标赛的完整记录（对局、日志和投票）保留 {0, plural, other {# 天}}。摘要、最终排名和奖杯会一直保留。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "重新开启直播"
+
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "解说房间的屏幕共享：最高 {0}"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "直播将在 {0, plural, other {# 分钟}}后结束。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "直播已结束"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "此锦标赛的完整记录（对局、日志和投票）已不再保留。摘要、最终排名和奖杯会一直保留。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Time left:"
+msgstr "剩余时间："

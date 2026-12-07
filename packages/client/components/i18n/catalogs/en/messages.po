@@ -44118,3 +44118,71 @@ msgstr "Your vote"
 #: components/i18n/errors.tsx
 msgid "The commentary room is full. Try again in a moment."
 msgstr "The commentary room is full. Try again in a moment."
+
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} W · {1} L"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "{0} with Level 3"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Final standings"
+msgstr "Final standings"
+
+#. placeholder {0}: hours() ?? 0
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
+msgstr "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} at a time; Level 3 has no limit."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "Level 3 keeps everything."
+
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "MVP: <0>{0}</0>"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "No standings were kept for this tournament."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "On air"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "Reopen the broadcast"
+
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "Screen share in the commentary room: up to {0}"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "The broadcast ended"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Time left:"
+msgstr "Time left:"

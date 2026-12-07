@@ -19,10 +19,12 @@ import { useState } from "@revolt/state";
 import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
 import { useTournamentLabels } from "./labels";
 import { Box, Facts, Note, StatusChip } from "./parts";
 import {
+  type Participant,
   type PublicTournament,
   fileUrl,
   publicCalendarPath,
@@ -210,17 +212,32 @@ export function PublicTournamentPage() {
                 </Line>
               </Box>
 
-              <Box>
-                <h2>
-                  <Trans>Bracket</Trans>
-                </h2>
-                <Bracket
-                  tournament={value().tournament}
-                  matches={value().matches}
-                  standings={value().standings}
-                  name={name}
-                />
-              </Box>
+              {/* an archived tournament (proposal 0007) kept its standings,
+                  not its matches */}
+              <Show
+                when={!value().tournament.archived}
+                fallback={
+                  <ArchivedStandings
+                    tournament={{ ...value().tournament, mvp: undefined }}
+                    participants={value().entries as unknown as Participant[]}
+                    standings={value().standings ?? []}
+                    name={name}
+                    userName={() => ""}
+                  />
+                }
+              >
+                <Box>
+                  <h2>
+                    <Trans>Bracket</Trans>
+                  </h2>
+                  <Bracket
+                    tournament={value().tournament}
+                    matches={value().matches}
+                    standings={value().standings}
+                    name={name}
+                  />
+                </Box>
+              </Show>
 
               <Row>
                 <Show

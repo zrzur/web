@@ -1,4 +1,4 @@
-import type { Match } from "./tournamentApi";
+import type { Match, Participant, ServerStanding } from "./tournamentApi";
 
 /**
  * A league table (round robin, or one group of groups → knockout), worked
@@ -133,4 +133,62 @@ export function signed(value: number): string {
   if (value > 0) return `+${value}`;
   if (value < 0) return `−${Math.abs(value)}`;
   return "0";
+}
+
+/** One row of an archived tournament's final standings */
+export type FinalRow = {
+  participant: string;
+  /** 1 for the champion; undefined when the place is no longer known */
+  place?: number;
+  won?: number;
+  lost?: number;
+};
+
+/**
+ * The final standings of an archived tournament (proposal 0007: the free
+ * plan keeps the summary, standings and trophies, not the matches). The
+ * server's table wins when it still sent one (league, groups); otherwise
+ * the champion comes first and everyone else who played follows, by seed,
+ * then name, with no place (it was decided in the matches that are gone).
+ */
+export function finalStandings(
+  champion: string | null | undefined,
+  participants: Participant[],
+  table: ServerStanding[][],
+  names: (participant: string) => string = (p) => p,
+): FinalRow[] {
+  const flat = table.flat();
+  if (flat.length) {
+    const rows = [...flat].sort(
+      (a, b) =>
+        Number(b.participant === champion) -
+          Number(a.participant === champion) ||
+        b.wins - a.wins ||
+        b.score_for - b.score_against - (a.score_for - a.score_against) ||
+        names(a.participant).localeCompare(names(b.participant)),
+    );
+    return rows.map((row, index) => ({
+      participant: row.participant,
+      place: index + 1,
+      won: row.wins,
+      lost: row.losses,
+    }));
+  }
+  const played = participants.filter(
+    (p) =>
+      p._id !== champion &&
+      !["Pending", "Waitlisted", "Withdrawn"].includes(p.status),
+  );
+  played.sort(
+    (a, b) =>
+      Number(a.status === "Disqualified") -
+        Number(b.status === "Disqualified") ||
+      (a.seed ?? Number.MAX_SAFE_INTEGER) -
+        (b.seed ?? Number.MAX_SAFE_INTEGER) ||
+      names(a._id).localeCompare(names(b._id)),
+  );
+  return [
+    ...(champion ? [{ participant: champion, place: 1 }] : []),
+    ...played.map((p) => ({ participant: p._id })),
+  ];
 }

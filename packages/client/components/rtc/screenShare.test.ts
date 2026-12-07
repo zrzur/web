@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   applyQuality,
+  capShareLimits,
   captureOptions,
   clampDisplayMediaOptions,
   isCaptureBlocked,
@@ -15,6 +16,7 @@ import {
   screenShareQualities,
   senderLiveStats,
   setDisplayMediaCap,
+  shareCapOf,
   watchRetiredCodecs,
 } from "./screenShare";
 
@@ -430,5 +432,48 @@ describe("a quality turned to the shared screen's shape", () => {
   it("the source's own size, or no size known, is left alone", () => {
     expect(orientToFrame(0, 0, { width: 332, height: 720 })).toEqual([0, 0]);
     expect(orientToFrame(1280, 720)).toEqual([1280, 720]);
+  });
+});
+
+describe("commentary room share cap (proposal 0007)", () => {
+  it("reads screen_quality of the join answer, and nothing else", () => {
+    expect(shareCapOf({ url: "u", token: "t", screen_quality: 720 })).toBe(720);
+    expect(shareCapOf({ screen_quality: 1080 })).toBe(1080);
+    expect(shareCapOf({ screen_quality: 480 })).toBeUndefined();
+    expect(shareCapOf({ url: "u", token: "t" })).toBeUndefined();
+    expect(shareCapOf(undefined)).toBeUndefined();
+  });
+
+  it("720 publishes 1280x720 at 30 FPS at most, whatever the plan allows", () => {
+    const limits = capShareLimits({ resolution: [0, 0], framerate: 120 }, 720);
+    expect(limits).toEqual({ resolution: [1280, 720], framerate: 30 });
+    const qualities = screenShareQualities(limits);
+    expect(Object.keys(qualities)).toEqual(["720p30"]);
+    expect(qualities["720p30"]!.encoding.maxFramerate).toBe(30);
+  });
+
+  it("1080 publishes 1920x1080 at 60 FPS at most", () => {
+    const limits = capShareLimits(
+      { resolution: [3840, 2160], framerate: 120 },
+      1080,
+    );
+    expect(limits).toEqual({ resolution: [1920, 1080], framerate: 60 });
+    expect(Object.keys(screenShareQualities(limits))).toEqual([
+      "720p30",
+      "1080p30",
+      "1080p60",
+    ]);
+    // a 120 FPS choice falls to the room's 60
+    expect(resolveQuality(screenShareQualities(limits), "1080p120").name).toBe(
+      "1080p60",
+    );
+  });
+
+  it("never raises a plan below the cap, and leaves other calls alone", () => {
+    expect(
+      capShareLimits({ resolution: [1280, 720], framerate: 30 }, 1080),
+    ).toEqual({ resolution: [1280, 720], framerate: 30 });
+    const plan = { resolution: [0, 0] as [number, number], framerate: 60 };
+    expect(capShareLimits(plan, undefined)).toBe(plan);
   });
 });

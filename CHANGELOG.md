@@ -19,6 +19,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - An MVP vote after the final; the most valuable player gets a star on their profile.
 - Substitutes: up to two per team, swapped in by the captain between matches.
 - Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
+- Commentary room limits by server level: a commentator's screen share is sent at 720p 30 FPS on free servers and up to 1080p 60 FPS on Level 3; the room shows how long it has been on air and, on a free server, the time left, a calm notice ten minutes before the close, and "The broadcast ended" with a reopen button for organisers, referees and commentators. Finished free tournaments past their history days keep the summary, final standings, champion and trophies.
 
 ## [26.4.0] - 2026-12-06
 

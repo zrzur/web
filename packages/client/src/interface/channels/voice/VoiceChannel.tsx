@@ -24,6 +24,7 @@ import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import { Avatar, Header } from "@revolt/ui";
 import { VoiceChannelCallCardMount } from "@revolt/ui/components/features/voice/callCard/VoiceCallCard";
+import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ChannelHeader } from "../ChannelHeader";
@@ -31,6 +32,16 @@ import { ChannelPageProps } from "../ChannelPage";
 import { pullCallDown } from "./callPull";
 import "./phoneCall.css";
 import { VoiceRoomChat } from "./VoiceRoomChat";
+
+// a tournament's commentary room: on air, time left, the close (proposal
+// 0007); loaded with the first server voice room, not with the app
+const CommentaryStrip = lazyRetry(
+  () =>
+    import("../../tournaments/CommentaryRoom").then((m) => ({
+      default: m.CommentaryStrip,
+    })),
+  () => null,
+);
 
 /**
  * Server voice channel: the call, and the room's chat beside it (proposal
@@ -134,6 +145,9 @@ export function VoiceChannel(props: ChannelPageProps) {
           }
         >
           <CallTop {...props} onChat={() => setChatOpen(true)} />
+        </Show>
+        <Show when={props.channel.serverId}>
+          <CommentaryStrip channel={props.channel} />
         </Show>
         <Row>
           <Show when={!chatFull()}>

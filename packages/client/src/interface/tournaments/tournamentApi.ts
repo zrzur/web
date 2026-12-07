@@ -131,6 +131,12 @@ export type Tournament = {
   /** The most valuable player, once the vote closed */
   mvp?: string | null;
   mvp_closed?: boolean;
+  /**
+   * A finished tournament past the free plan's history days (proposal 0007):
+   * only the summary, standings, champion and trophies are kept. Sent only
+   * when true.
+   */
+  archived?: boolean;
 };
 
 /** A question asked at registration (`id` stays, the label can change) */
@@ -167,6 +173,10 @@ export type TournamentCommentary = {
   match?: string | null;
   /** The voice room, once Zrzur made it */
   channel?: string | null;
+  /** When the current broadcast went on air (the free time limit counts from here) */
+  on_air_since?: Stamp | null;
+  /** Set when the time limit closed the room; cleared when it is reopened */
+  closed_at?: Stamp | null;
 };
 
 export type Participant = {
@@ -578,6 +588,12 @@ export function tournamentApi(client: Client) {
       call<Match>("post", `${one(server, t)}/matches/${id(m)}/stream`, {
         url: url.trim() ? url.trim() : null,
       }),
+    /**
+     * Put a commentary room the time limit closed back on air (organisers,
+     * referees and the commentators); `on_air_since` starts again
+     */
+    commentaryOpen: (server: string, t: string) =>
+      call<Tournament>("post", `${one(server, t)}/commentary/open`),
     /** Point the commentary room at another match (organiser or commentator) */
     commentaryMatch: (server: string, t: string, match: string) =>
       call<Tournament>("post", `${one(server, t)}/commentary/match`, { match }),
