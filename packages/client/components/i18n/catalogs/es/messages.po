@@ -451,7 +451,6 @@ msgstr "{0} al día de media"
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} a month, renews automatically until you cancel. Cancel any time in Settings, Subscriptions."
 msgstr "{0} al mes, se renueva automáticamente hasta que canceles. Cancela cuando quieras en Ajustes, Suscripciones."
 
@@ -1356,7 +1355,6 @@ msgstr "Se retirará el aislamiento de {0} y podrá volver a interactuar con el 
 #. placeholder {0}: price()
 #: components/modal/modals/PlusCheckout.tsx
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0}/month"
 msgstr "{0}/mes"
 
@@ -2643,6 +2641,10 @@ msgstr "un equipo"
 #: components/app/interface/teams/MyTeams.tsx
 msgid "A team"
 msgstr "Un equipo"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "Un equipo recibe Plumas que ya tienes: Plus incluye una gratis, y puedes mover una aquí desde un servidor."
 
 #: components/app/interface/teams/labels.tsx
 msgid "A team lists at most 5 games."
@@ -5898,6 +5900,11 @@ msgstr "Responsable de facturación"
 msgid "Bio"
 msgstr "Bio"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "Pájaro"
+
 #: src/interface/developers/docs/Directives.tsx
 msgid "Bit"
 msgstr "Bit"
@@ -9105,6 +9112,11 @@ msgstr "Se ha demostrado el control del sitio web o dominio oficial"
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "El control del servidor (gestionar el servidor, sus roles y permisos) no se copia. Lo activas tú en Roles para: {0}"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "Mando"
+
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
 msgid "Conversations"
@@ -11484,6 +11496,11 @@ msgstr "Arrastra para reordenar. Los roles más arriba en la lista tienen más r
 msgid "Drag to resize. Enter folds the call."
 msgstr "Arrastra para cambiar el tamaño. Enter pliega la llamada."
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "Dragón"
+
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Draw around the circle"
 msgstr "Dibuja alrededor del círculo"
@@ -12786,6 +12803,11 @@ msgstr "Funciones falsas"
 msgid "Fake giveaway"
 msgstr "Sorteo falso"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "Halcón"
+
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Falling stars"
 #~ msgstr "Estrellas fugaces"
@@ -12808,9 +12830,9 @@ msgid "Feather"
 msgstr "Plus"
 
 #: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Feather"
-msgstr "Pluma"
+#~ msgctxt "team badge"
+#~ msgid "Feather"
+#~ msgstr "Pluma"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -14119,6 +14141,11 @@ msgstr "Descarga Zrzur para Android y sigue en contacto con tus amigos estés do
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Ghana"
 #~ msgstr "Ghana"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "Fantasma"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Ghost Pals"
@@ -17617,6 +17644,11 @@ msgstr "Enlaces que dio"
 msgid "Links to at least 5 original works from the last 90 days, one per line"
 msgstr "Enlaces a al menos 5 obras originales de los últimos 90 días, uno por línea"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "León"
+
 #: src/interface/admin/discoverView.tsx
 msgid "List it"
 msgstr "Publicarlo"
@@ -19649,6 +19681,11 @@ msgstr "Más votos"
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "El movimiento está reducido, así que la vista previa muestra un breve desvanecimiento."
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "Montaña"
+
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Move"
 msgstr "Mover"
@@ -19733,6 +19770,7 @@ msgid "Move up"
 msgstr "Subir"
 
 #: components/modal/modals/MoveSupercharge.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Move wing"
 msgstr "Mover pluma"
 
@@ -25563,7 +25601,6 @@ msgid "Purchases aren't available right now."
 msgstr "Las compras no están disponibles ahora mismo."
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Purchases aren't open yet."
 msgstr "Las compras aún no están abiertas."
 
@@ -27684,6 +27721,11 @@ msgstr "Subir"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Rising Jellies"
 #~ msgstr "Medusas que suben"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "Cohete"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
@@ -31752,6 +31794,11 @@ msgstr "Sugerir valores mientras se escribe (responde tu bot)"
 msgid "Suicide"
 msgstr "Suicidio"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "Sol"
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Sun rays"
@@ -32318,6 +32365,11 @@ msgstr "Tarek"
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "Target"
 msgstr "Destino"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "Diana"
 
 #: components/app/interface/safety/labels.tsx
 msgid "Targeted at me or someone else"
@@ -35996,6 +36048,11 @@ msgstr "Prueba las funciones de Zrzur antes que nadie."
 #~ msgid "Trinidad and Tobago"
 #~ msgstr "Trinidad y Tobago"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "Trofeo"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Tropical Leaves"
 #~ msgstr "Hojas tropicales"
@@ -38033,6 +38090,11 @@ msgstr "Viendo {name}"
 #~ msgid "Waterwheel"
 #~ msgstr "Noria"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "Ola"
+
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Wave lines"
 #~ msgstr "Líneas onduladas"
@@ -39338,6 +39400,11 @@ msgstr "Sin Plumas"
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Without the desktop app, Steam can still show what you play: turn on “Show what you play on Steam”."
 msgstr "Sin la app de escritorio, Steam puede seguir mostrando a qué juegas: activa «Mostrar a qué juegas en Steam»."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "Lobo"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Won a tournament or came first in the games bot."

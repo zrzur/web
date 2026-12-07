@@ -39,7 +39,6 @@
   ],
   "Co-captains": ["نواب القائد", "Co-Kapitäne"],
   "team badge::Crown": ["تاج", "Krone"],
-  "team badge::Feather": ["ريشة", "Feder"],
   "Featured teams": ["فرق مميّزة", "Empfohlene Teams"],
   "team badge::Flame": ["لهب", "Flamme"],
   "Follows an official appointment (a team rank)": [
@@ -186,5 +185,22 @@
     "رتبتك لا تسمح بمنحه",
     "Dein Rang darf es nicht vergeben"
   ],
-  "Your tag": ["وسمك", "Dein Kürzel"]
+  "Your tag": ["وسمك", "Dein Kürzel"],
+  "team badge::Dragon": ["تنين", "Drache"],
+  "team badge::Wolf": ["ذئب", "Wolf"],
+  "team badge::Falcon": ["صقر", "Falke"],
+  "team badge::Lion": ["أسد", "Löwe"],
+  "team badge::Bird": ["طائر", "Vogel"],
+  "team badge::Trophy": ["كأس", "Pokal"],
+  "team badge::Target": ["هدف", "Zielscheibe"],
+  "team badge::Rocket": ["صاروخ", "Rakete"],
+  "team badge::Sun": ["شمس", "Sonne"],
+  "team badge::Wave": ["موجة", "Welle"],
+  "team badge::Mountain": ["جبل", "Berg"],
+  "team badge::Ghost": ["شبح", "Geist"],
+  "team badge::Controller": ["يد تحكم", "Controller"],
+  "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server.": [
+    "يأخذ الفريق من ريشك أنت: يأتي بلس مع ريشة مجانية، ويمكنك نقل ريشة إلى هنا من سيرفر.",
+    "Ein Team bekommt Federn, die du schon hast: Plus bringt eine kostenlose mit, und du kannst eine von einem Server hierher verschieben."
+  ]
 }

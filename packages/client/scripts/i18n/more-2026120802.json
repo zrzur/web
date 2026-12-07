@@ -85,7 +85,6 @@
   ],
   "Co-captains": ["Co-capitaines", "Cocapitanes", "Сокапитаны", "副队长"],
   "team badge\u0004Crown": ["Couronne", "Corona", "Корона", "王冠"],
-  "team badge\u0004Feather": ["Plume", "Pluma", "Перо", "羽毛"],
   "Featured teams": [
     "Équipes en vedette",
     "Equipos destacados",
@@ -349,5 +348,24 @@
     "Ваш ранг не позволяет его выдать",
     "你的职级无法授予它"
   ],
-  "Your tag": ["Ton tag", "Tu etiqueta", "Ваш тег", "你的标签"]
+  "Your tag": ["Ton tag", "Tu etiqueta", "Ваш тег", "你的标签"],
+  "team badge\u0004Dragon": ["Dragon", "Dragón", "Дракон", "龙"],
+  "team badge\u0004Wolf": ["Loup", "Lobo", "Волк", "狼"],
+  "team badge\u0004Falcon": ["Faucon", "Halcón", "Сокол", "猎鹰"],
+  "team badge\u0004Lion": ["Lion", "León", "Лев", "狮子"],
+  "team badge\u0004Bird": ["Oiseau", "Pájaro", "Птица", "鸟"],
+  "team badge\u0004Trophy": ["Trophée", "Trofeo", "Кубок", "奖杯"],
+  "team badge\u0004Target": ["Cible", "Diana", "Мишень", "靶心"],
+  "team badge\u0004Rocket": ["Fusée", "Cohete", "Ракета", "火箭"],
+  "team badge\u0004Sun": ["Soleil", "Sol", "Солнце", "太阳"],
+  "team badge\u0004Wave": ["Vague", "Ola", "Волна", "海浪"],
+  "team badge\u0004Mountain": ["Montagne", "Montaña", "Гора", "山峰"],
+  "team badge\u0004Ghost": ["Fantôme", "Fantasma", "Призрак", "幽灵"],
+  "team badge\u0004Controller": ["Manette", "Mando", "Геймпад", "手柄"],
+  "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server.": [
+    "Une équipe reçoit des Plumes que tu as déjà : Plus en inclut une gratuite, et tu peux en déplacer une ici depuis un serveur.",
+    "Un equipo recibe Plumas que ya tienes: Plus incluye una gratis, y puedes mover una aquí desde un servidor.",
+    "Команда получает Перья, которые у вас уже есть: Plus даёт одно бесплатно, и можно перенести Перо сюда с сервера.",
+    "队伍使用你已有的羽毛：Plus 附带一个免费羽毛，你也可以把服务器上的羽毛移到这里。"
+  ]
 }

@@ -451,7 +451,6 @@ msgstr "平均每天 {0}"
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} a month, renews automatically until you cancel. Cancel any time in Settings, Subscriptions."
 msgstr "每月 {0}，到期自动续订，直至你取消。可随时在“设置”的“订阅”中取消。"
 
@@ -1356,7 +1355,6 @@ msgstr "将解除 {0} 的禁言，对方可以再次与服务器互动。"
 #. placeholder {0}: price()
 #: components/modal/modals/PlusCheckout.tsx
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0}/month"
 msgstr "{0}/月"
 
@@ -2643,6 +2641,10 @@ msgstr "一个队伍"
 #: components/app/interface/teams/MyTeams.tsx
 msgid "A team"
 msgstr "一个队伍"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "队伍使用你已有的羽毛：Plus 附带一个免费羽毛，你也可以把服务器上的羽毛移到这里。"
 
 #: components/app/interface/teams/labels.tsx
 msgid "A team lists at most 5 games."
@@ -5898,6 +5900,11 @@ msgstr "账单主管"
 msgid "Bio"
 msgstr "简介"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "鸟"
+
 #: src/interface/developers/docs/Directives.tsx
 msgid "Bit"
 msgstr "比特"
@@ -9105,6 +9112,11 @@ msgstr "已证明拥有官方网站或域名的控制权"
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "服务器的控制权（管理服务器、其角色和权限）不会被复制。你需要自己在以下角色中开启：{0}"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "手柄"
+
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
 msgid "Conversations"
@@ -11484,6 +11496,11 @@ msgstr "拖动以重新排序。列表中位置靠前的角色，级别高于靠
 msgid "Drag to resize. Enter folds the call."
 msgstr "拖动以调整大小。按 Enter 收起通话。"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "龙"
+
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Draw around the circle"
 msgstr "沿圆圈绘制"
@@ -12786,6 +12803,11 @@ msgstr "虚假功能"
 msgid "Fake giveaway"
 msgstr "虚假抽奖"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "猎鹰"
+
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Falling stars"
 #~ msgstr "流星坠落"
@@ -12808,9 +12830,9 @@ msgid "Feather"
 msgstr "Plus"
 
 #: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Feather"
-msgstr "羽毛"
+#~ msgctxt "team badge"
+#~ msgid "Feather"
+#~ msgstr "羽毛"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -14119,6 +14141,11 @@ msgstr "获取 Zrzur 安卓版，无论身在何处都能与好友保持联系�
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Ghana"
 #~ msgstr "加纳"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "幽灵"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Ghost Pals"
@@ -17617,6 +17644,11 @@ msgstr "对方提供的链接"
 msgid "Links to at least 5 original works from the last 90 days, one per line"
 msgstr "至少 5 件过去 90 天内原创作品的链接，每行一个"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "狮子"
+
 #: src/interface/admin/discoverView.tsx
 msgid "List it"
 msgstr "上架"
@@ -19649,6 +19681,11 @@ msgstr "得票最多"
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "已减少动态效果，因此预览只显示短暂的淡入淡出。"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "山峰"
+
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Move"
 msgstr "移动"
@@ -19733,6 +19770,7 @@ msgid "Move up"
 msgstr "上移"
 
 #: components/modal/modals/MoveSupercharge.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Move wing"
 msgstr "转移羽毛"
 
@@ -25563,7 +25601,6 @@ msgid "Purchases aren't available right now."
 msgstr "目前暂不开放购买。"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Purchases aren't open yet."
 msgstr "购买功能尚未开放。"
 
@@ -27684,6 +27721,11 @@ msgstr "升起"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Rising Jellies"
 #~ msgstr "升起的水母"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "火箭"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
@@ -31752,6 +31794,11 @@ msgstr "在输入时建议值（由你的机器人回答）"
 msgid "Suicide"
 msgstr "自杀"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "太阳"
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Sun rays"
@@ -32318,6 +32365,11 @@ msgstr "塔里克"
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "Target"
 msgstr "目标"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "靶心"
 
 #: components/app/interface/safety/labels.tsx
 msgid "Targeted at me or someone else"
@@ -35996,6 +36048,11 @@ msgstr "比所有人更早试用 Zrzur 的功能。"
 #~ msgid "Trinidad and Tobago"
 #~ msgstr "特立尼达和多巴哥"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "奖杯"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Tropical Leaves"
 #~ msgstr "热带树叶"
@@ -38033,6 +38090,11 @@ msgstr "正在观看 {name}"
 #~ msgid "Waterwheel"
 #~ msgstr "诺里亚水车"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "海浪"
+
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Wave lines"
 #~ msgstr "波浪线"
@@ -39338,6 +39400,11 @@ msgstr "没有羽毛"
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Without the desktop app, Steam can still show what you play: turn on “Show what you play on Steam”."
 msgstr "即使没有桌面应用，Steam 也能显示你在玩什么：开启“显示你在 Steam 上玩的游戏”即可。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "狼"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Won a tournament or came first in the games bot."
