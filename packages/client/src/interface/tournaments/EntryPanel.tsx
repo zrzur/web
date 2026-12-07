@@ -39,6 +39,7 @@ import {
   invitesFor,
   registrationMissing,
   registrationOpen,
+  substituteInvitesFor,
   waitlistPosition,
 } from "./tournamentRules";
 
@@ -95,6 +96,14 @@ export function EntryPanel(props: {
   const checkInOpen = () => props.tournament.status === "CheckIn";
   const captain = () => !!props.entry && props.entry.captain === me();
   const invites = () => invitesFor(props.participants, me());
+  /** Open invitations to you: to play (registration open) or to stand by */
+  const invitations = () => [
+    ...(open() ? invites() : []).map((team) => ({ team, substitute: false })),
+    ...(["Finished", "Cancelled"].includes(props.tournament.status)
+      ? []
+      : substituteInvitesFor(props.participants, me())
+    ).map((team) => ({ team, substitute: true })),
+  ];
   const position = () => waitlistPosition(props.participants, props.entry);
   const canWithdraw = () =>
     !!props.entry &&
@@ -108,6 +117,9 @@ export function EntryPanel(props: {
 
   // substitutes: up to 2 per team, swapped in by the captain between matches
   const subs = () => props.entry?.substitutes ?? [];
+  const subInvites = () => props.entry?.invited_substitutes ?? [];
+  /** Substitutes and invitations to be one share the 2 seats */
+  const subSeats = () => subs().length + subInvites().length;
   const subsOpen = () =>
     !solo() && !["Finished", "Cancelled"].includes(props.tournament.status);
   const [swapOut, setSwapOut] = createSignal("");
@@ -240,39 +252,54 @@ export function EntryPanel(props: {
             </Note>
           </Show>
         </Show>
-        {/* teams that want you: an answer only while registration is open */}
-        <Show when={open()}>
-          <For each={invites()}>
-            {(team) => (
-              <Invite data-testid="team-invite">
-                <Icon name="users-three" size={16} />
-                <span>
+        {/* teams that want you: as a player while registration is open, as
+            a substitute until the tournament is over */}
+        <For each={invitations()}>
+          {(invite) => (
+            <Invite
+              data-testid={
+                invite.substitute ? "substitute-invite" : "team-invite"
+              }
+            >
+              <Icon name="users-three" size={16} />
+              <span>
+                <Show
+                  when={invite.substitute}
+                  fallback={
+                    <Trans>
+                      <strong dir="auto">{invite.team.name}</strong> invited you
+                      to their team.
+                    </Trans>
+                  }
+                >
                   <Trans>
-                    <strong dir="auto">{team.name}</strong> invited you to their
-                    team.
+                    <strong dir="auto">{invite.team.name}</strong> asked you to
+                    be one of their substitutes.
                   </Trans>
-                </span>
-                <Show when={props.tournament.rules_acceptance}>
-                  <Checkbox
-                    checked={!!inviteRules()[team._id]}
-                    onChange={(event) =>
-                      setInviteRules({
-                        ...inviteRules(),
-                        [team._id]: event.currentTarget.checked,
-                      })
-                    }
-                    data-testid="team-accept-rules"
-                  >
-                    <Trans>I have read the rules and accept them.</Trans>
-                  </Checkbox>
                 </Show>
+              </span>
+              <Show when={props.tournament.rules_acceptance}>
+                <Checkbox
+                  checked={!!inviteRules()[invite.team._id]}
+                  onChange={(event) =>
+                    setInviteRules({
+                      ...inviteRules(),
+                      [invite.team._id]: event.currentTarget.checked,
+                    })
+                  }
+                  data-testid="team-accept-rules"
+                >
+                  <Trans>I have read the rules and accept them.</Trans>
+                </Checkbox>
+              </Show>
+              <Actions>
                 <Button
                   size="sm"
                   variant="filled"
                   isDisabled={
                     pending() ||
                     (!!props.tournament.rules_acceptance &&
-                      !inviteRules()[team._id])
+                      !inviteRules()[invite.team._id])
                   }
                   onPress={() =>
                     void run(
@@ -280,20 +307,49 @@ export function EntryPanel(props: {
                         api().accept(
                           props.server.id,
                           props.tournament._id,
-                          team._id,
-                          !!inviteRules()[team._id],
+                          invite.team._id,
+                          !!inviteRules()[invite.team._id],
                         ),
                       (entry) => props.onChanged(entry),
                     )
                   }
                   data-testid="team-accept"
                 >
-                  <Trans>Join the team</Trans>
+                  {invite.substitute
+                    ? t`Become a substitute`
+                    : t`Join the team`}
                 </Button>
-              </Invite>
-            )}
-          </For>
-        </Show>
+                <Button
+                  size="sm"
+                  variant="text"
+                  isDisabled={pending()}
+                  onPress={() =>
+                    void run<unknown>(
+                      () =>
+                        invite.substitute
+                          ? api().removeSubstitute(
+                              props.server.id,
+                              props.tournament._id,
+                              invite.team._id,
+                              me()!,
+                            )
+                          : api().withdrawInvite(
+                              props.server.id,
+                              props.tournament._id,
+                              invite.team._id,
+                              me()!,
+                            ),
+                      () => props.onChanged(),
+                    )
+                  }
+                  data-testid="team-decline"
+                >
+                  <Trans>Decline</Trans>
+                </Button>
+              </Actions>
+            </Invite>
+          )}
+        </For>
       </Show>
 
       {/* in it */}
@@ -318,11 +374,34 @@ export function EntryPanel(props: {
                   </For>
                   <For each={entry().invited}>
                     {(member) => (
-                      <li data-invited>
+                      <li data-invited data-testid="team-invited">
                         <span dir="auto">{props.name(member)}</span>
                         <Chip>
                           <Trans>Invited</Trans>
                         </Chip>
+                        <Show when={captain()}>
+                          <Button
+                            size="xs"
+                            variant="text"
+                            isDisabled={pending()}
+                            aria-label={t`Withdraw the invitation to ${props.name(member)}`}
+                            data-testid="team-withdraw-invite"
+                            onPress={() =>
+                              void run(
+                                () =>
+                                  api().withdrawInvite(
+                                    props.server.id,
+                                    props.tournament._id,
+                                    entry()._id,
+                                    member,
+                                  ),
+                                () => props.onChanged(),
+                              )
+                            }
+                          >
+                            <Trans>Withdraw</Trans>
+                          </Button>
+                        </Show>
                       </li>
                     )}
                   </For>
@@ -339,13 +418,13 @@ export function EntryPanel(props: {
                     <Trans>The team gets its place once it is complete.</Trans>
                   </Show>
                 </Note>
-                <Show when={subsOpen() && (subs().length || captain())}>
+                <Show when={subsOpen() && (subSeats() || captain())}>
                   <Subs data-testid="substitutes">
                     <span>
-                      {t`Substitutes (${subs().length} of ${LIMITS.substitutes})`}
+                      {t`Substitutes (${subSeats()} of ${LIMITS.substitutes})`}
                     </span>
                     <Show
-                      when={subs().length}
+                      when={subSeats()}
                       fallback={
                         <Note>
                           <Trans>
@@ -375,7 +454,7 @@ export function EntryPanel(props: {
                                           entry()._id,
                                           sub,
                                         ),
-                                      (value) => props.onChanged(value),
+                                      () => props.onChanged(),
                                     )
                                   }
                                 >
@@ -385,11 +464,42 @@ export function EntryPanel(props: {
                             </li>
                           )}
                         </For>
+                        <For each={subInvites()}>
+                          {(sub) => (
+                            <li data-testid="substitute-invited">
+                              <span dir="auto">{props.name(sub)}</span>
+                              <Chip>
+                                <Trans>Invited</Trans>
+                              </Chip>
+                              <Show when={captain()}>
+                                <Button
+                                  size="xs"
+                                  variant="text"
+                                  isDisabled={pending()}
+                                  aria-label={t`Withdraw the invitation to ${props.name(sub)}`}
+                                  data-testid="substitute-withdraw"
+                                  onPress={() =>
+                                    void run(
+                                      () =>
+                                        api().removeSubstitute(
+                                          props.server.id,
+                                          props.tournament._id,
+                                          entry()._id,
+                                          sub,
+                                        ),
+                                      () => props.onChanged(),
+                                    )
+                                  }
+                                >
+                                  <Trans>Withdraw</Trans>
+                                </Button>
+                              </Show>
+                            </li>
+                          )}
+                        </For>
                       </ul>
                     </Show>
-                    <Show
-                      when={captain() && subs().length < LIMITS.substitutes}
-                    >
+                    <Show when={captain() && subSeats() < LIMITS.substitutes}>
                       <MemberPicker
                         server={props.server}
                         label={t`Add a substitute`}
@@ -399,6 +509,7 @@ export function EntryPanel(props: {
                           ...entry().members,
                           ...entry().invited,
                           ...subs(),
+                          ...subInvites(),
                         ]}
                         onChange={(ids) => {
                           const user = ids[0];

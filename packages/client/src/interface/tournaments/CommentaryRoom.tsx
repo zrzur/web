@@ -1,4 +1,12 @@
-import { Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import {
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -68,6 +76,11 @@ export function CommentaryStrip(props: { channel: Channel }) {
   const [error, setError] = createSignal<unknown>();
   /** Why the last reopen was refused (`daily_limit`, `instance_busy`) */
   const [refusal, setRefusal] = createSignal<string>();
+  const reason = () =>
+    closedReason(limited(), refusal(), tournament()?.commentary?.closed_reason);
+  // a room switched off or a tournament that is over can't go back on air
+  const reopenable = () =>
+    reason() === "daily_limit" || reason() === "instance_busy";
 
   let token = 0;
   const loadView = async (server: string, id: string) => {
@@ -243,22 +256,33 @@ export function CommentaryStrip(props: { channel: Channel }) {
               <Trans>The broadcast ended</Trans>
             </strong>
           </Line>
-          <Show
-            when={closedReason(limited(), refusal()) === "daily_limit"}
+          <Switch
             fallback={
               <Calm data-testid="commentary-busy">
                 <span>{t`Zrzur is busy right now. Try again later.`}</span>
               </Calm>
             }
           >
-            <Calm data-testid="commentary-used-up">
-              <span>
-                {t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`}
-              </span>
-              <LevelLock server={server()} />
-            </Calm>
-          </Show>
-          <Show when={allowed()}>
+            <Match when={reason() === "daily_limit"}>
+              <Calm data-testid="commentary-used-up">
+                <span>
+                  {t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`}
+                </span>
+                <LevelLock server={server()} />
+              </Calm>
+            </Match>
+            <Match when={reason() === "organiser"}>
+              <Calm data-testid="commentary-switched-off">
+                <span>{t`The organisers turned the commentary off.`}</span>
+              </Calm>
+            </Match>
+            <Match when={reason() === "tournament_over"}>
+              <Calm data-testid="commentary-over">
+                <span>{t`The tournament is over, so the broadcast ended.`}</span>
+              </Calm>
+            </Match>
+          </Switch>
+          <Show when={allowed() && reopenable()}>
             <div>
               <Button
                 size="sm"

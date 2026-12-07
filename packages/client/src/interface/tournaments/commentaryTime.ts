@@ -98,19 +98,35 @@ export function canReopen(
   );
 }
 
-/** Why a room closed, as far as the client can tell */
-export type ClosedReason = "daily_limit" | "instance_busy";
+/** Why a room closed */
+export type ClosedReason =
+  | "daily_limit"
+  | "instance_busy"
+  | "organiser"
+  | "tournament_over";
 
 /**
- * Why the commentary room is closed: the answer of the last reopen when
- * it said so; else a server with a daily limit used its time up, and a
- * server without one (Level 3) found Zrzur's live rooms full
+ * Why the commentary room is closed: what the server recorded
+ * (`closed_reason`); else the answer of the last reopen when it said so;
+ * else a server with a daily limit used its time up, and a server without
+ * one (Level 3) found Zrzur's live rooms full
  */
 export function closedReason(
   limited: boolean,
   lastRefusal: string | undefined,
+  recorded?: string | null,
 ): ClosedReason {
   if (lastRefusal === "instance_busy" || lastRefusal === "daily_limit")
     return lastRefusal;
+  switch (recorded) {
+    case "DailyLimit":
+      return "daily_limit";
+    case "InstanceBusy":
+      return "instance_busy";
+    case "Organiser":
+      return "organiser";
+    case "TournamentOver":
+      return "tournament_over";
+  }
   return limited ? "daily_limit" : "instance_busy";
 }

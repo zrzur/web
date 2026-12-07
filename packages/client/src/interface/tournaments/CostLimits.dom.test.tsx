@@ -416,6 +416,22 @@ describe("commentary room on air", () => {
     expect($("commentary-used-up")).toBeNull();
   });
 
+  it("says the organisers switched it off, and offers no reopen", async () => {
+    serve(
+      onAir({
+        on_air_since: undefined,
+        closed_at: new Date().toISOString(),
+        closed_reason: "Organiser",
+      }),
+    );
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() => expect($("commentary-switched-off")).not.toBeNull());
+    expect($("commentary-used-up")).toBeNull();
+    expect($("commentary-busy")).toBeNull();
+    expect($("commentary-reopen")).toBeNull();
+  });
+
   it("offers no reopen to a listener", async () => {
     serve(
       tournament({

@@ -76,6 +76,13 @@ describe("on air", () => {
     expect(closedReason(true, undefined)).toBe("daily_limit");
     expect(closedReason(false, undefined)).toBe("instance_busy");
     expect(closedReason(true, "instance_busy")).toBe("instance_busy");
+    // what the server recorded wins over the guess
+    expect(closedReason(true, undefined, "InstanceBusy")).toBe("instance_busy");
+    expect(closedReason(false, undefined, "DailyLimit")).toBe("daily_limit");
+    expect(closedReason(true, undefined, "Organiser")).toBe("organiser");
+    expect(closedReason(true, undefined, "TournamentOver")).toBe(
+      "tournament_over",
+    );
   });
 
   it("follows the server's closing event", () => {

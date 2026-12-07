@@ -553,6 +553,120 @@ describe("entry panel", () => {
     expect($("team-invite")).toBeNull();
   });
 
+  it("lets someone asked to be a substitute accept with the rules, or decline", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/accept")
+        ? { ...participants[1], substitutes: ["me"], invited_substitutes: [] }
+        : undefined;
+    const onChanged = vi.fn();
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({
+          team_size: 2,
+          status: "Running",
+          rules_acceptance: true,
+        })}
+        participants={[
+          {
+            ...participants[1],
+            members: ["u2", "u3"],
+            status: "CheckedIn",
+            invited_substitutes: ["me"],
+          },
+        ]}
+        now={Date.parse("2026-12-31T19:00:00Z")}
+        name={(id) => id}
+        onChanged={onChanged}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("substitute-invite")).not.toBeNull());
+    expect($("team-invite")).toBeNull();
+    expect($("substitute-invite")!.textContent).toContain("substitutes");
+    expect(($("team-accept") as HTMLButtonElement).disabled).toBe(true);
+    ($("team-accept-rules") as HTMLInputElement).click();
+    await settle();
+    ($("team-accept") as HTMLButtonElement).click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/accept"))).toMatchObject({
+      path: "/servers/S1/tournaments/T1/teams/PB/accept",
+      body: { accept_rules: true },
+    });
+    expect(onChanged).toHaveBeenCalled();
+
+    calls.length = 0;
+    ($("team-decline") as HTMLButtonElement).click();
+    await settle();
+    expect(calls.find((c) => c.method === "delete")?.path).toBe(
+      "/servers/S1/tournaments/T1/teams/PB/substitutes/me",
+    );
+  });
+
+  it("declines a team invitation", async () => {
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2 })}
+        participants={[
+          { ...participants[1], status: "Registered", invited: ["me"] },
+        ]}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("team-decline")).not.toBeNull());
+    ($("team-decline") as HTMLButtonElement).click();
+    await settle();
+    expect(calls.find((c) => c.method === "delete")?.path).toBe(
+      "/servers/S1/tournaments/T1/teams/PB/invites/me",
+    );
+  });
+
+  it("lets the captain withdraw an invitation, to play or to stand by", async () => {
+    const team = {
+      ...participants[0],
+      members: ["me"],
+      status: "Pending",
+      invited: ["u5"],
+      substitutes: [],
+      invited_substitutes: ["u6"],
+    };
+    const onChanged = vi.fn();
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2 })}
+        participants={[team]}
+        entry={team}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={onChanged}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("substitute-invited")).not.toBeNull());
+    // the invitation takes one of the two seats
+    expect($("substitutes")!.textContent).toContain("1 of 2");
+    ($("team-withdraw-invite") as HTMLButtonElement).click();
+    await settle();
+    ($("substitute-withdraw") as HTMLButtonElement).click();
+    await settle();
+    const deletes = calls
+      .filter((c) => c.method === "delete")
+      .map((c) => c.path);
+    expect(deletes).toEqual([
+      "/servers/S1/tournaments/T1/teams/PA/invites/u5",
+      "/servers/S1/tournaments/T1/teams/PA/substitutes/u6",
+    ]);
+    expect(onChanged).toHaveBeenCalledTimes(2);
+  });
+
   it("asks the questions and the rules before it registers", async () => {
     answer = ({ method, path }) =>
       method === "post" && path.endsWith("/register")

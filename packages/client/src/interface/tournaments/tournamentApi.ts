@@ -170,6 +170,13 @@ export type VetoStep = {
  * One or two commentators talk in a voice room; everyone else listens
  * (no Speak, no video) and reacts in the room's chat
  */
+/** Why a commentary room closed */
+export type CommentaryClosedReason =
+  | "DailyLimit"
+  | "InstanceBusy"
+  | "Organiser"
+  | "TournamentOver";
+
 export type TournamentCommentary = {
   enabled: boolean;
   /** 1 or 2 people */
@@ -180,8 +187,10 @@ export type TournamentCommentary = {
   channel?: string | null;
   /** When the current broadcast went on air (the free time limit counts from here) */
   on_air_since?: Stamp | null;
-  /** Set when the time limit closed the room; cleared when it is reopened */
+  /** Set when the room closed; cleared when it is reopened */
   closed_at?: Stamp | null;
+  /** Why it closed (with `closed_at`) */
+  closed_reason?: CommentaryClosedReason | null;
   /**
    * When the room closes, while on air on a limited server: the free
    * broadcast time is counted per server per day (UTC)
@@ -212,6 +221,13 @@ export type Participant = {
   rules_accepted_at?: Stamp | null;
   /** Up to 2 substitutes the captain can swap in between matches */
   substitutes?: string[];
+  /**
+   * People asked to be a substitute who have not answered yet (counted in
+   * the 2; seen by the captain, organisers, referees and the invited)
+   */
+  invited_substitutes?: string[];
+  /** Bumped on every change (the server retries conflicts itself) */
+  revision?: number;
   created_at?: Stamp;
 };
 
@@ -549,7 +565,19 @@ export function tournamentApi(client: Client) {
       call<Participant>("post", `${one(server, t)}/teams/${id(p)}/invite`, {
         user,
       }),
-    /** Join the team that invited you; each member accepts the rules */
+    /**
+     * The captain withdraws a team invitation, or the invited person
+     * declines it
+     */
+    withdrawInvite: (server: string, t: string, p: string, user: string) =>
+      call<void>(
+        "delete",
+        `${one(server, t)}/teams/${id(p)}/invites/${id(user)}`,
+      ),
+    /**
+     * Join the team that invited you (as a player, or as a substitute when
+     * that is what you were asked); each member accepts the rules
+     */
     accept: (server: string, t: string, p: string, acceptRules: boolean) =>
       call<Participant>("post", `${one(server, t)}/teams/${id(p)}/accept`, {
         accept_rules: acceptRules,
@@ -652,14 +680,19 @@ export function tournamentApi(client: Client) {
           ...(startsAt ? { starts_at: startsAt.toISOString() } : {}),
         }),
       ),
+    /** The captain invites someone to be a substitute (they accept) */
     addSubstitute: (server: string, t: string, p: string, user: string) =>
       call<Participant>(
         "post",
         `${one(server, t)}/teams/${id(p)}/substitutes`,
         { user },
       ),
+    /**
+     * The captain takes a substitute or an invitation off the team, or the
+     * substitute (or the invited) leaves or declines
+     */
     removeSubstitute: (server: string, t: string, p: string, sub: string) =>
-      call<Participant>(
+      call<Participant | undefined>(
         "delete",
         `${one(server, t)}/teams/${id(p)}/substitutes/${id(sub)}`,
       ),

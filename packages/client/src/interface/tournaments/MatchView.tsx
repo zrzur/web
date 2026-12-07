@@ -354,7 +354,22 @@ export function MatchView(props: {
           </Note>
         </Show>
 
-        {/* rooms, stream */}
+        {/* rooms, stream: at most 32 matches have rooms at once */}
+        <Show
+          when={
+            props.tournament.room_category &&
+            !props.match.text_channel &&
+            !props.match.voice_channel &&
+            ["Ready", "Running"].includes(props.match.status)
+          }
+        >
+          <Note data-testid="match-no-room">
+            <Trans>
+              This match plays without its own rooms: only so many matches can
+              have them at once.
+            </Trans>
+          </Note>
+        </Show>
         <Actions>
           <Show when={channelHref(props.match.text_channel)}>
             {(href) => (

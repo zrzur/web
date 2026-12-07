@@ -152,6 +152,23 @@ export function ownEntry(
 }
 
 /** Teams that invited the viewer and wait for an answer */
+/**
+ * Teams that asked you to be one of their substitutes (an answer while
+ * the tournament is not over)
+ */
+export function substituteInvitesFor(
+  participants: Participant[],
+  me?: string,
+): Participant[] {
+  if (!me) return [];
+  return participants.filter(
+    (p) =>
+      ACTIVE.includes(p.status) &&
+      (p.invited_substitutes ?? []).includes(me) &&
+      !p.members.includes(me),
+  );
+}
+
 export function invitesFor(
   participants: Participant[],
   me?: string,

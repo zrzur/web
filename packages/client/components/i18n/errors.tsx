@@ -717,6 +717,10 @@ export function useError() {
               return t`This tournament has no check-in.`;
             case "full":
               return t`The waitlist is full.`;
+            case "own_match":
+              return t`You play in this match, so another referee or organiser has to decide it.`;
+            case "too_many_invites":
+              return t`The team has as many open invitations as it can have. Withdraw one first.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }
@@ -757,6 +761,14 @@ export function useError() {
               return t`This server's level allows fewer commentators.`;
             case "commentators:not_a_member":
               return t`Commentators have to be members of this server.`;
+            case "max_participants:channel_budget":
+              return t`The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off.`;
+            case "winner:not_a_side":
+              return t`The winner has to be one of the two sides.`;
+            case "score:score":
+              return t`The winner needs the higher score, within the series.`;
+            case "reason:empty":
+              return t`Write a reason.`;
             default:
               return t`Something you entered isn't valid. Check it and try again.`;
           }
