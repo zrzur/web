@@ -52,7 +52,7 @@ export function ApplicationMenuItems(props: { server: Server }) {
     <Show when={on()}>
       <Show when={openForms(forms()).length}>
         <ContextMenuButton
-          icon={<Icon name="clipboard-check" size={20} />}
+          icon={<Icon name="file-pen" size={20} />}
           data-testid="applications-apply"
           onClick={() => {
             apply(props.server.id).catch(showError);
@@ -63,7 +63,7 @@ export function ApplicationMenuItems(props: { server: Server }) {
       </Show>
       <Show when={reviewer()}>
         <ContextMenuButton
-          icon={<Icon name="list-checks" size={20} />}
+          icon={<Icon name="inbox-check" size={20} />}
           data-testid="applications-review"
           actionIcon={
             <Show when={waiting()}>
@@ -87,7 +87,7 @@ export function ApplicationMenuItems(props: { server: Server }) {
         </ContextMenuButton>
       </Show>
       <ContextMenuButton
-        icon={<Icon name="file-text" size={20} />}
+        icon={<Icon name="file-clock" size={20} />}
         data-testid="applications-mine"
         onClick={() => openModal({ type: "my_applications" })}
       >

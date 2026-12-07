@@ -1,4 +1,4 @@
-import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
+﻿import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -16,6 +16,7 @@ import {
   isolate,
   useApplicationLabels,
 } from "../../../src/interface/applications/labels";
+import { StatusChip } from "../../../src/interface/applications/StatusChip";
 import { replaced } from "../../../src/interface/applications/store";
 import { Modals } from "../types";
 
@@ -82,7 +83,7 @@ export function MyApplicationsModal(
   return (
     <Dialog
       size="md"
-      iconName="clipboard-check"
+      iconName="file-clock"
       show={props.show}
       onClose={props.onClose}
       title={<Trans context="server applications">My applications</Trans>}
@@ -127,7 +128,7 @@ export function MyApplicationsModal(
                       ]
                         .filter(Boolean)
                         .map((part) => isolate(part!))
-                        .join(" · ")}
+                        .join(" Â· ")}
                     </small>
                     <Show
                       when={
@@ -231,24 +232,8 @@ const Reason = styled("span", {
   },
 });
 
-/** The state as a quiet pill: the colours the app already gives states */
-export const Status = styled("span", {
-  base: {
-    flex: "none",
-    paddingInline: "8px",
-    minHeight: "20px",
-    display: "inline-flex",
-    alignItems: "center",
-    borderRadius: "999px",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-secondary)",
-    fontSize: "12px",
-    fontWeight: 600,
-    "&[data-status=Accepted]": { color: "var(--z-success, #55DCC8)" },
-    "&[data-status=Refused]": { color: "var(--z-danger)" },
-    "&[data-status=Pending]": { color: "var(--z-fg-primary)" },
-  },
-});
+/** The state, as on the review page */
+export const Status = StatusChip;
 
 const Note = styled("p", {
   base: {

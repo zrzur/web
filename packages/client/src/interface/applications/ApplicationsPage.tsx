@@ -103,7 +103,7 @@ function ApplicationsOff(props: { server: Server }) {
     <Page data-testid="applications-off">
       <Header placement="primary">
         <Title>
-          <Icon name="list-checks" size={20} />
+          <Icon name="inbox-check" size={20} />
           <h1>
             <Trans context="server applications">Applications</Trans>
           </h1>
@@ -309,10 +309,10 @@ function Review(props: { server: Server; focus?: string }) {
             fallback={
               <Show
                 when={state.appDrawer()}
-                fallback={<Icon name="list-checks" size={20} />}
+                fallback={<Icon name="inbox-check" size={20} />}
               >
                 <HeaderIcon>
-                  <Icon name="list-checks" size={20} />
+                  <Icon name="inbox-check" size={20} />
                 </HeaderIcon>
               </Show>
             }
@@ -578,7 +578,7 @@ const BackLink = styled("a", {
 });
 
 const FilterWidth = styled("div", {
-  base: { width: "min(220px, 100%)", flex: "none" },
+  base: { width: "min(220px, 100%)", flex: "none", _phone: { width: "100%" } },
 });
 
 const Off = styled("div", {

@@ -5,6 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { Dialog, DialogProps } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useModals } from "..";
 import {
@@ -41,7 +42,7 @@ export function ApplyApplicationModal(
   return (
     <Dialog
       size="sm"
-      iconName="clipboard-check"
+      iconName="file-pen"
       show={props.show}
       onClose={props.onClose}
       title={<Trans context="server applications">Apply</Trans>}
@@ -81,13 +82,16 @@ export function ApplyApplicationModal(
                 data-testid={`apply-choose-${form._id}`}
                 onClick={() => setChosen(form._id)}
               >
-                <Dot aria-hidden="true" />
+                <Tile aria-hidden="true">
+                  <Icon name="file-text" size={20} />
+                </Tile>
                 <KindName dir="auto">
                   {form.title}
                   <Show when={form.description}>
                     <KindLine>{form.description}</KindLine>
                   </Show>
                 </KindName>
+                <Dot aria-hidden="true" />
               </Kind>
             )}
           </For>
@@ -128,7 +132,7 @@ const Kind = styled("button", {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    minHeight: "48px",
+    minHeight: "60px",
     paddingBlock: "12px",
     paddingInline: "16px",
     border: "none",
@@ -182,7 +186,22 @@ const KindName = styled("span", {
   base: {
     flex: 1,
     minWidth: 0,
+    fontWeight: 600,
     overflowWrap: "anywhere",
+  },
+});
+
+/** The form's mark: a quiet square tile, as the rows in Settings */
+const Tile = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    width: "36px",
+    height: "36px",
+    borderRadius: "var(--z-radius-md, 10px)",
+    background: "var(--z-accent-muted)",
+    "--z-icon-color": "var(--z-accent-text)",
   },
 });
 
