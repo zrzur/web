@@ -34025,6 +34025,10 @@ msgstr "La commande n’a pas pu être utilisée."
 msgid "The commands work and do what they say"
 msgstr "Les commandes fonctionnent et font ce qu'elles annoncent"
 
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "La salle de commentaire est pleine. Réessayez dans un instant."
+
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 msgid "The community gallery couldn't be loaded."
 msgstr "La galerie de la communauté n’a pas pu être chargée."

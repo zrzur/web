@@ -3,7 +3,15 @@ import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/solid";
 import type { JSX } from "solid-js";
 import { render } from "solid-js/web";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 /* ---------- the fake API: answers by method and path ---------- */
 
@@ -238,6 +246,22 @@ beforeEach(async () => {
 });
 afterEach(() => dispose?.());
 
+// the pages load once, up front: under a busy full run the first import
+// alone can take longer than a test may
+beforeAll(async () => {
+  await Promise.all([
+    import("./TournamentList"),
+    import("./TournamentForm"),
+    import("./EntryPanel"),
+    import("./MatchView"),
+    import("./MatchExtras"),
+    import("./TournamentExtras"),
+    import("./PublicTournament"),
+    import("./Bracket"),
+    import("./DiscoverTournaments"),
+  ]);
+}, 120_000);
+
 function mount(view: () => JSX.Element) {
   dispose = render(
     () => <I18nProvider i18n={i18n}>{view()}</I18nProvider>,
@@ -323,9 +347,12 @@ describe("tournament form", () => {
           : undefined;
     const { TournamentForm } = await import("./TournamentForm");
     mount(() => <TournamentForm server={server} />);
-    await settle();
+    await vi.waitFor(() =>
+      expect($("format-DoubleElimination")!.getAttribute("aria-disabled")).toBe(
+        "true",
+      ),
+    );
     const double = $("format-DoubleElimination")!;
-    expect(double.getAttribute("aria-disabled")).toBe("true");
     expect(double.querySelector('[data-testid="level-lock"]')).not.toBeNull();
     expect($("format-RoundRobin")!.getAttribute("aria-disabled")).toBe("false");
   });

@@ -44114,3 +44114,7 @@ msgstr "Your turn: pick the map for game {0}."
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "Your vote"
 msgstr "Your vote"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "The commentary room is full. Try again in a moment."

@@ -34025,6 +34025,10 @@ msgstr "Не удалось использовать команду."
 msgid "The commands work and do what they say"
 msgstr "Команды работают и делают то, что заявлено"
 
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "Комната комментаторов заполнена. Попробуйте чуть позже."
+
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 msgid "The community gallery couldn't be loaded."
 msgstr "Не удалось загрузить галерею сообщества."

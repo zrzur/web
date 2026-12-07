@@ -644,6 +644,8 @@ export function useError() {
           const level = extra.level ?? 3;
           return t`This needs a server at level ${level}. Supercharge the server with Wings to unlock it.`;
         }
+        if (extra.type === "CommentaryRoomFull")
+          return t`The commentary room is full. Try again in a moment.`;
         if (extra.type === "TournamentsDisabled")
           return t`Tournaments are turned off in this server.`;
         if (extra.type === "TooManyTournaments")

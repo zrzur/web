@@ -86,6 +86,9 @@ export function perksOf(raw: unknown): ServerPerks {
   for (const [key, item] of Object.entries(value)) {
     if ((key === "top" || key === "level3") && item && typeof item === "object")
       out.top = perksOf(item);
+    // the route nests the limits: `{level, limits: {<key>: value}}`
+    else if (key === "limits" && item && typeof item === "object")
+      Object.assign(out, perksOf(item));
     else if (typeof item === "number" || typeof item === "boolean")
       (out as Record<string, unknown>)[key] = item;
     else if (Array.isArray(item))

@@ -462,5 +462,9 @@
   "Your vote": [
     "صوتك",
     "Deine Stimme"
+  ],
+  "The commentary room is full. Try again in a moment.": [
+    "غرفة التعليق ممتلئة. حاول مجددًا بعد قليل.",
+    "Der Kommentarraum ist voll. Versuch es gleich noch einmal."
   ]
 }

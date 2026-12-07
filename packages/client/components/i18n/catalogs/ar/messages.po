@@ -44371,3 +44371,7 @@ msgstr "دورك: اختر خريطة المباراة {0}."
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "Your vote"
 msgstr "صوتك"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "غرفة التعليق ممتلئة. حاول مجددًا بعد قليل."

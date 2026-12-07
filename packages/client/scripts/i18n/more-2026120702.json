@@ -694,5 +694,11 @@
     "Tu voto",
     "Ваш голос",
     "你的投票"
+  ],
+  "The commentary room is full. Try again in a moment.": [
+    "La salle de commentaire est pleine. Réessayez dans un instant.",
+    "La sala de comentarios está llena. Vuelve a intentarlo en un momento.",
+    "Комната комментаторов заполнена. Попробуйте чуть позже.",
+    "解说房间已满，请稍后再试。"
   ]
 }

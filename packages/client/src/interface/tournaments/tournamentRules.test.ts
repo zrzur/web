@@ -317,6 +317,16 @@ describe("perks", () => {
     expect(perkLocked(perks, "ticket_forms")).toBe(false);
   });
 
+  it("reads the limits nested as the backend sends them", () => {
+    const perks = perksOf({
+      level: 1,
+      limits: { tournaments_active: 1, tournament_repeat: false },
+    });
+    expect(perks.level).toBe(1);
+    expect(perks.tournaments_active).toBe(1);
+    expect(perkLocked(perks, "tournament_repeat")).toBe(true);
+  });
+
   it("says when level 3 raises a limit, with the number when sent", () => {
     expect(
       limitOf({ level: 0, tournament_referees: 1 }, "tournament_referees"),
