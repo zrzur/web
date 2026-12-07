@@ -42904,7 +42904,7 @@ msgstr "Spielbeginn"
 #. placeholder {0}: clock(startsIn())
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Play starts in {0}."
-msgstr "Das Spiel beginnt in {0}."
+msgstr "Die Matches beginnen in {0}."
 
 #: src/interface/tournaments/Bracket.tsx
 msgid "Played"
@@ -43705,7 +43705,7 @@ msgstr "hat eine Map gebannt oder gewählt"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
-msgstr "Die Kapitäne vereinbaren für jedes Spiel eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
+msgstr "Die Kapitäne vereinbaren für jedes Match eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "changed a team's substitutes"
@@ -43989,7 +43989,7 @@ msgstr "Das Veto ist vorbei. Die Maps in Spielreihenfolge stehen unten."
 
 #: src/interface/tournaments/MatchExtras.tsx
 msgid "The veto starts when the match is ready."
-msgstr "Das Veto beginnt, sobald das Spiel bereit ist."
+msgstr "Das Veto beginnt, sobald das Match bereit ist."
 
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "The vote is closed."
@@ -44025,7 +44025,7 @@ msgstr "Bis zu 5 Fragen, jede mit höchstens 48 Zeichen."
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Veto before each match"
-msgstr "Veto vor jedem Spiel"
+msgstr "Veto vor jedem Match"
 
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "Vote"
@@ -44452,3 +44452,100 @@ msgstr "Schreib einen Grund."
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "Du spielst in diesem Match mit, daher muss ein anderer Schiedsrichter oder Organisator entscheiden."
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
+msgstr "{0, plural, one {# Map} other {# Maps}}. Die zuerst genannte Seite jedes Matches bannt zuerst, dann abwechselnd."
+
+#. placeholder {0}: name()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Against <0>{0}</0>"
+msgstr "Gegen <0>{0}</0>"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's commentary time is used up"
+msgstr "hat den Kommentarraum geschlossen: Die Kommentarzeit für heute ist aufgebraucht"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Finished"
+msgstr "Abgeschlossen"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "From the game catalogue: its art shows on the tournament."
+msgstr "Aus dem Spielekatalog: Seine Bilder erscheinen beim Turnier."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "I'm ready"
+msgstr "Ich bin bereit"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgid "Less"
+msgstr "Weniger"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no commentary time limit."
+msgstr "Level 3 hat kein Limit für die Kommentarzeit."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Looking for the game…"
+msgstr "Spiel wird gesucht…"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Auf kostenlosen Servern läuft der Kommentar bis zu {0, plural, one {# Stunde} other {# Stunden}} am Tag; Level 3 hat kein Limit."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the commentary"
+msgstr "Kommentar wieder öffnen"
+
+#. placeholder {0}: seed()
+#: src/interface/tournaments/Bracket.tsx
+msgid "Seed {0}"
+msgstr "Setzplatz {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Substitute"
+msgstr "Ersatz"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Team not complete"
+msgstr "Team unvollständig"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "Der Kommentar schließt in {0, plural, one {# Minute} other {# Minuten}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary has closed"
+msgstr "Der Kommentar ist geschlossen"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament has finished, so the commentary closed."
+msgstr "Das Turnier ist beendet, daher wurde der Kommentar geschlossen."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Die Kommentarzeit für heute ist aufgebraucht; morgen geht es wieder. Level 3 hat kein Limit."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Use the name only"
+msgstr "Nur den Namen verwenden"
+
+#. placeholder {0}: team().name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
+msgstr "Du bist Ersatz bei <0>{0}</0>. Der Kapitän kann dich zwischen den Matches einwechseln."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when you're there."
+msgstr "Dein Match ist bereit. Sag Bescheid, wenn du da bist."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your team is there."
+msgstr "Dein Match ist bereit. Sag Bescheid, wenn dein Team da ist."

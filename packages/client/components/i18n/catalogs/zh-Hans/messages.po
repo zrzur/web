@@ -42952,3 +42952,100 @@ msgstr "请写明原因。"
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "你参与了这场对局，因此须由其他裁判或组织者裁定。"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
+msgstr "{0, plural, other {# 张地图}}。每场对局中列在前面的一方先禁，之后双方轮流进行。"
+
+#. placeholder {0}: name()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Against <0>{0}</0>"
+msgstr "对手：<0>{0}</0>"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's commentary time is used up"
+msgstr "关闭了解说房间：今天的解说时间已用完"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Finished"
+msgstr "已完赛"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "From the game catalogue: its art shows on the tournament."
+msgstr "来自游戏目录：其图片会显示在锦标赛上。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "I'm ready"
+msgstr "我准备好了"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgid "Less"
+msgstr "减少"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no commentary time limit."
+msgstr "等级 3 没有解说时长限制。"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Looking for the game…"
+msgstr "正在查找游戏…"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "免费服务器上解说每天最多 {0, plural, other {# 小时}}；等级 3 不限时长。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the commentary"
+msgstr "重新开启解说"
+
+#. placeholder {0}: seed()
+#: src/interface/tournaments/Bracket.tsx
+msgid "Seed {0}"
+msgstr "种子 {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Substitute"
+msgstr "替补"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Team not complete"
+msgstr "队伍未满员"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "解说将在 {0, plural, other {# 分钟}}后关闭。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary has closed"
+msgstr "解说已关闭"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament has finished, so the commentary closed."
+msgstr "锦标赛已结束，解说随之关闭。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "今天的解说时间已用完，明天会再次开放。等级 3 不限时长。"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Use the name only"
+msgstr "仅使用名称"
+
+#. placeholder {0}: team().name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
+msgstr "你是 <0>{0}</0> 的替补。队长可以在两场对局之间换你上场。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when you're there."
+msgstr "你的对局已就绪。到场后请确认。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your team is there."
+msgstr "你的对局已就绪。队伍到场后请确认。"

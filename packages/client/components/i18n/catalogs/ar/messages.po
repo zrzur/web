@@ -44649,3 +44649,100 @@ msgstr "اكتب سببًا."
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر."
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ بالحظر الطرف المذكور أولًا في كل مباراة، ثم يتناوب الطرفان."
+
+#. placeholder {0}: name()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Against <0>{0}</0>"
+msgstr "ضد <0>{0}</0>"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's commentary time is used up"
+msgstr "أغلق غرفة التعليق: نفد وقت التعليق لهذا اليوم"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Finished"
+msgstr "أنهى البطولة"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "From the game catalogue: its art shows on the tournament."
+msgstr "من دليل الألعاب: تظهر صورها على البطولة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "I'm ready"
+msgstr "أنا جاهز"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgid "Less"
+msgstr "أقل"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no commentary time limit."
+msgstr "لا حدّ لوقت التعليق في المستوى 3."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Looking for the game…"
+msgstr "جارٍ البحث عن اللعبة…"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "في السيرفرات المجانية يستمر التعليق حتى {0, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}} في اليوم، ولا حدّ في المستوى 3."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the commentary"
+msgstr "أعد فتح التعليق"
+
+#. placeholder {0}: seed()
+#: src/interface/tournaments/Bracket.tsx
+msgid "Seed {0}"
+msgstr "التصنيف {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Substitute"
+msgstr "احتياطي"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Team not complete"
+msgstr "الفريق غير مكتمل"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "يُغلق التعليق خلال {0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary has closed"
+msgstr "أُغلق التعليق"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament has finished, so the commentary closed."
+msgstr "انتهت البطولة، فأُغلق التعليق."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "نفد وقت التعليق لهذا اليوم، ويُفتح مجددًا غدًا. ولا حدّ في المستوى 3."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Use the name only"
+msgstr "استخدم الاسم فقط"
+
+#. placeholder {0}: team().name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
+msgstr "أنت احتياطي في <0>{0}</0>. يستطيع القائد إدخالك بين المباريات."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when you're there."
+msgstr "مباراتك جاهزة. أعلِم بذلك حين تحضر."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your team is there."
+msgstr "مباراتك جاهزة. أعلِم بذلك حين يحضر فريقك."

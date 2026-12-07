@@ -42952,3 +42952,100 @@ msgstr "Укажите причину."
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "Вы играете в этом матче, поэтому решать должен другой судья или организатор."
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Первой банит сторона, указанная в матче первой, дальше по очереди."
+
+#. placeholder {0}: name()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Against <0>{0}</0>"
+msgstr "Против <0>{0}</0>"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's commentary time is used up"
+msgstr "закрыл комнату комментаторов: время комментариев на сегодня исчерпано"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Finished"
+msgstr "Завершил"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "From the game catalogue: its art shows on the tournament."
+msgstr "Из каталога игр: её оформление появится у турнира."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "I'm ready"
+msgstr "Я готов"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgid "Less"
+msgstr "Меньше"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no commentary time limit."
+msgstr "На уровне 3 время комментариев не ограничено."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Looking for the game…"
+msgstr "Ищем игру…"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "На бесплатных серверах комментарий идёт до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничений нет."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the commentary"
+msgstr "Снова открыть комментарий"
+
+#. placeholder {0}: seed()
+#: src/interface/tournaments/Bracket.tsx
+msgid "Seed {0}"
+msgstr "Посев {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Substitute"
+msgstr "Запасной"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Team not complete"
+msgstr "Команда не собрана"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "Комментарий закроется через {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary has closed"
+msgstr "Комментарий закрыт"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament has finished, so the commentary closed."
+msgstr "Турнир завершён, поэтому комментарий закрыт."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Время комментариев на сегодня исчерпано; завтра комментарий снова откроется. На уровне 3 ограничений нет."
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Use the name only"
+msgstr "Только название"
+
+#. placeholder {0}: team().name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
+msgstr "Вы запасной в <0>{0}</0>. Капитан может ввести вас между матчами."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when you're there."
+msgstr "Ваш матч готов. Отметьтесь, когда будете на месте."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your team is there."
+msgstr "Ваш матч готов. Отметьтесь, когда команда будет на месте."
