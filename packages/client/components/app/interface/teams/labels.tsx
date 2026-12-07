@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/solid/macro";
 
 import type {
+  TeamBadgeName,
   TeamDraftProblem,
   TeamRegion,
   TeamRequestStatus,
@@ -80,9 +81,25 @@ export function useTeamLabels() {
       return when.toDateString();
     }
   };
+  const badge = (value: TeamBadgeName | string) =>
+    ({
+      shield: t({ message: "Shield", context: "team badge" }),
+      sword: t({ message: "Sword", context: "team badge" }),
+      crown: t({ message: "Crown", context: "team badge" }),
+      star: t({ message: "Star", context: "team badge" }),
+      flame: t({ message: "Flame", context: "team badge" }),
+      bolt: t({ message: "Lightning", context: "team badge" }),
+      skull: t({ message: "Skull", context: "team badge" }),
+      heart: t({ message: "Heart", context: "team badge" }),
+      leaf: t({ message: "Leaf", context: "team badge" }),
+      moon: t({ message: "Moon", context: "team badge" }),
+      gem: t({ message: "Gem", context: "team badge" }),
+      feather: t({ message: "Feather", context: "team badge" }),
+    })[value as TeamBadgeName] ?? value;
   return {
     role,
     region,
+    badge,
     requestStatus,
     language,
     problem,

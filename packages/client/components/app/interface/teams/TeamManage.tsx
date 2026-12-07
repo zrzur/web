@@ -13,20 +13,19 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { User } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
-import { plusActive } from "@revolt/client/billing";
 import {
   type Team,
   type TeamLimits,
   type TeamMember,
   type TeamRequest,
   type TeamRole,
-  PLUS_TEAM_LIMITS,
   TEAM_LIMITS,
+  TOP_TEAM_LIMITS,
   canRecruit,
   canRemove,
   sortMembers,
   teamApi,
-  teamHasPlus,
+  unlockLevel,
 } from "@revolt/client/teams";
 import { teamGone } from "@revolt/client/teamTags";
 import { hasSearchText } from "@revolt/common/lib/arabicFold";
@@ -47,7 +46,7 @@ import {
   Chip,
   ConfirmButton,
   Empty,
-  FeatherHint,
+  LevelLock,
   Note,
   PeopleList,
   PersonRow,
@@ -80,8 +79,8 @@ export function TeamManage(props: {
   const api = () => teamApi(client());
   const me = () => client().user?.id ?? "";
   const captain = () => props.myRole === "Captain";
-  // the Feather hint: only the captain's Plus raises a team's limits
-  const hint = () => captain() && !plusActive() && !teamHasPlus(props.team);
+  // below the larger roster's level: the lock and the way to give Wings
+  const hint = () => props.limits.members < TOP_TEAM_LIMITS.members;
 
   const [requests, setRequests] = createSignal<TeamRequest[]>([]);
   const [error, setError] = createSignal<unknown>();
@@ -147,15 +146,18 @@ export function TeamManage(props: {
               Co-captains: {labels.number(coCaptains())} of{" "}
               {labels.number(props.limits.cocaptains)}.
             </Trans>{" "}
-            <FeatherHint>
-              {t`Up to ${plural(PLUS_TEAM_LIMITS.members, {
-                one: "# member",
-                other: "# members",
-              })} and ${plural(PLUS_TEAM_LIMITS.cocaptains, {
-                one: "# co-captain",
-                other: "# co-captains",
-              })} with Feather`}
-            </FeatherHint>
+            {t`Up to ${plural(TOP_TEAM_LIMITS.members, {
+              one: "# member",
+              other: "# members",
+            })} and ${plural(TOP_TEAM_LIMITS.cocaptains, {
+              one: "# co-captain",
+              other: "# co-captains",
+            })} from a higher level.`}{" "}
+            <LevelLock
+              level={unlockLevel("members")}
+              team={props.team}
+              onChanged={() => void props.onChanged()}
+            />
           </Note>
         </Show>
         <PeopleList>
@@ -405,9 +407,7 @@ function InviteBox(props: {
           <Note data-testid="team-full">
             <Trans>The team is full.</Trans>{" "}
             <Show when={props.hint}>
-              <FeatherHint>
-                <Trans>Up to {PLUS_TEAM_LIMITS.members} with Feather</Trans>
-              </FeatherHint>
+              <LevelLock level={unlockLevel("members")} team={props.team} />
             </Show>
           </Note>
         }

@@ -281,6 +281,13 @@ export type Modals =
       server: Server;
     }
   | {
+      /** Wings for a team (proposal 0008) */
+      type: "supercharge_team";
+      team: import("@revolt/client/teams").Team;
+      /** Called after Wings were given or taken back */
+      onChanged?: () => void;
+    }
+  | {
       type: "move_supercharge";
       supercharge: Supercharge;
     }

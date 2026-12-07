@@ -39,6 +39,7 @@ function TeamsOff() {
  *   /teams                your teams, invites and applications
  *   /teams/new            create a team
  *   /team/<t>             a team's page
+ *   /team/<t>/wings       its Wings and level (members)
  *   /team/<t>/manage      members, invites, applications (captains)
  *   /team/<t>/edit        the team's look and recruiting (captain)
  */
@@ -74,7 +75,13 @@ export function TeamRoute() {
       <Match when>
         <TeamPage
           teamId={params.team!}
-          tab={params.tab === "manage" ? "manage" : "overview"}
+          tab={
+            params.tab === "manage"
+              ? "manage"
+              : params.tab === "wings"
+                ? "wings"
+                : "overview"
+          }
         />
       </Match>
     </Switch>

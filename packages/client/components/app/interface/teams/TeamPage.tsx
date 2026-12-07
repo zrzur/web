@@ -15,10 +15,10 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { plusActive } from "@revolt/client/billing";
 import {
   type Team,
   type TeamMember,
+  type TeamPerks,
   type TeamRequest,
   TEAM_LIMITS,
   canRecruit,
@@ -31,6 +31,7 @@ import { noteTeam, onTeamEvent, setShownTeamOf } from "@revolt/client/teamTags";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { Avatar, Button, Header, TextField } from "@revolt/ui";
+import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -57,8 +58,10 @@ import {
 } from "./parts";
 import { nameOf, personOf } from "./people";
 import { TeamManage } from "./TeamManage";
+import { TagPreview, WearRow, useTagWear } from "./TeamTagWear";
+import { TeamWings } from "./TeamWings";
 
-export type TeamTab = "overview" | "manage";
+export type TeamTab = "overview" | "wings" | "manage";
 
 /**
  * A team's page (proposal 0008): logo, banner, name, tag, description,
@@ -77,6 +80,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
 
   const [team, setTeam] = createSignal<Team>();
   const [members, setMembers] = createSignal<TeamMember[]>([]);
+  const [perks, setPerks] = createSignal<TeamPerks>();
   const [mine, setMine] = createSignal<TeamRequest[]>([]);
   const [failed, setFailed] = createSignal<unknown>();
   const [error, setError] = createSignal<unknown>();
@@ -88,14 +92,19 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
     const ask = ++latest;
     const id = props.teamId;
     try {
-      const [read, people, requests] = await Promise.all([
+      const [read, people, requests, wings] = await Promise.all([
         api().get(id),
         api().members(id),
         api()
           .myRequests()
           .catch(() => [] as TeamRequest[]),
+        // an older server has no Wings for teams: the team's own word
+        api()
+          .perks(id)
+          .catch(() => undefined),
       ]);
       if (ask !== latest) return;
+      setPerks(wings);
       // kept for the tag beside names and the team chat's picture
       noteTeam(read);
       setTeam(read);
@@ -143,13 +152,40 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
   );
   const isCaptain = () => myRole() === "Captain";
   const recruiter = () => canRecruit(myRole());
-  const limits = () =>
-    teamLimits(team(), isCaptain() ? plusActive() : undefined);
+  /** The team with its Wings, as the perks route says them */
+  const withPerks = () =>
+    team() && perks()
+      ? {
+          ...team()!,
+          level: perks()!.level,
+          wings: perks()!.wings,
+          limits: { ...perks()!.limits, ...(team()!.limits ?? {}) },
+        }
+      : team();
+  const limits = () => teamLimits(withPerks());
   const invite = () => mine().find((request) => request.kind === "Invite");
   const application = () =>
     mine().find((request) => request.kind === "Application");
   const tab = (): TeamTab =>
-    props.tab === "manage" && recruiter() ? "manage" : "overview";
+    props.tab === "manage" && recruiter()
+      ? "manage"
+      : props.tab === "wings" && myRole()
+        ? "wings"
+        : "overview";
+  const wear = useTagWear();
+
+  // the team card's "Apply to join" opens the application at once
+  createEffect(
+    on(team, (read) => {
+      if (
+        read?.recruiting.open &&
+        !myRole() &&
+        typeof location !== "undefined" &&
+        new URLSearchParams(location.search).has("apply")
+      )
+        setApplying(true);
+    }),
+  );
 
   const logo = () =>
     teamFileUrl(
@@ -170,7 +206,9 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
     team() && {
       ...team()!,
       tag_colour: limits().tag_colour ? team()!.tag_colour : undefined,
+      tag_badge: limits().badge ? team()!.tag_badge : undefined,
     };
+  const level = () => perks()?.level ?? team()?.level;
 
   const run = async (action: () => Promise<unknown>) => {
     setBusy(true);
@@ -214,25 +252,45 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
             <Loading />
           </Match>
           <Match when={team()}>
-            <Box data-testid="team-head">
-              <Show when={banner()}>
-                <Banner
-                  style={{ "background-image": `url("${banner()}")` }}
-                  role="img"
-                  aria-label={t`Team banner`}
-                  data-testid="team-banner"
+            <Box data-testid="team-head" data-head>
+              <Banner
+                role="img"
+                aria-label={t`Team banner`}
+                data-testid={banner() ? "team-banner" : "team-banner-drawn"}
+              >
+                <TeamArt
+                  team={team()!}
+                  banner={banner()}
+                  colourAllowed={limits().tag_colour}
+                  eager
                 />
-              </Show>
+              </Banner>
               <Identity>
-                <TeamLogo url={logo()} name={team()!.name} size={64} />
+                <LogoRing>
+                  <TeamLogo
+                    url={logo()}
+                    name={team()!.name}
+                    team={team()}
+                    colourAllowed={limits().tag_colour}
+                    size={72}
+                  />
+                </LogoRing>
                 <div>
                   <NameLine>
                     <h2 dir="auto" data-testid="team-name">
                       {team()!.name}
                     </h2>
-                    <TeamTag team={shownTeam()} inert />
+                    <Show when={limits().tag}>
+                      <TeamTag team={shownTeam()} inert />
+                    </Show>
                   </NameLine>
                   <Actions>
+                    <Show when={level()}>
+                      <Chip data-tone="wings" data-testid="team-level-chip">
+                        <Icon name="feather" size={14} />
+                        <Trans>Level {level()}</Trans>
+                      </Chip>
+                    </Show>
                     <Show when={team()!.region}>
                       <Chip>
                         <Icon name="globe" size={14} />
@@ -388,7 +446,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
               />
             </Show>
 
-            <Show when={recruiter()}>
+            <Show when={myRole()}>
               <Tabs role="tablist" aria-label={t`Team`}>
                 <button
                   type="button"
@@ -402,16 +460,59 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={tab() === "manage"}
-                  data-testid="team-tab-manage"
-                  onClick={() => navigate(`${base()}/manage`)}
+                  aria-selected={tab() === "wings"}
+                  data-testid="team-tab-wings"
+                  onClick={() => navigate(`${base()}/wings`)}
                 >
-                  <Trans>Manage</Trans>
+                  <Trans>Wings</Trans>
                 </button>
+                <Show when={recruiter()}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={tab() === "manage"}
+                    data-testid="team-tab-manage"
+                    onClick={() => navigate(`${base()}/manage`)}
+                  >
+                    <Trans>Manage</Trans>
+                  </button>
+                </Show>
               </Tabs>
             </Show>
 
+            <Show when={myRole() && tab() === "overview"}>
+              <Box data-testid="team-wear">
+                <BoxHead>
+                  <h2>
+                    <Trans>Your tag</Trans>
+                  </h2>
+                  <TagPreview
+                    team={
+                      wear.worn() === props.teamId ? withPerks() : undefined
+                    }
+                  />
+                </BoxHead>
+                <WearRow
+                  team={withPerks()!}
+                  worn={wear.worn() === props.teamId}
+                  disabled={wear.saving()}
+                  onChange={(on) => void wear.wear(on ? withPerks()! : null)}
+                  onGiveWings={() => navigate(`${base()}/wings`)}
+                />
+                <Show when={wear.error()}>
+                  <TeamProblem error={wear.error()} />
+                </Show>
+              </Box>
+            </Show>
+
             <Switch>
+              <Match when={tab() === "wings"}>
+                <TeamWings
+                  team={withPerks()!}
+                  perks={perks()}
+                  onChanged={() => void load()}
+                />
+              </Match>
               <Match when={tab() === "manage"}>
                 <TeamManage
                   team={team()!}
@@ -720,29 +821,47 @@ function ApplyForm(props: {
   );
 }
 
+/** The banner across the top of the head box, edge to edge */
 const Banner = styled("div", {
   base: {
-    height: "120px",
-    marginBlockStart: "-4px",
-    borderRadius: "var(--z-radius-md, 10px)",
-    backgroundColor: "var(--z-bg-input)",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    _phone: { height: "88px" },
+    position: "relative",
+    height: "140px",
+    margin: "-16px -16px -44px",
+    overflow: "hidden",
+    borderStartStartRadius: "inherit",
+    borderStartEndRadius: "inherit",
+    _phone: { height: "100px", marginBlockEnd: "-36px" },
+  },
+});
+
+/** The logo over the banner's edge, on the box's own colour */
+const LogoRing = styled("div", {
+  base: {
+    position: "relative",
+    flexShrink: 0,
+    padding: "4px",
+    borderRadius: "20px",
+    background: "var(--z-box-solid, var(--z-bg-raised))",
+    lineHeight: 0,
   },
 });
 
 const Identity = styled("div", {
   base: {
+    position: "relative",
     display: "flex",
-    alignItems: "center",
-    gap: "16px",
+    alignItems: "flex-start",
+    gap: "12px",
     minWidth: 0,
-    "& > div": {
+    paddingInlineStart: "4px",
+    // the words start under the banner; the logo sits over its edge
+    "& > div:last-child": {
       display: "flex",
       flexDirection: "column",
       gap: "8px",
       minWidth: 0,
+      paddingBlockStart: "50px",
+      _phone: { paddingBlockStart: "42px" },
     },
   },
 });

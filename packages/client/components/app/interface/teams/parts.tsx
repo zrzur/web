@@ -3,9 +3,11 @@ import { type JSX, Show, createSignal, onCleanup } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import type { Team } from "@revolt/client/teams";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
-import { Avatar, Button } from "@revolt/ui";
+import { Button } from "@revolt/ui";
+import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
@@ -15,28 +17,71 @@ import { Icon } from "@revolt/ui/icons/Icon";
  */
 
 /**
- * The captain's Plus raises this (proposal 0008, Limits): the existing
- * Feather hint (as in Reminders), which opens the Feather page
+ * A look the team's level does not unlock yet: a lock, the level it needs
+ * and, for a team that exists, the way to give it Wings (the same Wings
+ * window as a server's)
  */
-export function FeatherHint(props: { children: JSX.Element; testId?: string }) {
+export function LevelLock(props: {
+  level: number;
+  /** The team, when it exists (a new team has no Wings yet) */
+  team?: Team;
+  onChanged?: () => void;
+  testId?: string;
+}) {
   const { openModal } = useModals();
   return (
-    <Button
-      size="xs"
-      variant="text"
-      data-testid={props.testId ?? "team-feather-hint"}
-      onPress={() =>
-        openModal({
-          type: "settings",
-          config: "user",
-          context: { page: "plus" },
-        })
-      }
-    >
-      {props.children}
-    </Button>
+    <Lock data-testid={props.testId ?? "team-level-lock"}>
+      <Icon name="lock-simple" size={14} />
+      <span>
+        <Trans>Team level {props.level}</Trans>
+      </span>
+      <Show when={props.team}>
+        <span aria-hidden="true">·</span>
+        <button
+          type="button"
+          data-testid="team-lock-give-wings"
+          onClick={() =>
+            openModal({
+              type: "supercharge_team",
+              team: props.team!,
+              onChanged: props.onChanged,
+            })
+          }
+        >
+          <Trans>Give Wings</Trans>
+        </button>
+      </Show>
+    </Lock>
   );
 }
+
+const Lock = styled("span", {
+  base: {
+    display: "inline-flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "4px",
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-wings, var(--z-fg-secondary))",
+    "& button": {
+      padding: 0,
+      border: "none",
+      background: "none",
+      font: "inherit",
+      fontWeight: 600,
+      color: "var(--z-link, var(--z-accent))",
+      cursor: "pointer",
+      _hover: { textDecoration: "underline" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "1px",
+        borderRadius: "2px",
+      },
+    },
+  },
+});
 
 /** A button that asks once more before it acts */
 export function ConfirmButton(props: {
@@ -88,14 +133,20 @@ export function TeamProblem(props: { error: unknown }) {
   );
 }
 
-/** A team's logo, or its initials as for a server without an icon */
-export function TeamLogo(props: { url?: string; name: string; size: number }) {
+/** A team's logo, or its monogram on the team colour */
+export function TeamLogo(props: {
+  url?: string;
+  name: string;
+  size: number;
+  team?: { _id?: string; tag_colour?: string | null };
+  colourAllowed?: boolean;
+}) {
   return (
-    <Avatar
+    <TeamAvatar
+      team={{ ...(props.team ?? {}), name: props.name }}
+      url={props.url}
       size={props.size}
-      src={props.url}
-      fallback={props.name}
-      shape="rounded-square"
+      colourAllowed={props.colourAllowed}
     />
   );
 }
@@ -151,6 +202,11 @@ export const Chip = styled("span", {
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-fg-secondary)",
     "&[data-tone=open]": { color: "var(--z-fg-primary)" },
+    "&[data-tone=wings]": {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-wings) 16%, var(--z-bg-input))",
+      "--z-icon-color": "var(--z-wings)",
+    },
   },
 });
 

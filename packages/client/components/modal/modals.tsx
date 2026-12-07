@@ -393,6 +393,11 @@ const ScreenShareSettingsModal = windowPart(() =>
 const SettingsModal = windowPart(() =>
   import("./modals/Settings").then((m) => ({ default: m.SettingsModal })),
 );
+const SuperchargeTeamModal = windowPart(() =>
+  import("./modals/SuperchargeTeam").then((m) => ({
+    default: m.SuperchargeTeamModal,
+  })),
+);
 const SuperchargeServerModal = windowPart(() =>
   import("./modals/SuperchargeServer").then((m) => ({
     default: m.SuperchargeServerModal,
@@ -506,6 +511,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <GiftPlusModal {...modalProps} />;
     case "supercharge_server":
       return <SuperchargeServerModal {...modalProps} />;
+    case "supercharge_team":
+      return <SuperchargeTeamModal {...modalProps} />;
     case "move_supercharge":
       return <MoveSuperchargeModal {...modalProps} />;
     case "promote_server":

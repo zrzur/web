@@ -266,7 +266,7 @@ describe("TeamPage", () => {
     );
   });
 
-  it("gives the captain Edit and Manage, with the Feather hint", async () => {
+  it("gives the captain Edit and Manage, with the level lock", async () => {
     routes["get /teams/T1/members"] = () => [
       { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
       { _id: { team: "T1", user: "CO" }, role: "Member", joined_at: 2 },
@@ -279,7 +279,12 @@ describe("TeamPage", () => {
       "true",
     );
     expect(byTest("team-manage-members")).not.toBeNull();
-    expect(byTest("team-feather-hint")?.textContent).toContain("Feather");
+    // a larger roster needs team level 2: the lock opens the Wings window
+    expect(byTest("team-level-lock")?.textContent).toContain("Team level 2");
+    byTest("team-lock-give-wings")!.click();
+    expect(openModal).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "supercharge_team" }),
+    );
     expect(byTest("team-disband")).not.toBeNull();
     expect(byTest("team-applications-empty")).not.toBeNull();
   });
