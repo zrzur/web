@@ -179,39 +179,39 @@ export function DiscoverTournaments() {
           />
         </label>
         <SelectHeight>
-        <FloatingSelect
-          aria-label={t`Region`}
-          value={region()}
-          data-testid="discover-region"
-          onChange={(event) =>
-            setRegion(event.currentTarget.value as TournamentRegion | "")
-          }
-        >
-          <MenuItem value="">{t`Every region`}</MenuItem>
-          <For each={REGIONS.filter((value) => value !== "All")}>
-            {(value) => (
-              <MenuItem value={value}>{labels.region(value)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
+          <FloatingSelect
+            aria-label={t`Region`}
+            value={region()}
+            data-testid="discover-region"
+            onChange={(event) =>
+              setRegion(event.currentTarget.value as TournamentRegion | "")
+            }
+          >
+            <MenuItem value="">{t`Every region`}</MenuItem>
+            <For each={REGIONS.filter((value) => value !== "All")}>
+              {(value) => (
+                <MenuItem value={value}>{labels.region(value)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
         </SelectHeight>
         <SelectHeight>
-        <FloatingSelect
-          aria-label={t`Status`}
-          value={status()}
-          data-testid="discover-status"
-          onChange={(event) =>
-            setStatus(event.currentTarget.value as TournamentStatus | "")
-          }
-        >
-          <For each={STATUSES}>
-            {(value) => (
-              <MenuItem value={value}>
-                {value ? labels.status(value) : t`Not over yet`}
-              </MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
+          <FloatingSelect
+            aria-label={t`Status`}
+            value={status()}
+            data-testid="discover-status"
+            onChange={(event) =>
+              setStatus(event.currentTarget.value as TournamentStatus | "")
+            }
+          >
+            <For each={STATUSES}>
+              {(value) => (
+                <MenuItem value={value}>
+                  {value ? labels.status(value) : t`Not over yet`}
+                </MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
         </SelectHeight>
       </Filters>
 

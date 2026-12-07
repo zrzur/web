@@ -600,9 +600,9 @@ export function MatchView(props: {
             id="report-score"
           />
           <Show when={triedReport() && reportProblem()}>
-            <Note role="alert" data-testid="report-problem">
+            <Problem role="alert" data-testid="report-problem">
               {problemText(reportProblem())}
-            </Note>
+            </Problem>
           </Show>
           <Field>
             <span>
@@ -714,7 +714,7 @@ export function MatchView(props: {
             }}
             id="resolve-score"
           />
-          <Field data-testid="resolve-winner">
+          <Field data-testid="resolve-winner" data-wide="">
             <span id="resolve-winner-label">
               <Trans>Winner</Trans>
             </span>
@@ -742,9 +742,9 @@ export function MatchView(props: {
             onInput={(event) => setRefReason(event.currentTarget.value)}
           />
           <Show when={triedResolve() && resolveProblem()}>
-            <Note role="alert" data-testid="resolve-problem">
+            <Problem role="alert" data-testid="resolve-problem">
               {resolveProblem()}
-            </Note>
+            </Problem>
           </Show>
           <Actions>
             <Button
@@ -982,9 +982,9 @@ const ScoreColon = styled("span", {
 const Upload = styled("div", {
   base: {
     display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: "8px 12px",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "8px",
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });

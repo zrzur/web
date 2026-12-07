@@ -461,7 +461,7 @@ export function TournamentDetail(props: {
                             <Show
                               when={
                                 value().best_of.final &&
-                              hasFinal(value().format) &&
+                                hasFinal(value().format) &&
                                 value().best_of.final !==
                                   value().best_of.default
                               }

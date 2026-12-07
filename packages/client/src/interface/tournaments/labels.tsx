@@ -235,7 +235,10 @@ export function useTournamentLabels() {
         (entry.members?.length ?? 0) < tournament.team_size;
       if (incomplete && !tournament.eligibility?.approval_required)
         return {
-          label: t({ message: "Team not complete", context: "tournament entry" }),
+          label: t({
+            message: "Team not complete",
+            context: "tournament entry",
+          }),
           tone: "warning",
         };
     }

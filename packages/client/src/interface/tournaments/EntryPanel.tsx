@@ -20,6 +20,7 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
+  ControlRow,
   Note,
   Problem,
   Select,
@@ -189,8 +190,8 @@ export function EntryPanel(props: {
         {(team) => (
           <Note data-testid="entry-substitute">
             <Trans>
-              You're a substitute for <bdi>{team().name}</bdi>. The captain
-              can swap you in between matches.
+              You're a substitute for <bdi>{team().name}</bdi>. The captain can
+              swap you in between matches.
             </Trans>
           </Note>
         )}
@@ -249,7 +250,7 @@ export function EntryPanel(props: {
           <Show
             when={solo()}
             fallback={
-              <TeamForm>
+              <ControlRow>
                 <TextField
                   label={t`Team name`}
                   value={teamName()}
@@ -258,7 +259,7 @@ export function EntryPanel(props: {
                   data-testid="team-name"
                 />
                 <Button
-                  size="sm"
+                  size="xl"
                   variant="filled"
                   isDisabled={pending() || !teamName().trim() || missing()}
                   onPress={() => void register()}
@@ -267,7 +268,7 @@ export function EntryPanel(props: {
                   <Icon name="users-three" size={16} />
                   <Trans>Create team and register</Trans>
                 </Button>
-              </TeamForm>
+              </ControlRow>
             }
           >
             <Actions>
@@ -605,7 +606,7 @@ export function EntryPanel(props: {
                           </For>
                         </Select>
                         <Button
-                          size="sm"
+                          size="xl"
                           variant="tonal"
                           isDisabled={
                             pending() ||
@@ -869,21 +870,12 @@ const Swap = styled("div", {
     gap: "8px",
     "--z-icon-color": "var(--z-fg-muted)",
     "& > :not(svg):not(button)": { flex: "1 1 160px", minWidth: 0 },
+    "& > button": { flex: "none" },
   },
 });
 
 const Questions = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
-});
-
-const TeamForm = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "8px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 220px" },
-  },
 });
 
 const Invite = styled("div", {

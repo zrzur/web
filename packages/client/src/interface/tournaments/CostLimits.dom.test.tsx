@@ -380,7 +380,9 @@ describe("commentary room on air", () => {
     const { CommentaryStrip } = await import("./CommentaryRoom");
     mount(() => <CommentaryStrip channel={room} />);
     await vi.waitFor(() => expect($("commentary-ended")).not.toBeNull());
-    expect($("commentary-ended")!.textContent).toContain("The commentary has closed");
+    expect($("commentary-ended")!.textContent).toContain(
+      "The commentary has closed",
+    );
     expect($("commentary-used-up")!.textContent).toContain(
       "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit.",
     );

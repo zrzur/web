@@ -168,8 +168,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
         );
       },
       (off) => {
-        if (off && voice.channel()?.id === props.channel.id)
-          voice.disconnect();
+        if (off && voice.channel()?.id === props.channel.id) voice.disconnect();
       },
       { defer: true },
     ),

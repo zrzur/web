@@ -26,6 +26,7 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
+  ControlRow,
   LimitHint,
   Note,
   Problem,
@@ -240,7 +241,7 @@ export function OrganiserTools(props: {
                 fallback={
                   <Button
                     size="sm"
-                    variant="filled"
+                    variant={steps()[0] === to ? "filled" : "tonal"}
                     isDisabled={pending()}
                     data-testid={`step-${to}`}
                     onPress={() => void step(to)}
@@ -281,7 +282,7 @@ export function OrganiserTools(props: {
                       and questions. Entries and results don't carry over.
                     </Trans>
                   </Note>
-                  <AgainRow>
+                  <ControlRow>
                     <DateTimeField
                       label={t`The new edition starts`}
                       value={againAt()}
@@ -290,7 +291,7 @@ export function OrganiserTools(props: {
                       onChange={setAgainAt}
                     />
                     <Button
-                      size="sm"
+                      size="xl"
                       variant="filled"
                       isDisabled={pending() || againAt().getTime() < Date.now()}
                       data-testid="run-again-button"
@@ -299,7 +300,7 @@ export function OrganiserTools(props: {
                       <Icon name="arrows-clockwise" size={16} />
                       <Trans>Run again</Trans>
                     </Button>
-                  </AgainRow>
+                  </ControlRow>
                 </>
               }
             >
@@ -732,6 +733,7 @@ export function Participants(props: {
                       />
                       <ConfirmButton
                         danger
+                        size="xl"
                         disabled={pending() || !reason().trim()}
                         testId="disqualify-confirm"
                         onConfirm={() => disqualify(entry)}
@@ -1050,16 +1052,6 @@ const Again = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
 
-const AgainRow = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    flexWrap: "wrap",
-    gap: "8px 12px",
-    "& > :first-child": { flex: "1 1 280px" },
-  },
-});
-
 const Answers = styled("dl", {
   base: {
     margin: "4px 0 0",
@@ -1078,15 +1070,9 @@ const Answers = styled("dl", {
   },
 });
 
-const DqForm = styled("div", {
-  base: {
-    flexBasis: "100%",
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "8px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 240px" },
-  },
+/** The reason and its button: a ControlRow across the whole entry row */
+const DqForm = styled(ControlRow, {
+  base: { flexBasis: "100%" },
 });
 
 const Seeds = styled("ol", {

@@ -126,6 +126,8 @@ export function ConfirmButton(props: {
   disabled?: boolean;
   danger?: boolean;
   testId?: string;
+  /** "xl" beside form fields (layout spec section 1) */
+  size?: "sm" | "xl";
 }) {
   const { t } = useLingui();
   const [armed, setArmed] = createSignal(false);
@@ -133,7 +135,7 @@ export function ConfirmButton(props: {
   onCleanup(() => clearTimeout(timer));
   return (
     <Button
-      size="sm"
+      size={props.size ?? "sm"}
       variant={armed() || props.danger ? "_error" : "tonal"}
       isDisabled={props.disabled}
       data-testid={props.testId}
@@ -578,13 +580,24 @@ export const Field = styled("label", {
       fontWeight: 500,
       color: "var(--z-danger, var(--md-sys-color-error))",
     },
+    // a choice that stands for a field: the field's width and 44 px (§1)
+    "&[data-wide] > [role=radiogroup]": { display: "flex" },
+    "&[data-wide] > [role=radiogroup] > button": {
+      flex: "1 1 0",
+      minWidth: 0,
+      height: "38px",
+    },
   },
 });
 
-/** Two-column form rows that fall to one column on phones */
+/**
+ * Two-column form rows that fall to one column on phones. Fields start at
+ * the same top, so their controls line up when their labels do (§1).
+ */
 export const FormGrid = styled("div", {
   base: {
     display: "grid",
+    alignItems: "start",
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: "16px",
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },

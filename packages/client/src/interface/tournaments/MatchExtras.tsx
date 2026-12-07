@@ -472,4 +472,3 @@ const Proposal = styled("div", {
     "& > span": { flex: "1 1 200px", minWidth: 0 },
   },
 });
-

@@ -39,6 +39,7 @@ import {
   BackLink,
   Body,
   Box,
+  ControlRow,
   Field,
   FormGrid,
   LevelLock,
@@ -647,31 +648,31 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       </Select>
                     </Field>
                     <Show when={hasFinal(draft().format)}>
-                    <Field>
-                      <span>
-                        <Trans>The final</Trans>
-                      </span>
-                      <Select
-                        value={draft().finalBestOf ?? 0}
-                        data-testid="field-final-best-of"
-                        onChange={(event) => {
-                          const value = Number(event.currentTarget.value);
-                          set(
-                            "finalBestOf",
-                            value ? (value as BestOf) : undefined,
-                          );
-                        }}
-                      >
-                        <MenuItem value="0">{t`Like the other matches`}</MenuItem>
-                        <For each={BEST_OF}>
-                          {(n) => (
-                            <MenuItem
-                              value={String(n)}
-                            >{t`Best of ${n}`}</MenuItem>
-                          )}
-                        </For>
-                      </Select>
-                    </Field>
+                      <Field>
+                        <span>
+                          <Trans>The final</Trans>
+                        </span>
+                        <Select
+                          value={draft().finalBestOf ?? 0}
+                          data-testid="field-final-best-of"
+                          onChange={(event) => {
+                            const value = Number(event.currentTarget.value);
+                            set(
+                              "finalBestOf",
+                              value ? (value as BestOf) : undefined,
+                            );
+                          }}
+                        >
+                          <MenuItem value="0">{t`Like the other matches`}</MenuItem>
+                          <For each={BEST_OF}>
+                            {(n) => (
+                              <MenuItem
+                                value={String(n)}
+                              >{t`Best of ${n}`}</MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                      </Field>
                     </Show>
                   </FormGrid>
                 </Box>
@@ -984,7 +985,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </span>
                         </label>
                         <Button
-                          size="xs"
+                          size="xl"
                           variant="text"
                           isDisabled={locked()}
                           aria-label={t`Remove question`}
@@ -1377,20 +1378,20 @@ const IconRow = styled("div", {
   },
 });
 
-const QuestionRow = styled("div", {
+/** A question, its switch and its remove button: one 44 px row (§1) */
+const QuestionRow = styled(ControlRow, {
   base: {
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "12px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 240px" },
     "& > label": {
       display: "inline-flex",
       alignItems: "center",
       gap: "8px",
-      minHeight: "40px",
+      minHeight: "var(--z-control-xl, 44px)",
       fontSize: "13px",
       color: "var(--z-fg-secondary)",
+    },
+    _phone: {
+      "& > label": { flex: "1 1 auto" },
+      "& > button": { flex: "none" },
     },
   },
 });
