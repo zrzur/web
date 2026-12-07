@@ -9,6 +9,7 @@ import { useClient } from "@revolt/client";
 import { loaded } from "@revolt/common/lib/loaded";
 import { Dialog, DialogProps, Profile } from "@revolt/ui";
 import { ProfileId } from "@revolt/ui/components/features/profiles/ProfileId";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { FramedCard } from "@revolt/ui/components/features/profiles/frames/ProfileFrame";
 import { fetchFullProfile } from "@revolt/ui/components/features/profiles/linkedGames";
@@ -57,6 +58,7 @@ export function UserProfileModal(
     () => (locked() ? undefined : profile()?.bannerURL),
     () => props.user.id,
     () => (locked() ? undefined : themeColours(userStyleOf(props.user))),
+    () => (locked() ? undefined : withDefaultAvatar(props.user.avatarURL)),
   );
 
   const style = () => (locked() ? undefined : userStyleOf(props.user));

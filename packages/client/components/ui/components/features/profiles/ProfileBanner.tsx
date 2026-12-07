@@ -166,7 +166,7 @@ const Banner = styled("div", {
     // no banner: a quiet wash of the accent (or, on a themed profile, the
     // profile's own colours show through)
     backgroundImage:
-      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, var(--z-box-solid, var(--z-bg-raised)), var(--z-bg-app)))))",
+      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, var(--z-box-solid, var(--z-bg-raised)), var(--z-bg-app))))",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

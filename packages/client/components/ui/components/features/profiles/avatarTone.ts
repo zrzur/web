@@ -76,5 +76,5 @@ export function avatarTone(url: string): Promise<string | undefined> {
 
 /** The banner drawn in a picture's colour: full at the top corner, deeper below */
 export function toneBanner(tone: string) {
-  return `linear-gradient(135deg, color-mix(in srgb, ${tone} 72%, var(--z-bg-raised)), color-mix(in srgb, ${tone} 34%, var(--z-bg-app)))`;
+  return `linear-gradient(160deg, color-mix(in srgb, ${tone} 88%, white), color-mix(in srgb, ${tone} 62%, var(--z-bg-raised)))`;
 }

@@ -13,6 +13,7 @@ import {
   themeColours,
   userStyleOf,
 } from "@revolt/ui/components/features/profiles/userStyle";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 
 import { Profile } from "../features";
 import { ProfileEffect } from "../features/profiles/effects/ProfileEffect";
@@ -92,6 +93,7 @@ export function UserCard(
     () => (locked() ? undefined : profile()?.bannerURL),
     () => props.user.id,
     () => (locked() ? undefined : themeColours(userStyleOf(props.user))),
+    () => (locked() ? undefined : withDefaultAvatar(props.user.avatarURL)),
   );
 
   const style = () => (locked() ? undefined : userStyleOf(props.user));

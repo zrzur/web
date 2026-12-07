@@ -26,6 +26,6 @@ describe("avatar tone", () => {
   });
 
   it("draws the banner from the tone", () => {
-    expect(toneBanner("#28A0DC")).toContain("#28A0DC 72%");
+    expect(toneBanner("#28A0DC")).toContain("#28A0DC 88%");
   });
 });

@@ -255,3 +255,43 @@ html[data-reduce-motion] *::after {
     }
   }
 }
+
+/*
+ * The app's touch (owner, 2026-12-07: "everything people press needs the
+ * touch of a real app"): every button, tab and choice answers the pointer
+ * with a soft fade and the finger with a small press. Zero specificity
+ * (:where), so a component that sets its own transition or transform keeps
+ * it; menus keep their instant rows (owner, 2026-11-29). Off when the
+ * system asks for less motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="radio"],
+      [role="switch"],
+      [role="checkbox"]
+    ):where(:not(:disabled):not([aria-disabled="true"])) {
+    transition-property: background-color, border-color, color, box-shadow,
+      transform, opacity;
+    transition-duration: 140ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :where(button, [role="button"], [role="tab"], [role="radio"]):where(
+      :not(:disabled):not([aria-disabled="true"])
+    ):active {
+    transform: scale(0.97);
+    transition-duration: 60ms;
+  }
+
+  /* wide things (cards, rows) press less, or they seem to jump */
+  :where(
+      [role="radio"],
+      [role="button"][data-card],
+      button[data-card]
+    ):where(:not(:disabled):not([aria-disabled="true"])):active {
+    transform: scale(0.985);
+  }
+}
