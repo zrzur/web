@@ -29,6 +29,7 @@ import {
 } from "./api";
 import { type Design, type Kind, clean, problems } from "./design";
 import { MessageStudio } from "./MessageStudio";
+import { TicketCounter, ticketLimit, useServerPerks } from "./perks";
 import { templates } from "./templates";
 
 const MAX_PANELS = 10;
@@ -54,6 +55,9 @@ export function TicketPanels(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
+  // panels the server's level allows (proposal 0007)
+  const perks = useServerPerks(() => props.server);
+  const panelLimit = () => ticketLimit(perks(), "ticket_panels", MAX_PANELS);
   const [editing, setEditing] = createSignal<Panel | "new">();
   const [name, setName] = createSignal("");
   const [channel, setChannel] = createSignal("");
@@ -269,7 +273,14 @@ export function TicketPanels(props: {
                 <Trans>No panels yet.</Trans>
               </SettingsNote>
             </Show>
-            <Show when={props.panels.length < MAX_PANELS}>
+            <TicketCounter
+              server={props.server}
+              used={props.panels.length}
+              max={panelLimit().max}
+              raised={panelLimit().raised}
+              testId="tickets-panels-count"
+            />
+            <Show when={props.panels.length < panelLimit().max}>
               <div>
                 <Button
                   size="sm"
