@@ -746,6 +746,12 @@ export function createZrzurSemanticVariables(
     // window's colour and its boxes' colour must belong together): the same
     // ground as the Settings page, the same boxes on it
     "--z-dialog-bg": "var(--z-bg-shell)",
+    // the window itself wears the box colour of Settings (owner, 2026-12-08:
+    // "this box colour is the nicest"; the error window read as another
+    // surface): the same two navy tones, lifted by its border and shadow
+    "--z-dialog-surface": dark
+      ? "var(--z-card-bg)"
+      : "var(--z-float-sheen, none), var(--z-dialog-bg)",
     "--z-dialog-card": brandShell
       ? d.floatCard
       : dark

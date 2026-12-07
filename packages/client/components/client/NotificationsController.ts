@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/solid/macro";
 
 import { Client } from "@zrzur/sdk/solid";
 
+import { translatedError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { useSnackbar } from "@revolt/ui";
@@ -38,7 +39,9 @@ export function useNotifications() {
     settings.resetNotificationsState("denied");
     if (showModal) {
       showError(
-        t`Failed to enable notifications. Zrzur does not have notification permission.`,
+        translatedError(
+          t`Failed to enable notifications. Zrzur does not have notification permission.`,
+        ),
       );
     }
     await killServiceWorkerSubscription(getClient());

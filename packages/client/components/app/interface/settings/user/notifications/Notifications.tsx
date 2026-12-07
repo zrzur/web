@@ -3,6 +3,7 @@ import { Show, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { useNotifications } from "@revolt/client";
+import { translatedError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import {
@@ -53,15 +54,19 @@ export default function Notifications(props: { isDesktop: boolean }) {
           break;
         case "denied":
           showError(
-            t`Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again.`,
+            translatedError(
+              t`Notifications are blocked for Zrzur. Allow them in your browser's site settings (the icon next to the address) or in your system's settings, then try again.`,
+            ),
           );
           break;
         case "unsupported":
-          showError(t`This browser can't show notifications.`);
+          showError(translatedError(t`This browser can't show notifications.`));
           break;
         default:
           showError(
-            t`The notification could not be shown. Check that notifications are on for this browser in your system's settings.`,
+            translatedError(
+              t`The notification could not be shown. Check that notifications are on for this browser in your system's settings.`,
+            ),
           );
       }
     } finally {

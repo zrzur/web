@@ -395,27 +395,6 @@ export function TournamentDetail(props: {
           <Match when={tournament()}>
             {(value) => (
               <>
-                {/* the champion first, once there is one */}
-                <Show when={champion()}>
-                  <ChampionTile
-                    data-testid="tournament-champion"
-                    name={champion()!}
-                    avatar={championAvatar()}
-                    final={final()}
-                    prize={value().prize}
-                    mvp={
-                      <Show when={value().mvp}>
-                        {(mvp) => (
-                          <span data-testid="tournament-mvp">
-                            <Icon name="star" size={14} />
-                            {t`MVP`} <bdi>{userName(mvp())}</bdi>
-                          </span>
-                        )}
-                      </Show>
-                    }
-                  />
-                </Show>
-
                 {/* what it is (owner, 2026-12-07: "use every part of it"):
                     the game's picture as a band with the actions on it, the
                     mark and the name, four numbers that matter, then the
@@ -424,9 +403,7 @@ export function TournamentDetail(props: {
                   <GameCover tournament={value()} />
                   <HeroActions data-testid="hero-actions">
                     <Show
-                      when={
-                        !["Finished", "Cancelled"].includes(value().status)
-                      }
+                      when={!["Finished", "Cancelled"].includes(value().status)}
                     >
                       <CalendarButton
                         server={props.server}
@@ -459,12 +436,10 @@ export function TournamentDetail(props: {
 
                   <Stats data-testid="tournament-stats">
                     <Stat>
-                      <StatHead>
-                        <StatIcon>
-                          <Icon name="calendar" size={16} />
-                        </StatIcon>
-                        {t`Starts`}
-                      </StatHead>
+                      <StatIcon>
+                        <Icon name="calendar" size={20} />
+                      </StatIcon>
+                      <StatHead>{t`Starts`}</StatHead>
                       <strong>{labels.day(value().starts_at)}</strong>
                       <small>
                         {labels.time(value().starts_at)} · {labels.zone()}
@@ -481,12 +456,10 @@ export function TournamentDetail(props: {
                       </Show>
                     </Stat>
                     <Stat>
-                      <StatHead>
-                        <StatIcon>
-                          <Icon name="users-three" size={16} />
-                        </StatIcon>
-                        {t`Places`}
-                      </StatHead>
+                      <StatIcon>
+                        <Icon name="users-three" size={20} />
+                      </StatIcon>
+                      <StatHead>{t`Places`}</StatHead>
                       <strong data-testid="tournament-places">
                         {taken() !== undefined
                           ? t`${labels.number(taken()!)} of ${labels.number(value().max_participants)}`
@@ -509,12 +482,10 @@ export function TournamentDetail(props: {
                       </Show>
                     </Stat>
                     <Stat>
-                      <StatHead>
-                        <StatIcon>
-                          <FormatGlyph format={value().format} />
-                        </StatIcon>
-                        {t`Format`}
-                      </StatHead>
+                      <StatIcon>
+                        <FormatGlyph format={value().format} />
+                      </StatIcon>
+                      <StatHead>{t`Format`}</StatHead>
                       <strong>{labels.format(value().format)}</strong>
                       <small>
                         {value().team_size > 1
@@ -526,12 +497,10 @@ export function TournamentDetail(props: {
                       when={value().prize}
                       fallback={
                         <Stat>
-                          <StatHead>
-                            <StatIcon>
-                              <Icon name="game-controller" size={16} />
-                            </StatIcon>
-                            {t`Matches`}
-                          </StatHead>
+                          <StatIcon>
+                            <Icon name="game-controller" size={20} />
+                          </StatIcon>
+                          <StatHead>{t`Matches`}</StatHead>
                           <strong>{t`Best of ${value().best_of.default}`}</strong>
                           <Show
                             when={
@@ -548,12 +517,10 @@ export function TournamentDetail(props: {
                       }
                     >
                       <Stat data-prize="">
-                        <StatHead>
-                          <StatIcon>
-                            <Icon name="trophy" size={16} />
-                          </StatIcon>
-                          {t`Prize`}
-                        </StatHead>
+                        <StatIcon>
+                          <Icon name="trophy" size={20} />
+                        </StatIcon>
+                        <StatHead>{t`Prize`}</StatHead>
                         <strong>
                           <bdi>{value().prize}</bdi>
                         </strong>
@@ -646,6 +613,27 @@ export function TournamentDetail(props: {
                     </Rules>
                   </Show>
                 </Hero>
+
+                {/* the champion, under the header (owner, 2026-12-08: not above it) */}
+                <Show when={champion()}>
+                  <ChampionTile
+                    data-testid="tournament-champion"
+                    name={champion()!}
+                    avatar={championAvatar()}
+                    final={final()}
+                    prize={value().prize}
+                    mvp={
+                      <Show when={value().mvp}>
+                        {(mvp) => (
+                          <span data-testid="tournament-mvp">
+                            <Icon name="star" size={14} />
+                            {t`MVP`} <bdi>{userName(mvp())}</bdi>
+                          </span>
+                        )}
+                      </Show>
+                    }
+                  />
+                </Show>
 
                 <Show when={value().status === "Cancelled"}>
                   <CancelledNotice
@@ -885,8 +873,7 @@ const HeroArt = styled("div", {
     display: "flex",
     // the mark stands on the band's lower edge, ringed in the box colour
     borderRadius: "19px",
-    boxShadow:
-      "0 0 0 4px var(--z-box-solid), 0 10px 24px rgb(0 0 0 / 0.35)",
+    boxShadow: "0 0 0 4px var(--z-box-solid), 0 10px 24px rgb(0 0 0 / 0.35)",
   },
 });
 
@@ -948,46 +935,58 @@ const HeroFacts = styled(Facts, {
 });
 
 /**
- * The four numbers that matter, in one strip under the name: four cells
- * divided by hairlines, each a small heading (icon and word), the value and
- * a line under it (owner, 2026-12-08: the separate tiles did not look right)
+ * The four numbers that matter, in one row under the name, on the header's
+ * own ground (owner, 2026-12-08: the strip in a box of another colour did
+ * not belong): each an icon in its tile, the word, the value and a line
+ * under it, divided by hairlines
  */
 const Stats = styled("div", {
   base: {
-    display: "grid",
-    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-    margin: "0 24px 20px",
-    borderRadius: "var(--z-shape-inner, 12px)",
-    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
-    background: "color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent)",
+    // each cell as wide as what it says, the room left shared out evenly,
+    // so a long format or time never breaks onto a second line
+    display: "flex",
+    margin: "4px 24px 24px",
+    "& > div": { flex: "1 1 auto" },
     "& > div + div": {
-      borderInlineStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      borderInlineStart:
+        "1px solid var(--z-border-subtle, var(--z-card-border))",
     },
+    "& > div:first-child": { paddingInlineStart: 0 },
+    "& > div > strong, & > div > small": { whiteSpace: "nowrap" },
     "@media (max-width: 1100px)": {
+      display: "grid",
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-      "& > div:nth-child(3)": { borderInlineStart: "none" },
-      "& > div:nth-child(n + 3)": {
-        borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      rowGap: "20px",
+      "& > div > strong, & > div > small": { whiteSpace: "normal" },
+      "& > div:nth-child(3)": {
+        borderInlineStart: "none",
+        paddingInlineStart: 0,
       },
     },
-    _phone: { margin: "0 16px 16px" },
+    _phone: { margin: "0 16px 16px", rowGap: "16px" },
   },
 });
 
+/** [icon] word / value / line */
 const Stat = styled("div", {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "4px",
+    display: "grid",
+    gridTemplateColumns: "40px minmax(0, 1fr)",
+    columnGap: "12px",
+    rowGap: "2px",
+    alignContent: "start",
     minWidth: 0,
-    padding: "14px 16px 16px",
-    _phone: { padding: "12px" },
+    paddingInline: "20px",
+    _phone: {
+      gridTemplateColumns: "32px minmax(0, 1fr)",
+      columnGap: "10px",
+      paddingInline: "10px",
+    },
+    "& > :not(:first-child)": { gridColumn: "2" },
     "& > strong": {
-      marginTop: "6px",
       maxWidth: "100%",
       fontSize: "16px",
-      lineHeight: "24px",
+      lineHeight: "22px",
       fontWeight: 700,
       color: "var(--z-fg-primary)",
       overflowWrap: "anywhere",
@@ -1012,12 +1011,9 @@ const Stat = styled("div", {
   },
 });
 
-/** The cell's heading: the icon in its tile and the word */
+/** The word over the value */
 const StatHead = styled("div", {
   base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
     fontSize: "12px",
     lineHeight: "16px",
     fontWeight: 600,
@@ -1025,21 +1021,29 @@ const StatHead = styled("div", {
   },
 });
 
+/** The icon in its tile, on the start side of the cell */
 const StatIcon = styled("span", {
   base: {
-    flex: "none",
-    width: "28px",
-    height: "28px",
+    gridColumn: "1",
+    gridRow: "1 / span 4",
+    alignSelf: "start",
+    width: "40px",
+    height: "40px",
     display: "grid",
     placeItems: "center",
-    borderRadius: "var(--z-radius-sm, 8px)",
+    borderRadius: "var(--z-shape-control, 10px)",
     background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+    boxShadow:
+      "inset 0 0 0 1px color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "currentColor",
-    "& > svg": { width: "18px", height: "18px" },
+    "& > svg": { width: "22px", height: "22px" },
+    _phone: { width: "32px", height: "32px" },
     "[data-prize] &": {
-      color: "var(--z-premium, #F5C04A)",
-      background: "color-mix(in srgb, var(--z-premium, #F5C04A) 14%, transparent)",
+      color: "var(--z-gold, #FFD66B)",
+      background: "color-mix(in srgb, var(--z-gold, #FFD66B) 14%, transparent)",
+      boxShadow:
+        "inset 0 0 0 1px color-mix(in srgb, var(--z-gold, #FFD66B) 22%, transparent)",
     },
   },
 });
@@ -1049,6 +1053,7 @@ const Fill = styled("span", {
   base: {
     display: "block",
     alignSelf: "stretch",
+    minWidth: "120px",
     height: "4px",
     marginBlock: "4px 2px",
     borderRadius: "999px",
@@ -1150,7 +1155,10 @@ const Rules = styled("div", {
       _hover: {
         background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
       },
-      _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: "-2px" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "-2px",
+      },
       _phone: { padding: "0 16px" },
     },
     "& p": {
