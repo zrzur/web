@@ -53,6 +53,8 @@ const ProfileWearing = lazy(
 );
 // lazy: asks the server only when a profile opens, never on first load
 const ProfileMutuals = lazy(() => import("./ProfileMutuals"));
+// the teams they are in (proposal 0008): asked for when a profile opens
+const ProfileTeams = lazy(() => import("./ProfileTeams"));
 
 /**
  * Everything below the name, the same on the card and the full profile: the
@@ -134,6 +136,15 @@ export function ProfileBody(props: {
                 </Suspense>
               </Show>
               <ProfileRoles member={props.member} full={props.full} />
+              <Show when={!props.bot && !props.user.bot}>
+                <Suspense>
+                  <ProfileTeams
+                    user={props.user}
+                    full={props.full}
+                    onClose={props.onClose}
+                  />
+                </Suspense>
+              </Show>
               <Show when={!props.user.self}>
                 {/* each part that downloads on its own waits in its own place:
                   without a Suspense here the wait went up to the page, and

@@ -17,6 +17,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 
 import { Message as MessageInterface } from "@zrzur/sdk/solid";
 import { cva } from "styled-system/css";
@@ -226,6 +227,10 @@ export function Message(props: Props) {
             use:floating={whoMenu()}
             style={fromServer() ? { cursor: "default" } : undefined}
           >
+            {/* the team they show; never on a masquerade or a webhook */}
+            <Show when={!props.message.masquerade && !props.message.webhook}>
+              <TeamTag userId={props.message.authorId} spaced />
+            </Show>
             <Username
               username={
                 props.message.masquerade?.name ??

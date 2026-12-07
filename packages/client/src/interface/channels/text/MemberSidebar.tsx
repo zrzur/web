@@ -37,6 +37,7 @@ import {
 } from "@revolt/ui";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 
@@ -469,6 +470,7 @@ function Member(props: {
                   "min-width": "0",
                 }}
               >
+                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Username
                   username={user().username}
                   colour={user().colour!}
