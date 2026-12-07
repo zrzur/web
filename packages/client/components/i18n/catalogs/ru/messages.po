@@ -38,6 +38,7 @@ msgstr "[В прошл.] dddd [в] LT"
 msgid "dddd [at] LT"
 msgstr "dddd [в] LT"
 
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 msgid ", "
@@ -229,6 +230,7 @@ msgstr "{0, plural, one {# карта} few {# карты} many {# карт} othe
 #: components/app/interface/discover/ReviewQueue.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: src/interface/lobby/Lobby.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
@@ -5276,6 +5278,7 @@ msgstr "Подать заявку в {0}"
 
 #: components/app/interface/teams/TeamPage.tsx
 #: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "Apply to join"
 msgstr "Подать заявку"
 
@@ -6023,6 +6026,7 @@ msgstr "Фон {0} (тише на {1} дБ) · голос {2}"
 msgid "Bad"
 msgstr "Плохо"
 
+#: components/app/interface/teams/TeamForm.tsx
 #: src/interface/admin/usersView.tsx
 msgid "Badge"
 msgstr "Значок"
@@ -6179,6 +6183,7 @@ msgstr "забанил(а) или выбрал(а) карту"
 #: components/app/interface/settings/server/Overview.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 #: components/app/interface/teams/TeamForm.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Banner"
 msgstr "Баннер"
 
@@ -8872,6 +8877,7 @@ msgstr "Клипы включены. Включил(а): {0}."
 #: components/modal/modals/PollVoters.tsx
 #: components/modal/modals/PromoteServer.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/modal/modals/UserProfile.tsx
 #: components/modal/modals/UserProfileMutualFriends.tsx
 #: components/modal/modals/UserProfileMutualGroups.tsx
@@ -8883,14 +8889,14 @@ msgstr "Клипы включены. Включил(а): {0}."
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
+#: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 #: src/interface/admin/ticketFiles.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/channels/text/Composition.tsx
 #: src/interface/navigation/NotificationsPhone.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 #: src/interface/navigation/SavedPanel.tsx
-#: src/interface/OAuth.tsx
-#: src/interface/VoiceSignIn.tsx
 msgid "Close"
 msgstr "Закрыть"
 
@@ -10212,6 +10218,7 @@ msgstr "Создать сервер"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Create a team"
 msgstr "Создать команду"
 
@@ -13714,6 +13721,7 @@ msgstr "ID функции"
 msgid "Feature it"
 msgstr "Добавить в избранное"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/admin/discoverView.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
 msgid "Featured"
@@ -14821,7 +14829,6 @@ msgstr "Картинка игры"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
 msgid "Games"
@@ -15246,6 +15253,9 @@ msgid "Give wing"
 msgstr "Подарить Перо"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
 msgstr "Подарить Перья"
@@ -15255,6 +15265,7 @@ msgstr "Подарить Перья"
 #~ msgstr ""
 
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give your free Wing"
 msgstr "Подарить своё бесплатное Перо"
 
@@ -17412,6 +17423,7 @@ msgstr "Джиттер"
 #: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/Invite.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 #: src/interface/Discover.tsx
 msgid "Join"
@@ -17950,7 +17962,6 @@ msgstr "Язык: {0}"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 msgid "Languages"
 msgstr "Языки"
 
@@ -18329,7 +18340,10 @@ msgstr "Уровень"
 #. placeholder {0}: entry.level
 #. placeholder {0}: level()
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 #: src/interface/perks/LevelLock.tsx
 #: src/interface/tournaments/parts.tsx
 msgid "Level {0}"
@@ -18884,6 +18898,7 @@ msgstr "При загрузке устанавливается соединен�
 #: components/modal/modals/PromoteServer.tsx
 #: components/modal/modals/ReportContent.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: components/ui/components/features/voice/soundboard/SoundboardPicker.tsx
 #: components/ui/components/features/voice/StreamPreviewCard.tsx
 #: src/interface/admin/kit.tsx
@@ -19951,6 +19966,7 @@ msgstr "Участник с {0}"
 #: components/app/interface/teams/TeamPage.tsx
 #: components/modal/lib/serverTemplateText.ts
 #: components/modal/modals/permissionTitles.ts
+#: components/ui/components/features/profiles/teamPerkList.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 #: src/interface/admin/badgesView.tsx
 #: src/interface/admin/discoverView.tsx
@@ -20850,6 +20866,7 @@ msgid "Move up"
 msgstr "Вверх"
 
 #: components/modal/modals/MoveSupercharge.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Move wing"
 msgstr "Переместить перо"
 
@@ -22232,6 +22249,8 @@ msgid "No language matches “{0}”."
 msgstr "Нет языка, подходящего под «{0}»."
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "No level yet"
 msgstr "Уровня пока нет"
 
@@ -26512,14 +26531,15 @@ msgstr "Выдаёт себя за другого человека"
 msgid "Pretends to be Zrzur staff"
 msgstr "Выдаёт себя за сотрудника Zrzur"
 
+#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
-#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/shared/Discoverable.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
 #: components/modal/modals/CreatePoll.tsx
 #: src/interface/admin/officialView.tsx
 #: src/interface/designs/DesignPage.tsx
@@ -27705,6 +27725,8 @@ msgstr "Коды восстановления"
 
 #: components/app/interface/teams/TeamForm.tsx
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "Recruiting"
 msgstr "Набирает игроков"
 
@@ -33996,6 +34018,7 @@ msgid "Tag"
 msgstr "Тег"
 
 #: components/app/interface/teams/TeamForm.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Tag colour"
 msgstr "Цвет тега"
 
@@ -34082,6 +34105,7 @@ msgstr "Снять"
 #~ msgstr "Снять: {0}"
 
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Take one back"
 msgstr "Вернуть один"
 
@@ -34281,10 +34305,11 @@ msgid "Team name"
 msgstr "Название команды"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Team tag"
 msgstr "Тег команды"
 
-#. placeholder {0}: team()!.tag
+#. placeholder {0}: look()!.tag
 #: components/ui/components/features/profiles/TeamTag.tsx
 msgid "Team tag {0}"
 msgstr "Тег команды {0}"
@@ -38873,7 +38898,9 @@ msgid "Unlock thread"
 msgstr "Разблокировать ветку"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Unlocked"
 msgstr "Разблокировано"
 
@@ -39090,9 +39117,7 @@ msgstr "До {0} МБ"
 #~ msgid "Up to {0} questions with Feather"
 #~ msgstr "До {0} вопросов с Feather"
 
-#. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {0}: answer()!.max_active_plus
-#: components/app/interface/teams/TeamManage.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
 msgstr "До {0} с Plus"
@@ -41596,6 +41621,8 @@ msgstr "Перо, {name}"
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamWings.tsx
 msgid "Wings"
 msgstr "Перья"
 
@@ -41609,7 +41636,9 @@ msgstr "Перья"
 #~ msgstr ""
 
 #. placeholder {0}: isolate(props.server.name)
+#. placeholder {0}: isolate(props.team.name)
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Wings for {0}"
 msgstr "Перья для {0}"
 
@@ -44572,3 +44601,352 @@ msgstr "Избранное"
 #: src/interface/tournaments/PublicTournament.tsx
 msgid "Standings"
 msgstr "Таблица"
+
+#. placeholder {0}: count()
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, one {# Перо} few {# Пера} many {# Перьев} other {# Пера}}"
+
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, one {От # Пера} few {От # Перьев} many {От # Перьев} other {От # Пера}}"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, one {До # вопроса с более высокого уровня.} few {До # вопросов с более высокого уровня.} many {До # вопросов с более высокого уровня.} other {До # вопроса с более высокого уровня.}}"
+
+#. placeholder {0}: Math.max(0, next()!.wings - count())
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0} more to level {1}"
+msgstr "Ещё {0} до уровня {1}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# вице-капитан} few {# вице-капитана} many {# вице-капитанов} other {# вице-капитана}}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# участник} few {# участника} many {# участников} other {# участника}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{wings, plural, one {# Wing} other {# Wings}}"
+msgstr "{wings, plural, one {# Перо} few {# Пера} many {# Перьев} other {# Пера}}"
+
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "Баннер открывается на уровне команды {0}. Без него Обзор рисует баннер из цвета команды."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "Анимированный логотип команды"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "Команда получает Перья, которые у вас уже есть: Plus даёт одно бесплатно, и можно перенести Перо сюда с сервера."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "После вашего имени:"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "Все твои Перья уже у этой команды."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "Анимированный логотип"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "Анимированные логотипы с уровня команды {0}."
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "Рядом с вашим именем везде."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "Птица"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
+msgstr "Сокапитаны"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "Геймпад"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "Корона"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "Дракон"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "Сокол"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Feather"
+msgstr "Перо"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "В избранном в Обзоре"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "Избранные команды"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "Пламя"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "Основана"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "Игры"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "Самоцвет"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Получить Plus"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "Призрак"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Подарите бесплатное Перо из Plus или перенесите сюда одно из своих."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "Сердце"
+
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "highest level reached"
+msgstr "достигнут высший уровень"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "Выделяется в разделе «Набирают сейчас»"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "Языки"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "Лист"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "Молния"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "Лев"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Members give the team Wings to level it up."
+msgstr "Участники дарят команде Перья, чтобы повысить её уровень."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "Участники дарят команде Перья. Больше Перьев открывают более высокие уровни и то, что выделяет команду: тег, баннер и цвет."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "Луна"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "Гора"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "Пока нет команды"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "Не рядом с вашим именем."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "На странице команды и в Обзоре"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "Откройте команду, чтобы подать заявку, или создайте свою."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "Регион"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "Ракета"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "Щит"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "Показывать тег {0}"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "Показывать этот тег"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "Череп"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "Звезда"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "Создайте свою команду: это бесплатно, и здесь можно набирать игроков."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "Солнце"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "Меч"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "Мишень"
+
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0}"
+msgstr "Уровень команды {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0} unlocked"
+msgstr "Уровень команды {0} открыт"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "Команды ищут <0>игроков</0>"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "Тег одной из ваших команд после вашего имени — в чатах, списках участников и профиле."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "Цвет команды на теге"
+
+#: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "Для этого нужен более высокий уровень Перьев."
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "Для этого нужен уровень Перьев {level}."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "Эту команду нельзя посмотреть."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "Кубок"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с более высокого уровня."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "Открыть команду"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Открыть команду"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "Волна"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "Со значком, после имён участников"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "Волк"
+
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "Вы подарили этой команде ×{0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "Ваш тег"

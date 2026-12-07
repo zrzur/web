@@ -1450,12 +1450,12 @@ msgstr "{0} kann bis zum Ende des Timeouts nicht mit dem Server interagieren."
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} Flügel · noch {1} bis Stufe {2}"
+msgstr "{0} Federn · noch {1} bis Stufe {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} Flügel · höchste Stufe erreicht"
+msgstr "{0} Federn · höchste Stufe erreicht"
 
 #. placeholder {0}: label(top())
 #: src/interface/tournaments/CommentaryRoom.tsx
@@ -1616,7 +1616,7 @@ msgstr "{count} Berechtigungen"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} Flügel, {name}"
+msgstr "{count} Federn, {name}"
 
 #: src/interface/applications/labels.tsx
 msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
@@ -6541,7 +6541,7 @@ msgstr "Größere Uploads, bessere Streams, und du hältst Zrzur in der Luft"
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und ein kostenloser Flügel für {0} im Monat."
+msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und eine kostenlose Feder für {0} im Monat."
 
 #: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/labels.ts
@@ -12806,7 +12806,7 @@ msgstr "Jeder Schritt passiert zu seiner Zeit auch von selbst. Mach ihn jetzt vo
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Jeder Flügel zählt zur Stufe eines Servers. Du kannst ihn jederzeit verschieben; verlässt du einen Server, geht er mit."
+msgstr "Jede Feder zählt zur Stufe eines Servers. Du kannst sie jederzeit verschieben; verlässt du einen Server, geht sie mit."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -14110,7 +14110,7 @@ msgstr "Feather-Abzeichen"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "Feather enthält einen kostenlosen Flügel"
+msgstr "Plus enthält eine kostenlose Feder"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -14695,7 +14695,7 @@ msgstr "Folgt {0}"
 
 #: src/interface/admin/usersView.tsx
 msgid "Follows an official appointment (a team rank)"
-msgstr "Folgt einer offiziellen Ernennung (ein Team-Rang)"
+msgstr "Folgt einer offiziellen Ernennung (einem Teamrang)"
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "Follows the category"
@@ -14765,7 +14765,7 @@ msgstr "Läuft ein Spiel als Administrator, starte auch Zrzur als Administrator.
 
 #: src/interface/admin/botsView.tsx
 msgid "For a leaked token: the owner sees the new one in their bot settings."
-msgstr "Bei einem geleakten Token: Der Inhaber sieht den neuen in seinen Bot-Einstellungen."
+msgstr "Bei einem geleakten Token: Der Besitzer sieht den neuen in seinen Bot-Einstellungen."
 
 #: src/interface/designs/Stage.tsx
 msgid "For creators"
@@ -15118,7 +15118,7 @@ msgstr "Aus {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "Ab {0} Flügeln"
+msgstr "Ab {0} Federn"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -15376,7 +15376,7 @@ msgstr "Gateway-Ereignisse"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "Haben Flügel geschenkt"
+msgstr "Haben Federn geschenkt"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -15617,7 +15617,7 @@ msgstr "Einer Rolle „Turniere verwalten“ geben"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "Einen Flügel schenken"
+msgstr "Eine Feder schenken"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -15699,7 +15699,7 @@ msgstr "An anderen Inhaber übergeben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "Flügel schenken"
+msgstr "Eine Feder schenken"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -15708,11 +15708,11 @@ msgstr "Flügel schenken"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Flügel schenken"
+msgstr "Eine Feder schenken"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "Deinen kostenlosen Flügel schenken"
+msgstr "Deine kostenlose Feder schenken"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15728,7 +15728,7 @@ msgstr "Automatisch vergeben"
 
 #: src/interface/admin/usersView.tsx
 msgid "Given automatically from the account's record"
-msgstr "Wird automatisch anhand der Kontodaten vergeben"
+msgstr "Wird automatisch aus dem Verlauf des Kontos vergeben"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Given automatically when your account turns one year old."
@@ -17287,7 +17287,7 @@ msgstr "Meine Stimme aufnehmen"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "Enthaltene Flügel"
+msgstr "Enthaltene Federn"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
@@ -17936,7 +17936,7 @@ msgstr "Der Inhaber hat ihn vielleicht entfernt, oder der Link ist falsch geschr
 
 #: src/interface/admin/botsView.tsx
 msgid "Its page names who made it"
-msgstr "Seine Seite nennt den Ersteller"
+msgstr "Seine Seite nennt, wer ihn gemacht hat"
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "Its panel message and every application sent with it are deleted."
@@ -19596,7 +19596,7 @@ msgstr "Gesperrt"
 
 #: src/interface/admin/usersView.tsx
 msgid "Locked: follows the founder setting"
-msgstr "Gesperrt: folgt der Gründer-Einstellung"
+msgstr "Gesperrt: folgt der Einstellung des Gründers"
 
 #: src/interface/tournaments/Organiser.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
@@ -20700,7 +20700,7 @@ msgstr "Gefundene Mitglieder"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Mitglieder schenken dem Server Flügel. Mehr Flügel schalten höhere Stufen und ihre Vorteile für alle frei."
+msgstr "Mitglieder schenken dem Server Federn. Mehr Federn schalten höhere Stufen und ihre Vorteile für alle frei."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -21549,7 +21549,7 @@ msgstr "Nach oben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "Flügel verschieben"
+msgstr "Feder verschieben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -23251,7 +23251,7 @@ msgstr "Keine Meldungen zu diesem Server."
 
 #: src/interface/admin/discoverView.tsx
 msgid "No request on file"
-msgstr "Kein Antrag vorhanden"
+msgstr "Keine Anfrage vorhanden"
 
 #: components/app/interface/settings/server/ServerPrivacy.tsx
 #~ msgid "No requests and no joining through the custom link. Only invites from people allowed to invite."
@@ -23499,7 +23499,7 @@ msgstr "Noch keine Webhooks."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "Noch keine Flügel"
+msgstr "Noch keine Federn"
 
 #: src/interface/tournaments/labels.tsx
 msgid "No-show"
@@ -23851,7 +23851,7 @@ msgstr "Noch auf keinem Server"
 
 #: src/interface/admin/usersView.tsx
 msgid "Not on your own account"
-msgstr "Nicht auf deinem eigenen Konto"
+msgstr "Nicht für dein eigenes Konto"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -25219,7 +25219,7 @@ msgstr "Einstellungen einer Kategorie öffnen"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Öffne das Menü eines Servers und wähle „Flügel schenken“. Jeder kostet {0} im Monat."
+msgstr "Öffne das Menü eines Servers und wähle „Eine Feder schenken“. Jede kostet {0} im Monat."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -25706,7 +25706,7 @@ msgstr "Oder eine andere Zeit vorschlagen"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "Oder erreiche Flügel-Stufe {0} ({1} Flügel)"
+msgstr "Oder erreiche Federn-Stufe {0} ({1} Federn)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -25964,7 +25964,7 @@ msgstr "Inhaber"
 
 #: src/interface/admin/usersView.tsx
 msgid "Owner or Leadership: given directly"
-msgstr "Inhaber oder Leitung: direkt vergeben"
+msgstr "Besitzer oder Leitung: direkt vergeben"
 
 #: src/interface/admin/usersView.tsx
 msgid "Owner: change the profile"
@@ -26606,7 +26606,7 @@ msgstr "Angeforderte Berechtigungen"
 
 #: src/interface/admin/botsView.tsx
 msgid "Permissions it asks for (a number or 0x…)"
-msgstr "Angefragte Berechtigungen (eine Zahl oder 0x…)"
+msgstr "Berechtigungen, die er anfragt (eine Zahl oder 0x…)"
 
 #. placeholder {0}: props.category.title
 #: components/modal/modals/CategoryPermissions.tsx
@@ -28346,7 +28346,7 @@ msgstr "Ratenlimits"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "Erreiche Stufe {0} zum Freischalten ({1} Flügel)"
+msgstr "Erreiche Stufe {0} zum Freischalten ({1} Federn)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -28699,7 +28699,7 @@ msgstr "Von einem laufenden Server aufgezeichnet"
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Recording needs Wings on this server."
-msgstr "Für Aufnahmen braucht dieser Server Wings."
+msgstr "Für Aufnahmen braucht dieser Server Federn."
 
 #. placeholder {0}: clock(left().recording_seconds_left)
 #. placeholder {1}: clock(left().recording_seconds_per_month)
@@ -30640,7 +30640,7 @@ msgstr "Räume und Panels"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
-msgstr "Räume, die hier entstehen, nutzen denselben Chat."
+msgstr "Hier erstellte Räume nutzen denselben Chat."
 
 #: src/interface/admin/overviewView.tsx
 msgid "Rooms now"
@@ -33872,7 +33872,7 @@ msgstr "Ton"
 
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Sound settings"
-msgstr "Klang-Einstellungen"
+msgstr "Toneinstellungen"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #: components/app/interface/settings/user/voice/SoundboardOptions.tsx
@@ -34594,7 +34594,7 @@ msgstr "Auswahl beenden"
 
 #: src/interface/admin/botsView.tsx
 msgid "Stop sending its interactions to"
-msgstr "Interaktionen nicht mehr senden an"
+msgstr "Seine Interaktionen nicht mehr senden an"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
@@ -36802,7 +36802,7 @@ msgstr "Nur der Inhaber"
 
 #: src/interface/admin/usersView.tsx
 msgid "The Owner only"
-msgstr "Nur der Inhaber"
+msgstr "Nur der Besitzer"
 
 #: src/interface/admin/ranksView.tsx
 msgid "The owner sees and changes everything. Every other rank sees only the parts of the panel its work needs."
@@ -36953,7 +36953,7 @@ msgstr "Die Gründe konnten nicht geladen werden."
 
 #: src/interface/admin/usersView.tsx
 msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
-msgstr "Die Daten belegen dieses Abzeichen noch nicht. Inhaber oder Leitung vergeben es direkt; es wird mit deiner Begründung im Prüfprotokoll vermerkt."
+msgstr "Der Verlauf deckt dieses Abzeichen noch nicht. Der Besitzer oder die Leitung vergibt es direkt; es kommt mit deiner Begründung ins Prüfprotokoll."
 
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "The recording will be lost. Stop it?"
@@ -37166,7 +37166,7 @@ msgstr "Das Soundboard hat schon {0} Sounds. Entferne zuerst einen."
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "Das Soundboard ist voll. Entferne einen Sound oder gib dem Server Wings für mehr."
+msgstr "Das Soundboard ist voll. Entferne einen Sound oder gib dem Server Federn für mehr."
 
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
 msgid "The sounds could not load. Close them and open them again."
@@ -38665,7 +38665,7 @@ msgstr "Dieser Server ist bereits der offizielle Server eines anderen Bots."
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "Dieser Server ist auf Stufe {0} mit {1} Flügeln."
+msgstr "Dieser Server ist auf Stufe {0} mit {1} Federn."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -38705,7 +38705,7 @@ msgstr "Dieser Server behält seinen eigenen Link <0>{0}</0>, und der Support-Se
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "Dieser Server braucht eine höhere Flügel-Stufe für einen eigenen Link."
+msgstr "Dieser Server braucht eine höhere Federn-Stufe für einen eigenen Link."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -43138,7 +43138,7 @@ msgstr "Fenster, die sich über der App öffnen."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "Flügel, {name}"
+msgstr "Feder, {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
@@ -43149,12 +43149,12 @@ msgstr "Federn"
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Flügel"
+msgstr "Federn"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "Flügel für {0}"
+msgstr "Federn für {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -43163,7 +43163,7 @@ msgstr "Flügel für {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "Flügel-Stufe {0}"
+msgstr "Federn-Stufe {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -43171,12 +43171,12 @@ msgstr "Flügel-Stufe {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "Verlängerung Flügel, {name}"
+msgstr "Verlängerung Federn, {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Flügel: {0}"
+msgstr "Federn: {0}"
 
 #: src/interface/tournaments/MatchView.tsx
 msgid "Winner"
@@ -43435,7 +43435,7 @@ msgstr "Gib einen Titel ein."
 
 #: src/interface/admin/botsView.tsx
 msgid "Write a whole number, or 0x and hex digits."
-msgstr "Gib eine ganze Zahl ein oder 0x mit Hex-Ziffern."
+msgstr "Gib eine ganze Zahl ein oder 0x und Hex-Ziffern."
 
 #: src/interface/admin/officialView.tsx
 msgid "Write an announcement"
@@ -44127,7 +44127,7 @@ msgstr "Du hast einen Platz. Du kannst deine Antwort jederzeit ändern."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "Du hast so viele Flügel, wie ein Mitglied haben kann."
+msgstr "Du hast so viele Federn, wie ein Mitglied haben kann."
 
 #. placeholder {0}: number(min_member_days)
 #: src/interface/applications/labels.tsx
@@ -44598,7 +44598,7 @@ msgstr "Du hast zu viele Freundschaftsanfragen verschickt, das Maximum ist {0}"
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "Du hast alle deine Flügel vergeben. Du kannst bis zu {max} vergeben."
+msgstr "Du hast alle deine Federn vergeben. Du kannst bis zu {max} vergeben."
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -46249,3 +46249,344 @@ msgstr "Empfohlen"
 #: src/interface/tournaments/PublicTournament.tsx
 msgid "Standings"
 msgstr "Tabelle"
+
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, one {# Feder} other {# Federn}}"
+
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, one {Ab # Feder} other {Ab # Federn}}"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, one {Bis zu # Frage ab einer höheren Stufe.} other {Bis zu # Fragen ab einer höheren Stufe.}}"
+
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0} more to level {1}"
+msgstr "Noch {0} bis Stufe {1}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{wings, plural, one {# Wing} other {# Wings}}"
+msgstr "{wings, plural, one {# Feder} other {# Federn}}"
+
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "Ein Banner gibt es ab Teamstufe {0}. Ohne eines zeichnet Entdecken eines aus der Teamfarbe."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "Ein bewegtes Teamlogo"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "Nach deinem Namen:"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "Animiertes Logo"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "Animierte Logos ab Teamstufe {0}."
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "Überall neben deinem Namen."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
+msgstr "Co-Kapitäne"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "Krone"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Feather"
+msgstr "Feder"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "Empfohlene Teams"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "Flamme"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "Edelstein"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "Herz"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "highest level reached"
+msgstr "höchste Stufe erreicht"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "Hervorgehoben unter „Sucht jetzt Spieler“"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "Blatt"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "Blitz"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Members give the team Wings to level it up."
+msgstr "Mitglieder schenken dem Team Federn, um seine Stufe zu erhöhen."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "Mitglieder schenken dem Team Federn. Mehr Federn schalten höhere Stufen frei und alles, was ein Team hervorhebt: das Kürzel, das Banner und die Farbe."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "Mond"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "Noch kein Team"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "Nicht neben deinem Namen."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "Auf der Teamseite und in Entdecken"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "Schild"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "Kürzel von {0} zeigen"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "Dieses Kürzel zeigen"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "Totenkopf"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "Stern"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "Gründe dein eigenes Team: Es ist kostenlos, und du kannst hier Spieler suchen."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "Schwert"
+
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Team level {0}"
+msgstr "Teamstufe {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0} unlocked"
+msgstr "Teamstufe {0} freigeschaltet"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "Das Kürzel eines deiner Teams nach deinem Namen, in Chats, Mitgliederlisten und deinem Profil."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "Die Teamfarbe auf dem Kürzel"
+
+#: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "Dafür braucht es eine höhere Federn-Stufe."
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "Dafür braucht es Federn-Stufe {level}."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "Dieses Team ist nicht sichtbar."
+
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} ab einer höheren Stufe."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "Team ansehen"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "Mit Abzeichen, nach den Namen der Mitglieder"
+
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "Du hast diesem Team ×{0} geschenkt"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "Dein Kürzel"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "Ein Team bekommt Federn, die du schon hast: Plus bringt eine kostenlose mit, und du kannst eine von einem Server hierher verschieben."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "Vogel"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "Controller"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "Drache"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "Falke"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "Geist"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "Löwe"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "Berg"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "Rakete"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "Sonne"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "Zielscheibe"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "Pokal"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "Welle"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "Wolf"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "Gegründet"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "Spiele"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Schenke die kostenlose Feder aus Plus oder verschiebe eine deiner Federn hierher."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "Sprachen"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "Öffne ein Team, um dich zu bewerben, oder gründe dein eigenes."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "Region"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "Teams suchen <0>Spieler</0>"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# Co-Kapitän} other {# Co-Kapitäne}}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# Mitglied} other {# Mitglieder}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "Alle deine Federn sind schon bei diesem Team."
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Plus holen"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Team ansehen"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "Empfohlen in Entdecken"

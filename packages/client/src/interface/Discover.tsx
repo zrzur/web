@@ -1127,7 +1127,14 @@ export function Discover() {
             fallback={
               <Show when={teamsTab()} fallback={<DiscoverTournaments />}>
                 <MainList>
-                  <TeamsDiscover Grid={Rows} Head={ResultsHead} />
+                  <TeamsDiscover
+                    Grid={Rows}
+                    Head={ResultsHead}
+                    Skeletons={Skeletons}
+                    EmptyBox={(box) => <Empty data-empty>{box.children}</Empty>}
+                    Section={Section}
+                    Hero={Hero}
+                  />
                 </MainList>
               </Show>
             }

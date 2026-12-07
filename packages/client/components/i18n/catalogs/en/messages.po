@@ -15709,7 +15709,7 @@ msgstr "Give a Feather"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Give Feathers"
+msgstr "Give a Feather"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
@@ -25220,7 +25220,7 @@ msgstr "Open a category's settings"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Open a server's menu and choose Give Feathers. Each one is {0} a month."
+msgstr "Open a server's menu and choose Give a Feather. Each one is {0} a month."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -46250,3 +46250,344 @@ msgstr "Featured"
 #: src/interface/tournaments/PublicTournament.tsx
 msgid "Standings"
 msgstr "Standings"
+
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, one {# Feather} other {# Feathers}}"
+
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, one {From # Feather} other {From # Feathers}}"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0} more to level {1}"
+msgstr "{0} more to level {1}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{wings, plural, one {# Wing} other {# Wings}}"
+msgstr "{wings, plural, one {# Feather} other {# Feathers}}"
+
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "A moving team logo"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "After your name:"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "Animated logo"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "Animated logos from team level {0}."
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "Beside your name everywhere."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
+msgstr "Co-captains"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "Crown"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Feather"
+msgstr "Feather"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "Featured teams"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "Flame"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "Gem"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "Heart"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "highest level reached"
+msgstr "highest level reached"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "Highlighted in Recruiting now"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "Leaf"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "Lightning"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Members give the team Wings to level it up."
+msgstr "Members give the team Feathers to level it up."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "Members give the team Feathers. More Feathers unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "Moon"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "No team yet"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "Not beside your name."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "On the team page and Discover"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "Shield"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "Show the tag of {0}"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "Show this tag"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "Skull"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "Star"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "Start your own team: it is free, and you can recruit players here."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "Sword"
+
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Team level {0}"
+msgstr "Team level {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0} unlocked"
+msgstr "Team level {0} unlocked"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "The tag of one of your teams after your name, in chats, member lists and your profile."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "The team colour on the tag"
+
+#: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "This needs a higher Feather level."
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "This needs Feather level {level}."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "This team can't be seen."
+
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "View team"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "With a badge, after members' names"
+
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "You gave this team ×{0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "Your tag"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "A team gets Feathers you already have: Plus comes with a free one, and you can move one here from a server."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "Bird"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "Controller"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "Dragon"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "Falcon"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "Ghost"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "Lion"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "Mountain"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "Rocket"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "Sun"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "Target"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "Trophy"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "Wave"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "Wolf"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "Founded"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "Games"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Give the free Feather that comes with Plus, or move one of yours here."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "Languages"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "Open a team to apply, or start your own."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "Region"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "Teams looking for <0>players</0>"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, one {# member} other {# members}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "All your Feathers are on this team already."
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Get Plus"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Visit"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "Featured on Discover"

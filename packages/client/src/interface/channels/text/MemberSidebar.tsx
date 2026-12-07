@@ -468,14 +468,15 @@ function Member(props: {
                   "align-items": "center",
                   gap: "5px",
                   "min-width": "0",
+                  "--team-tag-space": "0px",
                 }}
               >
-                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Username
                   username={user().username}
                   colour={user().colour!}
                   userStyle={(props.user ?? props.member?.user)?.style}
                 />
+                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Show when={(props.user ?? props.member?.user)?.bot}>
                   <BotLabel
                     official={(props.user ?? props.member?.user)?.officialBot}

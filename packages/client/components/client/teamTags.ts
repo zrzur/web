@@ -30,6 +30,20 @@ const [shown, setShown] = createStore<Record<string, string | null>>({});
 const [teams, setTeams] = createStore<Record<string, Team | null>>({});
 /** team id → its tag, as users carry it (`shown_team: {id, tag}`) */
 const [tags, setTags] = createStore<Record<string, string>>({});
+/**
+ * user id → the tag they wear as the server shows it (`team_tag`: the
+ * team, tag, badge and colour); null: no tag beside their name (none worn,
+ * or the team is below the tag's level); missing: not said
+ */
+const [worn, setWorn] = createStore<Record<string, TeamTagLook | null>>({});
+
+/** The compact tag a user carries (`team_tag`) */
+export type TeamTagLook = {
+  team: string;
+  tag: string;
+  badge?: string | null;
+  colour?: string | null;
+};
 /** a team chat's channel id → its team (null: the team is gone) */
 const [chats, setChats] = createStore<Record<string, string | null>>({});
 /** clients whose own teams were asked for (to know their team chats) */
@@ -74,6 +88,19 @@ const idOf = (value: unknown): string | undefined =>
 export function noteUser(id: string, data: unknown) {
   if (!id || !data || typeof data !== "object") return;
   const raw = data as Raw;
+  if ("team_tag" in raw) {
+    const look = raw.team_tag as Raw | null;
+    if (look && typeof look.team === "string" && typeof look.tag === "string") {
+      setWorn(id, {
+        team: look.team,
+        tag: look.tag,
+        badge: typeof look.badge === "string" ? look.badge : null,
+        colour: typeof look.colour === "string" ? look.colour : null,
+      });
+      setTags(look.team, look.tag);
+      if (!("shown_team" in raw)) setShown(id, look.team);
+    } else setWorn(id, null);
+  }
   if (!("shown_team" in raw)) {
     // a whole copy of the user without the field: they show none, unless a
     // newer word (an update) already said otherwise
@@ -82,6 +109,8 @@ export function noteUser(id: string, data: unknown) {
     return;
   }
   const value = raw.shown_team;
+  // a new choice without the server's look of it: the team decides
+  if (!("team_tag" in raw)) setWorn(id, undefined!);
   const team =
     idOf(value) ??
     (value && typeof value === "object" && typeof (value as Raw).id === "string"
@@ -114,6 +143,8 @@ export function forgetTeam(team: string) {
   asking.delete(team);
   for (const [user, value] of Object.entries(shown))
     if (value === team) setShown(user, null);
+  for (const [user, value] of Object.entries(worn))
+    if (value?.team === team) setWorn(user, null);
   for (const [chat, value] of Object.entries(chats))
     if (value === team) setChats(chat, null);
 }
@@ -170,13 +201,28 @@ export function groupIconURL(
   );
 }
 
+/**
+ * The tag beside a user's name as the server shows it (reactive):
+ * undefined when the server did not say (an older one; the team decides)
+ */
+export const wornTagOf = (user: string): TeamTagLook | null | undefined =>
+  worn[user];
+
 /** The team a user shows, if known (reactive) */
 export const shownTeamOf = (user: string): string | null | undefined =>
   shown[user];
 
 /** Say which team you show now (after changing it in settings) */
-export function setShownTeamOf(user: string, team: string | null) {
+export function setShownTeamOf(
+  user: string,
+  team: string | null,
+  look?: TeamTagLook | null,
+) {
   setShown(user, team);
+  // what the server will say: the look when it is known, else let the
+  // team decide
+  if (look !== undefined || !team) setWorn(user, team ? (look ?? null) : null);
+  else setWorn(user, undefined!);
 }
 
 /**
@@ -217,9 +263,14 @@ export function readTeamEvent(event: unknown): TeamEvent | undefined {
     case "UserUpdate": {
       const id = idOf(e.id);
       if (!id) return undefined;
-      if (data && "shown_team" in data) noteUser(id, data);
-      if (Array.isArray(e.clear) && e.clear.includes("ShownTeam"))
+      if (data && ("shown_team" in data || "team_tag" in data))
+        noteUser(id, data);
+      if (Array.isArray(e.clear) && e.clear.includes("ShownTeam")) {
         setShown(id, null);
+        setWorn(id, null);
+      }
+      if (Array.isArray(e.clear) && e.clear.includes("TeamTag"))
+        setWorn(id, null);
       return undefined;
     }
     case "TeamUpdate": {
@@ -265,7 +316,10 @@ export function readTeamEvent(event: unknown): TeamEvent | undefined {
       // no `member`: they left or were removed
       const left = !e.member && !data?.role && !e.role;
       // a person who left no longer shows the team (the server says so too)
-      if (left && user && shown[user] === team) setShown(user, null);
+      if (left && user && shown[user] === team) {
+        setShown(user, null);
+        setWorn(user, null);
+      }
       return {
         kind: "member",
         team,
@@ -329,6 +383,7 @@ export function resetTeamTags() {
   setShown(reconcile({}));
   setTeams(reconcile({}));
   setTags(reconcile({}));
+  setWorn(reconcile({}));
   setChats(reconcile({}));
   mineAsked = new WeakSet<object>();
   asking.clear();

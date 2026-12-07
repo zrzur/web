@@ -354,8 +354,12 @@ export const billingApi = {
   ) => client.api.patch("/billing/plus", body).then(withoutNull),
   supercharge: (
     client: Client,
-    body: { server: string; supercharge?: string },
-  ) => client.api.post("/billing/supercharges", body).then(withoutNull),
+    /** a server's id, or (proposal 0008) a team's */
+    body: { server?: string; team?: string; supercharge?: string },
+  ) =>
+    client.api
+      .post("/billing/supercharges", body as { server: string })
+      .then(withoutNull),
   editSupercharge: (
     client: Client,
     id: string,

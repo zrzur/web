@@ -38,6 +38,7 @@ msgstr "[上]ddddLT"
 msgid "dddd [at] LT"
 msgstr "dddd [在] LT"
 
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 msgid ", "
@@ -234,6 +235,7 @@ msgstr "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
 #: components/app/interface/discover/ReviewQueue.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: src/interface/lobby/Lobby.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
@@ -5314,6 +5316,7 @@ msgstr "申请加入 {0}"
 
 #: components/app/interface/teams/TeamPage.tsx
 #: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "Apply to join"
 msgstr "申请加入"
 
@@ -6061,6 +6064,7 @@ msgstr "背景 {0}（降低 {1} dB）· 人声 {2}"
 msgid "Bad"
 msgstr "差"
 
+#: components/app/interface/teams/TeamForm.tsx
 #: src/interface/admin/usersView.tsx
 msgid "Badge"
 msgstr "徽章"
@@ -6217,6 +6221,7 @@ msgstr "禁用或选择了一张地图"
 #: components/app/interface/settings/server/Overview.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 #: components/app/interface/teams/TeamForm.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Banner"
 msgstr "横幅"
 
@@ -8926,6 +8931,7 @@ msgstr "片段功能已开启。由 {0} 开启。"
 #: components/modal/modals/PollVoters.tsx
 #: components/modal/modals/PromoteServer.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/modal/modals/UserProfile.tsx
 #: components/modal/modals/UserProfileMutualFriends.tsx
 #: components/modal/modals/UserProfileMutualGroups.tsx
@@ -8937,14 +8943,14 @@ msgstr "片段功能已开启。由 {0} 开启。"
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
+#: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 #: src/interface/admin/ticketFiles.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/channels/text/Composition.tsx
 #: src/interface/navigation/NotificationsPhone.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 #: src/interface/navigation/SavedPanel.tsx
-#: src/interface/OAuth.tsx
-#: src/interface/VoiceSignIn.tsx
 msgid "Close"
 msgstr "关闭"
 
@@ -10274,6 +10280,7 @@ msgstr "创建服务器"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Create a team"
 msgstr "创建队伍"
 
@@ -13777,6 +13784,7 @@ msgstr "功能 ID"
 msgid "Feature it"
 msgstr "设为精选"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/admin/discoverView.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
 msgid "Featured"
@@ -14879,7 +14887,6 @@ msgstr "游戏图片"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
 msgid "Games"
@@ -15308,6 +15315,9 @@ msgid "Give wing"
 msgstr "赠送羽毛"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
 msgstr "赠送羽毛"
@@ -15317,6 +15327,7 @@ msgstr "赠送羽毛"
 #~ msgstr ""
 
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give your free Wing"
 msgstr "赠送你的免费羽毛"
 
@@ -17491,6 +17502,7 @@ msgstr "抖动"
 #: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/Invite.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 #: src/interface/Discover.tsx
 msgid "Join"
@@ -18029,7 +18041,6 @@ msgstr "语言：{0}"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 msgid "Languages"
 msgstr "语言"
 
@@ -18408,7 +18419,10 @@ msgstr "等级"
 #. placeholder {0}: entry.level
 #. placeholder {0}: level()
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 #: src/interface/perks/LevelLock.tsx
 #: src/interface/tournaments/parts.tsx
 msgid "Level {0}"
@@ -18963,6 +18977,7 @@ msgstr "加载此内容会连接到 {0}。它们会获取你的 IP 地址，并�
 #: components/modal/modals/PromoteServer.tsx
 #: components/modal/modals/ReportContent.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 #: components/ui/components/features/voice/soundboard/SoundboardPicker.tsx
 #: components/ui/components/features/voice/StreamPreviewCard.tsx
 #: src/interface/admin/kit.tsx
@@ -20038,6 +20053,7 @@ msgstr "{0} 起成为成员"
 #: components/app/interface/teams/TeamPage.tsx
 #: components/modal/lib/serverTemplateText.ts
 #: components/modal/modals/permissionTitles.ts
+#: components/ui/components/features/profiles/teamPerkList.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 #: src/interface/admin/badgesView.tsx
 #: src/interface/admin/discoverView.tsx
@@ -20937,6 +20953,7 @@ msgid "Move up"
 msgstr "上移"
 
 #: components/modal/modals/MoveSupercharge.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Move wing"
 msgstr "转移羽毛"
 
@@ -22323,6 +22340,8 @@ msgid "No language matches “{0}”."
 msgstr "没有与“{0}”匹配的语言。"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "No level yet"
 msgstr "暂无等级"
 
@@ -26611,14 +26630,15 @@ msgstr "冒充他人"
 msgid "Pretends to be Zrzur staff"
 msgstr "冒充 Zrzur 工作人员"
 
+#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
-#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/shared/Discoverable.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
+#: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
 #: components/modal/modals/CreatePoll.tsx
 #: src/interface/admin/officialView.tsx
 #: src/interface/designs/DesignPage.tsx
@@ -27804,6 +27824,8 @@ msgstr "恢复码"
 
 #: components/app/interface/teams/TeamForm.tsx
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "Recruiting"
 msgstr "招募中"
 
@@ -34109,6 +34131,7 @@ msgid "Tag"
 msgstr "标签"
 
 #: components/app/interface/teams/TeamForm.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Tag colour"
 msgstr "标签颜色"
 
@@ -34195,6 +34218,7 @@ msgstr "取下"
 #~ msgstr "取下 {0}"
 
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Take one back"
 msgstr "收回一个"
 
@@ -34356,7 +34380,7 @@ msgstr "助教"
 msgid "Team"
 msgstr "团队"
 
-#. placeholder {0}: team()!.name
+#. placeholder {0}: look()!.name
 #: components/ui/components/features/profiles/TeamTag.tsx
 msgid "Team {0}"
 msgstr "队伍 {0}"
@@ -34397,10 +34421,11 @@ msgid "Team name"
 msgstr "队伍名称"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
+#: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Team tag"
 msgstr "队伍标签"
 
-#. placeholder {0}: team()!.tag
+#. placeholder {0}: look()!.tag
 #: components/ui/components/features/profiles/TeamTag.tsx
 msgid "Team tag {0}"
 msgstr "队伍标签 {0}"
@@ -39041,7 +39066,9 @@ msgid "Unlock thread"
 msgstr "解锁子区"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/teams/TeamWings.tsx
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Unlocked"
 msgstr "已解锁"
 
@@ -39258,9 +39285,7 @@ msgstr "最大 {0} MB"
 #~ msgid "Up to {0} questions with Feather"
 #~ msgstr "使用 Feather 最多 {0} 个问题"
 
-#. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {0}: answer()!.max_active_plus
-#: components/app/interface/teams/TeamManage.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
 msgstr "使用 Plus 最多 {0} 个"
@@ -41768,6 +41793,8 @@ msgstr "羽毛，{name}"
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamWings.tsx
 msgid "Wings"
 msgstr "羽毛"
 
@@ -41781,7 +41808,9 @@ msgstr "羽毛"
 #~ msgstr ""
 
 #. placeholder {0}: isolate(props.server.name)
+#. placeholder {0}: isolate(props.team.name)
 #: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Wings for {0}"
 msgstr "{0} 的羽毛"
 
@@ -44573,3 +44602,352 @@ msgstr "精选"
 #: src/interface/tournaments/PublicTournament.tsx
 msgid "Standings"
 msgstr "积分榜"
+
+#. placeholder {0}: count()
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, other {# 个羽毛}}"
+
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, other {# 个羽毛起}}"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, other {更高等级最多 # 个问题。}}"
+
+#. placeholder {0}: Math.max(0, next()!.wings - count())
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0} more to level {1}"
+msgstr "距离等级 {1} 还差 {0}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, other {# 名副队长}}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, other {# 名成员}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{wings, plural, one {# Wing} other {# Wings}}"
+msgstr "{wings, plural, other {# 个羽毛}}"
+
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "横幅在队伍等级 {0} 解锁。没有横幅时，发现会用队伍颜色绘制一个。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "动态队伍标志"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+msgstr "队伍使用你已有的羽毛：Plus 附带一个免费羽毛，你也可以把服务器上的羽毛移到这里。"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "在你的名字后："
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "你的所有羽毛都已在这个队伍上。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "动态标志"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "队伍等级 {0} 起可用动态标志。"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "在所有地方显示在你的名字旁。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "鸟"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
+msgstr "副队长"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "手柄"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "王冠"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "龙"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "猎鹰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Feather"
+msgstr "羽毛"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "在发现中精选"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "精选队伍"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "火焰"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "成立于"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "游戏"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "宝石"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "获取 Plus"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "幽灵"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "赠送 Plus 附带的免费羽毛，或把你的一个羽毛移到这里。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "爱心"
+
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "highest level reached"
+msgstr "已达到最高等级"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "在“正在招募”中突出显示"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "语言"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "叶子"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "闪电"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "狮子"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Members give the team Wings to level it up."
+msgstr "成员赠送羽毛给队伍来提升等级。"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "成员赠送羽毛给队伍。更多羽毛会解锁更高等级，以及让队伍脱颖而出的外观：标签、横幅和颜色。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "月亮"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "山峰"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "还没有队伍"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "不显示在你的名字旁。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "在队伍页面和发现中"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "打开队伍即可申请，或创建你自己的队伍。"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "地区"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "火箭"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "盾牌"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "显示 {0} 的标签"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "显示此标签"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "骷髅"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "星星"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "创建你自己的队伍：完全免费，还可以在这里招募玩家。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "太阳"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "剑"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "靶心"
+
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0}"
+msgstr "队伍等级 {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0} unlocked"
+msgstr "已解锁队伍等级 {0}"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "正在招募<0>玩家</0>的队伍"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "标签使用队伍颜色"
+
+#: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "这需要更高的羽毛等级。"
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "这需要羽毛等级 {level}。"
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "无法查看此队伍。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "奖杯"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "更高等级最多 {0, plural, other {# 名成员}}和{1, plural, other {# 名副队长}}。"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "查看队伍"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "查看队伍"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "海浪"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "带徽章，显示在成员名字后"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "狼"
+
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "你已赠送此队伍 ×{0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "你的标签"

@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/solid/macro";
 
 import type {
+  TeamBadgeName,
   TeamDraftProblem,
   TeamRegion,
   TeamRequestStatus,
@@ -73,16 +74,47 @@ export function useTeamLabels() {
     const when = new Date(value);
     if (Number.isNaN(when.getTime())) return "";
     try {
+      // one date format for teams and tournaments: «7 ديسمبر 2026»
       return new Intl.DateTimeFormat(i18n().locale, {
-        dateStyle: "medium",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
       }).format(when);
     } catch {
       return when.toDateString();
     }
   };
+  const badge = (value: TeamBadgeName | string) =>
+    ({
+      sword: t({ message: "Sword", context: "team badge" }),
+      shield: t({ message: "Shield", context: "team badge" }),
+      crown: t({ message: "Crown", context: "team badge" }),
+      flame: t({ message: "Flame", context: "team badge" }),
+      star: t({ message: "Star", context: "team badge" }),
+      bolt: t({ message: "Lightning", context: "team badge" }),
+      skull: t({ message: "Skull", context: "team badge" }),
+      dragon: t({ message: "Dragon", context: "team badge" }),
+      wolf: t({ message: "Wolf", context: "team badge" }),
+      falcon: t({ message: "Falcon", context: "team badge" }),
+      lion: t({ message: "Lion", context: "team badge" }),
+      bird: t({ message: "Bird", context: "team badge" }),
+      trophy: t({ message: "Trophy", context: "team badge" }),
+      target: t({ message: "Target", context: "team badge" }),
+      rocket: t({ message: "Rocket", context: "team badge" }),
+      gem: t({ message: "Gem", context: "team badge" }),
+      heart: t({ message: "Heart", context: "team badge" }),
+      moon: t({ message: "Moon", context: "team badge" }),
+      sun: t({ message: "Sun", context: "team badge" }),
+      leaf: t({ message: "Leaf", context: "team badge" }),
+      wave: t({ message: "Wave", context: "team badge" }),
+      mountain: t({ message: "Mountain", context: "team badge" }),
+      ghost: t({ message: "Ghost", context: "team badge" }),
+      controller: t({ message: "Controller", context: "team badge" }),
+    })[value as TeamBadgeName] ?? value;
   return {
     role,
     region,
+    badge,
     requestStatus,
     language,
     problem,

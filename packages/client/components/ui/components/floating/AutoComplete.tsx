@@ -11,6 +11,7 @@ import { AutoCompleteState } from "../../directives";
 import { type IconName, Icon } from "../../icons/Icon";
 import { RulesIcon } from "../../icons/RulesIcon";
 import { Avatar } from "../design";
+import { TeamTag } from "../features/profiles/TeamTag";
 import { channelGlyph } from "../features/texteditor/channelGlyph";
 import { Column } from "../layout";
 import { ColouredText } from "../utils";
@@ -80,6 +81,15 @@ export function AutoComplete(
               >
                 <Avatar src={match.user.animatedAvatarURL} size={24} />{" "}
                 <Name>{match.user.displayName}</Name>
+                <TeamTag
+                  userId={
+                    match.user instanceof ServerMember
+                      ? match.user.user?.id
+                      : match.user.id
+                  }
+                  inert
+                  spaced
+                />
                 {match.user instanceof ServerMember &&
                   match.user.displayName !== match.user.user?.username && (
                     <>

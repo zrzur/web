@@ -12,15 +12,15 @@ import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { plusActive } from "@revolt/client/billing";
 import { noteTeam } from "@revolt/client/teamTags";
 import {
   type Team,
   type TeamDraftBody,
-  PLUS_TEAM_LIMITS,
+  TEAM_BADGES,
   TEAM_LANGUAGES,
   TEAM_LIMITS,
   TEAM_REGIONS,
+  TOP_TEAM_LIMITS,
   logoLimit,
   logoRefusal,
   logoTooLarge,
@@ -31,6 +31,7 @@ import {
   teamFileId,
   teamFileUrl,
   teamLimits,
+  unlockLevel,
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
 import {
@@ -42,6 +43,7 @@ import {
   Toggle,
 } from "@revolt/ui";
 import { ColourWell } from "@revolt/ui/components/design";
+import { TeamBadge } from "@revolt/ui/components/features/profiles/TeamBadge";
 import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -52,8 +54,8 @@ import {
   Body,
   Box,
   Chip,
-  FeatherHint,
   FormGrid,
+  LevelLock,
   Loading,
   Note,
   Page,
@@ -72,6 +74,7 @@ type Draft = {
   logo?: string;
   banner?: string;
   tagColour: string;
+  tagBadge: string;
   open: boolean;
   note: string;
   questions: string[];
@@ -85,6 +88,7 @@ const EMPTY: Draft = {
   region: "All",
   languages: [],
   tagColour: "",
+  tagBadge: "",
   open: true,
   note: "",
   questions: [],
@@ -101,6 +105,7 @@ function draftOf(team: Team): Draft {
     logo: teamFileId(team.logo),
     banner: teamFileId(team.banner),
     tagColour: team.tag_colour ?? "",
+    tagBadge: team.tag_badge ?? "",
     open: team.recruiting.open,
     note: team.recruiting.note ?? "",
     questions: [...team.recruiting.questions],
@@ -109,8 +114,9 @@ function draftOf(team: Team): Draft {
 
 /**
  * Create a team, or (captain) change one: its look, what it plays and how
- * it recruits. The paid looks (banner, tag colour, more questions) follow
- * the captain's Plus; without it they show the Feather hint.
+ * it recruits. Creating stays free and simple; the looks the team's Wings
+ * unlock (badge, banner, tag colour, animated logo, more questions) show a
+ * lock with the level they need, and the way to give Wings.
  */
 export function TeamForm(props: { teamId?: string }) {
   const { t, i18n } = useLingui();
@@ -135,8 +141,8 @@ export function TeamForm(props: { teamId?: string }) {
   const [logoProblem, setLogoProblem] = createSignal<{
     size?: number;
     max?: number;
-    /** Plus would allow a larger one */
-    plus: boolean;
+    /** A higher team level would allow a larger one */
+    level?: number;
   }>();
   const [game, setGame] = createSignal("");
 
@@ -162,9 +168,10 @@ export function TeamForm(props: { teamId?: string }) {
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
     setDraft({ ...draft(), [key]: value });
 
-  // the captain is the one filling this in: their Plus decides
-  const limits = () => teamLimits(original(), plusActive());
-  const hint = () => !limits().banner;
+  // a new team has no Wings yet: its level is 0 (the server may say more)
+  const limits = () =>
+    original() ? teamLimits(original()) : teamLimits({ level: 0 });
+  const hint = () => limits().questions < TOP_TEAM_LIMITS.questions;
   const problems = createMemo(() =>
     teamDraftProblems({
       ...draft(),
@@ -175,11 +182,13 @@ export function TeamForm(props: { teamId?: string }) {
     tried() || key !== "name" ? problems()[key] : undefined;
   const valid = () => Object.keys(problems()).length === 0;
 
-  /** Whether the captain has Plus: the team's word first, else their own */
-  const plusNow = () =>
-    original()?.perks?.plus ?? original()?.plus ?? plusActive();
   /** The largest logo the captain may pick now (proposal 0008, Limits) */
-  const logoMax = () => logoLimit(original(), plusActive());
+  const logoMax = () => logoLimit(original());
+  /** The level a larger or moving logo needs, while the team is below it */
+  const logoLevel = () =>
+    !original() || limits().animated_logo
+      ? undefined
+      : unlockLevel("animated_logo");
 
   async function upload(kind: "logo" | "banner", file?: File) {
     if (!file) return;
@@ -190,7 +199,7 @@ export function TeamForm(props: { teamId?: string }) {
         setLogoProblem({
           size: file.size,
           max: logoMax(),
-          plus: !plusNow(),
+          level: logoLevel(),
         });
         return;
       }
@@ -252,6 +261,13 @@ export function TeamForm(props: { teamId?: string }) {
     if (value.tagColour && limits().tag_colour)
       body.tag_colour = value.tagColour;
     if (before?.tag_colour && !value.tagColour) remove.push("TagColour");
+    if (
+      before &&
+      limits().badge &&
+      value.tagBadge &&
+      value.tagBadge !== (before.tag_badge ?? "")
+    )
+      body.tag_badge = value.tagBadge;
     if (remove.length) body.remove = remove;
     return body;
   }
@@ -276,7 +292,10 @@ export function TeamForm(props: { teamId?: string }) {
         setPreviews({ ...previews(), logo: undefined });
         setLogoProblem({
           max: refused.max,
-          plus: refused.plusMax !== undefined && !plusNow(),
+          level:
+            refused.higherMax !== undefined
+              ? (refused.level ?? logoLevel())
+              : undefined,
         });
         return;
       }
@@ -333,6 +352,11 @@ export function TeamForm(props: { teamId?: string }) {
                     url={logoUrl()}
                     name={draft().name || "?"}
                     size={64}
+                    team={{
+                      _id: original()?._id,
+                      tag_colour: draft().tagColour || undefined,
+                    }}
+                    colourAllowed={limits().tag_colour}
                   />
                   <div>
                     <Actions>
@@ -377,7 +401,17 @@ export function TeamForm(props: { teamId?: string }) {
                     <Note>
                       <Show
                         when={limits().animated_logo}
-                        fallback={<Trans>A still picture.</Trans>}
+                        fallback={
+                          <>
+                            <Trans>A still picture.</Trans>{" "}
+                            <Show when={original()}>
+                              <Trans>
+                                Animated logos from team level{" "}
+                                {unlockLevel("animated_logo")}.
+                              </Trans>
+                            </Show>
+                          </>
+                        }
                       >
                         <Trans>A still or animated picture.</Trans>
                       </Show>
@@ -410,10 +444,14 @@ export function TeamForm(props: { teamId?: string }) {
                               )}
                             </Show>
                           </span>
-                          <Show when={problem().plus}>
-                            <FeatherHint testId="team-logo-hint">
-                              <Trans>Larger logos with Feather</Trans>
-                            </FeatherHint>
+                          <Show when={problem().level}>
+                            {(level) => (
+                              <LevelLock
+                                level={level()}
+                                team={original()}
+                                testId="team-logo-hint"
+                              />
+                            )}
                           </Show>
                         </LogoProblem>
                       )}
@@ -435,6 +473,7 @@ export function TeamForm(props: { teamId?: string }) {
                     label={t`Tag`}
                     value={draft().tag}
                     maxlength={TEAM_LIMITS.tagMax}
+                    counter
                     required
                     dir="ltr"
                     placeholder="ZRZ"
@@ -451,53 +490,106 @@ export function TeamForm(props: { teamId?: string }) {
                 </FormGrid>
                 <Show when={draft().tag && !problems().tag}>
                   <Note data-testid="team-tag-preview">
-                    <Trans>Beside your name:</Trans>{" "}
+                    <Trans>After your name:</Trans>{" "}
+                    <bdi>{client().user?.displayName}</bdi>{" "}
                     <TeamTag
                       team={{
+                        _id: original()?._id,
                         tag: normaliseTag(draft().tag),
                         name: draft().name,
+                        tag_badge: limits().badge
+                          ? draft().tagBadge || undefined
+                          : undefined,
                         tag_colour:
                           limits().tag_colour && draft().tagColour
                             ? draft().tagColour
                             : undefined,
                       }}
                       inert
-                    />{" "}
-                    <bdi>{client().user?.displayName}</bdi>
+                      plain={!original()}
+                    />
                   </Note>
                 </Show>
-                <FieldGroup>
-                  <span>
-                    <Trans>Tag colour</Trans>
-                  </span>
-                  <Show
-                    when={limits().tag_colour}
-                    fallback={
-                      <span>
-                        <FeatherHint>
-                          <Trans>Banner and tag colour with Feather</Trans>
-                        </FeatherHint>
-                      </span>
-                    }
-                  >
-                    <Actions>
-                      <ColourWell
-                        label={t`Tag colour`}
-                        value={draft().tagColour || "#e0195f"}
-                        onInput={(colour) => set("tagColour", colour)}
-                      />
-                      <Show when={draft().tagColour}>
-                        <Button
-                          size="sm"
-                          variant="text"
-                          onPress={() => set("tagColour", "")}
-                        >
-                          <Trans>Default colour</Trans>
-                        </Button>
-                      </Show>
-                    </Actions>
-                  </Show>
-                </FieldGroup>
+                <Show when={original()}>
+                  <FieldGroup>
+                    <span id="team-badge-label">
+                      <Trans>Badge</Trans>
+                    </span>
+                    <Show
+                      when={limits().badge}
+                      fallback={
+                        <LevelLock
+                          level={unlockLevel("badge")}
+                          team={original()}
+                          testId="team-badge-lock"
+                        />
+                      }
+                    >
+                      <BadgePicker
+                        role="radiogroup"
+                        aria-labelledby="team-badge-label"
+                        data-testid="team-badge-picker"
+                        style={
+                          limits().tag_colour && draft().tagColour
+                            ? { "--team-tag": draft().tagColour }
+                            : undefined
+                        }
+                      >
+                        <For each={TEAM_BADGES}>
+                          {(badge) => (
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={
+                                (draft().tagBadge || "shield") === badge
+                              }
+                              aria-label={labels.badge(badge)}
+                              title={labels.badge(badge)}
+                              data-badge={badge}
+                              onClick={() => set("tagBadge", badge)}
+                            >
+                              <TeamBadge name={badge} size={18} />
+                            </button>
+                          )}
+                        </For>
+                      </BadgePicker>
+                    </Show>
+                  </FieldGroup>
+                  <FieldGroup>
+                    <span>
+                      <Trans>Tag colour</Trans>
+                    </span>
+                    <Show
+                      when={limits().tag_colour}
+                      fallback={
+                        <LevelLock
+                          level={unlockLevel("tag_colour")}
+                          team={original()}
+                          testId="team-colour-lock"
+                        />
+                      }
+                    >
+                      <Actions>
+                        <ColourWell
+                          label={t`Tag colour`}
+                          value={draft().tagColour || "#e0195f"}
+                          onInput={(colour) => set("tagColour", colour)}
+                        />
+                        <Show when={draft().tagColour}>
+                          <Button
+                            size="sm"
+                            variant="tonal"
+                            data-testid="team-colour-default"
+                            onPress={() => set("tagColour", "")}
+                          >
+                            <Icon name="arrow-counter-clockwise" size={16} />
+                            <Trans>Default colour</Trans>
+                          </Button>
+                        </Show>
+                      </Actions>
+                    </Show>
+                  </FieldGroup>
+                </Show>
               </Box>
 
               <Box>
@@ -508,9 +600,22 @@ export function TeamForm(props: { teamId?: string }) {
                   when={limits().banner}
                   fallback={
                     <Note>
-                      <FeatherHint testId="team-banner-hint">
-                        <Trans>Banner and tag colour with Feather</Trans>
-                      </FeatherHint>
+                      <Show
+                        when={original()}
+                        fallback={
+                          <Trans>
+                            A banner comes with team level{" "}
+                            {unlockLevel("banner")}. Without one, Discover draws
+                            one from the team colour.
+                          </Trans>
+                        }
+                      >
+                        <LevelLock
+                          level={unlockLevel("banner")}
+                          team={original()}
+                          testId="team-banner-hint"
+                        />
+                      </Show>
                     </Note>
                   }
                 >
@@ -770,14 +875,19 @@ export function TeamForm(props: { teamId?: string }) {
                         <Trans>Add a question</Trans>
                       </Button>
                     </Show>
-                    <Show when={hint()}>
-                      <FeatherHint testId="team-questions-hint">
+                    <Show when={hint() && original()}>
+                      <Note>
                         <Plural
-                          value={PLUS_TEAM_LIMITS.questions}
-                          one="Up to # question with Feather"
-                          other="Up to # questions with Feather"
+                          value={TOP_TEAM_LIMITS.questions}
+                          one="Up to # question from a higher level."
+                          other="Up to # questions from a higher level."
+                        />{" "}
+                        <LevelLock
+                          level={unlockLevel("members")}
+                          team={original()}
+                          testId="team-questions-hint"
                         />
-                      </FeatherHint>
+                      </Note>
                     </Show>
                   </Actions>
                 </Show>
@@ -851,7 +961,7 @@ const Stack = styled("div", {
   },
 });
 
-/** A refused logo: the reason and, without Plus, the Feather hint */
+/** A refused logo: the reason and, below the level, the lock */
 const LogoProblem = styled("p", {
   base: {
     display: "flex",
@@ -862,6 +972,43 @@ const LogoProblem = styled("p", {
     fontSize: "13px",
     lineHeight: "20px",
     color: "var(--md-sys-color-error)",
+  },
+});
+
+/** The badge icons, one button each; the chosen one in the tag colour */
+/** The 24 badges in an even grid: 12 × 2, on phones 8 × 3 */
+const BadgePicker = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(12, 36px)",
+    gap: "6px",
+    justifyContent: "start",
+    "@media (max-width: 640px)": {
+      gridTemplateColumns: "repeat(8, minmax(0, 44px))",
+    },
+    "& button": {
+      display: "grid",
+      placeItems: "center",
+      width: "36px",
+      height: "36px",
+      borderRadius: "10px",
+      border: "1px solid var(--z-btn-surface-border)",
+      background: "var(--z-btn-surface-bg)",
+      color: "var(--z-fg-secondary)",
+      cursor: "pointer",
+      _hover: { color: "var(--z-fg-primary)" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "1px",
+      },
+      "&[aria-checked=true]": {
+        color: "var(--team-tag, var(--z-accent))",
+        borderColor: "var(--team-tag, var(--z-accent))",
+        background:
+          "color-mix(in srgb, var(--team-tag, var(--z-accent)) 14%, transparent)",
+      },
+      "@media (max-width: 640px)": { width: "100%", height: "44px" },
+    },
   },
 });
 
@@ -883,7 +1030,8 @@ const FileButton = styled("label", {
     gap: "6px",
     minHeight: "32px",
     paddingInline: "12px",
-    borderRadius: "999px",
+    // the app's Button shape (sm, tonal), not a pill
+    borderRadius: "var(--z-radius, 10px)",
     background: "var(--z-btn-surface-bg)",
     border: "1px solid var(--z-btn-surface-border)",
     color: "var(--z-fg-primary)",

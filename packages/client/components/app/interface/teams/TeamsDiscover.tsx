@@ -17,6 +17,8 @@ import { styled } from "styled-system/jsx";
 import {
   type Listing,
   ListingCard,
+  Meta,
+  Pill,
   PrimaryButton,
 } from "@revolt/app/interface/discover";
 import { useClient } from "@revolt/client";
@@ -26,10 +28,14 @@ import {
   TEAM_LANGUAGES,
   TEAM_REGIONS,
   teamApi,
+  teamFileUrl,
   teamLimits,
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
-import { Button, FloatingSelect, MenuItem, TextField } from "@revolt/ui";
+import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
+import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
+import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTeamLabels } from "./labels";
@@ -49,7 +55,7 @@ export function teamListing(team: Team): Listing {
     name: team.name,
     description: team.recruiting.note || team.description,
     icon: file(team.logo, "icons"),
-    // the banner is a paid look: it pauses while the captain has no Plus
+    // the banner is a paid look: it pauses below its level
     banner: teamLimits(team).banner ? file(team.banner, "banners") : undefined,
     verified: false,
     featured: false,
@@ -59,7 +65,7 @@ export function teamListing(team: Team): Listing {
   };
 }
 
-/** Highlighted teams (the captain's Plus) first, the rest as they came */
+/** Highlighted teams (level 3) first, the rest as they came */
 export function recruitingOrder(teams: Team[]) {
   return [
     ...teams.filter((team) => team.featured),
@@ -97,9 +103,24 @@ export function teamStanding(
  */
 export function TeamsDiscover(props: {
   /** Discover's grid of cards */
-  Grid: (props: { children: JSX.Element }) => JSX.Element;
+  Grid: (props: {
+    children: JSX.Element;
+    style?: JSX.CSSProperties;
+  }) => JSX.Element;
   /** Discover's results heading */
   Head: (props: { children: JSX.Element }) => JSX.Element;
+  /** Discover's loading cards */
+  Skeletons?: (props: { count: number }) => JSX.Element;
+  /** Discover's empty box */
+  EmptyBox?: (props: { children: JSX.Element }) => JSX.Element;
+  /** Discover's section heading (Hand-picked) */
+  Section?: (props: {
+    icon: "seal-check";
+    title: JSX.Element;
+    children: JSX.Element;
+  }) => JSX.Element;
+  /** Discover's top (the servers tab's title over the sky) */
+  Hero?: (props: { lit: number; children: JSX.Element }) => JSX.Element;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -175,20 +196,97 @@ export function TeamsDiscover(props: {
     teamStanding(team, client().user?.id, mine());
 
   const open = (team: Team) => navigate(`/team/${team._id}`);
+  // two or more featured teams get their own strip; a single one stays in
+  // the wall, first, with its Featured mark (no lonely card in a row)
+  const featured = () => (teams() ?? []).filter((team) => team.featured);
+  const strip = () => featured().length >= 2;
+  const others = () =>
+    strip()
+      ? (teams() ?? []).filter((team) => !team.featured)
+      : (teams() ?? []);
+  const card = (team: Team) => (
+    <TeamCard team={team} standing={standing(team)} onOpen={() => open(team)} />
+  );
 
   return (
     <>
-      <props.Head>
-        <div>
-          <h2 tabIndex={-1} data-view-heading>
-            <Trans>Recruiting now</Trans>
-          </h2>
-          <Note>
-            <Trans>Teams looking for players. Open one to apply.</Trans>
-          </Note>
-        </div>
+      <Show
+        when={props.Hero}
+        fallback={
+          <props.Head>
+            <div>
+              <h2 tabIndex={-1} data-view-heading>
+                <Trans>Recruiting now</Trans>
+              </h2>
+              <Note>
+                <Trans>Teams looking for players. Open one to apply.</Trans>
+              </Note>
+            </div>
+          </props.Head>
+        }
+      >
+        {props.Hero!({
+          lit: teams()?.length ?? 0,
+          children: (
+            <>
+              <h1 tabIndex={-1} data-view-heading>
+                <Trans>
+                  Teams looking for <em>players</em>
+                </Trans>
+              </h1>
+              <p>
+                <Trans>Open a team to apply, or start your own.</Trans>
+              </p>
+            </>
+          ),
+        })}
+      </Show>
+
+      <Filters role="search" aria-label={t`Filter teams`}>
+        <label>
+          <Icon name="magnifying-glass" size={16} />
+          <input
+            type="search"
+            aria-label={t`Game`}
+            value={game()}
+            placeholder={t`Game`}
+            maxLength={48}
+            onInput={(event) => setGame(event.currentTarget.value)}
+            data-testid="discover-team-game"
+          />
+        </label>
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Region`}
+            value={region()}
+            onChange={(event) => setRegion(event.currentTarget.value)}
+            data-testid="discover-team-region"
+          >
+            <MenuItem value="">{t`Any region`}</MenuItem>
+            <For each={TEAM_REGIONS.filter((value) => value !== "All")}>
+              {(value) => (
+                <MenuItem value={value}>{labels.region(value)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Language`}
+            value={language()}
+            onChange={(event) => setLanguage(event.currentTarget.value)}
+            data-testid="discover-team-language"
+          >
+            <MenuItem value="">{t`Any language`}</MenuItem>
+            <For each={TEAM_LANGUAGES}>
+              {(code) => (
+                <MenuItem value={code}>{labels.language(code)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
         <Button
-          size="sm"
+          size="xl"
           variant="tonal"
           data-testid="discover-my-teams"
           onPress={() => navigate("/teams")}
@@ -196,43 +294,6 @@ export function TeamsDiscover(props: {
           <Icon name="users-three" size={16} />
           <Trans>My teams</Trans>
         </Button>
-      </props.Head>
-
-      <Filters role="search" aria-label={t`Filter teams`}>
-        <TextField
-          aria-label={t`Game`}
-          value={game()}
-          placeholder={t`Game`}
-          maxlength={48}
-          onInput={(event) => setGame(event.currentTarget.value)}
-          data-testid="discover-team-game"
-        />
-        <FloatingSelect
-          aria-label={t`Region`}
-          value={region()}
-          onChange={(event) => setRegion(event.currentTarget.value)}
-          data-testid="discover-team-region"
-        >
-          <MenuItem value="">{t`Any region`}</MenuItem>
-          <For each={TEAM_REGIONS.filter((value) => value !== "All")}>
-            {(value) => (
-              <MenuItem value={value}>{labels.region(value)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
-        <FloatingSelect
-          aria-label={t`Language`}
-          value={language()}
-          onChange={(event) => setLanguage(event.currentTarget.value)}
-          data-testid="discover-team-language"
-        >
-          <MenuItem value="">{t`Any language`}</MenuItem>
-          <For each={TEAM_LANGUAGES}>
-            {(code) => (
-              <MenuItem value={code}>{labels.language(code)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
       </Filters>
 
       <Switch>
@@ -240,54 +301,32 @@ export function TeamsDiscover(props: {
           <TeamProblem error={error()} />
         </Match>
         <Match when={!teams()}>
-          <Loading />
+          <Show when={props.Skeletons} fallback={<Loading />}>
+            <props.Grid style={WALL}>
+              {props.Skeletons!({ count: 8 })}
+            </props.Grid>
+          </Show>
         </Match>
         <Match when={!teams()!.length}>
-          <Empty testId="discover-teams-empty">
-            <Show
-              when={game() || region() || language()}
-              fallback={<Trans>No team is recruiting right now.</Trans>}
-            >
-              <Trans>No team matches these filters.</Trans>
-            </Show>
-          </Empty>
+          <EmptyResults
+            Box={props.EmptyBox}
+            filtered={!!(game() || region() || language())}
+            onCreate={() => navigate("/teams/new")}
+          />
         </Match>
         <Match when>
-          <props.Grid>
-            <For each={teams()}>
-              {(team) => (
-                <ListingCard
-                  listing={teamListing(team)}
-                  testId={team.featured ? "discover-team-featured" : undefined}
-                  onOpen={() => open(team)}
-                  action={
-                    <PrimaryButton
-                      type="button"
-                      data-variant="secondary"
-                      data-standing={standing(team)}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        open(team);
-                      }}
-                    >
-                      <Switch fallback={<Trans>Apply to join</Trans>}>
-                        <Match when={standing(team) === "member"}>
-                          {/* as a server you are in: you go to it */}
-                          <Trans>Visit</Trans>
-                        </Match>
-                        <Match when={standing(team) === "invited"}>
-                          <Trans>Join</Trans>
-                        </Match>
-                        <Match when={standing(team) === "applied"}>
-                          <Trans>Application sent</Trans>
-                        </Match>
-                      </Switch>
-                    </PrimaryButton>
-                  }
-                />
-              )}
-            </For>
-          </props.Grid>
+          <Show when={strip()}>
+            <Featured Section={props.Section}>
+              <Strip data-testid="discover-teams-strip">
+                <For each={featured()}>{card}</For>
+              </Strip>
+            </Featured>
+          </Show>
+          <Show when={others().length}>
+            <props.Grid style={WALL}>
+              <For each={others()}>{card}</For>
+            </props.Grid>
+          </Show>
           <Show when={next()}>
             <MoreRow>
               <Button
@@ -306,14 +345,265 @@ export function TeamsDiscover(props: {
   );
 }
 
+/** Level 3 teams, under Discover's own section heading */
+function Featured(props: {
+  Section?: (props: {
+    icon: "seal-check";
+    title: JSX.Element;
+    children: JSX.Element;
+  }) => JSX.Element;
+  children: JSX.Element;
+}) {
+  return (
+    <Show
+      when={props.Section}
+      fallback={
+        <div data-testid="discover-teams-featured">{props.children}</div>
+      }
+    >
+      <div data-testid="discover-teams-featured">
+        {props.Section!({
+          icon: "seal-check",
+          title: <Trans>Featured teams</Trans>,
+          children: props.children,
+        })}
+      </div>
+    </Show>
+  );
+}
+
+/** Nothing recruits (or matches): Discover's empty box, and a way on */
+function EmptyResults(props: {
+  Box?: (props: { children: JSX.Element }) => JSX.Element;
+  filtered: boolean;
+  onCreate: () => void;
+}) {
+  const words = () => (
+    <Show
+      when={props.filtered}
+      fallback={<Trans>No team is recruiting right now.</Trans>}
+    >
+      <Trans>No team matches these filters.</Trans>
+    </Show>
+  );
+  return (
+    <Show
+      when={props.Box}
+      fallback={<Empty testId="discover-teams-empty">{words()}</Empty>}
+    >
+      <div data-testid="discover-teams-empty">
+        {props.Box!({
+          children: (
+            <>
+              <Icon name="users-three" size={32} />
+              <strong>{words()}</strong>
+              <span>
+                <Trans>
+                  Start your own team: it is free, and you can recruit players
+                  here.
+                </Trans>
+              </span>
+              <Button size="sm" variant="tonal" onPress={props.onCreate}>
+                <Trans>Create a team</Trans>
+              </Button>
+            </>
+          ),
+        })}
+      </div>
+    </Show>
+  );
+}
+
+/**
+ * A team on Discover, as the server and bot cards: its banner (or one drawn
+ * from its colour), its logo (or monogram) over the edge, the name and tag,
+ * region and languages, its games, its members, and Recruiting
+ */
+export function TeamCard(props: {
+  team: Team;
+  standing: TeamStanding;
+  onOpen: () => void;
+}) {
+  const client = useClient();
+  const labels = useTeamLabels();
+  const limits = () => teamLimits(props.team);
+  const media = () => client().configuration?.features.autumn.url;
+  return (
+    <ListingCard
+      listing={teamListing(props.team)}
+      testId={props.team.featured ? "discover-team-featured" : undefined}
+      highlight={!!props.team.featured}
+      onOpen={props.onOpen}
+      art={
+        <TeamArt
+          team={props.team}
+          colourAllowed={limits().tag_colour}
+          banner={
+            limits().banner
+              ? teamFileUrl(media(), props.team.banner, "banners")
+              : undefined
+          }
+        />
+      }
+      icon={
+        <TeamAvatar
+          team={props.team}
+          size={52}
+          colourAllowed={limits().tag_colour}
+          url={teamFileUrl(media(), props.team.logo, "icons")}
+        />
+      }
+      afterName={
+        <Show when={limits().tag && props.team.tag}>
+          <TeamTag
+            team={{
+              ...props.team,
+              tag_colour: limits().tag_colour ? props.team.tag_colour : null,
+              tag_badge: limits().badge ? props.team.tag_badge : null,
+            }}
+            inert
+          />
+        </Show>
+      }
+      meta={
+        <Show
+          when={
+            (props.team.region && props.team.region !== "All") ||
+            props.team.languages.length
+          }
+        >
+          <Meta data-meta>
+            <Show when={props.team.region && props.team.region !== "All"}>
+              <span>
+                <Icon name="globe" size={14} />
+                {labels.region(props.team.region)}
+              </span>
+            </Show>
+            <Show when={props.team.languages.length}>
+              <span>
+                <Icon name="translate" size={14} />
+                {props.team.languages
+                  .slice(0, 3)
+                  .map(labels.language)
+                  .join(" · ")}
+              </span>
+            </Show>
+          </Meta>
+        </Show>
+      }
+      marks={
+        <>
+          <Show when={props.team.featured}>
+            <Pill data-tone="paid" data-testid="team-card-featured">
+              <Icon name="seal-check" size={12} />
+              <Trans>Featured</Trans>
+            </Pill>
+          </Show>
+          <Show when={props.team.recruiting.open}>
+            <Pill data-testid="team-card-recruiting">
+              <Icon name="megaphone" size={12} />
+              <Trans>Recruiting</Trans>
+            </Pill>
+          </Show>
+        </>
+      }
+      action={
+        <PrimaryButton
+          type="button"
+          data-variant="secondary"
+          data-standing={props.standing}
+          onClick={(event) => {
+            event.stopPropagation();
+            props.onOpen();
+          }}
+        >
+          <Switch fallback={<Trans>Apply to join</Trans>}>
+            <Match when={props.standing === "member"}>
+              {/* as on the tag card: you go to it */}
+              <Trans>View team</Trans>
+            </Match>
+            <Match when={props.standing === "invited"}>
+              <Trans>Join</Trans>
+            </Match>
+            <Match when={props.standing === "applied"}>
+              <Trans>Application sent</Trans>
+            </Match>
+          </Switch>
+        </PrimaryButton>
+      }
+    />
+  );
+}
+
+/** Cards as tall as their content (the tallest in a row sets the row) */
+const WALL = { "--card-h": "0px" } as JSX.CSSProperties;
+
+/** Every control 44 px, bottoms in line (tournaments-layout.md §1) */
 const Filters = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr))",
+    gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto",
     gap: "8px",
     alignItems: "end",
     marginBlockEnd: "8px",
+    // the game search, as on Discover › Tournaments: the border is inside
+    // the 44 px, so it lines up with the selects and the button
+    "& > label": {
+      boxSizing: "border-box",
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      minWidth: 0,
+      height: "var(--z-control-xl, 44px)",
+      paddingInline: "12px",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      border: "1px solid var(--z-border-strong)",
+      background: "var(--z-bg-input)",
+      "--z-icon-color": "var(--z-fg-muted)",
+      _focusWithin: { outline: "2px solid var(--z-focus)" },
+    },
+    "& > label input": {
+      flex: 1,
+      minWidth: 0,
+      height: "100%",
+      padding: 0,
+      border: "none",
+      outline: "none",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      font: "inherit",
+      fontSize: "14px",
+    },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+/** A select as tall as a text field, with the field's corners */
+const SelectHeight = styled("div", {
+  base: {
+    display: "contents",
+    "& button[aria-haspopup]": {
+      minHeight: "var(--z-control-xl, 44px)",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      paddingInline: "14px 12px",
+    },
+  },
+});
+
+/** Two or more featured teams: one row that scrolls sideways */
+const Strip = styled("div", {
+  base: {
+    display: "grid",
+    gridAutoFlow: "column",
+    gridAutoColumns: "minmax(260px, calc((100% - 24px) / 4))",
+    gap: "8px",
+    overflowX: "auto",
+    overscrollBehaviorX: "contain",
+    scrollSnapType: "x mandatory",
+    paddingBlockEnd: "4px",
+    "--card-h": "0px",
+    "& > article": { scrollSnapAlign: "start" },
+    _phone: { gridAutoColumns: "minmax(0, 85%)" },
   },
 });
 

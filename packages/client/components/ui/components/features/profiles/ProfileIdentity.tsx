@@ -53,10 +53,6 @@ export function ProfileIdentity(props: {
     <Identity data-size={props.size}>
       <NameRow data-size={props.size}>
         <DisplayNameGroup>
-          {/* the team they show; their Teams section below leads to it */}
-          <Show when={!props.locked}>
-            <TeamTag userId={props.user.id} inert />
-          </Show>
           <Name
             dir="auto"
             data-size={props.size}
@@ -66,6 +62,10 @@ export function ProfileIdentity(props: {
           >
             {name()}
           </Name>
+          {/* the tag of the team they wear, after the name */}
+          <Show when={!props.locked}>
+            <TeamTag userId={props.user.id} />
+          </Show>
           <Show when={props.user.official}>
             <span
               class={mark()}
@@ -148,6 +148,7 @@ const DisplayNameGroup = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     // only as wide as the name: the badges follow right after it
     flex: "0 1 auto",

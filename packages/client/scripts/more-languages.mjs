@@ -18,13 +18,17 @@ function entries(locale) {
   const blocks = readFileSync(file(locale), "utf8").split(/\r?\n\r?\n/);
   return blocks.map((block) => {
     const lines = block.split(/\r?\n/);
+    // an obsolete entry's lines start with "#~ "; read through it
+    const plain = lines.map((line) =>
+      line.startsWith("#~ ") ? line.slice(3) : line,
+    );
     const at = (field) =>
-      lines.findIndex((line) => line.startsWith(`${field} `));
+      plain.findIndex((line) => line.startsWith(`${field} `));
     const run = (from) => {
       if (from < 0) return [];
       let to = from + 1;
-      while (to < lines.length && lines[to].startsWith('"')) to++;
-      return lines.slice(from, to);
+      while (to < plain.length && plain[to].startsWith('"')) to++;
+      return plain.slice(from, to);
     };
     const obsolete = lines.some((line) => line.startsWith("#~"));
     const id = quoted(run(at("msgid")));
@@ -55,8 +59,42 @@ if (process.argv[2] === "list") {
   process.exit(0);
 }
 
+// English, Arabic and German keep every committed entry (zrzur-translations.mjs
+// starts from them), while `lingui extract` marks a string the code no
+// longer has obsolete (#~) here. Bring those back while English lists them,
+// so the four catalogs stay complete and nothing is translated twice.
+const keyOf = (entry) =>
+  entry.context ? `${entry.context}\u0004${entry.id}` : entry.id;
+const english = new Set(
+  entries("en")
+    .filter((entry) => !entry.obsolete && entry.id)
+    .map(keyOf),
+);
+
+function revive(locale) {
+  const all = entries(locale);
+  const active = new Set(
+    all.filter((entry) => !entry.obsolete && entry.id).map(keyOf),
+  );
+  let revived = 0;
+  const blocks = all.map((entry) => {
+    if (!entry.obsolete || !entry.id) return entry.lines.join("\n");
+    const key = keyOf(entry);
+    if (!english.has(key) || active.has(key)) return entry.lines.join("\n");
+    active.add(key);
+    revived++;
+    return entry.lines
+      .map((line) => (line.startsWith("#~ ") ? line.slice(3) : line))
+      .join("\n");
+  });
+  writeFileSync(file(locale), blocks.join("\n\n"));
+  return revived;
+}
+
 let left = 0;
 for (const [index, locale] of LOCALES.entries()) {
+  const revived = revive(locale);
+  if (revived) console.log(`${locale}: brought back ${revived}`);
   const all = entries(locale);
   let filled = 0;
   for (const entry of all) {

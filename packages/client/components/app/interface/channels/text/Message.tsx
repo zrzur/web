@@ -244,10 +244,6 @@ export function Message(props: Props) {
             use:floating={whoMenu()}
             style={fromServer() ? { cursor: "default" } : undefined}
           >
-            {/* the team they show; never on a masquerade or a webhook */}
-            <Show when={!props.message.masquerade && !props.message.webhook}>
-              <TeamTag userId={props.message.authorId} spaced />
-            </Show>
             <Username
               username={
                 props.message.masquerade?.name ??
@@ -263,6 +259,11 @@ export function Message(props: Props) {
                   : props.message.author?.style
               }
             />
+            {/* the tag of the team they wear, after the name (as Discord's
+                server tags); never on a masquerade or a webhook */}
+            <Show when={!props.message.masquerade && !props.message.webhook}>
+              <TeamTag userId={props.message.authorId} spaced />
+            </Show>
           </div>
         }
         avatar={

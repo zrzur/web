@@ -130,7 +130,7 @@ beforeEach(() => {
 afterEach(() => dispose?.());
 
 describe("team logo size", () => {
-  it("refuses a picture over 1 MB on a new free team before uploading, with the Feather hint", async () => {
+  it("refuses a picture over 1 MB on a new team before uploading", async () => {
     show();
     await settle();
     expect(byTest("team-form")!.textContent).toContain("Up to 1 MB.");
@@ -140,10 +140,8 @@ describe("team logo size", () => {
     expect(byTest("team-logo-problem")!.textContent).toContain(
       "This picture is 2 MB. A team logo can be at most 1 MB.",
     );
-    byTest("team-logo-hint")!.click();
-    expect(openModal).toHaveBeenCalledWith(
-      expect.objectContaining({ type: "settings", config: "user" }),
-    );
+    // a new team has no Wings yet: nothing to give them to
+    expect(byTest("team-logo-hint")).toBeNull();
   });
 
   it("uploads a picture that fits", async () => {
