@@ -512,7 +512,7 @@ const WayButton = styled("button", {
     _motionReduce: { transition: "none" },
     // one step above the box (the raised colour is the box's own now)
     _hover: {
-      background: "var(--z-box-selected, var(--z-bg-raised))",
+      background: "var(--z-card-bg-hover)",
       borderColor: "var(--z-border-strong)",
     },
     "&:active": { background: "var(--z-slate-2, var(--z-nav-selected))" },

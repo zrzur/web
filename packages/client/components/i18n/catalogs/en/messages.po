@@ -46684,3 +46684,23 @@ msgstr "Download an .ics file for Google Calendar, Outlook or Apple Calendar"
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "In your calendar"
 msgstr "In your calendar"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Clear voice and screen sharing"
+msgstr "Clear voice and screen sharing"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers for friends and communities"
+msgstr "Servers for friends and communities"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers, voice and playing together, in your language."
+msgstr "Servers, voice and playing together, in your language."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Tournaments, events and levels"
+msgstr "Tournaments, events and levels"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Where your people meet"
+msgstr "Where your people meet"

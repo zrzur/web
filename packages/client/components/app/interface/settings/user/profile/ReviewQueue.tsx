@@ -625,7 +625,7 @@ const QueueRow = styled("button", {
     },
     "& strong": { fontSize: "14px" },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
-    _hover: { background: "var(--z-box-selected, var(--z-bg-raised))" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     "&[aria-pressed='true']": {
       background: "var(--z-bg-raised)",
       borderColor: "var(--z-accent)",

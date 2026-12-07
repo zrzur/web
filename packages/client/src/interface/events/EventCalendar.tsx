@@ -468,7 +468,7 @@ const ExtraList = styled("div", {
       color: "var(--z-fg-primary)",
       textDecoration: "none",
       "--z-icon-color": "var(--z-fg-muted)",
-      _hover: { background: "var(--z-box-selected)" },
+      _hover: { background: "var(--z-card-bg-hover)" },
       _focusVisible: { outline: "2px solid var(--z-focus)" },
     },
     "& [data-icon]": {

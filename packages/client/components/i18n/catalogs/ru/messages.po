@@ -8952,6 +8952,10 @@ msgstr "Очистить активность"
 msgid "Clear the search"
 msgstr "Очистить поиск"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Clear voice and screen sharing"
+msgstr "Чистый звук и демонстрация экрана"
+
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 msgid "Clears its error history and starts it again."
 msgstr "Очищает историю ошибок и запускает его заново."
@@ -31972,6 +31976,10 @@ msgstr "Серверы и боты"
 msgid "Servers and friends in common"
 msgstr "Общие серверы и друзья"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Servers for friends and communities"
+msgstr "Серверы для друзей и сообществ"
+
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers for messages, calls and streams"
 msgstr "Серверы для сообщений, звонков и трансляций"
@@ -32007,6 +32015,10 @@ msgstr "Серверы, которыми он владеет"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers you can join"
 msgstr "Серверы, к которым можно присоединиться"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers, voice and playing together, in your language."
+msgstr "Серверы, голос и совместная игра — на вашем языке."
 
 #. placeholder {0}: servers().length
 #: components/ui/components/features/profiles/ProfileMutuals.tsx
@@ -38883,6 +38895,10 @@ msgstr "Не удалось загрузить турниры"
 msgid "Tournaments in this server"
 msgstr "Турниры на этом сервере"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Tournaments, events and levels"
+msgstr "Турниры, события и уровни"
+
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #~ msgid "Toxic"
 #~ msgstr ""
@@ -42014,6 +42030,10 @@ msgstr "Где поговорить, и насколько каждый кана
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Where your money goes"
 #~ msgstr "Куда уходят ваши деньги"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Where your people meet"
+msgstr "Здесь встречаются ваши люди"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Where your Plus goes"

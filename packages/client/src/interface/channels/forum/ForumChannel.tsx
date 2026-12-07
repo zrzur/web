@@ -330,7 +330,7 @@ const Post = styled("button", {
     color: "var(--z-fg-primary)",
     textAlign: "start",
     cursor: "pointer",
-    _hover: { background: "var(--z-slate-1, var(--z-bg-raised))" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     _focusVisible: {
       outline: "2px solid var(--z-accent)",
       outlineOffset: "2px",

@@ -46844,3 +46844,23 @@ msgstr "نزّل ملف ‎.ics‎ لتقويم Google أو Outlook أو Apple"
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "In your calendar"
 msgstr "في تقويمك"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Clear voice and screen sharing"
+msgstr "صوت نقي ومشاركة الشاشة"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers for friends and communities"
+msgstr "سيرفرات للأصدقاء والمجتمعات"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers, voice and playing together, in your language."
+msgstr "سيرفرات وصوت ولعب جماعي، بلغتك."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Tournaments, events and levels"
+msgstr "بطولات وفعاليات ومستويات"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Where your people meet"
+msgstr "حيث يلتقي أصحابك"

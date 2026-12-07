@@ -183,8 +183,7 @@ const Card = styled("a", {
     "--ring": "var(--z-card-solid, var(--z-bg-sidebar))",
     "@media (hover: hover)": {
       _hover: {
-        background: "var(--dz-glass-hover, var(--z-box-selected, var(--z-bg-raised)))",
-        "--ring": "var(--dz-glass-hover, var(--z-bg-raised))",
+        background: "var(--z-card-bg-hover)",
         borderColor: "var(--z-border-strong, var(--dz-edge))",
       },
     },

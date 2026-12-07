@@ -233,6 +233,10 @@ export const LiveBadge = styled("span", {
     textTransform: "uppercase",
     whiteSpace: "nowrap",
     userSelect: "none",
+    // centred on the letters, not on the font's line: Arabic fonts carry
+    // tall line metrics and sat low in the badge (owner, 2026-12-07)
+    textBoxTrim: "trim-both",
+    textBoxEdge: "cap alphabetic",
     "&[data-size=sm]": {
       minHeight: "16px",
       paddingInline: "5px",
@@ -264,6 +268,9 @@ export const Chip = styled("span", {
     fontWeight: 600,
     lineHeight: "16px",
     whiteSpace: "nowrap",
+    // centred on the letters (see LiveBadge)
+    textBoxTrim: "trim-both",
+    textBoxEdge: "cap alphabetic",
     cursor: "default",
     userSelect: "none",
     // one formula for every state: its colour at 14 % behind, the words a

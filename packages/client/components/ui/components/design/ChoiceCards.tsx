@@ -121,7 +121,7 @@ const Card = styled("button", {
     "&:has(> [data-glyph])": { paddingInlineEnd: "12px" },
 
     "&:hover": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-solid))",
+      background: "var(--z-card-bg-hover)",
     },
     "&[aria-checked=true]": {
       borderColor: "var(--z-accent)",

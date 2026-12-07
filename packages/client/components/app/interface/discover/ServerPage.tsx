@@ -618,7 +618,7 @@ const Similar = styled("div", {
       gap: "12px",
       color: "inherit",
       textDecoration: "none",
-      "&:hover": { background: "var(--z-nav-selected)" },
+      "&:hover": { background: "var(--z-card-bg-hover)" },
       "&:focus-visible": { outline: "2px solid var(--z-focus)" },
     },
     "& span": {

@@ -29,7 +29,8 @@ export const FlowBase = styled("div", {
     width: "100%",
     padding: "40px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-card-solid, var(--z-bg-sidebar))",
+    // the same two tones as every box in the app
+    background: "var(--z-card-bg, var(--z-card-solid))",
     // the hairline every box has
     border: "1px solid var(--z-card-border, var(--z-border-soft))",
     borderRadius: "var(--z-radius-lg, 16px)",

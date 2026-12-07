@@ -64,7 +64,7 @@ export const Choice = styled("button", {
     // direction icons turn by themselves in right-to-left (styles.css)
     "& > .z-icon": { flexShrink: 0 },
     _hover: {
-      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-solid))",
+      background: "var(--z-card-bg-hover)",
       borderColor: "color-mix(in srgb, var(--z-accent) 45%, transparent)",
       "--z-icon-color": "var(--z-fg-secondary)",
     },

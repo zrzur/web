@@ -46683,3 +46683,23 @@ msgstr "Eine .ics-Datei für Google Kalender, Outlook oder Apple Kalender herunt
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "In your calendar"
 msgstr "In deinem Kalender"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Clear voice and screen sharing"
+msgstr "Klarer Voice-Chat und Bildschirmfreigabe"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers for friends and communities"
+msgstr "Server für Freunde und Communitys"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers, voice and playing together, in your language."
+msgstr "Server, Voice-Chat und gemeinsames Spielen – in deiner Sprache."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Tournaments, events and levels"
+msgstr "Turniere, Events und Level"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Where your people meet"
+msgstr "Wo sich deine Leute treffen"

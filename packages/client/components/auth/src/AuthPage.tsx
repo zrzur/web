@@ -11,6 +11,7 @@ import { SOURCE_CODE_URL } from "@revolt/common/lib/buildInfo";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { IconButton, iconSize } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
 
@@ -190,6 +191,120 @@ const FlowStack = styled("div", {
     width: "100%",
     maxWidth: "480px",
     margin: "auto 0",
+    // wide screens: the form and the welcome panel side by side
+    "@media (min-width: 960px)": { maxWidth: "880px" },
+  },
+});
+
+/**
+ * The card on wide screens: the form at the start, a welcome panel at the
+ * end, one box with one frame (owner, 2026-12-07: the sign-in page should
+ * look like a real app's). Narrower screens and phones keep the form alone.
+ */
+const Split = styled("div", {
+  base: {
+    width: "100%",
+    "@media (min-width: 960px)": {
+      display: "grid",
+      gridTemplateColumns: "minmax(0, 1fr) 380px",
+      overflow: "hidden",
+      borderRadius: "var(--z-radius-lg, 16px)",
+      border: "1px solid var(--z-card-border, var(--z-border-soft))",
+      background: "var(--z-card-bg)",
+      boxShadow: "var(--z-card-lift), 0 24px 64px -32px rgb(0 0 0 / 0.7)",
+      animation: "authCardIn 360ms var(--z-ease-standard, ease) both",
+      _motionReduce: { animation: "none" },
+      // the form's own frame steps back: the split is the box
+      "& .z-auth-card": {
+        background: "transparent",
+        border: "none",
+        borderRadius: 0,
+        boxShadow: "none",
+        animation: "none",
+      },
+    },
+  },
+});
+
+const Aside = styled("aside", {
+  base: {
+    display: "none",
+    "@media (min-width: 960px)": {
+      position: "relative",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      gap: "24px",
+      padding: "40px 36px",
+      overflow: "hidden",
+      borderInlineStart: "1px solid var(--z-card-border)",
+      // raspberry from the top, violet from the foot, over the night
+      background:
+        "radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--z-accent) 22%, transparent), transparent 70%), radial-gradient(110% 60% at 50% 100%, color-mix(in srgb, #7B61FF 20%, transparent), transparent 70%), color-mix(in srgb, var(--z-bg-sidebar) 70%, var(--z-bg-app))",
+    },
+
+    "& h2": {
+      margin: 0,
+      color: "var(--z-header-primary, var(--z-fg-primary))",
+      fontSize: "24px",
+      fontWeight: 700,
+      lineHeight: "32px",
+      textWrap: "balance",
+      "&:lang(ar)": { lineHeight: "40px" },
+    },
+    "& p": {
+      margin: "6px 0 0",
+      color: "var(--z-fg-secondary)",
+      fontSize: "15px",
+      lineHeight: "24px",
+      textWrap: "pretty",
+      "&:lang(ar)": { lineHeight: "28px" },
+    },
+    "& ul": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "12px",
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+    },
+    "& li": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      color: "var(--z-fg-primary)",
+      fontSize: "14px",
+      fontWeight: 500,
+      lineHeight: "20px",
+    },
+    // each feature in a small tile of its own colour
+    "& li > span": {
+      display: "grid",
+      placeItems: "center",
+      flex: "none",
+      width: "36px",
+      height: "36px",
+      borderRadius: "10px",
+      background: "color-mix(in srgb, var(--tone) 16%, transparent)",
+      boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--tone) 24%, transparent)",
+      "--z-icon-color": "var(--tone)",
+    },
+  },
+});
+
+/** The mark on the welcome panel, in a soft tile with a glow under it */
+const AsideMark = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "72px",
+    height: "72px",
+    borderRadius: "20px",
+    background:
+      "linear-gradient(160deg, color-mix(in srgb, var(--z-fg-primary) 10%, transparent), color-mix(in srgb, var(--z-fg-primary) 3%, transparent))",
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 32px -12px color-mix(in srgb, var(--z-accent) 60%, transparent)",
+    "& img": { display: "block" },
   },
 });
 
@@ -355,8 +470,9 @@ export function AuthPage(props: { children?: JSX.Element }) {
                   />
                 </PhoneLogo>
               </Show>
+              <Split>
               <div ref={flowElement} style={{ width: "100%" }}>
-                <FlowBase>
+                <FlowBase class="z-auth-card">
                   {props.children}
                   {/* only where an account is chosen: logging in and
                         creating one; signed in already (username or age
@@ -387,6 +503,47 @@ export function AuthPage(props: { children?: JSX.Element }) {
                   </Show>
                 </FlowBase>
               </div>
+              <Aside data-auth-aside>
+                <AsideMark>
+                  <img
+                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
+                    alt=""
+                    width={44}
+                    height={44}
+                  />
+                </AsideMark>
+                <div>
+                  <h2>
+                    <Trans>Where your people meet</Trans>
+                  </h2>
+                  <p>
+                    <Trans>
+                      Servers, voice and playing together, in your language.
+                    </Trans>
+                  </p>
+                </div>
+                <ul>
+                  <li style={{ "--tone": "var(--z-accent-text, #FF7AA8)" }}>
+                    <span>
+                      <Icon name="users-three" size={20} />
+                    </span>
+                    <Trans>Servers for friends and communities</Trans>
+                  </li>
+                  <li style={{ "--tone": "#9D8CFF" }}>
+                    <span>
+                      <Icon name="speaker-high" size={20} />
+                    </span>
+                    <Trans>Clear voice and screen sharing</Trans>
+                  </li>
+                  <li style={{ "--tone": "#F5C04A" }}>
+                    <span>
+                      <Icon name="trophy" size={20} />
+                    </span>
+                    <Trans>Tournaments, events and levels</Trans>
+                  </li>
+                </ul>
+              </Aside>
+              </Split>
             </FlowStack>
           </FlowWrap>
 

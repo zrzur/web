@@ -216,7 +216,7 @@ const Choice = styled("label", {
     cursor: "pointer",
     transition: "background-color 120ms ease, border-color 120ms ease",
     _motionReduce: { transition: "none" },
-    _hover: { background: "var(--z-nav-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
 
     // the current choice has the accent rim and a breath of it inside, as
     // ChoiceCards: the lighter raised box stood out of the dark page

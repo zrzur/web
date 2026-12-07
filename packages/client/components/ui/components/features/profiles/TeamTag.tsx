@@ -187,6 +187,9 @@ const pill = css({
   fontSize: "12px",
   fontWeight: 600,
   lineHeight: 1,
+  // centred on the letters: Arabic tags sat low in the pill
+  textBoxTrim: "trim-both",
+  textBoxEdge: "cap alphabetic",
   letterSpacing: 0,
   fontVariantNumeric: "tabular-nums",
   textDecoration: "none",

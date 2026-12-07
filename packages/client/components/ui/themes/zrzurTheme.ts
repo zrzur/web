@@ -796,8 +796,13 @@ export function createZrzurSemanticVariables(
     // Night: two tones of the package, the box step at the top fading
     // towards the page (owner, 2026-12-07: the blended boxes were the look;
     // the welcome box was strange only because it had no fill of its own)
+    // (owner, 2026-12-07, later: "two colours, a little darker, a lovely
+    // colour in its heart", and no box lighter on top than the next): one
+    // short diagonal between two close navy steps, so it never reads as two
+    // bands, with a soft plum glow from the top edge (fixed size, so tall
+    // and short boxes carry the same glow). Same in both directions.
     "--z-card-bg": brandShell
-      ? "linear-gradient(180deg, var(--z-card-solid), color-mix(in srgb, var(--z-card-solid) 30%, var(--z-bg-sidebar)))"
+      ? "radial-gradient(520px 150px at 50% 0%, var(--z-box-glow), transparent 70%), linear-gradient(165deg, color-mix(in srgb, var(--z-card-solid) 78%, var(--z-bg-sidebar)) 0%, color-mix(in srgb, var(--z-card-solid) 42%, var(--z-bg-sidebar)) 100%)"
       : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
@@ -808,6 +813,17 @@ export function createZrzurSemanticVariables(
       ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
       : "none",
     "--z-card-hover-lift": "none",
+    // the glow in a box's heart: raspberry and violet, very low
+    "--z-box-glow": brandShell
+      ? "color-mix(in srgb, color-mix(in srgb, var(--z-accent) 45%, #7B61FF) 9%, transparent)"
+      : "transparent",
+    // a box under the pointer: the same two tones, a breath brighter,
+    // never a flat colour (a flat hover read as another box)
+    "--z-card-bg-hover": dark
+      ? "linear-gradient(rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.025)), var(--z-card-bg)"
+      : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",
+    "--z-card-border-hover":
+      "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
     // nested tiles inside a card
     "--z-tile-bg": "var(--z-bg-input)",
     "--z-tile-border":

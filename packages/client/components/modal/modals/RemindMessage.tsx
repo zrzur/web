@@ -245,7 +245,7 @@ const Choice = styled("button", {
       fontSize: "13px",
       color: "var(--z-fg-muted)",
     },
-    _hover: { background: "var(--z-nav-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     _active: { background: "var(--z-nav-selected)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
     _disabled: { opacity: 0.6, cursor: "default" },

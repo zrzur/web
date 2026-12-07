@@ -565,7 +565,7 @@ const Choice = styled("label", {
     cursor: "pointer",
     transition: "background-color 120ms ease, border-color 120ms ease",
     _motionReduce: { transition: "none" },
-    _hover: { background: "var(--z-nav-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     "&[data-checked='true']": {
       borderColor: "var(--z-border-strong)",
       background: "var(--z-nav-selected)",

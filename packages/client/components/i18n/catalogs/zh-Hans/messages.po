@@ -8952,6 +8952,10 @@ msgstr "清除动态"
 msgid "Clear the search"
 msgstr "清除搜索"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Clear voice and screen sharing"
+msgstr "清晰的语音和屏幕共享"
+
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 msgid "Clears its error history and starts it again."
 msgstr "清除其错误记录并重新启动。"
@@ -31972,6 +31976,10 @@ msgstr "服务器和机器人"
 msgid "Servers and friends in common"
 msgstr "共同的服务器和好友"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Servers for friends and communities"
+msgstr "为朋友和社区打造的服务器"
+
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers for messages, calls and streams"
 msgstr "用于消息、通话和直播的服务器"
@@ -32007,6 +32015,10 @@ msgstr "其拥有的服务器"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers you can join"
 msgstr "可加入的服务器数"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Servers, voice and playing together, in your language."
+msgstr "服务器、语音和一起玩，用你的语言。"
 
 #. placeholder {0}: servers().length
 #: components/ui/components/features/profiles/ProfileMutuals.tsx
@@ -38883,6 +38895,10 @@ msgstr "无法加载锦标赛"
 msgid "Tournaments in this server"
 msgstr "此服务器的锦标赛"
 
+#: components/auth/src/AuthPage.tsx
+msgid "Tournaments, events and levels"
+msgstr "锦标赛、活动和等级"
+
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #~ msgid "Toxic"
 #~ msgstr ""
@@ -42014,6 +42030,10 @@ msgstr "聊天的地方，以及每个地方的热闹程度。"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Where your money goes"
 #~ msgstr "你的钱用在哪里"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Where your people meet"
+msgstr "你的伙伴在这里相聚"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Where your Plus goes"

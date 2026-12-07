@@ -853,6 +853,7 @@ function Category(
       ref={section}
       {...{ [DRAG_ATTRS.section]: props.category.id }}
       style={hidden() ? { "padding-top": 0 } : undefined}
+      data-headless={props.channelType ? "" : undefined}
     >
       <Show
         when={
@@ -985,9 +986,11 @@ const CategorySection = styled("div", {
     // phones: the 44 px title already gives the air
     _phone: { paddingTop: "4px" },
 
-    "&:first-child": {
-      paddingTop: "8px",
-    },
+    // the server's own rooms without a heading (the rules room, say) run
+    // on from the links above them, one row gap, like rows inside a
+    // category (owner, 2026-12-07: a hole between Tournaments and the rules);
+    // every titled category keeps its 16 px of air
+    "&[data-headless]": { paddingTop: "2px" },
   },
 });
 

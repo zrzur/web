@@ -939,7 +939,7 @@ const DocsCard = styled("a", {
       minWidth: 0,
     },
     "& strong": { fontWeight: 600, overflowWrap: "anywhere" },
-    _hover: { background: "var(--z-btn-surface-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
@@ -1019,7 +1019,7 @@ const AppCard = styled("a", {
       minWidth: 0,
     },
     "& strong": { fontWeight: 600, overflowWrap: "anywhere" },
-    _hover: { background: "var(--z-btn-surface-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
