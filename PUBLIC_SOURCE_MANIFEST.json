@@ -37966,14 +37966,14 @@
     },
     {
       "path": "packages/client/src/interface/applications/applicationApi.ts",
-      "sha256": "afdc03af0f0b2c97f4b9552092592ec41c2e921adb91e1ceba404e6a43522d49",
-      "bytes": 15483,
+      "sha256": "0267c88a56116ee80454622f42a69efdf68b10f03ccec3bfcfa6c84512c20997",
+      "bytes": 15662,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/applications/applications.test.ts",
-      "sha256": "d25835f2db40119e7eb3f29f554618f64c73a8283c91596cad7a74c5005bba0c",
-      "bytes": 6813,
+      "sha256": "0f94936e30758852a53e42fe60373b93ab74e1da0b185d9fc3762488214642b4",
+      "bytes": 9808,
       "category": "synthetic-test-source-or-fixture"
     },
     {
