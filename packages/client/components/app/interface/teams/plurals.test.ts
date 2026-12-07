@@ -74,8 +74,15 @@ function pluralForms(text: string) {
   return all;
 }
 
-/** A message as ICU MessageFormat writes it (plural and plain arguments) */
-function format(text: string, locale: string, values: number[]): string {
+/**
+ * A message as ICU MessageFormat writes it (plural and plain arguments);
+ * arguments by position ({0}) or by name ({members})
+ */
+function format(
+  text: string,
+  locale: string,
+  values: number[] | Record<string, number>,
+): string {
   const rules = new Intl.PluralRules(locale);
   let out = "";
   for (let i = 0; i < text.length; ) {
@@ -85,8 +92,10 @@ function format(text: string, locale: string, values: number[]): string {
     }
     const inner = braced(text, i);
     i += inner.length + 2;
-    const plural = inner.match(/^(\d+), plural, /);
-    const value = values[Number(plural ? plural[1] : inner)];
+    const plural = inner.match(/^(\w+), plural, /);
+    const value = (values as Record<string, number>)[
+      plural ? plural[1] : inner
+    ];
     if (!plural) {
       out += String(value);
       continue;
@@ -102,7 +111,12 @@ function format(text: string, locale: string, values: number[]): string {
 const english = catalog("en");
 const teamIds = [...english.entries()]
   .filter(([, entry]) =>
-    entry.refs.some((ref) => ref.includes("/interface/teams/")),
+    entry.refs.some(
+      (ref) =>
+        ref.includes("/interface/teams/") ||
+        // the level perks, shared by the Feathers window and page
+        ref.includes("/profiles/teamPerkList."),
+    ),
   )
   .map(([id]) => id);
 
@@ -149,9 +163,40 @@ describe("Teams counts", () => {
     const teams =
       "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}";
     expect(say(teams, 3)).toBe("يمكن للشخص أن يكون في 3 فرق كحد أقصى.");
-    const feather =
-      "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather";
-    expect(say(feather, 50, 5)).toBe("حتى 50 عضوًا و5 نواب للقائد مع ريشة");
+    const higher =
+      "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level.";
+    expect(say(higher, 50, 5)).toBe("حتى 50 عضوًا و5 نواب قائد من مستوى أعلى.");
+    expect(say(higher, 10, 1)).toBe(
+      "حتى 10 أعضاء ونائب قائد واحد من مستوى أعلى.",
+    );
+  });
+
+  it("names members and co-captains on the level lines in Arabic", () => {
+    const ar = catalog("ar");
+    const say = (id: string, name: string, value: number) =>
+      format(ar.get(id)!.text, "ar", { [name]: value });
+    const members = "{members, plural, one {# member} other {# members}}";
+    const cocaptains =
+      "{cocaptains, plural, one {# co-captain} other {# co-captains}}";
+    // none, one, two, few, many, other
+    expect(say(members, "members", 0)).toBe("بلا أعضاء");
+    expect(say(members, "members", 1)).toBe("عضو واحد");
+    expect(say(members, "members", 2)).toBe("عضوان");
+    expect(say(members, "members", 10)).toBe("10 أعضاء");
+    expect(say(members, "members", 50)).toBe("50 عضوًا");
+    expect(say(members, "members", 100)).toBe("100 عضو");
+    expect(say(cocaptains, "cocaptains", 0)).toBe("بلا نواب قائد");
+    expect(say(cocaptains, "cocaptains", 1)).toBe("نائب قائد واحد");
+    expect(say(cocaptains, "cocaptains", 2)).toBe("نائبا قائد");
+    expect(say(cocaptains, "cocaptains", 5)).toBe("5 نواب قائد");
+    expect(say(cocaptains, "cocaptains", 11)).toBe("11 نائبَ قائد");
+    expect(say(cocaptains, "cocaptains", 100)).toBe("100 نائب قائد");
+  });
+
+  it("says «نواب قائد», never «للقائد», in Arabic", () => {
+    const ar = catalog("ar");
+    const old = teamIds.filter((id) => ar.get(id)?.text.includes("للقائد"));
+    expect(old).toEqual([]);
   });
 
   it("reads right in Russian and English", () => {
