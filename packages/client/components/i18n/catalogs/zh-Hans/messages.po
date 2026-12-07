@@ -910,8 +910,8 @@ msgid "{0} more for Level {1}"
 msgstr "再有 {0} 个即可升至 {1} 级"
 
 #: components/app/interface/settings/user/Account.tsx
-#~ msgid "{0} more signed in. Only the open one gets notifications."
-#~ msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
+msgid "{0} more signed in. Only the open one gets notifications."
+msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -1144,8 +1144,8 @@ msgstr "{1} 个中有 {0} 个在等待。"
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-#~ msgid "{0} of {MAX_FIELDS} fields"
-#~ msgstr "{0}/{MAX_FIELDS} 个字段"
+msgid "{0} of {MAX_FIELDS} fields"
+msgstr "{0}/{MAX_FIELDS} 个字段"
 
 #. placeholder {0}: labels.number(taken)
 #: src/interface/tournaments/TournamentList.tsx
@@ -2497,8 +2497,8 @@ msgstr "好友给你发了链接？粘贴到这里。"
 #~ msgstr "环绕在你周围的银河。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-#~ msgstr "以管理员身份启动的游戏会对其他应用隐藏按键；请同样以管理员身份启动 Zrzur，才能在游戏中使用按键。"
+msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+msgstr "以管理员身份启动的游戏会对其他应用隐藏按键；请同样以管理员身份启动 Zrzur，才能在游戏中使用按键。"
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2605,8 +2605,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "一条消息只能包含一个工单操作菜单。"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "A message holds one menu."
-#~ msgstr "一条消息只能包含一个菜单。"
+msgid "A message holds one menu."
+msgstr "一条消息只能包含一个菜单。"
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -3525,8 +3525,8 @@ msgid "Add a button"
 msgstr "添加按钮"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-#~ msgid "Add a button or a menu that opens a ticket."
-#~ msgstr "添加一个用于创建工单的按钮或菜单。"
+msgid "Add a button or a menu that opens a ticket."
+msgstr "添加一个用于创建工单的按钮或菜单。"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -4512,8 +4512,8 @@ msgid "Already has an account"
 msgstr "已有账号"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Already have a community somewhere else?"
-#~ msgstr "已经在其他地方有社区了？"
+msgid "Already have a community somewhere else?"
+msgstr "已经在其他地方有社区了？"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -5071,8 +5071,8 @@ msgid "App blocked from activities"
 msgstr "应用已被禁止显示动态"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "App settings"
-#~ msgstr "应用设置"
+msgid "App settings"
+msgstr "应用设置"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -7568,8 +7568,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "分类、频道、角色及其颜色。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-#~ msgstr "分类、文字和语音频道、主题、顺序、角色和颜色。权限会尽可能与 Zrzur 匹配。"
+msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+msgstr "分类、文字和语音频道、主题、顺序、角色和颜色。权限会尽可能与 Zrzur 匹配。"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -8819,8 +8819,8 @@ msgid "Client secret"
 msgstr "客户端密钥"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Client settings"
-#~ msgstr "客户端设置"
+msgid "Client settings"
+msgstr "客户端设置"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -11509,8 +11509,8 @@ msgid "Design"
 msgstr "设计"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-#~ msgstr "设计服务器在工单中发送的每条消息：创建时、成员填写的内容、团队提醒时，以及关闭时。"
+msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+msgstr "设计服务器在工单中发送的每条消息：创建时、成员填写的内容、团队提醒时，以及关闭时。"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11537,8 +11537,8 @@ msgid "Design the lobby"
 msgstr "设计大厅"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-#~ msgstr "设计创建工单时服务器发送的消息。未设计时，将使用设置中的普通消息。"
+msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+msgstr "设计创建工单时服务器发送的消息。未设计时，将使用设置中的普通消息。"
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11706,8 +11706,8 @@ msgid "Device (optional)"
 msgstr "设备（可选）"
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Device is offline"
-#~ msgstr "设备已离线"
+msgid "Device is offline"
+msgstr "设备已离线"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -14085,8 +14085,8 @@ msgid "First in line"
 msgstr "排在最前"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-#~ msgid "First message"
-#~ msgstr "第一条消息"
+msgid "First message"
+msgstr "第一条消息"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -15879,8 +15879,8 @@ msgid "Help"
 msgstr "帮助"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Help & safety"
-#~ msgstr "帮助与安全"
+msgid "Help & safety"
+msgstr "帮助与安全"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -20399,8 +20399,8 @@ msgid "Messages, members, bots, emoji and files."
 msgstr "消息、成员、机器人、表情和文件。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-#~ msgstr "消息、成员、机器人、表情、文件和置顶。论坛、公告和舞台频道不包含在模板中。"
+msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+msgstr "消息、成员、机器人、表情、文件和置顶。论坛、公告和舞台频道不包含在模板中。"
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -23847,8 +23847,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "按一次关闭通话声音，再按一次打开。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "One press turns the call's sound off, the next turns it back on."
-#~ msgstr "按一次关闭通话声音，再按一次恢复。"
+msgid "One press turns the call's sound off, the next turns it back on."
+msgstr "按一次关闭通话声音，再按一次恢复。"
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -24957,8 +24957,8 @@ msgid "Others hear you while you hold it."
 msgstr "按住时其他人能听到你。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-#~ msgstr "按住时其他人能听到你。若此处未设置按键，则使用你的按键通话键。"
+msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+msgstr "按住时其他人能听到你。若此处未设置按键，则使用你的按键通话键。"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -27241,8 +27241,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "选手报名时回答的问题，例如游戏内昵称或段位。组织者和裁判可以看到回答。"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Questions when opening (optional)"
-#~ msgstr "创建时的问题（可选）"
+msgid "Questions when opening (optional)"
+msgstr "创建时的问题（可选）"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -27631,8 +27631,8 @@ msgstr "推荐"
 #~ msgstr ""
 
 #: components/app/interface/desktop/Titlebar.tsx
-#~ msgid "Reconnect now"
-#~ msgstr "立即重新连接"
+msgid "Reconnect now"
+msgstr "立即重新连接"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -28472,8 +28472,8 @@ msgid "Remove this kind"
 msgstr "移除此类型"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "Remove this question"
-#~ msgstr "移除此问题"
+msgid "Remove this question"
+msgstr "移除此问题"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -31489,8 +31489,8 @@ msgid "Services"
 msgstr "服务"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Sessions"
-#~ msgstr "登录会话"
+msgid "Sessions"
+msgstr "登录会话"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -32145,8 +32145,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "显示你选择的网站，绝不显示页面或其标题。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-#~ msgstr "显示当其他窗口位于前台时 Zrzur 能否检测到按键。不在通话中也可使用。"
+msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+msgstr "显示当其他窗口位于前台时 Zrzur 能否检测到按键。不在通话中也可使用。"
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -32912,13 +32912,13 @@ msgstr "方形"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-#~ msgid "Square, 512 × 512 px, up to {0}."
-#~ msgstr "方形，512 × 512 像素，最大 {0}。"
+msgid "Square, 512 × 512 px, up to {0}."
+msgstr "方形，512 × 512 像素，最大 {0}。"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-#~ msgid "Square, up to {0}"
-#~ msgstr "方形，最大 {0}"
+msgid "Square, up to {0}"
+msgstr "方形，最大 {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -33597,8 +33597,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "已提交。Zrzur 审核员会查看，结果会显示在这里。"
 
 #: components/app/interface/settings/UserSettings.tsx
-#~ msgid "Subscriptions"
-#~ msgstr "订阅"
+msgid "Subscriptions"
+msgstr "订阅"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -34786,8 +34786,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "无法连接到管理面板。请重试。"
 
 #: src/interface/admin/Admin.tsx
-#~ msgid "The admin panel is for the Zrzur Team only."
-#~ msgstr "管理面板仅供 Zrzur 团队使用。"
+msgid "The admin panel is for the Zrzur Team only."
+msgstr "管理面板仅供 Zrzur 团队使用。"
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -36885,8 +36885,8 @@ msgid "This is not valid JSON."
 msgstr "这不是有效的 JSON。"
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "This is taking longer than usual."
-#~ msgstr "耗时比平时更长。"
+msgid "This is taking longer than usual."
+msgstr "耗时比平时更长。"
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -37238,8 +37238,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "此服务器要求你先验证邮箱地址，才能在这里发言。"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-#~ msgid "This server can't have a custom link yet"
-#~ msgstr "此服务器暂时还不能拥有自定义链接"
+msgid "This server can't have a custom link yet"
+msgstr "此服务器暂时还不能拥有自定义链接"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -38272,8 +38272,8 @@ msgstr "比所有人更早试用 Zrzur 的功能。"
 #~ msgstr "热带树叶"
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "Troubleshooting"
-#~ msgstr "故障排除"
+msgid "Troubleshooting"
+msgstr "故障排除"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -40877,8 +40877,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "它是什么，为什么符合此计划？"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-#~ msgid "What is your in-game name?"
-#~ msgstr "你的游戏内昵称是什么？"
+msgid "What is your in-game name?"
+msgstr "你的游戏内昵称是什么？"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -41784,8 +41784,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "没有结束时间时，活动会在开始 12 小时后结束，或由管理员手动结束。"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-#~ msgid "Without category"
-#~ msgstr "无分类"
+msgid "Without category"
+msgstr "无分类"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -42686,8 +42686,8 @@ msgid "You joined voice from another tab or device."
 msgstr "你已在另一个标签页或设备上加入语音。"
 
 #: components/ui/components/design/LoadingScreen.tsx
-#~ msgid "You may be experiencing connection issues."
-#~ msgstr "你可能遇到了连接问题。"
+msgid "You may be experiencing connection issues."
+msgstr "你可能遇到了连接问题。"
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -43651,8 +43651,8 @@ msgid "Your server is under review"
 msgstr "你的服务器正在审核中"
 
 #: components/modal/lib/CreateServerFlow.tsx
-#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-#~ msgstr "你的服务器是你和朋友们相聚的地方。从零开始，或选择一个现成的。"
+msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+msgstr "你的服务器是你和朋友们相聚的地方。从零开始，或选择一个现成的。"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -43863,8 +43863,8 @@ msgid "Zrzur badges"
 msgstr "Zrzur 徽章"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-#~ msgstr "Zrzur 会根据你在 Discord 中创建的服务器模板来创建它们。Zrzur 绝不会索要你的 Discord 密码。"
+msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+msgstr "Zrzur 会根据你在 Discord 中创建的服务器模板来创建它们。Zrzur 绝不会索要你的 Discord 密码。"
 
 #: components/i18n/errors.tsx
 #: components/modal/lib/ServerImportFlow.tsx
@@ -43964,8 +43964,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "Zrzur 只监听你在这里选择的按键，游戏在前台时也是如此。不会记录或发送任何内容。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-#~ msgstr "当游戏或其他应用位于前台时，Zrzur 也能检测到这些按键。游戏仍会收到每一次按键。"
+msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+msgstr "当游戏或其他应用位于前台时，Zrzur 也能检测到这些按键。游戏仍会收到每一次按键。"
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -44001,8 +44001,8 @@ msgstr "观看人数过多，Zrzur 目前只提供语音。"
 #~ msgstr "Zrzur 只保存它的指纹，因此无法再次显示。请重置以获取新的。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-#~ msgstr "Zrzur 只保留会成为你服务器的内容。Discord 中不会有任何变化。Zrzur 与 Discord 没有任何关联。"
+msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+msgstr "Zrzur 只保留会成为你服务器的内容。Discord 中不会有任何变化。Zrzur 与 Discord 没有任何关联。"
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -44071,8 +44071,8 @@ msgid "Zrzur Plus, one year"
 msgstr "Zrzur Plus，一年"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-#~ msgstr "Zrzur 只响应你在这里选择的按键。它不记录也不发送任何内容。"
+msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+msgstr "Zrzur 只响应你在这里选择的按键。它不记录也不发送任何内容。"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -44176,3 +44176,203 @@ msgstr "Zrzur 的直播房间现在已满，请稍后再试。"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# disputed match} other {# disputed matches}}"
+msgstr "{0, plural, other {# 场有争议的对局}}"
+
+#. placeholder {0}: waiting()
+#. placeholder {0}: waiting(value())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, other {# 个在等候}}"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
+msgstr "{0, plural, other {显示更多（还有 # 个）}}"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}"
+msgstr "{0, plural, other {待批准（#）}}"
+
+#. placeholder {0}: props.userName(swap[0])
+#. placeholder {1}: props.userName(swap[1])
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} came in for {1}"
+msgstr "{0} 替换了 {1}"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} joined as a substitute"
+msgstr "{0} 作为替补加入"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the commentary"
+msgstr "更改了解说设置"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in a moment."
+msgstr "签到即将开放。"
+
+#: components/i18n/errors.tsx
+msgid "Choose one or two commentators."
+msgstr "请选择一到两名解说员。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's on-air time is used up"
+msgstr "关闭了解说房间：今天的直播时间已用完"
+
+#: components/i18n/errors.tsx
+msgid "Commentators have to be members of this server."
+msgstr "解说员必须是此服务器的成员。"
+
+#: components/i18n/errors.tsx
+msgid "Give the team a name."
+msgstr "请给队伍起个名字。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Goes on to the knockout"
+msgstr "晋级淘汰赛"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "invited {0} as a substitute"
+msgstr "邀请 {0} 担任替补"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It opened late, so the start moved back to leave the whole check-in time."
+msgstr "签到开放得晚，开始时间已顺延，以保留完整的签到时间。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It stopped repeating weekly: the server's level no longer includes it."
+msgstr "已停止每周重复：服务器等级不再包含此功能。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Made by the weekly repeat."
+msgstr "由每周重复自动创建。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Maps"
+msgstr "地图"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Neither side showed up."
+msgstr "双方均未到场。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened the commentary room"
+msgstr "开启了解说房间"
+
+#: components/i18n/errors.tsx
+msgid "Pick a start time that hasn't passed and isn't too far ahead."
+msgstr "请选择一个尚未过去且不太遥远的开始时间。"
+
+#: components/i18n/errors.tsx
+msgid "Registration has to close after it opens and before the start."
+msgstr "报名截止时间必须晚于开放时间，并早于开始时间。"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "removed the substitute {0}"
+msgstr "移除了替补 {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show older entries"
+msgstr "显示更早的记录"
+
+#. placeholder {0}: entry.team
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Team <0>{0}</0>"
+msgstr "队伍 <0>{0}</0>"
+
+#: components/i18n/errors.tsx
+msgid "The captain can't leave the team. Withdraw the entry instead."
+msgstr "队长不能离开队伍，请改为撤回报名。"
+
+#: components/i18n/errors.tsx
+msgid "The team size can't change once people have registered."
+msgstr "已有人报名后，队伍人数不能再更改。"
+
+#: components/i18n/errors.tsx
+msgid "The waitlist is full."
+msgstr "候补名单已满。"
+
+#: components/i18n/errors.tsx
+msgid "This match already has a result."
+msgstr "这场对局已有结果。"
+
+#: components/i18n/errors.tsx
+msgid "This server's level allows fewer commentators."
+msgstr "此服务器的等级允许的解说员更少。"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no check-in."
+msgstr "此锦标赛没有签到。"
+
+#: components/i18n/errors.tsx
+msgid "Use a link that starts with https://."
+msgstr "请使用以 https:// 开头的链接。"
+
+#: components/i18n/errors.tsx
+msgid "You already voted. A vote can't be changed."
+msgstr "你已经投过票了，投票无法更改。"
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for <0>{0}</0>. A vote can't be changed."
+msgstr "你投给了 <0>{0}</0>。投票无法更改。"
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "<0>{0}</0> 邀请你担任他们的替补。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "成为替补"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "这么多名额所需的对局房间超出了服务器的频道上限。请减少名额，或关闭对局房间。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "组织者已关闭解说。"
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "队伍的待处理邀请已达上限，请先撤回一个。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "锦标赛已结束，直播也随之结束。"
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "胜者必须是双方之一。"
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "胜者的比分必须更高，且在系列赛范围内。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "此对局没有专属房间：同一时间只有有限数量的对局能拥有房间。"
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "撤回对 {0} 的邀请"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "请写明原因。"
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "你参与了这场对局，因此须由其他裁判或组织者裁定。"

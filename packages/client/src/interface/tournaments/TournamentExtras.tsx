@@ -326,41 +326,47 @@ export function MvpPanel(props: {
             <Show when={vote()?.mine}>
               {(mine) => (
                 <Note data-testid="mvp-mine">
-                  {t`You voted for ${props.userName(mine())}. You can change your vote until it closes.`}
+                  <Trans>
+                    You voted for <bdi>{props.userName(mine())}</bdi>. A vote
+                    can't be changed.
+                  </Trans>
                 </Note>
               )}
             </Show>
-            <TextField
-              label={t`Find a player`}
-              value={query()}
-              onInput={(event) => setQuery(event.currentTarget.value)}
-              data-testid="mvp-search"
-            />
-            <Choices>
-              <For
-                each={choices()}
-                fallback={
-                  <Note>
-                    <Trans>No player by that name.</Trans>
-                  </Note>
-                }
-              >
-                {(user) => (
-                  <li>
-                    <span dir="auto">{props.userName(user)}</span>
-                    <Button
-                      size="xs"
-                      variant={vote()?.mine === user ? "filled" : "tonal"}
-                      isDisabled={pending() || vote()?.mine === user}
-                      data-testid="mvp-vote"
-                      onPress={() => void cast(user)}
-                    >
-                      {vote()?.mine === user ? t`Your vote` : t`Vote`}
-                    </Button>
-                  </li>
-                )}
-              </For>
-            </Choices>
+            {/* one vote each: the server refuses a second (already_voted) */}
+            <Show when={!vote()?.mine}>
+              <TextField
+                label={t`Find a player`}
+                value={query()}
+                onInput={(event) => setQuery(event.currentTarget.value)}
+                data-testid="mvp-search"
+              />
+              <Choices>
+                <For
+                  each={choices()}
+                  fallback={
+                    <Note>
+                      <Trans>No player by that name.</Trans>
+                    </Note>
+                  }
+                >
+                  {(user) => (
+                    <li>
+                      <span dir="auto">{props.userName(user)}</span>
+                      <Button
+                        size="xs"
+                        variant={vote()?.mine === user ? "filled" : "tonal"}
+                        isDisabled={pending() || vote()?.mine === user}
+                        data-testid="mvp-vote"
+                        onPress={() => void cast(user)}
+                      >
+                        {vote()?.mine === user ? t`Your vote` : t`Vote`}
+                      </Button>
+                    </li>
+                  )}
+                </For>
+              </Choices>
+            </Show>
           </Show>
         </Show>
         <Show when={error()}>

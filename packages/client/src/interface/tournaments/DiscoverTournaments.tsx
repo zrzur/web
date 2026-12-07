@@ -18,7 +18,9 @@ import {
   type TournamentRegion,
   type TournamentStatus,
   REGIONS,
+  stampMs,
   tournamentApi,
+  tournamentHref,
 } from "./tournamentApi";
 
 /** Statuses Discover can filter by ("" is everything not over) */
@@ -32,6 +34,23 @@ const STATUSES = [
 
 /** One page of Discover tournaments (the server sends up to 50) */
 const PAGE = 50;
+
+/**
+ * The cursor for a server that sends no `next`: the card latest in start
+ * order. Featured cards lead a page, so the last card shown is not it.
+ */
+export function lastByStart(items: Tournament[]): string | undefined {
+  let last: Tournament | undefined;
+  for (const item of items)
+    if (
+      !last ||
+      stampMs(item.starts_at) > stampMs(last.starts_at) ||
+      (stampMs(item.starts_at) === stampMs(last.starts_at) &&
+        item._id > last._id)
+    )
+      last = item;
+  return last?._id;
+}
 
 /**
  * Discover → Tournaments: public tournaments of every server, featured
@@ -50,7 +69,8 @@ export function DiscoverTournaments() {
   const [status, setStatus] = createSignal<TournamentStatus | "">("");
   const [items, setItems] = createSignal<Tournament[]>([]);
   const [loading, setLoading] = createSignal(true);
-  const [more, setMore] = createSignal(false);
+  /** The cursor of the next page; none on the last one */
+  const [more, setMore] = createSignal<string>();
   const [error, setError] = createSignal<unknown>();
   const [summary, setSummary] = createSignal<DiscoverSummary>();
 
@@ -76,8 +96,15 @@ export function DiscoverTournaments() {
         after,
       });
       if (mine !== token) return;
-      setItems((now) => (after ? [...now, ...page] : page));
-      setMore(page.length >= PAGE);
+      setItems((now) => {
+        if (!after) return page.items;
+        const seen = new Set(now.map((item) => item._id));
+        return [...now, ...page.items.filter((item) => !seen.has(item._id))];
+      });
+      setMore(
+        page.next ??
+          (page.items.length >= PAGE ? lastByStart(page.items) : undefined),
+      );
     } catch (err) {
       if (mine === token) setError(err);
     } finally {
@@ -93,7 +120,7 @@ export function DiscoverTournaments() {
     .catch(() => undefined);
 
   const href = (item: Tournament) =>
-    `/server/${item.server}/tournaments/${item._id}`;
+    tournamentHref(client(), item.server, item._id);
   const filtered = () => !!(game() || region() || status());
   const featured = () => items().filter((item) => item.featured);
   const rest = () => items().filter((item) => !item.featured);
@@ -256,7 +283,8 @@ export function DiscoverTournaments() {
                   size="sm"
                   variant="tonal"
                   isDisabled={loading()}
-                  onPress={() => void load(items().at(-1)?._id)}
+                  onPress={() => void load(more())}
+                  data-testid="discover-more"
                 >
                   <Trans>Show more</Trans>
                 </Button>

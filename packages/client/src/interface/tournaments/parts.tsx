@@ -376,6 +376,50 @@ export const Facts = styled("dl", {
 });
 
 /** Filter tabs inside a page (the same look as the list tabs) */
+/**
+ * Arrow keys (mirrored in right-to-left), Home and End move between the
+ * tabs of a tab list or the radios of a radio group, and select the one
+ * they land on. Put it on the list's `onKeyDown`.
+ */
+export function moveWithArrows(event: KeyboardEvent) {
+  const keys = [
+    "ArrowLeft",
+    "ArrowRight",
+    "ArrowUp",
+    "ArrowDown",
+    "Home",
+    "End",
+  ];
+  if (!keys.includes(event.key)) return;
+  const list = event.currentTarget as HTMLElement;
+  const items = Array.from(
+    list.querySelectorAll<HTMLElement>('[role="tab"], [role="radio"]'),
+  ).filter(
+    (item) =>
+      !item.hasAttribute("disabled") &&
+      item.getAttribute("aria-disabled") !== "true",
+  );
+  if (!items.length) return;
+  const at = items.indexOf(document.activeElement as HTMLElement);
+  const rtl = getComputedStyle(list).direction === "rtl";
+  const step = {
+    ArrowUp: -1,
+    ArrowDown: 1,
+    ArrowLeft: rtl ? 1 : -1,
+    ArrowRight: rtl ? -1 : 1,
+  }[event.key];
+  const next =
+    event.key === "Home"
+      ? 0
+      : event.key === "End"
+        ? items.length - 1
+        : (Math.max(at, 0) + (at < 0 ? 0 : step!) + items.length) %
+          items.length;
+  event.preventDefault();
+  items[next].focus();
+  items[next].click();
+}
+
 export const Tabs = styled("div", {
   base: {
     display: "flex",

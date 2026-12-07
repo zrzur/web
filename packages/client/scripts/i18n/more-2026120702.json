@@ -11,24 +11,6 @@
     "{0} (необязательно)",
     "{0}（可选）"
   ],
-  "{0} days each, players pick the time": [
-    "{0} jours chacun, les joueurs choisissent l'heure",
-    "{0} días cada una, los jugadores eligen la hora",
-    "по {0} дн., время выбирают игроки",
-    "每轮 {0} 天，由选手选择时间"
-  ],
-  "{0} maps, {1} bans": [
-    "{0} cartes, {1} bannissements",
-    "{0} mapas, {1} vetos",
-    "Карт: {0}, банов: {1}",
-    "{0} 张地图，禁用 {1} 次"
-  ],
-  "{0} maps. Side A bans first; the sides take turns.": [
-    "{0} cartes. Le camp A bannit en premier, puis chacun son tour.",
-    "{0} mapas. El lado A veta primero y luego se turnan.",
-    "Карт: {0}. Сторона A банит первой, дальше по очереди.",
-    "{0} 张地图。A 方先禁，双方轮流进行。"
-  ],
   "{0} of {1} steps": [
     "{0} étapes sur {1}",
     "{0} de {1} pasos",
@@ -40,12 +22,6 @@
     "{0} propuso {1}.",
     "{0} предлагает {1}.",
     "{0} 提议了 {1}。"
-  ],
-  "{n, plural, one {# ban in all} other {# bans in all}}": [
-    "{n, plural, one {# bannissement au total} other {# bannissements au total}}",
-    "{n, plural, one {# veto en total} other {# vetos en total}}",
-    "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}",
-    "{n, plural, other {共禁用 # 次}}"
   ],
   "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}": [
     "{n, plural, one {Les joueurs choisissent l'heure, # jour par manche} other {Les joueurs choisissent l'heure, # jours par manche}}",
@@ -670,12 +646,6 @@
     "No puedes votarte a ti mismo.",
     "Нельзя голосовать за себя.",
     "你不能投票给自己。"
-  ],
-  "You voted for {0}. You can change your vote until it closes.": [
-    "Vous avez voté pour {0}. Vous pouvez changer d'avis jusqu'à la clôture.",
-    "Votaste por {0}. Puedes cambiar tu voto hasta el cierre.",
-    "Вы проголосовали за {0}. Голос можно изменить до закрытия.",
-    "你投给了 {0}。截止前可以更改投票。"
   ],
   "Your time ({name})": [
     "Votre heure ({name})",

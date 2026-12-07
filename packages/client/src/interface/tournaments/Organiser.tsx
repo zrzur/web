@@ -3,7 +3,6 @@ import {
   Show,
   createEffect,
   createMemo,
-  createResource,
   createSignal,
   on,
 } from "solid-js";
@@ -32,6 +31,7 @@ import {
   Problem,
   Tabs,
   TournamentError,
+  moveWithArrows,
 } from "./parts";
 import { limitOf, serverPerks } from "./serverSettings";
 import {
@@ -40,10 +40,17 @@ import {
   type ParticipantStatus,
   type StateStep,
   type Tournament,
+  LOG_PAGE,
   stampMs,
   tournamentApi,
 } from "./tournamentApi";
-import { moveSeed, nextSteps, nextWeekly } from "./tournamentRules";
+import {
+  awaitingApproval,
+  keepOrder,
+  moveSeed,
+  nextSteps,
+  nextWeekly,
+} from "./tournamentRules";
 
 /** Entries shown per page of the participants list */
 export const PAGE = 50;
@@ -151,7 +158,16 @@ export function OrganiserTools(props: {
       ),
   );
   const [order, setOrder] = createSignal<string[]>([]);
-  createEffect(on(seedable, (list) => setOrder(list.map((p) => p._id))));
+  // an entry event keeps an order not saved yet: only who came or went
+  // changes in it; an untouched order follows the server's
+  createEffect(
+    on(seedable, (list, before) => {
+      const ids = list.map((p) => p._id);
+      const untouched =
+        !before || order().join() === before.map((p) => p._id).join();
+      setOrder(untouched ? ids : keepOrder(order(), ids));
+    }),
+  );
   const seedsChanged = () =>
     order().join() !==
     seedable()
@@ -163,8 +179,10 @@ export function OrganiserTools(props: {
   const canSeed = () =>
     ["Draft", "Registration", "CheckIn"].includes(props.tournament.status);
 
+  // only entries that wait for an organiser: an incomplete team is
+  // Pending too, but waits for its players
   const pendingEntries = () =>
-    props.participants.filter((p) => p.status === "Pending");
+    awaitingApproval(props.tournament, props.participants);
 
   // a new edition: same settings, a new start (a week on by default)
   const over = () =>
@@ -189,19 +207,24 @@ export function OrganiserTools(props: {
           <h2>
             <Trans>Run the tournament</Trans>
           </h2>
-          <Button
-            size="sm"
-            variant="tonal"
-            onPress={() =>
-              navigate(
-                `/server/${props.server.id}/tournaments/${props.tournament._id}/edit`,
-              )
-            }
-            data-testid="tournament-edit"
+          {/* a finished or cancelled tournament can't be edited */}
+          <Show
+            when={!["Finished", "Cancelled"].includes(props.tournament.status)}
           >
-            <Icon name="pencil-simple" size={16} />
-            <Trans>Edit</Trans>
-          </Button>
+            <Button
+              size="sm"
+              variant="tonal"
+              onPress={() =>
+                navigate(
+                  `/server/${props.server.id}/tournaments/${props.tournament._id}/edit`,
+                )
+              }
+              data-testid="tournament-edit"
+            >
+              <Icon name="pencil-simple" size={16} />
+              <Trans>Edit</Trans>
+            </Button>
+          </Show>
         </BoxHead>
         <Note>
           <Trans>
@@ -304,7 +327,12 @@ export function OrganiserTools(props: {
 
       <Show when={pendingEntries().length}>
         <Box data-testid="approvals">
-          <h2>{t`Waiting for approval (${pendingEntries().length})`}</h2>
+          <h2>
+            {plural(pendingEntries().length, {
+              one: "Waiting for approval (#)",
+              other: "Waiting for approval (#)",
+            })}
+          </h2>
           <List>
             <For each={pendingEntries()}>
               {(entry) => (
@@ -579,11 +607,17 @@ export function Participants(props: {
 
   return (
     <Stack data-testid="participants">
-      <Tabs role="tablist" aria-label={t`Which entries`}>
+      <Tabs
+        role="tablist"
+        aria-label={t`Which entries`}
+        onKeyDown={moveWithArrows}
+      >
         <button
           type="button"
           role="tab"
           aria-selected={filter() === "all"}
+          aria-controls="participants-panel"
+          tabIndex={filter() === "all" ? 0 : -1}
           onClick={() => {
             setFilter("all");
             setShown(PAGE);
@@ -597,6 +631,8 @@ export function Participants(props: {
               type="button"
               role="tab"
               aria-selected={filter() === status}
+              aria-controls="participants-panel"
+              tabIndex={filter() === status ? 0 : -1}
               data-testid={`participants-${status}`}
               onClick={() => {
                 setFilter(status);
@@ -609,103 +645,117 @@ export function Participants(props: {
           )}
         </For>
       </Tabs>
-      <Show
-        when={list().length}
-        fallback={
-          <Note data-testid="participants-empty">
-            <Trans>Nobody here yet.</Trans>
-          </Note>
-        }
+      <div
+        role="tabpanel"
+        id="participants-panel"
+        style={{ display: "contents" }}
       >
-        <List>
-          <For each={list().slice(0, shown())}>
-            {(entry) => (
-              <li
-                data-testid="participant-row"
-                data-mine={entry._id === props.mine ? "" : undefined}
-              >
-                <Show when={entry.seed}>
-                  <b title={t`Seed`}>{entry.seed}</b>
-                </Show>
-                <span>
-                  <strong dir="auto">{entry.name}</strong>
-                  <Show when={props.tournament.team_size > 1}>
-                    <Note>
-                      {entry.members
-                        .map((member) => props.userName(member))
-                        .join(" · ")}
-                    </Note>
-                    <Show when={entry.substitutes?.length}>
-                      <Note data-testid="participant-subs">
-                        {t`Substitutes: ${entry
-                          .substitutes!.map((sub) => props.userName(sub))
-                          .join(" · ")}`}
-                      </Note>
-                    </Show>
-                  </Show>
-                  <Show when={entry.dq_reason}>
-                    <Note dir="auto">{entry.dq_reason}</Note>
-                  </Show>
-                  <Show when={props.canRule}>
-                    <EntryAnswers tournament={props.tournament} entry={entry} />
-                  </Show>
-                </span>
-                <Chip>{labels.participantStatus(entry.status)}</Chip>
-                <Show
-                  when={
-                    props.canRule &&
-                    !["Disqualified", "Withdrawn"].includes(entry.status) &&
-                    props.tournament.status !== "Finished" &&
-                    props.tournament.status !== "Cancelled"
-                  }
+        <Show
+          when={list().length}
+          fallback={
+            <Note data-testid="participants-empty">
+              <Trans>Nobody here yet.</Trans>
+            </Note>
+          }
+        >
+          <List>
+            <For each={list().slice(0, shown())}>
+              {(entry) => (
+                <li
+                  data-testid="participant-row"
+                  data-mine={entry._id === props.mine ? "" : undefined}
                 >
-                  <Button
-                    size="xs"
-                    variant="text"
-                    data-testid="disqualify-open"
-                    onPress={() =>
-                      setDq(dq() === entry._id ? undefined : entry._id)
+                  <Show when={entry.seed}>
+                    <b title={t`Seed`}>{entry.seed}</b>
+                  </Show>
+                  <span>
+                    <strong dir="auto">{entry.name}</strong>
+                    <Show when={props.tournament.team_size > 1}>
+                      <Note>
+                        {entry.members
+                          .map((member) => props.userName(member))
+                          .join(" · ")}
+                      </Note>
+                      <Show when={entry.substitutes?.length}>
+                        <Note data-testid="participant-subs">
+                          {t`Substitutes: ${entry
+                            .substitutes!.map((sub) => props.userName(sub))
+                            .join(" · ")}`}
+                        </Note>
+                      </Show>
+                    </Show>
+                    <Show when={entry.dq_reason}>
+                      <Note dir="auto">{entry.dq_reason}</Note>
+                    </Show>
+                    <Show when={props.canRule}>
+                      <EntryAnswers
+                        tournament={props.tournament}
+                        entry={entry}
+                      />
+                    </Show>
+                  </span>
+                  <Chip>{labels.participantStatus(entry.status)}</Chip>
+                  <Show
+                    when={
+                      props.canRule &&
+                      !["Disqualified", "Withdrawn"].includes(entry.status) &&
+                      props.tournament.status !== "Finished" &&
+                      props.tournament.status !== "Cancelled"
                     }
                   >
-                    <Trans>Disqualify</Trans>
-                  </Button>
-                </Show>
-                <Show when={dq() === entry._id}>
-                  <DqForm>
-                    <TextField
-                      label={t`Reason (shown to them and in the log)`}
-                      value={reason()}
-                      maxlength={500}
-                      data-testid="disqualify-reason"
-                      onInput={(event) => setReason(event.currentTarget.value)}
-                    />
-                    <ConfirmButton
-                      danger
-                      disabled={pending() || !reason().trim()}
-                      testId="disqualify-confirm"
-                      onConfirm={() => disqualify(entry)}
+                    <Button
+                      size="xs"
+                      variant="text"
+                      data-testid="disqualify-open"
+                      onPress={() =>
+                        setDq(dq() === entry._id ? undefined : entry._id)
+                      }
                     >
-                      {t`Disqualify ${entry.name}`}
-                    </ConfirmButton>
-                  </DqForm>
-                </Show>
-              </li>
-            )}
-          </For>
-        </List>
-        <Show when={list().length > shown()}>
-          <div>
-            <Button
-              size="sm"
-              variant="tonal"
-              onPress={() => setShown(shown() + PAGE)}
-              data-testid="participants-more"
-            >
-              {t`Show more (${list().length - shown()} left)`}
-            </Button>
-          </div>
+                      <Trans>Disqualify</Trans>
+                    </Button>
+                  </Show>
+                  <Show when={dq() === entry._id}>
+                    <DqForm>
+                      <TextField
+                        label={t`Reason (shown to them and in the log)`}
+                        value={reason()}
+                        maxlength={500}
+                        data-testid="disqualify-reason"
+                        onInput={(event) =>
+                          setReason(event.currentTarget.value)
+                        }
+                      />
+                      <ConfirmButton
+                        danger
+                        disabled={pending() || !reason().trim()}
+                        testId="disqualify-confirm"
+                        onConfirm={() => disqualify(entry)}
+                      >
+                        {t`Disqualify ${entry.name}`}
+                      </ConfirmButton>
+                    </DqForm>
+                  </Show>
+                </li>
+              )}
+            </For>
+          </List>
+          <Show when={list().length > shown()}>
+            <div>
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => setShown(shown() + PAGE)}
+                data-testid="participants-more"
+              >
+                {plural(list().length - shown(), {
+                  one: "Show more (# left)",
+                  other: "Show more (# left)",
+                })}
+              </Button>
+            </div>
+          </Show>
         </Show>
-      </Show>
+      </div>
       <Show when={error()}>
         <Problem role="alert">
           <TournamentError error={error()} server={props.server} />
@@ -768,47 +818,128 @@ export function TournamentLog(props: {
   const { t } = useLingui();
   const client = useClient();
   const labels = useTournamentLabels();
-  const [log] = createResource(
-    () => props.tournament._id,
-    (id) => tournamentApi(client()).log(props.server.id, id),
+  // newest first, a page at a time
+  const [log, setLog] = createSignal<LogEntry[]>();
+  const [logError, setLogError] = createSignal<unknown>();
+  const [more, setMore] = createSignal(false);
+  const [loadingMore, setLoadingMore] = createSignal(false);
+  let token = 0;
+  async function load(before?: string) {
+    const mine = before ? token : ++token;
+    if (!before) {
+      setLog(undefined);
+      setMore(false);
+    }
+    setLogError(undefined);
+    setLoadingMore(!!before);
+    try {
+      const page = await tournamentApi(client()).log(
+        props.server.id,
+        props.tournament._id,
+        before,
+      );
+      if (mine !== token) return;
+      setLog((list) => [
+        ...(before ? (list ?? []) : []),
+        ...page.filter((entry) => !list?.some((e) => e._id === entry._id)),
+      ]);
+      setMore(page.length >= LOG_PAGE);
+    } catch (err) {
+      if (mine === token) setLogError(err);
+    } finally {
+      if (mine === token) setLoadingMore(false);
+    }
+  }
+  createEffect(
+    on(
+      () => props.tournament._id,
+      () => void load(),
+    ),
   );
-  const action = (entry: LogEntry) =>
-    ({
-      Create: t`created the tournament`,
-      Edit: t`edited the tournament`,
-      Open: t`opened registration`,
-      CheckIn: t`opened check-in`,
-      Start: t`started the tournament`,
-      Finish: t`finished the tournament`,
-      Cancel: t`cancelled the tournament`,
-      Referees: t`changed the referees`,
-      Approve: t`approved an entry`,
-      Reject: t`rejected an entry`,
-      Disqualify: t`disqualified an entry`,
-      Seeds: t`changed the seeding`,
-      Resolve: t`set a match result`,
-      NoShow: t`decided a no-show`,
-      Promote: t`moved an entry up from the waitlist`,
-      Stream: t`set a match stream`,
-      Commentary: t`pointed the commentary at a match`,
-      Veto: t`banned or picked a map`,
-      Schedule: t`set a match time`,
-      Clone: t`made a new edition`,
-      Mvp: t`closed the MVP vote`,
-      Substitute: t`changed a team's substitutes`,
-    })[entry.action] ?? entry.action;
+
+  const action = (entry: LogEntry) => {
+    if (entry.action === "Commentary") {
+      if (entry.reason === "open") return t`opened the commentary room`;
+      if (entry.reason === "time_limit")
+        return t`closed the commentary room: today's on-air time is used up`;
+      if (!entry.target) return t`changed the commentary`;
+    }
+    return (
+      (
+        {
+          Create: t`created the tournament`,
+          Edit: t`edited the tournament`,
+          Open: t`opened registration`,
+          CheckIn: t`opened check-in`,
+          Start: t`started the tournament`,
+          Finish: t`finished the tournament`,
+          Cancel: t`cancelled the tournament`,
+          Referees: t`changed the referees`,
+          Approve: t`approved an entry`,
+          Reject: t`rejected an entry`,
+          Disqualify: t`disqualified an entry`,
+          Seeds: t`changed the seeding`,
+          Resolve: t`set a match result`,
+          NoShow: t`decided a no-show`,
+          Promote: t`moved an entry up from the waitlist`,
+          Stream: t`set a match stream`,
+          Commentary: t`pointed the commentary at a match`,
+          Veto: t`banned or picked a map`,
+          Schedule: t`set a match time`,
+          Clone: t`made a new edition`,
+          Mvp: t`closed the MVP vote`,
+          Substitute: t`changed a team's substitutes`,
+        } as Record<string, string>
+      )[entry.action] ?? entry.action
+    );
+  };
   /** What the log says about it: machine-written reasons in the reader's words */
   const reason = (entry: LogEntry) => {
-    if (!entry.reason) return undefined;
-    if (entry.action === "Veto") {
-      const [action, ...map] = entry.reason.split(" ");
-      return action === "Ban" || action === "Pick" || action === "Decider"
-        ? `${labels.vetoAction(action)}: ${map.join(" ")}`
-        : undefined;
+    const text = entry.reason;
+    if (!text) return undefined;
+    switch (entry.action) {
+      case "Veto": {
+        const [action, ...map] = text.split(" ");
+        return action === "Ban" || action === "Pick" || action === "Decider"
+          ? `${labels.vetoAction(action)}: ${map.join(" ")}`
+          : undefined;
+      }
+      case "Schedule":
+        return Number.isNaN(Date.parse(text)) ? undefined : labels.when(text);
+      case "Substitute": {
+        const [verb, user] = text.split(" ");
+        if (verb === "joined" && user)
+          return t`${props.userName(user)} joined as a substitute`;
+        if (verb === "invite" && user)
+          return t`invited ${props.userName(user)} as a substitute`;
+        if (verb === "remove" && user)
+          return t`removed the substitute ${props.userName(user)}`;
+        const swap = text.split(" for ");
+        if (swap.length === 2)
+          return t`${props.userName(swap[0])} came in for ${props.userName(swap[1])}`;
+        return undefined;
+      }
+      case "CheckIn":
+        return text === "late"
+          ? t`It opened late, so the start moved back to leave the whole check-in time.`
+          : undefined;
+      case "NoShow":
+        return text === "both_absent" ? t`Neither side showed up.` : undefined;
+      case "Edit":
+        return text === "repeat_weekly_level"
+          ? t`It stopped repeating weekly: the server's level no longer includes it.`
+          : undefined;
+      case "Clone":
+        return text === "repeat_weekly"
+          ? t`Made by the weekly repeat.`
+          : undefined;
+      case "Commentary":
+      case "Mvp":
+        return undefined;
+      default:
+        // what a person wrote (a cancel, a ruling, a disqualification)
+        return `“${text}”`;
     }
-    if (["Schedule", "Substitute", "Clone", "Mvp"].includes(entry.action))
-      return undefined;
-    return `“${entry.reason}”`;
   };
 
   return (
@@ -816,8 +947,8 @@ export function TournamentLog(props: {
       <h2>
         <Trans>Log</Trans>
       </h2>
-      <Show when={log.error}>
-        <TournamentError error={log.error} server={props.server} />
+      <Show when={logError()}>
+        <TournamentError error={logError()} server={props.server} />
       </Show>
       <Show when={log()} fallback={<Note>…</Note>}>
         <Show
@@ -852,6 +983,17 @@ export function TournamentLog(props: {
               )}
             </For>
           </LogList>
+          <Show when={more()}>
+            <Button
+              size="sm"
+              variant="tonal"
+              isDisabled={loadingMore()}
+              data-testid="log-more"
+              onPress={() => void load(log()!.at(-1)?._id)}
+            >
+              <Trans>Show older entries</Trans>
+            </Button>
+          </Show>
         </Show>
       </Show>
     </Box>

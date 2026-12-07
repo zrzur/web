@@ -24,7 +24,9 @@ export function ArchivedNote(props: { server: Server }) {
   const client = useClient();
   const perks = () => serverPerks(client(), props.server.id);
   const days = () => perks().tournament_history_days;
-  const belowTop = () => (perks().level ?? 0) < TOP_LEVEL;
+  // only once the perks are in: before that the level is not known
+  const belowTop = () =>
+    perks().level !== undefined && perks().level! < TOP_LEVEL;
   return (
     <Note data-testid="tournament-archived">
       <Show

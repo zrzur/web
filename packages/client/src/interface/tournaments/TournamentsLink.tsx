@@ -1,4 +1,4 @@
-import { Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import { Show } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
@@ -10,10 +10,8 @@ import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { onTournamentEvent } from "./live";
+import { useServerTournaments } from "./live";
 import { tournamentsOn } from "./serverSettings";
-import { type Tournament, tournamentApi } from "./tournamentApi";
-import { listOf } from "./tournamentRules";
 
 /**
  * "Tournaments" row at the top of a server's channel list, beside Events
@@ -30,34 +28,13 @@ export function TournamentsLink(props: { server: Server }) {
   const href = () => `/server/${props.server.id}/tournaments`;
   const shown = () => tournamentsOn(client(), props.server.id);
 
-  const [list, setList] = createSignal<Tournament[]>([]);
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(timer));
-  const load = () =>
-    tournamentApi(client())
-      .list(props.server.id)
-      .then(setList)
-      .catch(() => setList([]));
-  createEffect(
-    on(
-      () => [props.server.id, shown()] as const,
-      ([, on]) => {
-        setList([]);
-        if (on) void load();
-      },
-    ),
-  );
-  onTournamentEvent(client(), (event) => {
-    if (!shown()) return;
-    if (event.kind !== "tournament" && event.kind !== "delete") return;
-    if (event.server && event.server !== props.server.id) return;
-    clearTimeout(timer);
-    timer = setTimeout(() => void load(), 500);
+  // the open ones only, updated in place by the gateway; a load for the
+  // server left behind is dropped (useServerTournaments keeps a token)
+  const list = useServerTournaments(client, () => props.server.id, {
+    enabled: shown,
   });
-
-  const open = () =>
-    list().filter((item) => listOf(item.status) !== "finished");
-  const live = () => list().some((item) => item.status === "Running");
+  const open = () => list.open();
+  const live = () => open().some((item) => item.status === "Running");
 
   return (
     <Show when={shown()}>

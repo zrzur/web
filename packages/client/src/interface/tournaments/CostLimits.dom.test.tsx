@@ -235,6 +235,8 @@ beforeEach(async () => {
   answer = () => undefined;
   const { resetSettingsCache } = await import("./serverSettings");
   resetSettingsCache();
+  const { forgetRunning } = await import("./tournamentApi");
+  forgetRunning();
 });
 afterEach(() => {
   dispose?.();
@@ -270,7 +272,12 @@ const room: any = { id: "C1", serverId: "S1" };
 
 describe("commentary room on air", () => {
   it("shows the time on air and, on a free server, the time left", async () => {
-    serve(onAir({ on_air_since: new Date(Date.now() - HOUR).toISOString() }));
+    serve(
+      onAir({
+        on_air_since: new Date(Date.now() - HOUR).toISOString(),
+        closes_at: new Date(Date.now() + 2 * HOUR).toISOString(),
+      }),
+    );
     const { CommentaryStrip } = await import("./CommentaryRoom");
     mount(() => <CommentaryStrip channel={room} />);
     await vi.waitFor(() => expect($("commentary-on-air")).not.toBeNull());
@@ -301,6 +308,7 @@ describe("commentary room on air", () => {
         on_air_since: new Date(
           Date.now() - 3 * HOUR + 8 * 60_000,
         ).toISOString(),
+        closes_at: new Date(Date.now() + 8 * 60_000).toISOString(),
       }),
     );
     const { CommentaryStrip } = await import("./CommentaryRoom");
@@ -382,6 +390,46 @@ describe("commentary room on air", () => {
           c.path === "/servers/S1/tournaments/T1/commentary/open",
       ),
     ).toBe(true);
+  });
+
+  it("says Zrzur is busy when the reopen is refused for that", async () => {
+    serve(
+      onAir({
+        on_air_since: new Date(Date.now() - HOUR).toISOString(),
+        closed_at: new Date().toISOString(),
+      }),
+    );
+    const base = answer;
+    answer = (call) =>
+      call.method === "post" &&
+      call.path === "/servers/S1/tournaments/T1/commentary/open"
+        ? Object.assign(new Error("busy"), {
+            type: "TournamentConflict",
+            reason: "instance_busy",
+          })
+        : base(call);
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() => expect($("commentary-reopen")).not.toBeNull());
+    ($("commentary-reopen") as HTMLElement).click();
+    await vi.waitFor(() => expect($("commentary-busy")).not.toBeNull());
+    expect($("commentary-used-up")).toBeNull();
+  });
+
+  it("says the organisers switched it off, and offers no reopen", async () => {
+    serve(
+      onAir({
+        on_air_since: undefined,
+        closed_at: new Date().toISOString(),
+        closed_reason: "Organiser",
+      }),
+    );
+    const { CommentaryStrip } = await import("./CommentaryRoom");
+    mount(() => <CommentaryStrip channel={room} />);
+    await vi.waitFor(() => expect($("commentary-switched-off")).not.toBeNull());
+    expect($("commentary-used-up")).toBeNull();
+    expect($("commentary-busy")).toBeNull();
+    expect($("commentary-reopen")).toBeNull();
   });
 
   it("offers no reopen to a listener", async () => {
@@ -518,19 +566,19 @@ describe("archived tournament", () => {
           standings: [
             [
               {
-                participant: "PA",
-                played: 3,
-                wins: 2,
-                losses: 1,
-                score_for: 5,
-                score_against: 3,
-              },
-              {
                 participant: "PB",
                 played: 3,
                 wins: 2,
                 losses: 1,
                 score_for: 4,
+                score_against: 3,
+              },
+              {
+                participant: "PA",
+                played: 3,
+                wins: 2,
+                losses: 1,
+                score_for: 5,
                 score_against: 3,
               },
             ],
@@ -548,7 +596,7 @@ describe("archived tournament", () => {
       $("tournament-archived")!.querySelector('[data-testid="level-lock"]'),
     ).not.toBeNull();
     const rows = $$("archived-row").map((row) => row.textContent);
-    // the champion first, then the table's order
+    // the server's order (it put the champion first, head-to-head)
     expect(rows[0]).toContain("Bravo");
     expect(rows[0]).toContain("1");
     expect(rows[0]).toContain("2 W · 1 L");
@@ -588,8 +636,8 @@ describe("archived tournament", () => {
         return {
           matches: [],
           standings: [
-            [row("PA", 1), row("PB", 2)],
-            [row("PC", 0), row("PD", 2)],
+            [row("PB", 2), row("PA", 1)],
+            [row("PD", 2), row("PC", 0)],
           ],
         };
       if (path.startsWith("/servers/S1/tournaments/T1/participants"))

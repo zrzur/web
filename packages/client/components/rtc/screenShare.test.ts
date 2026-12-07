@@ -18,6 +18,7 @@ import {
   setDisplayMediaCap,
   shareBitrateOf,
   shareCapOf,
+  videoFlagOf,
   voiceOnlyOf,
   watchRetiredCodecs,
 } from "./screenShare";
@@ -489,6 +490,11 @@ describe("commentary room: the bitrate cap and voice only", () => {
     expect(voiceOnlyOf({ video: true })).toBe(false);
     // an answer that does not say it is a call with video
     expect(voiceOnlyOf({})).toBe(false);
+    // a silent answer (a node move) keeps the room's flag
+    expect(videoFlagOf({ video: false })).toBe(false);
+    expect(videoFlagOf({ video: true })).toBe(true);
+    expect(videoFlagOf({})).toBeUndefined();
+    expect(videoFlagOf(null)).toBeUndefined();
   });
 
   it("no quality sends more than the room's bitrate", () => {

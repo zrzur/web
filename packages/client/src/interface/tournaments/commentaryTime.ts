@@ -4,9 +4,9 @@ import { type Tournament, stampMs } from "./tournamentApi";
  * How long the commentary room has been on air, and when a free server's
  * time limit closes it (proposal 0007, "Server cost"): a free server
  * broadcasts `tournament_commentary_hours` hours a day (UTC); Level 3 (0)
- * has no limit. The server says when the room closes (`closes_at`); the
- * sum `on_air_since + hours` is only the fallback for an older server. Every field the server did not send leaves its part out, so an
- * older server shows what it showed before.
+ * has no limit. Only the server says when the room closes (`closes_at`,
+ * shared by the server's rooms on air): the client never adds the hours to
+ * `on_air_since`. Every field the server did not send leaves its part out.
  */
 export type OnAir = {
   /** When this broadcast went on air (ms); undefined when the server did not say */
@@ -29,12 +29,13 @@ export type OnAir = {
 export const CLOSING_NOTICE_MS = 10 * 60 * 1000;
 
 /**
- * @param hours `tournament_commentary_hours` of the server (0 or undefined = no limit)
+ * @param _hours `tournament_commentary_hours` of the server (kept for the
+ *   callers; the time left comes from the server alone)
  * @param announced `closes_at` of a `TournamentCommentaryClosing` event (ms)
  */
 export function onAirOf(
   tournament: Tournament | undefined,
-  hours: number | undefined,
+  _hours: number | undefined,
   now: number,
   announced?: number,
 ): OnAir {
@@ -44,16 +45,12 @@ export function onAirOf(
     ? stampMs(commentary.on_air_since)
     : Number.NaN;
   const since = Number.isFinite(rawSince) ? rawSince : undefined;
-  const limit =
-    since !== undefined && hours && hours > 0
-      ? since + hours * 60 * 60 * 1000
-      : undefined;
   const rawCloses = commentary?.closes_at
     ? stampMs(commentary.closes_at)
     : Number.NaN;
-  // the server's own word wins over the local sum
+  // the event's time, else the tournament's
   const closesAt =
-    announced ?? (Number.isFinite(rawCloses) ? rawCloses : undefined) ?? limit;
+    announced ?? (Number.isFinite(rawCloses) ? rawCloses : undefined);
   const left = closesAt !== undefined ? Math.max(0, closesAt - now) : undefined;
   return {
     since,
@@ -96,7 +93,40 @@ export function canReopen(
   return (
     view.organiser === true ||
     view.referee === true ||
-    tournament.referees.includes(user) ||
+    (tournament.referees ?? []).includes(user) ||
     (tournament.commentary?.commentators ?? []).includes(user)
   );
+}
+
+/** Why a room closed */
+export type ClosedReason =
+  | "daily_limit"
+  | "instance_busy"
+  | "organiser"
+  | "tournament_over";
+
+/**
+ * Why the commentary room is closed: what the server recorded
+ * (`closed_reason`); else the answer of the last reopen when it said so;
+ * else a server with a daily limit used its time up, and a server without
+ * one (Level 3) found Zrzur's live rooms full
+ */
+export function closedReason(
+  limited: boolean,
+  lastRefusal: string | undefined,
+  recorded?: string | null,
+): ClosedReason {
+  if (lastRefusal === "instance_busy" || lastRefusal === "daily_limit")
+    return lastRefusal;
+  switch (recorded) {
+    case "DailyLimit":
+      return "daily_limit";
+    case "InstanceBusy":
+      return "instance_busy";
+    case "Organiser":
+      return "organiser";
+    case "TournamentOver":
+      return "tournament_over";
+  }
+  return limited ? "daily_limit" : "instance_busy";
 }

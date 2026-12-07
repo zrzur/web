@@ -137,6 +137,15 @@ export function voiceOnlyOf(answer: unknown): boolean {
   return (answer as { video?: unknown } | null | undefined)?.video === false;
 }
 
+/**
+ * `video` of a join answer as a flag, or undefined when the answer does not
+ * say it (a move to another node keeps what the room had)
+ */
+export function videoFlagOf(answer: unknown): boolean | undefined {
+  const video = (answer as { video?: unknown } | null | undefined)?.video;
+  return typeof video === "boolean" ? video : undefined;
+}
+
 /** Size and frame rate of a cap */
 export function shareCapSize(cap: ShareCap) {
   return cap === 720

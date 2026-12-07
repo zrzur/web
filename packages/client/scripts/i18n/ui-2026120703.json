@@ -2,5 +2,253 @@
   "Teams aren't available here.": [
     "الفرق غير متاحة هنا.",
     "Teams sind hier nicht verfügbar."
+  ],
+  "{0, plural, one {# day each} other {# days each}}, players pick the time": [
+    "{0, plural, zero {# يوم لكل جولة} one {يوم واحد لكل جولة} two {يومان لكل جولة} few {# أيام لكل جولة} many {# يومًا لكل جولة} other {# يوم لكل جولة}}، ويختار اللاعبون الوقت",
+    "{0, plural, one {je # Tag} other {je # Tage}}, die Spieler wählen die Zeit"
+  ],
+  "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}": [
+    "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظرات} many {# حظرًا} other {# حظر}}",
+    "{0, plural, one {# Map} other {# Maps}}, {1, plural, one {# Bann} other {# Banns}}"
+  ],
+  "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns.": [
+    "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان.",
+    "{0, plural, one {# Map} other {# Maps}}. Seite A bannt zuerst, dann abwechselnd."
+  ],
+  "{0, plural, one {# minute before the start} other {# minutes before the start}}": [
+    "قبل البداية بـ{0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+    "{0, plural, one {# Minute vor dem Start} other {# Minuten vor dem Start}}"
+  ],
+  "{0} of {1, plural, one {# match played} other {# matches played}}": [
+    "لُعبت {0} من {1, plural, zero {# مباراة} one {مباراة واحدة} two {مباراتين} few {# مباريات} many {# مباراة} other {# مباراة}}",
+    "{0} von {1, plural, one {# Match gespielt} other {# Matches gespielt}}"
+  ],
+  "{0} of {1, plural, one {# player} other {# players}}": [
+    "{0} من {1, plural, zero {# لاعب} one {لاعب واحد} two {لاعبَين} few {# لاعبين} many {# لاعبًا} other {# لاعب}}",
+    "{0} von {1, plural, one {# Spieler} other {# Spielern}}"
+  ],
+  "{0} of {max, plural, one {# place} other {# places}}": [
+    "{0} من {max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
+    "{0} von {max, plural, one {# Platz} other {# Plätzen}}"
+  ],
+  "{max, plural, one {# place} other {# places}}": [
+    "{max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
+    "{max, plural, one {# Platz} other {# Plätze}}"
+  ],
+  "{days, plural, one {# day} other {# days}} {time}": [
+    "{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} {time}",
+    "{days, plural, one {# Tag} other {# Tagen}} {time}"
+  ],
+  "{n, plural, one {# minute} other {# minutes}}": [
+    "{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+    "{n, plural, one {# Minute} other {# Minuten}}"
+  ],
+  "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}": [
+    "يُفتح قبل البداية بـ{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+    "Öffnet {n, plural, one {# Minute} other {# Minuten}} vor dem Start"
+  ],
+  "Someone else changed this tournament just now. Try again.": [
+    "عدّل شخص آخر هذه البطولة للتو. حاول مجددًا.",
+    "Jemand anderes hat dieses Turnier gerade geändert. Versuche es noch einmal."
+  ],
+  "The room holds {0, plural, one {# listener} other {# listeners}}.": [
+    "تتسع الغرفة لـ{0, plural, zero {# مستمع} one {مستمع واحد} two {مستمعَين} few {# مستمعين} many {# مستمعًا} other {# مستمع}}.",
+    "Der Raum fasst {0, plural, one {# Zuhörer} other {# Zuhörer}}."
+  ],
+  "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first.": [
+    "لدى هذا السيرفر {0, plural, zero {# بطولة لم تنتهِ} one {بطولة واحدة لم تنتهِ} two {بطولتان لم تنتهيا} few {# بطولات لم تنتهِ} many {# بطولة لم تنتهِ} other {# بطولة لم تنتهِ}}. أنهِ واحدة أو ألغِها أولًا.",
+    "Dieser Server hat schon {0, plural, one {# Turnier, das nicht vorbei ist} other {# Turniere, die nicht vorbei sind}}. Beende oder sage zuerst eins ab."
+  ],
+  "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}.": [
+    "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlaces, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}.",
+    "Das Level dieses Servers erlaubt bis zu {maxPlaces, plural, one {# Platz} other {# Plätze}}."
+  ],
+  "{0, plural, one {# disputed match} other {# disputed matches}}": [
+    "{0, plural, zero {لا مباريات في نزاع} one {مباراة واحدة في نزاع} two {مباراتان في نزاع} few {# مباريات في نزاع} many {# مباراة في نزاع} other {# مباراة في نزاع}}",
+    "{0, plural, one {# strittiges Match} other {# strittige Matches}}"
+  ],
+  "{0, plural, one {# waiting} other {# waiting}}": [
+    "{0, plural, zero {لا أحد بالانتظار} one {واحد بالانتظار} two {اثنان بالانتظار} few {# بالانتظار} many {# بالانتظار} other {# بالانتظار}}",
+    "{0, plural, one {# wartend} other {# wartend}}"
+  ],
+  "{0, plural, one {Show more (# left)} other {Show more (# left)}}": [
+    "{0, plural, zero {اعرض المزيد} one {اعرض المزيد (بقي واحد)} two {اعرض المزيد (بقي اثنان)} few {اعرض المزيد (بقي #)} many {اعرض المزيد (بقي #)} other {اعرض المزيد (بقي #)}}",
+    "{0, plural, one {Mehr zeigen (noch #)} other {Mehr zeigen (noch #)}}"
+  ],
+  "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}": [
+    "{0, plural, zero {بانتظار الموافقة (#)} one {بانتظار الموافقة (#)} two {بانتظار الموافقة (#)} few {بانتظار الموافقة (#)} many {بانتظار الموافقة (#)} other {بانتظار الموافقة (#)}}",
+    "{0, plural, one {Wartet auf Bestätigung (#)} other {Warten auf Bestätigung (#)}}"
+  ],
+  "{0} came in for {1}": [
+    "دخل {0} بدلًا من {1}",
+    "{0} kam für {1}"
+  ],
+  "{0} joined as a substitute": [
+    "انضم {0} لاعبًا احتياطيًا",
+    "{0} ist als Ersatzspieler beigetreten"
+  ],
+  "changed the commentary": [
+    "غيّر إعدادات التعليق",
+    "hat den Kommentar geändert"
+  ],
+  "Check-in opens in a moment.": [
+    "يُفتح تأكيد الحضور بعد قليل.",
+    "Der Check-in öffnet gleich."
+  ],
+  "Choose one or two commentators.": [
+    "اختر معلّقًا واحدًا أو اثنين.",
+    "Wähle einen oder zwei Kommentatoren."
+  ],
+  "closed the commentary room: today's on-air time is used up": [
+    "أغلق غرفة التعليق: نفد وقت البث لهذا اليوم",
+    "hat den Kommentarraum geschlossen: Die Sendezeit für heute ist aufgebraucht"
+  ],
+  "Commentators have to be members of this server.": [
+    "يجب أن يكون المعلّقون أعضاءً في هذا السيرفر.",
+    "Kommentatoren müssen Mitglieder dieses Servers sein."
+  ],
+  "Give the team a name.": [
+    "اختر اسمًا للفريق.",
+    "Gib dem Team einen Namen."
+  ],
+  "Goes on to the knockout": [
+    "يتأهل إلى الأدوار الإقصائية",
+    "Kommt in die K.-o.-Runde"
+  ],
+  "invited {0} as a substitute": [
+    "دعا {0} ليكون لاعبًا احتياطيًا",
+    "hat {0} als Ersatzspieler eingeladen"
+  ],
+  "It opened late, so the start moved back to leave the whole check-in time.": [
+    "فُتح متأخرًا، فتأخرت البداية ليبقى وقت تأكيد الحضور كاملًا.",
+    "Er öffnete verspätet, daher wurde der Start verschoben, damit die ganze Check-in-Zeit bleibt."
+  ],
+  "It stopped repeating weekly: the server's level no longer includes it.": [
+    "توقف التكرار الأسبوعي: مستوى السيرفر لم يعد يشمله.",
+    "Es wiederholt sich nicht mehr wöchentlich: Die Stufe des Servers enthält das nicht mehr."
+  ],
+  "Made by the weekly repeat.": [
+    "أنشأه التكرار الأسبوعي.",
+    "Von der wöchentlichen Wiederholung erstellt."
+  ],
+  "Maps": [
+    "الخرائط",
+    "Maps"
+  ],
+  "Neither side showed up.": [
+    "لم يحضر أيٌّ من الطرفين.",
+    "Keine Seite ist angetreten."
+  ],
+  "opened the commentary room": [
+    "فتح غرفة التعليق",
+    "hat den Kommentarraum geöffnet"
+  ],
+  "Pick a start time that hasn't passed and isn't too far ahead.": [
+    "اختر وقت بداية لم يمضِ وليس بعيدًا جدًا.",
+    "Wähle eine Startzeit, die nicht vorbei und nicht zu weit entfernt ist."
+  ],
+  "Registration has to close after it opens and before the start.": [
+    "يجب أن يُغلق التسجيل بعد فتحه وقبل البداية.",
+    "Die Anmeldung muss nach ihrer Öffnung und vor dem Start schließen."
+  ],
+  "removed the substitute {0}": [
+    "أزال اللاعب الاحتياطي {0}",
+    "hat den Ersatzspieler {0} entfernt"
+  ],
+  "Show older entries": [
+    "اعرض الإدخالات الأقدم",
+    "Ältere Einträge zeigen"
+  ],
+  "Team <0>{0}</0>": [
+    "الفريق <0>{0}</0>",
+    "Team <0>{0}</0>"
+  ],
+  "The captain can't leave the team. Withdraw the entry instead.": [
+    "لا يمكن للقائد مغادرة الفريق. اسحب المشاركة بدلًا من ذلك.",
+    "Der Kapitän kann das Team nicht verlassen. Ziehe stattdessen die Anmeldung zurück."
+  ],
+  "The team size can't change once people have registered.": [
+    "لا يمكن تغيير حجم الفريق بعد أن سجّل أحد.",
+    "Die Teamgröße kann sich nicht mehr ändern, sobald sich jemand angemeldet hat."
+  ],
+  "The waitlist is full.": [
+    "قائمة الانتظار ممتلئة.",
+    "Die Warteliste ist voll."
+  ],
+  "This match already has a result.": [
+    "لهذه المباراة نتيجة بالفعل.",
+    "Dieses Match hat schon ein Ergebnis."
+  ],
+  "This server's level allows fewer commentators.": [
+    "مستوى هذا السيرفر يسمح بعدد أقل من المعلّقين.",
+    "Die Stufe dieses Servers erlaubt weniger Kommentatoren."
+  ],
+  "This tournament has no check-in.": [
+    "لا يوجد تأكيد حضور في هذه البطولة.",
+    "Dieses Turnier hat keinen Check-in."
+  ],
+  "Use a link that starts with https://.": [
+    "استخدم رابطًا يبدأ بـ https://.",
+    "Verwende einen Link, der mit https:// beginnt."
+  ],
+  "You already voted. A vote can't be changed.": [
+    "صوّتَّ بالفعل. لا يمكن تغيير الصوت.",
+    "Du hast schon abgestimmt. Eine Stimme lässt sich nicht ändern."
+  ],
+  "You voted for <0>{0}</0>. A vote can't be changed.": [
+    "صوّتَّ لـ<0>{0}</0>. لا يمكن تغيير الصوت.",
+    "Du hast für <0>{0}</0> gestimmt. Eine Stimme lässt sich nicht ändern."
+  ],
+  "{n, plural, one {# ban in all} other {# bans in all}}": [
+    "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظرات إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}",
+    "{n, plural, one {# Bann insgesamt} other {# Banns insgesamt}}"
+  ],
+  "<0>{0}</0> asked you to be one of their substitutes.": [
+    "طلب منك <0>{0}</0> أن تكون أحد لاعبيه الاحتياطيين.",
+    "<0>{0}</0> möchte dich als Ersatzspieler."
+  ],
+  "Become a substitute": [
+    "كن لاعبًا احتياطيًا",
+    "Ersatzspieler werden"
+  ],
+  "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off.": [
+    "غرف المباريات لهذا العدد من المقاعد لا تتسع ضمن حد القنوات في السيرفر. اختر مقاعد أقل أو أوقف غرف المباريات.",
+    "Die Match-Räume für so viele Plätze passen nicht in das Kanallimit des Servers. Wähle weniger Plätze oder schalte die Match-Räume aus."
+  ],
+  "The organisers turned the commentary off.": [
+    "أوقف المنظمون التعليق.",
+    "Die Organisatoren haben den Kommentar abgeschaltet."
+  ],
+  "The team has as many open invitations as it can have. Withdraw one first.": [
+    "بلغ الفريق الحد الأقصى من الدعوات المفتوحة. اسحب دعوة أولًا.",
+    "Das Team hat schon so viele offene Einladungen wie möglich. Ziehe zuerst eine zurück."
+  ],
+  "The tournament is over, so the broadcast ended.": [
+    "انتهت البطولة، فانتهى البث.",
+    "Das Turnier ist vorbei, daher endete die Übertragung."
+  ],
+  "The winner has to be one of the two sides.": [
+    "يجب أن يكون الفائز أحد الطرفين.",
+    "Der Sieger muss eine der beiden Seiten sein."
+  ],
+  "The winner needs the higher score, within the series.": [
+    "يجب أن يملك الفائز النتيجة الأعلى، ضمن حدود السلسلة.",
+    "Der Sieger braucht den höheren Spielstand, innerhalb der Serie."
+  ],
+  "This match plays without its own rooms: only so many matches can have them at once.": [
+    "تُلعب هذه المباراة بلا غرف خاصة بها: لا يمكن أن تحظى بها إلا عدد محدود من المباريات في الوقت نفسه.",
+    "Dieses Match läuft ohne eigene Räume: Nur begrenzt viele Matches können gleichzeitig welche haben."
+  ],
+  "Withdraw the invitation to {0}": [
+    "اسحب الدعوة الموجّهة إلى {0}",
+    "Einladung an {0} zurückziehen"
+  ],
+  "Write a reason.": [
+    "اكتب سببًا.",
+    "Schreib einen Grund."
+  ],
+  "You play in this match, so another referee or organiser has to decide it.": [
+    "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر.",
+    "Du spielst in diesem Match mit, daher muss ein anderer Schiedsrichter oder Organisator entscheiden."
   ]
 }

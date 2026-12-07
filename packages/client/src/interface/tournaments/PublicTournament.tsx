@@ -5,10 +5,12 @@ import {
   createEffect,
   createMemo,
   createResource,
+  createSignal,
   on,
   onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -39,7 +41,9 @@ import { placesTaken } from "./tournamentRules";
 const taken = (value: PublicTournament) =>
   value.tournament.participant_count ??
   placesTaken(value.entries as unknown as Participant[]);
+/** The waitlist: a count on public pages (its entries are not listed) */
 const waiting = (value: PublicTournament) =>
+  value.waitlisted ??
   value.entries.filter((entry) => entry.status === "Waitlisted").length;
 
 /** How often a live bracket asks again (ms) */
@@ -73,8 +77,21 @@ export function PublicTournamentPage() {
       ),
   );
 
+  // the last good answer: a failed background refresh keeps it on screen
+  const [last, setLast] = createSignal<PublicTournament>();
+  createEffect(
+    on(
+      () => params.id,
+      () => setLast(undefined),
+      { defer: true },
+    ),
+  );
+  createEffect(() => {
+    if (!data.error && data()) setLast(data());
+  });
+
   /** The answer; undefined while loading or after a refusal (never throws) */
-  const loaded = () => (data.error ? undefined : data());
+  const loaded = () => (data.error ? last() : (data() ?? last()));
 
   // a member of the server sees the whole tournament in the app
   createEffect(
@@ -118,7 +135,7 @@ export function PublicTournamentPage() {
   return (
     <Shell data-testid="public-tournament">
       <Switch>
-        <Match when={data.error}>
+        <Match when={data.error && !last()}>
           <Empty data-testid="public-tournament-missing">
             <Icon name="trophy" size={32} />
             <h1>
@@ -194,7 +211,10 @@ export function PublicTournamentPage() {
                       {t`${labels.number(taken(value()))} of ${labels.number(value().tournament.max_participants)}`}
                       <Show when={waiting(value())}>
                         {" · "}
-                        {t`${labels.number(waiting(value()))} waiting`}
+                        {plural(waiting(value()), {
+                          one: "# waiting",
+                          other: "# waiting",
+                        })}
                       </Show>
                     </dd>
                   </div>

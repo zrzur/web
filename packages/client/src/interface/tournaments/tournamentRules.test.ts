@@ -7,12 +7,16 @@ import type { Match, Participant, Tournament } from "./tournamentApi";
 import {
   LIMITS,
   answersOf,
+  awaitingApproval,
   bodyOf,
+  canInvite,
+  canSetResult,
   checkInWindow,
   clock,
   defaultDraft,
   draftProblems,
   entryOf,
+  keepOrder,
   keepTimeTogether,
   listOf,
   mapsOf,
@@ -22,6 +26,8 @@ import {
   newQuestionId,
   nextSteps,
   nextWeekly,
+  noShowFrom,
+  ownEntry,
   registrationMissing,
   registrationOpen,
   roundWindow,
@@ -187,6 +193,18 @@ describe("the form", () => {
     expect("groups" in body).toBe(false);
     expect(body.commentary).toEqual({ enabled: true, commentators: ["u1"] });
   });
+
+  // the server refuses a commentary room without commentators
+  it("leaves the commentary out when it is off", () => {
+    const body = bodyOf({
+      ...defaultDraft(NOW),
+      name: "Cup",
+      game: "Chess",
+      commentary: false,
+      commentators: ["u1"],
+    });
+    expect("commentary" in body).toBe(false);
+  });
 });
 
 describe("registration questions", () => {
@@ -303,6 +321,8 @@ describe("organiser steps and seeding", () => {
     expect(nextSteps("Registration", 0)).toEqual(["start", "cancel"]);
     expect(nextSteps("Registration", 30)).toContain("checkin");
     expect(nextSteps("Finished", 0)).toEqual([]);
+    // the server finishes a tournament by itself: no "Finish" by hand
+    expect(nextSteps("Running", 0)).toEqual(["cancel"]);
   });
 
   it("moves a seed and leaves the list alone at an edge", () => {
@@ -507,5 +527,85 @@ describe("editions and the MVP vote", () => {
     expect(mvpOpen({ ...t, mvp_closed: true }, vote, now)).toBe(false);
     expect(mvpOpen(t, vote, Date.parse("2026-12-11T00:00:00Z"))).toBe(false);
     expect(mvpOpen({ ...t, status: "Running" }, vote, now)).toBe(false);
+  });
+});
+
+describe("your entry", () => {
+  const team = {
+    _id: "T",
+    captain: "cap",
+    members: ["cap"],
+    invited: ["me"],
+    status: "Pending",
+  } as unknown as Participant;
+
+  it("is not the team that only invited you", () => {
+    expect(ownEntry([], team, "me")).toBeUndefined();
+    expect(ownEntry([], { ...team, members: ["cap", "me"] }, "me")?._id).toBe(
+      "T",
+    );
+  });
+});
+
+describe("review fixes", () => {
+  it("keeps an unsaved seeding order when entries come and go", () => {
+    expect(keepOrder(["c", "a", "b"], ["a", "b", "d"])).toEqual([
+      "a",
+      "b",
+      "d",
+    ]);
+    expect(keepOrder(["b", "a"], ["a", "b", "c"])).toEqual(["b", "a", "c"]);
+  });
+
+  it("asks for approval only where it is needed and not given", () => {
+    const entries = [
+      { _id: "1", status: "Pending", approved: false },
+      { _id: "2", status: "Pending", approved: true },
+      { _id: "3", status: "Registered" },
+    ] as unknown as Participant[];
+    const on = { eligibility: { approval_required: true } } as Tournament;
+    const off = { eligibility: { approval_required: false } } as Tournament;
+    expect(awaitingApproval(on, entries).map((p) => p._id)).toEqual(["1"]);
+    expect(awaitingApproval(off, entries)).toEqual([]);
+  });
+
+  it("counts the no-show wait from the later of ready and the agreed time", () => {
+    const ready = "2026-12-07T18:00:00Z";
+    expect(noShowFrom({ ready_at: ready })).toBe(Date.parse(ready));
+    expect(
+      noShowFrom({ ready_at: ready, scheduled_at: "2026-12-07T19:00:00Z" }),
+    ).toBe(Date.parse("2026-12-07T19:00:00Z"));
+    expect(noShowFrom({})).toBeUndefined();
+  });
+
+  it("invites while registration is open, past the team size up to the cap", () => {
+    const t = {
+      status: "Registration",
+      registration_closes_at: "2026-12-30T10:00:00Z",
+      team_size: 2,
+    } as Tournament;
+    const now = Date.parse("2026-12-07T10:00:00Z");
+    const team = { members: ["a"], invited: ["b", "c"] };
+    expect(canInvite(t, team, now)).toBe(true);
+    expect(canInvite({ ...t, status: "CheckIn" }, team, now)).toBe(false);
+    expect(canInvite(t, { members: ["a", "b"], invited: [] }, now)).toBe(false);
+    expect(
+      canInvite(t, { members: ["a"], invited: Array(10).fill("x") }, now),
+    ).toBe(false);
+  });
+
+  it("sets a decided result only while what it fed is undecided", () => {
+    const done = {
+      _id: "m1",
+      status: "Done",
+      next_win: { match: "m2", slot: "a" },
+    } as unknown as Match;
+    const next = (status: string) =>
+      [{ _id: "m2", status }] as unknown as Match[];
+    expect(canSetResult(done, next("Ready"))).toBe(true);
+    expect(canSetResult(done, next("Done"))).toBe(false);
+    expect(canSetResult({ ...done, status: "Running" }, next("Done"))).toBe(
+      true,
+    );
   });
 });

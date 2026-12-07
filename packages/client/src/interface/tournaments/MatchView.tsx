@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -35,10 +35,14 @@ import {
   type Participant,
   type Tournament,
   fileUrl,
-  stampMs,
   tournamentApi,
 } from "./tournamentApi";
-import { MAX_SCORE, scoreProblem } from "./tournamentRules";
+import {
+  MAX_SCORE,
+  canSetResult,
+  noShowFrom,
+  scoreProblem,
+} from "./tournamentRules";
 
 /** Screenshots a report may carry (the server's limit) */
 const MAX_EVIDENCE = 4;
@@ -52,6 +56,8 @@ export function MatchView(props: {
   server: Server;
   tournament: Tournament;
   match: Match;
+  /** Every match of the tournament (what this one fed) */
+  matches?: Match[];
   participants: Participant[];
   /** The viewer's own entry */
   entry?: Participant;
@@ -108,8 +114,8 @@ export function MatchView(props: {
     return part.kind === "GrandFinal";
   };
   const noShowLeft = () => {
-    const at = stampMs(props.match.ready_at);
-    if (Number.isNaN(at) || props.match.status !== "Ready") return undefined;
+    const at = noShowFrom(props.match);
+    if (at === undefined || props.match.status !== "Ready") return undefined;
     return at + props.tournament.no_show_minutes * 60_000 - props.now;
   };
   const commentator = () =>
@@ -204,6 +210,17 @@ export function MatchView(props: {
   };
 
   const [stream, setStream] = createSignal(props.match.stream_url ?? "");
+  // the field follows live updates until someone types in it
+  let streamTyped = false;
+  createEffect(
+    on(
+      () => props.match.stream_url,
+      (url) => {
+        if (!streamTyped) setStream(url ?? "");
+      },
+      { defer: true },
+    ),
+  );
   const streamProblem = () =>
     stream().trim() && !/^https:\/\/\S+$/i.test(stream().trim())
       ? t`A stream address starts with https://`
@@ -337,7 +354,22 @@ export function MatchView(props: {
           </Note>
         </Show>
 
-        {/* rooms, stream */}
+        {/* rooms, stream: at most 32 matches have rooms at once */}
+        <Show
+          when={
+            props.tournament.room_category &&
+            !props.match.text_channel &&
+            !props.match.voice_channel &&
+            ["Ready", "Running"].includes(props.match.status)
+          }
+        >
+          <Note data-testid="match-no-room">
+            <Trans>
+              This match plays without its own rooms: only so many matches can
+              have them at once.
+            </Trans>
+          </Note>
+        </Show>
         <Actions>
           <Show when={channelHref(props.match.text_channel)}>
             {(href) => (
@@ -625,13 +657,14 @@ export function MatchView(props: {
         </Box>
       </Show>
 
-      {/* referee */}
+      {/* referee: a decided match only while what it fed is undecided */}
       <Show
         when={
           props.referee &&
           props.match.a &&
           props.match.b &&
-          props.tournament.status === "Running"
+          props.tournament.status === "Running" &&
+          canSetResult(props.match, props.matches ?? [])
         }
       >
         <Box data-testid="resolve-form">
@@ -735,7 +768,10 @@ export function MatchView(props: {
             type="url"
             maxlength={256}
             error={streamProblem() ?? false}
-            onInput={(event) => setStream(event.currentTarget.value)}
+            onInput={(event) => {
+              streamTyped = true;
+              setStream(event.currentTarget.value);
+            }}
           />
           <Actions>
             <Button
