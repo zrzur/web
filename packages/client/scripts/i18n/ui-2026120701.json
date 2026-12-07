@@ -1256,11 +1256,11 @@
     "Automatische Matchräume (ein privater Text- und Sprachkanal für jedes Match) gibt es ab Level 3."
   ],
   "Best of {0}": [
-    "الأفضل من {0}",
+    "الأفضل من {0}",
     "Best of {0}"
   ],
   "Best of {n}": [
-    "الأفضل من {n}",
+    "الأفضل من {n}",
     "Best of {n}"
   ],
   "Between 2 and 1024 places.": [
@@ -1332,7 +1332,7 @@
     "Check-in aus oder 5 bis 180 Minuten."
   ],
   "Check-in opens in {0}.": [
-    "يُفتح تأكيد الحضور بعد {0}.",
+    "يُفتح تأكيد الحضور بعد {0}",
     "Der Check-in öffnet in {0}."
   ],
   "tournament entry::Checked in": [
@@ -1576,7 +1576,7 @@
     "Dem Team beitreten"
   ],
   "standings: lost::L": [
-    "خ",
+    "خسارة",
     "N"
   ],
   "League": [
@@ -1608,7 +1608,7 @@
     "In Entdecken zeigen"
   ],
   "Listed on Discover. A place in Discover's featured row comes with level 3.": [
-    "معروضة في «اكتشف». مكان في صف المختارات يأتي مع المستوى 3.",
+    "معروضة في «اكتشف». مكان في صف البطولات المميّزة يأتي مع المستوى 3.",
     "In Entdecken gelistet. Ein Platz in der Empfohlen-Reihe gibt es ab Level 3."
   ],
   "Listening": [
@@ -1776,7 +1776,7 @@
     "Öffnet die Rollen; schalte „Turniere verwalten“ für eine Rolle ein."
   ],
   "standings: played::P": [
-    "ل",
+    "لعب",
     "Sp"
   ],
   "Participant": [
@@ -1796,8 +1796,8 @@
     "Spielbeginn"
   ],
   "Play starts in {0}.": [
-    "يبدأ اللعب بعد {0}.",
-    "Das Spiel beginnt in {0}."
+    "يبدأ اللعب بعد {0}",
+    "Die Matches beginnen in {0}."
   ],
   "Played": [
     "لُعبت",
@@ -2084,7 +2084,7 @@
     "hat das Turnier gestartet"
   ],
   "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket.": [
-    "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويسحب الشجرة.",
+    "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويُجري القرعة.",
     "Der Start entfernt Anmeldungen ohne Check-in, füllt freie Plätze von der Warteliste auf und lost den Turnierbaum."
   ],
   "Stream": [
@@ -2108,7 +2108,7 @@
     "Teams zu {0}: Ein Kapitän meldet an und lädt die anderen ein."
   ],
   "The bracket is drawn when the tournament starts.": [
-    "تُسحب الشجرة عند بدء البطولة.",
+    "تُجرى القرعة عند بدء البطولة.",
     "Der Turnierbaum wird beim Start gelost."
   ],
   "The final": [
@@ -2124,11 +2124,11 @@
     "Das große Finale hat den Champion entschieden."
   ],
   "The groups are drawn when the tournament starts.": [
-    "تُسحب المجموعات عند بدء البطولة.",
+    "تُوزَّع المجموعات بالقرعة عند بدء البطولة.",
     "Die Gruppen werden beim Start gelost."
   ],
   "The matches are drawn when the tournament starts.": [
-    "تُسحب المباريات عند بدء البطولة.",
+    "تُحدَّد المباريات بالقرعة عند بدء البطولة.",
     "Die Matches werden beim Start gelost."
   ],
   "The name can be 64 characters at most.": [
@@ -2300,7 +2300,7 @@
     "vs."
   ],
   "standings: won::W": [
-    "ف",
+    "فوز",
     "S"
   ],
   "tournament match::Waiting": [
@@ -2360,7 +2360,7 @@
     "Gewinnerrunde"
   ],
   "Withdraw the team": [
-    "اسحب الفريق",
+    "انسحب بالفريق",
     "Team abmelden"
   ],
   "tournament entry::Withdrawn": [

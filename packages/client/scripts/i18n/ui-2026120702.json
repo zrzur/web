@@ -93,7 +93,7 @@
   ],
   "Captains agree on a time for each match inside its round; organisers and referees can set it.": [
     "يتفق القادة على موعد كل مباراة ضمن أيام جولتها، ويمكن للمنظمين والحكام تحديده.",
-    "Die Kapitäne vereinbaren für jedes Spiel eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
+    "Die Kapitäne vereinbaren für jedes Match eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
   ],
   "changed a team's substitutes": [
     "غيّر اللاعبين الاحتياطيين لفريق",
@@ -361,7 +361,7 @@
   ],
   "The veto starts when the match is ready.": [
     "يبدأ الحظر والاختيار عندما تجهز المباراة.",
-    "Das Veto beginnt, sobald das Spiel bereit ist."
+    "Das Veto beginnt, sobald das Match bereit ist."
   ],
   "The vote is closed.": [
     "أُغلق التصويت.",
@@ -397,7 +397,7 @@
   ],
   "Veto before each match": [
     "الحظر والاختيار قبل كل مباراة",
-    "Veto vor jedem Spiel"
+    "Veto vor jedem Match"
   ],
   "Vote": [
     "تصويت",
