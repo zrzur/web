@@ -6406,8 +6406,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/UserProfile.tsx",
-      "sha256": "f5f1e93ede5dcd2099bd4113089c613016b700fdaec716c2186f6d1f17b65e91",
-      "bytes": 9845,
+      "sha256": "9716a0b36bcb8961160baee9a63e405035fef3ca39a9e5a30d46f14aac166251",
+      "bytes": 10012,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8536,8 +8536,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBanner.tsx",
-      "sha256": "d97e6e3623d46f6b8bc1a8202e2b8fffb4e6345552fd420c4df9e9cc66cd189a",
-      "bytes": 8112,
+      "sha256": "feb81b6bd6f55c045933620b7a70f8f313a44eb6eb2bd36d0ca6db68af6659f1",
+      "bytes": 8111,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8746,14 +8746,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/avatarTone.test.ts",
-      "sha256": "b6081b54f1d35a4d4b12825eda90e277061a5e88dfdbc1dda2b67308a875a505",
+      "sha256": "eb51ffbf2823e82ecad8913b11d3678056d9ccc7d39c687d604df6132a57d033",
       "bytes": 826,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/avatarTone.ts",
-      "sha256": "7f1b95e9932e11cae288ebbd845aa152ffd9f961999ea9e603189a5dab9f06cc",
-      "bytes": 2882,
+      "sha256": "945a5dc8bbd5fa3548722c60079378b48a83c326942809914fe48fc062640130",
+      "bytes": 2872,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9022,8 +9022,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/profileTheme.ts",
-      "sha256": "12686816be7baa9e26a4ac15815a0ef5dde4090e3858bf0cc4d1bd9c6e2a6bd0",
-      "bytes": 13081,
+      "sha256": "07ce0b96b128d7965a1fd094802aed2eb958c9b1dfab825fcdc3ccdd74ecdab6",
+      "bytes": 13604,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9628,8 +9628,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/UserCard.tsx",
-      "sha256": "c05cb537ed423deec8859d752d608f024c031859c0e37145ed333ca7bea1757e",
-      "bytes": 8108,
+      "sha256": "9beef7107cf89e1c7f293c3dae6c1ec88d87437edf384ae1107389fb395566b8",
+      "bytes": 8275,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11632,8 +11632,8 @@
     },
     {
       "path": "packages/client/components/ui/zrzur-controls.css",
-      "sha256": "c6b48c78617473d27da9b6a11d49cb0ec257d5fa92fda974e6b8d09b7c890d37",
-      "bytes": 7329,
+      "sha256": "afc49886d3b0a2678e9adeff567a7997d533625046b9158cf74fd91db251a337",
+      "bytes": 8642,
       "category": "product-source-or-build-manifest"
     },
     {
