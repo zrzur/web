@@ -28,7 +28,6 @@ import {
   nextWeekly,
   noShowFrom,
   ownEntry,
-  withInvitingTeam,
   registrationMissing,
   registrationOpen,
   roundWindow,
@@ -38,6 +37,7 @@ import {
   vetoRemaining,
   vetoTurn,
   waitlistPosition,
+  withInvitingTeam,
 } from "./tournamentRules";
 
 const NOW = new Date("2026-12-07T12:00:00Z");
@@ -593,6 +593,26 @@ describe("review fixes", () => {
       noShowFrom({ ready_at: ready, scheduled_at: "2026-12-07T19:00:00Z" }),
     ).toBe(Date.parse("2026-12-07T19:00:00Z"));
     expect(noShowFrom({})).toBeUndefined();
+    // a league match with round days and no agreed time: the round's end
+    const league = { round_days: 2, starts_at: "2026-12-14T19:00:00Z" };
+    expect(
+      noShowFrom({ ready_at: ready, bracket: "League", round: 1 }, league),
+    ).toBe(Date.parse("2026-12-16T19:00:00Z"));
+    // started early: the round's days count from when it was ready
+    const early = "2026-12-07T12:00:00Z";
+    expect(
+      noShowFrom({ ready_at: early, bracket: "League", round: 1 }, league),
+    ).toBe(Date.parse("2026-12-16T19:00:00Z"));
+    expect(
+      roundWindow(
+        { round_days: 2, starts_at: "2026-12-07T00:00:00Z" },
+        1,
+        "2026-12-08T00:00:00Z",
+      ),
+    ).toEqual({
+      from: Date.parse("2026-12-08T00:00:00Z"),
+      until: Date.parse("2026-12-10T00:00:00Z"),
+    });
   });
 
   it("invites while registration is open, past the team size up to the cap", () => {

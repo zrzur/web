@@ -76,15 +76,23 @@ export function canInvite(
 
 /**
  * When the no-show wait starts: Ready, or the agreed time when that is
- * later (as the server counts it)
+ * later; a league or group match with round days and no agreed time waits
+ * for the end of its round's days (as the server counts it)
  */
 export function noShowFrom(
-  match: Pick<Match, "ready_at" | "scheduled_at">,
+  match: Pick<Match, "ready_at" | "scheduled_at"> &
+    Partial<Pick<Match, "bracket" | "round">>,
+  t?: Pick<Tournament, "round_days" | "starts_at">,
 ): number | undefined {
   const ready = stampMs(match.ready_at);
   if (Number.isNaN(ready)) return undefined;
   const scheduled = stampMs(match.scheduled_at);
-  return Number.isNaN(scheduled) ? ready : Math.max(ready, scheduled);
+  if (!Number.isNaN(scheduled)) return Math.max(ready, scheduled);
+  if (t && match.bracket && schedulable(t, match as Match)) {
+    const window = roundWindow(t, match.round ?? 1, match.ready_at);
+    if (window) return window.until;
+  }
+  return ready;
 }
 
 /**
@@ -747,16 +755,25 @@ export function schedulable(t: Pick<Tournament, "round_days">, match: Match) {
   return !!t.round_days && (kind === "League" || kind === "Group");
 }
 
-/** The days a round is played in: from its first day to the next round's */
+/**
+ * The days a round is played in: from its first day to the next round's,
+ * never before the match was ready (a round that opened late, for example
+ * after an early start, gets its days from then), as the server counts it
+ */
 export function roundWindow(
   t: Pick<Tournament, "round_days" | "starts_at">,
   round: number,
+  readyAt?: Stamp | null,
 ): { from: number; until: number } | undefined {
   if (!t.round_days) return undefined;
-  const day = 24 * 60 * 60_000;
-  const from =
-    stampMs(t.starts_at) + t.round_days * day * (Math.max(1, round) - 1);
-  return { from, until: from + t.round_days * day };
+  const days = t.round_days * 24 * 60 * 60_000;
+  const from = stampMs(t.starts_at) + days * (Math.max(1, round) - 1);
+  const opened = stampMs(readyAt);
+  if (Number.isNaN(opened)) return { from, until: from + days };
+  return {
+    from: Math.max(from, opened),
+    until: Math.max(from + days, opened + days),
+  };
 }
 
 /* ---------- the MVP vote ---------- */

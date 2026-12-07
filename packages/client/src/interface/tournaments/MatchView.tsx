@@ -118,7 +118,7 @@ export function MatchView(props: {
     return part.kind === "GrandFinal";
   };
   const noShowLeft = () => {
-    const at = noShowFrom(props.match);
+    const at = noShowFrom(props.match, props.tournament);
     if (at === undefined || props.match.status !== "Ready") return undefined;
     return at + props.tournament.no_show_minutes * 60_000 - props.now;
   };
