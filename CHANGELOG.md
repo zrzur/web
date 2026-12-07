@@ -4,6 +4,22 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Tournaments in servers (turned on in Server settings → Tournaments, with the server's default announcement channel, roles, referees and Discover listing): single and double elimination, league, and groups then knockout; solo or teams with a captain; registration with a waitlist, approval and check-in; a live bracket that mirrors in right-to-left; a match page with ready, score reports with screenshots, disputes and the referee's decision; organiser tools for the steps, seeding, referees, approvals and disqualifications, and a log of every decision. A new permission, Manage tournaments.
+- Tournament messages in the announcement channel (registration open, started, results, the champion, your match is ready) link to the tournament and the match.
+- Discover → Tournaments: search by game, region and status, a featured row, and how many start today, are open for sign-up and are live. Profiles show tournaments and trophies.
+- A commentary room for a tournament: one or two commentators talk and can share their screen, everyone else listens and reacts in the room's chat.
+- Registration questions (up to five, such as an in-game name or rank) and "I accept the rules"; organisers and referees see the answers.
+- A map veto before each match: the captains ban and pick in turn on the match page, and the last map left decides.
+- League times: captains propose and agree a time for each league or group match inside its round's days; organisers and referees can set it. Times show in your own time zone.
+- Run a tournament again with the same settings, or every week (Level 3).
+- A public, read-only page for every public tournament at /t/<id>, signed in or not, with a Copy link button on the tournament.
+- Add to calendar: the tournament and your own scheduled matches as an .ics file.
+- An MVP vote after the final; the most valuable player gets a star on their profile.
+- Substitutes: up to two per team, swapped in by the captain between matches.
+- Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
+
 ## [26.4.0] - 2026-12-06
 
 A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
