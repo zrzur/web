@@ -174,7 +174,9 @@ export function PublicTournamentPage() {
                 </Show>
                 <div>
                   <Server dir="auto">{value().server_name}</Server>
-                  <h1 dir="auto">{value().tournament.name}</h1>
+                  <h1>
+                    <bdi>{value().tournament.name}</bdi>
+                  </h1>
                   <Line>
                     <StatusChip
                       status={value().tournament.status}

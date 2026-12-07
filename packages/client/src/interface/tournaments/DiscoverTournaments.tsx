@@ -353,11 +353,14 @@ const Filters = styled("div", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
-    "& label": {
+    // one toolbar row: the search takes the room, the two selects share
+    // the rest (the select's own box is 100 % wide, so it needs a basis)
+    "& > div > div": { flex: "1 1 180px", width: "auto", minWidth: 0 },
+    "& > label": {
       display: "flex",
       alignItems: "center",
       gap: "8px",
-      flex: "1 1 220px",
+      flex: "2 1 260px",
       minWidth: 0,
       paddingInline: "14px",
       borderRadius: "var(--z-shape-field, var(--z-radius))",
@@ -399,8 +402,14 @@ const Wall = styled("div", {
     },
     gridAutoRows: "1fr",
     gap: "8px",
-    _phone: { gridTemplateColumns: "minmax(0, 1fr)", gridAutoRows: "auto" },
+    // Discover's card room, less the three lines of description a
+    // tournament card does not have; on a phone, as tall as its content
     "--card-h": "300px",
+    _phone: {
+      gridTemplateColumns: "minmax(0, 1fr)",
+      gridAutoRows: "auto",
+      "--card-h": "0px",
+    },
   },
 });
 

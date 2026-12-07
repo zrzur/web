@@ -394,7 +394,9 @@ export function TournamentDetail(props: {
                         />
                         <CommentaryBadge tournament={value()} />
                       </HeroTop>
-                      <h2 dir="auto">{value().name}</h2>
+                      <h2>
+                        <bdi>{value().name}</bdi>
+                      </h2>
                       <Show when={champion()}>
                         <Champion data-testid="tournament-champion">
                           <ChampionMark aria-hidden="true">

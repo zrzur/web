@@ -290,7 +290,9 @@ export function TournamentCard(props: {
             label={labels.status(props.tournament.status)}
           />
         </CardTop>
-        <CardName dir="auto">{props.tournament.name}</CardName>
+        <CardName>
+          <bdi>{props.tournament.name}</bdi>
+        </CardName>
         <CardFacts>
           <span>
             <Icon name="calendar" size={14} />

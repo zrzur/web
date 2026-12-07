@@ -77,7 +77,9 @@ export function DiscoverCard(props: {
       </Ring>
 
       <Body>
-        <Name dir="auto">{props.tournament.name}</Name>
+        <Name>
+          <bdi>{props.tournament.name}</bdi>
+        </Name>
         <Meta>
           <span dir="auto">{gameName(props.tournament)}</span>
           <Show when={props.serverName}>
