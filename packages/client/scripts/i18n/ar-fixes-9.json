@@ -7,7 +7,7 @@
   "Check-in opens in {0}.": "يُفتح تأكيد الحضور بعد {0}",
   "Play starts in {0}.": "يبدأ اللعب بعد {0}",
   "Best of {0}": "الأفضل من {0}",
-  "final best of {0}": "النهائي: الأفضل من {0}",
+  "Final: best of {0}": "النهائي: الأفضل من {0}",
   "standings: played::P": "لعب",
   "standings: won::W": "فوز",
   "standings: lost::L": "خسارة",

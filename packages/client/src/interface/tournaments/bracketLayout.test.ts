@@ -10,6 +10,7 @@ import {
   roundName,
   roundsOf,
   sections,
+  stacks,
 } from "./bracketLayout";
 import type { Match, RawBracket } from "./tournamentApi";
 
@@ -163,6 +164,18 @@ describe("layoutTree", () => {
       width: 0,
       height: 0,
     });
+  });
+});
+
+describe("stacks", () => {
+  const twoRounds = 2 * TREE_SIZE.card + TREE_SIZE.gapX;
+  it("lists the rounds on a phone when the tree does not fit", () => {
+    expect(stacks(327, twoRounds)).toBe(true);
+  });
+  it("keeps the tree when it fits, on wide screens and before measuring", () => {
+    expect(stacks(600, twoRounds)).toBe(false);
+    expect(stacks(900, 5 * TREE_SIZE.card)).toBe(false);
+    expect(stacks(0, twoRounds)).toBe(false);
   });
 });
 

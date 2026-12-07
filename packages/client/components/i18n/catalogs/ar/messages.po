@@ -42779,8 +42779,8 @@ msgstr "النهائي"
 
 #. placeholder {0}: value().best_of.final
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "final best of {0}"
-msgstr "النهائي: الأفضل من {0}"
+msgid "Final: best of {0}"
+msgstr "النهائي: الأفضل من {0}"
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "Finish the tournament"

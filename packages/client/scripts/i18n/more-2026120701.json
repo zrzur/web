@@ -623,11 +623,11 @@
     "Финал",
     "决赛"
   ],
-  "final best of {0}": [
-    "finale au meilleur des {0}",
-    "final al mejor de {0}",
-    "финал Bo{0}",
-    "决赛 BO{0}"
+  "Final: best of {0}": [
+    "Finale : au meilleur des {0}",
+    "Final: al mejor de {0}",
+    "Финал: Bo{0}",
+    "决赛：BO{0}"
   ],
   "Finish the tournament": [
     "Terminer le tournoi",

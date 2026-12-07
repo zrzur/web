@@ -1486,6 +1486,51 @@ describe("bracket", () => {
     expect(document.body.textContent).toContain("Final");
   });
 
+  it("lists the rounds one under the other on a phone", async () => {
+    // jsdom has no layout: a phone-wide part, and an observer that measures once
+    const width = vi
+      .spyOn(Element.prototype, "clientWidth", "get")
+      .mockReturnValue(327);
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private run: () => void) {}
+        observe() {
+          this.run();
+        }
+        disconnect() {}
+      },
+    );
+    try {
+      const list = [
+        match({ _id: "s1", round: 1, position: 0, a: "PA", b: "PB" }),
+        match({ _id: "s2", round: 1, position: 1, a: null, b: null }),
+        match({ _id: "f", round: 2, position: 0, a: null, b: null }),
+      ];
+      const { Bracket } = await import("./Bracket");
+      mount(() => (
+        <Bracket
+          tournament={tournament({ status: "Running" })}
+          matches={list}
+          name={(id) => participants.find((p) => p._id === id)?.name ?? ""}
+        />
+      ));
+      const rounds = document.querySelectorAll(
+        "[data-testid=bracket-rounds] > section",
+      );
+      expect(rounds.length).toBe(2);
+      expect(rounds[0].querySelector("h4")?.textContent).toBe("Semi-finals");
+      expect(rounds[0].querySelectorAll("[data-flow]").length).toBe(2);
+      expect(rounds[1].querySelector("h4")?.textContent).toBe("Final");
+      expect(rounds[1].querySelectorAll("[data-flow]").length).toBe(1);
+      // no sideways tree, no connectors
+      expect(document.querySelectorAll("svg path").length).toBe(0);
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("shows a league as a table", async () => {
     const list = [
       match({

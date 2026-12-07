@@ -13377,8 +13377,8 @@ msgstr "Final"
 
 #. placeholder {0}: value().best_of.final
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "final best of {0}"
-msgstr "final al mejor de {0}"
+msgid "Final: best of {0}"
+msgstr "Final: al mejor de {0}"
 
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "Final results"

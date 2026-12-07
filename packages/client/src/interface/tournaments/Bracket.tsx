@@ -18,6 +18,7 @@ import {
   layoutTree,
   roundName,
   sections,
+  stacks,
 } from "./bracketLayout";
 import { useTournamentLabels } from "./labels";
 import { EmptyState, Note } from "./parts";
@@ -29,7 +30,9 @@ import type { Match, ServerStanding, Tournament } from "./tournamentApi";
  * (single elimination, the winners' and losers' brackets, the grand final,
  * the knockout of groups → knockout), league parts as a table. In Arabic
  * the tree reads from the right: cards sit at `inset-inline-start` and the
- * connector layer is mirrored with them.
+ * connector layer is mirrored with them. On a phone a tree too wide for
+ * the screen is shown round under round instead (`stacks`), each round
+ * under its own heading, so nothing has to be scrolled sideways.
  */
 export function Bracket(props: {
   tournament: Tournament;
@@ -111,27 +114,39 @@ function Tree(props: PartProps) {
   );
   const columns = () => props.section.rounds.length;
   const head = 28;
+  const headOf = (column: number) =>
+    props.section.part.kind === "GrandFinal"
+      ? labels.part(props.section.part)
+      : props.section.part.kind === "Losers"
+        ? labels.round({ kind: "round", number: column + 1 })
+        : labels.round(roundName(column, columns()));
+
+  // the room the part has decides between the tree and the list of rounds
+  let part!: HTMLElement;
+  let scroller: HTMLDivElement | undefined;
+  const [room, setRoom] = createSignal(0);
+  const stacked = createMemo(() => stacks(room(), layout().width));
 
   // fades at the edges say there is more of the tree to scroll to
-  let scroller!: HTMLDivElement;
   const [edges, setEdges] = createSignal({ start: false, end: false });
   function measure() {
-    if (!scroller) return;
-    const room = scroller.scrollWidth - scroller.clientWidth;
+    setRoom(part.clientWidth);
+    if (!scroller?.isConnected) return;
+    const more = scroller.scrollWidth - scroller.clientWidth;
     // scrollLeft runs negative in right-to-left
     const done = Math.abs(scroller.scrollLeft);
-    setEdges({ start: room > 1 && done > 1, end: room > 1 && done < room - 1 });
+    setEdges({ start: more > 1 && done > 1, end: more > 1 && done < more - 1 });
   }
   onMount(() => {
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const watch = new ResizeObserver(measure);
-    watch.observe(scroller);
+    watch.observe(part);
     onCleanup(() => watch.disconnect());
   });
 
   return (
-    <Part data-testid={`bracket-part-${props.section.key}`}>
+    <Part ref={part} data-testid={`bracket-part-${props.section.key}`}>
       <Show
         when={
           props.tournament.format !== "SingleElimination" ||
@@ -140,73 +155,97 @@ function Tree(props: PartProps) {
       >
         <h3>{labels.part(props.section.part)}</h3>
       </Show>
-      <Scroller
-        ref={scroller}
-        tabIndex={0}
-        aria-label={labels.part(props.section.part)}
-        data-more-start={edges().start ? "" : undefined}
-        data-more-end={edges().end ? "" : undefined}
-        onScroll={measure}
-      >
-        <Canvas
-          style={{
-            width: `${layout().width}px`,
-            height: `${layout().height + head}px`,
-          }}
-        >
-          <For each={props.section.rounds}>
-            {(_, column) => (
-              <RoundHead
-                style={{
-                  "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
-                  width: `${TREE_SIZE.card}px`,
-                }}
-              >
-                {props.section.part.kind === "GrandFinal"
-                  ? labels.part(props.section.part)
-                  : props.section.part.kind === "Losers"
-                    ? labels.round({ kind: "round", number: column() + 1 })
-                    : labels.round(roundName(column(), columns()))}
-              </RoundHead>
-            )}
-          </For>
-          <Lines
-            width={layout().width}
-            height={layout().height}
-            style={{ top: `${head}px` }}
-            aria-hidden="true"
-          >
-            <For each={layout().edges}>
-              {(edge) => (
-                <path
-                  d={edge.d}
-                  data-done={
-                    statusOf().get(edge.from) === "Done" ? "" : undefined
-                  }
-                />
+      <Show
+        when={!stacked()}
+        fallback={
+          <Rounds data-testid="bracket-rounds">
+            <For each={props.section.rounds}>
+              {(round, column) => (
+                <Round>
+                  <h4>{headOf(column())}</h4>
+                  <For each={round}>
+                    {(match) => (
+                      <MatchBox
+                        match={match}
+                        name={props.name}
+                        mine={props.mine}
+                        seedOf={props.seedOf}
+                        href={props.hrefOf?.(match)}
+                        onOpen={props.onOpen}
+                        flow
+                      />
+                    )}
+                  </For>
+                </Round>
               )}
             </For>
-          </Lines>
-          <Index each={layout().nodes}>
-            {(node) => (
-              <MatchBox
-                match={node().match}
-                name={props.name}
-                mine={props.mine}
-                seedOf={props.seedOf}
-                href={props.hrefOf?.(node().match)}
-                onOpen={props.onOpen}
-                style={{
-                  "inset-inline-start": `${node().x}px`,
-                  top: `${node().y + head}px`,
-                  width: `${TREE_SIZE.card}px`,
-                  height: `${TREE_SIZE.height}px`,
-                }}
-              />
-            )}
-          </Index>
-        </Canvas>
-      </Scroller>
+          </Rounds>
+        }
+      >
+        <Scroller
+          ref={scroller}
+          tabIndex={0}
+          aria-label={labels.part(props.section.part)}
+          data-more-start={edges().start ? "" : undefined}
+          data-more-end={edges().end ? "" : undefined}
+          onScroll={measure}
+        >
+          <Canvas
+            style={{
+              width: `${layout().width}px`,
+              height: `${layout().height + head}px`,
+            }}
+          >
+            <For each={props.section.rounds}>
+              {(_, column) => (
+                <RoundHead
+                  style={{
+                    "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
+                    width: `${TREE_SIZE.card}px`,
+                  }}
+                >
+                  {headOf(column())}
+                </RoundHead>
+              )}
+            </For>
+            <Lines
+              width={layout().width}
+              height={layout().height}
+              style={{ top: `${head}px` }}
+              aria-hidden="true"
+            >
+              <For each={layout().edges}>
+                {(edge) => (
+                  <path
+                    d={edge.d}
+                    data-done={
+                      statusOf().get(edge.from) === "Done" ? "" : undefined
+                    }
+                  />
+                )}
+              </For>
+            </Lines>
+            <Index each={layout().nodes}>
+              {(node) => (
+                <MatchBox
+                  match={node().match}
+                  name={props.name}
+                  mine={props.mine}
+                  seedOf={props.seedOf}
+                  href={props.hrefOf?.(node().match)}
+                  onOpen={props.onOpen}
+                  style={{
+                    "inset-inline-start": `${node().x}px`,
+                    top: `${node().y + head}px`,
+                    width: `${TREE_SIZE.card}px`,
+                    height: `${TREE_SIZE.height}px`,
+                  }}
+                />
+              )}
+            </Index>
+          </Canvas>
+        </Scroller>
+      </Show>
     </Part>
   );
 }
@@ -219,7 +258,10 @@ function MatchBox(props: {
   seedOf?: (participant: string) => number | null | undefined;
   href?: string;
   onOpen?: (match: Match) => void;
-  style: Record<string, string>;
+  /** Placed by the tree; without it the card runs in the list of rounds */
+  style?: Record<string, string>;
+  /** In the list of rounds (phones): full width, rows tall enough to tap */
+  flow?: boolean;
 }) {
   const { t } = useLingui();
   const labels = useTournamentLabels();
@@ -248,6 +290,7 @@ function MatchBox(props: {
     <Box
       href={props.href}
       style={props.style}
+      data-flow={props.flow ? "" : undefined}
       data-status={props.match.status}
       data-testid="bracket-match"
       aria-label={t`${side("a").name} against ${side("b").name}: ${labels.matchStatus(props.match.status)}`}
@@ -484,6 +527,26 @@ const Scroller = styled("div", {
   },
 });
 
+/** The rounds of a tree one under the other (phones) */
+const Rounds = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "16px" },
+});
+
+const Round = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    // the tree's round label (RoundHead), as a heading of its own
+    "& > h4": {
+      margin: 0,
+      fontSize: "12px",
+      fontWeight: 650,
+      color: "var(--z-fg-muted)",
+    },
+  },
+});
+
 const Canvas = styled("div", {
   base: { position: "relative", flex: "none" },
 });
@@ -547,6 +610,11 @@ const Box = styled("a", {
     overflow: "hidden",
     _hover: { background: "var(--z-bg-raised)" },
     "&:not([href])": { _hover: { background: "var(--z-box-bg)" } },
+    // in the list of rounds: in the flow, full width, each side a 44 px row
+    "&[data-flow]": {
+      position: "relative",
+      "& > span": { flex: "none", minHeight: "44px" },
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
