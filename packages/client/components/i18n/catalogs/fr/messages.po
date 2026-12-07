@@ -42901,3 +42901,54 @@ msgstr "Tu as déjà voté. Un vote ne peut pas être modifié."
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "You voted for <0>{0}</0>. A vote can't be changed."
 msgstr "Tu as voté pour <0>{0}</0>. Un vote ne peut pas être modifié."
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "<0>{0}</0> te propose d'être l'un de ses remplaçants."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "Devenir remplaçant"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "Les salons de match pour autant de places dépasseraient la limite de salons du serveur. Choisis moins de places ou désactive les salons de match."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "Les organisateurs ont désactivé le commentaire."
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "L'équipe a déjà autant d'invitations en attente que possible. Retire-en une d'abord."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "Le tournoi est terminé, la diffusion aussi."
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "Le vainqueur doit être l'un des deux camps."
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "Le vainqueur doit avoir le score le plus élevé, dans les limites de la série."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "Ce match se joue sans salons dédiés : seul un nombre limité de matchs peut en avoir en même temps."
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "Retirer l'invitation de {0}"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "Indique une raison."
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "Tu joues dans ce match : un autre arbitre ou organisateur doit trancher."

@@ -44341,3 +44341,54 @@ msgstr "You already voted. A vote can't be changed."
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "You voted for <0>{0}</0>. A vote can't be changed."
 msgstr "You voted for <0>{0}</0>. A vote can't be changed."
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "<0>{0}</0> asked you to be one of their substitutes."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "Become a substitute"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "The organisers turned the commentary off."
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "The team has as many open invitations as it can have. Withdraw one first."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "The tournament is over, so the broadcast ended."
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "The winner has to be one of the two sides."
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "The winner needs the higher score, within the series."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "This match plays without its own rooms: only so many matches can have them at once."
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "Withdraw the invitation to {0}"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "Write a reason."
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "You play in this match, so another referee or organiser has to decide it."

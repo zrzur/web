@@ -42901,3 +42901,54 @@ msgstr "你已经投过票了，投票无法更改。"
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "You voted for <0>{0}</0>. A vote can't be changed."
 msgstr "你投给了 <0>{0}</0>。投票无法更改。"
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "<0>{0}</0> 邀请你担任他们的替补。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "成为替补"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "这么多名额所需的对局房间超出了服务器的频道上限。请减少名额，或关闭对局房间。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "组织者已关闭解说。"
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "队伍的待处理邀请已达上限，请先撤回一个。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "锦标赛已结束，直播也随之结束。"
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "胜者必须是双方之一。"
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "胜者的比分必须更高，且在系列赛范围内。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "此对局没有专属房间：同一时间只有有限数量的对局能拥有房间。"
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "撤回对 {0} 的邀请"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "请写明原因。"
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "你参与了这场对局，因此须由其他裁判或组织者裁定。"

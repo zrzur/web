@@ -42901,3 +42901,54 @@ msgstr "Вы уже проголосовали. Голос нельзя изме
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "You voted for <0>{0}</0>. A vote can't be changed."
 msgstr "Вы проголосовали за <0>{0}</0>. Голос нельзя изменить."
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "<0>{0}</0> зовёт вас в запасные."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "Стать запасным"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "Комнаты матчей для такого числа мест не поместятся в лимит каналов сервера. Выберите меньше мест или отключите комнаты матчей."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "Организаторы отключили комментарий."
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "У команды уже максимум открытых приглашений. Сначала отзовите одно."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "Турнир окончен, поэтому эфир завершён."
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "Победителем должна быть одна из двух сторон."
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "У победителя должен быть больший счёт в пределах серии."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "Этот матч идёт без своих комнат: одновременно их может быть лишь у ограниченного числа матчей."
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "Отозвать приглашение для {0}"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "Укажите причину."
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "Вы играете в этом матче, поэтому решать должен другой судья или организатор."

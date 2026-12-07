@@ -44598,3 +44598,54 @@ msgstr "صوّتَّ بالفعل. لا يمكن تغيير الصوت."
 #: src/interface/tournaments/TournamentExtras.tsx
 msgid "You voted for <0>{0}</0>. A vote can't be changed."
 msgstr "صوّتَّ لـ<0>{0}</0>. لا يمكن تغيير الصوت."
+
+#. placeholder {0}: invite.team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> asked you to be one of their substitutes."
+msgstr "طلب منك <0>{0}</0> أن تكون أحد لاعبيه الاحتياطيين."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Become a substitute"
+msgstr "كن لاعبًا احتياطيًا"
+
+#: components/i18n/errors.tsx
+msgid "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off."
+msgstr "غرف المباريات لهذا العدد من المقاعد لا تتسع ضمن حد القنوات في السيرفر. اختر مقاعد أقل أو أوقف غرف المباريات."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The organisers turned the commentary off."
+msgstr "أوقف المنظمون التعليق."
+
+#: components/i18n/errors.tsx
+msgid "The team has as many open invitations as it can have. Withdraw one first."
+msgstr "بلغ الفريق الحد الأقصى من الدعوات المفتوحة. اسحب دعوة أولًا."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The tournament is over, so the broadcast ended."
+msgstr "انتهت البطولة، فانتهى البث."
+
+#: components/i18n/errors.tsx
+msgid "The winner has to be one of the two sides."
+msgstr "يجب أن يكون الفائز أحد الطرفين."
+
+#: components/i18n/errors.tsx
+msgid "The winner needs the higher score, within the series."
+msgstr "يجب أن يملك الفائز النتيجة الأعلى، ضمن حدود السلسلة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "This match plays without its own rooms: only so many matches can have them at once."
+msgstr "تُلعب هذه المباراة بلا غرف خاصة بها: لا يمكن أن تحظى بها إلا عدد محدود من المباريات في الوقت نفسه."
+
+#. placeholder {0}: props.name(member)
+#. placeholder {0}: props.name(sub)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "اسحب الدعوة الموجّهة إلى {0}"
+
+#: components/i18n/errors.tsx
+msgid "Write a reason."
+msgstr "اكتب سببًا."
+
+#: components/i18n/errors.tsx
+msgid "You play in this match, so another referee or organiser has to decide it."
+msgstr "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر."

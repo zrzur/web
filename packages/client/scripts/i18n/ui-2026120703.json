@@ -198,5 +198,53 @@
   "{n, plural, one {# ban in all} other {# bans in all}}": [
     "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظرات إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}",
     "{n, plural, one {# Bann insgesamt} other {# Banns insgesamt}}"
+  ],
+  "<0>{0}</0> asked you to be one of their substitutes.": [
+    "طلب منك <0>{0}</0> أن تكون أحد لاعبيه الاحتياطيين.",
+    "<0>{0}</0> möchte dich als Ersatzspieler."
+  ],
+  "Become a substitute": [
+    "كن لاعبًا احتياطيًا",
+    "Ersatzspieler werden"
+  ],
+  "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off.": [
+    "غرف المباريات لهذا العدد من المقاعد لا تتسع ضمن حد القنوات في السيرفر. اختر مقاعد أقل أو أوقف غرف المباريات.",
+    "Die Match-Räume für so viele Plätze passen nicht in das Kanallimit des Servers. Wähle weniger Plätze oder schalte die Match-Räume aus."
+  ],
+  "The organisers turned the commentary off.": [
+    "أوقف المنظمون التعليق.",
+    "Die Organisatoren haben den Kommentar abgeschaltet."
+  ],
+  "The team has as many open invitations as it can have. Withdraw one first.": [
+    "بلغ الفريق الحد الأقصى من الدعوات المفتوحة. اسحب دعوة أولًا.",
+    "Das Team hat schon so viele offene Einladungen wie möglich. Ziehe zuerst eine zurück."
+  ],
+  "The tournament is over, so the broadcast ended.": [
+    "انتهت البطولة، فانتهى البث.",
+    "Das Turnier ist vorbei, daher endete die Übertragung."
+  ],
+  "The winner has to be one of the two sides.": [
+    "يجب أن يكون الفائز أحد الطرفين.",
+    "Der Sieger muss eine der beiden Seiten sein."
+  ],
+  "The winner needs the higher score, within the series.": [
+    "يجب أن يملك الفائز النتيجة الأعلى، ضمن حدود السلسلة.",
+    "Der Sieger braucht den höheren Spielstand, innerhalb der Serie."
+  ],
+  "This match plays without its own rooms: only so many matches can have them at once.": [
+    "تُلعب هذه المباراة بلا غرف خاصة بها: لا يمكن أن تحظى بها إلا عدد محدود من المباريات في الوقت نفسه.",
+    "Dieses Match läuft ohne eigene Räume: Nur begrenzt viele Matches können gleichzeitig welche haben."
+  ],
+  "Withdraw the invitation to {0}": [
+    "اسحب الدعوة الموجّهة إلى {0}",
+    "Einladung an {0} zurückziehen"
+  ],
+  "Write a reason.": [
+    "اكتب سببًا.",
+    "Schreib einen Grund."
+  ],
+  "You play in this match, so another referee or organiser has to decide it.": [
+    "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر.",
+    "Du spielst in diesem Match mit, daher muss ein anderer Schiedsrichter oder Organisator entscheiden."
   ]
 }

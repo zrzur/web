@@ -298,5 +298,77 @@
     "{n, plural, one {# veto en total} other {# vetos en total}}",
     "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}",
     "{n, plural, other {共禁用 # 次}}"
+  ],
+  "<0>{0}</0> asked you to be one of their substitutes.": [
+    "<0>{0}</0> te propose d'être l'un de ses remplaçants.",
+    "<0>{0}</0> te pidió que seas uno de sus suplentes.",
+    "<0>{0}</0> зовёт вас в запасные.",
+    "<0>{0}</0> 邀请你担任他们的替补。"
+  ],
+  "Become a substitute": [
+    "Devenir remplaçant",
+    "Ser suplente",
+    "Стать запасным",
+    "成为替补"
+  ],
+  "The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off.": [
+    "Les salons de match pour autant de places dépasseraient la limite de salons du serveur. Choisis moins de places ou désactive les salons de match.",
+    "Las salas de partida para tantas plazas no caben en el límite de canales del servidor. Elige menos plazas o desactiva las salas de partida.",
+    "Комнаты матчей для такого числа мест не поместятся в лимит каналов сервера. Выберите меньше мест или отключите комнаты матчей.",
+    "这么多名额所需的对局房间超出了服务器的频道上限。请减少名额，或关闭对局房间。"
+  ],
+  "The organisers turned the commentary off.": [
+    "Les organisateurs ont désactivé le commentaire.",
+    "Los organizadores desactivaron el comentario.",
+    "Организаторы отключили комментарий.",
+    "组织者已关闭解说。"
+  ],
+  "The team has as many open invitations as it can have. Withdraw one first.": [
+    "L'équipe a déjà autant d'invitations en attente que possible. Retire-en une d'abord.",
+    "El equipo ya tiene todas las invitaciones abiertas que puede tener. Retira una primero.",
+    "У команды уже максимум открытых приглашений. Сначала отзовите одно.",
+    "队伍的待处理邀请已达上限，请先撤回一个。"
+  ],
+  "The tournament is over, so the broadcast ended.": [
+    "Le tournoi est terminé, la diffusion aussi.",
+    "El torneo terminó, así que la emisión también.",
+    "Турнир окончен, поэтому эфир завершён.",
+    "锦标赛已结束，直播也随之结束。"
+  ],
+  "The winner has to be one of the two sides.": [
+    "Le vainqueur doit être l'un des deux camps.",
+    "El ganador tiene que ser uno de los dos lados.",
+    "Победителем должна быть одна из двух сторон.",
+    "胜者必须是双方之一。"
+  ],
+  "The winner needs the higher score, within the series.": [
+    "Le vainqueur doit avoir le score le plus élevé, dans les limites de la série.",
+    "El ganador necesita la puntuación más alta, dentro de la serie.",
+    "У победителя должен быть больший счёт в пределах серии.",
+    "胜者的比分必须更高，且在系列赛范围内。"
+  ],
+  "This match plays without its own rooms: only so many matches can have them at once.": [
+    "Ce match se joue sans salons dédiés : seul un nombre limité de matchs peut en avoir en même temps.",
+    "Esta partida se juega sin salas propias: solo un número limitado de partidas puede tenerlas a la vez.",
+    "Этот матч идёт без своих комнат: одновременно их может быть лишь у ограниченного числа матчей.",
+    "此对局没有专属房间：同一时间只有有限数量的对局能拥有房间。"
+  ],
+  "Withdraw the invitation to {0}": [
+    "Retirer l'invitation de {0}",
+    "Retirar la invitación a {0}",
+    "Отозвать приглашение для {0}",
+    "撤回对 {0} 的邀请"
+  ],
+  "Write a reason.": [
+    "Indique une raison.",
+    "Escribe un motivo.",
+    "Укажите причину.",
+    "请写明原因。"
+  ],
+  "You play in this match, so another referee or organiser has to decide it.": [
+    "Tu joues dans ce match : un autre arbitre ou organisateur doit trancher.",
+    "Juegas en esta partida, así que otro árbitro u organizador tiene que decidirla.",
+    "Вы играете в этом матче, поэтому решать должен другой судья или организатор.",
+    "你参与了这场对局，因此须由其他裁判或组织者裁定。"
   ]
 }
