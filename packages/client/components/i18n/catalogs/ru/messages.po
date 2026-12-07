@@ -12900,10 +12900,13 @@ msgid "Feature it"
 msgstr "Добавить в избранное"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
-#: components/ui/components/features/profiles/teamPerkList.tsx
 #: src/interface/admin/discoverView.tsx
 msgid "Featured"
 msgstr "Избранное"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "В избранном в Обзоре"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Featured teams"
@@ -37746,6 +37749,7 @@ msgstr "Смотреть сервер от имени этой роли"
 msgid "View status page"
 msgstr "Открыть страницу статуса"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "View team"
 msgstr "Открыть команду"

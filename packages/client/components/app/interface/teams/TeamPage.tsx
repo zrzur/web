@@ -285,19 +285,25 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                     </Show>
                   </NameLine>
                   <Meta>
-                    <Show when={myRole()}>
-                      <Chip data-testid="team-my-role">
-                        <Show when={myRole() === "Captain"}>
-                          <Icon name="crown" size={14} />
+                    {/* on a phone: who you are and the level on one line,
+                        the facts on the next */}
+                    <Show when={myRole() || level()}>
+                      <MetaLead>
+                        <Show when={myRole()}>
+                          <Chip data-testid="team-my-role">
+                            <Show when={myRole() === "Captain"}>
+                              <Icon name="crown" size={14} />
+                            </Show>
+                            {labels.role(myRole()!)}
+                          </Chip>
                         </Show>
-                        {labels.role(myRole()!)}
-                      </Chip>
-                    </Show>
-                    <Show when={level()}>
-                      <Chip data-tone="wings" data-testid="team-level-chip">
-                        <Icon name="feather" size={14} />
-                        <Trans>Level {level()}</Trans>
-                      </Chip>
+                        <Show when={level()}>
+                          <Chip data-tone="wings" data-testid="team-level-chip">
+                            <Icon name="feather" size={14} />
+                            <Trans>Level {level()}</Trans>
+                          </Chip>
+                        </Show>
+                      </MetaLead>
                     </Show>
                     <Show when={team()!.region}>
                       <Chip>
@@ -911,6 +917,20 @@ const TrophyMark = styled("span", {
 });
 
 /** The facts under the name: role, level, region, members, recruiting */
+/** Role and level: part of the row, a row of their own on a phone */
+const MetaLead = styled("span", {
+  base: {
+    display: "contents",
+    _phone: {
+      display: "flex",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: "8px",
+      flexBasis: "100%",
+    },
+  },
+});
+
 const Meta = styled("div", {
   base: {
     display: "flex",

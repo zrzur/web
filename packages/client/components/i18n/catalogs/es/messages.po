@@ -12900,10 +12900,13 @@ msgid "Feature it"
 msgstr "Destacarlo"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
-#: components/ui/components/features/profiles/teamPerkList.tsx
 #: src/interface/admin/discoverView.tsx
 msgid "Featured"
 msgstr "Destacado"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "Destacado en Discover"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Featured teams"
@@ -37746,6 +37749,7 @@ msgstr "Ver el servidor como este rol"
 msgid "View status page"
 msgstr "Ver estado del servicio"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "View team"
 msgstr "Ver equipo"

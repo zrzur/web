@@ -74,8 +74,8 @@ export function useTeamPerkLines() {
       },
       {
         icon: "megaphone",
-        value: t`Featured`,
-        short: t`Featured`,
+        value: t`Featured on Discover`,
+        short: t`Featured on Discover`,
         label: t`Highlighted in Recruiting now`,
         off: !limits.featured,
       },

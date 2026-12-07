@@ -43163,3 +43163,7 @@ msgstr "Get Plus"
 msgctxt "team card"
 msgid "Visit"
 msgstr "Visit"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "Featured on Discover"

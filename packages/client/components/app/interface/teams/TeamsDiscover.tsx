@@ -519,8 +519,8 @@ export function TeamCard(props: {
         >
           <Switch fallback={<Trans>Apply to join</Trans>}>
             <Match when={props.standing === "member"}>
-              {/* as a server you are in: you go to it */}
-              <Trans context="team card">Visit</Trans>
+              {/* as on the tag card: you go to it */}
+              <Trans>View team</Trans>
             </Match>
             <Match when={props.standing === "invited"}>
               <Trans>Join</Trans>

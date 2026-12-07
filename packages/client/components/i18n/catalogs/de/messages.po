@@ -43139,3 +43139,7 @@ msgstr "Plus holen"
 msgctxt "team card"
 msgid "Visit"
 msgstr "Team ansehen"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "Empfohlen in Entdecken"

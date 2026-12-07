@@ -161,7 +161,7 @@
     "Dieses Team ist nicht sichtbar."
   ],
   "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level.": [
-    "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب للقائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} من مستوى أعلى.",
+    "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب قائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}} من مستوى أعلى.",
     "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} ab einer höheren Stufe."
   ],
   "View team": ["عرض الفريق", "Team ansehen"],

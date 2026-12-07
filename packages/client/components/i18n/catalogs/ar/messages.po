@@ -36267,7 +36267,7 @@ msgstr "فتح قفل الخيط"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Unlocked"
-msgstr "مفتوح"
+msgstr "مُفعَّل"
 
 #: components/modal/modals/ChannelToggleMature.tsx
 msgid "Unmark as mature"
@@ -42993,7 +42993,7 @@ msgstr "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} f
 #. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
 #: components/app/interface/teams/TeamManage.tsx
 msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
-msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة"
+msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب قائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}} مع ريشة"
 
 #. placeholder {0}: wings()
 #: components/app/interface/teams/TeamWings.tsx
@@ -43191,7 +43191,7 @@ msgstr "لا يمكن عرض هذا الفريق."
 #. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
 #: components/app/interface/teams/TeamManage.tsx
 msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
-msgstr "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب للقائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} من مستوى أعلى."
+msgstr "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب قائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}} من مستوى أعلى."
 
 #: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "View team"
@@ -43317,7 +43317,7 @@ msgstr "فرق تبحث عن <0>لاعبين</0>"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
-msgstr "{cocaptains, plural, zero {بلا نواب للقائد} one {نائب قائد واحد} two {نائبا قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}}"
+msgstr "{cocaptains, plural, zero {بلا نواب قائد} one {نائب قائد واحد} two {نائبا قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}}"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "{members, plural, one {# member} other {# members}}"
@@ -43335,3 +43335,7 @@ msgstr "احصل على بلس"
 msgctxt "team card"
 msgid "Visit"
 msgstr "عرض الفريق"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "الظهور في المميّزة"

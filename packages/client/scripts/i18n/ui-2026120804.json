@@ -4,7 +4,7 @@
     "{members, plural, one {# Mitglied} other {# Mitglieder}}"
   ],
   "{cocaptains, plural, one {# co-captain} other {# co-captains}}": [
-    "{cocaptains, plural, zero {بلا نواب للقائد} one {نائب قائد واحد} two {نائبا قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}}",
+    "{cocaptains, plural, zero {بلا نواب قائد} one {نائب قائد واحد} two {نائبا قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}}",
     "{cocaptains, plural, one {# Co-Kapitän} other {# Co-Kapitäne}}"
   ]
 }

@@ -24,7 +24,7 @@
     "{0} von {1, plural, one {# Mitglied} other {# Mitgliedern}}"
   ],
   "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather": [
-    "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة",
+    "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب قائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب قائد} many {# نائبَ قائد} other {# نائب قائد}} مع ريشة",
     "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} mit Feather"
   ]
 }

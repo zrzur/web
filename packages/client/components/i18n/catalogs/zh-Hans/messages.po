@@ -12900,10 +12900,13 @@ msgid "Feature it"
 msgstr "设为精选"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
-#: components/ui/components/features/profiles/teamPerkList.tsx
 #: src/interface/admin/discoverView.tsx
 msgid "Featured"
 msgstr "精选"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "在发现中精选"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Featured teams"
@@ -37746,6 +37749,7 @@ msgstr "以此角色身份查看服务器"
 msgid "View status page"
 msgstr "查看状态页面"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/ui/components/features/profiles/TeamTagCard.tsx
 msgid "View team"
 msgstr "查看队伍"

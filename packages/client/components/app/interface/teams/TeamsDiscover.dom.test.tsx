@@ -153,8 +153,8 @@ describe("TeamsDiscover", () => {
     );
     await settle();
     // the captain and a member go to their team; nobody asks to join it
-    expect(button("T1")?.textContent).toBe("Visit");
-    expect(button("T2")?.textContent).toBe("Visit");
+    expect(button("T1")?.textContent).toBe("View team");
+    expect(button("T2")?.textContent).toBe("View team");
     expect(button("T3")?.textContent).toBe("Application sent");
     expect(button("T6")?.textContent).toBe("Apply to join");
   });
