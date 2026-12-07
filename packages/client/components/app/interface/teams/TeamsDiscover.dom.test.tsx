@@ -224,22 +224,43 @@ describe("Discover team cards", () => {
     ).toBe("https://media.test/icons/L1");
   });
 
-  it("highlights featured teams in their own section", async () => {
+  it("keeps one featured team in the wall, first, with its mark", async () => {
     routes["get /discover/teams"] = () => ({
       teams: [team("T3"), team("T4", { featured: true, level: 3 })],
     });
     routes["get /users/@me/team-requests"] = () => ({ requests: [] });
     mount();
     await settle();
-    const featured = document.querySelector(
-      '[data-testid="discover-teams-featured"]',
-    )!;
-    expect(featured.querySelector('[data-card="T4"]')).not.toBeNull();
-    expect(featured.querySelector('[data-card="T3"]')).toBeNull();
+    expect(
+      document.querySelector('[data-testid="discover-teams-featured"]'),
+    ).toBeNull();
+    const cards = [...document.querySelectorAll("[data-card]")].map((el) =>
+      el.getAttribute("data-card"),
+    );
+    expect(cards.indexOf("T4")).toBeLessThan(cards.indexOf("T3"));
     expect(card("T4").hasAttribute("data-highlight")).toBe(true);
     expect(card("T3").hasAttribute("data-highlight")).toBe(false);
     expect(
       card("T4").querySelector('[data-testid="team-card-featured"]'),
     ).not.toBeNull();
+  });
+
+  it("puts two or more featured teams in their own strip", async () => {
+    routes["get /discover/teams"] = () => ({
+      teams: [
+        team("T3"),
+        team("T4", { featured: true, level: 3 }),
+        team("T5", { featured: true, level: 3 }),
+      ],
+    });
+    routes["get /users/@me/team-requests"] = () => ({ requests: [] });
+    mount();
+    await settle();
+    const strip = document.querySelector(
+      '[data-testid="discover-teams-featured"]',
+    )!;
+    expect(strip.querySelector('[data-card="T4"]')).not.toBeNull();
+    expect(strip.querySelector('[data-card="T5"]')).not.toBeNull();
+    expect(strip.querySelector('[data-card="T3"]')).toBeNull();
   });
 });

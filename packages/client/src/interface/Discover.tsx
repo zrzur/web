@@ -1100,6 +1100,7 @@ export function Discover() {
                   Skeletons={Skeletons}
                   EmptyBox={(box) => <Empty data-empty>{box.children}</Empty>}
                   Section={Section}
+                  Hero={Hero}
                 />
               </MainList>
             }

@@ -4,13 +4,11 @@ import { styled } from "styled-system/jsx";
 
 import { teamColour } from "@revolt/client/teams";
 
-import { TeamBadge } from "./TeamBadge";
-
 /**
  * A team's banner: the picture its captain uploaded or, without one (or if
- * it fails to load), a banner drawn from the team colour: a soft gradient,
- * a fine pattern of dots and the tag's badge, large and faint, at the end.
- * Never an empty grey box. Fills its parent.
+ * it fails to load), a banner drawn from the team colour: a two-stop
+ * gradient and a fine grid of dots, as tournaments draw theirs. Never an
+ * empty grey box. Fills its parent.
  */
 export function TeamArt(props: {
   team: {
@@ -36,14 +34,7 @@ export function TeamArt(props: {
       data-team-art={props.banner && !failed() ? "banner" : "drawn"}
       style={{ "--team-colour": colour() }}
     >
-      <Show
-        when={props.banner && !failed()}
-        fallback={
-          <Drawn>
-            <TeamBadge name={props.team.tag_badge} size={96} />
-          </Drawn>
-        }
-      >
+      <Show when={props.banner && !failed()} fallback={<Drawn />}>
         <img
           src={props.banner}
           alt=""
@@ -71,32 +62,24 @@ const Frame = styled("div", {
   },
 });
 
+/**
+ * The fallback banner, shared with tournaments: a two-stop gradient from the
+ * team colour and a 6 % grid of dots. No glyph over it.
+ */
 const Drawn = styled("div", {
   base: {
     position: "absolute",
     inset: 0,
-    // light from the start corner, deeper towards the end; dots over it
     backgroundImage: [
-      "radial-gradient(circle, rgb(255 255 255 / 16%) 1px, transparent 1.4px)",
-      "radial-gradient(120% 140% at 0% 0%, rgb(255 255 255 / 26%), transparent 55%)",
-      "linear-gradient(135deg, color-mix(in srgb, var(--team-colour) 92%, #fff), color-mix(in srgb, var(--team-colour) 58%, #000))",
+      "radial-gradient(circle, rgb(255 255 255 / 6%) 1px, transparent 1.5px)",
+      "linear-gradient(135deg, var(--team-colour), color-mix(in srgb, var(--team-colour) 55%, #000))",
     ].join(", "),
-    backgroundSize: "12px 12px, 100% 100%, 100% 100%",
+    backgroundSize: "12px 12px, 100% 100%",
     "[dir=rtl] &": {
       backgroundImage: [
-        "radial-gradient(circle, rgb(255 255 255 / 16%) 1px, transparent 1.4px)",
-        "radial-gradient(120% 140% at 100% 0%, rgb(255 255 255 / 26%), transparent 55%)",
-        "linear-gradient(225deg, color-mix(in srgb, var(--team-colour) 92%, #fff), color-mix(in srgb, var(--team-colour) 58%, #000))",
+        "radial-gradient(circle, rgb(255 255 255 / 6%) 1px, transparent 1.5px)",
+        "linear-gradient(225deg, var(--team-colour), color-mix(in srgb, var(--team-colour) 55%, #000))",
       ].join(", "),
-    },
-    // the dots fade out towards the start, where the logo sits
-    "& > svg": {
-      position: "absolute",
-      insetInlineEnd: "-10px",
-      top: "50%",
-      transform: "translateY(-50%) rotate(-12deg)",
-      color: "rgb(255 255 255 / 16%)",
-      "--team-badge-cut": "transparent",
     },
   },
 });

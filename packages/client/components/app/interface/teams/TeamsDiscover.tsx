@@ -103,7 +103,10 @@ export function teamStanding(
  */
 export function TeamsDiscover(props: {
   /** Discover's grid of cards */
-  Grid: (props: { children: JSX.Element }) => JSX.Element;
+  Grid: (props: {
+    children: JSX.Element;
+    style?: JSX.CSSProperties;
+  }) => JSX.Element;
   /** Discover's results heading */
   Head: (props: { children: JSX.Element }) => JSX.Element;
   /** Discover's loading cards */
@@ -116,6 +119,8 @@ export function TeamsDiscover(props: {
     title: JSX.Element;
     children: JSX.Element;
   }) => JSX.Element;
+  /** Discover's top (the servers tab's title over the sky) */
+  Hero?: (props: { lit: number; children: JSX.Element }) => JSX.Element;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -191,33 +196,51 @@ export function TeamsDiscover(props: {
     teamStanding(team, client().user?.id, mine());
 
   const open = (team: Team) => navigate(`/team/${team._id}`);
+  // two or more featured teams get their own strip; a single one stays in
+  // the wall, first, with its Featured mark (no lonely card in a row)
   const featured = () => (teams() ?? []).filter((team) => team.featured);
-  const others = () => (teams() ?? []).filter((team) => !team.featured);
+  const strip = () => featured().length >= 2;
+  const others = () =>
+    strip()
+      ? (teams() ?? []).filter((team) => !team.featured)
+      : (teams() ?? []);
   const card = (team: Team) => (
     <TeamCard team={team} standing={standing(team)} onOpen={() => open(team)} />
   );
 
   return (
     <>
-      <props.Head>
-        <div>
-          <h2 tabIndex={-1} data-view-heading>
-            <Trans>Recruiting now</Trans>
-          </h2>
-          <Note>
-            <Trans>Teams looking for players. Open one to apply.</Trans>
-          </Note>
-        </div>
-        <Button
-          size="sm"
-          variant="tonal"
-          data-testid="discover-my-teams"
-          onPress={() => navigate("/teams")}
-        >
-          <Icon name="users-three" size={16} />
-          <Trans>My teams</Trans>
-        </Button>
-      </props.Head>
+      <Show
+        when={props.Hero}
+        fallback={
+          <props.Head>
+            <div>
+              <h2 tabIndex={-1} data-view-heading>
+                <Trans>Recruiting now</Trans>
+              </h2>
+              <Note>
+                <Trans>Teams looking for players. Open one to apply.</Trans>
+              </Note>
+            </div>
+          </props.Head>
+        }
+      >
+        {props.Hero!({
+          lit: teams()?.length ?? 0,
+          children: (
+            <>
+              <h1 tabIndex={-1} data-view-heading>
+                <Trans>
+                  Teams looking for <em>players</em>
+                </Trans>
+              </h1>
+              <p>
+                <Trans>Open a team to apply, or start your own.</Trans>
+              </p>
+            </>
+          ),
+        })}
+      </Show>
 
       <Filters role="search" aria-label={t`Filter teams`}>
         <TextField
@@ -228,32 +251,45 @@ export function TeamsDiscover(props: {
           onInput={(event) => setGame(event.currentTarget.value)}
           data-testid="discover-team-game"
         />
-        <FloatingSelect
-          aria-label={t`Region`}
-          value={region()}
-          onChange={(event) => setRegion(event.currentTarget.value)}
-          data-testid="discover-team-region"
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Region`}
+            value={region()}
+            onChange={(event) => setRegion(event.currentTarget.value)}
+            data-testid="discover-team-region"
+          >
+            <MenuItem value="">{t`Any region`}</MenuItem>
+            <For each={TEAM_REGIONS.filter((value) => value !== "All")}>
+              {(value) => (
+                <MenuItem value={value}>{labels.region(value)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Language`}
+            value={language()}
+            onChange={(event) => setLanguage(event.currentTarget.value)}
+            data-testid="discover-team-language"
+          >
+            <MenuItem value="">{t`Any language`}</MenuItem>
+            <For each={TEAM_LANGUAGES}>
+              {(code) => (
+                <MenuItem value={code}>{labels.language(code)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
+        <Button
+          size="xl"
+          variant="tonal"
+          data-testid="discover-my-teams"
+          onPress={() => navigate("/teams")}
         >
-          <MenuItem value="">{t`Any region`}</MenuItem>
-          <For each={TEAM_REGIONS.filter((value) => value !== "All")}>
-            {(value) => (
-              <MenuItem value={value}>{labels.region(value)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
-        <FloatingSelect
-          aria-label={t`Language`}
-          value={language()}
-          onChange={(event) => setLanguage(event.currentTarget.value)}
-          data-testid="discover-team-language"
-        >
-          <MenuItem value="">{t`Any language`}</MenuItem>
-          <For each={TEAM_LANGUAGES}>
-            {(code) => (
-              <MenuItem value={code}>{labels.language(code)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
+          <Icon name="users-three" size={16} />
+          <Trans>My teams</Trans>
+        </Button>
       </Filters>
 
       <Switch>
@@ -262,7 +298,9 @@ export function TeamsDiscover(props: {
         </Match>
         <Match when={!teams()}>
           <Show when={props.Skeletons} fallback={<Loading />}>
-            <props.Grid>{props.Skeletons!({ count: 8 })}</props.Grid>
+            <props.Grid style={WALL}>
+              {props.Skeletons!({ count: 8 })}
+            </props.Grid>
           </Show>
         </Match>
         <Match when={!teams()!.length}>
@@ -273,15 +311,15 @@ export function TeamsDiscover(props: {
           />
         </Match>
         <Match when>
-          <Show when={featured().length}>
+          <Show when={strip()}>
             <Featured Section={props.Section}>
-              <props.Grid>
+              <Strip data-testid="discover-teams-strip">
                 <For each={featured()}>{card}</For>
-              </props.Grid>
+              </Strip>
             </Featured>
           </Show>
           <Show when={others().length}>
-            <props.Grid>
+            <props.Grid style={WALL}>
               <For each={others()}>{card}</For>
             </props.Grid>
           </Show>
@@ -493,14 +531,48 @@ export function TeamCard(props: {
   );
 }
 
+/** Cards as tall as their content (the tallest in a row sets the row) */
+const WALL = { "--card-h": "0px" } as JSX.CSSProperties;
+
+/** Every control 44 px, bottoms in line (tournaments-layout.md §1) */
 const Filters = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr))",
+    gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto",
     gap: "8px",
     alignItems: "end",
     marginBlockEnd: "8px",
+    "& input": { minHeight: "var(--z-control-xl, 44px)" },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+/** A select as tall as a text field, with the field's corners */
+const SelectHeight = styled("div", {
+  base: {
+    display: "contents",
+    "& button[aria-haspopup]": {
+      minHeight: "var(--z-control-xl, 44px)",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      paddingInline: "14px 12px",
+    },
+  },
+});
+
+/** Two or more featured teams: one row that scrolls sideways */
+const Strip = styled("div", {
+  base: {
+    display: "grid",
+    gridAutoFlow: "column",
+    gridAutoColumns: "minmax(260px, calc((100% - 24px) / 4))",
+    gap: "8px",
+    overflowX: "auto",
+    overscrollBehaviorX: "contain",
+    scrollSnapType: "x mandatory",
+    paddingBlockEnd: "4px",
+    "--card-h": "0px",
+    "& > article": { scrollSnapAlign: "start" },
+    _phone: { gridAutoColumns: "minmax(0, 85%)" },
   },
 });
 
