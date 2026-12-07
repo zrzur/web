@@ -84,6 +84,7 @@ import {
 } from "../../channels/forum/unread";
 import { EventsLink } from "../../events/EventsLink";
 import { LobbyLink } from "../../lobby/LobbyLink";
+import { TournamentsLink } from "../../tournaments/TournamentsLink";
 import { sidebarBase } from "./common";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
@@ -542,6 +543,7 @@ export const ServerSidebar = (props: Props) => {
           onKeyDown={moveByKey}
         >
           <EventsLink server={props.server} />
+          <TournamentsLink server={props.server} />
           <LobbyLink server={props.server} />
           {/* no Rules row here: the rules channel is already in the list below
               (owner, 2026-11-17: nothing shown twice) */}

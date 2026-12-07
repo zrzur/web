@@ -33,6 +33,12 @@ import {
 import { type ComponentBlock, clean } from "./tickets/design";
 import { FormBuilder, cleanForm, formProblems } from "./tickets/FormBuilder";
 import { KindExtras } from "./tickets/KindExtras";
+import {
+  PerkNote,
+  TicketCounter,
+  ticketLimit,
+  useServerPerks,
+} from "./tickets/perks";
 import { keepTickets } from "./tickets/store";
 import { TicketPanels } from "./tickets/TicketPanels";
 import { TicketRooms } from "./tickets/TicketRooms";
@@ -149,6 +155,21 @@ export function TicketsSettings(props: { server: Server }) {
   >("settings");
 
   const canManage = () => props.server.havePermission("ManageServer");
+  // what the server's level includes (proposal 0007); nothing locked until read
+  const perks = useServerPerks(() => props.server);
+  const typeLimit = () => ticketLimit(perks(), "ticket_types", MAX_TYPES);
+  const formsInUse = () =>
+    !!stored().form || stored().types.some((type) => !!type.form);
+  const designsInUse = () => {
+    const now = stored();
+    return [
+      now.reminder,
+      now.answers,
+      now.reopened,
+      now.claimed,
+      now.deleted,
+    ].some((blocks) => !!blocks?.length);
+  };
   // the API's own answer first: it is fresher than the server model
   const on = () => (raw()?.enabled ?? props.server.tickets?.enabled) === true;
   const stored = () => draftOf(props.server, raw());
@@ -399,6 +420,12 @@ export function TicketsSettings(props: { server: Server }) {
       </Show>
 
       <Show when={canManage() && tab() === "form"}>
+        <PerkNote
+          server={props.server}
+          perks={perks()}
+          perk="ticket_forms"
+          inUse={formsInUse()}
+        />
         <SettingsSection
           title={<Trans>Form when opening a ticket</Trans>}
           description={
@@ -464,6 +491,12 @@ export function TicketsSettings(props: { server: Server }) {
       </Show>
 
       <Show when={canManage() && tab() === "welcome"}>
+        <PerkNote
+          server={props.server}
+          perks={perks()}
+          perk="ticket_custom_messages"
+          inUse={designsInUse()}
+        />
         <WelcomeEditor
           server={props.server}
           draft={draft()}
@@ -621,7 +654,16 @@ export function TicketsSettings(props: { server: Server }) {
                   );
                 }}
               </For>
-              <Show when={draft().types.length < MAX_TYPES}>
+              <AddRow>
+                <TicketCounter
+                  server={props.server}
+                  used={draft().types.length}
+                  max={typeLimit().max}
+                  raised={typeLimit().raised}
+                  testId="tickets-types-count"
+                />
+              </AddRow>
+              <Show when={draft().types.length < typeLimit().max}>
                 <AddRow>
                   <Button
                     size="sm"

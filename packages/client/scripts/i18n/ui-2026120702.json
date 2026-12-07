@@ -2,5 +2,473 @@
   "team record::Record": [
     "السجل",
     "Bilanz"
+  ],
+  "{0} (optional)": [
+    "{0} (اختياري)",
+    "{0} (optional)"
+  ],
+  "{0} days each, players pick the time": [
+    "{0} أيام لكل جولة، ويختار اللاعبون الوقت",
+    "je {0} Tage, die Spieler wählen die Zeit"
+  ],
+  "{0} maps, {1} bans": [
+    "{0} خرائط، {1} حظر",
+    "{0} Maps, {1} Banns"
+  ],
+  "{0} maps. Side A bans first; the sides take turns.": [
+    "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان.",
+    "{0} Maps. Seite A bannt zuerst, dann abwechselnd."
+  ],
+  "{0} of {1} steps": [
+    "{0} من {1} خطوات",
+    "{0} von {1} Schritten"
+  ],
+  "{0} proposed {1}.": [
+    "اقترح {0} الموعد {1}.",
+    "{0} hat {1} vorgeschlagen."
+  ],
+  "{n, plural, one {# ban in all} other {# bans in all}}": [
+    "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}",
+    "{n, plural, one {# Bann insgesamt} other {# Banns insgesamt}}"
+  ],
+  "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}": [
+    "{n, plural, zero {يختار اللاعبون الوقت} one {يختار اللاعبون الوقت، يوم واحد لكل جولة} two {يختار اللاعبون الوقت، يومان لكل جولة} few {يختار اللاعبون الوقت، # أيام لكل جولة} many {يختار اللاعبون الوقت، # يومًا لكل جولة} other {يختار اللاعبون الوقت، # يوم لكل جولة}}",
+    "{n, plural, one {Die Spieler wählen die Zeit, # Tag pro Runde} other {Die Spieler wählen die Zeit, # Tage pro Runde}}"
+  ],
+  "2 to 15 maps, each named once, 32 characters at most.": [
+    "من 2 إلى 15 خريطة، كل منها مرة واحدة، وبحد أقصى 32 حرفًا.",
+    "2 bis 15 Maps, jede nur einmal, höchstens 32 Zeichen."
+  ],
+  "A round lasts 1 to 14 days.": [
+    "تستمر الجولة من يوم إلى 14 يومًا.",
+    "Eine Runde dauert 1 bis 14 Tage."
+  ],
+  "A week after the final, a new edition with the same settings opens by itself.": [
+    "بعد أسبوع من النهائي تُفتح نسخة جديدة بالإعدادات نفسها تلقائيًا.",
+    "Eine Woche nach dem Finale öffnet sich von selbst eine neue Ausgabe mit denselben Einstellungen."
+  ],
+  "Accept the rules to register.": [
+    "اقبل القواعد لتتمكن من التسجيل.",
+    "Akzeptiere die Regeln, um dich anzumelden."
+  ],
+  "Accepted {0}": [
+    "قُبلت في {0}",
+    "Akzeptiert am {0}"
+  ],
+  "Add a substitute": [
+    "إضافة لاعب احتياطي",
+    "Ersatzspieler hinzufügen"
+  ],
+  "Add to calendar": [
+    "إضافة إلى التقويم",
+    "Zum Kalender hinzufügen"
+  ],
+  "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar": [
+    "إضافة إلى التقويم: ملف ‎.ics لتقويم Google أو Outlook أو تقويم Apple",
+    "Zum Kalender hinzufügen: eine .ics-Datei für Google Kalender, Outlook oder Apple Kalender"
+  ],
+  "Agree to this time": [
+    "الموافقة على هذا الموعد",
+    "Dieser Zeit zustimmen"
+  ],
+  "Agreed": [
+    "متفق عليه",
+    "Vereinbart"
+  ],
+  "All at the start, one round after another": [
+    "كلها عند البداية، جولة بعد جولة",
+    "Alles ab dem Start, eine Runde nach der anderen"
+  ],
+  "An answer can be 100 characters at most.": [
+    "يمكن أن تكون الإجابة 100 حرف كحد أقصى.",
+    "Eine Antwort darf höchstens 100 Zeichen lang sein."
+  ],
+  "Answer the required questions to register.": [
+    "أجب عن الأسئلة المطلوبة لتتمكن من التسجيل.",
+    "Beantworte die Pflichtfragen, um dich anzumelden."
+  ],
+  "As an organiser or referee you set the time for both sides.": [
+    "بصفتك منظمًا أو حكمًا، تحدد الموعد للطرفين.",
+    "Als Organisator oder Schiedsrichter legst du die Zeit für beide Seiten fest."
+  ],
+  "Ban {map}": [
+    "حظر {map}",
+    "{map} bannen"
+  ],
+  "map veto::Banned": [
+    "محظورة",
+    "Gebannt"
+  ],
+  "Banned by {0}": [
+    "حظرها {0}",
+    "Gebannt von {0}"
+  ],
+  "banned or picked a map": [
+    "حظر خريطة أو اختارها",
+    "hat eine Map gebannt oder gewählt"
+  ],
+  "Captains agree on a time for each match inside its round; organisers and referees can set it.": [
+    "يتفق القادة على موعد كل مباراة ضمن أيام جولتها، ويمكن للمنظمين والحكام تحديده.",
+    "Die Kapitäne vereinbaren für jedes Spiel eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
+  ],
+  "changed a team's substitutes": [
+    "غيّر اللاعبين الاحتياطيين لفريق",
+    "hat die Ersatzspieler eines Teams geändert"
+  ],
+  "closed the MVP vote": [
+    "أغلق التصويت على أفضل لاعب",
+    "hat die MVP-Wahl beendet"
+  ],
+  "Copy the link to the public bracket": [
+    "نسخ رابط جدول البطولة العام",
+    "Link zum öffentlichen Turnierbaum kopieren"
+  ],
+  "Couldn't copy the link": [
+    "تعذّر نسخ الرابط",
+    "Link konnte nicht kopiert werden"
+  ],
+  "map veto::Decider": [
+    "الحاسمة",
+    "Entscheider"
+  ],
+  "e.g. Ascent, Bind, Haven… or characters": [
+    "مثلًا Ascent وBind وHaven… أو شخصيات",
+    "z. B. Ascent, Bind, Haven… oder Charaktere"
+  ],
+  "e.g. Your in-game name": [
+    "مثلًا اسمك داخل اللعبة",
+    "z. B. dein Name im Spiel"
+  ],
+  "Find a player": [
+    "ابحث عن لاعب",
+    "Spieler suchen"
+  ],
+  "Game {0} · {1}": [
+    "المباراة {0} · {1}",
+    "Spiel {0} · {1}"
+  ],
+  "Game {0} · decider": [
+    "المباراة {0} · الحاسمة",
+    "Spiel {0} · Entscheider"
+  ],
+  "I have read the rules and accept them.": [
+    "قرأت القواعد وأقبلها.",
+    "Ich habe die Regeln gelesen und akzeptiere sie."
+  ],
+  "It may have been removed, or it is only for the members of its server.": [
+    "ربما حُذفت، أو أنها لأعضاء سيرفرها فقط.",
+    "Es wurde vielleicht entfernt oder ist nur für die Mitglieder seines Servers."
+  ],
+  "It's the other side's turn in the veto.": [
+    "الدور الآن للطرف الآخر في الحظر والاختيار.",
+    "Beim Veto ist die andere Seite dran."
+  ],
+  "made a new edition": [
+    "أنشأ نسخة جديدة",
+    "hat eine neue Ausgabe erstellt"
+  ],
+  "Map veto": [
+    "حظر الخرائط واختيارها",
+    "Map-Veto"
+  ],
+  "Maps (one per line)": [
+    "الخرائط (واحدة في كل سطر)",
+    "Maps (eine pro Zeile)"
+  ],
+  "Match time": [
+    "موعد المباراة",
+    "Spielzeit"
+  ],
+  "Match times": [
+    "مواعيد المباريات",
+    "Spielzeiten"
+  ],
+  "More tournaments": [
+    "المزيد من البطولات",
+    "Weitere Turniere"
+  ],
+  "Most valuable player": [
+    "أفضل لاعب",
+    "Wertvollster Spieler"
+  ],
+  "MVP": [
+    "أفضل لاعب",
+    "MVP"
+  ],
+  "MVP · {0}": [
+    "أفضل لاعب · {0}",
+    "MVP · {0}"
+  ],
+  "Name up to two substitutes. You can swap one in for a player between matches.": [
+    "سمِّ حتى لاعبَين احتياطيين. يمكنك إدخال أحدهما بدل لاعب بين المباريات.",
+    "Nenne bis zu zwei Ersatzspieler. Zwischen den Spielen kannst du einen für einen Spieler einwechseln."
+  ],
+  "Next edition": [
+    "النسخة التالية",
+    "Nächste Ausgabe"
+  ],
+  "No bans: pick only": [
+    "بلا حظر: اختيار فقط",
+    "Keine Banns: nur wählen"
+  ],
+  "No player by that name.": [
+    "لا يوجد لاعب بهذا الاسم.",
+    "Kein Spieler mit diesem Namen."
+  ],
+  "No time agreed yet.": [
+    "لم يُتفق على موعد بعد.",
+    "Noch keine Zeit vereinbart."
+  ],
+  "Open it": [
+    "افتحها",
+    "Öffnen"
+  ],
+  "Or propose another time": [
+    "أو اقترح موعدًا آخر",
+    "Oder eine andere Zeit vorschlagen"
+  ],
+  "Pick": [
+    "اختيار",
+    "Wählen"
+  ],
+  "Pick {map}": [
+    "اختيار {map}",
+    "{map} wählen"
+  ],
+  "Pick a time inside this round's days.": [
+    "اختر موعدًا ضمن أيام هذه الجولة.",
+    "Wähle eine Zeit innerhalb der Tage dieser Runde."
+  ],
+  "Pick a time that hasn't passed yet.": [
+    "اختر موعدًا لم يمضِ بعد.",
+    "Wähle eine Zeit, die noch nicht vorbei ist."
+  ],
+  "map veto::Picked": [
+    "مختارة",
+    "Gewählt"
+  ],
+  "Player out…": [
+    "اللاعب الخارج…",
+    "Spieler raus…"
+  ],
+  "Player to take out": [
+    "اللاعب الذي يخرج",
+    "Auszuwechselnder Spieler"
+  ],
+  "Players accept the rules": [
+    "يقبل اللاعبون القواعد",
+    "Spieler akzeptieren die Regeln"
+  ],
+  "Players of this tournament vote.": [
+    "يصوّت لاعبو هذه البطولة.",
+    "Es stimmen die Spieler dieses Turniers ab."
+  ],
+  "Previous edition": [
+    "النسخة السابقة",
+    "Vorherige Ausgabe"
+  ],
+  "Propose": [
+    "اقتراح",
+    "Vorschlagen"
+  ],
+  "Propose a time": [
+    "اقترح موعدًا",
+    "Zeit vorschlagen"
+  ],
+  "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers.": [
+    "أسئلة يجيب عنها اللاعبون عند التسجيل، مثل الاسم داخل اللعبة أو التصنيف. يرى المنظمون والحكام الإجابات.",
+    "Fragen, die Spieler bei der Anmeldung beantworten, etwa ihr Name im Spiel oder ihr Rang. Organisatoren und Schiedsrichter sehen die Antworten."
+  ],
+  "Registering needs a tick on \"I have read the rules and accept them\".": [
+    "يتطلب التسجيل التأشير على «قرأت القواعد وأقبلها».",
+    "Zur Anmeldung muss „Ich habe die Regeln gelesen und akzeptiere sie“ angehakt sein."
+  ],
+  "Repeats": [
+    "التكرار",
+    "Wiederholung"
+  ],
+  "Round {0} is played between {1} and {2}.": [
+    "تُلعب الجولة {0} بين {1} و{2}.",
+    "Runde {0} wird zwischen {1} und {2} gespielt."
+  ],
+  "Rounds": [
+    "الجولات",
+    "Runden"
+  ],
+  "Run again": [
+    "تنظيمها مجددًا",
+    "Erneut austragen"
+  ],
+  "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over.": [
+    "نظّمها مجددًا: مسودة جديدة بالإعدادات والقواعد والأسئلة نفسها. لا تنتقل المشاركات ولا النتائج.",
+    "Erneut austragen: ein neuer Entwurf mit denselben Einstellungen, Regeln und Fragen. Anmeldungen und Ergebnisse werden nicht übernommen."
+  ],
+  "Run it every week": [
+    "تنظيمها كل أسبوع",
+    "Jede Woche austragen"
+  ],
+  "set a match time": [
+    "حدّد موعد مباراة",
+    "hat eine Spielzeit festgelegt"
+  ],
+  "Set the time": [
+    "تحديد الموعد",
+    "Zeit festlegen"
+  ],
+  "Sign in and join the server to take part.": [
+    "سجّل الدخول وانضم إلى السيرفر للمشاركة.",
+    "Melde dich an und tritt dem Server bei, um mitzumachen."
+  ],
+  "Substitute in…": [
+    "الاحتياطي الداخل…",
+    "Ersatz rein…"
+  ],
+  "Substitute to bring in": [
+    "الاحتياطي الذي يدخل",
+    "Einzuwechselnder Ersatzspieler"
+  ],
+  "Substitutes ({0} of {1})": [
+    "الاحتياطيون ({0} من {1})",
+    "Ersatzspieler ({0} von {1})"
+  ],
+  "Substitutes: {0}": [
+    "الاحتياطيون: {0}",
+    "Ersatzspieler: {0}"
+  ],
+  "Swap players between matches, not while one is being played.": [
+    "بدّل اللاعبين بين المباريات، لا أثناء مباراة جارية.",
+    "Wechsle Spieler zwischen den Spielen, nicht während eines laufenden Spiels."
+  ],
+  "That map is already gone from the veto.": [
+    "هذه الخريطة خرجت من الحظر والاختيار بالفعل.",
+    "Diese Map ist beim Veto schon weg."
+  ],
+  "The last map left becomes the decider by itself.": [
+    "تصبح آخر خريطة متبقية هي الحاسمة تلقائيًا.",
+    "Die letzte übrige Map wird von selbst zum Entscheider."
+  ],
+  "The new edition starts": [
+    "تبدأ النسخة الجديدة في",
+    "Die neue Ausgabe beginnt"
+  ],
+  "The next edition is already made.": [
+    "النسخة التالية جاهزة بالفعل.",
+    "Die nächste Ausgabe gibt es schon."
+  ],
+  "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before.": [
+    "يُعتمد الموعد عندما يقترح القائد الآخر الموعد نفسه. يُذكَّر الطرفان قبله بـ10 دقائق.",
+    "Die Zeit steht fest, sobald der andere Kapitän dieselbe vorschlägt. Beide Seiten werden 10 Minuten vorher erinnert."
+  ],
+  "The two captains ban maps in turn, then pick one for each game. The last map left decides.": [
+    "يحظر القائدان الخرائط بالتناوب، ثم يختاران خريطة لكل مباراة. وآخر خريطة متبقية هي الحاسمة.",
+    "Die beiden Kapitäne bannen abwechselnd Maps und wählen dann eine pro Spiel. Die letzte übrige Map entscheidet."
+  ],
+  "The veto is already over.": [
+    "انتهى الحظر والاختيار بالفعل.",
+    "Das Veto ist schon vorbei."
+  ],
+  "The veto is over.": [
+    "انتهى الحظر والاختيار.",
+    "Das Veto ist vorbei."
+  ],
+  "The veto is over. Maps in play order below.": [
+    "انتهى الحظر والاختيار. الخرائط بترتيب اللعب أدناه.",
+    "Das Veto ist vorbei. Die Maps in Spielreihenfolge stehen unten."
+  ],
+  "The veto starts when the match is ready.": [
+    "يبدأ الحظر والاختيار عندما تجهز المباراة.",
+    "Das Veto beginnt, sobald das Spiel bereit ist."
+  ],
+  "The vote is closed.": [
+    "أُغلق التصويت.",
+    "Die Abstimmung ist beendet."
+  ],
+  "They didn't play in this tournament.": [
+    "لم يلعب في هذه البطولة.",
+    "Diese Person hat in diesem Turnier nicht gespielt."
+  ],
+  "They're not a member of this server.": [
+    "ليس عضوًا في هذا السيرفر.",
+    "Diese Person ist kein Mitglied dieses Servers."
+  ],
+  "They're not one of the team's substitutes.": [
+    "ليس من اللاعبين الاحتياطيين للفريق.",
+    "Diese Person ist kein Ersatzspieler des Teams."
+  ],
+  "This tournament can't be shown": [
+    "تعذّر عرض هذه البطولة",
+    "Dieses Turnier kann nicht angezeigt werden"
+  ],
+  "This tournament has no map veto.": [
+    "لا يوجد في هذه البطولة حظر واختيار للخرائط.",
+    "Dieses Turnier hat kein Map-Veto."
+  ],
+  "Too many bans: after them every game of the longest series still needs a map.": [
+    "الحظر كثير: بعده يجب أن تبقى خريطة لكل مباراة في أطول سلسلة.",
+    "Zu viele Banns: Danach braucht noch jedes Spiel der längsten Serie eine Map."
+  ],
+  "Up to 5 questions, each with a label of 48 characters at most.": [
+    "حتى 5 أسئلة، كل منها بعنوان لا يتجاوز 48 حرفًا.",
+    "Bis zu 5 Fragen, jede mit höchstens 48 Zeichen."
+  ],
+  "Veto before each match": [
+    "الحظر والاختيار قبل كل مباراة",
+    "Veto vor jedem Spiel"
+  ],
+  "Vote": [
+    "تصويت",
+    "Abstimmen"
+  ],
+  "Vote closes {0}": [
+    "يُغلق التصويت {0}",
+    "Abstimmung endet {0}"
+  ],
+  "Voted MVP by the players. It's on their profile.": [
+    "اختاره اللاعبون أفضل لاعب. يظهر ذلك في ملفه الشخصي.",
+    "Von den Spielern zum MVP gewählt. Es steht in ihrem Profil."
+  ],
+  "Waiting for {name} to ban a map.": [
+    "بانتظار أن يحظر {name} خريطة.",
+    "Warten, bis {name} eine Map bannt."
+  ],
+  "Waiting for {name} to pick a map.": [
+    "بانتظار أن يختار {name} خريطة.",
+    "Warten, bis {name} eine Map wählt."
+  ],
+  "Waiting for the other captain to agree.": [
+    "بانتظار موافقة القائد الآخر.",
+    "Warten auf die Zustimmung des anderen Kapitäns."
+  ],
+  "Write the rules first: players can't accept empty rules.": [
+    "اكتب القواعد أولًا: لا يمكن للاعبين قبول قواعد فارغة.",
+    "Schreib zuerst die Regeln: Leere Regeln kann niemand akzeptieren."
+  ],
+  "You can't vote for yourself.": [
+    "لا يمكنك التصويت لنفسك.",
+    "Du kannst nicht für dich selbst stimmen."
+  ],
+  "You voted for {0}. You can change your vote until it closes.": [
+    "صوّتَّ لـ{0}. يمكنك تغيير صوتك حتى إغلاق التصويت.",
+    "Du hast für {0} gestimmt. Bis zum Ende kannst du deine Stimme ändern."
+  ],
+  "Your time ({name})": [
+    "بتوقيتك ({name})",
+    "Deine Zeit ({name})"
+  ],
+  "Your turn: ban a map.": [
+    "دورك: احظر خريطة.",
+    "Du bist dran: Banne eine Map."
+  ],
+  "Your turn: pick the map for game {0}.": [
+    "دورك: اختر خريطة المباراة {0}.",
+    "Du bist dran: Wähle die Map für Spiel {0}."
+  ],
+  "Your vote": [
+    "صوتك",
+    "Deine Stimme"
+  ],
+  "The commentary room is full. Try again in a moment.": [
+    "غرفة التعليق ممتلئة. حاول مجددًا بعد قليل.",
+    "Der Kommentarraum ist voll. Versuch es gleich noch einmal."
   ]
 }

@@ -17738,9 +17738,10 @@ msgstr "قفل الخيط: لا يكتب فيه إلا المشرفون"
 msgid "Locked"
 msgstr "مقفل"
 
-#: components/app/interface/settings/ServerSettings.tsx
-#~ msgid "Log"
-#~ msgstr "السجل"
+#: src/interface/tournaments/Organiser.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Log"
+msgstr "السجل"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Log audit history"
@@ -43394,3 +43395,2010 @@ msgstr "أُرسل طلبك. ستصلك رسالة حين يُبتّ فيه."
 #: components/modal/modals/MyApplications.tsx
 msgid "Your application was withdrawn."
 msgstr "سُحب طلبك."
+
+#. placeholder {0}: line().live_now
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# live now} other {# live now}}"
+msgstr "{0, plural, zero {لا شيء مباشر الآن} one {واحدة مباشرة الآن} two {اثنتان مباشرتان الآن} few {# مباشرة الآن} many {# مباشرة الآن} other {# مباشرة الآن}}"
+
+#. placeholder {0}: line().open_registration
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# open for sign-up} other {# open for sign-up}}"
+msgstr "{0, plural, zero {لا تسجيل مفتوح} one {واحدة تقبل التسجيل} two {اثنتان تقبلان التسجيل} few {# تقبل التسجيل} many {# تقبل التسجيل} other {# تقبل التسجيل}}"
+
+#. placeholder {0}: line().starting_today
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# starts today} other {# start today}}"
+msgstr "{0, plural, zero {لا شيء يبدأ اليوم} one {واحدة تبدأ اليوم} two {اثنتان تبدآن اليوم} few {# تبدأ اليوم} many {# تبدأ اليوم} other {# تبدأ اليوم}}"
+
+#. placeholder {0}: open().length
+#: src/interface/tournaments/TournamentsLink.tsx
+msgid "{0, plural, one {# tournament coming up or live} other {# tournaments coming up or live}}"
+msgstr "{0, plural, zero {لا بطولات قادمة أو جارية} one {بطولة واحدة قادمة أو جارية} two {بطولتان قادمتان أو جاريتان} few {# بطولات قادمة أو جارية} many {# بطولة قادمة أو جارية} other {# بطولة قادمة أو جارية}}"
+
+#. placeholder {0}: count()
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "{0, plural, one {# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.} other {# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone.}}"
+msgstr "{0, plural, one {ما زالت بطولة واحدة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} two {ما زالت بطولتان جاريتين في هذا السيرفر. ستُلغيان ويُبلَّغ لاعبوهما. لا يمكن التراجع عن ذلك.} few {ما زالت # بطولات جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} many {ما زالت # بطولة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} other {ما زالت # بطولة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.}}"
+
+#. placeholder {0}: side("a").name
+#. placeholder {1}: side("b").name
+#. placeholder {2}: labels.matchStatus(props.match.status)
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} against {1}: {2}"
+msgstr "{0} ضد {1}: {2}"
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} disputed"
+msgstr "{0} في نزاع"
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Good luck to everyone!"
+msgstr "بدأت {0}. بالتوفيق للجميع!"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} minutes before the start"
+msgstr "قبل البداية بـ{0} دقيقة"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1} matches played"
+msgstr "لُعبت {0} من {1} مباراة"
+
+#. placeholder {0}: labels.number(taken)
+#. placeholder {1}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} places"
+msgstr "{0} من {1} مقعدًا"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1} players"
+msgstr "{0} من {1} لاعبين"
+
+#. placeholder {0}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} places"
+msgstr "{0} مقعدًا"
+
+#. placeholder {0}: labels.number(waiting())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} waiting"
+msgstr "{0} بالانتظار"
+
+#. placeholder {0}: labels.number(listeners().top!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} with Level 3."
+msgstr "{0} مع المستوى 3."
+
+#. placeholder {0}: props.name(result().winner)
+#. placeholder {1}: Math.max(result().score_a, result().score_b)
+#. placeholder {2}: Math.min(result().score_a, result().score_b)
+#: src/interface/tournaments/MatchView.tsx
+msgid "{0} won {1}–{2}."
+msgstr "فاز {0} بنتيجة {1}–{2}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n} minutes"
+msgstr "{n} دقيقة"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: difference"
+msgid "+/−"
+msgstr "+/−"
+
+#. placeholder {0}: system()!.winner_name
+#. placeholder {1}: system()!.loser_name
+#. placeholder {2}: system()!.score_winner
+#. placeholder {3}: system()!.score_loser
+#. placeholder {4}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> beat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4}."
+msgstr "فاز <0>{0}</0> على <1>{1}</1> <2><3>{2}–{3}</3></2> في {4}."
+
+#. placeholder {0}: team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> invited you to their team."
+msgstr "دعاك <0>{0}</0> إلى فريقه."
+
+#. placeholder {0}: system()!.champion_name
+#. placeholder {1}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> won {1}. Congratulations!"
+msgstr "فاز <0>{0}</0> بـ{1}. مبارك!"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "0 lets every account in. Keeps out new throwaway accounts."
+msgstr "0 يقبل كل الحسابات. يمنع الحسابات الجديدة المؤقتة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "0 to 3650 days."
+msgstr "من 0 إلى 3650 يومًا."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "1 means solo: everyone plays for themselves."
+msgstr "1 يعني فرديًا: كل لاعب يلعب لنفسه."
+
+#: src/interface/tournaments/labels.tsx
+msgid "1 to 4 go on from each group."
+msgstr "يتأهل من 1 إلى 4 من كل مجموعة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 32 groups."
+msgstr "من 2 إلى 32 مجموعة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "5 to 60 minutes."
+msgstr "من 5 إلى 60 دقيقة."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "A draft: only organisers see it until registration opens."
+msgstr "مسودة: لا يراها إلا المنظِّمون حتى يُفتح التسجيل."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A label for Discover; nobody is kept out by it."
+msgstr "وسم للظهور في «اكتشف»؛ لا يُمنع أحد بسببه."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "a match"
+msgstr "مباراة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A match has a winner: the scores can't be level."
+msgstr "للمباراة فائز: لا يمكن أن تتعادل النتيجتان."
+
+#. placeholder {0}: clock(noShowLeft()!)
+#: src/interface/tournaments/MatchView.tsx
+msgid "A side not ready in {0} loses by no-show."
+msgstr "الطرف غير الجاهز خلال {0} يخسر لعدم الحضور."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A side not ready this long after its match is ready loses the match."
+msgstr "الطرف الذي لا يكون جاهزًا بعد هذه المدة من جاهزية مباراته يخسرها."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A stream address starts with https://"
+msgstr "يبدأ رابط البث بـ https://"
+
+#: src/interface/tournaments/labels.tsx
+msgid "A team has 1 to 10 players."
+msgstr "يضم الفريق من 1 إلى 10 لاعبين."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has its champion."
+msgstr "لبطولةٍ بطلٌ جديد."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has news."
+msgstr "لدى بطولةٍ أخبار جديدة."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has started."
+msgstr "بدأت بطولة."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A voice room where commentators talk over the matches. Everyone else listens without a microphone and reacts in the room's chat."
+msgstr "غرفة صوتية يعلّق فيها المعلّقون على المباريات. يستمع الباقون دون ميكروفون ويتفاعلون في دردشة الغرفة."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Account at least this many days old"
+msgstr "عمر الحساب بالأيام على الأقل"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Add screenshots"
+msgstr "أضف لقطات شاشة"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "All regions"
+msgstr "كل المناطق"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "All tournaments"
+msgstr "كل البطولات"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "An organiser approves each entry."
+msgstr "يوافق منظِّم على كل مشاركة."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Any tournament still going in this server is cancelled. This can't be undone."
+msgstr "ستُلغى كل بطولة ما زالت جارية في هذا السيرفر. لا يمكن التراجع عن ذلك."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Anyone on Zrzur can find it in Discover → Tournaments."
+msgstr "يمكن لأي شخص في زرزور إيجادها في «اكتشف» ← البطولات."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Approve each entry"
+msgstr "الموافقة على كل مشاركة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "approved an entry"
+msgstr "وافق على مشاركة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Automatic match rooms (a private text and voice channel for every match) come with level 3."
+msgstr "غرف المباريات التلقائية (قناة نصية وصوتية خاصة لكل مباراة) تأتي مع المستوى 3."
+
+#. placeholder {0}: props.match.best_of
+#. placeholder {0}: value().best_of.default
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Best of {0}"
+msgstr "الأفضل من {0}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Best of {n}"
+msgstr "الأفضل من {n}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Between 2 and 1024 places."
+msgstr "بين 2 و1024 مقعدًا."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Both sides agreed"
+msgstr "اتفق الطرفان"
+
+#: components/i18n/errors.tsx
+msgid "Bots can't take part in tournaments."
+msgstr "لا يمكن للبوتات المشاركة في البطولات."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Bracket"
+msgstr "الشجرة"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Bye"
+msgstr "تأهل تلقائي"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancel the tournament"
+msgstr "ألغِ البطولة"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Cancelled"
+msgstr "أُلغيت"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "cancelled the tournament"
+msgstr "ألغى البطولة"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Captain"
+msgstr "القائد"
+
+#. placeholder {0}: champion()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Champion: <0>{0}</0>"
+msgstr "البطل: <0>{0}</0>"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change the result as referee"
+msgstr "غيّر النتيجة بصفتك حكمًا"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change your report"
+msgstr "غيّر نتيجتك المُبلَّغة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the referees"
+msgstr "غيّر الحكام"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the seeding"
+msgstr "غيّر التصنيف"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check in"
+msgstr "أكّد حضورك"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Check-in"
+msgstr "تأكيد الحضور"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Check-in is off, or 5 to 180 minutes."
+msgstr "تأكيد الحضور مُطفأ، أو من 5 إلى 180 دقيقة."
+
+#. placeholder {0}: clock(window()!.opens - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in {0}."
+msgstr "يُفتح تأكيد الحضور بعد {0}."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Checked in"
+msgstr "أكّد حضوره"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Choose a game picture"
+msgstr "اختر صورة للعبة"
+
+#. placeholder {0}: clock(window()!.closes - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Closes in {0}"
+msgstr "يُغلق بعد {0}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Comment on this match"
+msgstr "علّق على هذه المباراة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentary room"
+msgstr "غرفة التعليق"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators"
+msgstr "المعلّقون"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators at this server's level: up to {maxVoices}."
+msgstr "المعلّقون في مستوى هذا السيرفر: حتى {maxVoices}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators can share their screen to show the game."
+msgstr "يمكن للمعلّقين مشاركة شاشتهم لعرض اللعب."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Create as draft"
+msgstr "أنشئها مسودة"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Create team and register"
+msgstr "أنشئ الفريق وسجّل"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Create, edit, seed and run tournaments, and approve or turn away players"
+msgstr "إنشاء البطولات وتعديلها وتصنيفها وإدارتها، وقبول اللاعبين أو رفضهم"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "created the tournament"
+msgstr "أنشأ البطولة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Dates"
+msgstr "المواعيد"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Decide as referee"
+msgstr "قرّر بصفتك حكمًا"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "decided a no-show"
+msgstr "قرّر عدم الحضور"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Default referees"
+msgstr "الحكام الافتراضيون"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Defaults for new tournaments"
+msgstr "الإعدادات الافتراضية للبطولات الجديدة"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disputed"
+msgstr "في نزاع"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disqualification"
+msgstr "استبعاد"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Disqualified"
+msgstr "مُستبعَد"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Disqualified"
+msgstr "مُستبعَد"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "disqualified an entry"
+msgstr "استبعد مشاركة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify"
+msgstr "استبعد"
+
+#. placeholder {0}: entry.name
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify {0}"
+msgstr "استبعد {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Done"
+msgstr "انتهت"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Double elimination"
+msgstr "إقصاء مزدوج"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Draft"
+msgstr "مسودة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. a champion role and a shout-out"
+msgstr "مثلًا: رتبة البطل وإشادة علنية"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Each step also happens by itself at its time. Take it now by hand if you need to."
+msgstr "كل خطوة تحدث تلقائيًا في وقتها. نفّذها يدويًا الآن إن احتجت."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Edit tournament"
+msgstr "عدّل البطولة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "edited the tournament"
+msgstr "عدّل البطولة"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Egypt"
+msgstr "مصر"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Eliminated"
+msgstr "خرج"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Entries"
+msgstr "المشاركات"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Entries wait until an organiser approves them."
+msgstr "تنتظر المشاركات حتى يوافق عليها منظِّم."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Every group needs at least two places."
+msgstr "تحتاج كل مجموعة إلى مقعدين على الأقل."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Every new tournament starts with these; organisers can change them for each tournament."
+msgstr "تبدأ كل بطولة جديدة بهذه الإعدادات؛ ويمكن للمنظِّمين تغييرها لكل بطولة."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Every region"
+msgstr "كل المناطق"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Everyone plays everyone; the table decides."
+msgstr "يلعب الجميع ضد الجميع؛ والترتيب يحسم."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Everyone registered gets it."
+msgstr "يحصل عليها كل المسجَّلين."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament round"
+msgid "Final"
+msgstr "النهائي"
+
+#. placeholder {0}: value().best_of.final
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "final best of {0}"
+msgstr "النهائي: الأفضل من {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Finish the tournament"
+msgstr "أنهِ البطولة"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament list"
+msgid "Finished"
+msgstr "المنتهية"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Finished"
+msgstr "انتهت"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "finished the tournament"
+msgstr "أنهى البطولة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Game picture"
+msgstr "صورة اللعبة"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Give a role Manage tournaments"
+msgstr "امنح رتبةً صلاحية إدارة البطولات"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Give the tournament a name."
+msgstr "أعطِ البطولة اسمًا."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Go on from each group"
+msgstr "المتأهلون من كل مجموعة"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Grand final"
+msgstr "النهائي الكبير"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Group {letter}"
+msgstr "المجموعة {letter}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups"
+msgstr "المجموعات"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups play a league; the best of each go on to a knockout."
+msgstr "تلعب المجموعات دوريًا؛ ويتأهل أفضلها إلى الإقصاء."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Groups, then knockout"
+msgstr "مجموعات ثم إقصاء"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Gulf"
+msgstr "الخليج"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "In this server"
+msgstr "في هذا السيرفر"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Invite a player"
+msgstr "ادعُ لاعبًا"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "It stays a draft, seen by organisers only, until you open registration or its opening time comes."
+msgstr "تبقى مسودة لا يراها إلا المنظِّمون حتى تفتح التسجيل أو يحين موعد فتحه."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Join the team"
+msgstr "انضم إلى الفريق"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: lost"
+msgid "L"
+msgstr "خ"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League"
+msgstr "الدوري"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League (round robin)"
+msgstr "دوري (الكل ضد الكل)"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Leave the team"
+msgstr "غادر الفريق"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Levant"
+msgstr "بلاد الشام"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Like the other matches"
+msgstr "مثل باقي المباريات"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "List new tournaments on Discover"
+msgstr "اعرض البطولات الجديدة في «اكتشف»"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "List on Discover"
+msgstr "اعرضها في «اكتشف»"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Listed on Discover. A place in Discover's featured row comes with level 3."
+msgstr "معروضة في «اكتشف». مكان في صف المختارات يأتي مع المستوى 3."
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Listening"
+msgstr "تستمع"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament status"
+msgid "Live"
+msgstr "مباشر"
+
+#: src/interface/tournaments/Commentary.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Live commentary"
+msgstr "تعليق مباشر"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Lose once and you are out. Top seeds meet late."
+msgstr "تخسر مرة فتخرج. يلتقي المصنَّفون الأوائل متأخرين."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Losers' bracket"
+msgstr "شجرة الخاسرين"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Lost"
+msgstr "خسر"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Maghreb"
+msgstr "المغرب العربي"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage tournaments"
+msgstr "إدارة البطولات"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Match"
+msgstr "المباراة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match chat"
+msgstr "دردشة المباراة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match voice"
+msgstr "صوت المباراة"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Matches"
+msgstr "المباريات"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Members only"
+msgstr "للأعضاء فقط"
+
+#. placeholder {0}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "More games than a best of {0} has."
+msgstr "ألعاب أكثر مما يتسع له «الأفضل من {0}»."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "moved an entry up from the waitlist"
+msgstr "رفع مشاركة من قائمة الانتظار"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Name one or two commentators."
+msgstr "سمِّ معلّقًا أو اثنين."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Neither side showed up in time."
+msgstr "لم يحضر أي من الطرفين في الوقت."
+
+#: src/interface/tournaments/TournamentForm.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "New tournament"
+msgstr "بطولة جديدة"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No announcements"
+msgstr "دون إعلانات"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No check-in"
+msgstr "دون تأكيد حضور"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No finished tournaments yet."
+msgstr "لا بطولات منتهية بعد."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No public tournaments right now."
+msgstr "لا بطولات عامة حاليًا."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No role"
+msgstr "دون رتبة"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournament is being played right now."
+msgstr "لا تُلعب أي بطولة الآن."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No tournament matches these filters."
+msgstr "لا بطولة تطابق هذه التصفية."
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournaments coming up."
+msgstr "لا بطولات قادمة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "No-show"
+msgstr "عدم حضور"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No-show after"
+msgstr "عدم الحضور بعد"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Not over yet"
+msgstr "لم تنتهِ بعد"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Not ready yet"
+msgstr "لم يجهز بعد"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Nothing has been decided yet."
+msgstr "لم يُحسم شيء بعد."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "On the waitlist"
+msgstr "في قائمة الانتظار"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Only members of this server can register."
+msgstr "التسجيل لأعضاء هذا السيرفر فقط."
+
+#: components/i18n/errors.tsx
+msgid "Only members of this server can take part."
+msgstr "المشاركة لأعضاء هذا السيرفر فقط."
+
+#: components/i18n/errors.tsx
+msgid "Only the team's captain can do this."
+msgstr "لا يستطيع ذلك إلا قائد الفريق."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open check-in"
+msgstr "افتح تأكيد الحضور"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open registration"
+msgstr "افتح التسجيل"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened check-in"
+msgstr "فتح تأكيد الحضور"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened registration"
+msgstr "فتح التسجيل"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n} minutes before the start"
+msgstr "يُفتح قبل البداية بـ{n} دقيقة"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Opens the roles; turn on Manage tournaments for a role."
+msgstr "يفتح الرتب؛ فعّل «إدارة البطولات» لرتبة."
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: played"
+msgid "P"
+msgstr "ل"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Participant"
+msgstr "المشارك"
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "Paused until Level 3: what you saved here is kept and works again once the server is at Level 3."
+msgstr "موقوف حتى المستوى 3: ما حفظته هنا محفوظ ويعمل مجددًا حين يصل السيرفر إلى المستوى 3."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Places"
+msgstr "المقاعد"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Play starts"
+msgstr "بداية اللعب"
+
+#. placeholder {0}: clock(startsIn())
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Play starts in {0}."
+msgstr "يبدأ اللعب بعد {0}."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Played"
+msgstr "لُعبت"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players per entry"
+msgstr "اللاعبون في كل مشاركة"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Playing"
+msgstr "تُلعب"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "pointed the commentary at a match"
+msgstr "وجّه التعليق إلى مباراة"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Prize"
+msgstr "الجائزة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prize (optional)"
+msgstr "الجائزة (اختيارية)"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
+msgstr "الجوائز نص فقط. لا رسوم اشتراك ولا رهانات ولا جوائز مالية في بطولات زرزور."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members."
+msgstr "تظهر البطولات العامة في «اكتشف» ← البطولات لكل من في زرزور مع اسم هذا السيرفر. ولا يرى غيرها إلا أعضاؤه."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Quarter-finals"
+msgstr "ربع النهائي"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Ready"
+msgstr "جاهزة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Reason (shown to them and in the log)"
+msgstr "السبب (يظهر لهم وفي السجل)"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees"
+msgstr "الحكام"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees saved."
+msgstr "حُفظ الحكام."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason that is logged."
+msgstr "يفصل الحكام في النزاعات ويحددون النتائج ويمكنهم الاستبعاد، دائمًا مع سبب يُسجَّل."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason. Organisers can always do the same."
+msgstr "يفصل الحكام في النزاعات ويحددون النتائج ويمكنهم الاستبعاد، دائمًا مع سبب. ويستطيع المنظِّمون ذلك دائمًا أيضًا."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register"
+msgstr "سجّل"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Registered"
+msgstr "مسجَّل"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Registration"
+msgstr "التسجيل"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration closes"
+msgstr "يُغلق التسجيل"
+
+#. placeholder {0}: labels.when(props.tournament.registration_closes_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration closes {0}."
+msgstr "يُغلق التسجيل {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration for a tournament is open."
+msgstr "التسجيل في بطولة مفتوح."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration has to close after it opens."
+msgstr "يجب أن يُغلق التسجيل بعد فتحه."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration is closed."
+msgstr "التسجيل مغلق."
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration is open for {0}. Sign up now!"
+msgstr "التسجيل مفتوح في {0}. سجّل الآن!"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration open"
+msgstr "التسجيل مفتوح"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opening, the start, results and the champion are posted here."
+msgstr "يُنشر هنا فتح التسجيل والبداية والنتائج والبطل."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opens"
+msgstr "يُفتح التسجيل"
+
+#. placeholder {0}: labels.when(props.tournament.registration_opens_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration opens {0}."
+msgstr "يُفتح التسجيل {0}."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "rejected an entry"
+msgstr "رفض مشاركة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Remove stream"
+msgstr "أزل البث"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Report the score"
+msgstr "أبلغ عن النتيجة"
+
+#. placeholder {0}: value.score_a
+#. placeholder {1}: value.score_b
+#: src/interface/tournaments/MatchView.tsx
+msgid "reported {0}–{1}"
+msgstr "أبلغ {0}–{1}"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for participants"
+msgstr "رتبة المشاركين"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for the champion"
+msgstr "رتبة البطل"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Roles with Manage tournaments create, edit, seed and run tournaments. Admins have it already."
+msgstr "الرتب التي لديها «إدارة البطولات» تنشئ البطولات وتعدّلها وتصنّفها وتديرها. يملكها المشرفون أصلًا."
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Room full"
+msgstr "الغرفة ممتلئة"
+
+#. placeholder {0}: props.match.round
+#: src/interface/tournaments/MatchView.tsx
+msgid "Round {0}"
+msgstr "الجولة {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Round {number}"
+msgstr "الجولة {number}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Rules and prize"
+msgstr "القواعد والجائزة"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone."
+msgstr "أدِر بطولات إقصاء ودوريات بالتسجيل وتأكيد الحضور والنتائج والبطل. يظهر صف «البطولات» للجميع."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run the tournament"
+msgstr "أدِر البطولة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save referees"
+msgstr "احفظ الحكام"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save seeding"
+msgstr "احفظ التصنيف"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Save stream"
+msgstr "احفظ البث"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Say which game is played."
+msgstr "حدّد اللعبة التي تُلعب."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Say why, for the log."
+msgstr "اذكر السبب للسجل."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Score difference"
+msgstr "فارق النقاط"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores are whole numbers, 0 or more."
+msgstr "النتائج أعداد صحيحة، 0 أو أكثر."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores go up to {MAX_SCORE}."
+msgstr "تصل النتائج حتى {MAX_SCORE}."
+
+#. placeholder {0}: index() + 1
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshot {0}"
+msgstr "لقطة الشاشة {0}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshots (optional)"
+msgstr "لقطات شاشة (اختيارية)"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Search by game"
+msgstr "ابحث حسب اللعبة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seed"
+msgstr "التصنيف"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding"
+msgstr "التصنيف"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding order"
+msgstr "ترتيب التصنيف"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding saved."
+msgstr "حُفظ التصنيف."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeds are drawn at random when it starts, unless you save an order here. The strongest go first: top seeds meet late."
+msgstr "يُسحب التصنيف عشوائيًا عند البداية ما لم تحفظ ترتيبًا هنا. الأقوى أولًا: يلتقي المصنَّفون الأوائل متأخرين."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Semi-finals"
+msgstr "نصف النهائي"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match result"
+msgstr "حدّد نتيجة مباراة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match stream"
+msgstr "حدّد بث مباراة"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Set by a referee"
+msgstr "حدّدها حكم"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Set one up: registration, check-in, the bracket and the match rooms all run here."
+msgstr "أنشئ واحدة: التسجيل وتأكيد الحضور والشجرة وغرف المباريات كلها تجري هنا."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Set the result"
+msgstr "حدّد النتيجة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Settings, maps, how to report a score, what counts as a no-show…"
+msgstr "الإعدادات، الخرائط، طريقة الإبلاغ عن النتيجة، ما يُعدّ غيابًا…"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show more ({0} left)"
+msgstr "اعرض المزيد (بقي {0})"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Single elimination"
+msgstr "إقصاء مباشر"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Solo"
+msgstr "فردي"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Some fields need a look before it can be saved."
+msgstr "بعض الحقول تحتاج مراجعة قبل الحفظ."
+
+#: components/i18n/errors.tsx
+msgid "Some matches are not decided yet."
+msgstr "بعض المباريات لم تُحسم بعد."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Start the tournament"
+msgstr "ابدأ البطولة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "started the tournament"
+msgstr "بدأ البطولة"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket."
+msgstr "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويسحب الشجرة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream"
+msgstr "البث"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream address"
+msgstr "رابط البث"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Switching tournaments on, and what new ones start with."
+msgstr "تشغيل البطولات، وما تبدأ به البطولات الجديدة."
+
+#. placeholder {0}: props.tournament.team_size
+#. placeholder {0}: value().team_size
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Teams of {0}"
+msgstr "فرق من {0}"
+
+#. placeholder {0}: draft().teamSize
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Teams of {0}: a captain registers and invites the others."
+msgstr "فرق من {0}: يسجّل القائد ويدعو الباقين."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The bracket is drawn when the tournament starts."
+msgstr "تُسحب الشجرة عند بدء البطولة."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The final"
+msgstr "النهائي"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The game's name can be 48 characters at most."
+msgstr "اسم اللعبة 48 حرفًا على الأكثر."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The grand final decided the champion."
+msgstr "حسم النهائي الكبير البطل."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The groups are drawn when the tournament starts."
+msgstr "تُسحب المجموعات عند بدء البطولة."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "The matches are drawn when the tournament starts."
+msgstr "تُسحب المباريات عند بدء البطولة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The name can be 64 characters at most."
+msgstr "الاسم 64 حرفًا على الأكثر."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The prize can be 200 characters at most."
+msgstr "الجائزة 200 حرف على الأكثر."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports don't match. A referee looks at both and decides."
+msgstr "النتيجتان المُبلَّغتان غير متطابقتين. ينظر حكم في الاثنتين ويقرّر."
+
+#. placeholder {0}: labels.number(listeners().max!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0} listeners."
+msgstr "تتسع الغرفة لـ{0} مستمع."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The rules can be 4000 characters at most."
+msgstr "القواعد 4000 حرف على الأكثر."
+
+#: components/i18n/errors.tsx
+msgid "The team doesn't have all its players yet."
+msgstr "لم يكتمل لاعبو الفريق بعد."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "The team gets its place once it is complete."
+msgstr "يحصل الفريق على مقعده حين يكتمل."
+
+#. placeholder {0}: advance()
+#: src/interface/tournaments/Bracket.tsx
+msgid "The top {0} of each group go on to the knockout."
+msgstr "يتأهل أول {0} من كل مجموعة إلى الإقصاء."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament"
+msgstr "البطولة"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The tournament can't start before registration closes."
+msgstr "لا يمكن أن تبدأ البطولة قبل إغلاق التسجيل."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament is under way: its dates, size and format stay as they are."
+msgstr "البطولة جارية: تبقى مواعيدها وحجمها ونظامها كما هي."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "The winner gets it when the tournament ends."
+msgstr "يحصل عليها الفائز عند انتهاء البطولة."
+
+#. placeholder {0}: Math.floor(props.match.best_of / 2) + 1
+#. placeholder {1}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner needs {0} wins in a best of {1}."
+msgstr "يحتاج الفائز إلى {0} انتصارات في «الأفضل من {1}»."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner's score is lower than the other side's."
+msgstr "نتيجة الفائز أقل من نتيجة الطرف الآخر."
+
+#: components/i18n/errors.tsx
+msgid "There aren't enough participants to start."
+msgstr "لا يوجد مشاركون كافون للبدء."
+
+#: components/i18n/errors.tsx
+msgid "This can't be done at this stage of the tournament."
+msgstr "لا يمكن ذلك في هذه المرحلة من البطولة."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This format needs a server at level 3."
+msgstr "هذا النظام يحتاج سيرفرًا في المستوى 3."
+
+#: components/i18n/errors.tsx
+msgid "This invitation is no longer open."
+msgstr "هذه الدعوة لم تعد مفتوحة."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This match is not part of the tournament."
+msgstr "هذه المباراة ليست جزءًا من البطولة."
+
+#: components/i18n/errors.tsx
+msgid "This needs a server at level {level}. Supercharge the server with Wings to unlock it."
+msgstr "يحتاج هذا سيرفرًا في المستوى {level}. ادعم السيرفر بالريش لفتحه."
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "This needs a server at Level 3."
+msgstr "يحتاج هذا سيرفرًا في المستوى 3."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
+msgstr "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا."
+
+#: components/i18n/errors.tsx
+msgid "This server has as many tournaments as it can run at once. Finish or cancel one first."
+msgstr "لدى هذا السيرفر أقصى عدد من البطولات يمكنه إدارته معًا. أنهِ واحدة أو ألغِها أولًا."
+
+#. placeholder {0}: perks().tournaments_active
+#: src/interface/tournaments/TournamentList.tsx
+msgid "This server is running as many tournaments as its level allows ({0}). Finish or cancel one to start another."
+msgstr "يدير هذا السيرفر أقصى عدد من البطولات يسمح به مستواه ({0}). أنهِ واحدة أو ألغِها لتبدأ غيرها."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows teams of up to {maxTeam}."
+msgstr "يسمح مستوى هذا السيرفر بفرق حتى {maxTeam}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces} places."
+msgstr "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was cancelled."
+msgstr "أُلغيت هذه البطولة."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was deleted."
+msgstr "حُذفت هذه البطولة."
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "To be decided"
+msgstr "لم يُحدَّد بعد"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Tournaments and trophies"
+msgstr "البطولات والكؤوس"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments are switched off on this Zrzur server for everyone."
+msgstr "البطولات مُطفأة للجميع في نسخة زرزور هذه."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/TournamentsPage.tsx
+msgid "Tournaments are turned off in this server."
+msgstr "البطولات مُطفأة في هذا السيرفر."
+
+#: src/interface/tournaments/parts.tsx
+msgid "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments."
+msgstr "البطولات مُطفأة في هذا السيرفر. يمكن لمن يدير السيرفر تشغيلها من إعدادات السيرفر ← البطولات."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments in this server"
+msgstr "البطولات في هذا السيرفر"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off and cancel"
+msgstr "أطفئ وألغِ"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off tournaments?"
+msgstr "إطفاء البطولات؟"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turning tournaments off hides the Tournaments row and cancels tournaments still going; finished ones and trophies stay."
+msgstr "إطفاء البطولات يُخفي صف «البطولات» ويلغي البطولات الجارية؛ وتبقى المنتهية والكؤوس."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Two losses to go out: winners' and losers' brackets, then a grand final."
+msgstr "خسارتان للخروج: شجرة الفائزين وشجرة الخاسرين، ثم نهائي كبير."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Unknown entry"
+msgstr "مشاركة غير معروفة"
+
+#. placeholder {0}: number(props.max!)
+#. placeholder {1}: number(props.top!)
+#: src/interface/tournaments/parts.tsx
+msgid "Up to {0}; {1} with Level 3"
+msgstr "حتى {0}؛ و{1} مع المستوى 3"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Up to {MAX_EVIDENCE}. They help a referee if the reports differ."
+msgstr "حتى {MAX_EVIDENCE}. تساعد الحكم إن اختلفت النتائج المُبلَّغة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgctxt "tournament match"
+msgid "vs"
+msgstr "ضد"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: won"
+msgid "W"
+msgstr "ف"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Waiting"
+msgstr "بالانتظار"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "Waiting for approval ({0})"
+msgstr "بانتظار الموافقة ({0})"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Waiting for the other side's report. The same score from both decides the match."
+msgstr "بانتظار إبلاغ الطرف الآخر. تطابق النتيجة من الطرفين يحسم المباراة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Watch the stream"
+msgstr "شاهد البث"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "We're ready"
+msgstr "نحن جاهزون"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "When it is full, new entries join the waitlist."
+msgstr "حين تمتلئ، تنضم المشاركات الجديدة إلى قائمة الانتظار."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Which entries"
+msgstr "أي المشاركات"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Which tournaments"
+msgstr "أي البطولات"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who can take part"
+msgstr "من يستطيع المشاركة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who hasn't checked in when play starts loses their place to the waitlist."
+msgstr "من لم يؤكد حضوره عند بدء اللعب يفقد مقعده لقائمة الانتظار."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Who organises"
+msgstr "من ينظّم"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Winner"
+msgstr "الفائز"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Winners' bracket"
+msgstr "شجرة الفائزين"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the team"
+msgstr "اسحب الفريق"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Withdrawn"
+msgstr "انسحب"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Won"
+msgstr "فاز"
+
+#: components/i18n/errors.tsx
+msgid "You can't take part in this tournament."
+msgstr "لا يمكنك المشاركة في هذه البطولة."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "You need the Manage tournaments permission to create or edit tournaments."
+msgstr "تحتاج إلى صلاحية «إدارة البطولات» لإنشاء البطولات أو تعديلها."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "You said you're ready. The match starts when both sides are."
+msgstr "أعلنتَ أنك جاهز. تبدأ المباراة حين يجهز الطرفان."
+
+#: components/i18n/errors.tsx
+msgid "You're already in this tournament."
+msgstr "أنت مشارك في هذه البطولة أصلًا."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in. Be ready when play starts."
+msgstr "أكّدتَ حضورك. كن جاهزًا عند بدء اللعب."
+
+#: components/i18n/errors.tsx
+msgid "You're not in this tournament."
+msgstr "لست مشاركًا في هذه البطولة."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're not taking part in this tournament."
+msgstr "لا تشارك في هذه البطولة."
+
+#. placeholder {0}: position()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're number {0} on the waitlist. If a place frees up, you move up by yourself."
+msgstr "أنت رقم {0} في قائمة الانتظار. إن شغر مقعد، تتقدّم تلقائيًا."
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to take part in this tournament."
+msgstr "حسابك جديد جدًا للمشاركة في هذه البطولة."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your captain checks the team in."
+msgstr "يؤكد قائدك حضور الفريق."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your decision ends any dispute and is written in the tournament's log."
+msgstr "قرارك يُنهي أي نزاع ويُكتب في سجل البطولة."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry"
+msgstr "مشاركتك"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry waits for an organiser's approval."
+msgstr "مشاركتك بانتظار موافقة منظِّم."
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Your match in {0} is ready. <0>Open the match</0> and mark yourselves ready."
+msgstr "مباراتك في {0} جاهزة. <0>افتح المباراة</0> وأعلنوا جاهزيتكم."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is disputed: a referee decides."
+msgstr "مباراتك في نزاع: يقرّر حكم."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is ready. Open it to play and report the score."
+msgstr "مباراتك جاهزة. افتحها لتلعب وتبلّغ النتيجة."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your side is there."
+msgstr "مباراتك جاهزة. أعلِن ذلك حين يحضر فريقك."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your next match waits for its other side."
+msgstr "مباراتك التالية بانتظار خصمها."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Your order is used. The strongest go first."
+msgstr "يُعتمد ترتيبك. الأقوى أولًا."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Zrzur (on schedule)"
+msgstr "زرزور (حسب الموعد)"
+
+#. placeholder {0}: question.label
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "{0} (optional)"
+msgstr "{0} (اختياري)"
+
+#. placeholder {0}: labels.number(days())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} days each, players pick the time"
+msgstr "{0} أيام لكل جولة، ويختار اللاعبون الوقت"
+
+#. placeholder {0}: labels.number(veto().maps.length)
+#. placeholder {1}: labels.number(veto().bans)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} maps, {1} bans"
+msgstr "{0} خرائط، {1} حظر"
+
+#. placeholder {0}: labels.number(draft().vetoMaps.length)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} maps. Side A bans first; the sides take turns."
+msgstr "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
+
+#. placeholder {0}: labels.number((props.match.veto ?? []).length)
+#. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} of {1} steps"
+msgstr "{0} من {1} خطوات"
+
+#. placeholder {0}: props.sideName(p().slot)
+#. placeholder {1}: labels.when(p().at, true)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} proposed {1}."
+msgstr "اقترح {0} الموعد {1}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# ban in all} other {# bans in all}}"
+msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
+msgstr "{n, plural, zero {يختار اللاعبون الوقت} one {يختار اللاعبون الوقت، يوم واحد لكل جولة} two {يختار اللاعبون الوقت، يومان لكل جولة} few {يختار اللاعبون الوقت، # أيام لكل جولة} many {يختار اللاعبون الوقت، # يومًا لكل جولة} other {يختار اللاعبون الوقت، # يوم لكل جولة}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 15 maps, each named once, 32 characters at most."
+msgstr "من 2 إلى 15 خريطة، كل منها مرة واحدة، وبحد أقصى 32 حرفًا."
+
+#: src/interface/tournaments/labels.tsx
+msgid "A round lasts 1 to 14 days."
+msgstr "تستمر الجولة من يوم إلى 14 يومًا."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A week after the final, a new edition with the same settings opens by itself."
+msgstr "بعد أسبوع من النهائي تُفتح نسخة جديدة بالإعدادات نفسها تلقائيًا."
+
+#: components/i18n/errors.tsx
+msgid "Accept the rules to register."
+msgstr "اقبل القواعد لتتمكن من التسجيل."
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted {0}"
+msgstr "قُبلت في {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Add a substitute"
+msgstr "إضافة لاعب احتياطي"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar"
+msgstr "إضافة إلى التقويم"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "إضافة إلى التقويم: ملف ‎.ics لتقويم Google أو Outlook أو تقويم Apple"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agree to this time"
+msgstr "الموافقة على هذا الموعد"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agreed"
+msgstr "متفق عليه"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "All at the start, one round after another"
+msgstr "كلها عند البداية، جولة بعد جولة"
+
+#: components/i18n/errors.tsx
+msgid "An answer can be 100 characters at most."
+msgstr "يمكن أن تكون الإجابة 100 حرف كحد أقصى."
+
+#: components/i18n/errors.tsx
+msgid "Answer the required questions to register."
+msgstr "أجب عن الأسئلة المطلوبة لتتمكن من التسجيل."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "As an organiser or referee you set the time for both sides."
+msgstr "بصفتك منظمًا أو حكمًا، تحدد الموعد للطرفين."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Ban {map}"
+msgstr "حظر {map}"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Banned"
+msgstr "محظورة"
+
+#. placeholder {0}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Banned by {0}"
+msgstr "حظرها {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "banned or picked a map"
+msgstr "حظر خريطة أو اختارها"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
+msgstr "يتفق القادة على موعد كل مباراة ضمن أيام جولتها، ويمكن للمنظمين والحكام تحديده."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed a team's substitutes"
+msgstr "غيّر اللاعبين الاحتياطيين لفريق"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the MVP vote"
+msgstr "أغلق التصويت على أفضل لاعب"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Copy the link to the public bracket"
+msgstr "نسخ رابط جدول البطولة العام"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Couldn't copy the link"
+msgstr "تعذّر نسخ الرابط"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "الحاسمة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Ascent, Bind, Haven… or characters"
+msgstr "مثلًا Ascent وBind وHaven… أو شخصيات"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Your in-game name"
+msgstr "مثلًا اسمك داخل اللعبة"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Find a player"
+msgstr "ابحث عن لاعب"
+
+#. placeholder {0}: game()
+#. placeholder {1}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · {1}"
+msgstr "المباراة {0} · {1}"
+
+#. placeholder {0}: game()
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · decider"
+msgstr "المباراة {0} · الحاسمة"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "I have read the rules and accept them."
+msgstr "قرأت القواعد وأقبلها."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "It may have been removed, or it is only for the members of its server."
+msgstr "ربما حُذفت، أو أنها لأعضاء سيرفرها فقط."
+
+#: components/i18n/errors.tsx
+msgid "It's the other side's turn in the veto."
+msgstr "الدور الآن للطرف الآخر في الحظر والاختيار."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "made a new edition"
+msgstr "أنشأ نسخة جديدة"
+
+#: src/interface/tournaments/MatchExtras.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Map veto"
+msgstr "حظر الخرائط واختيارها"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Maps (one per line)"
+msgstr "الخرائط (واحدة في كل سطر)"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Match time"
+msgstr "موعد المباراة"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Match times"
+msgstr "مواعيد المباريات"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "More tournaments"
+msgstr "المزيد من البطولات"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Most valuable player"
+msgstr "أفضل لاعب"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP"
+msgstr "أفضل لاعب"
+
+#. placeholder {0}: trophy.name
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP · {0}"
+msgstr "أفضل لاعب · {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name up to two substitutes. You can swap one in for a player between matches."
+msgstr "سمِّ حتى لاعبَين احتياطيين. يمكنك إدخال أحدهما بدل لاعب بين المباريات."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Next edition"
+msgstr "النسخة التالية"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No bans: pick only"
+msgstr "بلا حظر: اختيار فقط"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "No player by that name."
+msgstr "لا يوجد لاعب بهذا الاسم."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "No time agreed yet."
+msgstr "لم يُتفق على موعد بعد."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open it"
+msgstr "افتحها"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Or propose another time"
+msgstr "أو اقترح موعدًا آخر"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick"
+msgstr "اختيار"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick {map}"
+msgstr "اختيار {map}"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time inside this round's days."
+msgstr "اختر موعدًا ضمن أيام هذه الجولة."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time that hasn't passed yet."
+msgstr "اختر موعدًا لم يمضِ بعد."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Picked"
+msgstr "مختارة"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player out…"
+msgstr "اللاعب الخارج…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player to take out"
+msgstr "اللاعب الذي يخرج"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players accept the rules"
+msgstr "يقبل اللاعبون القواعد"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Players of this tournament vote."
+msgstr "يصوّت لاعبو هذه البطولة."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Previous edition"
+msgstr "النسخة السابقة"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose"
+msgstr "اقتراح"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose a time"
+msgstr "اقترح موعدًا"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
+msgstr "أسئلة يجيب عنها اللاعبون عند التسجيل، مثل الاسم داخل اللعبة أو التصنيف. يرى المنظمون والحكام الإجابات."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registering needs a tick on \"I have read the rules and accept them\"."
+msgstr "يتطلب التسجيل التأشير على «قرأت القواعد وأقبلها»."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Repeats"
+msgstr "التكرار"
+
+#. placeholder {0}: props.match.round
+#. placeholder {1}: labels.when(w().from)
+#. placeholder {2}: labels.when(w().until)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Round {0} is played between {1} and {2}."
+msgstr "تُلعب الجولة {0} بين {1} و{2}."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Rounds"
+msgstr "الجولات"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run again"
+msgstr "تنظيمها مجددًا"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over."
+msgstr "نظّمها مجددًا: مسودة جديدة بالإعدادات والقواعد والأسئلة نفسها. لا تنتقل المشاركات ولا النتائج."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Run it every week"
+msgstr "تنظيمها كل أسبوع"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match time"
+msgstr "حدّد موعد مباراة"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Set the time"
+msgstr "تحديد الموعد"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Sign in and join the server to take part."
+msgstr "سجّل الدخول وانضم إلى السيرفر للمشاركة."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute in…"
+msgstr "الاحتياطي الداخل…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute to bring in"
+msgstr "الاحتياطي الذي يدخل"
+
+#. placeholder {0}: subs().length
+#. placeholder {1}: LIMITS.substitutes
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "الاحتياطيون ({0} من {1})"
+
+#. placeholder {0}: entry .substitutes!.map((sub) => props.userName(sub)) .join(" · ")
+#: src/interface/tournaments/Organiser.tsx
+msgid "Substitutes: {0}"
+msgstr "الاحتياطيون: {0}"
+
+#: components/i18n/errors.tsx
+msgid "Swap players between matches, not while one is being played."
+msgstr "بدّل اللاعبين بين المباريات، لا أثناء مباراة جارية."
+
+#: components/i18n/errors.tsx
+msgid "That map is already gone from the veto."
+msgstr "هذه الخريطة خرجت من الحظر والاختيار بالفعل."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The last map left becomes the decider by itself."
+msgstr "تصبح آخر خريطة متبقية هي الحاسمة تلقائيًا."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The new edition starts"
+msgstr "تبدأ النسخة الجديدة في"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The next edition is already made."
+msgstr "النسخة التالية جاهزة بالفعل."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before."
+msgstr "يُعتمد الموعد عندما يقترح القائد الآخر الموعد نفسه. يُذكَّر الطرفان قبله بـ10 دقائق."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The two captains ban maps in turn, then pick one for each game. The last map left decides."
+msgstr "يحظر القائدان الخرائط بالتناوب، ثم يختاران خريطة لكل مباراة. وآخر خريطة متبقية هي الحاسمة."
+
+#: components/i18n/errors.tsx
+msgid "The veto is already over."
+msgstr "انتهى الحظر والاختيار بالفعل."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over."
+msgstr "انتهى الحظر والاختيار."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over. Maps in play order below."
+msgstr "انتهى الحظر والاختيار. الخرائط بترتيب اللعب أدناه."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto starts when the match is ready."
+msgstr "يبدأ الحظر والاختيار عندما تجهز المباراة."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "The vote is closed."
+msgstr "أُغلق التصويت."
+
+#: components/i18n/errors.tsx
+msgid "They didn't play in this tournament."
+msgstr "لم يلعب في هذه البطولة."
+
+#: components/i18n/errors.tsx
+msgid "They're not a member of this server."
+msgstr "ليس عضوًا في هذا السيرفر."
+
+#: components/i18n/errors.tsx
+msgid "They're not one of the team's substitutes."
+msgstr "ليس من اللاعبين الاحتياطيين للفريق."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "This tournament can't be shown"
+msgstr "تعذّر عرض هذه البطولة"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no map veto."
+msgstr "لا يوجد في هذه البطولة حظر واختيار للخرائط."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Too many bans: after them every game of the longest series still needs a map."
+msgstr "الحظر كثير: بعده يجب أن تبقى خريطة لكل مباراة في أطول سلسلة."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Up to 5 questions, each with a label of 48 characters at most."
+msgstr "حتى 5 أسئلة، كل منها بعنوان لا يتجاوز 48 حرفًا."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Veto before each match"
+msgstr "الحظر والاختيار قبل كل مباراة"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote"
+msgstr "تصويت"
+
+#. placeholder {0}: labels.when(vote()!.closes_at)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote closes {0}"
+msgstr "يُغلق التصويت {0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Voted MVP by the players. It's on their profile."
+msgstr "اختاره اللاعبون أفضل لاعب. يظهر ذلك في ملفه الشخصي."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to ban a map."
+msgstr "بانتظار أن يحظر {name} خريطة."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to pick a map."
+msgstr "بانتظار أن يختار {name} خريطة."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for the other captain to agree."
+msgstr "بانتظار موافقة القائد الآخر."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Write the rules first: players can't accept empty rules."
+msgstr "اكتب القواعد أولًا: لا يمكن للاعبين قبول قواعد فارغة."
+
+#: components/i18n/errors.tsx
+msgid "You can't vote for yourself."
+msgstr "لا يمكنك التصويت لنفسك."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for {0}. You can change your vote until it closes."
+msgstr "صوّتَّ لـ{0}. يمكنك تغيير صوتك حتى إغلاق التصويت."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Your time ({name})"
+msgstr "بتوقيتك ({name})"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: ban a map."
+msgstr "دورك: احظر خريطة."
+
+#. placeholder {0}: series().length + 1
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: pick the map for game {0}."
+msgstr "دورك: اختر خريطة المباراة {0}."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Your vote"
+msgstr "صوتك"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "غرفة التعليق ممتلئة. حاول مجددًا بعد قليل."

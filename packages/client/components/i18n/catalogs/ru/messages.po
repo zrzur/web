@@ -41741,3 +41741,2024 @@ msgstr "Заявка отправлена. Вы получите сообщен�
 #: components/modal/modals/MyApplications.tsx
 msgid "Your application was withdrawn."
 msgstr "Ваша заявка отозвана."
+
+#. placeholder {0}: line().live_now
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# live now} other {# live now}}"
+msgstr "{0, plural, one {# идёт сейчас} few {# идут сейчас} many {# идут сейчас} other {# идут сейчас}}"
+
+#. placeholder {0}: line().open_registration
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# open for sign-up} other {# open for sign-up}}"
+msgstr "{0, plural, one {# открыт для записи} few {# открыты для записи} many {# открыты для записи} other {# открыты для записи}}"
+
+#. placeholder {0}: line().starting_today
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# starts today} other {# start today}}"
+msgstr "{0, plural, one {# начинается сегодня} few {# начинаются сегодня} many {# начинаются сегодня} other {# начинаются сегодня}}"
+
+#. placeholder {0}: open().length
+#: src/interface/tournaments/TournamentsLink.tsx
+msgid "{0, plural, one {# tournament coming up or live} other {# tournaments coming up or live}}"
+msgstr "{0, plural, one {# турнир скоро или идёт} few {# турнира скоро или идут} many {# турниров скоро или идут} other {# турнира скоро или идут}}"
+
+#. placeholder {0}: count()
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "{0, plural, one {# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.} other {# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone.}}"
+msgstr "{0, plural, one {# турнир ещё идёт на этом сервере. Он будет отменён, игроки получат уведомление. Это нельзя отменить.} few {# турнира ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.} many {# турниров ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.} other {# турнира ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.}}"
+
+#. placeholder {0}: question.label
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "{0} (optional)"
+msgstr "{0} (необязательно)"
+
+#. placeholder {0}: side("a").name
+#. placeholder {1}: side("b").name
+#. placeholder {2}: labels.matchStatus(props.match.status)
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} against {1}: {2}"
+msgstr "{0} против {1}: {2}"
+
+#. placeholder {0}: labels.number(days())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} days each, players pick the time"
+msgstr "по {0} дн., время выбирают игроки"
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} disputed"
+msgstr "Спорных: {0}"
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Good luck to everyone!"
+msgstr "{0} начался. Всем удачи!"
+
+#. placeholder {0}: labels.number(veto().maps.length)
+#. placeholder {1}: labels.number(veto().bans)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} maps, {1} bans"
+msgstr "Карт: {0}, банов: {1}"
+
+#. placeholder {0}: labels.number(draft().vetoMaps.length)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} maps. Side A bans first; the sides take turns."
+msgstr "Карт: {0}. Сторона A банит первой, дальше по очереди."
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} minutes before the start"
+msgstr "За {0} мин до начала"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1} matches played"
+msgstr "Сыграно матчей: {0} из {1}"
+
+#. placeholder {0}: labels.number(taken)
+#. placeholder {1}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} places"
+msgstr "Мест: {0} из {1}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1} players"
+msgstr "Игроков: {0} из {1}"
+
+#. placeholder {0}: labels.number((props.match.veto ?? []).length)
+#. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} of {1} steps"
+msgstr "Шаг {0} из {1}"
+
+#. placeholder {0}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} places"
+msgstr "Мест: {0}"
+
+#. placeholder {0}: props.sideName(p().slot)
+#. placeholder {1}: labels.when(p().at, true)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} proposed {1}."
+msgstr "{0} предлагает {1}."
+
+#. placeholder {0}: labels.number(waiting())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} waiting"
+msgstr "Ожидают: {0}"
+
+#. placeholder {0}: labels.number(listeners().top!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} with Level 3."
+msgstr "{0} на уровне 3."
+
+#. placeholder {0}: props.name(result().winner)
+#. placeholder {1}: Math.max(result().score_a, result().score_b)
+#. placeholder {2}: Math.min(result().score_a, result().score_b)
+#: src/interface/tournaments/MatchView.tsx
+msgid "{0} won {1}–{2}."
+msgstr "{0} победил со счётом {1}–{2}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# ban in all} other {# bans in all}}"
+msgstr "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
+msgstr "{n, plural, one {Время выбирают игроки, # день на тур} few {Время выбирают игроки, # дня на тур} many {Время выбирают игроки, # дней на тур} other {Время выбирают игроки, # дня на тур}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n} minutes"
+msgstr "{n} мин"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: difference"
+msgid "+/−"
+msgstr "+/−"
+
+#. placeholder {0}: system()!.winner_name
+#. placeholder {1}: system()!.loser_name
+#. placeholder {2}: system()!.score_winner
+#. placeholder {3}: system()!.score_loser
+#. placeholder {4}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> beat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4}."
+msgstr "<0>{0}</0> победил <1>{1}</1> <2><3>{2}–{3}</3></2> в турнире {4}."
+
+#. placeholder {0}: team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> invited you to their team."
+msgstr "<0>{0}</0> приглашает вас в свою команду."
+
+#. placeholder {0}: system()!.champion_name
+#. placeholder {1}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> won {1}. Congratulations!"
+msgstr "<0>{0}</0> выиграл {1}. Поздравляем!"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "0 lets every account in. Keeps out new throwaway accounts."
+msgstr "0 — пускать все аккаунты. Отсекает новые одноразовые аккаунты."
+
+#: src/interface/tournaments/labels.tsx
+msgid "0 to 3650 days."
+msgstr "От 0 до 3650 дней."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "1 means solo: everyone plays for themselves."
+msgstr "1 — одиночный: каждый играет сам за себя."
+
+#: src/interface/tournaments/labels.tsx
+msgid "1 to 4 go on from each group."
+msgstr "Из каждой группы выходят от 1 до 4."
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 15 maps, each named once, 32 characters at most."
+msgstr "От 2 до 15 карт, каждая один раз, не длиннее 32 символов."
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 32 groups."
+msgstr "От 2 до 32 групп."
+
+#: src/interface/tournaments/labels.tsx
+msgid "5 to 60 minutes."
+msgstr "От 5 до 60 минут."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "A draft: only organisers see it until registration opens."
+msgstr "Черновик: его видят только организаторы, пока не откроется регистрация."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A label for Discover; nobody is kept out by it."
+msgstr "Метка для «Обзора»; никого не ограничивает."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "a match"
+msgstr "матч"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A match has a winner: the scores can't be level."
+msgstr "У матча есть победитель: счёт не может быть равным."
+
+#: src/interface/tournaments/labels.tsx
+msgid "A round lasts 1 to 14 days."
+msgstr "Тур длится от 1 до 14 дней."
+
+#. placeholder {0}: clock(noShowLeft()!)
+#: src/interface/tournaments/MatchView.tsx
+msgid "A side not ready in {0} loses by no-show."
+msgstr "Сторона, не готовая через {0}, проигрывает из-за неявки."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A side not ready this long after its match is ready loses the match."
+msgstr "Сторона, не готовая спустя это время после готовности матча, проигрывает его."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A stream address starts with https://"
+msgstr "Адрес трансляции начинается с https://"
+
+#: src/interface/tournaments/labels.tsx
+msgid "A team has 1 to 10 players."
+msgstr "В команде от 1 до 10 игроков."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has its champion."
+msgstr "У турнира есть чемпион."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has news."
+msgstr "Новости турнира."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has started."
+msgstr "Турнир начался."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A voice room where commentators talk over the matches. Everyone else listens without a microphone and reacts in the room's chat."
+msgstr "Голосовая комната, где комментаторы ведут матчи. Остальные слушают без микрофона и реагируют в чате комнаты."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A week after the final, a new edition with the same settings opens by itself."
+msgstr "Через неделю после финала сам собой открывается новый выпуск с теми же настройками."
+
+#: components/i18n/errors.tsx
+msgid "Accept the rules to register."
+msgstr "Чтобы записаться, примите правила."
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted {0}"
+msgstr "Приняты {0}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Account at least this many days old"
+msgstr "Аккаунту не меньше стольких дней"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Add a substitute"
+msgstr "Добавить запасного"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Add screenshots"
+msgstr "Добавить скриншоты"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar"
+msgstr "Добавить в календарь"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "Добавить в календарь: файл .ics для Google Календаря, Outlook или Календаря Apple"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agree to this time"
+msgstr "Согласиться на это время"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agreed"
+msgstr "Согласовано"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "All at the start, one round after another"
+msgstr "Всё со старта, тур за туром"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "All regions"
+msgstr "Все регионы"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "All tournaments"
+msgstr "Все турниры"
+
+#: components/i18n/errors.tsx
+msgid "An answer can be 100 characters at most."
+msgstr "Ответ — не длиннее 100 символов."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "An organiser approves each entry."
+msgstr "Организатор одобряет каждую заявку."
+
+#: components/i18n/errors.tsx
+msgid "Answer the required questions to register."
+msgstr "Чтобы записаться, ответьте на обязательные вопросы."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Any tournament still going in this server is cancelled. This can't be undone."
+msgstr "Все идущие на этом сервере турниры будут отменены. Это нельзя отменить."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Anyone on Zrzur can find it in Discover → Tournaments."
+msgstr "Любой на Zrzur найдёт его в «Обзоре» → «Турниры»."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Approve each entry"
+msgstr "Одобрять каждую заявку"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "approved an entry"
+msgstr "одобрил заявку"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "As an organiser or referee you set the time for both sides."
+msgstr "Как организатор или судья вы назначаете время для обеих сторон."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Automatic match rooms (a private text and voice channel for every match) come with level 3."
+msgstr "Автоматические комнаты матчей (личный текстовый и голосовой канал для каждого матча) доступны с уровня 3."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Ban {map}"
+msgstr "Забанить {map}"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Banned"
+msgstr "Забанена"
+
+#. placeholder {0}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Banned by {0}"
+msgstr "Забанил(а) {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "banned or picked a map"
+msgstr "забанил(а) или выбрал(а) карту"
+
+#. placeholder {0}: props.match.best_of
+#. placeholder {0}: value().best_of.default
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Best of {0}"
+msgstr "Bo{0}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Best of {n}"
+msgstr "Bo{n}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Between 2 and 1024 places."
+msgstr "От 2 до 1024 мест."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Both sides agreed"
+msgstr "Обе стороны согласны"
+
+#: components/i18n/errors.tsx
+msgid "Bots can't take part in tournaments."
+msgstr "Боты не могут участвовать в турнирах."
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Bracket"
+msgstr "Сетка"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Bye"
+msgstr "Без соперника"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancel the tournament"
+msgstr "Отменить турнир"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Cancelled"
+msgstr "Отменён"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "cancelled the tournament"
+msgstr "отменил турнир"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Captain"
+msgstr "Капитан"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
+msgstr "Капитаны договариваются о времени каждого матча в пределах его тура; организаторы и судьи могут назначить его сами."
+
+#. placeholder {0}: champion()
+#. placeholder {0}: name(id())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Champion: <0>{0}</0>"
+msgstr "Чемпион: <0>{0}</0>"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change the result as referee"
+msgstr "Изменить результат как судья"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change your report"
+msgstr "Изменить свой отчёт"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed a team's substitutes"
+msgstr "изменил(а) запасных команды"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the referees"
+msgstr "изменил судей"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the seeding"
+msgstr "изменил посев"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check in"
+msgstr "Подтвердить участие"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Check-in"
+msgstr "Подтверждение участия"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Check-in is off, or 5 to 180 minutes."
+msgstr "Подтверждение выключено или от 5 до 180 минут."
+
+#. placeholder {0}: clock(window()!.opens - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in {0}."
+msgstr "Подтверждение откроется через {0}."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Checked in"
+msgstr "Участие подтверждено"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Choose a game picture"
+msgstr "Выбрать картинку игры"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the MVP vote"
+msgstr "завершил(а) голосование за MVP"
+
+#. placeholder {0}: clock(window()!.closes - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Closes in {0}"
+msgstr "Закроется через {0}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Comment on this match"
+msgstr "Комментировать этот матч"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentary room"
+msgstr "Комната комментаторов"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators"
+msgstr "Комментаторы"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators at this server's level: up to {maxVoices}."
+msgstr "Комментаторов на уровне этого сервера: до {maxVoices}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators can share their screen to show the game."
+msgstr "Комментаторы могут показывать игру через демонстрацию экрана."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Copy the link to the public bracket"
+msgstr "Скопировать ссылку на публичную сетку"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Couldn't copy the link"
+msgstr "Не удалось скопировать ссылку"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Create as draft"
+msgstr "Создать черновик"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Create team and register"
+msgstr "Создать команду и записаться"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Create, edit, seed and run tournaments, and approve or turn away players"
+msgstr "Создавать, изменять, сеять и проводить турниры, одобрять и отклонять игроков"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "created the tournament"
+msgstr "создал турнир"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Dates"
+msgstr "Даты"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Decide as referee"
+msgstr "Решить как судья"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "decided a no-show"
+msgstr "зафиксировал неявку"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "Решающая"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Default referees"
+msgstr "Судьи по умолчанию"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Defaults for new tournaments"
+msgstr "Настройки новых турниров по умолчанию"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disputed"
+msgstr "Спор"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disqualification"
+msgstr "Дисквалификация"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Disqualified"
+msgstr "Дисквалифицирован"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Disqualified"
+msgstr "Дисквалифицирован"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "disqualified an entry"
+msgstr "дисквалифицировал участника"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify"
+msgstr "Дисквалифицировать"
+
+#. placeholder {0}: entry.name
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify {0}"
+msgstr "Дисквалифицировать {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Done"
+msgstr "Завершён"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Double elimination"
+msgstr "Двойное выбывание"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Draft"
+msgstr "Черновик"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. a champion role and a shout-out"
+msgstr "например, роль чемпиона и упоминание"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Ascent, Bind, Haven… or characters"
+msgstr "например, Ascent, Bind, Haven… или персонажи"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Your in-game name"
+msgstr "например, ваш ник в игре"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Each step also happens by itself at its time. Take it now by hand if you need to."
+msgstr "Каждый шаг выполняется и сам в своё время. При необходимости сделайте его вручную сейчас."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Edit tournament"
+msgstr "Изменить турнир"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "edited the tournament"
+msgstr "изменил турнир"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Egypt"
+msgstr "Египет"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Eliminated"
+msgstr "Выбыл"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Entries"
+msgstr "Заявки"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Entries wait until an organiser approves them."
+msgstr "Заявки ждут одобрения организатора."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Every group needs at least two places."
+msgstr "В каждой группе нужно хотя бы два места."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Every new tournament starts with these; organisers can change them for each tournament."
+msgstr "Каждый новый турнир начинается с этих настроек; организаторы могут менять их для каждого турнира."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Every region"
+msgstr "Любой регион"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Everyone plays everyone; the table decides."
+msgstr "Все играют со всеми; решает таблица."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Everyone registered gets it."
+msgstr "Её получают все записавшиеся."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament round"
+msgid "Final"
+msgstr "Финал"
+
+#. placeholder {0}: value().best_of.final
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "final best of {0}"
+msgstr "финал Bo{0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Find a player"
+msgstr "Найти игрока"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Finish the tournament"
+msgstr "Завершить турнир"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament list"
+msgid "Finished"
+msgstr "Завершённые"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Finished"
+msgstr "Завершён"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "finished the tournament"
+msgstr "завершил турнир"
+
+#. placeholder {0}: game()
+#. placeholder {1}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · {1}"
+msgstr "Игра {0} · {1}"
+
+#. placeholder {0}: game()
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · decider"
+msgstr "Игра {0} · решающая"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Game picture"
+msgstr "Картинка игры"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Give a role Manage tournaments"
+msgstr "Выдать роли «Управление турнирами»"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Give the tournament a name."
+msgstr "Дайте турниру название."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Go on from each group"
+msgstr "Выходят из группы"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Grand final"
+msgstr "Гранд-финал"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Group {letter}"
+msgstr "Группа {letter}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups"
+msgstr "Группы"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups play a league; the best of each go on to a knockout."
+msgstr "Группы играют круговой турнир; лучшие из каждой выходят в плей-офф."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Groups, then knockout"
+msgstr "Группы, затем плей-офф"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Gulf"
+msgstr "Залив"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "I have read the rules and accept them."
+msgstr "Я прочитал(а) правила и принимаю их."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "In this server"
+msgstr "На этом сервере"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Invite a player"
+msgstr "Пригласить игрока"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "It may have been removed, or it is only for the members of its server."
+msgstr "Возможно, его удалили или он только для участников своего сервера."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "It stays a draft, seen by organisers only, until you open registration or its opening time comes."
+msgstr "Он остаётся черновиком, видимым только организаторам, пока вы не откроете регистрацию или не наступит её время."
+
+#: components/i18n/errors.tsx
+msgid "It's the other side's turn in the veto."
+msgstr "Сейчас в вето ход другой стороны."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Join the team"
+msgstr "Вступить в команду"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: lost"
+msgid "L"
+msgstr "П"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League"
+msgstr "Лига"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League (round robin)"
+msgstr "Лига (круговая система)"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Leave the team"
+msgstr "Покинуть команду"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Levant"
+msgstr "Левант"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Like the other matches"
+msgstr "Как остальные матчи"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "List new tournaments on Discover"
+msgstr "Показывать новые турниры в «Обзоре»"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "List on Discover"
+msgstr "Показывать в «Обзоре»"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Listed on Discover. A place in Discover's featured row comes with level 3."
+msgstr "Показывается в «Обзоре». Место в избранном ряду — с уровня 3."
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Listening"
+msgstr "Слушаете"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament status"
+msgid "Live"
+msgstr "Идёт"
+
+#: src/interface/tournaments/Commentary.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Live commentary"
+msgstr "Прямой комментарий"
+
+#: src/interface/tournaments/Organiser.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Log"
+msgstr "Журнал"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Lose once and you are out. Top seeds meet late."
+msgstr "Одно поражение — и вы выбываете. Сильнейшие сеяные встречаются поздно."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Losers' bracket"
+msgstr "Нижняя сетка"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Lost"
+msgstr "Проиграл"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "made a new edition"
+msgstr "создал(а) новый выпуск"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Maghreb"
+msgstr "Магриб"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage tournaments"
+msgstr "Управление турнирами"
+
+#: src/interface/tournaments/MatchExtras.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Map veto"
+msgstr "Вето карт"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Maps (one per line)"
+msgstr "Карты (по одной в строке)"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Match"
+msgstr "Матч"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match chat"
+msgstr "Чат матча"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Match time"
+msgstr "Время матча"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Match times"
+msgstr "Время матчей"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match voice"
+msgstr "Голос матча"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Matches"
+msgstr "Матчи"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Members only"
+msgstr "Только участники сервера"
+
+#. placeholder {0}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "More games than a best of {0} has."
+msgstr "Игр больше, чем в серии Bo{0}."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "More tournaments"
+msgstr "Другие турниры"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Most valuable player"
+msgstr "Самый ценный игрок"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "moved an entry up from the waitlist"
+msgstr "перевёл заявку из листа ожидания"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP"
+msgstr "MVP"
+
+#. placeholder {0}: trophy.name
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP · {0}"
+msgstr "MVP · {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Name one or two commentators."
+msgstr "Укажите одного или двух комментаторов."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name up to two substitutes. You can swap one in for a player between matches."
+msgstr "Назовите до двух запасных. Между матчами одного из них можно выпустить вместо игрока."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Neither side showed up in time."
+msgstr "Ни одна сторона не явилась вовремя."
+
+#: src/interface/tournaments/TournamentForm.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "New tournament"
+msgstr "Новый турнир"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Next edition"
+msgstr "Следующий выпуск"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No announcements"
+msgstr "Без объявлений"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No bans: pick only"
+msgstr "Без банов: только выбор"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No check-in"
+msgstr "Без подтверждения"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No finished tournaments yet."
+msgstr "Завершённых турниров пока нет."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "No player by that name."
+msgstr "Нет игрока с таким именем."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No public tournaments right now."
+msgstr "Сейчас нет публичных турниров."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No role"
+msgstr "Без роли"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "No time agreed yet."
+msgstr "Время пока не согласовано."
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournament is being played right now."
+msgstr "Сейчас не идёт ни одного турнира."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No tournament matches these filters."
+msgstr "Нет турниров по этим фильтрам."
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournaments coming up."
+msgstr "Предстоящих турниров нет."
+
+#: src/interface/tournaments/labels.tsx
+msgid "No-show"
+msgstr "Неявка"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No-show after"
+msgstr "Неявка через"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Not over yet"
+msgstr "Ещё не завершены"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Not ready yet"
+msgstr "Ещё не готов"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Nothing has been decided yet."
+msgstr "Пока ничего не решено."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "On the waitlist"
+msgstr "В листе ожидания"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Only members of this server can register."
+msgstr "Записаться могут только участники этого сервера."
+
+#: components/i18n/errors.tsx
+msgid "Only members of this server can take part."
+msgstr "Участвовать могут только участники этого сервера."
+
+#: components/i18n/errors.tsx
+msgid "Only the team's captain can do this."
+msgstr "Это может только капитан команды."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open check-in"
+msgstr "Открыть подтверждение участия"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open it"
+msgstr "Открыть"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open registration"
+msgstr "Открыть регистрацию"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened check-in"
+msgstr "открыл подтверждение участия"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened registration"
+msgstr "открыл регистрацию"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n} minutes before the start"
+msgstr "Открывается за {n} мин до начала"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Opens the roles; turn on Manage tournaments for a role."
+msgstr "Откроет роли; включите для роли «Управление турнирами»."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Or propose another time"
+msgstr "Или предложить другое время"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: played"
+msgid "P"
+msgstr "И"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Participant"
+msgstr "Участник"
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "Paused until Level 3: what you saved here is kept and works again once the server is at Level 3."
+msgstr "Приостановлено до уровня 3: сохранённое здесь остаётся и снова заработает, когда сервер достигнет уровня 3."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick"
+msgstr "Выбрать"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick {map}"
+msgstr "Выбрать {map}"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time inside this round's days."
+msgstr "Выберите время в пределах дней этого тура."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time that hasn't passed yet."
+msgstr "Выберите время, которое ещё не прошло."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Picked"
+msgstr "Выбрана"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Places"
+msgstr "Места"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Play starts"
+msgstr "Начало игры"
+
+#. placeholder {0}: clock(startsIn())
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Play starts in {0}."
+msgstr "Игра начнётся через {0}."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Played"
+msgstr "Сыграно"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player out…"
+msgstr "Кто выходит…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player to take out"
+msgstr "Игрок, который выходит"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players accept the rules"
+msgstr "Игроки принимают правила"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Players of this tournament vote."
+msgstr "Голосуют игроки этого турнира."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players per entry"
+msgstr "Игроков в заявке"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Playing"
+msgstr "Идёт"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "pointed the commentary at a match"
+msgstr "переключил комментарий на матч"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Previous edition"
+msgstr "Предыдущий выпуск"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Prize"
+msgstr "Приз"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prize (optional)"
+msgstr "Приз (необязательно)"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
+msgstr "Призы — только текст. В турнирах Zrzur нет взносов, ставок и денежных призов."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose"
+msgstr "Предложить"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose a time"
+msgstr "Предложить время"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members."
+msgstr "Публичные турниры видны всем на Zrzur в «Обзоре» → «Турниры» с названием этого сервера. Остальные видят только его участники."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Quarter-finals"
+msgstr "Четвертьфинал"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
+msgstr "Вопросы, на которые игроки отвечают при записи, например ник в игре или ранг. Ответы видят организаторы и судьи."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Ready"
+msgstr "Готов"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Reason (shown to them and in the log)"
+msgstr "Причина (видна им и в журнале)"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees"
+msgstr "Судьи"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees saved."
+msgstr "Судьи сохранены."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason that is logged."
+msgstr "Судьи решают споры, ставят результаты и могут дисквалифицировать — всегда с причиной в журнале."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason. Organisers can always do the same."
+msgstr "Судьи решают споры, ставят результаты и могут дисквалифицировать — всегда с причиной. Организаторы всегда могут то же самое."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register"
+msgstr "Записаться"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Registered"
+msgstr "Записан"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registering needs a tick on \"I have read the rules and accept them\"."
+msgstr "Для записи нужно отметить «Я прочитал(а) правила и принимаю их»."
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration"
+msgstr "Регистрация"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration closes"
+msgstr "Регистрация закрывается"
+
+#. placeholder {0}: labels.when(props.tournament.registration_closes_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration closes {0}."
+msgstr "Регистрация закроется {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration for a tournament is open."
+msgstr "Открыта регистрация на турнир."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration has to close after it opens."
+msgstr "Регистрация должна закрываться позже, чем открывается."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration is closed."
+msgstr "Регистрация закрыта."
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration is open for {0}. Sign up now!"
+msgstr "Открыта регистрация на {0}. Записывайтесь!"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration open"
+msgstr "Регистрация открыта"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opening, the start, results and the champion are posted here."
+msgstr "Сюда публикуются открытие регистрации, старт, результаты и чемпион."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opens"
+msgstr "Регистрация открывается"
+
+#. placeholder {0}: labels.when(props.tournament.registration_opens_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration opens {0}."
+msgstr "Регистрация откроется {0}."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "rejected an entry"
+msgstr "отклонил заявку"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Remove stream"
+msgstr "Убрать трансляцию"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Repeats"
+msgstr "Повтор"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Report the score"
+msgstr "Сообщить счёт"
+
+#. placeholder {0}: value.score_a
+#. placeholder {1}: value.score_b
+#: src/interface/tournaments/MatchView.tsx
+msgid "reported {0}–{1}"
+msgstr "сообщил {0}–{1}"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for participants"
+msgstr "Роль для участников"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for the champion"
+msgstr "Роль для чемпиона"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Roles with Manage tournaments create, edit, seed and run tournaments. Admins have it already."
+msgstr "Роли с «Управлением турнирами» создают, меняют, сеют и проводят турниры. У администраторов это право уже есть."
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Room full"
+msgstr "Комната заполнена"
+
+#. placeholder {0}: props.match.round
+#: src/interface/tournaments/MatchView.tsx
+msgid "Round {0}"
+msgstr "Раунд {0}"
+
+#. placeholder {0}: props.match.round
+#. placeholder {1}: labels.when(w().from)
+#. placeholder {2}: labels.when(w().until)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Round {0} is played between {1} and {2}."
+msgstr "Тур {0} проходит с {1} до {2}."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Round {number}"
+msgstr "Раунд {number}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Rounds"
+msgstr "Туры"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Rules and prize"
+msgstr "Правила и приз"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run again"
+msgstr "Провести снова"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone."
+msgstr "Проводите сетки и лиги с регистрацией, подтверждением участия, результатами и чемпионом. Строка «Турниры» появится у всех."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over."
+msgstr "Провести снова: новый черновик с теми же настройками, правилами и вопросами. Заявки и результаты не переносятся."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Run it every week"
+msgstr "Проводить каждую неделю"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run the tournament"
+msgstr "Провести турнир"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save referees"
+msgstr "Сохранить судей"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save seeding"
+msgstr "Сохранить посев"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Save stream"
+msgstr "Сохранить трансляцию"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Say which game is played."
+msgstr "Укажите, в какую игру играют."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Say why, for the log."
+msgstr "Укажите причину для журнала."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Score difference"
+msgstr "Разница счёта"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores are whole numbers, 0 or more."
+msgstr "Счёт — целые числа от 0."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores go up to {MAX_SCORE}."
+msgstr "Счёт — не больше {MAX_SCORE}."
+
+#. placeholder {0}: index() + 1
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshot {0}"
+msgstr "Скриншот {0}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshots (optional)"
+msgstr "Скриншоты (необязательно)"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Search by game"
+msgstr "Поиск по игре"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seed"
+msgstr "Посев"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding"
+msgstr "Посев"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding order"
+msgstr "Порядок посева"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding saved."
+msgstr "Посев сохранён."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeds are drawn at random when it starts, unless you save an order here. The strongest go first: top seeds meet late."
+msgstr "Посев разыгрывается случайно при старте, если вы не сохраните порядок здесь. Сильнейшие — первыми: топ-сеяные встречаются поздно."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Semi-finals"
+msgstr "Полуфинал"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match result"
+msgstr "установил результат матча"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match stream"
+msgstr "задал трансляцию матча"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match time"
+msgstr "назначил(а) время матча"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Set by a referee"
+msgstr "Установлено судьёй"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Set one up: registration, check-in, the bracket and the match rooms all run here."
+msgstr "Создайте турнир: регистрация, подтверждение, сетка и комнаты матчей — всё здесь."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Set the result"
+msgstr "Установить результат"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Set the time"
+msgstr "Назначить время"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Settings, maps, how to report a score, what counts as a no-show…"
+msgstr "Настройки, карты, как сообщать счёт, что считается неявкой…"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show more ({0} left)"
+msgstr "Показать ещё (осталось {0})"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Sign in and join the server to take part."
+msgstr "Войдите и вступите на сервер, чтобы участвовать."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Single elimination"
+msgstr "Олимпийская система"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Solo"
+msgstr "Одиночный"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Some fields need a look before it can be saved."
+msgstr "Проверьте некоторые поля перед сохранением."
+
+#: components/i18n/errors.tsx
+msgid "Some matches are not decided yet."
+msgstr "Некоторые матчи ещё не решены."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Start the tournament"
+msgstr "Начать турнир"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "started the tournament"
+msgstr "начал турнир"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket."
+msgstr "Старт убирает не подтвердивших участие, заполняет свободные места из листа ожидания и строит сетку."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream"
+msgstr "Трансляция"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream address"
+msgstr "Адрес трансляции"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute in…"
+msgstr "Кто входит…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute to bring in"
+msgstr "Запасной, который входит"
+
+#. placeholder {0}: subs().length
+#. placeholder {1}: LIMITS.substitutes
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "Запасные ({0} из {1})"
+
+#. placeholder {0}: entry .substitutes!.map((sub) => props.userName(sub)) .join(" · ")
+#: src/interface/tournaments/Organiser.tsx
+msgid "Substitutes: {0}"
+msgstr "Запасные: {0}"
+
+#: components/i18n/errors.tsx
+msgid "Swap players between matches, not while one is being played."
+msgstr "Меняйте игроков между матчами, а не во время матча."
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Switching tournaments on, and what new ones start with."
+msgstr "Включение турниров и настройки новых."
+
+#. placeholder {0}: props.tournament.team_size
+#. placeholder {0}: value().team_size
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Teams of {0}"
+msgstr "Команды по {0}"
+
+#. placeholder {0}: draft().teamSize
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Teams of {0}: a captain registers and invites the others."
+msgstr "Команды по {0}: капитан записывает команду и приглашает остальных."
+
+#: components/i18n/errors.tsx
+msgid "That map is already gone from the veto."
+msgstr "Эта карта уже выбыла из вето."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The bracket is drawn when the tournament starts."
+msgstr "Сетка строится при старте турнира."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "Комната комментаторов заполнена. Попробуйте чуть позже."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The final"
+msgstr "Финал"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The game's name can be 48 characters at most."
+msgstr "Название игры — не больше 48 символов."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The grand final decided the champion."
+msgstr "Гранд-финал определил чемпиона."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The groups are drawn when the tournament starts."
+msgstr "Группы формируются при старте турнира."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The last map left becomes the decider by itself."
+msgstr "Последняя оставшаяся карта сама становится решающей."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "The matches are drawn when the tournament starts."
+msgstr "Матчи формируются при старте турнира."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The name can be 64 characters at most."
+msgstr "Название — не больше 64 символов."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The new edition starts"
+msgstr "Новый выпуск начинается"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The next edition is already made."
+msgstr "Следующий выпуск уже создан."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The prize can be 200 characters at most."
+msgstr "Приз — не больше 200 символов."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports don't match. A referee looks at both and decides."
+msgstr "Отчёты не совпадают. Судья посмотрит оба и решит."
+
+#. placeholder {0}: labels.number(listeners().max!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0} listeners."
+msgstr "Комната вмещает слушателей: {0}."
+
+#: src/interface/tournaments/labels.tsx
+msgid "The rules can be 4000 characters at most."
+msgstr "Правила — не больше 4000 символов."
+
+#: components/i18n/errors.tsx
+msgid "The team doesn't have all its players yet."
+msgstr "В команде ещё не все игроки."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "The team gets its place once it is complete."
+msgstr "Команда получит место, когда соберётся полностью."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before."
+msgstr "Время согласовано, когда другой капитан предложит то же самое. Обеим сторонам напомнят за 10 минут."
+
+#. placeholder {0}: advance()
+#: src/interface/tournaments/Bracket.tsx
+msgid "The top {0} of each group go on to the knockout."
+msgstr "Первые {0} из каждой группы выходят в плей-офф."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament"
+msgstr "Турнир"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The tournament can't start before registration closes."
+msgstr "Турнир не может начаться до закрытия регистрации."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament is under way: its dates, size and format stay as they are."
+msgstr "Турнир идёт: даты, размер и формат не меняются."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The two captains ban maps in turn, then pick one for each game. The last map left decides."
+msgstr "Капитаны по очереди банят карты, затем выбирают по карте на каждую игру. Последняя оставшаяся карта — решающая."
+
+#: components/i18n/errors.tsx
+msgid "The veto is already over."
+msgstr "Вето уже завершено."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over."
+msgstr "Вето завершено."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over. Maps in play order below."
+msgstr "Вето завершено. Карты в порядке игры — ниже."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto starts when the match is ready."
+msgstr "Вето начнётся, когда матч будет готов."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "The vote is closed."
+msgstr "Голосование закрыто."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "The winner gets it when the tournament ends."
+msgstr "Победитель получит её после окончания турнира."
+
+#. placeholder {0}: Math.floor(props.match.best_of / 2) + 1
+#. placeholder {1}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner needs {0} wins in a best of {1}."
+msgstr "Победителю нужно {0} побед в серии Bo{1}."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner's score is lower than the other side's."
+msgstr "Счёт победителя меньше, чем у соперника."
+
+#: components/i18n/errors.tsx
+msgid "There aren't enough participants to start."
+msgstr "Недостаточно участников для старта."
+
+#: components/i18n/errors.tsx
+msgid "They didn't play in this tournament."
+msgstr "Этот человек не играл в турнире."
+
+#: components/i18n/errors.tsx
+msgid "They're not a member of this server."
+msgstr "Этот человек не участник этого сервера."
+
+#: components/i18n/errors.tsx
+msgid "They're not one of the team's substitutes."
+msgstr "Этот человек не входит в запасные команды."
+
+#: components/i18n/errors.tsx
+msgid "This can't be done at this stage of the tournament."
+msgstr "На этом этапе турнира это невозможно."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This format needs a server at level 3."
+msgstr "Этот формат требует сервер уровня 3."
+
+#: components/i18n/errors.tsx
+msgid "This invitation is no longer open."
+msgstr "Это приглашение больше не действует."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This match is not part of the tournament."
+msgstr "Этот матч не входит в турнир."
+
+#: components/i18n/errors.tsx
+msgid "This needs a server at level {level}. Supercharge the server with Wings to unlock it."
+msgstr "Нужен сервер уровня {level}. Усильте сервер «Перьями», чтобы открыть это."
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "This needs a server at Level 3."
+msgstr "Нужен сервер уровня 3."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
+msgstr "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один."
+
+#: components/i18n/errors.tsx
+msgid "This server has as many tournaments as it can run at once. Finish or cancel one first."
+msgstr "На сервере столько турниров, сколько он может проводить одновременно. Сначала завершите или отмените один."
+
+#. placeholder {0}: perks().tournaments_active
+#: src/interface/tournaments/TournamentList.tsx
+msgid "This server is running as many tournaments as its level allows ({0}). Finish or cancel one to start another."
+msgstr "На сервере столько турниров, сколько позволяет его уровень ({0}). Завершите или отмените один, чтобы начать новый."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows teams of up to {maxTeam}."
+msgstr "Уровень этого сервера позволяет команды до {maxTeam}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces} places."
+msgstr "Уровень этого сервера позволяет до {maxPlaces} мест."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "This tournament can't be shown"
+msgstr "Этот турнир нельзя показать"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no map veto."
+msgstr "В этом турнире нет вето карт."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was cancelled."
+msgstr "Этот турнир отменён."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was deleted."
+msgstr "Этот турнир удалён."
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "To be decided"
+msgstr "Определится позже"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Too many bans: after them every game of the longest series still needs a map."
+msgstr "Слишком много банов: после них каждой игре самой длинной серии ещё нужна карта."
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Tournaments and trophies"
+msgstr "Турниры и трофеи"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments are switched off on this Zrzur server for everyone."
+msgstr "Турниры отключены для всех на этом сервере Zrzur."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/TournamentsPage.tsx
+msgid "Tournaments are turned off in this server."
+msgstr "Турниры на этом сервере выключены."
+
+#: src/interface/tournaments/parts.tsx
+msgid "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments."
+msgstr "Турниры на этом сервере выключены. Тот, кто управляет сервером, может включить их в «Настройки сервера» → «Турниры»."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments in this server"
+msgstr "Турниры на этом сервере"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off and cancel"
+msgstr "Выключить и отменить"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off tournaments?"
+msgstr "Выключить турниры?"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turning tournaments off hides the Tournaments row and cancels tournaments still going; finished ones and trophies stay."
+msgstr "Выключение скрывает строку «Турниры» и отменяет идущие турниры; завершённые и трофеи остаются."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Two losses to go out: winners' and losers' brackets, then a grand final."
+msgstr "Выбывание после двух поражений: верхняя и нижняя сетки, затем гранд-финал."
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Unknown entry"
+msgstr "Неизвестный участник"
+
+#. placeholder {0}: number(props.max!)
+#. placeholder {1}: number(props.top!)
+#: src/interface/tournaments/parts.tsx
+msgid "Up to {0}; {1} with Level 3"
+msgstr "До {0}; {1} на уровне 3"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Up to {MAX_EVIDENCE}. They help a referee if the reports differ."
+msgstr "До {MAX_EVIDENCE}. Помогут судье, если отчёты расходятся."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Up to 5 questions, each with a label of 48 characters at most."
+msgstr "До 5 вопросов, каждый не длиннее 48 символов."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Veto before each match"
+msgstr "Вето перед каждым матчем"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote"
+msgstr "Голосовать"
+
+#. placeholder {0}: labels.when(vote()!.closes_at)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote closes {0}"
+msgstr "Голосование до {0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Voted MVP by the players. It's on their profile."
+msgstr "Игроки выбрали MVP. Это отмечено в профиле."
+
+#: src/interface/tournaments/MatchView.tsx
+msgctxt "tournament match"
+msgid "vs"
+msgstr "vs"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: won"
+msgid "W"
+msgstr "В"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Waiting"
+msgstr "Ожидание"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to ban a map."
+msgstr "Ждём, пока {name} забанит карту."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to pick a map."
+msgstr "Ждём, пока {name} выберет карту."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Waiting for approval"
+msgstr "Ждёт одобрения"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "Waiting for approval ({0})"
+msgstr "Ждут одобрения ({0})"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for the other captain to agree."
+msgstr "Ждём согласия другого капитана."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Waiting for the other side's report. The same score from both decides the match."
+msgstr "Ждём отчёт соперника. Одинаковый счёт от обеих сторон решает матч."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Watch the stream"
+msgstr "Смотреть трансляцию"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "We're ready"
+msgstr "Мы готовы"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "When it is full, new entries join the waitlist."
+msgstr "Когда мест нет, новые заявки попадают в лист ожидания."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Which entries"
+msgstr "Какие заявки"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Which tournaments"
+msgstr "Какие турниры"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who can take part"
+msgstr "Кто может участвовать"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who hasn't checked in when play starts loses their place to the waitlist."
+msgstr "Не подтвердившие участие к началу игры уступают место листу ожидания."
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Who organises"
+msgstr "Кто организует"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Winner"
+msgstr "Победитель"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Winners' bracket"
+msgstr "Верхняя сетка"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the team"
+msgstr "Снять команду"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Withdrawn"
+msgstr "Снят"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Won"
+msgstr "Победил"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Write the rules first: players can't accept empty rules."
+msgstr "Сначала напишите правила: пустые правила принять нельзя."
+
+#: components/i18n/errors.tsx
+msgid "You can't take part in this tournament."
+msgstr "Вы не можете участвовать в этом турнире."
+
+#: components/i18n/errors.tsx
+msgid "You can't vote for yourself."
+msgstr "Нельзя голосовать за себя."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "You need the Manage tournaments permission to create or edit tournaments."
+msgstr "Чтобы создавать или менять турниры, нужно право «Управление турнирами»."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "You said you're ready. The match starts when both sides are."
+msgstr "Вы отметили готовность. Матч начнётся, когда готовы обе стороны."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for {0}. You can change your vote until it closes."
+msgstr "Вы проголосовали за {0}. Голос можно изменить до закрытия."
+
+#: components/i18n/errors.tsx
+msgid "You're already in this tournament."
+msgstr "Вы уже участвуете в этом турнире."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in. Be ready when play starts."
+msgstr "Участие подтверждено. Будьте готовы к началу игры."
+
+#: components/i18n/errors.tsx
+msgid "You're not in this tournament."
+msgstr "Вы не участвуете в этом турнире."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're not taking part in this tournament."
+msgstr "Вы не участвуете в этом турнире."
+
+#. placeholder {0}: position()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're number {0} on the waitlist. If a place frees up, you move up by yourself."
+msgstr "Вы {0}-й в листе ожидания. Если место освободится, вы продвинетесь сами."
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to take part in this tournament."
+msgstr "Ваш аккаунт слишком новый для участия в этом турнире."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your captain checks the team in."
+msgstr "Участие команды подтверждает капитан."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your decision ends any dispute and is written in the tournament's log."
+msgstr "Ваше решение закрывает спор и записывается в журнал турнира."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry"
+msgstr "Ваша заявка"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry waits for an organiser's approval."
+msgstr "Ваша заявка ждёт одобрения организатора."
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Your match in {0} is ready. <0>Open the match</0> and mark yourselves ready."
+msgstr "Ваш матч в {0} готов. <0>Откройте матч</0> и отметьте готовность."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is disputed: a referee decides."
+msgstr "По вашему матчу спор: решит судья."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is ready. Open it to play and report the score."
+msgstr "Ваш матч готов. Откройте его, чтобы играть и сообщить счёт."
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your side is there."
+msgstr "Ваш матч готов. Отметьтесь, когда ваша сторона на месте."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your next match waits for its other side."
+msgstr "Ваш следующий матч ждёт соперника."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Your order is used. The strongest go first."
+msgstr "Используется ваш порядок. Сильнейшие — первыми."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Your time ({name})"
+msgstr "Ваше время ({name})"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: ban a map."
+msgstr "Ваш ход: забаньте карту."
+
+#. placeholder {0}: series().length + 1
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: pick the map for game {0}."
+msgstr "Ваш ход: выберите карту для игры {0}."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Your vote"
+msgstr "Ваш голос"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Zrzur (on schedule)"
+msgstr "Zrzur (по расписанию)"

@@ -10,6 +10,19 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Teams are hidden when the server turns them off (`features.teams` in the root config): the Discover tab, the Teams section of profiles, the tag setting, the tags beside names and invite notices; `/teams` and `/team/<t>` show that Teams aren't available. Trophies show the tournament's name.
 - Applications: a server can let members apply, for example to join the staff. In Server settings → Applications, managers switch them on, choose reviewer roles and a log channel, and make forms: the questions (the same field kinds as ticket forms, dragged into order), the roles given on acceptance, the form's own reviewers, who may apply (account age, days as a member, roles) and how long to wait after a refusal. A panel message with an Apply button opens the form; the server menu has Apply, Review applications with the number waiting, and My applications (withdraw a waiting one). Reviewers see each application with its answers, the applicant's account and member age and roles, vote and keep private notes (Level 3), and accept or refuse with a reason. Limits follow the server's level and show a lock where Level 3 gives more.
 - The ticket form editor can also reorder fields by dragging their handle.
+- Tournaments in servers (turned on in Server settings → Tournaments, with the server's default announcement channel, roles, referees and Discover listing): single and double elimination, league, and groups then knockout; solo or teams with a captain; registration with a waitlist, approval and check-in; a live bracket that mirrors in right-to-left; a match page with ready, score reports with screenshots, disputes and the referee's decision; organiser tools for the steps, seeding, referees, approvals and disqualifications, and a log of every decision. A new permission, Manage tournaments.
+- Tournament messages in the announcement channel (registration open, started, results, the champion, your match is ready) link to the tournament and the match.
+- Discover → Tournaments: search by game, region and status, a featured row, and how many start today, are open for sign-up and are live. Profiles show tournaments and trophies.
+- A commentary room for a tournament: one or two commentators talk and can share their screen, everyone else listens and reacts in the room's chat.
+- Registration questions (up to five, such as an in-game name or rank) and "I accept the rules"; organisers and referees see the answers.
+- A map veto before each match: the captains ban and pick in turn on the match page, and the last map left decides.
+- League times: captains propose and agree a time for each league or group match inside its round's days; organisers and referees can set it. Times show in your own time zone.
+- Run a tournament again with the same settings, or every week (Level 3).
+- A public, read-only page for every public tournament at /t/<id>, signed in or not, with a Copy link button on the tournament.
+- Add to calendar: the tournament and your own scheduled matches as an .ics file.
+- An MVP vote after the final; the most valuable player gets a star on their profile.
+- Substitutes: up to two per team, swapped in by the captain between matches.
+- Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
 
 ## [26.4.0] - 2026-12-06
 

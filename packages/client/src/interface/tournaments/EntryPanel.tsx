@@ -1,0 +1,789 @@
+import { For, Show, createSignal } from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import type { Server } from "@zrzur/sdk/solid";
+import { styled } from "styled-system/jsx";
+
+import { useClient } from "@revolt/client";
+import { Button, Checkbox, MenuItem, TextField } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { MemberPicker } from "../events/MemberPicker";
+
+import { useTournamentLabels } from "./labels";
+import {
+  Actions,
+  Box,
+  BoxHead,
+  Chip,
+  ConfirmButton,
+  Note,
+  Problem,
+  Select,
+  TournamentError,
+} from "./parts";
+import {
+  type Match,
+  type Participant,
+  type Tournament,
+  stampMs,
+  tournamentApi,
+} from "./tournamentApi";
+import {
+  ANSWER_MAX,
+  LIMITS,
+  answersOf,
+  checkInWindow,
+  clock,
+  invitesFor,
+  registrationMissing,
+  registrationOpen,
+  waitlistPosition,
+} from "./tournamentRules";
+
+/**
+ * "You" in a tournament: register (alone, or as a team's captain), the
+ * team (invite, accept, leave), the waitlist position, check-in with its
+ * countdown, withdrawing, and the match waiting for you.
+ */
+export function EntryPanel(props: {
+  server: Server;
+  tournament: Tournament;
+  participants: Participant[];
+  entry?: Participant;
+  current?: Match;
+  now: number;
+  name: (user: string) => string;
+  onChanged: (entry?: Participant) => void;
+  onOpenMatch: (match: Match) => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const labels = useTournamentLabels();
+  const api = () => tournamentApi(client());
+  const me = () => client().user?.id;
+
+  const [teamName, setTeamName] = createSignal("");
+  const [answers, setAnswers] = createSignal<Record<string, string>>({});
+  const [accepted, setAccepted] = createSignal(false);
+  const [pending, setPending] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+
+  async function run<T>(action: () => Promise<T>, then?: (value: T) => void) {
+    if (pending()) return;
+    setPending(true);
+    setError(undefined);
+    try {
+      const value = await action();
+      then?.(value);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const solo = () => props.tournament.team_size <= 1;
+  const open = () => registrationOpen(props.tournament, props.now);
+  const window = () => checkInWindow(props.tournament);
+  const checkInOpen = () => {
+    const w = window();
+    return (
+      props.tournament.status === "CheckIn" ||
+      (!!w &&
+        props.tournament.status === "Registration" &&
+        props.now >= w.opens &&
+        props.now < w.closes)
+    );
+  };
+  const captain = () => !!props.entry && props.entry.captain === me();
+  const invites = () => invitesFor(props.participants, me());
+  const position = () => waitlistPosition(props.participants, props.entry);
+  const canWithdraw = () =>
+    !!props.entry &&
+    ["Registration", "CheckIn", "Draft"].includes(props.tournament.status) &&
+    !["Withdrawn", "Disqualified", "Eliminated"].includes(props.entry.status);
+  const teamOpen = () =>
+    !!props.entry &&
+    !solo() &&
+    ["Registration", "CheckIn"].includes(props.tournament.status) &&
+    props.entry.members.length + props.entry.invited.length <
+      props.tournament.team_size;
+  const startsIn = () => stampMs(props.tournament.starts_at) - props.now;
+
+  // substitutes: up to 2 per team, swapped in by the captain between matches
+  const subs = () => props.entry?.substitutes ?? [];
+  const subsOpen = () =>
+    !solo() && !["Finished", "Cancelled"].includes(props.tournament.status);
+  const [swapOut, setSwapOut] = createSignal("");
+  const [swapIn, setSwapIn] = createSignal("");
+  const swapOuts = () =>
+    (props.entry?.members ?? []).filter((m) => m !== props.entry?.captain);
+
+  const questions = () => props.tournament.questions ?? [];
+  /** What still keeps the register button off: a required answer, the rules */
+  const missing = () =>
+    registrationMissing(props.tournament, answers(), accepted());
+  const register = () =>
+    run(
+      () =>
+        api().register(props.server.id, props.tournament._id, {
+          teamName: solo() ? undefined : teamName().trim(),
+          answers: answersOf(questions(), answers()),
+          acceptRules: accepted(),
+        }),
+      (entry) => props.onChanged(entry),
+    );
+
+  return (
+    <Box data-testid="entry-panel" aria-label={t`Your entry`}>
+      <BoxHead>
+        <h2>
+          <Trans>You</Trans>
+        </h2>
+        <Show when={props.entry}>
+          {(entry) => (
+            <Chip data-testid="entry-status">
+              {labels.participantStatus(entry().status)}
+            </Chip>
+          )}
+        </Show>
+      </BoxHead>
+
+      {/* not in it yet */}
+      <Show when={!props.entry}>
+        <Show
+          when={open()}
+          fallback={
+            <Note data-testid="entry-closed">
+              {props.tournament.status === "Draft"
+                ? t`Registration opens ${labels.when(props.tournament.registration_opens_at)}.`
+                : ["Running", "Finished", "Cancelled"].includes(
+                      props.tournament.status,
+                    )
+                  ? t`You're not taking part in this tournament.`
+                  : t`Registration is closed.`}
+            </Note>
+          }
+        >
+          <Show when={questions().length || props.tournament.rules_acceptance}>
+            <Questions data-testid="entry-questions">
+              <For each={questions()}>
+                {(question) => (
+                  <TextField
+                    label={
+                      question.required
+                        ? question.label
+                        : t`${question.label} (optional)`
+                    }
+                    value={answers()[question.id] ?? ""}
+                    maxlength={ANSWER_MAX}
+                    required={question.required}
+                    onInput={(event) =>
+                      setAnswers({
+                        ...answers(),
+                        [question.id]: event.currentTarget.value,
+                      })
+                    }
+                    data-testid={`answer-${question.id}`}
+                  />
+                )}
+              </For>
+              <Show when={props.tournament.rules_acceptance}>
+                <Checkbox
+                  checked={accepted()}
+                  onChange={(event) => setAccepted(event.currentTarget.checked)}
+                  data-testid="accept-rules"
+                >
+                  <Trans>I have read the rules and accept them.</Trans>
+                </Checkbox>
+              </Show>
+            </Questions>
+          </Show>
+          <Show
+            when={solo()}
+            fallback={
+              <TeamForm>
+                <TextField
+                  label={t`Team name`}
+                  value={teamName()}
+                  maxlength={32}
+                  onInput={(event) => setTeamName(event.currentTarget.value)}
+                  data-testid="team-name"
+                />
+                <Button
+                  size="sm"
+                  variant="filled"
+                  isDisabled={pending() || !teamName().trim() || missing()}
+                  onPress={() => void register()}
+                  data-testid="register-team"
+                >
+                  <Icon name="users-three" size={16} />
+                  <Trans>Create team and register</Trans>
+                </Button>
+              </TeamForm>
+            }
+          >
+            <Actions>
+              <Button
+                size="sm"
+                variant="filled"
+                isDisabled={pending() || missing()}
+                onPress={() => void register()}
+                data-testid="register"
+              >
+                <Trans>Register</Trans>
+              </Button>
+              <Note>
+                {t`Registration closes ${labels.when(props.tournament.registration_closes_at)}.`}
+              </Note>
+            </Actions>
+          </Show>
+          <Show when={props.tournament.eligibility.approval_required}>
+            <Note>
+              <Trans>An organiser approves each entry.</Trans>
+            </Note>
+          </Show>
+        </Show>
+        {/* teams that want you */}
+        <For each={invites()}>
+          {(team) => (
+            <Invite data-testid="team-invite">
+              <Icon name="users-three" size={16} />
+              <span>
+                <Trans>
+                  <strong dir="auto">{team.name}</strong> invited you to their
+                  team.
+                </Trans>
+              </span>
+              <Button
+                size="sm"
+                variant="filled"
+                isDisabled={pending()}
+                onPress={() =>
+                  void run(
+                    () =>
+                      api().accept(
+                        props.server.id,
+                        props.tournament._id,
+                        team._id,
+                      ),
+                    (entry) => props.onChanged(entry),
+                  )
+                }
+                data-testid="team-accept"
+              >
+                <Trans>Join the team</Trans>
+              </Button>
+            </Invite>
+          )}
+        </For>
+      </Show>
+
+      {/* in it */}
+      <Show when={props.entry}>
+        {(entry) => (
+          <>
+            <Show when={!solo()}>
+              <Team>
+                <strong dir="auto">{entry().name}</strong>
+                <ul>
+                  <For each={entry().members}>
+                    {(member) => (
+                      <li>
+                        <span dir="auto">{props.name(member)}</span>
+                        <Show when={member === entry().captain}>
+                          <Chip>
+                            <Trans>Captain</Trans>
+                          </Chip>
+                        </Show>
+                      </li>
+                    )}
+                  </For>
+                  <For each={entry().invited}>
+                    {(member) => (
+                      <li data-invited>
+                        <span dir="auto">{props.name(member)}</span>
+                        <Chip>
+                          <Trans>Invited</Trans>
+                        </Chip>
+                      </li>
+                    )}
+                  </For>
+                </ul>
+                <Note>
+                  {t`${entry().members.length} of ${props.tournament.team_size} players`}
+                  <Show
+                    when={
+                      entry().members.length < props.tournament.team_size &&
+                      entry().status === "Pending"
+                    }
+                  >
+                    {" · "}
+                    <Trans>The team gets its place once it is complete.</Trans>
+                  </Show>
+                </Note>
+                <Show when={subsOpen() && (subs().length || captain())}>
+                  <Subs data-testid="substitutes">
+                    <span>
+                      {t`Substitutes (${subs().length} of ${LIMITS.substitutes})`}
+                    </span>
+                    <Show
+                      when={subs().length}
+                      fallback={
+                        <Note>
+                          <Trans>
+                            Name up to two substitutes. You can swap one in for
+                            a player between matches.
+                          </Trans>
+                        </Note>
+                      }
+                    >
+                      <ul>
+                        <For each={subs()}>
+                          {(sub) => (
+                            <li data-testid="substitute">
+                              <span dir="auto">{props.name(sub)}</span>
+                              <Show when={captain()}>
+                                <Button
+                                  size="xs"
+                                  variant="text"
+                                  isDisabled={pending()}
+                                  aria-label={t`Remove ${props.name(sub)}`}
+                                  onPress={() =>
+                                    void run(
+                                      () =>
+                                        api().removeSubstitute(
+                                          props.server.id,
+                                          props.tournament._id,
+                                          entry()._id,
+                                          sub,
+                                        ),
+                                      (value) => props.onChanged(value),
+                                    )
+                                  }
+                                >
+                                  <Icon name="x" size={12} />
+                                </Button>
+                              </Show>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
+                    <Show
+                      when={captain() && subs().length < LIMITS.substitutes}
+                    >
+                      <MemberPicker
+                        server={props.server}
+                        label={t`Add a substitute`}
+                        value={[]}
+                        max={1}
+                        exclude={[
+                          ...entry().members,
+                          ...entry().invited,
+                          ...subs(),
+                        ]}
+                        onChange={(ids) => {
+                          const user = ids[0];
+                          if (user)
+                            void run(
+                              () =>
+                                api().addSubstitute(
+                                  props.server.id,
+                                  props.tournament._id,
+                                  entry()._id,
+                                  user,
+                                ),
+                              (value) => props.onChanged(value),
+                            );
+                        }}
+                        testId="substitute-picker"
+                      />
+                    </Show>
+                    <Show
+                      when={captain() && subs().length && swapOuts().length}
+                    >
+                      <Swap data-testid="swap">
+                        <Select
+                          value={swapOut()}
+                          aria-label={t`Player to take out`}
+                          data-testid="swap-out"
+                          onChange={(event) =>
+                            setSwapOut(event.currentTarget.value)
+                          }
+                        >
+                          <MenuItem value="">{t`Player out…`}</MenuItem>
+                          <For each={swapOuts()}>
+                            {(member) => (
+                              <MenuItem value={member}>
+                                {props.name(member)}
+                              </MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <Icon name="arrows-down-up" size={16} />
+                        <Select
+                          value={swapIn()}
+                          aria-label={t`Substitute to bring in`}
+                          data-testid="swap-in"
+                          onChange={(event) =>
+                            setSwapIn(event.currentTarget.value)
+                          }
+                        >
+                          <MenuItem value="">{t`Substitute in…`}</MenuItem>
+                          <For each={subs()}>
+                            {(sub) => (
+                              <MenuItem value={sub}>{props.name(sub)}</MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <Button
+                          size="sm"
+                          variant="tonal"
+                          isDisabled={
+                            pending() ||
+                            !swapOuts().includes(swapOut()) ||
+                            !subs().includes(swapIn())
+                          }
+                          data-testid="swap-button"
+                          onPress={() =>
+                            void run(
+                              () =>
+                                api().swap(
+                                  props.server.id,
+                                  props.tournament._id,
+                                  entry()._id,
+                                  swapOut(),
+                                  swapIn(),
+                                ),
+                              (value) => {
+                                setSwapOut("");
+                                setSwapIn("");
+                                props.onChanged(value);
+                              },
+                            )
+                          }
+                        >
+                          <Trans>Swap</Trans>
+                        </Button>
+                      </Swap>
+                    </Show>
+                  </Subs>
+                </Show>
+                <Show when={captain() && teamOpen()}>
+                  <MemberPicker
+                    server={props.server}
+                    label={t`Invite a player`}
+                    value={[]}
+                    max={1}
+                    exclude={[...entry().members, ...entry().invited]}
+                    onChange={(ids) => {
+                      const user = ids[0];
+                      if (user)
+                        void run(
+                          () =>
+                            api().invite(
+                              props.server.id,
+                              props.tournament._id,
+                              entry()._id,
+                              user,
+                            ),
+                          (value) => props.onChanged(value),
+                        );
+                    }}
+                    testId="team-invite-picker"
+                  />
+                </Show>
+              </Team>
+            </Show>
+
+            <Show when={entry().status === "Pending" && solo()}>
+              <Note>
+                <Trans>Your entry waits for an organiser's approval.</Trans>
+              </Note>
+            </Show>
+            <Show when={position()}>
+              <Note data-testid="waitlist-position">
+                {t`You're number ${position()} on the waitlist. If a place frees up, you move up by yourself.`}
+              </Note>
+            </Show>
+            <Show when={entry().status === "Disqualified"}>
+              <Problem>
+                <strong>
+                  <Trans>Disqualified</Trans>
+                </strong>
+                <Show when={entry().dq_reason}>
+                  <span dir="auto">{entry().dq_reason}</span>
+                </Show>
+              </Problem>
+            </Show>
+
+            {/* check-in */}
+            <Show
+              when={
+                window() &&
+                ["Registered", "CheckedIn", "Waitlisted"].includes(
+                  entry().status,
+                ) &&
+                ["Registration", "CheckIn"].includes(props.tournament.status)
+              }
+            >
+              <CheckIn data-testid="checkin">
+                <Show
+                  when={
+                    entry().status !== "CheckedIn" && !entry().checked_in_at
+                  }
+                  fallback={
+                    <span data-testid="checked-in">
+                      <Icon name="check-circle" size={16} />
+                      <Trans>
+                        You're checked in. Be ready when play starts.
+                      </Trans>
+                    </span>
+                  }
+                >
+                  <Show
+                    when={checkInOpen()}
+                    fallback={
+                      <span>
+                        {t`Check-in opens in ${clock(window()!.opens - props.now)}.`}
+                      </span>
+                    }
+                  >
+                    <Show when={!solo() && !captain()}>
+                      <span>
+                        <Trans>Your captain checks the team in.</Trans>
+                      </span>
+                    </Show>
+                    <Show when={solo() || captain()}>
+                      <Button
+                        size="sm"
+                        variant="filled"
+                        isDisabled={pending()}
+                        data-testid="checkin-button"
+                        onPress={() =>
+                          void run(
+                            () =>
+                              api().checkIn(
+                                props.server.id,
+                                props.tournament._id,
+                              ),
+                            (value) => props.onChanged(value),
+                          )
+                        }
+                      >
+                        <Icon name="check" size={16} />
+                        <Trans>Check in</Trans>
+                      </Button>
+                    </Show>
+                    <Countdown data-testid="checkin-countdown" aria-live="off">
+                      {t`Closes in ${clock(window()!.closes - props.now)}`}
+                    </Countdown>
+                  </Show>
+                </Show>
+              </CheckIn>
+            </Show>
+
+            {/* your match */}
+            <Show when={props.current}>
+              {(match) => (
+                <Current
+                  type="button"
+                  data-testid="current-match"
+                  onClick={() => props.onOpenMatch(match())}
+                >
+                  <Icon name="game-controller" size={16} />
+                  <span>
+                    {match().status === "Disputed"
+                      ? t`Your match is disputed: a referee decides.`
+                      : match().status === "Pending"
+                        ? t`Your next match waits for its other side.`
+                        : t`Your match is ready. Open it to play and report the score.`}
+                  </span>
+                  <Icon name="caret-right" size={16} />
+                </Current>
+              )}
+            </Show>
+            <Show
+              when={
+                props.tournament.status === "Registration" && startsIn() > 0
+              }
+            >
+              <Note>{t`Play starts in ${clock(startsIn())}.`}</Note>
+            </Show>
+
+            <Actions>
+              <Show when={!solo() && !captain() && canWithdraw()}>
+                <ConfirmButton
+                  testId="team-leave"
+                  disabled={pending()}
+                  onConfirm={() =>
+                    run(
+                      () =>
+                        api().leave(
+                          props.server.id,
+                          props.tournament._id,
+                          entry()._id,
+                        ),
+                      () => props.onChanged(undefined),
+                    )
+                  }
+                >
+                  <Trans>Leave the team</Trans>
+                </ConfirmButton>
+              </Show>
+              <Show when={(solo() || captain()) && canWithdraw()}>
+                <ConfirmButton
+                  testId="withdraw"
+                  disabled={pending()}
+                  onConfirm={() =>
+                    run(
+                      () =>
+                        api().withdraw(props.server.id, props.tournament._id),
+                      () => props.onChanged(undefined),
+                    )
+                  }
+                >
+                  {solo() ? t`Withdraw` : t`Withdraw the team`}
+                </ConfirmButton>
+              </Show>
+            </Actions>
+          </>
+        )}
+      </Show>
+
+      <Show when={error()}>
+        <Problem role="alert" data-testid="entry-error">
+          <TournamentError error={error()} server={props.server} />
+        </Problem>
+      </Show>
+    </Box>
+  );
+}
+
+const Subs = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    paddingTop: "8px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    "& > span": {
+      fontSize: "12px",
+      fontWeight: 650,
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const Swap = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "8px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& > :not(svg):not(button)": { flex: "1 1 160px", minWidth: 0 },
+  },
+});
+
+const Questions = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "12px" },
+});
+
+const TeamForm = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "8px",
+    flexWrap: "wrap",
+    "& > :first-child": { flex: "1 1 220px" },
+  },
+});
+
+const Invite = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+    padding: "8px 12px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "var(--z-bg-input)",
+    fontSize: "14px",
+    "& > span": { flex: 1, minWidth: 0 },
+  },
+});
+
+const Team = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& > strong": { fontSize: "15px" },
+    "& ul": {
+      margin: 0,
+      padding: 0,
+      listStyle: "none",
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "6px",
+    },
+    "& li": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      padding: "4px 8px",
+      borderRadius: "999px",
+      background: "var(--z-bg-input)",
+      fontSize: "13px",
+    },
+    "& li[data-invited]": { color: "var(--z-fg-muted)" },
+  },
+});
+
+const CheckIn = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    flexWrap: "wrap",
+    padding: "12px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "var(--z-bg-input)",
+    fontSize: "14px",
+    "& > span": { display: "inline-flex", alignItems: "center", gap: "6px" },
+  },
+});
+
+const Countdown = styled("span", {
+  base: {
+    fontVariantNumeric: "tabular-nums",
+    fontWeight: 650,
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+const Current = styled("button", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "12px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    border: "1px solid var(--z-accent)",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    fontSize: "14px",
+    fontWeight: 600,
+    textAlign: "start",
+    cursor: "pointer",
+    "& > span": { flex: 1, minWidth: 0 },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});

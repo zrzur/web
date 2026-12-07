@@ -1,0 +1,936 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- test doubles */
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/solid";
+import type { JSX } from "solid-js";
+import { render } from "solid-js/web";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+
+/* ---------- the fake API: answers by method and path ---------- */
+
+type Call = { method: string; path: string; body?: any };
+const calls: Call[] = [];
+let answer: (call: Call) => any = () => undefined;
+
+const navigate = vi.fn();
+const openModal = vi.fn();
+const fake: any = {
+  user: { id: "me" },
+  configuration: { features: { tournaments: true } },
+  api: {
+    raw: vi.fn(async (method: string, path: string, body?: any) => {
+      const call = { method, path, body };
+      calls.push(call);
+      const value = answer(call);
+      if (value instanceof Error) throw value;
+      return value;
+    }),
+  },
+  events: { on: () => undefined, off: () => undefined },
+  channels: { get: () => undefined },
+  users: { get: () => undefined },
+  servers: { get: () => undefined },
+  uploadFile: vi.fn(async () => "file1"),
+};
+
+const params: Record<string, string> = {};
+vi.mock("@revolt/client", () => ({
+  useClient: () => () => fake,
+  useApi: () => ({ ...fake.api, baseURL: "https://api.test" }),
+  useClientLifecycle: () => ({ isLoggedIn: () => false }),
+}));
+vi.mock("@revolt/instance", () => ({
+  useInstance: () => ({
+    mediaUrl: "https://media.test",
+    href: (p: string) => p,
+  }),
+}));
+vi.mock("@revolt/modal", () => ({
+  useModals: () => ({ openModal, isOpen: () => false }),
+}));
+vi.mock("@revolt/routing", () => ({
+  useNavigate: () => navigate,
+  useLocation: () => ({ pathname: "/" }),
+  useParams: () => params,
+  Navigate: () => null,
+}));
+vi.mock("@revolt/state", () => ({
+  useState: () => ({
+    appDrawer: () => undefined,
+    layout: { setNextPath: () => undefined },
+  }),
+}));
+vi.mock("@revolt/rtc", () => ({
+  useVoice: () => ({ channel: () => undefined, connect: vi.fn() }),
+}));
+vi.mock("@revolt/i18n/errors", () => ({
+  TranslatedError: (props: { error: any }) => (
+    <span data-testid="translated-error">
+      {props.error?.type ?? String(props.error)}
+    </span>
+  ),
+}));
+vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
+vi.mock("../events/MemberPicker", () => ({
+  MemberPicker: (props: any) => <div data-testid={props.testId} />,
+}));
+vi.mock("@revolt/ui", () => {
+  const Button = (props: any) => (
+    <button
+      type="button"
+      data-testid={props["data-testid"]}
+      disabled={props.isDisabled}
+      onClick={() => props.onPress?.()}
+    >
+      {props.children}
+    </button>
+  );
+  return {
+    Button,
+    Header: (props: any) => <header>{props.children}</header>,
+    TextField: (props: any) => (
+      <label>
+        {props.label}
+        <input
+          data-testid={props["data-testid"] ?? props.testId}
+          value={props.value ?? ""}
+          onInput={(e) => props.onInput?.(e)}
+        />
+        <span>{typeof props.error === "string" ? props.error : ""}</span>
+      </label>
+    ),
+    Toggle: (props: any) => (
+      <input
+        type="checkbox"
+        checked={props.checked}
+        onChange={() => props.onChange?.()}
+      />
+    ),
+    DateTimeField: (props: any) => (
+      <div data-testid={props.testId}>
+        {props.label}
+        <span>{typeof props.error === "string" ? props.error : ""}</span>
+      </div>
+    ),
+    FloatingSelect: (props: any) => (
+      <div
+        data-testid={props["data-testid"]}
+        data-value={props.value}
+        onClick={(e) => {
+          const value = (e.target as HTMLElement).dataset.value;
+          if (value !== undefined)
+            props.onChange?.({ currentTarget: { value, textContent: "" } });
+        }}
+      >
+        {props.children}
+      </div>
+    ),
+    Checkbox: (props: any) => (
+      <input
+        type="checkbox"
+        data-testid={props["data-testid"]}
+        checked={props.checked}
+        onChange={(e) =>
+          props.onChange?.({
+            currentTarget: { checked: e.currentTarget.checked },
+          })
+        }
+      />
+    ),
+    MenuItem: (props: any) => (
+      <button type="button" data-value={props.value}>
+        {props.children}
+      </button>
+    ),
+  };
+});
+
+/* ---------- fixtures ---------- */
+
+const server: any = {
+  id: "S1",
+  name: "Srv",
+  channels: [],
+  orderedRoles: [],
+  categories: [],
+  permission: 2n ** 51n,
+  havePermission: () => true,
+};
+
+function tournament(partial: any = {}): any {
+  return {
+    _id: "T1",
+    server: "S1",
+    creator: "me",
+    name: "Winter Cup",
+    game: { name: "Chess" },
+    format: "SingleElimination",
+    team_size: 1,
+    max_participants: 8,
+    registration_opens_at: "2026-12-01T10:00:00Z",
+    registration_closes_at: "2026-12-30T10:00:00Z",
+    starts_at: "2026-12-31T18:00:00Z",
+    checkin_minutes: 30,
+    best_of: { default: 1 },
+    rules: "",
+    region: "All",
+    eligibility: {
+      members_only: true,
+      min_account_age_days: 0,
+      approval_required: false,
+    },
+    public: true,
+    referees: [],
+    status: "Registration",
+    no_show_minutes: 10,
+    ...partial,
+  };
+}
+
+function match(partial: any = {}): any {
+  return {
+    _id: "M1",
+    tournament: "T1",
+    bracket: "Winners",
+    round: 1,
+    position: 0,
+    best_of: 3,
+    a: "PA",
+    b: "PB",
+    status: "Running",
+    ...partial,
+  };
+}
+
+const participants: any[] = [
+  {
+    _id: "PA",
+    tournament: "T1",
+    name: "Alpha",
+    captain: "me",
+    members: ["me"],
+    invited: [],
+    status: "CheckedIn",
+  },
+  {
+    _id: "PB",
+    tournament: "T1",
+    name: "Bravo",
+    captain: "u2",
+    members: ["u2"],
+    invited: [],
+    status: "CheckedIn",
+  },
+];
+
+/* ---------- mounting ---------- */
+
+let dispose: (() => void) | undefined;
+
+beforeEach(async () => {
+  i18n.loadAndActivate({ locale: "en", messages: {} });
+  document.body.innerHTML = '<div id="root"></div>';
+  calls.length = 0;
+  answer = () => undefined;
+  navigate.mockClear();
+  fake.configuration.features.tournaments = true;
+  const { resetSettingsCache } = await import("./serverSettings");
+  resetSettingsCache();
+});
+afterEach(() => dispose?.());
+
+// the pages load once, up front: under a busy full run the first import
+// alone can take longer than a test may
+beforeAll(async () => {
+  await Promise.all([
+    import("./TournamentList"),
+    import("./TournamentForm"),
+    import("./EntryPanel"),
+    import("./MatchView"),
+    import("./MatchExtras"),
+    import("./TournamentExtras"),
+    import("./PublicTournament"),
+    import("./Bracket"),
+    import("./DiscoverTournaments"),
+  ]);
+}, 120_000);
+
+function mount(view: () => JSX.Element) {
+  dispose = render(
+    () => <I18nProvider i18n={i18n}>{view()}</I18nProvider>,
+    document.getElementById("root")!,
+  );
+}
+
+const $ = (id: string) => document.querySelector(`[data-testid="${id}"]`);
+const $$ = (id: string) =>
+  Array.from(document.querySelectorAll(`[data-testid="${id}"]`));
+const tick = () => new Promise((resolve) => setTimeout(resolve, 2));
+/** Lets the fake API answer and Solid render (generous: the full suite is slow) */
+const settle = async () => {
+  for (let i = 0; i < 25; i++) await tick();
+};
+const type = (el: Element | null, value: string) => {
+  (el as HTMLInputElement).value = value;
+  el!.dispatchEvent(new InputEvent("input", { bubbles: true }));
+};
+
+/* ---------- the list ---------- */
+
+describe("tournament list", () => {
+  it("sorts tournaments into upcoming, live and finished", async () => {
+    answer = ({ path }) =>
+      path.startsWith("/servers/S1/tournaments")
+        ? [
+            tournament({ _id: "a", name: "Open one" }),
+            tournament({ _id: "b", name: "Live one", status: "Running" }),
+            tournament({ _id: "c", name: "Old one", status: "Finished" }),
+          ]
+        : undefined;
+    const { TournamentList } = await import("./TournamentList");
+    mount(() => <TournamentList server={server} />);
+    await vi.waitFor(() => expect($$("tournament-card").length).toBe(1));
+    const names = () => $$("tournament-card").map((card) => card.textContent);
+    expect(names().join()).toContain("Open one");
+    expect(names().join()).not.toContain("Live one");
+    const live = Array.from(document.querySelectorAll('[role="tab"]')).find(
+      (tab) => tab.textContent?.includes("Live"),
+    ) as HTMLElement;
+    live.click();
+    expect(names().join()).toContain("Live one");
+  });
+
+  it("says so when there is nothing", async () => {
+    answer = ({ path }) =>
+      path.startsWith("/servers/S1/tournaments") ? [] : undefined;
+    const { TournamentList } = await import("./TournamentList");
+    mount(() => <TournamentList server={server} />);
+    await settle();
+    expect($("tournaments-empty")).not.toBeNull();
+  });
+});
+
+/* ---------- the form ---------- */
+
+describe("tournament form", () => {
+  it("names what is missing and sends nothing", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1" ? { tournaments: { enabled: true } } : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await settle();
+    ($("form-save") as HTMLElement).click();
+    await settle();
+    expect($("form-invalid")).not.toBeNull();
+    expect(document.body.textContent).toContain("Give the tournament a name.");
+    expect(document.body.textContent).toContain("Say which game is played.");
+    expect(calls.some((c) => c.method === "post")).toBe(false);
+  });
+
+  it("locks the formats the server's level does not include", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1/perks"
+        ? {
+            level: 0,
+            tournament_participants: 16,
+            tournament_formats: ["SingleElimination", "RoundRobin"],
+          }
+        : path === "/servers/S1"
+          ? { tournaments: { enabled: true } }
+          : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await vi.waitFor(() =>
+      expect($("format-DoubleElimination")!.getAttribute("aria-disabled")).toBe(
+        "true",
+      ),
+    );
+    const double = $("format-DoubleElimination")!;
+    expect(double.querySelector('[data-testid="level-lock"]')).not.toBeNull();
+    expect($("format-RoundRobin")!.getAttribute("aria-disabled")).toBe("false");
+  });
+});
+
+/* ---------- register and check in ---------- */
+
+describe("entry panel", () => {
+  it("registers solo", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/register")
+        ? { ...participants[0], status: "Registered" }
+        : undefined;
+    const onChanged = vi.fn();
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament()}
+        participants={[]}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={onChanged}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    ($("register") as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.method === "post")?.path).toBe(
+      "/servers/S1/tournaments/T1/register",
+    );
+    expect(onChanged).toHaveBeenCalled();
+  });
+
+  it("asks the questions and the rules before it registers", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/register")
+        ? { ...participants[0], status: "Registered" }
+        : undefined;
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({
+          rules: "Be nice.",
+          rules_acceptance: true,
+          questions: [
+            { id: "q1", label: "In-game name", required: true },
+            { id: "q2", label: "Rank", required: false },
+          ],
+        })}
+        participants={[]}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    const button = () => $("register") as HTMLButtonElement;
+    expect(document.body.textContent).toContain("Rank (optional)");
+    expect(button().disabled).toBe(true);
+    type($("answer-q1"), "  Falcon ");
+    expect(button().disabled).toBe(true);
+    ($("accept-rules") as HTMLElement).click();
+    expect(button().disabled).toBe(false);
+    button().click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/register"))?.body).toEqual({
+      answers: [{ question: "q1", value: "Falcon" }],
+      accept_rules: true,
+    });
+  });
+
+  it("offers check-in with a countdown while the window is open", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/checkin")
+        ? { ...participants[0], status: "CheckedIn" }
+        : undefined;
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ status: "CheckIn" })}
+        participants={[{ ...participants[0], status: "Registered" }]}
+        entry={{ ...participants[0], status: "Registered" }}
+        now={Date.parse("2026-12-31T17:45:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    expect($("checkin-countdown")?.textContent).toContain("15:00");
+    ($("checkin-button") as HTMLElement).click();
+    await settle();
+    expect(calls.some((c) => c.path.endsWith("/checkin"))).toBe(true);
+  });
+});
+
+/* ---------- report and dispute ---------- */
+
+describe("match page", () => {
+  const base = (m: any, extra: any = {}) => ({
+    server,
+    tournament: tournament({ status: "Running" }),
+    match: m,
+    participants,
+    entry: participants[0],
+    referee: false,
+    organiser: false,
+    now: Date.parse("2026-12-31T19:00:00Z"),
+    name: (id?: string | null) =>
+      participants.find((p) => p._id === id)?.name ?? "",
+    userName: (id: string) => id,
+    onChanged: () => undefined,
+    ...extra,
+  });
+
+  it("checks the score before sending a report", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/report") ? match({ status: "Running" }) : undefined;
+    const { MatchView } = await import("./MatchView");
+    mount(() => <MatchView {...base(match())} />);
+    type($("report-score-a"), "1");
+    type($("report-score-b"), "0");
+    ($("report-send") as HTMLElement).click();
+    await settle();
+    expect($("report-problem")?.textContent).toContain("2 wins");
+    expect(calls.some((c) => c.path.endsWith("/report"))).toBe(false);
+
+    type($("report-score-a"), "2");
+    ($("report-send") as HTMLElement).click();
+    await settle();
+    const sent = calls.find((c) => c.path.endsWith("/report"));
+    expect(sent?.body).toMatchObject({ score_a: 2, score_b: 0 });
+  });
+
+  it("shows a dispute, and the referee can settle it with a reason", async () => {
+    const disputed = match({
+      status: "Disputed",
+      reports: {
+        a: {
+          score_a: 2,
+          score_b: 0,
+          evidence: [],
+          by: "me",
+          at: "2026-12-31T19:00:00Z",
+        },
+        b: {
+          score_a: 0,
+          score_b: 2,
+          evidence: [],
+          by: "u2",
+          at: "2026-12-31T19:01:00Z",
+        },
+      },
+    });
+    answer = ({ path }) =>
+      path.endsWith("/resolve") ? { ...disputed, status: "Done" } : undefined;
+    const { MatchView } = await import("./MatchView");
+    mount(() => (
+      <MatchView {...base(disputed, { referee: true, entry: undefined })} />
+    ));
+    expect($("match-disputed")).not.toBeNull();
+    expect($("report-a")).not.toBeNull();
+    expect($("report-b")).not.toBeNull();
+    type($("resolve-score-a"), "2");
+    type($("resolve-score-b"), "1");
+    ($("resolve-send") as HTMLElement).click();
+    await settle();
+    // no reason yet: nothing sent
+    expect(calls.some((c) => c.path.endsWith("/resolve"))).toBe(false);
+    type(
+      $("resolve-reason")?.querySelector("input") ?? $("resolve-reason"),
+      "Screenshot shows 2-1",
+    );
+    ($("resolve-send") as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/resolve"))?.body).toMatchObject({
+      score_a: 2,
+      score_b: 1,
+      winner: "PA",
+    });
+  });
+});
+
+/* ---------- veto and league times ---------- */
+
+describe("match extras", () => {
+  const props = (m: any, extra: any = {}) => ({
+    server,
+    tournament: tournament({
+      status: "Running",
+      veto: { maps: ["Ascent", "Bind", "Haven", "Split"], bans: 2 },
+    }),
+    match: m,
+    mySide: "a" as const,
+    referee: false,
+    now: Date.parse("2026-12-31T19:00:00Z"),
+    sideName: (slot: string) => (slot === "a" ? "Alpha" : "Bravo"),
+    onChanged: vi.fn(),
+    ...extra,
+  });
+
+  it("lets the captain whose turn it is ban a map", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/veto")
+        ? match({ veto: [{ slot: "a", action: "Ban", map: "Bind" }] })
+        : undefined;
+    const { VetoPanel } = await import("./MatchExtras");
+    const p = props(match({ status: "Ready", veto: [] }));
+    mount(() => <VetoPanel {...p} veto={p.tournament.veto} />);
+    expect($("veto-status")?.textContent).toContain("Your turn: ban a map.");
+    const bind = $$("veto-map").find((el) =>
+      el.textContent?.includes("Bind"),
+    ) as HTMLButtonElement;
+    expect(bind.disabled).toBe(false);
+    bind.click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/veto"))?.body).toEqual({
+      map: "Bind",
+    });
+    expect(p.onChanged).toHaveBeenCalled();
+  });
+
+  it("waits for the other side", async () => {
+    const { VetoPanel } = await import("./MatchExtras");
+    const waiting = props(
+      match({
+        status: "Ready",
+        veto: [{ slot: "a", action: "Ban", map: "Bind" }],
+      }),
+    );
+    mount(() => <VetoPanel {...waiting} veto={waiting.tournament.veto} />);
+    expect($("veto-status")?.textContent).toContain("Waiting for Bravo");
+    expect(
+      $$("veto-map").every((el) => (el as HTMLButtonElement).disabled),
+    ).toBe(true);
+  });
+
+  it("shows the series once the veto is over", async () => {
+    const { VetoPanel } = await import("./MatchExtras");
+    const over = props(
+      match({
+        status: "Running",
+        best_of: 1,
+        veto: [
+          { slot: "a", action: "Ban", map: "Bind" },
+          { slot: "b", action: "Ban", map: "Split" },
+          { slot: "a", action: "Pick", map: "Haven" },
+        ],
+      }),
+    );
+    mount(() => <VetoPanel {...over} veto={over.tournament.veto} />);
+    expect($("veto-series")?.textContent).toContain("1. Haven");
+  });
+
+  it("agrees to the other captain's proposed time", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/schedule")
+        ? match({ scheduled_at: "2027-01-02T18:00:00Z" })
+        : undefined;
+    const { SchedulePanel } = await import("./MatchExtras");
+    const p = props(
+      match({
+        bracket: "League",
+        status: "Pending",
+        proposal: { at: "2027-01-02T18:00:00Z", slot: "b" },
+      }),
+      {
+        tournament: tournament({
+          status: "Running",
+          format: "RoundRobin",
+          round_days: 7,
+          starts_at: "2026-12-31T00:00:00Z",
+        }),
+      },
+    );
+    mount(() => <SchedulePanel {...p} />);
+    expect($("schedule-none")).not.toBeNull();
+    expect($("schedule-proposal")?.textContent).toContain("Bravo proposed");
+    ($("schedule-accept") as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/schedule"))?.body).toEqual({
+      at: "2027-01-02T18:00:00.000Z",
+    });
+  });
+
+  it("stays away from knockout matches", async () => {
+    const { SchedulePanel } = await import("./MatchExtras");
+    const p = props(match(), {
+      tournament: tournament({ status: "Running", round_days: 7 }),
+    });
+    mount(() => <SchedulePanel {...p} />);
+    expect($("schedule")).toBeNull();
+  });
+});
+
+/* ---------- substitutes, MVP, the public page ---------- */
+
+describe("substitutes", () => {
+  it("lets the captain swap a substitute in", async () => {
+    const team: any = {
+      _id: "PA",
+      tournament: "T1",
+      name: "Alpha",
+      captain: "me",
+      members: ["me", "u5"],
+      invited: [],
+      substitutes: ["u9"],
+      status: "Registered",
+    };
+    answer = ({ path }) =>
+      path.endsWith("/swap")
+        ? { ...team, members: ["me", "u9"], substitutes: ["u5"] }
+        : undefined;
+    const onChanged = vi.fn();
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2, status: "Running" })}
+        participants={[team]}
+        entry={team}
+        now={Date.parse("2026-12-31T19:00:00Z")}
+        name={(id) => id}
+        onChanged={onChanged}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    expect($("substitutes")?.textContent).toContain("Substitutes (1 of 2)");
+    expect($$("substitute")).toHaveLength(1);
+    const swap = () => $("swap-button") as HTMLButtonElement;
+    expect(swap().disabled).toBe(true);
+    ($("swap-out")!.querySelector('[data-value="u5"]') as HTMLElement).click();
+    ($("swap-in")!.querySelector('[data-value="u9"]') as HTMLElement).click();
+    expect(swap().disabled).toBe(false);
+    swap().click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/swap"))).toMatchObject({
+      path: "/servers/S1/tournaments/T1/teams/PA/swap",
+      body: { out: "u5", in: "u9" },
+    });
+    expect(onChanged).toHaveBeenCalled();
+  });
+});
+
+describe("MVP vote", () => {
+  const players = [
+    { ...participants[0], members: ["me"], status: "CheckedIn" },
+    { ...participants[1], members: ["u2"], status: "Eliminated" },
+  ];
+
+  it("lets a player vote for someone else who played", async () => {
+    answer = ({ method, path }) =>
+      path.endsWith("/mvp")
+        ? {
+            counts: method === "post" ? [{ user: "u2", votes: 1 }] : [],
+            mine: method === "post" ? "u2" : null,
+            closes_at: "2027-01-03T18:00:00Z",
+          }
+        : undefined;
+    const { MvpPanel } = await import("./TournamentExtras");
+    mount(() => (
+      <MvpPanel
+        server={server}
+        tournament={tournament({ status: "Finished" })}
+        participants={players}
+        now={Date.parse("2027-01-01T18:00:00Z")}
+        userName={(id) => (id === "u2" ? "Bravo player" : id)}
+      />
+    ));
+    await settle();
+    expect($("mvp-closes")).not.toBeNull();
+    // never yourself
+    expect($$("mvp-vote")).toHaveLength(1);
+    ($$("mvp-vote")[0] as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.method === "post")?.body).toEqual({
+      user: "u2",
+    });
+    expect($("mvp-mine")?.textContent).toContain("Bravo player");
+    expect($("mvp-tally")?.textContent).toContain("Bravo player");
+  });
+
+  it("names the MVP once the vote closed", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/mvp")
+        ? { counts: [], closes_at: "2027-01-03T18:00:00Z", mvp: "u2" }
+        : undefined;
+    const { MvpPanel } = await import("./TournamentExtras");
+    mount(() => (
+      <MvpPanel
+        server={server}
+        tournament={tournament({ status: "Finished", mvp: "u2" })}
+        participants={players}
+        now={Date.parse("2027-01-05T18:00:00Z")}
+        userName={(id) => (id === "u2" ? "Bravo player" : id)}
+      />
+    ));
+    await settle();
+    expect($("mvp-winner")?.textContent).toContain("Bravo player");
+    expect($("mvp-vote")).toBeNull();
+  });
+});
+
+describe("public tournament page", () => {
+  it("shows the bracket with entry names, signed out", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({ status: "Running", champion: null }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "PA", name: "Alpha", status: "CheckedIn" },
+              { _id: "PB", name: "Bravo", status: "CheckedIn" },
+            ],
+            matches: [match({ round: 1, position: 0 })],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("bracket")).not.toBeNull());
+    expect(document.body.textContent).toContain("Chess Club");
+    expect($("bracket")?.textContent).toContain("Alpha");
+    expect($("public-sign-in")).not.toBeNull();
+    expect(
+      ($("public-calendar") as HTMLAnchorElement).getAttribute("href"),
+    ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
+  });
+
+  it("says so when the tournament is not public", async () => {
+    params.id = "nope";
+    answer = () => new Error("NotFound");
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() =>
+      expect($("public-tournament-missing")).not.toBeNull(),
+    );
+  });
+});
+
+/* ---------- the bracket ---------- */
+
+describe("bracket", () => {
+  it("draws every round of a single elimination with its connectors", async () => {
+    const list = [
+      match({
+        _id: "q1",
+        round: 1,
+        position: 0,
+        a: "PA",
+        b: "PB",
+        status: "Done",
+        result: { score_a: 2, score_b: 0, winner: "PA", decided: "Agreed" },
+        next_win: { match: "f", slot: "a" },
+      }),
+      match({
+        _id: "q2",
+        round: 1,
+        position: 1,
+        a: null,
+        b: null,
+        status: "Pending",
+        next_win: { match: "f", slot: "b" },
+      }),
+      match({
+        _id: "f",
+        round: 2,
+        position: 0,
+        a: "PA",
+        b: null,
+        status: "Pending",
+      }),
+    ];
+    const { Bracket } = await import("./Bracket");
+    mount(() => (
+      <Bracket
+        tournament={tournament({ status: "Running" })}
+        matches={list}
+        name={(id) => participants.find((p) => p._id === id)?.name ?? ""}
+        mine="PA"
+        hrefOf={(m) => `/m/${m._id}`}
+        onOpen={() => undefined}
+      />
+    ));
+    expect(document.querySelectorAll("svg path").length).toBe(2);
+    expect(document.body.textContent).toContain("Alpha");
+    expect(document.body.textContent).toContain("Final");
+  });
+
+  it("shows a league as a table", async () => {
+    const list = [
+      match({
+        _id: "l1",
+        bracket: "League",
+        status: "Done",
+        result: { score_a: 2, score_b: 1, winner: "PA", decided: "Agreed" },
+      }),
+    ];
+    const { Bracket } = await import("./Bracket");
+    mount(() => (
+      <Bracket
+        tournament={tournament({ format: "RoundRobin", status: "Running" })}
+        matches={list}
+        name={(id) => participants.find((p) => p._id === id)?.name ?? ""}
+        hrefOf={(m) => `/m/${m._id}`}
+        onOpen={() => undefined}
+      />
+    ));
+    const rows = document.querySelectorAll("table tbody tr");
+    expect(rows.length).toBe(2);
+    expect(rows[0].textContent).toContain("Alpha");
+  });
+});
+
+/* ---------- Discover ---------- */
+
+describe("Discover tournaments", () => {
+  it("shows the summary, featured first, and filters by game", async () => {
+    answer = ({ path }) => {
+      if (path === "/discover/tournaments/summary")
+        return { starting_today: 2, open_registration: 5, live_now: 1 };
+      if (path.startsWith("/discover/tournaments"))
+        return path.includes("game=Chess")
+          ? [
+              {
+                tournament: tournament({ _id: "c1", name: "Chess Night" }),
+                server_name: "Board",
+                registered: 3,
+                featured: false,
+              },
+            ]
+          : [
+              {
+                tournament: tournament({ _id: "x1", name: "Big Cup" }),
+                server_name: "Arena",
+                registered: 40,
+                featured: true,
+              },
+              {
+                tournament: tournament({ _id: "x2", name: "Small Cup" }),
+                server_name: "Club",
+                registered: 4,
+                featured: false,
+              },
+            ];
+      return undefined;
+    };
+    const { DiscoverTournaments } = await import("./DiscoverTournaments");
+    mount(() => <DiscoverTournaments />);
+    await settle();
+    expect($("discover-summary")?.textContent).toContain("2 start today");
+    expect($("discover-summary")?.textContent).toContain("1 live now");
+    expect($("discover-featured")?.textContent).toContain("Big Cup");
+    expect($("discover-list")?.textContent).toContain("Small Cup");
+    expect($("discover-list")?.textContent).toContain("Club");
+
+    vi.useFakeTimers();
+    type($("discover-game"), "Chess");
+    vi.advanceTimersByTime(400);
+    vi.useRealTimers();
+    await settle();
+    expect(calls.some((c) => c.path.includes("game=Chess"))).toBe(true);
+    expect($("discover-list")?.textContent).toContain("Chess Night");
+  });
+
+  it("explains an empty result and clears the filters", async () => {
+    answer = ({ path }) =>
+      path.startsWith("/discover/tournaments/summary")
+        ? { starting_today: 0, open_registration: 0, live_now: 0 }
+        : path.startsWith("/discover/tournaments")
+          ? []
+          : undefined;
+    const { DiscoverTournaments } = await import("./DiscoverTournaments");
+    mount(() => <DiscoverTournaments />);
+    await settle();
+    expect($("discover-empty")?.textContent).toContain("No public tournaments");
+  });
+});

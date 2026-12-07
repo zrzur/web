@@ -55,6 +55,10 @@ const ProfileWearing = lazy(
 const ProfileMutuals = lazy(() => import("./ProfileMutuals"));
 // the teams they are in (proposal 0008): asked for when a profile opens
 const ProfileTeams = lazy(() => import("./ProfileTeams"));
+// lazy: app code; asks the server only when a profile opens
+const ProfileTournaments = lazy(
+  () => import("../../../../../src/interface/tournaments/ProfileTournaments"),
+);
 
 /**
  * Everything below the name, the same on the card and the full profile: the
@@ -139,6 +143,15 @@ export function ProfileBody(props: {
               <Show when={!props.bot && !props.user.bot}>
                 <Suspense>
                   <ProfileTeams
+                    user={props.user}
+                    full={props.full}
+                    onClose={props.onClose}
+                  />
+                </Suspense>
+              </Show>
+              <Show when={!props.bot}>
+                <Suspense>
+                  <ProfileTournaments
                     user={props.user}
                     full={props.full}
                     onClose={props.onClose}

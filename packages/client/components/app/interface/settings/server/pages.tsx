@@ -26,6 +26,7 @@ import { ServerPreview } from "./ServerPreview";
 import { ServerVerification } from "./ServerVerification";
 import { ThreadFeatures } from "./ThreadFeatures";
 import { TicketsSettings } from "./TicketsSettings";
+import { TournamentsSettings } from "./TournamentsSettings";
 import { VerifiedServerApplication } from "./VerifiedServerApplication";
 import { canSeeMembers } from "./access";
 import { ApplicationsSettings } from "./applications/ApplicationsSettings";
@@ -147,6 +148,19 @@ export function ApplicationsPage(props: { server: Server }) {
       <PageStack>
         <Anchor id="applications" needs={missing(props.server, "ManageServer")}>
           <ApplicationsSettings server={props.server} />
+        </Anchor>
+      </PageStack>
+    </PageSave>
+  );
+}
+
+/** Tournaments: the switch and the defaults new tournaments start from */
+export function TournamentsPage(props: { server: Server }) {
+  return (
+    <PageSave>
+      <PageStack>
+        <Anchor id="tournaments" needs={missing(props.server, "ManageServer")}>
+          <TournamentsSettings server={props.server} />
         </Anchor>
       </PageStack>
     </PageSave>

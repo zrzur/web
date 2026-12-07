@@ -41741,3 +41741,2024 @@ msgstr "你的申请已提交。审核结果出来后你会收到消息。"
 #: components/modal/modals/MyApplications.tsx
 msgid "Your application was withdrawn."
 msgstr "你的申请已撤回。"
+
+#. placeholder {0}: line().live_now
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# live now} other {# live now}}"
+msgstr "{0, plural, other {# 场正在进行}}"
+
+#. placeholder {0}: line().open_registration
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# open for sign-up} other {# open for sign-up}}"
+msgstr "{0, plural, other {# 场正在报名}}"
+
+#. placeholder {0}: line().starting_today
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "{0, plural, one {# starts today} other {# start today}}"
+msgstr "{0, plural, other {今天开始 # 场}}"
+
+#. placeholder {0}: open().length
+#: src/interface/tournaments/TournamentsLink.tsx
+msgid "{0, plural, one {# tournament coming up or live} other {# tournaments coming up or live}}"
+msgstr "{0, plural, other {# 场锦标赛即将开始或正在进行}}"
+
+#. placeholder {0}: count()
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "{0, plural, one {# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.} other {# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone.}}"
+msgstr "{0, plural, other {此服务器中还有 # 场锦标赛在进行。它们将被取消，并通知其选手。此操作无法撤销。}}"
+
+#. placeholder {0}: question.label
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "{0} (optional)"
+msgstr "{0}（可选）"
+
+#. placeholder {0}: side("a").name
+#. placeholder {1}: side("b").name
+#. placeholder {2}: labels.matchStatus(props.match.status)
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} against {1}: {2}"
+msgstr "{0} 对阵 {1}：{2}"
+
+#. placeholder {0}: labels.number(days())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} days each, players pick the time"
+msgstr "每轮 {0} 天，由选手选择时间"
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} disputed"
+msgstr "{0} 场有争议"
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Good luck to everyone!"
+msgstr "{0} 已开始。祝大家好运！"
+
+#. placeholder {0}: labels.number(veto().maps.length)
+#. placeholder {1}: labels.number(veto().bans)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} maps, {1} bans"
+msgstr "{0} 张地图，禁用 {1} 次"
+
+#. placeholder {0}: labels.number(draft().vetoMaps.length)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} maps. Side A bans first; the sides take turns."
+msgstr "{0} 张地图。A 方先禁，双方轮流进行。"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} minutes before the start"
+msgstr "开始前 {0} 分钟"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1} matches played"
+msgstr "已进行 {0}/{1} 场对局"
+
+#. placeholder {0}: labels.number(taken)
+#. placeholder {1}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} places"
+msgstr "{0}/{1} 个名额"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1} players"
+msgstr "{0}/{1} 名选手"
+
+#. placeholder {0}: labels.number((props.match.veto ?? []).length)
+#. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} of {1} steps"
+msgstr "第 {0}/{1} 步"
+
+#. placeholder {0}: labels.number(max)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} places"
+msgstr "{0} 个名额"
+
+#. placeholder {0}: props.sideName(p().slot)
+#. placeholder {1}: labels.when(p().at, true)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} proposed {1}."
+msgstr "{0} 提议了 {1}。"
+
+#. placeholder {0}: labels.number(waiting())
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0} waiting"
+msgstr "{0} 个待处理"
+
+#. placeholder {0}: labels.number(listeners().top!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} with Level 3."
+msgstr "等级 3 可达 {0}。"
+
+#. placeholder {0}: props.name(result().winner)
+#. placeholder {1}: Math.max(result().score_a, result().score_b)
+#. placeholder {2}: Math.min(result().score_a, result().score_b)
+#: src/interface/tournaments/MatchView.tsx
+msgid "{0} won {1}–{2}."
+msgstr "{0} 以 {1}–{2} 获胜。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# ban in all} other {# bans in all}}"
+msgstr "{n, plural, other {共禁用 # 次}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
+msgstr "{n, plural, other {由选手选择时间，每轮 # 天}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n} minutes"
+msgstr "{n} 分钟"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: difference"
+msgid "+/−"
+msgstr "+/−"
+
+#. placeholder {0}: system()!.winner_name
+#. placeholder {1}: system()!.loser_name
+#. placeholder {2}: system()!.score_winner
+#. placeholder {3}: system()!.score_loser
+#. placeholder {4}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> beat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4}."
+msgstr "<0>{0}</0> 在 {4} 中以 <2><3>{2}–{3}</3></2> 战胜 <1>{1}</1>。"
+
+#. placeholder {0}: team.name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "<0>{0}</0> invited you to their team."
+msgstr "<0>{0}</0> 邀请你加入队伍。"
+
+#. placeholder {0}: system()!.champion_name
+#. placeholder {1}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "<0>{0}</0> won {1}. Congratulations!"
+msgstr "<0>{0}</0> 赢得了 {1}。恭喜！"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "0 lets every account in. Keeps out new throwaway accounts."
+msgstr "0 表示所有账号都可参加。可挡住新建的小号。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "0 to 3650 days."
+msgstr "0 到 3650 天。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "1 means solo: everyone plays for themselves."
+msgstr "1 表示个人赛：每人各自参赛。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "1 to 4 go on from each group."
+msgstr "每组晋级 1 到 4 名。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 15 maps, each named once, 32 characters at most."
+msgstr "2 到 15 张地图，不可重复，每个最多 32 个字符。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 32 groups."
+msgstr "2 到 32 个小组。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "5 to 60 minutes."
+msgstr "5 到 60 分钟。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "A draft: only organisers see it until registration opens."
+msgstr "草稿：报名开放前只有组织者可见。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A label for Discover; nobody is kept out by it."
+msgstr "仅用于“发现”的标签，不会拒绝任何人。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "a match"
+msgstr "一场对局"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A match has a winner: the scores can't be level."
+msgstr "对局必须分出胜负：比分不能相同。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "A round lasts 1 to 14 days."
+msgstr "每轮持续 1 到 14 天。"
+
+#. placeholder {0}: clock(noShowLeft()!)
+#: src/interface/tournaments/MatchView.tsx
+msgid "A side not ready in {0} loses by no-show."
+msgstr "{0} 内未准备的一方判负（缺席）。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A side not ready this long after its match is ready loses the match."
+msgstr "对局就绪后超过这段时间仍未准备的一方判负。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "A stream address starts with https://"
+msgstr "直播地址以 https:// 开头"
+
+#: src/interface/tournaments/labels.tsx
+msgid "A team has 1 to 10 players."
+msgstr "每支队伍 1 到 10 名选手。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has its champion."
+msgstr "一场锦标赛决出了冠军。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has news."
+msgstr "锦标赛有新动态。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A tournament has started."
+msgstr "一场锦标赛已开始。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A voice room where commentators talk over the matches. Everyone else listens without a microphone and reacts in the room's chat."
+msgstr "解说员在语音房间里解说对局。其他人不开麦收听，并在房间聊天中互动。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A week after the final, a new edition with the same settings opens by itself."
+msgstr "决赛一周后，会自动开启一届设置相同的新比赛。"
+
+#: components/i18n/errors.tsx
+msgid "Accept the rules to register."
+msgstr "接受规则后才能报名。"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted {0}"
+msgstr "已于 {0} 接受"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Account at least this many days old"
+msgstr "账号注册至少天数"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Add a substitute"
+msgstr "添加替补"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Add screenshots"
+msgstr "添加截图"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar"
+msgstr "添加到日历"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "添加到日历：适用于 Google 日历、Outlook 或 Apple 日历的 .ics 文件"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agree to this time"
+msgstr "同意这个时间"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agreed"
+msgstr "已确定"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "All at the start, one round after another"
+msgstr "开赛后逐轮进行"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "All regions"
+msgstr "所有地区"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "All tournaments"
+msgstr "所有锦标赛"
+
+#: components/i18n/errors.tsx
+msgid "An answer can be 100 characters at most."
+msgstr "回答最多 100 个字符。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "An organiser approves each entry."
+msgstr "每个报名都需组织者批准。"
+
+#: components/i18n/errors.tsx
+msgid "Answer the required questions to register."
+msgstr "回答必填问题后才能报名。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Any tournament still going in this server is cancelled. This can't be undone."
+msgstr "此服务器中仍在进行的锦标赛都将被取消。此操作无法撤销。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Anyone on Zrzur can find it in Discover → Tournaments."
+msgstr "Zrzur 上的任何人都能在“发现 → 锦标赛”中找到它。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Approve each entry"
+msgstr "逐个批准报名"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "approved an entry"
+msgstr "批准了一个报名"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "As an organiser or referee you set the time for both sides."
+msgstr "作为组织者或裁判，你为双方设定时间。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Automatic match rooms (a private text and voice channel for every match) come with level 3."
+msgstr "自动对局房间（每场对局一个私密文字和语音频道）需等级 3。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Ban {map}"
+msgstr "禁用 {map}"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Banned"
+msgstr "已禁用"
+
+#. placeholder {0}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Banned by {0}"
+msgstr "被 {0} 禁用"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "banned or picked a map"
+msgstr "禁用或选择了一张地图"
+
+#. placeholder {0}: props.match.best_of
+#. placeholder {0}: value().best_of.default
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Best of {0}"
+msgstr "BO{0}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Best of {n}"
+msgstr "BO{n}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Between 2 and 1024 places."
+msgstr "2 到 1024 个名额。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Both sides agreed"
+msgstr "双方一致"
+
+#: components/i18n/errors.tsx
+msgid "Bots can't take part in tournaments."
+msgstr "机器人无法参加锦标赛。"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Bracket"
+msgstr "对阵图"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Bye"
+msgstr "轮空"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancel the tournament"
+msgstr "取消锦标赛"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Cancelled"
+msgstr "已取消"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "cancelled the tournament"
+msgstr "取消了锦标赛"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Captain"
+msgstr "队长"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
+msgstr "队长在轮次期间内商定每场比赛的时间；组织者和裁判可以直接设定。"
+
+#. placeholder {0}: champion()
+#. placeholder {0}: name(id())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Champion: <0>{0}</0>"
+msgstr "冠军：<0>{0}</0>"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change the result as referee"
+msgstr "以裁判身份更改结果"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Change your report"
+msgstr "修改你的上报"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed a team's substitutes"
+msgstr "更改了某队的替补"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the referees"
+msgstr "更改了裁判"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the seeding"
+msgstr "更改了种子排位"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check in"
+msgstr "签到"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Check-in"
+msgstr "签到"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Check-in is off, or 5 to 180 minutes."
+msgstr "签到关闭，或 5 到 180 分钟。"
+
+#. placeholder {0}: clock(window()!.opens - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in {0}."
+msgstr "签到将在 {0} 后开放。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Checked in"
+msgstr "已签到"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Choose a game picture"
+msgstr "选择游戏图片"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the MVP vote"
+msgstr "结束了 MVP 投票"
+
+#. placeholder {0}: clock(window()!.closes - props.now)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Closes in {0}"
+msgstr "{0} 后关闭"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Comment on this match"
+msgstr "解说这场对局"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentary room"
+msgstr "解说房间"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators"
+msgstr "解说员"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators at this server's level: up to {maxVoices}."
+msgstr "此服务器等级的解说员上限：{maxVoices}。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Commentators can share their screen to show the game."
+msgstr "解说员可以共享屏幕展示游戏画面。"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Copy the link to the public bracket"
+msgstr "复制公开赛程表的链接"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Couldn't copy the link"
+msgstr "无法复制链接"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Create as draft"
+msgstr "创建为草稿"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Create team and register"
+msgstr "创建队伍并报名"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Create, edit, seed and run tournaments, and approve or turn away players"
+msgstr "创建、编辑、排种子和运行锦标赛，并批准或拒绝选手"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "created the tournament"
+msgstr "创建了锦标赛"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Dates"
+msgstr "日期"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Decide as referee"
+msgstr "以裁判身份裁定"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "decided a no-show"
+msgstr "判定了缺席"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "决胜图"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Default referees"
+msgstr "默认裁判"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Defaults for new tournaments"
+msgstr "新锦标赛的默认设置"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disputed"
+msgstr "有争议"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Disqualification"
+msgstr "取消资格"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Disqualified"
+msgstr "已取消资格"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Disqualified"
+msgstr "已取消资格"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "disqualified an entry"
+msgstr "取消了一个报名的资格"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify"
+msgstr "取消资格"
+
+#. placeholder {0}: entry.name
+#: src/interface/tournaments/Organiser.tsx
+msgid "Disqualify {0}"
+msgstr "取消 {0} 的资格"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Done"
+msgstr "已结束"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Double elimination"
+msgstr "双败淘汰"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Draft"
+msgstr "草稿"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. a champion role and a shout-out"
+msgstr "例如：冠军身份组和公开表扬"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Ascent, Bind, Haven… or characters"
+msgstr "例如 Ascent、Bind、Haven…或角色"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Your in-game name"
+msgstr "例如：你的游戏内昵称"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Each step also happens by itself at its time. Take it now by hand if you need to."
+msgstr "每一步都会按时自动进行。需要时也可以现在手动执行。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Edit tournament"
+msgstr "编辑锦标赛"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "edited the tournament"
+msgstr "编辑了锦标赛"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Egypt"
+msgstr "埃及"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Eliminated"
+msgstr "已淘汰"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Entries"
+msgstr "报名"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Entries wait until an organiser approves them."
+msgstr "报名需等待组织者批准。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Every group needs at least two places."
+msgstr "每个小组至少需要两个名额。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Every new tournament starts with these; organisers can change them for each tournament."
+msgstr "每个新锦标赛都从这些设置开始；组织者可以为每个锦标赛单独修改。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Every region"
+msgstr "所有地区"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Everyone plays everyone; the table decides."
+msgstr "所有人互相对战；以积分榜决定名次。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Everyone registered gets it."
+msgstr "所有报名者都会获得。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament round"
+msgid "Final"
+msgstr "决赛"
+
+#. placeholder {0}: value().best_of.final
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "final best of {0}"
+msgstr "决赛 BO{0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Find a player"
+msgstr "查找选手"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Finish the tournament"
+msgstr "结束锦标赛"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament list"
+msgid "Finished"
+msgstr "已结束"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament status"
+msgid "Finished"
+msgstr "已结束"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "finished the tournament"
+msgstr "结束了锦标赛"
+
+#. placeholder {0}: game()
+#. placeholder {1}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · {1}"
+msgstr "第 {0} 局 · {1}"
+
+#. placeholder {0}: game()
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · decider"
+msgstr "第 {0} 局 · 决胜图"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Game picture"
+msgstr "游戏图片"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Give a role Manage tournaments"
+msgstr "给身份组授予“管理锦标赛”"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Give the tournament a name."
+msgstr "给锦标赛起个名字。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Go on from each group"
+msgstr "每组晋级"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Grand final"
+msgstr "总决赛"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Group {letter}"
+msgstr "{letter} 组"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups"
+msgstr "小组"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Groups play a league; the best of each go on to a knockout."
+msgstr "小组进行循环赛；各组成绩最好的进入淘汰赛。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Groups, then knockout"
+msgstr "小组赛 + 淘汰赛"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Gulf"
+msgstr "海湾地区"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "I have read the rules and accept them."
+msgstr "我已阅读并接受规则。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "In this server"
+msgstr "在此服务器中"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Invite a player"
+msgstr "邀请选手"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "It may have been removed, or it is only for the members of its server."
+msgstr "它可能已被删除，或仅对其服务器的成员开放。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "It stays a draft, seen by organisers only, until you open registration or its opening time comes."
+msgstr "在你开放报名或到达报名开始时间之前，它都是仅组织者可见的草稿。"
+
+#: components/i18n/errors.tsx
+msgid "It's the other side's turn in the veto."
+msgstr "现在轮到对方禁选。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Join the team"
+msgstr "加入队伍"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: lost"
+msgid "L"
+msgstr "负"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League"
+msgstr "联赛"
+
+#: src/interface/tournaments/labels.tsx
+msgid "League (round robin)"
+msgstr "联赛（循环赛）"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Leave the team"
+msgstr "退出队伍"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Levant"
+msgstr "黎凡特"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Like the other matches"
+msgstr "与其他对局相同"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "List new tournaments on Discover"
+msgstr "在“发现”中展示新锦标赛"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "List on Discover"
+msgstr "在“发现”中展示"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Listed on Discover. A place in Discover's featured row comes with level 3."
+msgstr "已在“发现”中展示。进入精选栏需等级 3。"
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Listening"
+msgstr "收听中"
+
+#: src/interface/tournaments/labels.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgctxt "tournament status"
+msgid "Live"
+msgstr "进行中"
+
+#: src/interface/tournaments/Commentary.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Live commentary"
+msgstr "直播解说"
+
+#: src/interface/tournaments/Organiser.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Log"
+msgstr "日志"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Lose once and you are out. Top seeds meet late."
+msgstr "输一场即淘汰。头号种子较晚相遇。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Losers' bracket"
+msgstr "败者组"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Lost"
+msgstr "负"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "made a new edition"
+msgstr "创建了新一届"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament region"
+msgid "Maghreb"
+msgstr "马格里布"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage tournaments"
+msgstr "管理锦标赛"
+
+#: src/interface/tournaments/MatchExtras.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Map veto"
+msgstr "地图禁选"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Maps (one per line)"
+msgstr "地图（每行一个）"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Match"
+msgstr "对局"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match chat"
+msgstr "对局聊天"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Match time"
+msgstr "比赛时间"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Match times"
+msgstr "比赛时间安排"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match voice"
+msgstr "对局语音"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Matches"
+msgstr "对局"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Members only"
+msgstr "仅限成员"
+
+#. placeholder {0}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "More games than a best of {0} has."
+msgstr "局数超过了 BO{0} 的上限。"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "More tournaments"
+msgstr "更多锦标赛"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Most valuable player"
+msgstr "最有价值选手"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "moved an entry up from the waitlist"
+msgstr "将一个报名从候补名单中递补"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP"
+msgstr "MVP"
+
+#. placeholder {0}: trophy.name
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP · {0}"
+msgstr "MVP · {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Name one or two commentators."
+msgstr "指定一到两名解说员。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name up to two substitutes. You can swap one in for a player between matches."
+msgstr "最多指定两名替补。比赛间隙可以用替补换下一名选手。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Neither side showed up in time."
+msgstr "双方均未按时到场。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "New tournament"
+msgstr "新建锦标赛"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Next edition"
+msgstr "下一届"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No announcements"
+msgstr "不发布公告"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No bans: pick only"
+msgstr "不禁用：只选择"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No check-in"
+msgstr "无需签到"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No finished tournaments yet."
+msgstr "还没有已结束的锦标赛。"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "No player by that name."
+msgstr "没有叫这个名字的选手。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No public tournaments right now."
+msgstr "目前没有公开锦标赛。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No role"
+msgstr "无身份组"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "No time agreed yet."
+msgstr "尚未确定时间。"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournament is being played right now."
+msgstr "目前没有正在进行的锦标赛。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "No tournament matches these filters."
+msgstr "没有符合这些筛选条件的锦标赛。"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "No tournaments coming up."
+msgstr "没有即将开始的锦标赛。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "No-show"
+msgstr "缺席"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No-show after"
+msgstr "超时判缺席"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Not over yet"
+msgstr "尚未结束"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Not ready yet"
+msgstr "尚未准备"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Nothing has been decided yet."
+msgstr "尚未有任何结果。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "On the waitlist"
+msgstr "候补中"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Only members of this server can register."
+msgstr "只有此服务器的成员可以报名。"
+
+#: components/i18n/errors.tsx
+msgid "Only members of this server can take part."
+msgstr "只有此服务器的成员可以参加。"
+
+#: components/i18n/errors.tsx
+msgid "Only the team's captain can do this."
+msgstr "只有队长可以这样做。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open check-in"
+msgstr "开放签到"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open it"
+msgstr "打开"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open registration"
+msgstr "开放报名"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened check-in"
+msgstr "开放了签到"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened registration"
+msgstr "开放了报名"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n} minutes before the start"
+msgstr "开始前 {n} 分钟开放"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Opens the roles; turn on Manage tournaments for a role."
+msgstr "打开身份组；为某个身份组开启“管理锦标赛”。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Or propose another time"
+msgstr "或提议其他时间"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: played"
+msgid "P"
+msgstr "场"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Participant"
+msgstr "参赛者"
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "Paused until Level 3: what you saved here is kept and works again once the server is at Level 3."
+msgstr "暂停至等级 3：此处保存的内容会保留，服务器达到等级 3 后恢复生效。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick"
+msgstr "选择"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick {map}"
+msgstr "选择 {map}"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time inside this round's days."
+msgstr "请选择本轮期间内的时间。"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time that hasn't passed yet."
+msgstr "请选择尚未过去的时间。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Picked"
+msgstr "已选择"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Places"
+msgstr "名额"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Play starts"
+msgstr "比赛开始"
+
+#. placeholder {0}: clock(startsIn())
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Play starts in {0}."
+msgstr "比赛将在 {0} 后开始。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Played"
+msgstr "已赛"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player out…"
+msgstr "换下的选手…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player to take out"
+msgstr "要换下的选手"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players accept the rules"
+msgstr "选手需接受规则"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Players of this tournament vote."
+msgstr "由本次锦标赛的选手投票。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players per entry"
+msgstr "每个报名的选手数"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Playing"
+msgstr "进行中"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "pointed the commentary at a match"
+msgstr "将解说切换到一场对局"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Previous edition"
+msgstr "上一届"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Prize"
+msgstr "奖品"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prize (optional)"
+msgstr "奖品（可选）"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
+msgstr "奖品仅为文字。Zrzur 锦标赛不收报名费，没有投注，也没有现金奖励。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose"
+msgstr "提议"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose a time"
+msgstr "提议时间"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members."
+msgstr "公开锦标赛会带着此服务器名称显示在“发现 → 锦标赛”中，供 Zrzur 所有人查看。其他的仅本服务器成员可见。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Quarter-finals"
+msgstr "四分之一决赛"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
+msgstr "选手报名时回答的问题，例如游戏内昵称或段位。组织者和裁判可以看到回答。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Ready"
+msgstr "已就绪"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Reason (shown to them and in the log)"
+msgstr "原因（对方可见，并记入日志）"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees"
+msgstr "裁判"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees saved."
+msgstr "裁判已保存。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason that is logged."
+msgstr "裁判处理争议、设定结果，并可取消资格，且都需填写会记入日志的原因。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Referees settle disputes, set results and can disqualify, always with a reason. Organisers can always do the same."
+msgstr "裁判处理争议、设定结果，并可取消资格，且都需填写原因。组织者也始终可以这样做。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register"
+msgstr "报名"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Registered"
+msgstr "已报名"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registering needs a tick on \"I have read the rules and accept them\"."
+msgstr "报名需勾选“我已阅读并接受规则”。"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration"
+msgstr "报名"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration closes"
+msgstr "报名截止"
+
+#. placeholder {0}: labels.when(props.tournament.registration_closes_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration closes {0}."
+msgstr "报名截止：{0}。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration for a tournament is open."
+msgstr "一场锦标赛已开放报名。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration has to close after it opens."
+msgstr "报名截止时间必须晚于开始时间。"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration is closed."
+msgstr "报名已截止。"
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Registration is open for {0}. Sign up now!"
+msgstr "{0} 已开放报名。快来报名吧！"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Registration open"
+msgstr "报名中"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opening, the start, results and the champion are posted here."
+msgstr "报名开放、开赛、结果和冠军都会发布在这里。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registration opens"
+msgstr "报名开始"
+
+#. placeholder {0}: labels.when(props.tournament.registration_opens_at)
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Registration opens {0}."
+msgstr "报名开始：{0}。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "rejected an entry"
+msgstr "拒绝了一个报名"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Remove stream"
+msgstr "移除直播"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Repeats"
+msgstr "重复"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Report the score"
+msgstr "上报比分"
+
+#. placeholder {0}: value.score_a
+#. placeholder {1}: value.score_b
+#: src/interface/tournaments/MatchView.tsx
+msgid "reported {0}–{1}"
+msgstr "上报了 {0}–{1}"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for participants"
+msgstr "参赛者身份组"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Role for the champion"
+msgstr "冠军身份组"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Roles with Manage tournaments create, edit, seed and run tournaments. Admins have it already."
+msgstr "拥有“管理锦标赛”的身份组可以创建、编辑、排种子和运行锦标赛。管理员已拥有此权限。"
+
+#: src/interface/tournaments/Commentary.tsx
+msgid "Room full"
+msgstr "房间已满"
+
+#. placeholder {0}: props.match.round
+#: src/interface/tournaments/MatchView.tsx
+msgid "Round {0}"
+msgstr "第 {0} 轮"
+
+#. placeholder {0}: props.match.round
+#. placeholder {1}: labels.when(w().from)
+#. placeholder {2}: labels.when(w().until)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Round {0} is played between {1} and {2}."
+msgstr "第 {0} 轮在 {1} 至 {2} 之间进行。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Round {number}"
+msgstr "第 {number} 轮"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Rounds"
+msgstr "轮次"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Rules and prize"
+msgstr "规则与奖品"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run again"
+msgstr "再办一届"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone."
+msgstr "举办带报名、签到、结果和冠军的淘汰赛与联赛。所有人都会看到“锦标赛”一栏。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over."
+msgstr "再办一届：一份设置、规则和问题都相同的新草稿。报名和成绩不会保留。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Run it every week"
+msgstr "每周举办"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run the tournament"
+msgstr "运行锦标赛"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save referees"
+msgstr "保存裁判"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Save seeding"
+msgstr "保存种子排位"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Save stream"
+msgstr "保存直播"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Say which game is played."
+msgstr "说明比赛项目是哪款游戏。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Say why, for the log."
+msgstr "填写原因，记入日志。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Score difference"
+msgstr "净胜分"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores are whole numbers, 0 or more."
+msgstr "比分须为 0 或以上的整数。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Scores go up to {MAX_SCORE}."
+msgstr "比分最多为 {MAX_SCORE}。"
+
+#. placeholder {0}: index() + 1
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshot {0}"
+msgstr "截图 {0}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Screenshots (optional)"
+msgstr "截图（可选）"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Search by game"
+msgstr "按游戏搜索"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seed"
+msgstr "种子"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding"
+msgstr "种子排位"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding order"
+msgstr "种子顺序"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeding saved."
+msgstr "种子排位已保存。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Seeds are drawn at random when it starts, unless you save an order here. The strongest go first: top seeds meet late."
+msgstr "除非你在此保存顺序，否则开赛时随机抽取种子。最强的排在前面：头号种子较晚相遇。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Semi-finals"
+msgstr "半决赛"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match result"
+msgstr "设定了对局结果"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match stream"
+msgstr "设置了对局直播"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match time"
+msgstr "设定了比赛时间"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Set by a referee"
+msgstr "由裁判设定"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Set one up: registration, check-in, the bracket and the match rooms all run here."
+msgstr "创建一个吧：报名、签到、对阵图和对局房间都在这里完成。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Set the result"
+msgstr "设定结果"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Set the time"
+msgstr "设定时间"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Settings, maps, how to report a score, what counts as a no-show…"
+msgstr "设置、地图、如何上报比分、什么算缺席……"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show more ({0} left)"
+msgstr "显示更多（还有 {0} 个）"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Sign in and join the server to take part."
+msgstr "登录并加入该服务器即可参赛。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Single elimination"
+msgstr "单败淘汰"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Solo"
+msgstr "个人"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Some fields need a look before it can be saved."
+msgstr "部分字段需要检查后才能保存。"
+
+#: components/i18n/errors.tsx
+msgid "Some matches are not decided yet."
+msgstr "部分对局尚未决出结果。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Start the tournament"
+msgstr "开始锦标赛"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "started the tournament"
+msgstr "开始了锦标赛"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket."
+msgstr "开赛时会移除未签到的报名，从候补名单补位，并抽签生成对阵图。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream"
+msgstr "直播"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Stream address"
+msgstr "直播地址"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute in…"
+msgstr "换上的替补…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute to bring in"
+msgstr "要换上的替补"
+
+#. placeholder {0}: subs().length
+#. placeholder {1}: LIMITS.substitutes
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "替补（{0}/{1}）"
+
+#. placeholder {0}: entry .substitutes!.map((sub) => props.userName(sub)) .join(" · ")
+#: src/interface/tournaments/Organiser.tsx
+msgid "Substitutes: {0}"
+msgstr "替补：{0}"
+
+#: components/i18n/errors.tsx
+msgid "Swap players between matches, not while one is being played."
+msgstr "请在比赛间隙换人，不要在比赛进行中换。"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Switching tournaments on, and what new ones start with."
+msgstr "开启锦标赛，以及新锦标赛的默认设置。"
+
+#. placeholder {0}: props.tournament.team_size
+#. placeholder {0}: value().team_size
+#: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Teams of {0}"
+msgstr "{0} 人队伍"
+
+#. placeholder {0}: draft().teamSize
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Teams of {0}: a captain registers and invites the others."
+msgstr "{0} 人队伍：由队长报名并邀请其他人。"
+
+#: components/i18n/errors.tsx
+msgid "That map is already gone from the veto."
+msgstr "这张地图已不在禁选范围内。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The bracket is drawn when the tournament starts."
+msgstr "对阵图将在开赛时生成。"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is full. Try again in a moment."
+msgstr "解说房间已满，请稍后再试。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The final"
+msgstr "决赛"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The game's name can be 48 characters at most."
+msgstr "游戏名称最多 48 个字符。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The grand final decided the champion."
+msgstr "总决赛决出了冠军。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "The groups are drawn when the tournament starts."
+msgstr "小组将在开赛时抽签。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The last map left becomes the decider by itself."
+msgstr "最后剩下的地图会自动成为决胜图。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "The matches are drawn when the tournament starts."
+msgstr "对局将在开赛时生成。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The name can be 64 characters at most."
+msgstr "名称最多 64 个字符。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The new edition starts"
+msgstr "新一届开始时间"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The next edition is already made."
+msgstr "下一届已经创建。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The prize can be 200 characters at most."
+msgstr "奖品最多 200 个字符。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports don't match. A referee looks at both and decides."
+msgstr "双方上报的比分不一致。裁判会查看并裁定。"
+
+#. placeholder {0}: labels.number(listeners().max!)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0} listeners."
+msgstr "房间可容纳 {0} 名听众。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The rules can be 4000 characters at most."
+msgstr "规则最多 4000 个字符。"
+
+#: components/i18n/errors.tsx
+msgid "The team doesn't have all its players yet."
+msgstr "队伍人数尚未凑齐。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "The team gets its place once it is complete."
+msgstr "队伍凑齐后即可获得名额。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before."
+msgstr "对方队长提议相同时间即确定。双方会在开赛前 10 分钟收到提醒。"
+
+#. placeholder {0}: advance()
+#: src/interface/tournaments/Bracket.tsx
+msgid "The top {0} of each group go on to the knockout."
+msgstr "每组前 {0} 名晋级淘汰赛。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament"
+msgstr "锦标赛"
+
+#: src/interface/tournaments/labels.tsx
+msgid "The tournament can't start before registration closes."
+msgstr "锦标赛不能在报名截止前开始。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The tournament is under way: its dates, size and format stay as they are."
+msgstr "锦标赛已在进行：日期、规模和赛制保持不变。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The two captains ban maps in turn, then pick one for each game. The last map left decides."
+msgstr "两位队长轮流禁用地图，再为每局各选一张。最后剩下的地图为决胜图。"
+
+#: components/i18n/errors.tsx
+msgid "The veto is already over."
+msgstr "禁选已经结束。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over."
+msgstr "禁选已结束。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over. Maps in play order below."
+msgstr "禁选已结束。下方为按比赛顺序排列的地图。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto starts when the match is ready."
+msgstr "比赛就绪后开始禁选。"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "The vote is closed."
+msgstr "投票已结束。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "The winner gets it when the tournament ends."
+msgstr "锦标赛结束时冠军获得此身份组。"
+
+#. placeholder {0}: Math.floor(props.match.best_of / 2) + 1
+#. placeholder {1}: props.match.best_of
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner needs {0} wins in a best of {1}."
+msgstr "BO{1} 中胜者需要赢 {0} 局。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The winner's score is lower than the other side's."
+msgstr "胜者比分低于对方。"
+
+#: components/i18n/errors.tsx
+msgid "There aren't enough participants to start."
+msgstr "参赛者不足，无法开始。"
+
+#: components/i18n/errors.tsx
+msgid "They didn't play in this tournament."
+msgstr "此人没有参加本次锦标赛。"
+
+#: components/i18n/errors.tsx
+msgid "They're not a member of this server."
+msgstr "此人不是该服务器的成员。"
+
+#: components/i18n/errors.tsx
+msgid "They're not one of the team's substitutes."
+msgstr "此人不是该队的替补。"
+
+#: components/i18n/errors.tsx
+msgid "This can't be done at this stage of the tournament."
+msgstr "锦标赛的当前阶段无法执行此操作。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This format needs a server at level 3."
+msgstr "此赛制需要等级 3 的服务器。"
+
+#: components/i18n/errors.tsx
+msgid "This invitation is no longer open."
+msgstr "此邀请已失效。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This match is not part of the tournament."
+msgstr "此对局不属于该锦标赛。"
+
+#: components/i18n/errors.tsx
+msgid "This needs a server at level {level}. Supercharge the server with Wings to unlock it."
+msgstr "需要等级 {level} 的服务器。用羽毛为服务器助力即可解锁。"
+
+#: components/app/interface/settings/server/tickets/perks.tsx
+msgid "This needs a server at Level 3."
+msgstr "需要等级 3 的服务器。"
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
+msgstr "此服务器已有 {0} 场未结束的锦标赛。请先结束或取消一场。"
+
+#: components/i18n/errors.tsx
+msgid "This server has as many tournaments as it can run at once. Finish or cancel one first."
+msgstr "此服务器的同时进行的锦标赛已达上限。请先结束或取消一场。"
+
+#. placeholder {0}: perks().tournaments_active
+#: src/interface/tournaments/TournamentList.tsx
+msgid "This server is running as many tournaments as its level allows ({0}). Finish or cancel one to start another."
+msgstr "此服务器的锦标赛数量已达其等级上限（{0}）。请结束或取消一场后再新建。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows teams of up to {maxTeam}."
+msgstr "此服务器等级允许每队最多 {maxTeam} 人。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces} places."
+msgstr "此服务器等级最多允许 {maxPlaces} 个名额。"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "This tournament can't be shown"
+msgstr "无法显示此锦标赛"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no map veto."
+msgstr "本次锦标赛没有地图禁选。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was cancelled."
+msgstr "此锦标赛已取消。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "This tournament was deleted."
+msgstr "此锦标赛已删除。"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "To be decided"
+msgstr "待定"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Too many bans: after them every game of the longest series still needs a map."
+msgstr "禁用次数过多：禁用后，最长系列赛的每一局仍需要一张地图。"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Tournaments and trophies"
+msgstr "锦标赛与奖杯"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments are switched off on this Zrzur server for everyone."
+msgstr "此 Zrzur 服务端已为所有人关闭锦标赛功能。"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/TournamentsPage.tsx
+msgid "Tournaments are turned off in this server."
+msgstr "此服务器已关闭锦标赛。"
+
+#: src/interface/tournaments/parts.tsx
+msgid "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments."
+msgstr "此服务器已关闭锦标赛。可管理服务器的人可在“服务器设置 → 锦标赛”中开启。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Tournaments in this server"
+msgstr "此服务器的锦标赛"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off and cancel"
+msgstr "关闭并取消"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turn off tournaments?"
+msgstr "关闭锦标赛？"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Turning tournaments off hides the Tournaments row and cancels tournaments still going; finished ones and trophies stay."
+msgstr "关闭锦标赛会隐藏“锦标赛”一栏并取消进行中的锦标赛；已结束的锦标赛和奖杯会保留。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Two losses to go out: winners' and losers' brackets, then a grand final."
+msgstr "输两场才淘汰：胜者组和败者组，最后总决赛。"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Unknown entry"
+msgstr "未知报名"
+
+#. placeholder {0}: number(props.max!)
+#. placeholder {1}: number(props.top!)
+#: src/interface/tournaments/parts.tsx
+msgid "Up to {0}; {1} with Level 3"
+msgstr "最多 {0}；等级 3 可达 {1}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Up to {MAX_EVIDENCE}. They help a referee if the reports differ."
+msgstr "最多 {MAX_EVIDENCE} 张。若双方上报不一致，可帮助裁判判断。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Up to 5 questions, each with a label of 48 characters at most."
+msgstr "最多 5 个问题，每个最多 48 个字符。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Veto before each match"
+msgstr "每场比赛前禁选"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote"
+msgstr "投票"
+
+#. placeholder {0}: labels.when(vote()!.closes_at)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote closes {0}"
+msgstr "投票截止于 {0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Voted MVP by the players. It's on their profile."
+msgstr "由选手投票选出的 MVP，已显示在其个人资料中。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgctxt "tournament match"
+msgid "vs"
+msgstr "对阵"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: won"
+msgid "W"
+msgstr "胜"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament match"
+msgid "Waiting"
+msgstr "等待中"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to ban a map."
+msgstr "等待 {name} 禁用地图。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to pick a map."
+msgstr "等待 {name} 选择地图。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Waiting for approval"
+msgstr "待批准"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "Waiting for approval ({0})"
+msgstr "待批准（{0}）"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for the other captain to agree."
+msgstr "等待对方队长同意。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Waiting for the other side's report. The same score from both decides the match."
+msgstr "等待对方上报。双方比分一致即确定结果。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Watch the stream"
+msgstr "观看直播"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "We're ready"
+msgstr "我们准备好了"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "When it is full, new entries join the waitlist."
+msgstr "名额满后，新报名将进入候补名单。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Which entries"
+msgstr "哪些报名"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "Which tournaments"
+msgstr "哪些锦标赛"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who can take part"
+msgstr "参赛资格"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Who hasn't checked in when play starts loses their place to the waitlist."
+msgstr "开赛时未签到者，名额将让给候补。"
+
+#: components/app/interface/settings/server/TournamentsSettings.tsx
+msgid "Who organises"
+msgstr "组织者"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Winner"
+msgstr "胜者"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Winners' bracket"
+msgstr "胜者组"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Withdraw the team"
+msgstr "撤回队伍"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Withdrawn"
+msgstr "已退出"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Won"
+msgstr "胜"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Write the rules first: players can't accept empty rules."
+msgstr "请先填写规则：选手无法接受空白规则。"
+
+#: components/i18n/errors.tsx
+msgid "You can't take part in this tournament."
+msgstr "你无法参加此锦标赛。"
+
+#: components/i18n/errors.tsx
+msgid "You can't vote for yourself."
+msgstr "你不能投票给自己。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "You need the Manage tournaments permission to create or edit tournaments."
+msgstr "创建或编辑锦标赛需要“管理锦标赛”权限。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "You said you're ready. The match starts when both sides are."
+msgstr "你已表示准备就绪。双方都准备好后对局开始。"
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for {0}. You can change your vote until it closes."
+msgstr "你投给了 {0}。截止前可以更改投票。"
+
+#: components/i18n/errors.tsx
+msgid "You're already in this tournament."
+msgstr "你已在此锦标赛中。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're checked in. Be ready when play starts."
+msgstr "你已签到。开赛时请做好准备。"
+
+#: components/i18n/errors.tsx
+msgid "You're not in this tournament."
+msgstr "你不在此锦标赛中。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're not taking part in this tournament."
+msgstr "你没有参加此锦标赛。"
+
+#. placeholder {0}: position()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're number {0} on the waitlist. If a place frees up, you move up by yourself."
+msgstr "你在候补名单中排第 {0} 位。有名额空出时会自动递补。"
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to take part in this tournament."
+msgstr "你的账号太新，无法参加此锦标赛。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your captain checks the team in."
+msgstr "由队长为队伍签到。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your decision ends any dispute and is written in the tournament's log."
+msgstr "你的裁定会结束争议，并记入锦标赛日志。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry"
+msgstr "你的报名"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your entry waits for an organiser's approval."
+msgstr "你的报名正在等待组织者批准。"
+
+#. placeholder {0}: link()
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Your match in {0} is ready. <0>Open the match</0> and mark yourselves ready."
+msgstr "你在 {0} 的对局已就绪。<0>打开对局</0>并标记准备就绪。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is disputed: a referee decides."
+msgstr "你的对局存在争议：由裁判裁定。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your match is ready. Open it to play and report the score."
+msgstr "你的对局已就绪。打开即可比赛并上报比分。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your side is there."
+msgstr "你的对局已就绪。你方到齐后请确认。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Your next match waits for its other side."
+msgstr "你的下一场对局正在等待对手。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Your order is used. The strongest go first."
+msgstr "已采用你的顺序。最强的排在前面。"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Your time ({name})"
+msgstr "你的时间（{name}）"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: ban a map."
+msgstr "轮到你了：禁用一张地图。"
+
+#. placeholder {0}: series().length + 1
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: pick the map for game {0}."
+msgstr "轮到你了：为第 {0} 局选择地图。"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Your vote"
+msgstr "你的投票"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Zrzur (on schedule)"
+msgstr "Zrzur（按计划）"

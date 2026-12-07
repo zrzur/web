@@ -59,6 +59,8 @@ import {
 import { TeamsDiscover } from "@revolt/app/interface/teams/TeamsDiscover";
 import { discoverBase, isDiscoverSite } from "../siteHost";
 import { OfficialServerLink } from "./OfficialServerLink";
+import { DiscoverTournaments } from "./tournaments/DiscoverTournaments";
+import { tournamentsAvailable } from "./tournaments/serverSettings";
 
 /**
  * Discover is served by the Zrzur API itself (`/discover/*`); it never
@@ -124,6 +126,10 @@ export function Discover() {
   const teamsHere = () => !site && isLoggedIn() && teamsAvailable(client());
   const teamsTab = () => teamsHere() && first() === "teams";
   const kind = (): DiscoverKind => (first() === "bots" ? "bots" : "servers");
+  /** Public tournaments: signed in, in the app, on a node that has them */
+  const showTournaments = () =>
+    !site && isLoggedIn() && tournamentsAvailable(client());
+  const tournamentsTab = () => first() === "tournaments" && showTournaments();
   const topicPage = () =>
     CATEGORIES.servers.find((item) => item.id === first())?.id;
   const languagePage = () =>
@@ -131,7 +137,14 @@ export function Discover() {
   const serverSlug = () => {
     const [a, b] = segments();
     if (a === "servers") return b;
-    if (a && a !== "bots" && a !== "teams" && !topicPage() && !languagePage())
+    if (
+      a &&
+      a !== "bots" &&
+      a !== "teams" &&
+      a !== "tournaments" &&
+      !topicPage() &&
+      !languagePage()
+    )
       return a;
     return undefined;
   };
@@ -858,7 +871,7 @@ export function Discover() {
   const listed = () => popular().length + featured().length;
 
   const tabs = (): {
-    id: DiscoverKind | "teams";
+    id: DiscoverKind | "teams" | "tournaments";
     icon: IconName;
     label: string;
   }[] => [
@@ -868,11 +881,28 @@ export function Discover() {
     ...(teamsHere()
       ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }]
       : []),
+    ...(showTournaments()
+      ? [
+          {
+            id: "tournaments" as const,
+            icon: "trophy" as const,
+            label: t`Tournaments`,
+          },
+        ]
+      : []),
   ];
-  const tabHref = (id: DiscoverKind | "teams") =>
-    id === "teams" ? `${base}/teams` : href(id);
-  const tabSelected = (id: DiscoverKind | "teams") =>
-    id === "teams" ? teamsTab() : !teamsTab() && kind() === id;
+  const tabHref = (id: DiscoverKind | "teams" | "tournaments") =>
+    id === "teams"
+      ? `${base}/teams`
+      : id === "tournaments"
+        ? `${base}/tournaments`
+        : href(id);
+  const tabSelected = (id: DiscoverKind | "teams" | "tournaments") =>
+    id === "teams"
+      ? teamsTab()
+      : id === "tournaments"
+        ? tournamentsTab()
+        : !teamsTab() && !tournamentsTab() && kind() === id;
 
   const resultsTitle = () =>
     typed().trim() || q()
@@ -931,47 +961,49 @@ export function Discover() {
       </Tabs>
 
       {/* phones: an icon first, the field when tapped */}
-      <SearchToggle
-        hidden={teamsTab()}
-        ref={searchToggle}
-        type="button"
-        aria-label={searchLabel()}
-        aria-expanded={searchOpen()}
-        onClick={() => {
-          setSearchOpen(!searchOpen());
-          if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
-        }}
-      >
-        <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
-      </SearchToggle>
-
-      <Find role="search" hidden={teamsTab()}>
-        <Icon name="magnifying-glass" size={16} />
-        <input
-          ref={searchInput}
-          type="search"
-          value={typed()}
-          placeholder={searchLabel()}
+      <Show when={!tournamentsTab()}>
+        <SearchToggle
+          hidden={teamsTab()}
+          ref={searchToggle}
+          type="button"
           aria-label={searchLabel()}
-          maxLength={64}
-          enterkeyhint="search"
-          onInput={(e) => onType(e.currentTarget.value)}
-          onKeyDown={onSearchKey}
-        />
-        <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
-          <button
-            type="button"
-            aria-label={t`Clear search`}
-            onClick={(event) => {
-              event.preventDefault();
-              onType("");
-              searchInput?.focus();
-            }}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </Show>
-      </Find>
+          aria-expanded={searchOpen()}
+          onClick={() => {
+            setSearchOpen(!searchOpen());
+            if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
+          }}
+        >
+          <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
+        </SearchToggle>
+
+        <Find role="search" hidden={teamsTab()}>
+          <Icon name="magnifying-glass" size={16} />
+          <input
+            ref={searchInput}
+            type="search"
+            value={typed()}
+            placeholder={searchLabel()}
+            aria-label={searchLabel()}
+            maxLength={64}
+            enterkeyhint="search"
+            onInput={(e) => onType(e.currentTarget.value)}
+            onKeyDown={onSearchKey}
+          />
+          <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
+            <button
+              type="button"
+              aria-label={t`Clear search`}
+              onClick={(event) => {
+                event.preventDefault();
+                onType("");
+                searchInput?.focus();
+              }}
+            >
+              <Icon name="x" size={16} />
+            </button>
+          </Show>
+        </Find>
+      </Show>
     </Bar>
   );
 
@@ -1091,11 +1123,13 @@ export function Discover() {
           {/* one bar for every view: the field keeps its focus between them */}
           {discoverBar()}
           <Show
-            when={!teamsTab()}
+            when={!teamsTab() && !tournamentsTab()}
             fallback={
-              <MainList>
-                <TeamsDiscover Grid={Rows} Head={ResultsHead} />
-              </MainList>
+              <Show when={teamsTab()} fallback={<DiscoverTournaments />}>
+                <MainList>
+                  <TeamsDiscover Grid={Rows} Head={ResultsHead} />
+                </MainList>
+              </Show>
             }
           >
             <Show

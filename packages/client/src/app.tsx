@@ -62,6 +62,16 @@ const ApplicationsPage = lazy(() =>
     default: m.ApplicationsPage,
   })),
 );
+const TournamentsPage = lazy(() =>
+  import("./interface/tournaments/TournamentsPage").then((m) => ({
+    default: m.TournamentsPage,
+  })),
+);
+const PublicTournamentPage = lazy(() =>
+  import("./interface/tournaments/PublicTournament").then((m) => ({
+    default: m.PublicTournamentPage,
+  })),
+);
 const EventLinkPage = lazy(() =>
   import("./interface/events/EventLinkPage").then((m) => ({
     default: m.EventLinkPage,
@@ -128,6 +138,8 @@ const appRoutes = () => (
     <Route path="/badges" component={BadgeGuide} />
     {/* an event's share link opens for people who are not signed in too */}
     <Route path="/e/:path" component={EventLinkPage} />
+    {/* a public tournament's bracket, read-only, signed in or not */}
+    <Route path="/t/:id" component={PublicTournamentPage} />
     {/* the docs never wait for the gateway, signed in or not */}
     <Route path="/developers/docs/*" component={DevelopersDocs} />
     <Route path="/" component={Interface}>
@@ -161,6 +173,7 @@ const appRoutes = () => (
           path="/applications/:application?"
           component={ApplicationsPage}
         />
+        <Route path="/tournaments/:a?/:b?/:c?" component={TournamentsPage} />
         <Route path="/*" component={ServerHome} />
       </Route>
       <Route path="/channel/:channel/*" component={ChannelPage} />

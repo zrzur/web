@@ -16,6 +16,7 @@ import {
   applicationsAvailable,
   serverForms,
 } from "../../../../src/interface/applications/store";
+import { tournamentsAvailable } from "../../../../src/interface/tournaments/serverSettings";
 import { JoinRequests } from "./server/JoinRequests";
 import { LobbySettings } from "./server/LobbySettings";
 import { ServerCard } from "./server/ServerCard";
@@ -43,6 +44,7 @@ import {
   SafetyPage,
   SoundboardPage,
   TicketsPage,
+  TournamentsPage,
 } from "./server/pages";
 import {
   type PageId,
@@ -219,6 +221,8 @@ const Config: SettingsConfiguration<Server> = {
         return <TicketsPage server={server} />;
       case "applications":
         return <ApplicationsPage server={server} />;
+      case "tournaments":
+        return <TournamentsPage server={server} />;
       case "insights":
         // its own loading line while the chunk arrives, so the rest of
         // settings never waits on it
@@ -365,6 +369,15 @@ const Config: SettingsConfiguration<Server> = {
                 given on acceptance.
               </Trans>,
               !(manage() && applicationsAvailable(client())),
+            ),
+            page(
+              "tournaments",
+              "trophy",
+              <Trans>Tournaments</Trans>,
+              <Trans>
+                Switching tournaments on, and what new ones start with.
+              </Trans>,
+              !(manage() && tournamentsAvailable(client())),
             ),
             page(
               "insights",

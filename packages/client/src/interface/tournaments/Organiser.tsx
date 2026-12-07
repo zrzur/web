@@ -1,0 +1,972 @@
+import {
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createResource,
+  createSignal,
+  on,
+} from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import type { Server } from "@zrzur/sdk/solid";
+import { styled } from "styled-system/jsx";
+
+import { useClient } from "@revolt/client";
+import { useNavigate } from "@revolt/routing";
+import { Button, DateTimeField, TextField } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { MemberPicker } from "../events/MemberPicker";
+
+import { useTournamentLabels } from "./labels";
+import {
+  Actions,
+  Box,
+  BoxHead,
+  Chip,
+  ConfirmButton,
+  LimitHint,
+  Note,
+  Problem,
+  Tabs,
+  TournamentError,
+} from "./parts";
+import { limitOf, serverPerks } from "./serverSettings";
+import {
+  type LogEntry,
+  type Participant,
+  type ParticipantStatus,
+  type StateStep,
+  type Tournament,
+  stampMs,
+  tournamentApi,
+} from "./tournamentApi";
+import { moveSeed, nextSteps, nextWeekly } from "./tournamentRules";
+
+/** Entries shown per page of the participants list */
+export const PAGE = 50;
+
+/**
+ * The organiser's tools: the steps taken by hand, editing, referees,
+ * seeding (drag, or the arrow buttons) and entries waiting for approval
+ */
+export function OrganiserTools(props: {
+  server: Server;
+  tournament: Tournament;
+  participants: Participant[];
+  onTournament: (tournament: Tournament) => void;
+  onParticipants: () => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const navigate = useNavigate();
+  const api = () => tournamentApi(client());
+  const [pending, setPending] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+  const [saved, setSaved] = createSignal<string>();
+
+  async function run(action: () => Promise<unknown>, done?: string) {
+    if (pending()) return;
+    setPending(true);
+    setError(undefined);
+    setSaved(undefined);
+    try {
+      const value = await action();
+      if (value && typeof value === "object" && "format" in value)
+        props.onTournament(value as Tournament);
+      if (done) setSaved(done);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const steps = () =>
+    nextSteps(props.tournament.status, props.tournament.checkin_minutes);
+  const step = (to: StateStep) =>
+    run(() => api().state(props.server.id, props.tournament._id, to));
+  const stepLabel = (to: StateStep) =>
+    ({
+      open: t`Open registration`,
+      checkin: t`Open check-in`,
+      start: t`Start the tournament`,
+      finish: t`Finish the tournament`,
+      cancel: t`Cancel the tournament`,
+    })[to];
+
+  // referees
+  const referees = () =>
+    limitOf(serverPerks(client(), props.server.id), "tournament_referees");
+  const [refs, setRefs] = createSignal<string[]>([]);
+  createEffect(
+    on(
+      () => props.tournament.referees,
+      (value) => setRefs([...(value ?? [])]),
+    ),
+  );
+  const refsChanged = () =>
+    refs().join() !== (props.tournament.referees ?? []).join();
+
+  // seeding: the entries with a place, in seed order
+  const seedable = createMemo(() =>
+    props.participants
+      .filter((p) => ["Registered", "CheckedIn"].includes(p.status))
+      .sort(
+        (a, b) =>
+          (a.seed ?? 1e9) - (b.seed ?? 1e9) ||
+          stampMs(a.created_at) - stampMs(b.created_at),
+      ),
+  );
+  const [order, setOrder] = createSignal<string[]>([]);
+  createEffect(on(seedable, (list) => setOrder(list.map((p) => p._id))));
+  const seedsChanged = () =>
+    order().join() !==
+    seedable()
+      .map((p) => p._id)
+      .join();
+  const nameOf = (id: string) =>
+    props.participants.find((p) => p._id === id)?.name ?? id;
+  const [dragging, setDragging] = createSignal<number>();
+  const canSeed = () =>
+    ["Draft", "Registration", "CheckIn"].includes(props.tournament.status);
+
+  const pendingEntries = () =>
+    props.participants.filter((p) => p.status === "Pending");
+
+  // a new edition: same settings, a new start (a week on by default)
+  const over = () =>
+    ["Finished", "Cancelled"].includes(props.tournament.status);
+  const [againAt, setAgainAt] = createSignal(
+    nextWeekly(props.tournament.starts_at, Date.now()),
+  );
+  const runAgain = () =>
+    run(async () => {
+      const copy = await api().clone(
+        props.server.id,
+        props.tournament._id,
+        againAt(),
+      );
+      navigate(`/server/${props.server.id}/tournaments/${copy.tournament._id}`);
+    });
+
+  return (
+    <Stack data-testid="organiser-tools">
+      <Box>
+        <BoxHead>
+          <h2>
+            <Trans>Run the tournament</Trans>
+          </h2>
+          <Button
+            size="sm"
+            variant="tonal"
+            onPress={() =>
+              navigate(
+                `/server/${props.server.id}/tournaments/${props.tournament._id}/edit`,
+              )
+            }
+            data-testid="tournament-edit"
+          >
+            <Icon name="pencil-simple" size={16} />
+            <Trans>Edit</Trans>
+          </Button>
+        </BoxHead>
+        <Note>
+          <Trans>
+            Each step also happens by itself at its time. Take it now by hand if
+            you need to.
+          </Trans>
+        </Note>
+        <Actions>
+          <For each={steps()}>
+            {(to) => (
+              <Show
+                when={to === "cancel" || to === "start" || to === "finish"}
+                fallback={
+                  <Button
+                    size="sm"
+                    variant="filled"
+                    isDisabled={pending()}
+                    data-testid={`step-${to}`}
+                    onPress={() => void step(to)}
+                  >
+                    {stepLabel(to)}
+                  </Button>
+                }
+              >
+                <ConfirmButton
+                  danger={to === "cancel"}
+                  disabled={pending()}
+                  testId={`step-${to}`}
+                  onConfirm={() => step(to)}
+                >
+                  {stepLabel(to)}
+                </ConfirmButton>
+              </Show>
+            )}
+          </For>
+        </Actions>
+        <Show when={steps().includes("start")}>
+          <Note>
+            <Trans>
+              Starting drops entries that didn't check in, fills free places
+              from the waitlist and draws the bracket.
+            </Trans>
+          </Note>
+        </Show>
+        <Show when={over()}>
+          <Again data-testid="run-again">
+            <Show
+              when={props.tournament.next_edition}
+              fallback={
+                <>
+                  <Note>
+                    <Trans>
+                      Run it again: a new draft with the same settings, rules
+                      and questions. Entries and results don't carry over.
+                    </Trans>
+                  </Note>
+                  <AgainRow>
+                    <DateTimeField
+                      label={t`The new edition starts`}
+                      value={againAt()}
+                      min={new Date()}
+                      testId="run-again-at"
+                      onChange={setAgainAt}
+                    />
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      isDisabled={pending() || againAt().getTime() < Date.now()}
+                      data-testid="run-again-button"
+                      onPress={() => void runAgain()}
+                    >
+                      <Icon name="arrows-clockwise" size={16} />
+                      <Trans>Run again</Trans>
+                    </Button>
+                  </AgainRow>
+                </>
+              }
+            >
+              {(next) => (
+                <Note>
+                  <Trans>The next edition is already made.</Trans>{" "}
+                  <Button
+                    size="xs"
+                    variant="text"
+                    onPress={() =>
+                      navigate(
+                        `/server/${props.server.id}/tournaments/${next()}`,
+                      )
+                    }
+                  >
+                    <Trans>Open it</Trans>
+                  </Button>
+                </Note>
+              )}
+            </Show>
+          </Again>
+        </Show>
+      </Box>
+
+      <Show when={pendingEntries().length}>
+        <Box data-testid="approvals">
+          <h2>{t`Waiting for approval (${pendingEntries().length})`}</h2>
+          <List>
+            <For each={pendingEntries()}>
+              {(entry) => (
+                <li>
+                  <span dir="auto">{entry.name}</span>
+                  <Show when={props.tournament.team_size > 1}>
+                    <Note>
+                      {t`${entry.members.length} of ${props.tournament.team_size} players`}
+                    </Note>
+                  </Show>
+                  <EntryAnswers tournament={props.tournament} entry={entry} />
+                  <Actions>
+                    <Button
+                      size="xs"
+                      variant="filled"
+                      isDisabled={pending()}
+                      data-testid="approve"
+                      onPress={() =>
+                        void run(async () => {
+                          await api().approve(
+                            props.server.id,
+                            props.tournament._id,
+                            entry._id,
+                          );
+                          props.onParticipants();
+                        })
+                      }
+                    >
+                      <Trans>Approve</Trans>
+                    </Button>
+                    <ConfirmButton
+                      disabled={pending()}
+                      testId="reject"
+                      onConfirm={() =>
+                        run(async () => {
+                          await api().reject(
+                            props.server.id,
+                            props.tournament._id,
+                            entry._id,
+                          );
+                          props.onParticipants();
+                        })
+                      }
+                    >
+                      <Trans>Reject</Trans>
+                    </ConfirmButton>
+                  </Actions>
+                </li>
+              )}
+            </For>
+          </List>
+        </Box>
+      </Show>
+
+      <Box>
+        <h2>
+          <Trans>Referees</Trans>
+        </h2>
+        <Note>
+          <Trans>
+            Referees settle disputes, set results and can disqualify, always
+            with a reason. Organisers can always do the same.
+          </Trans>
+        </Note>
+        <MemberPicker
+          server={props.server}
+          label={t`Referees`}
+          value={refs()}
+          onChange={setRefs}
+          max={referees().max ?? 20}
+          testId="referees-picker"
+        />
+        <LimitHint {...referees()} server={props.server} />
+        <Show when={refsChanged()}>
+          <Actions>
+            <Button
+              size="sm"
+              variant="filled"
+              isDisabled={pending()}
+              data-testid="referees-save"
+              onPress={() =>
+                void run(
+                  () =>
+                    api().referees(
+                      props.server.id,
+                      props.tournament._id,
+                      refs(),
+                    ),
+                  t`Referees saved.`,
+                )
+              }
+            >
+              <Trans>Save referees</Trans>
+            </Button>
+          </Actions>
+        </Show>
+      </Box>
+
+      <Show when={canSeed() && seedable().length > 1}>
+        <Box data-testid="seeding">
+          <h2>
+            <Trans>Seeding</Trans>
+          </h2>
+          <Note>
+            <Show
+              when={props.tournament.manual_seeding}
+              fallback={
+                <Trans>
+                  Seeds are drawn at random when it starts, unless you save an
+                  order here. The strongest go first: top seeds meet late.
+                </Trans>
+              }
+            >
+              <Trans>Your order is used. The strongest go first.</Trans>
+            </Show>
+          </Note>
+          <Seeds aria-label={t`Seeding order`}>
+            <For each={order()}>
+              {(id, index) => (
+                <li
+                  draggable="true"
+                  data-dragging={dragging() === index() ? "" : undefined}
+                  data-testid="seed-row"
+                  onDragStart={(event) => {
+                    setDragging(index());
+                    event.dataTransfer?.setData("text/plain", String(index()));
+                  }}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    const from = dragging();
+                    if (from !== undefined)
+                      setOrder(moveSeed(order(), from, index()));
+                    setDragging(undefined);
+                  }}
+                  onDragEnd={() => setDragging(undefined)}
+                >
+                  <Icon name="dots-six-vertical" size={16} />
+                  <b>{index() + 1}</b>
+                  <span dir="auto">{nameOf(id)}</span>
+                  <button
+                    type="button"
+                    aria-label={t`Move ${nameOf(id)} up`}
+                    disabled={index() === 0}
+                    onClick={() =>
+                      setOrder(moveSeed(order(), index(), index() - 1))
+                    }
+                  >
+                    <Icon name="caret-up" size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t`Move ${nameOf(id)} down`}
+                    disabled={index() === order().length - 1}
+                    onClick={() =>
+                      setOrder(moveSeed(order(), index(), index() + 1))
+                    }
+                  >
+                    <Icon name="caret-down" size={16} />
+                  </button>
+                </li>
+              )}
+            </For>
+          </Seeds>
+          <Show when={seedsChanged()}>
+            <Actions>
+              <Button
+                size="sm"
+                variant="filled"
+                isDisabled={pending()}
+                data-testid="seeds-save"
+                onPress={() =>
+                  void run(
+                    async () => {
+                      await api().seeds(
+                        props.server.id,
+                        props.tournament._id,
+                        order(),
+                      );
+                      props.onParticipants();
+                    },
+                    t`Seeding saved.`,
+                  )
+                }
+              >
+                <Trans>Save seeding</Trans>
+              </Button>
+              <Button
+                size="sm"
+                variant="text"
+                onPress={() => setOrder(seedable().map((p) => p._id))}
+              >
+                <Trans>Undo</Trans>
+              </Button>
+            </Actions>
+          </Show>
+        </Box>
+      </Show>
+
+      <Show when={saved()}>
+        <Note role="status">{saved()}</Note>
+      </Show>
+      <Show when={error()}>
+        <Problem role="alert" data-testid="organiser-error">
+          <TournamentError error={error()} server={props.server} />
+        </Problem>
+      </Show>
+    </Stack>
+  );
+}
+
+/**
+ * Everyone in the tournament, by status, a page at a time; organisers and
+ * referees disqualify from here (with a reason)
+ */
+export function Participants(props: {
+  server: Server;
+  tournament: Tournament;
+  participants: Participant[];
+  canRule: boolean;
+  userName: (user: string) => string;
+  mine?: string;
+  onChanged: () => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const labels = useTournamentLabels();
+  const [filter, setFilter] = createSignal<ParticipantStatus | "all">("all");
+  const [shown, setShown] = createSignal(PAGE);
+  const [dq, setDq] = createSignal<string>();
+  const [reason, setReason] = createSignal("");
+  const [error, setError] = createSignal<unknown>();
+  const [pending, setPending] = createSignal(false);
+
+  const statuses: ParticipantStatus[] = [
+    "Registered",
+    "CheckedIn",
+    "Pending",
+    "Waitlisted",
+    "Eliminated",
+    "Disqualified",
+    "Withdrawn",
+  ];
+  const count = (status: ParticipantStatus) =>
+    props.participants.filter((p) => p.status === status).length;
+  const list = createMemo(() =>
+    props.participants
+      .filter((p) => filter() === "all" || p.status === filter())
+      .sort(
+        (a, b) =>
+          (a.seed ?? 1e9) - (b.seed ?? 1e9) ||
+          stampMs(a.created_at) - stampMs(b.created_at),
+      ),
+  );
+
+  async function disqualify(entry: Participant) {
+    if (!reason().trim() || pending()) return;
+    setPending(true);
+    setError(undefined);
+    try {
+      await tournamentApi(client()).disqualify(
+        props.server.id,
+        props.tournament._id,
+        entry._id,
+        reason().trim(),
+      );
+      setDq(undefined);
+      setReason("");
+      props.onChanged();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <Stack data-testid="participants">
+      <Tabs role="tablist" aria-label={t`Which entries`}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={filter() === "all"}
+          onClick={() => {
+            setFilter("all");
+            setShown(PAGE);
+          }}
+        >
+          {t`All`} <small>{labels.number(props.participants.length)}</small>
+        </button>
+        <For each={statuses.filter((status) => count(status))}>
+          {(status) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter() === status}
+              data-testid={`participants-${status}`}
+              onClick={() => {
+                setFilter(status);
+                setShown(PAGE);
+              }}
+            >
+              {labels.participantStatus(status)}{" "}
+              <small>{labels.number(count(status))}</small>
+            </button>
+          )}
+        </For>
+      </Tabs>
+      <Show
+        when={list().length}
+        fallback={
+          <Note data-testid="participants-empty">
+            <Trans>Nobody here yet.</Trans>
+          </Note>
+        }
+      >
+        <List>
+          <For each={list().slice(0, shown())}>
+            {(entry) => (
+              <li
+                data-testid="participant-row"
+                data-mine={entry._id === props.mine ? "" : undefined}
+              >
+                <Show when={entry.seed}>
+                  <b title={t`Seed`}>{entry.seed}</b>
+                </Show>
+                <span dir="auto">
+                  <strong>{entry.name}</strong>
+                  <Show when={props.tournament.team_size > 1}>
+                    <Note>
+                      {entry.members
+                        .map((member) => props.userName(member))
+                        .join(" · ")}
+                    </Note>
+                    <Show when={entry.substitutes?.length}>
+                      <Note data-testid="participant-subs">
+                        {t`Substitutes: ${entry
+                          .substitutes!.map((sub) => props.userName(sub))
+                          .join(" · ")}`}
+                      </Note>
+                    </Show>
+                  </Show>
+                  <Show when={entry.dq_reason}>
+                    <Note dir="auto">{entry.dq_reason}</Note>
+                  </Show>
+                  <Show when={props.canRule}>
+                    <EntryAnswers tournament={props.tournament} entry={entry} />
+                  </Show>
+                </span>
+                <Chip>{labels.participantStatus(entry.status)}</Chip>
+                <Show
+                  when={
+                    props.canRule &&
+                    !["Disqualified", "Withdrawn"].includes(entry.status) &&
+                    props.tournament.status !== "Finished" &&
+                    props.tournament.status !== "Cancelled"
+                  }
+                >
+                  <Button
+                    size="xs"
+                    variant="text"
+                    data-testid="disqualify-open"
+                    onPress={() =>
+                      setDq(dq() === entry._id ? undefined : entry._id)
+                    }
+                  >
+                    <Trans>Disqualify</Trans>
+                  </Button>
+                </Show>
+                <Show when={dq() === entry._id}>
+                  <DqForm>
+                    <TextField
+                      label={t`Reason (shown to them and in the log)`}
+                      value={reason()}
+                      maxlength={500}
+                      data-testid="disqualify-reason"
+                      onInput={(event) => setReason(event.currentTarget.value)}
+                    />
+                    <ConfirmButton
+                      danger
+                      disabled={pending() || !reason().trim()}
+                      testId="disqualify-confirm"
+                      onConfirm={() => disqualify(entry)}
+                    >
+                      {t`Disqualify ${entry.name}`}
+                    </ConfirmButton>
+                  </DqForm>
+                </Show>
+              </li>
+            )}
+          </For>
+        </List>
+        <Show when={list().length > shown()}>
+          <div>
+            <Button
+              size="sm"
+              variant="tonal"
+              onPress={() => setShown(shown() + PAGE)}
+              data-testid="participants-more"
+            >
+              {t`Show more (${list().length - shown()} left)`}
+            </Button>
+          </div>
+        </Show>
+      </Show>
+      <Show when={error()}>
+        <Problem role="alert">
+          <TournamentError error={error()} server={props.server} />
+        </Problem>
+      </Show>
+    </Stack>
+  );
+}
+
+/**
+ * An entry's answers to the registration questions, and when it accepted
+ * the rules (organisers and referees only: the API sends them to them)
+ */
+export function EntryAnswers(props: {
+  tournament: Tournament;
+  entry: Participant;
+}) {
+  const { t } = useLingui();
+  const labels = useTournamentLabels();
+  const rows = () =>
+    (props.entry.answers ?? []).map((answer) => ({
+      label:
+        props.tournament.questions?.find((q) => q.id === answer.question)
+          ?.label ?? answer.question,
+      value: answer.value,
+    }));
+  return (
+    <Show when={rows().length || props.entry.rules_accepted_at}>
+      <Answers data-testid="entry-answers">
+        <For each={rows()}>
+          {(row) => (
+            <div>
+              <dt dir="auto">{row.label}</dt>
+              <dd dir="auto">{row.value}</dd>
+            </div>
+          )}
+        </For>
+        <Show when={props.entry.rules_accepted_at}>
+          {(at) => (
+            <div>
+              <dt>{t`Rules`}</dt>
+              <dd>{t`Accepted ${labels.when(at())}`}</dd>
+            </div>
+          )}
+        </Show>
+      </Answers>
+    </Show>
+  );
+}
+
+/** Every decision of organisers and referees, newest first */
+export function TournamentLog(props: {
+  server: Server;
+  tournament: Tournament;
+  userName: (user: string) => string;
+  targetName: (id: string) => string | undefined;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const labels = useTournamentLabels();
+  const [log] = createResource(
+    () => props.tournament._id,
+    (id) => tournamentApi(client()).log(props.server.id, id),
+  );
+  const action = (entry: LogEntry) =>
+    ({
+      Create: t`created the tournament`,
+      Edit: t`edited the tournament`,
+      Open: t`opened registration`,
+      CheckIn: t`opened check-in`,
+      Start: t`started the tournament`,
+      Finish: t`finished the tournament`,
+      Cancel: t`cancelled the tournament`,
+      Referees: t`changed the referees`,
+      Approve: t`approved an entry`,
+      Reject: t`rejected an entry`,
+      Disqualify: t`disqualified an entry`,
+      Seeds: t`changed the seeding`,
+      Resolve: t`set a match result`,
+      NoShow: t`decided a no-show`,
+      Promote: t`moved an entry up from the waitlist`,
+      Stream: t`set a match stream`,
+      Commentary: t`pointed the commentary at a match`,
+      Veto: t`banned or picked a map`,
+      Schedule: t`set a match time`,
+      Clone: t`made a new edition`,
+      Mvp: t`closed the MVP vote`,
+      Substitute: t`changed a team's substitutes`,
+    })[entry.action] ?? entry.action;
+  /** What the log says about it: machine-written reasons in the reader's words */
+  const reason = (entry: LogEntry) => {
+    if (!entry.reason) return undefined;
+    if (entry.action === "Veto") {
+      const [action, ...map] = entry.reason.split(" ");
+      return action === "Ban" || action === "Pick" || action === "Decider"
+        ? `${labels.vetoAction(action)}: ${map.join(" ")}`
+        : undefined;
+    }
+    if (["Schedule", "Substitute", "Clone", "Mvp"].includes(entry.action))
+      return undefined;
+    return `“${entry.reason}”`;
+  };
+
+  return (
+    <Box data-testid="tournament-log">
+      <h2>
+        <Trans>Log</Trans>
+      </h2>
+      <Show when={log.error}>
+        <TournamentError error={log.error} server={props.server} />
+      </Show>
+      <Show when={log()} fallback={<Note>…</Note>}>
+        <Show
+          when={log()!.length}
+          fallback={
+            <Note>
+              <Trans>Nothing has been decided yet.</Trans>
+            </Note>
+          }
+        >
+          <LogList>
+            <For each={log()}>
+              {(entry) => (
+                <li>
+                  <time>{labels.when(entry.at)}</time>
+                  <span>
+                    <strong dir="auto">
+                      {entry.actor
+                        ? props.userName(entry.actor)
+                        : t`Zrzur (on schedule)`}
+                    </strong>{" "}
+                    {action(entry)}
+                    <Show when={entry.target && props.targetName(entry.target)}>
+                      {" · "}
+                      <bdi>{props.targetName(entry.target!)}</bdi>
+                    </Show>
+                  </span>
+                  <Show when={reason(entry)}>
+                    <Note dir="auto">{reason(entry)}</Note>
+                  </Show>
+                </li>
+              )}
+            </For>
+          </LogList>
+        </Show>
+      </Show>
+    </Box>
+  );
+}
+
+const Stack = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 },
+});
+
+const List = styled("ul", {
+  base: {
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    "& > li": {
+      display: "flex",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: "8px 12px",
+      padding: "10px 12px",
+      borderBottom: "1px solid var(--z-border-subtle)",
+      fontSize: "14px",
+    },
+    "& > li:last-child": { borderBottom: 0 },
+    "& > li > span": {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
+    "& > li > b": {
+      minWidth: "24px",
+      textAlign: "center",
+      fontVariantNumeric: "tabular-nums",
+      color: "var(--z-fg-secondary)",
+    },
+    "& > li[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+const Again = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
+});
+
+const AgainRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    "& > :first-child": { flex: "1 1 280px" },
+  },
+});
+
+const Answers = styled("dl", {
+  base: {
+    margin: "4px 0 0",
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "4px 16px",
+    fontSize: "12px",
+    "& > div": { display: "flex", gap: "6px", minWidth: 0 },
+    "& dt": { color: "var(--z-fg-muted)" },
+    "& dt::after": { content: '":"' },
+    "& dd": {
+      margin: 0,
+      color: "var(--z-fg-secondary)",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+const DqForm = styled("div", {
+  base: {
+    flexBasis: "100%",
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "8px",
+    flexWrap: "wrap",
+    "& > :first-child": { flex: "1 1 240px" },
+  },
+});
+
+const Seeds = styled("ol", {
+  base: {
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    "& li": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      padding: "6px 8px",
+      borderRadius: "var(--z-radius-sm, 8px)",
+      background: "var(--z-bg-input)",
+      fontSize: "14px",
+      cursor: "grab",
+      "--z-icon-color": "var(--z-fg-muted)",
+    },
+    "& li[data-dragging]": { opacity: 0.5 },
+    "& li b": { minWidth: "24px", fontVariantNumeric: "tabular-nums" },
+    "& li span": {
+      flex: 1,
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& li button": {
+      display: "inline-grid",
+      placeItems: "center",
+      width: "28px",
+      height: "28px",
+      border: 0,
+      borderRadius: "6px",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      cursor: "pointer",
+      _hover: { background: "var(--z-nav-hover)" },
+      _disabled: { opacity: 0.3, cursor: "default" },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+    },
+  },
+});
+
+const LogList = styled("ol", {
+  base: {
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    fontSize: "14px",
+    "& li": { display: "flex", flexDirection: "column", gap: "2px" },
+    "& time": { fontSize: "12px", color: "var(--z-fg-muted)" },
+  },
+});
