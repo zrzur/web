@@ -3628,8 +3628,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/Flow.tsx",
-      "sha256": "51eb0ddb89431fcae4c3a9beef629f11b23e08caafddde27b4827facaf15386e",
-      "bytes": 12510,
+      "sha256": "e6d84cb4ee13dc7f6b34930b254c09e6af3ec7273280da5a8570c567e2e60908",
+      "bytes": 12583,
       "category": "product-source-or-build-manifest"
     },
     {
