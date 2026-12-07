@@ -220,8 +220,13 @@ msgstr "{0, plural, other {# 张地图}}，{1, plural, other {禁用 # 次}}"
 
 #. placeholder {0}: draft().vetoMaps.length
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
-msgstr "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
+#~ msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+#~ msgstr "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
+msgstr "{0, plural, other {# 张地图}}。每场对局中列在前面的一方先禁，之后双方轮流进行。"
 
 #. placeholder {0}: onlineNow()
 #: src/interface/Discover.tsx
@@ -405,6 +410,13 @@ msgstr "{0, plural, other {# 票}}"
 msgid "{0, plural, one {# waiting} other {# waiting}}"
 msgstr "{0, plural, other {# 个在等候}}"
 
+#. placeholder {0}: count()
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, other {# 个羽毛}}"
+
 #. placeholder {0}: TEAM_LIMITS.teamsPerUser
 #: components/app/interface/teams/MyTeams.tsx
 msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
@@ -430,6 +442,12 @@ msgstr "{0, plural, other {删除 # 条消息}}"
 msgid "{0, plural, one {Drop a file} other {Drop # files}}"
 msgstr "{0, plural, one {拖放文件} other {拖放 # 个文件}}"
 
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, other {# 个羽毛起}}"
+
 #. placeholder {0}: going().length
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "{0, plural, one {Publish # design} other {Publish # designs}}"
@@ -450,10 +468,15 @@ msgstr "{0, plural, other {显示更多（还有 # 个）}}"
 msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
 msgstr "{0, plural, other {最多 # 款游戏。}}"
 
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, other {更高等级最多 # 个问题。}}"
+
 #. placeholder {0}: PLUS_TEAM_LIMITS.questions
 #: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
-msgstr "{0, plural, other {使用 Feather 最多 # 个问题}}"
+#~ msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+#~ msgstr "{0, plural, other {使用 Feather 最多 # 个问题}}"
 
 #. placeholder {0}: invitation.uses
 #: src/interface/events/EventShare.tsx
@@ -673,8 +696,8 @@ msgstr "还剩 {0} 天"
 
 #. placeholder {0}: disputed()
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} disputed"
-msgstr "{0} 场有争议"
+#~ msgid "{0} disputed"
+#~ msgstr "{0} 场有争议"
 
 #. placeholder {0}: name(held)
 #. placeholder {0}: name(id)
@@ -945,8 +968,16 @@ msgid "{0} more for Level {1}"
 msgstr "再有 {0} 个即可升至 {1} 级"
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "{0} more signed in. Only the open one gets notifications."
-msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
+#~ msgid "{0} more signed in. Only the open one gets notifications."
+#~ msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
+
+#. placeholder {0}: Math.max(0, next()!.wings - count())
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{0} more to level {1}"
+msgstr "距离等级 {1} 还差 {0}"
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -1179,10 +1210,11 @@ msgstr "{1} 个中有 {0} 个在等待。"
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-msgid "{0} of {MAX_FIELDS} fields"
-msgstr "{0}/{MAX_FIELDS} 个字段"
+#~ msgid "{0} of {MAX_FIELDS} fields"
+#~ msgstr "{0}/{MAX_FIELDS} 个字段"
 
 #. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/DiscoverCard.tsx
 #: src/interface/tournaments/TournamentList.tsx
 msgid "{0} of {max, plural, one {# place} other {# places}}"
 msgstr "{0}/{max, plural, other {# 个名额}}"
@@ -1417,8 +1449,8 @@ msgstr "{0} 胜 · {1} 负"
 #. placeholder {0}: labels.number(waiting(value()))
 #: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} waiting"
-msgstr "{0} 个待处理"
+#~ msgid "{0} waiting"
+#~ msgstr "{0} 个待处理"
 
 #. placeholder {0}: app.name
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
@@ -1613,6 +1645,10 @@ msgstr "{by} 将优先级设为 {0}"
 msgid "{by} took the ticket"
 msgstr "{by} 认领了工单"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
+msgstr "{cocaptains, plural, other {# 名副队长}}"
+
 #: components/ui/components/features/messaging/elements/TextFile.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, other {# 行}}"
@@ -1662,9 +1698,14 @@ msgstr "{feathers, plural, other {# 个羽毛}}"
 msgid "{inside} in the room now"
 msgstr "房间里现有 {inside} 人"
 
+#: src/interface/tournaments/DiscoverCard.tsx
 #: src/interface/tournaments/TournamentList.tsx
 msgid "{max, plural, one {# place} other {# places}}"
 msgstr "{max, plural, other {# 个名额}}"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "{members, plural, one {# member} other {# members}}"
+msgstr "{members, plural, other {# 名成员}}"
 
 #: src/interface/applications/labels.tsx
 msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
@@ -1814,6 +1855,10 @@ msgstr "{who} 的屏幕"
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "{who}'s video"
 msgstr "{who} 的视频"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+#~ msgid "{wings, plural, one {# Wing} other {# Wings}}"
+#~ msgstr "{wings, plural, other {# 个羽毛}}"
 
 #. placeholder {0}: user.username
 #: src/interface/admin/usersView.tsx
@@ -2322,6 +2367,11 @@ msgstr "如果徽章是通过欺诈、虚假成员或互动、冒充他人、盗
 msgid "A badge means only what this page says. It is not an endorsement and not a guarantee of quality or safety."
 msgstr "徽章仅代表本页面所述的含义。它不是背书，也不保证质量或安全。"
 
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "横幅在队伍等级 {0} 解锁。没有横幅时，发现会用队伍颜色绘制一个。"
+
 #: components/app/interface/settings/server/tickets/TicketRules.tsx
 msgid "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages."
 msgstr "此服务器的一个机器人会加入每个工单。它可以为成员打开工单、关闭、认领和提醒，并响应你在工单消息中添加的自定义按钮和菜单。"
@@ -2537,8 +2587,8 @@ msgstr "好友给你发了链接？粘贴到这里。"
 #~ msgstr "环绕在你周围的银河。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-msgstr "以管理员身份启动的游戏会对其他应用隐藏按键；请同样以管理员身份启动 Zrzur，才能在游戏中使用按键。"
+#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+#~ msgstr "以管理员身份启动的游戏会对其他应用隐藏按键；请同样以管理员身份启动 Zrzur，才能在游戏中使用按键。"
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2645,8 +2695,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "一条消息只能包含一个工单操作菜单。"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "A message holds one menu."
-msgstr "一条消息只能包含一个菜单。"
+#~ msgid "A message holds one menu."
+#~ msgstr "一条消息只能包含一个菜单。"
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -2663,6 +2713,10 @@ msgstr "一条包含表单标题、说明和“申请”按钮的消息。再次
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "A minimised window is not listed. Open it first."
 msgstr "最小化的窗口不会列出。请先打开它。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "动态队伍标志"
 
 #: src/interface/admin/officialView.tsx
 msgid "A new account that speaks for Zrzur. It has no password and no email, so nobody can sign in to it; the team writes as it from here."
@@ -2986,6 +3040,10 @@ msgstr "一个队伍"
 msgid "A team"
 msgstr "一个队伍"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+#~ msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
+#~ msgstr "队伍使用你已有的羽毛：Plus 附带一个免费羽毛，你也可以把服务器上的羽毛移到这里。"
+
 #: src/interface/tournaments/labels.tsx
 msgid "A team has 1 to 10 players."
 msgstr "每支队伍 1 到 10 名选手。"
@@ -3263,6 +3321,7 @@ msgid "Accept the rules"
 msgstr "接受规则"
 
 #: components/i18n/errors.tsx
+#: src/interface/tournaments/EntryPanel.tsx
 msgid "Accept the rules to register."
 msgstr "接受规则后才能报名。"
 
@@ -3565,8 +3624,8 @@ msgid "Add a button"
 msgstr "添加按钮"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "Add a button or a menu that opens a ticket."
-msgstr "添加一个用于创建工单的按钮或菜单。"
+#~ msgid "Add a button or a menu that opens a ticket."
+#~ msgstr "添加一个用于创建工单的按钮或菜单。"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -4144,6 +4203,15 @@ msgstr "发送后"
 msgid "After you decide you will go to {0}. You can revoke this at any time under Connected apps."
 msgstr "你做出选择后将前往 {0}。你可以随时在“已连接的应用”中撤销。"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "在你的名字后："
+
+#. placeholder {0}: name()
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Against <0>{0}</0>"
+msgstr "对手：<0>{0}</0>"
+
 #: src/interface/admin/badgesView.tsx
 msgid "Age in days"
 msgstr "账号天数"
@@ -4424,6 +4492,10 @@ msgstr "所有类型"
 msgid "all voice channels together"
 msgstr "所有语音频道合计"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "你的所有羽毛都已在这个队伍上。"
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/ui/components/design/Switch.tsx
@@ -4552,8 +4624,8 @@ msgid "Already has an account"
 msgstr "已有账号"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Already have a community somewhere else?"
-msgstr "已经在其他地方有社区了？"
+#~ msgid "Already have a community somewhere else?"
+#~ msgstr "已经在其他地方有社区了？"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -4798,6 +4870,15 @@ msgstr "动态装饰、名牌和个人资料特效保持静止。"
 msgid "Animated emoji show still."
 msgstr "动态表情显示为静止。"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "动态标志"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "队伍等级 {0} 起可用动态标志。"
+
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Animated PNG, GIF or WebP"
 msgstr "动态 PNG、GIF 或 WebP"
@@ -4949,6 +5030,7 @@ msgid "Answer the questions about your rights first."
 msgstr "请先回答有关你的权利的问题。"
 
 #: components/i18n/errors.tsx
+#: src/interface/tournaments/EntryPanel.tsx
 msgid "Answer the required questions to register."
 msgstr "回答必填问题后才能报名。"
 
@@ -5111,8 +5193,8 @@ msgid "App blocked from activities"
 msgstr "应用已被禁止显示动态"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "App settings"
-msgstr "应用设置"
+#~ msgid "App settings"
+#~ msgstr "应用设置"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -5716,6 +5798,10 @@ msgstr "至少 {needed} 天的活跃发布"
 msgid "At least {needed} substantial original works in the last 90 days, or a regular livestream schedule"
 msgstr "过去 90 天内至少有 {needed} 件有分量的原创作品，或有固定的直播日程"
 
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "至少 10 个字符"
+
 #: src/interface/admin/usersView.tsx
 msgid "At least 10 characters. Kept in the audit log."
 msgstr "至少 10 个字符。会记录在审计日志中。"
@@ -6226,8 +6312,8 @@ msgid "Banner"
 msgstr "横幅"
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Banner and tag colour with Feather"
-msgstr "使用 Feather 可设置横幅和标签颜色"
+#~ msgid "Banner and tag colour with Feather"
+#~ msgstr "使用 Feather 可设置横幅和标签颜色"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "Banner height"
@@ -6337,9 +6423,13 @@ msgstr "低于最低年龄：你的账号将受到限制，并可能接受审核
 #~ msgid "Benin"
 #~ msgstr "贝宁"
 
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "在所有地方显示在你的名字旁。"
+
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Beside your name:"
-msgstr "显示在你的名字旁："
+#~ msgid "Beside your name:"
+#~ msgstr "显示在你的名字旁："
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "Besides the server's reviewers, members with these roles decide applications to this form."
@@ -6347,7 +6437,9 @@ msgstr "除服务器审核员外，拥有这些身份组的成员也可审核此
 
 #. placeholder {0}: props.match.best_of
 #. placeholder {0}: value().best_of.default
+#. placeholder {0}: value().tournament.best_of.default
 #: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Best of {0}"
 msgstr "BO{0}"
@@ -6462,6 +6554,11 @@ msgstr "账单主管"
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Bio"
 msgstr "简介"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Bird"
+msgstr "鸟"
 
 #: src/interface/developers/docs/Directives.tsx
 msgid "Bit"
@@ -7087,6 +7184,12 @@ msgstr "由 {who} 决定 · {at}"
 msgid "by <0>{0}</0>"
 msgstr "作者：<0>{0}</0>"
 
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "By <0>{0}</0>, {1}"
+msgstr "由 <0>{0}</0>，{1}"
+
 #: src/interface/badgeGuide/BadgeGuide.tsx
 msgid "By application"
 msgstr "需申请"
@@ -7484,6 +7587,11 @@ msgctxt "tournament status"
 msgid "Cancelled"
 msgstr "已取消"
 
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Cancelled before the bracket was drawn."
+msgstr "在抽签生成对阵图前已取消。"
+
 #: src/interface/tournaments/Organiser.tsx
 msgid "cancelled the tournament"
 msgstr "取消了锦标赛"
@@ -7506,6 +7614,10 @@ msgstr "已取消。你可以继续享有 Plus，直到 {0}。"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #~ msgid "Cancelled. You keep Plus until {0}."
 #~ msgstr ""
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancelling ends the tournament for everyone. It can't be undone."
+msgstr "取消会为所有人结束这场锦标赛，且无法撤销。"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Cancer"
@@ -7615,8 +7727,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "分类、频道、角色及其颜色。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-msgstr "分类、文字和语音频道、主题、顺序、角色和颜色。权限会尽可能与 Zrzur 匹配。"
+#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+#~ msgstr "分类、文字和语音频道、主题、顺序、角色和颜色。权限会尽可能与 Zrzur 匹配。"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -7660,16 +7772,14 @@ msgstr "原因"
 #~ msgstr "乍得"
 
 #: components/app/interface/teams/labels.tsx
+#: src/interface/tournaments/ChampionTile.tsx
+#: src/interface/tournaments/labels.tsx
 #: src/interface/tournaments/ProfileTournaments.tsx
 msgid "Champion"
 msgstr "冠军"
 
-#. placeholder {0}: champion()
-#. placeholder {0}: name(id())
 #. placeholder {0}: props.name(props.tournament.champion)
 #: src/interface/tournaments/Archived.tsx
-#: src/interface/tournaments/PublicTournament.tsx
-#: src/interface/tournaments/TournamentDetail.tsx
 msgid "Champion: <0>{0}</0>"
 msgstr "冠军：<0>{0}</0>"
 
@@ -8878,8 +8988,8 @@ msgid "Client secret"
 msgstr "客户端密钥"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Client settings"
-msgstr "客户端设置"
+#~ msgid "Client settings"
+#~ msgstr "客户端设置"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -8943,14 +9053,14 @@ msgstr "片段功能已开启。由 {0} 开启。"
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
-#: src/interface/OAuth.tsx
-#: src/interface/VoiceSignIn.tsx
 #: src/interface/admin/ticketFiles.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/channels/text/Composition.tsx
 #: src/interface/navigation/NotificationsPhone.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 #: src/interface/navigation/SavedPanel.tsx
+#: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Close"
 msgstr "关闭"
 
@@ -9052,8 +9162,12 @@ msgid "Closed by {0}"
 msgstr "由 {0} 关闭"
 
 #: src/interface/tournaments/Organiser.tsx
-msgid "closed the commentary room: today's on-air time is used up"
-msgstr "关闭了解说房间：今天的直播时间已用完"
+msgid "closed the commentary room: today's commentary time is used up"
+msgstr "关闭了解说房间：今天的解说时间已用完"
+
+#: src/interface/tournaments/Organiser.tsx
+#~ msgid "closed the commentary room: today's on-air time is used up"
+#~ msgstr "关闭了解说房间：今天的直播时间已用完"
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "closed the MVP vote"
@@ -9102,6 +9216,10 @@ msgstr "俱乐部房间"
 #: components/ui/components/features/profiles/ProfileTeams.tsx
 msgctxt "team role"
 msgid "Co-captain"
+msgstr "副队长"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
 msgstr "副队长"
 
 #. placeholder {0}: labels.number(coCaptains())
@@ -9842,6 +9960,11 @@ msgstr "已证明拥有官方网站或域名的控制权"
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "服务器的控制权（管理服务器、其角色和权限）不会被复制。你需要自己在以下角色中开启：{0}"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Controller"
+msgstr "手柄"
 
 #: src/interface/navigation/channels/HomeSidebar.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
@@ -10684,6 +10807,11 @@ msgstr "裁剪后的图片过大，请缩小裁剪区域（最大 {0}）"
 #~ msgid "Crosshair"
 #~ msgstr "准星"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "王冠"
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Crown of light"
 #~ msgstr "光之冠冕"
@@ -10804,6 +10932,7 @@ msgstr "日常工作"
 #: components/app/interface/settings/server/pages.tsx
 #: components/app/interface/settings/ServerSettings.tsx
 #: components/app/interface/settings/user/bots/ViewBot.tsx
+#: src/interface/tournaments/Organiser.tsx
 msgid "Danger zone"
 msgstr "危险区域"
 
@@ -11579,8 +11708,8 @@ msgid "Design"
 msgstr "设计"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-msgstr "设计服务器在工单中发送的每条消息：创建时、成员填写的内容、团队提醒时，以及关闭时。"
+#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+#~ msgstr "设计服务器在工单中发送的每条消息：创建时、成员填写的内容、团队提醒时，以及关闭时。"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11607,8 +11736,8 @@ msgid "Design the lobby"
 msgstr "设计大厅"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-msgstr "设计创建工单时服务器发送的消息。未设计时，将使用设置中的普通消息。"
+#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+#~ msgstr "设计创建工单时服务器发送的消息。未设计时，将使用设置中的普通消息。"
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11719,6 +11848,7 @@ msgstr "目标位置"
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: src/interface/admin/announcementsView.tsx
 #: src/interface/channels/text/TextSearchSidebar.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
 msgid "Details"
 msgstr "详情"
 
@@ -11776,8 +11906,8 @@ msgid "Device (optional)"
 msgstr "设备（可选）"
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Device is offline"
-msgstr "设备已离线"
+#~ msgid "Device is offline"
+#~ msgstr "设备已离线"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -12190,8 +12320,8 @@ msgid "Don't notify others that you've left"
 msgstr "不通知他人你已离开"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Don't show a tag"
-msgstr "不显示标签"
+#~ msgid "Don't show a tag"
+#~ msgstr "不显示标签"
 
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
@@ -12338,6 +12468,11 @@ msgstr "拖动以重新排序。列表中位置靠前的角色，级别高于靠
 msgid "Drag to resize. Enter folds the call."
 msgstr "拖动以调整大小。按 Enter 收起通话。"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Dragon"
+msgstr "龙"
+
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Draw around the circle"
 msgstr "沿圆圈绘制"
@@ -12436,7 +12571,7 @@ msgid "e.g. Ascent, Bind, Haven… or characters"
 msgstr "例如 Ascent、Bind、Haven…或角色"
 
 #: components/app/interface/teams/TeamForm.tsx
-#: src/interface/tournaments/TournamentForm.tsx
+#: src/interface/tournaments/GamePicker.tsx
 msgid "e.g. EA SPORTS FC, Valorant, Chess"
 msgstr "例如：EA SPORTS FC、Valorant、国际象棋"
 
@@ -13016,8 +13151,8 @@ msgid "Enter a new name for this session"
 msgstr "为此会话输入新名称"
 
 #: components/auth/src/flows/Form.tsx
-msgid "Enter a new password."
-msgstr "输入新密码。"
+#~ msgid "Enter a new password."
+#~ msgstr "输入新密码。"
 
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Enter a number between -9007199254740991 and 9007199254740991."
@@ -13074,20 +13209,20 @@ msgstr "请输入 4 位数的年份，例如 1994。"
 #~ msgstr "请输入当前密码，然后设置一个你没在其他地方使用过的新密码。"
 
 #: components/auth/src/flows/Form.tsx
-msgid "Enter your current password."
-msgstr "输入您当前的密码。"
+#~ msgid "Enter your current password."
+#~ msgstr "输入您当前的密码。"
 
 #: components/auth/src/flows/FlowResend.tsx
 msgid "Enter your email and we'll send you a fresh link."
 msgstr "输入你的电子邮件，我们会给你发送一个新链接。"
 
 #: components/auth/src/flows/Form.tsx
-msgid "Enter your invite code."
-msgstr "请输入你的邀请码。"
+#~ msgid "Enter your invite code."
+#~ msgstr "请输入你的邀请码。"
 
 #: components/auth/src/flows/Form.tsx
-msgid "Enter your preferred username."
-msgstr "输入您希望的用户名。"
+#~ msgid "Enter your preferred username."
+#~ msgstr "输入您希望的用户名。"
 
 #: components/app/interface/discover/categories.tsx
 msgid "Entertainment"
@@ -13101,6 +13236,10 @@ msgstr "整个屏幕"
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Entries"
 msgstr "报名"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Entries show here as players register."
+msgstr "玩家报名后会显示在这里。"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Entries wait until an organiser approves them."
@@ -13712,6 +13851,11 @@ msgstr "虚假功能"
 msgid "Fake giveaway"
 msgstr "虚假抽奖"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Falcon"
+msgstr "猎鹰"
+
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Falling stars"
 #~ msgstr "流星坠落"
@@ -13732,6 +13876,11 @@ msgstr "收藏"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
 msgstr "Plus"
+
+#: components/app/interface/teams/labels.tsx
+#~ msgctxt "team badge"
+#~ msgid "Feather"
+#~ msgstr "羽毛"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
@@ -13786,9 +13935,21 @@ msgstr "设为精选"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/admin/discoverView.tsx
-#: src/interface/tournaments/DiscoverTournaments.tsx
 msgid "Featured"
 msgstr "精选"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgctxt "discover: featured row"
+msgid "Featured"
+msgstr "精选"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Featured on Discover"
+msgstr "在发现中精选"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "精选队伍"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Features"
@@ -13801,6 +13962,10 @@ msgstr "反馈"
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feedback & reports"
 msgstr "反馈与举报"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Fewer details"
+msgstr "收起详情"
 
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "Fewer frames: the screen hardly changes, or the sharer's upload or computer is short."
@@ -13998,6 +14163,12 @@ msgctxt "tournament round"
 msgid "Final"
 msgstr "决赛"
 
+#. placeholder {0}: final().score
+#. placeholder {1}: final().opponent
+#: src/interface/tournaments/ChampionTile.tsx
+msgid "Final <0>{0}</0> against <1>{1}</1>"
+msgstr "决赛 <0>{0}</0> 对阵 <1>{1}</1>"
+
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "Final results"
 msgstr "最终结果"
@@ -14006,6 +14177,11 @@ msgstr "最终结果"
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Final standings"
 msgstr "最终排名"
+
+#. placeholder {0}: value().best_of.final
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Final: best of {0}"
+msgstr "决赛：BO{0}"
 
 #: src/interface/admin/dataView.tsx
 msgid "Find"
@@ -14075,6 +14251,10 @@ msgstr "找到你的<0>社区</0>"
 #~ msgid "Find your community on Zrzur"
 #~ msgstr ""
 
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Find your next <0>tournament</0>"
+msgstr "寻找你的下一场<0>锦标赛</0>"
+
 #: components/modal/modals/BillingCheckoutStatus.tsx
 msgid "Finish paying on the secure payment page that opened. This window updates by itself once the payment is confirmed."
 msgstr "请在已打开的安全支付页面上完成付款。付款确认后，此窗口会自动更新。"
@@ -14082,6 +14262,11 @@ msgstr "请在已打开的安全支付页面上完成付款。付款确认后，
 #: src/interface/tournaments/Organiser.tsx
 msgid "Finish the tournament"
 msgstr "结束锦标赛"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Finished"
+msgstr "已完赛"
 
 #: src/interface/tournaments/TournamentList.tsx
 msgctxt "tournament list"
@@ -14151,8 +14336,8 @@ msgid "First in line"
 msgstr "排在最前"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-msgid "First message"
-msgstr "第一条消息"
+#~ msgid "First message"
+#~ msgstr "第一条消息"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -14218,6 +14403,11 @@ msgstr "固定比例"
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Flags"
 msgstr "旗帜"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "火焰"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Flame ring"
@@ -14479,9 +14669,13 @@ msgstr "忘记密码？"
 #: components/app/interface/settings/server/TicketsSettings.tsx
 #: components/app/interface/settings/ServerSettings.tsx
 #: src/interface/applications/ApplicationsPage.tsx
-#: src/interface/tournaments/Bracket.tsx
 msgid "Form"
 msgstr "表单"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: recent results"
+msgid "Form"
+msgstr "近期战绩"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Form when opening a ticket"
@@ -14562,6 +14756,11 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "发现了一个经 Zrzur 团队确认的真实漏洞。"
 
 #: components/app/interface/teams/TeamPage.tsx
+#~ msgid "Founded"
+#~ msgstr "成立于"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Founded"
 msgstr "成立于"
 
@@ -14622,8 +14821,8 @@ msgstr "免费"
 
 #. placeholder {0}: hours()
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
-msgstr "免费服务器每天最多直播 {0, plural, other {# 小时}}；等级 3 不限时长。"
+#~ msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+#~ msgstr "免费服务器每天最多直播 {0, plural, other {# 小时}}；等级 3 不限时长。"
 
 #: src/interface/designs/Looks.tsx
 msgid "Fresh mint"
@@ -14762,6 +14961,10 @@ msgstr "来自 Steam。Steam 是 Valve Corporation 的商标；Zrzur 与 Valve �
 msgid "From the end"
 msgstr "从末尾"
 
+#: src/interface/tournaments/GamePicker.tsx
+msgid "From the game catalogue: its art shows on the tournament."
+msgstr "来自游戏目录：其图片会显示在锦标赛上。"
+
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "From the start"
 msgstr "从开头"
@@ -14850,7 +15053,7 @@ msgstr "图库"
 #: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/SteamGames.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
-#: src/interface/tournaments/TournamentForm.tsx
+#: src/interface/tournaments/GamePicker.tsx
 msgid "Game"
 msgstr "游戏"
 
@@ -14874,8 +15077,8 @@ msgid "Game overlay"
 msgstr "游戏叠加层"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "Game picture"
-msgstr "游戏图片"
+#~ msgid "Game picture"
+#~ msgstr "游戏图片"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Game Shelf"
@@ -14889,6 +15092,12 @@ msgstr "游戏图片"
 #: components/app/interface/teams/TeamForm.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Games"
+msgstr "游戏"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Games"
 msgstr "游戏"
 
@@ -14966,6 +15175,11 @@ msgstr "赠送了羽毛"
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
 #~ msgstr "齿轮"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "宝石"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gemini"
@@ -15052,6 +15266,10 @@ msgstr "获取"
 msgid "Get it on Google Play"
 msgstr "在 Google Play 获取"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "获取 Plus"
+
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Get Plus for {0}/month"
@@ -15098,6 +15316,11 @@ msgstr "获取 Zrzur 安卓版，无论身在何处都能与好友保持联系�
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Ghana"
 #~ msgstr "加纳"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Ghost"
+msgstr "幽灵"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Ghost Pals"
@@ -15255,6 +15478,10 @@ msgstr "授予或撤销级别"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Give the floor"
 msgstr "给予发言"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "赠送 Plus 附带的免费羽毛，或把你的一个羽毛移到这里。"
 
 #: src/interface/admin/officialView.tsx
 msgid "Give the mark"
@@ -15913,6 +16140,11 @@ msgstr "在其他窗口中检测到"
 msgid "Heard in the Zrzur window only"
 msgstr "仅在 Zrzur 窗口中检测到"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "爱心"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Heart Chain"
 #~ msgstr "爱心链"
@@ -15956,8 +16188,8 @@ msgid "Help"
 msgstr "帮助"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Help & safety"
-msgstr "帮助与安全"
+#~ msgid "Help & safety"
+#~ msgstr "帮助与安全"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -16117,9 +16349,18 @@ msgstr "高风险"
 #~ msgid "Higher quality uses more upload bandwidth."
 #~ msgstr "画质越高，占用的上传带宽越多。"
 
+#: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "highest level reached"
+msgstr "已达到最高等级"
+
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Highest level!"
 msgstr "已达最高等级！"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "在“正在招募”中突出显示"
 
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "Historical"
@@ -16398,6 +16639,10 @@ msgstr "我了解后果"
 #: src/interface/events/EventCard.tsx
 #~ msgid "I'm interested"
 #~ msgstr "我感兴趣"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "I'm ready"
+msgstr "我准备好了"
 
 #: src/interface/events/MyEventsPage.tsx
 msgid "I'm taking part"
@@ -18044,6 +18289,11 @@ msgstr "语言：{0}"
 msgid "Languages"
 msgstr "语言"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "语言"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Lantern Glow"
 #~ msgstr "灯笼微光"
@@ -18073,8 +18323,8 @@ msgid "Large space"
 msgstr "大间距"
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Larger logos with Feather"
-msgstr "使用 Feather 可上传更大的标志"
+#~ msgid "Larger logos with Feather"
+#~ msgstr "使用 Feather 可上传更大的标志"
 
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Larger than {COMMUNITY_MAX_DIMENSION} px"
@@ -18180,6 +18430,11 @@ msgstr "布局与文字"
 #: src/interface/admin/sectionViews.tsx
 msgid "Leadership"
 msgstr "领导层"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "叶子"
 
 #: src/interface/tournaments/labels.tsx
 msgid "League"
@@ -18313,6 +18568,10 @@ msgstr "长度范围为 0 到 {max}，且最小值不能大于最大值。"
 #~ msgid "Lesotho"
 #~ msgstr "莱索托"
 
+#: components/ui/components/design/NumberStepper.tsx
+msgid "Less"
+msgstr "减少"
+
 #. placeholder {0}: nameOf(id)
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Let {0} in"
@@ -18439,8 +18698,12 @@ msgid "Level {0} unlocked for everyone here"
 msgstr "已为这里的所有人解锁 {0} 级"
 
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Level 3 has no broadcast limit."
-msgstr "等级 3 不限直播时长。"
+#~ msgid "Level 3 has no broadcast limit."
+#~ msgstr "等级 3 不限直播时长。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no commentary time limit."
+msgstr "等级 3 没有解说时长限制。"
 
 #: src/interface/tournaments/Archived.tsx
 msgid "Level 3 keeps everything."
@@ -18509,6 +18772,11 @@ msgstr "明亮、翠绿，闪闪发光。"
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Lightning"
 #~ msgstr "闪电"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "闪电"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Like the other matches"
@@ -18701,6 +18969,11 @@ msgstr "对方提供的链接"
 #: components/app/interface/settings/user/badges/ProgramDialog.tsx
 msgid "Links to at least 5 original works from the last 90 days, one per line"
 msgstr "至少 5 件过去 90 天内原创作品的链接，每行一个"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lion"
+msgstr "狮子"
 
 #: src/interface/admin/discoverView.tsx
 msgid "List it"
@@ -19169,6 +19442,10 @@ msgstr "查找不匹配的订单"
 msgid "Looking for messages…"
 msgstr "正在查找消息…"
 
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Looking for the game…"
+msgstr "正在查找游戏…"
+
 #: src/interface/designs/Home.tsx
 #~ msgid "Looks"
 #~ msgstr "造型"
@@ -19202,6 +19479,11 @@ msgid "Losers' bracket"
 msgstr "败者组"
 
 #: src/interface/tournaments/Bracket.tsx
+msgid "Lost"
+msgstr "负"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
 msgid "Lost"
 msgstr "负"
 
@@ -19861,6 +20143,7 @@ msgstr "比赛时间安排"
 msgid "Match voice"
 msgstr "对局语音"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Matches"
@@ -20133,6 +20416,14 @@ msgstr "找到的成员"
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
 msgstr "成员为服务器赠送羽毛。羽毛越多，就能解锁越高的等级及其权益，惠及所有人。"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+#~ msgid "Members give the team Wings to level it up."
+#~ msgstr "成员赠送羽毛给队伍来提升等级。"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "成员赠送羽毛给队伍。更多羽毛会解锁更高等级，以及让队伍脱颖而出的外观：标签、横幅和颜色。"
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -20502,8 +20793,8 @@ msgid "Messages, members, bots, emoji and files."
 msgstr "消息、成员、机器人、表情和文件。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-msgstr "消息、成员、机器人、表情、文件和置顶。论坛、公告和舞台频道不包含在模板中。"
+#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+#~ msgstr "消息、成员、机器人、表情、文件和置顶。论坛、公告和舞台频道不包含在模板中。"
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -20746,6 +21037,11 @@ msgstr "按月付费，可随时取消"
 #~ msgid "Mood"
 #~ msgstr ""
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "月亮"
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Moon halo"
 #~ msgstr "月晕"
@@ -20758,6 +21054,7 @@ msgstr "按月付费，可随时取消"
 #~ msgid "Moonlit Roofs"
 #~ msgstr "月下屋顶"
 
+#: components/ui/components/design/NumberStepper.tsx
 #: components/ui/components/features/messaging/elements/MessageToolbar.tsx
 #: components/ui/components/features/profiles/ProfileActions.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
@@ -20864,6 +21161,11 @@ msgstr "得票最多"
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "已减少动态效果，因此预览只显示短暂的淡入淡出。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Mountain"
+msgstr "山峰"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Move"
@@ -21129,6 +21431,7 @@ msgstr "共同群组"
 #~ msgstr ""
 
 #: src/interface/tournaments/ProfileTournaments.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
 msgid "MVP"
 msgstr "MVP"
 
@@ -21314,6 +21617,10 @@ msgstr "请注明法律及具体条款。"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Name up to two substitutes. You can swap one in for a player between matches."
 msgstr "最多指定两名替补。比赛间隙可以用替补换下一名选手。"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name your team to register."
+msgstr "为队伍命名后即可报名。"
 
 #: src/interface/admin/serverParts.tsx
 #: src/interface/admin/usersView.tsx
@@ -22070,6 +22377,10 @@ msgstr "还没有上架机器人。"
 msgid "No bots in this server."
 msgstr "此服务器中没有机器人。"
 
+#: src/interface/tournaments/Bracket.tsx
+msgid "No bracket yet"
+msgstr "暂无对阵图"
+
 #: components/modal/modals/InstallApp.tsx
 msgid "No browser bar, like any app"
 msgstr "没有浏览器栏，和普通应用一样"
@@ -22393,6 +22704,10 @@ msgstr "不再符合条件"
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "No malicious commands, token theft, deception or inflated installs. Any bot can apply, whatever its size; a review decides."
 msgstr "不得有恶意命令、窃取令牌、欺骗行为或虚增安装量。任何机器人都可以申请，不论规模大小；由审核决定。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "No matches yet"
+msgstr "暂无比赛"
 
 #: components/rtc/messages.ts
 msgid "No media device was found. Check your device settings."
@@ -22719,9 +23034,13 @@ msgstr "没有新成员突然大量涌入"
 msgid "No suggestions match. You can still type a value."
 msgstr "没有匹配的建议。你仍然可以输入一个值。"
 
+#: src/interface/tournaments/Bracket.tsx
+msgid "No table yet"
+msgstr "暂无积分榜"
+
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "No tag beside your name."
-msgstr "你的名字旁不显示标签。"
+#~ msgid "No tag beside your name."
+#~ msgstr "你的名字旁不显示标签。"
 
 #: components/app/interface/settings/channel/ForumTags.tsx
 msgid "No tags yet."
@@ -22734,6 +23053,10 @@ msgstr "目前没有队伍在招募。"
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "No team matches these filters."
 msgstr "没有符合这些筛选条件的队伍。"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "还没有队伍"
 
 #: src/interface/admin/labels.ts
 msgid "No test address of the provider"
@@ -23058,6 +23381,10 @@ msgstr "此服务器暂不可用。"
 #: components/app/interface/settings/user/Advanced.tsx
 msgid "Not available yet."
 msgstr "暂不可用。"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "不显示在你的名字旁。"
 
 #: src/interface/admin/reportsView.tsx
 msgid "Not blocked"
@@ -23815,6 +24142,11 @@ msgstr "在“发现”中"
 msgid "On each side"
 msgstr "每侧"
 
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "免费服务器上解说每天最多 {0, plural, other {# 小时}}；等级 3 不限时长。"
+
 #: components/ui/components/features/voice/callCard/IosShareNote.tsx
 msgid "On iPhone and iPad, sharing stops as soon as you leave the browser: Apple pauses web pages in the background. Keep Zrzur open while you share."
 msgstr "在 iPhone 和 iPad 上，一旦离开浏览器，屏幕共享就会停止：Apple 会暂停后台的网页。共享时请保持 Zrzur 处于打开状态。"
@@ -23843,6 +24175,10 @@ msgstr "免费方案会将锦标赛的完整记录（对局、日志和投票）
 #: components/app/interface/settings/user/Keybinds.tsx
 #~ msgid "On the studio's first page."
 #~ msgstr "在工作室的首页。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "在队伍页面和发现中"
 
 #: src/interface/events/EventAnswer.tsx
 #: src/interface/events/EventCard.tsx
@@ -23957,8 +24293,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "按一次关闭通话声音，再按一次打开。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "One press turns the call's sound off, the next turns it back on."
-msgstr "按一次关闭通话声音，再按一次恢复。"
+#~ msgid "One press turns the call's sound off, the next turns it back on."
+#~ msgstr "按一次关闭通话声音，再按一次恢复。"
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -24479,6 +24815,10 @@ msgstr "打开服务器菜单，选择“赠送羽毛”。每枚每月 {0}。"
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
 msgstr "开启员工会话"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "打开队伍即可申请，或创建你自己的队伍。"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/TicketPanels.tsx
@@ -25071,8 +25411,8 @@ msgid "Others hear you while you hold it."
 msgstr "按住时其他人能听到你。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-msgstr "按住时其他人能听到你。若此处未设置按键，则使用你的按键通话键。"
+#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+#~ msgstr "按住时其他人能听到你。若此处未设置按键，则使用你的按键通话键。"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -25976,6 +26316,7 @@ msgstr "已选择"
 #~ msgstr "野餐环"
 
 #: src/interface/admin/ticketFiles.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Picture"
 msgstr "图片"
 
@@ -26156,6 +26497,7 @@ msgstr "放置"
 msgid "Place {value}"
 msgstr "第 {value} 名"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Places"
@@ -26277,8 +26619,13 @@ msgid "Playback position"
 msgstr "播放位置"
 
 #: src/interface/tournaments/Bracket.tsx
+#~ msgid "Played"
+#~ msgstr "已赛"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
 msgid "Played"
-msgstr "已赛"
+msgstr "场次"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Player out…"
@@ -26336,8 +26683,8 @@ msgstr "播放一次，最长 {0} 秒，无闪烁"
 #~ msgstr "请使用已选择的方式确认此操作。"
 
 #: components/auth/src/flows/Form.tsx
-msgid "Please enter your email."
-msgstr "请输入您的电子邮件地址。"
+#~ msgid "Please enter your email."
+#~ msgstr "请输入您的电子邮件地址。"
 
 #: components/auth/src/flows/Form.tsx
 #: components/client/AgePrompt.tsx
@@ -26630,14 +26977,14 @@ msgstr "冒充他人"
 msgid "Pretends to be Zrzur staff"
 msgstr "冒充 Zrzur 工作人员"
 
-#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
+#: components/app/interface/settings/server/ServerPreview.tsx
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/shared/Discoverable.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
-#: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+#: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 #: components/app/interface/teams/TeamTagSetting.tsx
 #: components/modal/modals/CreatePoll.tsx
 #: src/interface/admin/officialView.tsx
@@ -27061,6 +27408,14 @@ msgstr "公开链接，每行一个（网站、规则页面）"
 #~ msgid "Public server"
 #~ msgstr ""
 
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server on Zrzur."
+msgstr "Zrzur 上所有服务器的公开锦标赛。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server show here."
+msgstr "所有服务器的公开锦标赛会显示在这里。"
+
 #: components/app/interface/settings/server/TournamentsSettings.tsx
 msgid "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members."
 msgstr "公开锦标赛会带着此服务器名称显示在“发现 → 锦标赛”中，供 Zrzur 所有人查看。其他的仅本服务器成员可见。"
@@ -27360,8 +27715,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "选手报名时回答的问题，例如游戏内昵称或段位。组织者和裁判可以看到回答。"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Questions when opening (optional)"
-msgstr "创建时的问题（可选）"
+#~ msgid "Questions when opening (optional)"
+#~ msgstr "创建时的问题（可选）"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -27750,8 +28105,8 @@ msgstr "推荐"
 #~ msgstr ""
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Reconnect now"
-msgstr "立即重新连接"
+#~ msgid "Reconnect now"
+#~ msgstr "立即重新连接"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -27984,12 +28339,16 @@ msgid "Refused (24 h / 7 days)"
 msgstr "已拒绝（24 小时 / 7 天）"
 
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
 #: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
+msgid "Region"
+msgstr "地区"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Region"
 msgstr "地区"
 
@@ -28597,8 +28956,8 @@ msgid "Remove this kind"
 msgstr "移除此类型"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Remove this question"
-msgstr "移除此问题"
+#~ msgid "Remove this question"
+#~ msgstr "移除此问题"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -28733,8 +29092,12 @@ msgid "Reopen"
 msgstr "重新开启"
 
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Reopen the broadcast"
-msgstr "重新开启直播"
+#~ msgid "Reopen the broadcast"
+#~ msgstr "重新开启直播"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the commentary"
+msgstr "重新开启解说"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Reopen the ticket"
@@ -29475,6 +29838,11 @@ msgstr "升起"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Rising Jellies"
 #~ msgstr "升起的水母"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Rocket"
+msgstr "火箭"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
@@ -30657,6 +31025,7 @@ msgstr "搜索语言"
 #~ msgid "Search looks, decorations and more"
 #~ msgstr ""
 
+#: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Search members"
 msgstr "搜索成员"
@@ -30892,6 +31261,11 @@ msgstr "在通话中看看别人眼中的你。"
 #: src/interface/tournaments/Organiser.tsx
 msgid "Seed"
 msgstr "种子"
+
+#. placeholder {0}: seed()
+#: src/interface/tournaments/Bracket.tsx
+msgid "Seed {0}"
+msgstr "种子 {0}"
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "Seeding"
@@ -31619,8 +31993,8 @@ msgid "Services"
 msgstr "服务"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Sessions"
-msgstr "登录会话"
+#~ msgid "Sessions"
+#~ msgstr "登录会话"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -31859,6 +32233,11 @@ msgstr "光泽"
 msgid "Shield"
 msgstr "护盾"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "盾牌"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Ship's Wheel"
 #~ msgstr "船舵"
@@ -32013,8 +32392,8 @@ msgstr "显示更多"
 
 #. placeholder {0}: list().length - shown()
 #: src/interface/tournaments/Organiser.tsx
-msgid "Show more ({0} left)"
-msgstr "显示更多（还有 {0} 个）"
+#~ msgid "Show more ({0} left)"
+#~ msgstr "显示更多（还有 {0} 个）"
 
 #. placeholder {0}: members().length - shown()
 #: components/app/interface/settings/server/members/ListMembers.tsx
@@ -32096,8 +32475,8 @@ msgid "Show screen"
 msgstr "显示屏幕"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Show tag"
-msgstr "显示标签"
+#~ msgid "Show tag"
+#~ msgstr "显示标签"
 
 #: components/app/interface/settings/user/badges/ProgramDialog.tsx
 msgid "Show that the channel is yours"
@@ -32126,6 +32505,15 @@ msgstr "显示大厅"
 #: components/app/interface/settings/user/Native.tsx
 msgid "Show the overlay over games"
 msgstr "在游戏上显示叠加层"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "显示 {0} 的标签"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "显示此标签"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "Show webhooks made by"
@@ -32280,8 +32668,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "显示你选择的网站，绝不显示页面或其标题。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-msgstr "显示当其他窗口位于前台时 Zrzur 能否检测到按键。不在通话中也可使用。"
+#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+#~ msgstr "显示当其他窗口位于前台时 Zrzur 能否检测到按键。不在通话中也可使用。"
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -32411,6 +32799,11 @@ msgstr "大小"
 #: components/modal/modals/ReportContent.tsx
 msgid "Skip"
 msgstr "跳过"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "骷髅"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Slab"
@@ -32608,6 +33001,7 @@ msgstr "纯色"
 #~ msgid "Solid shapes. Easiest to spot at a glance."
 #~ msgstr ""
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Solo"
 msgstr "个人"
@@ -33047,13 +33441,13 @@ msgstr "方形"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-msgid "Square, 512 × 512 px, up to {0}."
-msgstr "方形，512 × 512 像素，最大 {0}。"
+#~ msgid "Square, 512 × 512 px, up to {0}."
+#~ msgstr "方形，512 × 512 像素，最大 {0}。"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-msgid "Square, up to {0}"
-msgstr "方形，最大 {0}"
+#~ msgid "Square, up to {0}"
+#~ msgstr "方形，最大 {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -33101,6 +33495,15 @@ msgstr "标准"
 #: src/interface/admin/ticketsView.tsx
 msgid "Standing"
 msgstr "信誉状况"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Standings"
+msgstr "积分榜"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "星星"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Star Fighter"
@@ -33295,6 +33698,10 @@ msgstr "以 # 开头搜索频道，@ 搜索用户，* 搜索服务器。"
 msgid "Start your bot"
 msgstr "启动你的机器人"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "创建你自己的队伍：完全免费，还可以在这里招募玩家。"
+
 #: src/interface/admin/badgesView.tsx
 msgid "Started"
 msgstr "已开始"
@@ -33451,6 +33858,10 @@ msgstr "目前的步骤"
 #: components/app/interface/settings/user/badges/BugReportDialog.tsx
 msgid "Steps to reproduce"
 msgstr "重现步骤"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Steps, rulings and disqualifications are written here."
+msgstr "各阶段、裁决和取消资格都会记录在这里。"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Still free for everyone"
@@ -33732,8 +34143,13 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "已提交。Zrzur 审核员会查看，结果会显示在这里。"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Subscriptions"
-msgstr "订阅"
+#~ msgid "Subscriptions"
+#~ msgstr "订阅"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Substitute"
+msgstr "替补"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -33785,6 +34201,11 @@ msgstr "在输入时建议值（由你的机器人回答）"
 #: components/app/interface/safety/labels.tsx
 msgid "Suicide"
 msgstr "自杀"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sun"
+msgstr "太阳"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
@@ -34054,6 +34475,11 @@ msgstr "开启锦标赛，以及新锦标赛的默认设置。"
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Switzerland"
 #~ msgstr "瑞士"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "剑"
 
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Symbols"
@@ -34357,6 +34783,11 @@ msgstr "塔里克"
 msgid "Target"
 msgstr "目标"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Target"
+msgstr "靶心"
+
 #: components/app/interface/safety/labels.tsx
 msgid "Targeted at me or someone else"
 msgstr "针对我或其他人"
@@ -34411,6 +34842,19 @@ msgstr "队伍邀请"
 msgid "Team Lead"
 msgstr "团队负责人"
 
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0}"
+msgstr "队伍等级 {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+#~ msgid "Team level {0} unlocked"
+#~ msgstr "已解锁队伍等级 {0}"
+
 #: src/interface/admin/ranksView.tsx
 msgid "Team members"
 msgstr "团队成员"
@@ -34419,6 +34863,11 @@ msgstr "团队成员"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Team name"
 msgstr "队伍名称"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Team not complete"
+msgstr "队伍未满员"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
 #: components/ui/components/features/profiles/teamPerkList.tsx
@@ -34446,11 +34895,18 @@ msgid "Teams aren't available here."
 msgstr "此处未开放队伍功能。"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "正在招募<0>玩家</0>的队伍"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for players. Open one to apply."
 msgstr "正在寻找玩家的队伍。打开一个即可申请。"
 
 #. placeholder {0}: props.tournament.team_size
 #. placeholder {0}: value().team_size
+#. placeholder {0}: value().tournament.team_size
+#: src/interface/tournaments/DiscoverCard.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentList.tsx
 msgid "Teams of {0}"
@@ -34927,8 +35383,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "无法连接到管理面板。请重试。"
 
 #: src/interface/admin/Admin.tsx
-msgid "The admin panel is for the Zrzur Team only."
-msgstr "管理面板仅供 Zrzur 团队使用。"
+#~ msgid "The admin panel is for the Zrzur Team only."
+#~ msgstr "管理面板仅供 Zrzur 团队使用。"
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -35113,15 +35569,14 @@ msgstr "对阵图将在开赛时生成。"
 
 #. placeholder {0}: minutesLeft(air().left ?? 0)
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
-msgstr "直播将在 {0, plural, other {# 分钟}}后结束。"
+#~ msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+#~ msgstr "直播将在 {0, plural, other {# 分钟}}后结束。"
 
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast ended"
-msgstr "直播已结束"
+#~ msgid "The broadcast ended"
+#~ msgstr "直播已结束"
 
 #: components/i18n/errors.tsx
-#: src/interface/tournaments/CommentaryRoom.tsx
 msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
 msgstr "今天的直播时长已用完，明天会重新开放。等级 3 不限时长。"
 
@@ -35228,6 +35683,15 @@ msgstr "无法使用该命令。"
 #: src/interface/admin/discoverView.tsx
 msgid "The commands work and do what they say"
 msgstr "命令可用，且功能与描述相符"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "解说将在 {0, plural, other {# 分钟}}后关闭。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The commentary has closed"
+msgstr "解说已关闭"
 
 #: components/i18n/errors.tsx
 msgid "The commentary room is full. Try again in a moment."
@@ -36065,8 +36529,12 @@ msgid "The strongest swear words; mild cursing is fine."
 msgstr "最粗俗的脏话；轻微的粗口不受影响。"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
-msgstr "在聊天、成员列表和个人资料中，你的名字旁显示你某个队伍的标签。"
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+#~ msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+#~ msgstr "在聊天、成员列表和个人资料中，你的名字旁显示你某个队伍的标签。"
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The team also looks at"
@@ -36075,6 +36543,10 @@ msgstr "团队还会关注"
 #: components/i18n/errors.tsx
 msgid "The team chat couldn't be changed."
 msgstr "无法更改队伍聊天。"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "标签使用队伍颜色"
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -36217,8 +36689,12 @@ msgid "The tournament can't start before registration closes."
 msgstr "锦标赛不能在报名截止前开始。"
 
 #: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The tournament is over, so the broadcast ended."
-msgstr "锦标赛已结束，直播也随之结束。"
+msgid "The tournament has finished, so the commentary closed."
+msgstr "锦标赛已结束，解说随之关闭。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+#~ msgid "The tournament is over, so the broadcast ended."
+#~ msgstr "锦标赛已结束，直播也随之结束。"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "The tournament is under way: its dates, size and format stay as they are."
@@ -37062,8 +37538,8 @@ msgid "This is not valid JSON."
 msgstr "这不是有效的 JSON。"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "This is taking longer than usual."
-msgstr "耗时比平时更长。"
+#~ msgid "This is taking longer than usual."
+#~ msgstr "耗时比平时更长。"
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -37196,6 +37672,10 @@ msgid "This name or tag can't be used. Choose another one."
 msgstr "此名称或标签无法使用，请换一个。"
 
 #: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "这需要更高的羽毛等级。"
+
+#: components/i18n/errors.tsx
 msgid "This needs a server at level {level}. Supercharge the server with Wings to unlock it."
 msgstr "需要等级 {level} 的服务器。用羽毛为服务器助力即可解锁。"
 
@@ -37211,6 +37691,10 @@ msgstr "这需要队长拥有 Feather。"
 #: components/i18n/errors.tsx
 msgid "This needs Wings Level {0} on this server."
 msgstr "此服务器需要达到羽毛等级 {0} 才能使用此功能。"
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "这需要羽毛等级 {level}。"
 
 #: src/interface/admin/announcementsView.tsx
 msgid "This notice is not there any more."
@@ -37423,8 +37907,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "此服务器要求你先验证邮箱地址，才能在这里发言。"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-msgid "This server can't have a custom link yet"
-msgstr "此服务器暂时还不能拥有自定义链接"
+#~ msgid "This server can't have a custom link yet"
+#~ msgstr "此服务器暂时还不能拥有自定义链接"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -37657,6 +38141,10 @@ msgstr "此 Steam 账号或其游戏详情为私密状态。请在 Steam 上设�
 #: components/app/interface/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "此标签"
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "无法查看此队伍。"
 
 #. placeholder {0}: team.max
 #: components/i18n/errors.tsx
@@ -38194,6 +38682,10 @@ msgstr "今天 19:04"
 #~ msgid "Today at 12:00"
 #~ msgstr "今天 12:00"
 
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "今天的解说时间已用完，明天会再次开放。等级 3 不限时长。"
+
 #: components/auth/src/AuthPage.tsx
 msgid "Toggle colour theme"
 msgstr "切换颜色主题"
@@ -38331,7 +38823,6 @@ msgstr "锦标赛冠军"
 #: components/app/interface/settings/ServerSettings.tsx
 #: components/app/interface/teams/TeamPage.tsx
 #: src/interface/Discover.tsx
-#: src/interface/tournaments/DiscoverTournaments.tsx
 #: src/interface/tournaments/ProfileTournaments.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
@@ -38357,6 +38848,10 @@ msgstr "此服务器已关闭锦标赛。"
 #: src/interface/tournaments/parts.tsx
 msgid "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments."
 msgstr "此服务器已关闭锦标赛。可管理服务器的人可在“服务器设置 → 锦标赛”中开启。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Tournaments couldn't be loaded"
+msgstr "无法加载锦标赛"
 
 #: components/app/interface/settings/server/TournamentsSettings.tsx
 msgid "Tournaments in this server"
@@ -38460,13 +38955,18 @@ msgstr "比所有人更早试用 Zrzur 的功能。"
 #~ msgid "Trinidad and Tobago"
 #~ msgstr "特立尼达和多巴哥"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Trophy"
+msgstr "奖杯"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Tropical Leaves"
 #~ msgstr "热带树叶"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "Troubleshooting"
-msgstr "故障排除"
+#~ msgid "Troubleshooting"
+#~ msgstr "故障排除"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -39245,11 +39745,17 @@ msgstr "上下"
 msgid "Up late, {name}?"
 msgstr "还没睡吗，{name}？"
 
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "更高等级最多 {0, plural, other {# 名成员}}和{1, plural, other {# 名副队长}}。"
+
 #. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
 #: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
-msgstr "使用 Feather 最多 {0, plural, other {# 名成员}}和 {1, plural, other {# 名副队长}}"
+#~ msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+#~ msgstr "使用 Feather 最多 {0, plural, other {# 名成员}}和 {1, plural, other {# 名副队长}}"
 
 #. placeholder {0}: humanFileSize(avatarLimit())
 #. placeholder {0}: number(props.max!)
@@ -39515,6 +40021,7 @@ msgstr "正在上传 {0}"
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 #: components/app/interface/teams/TeamForm.tsx
+#: src/interface/tournaments/MatchView.tsx
 msgid "Uploading…"
 msgstr "正在上传…"
 
@@ -39669,6 +40176,10 @@ msgstr "使用支持时段"
 #: components/app/interface/settings/server/assistant/AssistantPage.tsx
 msgid "Use the Hijri calendar"
 msgstr "使用伊斯兰历"
+
+#: src/interface/tournaments/GamePicker.tsx
+msgid "Use the name only"
+msgstr "仅使用名称"
 
 #: components/app/interface/settings/user/plugins/DeveloperTab.tsx
 msgid "Use the Zrzur plugin SDK: `zrzur-plugin init` makes a project, `validate` checks it and `pack` makes the package you upload here. Plugins describe what they add in a manifest; only official Zrzur plugins can include code for now."
@@ -40163,6 +40674,11 @@ msgstr "以此角色身份查看服务器"
 msgid "View status page"
 msgstr "查看状态页面"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "查看队伍"
+
 #: src/interface/navigation/channels/ViewAsBanner.tsx
 msgid "Viewing as"
 msgstr "正在以以下身份查看"
@@ -40199,10 +40715,14 @@ msgstr "适合深夜长谈的紫罗兰光。"
 #~ msgid "Visibility"
 #~ msgstr "可见性"
 
-#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "访问"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+#~ msgctxt "team card"
+#~ msgid "Visit"
+#~ msgstr "查看队伍"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/settings/channel/Overview.tsx
@@ -40467,8 +40987,8 @@ msgstr "待批准"
 
 #. placeholder {0}: pendingEntries().length
 #: src/interface/tournaments/Organiser.tsx
-msgid "Waiting for approval ({0})"
-msgstr "待批准（{0}）"
+#~ msgid "Waiting for approval ({0})"
+#~ msgstr "待批准（{0}）"
 
 #: src/interface/admin/labels.ts
 msgid "Waiting for more information"
@@ -40617,6 +41137,11 @@ msgstr "正在观看 {name}"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Waterwheel"
 #~ msgstr "诺里亚水车"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wave"
+msgstr "海浪"
 
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Wave lines"
@@ -41074,8 +41599,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "它是什么，为什么符合此计划？"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "What is your in-game name?"
-msgstr "你的游戏内昵称是什么？"
+#~ msgid "What is your in-game name?"
+#~ msgstr "你的游戏内昵称是什么？"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -41862,6 +42387,10 @@ msgstr "与 {0}"
 msgid "with {0} others"
 msgstr "与另外 {0} 人"
 
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "带徽章，显示在成员名字后"
+
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "With Feather"
 #~ msgstr "拥有 Feather"
@@ -41903,6 +42432,11 @@ msgstr "在频道列表中选中分类时（需要你管理该服务器）。"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Withdraw"
 msgstr "撤回"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Withdraw"
+msgstr "退出"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Withdraw from contract"
@@ -41991,8 +42525,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "没有结束时间时，活动会在开始 12 小时后结束，或由管理员手动结束。"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-msgid "Without category"
-msgstr "无分类"
+#~ msgid "Without category"
+#~ msgstr "无分类"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -42002,7 +42536,17 @@ msgstr "没有羽毛"
 msgid "Without the desktop app, Steam can still show what you play: turn on “Show what you play on Steam”."
 msgstr "即使没有桌面应用，Steam 也能显示你在玩什么：开启“显示你在 Steam 上玩的游戏”即可。"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Wolf"
+msgstr "狼"
+
 #: src/interface/tournaments/Bracket.tsx
+msgid "Won"
+msgstr "胜"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
 msgid "Won"
 msgstr "胜"
 
@@ -42756,6 +43300,11 @@ msgstr "你还没有拥有任何服务器。请先创建一个，并将机器人
 msgid "You gave this server ×{0}"
 msgstr "你向此服务器赠送了 ×{0}"
 
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "你已赠送此队伍 ×{0}"
+
 #: components/app/interface/settings/user/IgnoredUsers.tsx
 msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
 msgstr "你不会收到被你忽略的人发来的通知、提及或通话，他们的消息会保持折叠。对方不会收到通知，仍然可以给你发消息。"
@@ -42901,8 +43450,8 @@ msgid "You joined voice from another tab or device."
 msgstr "你已在另一个标签页或设备上加入语音。"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "You may be experiencing connection issues."
-msgstr "你可能遇到了连接问题。"
+#~ msgid "You may be experiencing connection issues."
+#~ msgstr "你可能遇到了连接问题。"
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -43012,8 +43561,8 @@ msgstr "你已停止 {0}，它无法再给你发消息。"
 
 #. placeholder {0}: props.userName(mine())
 #: src/interface/tournaments/TournamentExtras.tsx
-msgid "You voted for {0}. You can change your vote until it closes."
-msgstr "你投给了 {0}。截止前可以更改投票。"
+#~ msgid "You voted for {0}. You can change your vote until it closes."
+#~ msgstr "你投给了 {0}。截止前可以更改投票。"
 
 #. placeholder {0}: props.userName(mine())
 #: src/interface/tournaments/TournamentExtras.tsx
@@ -43101,6 +43650,11 @@ msgstr "你排在第 #{0} 位"
 #: components/ui/components/features/messaging/elements/Invite.tsx
 msgid "You're a member"
 msgstr "你是成员"
+
+#. placeholder {0}: team().name
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
+msgstr "你是 <0>{0}</0> 的替补。队长可以在两场对局之间换你上场。"
 
 #: components/i18n/errors.tsx
 msgid "You're already in this call."
@@ -43611,6 +44165,10 @@ msgstr "你的 GitHub 用户名、姓名、头像、简介和链接，你的关�
 msgid "Your interests"
 msgstr "你的兴趣"
 
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "你的邀请码"
+
 #: components/modal/modals/CreateInvite.tsx
 #~ msgid "Your invite link never expires."
 #~ msgstr ""
@@ -43647,8 +44205,16 @@ msgid "Your match is ready. Open it to play and report the score."
 msgstr "你的对局已就绪。打开即可比赛并上报比分。"
 
 #: src/interface/tournaments/MatchView.tsx
-msgid "Your match is ready. Say so when your side is there."
-msgstr "你的对局已就绪。你方到齐后请确认。"
+msgid "Your match is ready. Say so when you're there."
+msgstr "你的对局已就绪。到场后请确认。"
+
+#: src/interface/tournaments/MatchView.tsx
+#~ msgid "Your match is ready. Say so when your side is there."
+#~ msgstr "你的对局已就绪。你方到齐后请确认。"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Your match is ready. Say so when your team is there."
+msgstr "你的对局已就绪。队伍到场后请确认。"
 
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Your message"
@@ -43721,6 +44287,10 @@ msgstr "你自己的短链接，以及所有邀请。"
 #: src/interface/designs/FrameGuide.tsx
 msgid "Your own work, or work you hold a clear licence to share."
 msgstr "你自己的作品，或你持有明确授权可以分享的作品。"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "你的密码"
 
 #: components/modal/modals/BillingCheckoutStatus.tsx
 msgid "Your payment was received. Setting things up…"
@@ -43875,8 +44445,8 @@ msgid "Your server is under review"
 msgstr "你的服务器正在审核中"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-msgstr "你的服务器是你和朋友们相聚的地方。从零开始，或选择一个现成的。"
+#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+#~ msgstr "你的服务器是你和朋友们相聚的地方。从零开始，或选择一个现成的。"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -43930,6 +44500,10 @@ msgstr "你的订阅"
 msgid "Your system keeps <0>{keys}</0> for itself. Choose other keys."
 msgstr "系统保留了 <0>{keys}</0>。请选择其他按键。"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "你的标签"
+
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your talk key holds these keys while talking from other apps is on."
 msgstr "开启“在其他应用中说话”后，你的说话键在说话时会按住这些按键。"
@@ -43979,6 +44553,10 @@ msgstr "你的 Twitch 名称、头像、简介和频道链接，你是否为合�
 #: components/i18n/errors.tsx
 msgid "Your user has already been created? Try logging in again or refreshing the app."
 msgstr "你的用户已经创建了吗？请尝试重新登录或刷新应用。"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "你的用户名"
 
 #: components/modal/modals/EditUsername.tsx
 #~ msgid "Your username has been updated."
@@ -44087,8 +44665,8 @@ msgid "Zrzur badges"
 msgstr "Zrzur 徽章"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-msgstr "Zrzur 会根据你在 Discord 中创建的服务器模板来创建它们。Zrzur 绝不会索要你的 Discord 密码。"
+#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+#~ msgstr "Zrzur 会根据你在 Discord 中创建的服务器模板来创建它们。Zrzur 绝不会索要你的 Discord 密码。"
 
 #: components/i18n/errors.tsx
 #: components/modal/lib/ServerImportFlow.tsx
@@ -44188,8 +44766,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "Zrzur 只监听你在这里选择的按键，游戏在前台时也是如此。不会记录或发送任何内容。"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-msgstr "当游戏或其他应用位于前台时，Zrzur 也能检测到这些按键。游戏仍会收到每一次按键。"
+#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+#~ msgstr "当游戏或其他应用位于前台时，Zrzur 也能检测到这些按键。游戏仍会收到每一次按键。"
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -44226,8 +44804,8 @@ msgstr "观看人数过多，Zrzur 目前只提供语音。"
 #~ msgstr "Zrzur 只保存它的指纹，因此无法再次显示。请重置以获取新的。"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-msgstr "Zrzur 只保留会成为你服务器的内容。Discord 中不会有任何变化。Zrzur 与 Discord 没有任何关联。"
+#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+#~ msgstr "Zrzur 只保留会成为你服务器的内容。Discord 中不会有任何变化。Zrzur 与 Discord 没有任何关联。"
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -44296,8 +44874,8 @@ msgid "Zrzur Plus, one year"
 msgstr "Zrzur Plus，一年"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-msgstr "Zrzur 只响应你在这里选择的按键。它不记录也不发送任何内容。"
+#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+#~ msgstr "Zrzur 只响应你在这里选择的按键。它不记录也不发送任何内容。"
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -44401,569 +44979,3 @@ msgstr "Zrzur 的直播房间现在已满，请稍后再试。"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
-
-#. placeholder {0}: value().best_of.final
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "Final: best of {0}"
-msgstr "决赛：BO{0}"
-
-#. placeholder {0}: draft().vetoMaps.length
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns."
-msgstr "{0, plural, other {# 张地图}}。每场对局中列在前面的一方先禁，之后双方轮流进行。"
-
-#. placeholder {0}: name()
-#: src/interface/tournaments/EntryPanel.tsx
-msgid "Against <0>{0}</0>"
-msgstr "对手：<0>{0}</0>"
-
-#: src/interface/tournaments/Organiser.tsx
-msgid "closed the commentary room: today's commentary time is used up"
-msgstr "关闭了解说房间：今天的解说时间已用完"
-
-#: src/interface/tournaments/labels.tsx
-msgctxt "tournament entry"
-msgid "Finished"
-msgstr "已完赛"
-
-#: src/interface/tournaments/GamePicker.tsx
-msgid "From the game catalogue: its art shows on the tournament."
-msgstr "来自游戏目录：其图片会显示在锦标赛上。"
-
-#: src/interface/tournaments/MatchView.tsx
-msgid "I'm ready"
-msgstr "我准备好了"
-
-#: components/ui/components/design/NumberStepper.tsx
-msgid "Less"
-msgstr "减少"
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Level 3 has no commentary time limit."
-msgstr "等级 3 没有解说时长限制。"
-
-#: src/interface/tournaments/GamePicker.tsx
-msgid "Looking for the game…"
-msgstr "正在查找游戏…"
-
-#. placeholder {0}: hours()
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
-msgstr "免费服务器上解说每天最多 {0, plural, other {# 小时}}；等级 3 不限时长。"
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Reopen the commentary"
-msgstr "重新开启解说"
-
-#. placeholder {0}: seed()
-#: src/interface/tournaments/Bracket.tsx
-msgid "Seed {0}"
-msgstr "种子 {0}"
-
-#: src/interface/tournaments/EntryPanel.tsx
-msgctxt "tournament entry"
-msgid "Substitute"
-msgstr "替补"
-
-#: src/interface/tournaments/labels.tsx
-msgctxt "tournament entry"
-msgid "Team not complete"
-msgstr "队伍未满员"
-
-#. placeholder {0}: minutesLeft(air().left ?? 0)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The commentary closes in {0, plural, one {# minute} other {# minutes}}."
-msgstr "解说将在 {0, plural, other {# 分钟}}后关闭。"
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The commentary has closed"
-msgstr "解说已关闭"
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The tournament has finished, so the commentary closed."
-msgstr "锦标赛已结束，解说随之关闭。"
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit."
-msgstr "今天的解说时间已用完，明天会再次开放。等级 3 不限时长。"
-
-#: src/interface/tournaments/GamePicker.tsx
-msgid "Use the name only"
-msgstr "仅使用名称"
-
-#. placeholder {0}: team().name
-#: src/interface/tournaments/EntryPanel.tsx
-msgid "You're a substitute for <0>{0}</0>. The captain can swap you in between matches."
-msgstr "你是 <0>{0}</0> 的替补。队长可以在两场对局之间换你上场。"
-
-#: src/interface/tournaments/MatchView.tsx
-msgid "Your match is ready. Say so when you're there."
-msgstr "你的对局已就绪。到场后请确认。"
-
-#: src/interface/tournaments/MatchView.tsx
-msgid "Your match is ready. Say so when your team is there."
-msgstr "你的对局已就绪。队伍到场后请确认。"
-
-#. placeholder {0}: props.userName(item().actor)
-#. placeholder {1}: labels.when(item().at)
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "By <0>{0}</0>, {1}"
-msgstr "由 <0>{0}</0>，{1}"
-
-#: src/interface/tournaments/Bracket.tsx
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "Cancelled before the bracket was drawn."
-msgstr "在抽签生成对阵图前已取消。"
-
-#: src/interface/tournaments/Organiser.tsx
-msgid "Cancelling ends the tournament for everyone. It can't be undone."
-msgstr "取消会为所有人结束这场锦标赛，且无法撤销。"
-
-#: src/interface/tournaments/Organiser.tsx
-msgid "Entries show here as players register."
-msgstr "玩家报名后会显示在这里。"
-
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "Fewer details"
-msgstr "收起详情"
-
-#. placeholder {0}: final().score
-#. placeholder {1}: final().opponent
-#: src/interface/tournaments/ChampionTile.tsx
-msgid "Final <0>{0}</0> against <1>{1}</1>"
-msgstr "决赛 <0>{0}</0> 对阵 <1>{1}</1>"
-
-#: src/interface/tournaments/DiscoverTournaments.tsx
-msgid "Find your next <0>tournament</0>"
-msgstr "寻找你的下一场<0>锦标赛</0>"
-
-#: src/interface/tournaments/Bracket.tsx
-msgctxt "standings: recent results"
-msgid "Form"
-msgstr "近期战绩"
-
-#: src/interface/tournaments/Bracket.tsx
-msgctxt "standings"
-msgid "Lost"
-msgstr "负"
-
-#: src/interface/tournaments/EntryPanel.tsx
-msgid "Name your team to register."
-msgstr "为队伍命名后即可报名。"
-
-#: src/interface/tournaments/Bracket.tsx
-msgid "No bracket yet"
-msgstr "暂无对阵图"
-
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "No matches yet"
-msgstr "暂无比赛"
-
-#: src/interface/tournaments/Bracket.tsx
-msgid "No table yet"
-msgstr "暂无积分榜"
-
-#: src/interface/tournaments/Bracket.tsx
-msgctxt "standings"
-msgid "Played"
-msgstr "场次"
-
-#: src/interface/tournaments/DiscoverTournaments.tsx
-msgid "Public tournaments of every server on Zrzur."
-msgstr "Zrzur 上所有服务器的公开锦标赛。"
-
-#: src/interface/tournaments/DiscoverTournaments.tsx
-msgid "Public tournaments of every server show here."
-msgstr "所有服务器的公开锦标赛会显示在这里。"
-
-#: src/interface/tournaments/Organiser.tsx
-msgid "Steps, rulings and disqualifications are written here."
-msgstr "各阶段、裁决和取消资格都会记录在这里。"
-
-#: src/interface/tournaments/DiscoverTournaments.tsx
-msgid "Tournaments couldn't be loaded"
-msgstr "无法加载锦标赛"
-
-#: src/interface/tournaments/EntryPanel.tsx
-msgctxt "tournament entry"
-msgid "Withdraw"
-msgstr "退出"
-
-#: src/interface/tournaments/Bracket.tsx
-msgctxt "standings"
-msgid "Won"
-msgstr "胜"
-
-#: src/interface/tournaments/DiscoverTournaments.tsx
-msgctxt "discover: featured row"
-msgid "Featured"
-msgstr "精选"
-
-#: src/interface/tournaments/PublicTournament.tsx
-msgid "Standings"
-msgstr "积分榜"
-
-#. placeholder {0}: count()
-#. placeholder {0}: wings()
-#: components/app/interface/teams/TeamWings.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "{0, plural, one {# Wing} other {# Wings}}"
-msgstr "{0, plural, other {# 个羽毛}}"
-
-#. placeholder {0}: entry.wings
-#: components/app/interface/teams/TeamWings.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "{0, plural, one {From # Wing} other {From # Wings}}"
-msgstr "{0, plural, other {# 个羽毛起}}"
-
-#. placeholder {0}: TOP_TEAM_LIMITS.questions
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
-msgstr "{0, plural, other {更高等级最多 # 个问题。}}"
-
-#. placeholder {0}: Math.max(0, next()!.wings - count())
-#. placeholder {0}: Math.max(0, next()!.wings - wings())
-#. placeholder {1}: next()!.level
-#: components/app/interface/teams/TeamWings.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "{0} more to level {1}"
-msgstr "距离等级 {1} 还差 {0}"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "{cocaptains, plural, one {# co-captain} other {# co-captains}}"
-msgstr "{cocaptains, plural, other {# 名副队长}}"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "{members, plural, one {# member} other {# members}}"
-msgstr "{members, plural, other {# 名成员}}"
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "{wings, plural, one {# Wing} other {# Wings}}"
-msgstr "{wings, plural, other {# 个羽毛}}"
-
-#. placeholder {0}: unlockLevel("banner")
-#: components/app/interface/teams/TeamForm.tsx
-msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
-msgstr "横幅在队伍等级 {0} 解锁。没有横幅时，发现会用队伍颜色绘制一个。"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "A moving team logo"
-msgstr "动态队伍标志"
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "A team gets Wings you already have: Plus comes with a free one, and you can move one here from a server."
-msgstr "队伍使用你已有的羽毛：Plus 附带一个免费羽毛，你也可以把服务器上的羽毛移到这里。"
-
-#: components/app/interface/teams/TeamForm.tsx
-msgid "After your name:"
-msgstr "在你的名字后："
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "All your Feathers are on this team already."
-msgstr "你的所有羽毛都已在这个队伍上。"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Animated logo"
-msgstr "动态标志"
-
-#. placeholder {0}: unlockLevel("animated_logo")
-#: components/app/interface/teams/TeamForm.tsx
-msgid "Animated logos from team level {0}."
-msgstr "队伍等级 {0} 起可用动态标志。"
-
-#: components/app/interface/teams/TeamTagWear.tsx
-msgid "Beside your name everywhere."
-msgstr "在所有地方显示在你的名字旁。"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Bird"
-msgstr "鸟"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Co-captains"
-msgstr "副队长"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Controller"
-msgstr "手柄"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Crown"
-msgstr "王冠"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Dragon"
-msgstr "龙"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Falcon"
-msgstr "猎鹰"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Feather"
-msgstr "羽毛"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Featured on Discover"
-msgstr "在发现中精选"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-msgid "Featured teams"
-msgstr "精选队伍"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Flame"
-msgstr "火焰"
-
-#: components/app/interface/teams/TeamPage.tsx
-msgctxt "team fact"
-msgid "Founded"
-msgstr "成立于"
-
-#: components/app/interface/teams/TeamPage.tsx
-msgctxt "team fact"
-msgid "Games"
-msgstr "游戏"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Gem"
-msgstr "宝石"
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "Get Plus"
-msgstr "获取 Plus"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Ghost"
-msgstr "幽灵"
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "Give the free Wing that comes with Plus, or move one of yours here."
-msgstr "赠送 Plus 附带的免费羽毛，或把你的一个羽毛移到这里。"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Heart"
-msgstr "爱心"
-
-#: components/app/interface/teams/TeamWings.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "highest level reached"
-msgstr "已达到最高等级"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Highlighted in Recruiting now"
-msgstr "在“正在招募”中突出显示"
-
-#: components/app/interface/teams/TeamPage.tsx
-msgctxt "team fact"
-msgid "Languages"
-msgstr "语言"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Leaf"
-msgstr "叶子"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Lightning"
-msgstr "闪电"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Lion"
-msgstr "狮子"
-
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "Members give the team Wings to level it up."
-msgstr "成员赠送羽毛给队伍来提升等级。"
-
-#: components/app/interface/teams/TeamWings.tsx
-msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
-msgstr "成员赠送羽毛给队伍。更多羽毛会解锁更高等级，以及让队伍脱颖而出的外观：标签、横幅和颜色。"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Moon"
-msgstr "月亮"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Mountain"
-msgstr "山峰"
-
-#: components/app/interface/teams/TeamTagSetting.tsx
-msgid "No team yet"
-msgstr "还没有队伍"
-
-#: components/app/interface/teams/TeamTagWear.tsx
-msgid "Not beside your name."
-msgstr "不显示在你的名字旁。"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "On the team page and Discover"
-msgstr "在队伍页面和发现中"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-msgid "Open a team to apply, or start your own."
-msgstr "打开队伍即可申请，或创建你自己的队伍。"
-
-#: components/app/interface/teams/TeamPage.tsx
-msgctxt "team fact"
-msgid "Region"
-msgstr "地区"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Rocket"
-msgstr "火箭"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Shield"
-msgstr "盾牌"
-
-#. placeholder {0}: props.team.name
-#: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show the tag of {0}"
-msgstr "显示 {0} 的标签"
-
-#: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show this tag"
-msgstr "显示此标签"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Skull"
-msgstr "骷髅"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Star"
-msgstr "星星"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-msgid "Start your own team: it is free, and you can recruit players here."
-msgstr "创建你自己的队伍：完全免费，还可以在这里招募玩家。"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Sun"
-msgstr "太阳"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Sword"
-msgstr "剑"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Target"
-msgstr "靶心"
-
-#. placeholder {0}: level()
-#. placeholder {0}: props.level
-#: components/app/interface/teams/parts.tsx
-#: components/app/interface/teams/TeamTagWear.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "Team level {0}"
-msgstr "队伍等级 {0}"
-
-#. placeholder {0}: level()
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "Team level {0} unlocked"
-msgstr "已解锁队伍等级 {0}"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-msgid "Teams looking for <0>players</0>"
-msgstr "正在招募<0>玩家</0>的队伍"
-
-#: components/app/interface/teams/TeamTagSetting.tsx
-msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
-msgstr "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "The team colour on the tag"
-msgstr "标签使用队伍颜色"
-
-#: components/i18n/errors.tsx
-msgid "This needs a higher Wings level."
-msgstr "这需要更高的羽毛等级。"
-
-#: components/i18n/errors.tsx
-msgid "This needs Wings level {level}."
-msgstr "这需要羽毛等级 {level}。"
-
-#: components/ui/components/features/profiles/TeamTagCard.tsx
-msgid "This team can't be seen."
-msgstr "无法查看此队伍。"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Trophy"
-msgstr "奖杯"
-
-#. placeholder {0}: TOP_TEAM_LIMITS.members
-#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
-#: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
-msgstr "更高等级最多 {0, plural, other {# 名成员}}和{1, plural, other {# 名副队长}}。"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-#: components/ui/components/features/profiles/TeamTagCard.tsx
-msgid "View team"
-msgstr "查看队伍"
-
-#: components/app/interface/teams/TeamsDiscover.tsx
-msgctxt "team card"
-msgid "Visit"
-msgstr "查看队伍"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Wave"
-msgstr "海浪"
-
-#: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "With a badge, after members' names"
-msgstr "带徽章，显示在成员名字后"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "team badge"
-msgid "Wolf"
-msgstr "狼"
-
-#. placeholder {0}: mineHere().length
-#: components/modal/modals/SuperchargeTeam.tsx
-msgid "You gave this team ×{0}"
-msgstr "你已赠送此队伍 ×{0}"
-
-#: components/app/interface/teams/TeamPage.tsx
-msgid "Your tag"
-msgstr "你的标签"
-
-#: components/auth/src/flows/Form.tsx
-msgid "Your password"
-msgstr "你的密码"
-
-#: components/auth/src/flows/Form.tsx
-msgid "At least 10 characters"
-msgstr "至少 10 个字符"
-
-#: components/auth/src/flows/Form.tsx
-msgid "Your username"
-msgstr "你的用户名"
-
-#: components/auth/src/flows/Form.tsx
-msgid "Your invite code"
-msgstr "你的邀请码"
