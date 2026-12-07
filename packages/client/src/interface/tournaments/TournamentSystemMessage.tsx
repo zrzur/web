@@ -8,16 +8,9 @@ import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
 import { RenderAnchor } from "@revolt/markdown/plugins/anchors";
 
-/** The system message kinds tournaments post */
-export const TOURNAMENT_KINDS = [
-  "tournament_registration_open",
-  "tournament_started",
-  "tournament_match_result",
-  "tournament_champion",
-  "tournament_match_ready",
-] as const;
+import { type TournamentKind, tournamentKindOf } from "./systemKinds";
 
-export type TournamentKind = (typeof TOURNAMENT_KINDS)[number];
+export { tournamentKindOf };
 
 /** A tournament system message, as the API sends it */
 export type TournamentSystem = {
@@ -32,19 +25,6 @@ export type TournamentSystem = {
   champion?: string;
   champion_name?: string;
 };
-
-/**
- * The kind of a tournament system message the SDK does not know yet: it
- * turns them into text "<kind> is not supported."
- */
-export function tournamentKindOf(content: string | undefined) {
-  const kind = /^(tournament_[a-z_]+) is not supported\.$/.exec(
-    content ?? "",
-  )?.[1];
-  return (TOURNAMENT_KINDS as readonly string[]).includes(kind ?? "")
-    ? (kind as TournamentKind)
-    : undefined;
-}
 
 /** Messages read once each (they never change) */
 const known = new Map<string, Promise<TournamentSystem | undefined>>();

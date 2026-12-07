@@ -37,7 +37,7 @@ import {
   stampMs,
   tournamentApi,
 } from "./tournamentApi";
-import { clock, scoreProblem } from "./tournamentRules";
+import { MAX_SCORE, clock, scoreProblem } from "./tournamentRules";
 
 /** Screenshots a report may carry (the server's limit) */
 const MAX_EVIDENCE = 4;
@@ -126,7 +126,9 @@ export function MatchView(props: {
     problem === "tie"
       ? t`A match has a winner: the scores can't be level.`
       : problem === "tooMany"
-        ? t`More games than a best of ${props.match.best_of} has.`
+        ? props.match.best_of <= 1
+          ? t`Scores go up to ${MAX_SCORE}.`
+          : t`More games than a best of ${props.match.best_of} has.`
         : problem === "short"
           ? t`The winner needs ${Math.floor(props.match.best_of / 2) + 1} wins in a best of ${props.match.best_of}.`
           : problem === "negative"
@@ -509,7 +511,11 @@ export function MatchView(props: {
               <NumberInput
                 type="number"
                 min={0}
-                max={props.match.best_of}
+                max={
+                  props.match.best_of <= 1
+                    ? MAX_SCORE
+                    : Math.floor(props.match.best_of / 2) + 1
+                }
                 value={scoreA()}
                 aria-invalid={triedReport() && !!reportProblem()}
                 data-testid="report-score-a"
@@ -523,7 +529,11 @@ export function MatchView(props: {
               <NumberInput
                 type="number"
                 min={0}
-                max={props.match.best_of}
+                max={
+                  props.match.best_of <= 1
+                    ? MAX_SCORE
+                    : Math.floor(props.match.best_of / 2) + 1
+                }
                 value={scoreB()}
                 aria-invalid={triedReport() && !!reportProblem()}
                 data-testid="report-score-b"

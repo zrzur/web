@@ -392,7 +392,14 @@ export function moveSeed(order: string[], from: number, to: number): string[] {
   return next;
 }
 
-/** The scores a report can have for a best-of: the winner reaches the majority */
+/** Highest score a report can carry (the API's own cap) */
+export const MAX_SCORE = 999;
+
+/**
+ * The scores a report can have, as the API checks them: no draw; one game
+ * (best of 1) takes any score, points or goals; a longer series ends when
+ * the winner has exactly the wins needed
+ */
 export function scoreProblem(
   bestOf: BestOf,
   a: number,
@@ -400,9 +407,11 @@ export function scoreProblem(
 ): "negative" | "tie" | "tooMany" | "short" | undefined {
   if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0)
     return "negative";
+  if (a > MAX_SCORE || b > MAX_SCORE) return "tooMany";
   if (a === b) return "tie";
+  if (bestOf <= 1) return undefined;
   const need = Math.floor(bestOf / 2) + 1;
-  if (a + b > bestOf || Math.max(a, b) > need) return "tooMany";
+  if (Math.max(a, b) > need || Math.min(a, b) >= need) return "tooMany";
   if (Math.max(a, b) < need) return "short";
   return undefined;
 }
