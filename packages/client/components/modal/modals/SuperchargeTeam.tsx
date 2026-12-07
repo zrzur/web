@@ -134,29 +134,40 @@ export function SuperchargeTeamModal(
       error={error()}
       actions={[
         { text: <Trans>Close</Trans>, variant: "text" },
-        {
-          text: (
-            <Show
-              when={unplaced().length}
-              fallback={
-                <Show
-                  when={elsewhere().length}
-                  fallback={<Trans>Give a Wing</Trans>}
-                >
-                  <Trans>Move wing</Trans>
-                </Show>
-              }
-            >
-              <Trans>Give your free Wing</Trans>
-            </Show>
-          ),
-          isLoading: pending(),
-          isDisabled: !pick(),
-          onClick: () => {
-            void give();
-            return false;
-          },
-        },
+        // a Feather to give: the main action, at full accent; without Plus
+        // the way to one; with every Feather here already, only the note
+        ...(pick()
+          ? [
+              {
+                text: (
+                  <Show
+                    when={unplaced().length}
+                    fallback={<Trans>Move wing</Trans>}
+                  >
+                    <Trans>Give your free Wing</Trans>
+                  </Show>
+                ),
+                isLoading: pending(),
+                onClick: () => {
+                  void give();
+                  return false;
+                },
+              },
+            ]
+          : !plusActive()
+            ? [
+                {
+                  text: <Trans>Get Plus</Trans>,
+                  onClick: () => {
+                    openModal({
+                      type: "settings",
+                      config: "user",
+                      context: { page: "plus" },
+                    });
+                  },
+                },
+              ]
+            : []),
       ]}
     >
       <Body data-testid="team-wings-window">
@@ -203,10 +214,17 @@ export function SuperchargeTeamModal(
 
         <Show when={!pick()}>
           <Hint data-testid="team-wings-how">
-            <Trans>
-              Give the free Wing that comes with Plus, or move one of yours
-              here.
-            </Trans>
+            <Show
+              when={plusActive()}
+              fallback={
+                <Trans>
+                  Give the free Wing that comes with Plus, or move one of yours
+                  here.
+                </Trans>
+              }
+            >
+              <Trans>All your Feathers are on this team already.</Trans>
+            </Show>
           </Hint>
         </Show>
 
@@ -226,25 +244,6 @@ export function SuperchargeTeamModal(
               <Trans>Take one back</Trans>
             </Button>
           </Mine>
-        </Show>
-
-        <Show when={!plusActive()}>
-          <div>
-            <Button
-              size="sm"
-              variant="text"
-              onPress={() => {
-                props.onClose();
-                openModal({
-                  type: "settings",
-                  config: "user",
-                  context: { page: "plus" },
-                });
-              }}
-            >
-              <Trans>Feather comes with a free Wing</Trans>
-            </Button>
-          </div>
         </Show>
 
         <Levels>

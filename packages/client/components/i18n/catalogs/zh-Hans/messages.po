@@ -3982,6 +3982,10 @@ msgstr "所有类型"
 msgid "all voice channels together"
 msgstr "所有语音频道合计"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "你的所有羽毛都已在这个队伍上。"
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/ui/components/design/Switch.tsx
@@ -12849,7 +12853,6 @@ msgid "Feather badge"
 msgstr "Plus 徽章"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feather comes with a free Wing"
 msgstr "Plus 附赠一个免费羽毛"
 
@@ -14114,6 +14117,10 @@ msgstr "获取"
 msgid "Get it on Google Play"
 msgstr "在 Google Play 获取"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "获取 Plus"
+
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Get Plus for {0}/month"
@@ -14284,7 +14291,6 @@ msgid "Give a rank"
 msgstr "授予级别"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give a Wing"
 msgstr "赠送一枚羽毛"
 
@@ -37780,10 +37786,14 @@ msgstr "适合深夜长谈的紫罗兰光。"
 #~ msgid "Visibility"
 #~ msgstr "可见性"
 
-#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "访问"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "查看队伍"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/settings/channel/Overview.tsx

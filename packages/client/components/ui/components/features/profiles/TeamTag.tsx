@@ -188,8 +188,9 @@ const pill = css({
   fontVariantNumeric: "tabular-nums",
   textDecoration: "none",
   whiteSpace: "nowrap",
+  // the pill follows the text around it, so margin-inline-start is the
+  // side of the name in RTL too; the tag itself is <bdi dir="ltr">
   unicodeBidi: "isolate",
-  direction: "ltr",
   "--tone": "var(--z-fg-secondary)",
   color: "var(--tone)",
   background: "var(--z-btn-surface-bg)",

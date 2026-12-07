@@ -32,7 +32,7 @@ import {
   teamLimits,
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
-import { Button, FloatingSelect, MenuItem, TextField } from "@revolt/ui";
+import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
 import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
 import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
@@ -243,14 +243,18 @@ export function TeamsDiscover(props: {
       </Show>
 
       <Filters role="search" aria-label={t`Filter teams`}>
-        <TextField
-          aria-label={t`Game`}
-          value={game()}
-          placeholder={t`Game`}
-          maxlength={48}
-          onInput={(event) => setGame(event.currentTarget.value)}
-          data-testid="discover-team-game"
-        />
+        <label>
+          <Icon name="magnifying-glass" size={16} />
+          <input
+            type="search"
+            aria-label={t`Game`}
+            value={game()}
+            placeholder={t`Game`}
+            maxLength={48}
+            onInput={(event) => setGame(event.currentTarget.value)}
+            data-testid="discover-team-game"
+          />
+        </label>
         <SelectHeight>
           <FloatingSelect
             aria-label={t`Region`}
@@ -516,7 +520,7 @@ export function TeamCard(props: {
           <Switch fallback={<Trans>Apply to join</Trans>}>
             <Match when={props.standing === "member"}>
               {/* as a server you are in: you go to it */}
-              <Trans>Visit</Trans>
+              <Trans context="team card">Visit</Trans>
             </Match>
             <Match when={props.standing === "invited"}>
               <Trans>Join</Trans>
@@ -542,7 +546,34 @@ const Filters = styled("div", {
     gap: "8px",
     alignItems: "end",
     marginBlockEnd: "8px",
-    "& input": { minHeight: "var(--z-control-xl, 44px)" },
+    // the game search, as on Discover › Tournaments: the border is inside
+    // the 44 px, so it lines up with the selects and the button
+    "& > label": {
+      boxSizing: "border-box",
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      minWidth: 0,
+      height: "var(--z-control-xl, 44px)",
+      paddingInline: "12px",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      border: "1px solid var(--z-border-strong)",
+      background: "var(--z-bg-input)",
+      "--z-icon-color": "var(--z-fg-muted)",
+      _focusWithin: { outline: "2px solid var(--z-focus)" },
+    },
+    "& > label input": {
+      flex: 1,
+      minWidth: 0,
+      height: "100%",
+      padding: 0,
+      border: "none",
+      outline: "none",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      font: "inherit",
+      fontSize: "14px",
+    },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });

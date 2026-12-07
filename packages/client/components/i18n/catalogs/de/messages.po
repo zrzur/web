@@ -43126,3 +43126,16 @@ msgstr "{cocaptains, plural, one {# Co-Kapitän} other {# Co-Kapitäne}}"
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "{members, plural, one {# member} other {# members}}"
 msgstr "{members, plural, one {# Mitglied} other {# Mitglieder}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "Alle deine Federn sind schon bei diesem Team."
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Plus holen"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Team ansehen"

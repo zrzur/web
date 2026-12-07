@@ -3982,6 +3982,10 @@ msgstr "Все типы"
 msgid "all voice channels together"
 msgstr "все голосовые каналы вместе"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "Все твои Перья уже у этой команды."
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/ui/components/design/Switch.tsx
@@ -12849,7 +12853,6 @@ msgid "Feather badge"
 msgstr "Значок Plus"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feather comes with a free Wing"
 msgstr "С Plus идёт бесплатное Перо"
 
@@ -14114,6 +14117,10 @@ msgstr "Получить"
 msgid "Get it on Google Play"
 msgstr "Доступно в Google Play"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Получить Plus"
+
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Get Plus for {0}/month"
@@ -14284,7 +14291,6 @@ msgid "Give a rank"
 msgstr "Выдать ранг"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give a Wing"
 msgstr "Подарить Перо"
 
@@ -37780,10 +37786,14 @@ msgstr "Фиолетовый свет для поздних разговоров
 #~ msgid "Visibility"
 #~ msgstr "Видимость"
 
-#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "Перейти"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Открыть команду"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/settings/channel/Overview.tsx

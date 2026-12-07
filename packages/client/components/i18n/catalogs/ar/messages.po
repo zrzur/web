@@ -43322,3 +43322,16 @@ msgstr "{cocaptains, plural, zero {بلا نواب للقائد} one {نائب �
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "{members, plural, one {# member} other {# members}}"
 msgstr "{members, plural, zero {بلا أعضاء} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "كل ريشاتك على هذا الفريق بالفعل."
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "احصل على بلس"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "عرض الفريق"

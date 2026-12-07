@@ -3982,6 +3982,10 @@ msgstr "Todos los tipos"
 msgid "all voice channels together"
 msgstr "todos los canales de voz juntos"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "All your Feathers are on this team already."
+msgstr "Todas tus Plumas ya están en este equipo."
+
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/ui/components/design/Switch.tsx
@@ -12849,7 +12853,6 @@ msgid "Feather badge"
 msgstr "Insignia Plus"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feather comes with a free Wing"
 msgstr "Plus incluye una Pluma gratis"
 
@@ -14114,6 +14117,10 @@ msgstr "Conseguirlo"
 msgid "Get it on Google Play"
 msgstr "Descárgala en Google Play"
 
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Get Plus"
+msgstr "Obtener Plus"
+
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Get Plus for {0}/month"
@@ -14284,7 +14291,6 @@ msgid "Give a rank"
 msgstr "Dar un rango"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Give a Wing"
 msgstr "Dar una Pluma"
 
@@ -37780,10 +37786,14 @@ msgstr "Luz violeta para charlas nocturnas."
 #~ msgid "Visibility"
 #~ msgstr "Visibilidad"
 
-#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "Visitar"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgctxt "team card"
+msgid "Visit"
+msgstr "Ver equipo"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/settings/channel/Overview.tsx
