@@ -3346,14 +3346,14 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamPage.dom.test.tsx",
-      "sha256": "92b5137bdab5bde941f183d23a81b1b2ebd385218343d618997083d44c769f17",
-      "bytes": 8506,
+      "sha256": "78c9fa97ef6dcdff49c0d00b4c2fa3367c8a89d5791fe03bc957f9e016336a28",
+      "bytes": 8517,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamPage.tsx",
-      "sha256": "8fb3c77b60630d80227ee731635aa3be3ae772e25b90065393aa2d8253206759",
-      "bytes": 24034,
+      "sha256": "0563c69a66d16550065d8be2a0de939a78c67adafe81d403c05e482f23e7f680",
+      "bytes": 24045,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3994,8 +3994,8 @@
     },
     {
       "path": "packages/client/components/client/teams.ts",
-      "sha256": "79ce99e39f39051dd1b163ca604dd3eaf9041f89b6ef02e11c3fe390f561fdaf",
-      "bytes": 17615,
+      "sha256": "3b865e691e5daf94af4ade872aa92aeca5ee53158119cee2dfeb3ebc02490610",
+      "bytes": 17641,
       "category": "product-source-or-build-manifest"
     },
     {
