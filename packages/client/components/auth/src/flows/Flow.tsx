@@ -42,17 +42,6 @@ export const FlowBase = styled("div", {
 
     // a soft highlight on the top edge, brightest in the middle (invisible
     // on the light theme's white card, where the hairline does the work)
-    "&::before": {
-      content: '""',
-      position: "absolute",
-      insetInline: "32px",
-      top: "-1px",
-      height: "1px",
-      background:
-        "linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent)",
-      pointerEvents: "none",
-    },
-
     // fields: 52 px, radius 12, label above, filled surface
     "& .z-auth-form": { gap: "24px" },
     "& .z-text-field": { gap: "10px" },
@@ -102,7 +91,6 @@ export const FlowBase = styled("div", {
     "@media (max-width: 640px)": {
       gap: "28px",
       padding: "32px 24px",
-      "&::before": { insetInline: "24px" },
       "& .z-auth-form": { gap: "20px" },
       "& .z-text-field [data-invalid]": {
         minHeight: "56px",
@@ -119,7 +107,6 @@ export const FlowBase = styled("div", {
       background: "transparent",
       border: "none",
       boxShadow: "none",
-      "&::before": { display: "none" },
     },
   },
 });

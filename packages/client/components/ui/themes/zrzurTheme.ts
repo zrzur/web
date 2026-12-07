@@ -791,14 +791,19 @@ export function createZrzurSemanticVariables(
         ? "var(--z-bg-raised)"
         : "var(--z-bg-sidebar)"
       : "var(--z-bg-raised)",
-    "--z-card-bg": dark
-      ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
-      : "var(--z-card-solid)",
+    // Night: flat, one colour (owner, 2026-12-07: the welcome box's light top
+    // and shadow looked foreign to the page; boxes are a fill and a hairline)
+    "--z-card-bg":
+      dark && !brandShell
+        ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
+        : "var(--z-card-solid)",
     "--z-card-border":
       "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-    "--z-card-lift": dark
-      ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
-      : "none",
+    // only what floats has a shadow; a box on the page has none in Night
+    "--z-card-lift":
+      dark && !brandShell
+        ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
+        : "none",
     "--z-card-hover-lift": "none",
     // nested tiles inside a card
     "--z-tile-bg": "var(--z-bg-input)",
@@ -969,9 +974,11 @@ export function createZrzurSemanticVariables(
     // the dock. An image layer, so the colour tokens stay plain colours.
     // Half as strong since (owner, 2026-12-06: the boxes read too light; a
     // colour test put the menus' top 1.13:1 off the page, now about 1.06)
-    "--z-float-sheen": dark
-      ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
-      : "none",
+    // Night is flat everywhere (2026-12-07): menus, dialogs and the dock too
+    "--z-float-sheen":
+      dark && !brandShell
+        ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
+        : "none",
     "--z-bg-modal": bgChat,
     "--z-bg-input": dark
       ? brandShell
