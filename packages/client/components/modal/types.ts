@@ -145,6 +145,15 @@ export type Modals =
       channel: Channel;
     }
   | {
+      type: "apply_application";
+      server: Server;
+      /** The channel the form's pickers belong to (a panel's) */
+      channelId?: string;
+    }
+  | {
+      type: "my_applications";
+    }
+  | {
       type: "open_ticket";
       server: Server;
       /** The kind a panel's button chose: only its questions are asked */

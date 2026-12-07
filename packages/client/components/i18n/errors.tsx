@@ -384,6 +384,82 @@ export function useError() {
       if ((err.type as string) === "AgeChangeNotAllowed") {
         return t`Your age can't be changed this way. If it is wrong, write to privacy@zrzur.com.`;
       }
+      // server applications (proposal 0011)
+      {
+        const app = err as unknown as {
+          type: string;
+          reason?: string;
+          field?: string;
+          until?: string;
+          level?: number;
+          feature?: string;
+        };
+        if (app.type === "ApplicationsDisabled")
+          return t`Applications are off in this server.`;
+        if (app.type === "ApplicationConflict") {
+          switch (app.reason) {
+            case "form_closed":
+              return t`This form is closed for now.`;
+            case "already_pending":
+              return t`You already have an application waiting with this form.`;
+            case "form_full":
+              return t`This form has too many applications waiting. Try again later.`;
+            case "not_pending":
+              return t`This application was already decided or withdrawn.`;
+            case "not_a_member":
+              return t`The applicant is not in the server any more.`;
+            case "own_application":
+              return t`You can't decide your own application.`;
+          }
+          return t`This application changed meanwhile. Reload and try again.`;
+        }
+        if (app.type === "ApplicationIneligible") {
+          switch (app.reason) {
+            case "account_age":
+              return t`Your account is too new to apply with this form.`;
+            case "member_age":
+              return t`You haven't been in this server long enough to apply.`;
+            case "roles":
+              return t`This form is only for members with certain roles.`;
+            case "cooldown": {
+              const at = app.until ? new Date(app.until) : undefined;
+              if (at && !Number.isNaN(at.getTime())) {
+                const date = at.toLocaleDateString(i18n().locale, {
+                  dateStyle: "long",
+                });
+                return t`You can apply with this form again on ${date}.`;
+              }
+              return t`You can't apply with this form again yet.`;
+            }
+            case "bot":
+              return t`Bots can't apply.`;
+            case "timed_out":
+              return t`You can't apply while you are timed out.`;
+          }
+          return t`You can't apply with this form.`;
+        }
+        if (app.type === "ApplicationInvalid") {
+          if (app.reason === "too_many")
+            return t`That's more than a form allows.`;
+          if (app.reason === "unknown_role" || app.reason === "managed_role")
+            return t`One of the roles can't be used here.`;
+          if (app.reason === "unknown_channel")
+            return t`That channel is not in this server.`;
+          if (app.reason === "too_long") return t`Some text is too long.`;
+          return t`Something in the form isn't right. Check it and try again.`;
+        }
+        if (
+          app.type === "LevelRequired" &&
+          app.feature?.startsWith("application_")
+        )
+          return t`This needs Wings Level ${app.level ?? 3} on this server.`;
+        if (
+          app.type === "MissingPermission" &&
+          (err as unknown as { permission?: string }).permission ===
+            "ApplicationReviewer"
+        )
+          return t`Only the reviewers of this form do this.`;
+      }
       // "Copy a server setup": the dialog words these itself; these lines
       // are for anywhere else the errors may surface
       if ((err.type as string) === "ImportInvalid") {

@@ -129,6 +129,16 @@ const CloseTicketModal = windowPart(() =>
     default: m.CloseTicketModal,
   })),
 );
+const ApplyApplicationModal = windowPart(() =>
+  import("./modals/ApplyApplication").then((m) => ({
+    default: m.ApplyApplicationModal,
+  })),
+);
+const MyApplicationsModal = windowPart(() =>
+  import("./modals/MyApplications").then((m) => ({
+    default: m.MyApplicationsModal,
+  })),
+);
 const OpenTicketModal = windowPart(() =>
   import("./modals/OpenTicket").then((m) => ({
     default: m.OpenTicketModal,
@@ -460,6 +470,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CloseTicketModal {...modalProps} />;
     case "open_ticket":
       return <OpenTicketModal {...modalProps} />;
+    case "apply_application":
+      return <ApplyApplicationModal {...modalProps} />;
+    case "my_applications":
+      return <MyApplicationsModal {...modalProps} />;
     case "room_controls":
       return <RoomControlsModal {...modalProps} />;
     case "delete_channel":
