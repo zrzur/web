@@ -43678,3 +43678,499 @@ msgstr "Deine Reihenfolge wird verwendet. Die Stärksten zuerst."
 #: src/interface/tournaments/Organiser.tsx
 msgid "Zrzur (on schedule)"
 msgstr "Zrzur (planmäßig)"
+
+#. placeholder {0}: question.label
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "{0} (optional)"
+msgstr "{0} (optional)"
+
+#. placeholder {0}: labels.number(days())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} days each, players pick the time"
+msgstr "je {0} Tage, die Spieler wählen die Zeit"
+
+#. placeholder {0}: labels.number(veto().maps.length)
+#. placeholder {1}: labels.number(veto().bans)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} maps, {1} bans"
+msgstr "{0} Maps, {1} Banns"
+
+#. placeholder {0}: labels.number(draft().vetoMaps.length)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} maps. Side A bans first; the sides take turns."
+msgstr "{0} Maps. Seite A bannt zuerst, dann abwechselnd."
+
+#. placeholder {0}: labels.number((props.match.veto ?? []).length)
+#. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} of {1} steps"
+msgstr "{0} von {1} Schritten"
+
+#. placeholder {0}: props.sideName(p().slot)
+#. placeholder {1}: labels.when(p().at, true)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} proposed {1}."
+msgstr "{0} hat {1} vorgeschlagen."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# ban in all} other {# bans in all}}"
+msgstr "{n, plural, one {# Bann insgesamt} other {# Banns insgesamt}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
+msgstr "{n, plural, one {Die Spieler wählen die Zeit, # Tag pro Runde} other {Die Spieler wählen die Zeit, # Tage pro Runde}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 15 maps, each named once, 32 characters at most."
+msgstr "2 bis 15 Maps, jede nur einmal, höchstens 32 Zeichen."
+
+#: src/interface/tournaments/labels.tsx
+msgid "A round lasts 1 to 14 days."
+msgstr "Eine Runde dauert 1 bis 14 Tage."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A week after the final, a new edition with the same settings opens by itself."
+msgstr "Eine Woche nach dem Finale öffnet sich von selbst eine neue Ausgabe mit denselben Einstellungen."
+
+#: components/i18n/errors.tsx
+msgid "Accept the rules to register."
+msgstr "Akzeptiere die Regeln, um dich anzumelden."
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted {0}"
+msgstr "Akzeptiert am {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Add a substitute"
+msgstr "Ersatzspieler hinzufügen"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "Zum Kalender hinzufügen: eine .ics-Datei für Google Kalender, Outlook oder Apple Kalender"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agree to this time"
+msgstr "Dieser Zeit zustimmen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agreed"
+msgstr "Vereinbart"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "All at the start, one round after another"
+msgstr "Alles ab dem Start, eine Runde nach der anderen"
+
+#: components/i18n/errors.tsx
+msgid "An answer can be 100 characters at most."
+msgstr "Eine Antwort darf höchstens 100 Zeichen lang sein."
+
+#: components/i18n/errors.tsx
+msgid "Answer the required questions to register."
+msgstr "Beantworte die Pflichtfragen, um dich anzumelden."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "As an organiser or referee you set the time for both sides."
+msgstr "Als Organisator oder Schiedsrichter legst du die Zeit für beide Seiten fest."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Ban {map}"
+msgstr "{map} bannen"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Banned"
+msgstr "Gebannt"
+
+#. placeholder {0}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Banned by {0}"
+msgstr "Gebannt von {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "banned or picked a map"
+msgstr "hat eine Map gebannt oder gewählt"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
+msgstr "Die Kapitäne vereinbaren für jedes Spiel eine Zeit innerhalb seiner Runde; Organisatoren und Schiedsrichter können sie festlegen."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed a team's substitutes"
+msgstr "hat die Ersatzspieler eines Teams geändert"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the MVP vote"
+msgstr "hat die MVP-Wahl beendet"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Copy the link to the public bracket"
+msgstr "Link zum öffentlichen Turnierbaum kopieren"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Couldn't copy the link"
+msgstr "Link konnte nicht kopiert werden"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "Entscheider"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Ascent, Bind, Haven… or characters"
+msgstr "z. B. Ascent, Bind, Haven… oder Charaktere"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Your in-game name"
+msgstr "z. B. dein Name im Spiel"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Find a player"
+msgstr "Spieler suchen"
+
+#. placeholder {0}: game()
+#. placeholder {1}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · {1}"
+msgstr "Spiel {0} · {1}"
+
+#. placeholder {0}: game()
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · decider"
+msgstr "Spiel {0} · Entscheider"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "I have read the rules and accept them."
+msgstr "Ich habe die Regeln gelesen und akzeptiere sie."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "It may have been removed, or it is only for the members of its server."
+msgstr "Es wurde vielleicht entfernt oder ist nur für die Mitglieder seines Servers."
+
+#: components/i18n/errors.tsx
+msgid "It's the other side's turn in the veto."
+msgstr "Beim Veto ist die andere Seite dran."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "made a new edition"
+msgstr "hat eine neue Ausgabe erstellt"
+
+#: src/interface/tournaments/MatchExtras.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Map veto"
+msgstr "Map-Veto"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Maps (one per line)"
+msgstr "Maps (eine pro Zeile)"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Match time"
+msgstr "Spielzeit"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Match times"
+msgstr "Spielzeiten"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "More tournaments"
+msgstr "Weitere Turniere"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Most valuable player"
+msgstr "Wertvollster Spieler"
+
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP"
+msgstr "MVP"
+
+#. placeholder {0}: trophy.name
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP · {0}"
+msgstr "MVP · {0}"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name up to two substitutes. You can swap one in for a player between matches."
+msgstr "Nenne bis zu zwei Ersatzspieler. Zwischen den Spielen kannst du einen für einen Spieler einwechseln."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Next edition"
+msgstr "Nächste Ausgabe"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No bans: pick only"
+msgstr "Keine Banns: nur wählen"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "No player by that name."
+msgstr "Kein Spieler mit diesem Namen."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "No time agreed yet."
+msgstr "Noch keine Zeit vereinbart."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open it"
+msgstr "Öffnen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Or propose another time"
+msgstr "Oder eine andere Zeit vorschlagen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick"
+msgstr "Wählen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick {map}"
+msgstr "{map} wählen"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time inside this round's days."
+msgstr "Wähle eine Zeit innerhalb der Tage dieser Runde."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time that hasn't passed yet."
+msgstr "Wähle eine Zeit, die noch nicht vorbei ist."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Picked"
+msgstr "Gewählt"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player out…"
+msgstr "Spieler raus…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player to take out"
+msgstr "Auszuwechselnder Spieler"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players accept the rules"
+msgstr "Spieler akzeptieren die Regeln"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Players of this tournament vote."
+msgstr "Es stimmen die Spieler dieses Turniers ab."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Previous edition"
+msgstr "Vorherige Ausgabe"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose"
+msgstr "Vorschlagen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose a time"
+msgstr "Zeit vorschlagen"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
+msgstr "Fragen, die Spieler bei der Anmeldung beantworten, etwa ihr Name im Spiel oder ihr Rang. Organisatoren und Schiedsrichter sehen die Antworten."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registering needs a tick on \"I have read the rules and accept them\"."
+msgstr "Zur Anmeldung muss „Ich habe die Regeln gelesen und akzeptiere sie“ angehakt sein."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Repeats"
+msgstr "Wiederholung"
+
+#. placeholder {0}: props.match.round
+#. placeholder {1}: labels.when(w().from)
+#. placeholder {2}: labels.when(w().until)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Round {0} is played between {1} and {2}."
+msgstr "Runde {0} wird zwischen {1} und {2} gespielt."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Rounds"
+msgstr "Runden"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run again"
+msgstr "Erneut austragen"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over."
+msgstr "Erneut austragen: ein neuer Entwurf mit denselben Einstellungen, Regeln und Fragen. Anmeldungen und Ergebnisse werden nicht übernommen."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Run it every week"
+msgstr "Jede Woche austragen"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match time"
+msgstr "hat eine Spielzeit festgelegt"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Set the time"
+msgstr "Zeit festlegen"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Sign in and join the server to take part."
+msgstr "Melde dich an und tritt dem Server bei, um mitzumachen."
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute in…"
+msgstr "Ersatz rein…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute to bring in"
+msgstr "Einzuwechselnder Ersatzspieler"
+
+#. placeholder {0}: subs().length
+#. placeholder {1}: LIMITS.substitutes
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "Ersatzspieler ({0} von {1})"
+
+#. placeholder {0}: entry .substitutes!.map((sub) => props.userName(sub)) .join(" · ")
+#: src/interface/tournaments/Organiser.tsx
+msgid "Substitutes: {0}"
+msgstr "Ersatzspieler: {0}"
+
+#: components/i18n/errors.tsx
+msgid "Swap players between matches, not while one is being played."
+msgstr "Wechsle Spieler zwischen den Spielen, nicht während eines laufenden Spiels."
+
+#: components/i18n/errors.tsx
+msgid "That map is already gone from the veto."
+msgstr "Diese Map ist beim Veto schon weg."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The last map left becomes the decider by itself."
+msgstr "Die letzte übrige Map wird von selbst zum Entscheider."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The new edition starts"
+msgstr "Die neue Ausgabe beginnt"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The next edition is already made."
+msgstr "Die nächste Ausgabe gibt es schon."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before."
+msgstr "Die Zeit steht fest, sobald der andere Kapitän dieselbe vorschlägt. Beide Seiten werden 10 Minuten vorher erinnert."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The two captains ban maps in turn, then pick one for each game. The last map left decides."
+msgstr "Die beiden Kapitäne bannen abwechselnd Maps und wählen dann eine pro Spiel. Die letzte übrige Map entscheidet."
+
+#: components/i18n/errors.tsx
+msgid "The veto is already over."
+msgstr "Das Veto ist schon vorbei."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over."
+msgstr "Das Veto ist vorbei."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over. Maps in play order below."
+msgstr "Das Veto ist vorbei. Die Maps in Spielreihenfolge stehen unten."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto starts when the match is ready."
+msgstr "Das Veto beginnt, sobald das Spiel bereit ist."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "The vote is closed."
+msgstr "Die Abstimmung ist beendet."
+
+#: components/i18n/errors.tsx
+msgid "They didn't play in this tournament."
+msgstr "Diese Person hat in diesem Turnier nicht gespielt."
+
+#: components/i18n/errors.tsx
+msgid "They're not a member of this server."
+msgstr "Diese Person ist kein Mitglied dieses Servers."
+
+#: components/i18n/errors.tsx
+msgid "They're not one of the team's substitutes."
+msgstr "Diese Person ist kein Ersatzspieler des Teams."
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "This tournament can't be shown"
+msgstr "Dieses Turnier kann nicht angezeigt werden"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no map veto."
+msgstr "Dieses Turnier hat kein Map-Veto."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Too many bans: after them every game of the longest series still needs a map."
+msgstr "Zu viele Banns: Danach braucht noch jedes Spiel der längsten Serie eine Map."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Up to 5 questions, each with a label of 48 characters at most."
+msgstr "Bis zu 5 Fragen, jede mit höchstens 48 Zeichen."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Veto before each match"
+msgstr "Veto vor jedem Spiel"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote"
+msgstr "Abstimmen"
+
+#. placeholder {0}: labels.when(vote()!.closes_at)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote closes {0}"
+msgstr "Abstimmung endet {0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Voted MVP by the players. It's on their profile."
+msgstr "Von den Spielern zum MVP gewählt. Es steht in ihrem Profil."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to ban a map."
+msgstr "Warten, bis {name} eine Map bannt."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to pick a map."
+msgstr "Warten, bis {name} eine Map wählt."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for the other captain to agree."
+msgstr "Warten auf die Zustimmung des anderen Kapitäns."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Write the rules first: players can't accept empty rules."
+msgstr "Schreib zuerst die Regeln: Leere Regeln kann niemand akzeptieren."
+
+#: components/i18n/errors.tsx
+msgid "You can't vote for yourself."
+msgstr "Du kannst nicht für dich selbst stimmen."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for {0}. You can change your vote until it closes."
+msgstr "Du hast für {0} gestimmt. Bis zum Ende kannst du deine Stimme ändern."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Your time ({name})"
+msgstr "Deine Zeit ({name})"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: ban a map."
+msgstr "Du bist dran: Banne eine Map."
+
+#. placeholder {0}: series().length + 1
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: pick the map for game {0}."
+msgstr "Du bist dran: Wähle die Map für Spiel {0}."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Your vote"
+msgstr "Deine Stimme"

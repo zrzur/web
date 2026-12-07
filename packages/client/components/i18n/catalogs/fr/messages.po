@@ -417,6 +417,11 @@ msgstr "{0} — Zrzur Designs"
 msgid "{0} — Zrzur Discover"
 msgstr "{0} — Zrzur Découvrir"
 
+#. placeholder {0}: question.label
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "{0} (optional)"
+msgstr "{0} (facultatif)"
+
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "{0} / month"
@@ -548,6 +553,11 @@ msgstr "{0} cœurs, charge {1}"
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "{0} could not be opened."
 msgstr "Impossible d'ouvrir {0}."
+
+#. placeholder {0}: labels.number(days())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} days each, players pick the time"
+msgstr "{0} jours chacun, les joueurs choisissent l'heure"
 
 #. placeholder {0}: left.value
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
@@ -788,6 +798,17 @@ msgstr "{0} est parti"
 msgid "{0} made {1} the new group owner"
 msgstr "{0} a désigné {1} comme nouveau propriétaire du groupe"
 
+#. placeholder {0}: labels.number(veto().maps.length)
+#. placeholder {1}: labels.number(veto().bans)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0} maps, {1} bans"
+msgstr "{0} cartes, {1} bannissements"
+
+#. placeholder {0}: labels.number(draft().vetoMaps.length)
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0} maps. Side A bans first; the sides take turns."
+msgstr "{0} cartes. Le camp A bannit en premier, puis chacun son tour."
+
 #. placeholder {0}: new Intl.NumberFormat(i18n().locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "{0} MB"
@@ -860,12 +881,13 @@ msgstr "{0} a maintenant Zrzur Plus. Cette personne verra ta note dans ses abonn
 
 #. placeholder {0}: draft.options.length
 #. placeholder {0}: labels.number(taken()!)
-#. placeholder {0}: props.used
+#. placeholder {0}: labels.number(value().entries.length)
 #. placeholder {1}: LIMITS.options
 #. placeholder {1}: labels.number(value().max_participants)
-#. placeholder {1}: props.max
+#. placeholder {1}: labels.number(value().tournament.max_participants)
 #: components/app/interface/settings/server/tickets/perks.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "{0} of {1}"
 msgstr "{0} sur {1}"
@@ -1004,6 +1026,12 @@ msgstr "{0} emplacements restants sur {1}. Les membres les utilisent avec :nom:
 msgid "{0} of {1} sounds left. Up to {2} seconds each."
 msgstr "Encore {0} sons sur {1}. Jusqu’à {2} secondes chacun."
 
+#. placeholder {0}: labels.number((props.match.veto ?? []).length)
+#. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} of {1} steps"
+msgstr "{0} étapes sur {1}"
+
 #. placeholder {0}: invite.uses
 #. placeholder {0}: num(invite.uses)
 #. placeholder {1}: invite.maxUses
@@ -1082,6 +1110,12 @@ msgstr "{0} places"
 #: components/plugins/PluginHostRoot.tsx
 msgid "{0} plugin panel"
 msgstr "Panneau du plugin {0}"
+
+#. placeholder {0}: props.sideName(p().slot)
+#. placeholder {1}: labels.when(p().at, true)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "{0} proposed {1}."
+msgstr "{0} a proposé {1}."
 
 #. placeholder {0}: number(props.account.repos?.length ?? 0)
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -1464,9 +1498,17 @@ msgstr "{feathers, plural, one {# Plume} other {# Plumes}}"
 msgid "{inside} in the room now"
 msgstr "{inside} dans le salon en ce moment"
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# ban in all} other {# bans in all}}"
+msgstr "{n, plural, one {# bannissement au total} other {# bannissements au total}}"
+
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# personne} other {# personnes}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
+msgstr "{n, plural, one {Les joueurs choisissent l'heure, # jour par manche} other {Les joueurs choisissent l'heure, # jours par manche}}"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n} minutes"
@@ -1881,6 +1923,10 @@ msgstr "Salon 18+"
 #: components/app/interface/settings/server/Overview.tsx
 msgid "1920 × 1080 px · up to {0}"
 msgstr "1920 × 1080 px · jusqu'à {0}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "2 to 15 maps, each named once, 32 characters at most."
+msgstr "De 2 à 15 cartes, chacune une seule fois, 32 caractères au plus."
 
 #: components/modal/modals/EditUsername.tsx
 #~ msgid "2 to 32 characters. Capital and small letters count as the same name. You can change it twice a day."
@@ -2594,6 +2640,10 @@ msgstr "Un examinateur a retiré ce design"
 msgid "A role"
 msgstr "Un rôle"
 
+#: src/interface/tournaments/labels.tsx
+msgid "A round lasts 1 to 14 days."
+msgstr "Une manche dure de 1 à 14 jours."
+
 #: components/app/interface/settings/user/notifications/EventNotices.tsx
 msgid "A seat came free for you"
 msgstr "Une place s'est libérée pour vous"
@@ -2785,6 +2835,10 @@ msgstr "Un webhook publie dans un seul salon via son adresse. L’adresse n’es
 #~ msgid "A WebM becomes an animated image when you upload it: its transparency stays, its sound is dropped, and the image must fit the limits above."
 #~ msgstr "Un fichier WebM devient une image animée à l’envoi : sa transparence est conservée, son son est supprimé, et l’image doit respecter les limites ci-dessus."
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "A week after the final, a new edition with the same settings opens by itself."
+msgstr "Une semaine après la finale, une nouvelle édition aux mêmes réglages s'ouvre d'elle-même."
+
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "A welcome page; a Lobby row shows for everyone and the server opens on it."
 msgstr "Une page d'accueil ; une ligne « Salle d'attente » s'affiche pour tout le monde et le serveur s'ouvre dessus."
@@ -2953,6 +3007,10 @@ msgid "Accept the rules"
 msgstr "Accepter le règlement"
 
 #: components/i18n/errors.tsx
+msgid "Accept the rules to register."
+msgstr "Acceptez le règlement pour vous inscrire."
+
+#: components/i18n/errors.tsx
 msgid "Accept the server rules before you write here."
 msgstr "Accepte le règlement du serveur avant d’écrire ici."
 
@@ -2963,6 +3021,11 @@ msgstr "Accepte le règlement du serveur pour commencer à écrire ici."
 #: components/ui/components/features/voice/ringing/CallRinging.tsx
 msgid "Accept with video"
 msgstr "Accepter avec la vidéo"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted {0}"
+msgstr "Accepté le {0}"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Accepted into the closed beta and following its rules and confidentiality."
@@ -3291,6 +3354,7 @@ msgid "Add a program"
 msgstr "Ajouter un programme"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Add a question"
 msgstr "Ajouter une question"
 
@@ -3330,6 +3394,10 @@ msgstr "Ajouter un son"
 #: src/interface/admin/ticketsView.tsx
 msgid "Add a staff note"
 msgstr "Ajouter une note d'équipe"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Add a substitute"
+msgstr "Ajouter un remplaçant"
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Add a tag"
@@ -3538,6 +3606,15 @@ msgstr "Ajoute ce bot à un serveur ou à un groupe."
 #: src/interface/Developers.tsx
 msgid "Add to a server"
 msgstr "Ajouter à un serveur"
+
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar"
+msgstr "Ajouter au calendrier"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "Ajouter au calendrier : un fichier .ics pour Google Agenda, Outlook ou Calendrier Apple"
 
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #: src/interface/Designs.tsx
@@ -3789,6 +3866,14 @@ msgstr "Les salons soumis à une limite d'âge le restent et suivent les règles
 msgid "Age-restricted server"
 msgstr "Serveur réservé aux adultes"
 
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agree to this time"
+msgstr "Accepter cet horaire"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Agreed"
+msgstr "Convenu"
+
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "AI (DeepFilterNet 3)"
@@ -3880,6 +3965,10 @@ msgstr "Toutes les actions"
 #: components/app/interface/channels/text/interactions/CommandPicker.tsx
 msgid "All apps"
 msgstr "Toutes les applis"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "All at the start, one round after another"
+msgstr "Tout au départ, une manche après l'autre"
 
 #: src/interface/admin/badgesView.tsx
 msgid "All badges"
@@ -4228,6 +4317,10 @@ msgstr "AMOLED"
 msgid "Amsterdam"
 msgstr "Amsterdam"
 
+#: components/i18n/errors.tsx
+msgid "An answer can be 100 characters at most."
+msgstr "Une réponse peut faire 100 caractères au plus."
+
 #: components/modal/modals/CreatePoll.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "Une réponse peut contenir au plus {ANSWER_MAX} caractères."
@@ -4535,6 +4628,10 @@ msgstr "Réponse que la personne lit (de 3 à 1000 caractères)"
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Answer the questions about your rights first."
 msgstr "Répondez d'abord aux questions sur vos droits."
+
+#: components/i18n/errors.tsx
+msgid "Answer the required questions to register."
+msgstr "Répondez aux questions obligatoires pour vous inscrire."
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "Answer to the user"
@@ -5058,6 +5155,10 @@ msgstr "Un dessin autour de toute la carte de profil, réalisé sur notre modèl
 #: components/app/interface/settings/server/OnJoinSettings.tsx
 msgid "As a new member sees it"
 msgstr "Comme le voit un nouveau membre"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "As an organiser or referee you set the time for both sides."
+msgstr "En tant qu'organisateur ou arbitre, vous fixez l'heure pour les deux camps."
 
 #: src/interface/admin/serversView.tsx
 msgid "As members see it"
@@ -5638,8 +5739,13 @@ msgstr "Badges à gagner"
 #: components/app/interface/settings/server/assistant/labels.ts
 #: components/modal/modals/BanMember.tsx
 #: components/modal/modals/BanNonMember.tsx
+#: src/interface/tournaments/MatchExtras.tsx
 msgid "Ban"
 msgstr "Bannir"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Ban {map}"
+msgstr "Bannir {map}"
 
 #: src/interface/admin/usersView.tsx
 msgid "Ban {name}"
@@ -5695,14 +5801,28 @@ msgstr "Bannir l'utilisateur"
 msgid "Banned"
 msgstr "Banni"
 
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Banned"
+msgstr "Bannie"
+
 #. placeholder {0}: userName(a.user)
 #: components/app/interface/settings/server/audit/AuditLog.tsx
 msgid "banned {0}"
 msgstr "a banni {0}"
 
+#. placeholder {0}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Banned by {0}"
+msgstr "Bannie par {0}"
+
 #: components/app/interface/settings/server/bans/ListBans.tsx
 msgid "Banned members"
 msgstr "Membres bannis"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "banned or picked a map"
+msgstr "a banni ou choisi une carte"
 
 #: components/app/interface/settings/server/bans/ListBans.tsx
 #~ msgid "Banned people can't rejoin until they're unbanned, even with an invite."
@@ -5720,6 +5840,7 @@ msgid "Banner height"
 msgstr "Hauteur de la bannière"
 
 #: components/app/interface/settings/ServerSettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Bans"
 msgstr "Bannissements"
 
@@ -6290,6 +6411,7 @@ msgstr "En bas à droite"
 msgid "Bouncy"
 msgstr "Rebondissant"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Bracket"
 msgstr "Tableau"
@@ -6989,6 +7111,10 @@ msgstr "Majuscules et espaces autorisés."
 msgid "Captain"
 msgstr "Capitaine"
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Captains agree on a time for each match inside its round; organisers and referees can set it."
+msgstr "Les capitaines conviennent d'une heure pour chaque match dans sa manche ; organisateurs et arbitres peuvent la fixer."
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Caravan"
 #~ msgstr "Caravane"
@@ -7100,6 +7226,8 @@ msgid "Champion"
 msgstr "Champion"
 
 #. placeholder {0}: champion()
+#. placeholder {0}: name(id())
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Champion: <0>{0}</0>"
 msgstr "Champion : <0>{0}</0>"
@@ -7394,6 +7522,10 @@ msgstr "a modifié le pseudo de {0}"
 #: components/app/interface/settings/server/audit/AuditLog.tsx
 msgid "changed {0}'s roles"
 msgstr "a modifié les rôles de {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed a team's substitutes"
+msgstr "a modifié les remplaçants d'une équipe"
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Changed on"
@@ -8461,6 +8593,10 @@ msgstr "Fermé"
 msgid "Closed by {0}"
 msgstr "Fermé par {0}"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the MVP vote"
+msgstr "a clôturé le vote du MVP"
+
 #. placeholder {0}: channelName(a.channel)
 #: components/app/interface/settings/server/audit/AuditLog.tsx
 msgid "closed the stage {0}"
@@ -9352,6 +9488,7 @@ msgstr "Copier le JSON"
 #: components/app/menus/MessageContextMenu.tsx
 #: src/interface/designs/DesignPage.tsx
 #: src/interface/events/EventDetail.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
 msgid "Copy link"
 msgstr "Copier le lien"
 
@@ -9396,6 +9533,10 @@ msgstr "Copier le lien d'invitation"
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Copy the link and paste it here."
 msgstr "Copiez le lien et collez-le ici."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Copy the link to the public bracket"
+msgstr "Copier le lien du tableau public"
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Copy the text"
@@ -9479,6 +9620,10 @@ msgstr "Impossible d'ouvrir. Vérifiez votre connexion et réessayez."
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Couldn't clear your status. Please try again."
 msgstr "Impossible d’effacer ton statut. Réessaie."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Couldn't copy the link"
+msgstr "Impossible de copier le lien"
 
 #: src/interface/navigation/servers/UserMenu.tsx
 msgid "Couldn't copy your user ID."
@@ -10333,6 +10478,11 @@ msgstr "a déclaré un forfait"
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "Decided on"
 msgstr "Décidé le"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "Décisive"
 
 #: src/interface/admin/reportsView.tsx
 msgid "Decision"
@@ -11749,6 +11899,10 @@ msgid "e.g. a champion role and a shout-out"
 msgstr "par ex. un rôle de champion et une mention"
 
 #: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Ascent, Bind, Haven… or characters"
+msgstr "p. ex. Ascent, Bind, Haven… ou des personnages"
+
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "e.g. EA SPORTS FC, Valorant, Chess"
 msgstr "par ex. EA SPORTS FC, Valorant, échecs"
 
@@ -11759,6 +11913,10 @@ msgstr "p. ex. elle, iel, il"
 #: components/modal/modals/ServerIdentity.tsx
 msgid "e.g. they/them"
 msgstr "p. ex. iel"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "e.g. Your in-game name"
+msgstr "p. ex. votre pseudo en jeu"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #~ msgid "Each feather counts towards a server's level. Move them any time; they leave a server with you."
@@ -12387,6 +12545,7 @@ msgstr "Divertissement"
 msgid "Entire screen"
 msgstr "Écran entier"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Entries"
 msgstr "Inscriptions"
@@ -12663,6 +12822,7 @@ msgstr "Tous les tickets"
 
 #: components/modal/modals/ServerEventEditor.tsx
 #: src/interface/events/EventDetail.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
 msgid "Every week"
 msgstr "Toutes les semaines"
 
@@ -13316,6 +13476,10 @@ msgstr "Rechercher un membre de ce serveur"
 msgid "Find a person to make a creator"
 msgstr "Rechercher une personne à nommer créateur"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Find a player"
+msgstr "Trouver un joueur"
+
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Find new servers to join"
 msgstr "Trouver de nouveaux serveurs à rejoindre"
@@ -13760,6 +13924,7 @@ msgstr "Nommé officiellement à la modération de la plateforme, après avoir a
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 #: src/interface/designs/FrameGuide.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Format"
@@ -14099,6 +14264,17 @@ msgstr "Galerie"
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Game"
 msgstr "Jeu"
+
+#. placeholder {0}: game()
+#. placeholder {1}: props.sideName(done().slot!)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · {1}"
+msgstr "Manche {0} · {1}"
+
+#. placeholder {0}: game()
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Game {0} · decider"
+msgstr "Manche {0} · décisive"
 
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Game night"
@@ -15587,6 +15763,10 @@ msgstr "Je confirme que c'est exact, que l'œuvre ne montre aucune personne rée
 msgid "I have read the bot rules and the <0>Developer Terms</0> and I accept them."
 msgstr "J’ai lu les règles des bots et les <0>Conditions pour les développeurs</0> et je les accepte."
 
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "I have read the rules and accept them."
+msgstr "J'ai lu le règlement et je l'accepte."
+
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "I hold a licence to share it"
@@ -16518,6 +16698,10 @@ msgstr "Cela ressemble à du spam."
 msgid "It looks right at every size it is shown"
 msgstr "Il s'affiche correctement à toutes les tailles"
 
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "It may have been removed, or it is only for the members of its server."
+msgstr "Il a peut-être été supprimé, ou il est réservé aux membres de son serveur."
+
 #: src/interface/events/EventLinkPage.tsx
 msgid "It may have been removed, or the event is only for the members of its server."
 msgstr "Il a peut-être été supprimé, ou l'événement est réservé aux membres de son serveur."
@@ -16577,6 +16761,10 @@ msgstr "Il a mis trop de temps à démarrer."
 #: components/app/interface/settings/CategorySettings.tsx
 msgid "It was deleted, or you can no longer see it."
 msgstr "Il a été supprimé, ou vous ne pouvez plus le voir."
+
+#: components/i18n/errors.tsx
+msgid "It's the other side's turn in the veto."
+msgstr "C'est au tour de l'autre camp dans le veto."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Italic text"
@@ -17709,6 +17897,7 @@ msgid "Link {0}"
 msgstr "Lien {0}"
 
 #: src/interface/events/EventDetail.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
 msgid "Link copied"
 msgstr "Lien copié"
 
@@ -18415,6 +18604,10 @@ msgstr "Tu as créé un bot ?"
 msgid "made a new address for webhook {0}"
 msgstr "a créé une nouvelle adresse pour le webhook {0}"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "made a new edition"
+msgstr "a créé une nouvelle édition"
+
 #: src/interface/admin/serverMore.tsx
 #: src/interface/designs/DesignPage.tsx
 msgid "Made by"
@@ -18817,6 +19010,16 @@ msgstr "Manifeste"
 #~ msgid "Many servers"
 #~ msgstr "Beaucoup de serveurs"
 
+#: src/interface/tournaments/MatchExtras.tsx
+#: src/interface/tournaments/TournamentExtras.tsx
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Map veto"
+msgstr "Veto des cartes"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Maps (one per line)"
+msgstr "Cartes (une par ligne)"
+
 #. placeholder {0}: label(p)
 #: src/interface/admin/ranksView.tsx
 msgid "Mark {0} as a checked adult"
@@ -18930,6 +19133,14 @@ msgstr "Match"
 #: src/interface/tournaments/MatchView.tsx
 msgid "Match chat"
 msgstr "Chat du match"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Match time"
+msgstr "Heure du match"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Match times"
+msgstr "Horaires des matchs"
 
 #: src/interface/tournaments/MatchView.tsx
 msgid "Match voice"
@@ -19848,6 +20059,10 @@ msgstr "Plus de pages"
 msgid "More people"
 msgstr "Plus de personnes"
 
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "More tournaments"
+msgstr "Plus de tournois"
+
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Morocco"
 #~ msgstr "Maroc"
@@ -19880,6 +20095,10 @@ msgstr "Choix maximum"
 #: src/interface/admin/overviewView.tsx
 msgid "Most used"
 msgstr "Le plus utilisés"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Most valuable player"
+msgstr "Meilleur joueur"
 
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "Most votes"
@@ -20155,6 +20374,15 @@ msgstr "Groupes en commun"
 #~ msgid "Mutual servers"
 #~ msgstr ""
 
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP"
+msgstr "MVP"
+
+#. placeholder {0}: trophy.name
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "MVP · {0}"
+msgstr "MVP · {0}"
+
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 #: components/app/interface/settings/UserSettings.tsx
@@ -20307,6 +20535,10 @@ msgstr "Indique la loi et la disposition."
 #: components/app/interface/settings/user/appearance/MyThemes.tsx
 #~ msgid "Name this look"
 #~ msgstr "Donne un nom à cette apparence"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name up to two substitutes. You can swap one in for a player between matches."
+msgstr "Désignez jusqu'à deux remplaçants. Entre les matchs, vous pouvez en faire entrer un à la place d'un joueur."
 
 #: src/interface/admin/serverParts.tsx
 #: src/interface/admin/usersView.tsx
@@ -20811,6 +21043,10 @@ msgstr "Salon suivant"
 msgid "Next check around {0}"
 msgstr "Prochaine vérification vers {0}"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Next edition"
+msgstr "Édition suivante"
+
 #: components/ui/components/design/DateTimeField.tsx
 msgid "Next month"
 msgstr "Mois suivant"
@@ -20994,6 +21230,10 @@ msgstr "Aucun badge pour l’instant. Chacun ci-dessous explique comment l’obt
 #: components/app/interface/settings/server/bans/ListBans.tsx
 msgid "No ban matches that search"
 msgstr "Aucun bannissement ne correspond à cette recherche"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "No bans: pick only"
+msgstr "Pas de bannissement : choix seulement"
 
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "No beta features are open to you right now."
@@ -21464,6 +21704,10 @@ msgstr "Pas encore de messages épinglés"
 msgid "No plan. Drop in and talk."
 msgstr "Pas de programme. Passez et discutez."
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "No player by that name."
+msgstr "Aucun joueur de ce nom."
+
 #: components/app/interface/settings/user/plugins/BrowseTab.tsx
 msgid "No plugin matches that"
 msgstr "Aucun plugin ne correspond"
@@ -21677,6 +21921,10 @@ msgstr "Aucun ticket ici."
 #: src/interface/admin/usersView.tsx
 msgid "No tickets."
 msgstr "Aucun ticket."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "No time agreed yet."
+msgstr "Aucun horaire convenu pour l'instant."
 
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "No topic yet"
@@ -23419,6 +23667,10 @@ msgstr "Ouvrir dans le magasin Steam"
 msgid "Open invite"
 msgstr "Ouvrir l'invitation"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "Open it"
+msgstr "L'ouvrir"
+
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 #~ msgid "Open it to see what happened and what you can do."
 #~ msgstr "Ouvrez-le pour voir ce qui s'est passé et ce que vous pouvez faire."
@@ -23775,6 +24027,10 @@ msgstr "ou choisis un fichier"
 #: components/app/interface/settings/server/tickets/TicketRooms.tsx
 msgid "Or make a channel you have a ticket room"
 msgstr "Ou transformez un de vos salons en salon de tickets"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Or propose another time"
+msgstr "Ou proposer un autre horaire"
 
 #. placeholder {0}: required()!.level
 #. placeholder {1}: required()!.supercharges
@@ -24671,10 +24927,18 @@ msgstr "Photos et vidéos"
 #~ msgid "Photos, videos and other files share one size limit per file. Up to {0} files per message. When you send in a server, the bigger of your limit and the server's level counts."
 #~ msgstr "Les photos, vidéos et autres fichiers partagent une même limite de taille par fichier. Jusqu’à {0} fichiers par message. Quand tu envoies dans un serveur, la plus élevée entre ta limite et celle du niveau du serveur s’applique."
 
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick"
+msgstr "Choisir"
+
 #. placeholder {0}: field().label
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "Pick {0}"
 msgstr "Choisir {0}"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick {map}"
+msgstr "Choisir {map}"
 
 #: src/interface/designs/Home.tsx
 msgid "Pick a bird. Wear its colours."
@@ -24711,6 +24975,16 @@ msgstr "Choisis un serveur dont tu fais partie."
 #: components/modal/modals/RemindMessage.tsx
 msgid "Pick a time"
 msgstr "Choisir une heure"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time inside this round's days."
+msgstr "Choisissez une heure pendant les jours de cette manche."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Pick a time that hasn't passed yet."
+msgstr "Choisissez une heure qui n'est pas encore passée."
 
 #: components/modal/modals/RemindMessage.tsx
 msgid "Pick a time that is still ahead."
@@ -24756,6 +25030,11 @@ msgstr "Choisissez votre serveur officiel et le nom de son lien, par exemple <0>
 #: components/app/interface/settings/user/bots/OfficialServer.tsx
 msgid "Pick your official server and the name of its link. The bot's profile shows a Support server button that opens it."
 msgstr "Choisissez votre serveur officiel et le nom de son lien. Le profil du bot affiche un bouton Serveur d'assistance qui l'ouvre."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "map veto"
+msgid "Picked"
+msgstr "Choisie"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Picnic Ring"
@@ -25062,9 +25341,25 @@ msgstr "Position de lecture"
 msgid "Played"
 msgstr "Joués"
 
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player out…"
+msgstr "Joueur sortant…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Player to take out"
+msgstr "Joueur à sortir"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Players accept the rules"
+msgstr "Les joueurs acceptent le règlement"
+
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Les lecteurs se chargent immédiatement, et leurs sites voient votre adresse IP."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Players of this tournament vote."
+msgstr "Ce sont les joueurs de ce tournoi qui votent."
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Players per entry"
@@ -25446,6 +25741,10 @@ msgstr "Précédent"
 msgid "Previous channel"
 msgstr "Salon précédent"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Previous edition"
+msgstr "Édition précédente"
+
 #: components/ui/components/design/DateTimeField.tsx
 msgid "Previous month"
 msgstr "Mois précédent"
@@ -25571,6 +25870,7 @@ msgstr "Intents privilégiés demandés"
 msgid "Privileged intents in this request"
 msgstr "Intents privilégiés dans cette demande"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Prize"
 msgstr "Prix"
@@ -25732,6 +26032,14 @@ msgstr "Les serveurs mis en avant s’affichent en premier pour toutes les perso
 #: components/modal/modals/ServerIdentity.tsx
 msgid "Pronouns"
 msgstr "Pronoms"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose"
+msgstr "Proposer"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Propose a time"
+msgstr "Proposer un horaire"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -26051,6 +26359,7 @@ msgstr "Question"
 #. placeholder {0}: qi + 1
 #: components/app/interface/settings/server/LobbyRoleQuestionsEditor.tsx
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Question {0}"
 msgstr "Question {0}"
 
@@ -26079,6 +26388,10 @@ msgstr "Des questions sur Découvrir ? Demandez sur le <0>serveur Zrzur Discover
 #: src/interface/lobby/Lobby.tsx
 msgid "Questions and answers"
 msgstr "Questions et réponses"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers."
+msgstr "Des questions auxquelles les joueurs répondent à l'inscription, comme leur pseudo en jeu ou leur rang. Organisateurs et arbitres voient les réponses."
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
 msgid "Questions when opening (optional)"
@@ -26671,6 +26984,7 @@ msgid "Refused (24 h / 7 days)"
 msgstr "Refusés (24 h / 7 jours)"
 
 #: src/interface/tournaments/DiscoverTournaments.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Region"
@@ -26694,7 +27008,13 @@ msgstr "Inscrit"
 msgid "Registered since <0/>"
 msgstr "Inscrit depuis <0/>"
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Registering needs a tick on \"I have read the rules and accept them\"."
+msgstr "L'inscription demande de cocher « J'ai lu le règlement et je l'accepte »."
+
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Registration"
 msgstr "Inscriptions"
 
@@ -26941,6 +27261,7 @@ msgstr "Retirer « {0} » ?"
 #: components/ui/components/features/profiles/ProfileRoles.tsx
 #: src/interface/events/EventDetail.tsx
 #: src/interface/events/MemberPicker.tsx
+#: src/interface/tournaments/EntryPanel.tsx
 #: src/interface/tournaments/MatchView.tsx
 msgid "Remove {0}"
 msgstr "Retirer {0}"
@@ -27107,6 +27428,7 @@ msgstr "Retirer les aperçus"
 
 #: components/app/interface/settings/server/LobbyRoleQuestionsEditor.tsx
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Remove question"
 msgstr "Retirer la question"
 
@@ -27422,6 +27744,10 @@ msgstr "Répétition"
 msgid "Repeated messages"
 msgstr "Messages répétés"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Repeats"
+msgstr "Répétition"
+
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Replace all commands"
 msgstr "Remplacer toutes les commandes"
@@ -27717,6 +28043,7 @@ msgid "required"
 msgstr "obligatoire"
 
 #: components/app/interface/settings/user/bots/CommandManager.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Required"
 msgstr "Obligatoire"
 
@@ -28336,6 +28663,13 @@ msgstr "Rose"
 msgid "Round {0}"
 msgstr "Tour {0}"
 
+#. placeholder {0}: props.match.round
+#. placeholder {1}: labels.when(w().from)
+#. placeholder {2}: labels.when(w().until)
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Round {0} is played between {1} and {2}."
+msgstr "La manche {0} se joue entre le {1} et le {2}."
+
 #: src/interface/tournaments/labels.tsx
 msgid "Round {number}"
 msgstr "Tour {number}"
@@ -28343,6 +28677,10 @@ msgstr "Tour {number}"
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Rounded"
 msgstr "Arrondi"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Rounds"
+msgstr "Manches"
 
 #: src/interface/admin/overviewView.tsx
 msgid "Route"
@@ -28371,6 +28709,7 @@ msgstr "règles"
 #: components/app/interface/settings/server/AutoModSettings.tsx
 #: components/app/interface/settings/server/TicketsSettings.tsx
 #: src/interface/lobby/LobbyLink.tsx
+#: src/interface/tournaments/Organiser.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Rules"
@@ -28422,6 +28761,10 @@ msgstr "Règles à accepter"
 msgid "Run"
 msgstr "Exécuter"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run again"
+msgstr "Relancer"
+
 #: components/app/interface/settings/server/TournamentsSettings.tsx
 msgid "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone."
 msgstr "Organisez des tableaux et des championnats avec inscriptions, check-in, résultats et champion. Une ligne Tournois apparaît pour tous."
@@ -28429,6 +28772,14 @@ msgstr "Organisez des tableaux et des championnats avec inscriptions, check-in, 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Run by the Zrzur team."
 msgstr "Géré par l’équipe Zrzur."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over."
+msgstr "Relancer : un nouveau brouillon avec les mêmes réglages, règlement et questions. Les inscriptions et les résultats ne sont pas repris."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Run it every week"
+msgstr "L'organiser chaque semaine"
 
 #: components/app/interface/settings/user/plugins/index.tsx
 msgid "Run plugins"
@@ -30210,6 +30561,10 @@ msgstr "a fixé le résultat d'un match"
 msgid "set a match stream"
 msgstr "a défini le stream d'un match"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "set a match time"
+msgstr "a fixé l'heure d'un match"
+
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Set an end time"
 msgstr "Définir une heure de fin"
@@ -30249,6 +30604,10 @@ msgstr "Définir la couleur du rôle sur {colour}"
 #: src/interface/tournaments/MatchView.tsx
 msgid "Set the result"
 msgstr "Fixer le résultat"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Set the time"
+msgstr "Fixer l'heure"
 
 #: src/interface/developers/docs/GettingStarted.tsx
 #~ msgid "Set the token and the server addresses, then start the bot:"
@@ -30856,8 +31215,13 @@ msgstr "Panneaux latéraux"
 
 #: src/interface/admin/parts.tsx
 #: src/interface/events/EventLinkPage.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 msgid "Sign in"
 msgstr "Connexion"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Sign in and join the server to take part."
+msgstr "Connectez-vous et rejoignez le serveur pour participer."
 
 #: src/interface/admin/parts.tsx
 msgid "Sign in to the admin panel"
@@ -31872,6 +32236,7 @@ msgid "Starting…"
 msgstr "Démarrage…"
 
 #: components/modal/modals/ServerEventEditor.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Starts"
 msgstr "Début"
@@ -32268,6 +32633,25 @@ msgstr "Soumis. Un relecteur Zrzur va l’examiner ; tu verras le résultat ici
 msgid "Subscriptions"
 msgstr "Abonnements"
 
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute in…"
+msgstr "Remplaçant entrant…"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitute to bring in"
+msgstr "Remplaçant à faire entrer"
+
+#. placeholder {0}: subs().length
+#. placeholder {1}: LIMITS.substitutes
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "Remplaçants ({0} sur {1})"
+
+#. placeholder {0}: entry .substitutes!.map((sub) => props.userName(sub)) .join(" · ")
+#: src/interface/tournaments/Organiser.tsx
+msgid "Substitutes: {0}"
+msgstr "Remplaçants : {0}"
+
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Such as a font or a drawing under an open licence. Name the source and the licence."
 msgstr "Par exemple une police ou un dessin sous licence libre. Indiquez la source et la licence."
@@ -32511,8 +32895,13 @@ msgid "Suspended until"
 msgstr "Suspendu jusqu'au"
 
 #: components/app/interface/settings/user/Keybinds.tsx
+#: src/interface/tournaments/EntryPanel.tsx
 msgid "Swap"
 msgstr "Échanger"
+
+#: components/i18n/errors.tsx
+msgid "Swap players between matches, not while one is being played."
+msgstr "Changez de joueurs entre les matchs, pas pendant un match en cours."
 
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Swaps movement and zoom for short fades."
@@ -33284,6 +33673,10 @@ msgstr "Ce n'est pas un fichier ZIP."
 msgid "That key is needed elsewhere. Press another key, or Esc to cancel."
 msgstr "Cette touche est utilisée ailleurs. Appuie sur une autre touche, ou sur Échap pour annuler."
 
+#: components/i18n/errors.tsx
+msgid "That map is already gone from the veto."
+msgstr "Cette carte n'est déjà plus dans le veto."
+
 #: components/rtc/messages.ts
 msgid "That member is not in a voice channel."
 msgstr "Ce membre n’est pas dans un salon vocal."
@@ -33855,6 +34248,10 @@ msgstr "Cette objet a été supprimée par les modérateurs, par conséquence, t
 msgid "The last live check failed."
 msgstr "La dernière vérification en direct a échoué."
 
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The last map left becomes the decider by itself."
+msgstr "La dernière carte restante devient d'elle-même la décisive."
+
 #: src/interface/events/EventDetail.tsx
 msgid "The link could not be copied. Copy it from the address bar."
 msgstr "Impossible de copier le lien. Copie-le depuis la barre d’adresse."
@@ -33989,6 +34386,10 @@ msgstr "Le nom, la note et les salons qu'elle contient."
 msgid "The names were removed 12 months after the event. The numbers stay."
 msgstr "Les noms ont été supprimés 12 mois après l'événement. Les chiffres restent."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "The new edition starts"
+msgstr "La nouvelle édition commence"
+
 #: src/interface/admin/serversView.tsx
 msgid "The new owner"
 msgstr "Le nouveau propriétaire"
@@ -33996,6 +34397,10 @@ msgstr "Le nouveau propriétaire"
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "The newest message of your announcements."
 msgstr "Le dernier message de tes annonces."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "The next edition is already made."
+msgstr "L'édition suivante existe déjà."
 
 #: src/interface/events/EventDetail.tsx
 msgid "The next one stays scheduled."
@@ -34489,6 +34894,10 @@ msgstr "Le bot de tickets doit être un bot de ce serveur."
 #~ msgid "The ticket form couldn't be loaded. Check your connection and try again."
 #~ msgstr "Impossible de charger le formulaire de ticket. Vérifie ta connexion et réessaie."
 
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before."
+msgstr "L'horaire est convenu quand l'autre capitaine propose le même. Les deux camps reçoivent un rappel 10 minutes avant."
+
 #: components/app/interface/settings/user/Native.tsx
 msgid "The title bar and hardware acceleration change when Zrzur starts. A call you are in ends."
 msgstr "La barre de titre et l'accélération matérielle changent au démarrage de Zrzur. L'appel en cours se termine."
@@ -34528,6 +34937,10 @@ msgstr "Le tournoi ne peut pas commencer avant la fin des inscriptions."
 msgid "The tournament is under way: its dates, size and format stay as they are."
 msgstr "Le tournoi est en cours : ses dates, sa taille et son format restent inchangés."
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The two captains ban maps in turn, then pick one for each game. The last map left decides."
+msgstr "Les deux capitaines bannissent des cartes à tour de rôle, puis en choisissent une par manche. La dernière carte restante décide."
+
 #: components/app/interface/safety/labels.tsx
 msgid "The user appears to be too young for Zrzur"
 msgstr "L’utilisateur semble trop jeune pour Zrzur"
@@ -34539,6 +34952,26 @@ msgstr "La valeur doit correspondre au type de l’option."
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The verified mark was removed"
 msgstr "La coche de vérification a été retirée"
+
+#: components/i18n/errors.tsx
+msgid "The veto is already over."
+msgstr "Le veto est déjà terminé."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over."
+msgstr "Le veto est terminé."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto is over. Maps in play order below."
+msgstr "Le veto est terminé. Les cartes dans l'ordre de jeu ci-dessous."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "The veto starts when the match is ready."
+msgstr "Le veto commence quand le match est prêt."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "The vote is closed."
+msgstr "Le vote est clos."
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "The webhooks could not be loaded."
@@ -34684,6 +35117,10 @@ msgid "They and their images are deleted for good. They leave Designs, and every
 msgstr "Ils sont supprimés définitivement avec leurs images. Ils quittent les Designs, et tous ceux qui les portent les perdent. Action irréversible."
 
 #: components/i18n/errors.tsx
+msgid "They didn't play in this tournament."
+msgstr "Cette personne n'a pas joué dans ce tournoi."
+
+#: components/i18n/errors.tsx
 msgid "They have {max} friends already, the most one person can have."
 msgstr "Cette personne a déjà {max} amis, le maximum pour une personne."
 
@@ -34699,6 +35136,14 @@ msgstr "Elles voient le titre, l'heure, la couverture et le nom du serveur. Jama
 #: components/app/interface/settings/server/tickets/TicketRules.tsx
 msgid "They stay where they are"
 msgstr "Ils restent où ils sont"
+
+#: components/i18n/errors.tsx
+msgid "They're not a member of this server."
+msgstr "Cette personne n'est pas membre de ce serveur."
+
+#: components/i18n/errors.tsx
+msgid "They're not one of the team's substitutes."
+msgstr "Cette personne n'est pas un remplaçant de l'équipe."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Thin lines. The calmest look."
@@ -35839,6 +36284,14 @@ msgstr "Cela associe votre compte {0} à votre compte Zrzur."
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "cela associe votre compte Steam à votre compte Zrzur. Les jours de déblocage montrent quand vous avez joué."
 
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "This tournament can't be shown"
+msgstr "Ce tournoi ne peut pas être affiché"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no map veto."
+msgstr "Ce tournoi n'a pas de veto des cartes."
+
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "This tournament was cancelled."
 msgstr "Ce tournoi a été annulé."
@@ -36253,6 +36706,7 @@ msgstr "À"
 
 #: src/interface/tournaments/Bracket.tsx
 #: src/interface/tournaments/MatchView.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "To be decided"
 msgstr "À déterminer"
@@ -36343,6 +36797,10 @@ msgstr "Trop d’actions. Attends un instant et réessaie."
 #: components/i18n/errors.tsx
 msgid "Too many attempts. {minutes, plural, one {Try again in # minute.} other {Try again in # minutes.}}"
 msgstr "Trop de tentatives. {minutes, plural, one {Réessayez dans # minute.} other {Réessayez dans # minutes.}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "Too many bans: after them every game of the longest series still needs a map."
+msgstr "Trop de bannissements : après eux, chaque manche de la plus longue série doit encore avoir une carte."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Too many blocks: at most 40, and 5 rows of buttons or menus."
@@ -36617,6 +37075,7 @@ msgstr "Tester un texte"
 #: src/interface/events/EventStats.tsx
 #: src/interface/events/MyEventsPage.tsx
 #: src/interface/tournaments/DiscoverTournaments.tsx
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 #: src/interface/tournaments/TournamentList.tsx
 msgid "Try again"
@@ -37106,6 +37565,7 @@ msgstr "Inconnu"
 msgid "Unknown channel"
 msgstr "Salon inconnu"
 
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Unknown entry"
 msgstr "Inscription inconnue"
@@ -37380,6 +37840,10 @@ msgstr "Jusqu'à 100 mots, de 60 lettres au plus chacun."
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Up to 3. Each person can switch reminders off for themselves."
 msgstr "Jusqu'à 3. Chaque personne peut désactiver les rappels pour elle-même."
+
+#: src/interface/tournaments/labels.tsx
+msgid "Up to 5 questions, each with a label of 48 characters at most."
+msgstr "Jusqu'à 5 questions, chacune de 48 caractères au plus."
 
 #: src/interface/channels/text/searchLabels.ts
 msgid "Up to 50 in: filters are used, so \"{value}\" was left out."
@@ -38060,6 +38524,10 @@ msgstr "Très limité"
 msgid "Very weak connection. Video is paused, sound stays on."
 msgstr "Connexion très faible. La vidéo est en pause, le son reste actif."
 
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Veto before each match"
+msgstr "Veto avant chaque match"
+
 #. placeholder {0}: realName()
 #: components/app/interface/channels/text/Message.tsx
 msgid "via {0}"
@@ -38372,6 +38840,19 @@ msgstr "Voix : {0}"
 msgid "Volume"
 msgstr "Volume"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote"
+msgstr "Voter"
+
+#. placeholder {0}: labels.when(vote()!.closes_at)
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Vote closes {0}"
+msgstr "Vote clos le {0}"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Voted MVP by the players. It's on their profile."
+msgstr "Élu MVP par les joueurs. C'est affiché sur son profil."
+
 #: components/modal/modals/PollVoters.tsx
 msgid "Votes"
 msgstr "Votes"
@@ -38410,6 +38891,14 @@ msgstr "En attente"
 msgctxt "tournament match"
 msgid "Waiting"
 msgstr "En attente"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to ban a map."
+msgstr "En attente du bannissement de {name}."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for {name} to pick a map."
+msgstr "En attente du choix de {name}."
 
 #: components/app/interface/settings/user/profile/studio/StudioDesign.tsx
 msgid "Waiting for a reviewer"
@@ -38458,6 +38947,10 @@ msgstr "En attente de paiement"
 #: src/interface/admin/reviewViews.tsx
 msgid "Waiting for review"
 msgstr "En attente d’examen"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Waiting for the other captain to agree."
+msgstr "En attente de l'accord de l'autre capitaine."
 
 #: src/interface/tournaments/MatchView.tsx
 msgid "Waiting for the other side's report. The same score from both decides the match."
@@ -40064,6 +40557,10 @@ msgstr "Écris la question."
 msgid "Write the reason the user will see."
 msgstr "Écris le motif que l’utilisateur verra."
 
+#: src/interface/tournaments/labels.tsx
+msgid "Write the rules first: players can't accept empty rules."
+msgstr "Rédigez d'abord le règlement : les joueurs ne peuvent pas accepter un règlement vide."
+
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Write them in your own language. They show on the design's public page."
 msgstr "Écrivez-les dans votre langue. Ils apparaissent sur la page publique du design."
@@ -40508,6 +41005,10 @@ msgstr "Vous ne pouvez pas participer à ce tournoi."
 msgid "You can't use Zrzur for a while."
 msgstr "Tu ne peux pas utiliser Zrzur pendant un moment."
 
+#: components/i18n/errors.tsx
+msgid "You can't vote for yourself."
+msgstr "Vous ne pouvez pas voter pour vous-même."
+
 #: components/app/interface/channels/text/poll/PollCard.tsx
 msgid "You can't vote in this channel"
 msgstr "Vous ne pouvez pas voter dans ce salon"
@@ -40837,6 +41338,11 @@ msgstr "Tu te connectes avec cette adresse et nous l’utilisons pour les avis d
 #: components/app/interface/channels/text/interactions/BotStart.tsx
 msgid "You stopped {0}. It can't send you messages."
 msgstr "Vous avez arrêté {0}. Il ne peut plus vous envoyer de messages."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for {0}. You can change your vote until it closes."
+msgstr "Vous avez voté pour {0}. Vous pouvez changer d'avis jusqu'à la clôture."
 
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: src/interface/designs/Wall.tsx
@@ -41731,9 +42237,22 @@ msgstr "Vos tickets"
 msgid "Your tickets couldn't be loaded. Try again later."
 msgstr "Tes tickets n’ont pas pu être chargés. Réessaie plus tard."
 
+#: src/interface/tournaments/labels.tsx
+msgid "Your time ({name})"
+msgstr "Votre heure ({name})"
+
 #: components/modal/modals/RemindMessage.tsx
 msgid "Your time zone: {zone}"
 msgstr "Votre fuseau horaire : {zone}"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: ban a map."
+msgstr "À vous : bannissez une carte."
+
+#. placeholder {0}: series().length + 1
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Your turn: pick the map for game {0}."
+msgstr "À vous : choisissez la carte de la manche {0}."
 
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Your Twitch channel, and when you are live."
@@ -41774,6 +42293,10 @@ msgstr "Votre voix est exclue tant que vous ne choisissez pas. L'inclure ?"
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Your voice is left out."
 msgstr "Votre voix est exclue."
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Your vote"
+msgstr "Votre vote"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Your welcome text."

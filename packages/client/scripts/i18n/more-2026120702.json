@@ -1,0 +1,698 @@
+{
+  "{0} (optional)": [
+    "{0} (facultatif)",
+    "{0} (opcional)",
+    "{0} (необязательно)",
+    "{0}（可选）"
+  ],
+  "{0} days each, players pick the time": [
+    "{0} jours chacun, les joueurs choisissent l'heure",
+    "{0} días cada una, los jugadores eligen la hora",
+    "по {0} дн., время выбирают игроки",
+    "每轮 {0} 天，由选手选择时间"
+  ],
+  "{0} maps, {1} bans": [
+    "{0} cartes, {1} bannissements",
+    "{0} mapas, {1} vetos",
+    "Карт: {0}, банов: {1}",
+    "{0} 张地图，禁用 {1} 次"
+  ],
+  "{0} maps. Side A bans first; the sides take turns.": [
+    "{0} cartes. Le camp A bannit en premier, puis chacun son tour.",
+    "{0} mapas. El lado A veta primero y luego se turnan.",
+    "Карт: {0}. Сторона A банит первой, дальше по очереди.",
+    "{0} 张地图。A 方先禁，双方轮流进行。"
+  ],
+  "{0} of {1} steps": [
+    "{0} étapes sur {1}",
+    "{0} de {1} pasos",
+    "Шаг {0} из {1}",
+    "第 {0}/{1} 步"
+  ],
+  "{0} proposed {1}.": [
+    "{0} a proposé {1}.",
+    "{0} propuso {1}.",
+    "{0} предлагает {1}.",
+    "{0} 提议了 {1}。"
+  ],
+  "{n, plural, one {# ban in all} other {# bans in all}}": [
+    "{n, plural, one {# bannissement au total} other {# bannissements au total}}",
+    "{n, plural, one {# veto en total} other {# vetos en total}}",
+    "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}",
+    "{n, plural, other {共禁用 # 次}}"
+  ],
+  "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}": [
+    "{n, plural, one {Les joueurs choisissent l'heure, # jour par manche} other {Les joueurs choisissent l'heure, # jours par manche}}",
+    "{n, plural, one {Los jugadores eligen la hora, # día por ronda} other {Los jugadores eligen la hora, # días por ronda}}",
+    "{n, plural, one {Время выбирают игроки, # день на тур} few {Время выбирают игроки, # дня на тур} many {Время выбирают игроки, # дней на тур} other {Время выбирают игроки, # дня на тур}}",
+    "{n, plural, other {由选手选择时间，每轮 # 天}}"
+  ],
+  "2 to 15 maps, each named once, 32 characters at most.": [
+    "De 2 à 15 cartes, chacune une seule fois, 32 caractères au plus.",
+    "De 2 a 15 mapas, cada uno una sola vez, de 32 caracteres como máximo.",
+    "От 2 до 15 карт, каждая один раз, не длиннее 32 символов.",
+    "2 到 15 张地图，不可重复，每个最多 32 个字符。"
+  ],
+  "A round lasts 1 to 14 days.": [
+    "Une manche dure de 1 à 14 jours.",
+    "Una ronda dura de 1 a 14 días.",
+    "Тур длится от 1 до 14 дней.",
+    "每轮持续 1 到 14 天。"
+  ],
+  "A week after the final, a new edition with the same settings opens by itself.": [
+    "Une semaine après la finale, une nouvelle édition aux mêmes réglages s'ouvre d'elle-même.",
+    "Una semana después de la final se abre sola una nueva edición con los mismos ajustes.",
+    "Через неделю после финала сам собой открывается новый выпуск с теми же настройками.",
+    "决赛一周后，会自动开启一届设置相同的新比赛。"
+  ],
+  "Accept the rules to register.": [
+    "Acceptez le règlement pour vous inscrire.",
+    "Acepta las reglas para inscribirte.",
+    "Чтобы записаться, примите правила.",
+    "接受规则后才能报名。"
+  ],
+  "Accepted {0}": [
+    "Accepté le {0}",
+    "Aceptadas el {0}",
+    "Приняты {0}",
+    "已于 {0} 接受"
+  ],
+  "Add a substitute": [
+    "Ajouter un remplaçant",
+    "Añadir un suplente",
+    "Добавить запасного",
+    "添加替补"
+  ],
+  "Add to calendar": [
+    "Ajouter au calendrier",
+    "Añadir al calendario",
+    "Добавить в календарь",
+    "添加到日历"
+  ],
+  "Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar": [
+    "Ajouter au calendrier : un fichier .ics pour Google Agenda, Outlook ou Calendrier Apple",
+    "Añadir al calendario: un archivo .ics para Google Calendar, Outlook o Calendario de Apple",
+    "Добавить в календарь: файл .ics для Google Календаря, Outlook или Календаря Apple",
+    "添加到日历：适用于 Google 日历、Outlook 或 Apple 日历的 .ics 文件"
+  ],
+  "Agree to this time": [
+    "Accepter cet horaire",
+    "Aceptar esta hora",
+    "Согласиться на это время",
+    "同意这个时间"
+  ],
+  "Agreed": [
+    "Convenu",
+    "Acordada",
+    "Согласовано",
+    "已确定"
+  ],
+  "All at the start, one round after another": [
+    "Tout au départ, une manche après l'autre",
+    "Todo desde el inicio, una ronda tras otra",
+    "Всё со старта, тур за туром",
+    "开赛后逐轮进行"
+  ],
+  "An answer can be 100 characters at most.": [
+    "Une réponse peut faire 100 caractères au plus.",
+    "Una respuesta puede tener 100 caracteres como máximo.",
+    "Ответ — не длиннее 100 символов.",
+    "回答最多 100 个字符。"
+  ],
+  "Answer the required questions to register.": [
+    "Répondez aux questions obligatoires pour vous inscrire.",
+    "Responde a las preguntas obligatorias para inscribirte.",
+    "Чтобы записаться, ответьте на обязательные вопросы.",
+    "回答必填问题后才能报名。"
+  ],
+  "As an organiser or referee you set the time for both sides.": [
+    "En tant qu'organisateur ou arbitre, vous fixez l'heure pour les deux camps.",
+    "Como organizador o árbitro, fijas la hora para ambos lados.",
+    "Как организатор или судья вы назначаете время для обеих сторон.",
+    "作为组织者或裁判，你为双方设定时间。"
+  ],
+  "Ban {map}": [
+    "Bannir {map}",
+    "Vetar {map}",
+    "Забанить {map}",
+    "禁用 {map}"
+  ],
+  "map veto\u0004Banned": [
+    "Bannie",
+    "Vetado",
+    "Забанена",
+    "已禁用"
+  ],
+  "Banned by {0}": [
+    "Bannie par {0}",
+    "Vetado por {0}",
+    "Забанил(а) {0}",
+    "被 {0} 禁用"
+  ],
+  "banned or picked a map": [
+    "a banni ou choisi une carte",
+    "vetó o eligió un mapa",
+    "забанил(а) или выбрал(а) карту",
+    "禁用或选择了一张地图"
+  ],
+  "Captains agree on a time for each match inside its round; organisers and referees can set it.": [
+    "Les capitaines conviennent d'une heure pour chaque match dans sa manche ; organisateurs et arbitres peuvent la fixer.",
+    "Los capitanes acuerdan una hora para cada partida dentro de su ronda; organizadores y árbitros pueden fijarla.",
+    "Капитаны договариваются о времени каждого матча в пределах его тура; организаторы и судьи могут назначить его сами.",
+    "队长在轮次期间内商定每场比赛的时间；组织者和裁判可以直接设定。"
+  ],
+  "changed a team's substitutes": [
+    "a modifié les remplaçants d'une équipe",
+    "cambió los suplentes de un equipo",
+    "изменил(а) запасных команды",
+    "更改了某队的替补"
+  ],
+  "closed the MVP vote": [
+    "a clôturé le vote du MVP",
+    "cerró la votación del MVP",
+    "завершил(а) голосование за MVP",
+    "结束了 MVP 投票"
+  ],
+  "Copy the link to the public bracket": [
+    "Copier le lien du tableau public",
+    "Copiar el enlace del cuadro público",
+    "Скопировать ссылку на публичную сетку",
+    "复制公开赛程表的链接"
+  ],
+  "Couldn't copy the link": [
+    "Impossible de copier le lien",
+    "No se pudo copiar el enlace",
+    "Не удалось скопировать ссылку",
+    "无法复制链接"
+  ],
+  "map veto\u0004Decider": [
+    "Décisive",
+    "Decisivo",
+    "Решающая",
+    "决胜图"
+  ],
+  "e.g. Ascent, Bind, Haven… or characters": [
+    "p. ex. Ascent, Bind, Haven… ou des personnages",
+    "p. ej., Ascent, Bind, Haven… o personajes",
+    "например, Ascent, Bind, Haven… или персонажи",
+    "例如 Ascent、Bind、Haven…或角色"
+  ],
+  "e.g. Your in-game name": [
+    "p. ex. votre pseudo en jeu",
+    "p. ej., tu nombre en el juego",
+    "например, ваш ник в игре",
+    "例如：你的游戏内昵称"
+  ],
+  "Find a player": [
+    "Trouver un joueur",
+    "Buscar un jugador",
+    "Найти игрока",
+    "查找选手"
+  ],
+  "Game {0} · {1}": [
+    "Manche {0} · {1}",
+    "Partida {0} · {1}",
+    "Игра {0} · {1}",
+    "第 {0} 局 · {1}"
+  ],
+  "Game {0} · decider": [
+    "Manche {0} · décisive",
+    "Partida {0} · decisivo",
+    "Игра {0} · решающая",
+    "第 {0} 局 · 决胜图"
+  ],
+  "I have read the rules and accept them.": [
+    "J'ai lu le règlement et je l'accepte.",
+    "He leído las reglas y las acepto.",
+    "Я прочитал(а) правила и принимаю их.",
+    "我已阅读并接受规则。"
+  ],
+  "It may have been removed, or it is only for the members of its server.": [
+    "Il a peut-être été supprimé, ou il est réservé aux membres de son serveur.",
+    "Puede que se haya eliminado o que sea solo para los miembros de su servidor.",
+    "Возможно, его удалили или он только для участников своего сервера.",
+    "它可能已被删除，或仅对其服务器的成员开放。"
+  ],
+  "It's the other side's turn in the veto.": [
+    "C'est au tour de l'autre camp dans le veto.",
+    "En el veto le toca al otro lado.",
+    "Сейчас в вето ход другой стороны.",
+    "现在轮到对方禁选。"
+  ],
+  "made a new edition": [
+    "a créé une nouvelle édition",
+    "creó una nueva edición",
+    "создал(а) новый выпуск",
+    "创建了新一届"
+  ],
+  "Map veto": [
+    "Veto des cartes",
+    "Veto de mapas",
+    "Вето карт",
+    "地图禁选"
+  ],
+  "Maps (one per line)": [
+    "Cartes (une par ligne)",
+    "Mapas (uno por línea)",
+    "Карты (по одной в строке)",
+    "地图（每行一个）"
+  ],
+  "Match time": [
+    "Heure du match",
+    "Hora de la partida",
+    "Время матча",
+    "比赛时间"
+  ],
+  "Match times": [
+    "Horaires des matchs",
+    "Horarios de las partidas",
+    "Время матчей",
+    "比赛时间安排"
+  ],
+  "More tournaments": [
+    "Plus de tournois",
+    "Más torneos",
+    "Другие турниры",
+    "更多锦标赛"
+  ],
+  "Most valuable player": [
+    "Meilleur joueur",
+    "Jugador más valioso",
+    "Самый ценный игрок",
+    "最有价值选手"
+  ],
+  "MVP": [
+    "MVP",
+    "MVP",
+    "MVP",
+    "MVP"
+  ],
+  "MVP · {0}": [
+    "MVP · {0}",
+    "MVP · {0}",
+    "MVP · {0}",
+    "MVP · {0}"
+  ],
+  "Name up to two substitutes. You can swap one in for a player between matches.": [
+    "Désignez jusqu'à deux remplaçants. Entre les matchs, vous pouvez en faire entrer un à la place d'un joueur.",
+    "Nombra hasta dos suplentes. Entre partidas puedes meter a uno en lugar de un jugador.",
+    "Назовите до двух запасных. Между матчами одного из них можно выпустить вместо игрока.",
+    "最多指定两名替补。比赛间隙可以用替补换下一名选手。"
+  ],
+  "Next edition": [
+    "Édition suivante",
+    "Siguiente edición",
+    "Следующий выпуск",
+    "下一届"
+  ],
+  "No bans: pick only": [
+    "Pas de bannissement : choix seulement",
+    "Sin vetos: solo elegir",
+    "Без банов: только выбор",
+    "不禁用：只选择"
+  ],
+  "No player by that name.": [
+    "Aucun joueur de ce nom.",
+    "No hay ningún jugador con ese nombre.",
+    "Нет игрока с таким именем.",
+    "没有叫这个名字的选手。"
+  ],
+  "No time agreed yet.": [
+    "Aucun horaire convenu pour l'instant.",
+    "Todavía no hay hora acordada.",
+    "Время пока не согласовано.",
+    "尚未确定时间。"
+  ],
+  "Open it": [
+    "L'ouvrir",
+    "Abrirla",
+    "Открыть",
+    "打开"
+  ],
+  "Or propose another time": [
+    "Ou proposer un autre horaire",
+    "O proponer otra hora",
+    "Или предложить другое время",
+    "或提议其他时间"
+  ],
+  "Pick": [
+    "Choisir",
+    "Elegir",
+    "Выбрать",
+    "选择"
+  ],
+  "Pick {map}": [
+    "Choisir {map}",
+    "Elegir {map}",
+    "Выбрать {map}",
+    "选择 {map}"
+  ],
+  "Pick a time inside this round's days.": [
+    "Choisissez une heure pendant les jours de cette manche.",
+    "Elige una hora dentro de los días de esta ronda.",
+    "Выберите время в пределах дней этого тура.",
+    "请选择本轮期间内的时间。"
+  ],
+  "Pick a time that hasn't passed yet.": [
+    "Choisissez une heure qui n'est pas encore passée.",
+    "Elige una hora que aún no haya pasado.",
+    "Выберите время, которое ещё не прошло.",
+    "请选择尚未过去的时间。"
+  ],
+  "map veto\u0004Picked": [
+    "Choisie",
+    "Elegido",
+    "Выбрана",
+    "已选择"
+  ],
+  "Player out…": [
+    "Joueur sortant…",
+    "Jugador que sale…",
+    "Кто выходит…",
+    "换下的选手…"
+  ],
+  "Player to take out": [
+    "Joueur à sortir",
+    "Jugador que sale",
+    "Игрок, который выходит",
+    "要换下的选手"
+  ],
+  "Players accept the rules": [
+    "Les joueurs acceptent le règlement",
+    "Los jugadores aceptan las reglas",
+    "Игроки принимают правила",
+    "选手需接受规则"
+  ],
+  "Players of this tournament vote.": [
+    "Ce sont les joueurs de ce tournoi qui votent.",
+    "Votan los jugadores de este torneo.",
+    "Голосуют игроки этого турнира.",
+    "由本次锦标赛的选手投票。"
+  ],
+  "Previous edition": [
+    "Édition précédente",
+    "Edición anterior",
+    "Предыдущий выпуск",
+    "上一届"
+  ],
+  "Propose": [
+    "Proposer",
+    "Proponer",
+    "Предложить",
+    "提议"
+  ],
+  "Propose a time": [
+    "Proposer un horaire",
+    "Proponer una hora",
+    "Предложить время",
+    "提议时间"
+  ],
+  "Questions players answer when they register, such as an in-game name or a rank. Organisers and referees see the answers.": [
+    "Des questions auxquelles les joueurs répondent à l'inscription, comme leur pseudo en jeu ou leur rang. Organisateurs et arbitres voient les réponses.",
+    "Preguntas que los jugadores responden al inscribirse, como su nombre en el juego o su rango. Organizadores y árbitros ven las respuestas.",
+    "Вопросы, на которые игроки отвечают при записи, например ник в игре или ранг. Ответы видят организаторы и судьи.",
+    "选手报名时回答的问题，例如游戏内昵称或段位。组织者和裁判可以看到回答。"
+  ],
+  "Registering needs a tick on \"I have read the rules and accept them\".": [
+    "L'inscription demande de cocher « J'ai lu le règlement et je l'accepte ».",
+    "Para inscribirse hay que marcar «He leído las reglas y las acepto».",
+    "Для записи нужно отметить «Я прочитал(а) правила и принимаю их».",
+    "报名需勾选“我已阅读并接受规则”。"
+  ],
+  "Repeats": [
+    "Répétition",
+    "Repetición",
+    "Повтор",
+    "重复"
+  ],
+  "Round {0} is played between {1} and {2}.": [
+    "La manche {0} se joue entre le {1} et le {2}.",
+    "La ronda {0} se juega entre el {1} y el {2}.",
+    "Тур {0} проходит с {1} до {2}.",
+    "第 {0} 轮在 {1} 至 {2} 之间进行。"
+  ],
+  "Rounds": [
+    "Manches",
+    "Rondas",
+    "Туры",
+    "轮次"
+  ],
+  "Run again": [
+    "Relancer",
+    "Repetir",
+    "Провести снова",
+    "再办一届"
+  ],
+  "Run it again: a new draft with the same settings, rules and questions. Entries and results don't carry over.": [
+    "Relancer : un nouveau brouillon avec les mêmes réglages, règlement et questions. Les inscriptions et les résultats ne sont pas repris.",
+    "Repetir: un nuevo borrador con los mismos ajustes, reglas y preguntas. Las inscripciones y los resultados no se conservan.",
+    "Провести снова: новый черновик с теми же настройками, правилами и вопросами. Заявки и результаты не переносятся.",
+    "再办一届：一份设置、规则和问题都相同的新草稿。报名和成绩不会保留。"
+  ],
+  "Run it every week": [
+    "L'organiser chaque semaine",
+    "Organizarlo cada semana",
+    "Проводить каждую неделю",
+    "每周举办"
+  ],
+  "set a match time": [
+    "a fixé l'heure d'un match",
+    "fijó la hora de una partida",
+    "назначил(а) время матча",
+    "设定了比赛时间"
+  ],
+  "Set the time": [
+    "Fixer l'heure",
+    "Fijar la hora",
+    "Назначить время",
+    "设定时间"
+  ],
+  "Sign in and join the server to take part.": [
+    "Connectez-vous et rejoignez le serveur pour participer.",
+    "Inicia sesión y únete al servidor para participar.",
+    "Войдите и вступите на сервер, чтобы участвовать.",
+    "登录并加入该服务器即可参赛。"
+  ],
+  "Substitute in…": [
+    "Remplaçant entrant…",
+    "Suplente que entra…",
+    "Кто входит…",
+    "换上的替补…"
+  ],
+  "Substitute to bring in": [
+    "Remplaçant à faire entrer",
+    "Suplente que entra",
+    "Запасной, который входит",
+    "要换上的替补"
+  ],
+  "Substitutes ({0} of {1})": [
+    "Remplaçants ({0} sur {1})",
+    "Suplentes ({0} de {1})",
+    "Запасные ({0} из {1})",
+    "替补（{0}/{1}）"
+  ],
+  "Substitutes: {0}": [
+    "Remplaçants : {0}",
+    "Suplentes: {0}",
+    "Запасные: {0}",
+    "替补：{0}"
+  ],
+  "Swap players between matches, not while one is being played.": [
+    "Changez de joueurs entre les matchs, pas pendant un match en cours.",
+    "Cambia jugadores entre partidas, no durante una en juego.",
+    "Меняйте игроков между матчами, а не во время матча.",
+    "请在比赛间隙换人，不要在比赛进行中换。"
+  ],
+  "That map is already gone from the veto.": [
+    "Cette carte n'est déjà plus dans le veto.",
+    "Ese mapa ya no está en el veto.",
+    "Эта карта уже выбыла из вето.",
+    "这张地图已不在禁选范围内。"
+  ],
+  "The last map left becomes the decider by itself.": [
+    "La dernière carte restante devient d'elle-même la décisive.",
+    "El último mapa que queda pasa a ser el decisivo.",
+    "Последняя оставшаяся карта сама становится решающей.",
+    "最后剩下的地图会自动成为决胜图。"
+  ],
+  "The new edition starts": [
+    "La nouvelle édition commence",
+    "La nueva edición empieza",
+    "Новый выпуск начинается",
+    "新一届开始时间"
+  ],
+  "The next edition is already made.": [
+    "L'édition suivante existe déjà.",
+    "La siguiente edición ya está creada.",
+    "Следующий выпуск уже создан.",
+    "下一届已经创建。"
+  ],
+  "The time is agreed when the other captain proposes the same one. Both sides are reminded 10 minutes before.": [
+    "L'horaire est convenu quand l'autre capitaine propose le même. Les deux camps reçoivent un rappel 10 minutes avant.",
+    "La hora queda acordada cuando el otro capitán propone la misma. A ambos lados se les avisa 10 minutos antes.",
+    "Время согласовано, когда другой капитан предложит то же самое. Обеим сторонам напомнят за 10 минут.",
+    "对方队长提议相同时间即确定。双方会在开赛前 10 分钟收到提醒。"
+  ],
+  "The two captains ban maps in turn, then pick one for each game. The last map left decides.": [
+    "Les deux capitaines bannissent des cartes à tour de rôle, puis en choisissent une par manche. La dernière carte restante décide.",
+    "Los dos capitanes vetan mapas por turnos y luego eligen uno para cada partida. El último mapa que queda decide.",
+    "Капитаны по очереди банят карты, затем выбирают по карте на каждую игру. Последняя оставшаяся карта — решающая.",
+    "两位队长轮流禁用地图，再为每局各选一张。最后剩下的地图为决胜图。"
+  ],
+  "The veto is already over.": [
+    "Le veto est déjà terminé.",
+    "El veto ya ha terminado.",
+    "Вето уже завершено.",
+    "禁选已经结束。"
+  ],
+  "The veto is over.": [
+    "Le veto est terminé.",
+    "El veto ha terminado.",
+    "Вето завершено.",
+    "禁选已结束。"
+  ],
+  "The veto is over. Maps in play order below.": [
+    "Le veto est terminé. Les cartes dans l'ordre de jeu ci-dessous.",
+    "El veto ha terminado. Abajo, los mapas en orden de juego.",
+    "Вето завершено. Карты в порядке игры — ниже.",
+    "禁选已结束。下方为按比赛顺序排列的地图。"
+  ],
+  "The veto starts when the match is ready.": [
+    "Le veto commence quand le match est prêt.",
+    "El veto empieza cuando la partida está lista.",
+    "Вето начнётся, когда матч будет готов.",
+    "比赛就绪后开始禁选。"
+  ],
+  "The vote is closed.": [
+    "Le vote est clos.",
+    "La votación está cerrada.",
+    "Голосование закрыто.",
+    "投票已结束。"
+  ],
+  "They didn't play in this tournament.": [
+    "Cette personne n'a pas joué dans ce tournoi.",
+    "Esa persona no jugó en este torneo.",
+    "Этот человек не играл в турнире.",
+    "此人没有参加本次锦标赛。"
+  ],
+  "They're not a member of this server.": [
+    "Cette personne n'est pas membre de ce serveur.",
+    "Esa persona no es miembro de este servidor.",
+    "Этот человек не участник этого сервера.",
+    "此人不是该服务器的成员。"
+  ],
+  "They're not one of the team's substitutes.": [
+    "Cette personne n'est pas un remplaçant de l'équipe.",
+    "Esa persona no es suplente del equipo.",
+    "Этот человек не входит в запасные команды.",
+    "此人不是该队的替补。"
+  ],
+  "This tournament can't be shown": [
+    "Ce tournoi ne peut pas être affiché",
+    "Este torneo no se puede mostrar",
+    "Этот турнир нельзя показать",
+    "无法显示此锦标赛"
+  ],
+  "This tournament has no map veto.": [
+    "Ce tournoi n'a pas de veto des cartes.",
+    "Este torneo no tiene veto de mapas.",
+    "В этом турнире нет вето карт.",
+    "本次锦标赛没有地图禁选。"
+  ],
+  "Too many bans: after them every game of the longest series still needs a map.": [
+    "Trop de bannissements : après eux, chaque manche de la plus longue série doit encore avoir une carte.",
+    "Demasiados vetos: después de ellos, cada partida de la serie más larga aún necesita un mapa.",
+    "Слишком много банов: после них каждой игре самой длинной серии ещё нужна карта.",
+    "禁用次数过多：禁用后，最长系列赛的每一局仍需要一张地图。"
+  ],
+  "Up to 5 questions, each with a label of 48 characters at most.": [
+    "Jusqu'à 5 questions, chacune de 48 caractères au plus.",
+    "Hasta 5 preguntas, cada una de 48 caracteres como máximo.",
+    "До 5 вопросов, каждый не длиннее 48 символов.",
+    "最多 5 个问题，每个最多 48 个字符。"
+  ],
+  "Veto before each match": [
+    "Veto avant chaque match",
+    "Veto antes de cada partida",
+    "Вето перед каждым матчем",
+    "每场比赛前禁选"
+  ],
+  "Vote": [
+    "Voter",
+    "Votar",
+    "Голосовать",
+    "投票"
+  ],
+  "Vote closes {0}": [
+    "Vote clos le {0}",
+    "La votación cierra el {0}",
+    "Голосование до {0}",
+    "投票截止于 {0}"
+  ],
+  "Voted MVP by the players. It's on their profile.": [
+    "Élu MVP par les joueurs. C'est affiché sur son profil.",
+    "Elegido MVP por los jugadores. Aparece en su perfil.",
+    "Игроки выбрали MVP. Это отмечено в профиле.",
+    "由选手投票选出的 MVP，已显示在其个人资料中。"
+  ],
+  "Waiting for {name} to ban a map.": [
+    "En attente du bannissement de {name}.",
+    "Esperando a que {name} vete un mapa.",
+    "Ждём, пока {name} забанит карту.",
+    "等待 {name} 禁用地图。"
+  ],
+  "Waiting for {name} to pick a map.": [
+    "En attente du choix de {name}.",
+    "Esperando a que {name} elija un mapa.",
+    "Ждём, пока {name} выберет карту.",
+    "等待 {name} 选择地图。"
+  ],
+  "Waiting for the other captain to agree.": [
+    "En attente de l'accord de l'autre capitaine.",
+    "Esperando a que el otro capitán acepte.",
+    "Ждём согласия другого капитана.",
+    "等待对方队长同意。"
+  ],
+  "Write the rules first: players can't accept empty rules.": [
+    "Rédigez d'abord le règlement : les joueurs ne peuvent pas accepter un règlement vide.",
+    "Escribe primero las reglas: los jugadores no pueden aceptar reglas vacías.",
+    "Сначала напишите правила: пустые правила принять нельзя.",
+    "请先填写规则：选手无法接受空白规则。"
+  ],
+  "You can't vote for yourself.": [
+    "Vous ne pouvez pas voter pour vous-même.",
+    "No puedes votarte a ti mismo.",
+    "Нельзя голосовать за себя.",
+    "你不能投票给自己。"
+  ],
+  "You voted for {0}. You can change your vote until it closes.": [
+    "Vous avez voté pour {0}. Vous pouvez changer d'avis jusqu'à la clôture.",
+    "Votaste por {0}. Puedes cambiar tu voto hasta el cierre.",
+    "Вы проголосовали за {0}. Голос можно изменить до закрытия.",
+    "你投给了 {0}。截止前可以更改投票。"
+  ],
+  "Your time ({name})": [
+    "Votre heure ({name})",
+    "Tu hora ({name})",
+    "Ваше время ({name})",
+    "你的时间（{name}）"
+  ],
+  "Your turn: ban a map.": [
+    "À vous : bannissez une carte.",
+    "Te toca: veta un mapa.",
+    "Ваш ход: забаньте карту.",
+    "轮到你了：禁用一张地图。"
+  ],
+  "Your turn: pick the map for game {0}.": [
+    "À vous : choisissez la carte de la manche {0}.",
+    "Te toca: elige el mapa de la partida {0}.",
+    "Ваш ход: выберите карту для игры {0}.",
+    "轮到你了：为第 {0} 局选择地图。"
+  ],
+  "Your vote": [
+    "Votre vote",
+    "Tu voto",
+    "Ваш голос",
+    "你的投票"
+  ]
+}
