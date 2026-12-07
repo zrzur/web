@@ -42058,3 +42058,539 @@ msgstr "{count} members"
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
 msgstr "Counted among the first {0} members only."
+
+#. placeholder {0}: waiting()
+#: src/interface/applications/MenuItems.tsx
+msgid "{0, plural, one {# application waiting} other {# applications waiting}}"
+msgstr "{0, plural, one {# application waiting} other {# applications waiting}}"
+
+#. placeholder {0}: questionsOf(form.form).length
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "{0, plural, one {# question} other {# questions}}"
+msgstr "{0, plural, one {# question} other {# questions}}"
+
+#. placeholder {0}: fields()
+#. placeholder {1}: maxFields()
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} fields"
+msgstr "{0} of {1} fields"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
+msgstr "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accept this application?"
+msgstr "Accept this application?"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Accepted"
+msgstr "Accepted"
+
+#. placeholder {0}: roleNames(props.form!.roles_on_accept)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accepting gives: {0}"
+msgstr "Accepting gives: {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Account age in days (at least)"
+msgstr "Account age in days (at least)"
+
+#. placeholder {0}: labels.number(accountDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Account: {0} days old"
+msgstr "Account: {0} days old"
+
+#: src/interface/applications/labels.tsx
+msgid "Add at least one question."
+msgstr "Add at least one question."
+
+#. placeholder {0}: number(form.cooldown_days)
+#: src/interface/applications/labels.tsx
+msgid "After a refusal, you can apply again after {0} days."
+msgstr "After a refusal, you can apply again after {0} days."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "All forms"
+msgstr "All forms"
+
+#: src/interface/applications/labels.tsx
+msgid "An application form can't ask for files."
+msgstr "An application form can't ask for files."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Application"
+msgstr "Application"
+
+#: components/app/interface/settings/ServerSettings.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Applications"
+msgstr "Applications"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications are not available on this Zrzur server."
+msgstr "Applications are not available on this Zrzur server."
+
+#: components/i18n/errors.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Applications are off in this server."
+msgstr "Applications are off in this server."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications in this server"
+msgstr "Applications in this server"
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Applications you sent to servers, and what was decided."
+msgstr "Applications you sent to servers, and what was decided."
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+#: components/modal/modals/ApplyApplication.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "Apply"
+msgstr "Apply"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Besides the server's reviewers, members with these roles decide applications to this form."
+msgstr "Besides the server's reviewers, members with these roles decide applications to this form."
+
+#: components/i18n/errors.tsx
+msgid "Bots can't apply."
+msgstr "Bots can't apply."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Button label"
+msgstr "Button label"
+
+#. placeholder {0}: personName(client(), props.server.id, application().decided_by!)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {0}"
+msgstr "By {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days as a member (at least)"
+msgstr "Days as a member (at least)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days before applying again after a refusal"
+msgstr "Days before applying again after a refusal"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete form"
+msgstr "Delete form"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form"
+msgstr "Delete this form"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form?"
+msgstr "Delete this form?"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button."
+msgstr "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Filter applications"
+msgstr "Filter applications"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/modal/modals/ApplyApplication.tsx
+msgid "Forms"
+msgstr "Forms"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Forms members fill in to apply, who reviews them, and the roles given on acceptance."
+msgstr "Forms members fill in to apply, who reviews them, and the roles given on acceptance."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted."
+msgstr "Its panel message and every application sent with it are deleted."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted. This can't be undone."
+msgstr "Its panel message and every application sent with it are deleted. This can't be undone."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Make a form for what people can apply for: staff, a team, a partnership."
+msgstr "Make a form for what people can apply for: staff, a team, a partnership."
+
+#. placeholder {0}: labels.number(memberDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Member for {0} days"
+msgstr "Member for {0} days"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles."
+msgstr "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers."
+msgstr "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers."
+
+#: src/interface/applications/labels.tsx
+msgid "More roles are given than the server's level allows."
+msgstr "More roles are given than the server's level allows."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "My applications"
+msgstr "My applications"
+
+#. placeholder {0}: level()
+#: src/interface/perks/LevelLock.tsx
+msgid "Needs a server at level {0}. Open Wings"
+msgstr "Needs a server at level {0}. Open Wings"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "New applications and every decision are written here."
+msgstr "New applications and every decision are written here."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "New form"
+msgstr "New form"
+
+#. placeholder {0}: labels.number(votes().no)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No · {0}"
+msgstr "No · {0}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No answer"
+msgstr "No answer"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications are waiting"
+msgstr "No applications are waiting"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications here"
+msgstr "No applications here"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No forms yet"
+msgstr "No forms yet"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No log channel"
+msgstr "No log channel"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Not a member of this server any more"
+msgstr "Not a member of this server any more"
+
+#: components/i18n/errors.tsx
+msgid "One of the roles can't be used here."
+msgstr "One of the roles can't be used here."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only members with one of these roles (optional)"
+msgstr "Only members with one of these roles (optional)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only people who can manage the server change forms."
+msgstr "Only people who can manage the server change forms."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Only reviewers see these. The applicant never does."
+msgstr "Only reviewers see these. The applicant never does."
+
+#: components/i18n/errors.tsx
+msgid "Only the reviewers of this form do this."
+msgstr "Only the reviewers of this form do this."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Only this server's reviewers see its applications."
+msgstr "Only this server's reviewers see its applications."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Open for applications"
+msgstr "Open for applications"
+
+#. placeholder {0}: props.server.channels.find((c) => c.id === form.panel!.channel)?.name ?? "…"
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Panel in #{0}"
+msgstr "Panel in #{0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Panel message"
+msgstr "Panel message"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "People who don't meet these see why before they start."
+msgstr "People who don't meet these see why before they start."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post again"
+msgstr "Post again"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post panel"
+msgstr "Post panel"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Private notes"
+msgstr "Private notes"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgctxt "server applications"
+msgid "Questions"
+msgstr "Questions"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Refuse this application?"
+msgstr "Refuse this application?"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Refused"
+msgstr "Refused"
+
+#: src/interface/applications/MenuItems.tsx
+msgid "Review applications"
+msgstr "Review applications"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Reviewers"
+msgstr "Reviewers"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Reviewers of this form"
+msgstr "Reviewers of this form"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Reviewers' votes and private notes come with Level 3."
+msgstr "Reviewers' votes and private notes come with Level 3."
+
+#: components/i18n/errors.tsx
+msgid "Some text is too long."
+msgstr "Some text is too long."
+
+#: components/i18n/errors.tsx
+msgid "Something in the form isn't right. Check it and try again."
+msgstr "Something in the form isn't right. Check it and try again."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Staff application"
+msgstr "Staff application"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, a checkbox, members, roles or channels. Drag to reorder."
+msgstr "Text, choices, a checkbox, members, roles or channels. Drag to reorder."
+
+#: components/i18n/errors.tsx
+msgid "That channel is not in this server."
+msgstr "That channel is not in this server."
+
+#: components/i18n/errors.tsx
+msgid "That's more than a form allows."
+msgstr "That's more than a form allows."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The applicant gets a message with your reason, and must wait before applying again."
+msgstr "The applicant gets a message with your reason, and must wait before applying again."
+
+#: components/i18n/errors.tsx
+msgid "The applicant is not in the server any more."
+msgstr "The applicant is not in the server any more."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "The applications could not be loaded."
+msgstr "The applications could not be loaded."
+
+#: src/interface/applications/labels.tsx
+msgid "The description is at most 1000 characters."
+msgstr "The description is at most 1000 characters."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The panel was posted."
+msgstr "The panel was posted."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The questions you add show here."
+msgstr "The questions you add show here."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The roles of the form are given and the applicant gets a message."
+msgstr "The roles of the form are given and the applicant gets a message."
+
+#: src/interface/applications/labels.tsx
+msgid "The title is at most 64 characters."
+msgstr "The title is at most 64 characters."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "These roles are given at once, and the applicant gets a message."
+msgstr "These roles are given at once, and the applicant gets a message."
+
+#: components/i18n/errors.tsx
+msgid "This application changed meanwhile. Reload and try again."
+msgstr "This application changed meanwhile. Reload and try again."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "This application could not be loaded."
+msgstr "This application could not be loaded."
+
+#: components/i18n/errors.tsx
+msgid "This application was already decided or withdrawn."
+msgstr "This application was already decided or withdrawn."
+
+#: src/interface/applications/labels.tsx
+msgid "This form has more questions than the server's level allows."
+msgstr "This form has more questions than the server's level allows."
+
+#: components/i18n/errors.tsx
+msgid "This form has too many applications waiting. Try again later."
+msgstr "This form has too many applications waiting. Try again later."
+
+#: components/i18n/errors.tsx
+msgid "This form is closed for now."
+msgstr "This form is closed for now."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "This form is not there any more."
+msgstr "This form is not there any more."
+
+#: components/i18n/errors.tsx
+msgid "This form is only for members with certain roles."
+msgstr "This form is only for members with certain roles."
+
+#. placeholder {0}: app.level ?? 3
+#: components/i18n/errors.tsx
+msgid "This needs Wings Level {0} on this server."
+msgstr "This needs Wings Level {0} on this server."
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "This server has no open forms right now."
+msgstr "This server has no open forms right now."
+
+#: components/app/interface/settings/server/applications/RoleChips.tsx
+msgid "This server has no roles yet."
+msgstr "This server has no roles yet."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled form"
+msgstr "Untitled form"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled question"
+msgstr "Untitled question"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Waiting"
+msgstr "Waiting"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Waiting applications at most"
+msgstr "Waiting applications at most"
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "What do you want to apply for?"
+msgstr "What do you want to apply for?"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "What this is for and what you expect."
+msgstr "What this is for and what you expect."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When accepted"
+msgstr "When accepted"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When closed, nobody can apply with this form."
+msgstr "When closed, nobody can apply with this form."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "When members apply with one of the server's forms, their applications show up here."
+msgstr "When members apply with one of the server's forms, their applications show up here."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Who can apply"
+msgstr "Who can apply"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Withdrawn"
+msgstr "Withdrawn"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Write a private note"
+msgstr "Write a private note"
+
+#. placeholder {0}: labels.number(votes().yes)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Yes · {0}"
+msgstr "Yes · {0}"
+
+#. placeholder {0}: labels.number(tally(application.votes).yes)
+#. placeholder {1}: labels.number(tally(application.votes).no)
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Yes {0} · No {1}"
+msgstr "Yes {0} · No {1}"
+
+#: components/i18n/errors.tsx
+msgid "You already have an application waiting with this form."
+msgstr "You already have an application waiting with this form."
+
+#: components/i18n/errors.tsx
+msgid "You can apply with this form again on {date}."
+msgstr "You can apply with this form again on {date}."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply while you are timed out."
+msgstr "You can't apply while you are timed out."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form again yet."
+msgstr "You can't apply with this form again yet."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form."
+msgstr "You can't apply with this form."
+
+#: components/i18n/errors.tsx
+msgid "You can't decide your own application."
+msgstr "You can't decide your own application."
+
+#. placeholder {0}: number(min_member_days)
+#: src/interface/applications/labels.tsx
+msgid "You have been a member for at least {0} days."
+msgstr "You have been a member for at least {0} days."
+
+#: src/interface/applications/labels.tsx
+msgid "You have one of these roles: {roles}"
+msgstr "You have one of these roles: {roles}"
+
+#: components/i18n/errors.tsx
+msgid "You haven't been in this server long enough to apply."
+msgstr "You haven't been in this server long enough to apply."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "You haven't sent any applications yet."
+msgstr "You haven't sent any applications yet."
+
+#. placeholder {0}: number(min_account_age_days)
+#: src/interface/applications/labels.tsx
+msgid "Your account is at least {0} days old."
+msgstr "Your account is at least {0} days old."
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to apply with this form."
+msgstr "Your account is too new to apply with this form."
+
+#: src/interface/applications/useApply.ts
+msgid "Your application was sent. You'll get a message when it's decided."
+msgstr "Your application was sent. You'll get a message when it's decided."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Your application was withdrawn."
+msgstr "Your application was withdrawn."

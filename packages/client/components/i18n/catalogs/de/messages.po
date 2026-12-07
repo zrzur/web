@@ -801,7 +801,7 @@ msgstr "{0} antworten nicht"
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "{0} hat jetzt Zrzur Plus. Deine Nachricht steht in den Abos."
+msgstr "{0} hat jetzt Zrzur Feather. Deine Nachricht steht in den Abos."
 
 #. placeholder {0}: draft.options.length
 #. placeholder {1}: LIMITS.options
@@ -1194,12 +1194,12 @@ msgstr "{0} kann bis zum Ende des Timeouts nicht mit dem Server interagieren."
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} Federn · noch {1} bis Stufe {2}"
+msgstr "{0} Flügel · noch {1} bis Stufe {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} Federn · höchste Stufe erreicht"
+msgstr "{0} Flügel · höchste Stufe erreicht"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1325,7 +1325,7 @@ msgstr "{count} Monate"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} Federn, {name}"
+msgstr "{count} Flügel, {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
@@ -5595,7 +5595,7 @@ msgstr "Größere Uploads, bessere Streams, und du hältst Zrzur in der Luft"
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und eine kostenlose Feder für {0} im Monat."
+msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und ein kostenloser Flügel für {0} im Monat."
 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
@@ -5892,7 +5892,7 @@ msgstr "Bots können das nicht."
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "Bots können kein Plus haben."
+msgstr "Bots können kein Feather haben."
 
 #. placeholder {0}: endpoint.botRejectedWith
 #: src/interface/developers/docs/Directives.tsx
@@ -6500,7 +6500,7 @@ msgstr "Jederzeit kündbar"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "Kündige jederzeit unter Einstellungen → Abos. Plus bleibt bis zum Ende des bezahlten Monats."
+msgstr "Kündige jederzeit unter Einstellungen → Abos. Feather bleibt bis zum Ende des bezahlten Monats."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 #~ msgid "Cancel discover request"
@@ -6516,7 +6516,7 @@ msgstr "Event absagen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "Plus kündigen"
+msgstr "Feather kündigen"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -6595,7 +6595,7 @@ msgstr "Gekündigt, endet am {date}"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "Gekündigt. Plus bleibt dir bis {0}."
+msgstr "Gekündigt. Feather bleibt dir bis {0}."
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Cancer"
@@ -11359,7 +11359,7 @@ msgstr "Jede Einstellungsseite beim Öffnen."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Jede Feder zählt zur Stufe eines Servers. Du kannst sie jederzeit verschieben; verlässt du einen Server, geht sie mit."
+msgstr "Jeder Flügel zählt zur Stufe eines Servers. Du kannst ihn jederzeit verschieben; verlässt du einen Server, geht er mit."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -12582,20 +12582,20 @@ msgstr "Favoriten"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
-msgstr "Plus"
+msgstr "Feather"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "Plus-Abzeichen"
+msgstr "Feather-Abzeichen"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "Plus enthält eine kostenlose Feder"
+msgstr "Feather enthält einen kostenlosen Flügel"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "Plus-Geschenk für {name}, {0} Monate"
+msgstr "Feather-Geschenk für {name}, {0} Monate"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
@@ -13494,7 +13494,7 @@ msgstr "Aus {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "Ab {0} Federn"
+msgstr "Ab {0} Flügeln"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -13727,7 +13727,7 @@ msgstr "Gateway-Ereignisse"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "Haben Federn geschenkt"
+msgstr "Haben Flügel geschenkt"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -13811,7 +13811,7 @@ msgstr "Neuen Code holen"
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "Plus für {0}/Monat holen"
+msgstr "Feather für {0}/Monat holen"
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -13841,7 +13841,7 @@ msgstr "Hol dir die Desktop-App für Windows, macOS und Linux – deine Unterhal
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "Zrzur Plus holen"
+msgstr "Zrzur Feather holen"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -13894,11 +13894,11 @@ msgstr "GIFs sind noch nicht verfügbar"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "Plus verschenken"
+msgstr "Feather verschenken"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "Plus verschenken: eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. 1 Monat, 3 Monate oder ein Jahr."
+msgstr "Feather verschenken: eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. 1 Monat, 3 Monate oder ein Jahr."
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -13916,7 +13916,7 @@ msgstr "Geschenk gesendet"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "Geschenktes Plus, endet am {date}"
+msgstr "Geschenktes Feather, endet am {date}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Gifts"
@@ -13964,7 +13964,7 @@ msgstr "Rang vergeben"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "Eine Feder schenken"
+msgstr "Einen Flügel schenken"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -14042,7 +14042,7 @@ msgstr "An anderen Inhaber übergeben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "Feder schenken"
+msgstr "Flügel schenken"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -14051,11 +14051,11 @@ msgstr "Feder schenken"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Federn schenken"
+msgstr "Flügel schenken"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "Deine kostenlose Feder schenken"
+msgstr "Deinen kostenlosen Flügel schenken"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15561,11 +15561,11 @@ msgstr "Meine Stimme aufnehmen"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "Enthaltene Federn"
+msgstr "Enthaltene Flügel"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "In Plus enthalten"
+msgstr "In Feather enthalten"
 
 #: src/interface/Designs.tsx
 #~ msgid "Included with Zrzur"
@@ -16436,7 +16436,7 @@ msgstr "Verschlüsselte Protokolle aufbewahren"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "Plus behalten"
+msgstr "Feather behalten"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -18652,7 +18652,7 @@ msgstr "Gefundene Mitglieder"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Mitglieder schenken dem Server Federn. Mehr Federn schalten höhere Stufen und ihre Vorteile für alle frei."
+msgstr "Mitglieder schenken dem Server Flügel. Mehr Flügel schalten höhere Stufen und ihre Vorteile für alle frei."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -19438,7 +19438,7 @@ msgstr "Nach oben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "Feder verschieben"
+msgstr "Flügel verschieben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -21174,7 +21174,7 @@ msgstr "Noch keine Webhooks."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "Noch keine Federn"
+msgstr "Noch keine Flügel"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -22231,7 +22231,7 @@ msgstr "Ein eigener, reproduzierbarer Fehlerbericht mit ausreichenden Angaben, v
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "Eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. Hat die Person schon Plus, wird die Zeit angehängt."
+msgstr "Eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. Hat die Person schon Feather, wird die Zeit angehängt."
 
 #: components/app/interface/settings/server/AutoModSettings.tsx
 msgid "One per line, for example zrzur.com"
@@ -22734,7 +22734,7 @@ msgstr "Einstellungen einer Kategorie öffnen"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Öffne das Menü eines Servers und wähle „Federn schenken“. Jede kostet {0} im Monat."
+msgstr "Öffne das Menü eines Servers und wähle „Flügel schenken“. Jeder kostet {0} im Monat."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -23156,7 +23156,7 @@ msgstr "Oder mach einen vorhandenen Kanal zum Ticket-Raum"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "Oder erreiche Feder-Stufe {0} ({1} Federn)"
+msgstr "Oder erreiche Flügel-Stufe {0} ({1} Flügel)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -25599,7 +25599,7 @@ msgstr "Ratenlimits"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "Erreiche Stufe {0} zum Freischalten ({1} Federn)"
+msgstr "Erreiche Stufe {0} zum Freischalten ({1} Flügel)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -28694,7 +28694,7 @@ msgstr "Alles Kommende ansehen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "Plus ansehen"
+msgstr "Feather ansehen"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -29779,7 +29779,7 @@ msgstr "Code anzeigen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "Plus-Abzeichen anzeigen"
+msgstr "Feather-Abzeichen anzeigen"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -30914,7 +30914,7 @@ msgstr "Kamera starten"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "Plus starten"
+msgstr "Feather starten"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -31618,7 +31618,7 @@ msgstr "Unterstützer"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "Unterstützt Zrzur mit einem aktiven Plus-Abo."
+msgstr "Unterstützt Zrzur mit einem aktiven Feather-Abo."
 
 #: components/app/menus/shared/SuppressMentionsMenuItems.tsx
 msgid "Suppress @everyone and @here"
@@ -32939,11 +32939,11 @@ msgstr "Die Events konnten nicht geladen werden."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "Das Plus-Abzeichen neben deinem Namen im Profil."
+msgstr "Das Feather-Abzeichen neben deinem Namen im Profil."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "Die Plus-Lounge im Zrzur HQ"
+msgstr "Die Feather-Lounge im Zrzur HQ"
 
 #: src/interface/designs/FrameGuide.tsx
 msgid "The file"
@@ -34728,7 +34728,7 @@ msgstr "Dieser Server ist bereits der offizielle Server eines anderen Bots."
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "Dieser Server ist auf Stufe {0} mit {1} Federn."
+msgstr "Dieser Server ist auf Stufe {0} mit {1} Flügeln."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -34763,7 +34763,7 @@ msgstr "Dieser Server behält seinen eigenen Link <0>{0}</0>, und der Support-Se
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "Dieser Server braucht eine höhere Feder-Stufe für einen eigenen Link."
+msgstr "Dieser Server braucht eine höhere Flügel-Stufe für einen eigenen Link."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -36307,7 +36307,7 @@ msgstr "Bis zu {0} MB"
 #. placeholder {0}: answer()!.max_active_plus
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
-msgstr "Bis zu {0} mit Plus"
+msgstr "Bis zu {0} mit Feather"
 
 #. placeholder {0}: best()
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
@@ -38726,7 +38726,7 @@ msgstr "Fenster, die sich über der App öffnen."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "Feder, {name}"
+msgstr "Flügel, {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
@@ -38737,12 +38737,12 @@ msgstr "Federn"
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Federn"
+msgstr "Flügel"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "Federn für {0}"
+msgstr "Flügel für {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -38751,7 +38751,7 @@ msgstr "Federn für {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "Feder-Stufe {0}"
+msgstr "Flügel-Stufe {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -38759,12 +38759,12 @@ msgstr "Feder-Stufe {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "Verlängerung Federn, {name}"
+msgstr "Verlängerung Flügel, {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Federn: {0}"
+msgstr "Flügel: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Winner's Cup"
@@ -39483,7 +39483,7 @@ msgstr "Du hast nicht die notwendigen Berechtigungen dafür."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "Du hast kein Plus"
+msgstr "Du hast kein Feather"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -39546,7 +39546,7 @@ msgstr "Du hast einen Platz. Du kannst deine Antwort jederzeit ändern."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "Du hast so viele Federn, wie ein Mitglied haben kann."
+msgstr "Du hast so viele Flügel, wie ein Mitglied haben kann."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -39586,7 +39586,7 @@ msgstr "Du hast drei offene Bewerbungen. Schließe zuerst eine ab oder ziehe sie
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "Du hast Zrzur Plus"
+msgstr "Du hast Zrzur Feather"
 
 #: src/interface/Friends.tsx
 msgid "You haven't blocked anyone"
@@ -39731,7 +39731,7 @@ msgstr "Du hast gerade erst aktualisiert. {0, plural, one {Versuch es in # Minut
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "You shared all {0} clips of this month. Feather gives you more."
-msgstr "Du hast alle {0} Clips dieses Monats geteilt. Mit Plus bekommst du mehr."
+msgstr "Du hast alle {0} Clips dieses Monats geteilt. Mit Feather bekommst du mehr."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
@@ -39945,7 +39945,7 @@ msgstr "Du hast zu viele Freundschaftsanfragen verschickt, das Maximum ist {0}"
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "Du hast alle deine Federn vergeben. Du kannst bis zu {max} vergeben."
+msgstr "Du hast alle deine Flügel vergeben. Du kannst bis zu {max} vergeben."
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -40309,7 +40309,7 @@ msgstr "Deine Interessen"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "Deine letzte Zahlung ist nicht durchgegangen. Aktualisiere deine Zahlungsmethode; Plus läuft bis {0} weiter, während die Zahlung erneut versucht wird."
+msgstr "Deine letzte Zahlung ist nicht durchgegangen. Aktualisiere deine Zahlungsmethode; Feather läuft bis {0} weiter, während die Zahlung erneut versucht wird."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #~ msgid "Your last request was not approved."
@@ -40813,16 +40813,16 @@ msgstr "Zrzur zeichnet seine eigene Titelleiste statt der des Systems. Ändert s
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "Zrzur Plus"
+msgstr "Zrzur Feather"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "Zrzur Plus, monatlich"
+msgstr "Zrzur Feather, monatlich"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "Zrzur Plus, monatliche Verlängerung"
+msgstr "Zrzur Feather, monatliche Verlängerung"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."
@@ -41724,7 +41724,7 @@ msgstr "Verkleinern"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Obsidian Rose"
-msgstr "Obsidianrose"
+msgstr "Obsidian Rose"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Near-black stone with soft rose actions and warm gold highlights."
@@ -41732,7 +41732,7 @@ msgstr "Fast schwarzer Stein mit sanftem Rosé für Aktionen und warmem Gold fü
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Midnight Purple"
-msgstr "Mitternachtslila"
+msgstr "Midnight Purple"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep violet panels with lavender actions and pink highlights."
@@ -41740,7 +41740,7 @@ msgstr "Tiefviolette Flächen mit Lavendel für Aktionen und Pink für Hervorheb
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Nebula"
-msgstr "Nebel"
+msgstr "Nebula"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep space indigo with orchid actions and icy blue highlights."
@@ -41748,7 +41748,7 @@ msgstr "Indigo des tiefen Alls mit Orchidee für Aktionen und eisblauen Hervorhe
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Royal Navy"
-msgstr "Königsmarine"
+msgstr "Royal Navy"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark navy panels with bright blue actions and gold highlights."
@@ -41756,7 +41756,7 @@ msgstr "Dunkle Marineblau-Flächen mit hellem Blau für Aktionen und Gold für H
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep Ocean"
-msgstr "Tiefsee"
+msgstr "Deep Ocean"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark sea teal with turquoise actions and coral highlights."
@@ -41764,7 +41764,7 @@ msgstr "Dunkles Meeresgrün-Blau mit Türkis für Aktionen und Koralle für Herv
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Emerald Night"
-msgstr "Smaragdnacht"
+msgstr "Emerald Night"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Night green panels with emerald actions and gold highlights."
@@ -41772,7 +41772,7 @@ msgstr "Nachtgrüne Flächen mit Smaragd für Aktionen und Gold für Hervorhebun
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Crimson Eclipse"
-msgstr "Purpurfinsternis"
+msgstr "Crimson Eclipse"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark wine panels with crimson actions and amber highlights."
@@ -41780,7 +41780,7 @@ msgstr "Dunkle Weinrot-Flächen mit Karmesin für Aktionen und Bernstein für He
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Amber Noir"
-msgstr "Bernstein Noir"
+msgstr "Amber Noir"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
@@ -42118,3 +42118,539 @@ msgstr "{count} Mitglieder"
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
 msgstr "Nur unter den ersten {0} Mitgliedern gezählt."
+
+#. placeholder {0}: waiting()
+#: src/interface/applications/MenuItems.tsx
+msgid "{0, plural, one {# application waiting} other {# applications waiting}}"
+msgstr "{0, plural, one {# Bewerbung wartet} other {# Bewerbungen warten}}"
+
+#. placeholder {0}: questionsOf(form.form).length
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "{0, plural, one {# question} other {# questions}}"
+msgstr "{0, plural, one {# Frage} other {# Fragen}}"
+
+#. placeholder {0}: fields()
+#. placeholder {1}: maxFields()
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} fields"
+msgstr "{0} von {1} Feldern"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen."
+msgstr "Eine Nachricht mit Titel, Beschreibung und einem Bewerben-Button. Erneutes Posten verschiebt sie in den gewählten Kanal."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accept this application?"
+msgstr "Diese Bewerbung annehmen?"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Accepted"
+msgstr "Angenommen"
+
+#. placeholder {0}: roleNames(props.form!.roles_on_accept)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Accepting gives: {0}"
+msgstr "Annehmen vergibt: {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Account age in days (at least)"
+msgstr "Kontoalter in Tagen (mindestens)"
+
+#. placeholder {0}: labels.number(accountDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Account: {0} days old"
+msgstr "Konto: {0} Tage alt"
+
+#: src/interface/applications/labels.tsx
+msgid "Add at least one question."
+msgstr "Füge mindestens eine Frage hinzu."
+
+#. placeholder {0}: number(form.cooldown_days)
+#: src/interface/applications/labels.tsx
+msgid "After a refusal, you can apply again after {0} days."
+msgstr "Nach einer Ablehnung kannst du dich nach {0} Tagen erneut bewerben."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "All forms"
+msgstr "Alle Formulare"
+
+#: src/interface/applications/labels.tsx
+msgid "An application form can't ask for files."
+msgstr "Ein Bewerbungsformular kann keine Dateien abfragen."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Application"
+msgstr "Bewerbung"
+
+#: components/app/interface/settings/ServerSettings.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgctxt "server applications"
+msgid "Applications"
+msgstr "Bewerbungen"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications are not available on this Zrzur server."
+msgstr "Bewerbungen sind auf diesem Zrzur-Server nicht verfügbar."
+
+#: components/i18n/errors.tsx
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Applications are off in this server."
+msgstr "Bewerbungen sind auf diesem Server ausgeschaltet."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Applications in this server"
+msgstr "Bewerbungen auf diesem Server"
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Applications you sent to servers, and what was decided."
+msgstr "Bewerbungen, die du an Server geschickt hast, und was entschieden wurde."
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+#: components/modal/modals/ApplyApplication.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "Apply"
+msgstr "Bewerben"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Besides the server's reviewers, members with these roles decide applications to this form."
+msgstr "Neben den Prüfern des Servers entscheiden Mitglieder mit diesen Rollen über Bewerbungen für dieses Formular."
+
+#: components/i18n/errors.tsx
+msgid "Bots can't apply."
+msgstr "Bots können sich nicht bewerben."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Button label"
+msgstr "Button-Text"
+
+#. placeholder {0}: personName(client(), props.server.id, application().decided_by!)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {0}"
+msgstr "Von {0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days as a member (at least)"
+msgstr "Tage als Mitglied (mindestens)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Days before applying again after a refusal"
+msgstr "Tage bis zur erneuten Bewerbung nach einer Ablehnung"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete form"
+msgstr "Formular löschen"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form"
+msgstr "Dieses Formular löschen"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Delete this form?"
+msgstr "Dieses Formular löschen?"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button."
+msgstr "Jedes Formular hat seine Fragen, die Rollen, die es vergibt, und wer sich bewerben darf. Poste sein Panel in einem Kanal, damit Mitglieder den Bewerben-Button finden."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Filter applications"
+msgstr "Bewerbungen filtern"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/modal/modals/ApplyApplication.tsx
+msgid "Forms"
+msgstr "Formulare"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Forms members fill in to apply, who reviews them, and the roles given on acceptance."
+msgstr "Formulare, mit denen sich Mitglieder bewerben, wer sie prüft und welche Rollen bei Annahme vergeben werden."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted."
+msgstr "Seine Panel-Nachricht und alle damit gesendeten Bewerbungen werden gelöscht."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Its panel message and every application sent with it are deleted. This can't be undone."
+msgstr "Seine Panel-Nachricht und alle damit gesendeten Bewerbungen werden gelöscht. Das lässt sich nicht rückgängig machen."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Make a form for what people can apply for: staff, a team, a partnership."
+msgstr "Erstelle ein Formular für das, worauf man sich bewerben kann: Staff, ein Team, eine Partnerschaft."
+
+#. placeholder {0}: labels.number(memberDays())
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Member for {0} days"
+msgstr "Seit {0} Tagen Mitglied"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles."
+msgstr "Mitglieder füllen deine Formulare aus, um sich zu bewerben, etwa für das Staff-Team. Prüfer nehmen an oder lehnen ab, und Annehmen vergibt Rollen."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers."
+msgstr "Mitglieder mit diesen Rollen lesen Bewerbungen und entscheiden darüber. Wer den Server verwalten kann, darf das immer. Ein Formular kann eigene Prüfer hinzufügen."
+
+#: src/interface/applications/labels.tsx
+msgid "More roles are given than the server's level allows."
+msgstr "Es werden mehr Rollen vergeben, als die Stufe des Servers erlaubt."
+
+#: components/modal/modals/MyApplications.tsx
+#: src/interface/applications/MenuItems.tsx
+msgctxt "server applications"
+msgid "My applications"
+msgstr "Meine Bewerbungen"
+
+#. placeholder {0}: level()
+#: src/interface/perks/LevelLock.tsx
+msgid "Needs a server at level {0}. Open Wings"
+msgstr "Braucht einen Server auf Stufe {0}. Flügel öffnen"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "New applications and every decision are written here."
+msgstr "Neue Bewerbungen und jede Entscheidung werden hier festgehalten."
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "New form"
+msgstr "Neues Formular"
+
+#. placeholder {0}: labels.number(votes().no)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No · {0}"
+msgstr "Nein · {0}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "No answer"
+msgstr "Keine Antwort"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications are waiting"
+msgstr "Keine Bewerbungen warten"
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "No applications here"
+msgstr "Hier gibt es keine Bewerbungen"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No forms yet"
+msgstr "Noch keine Formulare"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "No log channel"
+msgstr "Kein Log-Kanal"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Not a member of this server any more"
+msgstr "Nicht mehr Mitglied dieses Servers"
+
+#: components/i18n/errors.tsx
+msgid "One of the roles can't be used here."
+msgstr "Eine der Rollen kann hier nicht verwendet werden."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only members with one of these roles (optional)"
+msgstr "Nur Mitglieder mit einer dieser Rollen (optional)"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Only people who can manage the server change forms."
+msgstr "Nur wer den Server verwalten kann, ändert Formulare."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Only reviewers see these. The applicant never does."
+msgstr "Nur Prüfer sehen das. Die bewerbende Person nie."
+
+#: components/i18n/errors.tsx
+msgid "Only the reviewers of this form do this."
+msgstr "Das tun nur die Prüfer dieses Formulars."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Only this server's reviewers see its applications."
+msgstr "Nur die Prüfer dieses Servers sehen seine Bewerbungen."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Open for applications"
+msgstr "Offen für Bewerbungen"
+
+#. placeholder {0}: props.server.channels.find((c) => c.id === form.panel!.channel)?.name ?? "…"
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Panel in #{0}"
+msgstr "Panel in #{0}"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Panel message"
+msgstr "Panel-Nachricht"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "People who don't meet these see why before they start."
+msgstr "Wer das nicht erfüllt, sieht den Grund, bevor er anfängt."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post again"
+msgstr "Erneut posten"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Post panel"
+msgstr "Panel posten"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Private notes"
+msgstr "Private Notizen"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgctxt "server applications"
+msgid "Questions"
+msgstr "Fragen"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Refuse this application?"
+msgstr "Diese Bewerbung ablehnen?"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Refused"
+msgstr "Abgelehnt"
+
+#: src/interface/applications/MenuItems.tsx
+msgid "Review applications"
+msgstr "Bewerbungen prüfen"
+
+#: components/app/interface/settings/server/applications/ApplicationsSettings.tsx
+msgid "Reviewers"
+msgstr "Prüfer"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Reviewers of this form"
+msgstr "Prüfer dieses Formulars"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Reviewers' votes and private notes come with Level 3."
+msgstr "Stimmen und private Notizen der Prüfer gibt es ab Stufe 3."
+
+#: components/i18n/errors.tsx
+msgid "Some text is too long."
+msgstr "Ein Text ist zu lang."
+
+#: components/i18n/errors.tsx
+msgid "Something in the form isn't right. Check it and try again."
+msgstr "Etwas im Formular stimmt nicht. Prüfe es und versuche es erneut."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Staff application"
+msgstr "Staff-Bewerbung"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, a checkbox, members, roles or channels. Drag to reorder."
+msgstr "Text, Auswahl, ein Kontrollkästchen, Mitglieder, Rollen oder Kanäle. Zum Sortieren ziehen."
+
+#: components/i18n/errors.tsx
+msgid "That channel is not in this server."
+msgstr "Dieser Kanal ist nicht auf diesem Server."
+
+#: components/i18n/errors.tsx
+msgid "That's more than a form allows."
+msgstr "Das ist mehr, als ein Formular erlaubt."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The applicant gets a message with your reason, and must wait before applying again."
+msgstr "Die bewerbende Person bekommt eine Nachricht mit deinem Grund und muss warten, bevor sie sich erneut bewirbt."
+
+#: components/i18n/errors.tsx
+msgid "The applicant is not in the server any more."
+msgstr "Die bewerbende Person ist nicht mehr auf dem Server."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "The applications could not be loaded."
+msgstr "Die Bewerbungen konnten nicht geladen werden."
+
+#: src/interface/applications/labels.tsx
+msgid "The description is at most 1000 characters."
+msgstr "Die Beschreibung hat höchstens 1000 Zeichen."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The panel was posted."
+msgstr "Das Panel wurde gepostet."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "The questions you add show here."
+msgstr "Die Fragen, die du hinzufügst, erscheinen hier."
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "The roles of the form are given and the applicant gets a message."
+msgstr "Die Rollen des Formulars werden vergeben und die bewerbende Person bekommt eine Nachricht."
+
+#: src/interface/applications/labels.tsx
+msgid "The title is at most 64 characters."
+msgstr "Der Titel hat höchstens 64 Zeichen."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "These roles are given at once, and the applicant gets a message."
+msgstr "Diese Rollen werden sofort vergeben und die bewerbende Person bekommt eine Nachricht."
+
+#: components/i18n/errors.tsx
+msgid "This application changed meanwhile. Reload and try again."
+msgstr "Diese Bewerbung hat sich inzwischen geändert. Lade neu und versuche es erneut."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "This application could not be loaded."
+msgstr "Diese Bewerbung konnte nicht geladen werden."
+
+#: components/i18n/errors.tsx
+msgid "This application was already decided or withdrawn."
+msgstr "Über diese Bewerbung wurde schon entschieden oder sie wurde zurückgezogen."
+
+#: src/interface/applications/labels.tsx
+msgid "This form has more questions than the server's level allows."
+msgstr "Dieses Formular hat mehr Fragen, als die Stufe des Servers erlaubt."
+
+#: components/i18n/errors.tsx
+msgid "This form has too many applications waiting. Try again later."
+msgstr "Bei diesem Formular warten zu viele Bewerbungen. Versuche es später erneut."
+
+#: components/i18n/errors.tsx
+msgid "This form is closed for now."
+msgstr "Dieses Formular ist gerade geschlossen."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "This form is not there any more."
+msgstr "Dieses Formular gibt es nicht mehr."
+
+#: components/i18n/errors.tsx
+msgid "This form is only for members with certain roles."
+msgstr "Dieses Formular ist nur für Mitglieder mit bestimmten Rollen."
+
+#. placeholder {0}: app.level ?? 3
+#: components/i18n/errors.tsx
+msgid "This needs Wings Level {0} on this server."
+msgstr "Dafür braucht dieser Server Flügel-Stufe {0}."
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "This server has no open forms right now."
+msgstr "Dieser Server hat gerade keine offenen Formulare."
+
+#: components/app/interface/settings/server/applications/RoleChips.tsx
+msgid "This server has no roles yet."
+msgstr "Dieser Server hat noch keine Rollen."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled form"
+msgstr "Formular ohne Titel"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Untitled question"
+msgstr "Frage ohne Titel"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Waiting"
+msgstr "Wartet"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Waiting applications at most"
+msgstr "Höchstens wartende Bewerbungen"
+
+#: components/modal/modals/ApplyApplication.tsx
+msgid "What do you want to apply for?"
+msgstr "Worauf möchtest du dich bewerben?"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "What this is for and what you expect."
+msgstr "Wofür das ist und was du erwartest."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When accepted"
+msgstr "Bei Annahme"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "When closed, nobody can apply with this form."
+msgstr "Geschlossen kann sich niemand mit diesem Formular bewerben."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "When members apply with one of the server's forms, their applications show up here."
+msgstr "Wenn sich Mitglieder mit einem Formular des Servers bewerben, erscheinen ihre Bewerbungen hier."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Who can apply"
+msgstr "Wer sich bewerben kann"
+
+#: src/interface/applications/labels.tsx
+msgctxt "application status"
+msgid "Withdrawn"
+msgstr "Zurückgezogen"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Write a private note"
+msgstr "Schreib eine private Notiz"
+
+#. placeholder {0}: labels.number(votes().yes)
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "Yes · {0}"
+msgstr "Ja · {0}"
+
+#. placeholder {0}: labels.number(tally(application.votes).yes)
+#. placeholder {1}: labels.number(tally(application.votes).no)
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "Yes {0} · No {1}"
+msgstr "Ja {0} · Nein {1}"
+
+#: components/i18n/errors.tsx
+msgid "You already have an application waiting with this form."
+msgstr "Du hast bei diesem Formular schon eine wartende Bewerbung."
+
+#: components/i18n/errors.tsx
+msgid "You can apply with this form again on {date}."
+msgstr "Du kannst dich mit diesem Formular am {date} erneut bewerben."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply while you are timed out."
+msgstr "Während eines Timeouts kannst du dich nicht bewerben."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form again yet."
+msgstr "Du kannst dich mit diesem Formular noch nicht erneut bewerben."
+
+#: components/i18n/errors.tsx
+msgid "You can't apply with this form."
+msgstr "Du kannst dich mit diesem Formular nicht bewerben."
+
+#: components/i18n/errors.tsx
+msgid "You can't decide your own application."
+msgstr "Über deine eigene Bewerbung kannst du nicht entscheiden."
+
+#. placeholder {0}: number(min_member_days)
+#: src/interface/applications/labels.tsx
+msgid "You have been a member for at least {0} days."
+msgstr "Du bist seit mindestens {0} Tagen Mitglied."
+
+#: src/interface/applications/labels.tsx
+msgid "You have one of these roles: {roles}"
+msgstr "Du hast eine dieser Rollen: {roles}"
+
+#: components/i18n/errors.tsx
+msgid "You haven't been in this server long enough to apply."
+msgstr "Du bist noch nicht lange genug auf diesem Server, um dich zu bewerben."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "You haven't sent any applications yet."
+msgstr "Du hast noch keine Bewerbungen geschickt."
+
+#. placeholder {0}: number(min_account_age_days)
+#: src/interface/applications/labels.tsx
+msgid "Your account is at least {0} days old."
+msgstr "Dein Konto ist mindestens {0} Tage alt."
+
+#: components/i18n/errors.tsx
+msgid "Your account is too new to apply with this form."
+msgstr "Dein Konto ist zu neu, um dich mit diesem Formular zu bewerben."
+
+#: src/interface/applications/useApply.ts
+msgid "Your application was sent. You'll get a message when it's decided."
+msgstr "Deine Bewerbung wurde gesendet. Du bekommst eine Nachricht, sobald entschieden ist."
+
+#: components/modal/modals/MyApplications.tsx
+msgid "Your application was withdrawn."
+msgstr "Deine Bewerbung wurde zurückgezogen."

@@ -1,0 +1,752 @@
+{
+  "{0, plural, one {# application waiting} other {# applications waiting}}": [
+    "{0, plural, one {# candidature en attente} other {# candidatures en attente}}",
+    "{0, plural, one {# solicitud en espera} other {# solicitudes en espera}}",
+    "{0, plural, one {# заявка ждёт} few {# заявки ждут} many {# заявок ждут} other {# заявки ждут}}",
+    "{0, plural, other {# 份申请待审核}}"
+  ],
+  "{0, plural, one {# question} other {# questions}}": [
+    "{0, plural, one {# question} other {# questions}}",
+    "{0, plural, one {# pregunta} other {# preguntas}}",
+    "{0, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}}",
+    "{0, plural, other {# 个问题}}"
+  ],
+  "{0} of {1} fields": [
+    "{0} champs sur {1}",
+    "{0} de {1} campos",
+    "{0} из {1} полей",
+    "{0} / {1} 个字段"
+  ],
+  "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen.": [
+    "Un message avec le titre du formulaire, sa description et un bouton Postuler. Le publier à nouveau le déplace dans le salon choisi.",
+    "Un mensaje con el título del formulario, su descripción y un botón Solicitar. Publicarlo de nuevo lo mueve al canal elegido.",
+    "Сообщение с названием формы, описанием и кнопкой «Подать заявку». Повторная публикация переносит его в выбранный канал.",
+    "一条包含表单标题、说明和“申请”按钮的消息。再次发布会将其移到所选频道。"
+  ],
+  "Accept this application?": [
+    "Accepter cette candidature ?",
+    "¿Aceptar esta solicitud?",
+    "Принять эту заявку?",
+    "接受此申请？"
+  ],
+  "application status\u0004Accepted": [
+    "Acceptée",
+    "Aceptada",
+    "Принята",
+    "已接受"
+  ],
+  "Accepting gives: {0}": [
+    "Accepter donne : {0}",
+    "Aceptar otorga: {0}",
+    "При принятии выдаются: {0}",
+    "接受后授予：{0}"
+  ],
+  "Account age in days (at least)": [
+    "Âge du compte en jours (au moins)",
+    "Antigüedad de la cuenta en días (mínimo)",
+    "Возраст аккаунта в днях (не меньше)",
+    "账号注册天数（至少）"
+  ],
+  "Account: {0} days old": [
+    "Compte : créé il y a {0} jours",
+    "Cuenta: {0} días de antigüedad",
+    "Аккаунт: {0} дн.",
+    "账号：已注册 {0} 天"
+  ],
+  "Add at least one question.": [
+    "Ajoutez au moins une question.",
+    "Añade al menos una pregunta.",
+    "Добавьте хотя бы один вопрос.",
+    "请至少添加一个问题。"
+  ],
+  "After a refusal, you can apply again after {0} days.": [
+    "Après un refus, vous pouvez postuler à nouveau après {0} jours.",
+    "Tras un rechazo, puedes volver a solicitar después de {0} días.",
+    "После отказа подать заявку снова можно через {0} дн.",
+    "被拒绝后，{0} 天后可再次申请。"
+  ],
+  "All forms": [
+    "Tous les formulaires",
+    "Todos los formularios",
+    "Все формы",
+    "全部表单"
+  ],
+  "An application form can't ask for files.": [
+    "Un formulaire de candidature ne peut pas demander de fichiers.",
+    "Un formulario de solicitud no puede pedir archivos.",
+    "Форма заявки не может запрашивать файлы.",
+    "申请表单不能要求上传文件。"
+  ],
+  "server applications\u0004Application": [
+    "Candidature",
+    "Solicitud",
+    "Заявка",
+    "申请"
+  ],
+  "server applications\u0004Applications": [
+    "Candidatures",
+    "Solicitudes",
+    "Заявки",
+    "申请"
+  ],
+  "Applications are not available on this Zrzur server.": [
+    "Les candidatures ne sont pas disponibles sur ce serveur Zrzur.",
+    "Las solicitudes no están disponibles en este servidor de Zrzur.",
+    "Заявки недоступны на этом сервере Zrzur.",
+    "此 Zrzur 服务器不支持申请功能。"
+  ],
+  "Applications are off in this server.": [
+    "Les candidatures sont désactivées sur ce serveur.",
+    "Las solicitudes están desactivadas en este servidor.",
+    "Заявки на этом сервере выключены.",
+    "此服务器已关闭申请功能。"
+  ],
+  "Applications in this server": [
+    "Candidatures sur ce serveur",
+    "Solicitudes en este servidor",
+    "Заявки на этом сервере",
+    "此服务器的申请"
+  ],
+  "Applications you sent to servers, and what was decided.": [
+    "Les candidatures que vous avez envoyées aux serveurs, et ce qui a été décidé.",
+    "Las solicitudes que enviaste a servidores y lo que se decidió.",
+    "Заявки, которые вы отправили на серверы, и принятые решения.",
+    "你向服务器提交的申请及其结果。"
+  ],
+  "server applications\u0004Apply": [
+    "Postuler",
+    "Solicitar",
+    "Подать заявку",
+    "申请"
+  ],
+  "Besides the server's reviewers, members with these roles decide applications to this form.": [
+    "En plus des évaluateurs du serveur, les membres ayant ces rôles décident des candidatures à ce formulaire.",
+    "Además de los revisores del servidor, los miembros con estos roles deciden las solicitudes de este formulario.",
+    "Помимо проверяющих сервера, заявки по этой форме решают участники с этими ролями.",
+    "除服务器审核员外，拥有这些身份组的成员也可审核此表单的申请。"
+  ],
+  "Bots can't apply.": [
+    "Les bots ne peuvent pas postuler.",
+    "Los bots no pueden presentar solicitudes.",
+    "Боты не могут подавать заявки.",
+    "机器人无法申请。"
+  ],
+  "Button label": [
+    "Texte du bouton",
+    "Texto del botón",
+    "Текст кнопки",
+    "按钮文字"
+  ],
+  "By {0}": [
+    "Par {0}",
+    "Por {0}",
+    "Решение: {0}",
+    "由 {0}"
+  ],
+  "Days as a member (at least)": [
+    "Jours en tant que membre (au moins)",
+    "Días como miembro (mínimo)",
+    "Дней в сервере (не меньше)",
+    "成为成员的天数（至少）"
+  ],
+  "Days before applying again after a refusal": [
+    "Jours avant de postuler à nouveau après un refus",
+    "Días antes de volver a solicitar tras un rechazo",
+    "Дней до повторной заявки после отказа",
+    "被拒绝后再次申请需等待的天数"
+  ],
+  "Delete form": [
+    "Supprimer le formulaire",
+    "Eliminar formulario",
+    "Удалить форму",
+    "删除表单"
+  ],
+  "Delete this form": [
+    "Supprimer ce formulaire",
+    "Eliminar este formulario",
+    "Удалить эту форму",
+    "删除此表单"
+  ],
+  "Delete this form?": [
+    "Supprimer ce formulaire ?",
+    "¿Eliminar este formulario?",
+    "Удалить эту форму?",
+    "删除此表单？"
+  ],
+  "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button.": [
+    "Chaque formulaire a ses questions, les rôles qu'il donne et qui peut postuler. Publiez son panneau dans un salon pour que les membres trouvent le bouton Postuler.",
+    "Cada formulario tiene sus preguntas, los roles que otorga y quién puede solicitar. Publica su panel en un canal para que los miembros encuentren el botón Solicitar.",
+    "У каждой формы свои вопросы, выдаваемые роли и условия подачи. Опубликуйте её панель в канале, чтобы участники нашли кнопку «Подать заявку».",
+    "每个表单都有自己的问题、授予的身份组和申请条件。在频道中发布其面板，成员即可找到“申请”按钮。"
+  ],
+  "Filter applications": [
+    "Filtrer les candidatures",
+    "Filtrar solicitudes",
+    "Фильтр заявок",
+    "筛选申请"
+  ],
+  "Forms": [
+    "Formulaires",
+    "Formularios",
+    "Формы",
+    "表单"
+  ],
+  "Forms members fill in to apply, who reviews them, and the roles given on acceptance.": [
+    "Les formulaires que les membres remplissent pour postuler, qui les examine et les rôles donnés à l'acceptation.",
+    "Formularios que los miembros rellenan para solicitar, quién los revisa y los roles que se otorgan al aceptar.",
+    "Формы для заявок участников, кто их проверяет и какие роли выдаются при принятии.",
+    "成员填写以提交申请的表单、审核者，以及通过后授予的身份组。"
+  ],
+  "Its panel message and every application sent with it are deleted.": [
+    "Son message de panneau et toutes les candidatures envoyées avec lui sont supprimés.",
+    "Se eliminan su mensaje de panel y todas las solicitudes enviadas con él.",
+    "Сообщение-панель и все заявки, отправленные через форму, будут удалены.",
+    "其面板消息及通过它提交的所有申请都将被删除。"
+  ],
+  "Its panel message and every application sent with it are deleted. This can't be undone.": [
+    "Son message de panneau et toutes les candidatures envoyées avec lui sont supprimés. Cette action est irréversible.",
+    "Se eliminan su mensaje de panel y todas las solicitudes enviadas con él. No se puede deshacer.",
+    "Сообщение-панель и все заявки, отправленные через форму, будут удалены. Это нельзя отменить.",
+    "其面板消息及通过它提交的所有申请都将被删除。此操作无法撤销。"
+  ],
+  "Make a form for what people can apply for: staff, a team, a partnership.": [
+    "Créez un formulaire pour ce à quoi on peut postuler : l'équipe de modération, une équipe, un partenariat.",
+    "Crea un formulario para lo que se puede solicitar: el staff, un equipo, una alianza.",
+    "Создайте форму для того, куда можно подать заявку: в команду модераторов, в команду, на партнёрство.",
+    "为可申请的内容创建表单：管理团队、队伍、合作伙伴。"
+  ],
+  "Member for {0} days": [
+    "Membre depuis {0} jours",
+    "Miembro desde hace {0} días",
+    "В сервере {0} дн.",
+    "已成为成员 {0} 天"
+  ],
+  "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles.": [
+    "Les membres remplissent vos formulaires pour postuler, par exemple pour rejoindre la modération. Les évaluateurs acceptent ou refusent, et l'acceptation donne des rôles.",
+    "Los miembros rellenan tus formularios para solicitar, por ejemplo, unirse al staff. Los revisores aceptan o rechazan, y aceptar otorga roles.",
+    "Участники заполняют ваши формы, чтобы подать заявку, например в команду модераторов. Проверяющие принимают или отклоняют, а принятие выдаёт роли.",
+    "成员填写你的表单来提交申请，例如加入管理团队。审核员可接受或拒绝，接受后将授予身份组。"
+  ],
+  "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers.": [
+    "Les membres ayant ces rôles lisent les candidatures et en décident. Les personnes qui peuvent gérer le serveur le peuvent toujours. Un formulaire peut ajouter ses propres évaluateurs.",
+    "Los miembros con estos roles leen y deciden las solicitudes. Quienes pueden gestionar el servidor siempre pueden. Un formulario puede añadir sus propios revisores.",
+    "Участники с этими ролями читают заявки и принимают решения. Те, кто может управлять сервером, могут всегда. Форма может добавить своих проверяющих.",
+    "拥有这些身份组的成员可查看并审核申请。能管理服务器的人始终可以。表单还可以添加自己的审核员。"
+  ],
+  "More roles are given than the server's level allows.": [
+    "Plus de rôles sont donnés que le niveau du serveur ne le permet.",
+    "Se otorgan más roles de los que permite el nivel del servidor.",
+    "Выдаётся больше ролей, чем позволяет уровень сервера.",
+    "授予的身份组超出了服务器等级的上限。"
+  ],
+  "server applications\u0004My applications": [
+    "Mes candidatures",
+    "Mis solicitudes",
+    "Мои заявки",
+    "我的申请"
+  ],
+  "Needs a server at level {0}. Open Wings": [
+    "Nécessite un serveur de niveau {0}. Ouvrir Plumes",
+    "Requiere un servidor de nivel {0}. Abrir Plumas",
+    "Нужен сервер уровня {0}. Открыть Перья",
+    "需要服务器达到 {0} 级。打开羽毛"
+  ],
+  "New applications and every decision are written here.": [
+    "Les nouvelles candidatures et chaque décision sont écrites ici.",
+    "Aquí se registran las nuevas solicitudes y cada decisión.",
+    "Сюда пишутся новые заявки и все решения.",
+    "新申请和每个审核结果都会记录在这里。"
+  ],
+  "New form": [
+    "Nouveau formulaire",
+    "Nuevo formulario",
+    "Новая форма",
+    "新建表单"
+  ],
+  "No · {0}": [
+    "Non · {0}",
+    "No · {0}",
+    "Нет · {0}",
+    "否 · {0}"
+  ],
+  "No answer": [
+    "Pas de réponse",
+    "Sin respuesta",
+    "Нет ответа",
+    "未作答"
+  ],
+  "No applications are waiting": [
+    "Aucune candidature en attente",
+    "No hay solicitudes en espera",
+    "Нет ожидающих заявок",
+    "没有待审核的申请"
+  ],
+  "No applications here": [
+    "Aucune candidature ici",
+    "No hay solicitudes aquí",
+    "Здесь нет заявок",
+    "这里没有申请"
+  ],
+  "No forms yet": [
+    "Aucun formulaire pour l'instant",
+    "Aún no hay formularios",
+    "Форм пока нет",
+    "还没有表单"
+  ],
+  "No log channel": [
+    "Aucun salon de journal",
+    "Sin canal de registro",
+    "Без канала журнала",
+    "无日志频道"
+  ],
+  "Not a member of this server any more": [
+    "N'est plus membre de ce serveur",
+    "Ya no es miembro de este servidor",
+    "Больше не участник этого сервера",
+    "已不再是此服务器的成员"
+  ],
+  "One of the roles can't be used here.": [
+    "L'un des rôles ne peut pas être utilisé ici.",
+    "Uno de los roles no se puede usar aquí.",
+    "Одну из ролей здесь использовать нельзя.",
+    "其中一个身份组无法在此使用。"
+  ],
+  "Only members with one of these roles (optional)": [
+    "Seulement les membres ayant l'un de ces rôles (facultatif)",
+    "Solo miembros con uno de estos roles (opcional)",
+    "Только участники с одной из этих ролей (необязательно)",
+    "仅限拥有以下任一身份组的成员（可选）"
+  ],
+  "Only people who can manage the server change forms.": [
+    "Seules les personnes qui peuvent gérer le serveur modifient les formulaires.",
+    "Solo quienes pueden gestionar el servidor cambian los formularios.",
+    "Менять формы могут только те, кто управляет сервером.",
+    "只有能管理服务器的人可以修改表单。"
+  ],
+  "Only reviewers see these. The applicant never does.": [
+    "Seuls les évaluateurs les voient. Jamais le candidat.",
+    "Solo los revisores ven esto. Quien solicita, nunca.",
+    "Это видят только проверяющие. Заявитель — никогда.",
+    "仅审核员可见，申请人永远看不到。"
+  ],
+  "Only the reviewers of this form do this.": [
+    "Seuls les évaluateurs de ce formulaire peuvent le faire.",
+    "Solo los revisores de este formulario pueden hacerlo.",
+    "Это могут делать только проверяющие этой формы.",
+    "只有此表单的审核员可以执行此操作。"
+  ],
+  "Only this server's reviewers see its applications.": [
+    "Seuls les évaluateurs de ce serveur voient ses candidatures.",
+    "Solo los revisores de este servidor ven sus solicitudes.",
+    "Заявки этого сервера видят только его проверяющие.",
+    "只有此服务器的审核员能查看其申请。"
+  ],
+  "Open for applications": [
+    "Ouvert aux candidatures",
+    "Abierto a solicitudes",
+    "Приём заявок открыт",
+    "开放申请"
+  ],
+  "Panel in #{0}": [
+    "Panneau dans #{0}",
+    "Panel en #{0}",
+    "Панель в #{0}",
+    "面板位于 #{0}"
+  ],
+  "Panel message": [
+    "Message de panneau",
+    "Mensaje de panel",
+    "Сообщение-панель",
+    "面板消息"
+  ],
+  "People who don't meet these see why before they start.": [
+    "Les personnes qui ne remplissent pas ces conditions voient pourquoi avant de commencer.",
+    "Quien no cumpla esto verá el motivo antes de empezar.",
+    "Те, кто не подходит, увидят причину до начала.",
+    "不符合条件的人会在开始前看到原因。"
+  ],
+  "Post again": [
+    "Publier à nouveau",
+    "Publicar de nuevo",
+    "Опубликовать снова",
+    "重新发布"
+  ],
+  "Post panel": [
+    "Publier le panneau",
+    "Publicar panel",
+    "Опубликовать панель",
+    "发布面板"
+  ],
+  "Private notes": [
+    "Notes privées",
+    "Notas privadas",
+    "Личные заметки",
+    "私密备注"
+  ],
+  "server applications\u0004Questions": [
+    "Questions",
+    "Preguntas",
+    "Вопросы",
+    "问题"
+  ],
+  "Refuse this application?": [
+    "Refuser cette candidature ?",
+    "¿Rechazar esta solicitud?",
+    "Отклонить эту заявку?",
+    "拒绝此申请？"
+  ],
+  "application status\u0004Refused": [
+    "Refusée",
+    "Rechazada",
+    "Отклонена",
+    "已拒绝"
+  ],
+  "Review applications": [
+    "Examiner les candidatures",
+    "Revisar solicitudes",
+    "Проверка заявок",
+    "审核申请"
+  ],
+  "Reviewers": [
+    "Évaluateurs",
+    "Revisores",
+    "Проверяющие",
+    "审核员"
+  ],
+  "Reviewers of this form": [
+    "Évaluateurs de ce formulaire",
+    "Revisores de este formulario",
+    "Проверяющие этой формы",
+    "此表单的审核员"
+  ],
+  "Reviewers' votes and private notes come with Level 3.": [
+    "Les votes et notes privées des évaluateurs arrivent au niveau 3.",
+    "Los votos y notas privadas de los revisores llegan con el nivel 3.",
+    "Голоса и личные заметки проверяющих доступны с уровня 3.",
+    "审核员投票和私密备注需要 3 级。"
+  ],
+  "Some text is too long.": [
+    "Un texte est trop long.",
+    "Algún texto es demasiado largo.",
+    "Какой-то текст слишком длинный.",
+    "某些文字过长。"
+  ],
+  "Something in the form isn't right. Check it and try again.": [
+    "Quelque chose ne va pas dans le formulaire. Vérifiez-le et réessayez.",
+    "Algo del formulario no está bien. Revísalo e inténtalo de nuevo.",
+    "В форме что-то не так. Проверьте и попробуйте снова.",
+    "表单有问题，请检查后重试。"
+  ],
+  "Staff application": [
+    "Candidature à la modération",
+    "Solicitud para el staff",
+    "Заявка в команду",
+    "管理团队申请"
+  ],
+  "Text, choices, a checkbox, members, roles or channels. Drag to reorder.": [
+    "Texte, choix, case à cocher, membres, rôles ou salons. Glissez pour réorganiser.",
+    "Texto, opciones, una casilla, miembros, roles o canales. Arrastra para reordenar.",
+    "Текст, варианты, флажок, участники, роли или каналы. Перетащите, чтобы изменить порядок.",
+    "文字、选项、复选框、成员、身份组或频道。拖动以重新排序。"
+  ],
+  "That channel is not in this server.": [
+    "Ce salon n'est pas sur ce serveur.",
+    "Ese canal no está en este servidor.",
+    "Этого канала нет на этом сервере.",
+    "该频道不在此服务器中。"
+  ],
+  "That's more than a form allows.": [
+    "C'est plus que ce qu'un formulaire permet.",
+    "Eso es más de lo que permite un formulario.",
+    "Это больше, чем допускает форма.",
+    "超出了表单允许的上限。"
+  ],
+  "The applicant gets a message with your reason, and must wait before applying again.": [
+    "Le candidat reçoit un message avec votre motif et doit attendre avant de postuler à nouveau.",
+    "Quien solicitó recibe un mensaje con tu motivo y debe esperar antes de volver a solicitar.",
+    "Заявитель получит сообщение с вашей причиной и должен будет подождать перед новой заявкой.",
+    "申请人会收到附有你理由的消息，并需等待一段时间才能再次申请。"
+  ],
+  "The applicant is not in the server any more.": [
+    "Le candidat n'est plus sur le serveur.",
+    "Quien solicitó ya no está en el servidor.",
+    "Заявителя больше нет на сервере.",
+    "申请人已不在此服务器中。"
+  ],
+  "The applications could not be loaded.": [
+    "Les candidatures n'ont pas pu être chargées.",
+    "No se pudieron cargar las solicitudes.",
+    "Не удалось загрузить заявки.",
+    "无法加载申请。"
+  ],
+  "The description is at most 1000 characters.": [
+    "La description fait au plus 1000 caractères.",
+    "La descripción tiene como máximo 1000 caracteres.",
+    "Описание — не больше 1000 символов.",
+    "说明最多 1000 个字符。"
+  ],
+  "The panel was posted.": [
+    "Le panneau a été publié.",
+    "Se publicó el panel.",
+    "Панель опубликована.",
+    "面板已发布。"
+  ],
+  "The questions you add show here.": [
+    "Les questions que vous ajoutez s'affichent ici.",
+    "Las preguntas que añadas aparecen aquí.",
+    "Здесь появятся добавленные вами вопросы.",
+    "你添加的问题会显示在这里。"
+  ],
+  "The roles of the form are given and the applicant gets a message.": [
+    "Les rôles du formulaire sont donnés et le candidat reçoit un message.",
+    "Se otorgan los roles del formulario y quien solicitó recibe un mensaje.",
+    "Выдаются роли формы, и заявитель получает сообщение.",
+    "将授予表单的身份组，申请人会收到消息。"
+  ],
+  "The title is at most 64 characters.": [
+    "Le titre fait au plus 64 caractères.",
+    "El título tiene como máximo 64 caracteres.",
+    "Название — не больше 64 символов.",
+    "标题最多 64 个字符。"
+  ],
+  "These roles are given at once, and the applicant gets a message.": [
+    "Ces rôles sont donnés immédiatement et le candidat reçoit un message.",
+    "Estos roles se otorgan al instante y quien solicitó recibe un mensaje.",
+    "Эти роли выдаются сразу, и заявитель получает сообщение.",
+    "这些身份组会立即授予，申请人会收到消息。"
+  ],
+  "This application changed meanwhile. Reload and try again.": [
+    "Cette candidature a changé entre-temps. Rechargez et réessayez.",
+    "Esta solicitud cambió mientras tanto. Recarga e inténtalo de nuevo.",
+    "Заявка тем временем изменилась. Обновите и попробуйте снова.",
+    "此申请已发生变化。请刷新后重试。"
+  ],
+  "This application could not be loaded.": [
+    "Cette candidature n'a pas pu être chargée.",
+    "No se pudo cargar esta solicitud.",
+    "Не удалось загрузить эту заявку.",
+    "无法加载此申请。"
+  ],
+  "This application was already decided or withdrawn.": [
+    "Cette candidature a déjà été décidée ou retirée.",
+    "Esta solicitud ya se decidió o se retiró.",
+    "По этой заявке уже есть решение, или её отозвали.",
+    "此申请已被审核或撤回。"
+  ],
+  "This form has more questions than the server's level allows.": [
+    "Ce formulaire a plus de questions que le niveau du serveur ne le permet.",
+    "Este formulario tiene más preguntas de las que permite el nivel del servidor.",
+    "В этой форме больше вопросов, чем позволяет уровень сервера.",
+    "此表单的问题数超出了服务器等级的上限。"
+  ],
+  "This form has too many applications waiting. Try again later.": [
+    "Ce formulaire a trop de candidatures en attente. Réessayez plus tard.",
+    "Este formulario tiene demasiadas solicitudes en espera. Inténtalo más tarde.",
+    "По этой форме ждёт слишком много заявок. Попробуйте позже.",
+    "此表单待审核的申请过多。请稍后再试。"
+  ],
+  "This form is closed for now.": [
+    "Ce formulaire est fermé pour le moment.",
+    "Este formulario está cerrado por ahora.",
+    "Эта форма сейчас закрыта.",
+    "此表单暂时关闭。"
+  ],
+  "This form is not there any more.": [
+    "Ce formulaire n'existe plus.",
+    "Este formulario ya no existe.",
+    "Этой формы больше нет.",
+    "此表单已不存在。"
+  ],
+  "This form is only for members with certain roles.": [
+    "Ce formulaire est réservé aux membres ayant certains rôles.",
+    "Este formulario es solo para miembros con ciertos roles.",
+    "Эта форма только для участников с определёнными ролями.",
+    "此表单仅限拥有特定身份组的成员。"
+  ],
+  "This needs Wings Level {0} on this server.": [
+    "Cela nécessite le niveau de Plumes {0} sur ce serveur.",
+    "Esto requiere el nivel de Plumas {0} en este servidor.",
+    "Для этого серверу нужен уровень Перьев {0}.",
+    "此服务器需要达到羽毛等级 {0} 才能使用此功能。"
+  ],
+  "This server has no open forms right now.": [
+    "Ce serveur n'a aucun formulaire ouvert pour le moment.",
+    "Este servidor no tiene formularios abiertos ahora.",
+    "Сейчас на этом сервере нет открытых форм.",
+    "此服务器目前没有开放的表单。"
+  ],
+  "This server has no roles yet.": [
+    "Ce serveur n'a pas encore de rôles.",
+    "Este servidor aún no tiene roles.",
+    "На этом сервере пока нет ролей.",
+    "此服务器还没有身份组。"
+  ],
+  "Untitled form": [
+    "Formulaire sans titre",
+    "Formulario sin título",
+    "Форма без названия",
+    "未命名表单"
+  ],
+  "Untitled question": [
+    "Question sans titre",
+    "Pregunta sin título",
+    "Вопрос без названия",
+    "未命名问题"
+  ],
+  "application status\u0004Waiting": [
+    "En attente",
+    "En espera",
+    "Ждёт",
+    "待审核"
+  ],
+  "Waiting applications at most": [
+    "Candidatures en attente au maximum",
+    "Máximo de solicitudes en espera",
+    "Максимум ожидающих заявок",
+    "最多待审核申请数"
+  ],
+  "What do you want to apply for?": [
+    "À quoi voulez-vous postuler ?",
+    "¿Qué quieres solicitar?",
+    "Куда вы хотите подать заявку?",
+    "你想申请什么？"
+  ],
+  "What this is for and what you expect.": [
+    "À quoi cela sert et ce que vous attendez.",
+    "Para qué es y qué esperas.",
+    "Для чего это и чего вы ожидаете.",
+    "用途以及你的期望。"
+  ],
+  "When accepted": [
+    "En cas d'acceptation",
+    "Al aceptar",
+    "При принятии",
+    "通过后"
+  ],
+  "When closed, nobody can apply with this form.": [
+    "Fermé, personne ne peut postuler avec ce formulaire.",
+    "Si está cerrado, nadie puede solicitar con este formulario.",
+    "Когда форма закрыта, никто не может подать по ней заявку.",
+    "关闭后，任何人都无法通过此表单申请。"
+  ],
+  "When members apply with one of the server's forms, their applications show up here.": [
+    "Quand des membres postulent avec l'un des formulaires du serveur, leurs candidatures s'affichent ici.",
+    "Cuando los miembros solicitan con uno de los formularios del servidor, sus solicitudes aparecen aquí.",
+    "Когда участники подают заявки по формам сервера, они появляются здесь.",
+    "成员通过服务器表单提交申请后，申请会显示在这里。"
+  ],
+  "Who can apply": [
+    "Qui peut postuler",
+    "Quién puede solicitar",
+    "Кто может подать заявку",
+    "谁可以申请"
+  ],
+  "application status\u0004Withdrawn": [
+    "Retirée",
+    "Retirada",
+    "Отозвана",
+    "已撤回"
+  ],
+  "Write a private note": [
+    "Écrire une note privée",
+    "Escribe una nota privada",
+    "Напишите личную заметку",
+    "写一条私密备注"
+  ],
+  "Yes · {0}": [
+    "Oui · {0}",
+    "Sí · {0}",
+    "Да · {0}",
+    "是 · {0}"
+  ],
+  "Yes {0} · No {1}": [
+    "Oui {0} · Non {1}",
+    "Sí {0} · No {1}",
+    "Да {0} · Нет {1}",
+    "是 {0} · 否 {1}"
+  ],
+  "You already have an application waiting with this form.": [
+    "Vous avez déjà une candidature en attente avec ce formulaire.",
+    "Ya tienes una solicitud en espera con este formulario.",
+    "У вас уже есть ожидающая заявка по этой форме.",
+    "你已有一份通过此表单提交的待审核申请。"
+  ],
+  "You can apply with this form again on {date}.": [
+    "Vous pourrez postuler à nouveau avec ce formulaire le {date}.",
+    "Podrás volver a solicitar con este formulario el {date}.",
+    "Подать заявку по этой форме снова можно {date}.",
+    "你可以在 {date} 再次通过此表单申请。"
+  ],
+  "You can't apply while you are timed out.": [
+    "Vous ne pouvez pas postuler pendant une exclusion temporaire.",
+    "No puedes solicitar mientras estás aislado temporalmente.",
+    "Нельзя подать заявку, пока вы в тайм-ауте.",
+    "禁言期间无法申请。"
+  ],
+  "You can't apply with this form again yet.": [
+    "Vous ne pouvez pas encore postuler à nouveau avec ce formulaire.",
+    "Aún no puedes volver a solicitar con este formulario.",
+    "Пока нельзя снова подать заявку по этой форме.",
+    "你暂时还不能再次通过此表单申请。"
+  ],
+  "You can't apply with this form.": [
+    "Vous ne pouvez pas postuler avec ce formulaire.",
+    "No puedes solicitar con este formulario.",
+    "Вы не можете подать заявку по этой форме.",
+    "你无法通过此表单申请。"
+  ],
+  "You can't decide your own application.": [
+    "Vous ne pouvez pas décider de votre propre candidature.",
+    "No puedes decidir tu propia solicitud.",
+    "Нельзя решать по своей собственной заявке.",
+    "你不能审核自己的申请。"
+  ],
+  "You have been a member for at least {0} days.": [
+    "Vous êtes membre depuis au moins {0} jours.",
+    "Eres miembro desde hace al menos {0} días.",
+    "Вы в сервере не меньше {0} дн.",
+    "你已成为成员至少 {0} 天。"
+  ],
+  "You have one of these roles: {roles}": [
+    "Vous avez l'un de ces rôles : {roles}",
+    "Tienes uno de estos roles: {roles}",
+    "У вас есть одна из ролей: {roles}",
+    "你拥有以下任一身份组：{roles}"
+  ],
+  "You haven't been in this server long enough to apply.": [
+    "Vous n'êtes pas sur ce serveur depuis assez longtemps pour postuler.",
+    "Aún no llevas suficiente tiempo en este servidor para solicitar.",
+    "Вы недостаточно долго на этом сервере, чтобы подать заявку.",
+    "你加入此服务器的时间还不够，无法申请。"
+  ],
+  "You haven't sent any applications yet.": [
+    "Vous n'avez encore envoyé aucune candidature.",
+    "Aún no has enviado ninguna solicitud.",
+    "Вы ещё не отправляли заявок.",
+    "你还没有提交任何申请。"
+  ],
+  "Your account is at least {0} days old.": [
+    "Votre compte a au moins {0} jours.",
+    "Tu cuenta tiene al menos {0} días.",
+    "Вашему аккаунту не меньше {0} дн.",
+    "你的账号已注册至少 {0} 天。"
+  ],
+  "Your account is too new to apply with this form.": [
+    "Votre compte est trop récent pour postuler avec ce formulaire.",
+    "Tu cuenta es demasiado nueva para solicitar con este formulario.",
+    "Ваш аккаунт слишком новый, чтобы подать заявку по этой форме.",
+    "你的账号注册时间太短，无法通过此表单申请。"
+  ],
+  "Your application was sent. You'll get a message when it's decided.": [
+    "Votre candidature a été envoyée. Vous recevrez un message quand elle sera décidée.",
+    "Tu solicitud se envió. Recibirás un mensaje cuando se decida.",
+    "Заявка отправлена. Вы получите сообщение, когда по ней примут решение.",
+    "你的申请已提交。审核结果出来后你会收到消息。"
+  ],
+  "Your application was withdrawn.": [
+    "Votre candidature a été retirée.",
+    "Tu solicitud se retiró.",
+    "Ваша заявка отозвана.",
+    "你的申请已撤回。"
+  ]
+}
