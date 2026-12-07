@@ -1448,7 +1448,19 @@ for (const name of readdirSync("scripts/i18n").sort()) {
   Object.assign(deFixes, JSON.parse(readFileSync(`scripts/i18n/${name}`, "utf8")));
 }
 
-const translations = { ar: { ...ar, ...arFixes }, de: { ...de, ...deFixes } };
+// English wording that differs from the message id, so the id can stay
+// (the currency reads "Feathers" while ids still say "Wings")
+const enFixes = {};
+for (const name of readdirSync("scripts/i18n").sort()) {
+  if (!/^en-fixes-\d+\.json$/.test(name)) continue;
+  Object.assign(enFixes, JSON.parse(readFileSync(`scripts/i18n/${name}`, "utf8")));
+}
+
+const translations = {
+  en: enFixes,
+  ar: { ...ar, ...arFixes },
+  de: { ...de, ...deFixes },
+};
 
 // a string with a context (msgctxt) is keyed "context::text" in the maps,
 // so one English word can have its own translation in one place

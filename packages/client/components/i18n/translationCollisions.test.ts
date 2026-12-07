@@ -50,9 +50,15 @@ function catalog(lang: "ar" | "de") {
 
 describe("translation files", () => {
   // more-*.json give the same English keys in French, Spanish, Russian and
-  // Chinese (scripts/more-languages.mjs): they are not Arabic or German meanings
+  // Chinese (scripts/more-languages.mjs), and en-fixes-*.json give the English
+  // wording of an id: neither are Arabic or German meanings
   const files = readdirSync(dir)
-    .filter((file) => file.endsWith(".json") && !file.startsWith("more-"))
+    .filter(
+      (file) =>
+        file.endsWith(".json") &&
+        !file.startsWith("more-") &&
+        !file.startsWith("en-fixes-"),
+    )
     .sort();
   const checked = files.filter((file) => dated(file) >= FIRST_CHECKED);
 
