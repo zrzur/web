@@ -253,7 +253,7 @@ export function Avatar(props: Props) {
           cx={statusDot().cx}
           cy={statusDot().cx}
           r={statusDot().r + statusDot().gap}
-          fill="var(--avatar-status-ring, var(--z-bg-sidebar, #0E0F17))"
+          fill="var(--avatar-status-ring, var(--z-bg-sidebar, #11121C))"
         />
         <g
           transform={`translate(32 32) scale(${statusDot().scale}) translate(-32 -32)`}

@@ -107,7 +107,7 @@ export const CheckboxTrack = styled("span", {
     flexShrink: 0,
     border:
       "1px solid var(--z-field-border-hover, color-mix(in srgb, var(--z-fg-primary) 12%, transparent))",
-    background: "var(--z-field-bg, var(--z-bg-input, #0A0B12))",
+    background: "var(--z-field-bg, var(--z-bg-input, #0D0E17))",
     boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
     transition:
       "background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease",

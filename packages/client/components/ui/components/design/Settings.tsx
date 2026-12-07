@@ -407,7 +407,7 @@ const Row = styled("div", {
       background: "var(--z-nav-hover)",
     },
     "&[data-clickable='true']:active": {
-      background: "var(--z-nav-selected)",
+      background: "var(--z-box-selected, var(--z-nav-selected))",
     },
     "&:focus-visible": {
       outline: "none",

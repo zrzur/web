@@ -4,13 +4,13 @@ import { pwaThemeColour } from "./pwaThemeColour";
 
 describe("pwaThemeColour", () => {
   const props = {
-    "--z-bg-frame": "#07080D",
+    "--z-bg-frame": "#0A0B12",
     "--md-sys-color-primary-container": "#5A1030",
     "--md-sys-color-surface-container-high": "#2A2B33",
   };
 
   it("is the frame colour, the one under the status bar", () => {
-    expect(pwaThemeColour(props, false)).toBe("#07080D");
+    expect(pwaThemeColour(props, false)).toBe("#0A0B12");
   });
 
   it("follows the theme's frame colour", () => {
@@ -24,7 +24,7 @@ describe("pwaThemeColour", () => {
   });
 
   it("falls back to the default dark frame", () => {
-    expect(pwaThemeColour({}, false)).toBe("#07080D");
-    expect(pwaThemeColour({}, true)).toBe("#07080D");
+    expect(pwaThemeColour({}, false)).toBe("#0A0B12");
+    expect(pwaThemeColour({}, true)).toBe("#0A0B12");
   });
 });

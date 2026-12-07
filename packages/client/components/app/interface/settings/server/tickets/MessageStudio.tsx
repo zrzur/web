@@ -1641,7 +1641,7 @@ const MessageFrame = styled("div", {
     gap: "12px",
     padding: "16px",
     borderRadius: "var(--z-box-radius, 12px)",
-    background: "var(--z-bg-app, #07080D)",
+    background: "var(--z-bg-app, #0A0B12)",
     border: "1px solid var(--z-border-subtle)",
   },
 });
@@ -1874,12 +1874,12 @@ const StyleChip = styled("button", {
     fontWeight: 600,
     cursor: "pointer",
     "&[data-tone=Primary]": { background: "var(--z-accent, #E0195F)" },
-    "&[data-tone=Secondary]": { background: "var(--z-bg-raised, #151622)" },
+    "&[data-tone=Secondary]": { background: "var(--z-bg-raised, #191B2A)" },
     "&[data-tone=Success]": { background: "#55DCC8", color: "#0D0E16" },
     "&[data-tone=Danger]": { background: "var(--z-danger, #D92D2D)" },
     "&[aria-checked=true]": {
       borderColor: "var(--z-fg-primary)",
-      boxShadow: "0 0 0 2px var(--z-bg-app, #07080D) inset",
+      boxShadow: "0 0 0 2px var(--z-bg-app, #0A0B12) inset",
     },
     _phone: { height: "40px" },
   },

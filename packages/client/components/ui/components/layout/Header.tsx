@@ -83,7 +83,7 @@ export const Header = styled("div", {
           pointerEvents: "none",
           // the picture shows at about 85%; the row under the name fades in
           background:
-            "linear-gradient(180deg, color-mix(in srgb, var(--z-bg-nav, #0E0F17) 15%, transparent) 0%, color-mix(in srgb, var(--z-bg-nav, #0E0F17) 15%, transparent) 45%, color-mix(in srgb, var(--z-bg-nav, #0E0F17) 70%, transparent) 78%, var(--z-bg-nav, #0E0F17) 100%)",
+            "linear-gradient(180deg, color-mix(in srgb, var(--z-bg-nav, #11121C) 15%, transparent) 0%, color-mix(in srgb, var(--z-bg-nav, #11121C) 15%, transparent) 45%, color-mix(in srgb, var(--z-bg-nav, #11121C) 70%, transparent) 78%, var(--z-bg-nav, #11121C) 100%)",
         },
         "& > *": {
           position: "relative",

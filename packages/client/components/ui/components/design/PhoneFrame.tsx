@@ -96,7 +96,7 @@ const Ghost = styled("div", {
     flexDirection: "column",
     paddingTop: "var(--z-safe-top, 0px)",
     paddingBottom: "var(--z-safe-bottom, 0px)",
-    background: "var(--z-bg-frame, #07080D)",
+    background: "var(--z-bg-frame, #0A0B12)",
     "& i": { display: "block", flex: "none", background: QUIET },
     "& i[data-line]": { height: "14px", borderRadius: "7px" },
     "& i[data-round]": { width: "44px", height: "44px", borderRadius: "50%" },
