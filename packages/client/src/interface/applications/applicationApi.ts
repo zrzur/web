@@ -9,10 +9,10 @@ import { cleanForm } from "../../../components/app/interface/settings/server/tic
 /**
  * Zrzur Applications: the types and routes of proposal 0011 (workspace
  * `docs/proposals/0011-applications.md`), as the server answers them
- * (`routes/servers/applications.rs`). The SDK does not know them yet, so the
- * routes go through `client.api.raw` and the gateway events through
- * `client.events.on("event")`. Nothing here decides anything: the server
- * checks every route and every right.
+ * (`/servers/{id}/member_applications/...`, `/users/@me/applications`).
+ * The SDK does not know them yet, so the routes go through `client.api.raw`
+ * and the gateway events through `client.events.on("event")`. Nothing here
+ * decides anything: the server checks every route and every right.
  *
  * The questions of a form are a ticket form (`Modal`, custom id `za:form`):
  * the same fields, editor and filling-in as a ticket's form.
@@ -360,7 +360,9 @@ export function applicationApi(client: Client) {
     path: string,
     body?: unknown,
   ) => client.api.raw<T>(method, path, body);
-  const base = (server: string) => `/servers/${id(server)}/applications`;
+  // `member_applications`: `/servers/{id}/applications` is the bot
+  // platform's installed apps (`serverAppsApi`), a different feature
+  const base = (server: string) => `/servers/${id(server)}/member_applications`;
   const form = (server: string, f: string) => `${base(server)}/forms/${id(f)}`;
   const one = (server: string, a: string) => `${base(server)}/${id(a)}`;
 

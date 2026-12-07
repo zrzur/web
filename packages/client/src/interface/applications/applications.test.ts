@@ -5,10 +5,13 @@ import {
   isApplicationAction,
 } from "../../../components/app/interface/channels/text/interactions/applicationActions";
 
+import { serverAppsApi } from "../../../components/app/interface/settings/server/apps/api";
+
 import { limitOf, perkLocked, perksOf } from "../perks/serverPerks";
 
 import {
   FORM_ID,
+  applicationApi,
   applicationOf,
   formBody,
   formListOf,
@@ -227,5 +230,76 @@ describe("perks", () => {
     expect(perkLocked(top, "application_votes")).toBe(false);
     // unknown: the server decides
     expect(perkLocked(perksOf(undefined), "application_votes")).toBe(false);
+  });
+});
+
+describe("routes", () => {
+  /** A client that records `METHOD path` and answers nothing */
+  const recording = () => {
+    const calls: string[] = [];
+    const record = (method: string) => (path: string) => {
+      calls.push(`${method} ${path}`);
+      return Promise.resolve(undefined);
+    };
+    const client = {
+      api: {
+        raw: (method: string, path: string) => record(method)(path),
+        get: record("get"),
+        delete: record("delete"),
+        put: record("put"),
+      },
+    };
+    return { calls, client: client as never };
+  };
+
+  it("sends server applications to /member_applications", async () => {
+    const { calls, client } = recording();
+    const api = applicationApi(client);
+    await api.forms("S").catch(() => {});
+    await api.createForm("S", {} as never).catch(() => {});
+    await api.editForm("S", "F", {}).catch(() => {});
+    await api.deleteForm("S", "F");
+    await api.postPanel("S", "F", "C").catch(() => {});
+    await api.apply("S", "F", []).catch(() => {});
+    await api.list("S", { status: "Pending" }).catch(() => {});
+    await api.get("S", "A").catch(() => {});
+    await api.vote("S", "A", "Yes").catch(() => {});
+    await api.note("S", "A", "n").catch(() => {});
+    await api.accept("S", "A").catch(() => {});
+    await api.refuse("S", "A").catch(() => {});
+    await api.withdraw("S", "A");
+    await api.mine().catch(() => {});
+    expect(calls).toEqual([
+      "get /servers/S/member_applications/forms",
+      "post /servers/S/member_applications/forms",
+      "patch /servers/S/member_applications/forms/F",
+      "delete /servers/S/member_applications/forms/F",
+      "post /servers/S/member_applications/forms/F/panel",
+      "post /servers/S/member_applications/forms/F/apply",
+      "get /servers/S/member_applications?status=Pending",
+      "get /servers/S/member_applications/A",
+      "post /servers/S/member_applications/A/vote",
+      "post /servers/S/member_applications/A/notes",
+      "post /servers/S/member_applications/A/accept",
+      "post /servers/S/member_applications/A/refuse",
+      "delete /servers/S/member_applications/A",
+      "get /users/@me/applications",
+    ]);
+  });
+
+  it("leaves the bot platform's installed apps on /applications", async () => {
+    const { calls, client } = recording();
+    await serverAppsApi.installed(client, "S").catch(() => {});
+    await serverAppsApi.remove(client, "S", "B");
+    await serverAppsApi.commands(client, "S", "B").catch(() => {});
+    await serverAppsApi.rules(client, "S", "B").catch(() => {});
+    await serverAppsApi.saveRules(client, "S", "B", undefined, []);
+    expect(calls).toEqual([
+      "get /servers/S/applications",
+      "delete /servers/S/applications/B",
+      "get /servers/S/applications/B/commands",
+      "get /servers/S/applications/B/permissions",
+      "put /servers/S/applications/B/permissions",
+    ]);
   });
 });
