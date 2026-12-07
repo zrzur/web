@@ -167,6 +167,8 @@ interface FieldPreset {
    * sits beside the card instead, clear of password manager suggestions
    */
   hint?: JSX.Element;
+  /** On the label's row, at its far end (the "Forgot password?" link) */
+  labelAside?: JSX.Element;
 }
 
 const HintAnchor = styled("div", {
@@ -195,13 +197,13 @@ const HintCard = styled("div", {
     lineHeight: "20px",
     animation: "authHintIn 160ms cubic-bezier(0.2, 0, 0, 1)",
 
-    // room beside a 600 px card for the note (300 px) and the gaps
+    // room beside a 480 px card for the note (300 px) and the gaps
     "@media (min-width: 1440px)": {
       position: "absolute",
       zIndex: 5,
       top: 0,
       // past the card's own padding, then a gap
-      insetInlineStart: "calc(100% + 48px + 16px)",
+      insetInlineStart: "calc(100% + 40px + 16px)",
       width: "300px",
       marginBlockStart: 0,
       background: "var(--z-popover-bg, var(--z-bg-raised))",
@@ -322,6 +324,7 @@ export function Fields(props: FieldProps) {
             autocomplete={preset.autocomplete ?? config.autocomplete}
             name={preset.field}
             label={name()}
+            labelAside={preset.labelAside}
             placeholder={placeholder()}
             disabled={preset.disabled}
             value={preset.value}

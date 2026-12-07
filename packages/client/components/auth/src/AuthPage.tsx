@@ -181,14 +181,14 @@ const PhoneLogo = styled("div", {
   },
 });
 
-/** The card's column: about 600 px, the whole width on phones */
+/** The card's column: 480 px, the whole width on phones */
 const FlowStack = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
     width: "100%",
-    maxWidth: "600px",
+    maxWidth: "480px",
     margin: "auto 0",
   },
 });

@@ -23,6 +23,7 @@ import {
   AuthButton,
   FlowActions,
   FlowHelpRow,
+  FlowLabelLink,
   FlowLinks,
   FlowText,
   FlowTitle,
@@ -214,15 +215,20 @@ export default function FlowLogin() {
               <Fields
                 fields={[
                   { field: "email", autocomplete: "username" },
-                  "password",
+                  {
+                    field: "password",
+                    // where it is looked for: beside the field it is about
+                    labelAside: (
+                      <FlowLabelLink href="/login/reset">
+                        <Trans>Forgot password?</Trans>
+                      </FlowLabelLink>
+                    ),
+                  },
                 ]}
               />
               <FlowHelpRow role="navigation" aria-label={t`Account help`}>
                 <A href="/login/resend">
                   <Trans>Resend verification</Trans>
-                </A>
-                <A href="/login/reset">
-                  <Trans>Forgot password?</Trans>
                 </A>
               </FlowHelpRow>
             </Form>

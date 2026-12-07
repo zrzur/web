@@ -10,11 +10,12 @@ import { Icon } from "@revolt/ui/icons/Icon";
 /**
  * Card that holds every logged-out flow, so login, sign-up, reset, verify
  * and the code step share one width, padding, type scale and action layout
- * (owner reference, 2026-12-07: the form in a box, about 600 px wide).
+ * (owner reference, 2026-12-07: the form in a box; then 480 px wide with
+ * 52 px controls, so it belongs with the app's own 44 px fields).
  *
  * The card's surface is one step lighter than the page, with the shared
  * box hairline and a soft light along its top edge. Inside it the fields
- * and the primary button grow to 64 px. Phones keep the card at full width
+ * and the primary button are 52 px. Phones keep the card at full width
  * with less padding; very narrow screens drop the frame, so the page itself
  * is the surface and every pixel goes to the form.
  */
@@ -26,10 +27,11 @@ export const FlowBase = styled("div", {
     flexDirection: "column",
     gap: "32px",
     width: "100%",
-    padding: "48px",
+    padding: "40px",
     color: "var(--z-fg-primary)",
     background: "var(--z-card-solid, var(--z-bg-sidebar))",
-    border: "1px solid var(--z-border-soft)",
+    // the hairline every box has
+    border: "1px solid var(--z-card-border, var(--z-border-soft))",
     borderRadius: "var(--z-radius-lg, 16px)",
     // the shared box lift: an inset light line and a soft shadow below
     boxShadow: "var(--z-card-lift)",
@@ -51,7 +53,7 @@ export const FlowBase = styled("div", {
       pointerEvents: "none",
     },
 
-    // fields: 64 px, radius 12, label above, filled surface
+    // fields: 52 px, radius 12, label above, filled surface
     "& .z-auth-form": { gap: "24px" },
     "& .z-text-field": { gap: "10px" },
     "& .z-text-field label": {
@@ -59,14 +61,14 @@ export const FlowBase = styled("div", {
       lineHeight: "20px",
     },
     "& .z-text-field [data-invalid]": {
-      minHeight: "64px",
-      paddingInline: "20px",
+      minHeight: "52px",
+      paddingInline: "16px",
       borderRadius: "12px",
     },
     "& .z-text-field input": {
       fontSize: "16px",
       lineHeight: "24px",
-      paddingBlock: "19px",
+      paddingBlock: "13px",
       // an address typed in Arabic keeps its order (an "@" or a full stop
       // at the end stays at the end): the text takes its direction from its
       // own first letter, and still sits at the right, under its label
@@ -90,11 +92,11 @@ export const FlowBase = styled("div", {
 
     // the primary action: as tall as the fields
     "& .z-auth-button > button": {
-      height: "64px",
+      height: "52px",
       borderRadius: "12px",
       fontSize: "16px",
     },
-    "& [data-back]": { minHeight: "64px", borderRadius: "12px" },
+    "& [data-back]": { minHeight: "52px", borderRadius: "12px" },
 
     // phones: full width, smaller padding, 56 px controls
     "@media (max-width: 640px)": {
@@ -296,6 +298,21 @@ export const FlowLinks = styled("nav", {
   },
 });
 
+/** One style for every small help link of the flows (13 px, link colour) */
+const helpLink = {
+  color: "var(--z-link)",
+  fontSize: "13px",
+  lineHeight: "20px",
+  fontWeight: 500,
+  textDecoration: "none",
+  _phone: { minHeight: "44px" },
+  _hover: { textDecoration: "underline" },
+  _focusVisible: {
+    outline: "2px solid var(--z-focus)",
+    outlineOffset: "2px",
+  },
+} as const;
+
 /**
  * Two small links on one row right under a form's fields, at its two ends
  * (resend the email, forgot password): help that is there without a list
@@ -307,27 +324,33 @@ export const FlowHelpRow = styled("div", {
     flexWrap: "wrap",
     justifyContent: "space-between",
     gap: "4px 16px",
-    marginBlockStart: "-4px",
+    marginBlockStart: "-8px",
 
     "& a": {
       display: "inline-flex",
       alignItems: "center",
       minHeight: "24px",
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-fg-secondary)",
-      fontSize: "13px",
-      lineHeight: "20px",
-      fontWeight: 500,
-      textDecoration: "none",
-      _phone: { minHeight: "44px" },
-      _hover: { color: "var(--z-fg-primary)", textDecoration: "underline" },
-      _focusVisible: {
-        outline: "2px solid var(--z-focus)",
-        outlineOffset: "2px",
-      },
+      ...helpLink,
     },
-    // the way back into an account, the one people look for, comes last
-    "& a:last-child": { color: "var(--z-link)" },
+  },
+});
+
+/**
+ * A small link on a field's label row ("Forgot password?"), in the same
+ * style as the help row's links
+ */
+export const FlowLabelLink = styled(A, {
+  base: {
+    ...helpLink,
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: "24px",
+    borderRadius: "var(--z-radius-xs, 4px)",
+    flexShrink: 0,
+    // phones: still a 44 px target, without making the label's row taller
+    // than the other fields' rows
+    _phone: { minHeight: "44px", marginBlock: "-12px" },
   },
 });
 

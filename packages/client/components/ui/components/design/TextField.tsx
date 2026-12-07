@@ -19,6 +19,8 @@ type Props = JSX.HTMLAttributes<HTMLInputElement> & {
   required?: boolean;
   name?: string;
   label?: string;
+  /** Something small on the label's row, at its far end (a "Forgot password?" link) */
+  labelAside?: JSX.Element;
   autosize?: boolean;
   disabled?: boolean;
   rows?: number;
@@ -99,6 +101,7 @@ export function TextField(rawProps: Props) {
   const props = mergeProps({ variant: "outlined" as const }, rawProps);
   const [local, rest] = splitProps(props, [
     "label",
+    "labelAside",
     "helper",
     "error",
     "helper-on-focus",
@@ -148,6 +151,7 @@ export function TextField(rawProps: Props) {
       <Show when={local.label || (local.counter && rest.maxlength)}>
         <LabelRow>
           <Label for={fieldId()}>{local.label}</Label>
+          {local.labelAside}
           <Show when={local.counter && rest.maxlength}>
             <Counter
               aria-hidden="true"
