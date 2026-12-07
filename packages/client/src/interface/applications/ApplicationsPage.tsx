@@ -62,7 +62,9 @@ import {
   pendingCount,
   recount,
   replaced,
+  retryForms,
   serverFormList,
+  serverFormsState,
 } from "./store";
 
 /** Applications loaded per page (the server's page may be shorter) */
@@ -156,6 +158,8 @@ function Review(props: { server: Server; focus?: string }) {
   const formOf = (id: string): ApplicationForm | undefined =>
     formList().forms.find((form) => form._id === id);
   const reviewer = () => isReviewer(formList());
+  /** Until the forms are in, whether the reader reviews here is unknown */
+  const formsState = () => serverFormsState(client(), props.server.id);
   const waiting = () => pendingCount(client(), props.server.id) ?? 0;
 
   const [tab, setTab] = createSignal<Tab>("Pending");
@@ -354,6 +358,29 @@ function Review(props: { server: Server; focus?: string }) {
       </Show>
       <Body>
         <Switch>
+          <Match when={formsState() === "loading"}>
+            <Rows
+              aria-busy="true"
+              aria-label={t`Loading`}
+              data-testid="applications-loading"
+            >
+              <For each={[0, 1, 2]}>{() => <SkeletonRow />}</For>
+            </Rows>
+          </Match>
+          <Match when={formsState() === "failed"}>
+            <Problem role="alert" data-testid="applications-error">
+              <strong>
+                <Trans>The applications could not be loaded.</Trans>
+              </strong>
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => retryForms(client(), props.server.id)}
+              >
+                <Trans>Try again</Trans>
+              </Button>
+            </Problem>
+          </Match>
           <Match when={!reviewer()}>
             <Off>
               <p>

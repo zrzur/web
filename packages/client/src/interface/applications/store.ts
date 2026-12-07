@@ -42,6 +42,8 @@ const [settings, setSettings] = createSignal<
   Record<string, ServerApplications>
 >({});
 const [forms, setForms] = createSignal<Record<string, FormList>>({});
+/** Why the forms could not be loaded, by server, until they are */
+const [formErrors, setFormErrors] = createSignal<Record<string, unknown>>({});
 const [pending, setPending] = createSignal<Record<string, number>>({});
 /** The last change of an application seen over the gateway, by server */
 const [touched, setTouched] = createSignal<Record<string, number>>({});
@@ -60,6 +62,8 @@ export function keepSettings(serverId: string, value: ServerApplications) {
 
 export function keepForms(serverId: string, list: FormList) {
   askedForms.add(serverId);
+  if (formErrors()[serverId] !== undefined)
+    setFormErrors(({ [serverId]: _, ...rest }) => rest);
   setForms((now) => ({ ...now, [serverId]: list }));
 }
 
@@ -181,9 +185,35 @@ export function serverFormList(
     applicationApi(client)
       .forms(serverId)
       .then((list) => keepForms(serverId, list))
-      .catch(() => askedForms.delete(serverId));
+      .catch((err) => {
+        askedForms.delete(serverId);
+        setFormErrors((now) => ({ ...now, [serverId]: err ?? true }));
+      });
   }
   return forms()[serverId] ?? NONE;
+}
+
+/**
+ * Whether the server's forms (and so whether the reader reviews here) are
+ * known yet. Until they are, `serverFormList` is the empty list, which
+ * reads as "not a reviewer".
+ */
+export function serverFormsState(
+  client: Client,
+  serverId: string,
+): "loading" | "failed" | "ready" {
+  if (forms()[serverId]) return "ready";
+  // no new request here: a failure must not ask again and again
+  if (formErrors()[serverId] !== undefined) return "failed";
+  serverFormList(client, serverId);
+  return "loading";
+}
+
+/** Ask for the forms again after a failure */
+export function retryForms(client: Client, serverId: string) {
+  // asked first, so the page showing "loading" again does not ask twice
+  serverFormList(client, serverId, true);
+  setFormErrors(({ [serverId]: _, ...rest }) => rest);
 }
 
 export const serverForms = (
