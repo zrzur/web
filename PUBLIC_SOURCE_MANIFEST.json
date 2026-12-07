@@ -40192,14 +40192,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/MatchExtras.tsx",
-      "sha256": "2f875bc18de46dfea97dd57000c5089b04e3da0d601bb220bf155a8443956137",
-      "bytes": 14534,
+      "sha256": "384eae433ded647c650fa52aecb0f3753c3dfe952c594db4706ebd988fd3eaf4",
+      "bytes": 14560,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/tournaments/MatchView.tsx",
-      "sha256": "2e50bff34eec108302930fd960db9e14c3144ef87eca16a2c09deaa61966ae10",
-      "bytes": 31382,
+      "sha256": "7bfd324c54eb9c45b4e9f876f4a861bdc31fa811971c33bebfbaa4d8b93b8ee2",
+      "bytes": 31400,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40348,14 +40348,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/tournamentRules.test.ts",
-      "sha256": "3ff3bdc37aa800aa1484418e4696702a8cc290a4f1fe9e132d329a316ddb7652",
-      "bytes": 20820,
+      "sha256": "818167297306c65fd084d4175a2ad4012329c6a16d2fb52b1f4e3ff83da2573a",
+      "bytes": 21615,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/src/interface/tournaments/tournamentRules.ts",
-      "sha256": "a1d35ea0933e516fc867dc0fc744bc8460378f41b9e2a1ce51e8b56bdd4a50ad",
-      "bytes": 24643,
+      "sha256": "d4ca5bcc0997962861204ff95a8198ef46a0463a2cb39a55f2b89c0e6f0e4e32",
+      "bytes": 25353,
       "category": "product-source-or-build-manifest"
     },
     {
