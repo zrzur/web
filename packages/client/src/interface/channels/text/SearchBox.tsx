@@ -442,6 +442,9 @@ const Option = styled("li", {
       fontWeight: 500,
       flexShrink: 0,
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
     },
     // the explanation is read whole: it wraps instead of ending in "…"
     "& .detail": {

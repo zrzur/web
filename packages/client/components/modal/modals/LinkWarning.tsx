@@ -161,6 +161,9 @@ const Destination = styled("div", {
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
 
     "& strong": {
       fontSize: "15px",

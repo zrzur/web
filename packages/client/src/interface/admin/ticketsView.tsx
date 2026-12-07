@@ -1180,6 +1180,9 @@ const Chat = styled("section", {
         margin: 0,
         whiteSpace: "pre-wrap",
         unicodeBidi: "plaintext",
+        // a value in another script stays on the page's side
+        textAlign: "left",
+        "&:dir(rtl)": { textAlign: "right" },
         overflowWrap: "anywhere",
         lineHeight: 1.55,
         color: "var(--z-fg-primary)",
@@ -1319,6 +1322,9 @@ const ReplyText = styled("p", {
   base: {
     whiteSpace: "pre-wrap",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     overflowWrap: "anywhere",
     color: "var(--z-fg-secondary)",
   },

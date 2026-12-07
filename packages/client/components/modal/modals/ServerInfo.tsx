@@ -296,6 +296,9 @@ const CopyId = styled("button", {
     _hover: { background: "var(--z-nav-hover)", color: "var(--z-fg-primary)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
     "& code": { unicodeBidi: "plaintext", fontVariantNumeric: "tabular-nums" },
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     _phone: { minHeight: "44px" },
   },
 });

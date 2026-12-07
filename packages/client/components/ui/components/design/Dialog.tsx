@@ -326,10 +326,11 @@ export function Dialog(props: Props) {
     const list = actions();
     if (index === list.length - 1)
       return props.tone === "danger" ? "destructive" : "primary";
-    // every other button is plain, so each window has one filled button
-    // and Cancel looks the same everywhere (owner, 2026-12-06: Cancel was
-    // a framed grey button in some windows and plain in others)
-    return "text";
+    // every other button is the quiet grey fill, so each window has one
+    // coloured button and Cancel looks the same everywhere (owner,
+    // 2026-12-07, after the 2026-12-06 plain Cancel: Cancel and the main
+    // action side by side, the same size, as in a real app's dialogs)
+    return "secondary";
   };
 
   const buttonVariant = (v: ReturnType<typeof actionVariant>) => {
@@ -487,7 +488,17 @@ export function Dialog(props: Props) {
               </Show>
 
               <Show when={actions().length && !props.actionsAtEnd}>
-                <Actions data-dialog-actions>{actionButtons()}</Actions>
+                <Actions
+                  data-dialog-actions
+                  data-pair={
+                    actions().length === 2 &&
+                    !actions().some((a) => a.placement === "start")
+                      ? ""
+                      : undefined
+                  }
+                >
+                  {actionButtons()}
+                </Actions>
               </Show>
             </Container>
           </div>
@@ -961,6 +972,14 @@ const Actions = styled("div", {
     "& > button": { flexShrink: 0, whiteSpace: "nowrap" },
     // an action that stands apart (Report) keeps to the row's start
     "& > button[data-start]": { marginInlineEnd: "auto" },
+    // two answers (Cancel and the main action): the whole row, half each,
+    // 40 px, the main one at the end of the line
+    "&[data-pair]": {
+      gap: "12px",
+      "& > button": { flex: "1 1 0", minWidth: 0, minHeight: "40px" },
+      // phones keep their stacked full-width buttons (phone rule)
+      _phone: { "& > button": { flex: "none", minHeight: "44px" } },
+    },
     // phones: full-width buttons, the primary on top of the others
     _phone: {
       flexDirection: "column-reverse",

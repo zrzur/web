@@ -696,6 +696,9 @@ const AppNotice = styled("div", {
       margin: 0,
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       color: "var(--z-fg-secondary)",
       lineHeight: 1.5,
@@ -727,6 +730,9 @@ const MailBox = styled("div", {
       fontFamily: "ui-monospace, monospace",
       fontSize: "13px",
       "& p": { margin: "6px 0 0", whiteSpace: "pre-wrap", unicodeBidi: "plaintext", overflowWrap: "anywhere" },
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       "& .link": { color: "#2563eb" },
     },
   },

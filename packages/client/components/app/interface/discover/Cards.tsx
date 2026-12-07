@@ -587,7 +587,8 @@ const Description = styled("p", {
     lineClamp: 3,
     overflowWrap: "anywhere",
     // Arabic text keeps its own order but lines up with the card
-    textAlign: "match-parent",
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
 
     "&[data-empty='true']": { color: "var(--z-fg-muted)" },
   },

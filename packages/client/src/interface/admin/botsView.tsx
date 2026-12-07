@@ -1112,6 +1112,9 @@ const Quote = styled("p", {
   base: {
     whiteSpace: "pre-wrap",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     overflowWrap: "anywhere",
     padding: "12px 14px",
     borderRadius: "10px",
@@ -1182,6 +1185,9 @@ export const Profile = styled("div", {
       padding: "12px 16px 16px",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       color: "var(--z-fg-primary)",
     },

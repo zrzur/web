@@ -36,6 +36,9 @@ const link = cva({
     // Arabic end used to jump in front of "https"), an Arabic label stays
     // right to left inside English
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
   },
 });
 

@@ -529,6 +529,9 @@ const Mail = styled("section", {
       padding: "16px",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       font: "14px/1.6 var(--z-font-mono, monospace)",
       color: "var(--z-fg-primary)",
