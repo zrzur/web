@@ -15,7 +15,7 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 import { useClient } from "@revolt/client";
 
-import { fetchAllMembers } from "../members/fetchMemberPage";
+import { fetchServerBots } from "../members/fetchMemberPage";
 
 type RulesDraft = {
   name_format: string;
@@ -80,12 +80,10 @@ export function TicketRules<D extends RulesDraft>(props: {
   const [bots] = createResource(
     () => props.server.id,
     async () =>
-      (await fetchAllMembers(client(), props.server))
-        .filter((member) => member.user?.bot)
-        .map((member) => ({
-          id: member.id.user,
-          name: member.displayName ?? member.user?.displayName ?? member.id.user,
-        })),
+      (await fetchServerBots(client(), props.server)).bots.map((member) => ({
+        id: member.id.user,
+        name: member.displayName ?? member.user?.displayName ?? member.id.user,
+      })),
   );
 
   const textChannels = () =>

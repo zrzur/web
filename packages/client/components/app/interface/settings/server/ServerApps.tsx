@@ -12,7 +12,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useSettingsNavigation } from "../Settings";
 
 import { serverAppsApi } from "./apps/api";
-import { fetchAllMembers } from "./members/fetchMemberPage";
+import { fetchServerBots } from "./members/fetchMemberPage";
 
 /**
  * Bots in this server. With Manage Server each one opens its own page (who
@@ -28,15 +28,32 @@ export function ServerBots(props: { server: Server }) {
   const [bots] = createResource(
     () => props.server.id,
     async () => {
-      const members = await fetchAllMembers(client(), props.server);
-      const bots = members.filter((member) => member.user?.bot);
-      // who added each one, when the server kept a record
-      const installs = manage()
-        ? await serverAppsApi
-            .installed(client(), props.server.id)
-            .catch(() => [])
-        : [];
-      return bots.map((member) => ({
+      // never every member into the store: a big server froze the tab
+      const [scan, installs] = await Promise.all([
+        fetchServerBots(client(), props.server),
+        // who added each one, when the server kept a record
+        manage()
+          ? serverAppsApi.installed(client(), props.server.id).catch(() => [])
+          : Promise.resolve([]),
+      ]);
+      const found = new Set(scan.bots.map((member) => member.id.user));
+      // a bot past the members that were read is still listed if installed
+      const missing = scan.complete
+        ? []
+        : await Promise.all(
+            installs
+              .filter((entry) => !found.has(entry.application._id))
+              .map((entry) =>
+                props.server
+                  .fetchMember(entry.application._id)
+                  .catch(() => undefined),
+              ),
+          );
+      const members = [
+        ...scan.bots,
+        ...missing.filter((member): member is ServerMember => !!member),
+      ];
+      return members.map((member) => ({
         member,
         install: installs.find(
           (entry) => entry.application._id === member.id.user,
