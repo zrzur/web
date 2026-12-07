@@ -21,9 +21,9 @@ const contrast = (a: string, b: string) => {
 
 describe("Discover palette", () => {
   it("uses the Midnight Pulse surfaces and the pink-red action colour", () => {
-    expect(PALETTE.frame).toBe("#0A0B12");
-    expect(PALETTE.page).toBe("#11121C");
-    expect(PALETTE.raised).toBe("#191B2A");
+    expect(PALETTE.frame).toBe("#07080D");
+    expect(PALETTE.page).toBe("#0E0F17");
+    expect(PALETTE.raised).toBe("#151622");
     expect(PALETTE.action).toBe("#E0195F");
   });
 
@@ -61,7 +61,7 @@ describe("Discover palette", () => {
   });
 
   it("puts the page on the deep frame colour, cards one step up", () => {
-    expect(paletteTokens["--dz-page"]).toBe("var(--z-bg-frame, #0A0B12)");
+    expect(paletteTokens["--dz-page"]).toBe("var(--z-bg-frame, #07080D)");
     // the box of every card comes from the shared card tokens, not from here
     expect(paletteTokens).not.toHaveProperty("--z-card-bg");
   });
@@ -90,7 +90,7 @@ describe("Discover palette", () => {
 
   it("reads the app's tokens so a chosen theme reaches Discover", () => {
     expect(paletteTokens["--dz-chosen"]).toContain(
-      "var(--z-bg-sidebar, #11121C)",
+      "var(--z-bg-sidebar, #0E0F17)",
     );
   });
 });

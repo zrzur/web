@@ -9,14 +9,14 @@
  * Fallbacks are the default dark theme (brand.md section 4).
  */
 export const PALETTE = {
-  frame: "#0A0B12",
-  nav: "#11121C",
-  page: "#11121C",
-  raised: "#191B2A",
-  selected: "#1D1F31",
-  floating: "#171928",
-  edge: "#22253A",
-  edgeStrong: "#383C57",
+  frame: "#07080D",
+  nav: "#0E0F17",
+  page: "#0E0F17",
+  raised: "#151622",
+  selected: "#1A1B2A",
+  floating: "#13141F",
+  edge: "#1E2032",
+  edgeStrong: "#34374F",
   title: "#F7F8FC",
   text: "#F0F1F8",
   textSecondary: "#A1A5B8",

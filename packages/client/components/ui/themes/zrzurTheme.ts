@@ -19,24 +19,24 @@ export const ZRZUR_UNIFIED_DARK = {
   // surfaces: rail/top bar, channel list, chat (member list = chat)
   // "Night, one colour" (Maher, 2026-12-07): the channel list, chat and
   // member list share one surface; the rail sits a step below it
-  bgApp: "#0A0B12",
-  bgRail: "#0A0B12",
-  bgSidebar: "#11121C",
-  bgChat: "#11121C",
+  bgApp: "#07080D",
+  bgRail: "#07080D",
+  bgSidebar: "#0E0F17",
+  bgChat: "#0E0F17",
   // cards, selected messages, buttons above the chat
-  bgRaised: "#191B2A",
+  bgRaised: "#151622",
   // fields / wells: a touch darker than the surface they sit on
-  bgInput: "#0D0E17",
+  bgInput: "#0A0B12",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  bgFloating: "#171928",
-  floatBorder: "#262A3D",
+  bgFloating: "#13141F",
+  floatBorder: "#232639",
   // cards inside a dialog (server card, About, Details)
-  floatCard: "#1A1C2C",
+  floatCard: "#171826",
   // card edges, row dividers, menu separators
-  floatDivider: "#242739",
+  floatDivider: "#202234",
   // menu row hover
-  floatHover: "#1F2234",
+  floatHover: "#1C1E2E",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
   floatLabel: "#9095AE",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
@@ -44,16 +44,16 @@ export const ZRZUR_UNIFIED_DARK = {
   // row icons: 3.8:1 on the cards
   floatIcon: "#7C82A0",
   // server icon fallback tile
-  floatTile: "#22253A",
+  floatTile: "#1D1F30",
   // secondary buttons in a dialog
-  floatButton: "#20233A",
-  floatButtonHover: "#292D45",
-  floatButtonBorder: "#2E3249",
+  floatButton: "#1D1F30",
+  floatButtonHover: "#262940",
+  floatButtonBorder: "#2B2E44",
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
-  hover: "#161827",
-  selected: "#1D1F31",
+  hover: "#12131D",
+  selected: "#1A1B2A",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
   // Secondary is 3 points of lightness above muted, one level to the eye;
@@ -77,7 +77,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // links and info
   link: "#64A9FF",
   // selected rows: calm ink (not an accent wash)
-  accentSoft: "#1D1F31",
+  accentSoft: "#1A1B2A",
   // outline chrome icons stay muted; selected rows use accentText
   iconDefault: "#A1A5B8",
   // Neon Pink: mentions, invites, highlights
@@ -94,12 +94,12 @@ export const ZRZUR_UNIFIED_DARK = {
    * The ink ladder above the cards (secondary buttons rest/hover/pressed,
    * strong borders, supporting greys)
    */
-  slate1: "#20233A",
-  slate2: "#292D45",
-  slate3: "#383C57",
+  slate1: "#1D1F30",
+  slate2: "#262940",
+  slate3: "#34374F",
   support: "#5E6280",
   slate5: "#7E8299",
-  borderSoft: "#22253A",
+  borderSoft: "#1E2032",
   // lighter steps of the raspberry (soft #FAD7E4 from the identity pack)
   accentBright: "#FF7AA8",
   accentLight: "#FAD7E4",
@@ -807,7 +807,7 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: the voice and account panels were too light; one
     // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? "#161826"
+      ? "#12131D"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
