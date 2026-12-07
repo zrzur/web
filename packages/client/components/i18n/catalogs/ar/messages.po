@@ -1657,7 +1657,7 @@ msgstr "{min_member_days, plural, one {أنت عضو منذ يوم واحد عل
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# ban in all} other {# bans in all}}"
-msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
+msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظرات إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# minute} other {# minutes}}"
@@ -46214,3 +46214,5 @@ msgstr "اكتب سببًا."
 #: components/i18n/errors.tsx
 msgid "You play in this match, so another referee or organiser has to decide it."
 msgstr "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم أو منظم آخر."
+
+
