@@ -14,7 +14,11 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTournamentLabels } from "./labels";
 import { tournamentsAvailable } from "./serverSettings";
-import { type ProfileEntry, tournamentApi } from "./tournamentApi";
+import {
+  type ProfileEntry,
+  tournamentApi,
+  tournamentHref,
+} from "./tournamentApi";
 
 /** Entries shown on the card (the full profile shows every one sent) */
 const ON_CARD = 3;
@@ -50,7 +54,7 @@ export default function ProfileTournaments(props: {
   const open = (entry: ProfileEntry) => {
     if (!entry.server || !entry.tournament) return;
     props.onClose?.();
-    navigate(`/server/${entry.server}/tournaments/${entry.tournament}`);
+    navigate(tournamentHref(client(), entry.server, entry.tournament));
   };
 
   const result = (entry: ProfileEntry) =>
@@ -108,7 +112,11 @@ export default function ProfileTournaments(props: {
                         <small>{entry.game}</small>
                       </Show>
                       <Show when={entry.team}>
-                        <small>{t`Team ${entry.team}`}</small>
+                        <small>
+                          <Trans>
+                            Team <bdi>{entry.team}</bdi>
+                          </Trans>
+                        </small>
                       </Show>
                     </span>
                     <Show when={result(entry)}>

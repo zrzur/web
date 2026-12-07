@@ -66,7 +66,7 @@ export function CommentaryBadge(props: {
     roomFull(
       serverPerks(client(), props.tournament.server).tournament_listeners,
       channel()?.voiceParticipants.size ?? 0,
-      props.tournament.commentary?.commentators.length ?? 0,
+      props.tournament.commentary?.commentators?.length ?? 0,
     );
 
   const listen = () => {

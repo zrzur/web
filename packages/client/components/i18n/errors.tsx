@@ -705,6 +705,18 @@ export function useError() {
               return t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`;
             case "instance_busy":
               return t`Zrzur is busy right now. Try again later.`;
+            case "decided":
+              return t`This match already has a result.`;
+            case "already_voted":
+              return t`You already voted. A vote can't be changed.`;
+            case "has_entries":
+              return t`The team size can't change once people have registered.`;
+            case "captain":
+              return t`The captain can't leave the team. Withdraw the entry instead.`;
+            case "no_checkin":
+              return t`This tournament has no check-in.`;
+            case "full":
+              return t`The waitlist is full.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }
@@ -731,6 +743,20 @@ export function useError() {
               return t`They're not one of the team's substitutes.`;
             case "map:unknown":
               return t`That map is already gone from the veto.`;
+            case "starts_at:out_of_range":
+              return t`Pick a start time that hasn't passed and isn't too far ahead.`;
+            case "registration_closes_at:order":
+              return t`Registration has to close after it opens and before the start.`;
+            case "team_name:empty":
+              return t`Give the team a name.`;
+            case "url:not_https":
+              return t`Use a link that starts with https://.`;
+            case "commentators:out_of_range":
+              return t`Choose one or two commentators.`;
+            case "commentators:too_many":
+              return t`This server's level allows fewer commentators.`;
+            case "commentators:not_a_member":
+              return t`Commentators have to be members of this server.`;
             default:
               return t`Something you entered isn't valid. Check it and try again.`;
           }

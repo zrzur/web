@@ -119,7 +119,7 @@ import {
   setDisplayMediaCap,
   shareBitrateOf,
   shareCapOf,
-  voiceOnlyOf,
+  videoFlagOf,
   watchRetiredCodecs,
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
@@ -686,6 +686,7 @@ class Voice {
     const sameRoom = this.channel()?.id === channel.id;
     const keptCap = sameRoom ? this.shareCap() : undefined;
     const keptBitrate = sameRoom ? this.shareBitrate() : undefined;
+    const keptVoiceOnly = sameRoom ? this.voiceOnly() : false;
 
     const ringing = previousSession ? ringState().outgoing : undefined;
     // a rejoin after a network drop is the same call: it keeps its start
@@ -961,8 +962,10 @@ class Voice {
         throw new Error("Missing voice connection token");
       this.#setShareCap(shareCapOf(auth) ?? keptCap);
       this.#setShareBitrate(shareBitrateOf(auth) ?? keptBitrate);
-      // each answer says it again: a listener let back to video gets it
-      this.#setVoiceOnly(voiceOnlyOf(auth));
+      // each answer says it again: a listener let back to video gets it;
+      // an answer that is silent about it (a node move) keeps the room's
+      const flag = videoFlagOf(auth);
+      this.#setVoiceOnly(flag === undefined ? keptVoiceOnly : !flag);
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
       joinedUrl = auth.url;
       // the microphone opens while the connection is made, so it can be

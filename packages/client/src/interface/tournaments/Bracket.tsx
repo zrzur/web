@@ -1,4 +1,4 @@
-import { For, Show, createMemo } from "solid-js";
+import { For, Index, Show, createMemo } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -36,6 +36,14 @@ export function Bracket(props: {
   onOpen?: (match: Match) => void;
 }) {
   const parts = createMemo(() => sections(props.matches));
+  // Keyed by the part's key (a string), so an update re-renders the cards in
+  // place instead of remounting each tree (which reset its scroll position)
+  const keys = createMemo(() => parts().map((part) => part.key), undefined, {
+    equals: (a, b) => a.length === b.length && a.every((k, i) => k === b[i]),
+  });
+  const byKey = createMemo(
+    () => new Map(parts().map((part) => [part.key, part] as const)),
+  );
 
   return (
     <Show
@@ -47,15 +55,23 @@ export function Bracket(props: {
       }
     >
       <Parts data-testid="bracket">
-        <For each={parts()}>
-          {(part) => (
-            <Show
-              when={part.part.kind === "Group" || part.part.kind === "League"}
-              fallback={<Tree section={part} {...props} />}
-            >
-              <Table section={part} {...props} />
-            </Show>
-          )}
+        <For each={keys()}>
+          {(key) => {
+            const part = () => byKey().get(key)!;
+            return (
+              <Show when={byKey().has(key)}>
+                <Show
+                  when={
+                    part().part.kind === "Group" ||
+                    part().part.kind === "League"
+                  }
+                  fallback={<Tree {...props} section={part()} />}
+                >
+                  <Table {...props} section={part()} />
+                </Show>
+              </Show>
+            );
+          }}
         </For>
       </Parts>
     </Show>
@@ -68,6 +84,9 @@ type PartProps = Parameters<typeof Bracket>[0] & { section: BracketSection };
 function Tree(props: PartProps) {
   const labels = useTournamentLabels();
   const layout = createMemo(() => layoutTree(props.section.rounds));
+  const statusOf = createMemo(
+    () => new Map(props.matches.map((m) => [m._id, m.status] as const)),
+  );
   const columns = () => props.section.rounds.length;
   const head = 28;
 
@@ -108,32 +127,29 @@ function Tree(props: PartProps) {
                 <path
                   d={edge.d}
                   data-done={
-                    props.matches.find((m) => m._id === edge.from)?.status ===
-                    "Done"
-                      ? ""
-                      : undefined
+                    statusOf().get(edge.from) === "Done" ? "" : undefined
                   }
                 />
               )}
             </For>
           </Lines>
-          <For each={layout().nodes}>
+          <Index each={layout().nodes}>
             {(node) => (
               <MatchBox
-                match={node.match}
+                match={node().match}
                 name={props.name}
                 mine={props.mine}
-                href={props.hrefOf?.(node.match)}
+                href={props.hrefOf?.(node().match)}
                 onOpen={props.onOpen}
                 style={{
-                  "inset-inline-start": `${node.x}px`,
-                  top: `${node.y + head}px`,
+                  "inset-inline-start": `${node().x}px`,
+                  top: `${node().y + head}px`,
                   width: `${TREE_SIZE.card}px`,
                   height: `${TREE_SIZE.height}px`,
                 }}
               />
             )}
-          </For>
+          </Index>
         </Canvas>
       </Scroller>
     </Part>
@@ -215,21 +231,28 @@ function Table(props: PartProps) {
       props.section.part.kind === "Group" ? props.section.part.index : 0;
     const server = props.standings?.[index];
     if (!server?.length) return computed;
-    const byId = new Map(server.map((row) => [row.participant, row]));
-    return computed.map((row) => {
-      const s = byId.get(row.participant);
-      return s
-        ? {
-            ...row,
-            played: s.played,
-            won: s.wins,
-            lost: s.losses,
-            scoreFor: s.score_for,
-            scoreAgainst: s.score_against,
-            diff: s.score_for - s.score_against,
-          }
-        : row;
-    });
+    // ...and its order: it breaks ties head-to-head, which the client can't
+    const byId = new Map(computed.map((row) => [row.participant, row]));
+    const listed = new Set(server.map((row) => row.participant));
+    return [
+      ...server.map((s, place) => {
+        const row = byId.get(s.participant);
+        return {
+          participant: s.participant,
+          rank: place + 1,
+          form: row?.form ?? [],
+          played: s.played,
+          won: s.wins,
+          lost: s.losses,
+          scoreFor: s.score_for,
+          scoreAgainst: s.score_against,
+          diff: s.score_for - s.score_against,
+        };
+      }),
+      ...computed
+        .filter((row) => !listed.has(row.participant))
+        .map((row, extra) => ({ ...row, rank: server.length + extra + 1 })),
+    ];
   });
   const advance = () =>
     props.section.part.kind === "Group"
@@ -272,7 +295,15 @@ function Table(props: PartProps) {
                   data-mine={row.participant === props.mine ? "" : undefined}
                   data-testid="standings-row"
                 >
-                  <td>{row.rank}</td>
+                  <td
+                    title={
+                      index() < advance()
+                        ? t`Goes on to the knockout`
+                        : undefined
+                    }
+                  >
+                    {row.rank}
+                  </td>
                   <th scope="row" dir="auto">
                     {props.name(row.participant)}
                   </th>
@@ -473,7 +504,7 @@ const Standings = styled("table", {
       textOverflow: "ellipsis",
     },
     "& tr[data-advance] td:first-child": {
-      boxShadow: "inset 3px 0 0 var(--z-accent)",
+      borderInlineStart: "3px solid var(--z-accent)",
     },
     "& tr[data-mine]": { background: "var(--z-nav-active)" },
     "& tbody tr:last-child > *": { borderBottom: 0 },

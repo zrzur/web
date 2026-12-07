@@ -53,6 +53,65 @@ export function registrationOpen(
   return Number.isNaN(closes) || now < closes;
 }
 
+/** Open invitations a team may have besides its members (the server's cap) */
+export const MAX_TEAM_INVITED = 10;
+
+/**
+ * Whether a captain can still invite: only while registration is open, and
+ * a team may invite more people than it has places (the first to accept
+ * get them), up to the server's cap
+ */
+export function canInvite(
+  t: Pick<Tournament, "status" | "registration_closes_at" | "team_size">,
+  entry: Pick<Participant, "members" | "invited">,
+  now: number,
+): boolean {
+  return (
+    registrationOpen(t, now) &&
+    entry.members.length < t.team_size &&
+    entry.invited.length < MAX_TEAM_INVITED &&
+    entry.members.length + entry.invited.length < t.team_size + MAX_TEAM_INVITED
+  );
+}
+
+/**
+ * When the no-show wait starts: Ready, or the agreed time when that is
+ * later (as the server counts it)
+ */
+export function noShowFrom(
+  match: Pick<Match, "ready_at" | "scheduled_at">,
+): number | undefined {
+  const ready = stampMs(match.ready_at);
+  if (Number.isNaN(ready)) return undefined;
+  const scheduled = stampMs(match.scheduled_at);
+  return Number.isNaN(scheduled) ? ready : Math.max(ready, scheduled);
+}
+
+/**
+ * Whether a referee may still set a decided match's result: only while the
+ * matches it fed (its winner's and its loser's next match) are undecided.
+ * A match not decided yet can always be set.
+ */
+export function canSetResult(match: Match, matches: Match[]): boolean {
+  if (match.status !== "Done") return true;
+  const fed = [match.next_win?.match, match.next_lose?.match].filter(
+    (id): id is string => !!id,
+  );
+  return fed.every((id) => {
+    const next = matches.find((m) => m._id === id);
+    return !next || next.status !== "Done";
+  });
+}
+
+/** Entries an organiser has to approve */
+export function awaitingApproval(
+  t: Pick<Tournament, "eligibility">,
+  participants: Participant[],
+): Participant[] {
+  if (!t.eligibility.approval_required) return [];
+  return participants.filter((p) => p.status === "Pending" && !p.approved);
+}
+
 /** Entries that hold (or wait for) a place */
 const ACTIVE: Participant["status"][] = [
   "Pending",
@@ -72,6 +131,23 @@ export function entryOf(
   return participants.find(
     (p) =>
       ACTIVE.includes(p.status) && (p.captain === me || p.members.includes(me)),
+  );
+}
+
+/**
+ * Your entry: from the list, else the view's `entry` when you are on it.
+ * For someone only invited, the view's entry is the inviting team: it is
+ * not theirs (the invitation stays an invitation, "Leave" no longer
+ * turned it down).
+ */
+export function ownEntry(
+  participants: Participant[],
+  viewEntry: Participant | null | undefined,
+  me?: string,
+): Participant | undefined {
+  return (
+    entryOf(participants, me) ??
+    (me && viewEntry?.members.includes(me) ? viewEntry : undefined)
   );
 }
 
@@ -445,10 +521,11 @@ export function bodyOf(d: TournamentDraft): TournamentBody {
     ...(d.participantRole ? { participant_role: d.participantRole } : {}),
     ...(d.championRole ? { champion_role: d.championRole } : {}),
     no_show_minutes: d.noShowMinutes,
-    commentary: {
-      enabled: d.commentary,
-      commentators: d.commentary ? d.commentators : [],
-    },
+    // off: left out (the server refuses a room without commentators); an
+    // edit that turns it off removes it instead
+    ...(d.commentary
+      ? { commentary: { enabled: true, commentators: d.commentators } }
+      : {}),
     questions: d.questions.map((q) => ({
       id: q.id,
       label: q.label.trim(),
@@ -505,10 +582,22 @@ export function nextSteps(
     case "CheckIn":
       return ["start", "cancel"];
     case "Running":
-      return ["finish", "cancel"];
+      // the server finishes it by itself with the last result
+      return ["cancel"];
     default:
       return [];
   }
+}
+
+/**
+ * An order being edited, after the list changed: who is still there keeps
+ * their place, newcomers go to the end
+ */
+export function keepOrder(order: string[], now: string[]): string[] {
+  const present = new Set(now);
+  const kept = order.filter((id) => present.has(id));
+  const known = new Set(kept);
+  return [...kept, ...now.filter((id) => !known.has(id))];
 }
 
 /** Seeding order after moving one entry (the list stays as is at an edge) */

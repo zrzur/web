@@ -18,7 +18,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
 import { useNavigate } from "@revolt/routing";
-import { Button, Header } from "@revolt/ui";
+import { Button, Header, useSnackbar } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ArchivedNote, ArchivedStandings } from "./Archived";
@@ -42,6 +42,7 @@ import {
   Tabs,
   Title,
   TournamentError,
+  moveWithArrows,
 } from "./parts";
 import {
   type Participant,
@@ -56,7 +57,7 @@ import {
   MvpPanel,
   ShareButton,
 } from "./TournamentExtras";
-import { entryOf, placesTaken } from "./tournamentRules";
+import { ownEntry, placesTaken } from "./tournamentRules";
 
 type Tab =
   | "bracket"
@@ -90,6 +91,29 @@ export function TournamentDetail(props: {
     () => props.tournamentId,
   );
 
+  // A tournament deleted while its page is open (its server went away):
+  // leave the page and say why
+  let snackbar: ReturnType<typeof useSnackbar> | undefined;
+  try {
+    snackbar = useSnackbar();
+  } catch {
+    snackbar = undefined;
+  }
+  createEffect(
+    on(data.deleted, (gone) => {
+      if (!gone) return;
+      snackbar?.show({
+        message: t`This tournament was deleted.`,
+        closeable: true,
+      });
+      navigate(
+        client().servers.get(props.server.id)
+          ? `/server/${props.server.id}/tournaments`
+          : "/app",
+      );
+    }),
+  );
+
   // countdowns stay right while the page is open
   const [now, setNow] = createSignal(Date.now());
   const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -105,7 +129,7 @@ export function TournamentDetail(props: {
     data.view().referee ??
     (organiser() || (!!me() && (tournament()?.referees ?? []).includes(me()!)));
   const entry = (): Participant | undefined =>
-    entryOf(participants(), me()) ?? data.view().entry ?? undefined;
+    ownEntry(participants(), data.view().entry, me());
   const current = () => currentMatchOf(matches(), entry()?._id);
 
   const base = () =>
@@ -263,7 +287,11 @@ export function TournamentDetail(props: {
           <h1 dir="auto">
             {props.matchId
               ? opened()
-                ? `${name(opened()!.a)} – ${name(opened()!.b)}`
+                ? [
+                    <bdi>{name(opened()!.a)}</bdi>,
+                    " – ",
+                    <bdi>{name(opened()!.b)}</bdi>,
+                  ]
                 : t`Match`
               : (tournament()?.name ?? "")}
           </h1>
@@ -306,23 +334,29 @@ export function TournamentDetail(props: {
                 </Show>
               }
             >
-              {(match) => (
-                <MatchView
-                  server={props.server}
-                  tournament={tournament()!}
-                  match={match()}
-                  participants={participants()}
-                  entry={entry()}
-                  referee={referee()}
-                  organiser={organiser()}
-                  now={now()}
-                  name={name}
-                  userName={userName}
-                  onChanged={(value) =>
-                    data.setMatches(upsert(matches(), value))
-                  }
-                />
-              )}
+              {/* one view per match: a form's state never carries over to
+                  the next match (keyed by id, so a live update of the same
+                  match keeps what is typed) */}
+              <Show when={opened()?._id} keyed>
+                {(_id: string) => (
+                  <MatchView
+                    server={props.server}
+                    tournament={tournament()!}
+                    match={opened()!}
+                    matches={matches()}
+                    participants={participants()}
+                    entry={entry()}
+                    referee={referee()}
+                    organiser={organiser()}
+                    now={now()}
+                    name={name}
+                    userName={userName}
+                    onChanged={(value) =>
+                      data.setMatches(upsert(matches(), value))
+                    }
+                  />
+                )}
+              </Show>
             </Show>
           </Match>
           <Match when={tournament()}>
@@ -380,7 +414,10 @@ export function TournamentDetail(props: {
                             : labels.number(value().max_participants)}
                           <Show when={waiting()}>
                             {" · "}
-                            {t`${labels.number(waiting())} waiting`}
+                            {plural(waiting(), {
+                              one: "# waiting",
+                              other: "# waiting",
+                            })}
                           </Show>
                         </dd>
                       </div>
@@ -507,13 +544,20 @@ export function TournamentDetail(props: {
                   userName={userName}
                 />
 
-                <Tabs role="tablist" aria-label={t`Tournament`}>
+                <Tabs
+                  role="tablist"
+                  aria-label={t`Tournament`}
+                  onKeyDown={moveWithArrows}
+                >
                   <For each={tabs()}>
                     {(item) => (
                       <button
                         type="button"
                         role="tab"
+                        id={`tournament-tab-${item.id}`}
                         aria-selected={tab() === item.id}
+                        aria-controls="tournament-panel"
+                        tabIndex={tab() === item.id ? 0 : -1}
                         data-testid={`tournament-tab-${item.id}`}
                         onClick={() => setTab(item.id)}
                       >
@@ -523,7 +567,12 @@ export function TournamentDetail(props: {
                             item.id === "matches" && referee() && disputed()
                           }
                         >
-                          <Alert aria-label={t`${disputed()} disputed`}>
+                          <Alert
+                            aria-label={plural(disputed(), {
+                              one: "# disputed match",
+                              other: "# disputed matches",
+                            })}
+                          >
                             {disputed()}
                           </Alert>
                         </Show>
@@ -532,102 +581,111 @@ export function TournamentDetail(props: {
                   </For>
                 </Tabs>
 
-                <Switch>
-                  <Match when={archived() && tab() === "standings"}>
-                    <ArchivedStandings
-                      tournament={value()}
-                      participants={participants()}
-                      standings={
-                        data.standings().length
-                          ? data.standings()
-                          : (value().final_standings ?? [])
-                      }
-                      name={name}
-                      userName={userName}
-                      mine={entry()?._id}
-                    />
-                  </Match>
-                  <Match when={archived() && tab() !== "manage"}>{null}</Match>
-                  <Match when={tab() === "bracket"}>
-                    <Show
-                      when={data.matches()}
-                      fallback={<Skeleton aria-hidden="true" />}
-                    >
-                      <Bracket
+                <div
+                  role="tabpanel"
+                  id="tournament-panel"
+                  aria-labelledby={`tournament-tab-${tab()}`}
+                  style={{ display: "contents" }}
+                >
+                  <Switch>
+                    <Match when={archived() && tab() === "standings"}>
+                      <ArchivedStandings
                         tournament={value()}
-                        matches={matches()}
-                        standings={data.standings()}
+                        participants={participants()}
+                        standings={
+                          data.standings().length
+                            ? data.standings()
+                            : (value().final_standings ?? [])
+                        }
                         name={name}
+                        userName={userName}
                         mine={entry()?._id}
-                        hrefOf={(match) => `${base()}/matches/${match._id}`}
-                        onOpen={openMatch}
                       />
-                    </Show>
-                  </Match>
-                  <Match when={tab() === "matches"}>
-                    <Show
-                      when={sortedMatches().length}
-                      fallback={
-                        <Note>
-                          <Trans>
-                            The matches are drawn when the tournament starts.
-                          </Trans>
-                        </Note>
-                      }
-                    >
-                      <MatchList data-testid="match-list">
-                        <For each={sortedMatches()}>
-                          {(match) => (
-                            <MatchRow
-                              match={match}
-                              name={name}
-                              mine={entry()?._id}
-                              onOpen={openMatch}
-                            />
-                          )}
-                        </For>
-                      </MatchList>
-                    </Show>
-                  </Match>
-                  <Match when={tab() === "participants"}>
-                    <Show
-                      when={data.participants()}
-                      fallback={<Skeleton aria-hidden="true" />}
-                    >
-                      <Participants
+                    </Match>
+                    <Match when={archived() && tab() !== "manage"}>
+                      {null}
+                    </Match>
+                    <Match when={tab() === "bracket"}>
+                      <Show
+                        when={data.matches()}
+                        fallback={<Skeleton aria-hidden="true" />}
+                      >
+                        <Bracket
+                          tournament={value()}
+                          matches={matches()}
+                          standings={data.standings()}
+                          name={name}
+                          mine={entry()?._id}
+                          hrefOf={(match) => `${base()}/matches/${match._id}`}
+                          onOpen={openMatch}
+                        />
+                      </Show>
+                    </Match>
+                    <Match when={tab() === "matches"}>
+                      <Show
+                        when={sortedMatches().length}
+                        fallback={
+                          <Note>
+                            <Trans>
+                              The matches are drawn when the tournament starts.
+                            </Trans>
+                          </Note>
+                        }
+                      >
+                        <MatchList data-testid="match-list">
+                          <For each={sortedMatches()}>
+                            {(match) => (
+                              <MatchRow
+                                match={match}
+                                name={name}
+                                mine={entry()?._id}
+                                onOpen={openMatch}
+                              />
+                            )}
+                          </For>
+                        </MatchList>
+                      </Show>
+                    </Match>
+                    <Match when={tab() === "participants"}>
+                      <Show
+                        when={data.participants()}
+                        fallback={<Skeleton aria-hidden="true" />}
+                      >
+                        <Participants
+                          server={props.server}
+                          tournament={value()}
+                          participants={participants()}
+                          canRule={referee()}
+                          userName={userName}
+                          mine={entry()?._id}
+                          onChanged={() => void data.reloadParticipants()}
+                        />
+                      </Show>
+                    </Match>
+                    <Match when={tab() === "manage" && organiser()}>
+                      <OrganiserTools
                         server={props.server}
                         tournament={value()}
                         participants={participants()}
-                        canRule={referee()}
-                        userName={userName}
-                        mine={entry()?._id}
-                        onChanged={() => void data.reloadParticipants()}
+                        onTournament={(next) => data.setTournament(next)}
+                        onParticipants={() => void data.reloadParticipants()}
                       />
-                    </Show>
-                  </Match>
-                  <Match when={tab() === "manage" && organiser()}>
-                    <OrganiserTools
-                      server={props.server}
-                      tournament={value()}
-                      participants={participants()}
-                      onTournament={(next) => data.setTournament(next)}
-                      onParticipants={() => void data.reloadParticipants()}
-                    />
-                  </Match>
-                  <Match when={tab() === "log" && (organiser() || referee())}>
-                    <TournamentLog
-                      server={props.server}
-                      tournament={value()}
-                      userName={userName}
-                      targetName={(id) =>
-                        names().get(id) ??
-                        (matches().some((m) => m._id === id)
-                          ? t`a match`
-                          : undefined)
-                      }
-                    />
-                  </Match>
-                </Switch>
+                    </Match>
+                    <Match when={tab() === "log" && (organiser() || referee())}>
+                      <TournamentLog
+                        server={props.server}
+                        tournament={value()}
+                        userName={userName}
+                        targetName={(id) =>
+                          names().get(id) ??
+                          (matches().some((m) => m._id === id)
+                            ? t`a match`
+                            : undefined)
+                        }
+                      />
+                    </Match>
+                  </Switch>
+                </div>
               </>
             )}
           </Match>

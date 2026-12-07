@@ -1,11 +1,4 @@
-import {
-  For,
-  Show,
-  createMemo,
-  createResource,
-  createSignal,
-  onCleanup,
-} from "solid-js";
+import { For, Show, createMemo, createSignal } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -22,7 +15,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { HeaderIcon } from "../common/CommonHeader";
 
 import { useTournamentLabels } from "./labels";
-import { onTournamentEvent } from "./live";
+import { useServerTournaments } from "./live";
 import {
   Body,
   LevelLock,
@@ -33,6 +26,7 @@ import {
   Tabs,
   Title,
   TournamentError,
+  moveWithArrows,
 } from "./parts";
 import { TOP_LEVEL, serverPerks } from "./serverSettings";
 import {
@@ -40,7 +34,6 @@ import {
   canManageTournaments,
   fileUrl,
   stampMs,
-  tournamentApi,
 } from "./tournamentApi";
 import { type ListKind, listOf } from "./tournamentRules";
 
@@ -56,21 +49,13 @@ export function TournamentList(props: { server: Server }) {
   const labels = useTournamentLabels();
 
   const [tab, setTab] = createSignal<ListKind>("upcoming");
-  const [list, { refetch }] = createResource(
-    () => props.server.id,
-    (id) => tournamentApi(client()).list(id),
-  );
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(timer));
-  onTournamentEvent(client(), (event) => {
-    if (event.server && event.server !== props.server.id) return;
-    if (event.kind !== "tournament" && event.kind !== "delete") return;
-    clearTimeout(timer);
-    timer = setTimeout(() => void refetch(), 300);
+  // every open tournament, the finished ones a page at a time
+  const list = useServerTournaments(client, () => props.server.id, {
+    finished: true,
   });
 
   const organiser = () => canManageTournaments(props.server);
-  const items = () => list.latest ?? [];
+  const items = () => [...list.open(), ...list.finished()];
   const shown = createMemo(() =>
     items()
       .filter((item) => listOf(item.status) === tab())
@@ -82,6 +67,11 @@ export function TournamentList(props: { server: Server }) {
   );
   const count = (kind: ListKind) =>
     items().filter((item) => listOf(item.status) === kind).length;
+  /** "50+" while more finished tournaments are still to read */
+  const countLabel = (kind: ListKind) =>
+    kind === "finished" && list.more()
+      ? `${labels.number(count(kind))}+`
+      : labels.number(count(kind));
 
   // proposal 0007: how many may be under way at once comes from the server
   const perks = () => serverPerks(client(), props.server.id);
@@ -123,7 +113,11 @@ export function TournamentList(props: { server: Server }) {
         </Show>
       </Header>
       <Body>
-        <Tabs role="tablist" aria-label={t`Which tournaments`}>
+        <Tabs
+          role="tablist"
+          aria-label={t`Which tournaments`}
+          onKeyDown={moveWithArrows}
+        >
           <For
             each={
               [
@@ -140,7 +134,10 @@ export function TournamentList(props: { server: Server }) {
               <button
                 type="button"
                 role="tab"
+                id={`tournaments-tab-${id}`}
                 aria-selected={tab() === id}
+                aria-controls="tournaments-panel"
+                tabIndex={tab() === id ? 0 : -1}
                 data-testid={`tournaments-tab-${id}`}
                 onClick={() => setTab(id)}
               >
@@ -149,83 +146,108 @@ export function TournamentList(props: { server: Server }) {
                 </Show>
                 {label}
                 <Show when={count(id)}>
-                  <Small>{labels.number(count(id))}</Small>
+                  <Small>{countLabel(id)}</Small>
                 </Show>
               </button>
             )}
           </For>
         </Tabs>
+        <div
+          role="tabpanel"
+          id="tournaments-panel"
+          aria-labelledby={`tournaments-tab-${tab()}`}
+          style={{ display: "contents" }}
+        >
+          <Show when={organiser() && atLimit()}>
+            <Problem role="status" data-testid="tournaments-limit">
+              <span>
+                <Trans>
+                  This server is running as many tournaments as its level allows
+                  ({perks().tournaments_active}). Finish or cancel one to start
+                  another.
+                </Trans>
+              </span>
+              <Show when={belowTop()}>
+                <LevelLock server={props.server} />
+              </Show>
+            </Problem>
+          </Show>
 
-        <Show when={organiser() && atLimit()}>
-          <Problem role="status" data-testid="tournaments-limit">
-            <span>
-              <Trans>
-                This server is running as many tournaments as its level allows (
-                {perks().tournaments_active}). Finish or cancel one to start
-                another.
-              </Trans>
-            </span>
-            <Show when={belowTop()}>
-              <LevelLock server={props.server} />
-            </Show>
-          </Problem>
-        </Show>
+          <Show when={list.error()}>
+            <Problem role="alert">
+              <TournamentError error={list.error()} server={props.server} />
+              <Button
+                size="sm"
+                variant="tonal"
+                onPress={() => void list.reload()}
+              >
+                <Trans>Try again</Trans>
+              </Button>
+            </Problem>
+          </Show>
 
-        <Show when={list.error}>
-          <Problem role="alert">
-            <TournamentError error={list.error} server={props.server} />
-            <Button size="sm" variant="tonal" onPress={() => void refetch()}>
-              <Trans>Try again</Trans>
-            </Button>
-          </Problem>
-        </Show>
-
-        <Show when={list.loading && !list.latest}>
-          <Cards>
-            <Skeleton aria-hidden="true" />
-            <Skeleton aria-hidden="true" />
-          </Cards>
-        </Show>
-
-        <Show when={list.latest}>
-          <Show
-            when={shown().length}
-            fallback={
-              <Empty data-testid="tournaments-empty">
-                <Icon name="trophy" size={24} />
-                <strong>
-                  {tab() === "upcoming"
-                    ? t`No tournaments coming up.`
-                    : tab() === "live"
-                      ? t`No tournament is being played right now.`
-                      : t`No finished tournaments yet.`}
-                </strong>
-                <Show when={organiser() && tab() === "upcoming" && !atLimit()}>
-                  <Note>
-                    <Trans>
-                      Set one up: registration, check-in, the bracket and the
-                      match rooms all run here.
-                    </Trans>
-                  </Note>
-                  <Button size="sm" variant="tonal" onPress={create}>
-                    <Trans>New tournament</Trans>
-                  </Button>
-                </Show>
-              </Empty>
-            }
-          >
-            <Cards data-testid="tournaments-list">
-              <For each={shown()}>
-                {(item) => (
-                  <TournamentCard
-                    tournament={item}
-                    href={`/server/${props.server.id}/tournaments/${item._id}`}
-                  />
-                )}
-              </For>
+          <Show when={list.loading() && !list.loaded()}>
+            <Cards>
+              <Skeleton aria-hidden="true" />
+              <Skeleton aria-hidden="true" />
             </Cards>
           </Show>
-        </Show>
+
+          <Show when={list.loaded()}>
+            <Show
+              when={shown().length}
+              fallback={
+                <Empty data-testid="tournaments-empty">
+                  <Icon name="trophy" size={24} />
+                  <strong>
+                    {tab() === "upcoming"
+                      ? t`No tournaments coming up.`
+                      : tab() === "live"
+                        ? t`No tournament is being played right now.`
+                        : t`No finished tournaments yet.`}
+                  </strong>
+                  <Show
+                    when={organiser() && tab() === "upcoming" && !atLimit()}
+                  >
+                    <Note>
+                      <Trans>
+                        Set one up: registration, check-in, the bracket and the
+                        match rooms all run here.
+                      </Trans>
+                    </Note>
+                    <Button size="sm" variant="tonal" onPress={create}>
+                      <Trans>New tournament</Trans>
+                    </Button>
+                  </Show>
+                </Empty>
+              }
+            >
+              <Cards data-testid="tournaments-list">
+                <For each={shown()}>
+                  {(item) => (
+                    <TournamentCard
+                      tournament={item}
+                      href={`/server/${props.server.id}/tournaments/${item._id}`}
+                    />
+                  )}
+                </For>
+              </Cards>
+            </Show>
+            <Show when={tab() === "finished" && list.more()}>
+              <div>
+                <Button
+                  size="sm"
+                  variant="tonal"
+                  isDisabled={list.loading()}
+                  onPress={() => void list.loadMore()}
+                  data-testid="tournaments-more"
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+              </div>
+            </Show>
+          </Show>
+        </div>
       </Body>
     </Page>
   );

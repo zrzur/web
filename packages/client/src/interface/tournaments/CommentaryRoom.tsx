@@ -12,13 +12,22 @@ import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { commentaryChannel } from "./Commentary";
-import { canReopen, clockOf, minutesLeft, onAirOf } from "./commentaryTime";
+import {
+  canReopen,
+  clockOf,
+  closedReason,
+  minutesLeft,
+  onAirOf,
+} from "./commentaryTime";
 import { onTournamentEvent } from "./live";
 import { LevelLock, LiveDot, TournamentError } from "./parts";
 import { type ServerPerks, serverPerks, tournamentsOn } from "./serverSettings";
 import {
   type Tournament,
   type TournamentView,
+  errorReason,
+  forgetRunning,
+  runningTournaments,
   tournamentApi,
 } from "./tournamentApi";
 
@@ -57,6 +66,8 @@ export function CommentaryStrip(props: { channel: Channel }) {
   const [announced, setAnnounced] = createSignal<number>();
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
+  /** Why the last reopen was refused (`daily_limit`, `instance_busy`) */
+  const [refusal, setRefusal] = createSignal<string>();
 
   let token = 0;
   const loadView = async (server: string, id: string) => {
@@ -81,9 +92,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
     setAnnounced(undefined);
     if (!server || !tournamentsOn(client(), server)) return;
     try {
-      const list = await tournamentApi(client()).list(server, {
-        status: "Running",
-      });
+      const list = await runningTournaments(client(), server);
       if (mine !== token) return;
       const found = findCommentaryTournament(list, props.channel.id);
       if (!found) return;
@@ -112,6 +121,8 @@ export function CommentaryStrip(props: { channel: Channel }) {
         setAnnounced(event.closesAt ?? Date.now() + 10 * 60 * 1000);
       return;
     }
+    if (event.kind === "tournament" || event.kind === "delete")
+      forgetRunning(event.server ?? serverId());
     if (event.kind !== "tournament") return;
     if (!current) {
       // a room made just now (the tournament started)
@@ -170,6 +181,7 @@ export function CommentaryStrip(props: { channel: Channel }) {
       setAnnounced(undefined);
     } catch (err) {
       setError(err);
+      setRefusal(errorReason(err));
     } finally {
       setPending(false);
     }
@@ -231,7 +243,14 @@ export function CommentaryStrip(props: { channel: Channel }) {
               <Trans>The broadcast ended</Trans>
             </strong>
           </Line>
-          <Show when={limited()}>
+          <Show
+            when={closedReason(limited(), refusal()) === "daily_limit"}
+            fallback={
+              <Calm data-testid="commentary-busy">
+                <span>{t`Zrzur is busy right now. Try again later.`}</span>
+              </Calm>
+            }
+          >
             <Calm data-testid="commentary-used-up">
               <span>
                 {t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`}

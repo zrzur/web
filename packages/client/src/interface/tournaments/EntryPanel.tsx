@@ -34,6 +34,7 @@ import {
   ANSWER_MAX,
   LIMITS,
   answersOf,
+  canInvite,
   checkInWindow,
   invitesFor,
   registrationMissing,
@@ -66,6 +67,10 @@ export function EntryPanel(props: {
   const [teamName, setTeamName] = createSignal("");
   const [answers, setAnswers] = createSignal<Record<string, string>>({});
   const [accepted, setAccepted] = createSignal(false);
+  /** "I accept the rules" for each invitation, by team */
+  const [inviteRules, setInviteRules] = createSignal<Record<string, boolean>>(
+    {},
+  );
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
 
@@ -86,16 +91,8 @@ export function EntryPanel(props: {
   const solo = () => props.tournament.team_size <= 1;
   const open = () => registrationOpen(props.tournament, props.now);
   const window = () => checkInWindow(props.tournament);
-  const checkInOpen = () => {
-    const w = window();
-    return (
-      props.tournament.status === "CheckIn" ||
-      (!!w &&
-        props.tournament.status === "Registration" &&
-        props.now >= w.opens &&
-        props.now < w.closes)
-    );
-  };
+  // the server takes a check-in only in the CheckIn status
+  const checkInOpen = () => props.tournament.status === "CheckIn";
   const captain = () => !!props.entry && props.entry.captain === me();
   const invites = () => invitesFor(props.participants, me());
   const position = () => waitlistPosition(props.participants, props.entry);
@@ -106,9 +103,7 @@ export function EntryPanel(props: {
   const teamOpen = () =>
     !!props.entry &&
     !solo() &&
-    ["Registration", "CheckIn"].includes(props.tournament.status) &&
-    props.entry.members.length + props.entry.invited.length <
-      props.tournament.team_size;
+    canInvite(props.tournament, props.entry, props.now);
   const startsIn = () => stampMs(props.tournament.starts_at) - props.now;
 
   // substitutes: up to 2 per team, swapped in by the captain between matches
@@ -245,39 +240,60 @@ export function EntryPanel(props: {
             </Note>
           </Show>
         </Show>
-        {/* teams that want you */}
-        <For each={invites()}>
-          {(team) => (
-            <Invite data-testid="team-invite">
-              <Icon name="users-three" size={16} />
-              <span>
-                <Trans>
-                  <strong dir="auto">{team.name}</strong> invited you to their
-                  team.
-                </Trans>
-              </span>
-              <Button
-                size="sm"
-                variant="filled"
-                isDisabled={pending()}
-                onPress={() =>
-                  void run(
-                    () =>
-                      api().accept(
-                        props.server.id,
-                        props.tournament._id,
-                        team._id,
-                      ),
-                    (entry) => props.onChanged(entry),
-                  )
-                }
-                data-testid="team-accept"
-              >
-                <Trans>Join the team</Trans>
-              </Button>
-            </Invite>
-          )}
-        </For>
+        {/* teams that want you: an answer only while registration is open */}
+        <Show when={open()}>
+          <For each={invites()}>
+            {(team) => (
+              <Invite data-testid="team-invite">
+                <Icon name="users-three" size={16} />
+                <span>
+                  <Trans>
+                    <strong dir="auto">{team.name}</strong> invited you to their
+                    team.
+                  </Trans>
+                </span>
+                <Show when={props.tournament.rules_acceptance}>
+                  <Checkbox
+                    checked={!!inviteRules()[team._id]}
+                    onChange={(event) =>
+                      setInviteRules({
+                        ...inviteRules(),
+                        [team._id]: event.currentTarget.checked,
+                      })
+                    }
+                    data-testid="team-accept-rules"
+                  >
+                    <Trans>I have read the rules and accept them.</Trans>
+                  </Checkbox>
+                </Show>
+                <Button
+                  size="sm"
+                  variant="filled"
+                  isDisabled={
+                    pending() ||
+                    (!!props.tournament.rules_acceptance &&
+                      !inviteRules()[team._id])
+                  }
+                  onPress={() =>
+                    void run(
+                      () =>
+                        api().accept(
+                          props.server.id,
+                          props.tournament._id,
+                          team._id,
+                          !!inviteRules()[team._id],
+                        ),
+                      (entry) => props.onChanged(entry),
+                    )
+                  }
+                  data-testid="team-accept"
+                >
+                  <Trans>Join the team</Trans>
+                </Button>
+              </Invite>
+            )}
+          </For>
+        </Show>
       </Show>
 
       {/* in it */}
@@ -547,7 +563,9 @@ export function EntryPanel(props: {
                     when={checkInOpen()}
                     fallback={
                       <span>
-                        {t`Check-in opens in ${labels.countdown(window()!.opens - props.now)}.`}
+                        {window()!.opens > props.now
+                          ? t`Check-in opens in ${labels.countdown(window()!.opens - props.now)}.`
+                          : t`Check-in opens in a moment.`}
                       </span>
                     }
                   >

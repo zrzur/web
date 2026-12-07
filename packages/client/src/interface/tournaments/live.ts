@@ -14,7 +14,9 @@ import {
   type ServerStanding,
   type Tournament,
   type TournamentView,
+  TOURNAMENT_PAGE,
   allParticipants,
+  openTournaments,
   tournamentApi,
 } from "./tournamentApi";
 
@@ -159,6 +161,44 @@ export function upsert<T extends { _id: string }>(list: T[], item: T): T[] {
 }
 
 /**
+ * An entry from a live update over the one already here: the event may
+ * leave out what only organisers and referees see (the answers, when the
+ * rules were accepted), which then stays as it was
+ */
+export function mergeEntry(
+  before: Participant | undefined,
+  next: Participant,
+): Participant {
+  if (!before) return next;
+  return {
+    ...before,
+    ...next,
+    answers: next.answers ?? before.answers,
+    rules_accepted_at: next.rules_accepted_at ?? before.rules_accepted_at,
+  };
+}
+
+/** Merge an entry into a list by id */
+export function upsertEntry(list: Participant[], next: Participant) {
+  return upsert(
+    list,
+    mergeEntry(
+      list.find((p) => p._id === next._id),
+      next,
+    ),
+  );
+}
+
+/**
+ * Whether a match update changes more than the match: a result moves the
+ * standings and the next round, so the list is loaded again; anything else
+ * (ready, a stream, a proposed time) is merged in place
+ */
+export function matchMoves(before: Match | undefined, next: Match): boolean {
+  return !before || before.status !== next.status || next.status === "Done";
+}
+
+/**
  * One tournament with its participants and matches, kept current. The
  * three load on their own, so the page shows the header at once.
  */
@@ -196,7 +236,14 @@ export function useTournamentData(
   const loadParticipants = async () => {
     const mine = token;
     try {
-      const list = await allParticipants(api(), serverId(), tournamentId());
+      const list = await allParticipants(
+        api(),
+        serverId(),
+        tournamentId(),
+        // the full list for organisers and referees; the rest read it by
+        // status (see allParticipants)
+        view().referee === true || view().organiser === true,
+      );
       if (mine === token) setParticipants(list);
     } catch {
       if (mine === token) setParticipants((now) => now ?? []);
@@ -225,8 +272,8 @@ export function useTournamentData(
       setMatches(undefined);
       setError(undefined);
       setDeleted(false);
-      void loadTournament();
-      void loadParticipants();
+      // the entries wait for the view: it says who you are there
+      void loadTournament().then(loadParticipants);
       void loadMatches();
     }),
   );
@@ -249,25 +296,39 @@ export function useTournamentData(
     if (event.tournament && event.tournament !== tournamentId()) return;
     if (!event.tournament && event.server !== serverId()) return;
     switch (event.kind) {
-      case "tournament":
-        if (event.object) {
-          // the event carries the tournament only: counts and the viewer's
-          // entry come with the next load
-          setTournament(event.object);
+      case "tournament": {
+        // updated in place; only a step (open, start, finish) changes the
+        // matches and the counts, so only then are they loaded again
+        const before = tournament();
+        const next = event.object
+          ? event.object
+          : event.partial && before
+            ? { ...before, ...event.partial }
+            : undefined;
+        if (!next) {
           later("tournament", loadTournament);
-        } else if (event.partial && tournament())
-          setTournament({ ...tournament()!, ...event.partial });
-        else later("tournament", loadTournament);
-        // a step (start, finish) changes entries and matches too
-        later("matches", loadMatches);
+          return;
+        }
+        setTournament(next);
+        if (!before || before.status !== next.status) {
+          later("tournament", loadTournament);
+          later("matches", loadMatches);
+          later("participants", loadParticipants);
+        }
         return;
+      }
       case "delete":
         setDeleted(true);
         return;
       case "participant":
-        if (event.object && participants())
-          setParticipants(upsert(participants()!, event.object));
-        else later("participants", loadParticipants);
+        if (event.object && participants()) {
+          const before = participants()!.find(
+            (p) => p._id === event.object!._id,
+          );
+          setParticipants(upsertEntry(participants()!, event.object));
+          // the counts move only with a status
+          if (before?.status === event.object.status) return;
+        } else later("participants", loadParticipants);
         // counts and the viewer's own entry
         later("tournament", loadTournament);
         return;
@@ -275,12 +336,18 @@ export function useTournamentData(
         // the commentary room shows it (CommentaryRoom); the page's own
         // copy of the tournament is told by the TournamentUpdate after it
         return;
-      case "match":
-        if (event.object && matches())
-          setMatches(upsert(matches()!, event.object));
-        // standings come with the list
-        later("matches", loadMatches);
+      case "match": {
+        const next = event.object;
+        if (!next || !matches()) {
+          later("matches", loadMatches);
+          return;
+        }
+        const before = matches()!.find((m) => m._id === next._id);
+        setMatches(upsert(matches()!, next));
+        // standings and the next round come with the list
+        if (matchMoves(before, next)) later("matches", loadMatches);
         return;
+      }
     }
   });
 
@@ -306,3 +373,177 @@ export function useTournamentData(
 }
 
 export type TournamentData = ReturnType<typeof useTournamentData>;
+
+/** Put a tournament where its status belongs, or take it out */
+export function placeTournament(
+  lists: { open: Tournament[]; finished: Tournament[] },
+  next: Tournament | undefined,
+  removed?: string,
+) {
+  const id = next?._id ?? removed;
+  const open = lists.open.filter((item) => item._id !== id);
+  const finished = lists.finished.filter((item) => item._id !== id);
+  if (!next) return { open, finished };
+  return ["Finished", "Cancelled"].includes(next.status)
+    ? { open, finished: [next, ...finished] }
+    : { open: [...open, next], finished };
+}
+
+/**
+ * A server's tournaments, kept current: every one that is not over (each
+ * status read in full, so the counts and the level's limit are right) and,
+ * when asked, the finished ones a page at a time. A live update moves a
+ * tournament in place; only an event without the tournament loads again.
+ */
+export function useServerTournaments(
+  client: Accessor<Client>,
+  serverId: Accessor<string | undefined>,
+  options: { finished?: boolean; enabled?: Accessor<boolean> } = {},
+) {
+  const [open, setOpen] = createSignal<Tournament[]>([]);
+  const [finished, setFinished] = createSignal<Tournament[]>([]);
+  const [loaded, setLoaded] = createSignal(false);
+  const [loading, setLoading] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+  /** Cursors of the finished pages; null once a status has no more */
+  const [cursors, setCursors] = createSignal<
+    Record<"Finished" | "Cancelled", string | null | undefined>
+  >({ Finished: undefined, Cancelled: undefined });
+
+  const api = () => tournamentApi(client());
+  // a load for a server left behind never lands on the next one
+  let token = 0;
+
+  const finishedPage = async (mine: number, first: boolean) => {
+    const server = serverId();
+    if (!server) return;
+    const now = first
+      ? { Finished: undefined, Cancelled: undefined }
+      : cursors();
+    const pages = await Promise.all(
+      (["Finished", "Cancelled"] as const).map(async (status) => {
+        if (now[status] === null) return [status, [], null] as const;
+        const list = await api().list(server, {
+          status,
+          before: now[status] ?? undefined,
+          limit: TOURNAMENT_PAGE,
+        });
+        return [
+          status,
+          list,
+          list.length < TOURNAMENT_PAGE ? null : list[list.length - 1]._id,
+        ] as const;
+      }),
+    );
+    if (mine !== token) return;
+    const added = pages.flatMap(([, list]) => list);
+    setFinished((before) => {
+      const base = first ? [] : before;
+      const seen = new Set(base.map((item) => item._id));
+      return [...base, ...added.filter((item) => !seen.has(item._id))];
+    });
+    setCursors({
+      Finished: pages[0][2],
+      Cancelled: pages[1][2],
+    });
+  };
+
+  const load = async () => {
+    const server = serverId();
+    const mine = ++token;
+    if (!server || (options.enabled && !options.enabled())) {
+      setOpen([]);
+      setFinished([]);
+      setLoaded(false);
+      return;
+    }
+    setLoading(true);
+    setError(undefined);
+    try {
+      const list = await openTournaments(api(), server);
+      if (mine !== token) return;
+      setOpen(list);
+      if (options.finished) await finishedPage(mine, true);
+      if (mine === token) setLoaded(true);
+    } catch (err) {
+      if (mine === token) setError(err);
+    } finally {
+      if (mine === token) setLoading(false);
+    }
+  };
+
+  createEffect(
+    on(
+      () => [serverId(), options.enabled?.() ?? true] as const,
+      () => {
+        setOpen([]);
+        setFinished([]);
+        setLoaded(false);
+        void load();
+      },
+    ),
+  );
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
+  onTournamentEvent(client(), (event) => {
+    if (event.kind !== "tournament" && event.kind !== "delete") return;
+    if (event.server && event.server !== serverId()) return;
+    if (
+      !event.server &&
+      (event.kind === "delete" || event.object?.server !== serverId())
+    )
+      return;
+    if (event.kind === "delete") {
+      const next = placeTournament(
+        { open: open(), finished: finished() },
+        undefined,
+        event.tournament,
+      );
+      setOpen(next.open);
+      setFinished(next.finished);
+      return;
+    }
+    const before =
+      open().find((item) => item._id === event.tournament) ??
+      finished().find((item) => item._id === event.tournament);
+    const value = event.object
+      ? event.object
+      : event.partial && before
+        ? { ...before, ...event.partial }
+        : undefined;
+    if (!value) {
+      clearTimeout(timer);
+      timer = setTimeout(() => void load(), 500);
+      return;
+    }
+    const next = placeTournament({ open: open(), finished: finished() }, value);
+    setOpen(next.open);
+    setFinished(next.finished);
+  });
+
+  return {
+    open,
+    finished,
+    loaded,
+    loading,
+    error,
+    reload: load,
+    /** More finished tournaments to read */
+    more: () =>
+      cursors().Finished !== null || cursors().Cancelled !== null
+        ? loaded()
+        : false,
+    loadMore: async () => {
+      const mine = token;
+      setLoading(true);
+      try {
+        await finishedPage(mine, false);
+      } catch (err) {
+        if (mine === token) setError(err);
+      } finally {
+        if (mine === token) setLoading(false);
+      }
+    },
+  };
+}

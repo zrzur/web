@@ -4,6 +4,7 @@ import {
   CLOSING_NOTICE_MS,
   canReopen,
   clockOf,
+  closedReason,
   minutesLeft,
   onAirOf,
 } from "./commentaryTime";
@@ -35,7 +36,14 @@ function tournament(commentary: Partial<Tournament["commentary"]> = {}) {
 describe("on air", () => {
   it("counts the time on air and, on a free server, the time left", () => {
     const since = new Date(NOW - HOUR).toISOString();
-    const air = onAirOf(tournament({ on_air_since: since }), 3, NOW);
+    const air = onAirOf(
+      tournament({
+        on_air_since: since,
+        closes_at: new Date(NOW + 2 * HOUR).toISOString(),
+      }),
+      3,
+      NOW,
+    );
     expect(air.elapsed).toBe(HOUR);
     expect(air.closesAt).toBe(NOW + 2 * HOUR);
     expect(air.left).toBe(2 * HOUR);
@@ -50,15 +58,24 @@ describe("on air", () => {
     expect(air.closing).toBe(false);
   });
 
-  it("warns ten minutes before the close, locally", () => {
-    const since = NOW - 3 * HOUR + CLOSING_NOTICE_MS;
-    expect(onAirOf(tournament({ on_air_since: since }), 3, NOW).closing).toBe(
-      true,
-    );
-    expect(
-      onAirOf(tournament({ on_air_since: since - 1000 }), 3, NOW - 2000)
-        .closing,
-    ).toBe(false);
+  it("warns ten minutes before the server's close", () => {
+    const closes = new Date(NOW + CLOSING_NOTICE_MS).toISOString();
+    const t = tournament({ on_air_since: NOW - HOUR, closes_at: closes });
+    expect(onAirOf(t, 3, NOW).closing).toBe(true);
+    expect(onAirOf(t, 3, NOW - 2000).closing).toBe(false);
+  });
+
+  // the server's day is shared by its rooms: on_air_since + hours is wrong
+  it("never adds the hours to on_air_since", () => {
+    const air = onAirOf(tournament({ on_air_since: NOW - HOUR }), 3, NOW);
+    expect(air.closesAt).toBeUndefined();
+    expect(air.left).toBeUndefined();
+  });
+
+  it("names why a room closed", () => {
+    expect(closedReason(true, undefined)).toBe("daily_limit");
+    expect(closedReason(false, undefined)).toBe("instance_busy");
+    expect(closedReason(true, "instance_busy")).toBe("instance_busy");
   });
 
   it("follows the server's closing event", () => {
@@ -239,11 +256,11 @@ describe("archived standings", () => {
     score_against: against,
   });
 
-  it("ranks a league's table, the champion first", () => {
+  it("keeps the server's order of a league's table (head-to-head ties)", () => {
     const tables = finalStandings(
       "B",
       [],
-      [[row("A", 2, 4, 1), row("B", 1, 3, 3), row("C", 1, 2, 3)]],
+      [[row("B", 1, 3, 3), row("A", 2, 4, 1), row("C", 1, 2, 3)]],
     );
     expect(tables).toHaveLength(1);
     expect(tables[0].group).toBeUndefined();
@@ -259,8 +276,8 @@ describe("archived standings", () => {
       "D",
       [],
       [
-        [row("B", 1, 3, 3), row("A", 2, 4, 1)],
-        [row("C", 0, 1, 4), row("D", 2, 4, 1)],
+        [row("A", 2, 4, 1), row("B", 1, 3, 3)],
+        [row("D", 2, 4, 1), row("C", 0, 1, 4)],
       ],
     );
     expect(tables.map((t) => t.group)).toEqual([0, 1]);

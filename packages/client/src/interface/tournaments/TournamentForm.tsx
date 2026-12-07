@@ -6,6 +6,7 @@ import {
   createResource,
   createSignal,
   on,
+  onCleanup,
 } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
@@ -47,6 +48,7 @@ import {
   Select,
   Title,
   TournamentError,
+  moveWithArrows,
 } from "./parts";
 import {
   TOP_LEVEL,
@@ -152,6 +154,10 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const [error, setError] = createSignal<unknown>();
   const [uploading, setUploading] = createSignal(false);
   const [iconPreview, setIconPreview] = createSignal<string>();
+  onCleanup(() => {
+    const preview = iconPreview();
+    if (preview?.startsWith("blob:")) URL.revokeObjectURL(preview);
+  });
   /** The veto's maps as typed (one per line) */
   const [mapsText, setMapsText] = createSignal("");
 
@@ -160,6 +166,20 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
     value: TournamentDraft[K],
   ) => setDraft({ ...draft(), [key]: value });
   const touch = (key: string) => setLeft(new Set([...left(), key]));
+
+  // a new tournament follows the server's "public by default" even when
+  // its settings arrive after the form opened, until the field is changed
+  let publicChosen = false;
+  createEffect(
+    on(
+      () => settings()?.public_by_default,
+      (byDefault) => {
+        if (props.editing || publicChosen || byDefault === undefined) return;
+        if (draft().public !== (byDefault === true))
+          set("public", byDefault === true);
+      },
+    ),
+  );
 
   // the limits of the server's level, on top of the contract's
   const places = () => limitOf(perks(), "tournament_participants");
@@ -245,6 +265,8 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
     queueMicrotask(() => {
       if (picks !== at) return;
       set("gameIcon", undefined);
+      const before = iconPreview();
+      if (before?.startsWith("blob:")) URL.revokeObjectURL(before);
       setIconPreview(undefined);
     });
   }
@@ -256,6 +278,8 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
     try {
       const id = await client().uploadFile("icons", file, instance.mediaUrl);
       set("gameIcon", id);
+      const before = iconPreview();
+      if (before?.startsWith("blob:")) URL.revokeObjectURL(before);
       setIconPreview(URL.createObjectURL(file));
     } catch (err) {
       setError(err);
@@ -284,6 +308,8 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
           remove.push("ParticipantRole");
         if (before.champion_role && !body.champion_role)
           remove.push("ChampionRole");
+        if (before.commentary?.enabled && !body.commentary)
+          remove.push("Commentary");
         const sent: Partial<TournamentBody> = { ...body };
         if (locked()) {
           // under way: the structure stays, and the server refuses any of it
@@ -471,13 +497,18 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                   <h2>
                     <Trans>Format</Trans>
                   </h2>
-                  <Formats role="radiogroup" aria-label={t`Format`}>
+                  <Formats
+                    role="radiogroup"
+                    aria-label={t`Format`}
+                    onKeyDown={moveWithArrows}
+                  >
                     <For each={FORMATS}>
                       {(format) => (
                         <FormatCard
                           type="button"
                           role="radio"
                           aria-checked={draft().format === format}
+                          tabIndex={draft().format === format ? 0 : -1}
                           aria-disabled={!formatAllowed(format) || locked()}
                           data-testid={`format-${format}`}
                           onClick={() => {
@@ -1170,7 +1201,10 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                     t`List on Discover`,
                     t`Anyone on Zrzur can find it in Discover → Tournaments.`,
                     () => draft().public,
-                    (value) => set("public", value),
+                    (value) => {
+                      publicChosen = true;
+                      set("public", value);
+                    },
                     "field-public",
                   )}
                   <Show when={perks().tournament_match_rooms === false}>

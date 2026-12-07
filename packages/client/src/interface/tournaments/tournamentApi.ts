@@ -399,9 +399,16 @@ export type StateStep = "open" | "checkin" | "start" | "finish" | "cancel";
 export const MANAGE_TOURNAMENTS = 2n ** 51n;
 
 /** Whether the signed-in account may create and run tournaments here */
+/** Manage Server (bit 1): the server also lets it manage tournaments */
+export const MANAGE_SERVER = 2n;
+
+/** Manage Tournaments, or Manage Server (the server accepts either) */
 export function canManageTournaments(server?: { permission: bigint }): boolean {
   if (!server) return false;
-  return (server.permission & MANAGE_TOURNAMENTS) === MANAGE_TOURNAMENTS;
+  return (
+    (server.permission & MANAGE_TOURNAMENTS) === MANAGE_TOURNAMENTS ||
+    (server.permission & MANAGE_SERVER) === MANAGE_SERVER
+  );
 }
 
 /** A file id, whether the API sent the id or the whole file */
@@ -467,6 +474,8 @@ export type PublicTournament = {
   }[];
   matches: Match[];
   standings: ServerStanding[][];
+  /** How many wait for a place (public pages do not list the waitlist) */
+  waitlisted?: number;
 };
 
 /** Where the public calendar file of a tournament is (no account needed) */
@@ -496,7 +505,11 @@ export function tournamentApi(client: Client) {
   return {
     list: async (
       server: string,
-      filter: { status?: TournamentStatus; before?: string } = {},
+      filter: {
+        status?: TournamentStatus;
+        before?: string;
+        limit?: number;
+      } = {},
     ) =>
       listOf<Tournament>(
         await call("get", `${base(server)}${q(filter)}`),
@@ -536,8 +549,11 @@ export function tournamentApi(client: Client) {
       call<Participant>("post", `${one(server, t)}/teams/${id(p)}/invite`, {
         user,
       }),
-    accept: (server: string, t: string, p: string) =>
-      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/accept`),
+    /** Join the team that invited you; each member accepts the rules */
+    accept: (server: string, t: string, p: string, acceptRules: boolean) =>
+      call<Participant>("post", `${one(server, t)}/teams/${id(p)}/accept`, {
+        accept_rules: acceptRules,
+      }),
     leave: (server: string, t: string, p: string) =>
       call<Participant>("post", `${one(server, t)}/teams/${id(p)}/leave`),
     checkIn: (server: string, t: string) =>
@@ -546,7 +562,11 @@ export function tournamentApi(client: Client) {
     participants: async (
       server: string,
       t: string,
-      filter: { status?: ParticipantStatus; after?: string } = {},
+      filter: {
+        status?: ParticipantStatus;
+        after?: string;
+        limit?: number;
+      } = {},
     ) =>
       listOf<Participant>(
         await call("get", `${one(server, t)}/participants${q(filter)}`),
@@ -665,20 +685,34 @@ export function tournamentApi(client: Client) {
       ),
     log: async (server: string, t: string, before?: string) =>
       listOf<LogEntry>(
-        await call("get", `${one(server, t)}/log${q({ before })}`),
+        await call(
+          "get",
+          `${one(server, t)}/log${q({ before, limit: LOG_PAGE })}`,
+        ),
         "log",
       ),
 
+    /**
+     * One page of Discover: `{tournaments, next?}`; `next` is the cursor in
+     * start order (featured cards lead a page, so the last card is not it)
+     */
     discover: async (filter: {
       game?: string;
       region?: TournamentRegion;
       status?: TournamentStatus;
       after?: string;
-    }) =>
-      listOf<unknown>(
-        await call("get", `/discover/tournaments${q(filter)}`),
-        "tournaments",
-      ).map(discoverItemOf),
+    }) => {
+      const answer = await call<unknown>(
+        "get",
+        `/discover/tournaments${q(filter)}`,
+      );
+      const items = listOf<unknown>(answer, "tournaments").map(discoverItemOf);
+      const next = (answer as { next?: unknown } | null)?.next;
+      return {
+        items,
+        next: typeof next === "string" && next ? next : undefined,
+      };
+    },
     /** The read-only page anyone can open (`/t/<id>`), no account needed */
     publicTournament: (t: string) =>
       call<PublicTournament>("get", `/discover/tournaments/${id(t)}`),
@@ -694,30 +728,153 @@ export function tournamentApi(client: Client) {
 
 export type TournamentApi = ReturnType<typeof tournamentApi>;
 
+/** Page sizes the server allows */
+export const TOURNAMENT_PAGE = 50;
+export const PARTICIPANT_PAGE = 100;
+export const LOG_PAGE = 100;
+
+/** Every page of a list: on until a page comes back short */
+async function allPages<T extends { _id: string }>(
+  page: (cursor: string | undefined) => Promise<T[]>,
+  size: number,
+  maxPages = 40,
+): Promise<T[]> {
+  const out: T[] = [];
+  const seen = new Set<string>();
+  let cursor: string | undefined;
+  for (let i = 0; i < maxPages; i++) {
+    const list = await page(cursor);
+    for (const item of list)
+      if (!seen.has(item._id)) {
+        seen.add(item._id);
+        out.push(item);
+      }
+    if (list.length < size || !list.length) break;
+    cursor = list[list.length - 1]._id;
+  }
+  return out;
+}
+
+/**
+ * Every tournament of a server with this status, page by page (the server
+ * sends at most 50 at a time, newest first)
+ */
+export function allTournaments(
+  api: TournamentApi,
+  server: string,
+  status: TournamentStatus,
+): Promise<Tournament[]> {
+  return allPages(
+    (before) => api.list(server, { status, before, limit: TOURNAMENT_PAGE }),
+    TOURNAMENT_PAGE,
+  );
+}
+
+/** The statuses of tournaments that are not over */
+export const OPEN_STATUSES: TournamentStatus[] = [
+  "Draft",
+  "Registration",
+  "CheckIn",
+  "Running",
+];
+
+/** Every tournament of a server that is not over (each status in full) */
+export async function openTournaments(
+  api: TournamentApi,
+  server: string,
+): Promise<Tournament[]> {
+  const lists = await Promise.all(
+    OPEN_STATUSES.map((status) => allTournaments(api, server, status)),
+  );
+  return lists.flat();
+}
+
+/** The statuses everyone sees in the entries list (Pending: organisers) */
+const SHOWN_STATUSES: ParticipantStatus[] = [
+  "Registered",
+  "CheckedIn",
+  "Waitlisted",
+  "Eliminated",
+  "Disqualified",
+  "Withdrawn",
+];
+
 /**
  * Every participant of a tournament, page by page (the bracket names
- * participants by id). Stops at an empty page or a page with nothing new.
+ * participants by id). The server leaves other people's pending entries
+ * out of a page after reading it, so for anyone but a referee a page can
+ * come back short or empty with more behind it: they read each status they
+ * may see on its own, where nothing is left out.
  */
 export async function allParticipants(
   api: TournamentApi,
   server: string,
   t: string,
-  maxPages = 30,
+  referee = false,
 ): Promise<Participant[]> {
-  const out: Participant[] = [];
-  const seen = new Set<string>();
-  let after: string | undefined;
-  for (let page = 0; page < maxPages; page++) {
-    const list = await api.participants(server, t, { after });
-    const fresh = list.filter((p) => !seen.has(p._id));
-    if (!fresh.length) break;
-    for (const p of fresh) {
-      seen.add(p._id);
-      out.push(p);
-    }
-    after = fresh[fresh.length - 1]._id;
-  }
-  return out;
+  const byStatus = (status?: ParticipantStatus) =>
+    allPages(
+      (after) =>
+        api.participants(server, t, {
+          status,
+          after,
+          limit: PARTICIPANT_PAGE,
+        }),
+      PARTICIPANT_PAGE,
+    );
+  if (referee) return byStatus();
+  const lists = await Promise.all(SHOWN_STATUSES.map(byStatus));
+  return lists.flat();
+}
+
+/** Running tournaments of a server, for a while (each voice room asks) */
+const running = new Map<string, { at: number; list: Promise<Tournament[]> }>();
+const RUNNING_FOR = 30_000;
+
+/**
+ * The running tournaments of a server, shared by every voice room that
+ * looks for its commentary tournament: one request per server and half a
+ * minute, not one per room
+ */
+export function runningTournaments(
+  client: Client,
+  server: string,
+  now = Date.now(),
+): Promise<Tournament[]> {
+  const kept = running.get(server);
+  if (kept && now - kept.at < RUNNING_FOR) return kept.list;
+  const list = allTournaments(tournamentApi(client), server, "Running");
+  running.set(server, { at: now, list });
+  list.catch(() => running.delete(server));
+  return list;
+}
+
+/** A tournament of the server changed: the next look asks again */
+export function forgetRunning(server?: string) {
+  if (server) running.delete(server);
+  else running.clear();
+}
+
+/**
+ * Where a tournament opens: its page in the server when you are in that
+ * server, else the public page (`/t/<id>`): the server page bounced a
+ * non-member to the start
+ */
+export function tournamentHref(
+  client: Pick<Client, "servers">,
+  server: string,
+  tournament: string,
+): string {
+  return client.servers.get(server)
+    ? `/server/${server}/tournaments/${tournament}`
+    : `/t/${tournament}`;
+}
+
+/** `reason` of a refused request (`TournamentConflict {reason}`) */
+export function errorReason(err: unknown): string | undefined {
+  const e = err as { body?: { reason?: unknown }; reason?: unknown } | null;
+  const reason = e?.body?.reason ?? e?.reason;
+  return typeof reason === "string" ? reason : undefined;
 }
 
 /** The tournament of an answer that is either the tournament or its view */

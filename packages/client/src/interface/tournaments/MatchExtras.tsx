@@ -131,7 +131,7 @@ export function VetoPanel(props: Props & { veto: TournamentVeto }) {
       >
         {status()}
       </Note>
-      <Maps role="list">
+      <Maps role="group" aria-label={t`Maps`}>
         <For each={props.veto.maps}>
           {(map) => {
             const step = () => stepOf(map);
@@ -139,7 +139,6 @@ export function VetoPanel(props: Props & { veto: TournamentVeto }) {
             return (
               <MapTile
                 type="button"
-                role="listitem"
                 data-testid="veto-map"
                 data-state={step()?.action.toLowerCase() ?? "open"}
                 data-side={step()?.slot ?? undefined}

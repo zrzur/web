@@ -75,7 +75,7 @@ export function TournamentSystemMessage(props: {
     );
   const link = () => (
     <RenderAnchor href={href()}>
-      <strong>{system()?.name}</strong>
+      <strong dir="auto">{system()?.name}</strong>
     </RenderAnchor>
   );
   const matchHref = () => href(`/matches/${system()?.match_id ?? ""}`);
@@ -107,8 +107,8 @@ export function TournamentSystemMessage(props: {
           </Match>
           <Match when={props.kind === "tournament_match_result"}>
             <Trans>
-              <strong>{system()!.winner_name}</strong> beat{" "}
-              <strong>{system()!.loser_name}</strong>{" "}
+              <strong dir="auto">{system()!.winner_name}</strong> beat{" "}
+              <strong dir="auto">{system()!.loser_name}</strong>{" "}
               <RenderAnchor href={matchHref()}>
                 <bdi>
                   {system()!.score_winner}–{system()!.score_loser}
@@ -119,8 +119,8 @@ export function TournamentSystemMessage(props: {
           </Match>
           <Match when={props.kind === "tournament_champion"}>
             <Trans>
-              <strong>{system()!.champion_name}</strong> won {link()}.
-              Congratulations!
+              <strong dir="auto">{system()!.champion_name}</strong> won {link()}
+              . Congratulations!
             </Trans>
           </Match>
           <Match when={props.kind === "tournament_match_ready"}>

@@ -266,6 +266,8 @@ beforeEach(async () => {
   fake.configuration.features.tournaments = true;
   const { resetSettingsCache } = await import("./serverSettings");
   resetSettingsCache();
+  const { forgetRunning } = await import("./tournamentApi");
+  forgetRunning();
 });
 afterEach(() => dispose?.());
 
@@ -309,14 +311,17 @@ const type = (el: Element | null, value: string) => {
 
 describe("tournament list", () => {
   it("sorts tournaments into upcoming, live and finished", async () => {
-    answer = ({ path }) =>
-      path.startsWith("/servers/S1/tournaments")
-        ? [
-            tournament({ _id: "a", name: "Open one" }),
-            tournament({ _id: "b", name: "Live one", status: "Running" }),
-            tournament({ _id: "c", name: "Old one", status: "Finished" }),
-          ]
-        : undefined;
+    const all = [
+      tournament({ _id: "a", name: "Open one" }),
+      tournament({ _id: "b", name: "Live one", status: "Running" }),
+      tournament({ _id: "c", name: "Old one", status: "Finished" }),
+    ];
+    // the list is read status by status
+    answer = ({ path }) => {
+      if (!path.startsWith("/servers/S1/tournaments?")) return undefined;
+      const status = new URLSearchParams(path.split("?")[1]).get("status");
+      return all.filter((item) => item.status === status);
+    };
     const { TournamentList } = await import("./TournamentList");
     mount(() => <TournamentList server={server} />);
     await vi.waitFor(() => expect($$("tournament-card").length).toBe(1));
@@ -328,6 +333,62 @@ describe("tournament list", () => {
     ) as HTMLElement;
     live.click();
     expect(names().join()).toContain("Live one");
+  });
+
+  it("reads finished tournaments a page at a time", async () => {
+    const page = (from: number, n: number) =>
+      Array.from({ length: n }, (_, i) =>
+        tournament({
+          _id: `f${String(from + i).padStart(3, "0")}`,
+          name: `Old ${from + i}`,
+          status: "Finished",
+        }),
+      );
+    answer = ({ path }) => {
+      if (!path.startsWith("/servers/S1/tournaments?")) return undefined;
+      const query = new URLSearchParams(path.split("?")[1]);
+      if (query.get("status") !== "Finished") return [];
+      return query.get("before") ? page(50, 3) : page(0, 50);
+    };
+    const { TournamentList } = await import("./TournamentList");
+    mount(() => <TournamentList server={server} />);
+    await vi.waitFor(() =>
+      expect($("tournaments-tab-finished")?.textContent).toContain("50+"),
+    );
+    ($("tournaments-tab-finished") as HTMLElement).click();
+    await vi.waitFor(() => expect($("tournaments-more")).not.toBeNull());
+    ($("tournaments-more") as HTMLElement).click();
+    await vi.waitFor(() => expect($$("tournament-card").length).toBe(53));
+    expect(
+      calls.some(
+        (c) => c.path.includes("status=Finished") && c.path.includes("before="),
+      ),
+    ).toBe(true);
+    expect($("tournaments-more")).toBeNull();
+    expect($("tournaments-tab-finished")?.textContent).not.toContain("+");
+  });
+
+  it("moves between the tabs with the arrow keys", async () => {
+    answer = ({ path }) =>
+      path.startsWith("/servers/S1/tournaments") ? [] : undefined;
+    const { TournamentList } = await import("./TournamentList");
+    mount(() => <TournamentList server={server} />);
+    await settle();
+    const first = $("tournaments-tab-upcoming") as HTMLElement;
+    first.focus();
+    first.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    expect($("tournaments-tab-live")!.getAttribute("aria-selected")).toBe(
+      "true",
+    );
+    expect(document.activeElement).toBe($("tournaments-tab-live"));
+    expect($("tournaments-tab-live")!.getAttribute("aria-controls")).toBe(
+      "tournaments-panel",
+    );
+    expect(
+      document.getElementById("tournaments-panel")?.getAttribute("role"),
+    ).toBe("tabpanel");
   });
 
   it("says so when there is nothing", async () => {
@@ -443,6 +504,55 @@ describe("entry panel", () => {
     expect(onChanged).toHaveBeenCalled();
   });
 
+  it("joins a team only after the rules are accepted", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/accept")
+        ? { ...participants[1], members: ["u2", "me"] }
+        : undefined;
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2, rules_acceptance: true })}
+        participants={[
+          { ...participants[1], status: "Registered", invited: ["me"] },
+        ]}
+        now={Date.parse("2026-12-10T10:00:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("team-invite")).not.toBeNull());
+    expect(($("team-accept") as HTMLButtonElement).disabled).toBe(true);
+    ($("team-accept-rules") as HTMLInputElement).click();
+    await settle();
+    ($("team-accept") as HTMLButtonElement).click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/accept"))?.body).toEqual({
+      accept_rules: true,
+    });
+  });
+
+  it("hides invitations once registration is over", async () => {
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2, status: "CheckIn" })}
+        participants={[
+          { ...participants[1], status: "Registered", invited: ["me"] },
+        ]}
+        now={Date.parse("2026-12-31T17:45:00Z")}
+        name={(id) => id}
+        onChanged={() => undefined}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    await settle();
+    expect($("team-invite")).toBeNull();
+  });
+
   it("asks the questions and the rules before it registers", async () => {
     answer = ({ method, path }) =>
       method === "post" && path.endsWith("/register")
@@ -543,6 +653,38 @@ describe("match page", () => {
     await settle();
     const sent = calls.find((c) => c.path.endsWith("/report"));
     expect(sent?.body).toMatchObject({ score_a: 2, score_b: 0 });
+  });
+
+  it("lets a referee correct a decided match only while what it fed is open", async () => {
+    const { MatchView } = await import("./MatchView");
+    const done = match({
+      status: "Done",
+      winner: "PA",
+      next_win: { match: "M2", slot: "A" },
+      score_a: 2,
+      score_b: 0,
+    });
+    mount(() => (
+      <MatchView
+        {...base(done, {
+          referee: true,
+          matches: [done, match({ _id: "M2", round: 2, status: "Done" })],
+        })}
+      />
+    ));
+    await settle();
+    expect($("resolve-form")).toBeNull();
+    dispose?.();
+    mount(() => (
+      <MatchView
+        {...base(done, {
+          referee: true,
+          matches: [done, match({ _id: "M2", round: 2, status: "Pending" })],
+        })}
+      />
+    ));
+    await settle();
+    expect($("resolve-form")).not.toBeNull();
   });
 
   it("shows a dispute, and the referee can settle it with a reason", async () => {
@@ -791,6 +933,8 @@ describe("MVP vote", () => {
     });
     expect($("mvp-mine")?.textContent).toContain("Bravo player");
     expect($("mvp-tally")?.textContent).toContain("Bravo player");
+    // one vote each: the choices are gone
+    expect($("mvp-vote")).toBeNull();
   });
 
   it("names the MVP once the vote closed", async () => {
@@ -843,7 +987,7 @@ describe("public tournament page", () => {
             ],
             matches: [],
             standings: [
-              [row("PB", 0), row("PA", 1)],
+              [row("PA", 1), row("PB", 0)],
               [row("PC", 1), row("PD", 0)],
             ],
           }
@@ -913,6 +1057,34 @@ describe("public tournament page", () => {
     expect($("public-places")!.textContent).toBe("4 of 4 · 1 waiting");
   });
 
+  it("reads the waitlist from its count, as the public page sends it", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({
+              max_participants: 2,
+              participant_count: 2,
+              creator: "",
+              referees: undefined,
+              commentary: { enabled: true },
+            }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "P1", name: "One", status: "Registered" },
+              { _id: "P2", name: "Two", status: "Registered" },
+            ],
+            waitlisted: 3,
+            matches: [],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("public-places")).not.toBeNull());
+    expect($("public-places")!.textContent).toBe("2 of 2 · 3 waiting");
+  });
+
   it("says so when the tournament is not public", async () => {
     params.id = "nope";
     answer = () => new Error("NotFound");
@@ -964,6 +1136,54 @@ describe("organiser tools", () => {
     await vi.waitFor(() => expect($("organiser-error")).not.toBeNull());
     expect($("approvals")!.contains($("organiser-error"))).toBe(true);
     expect($$("organiser-error").length).toBe(1);
+  });
+});
+
+describe("tournament log", () => {
+  it("says machine reasons in words and reads older entries on demand", async () => {
+    const entry = (i: number, extra: any = {}) => ({
+      _id: `L${String(1000 - i).padStart(4, "0")}`,
+      tournament: "T1",
+      actor: "",
+      action: "Seeds",
+      at: "2026-12-10T10:00:00Z",
+      ...extra,
+    });
+    const first = [
+      entry(0, { action: "CheckIn", reason: "late" }),
+      entry(1, { action: "Substitute", actor: "u1", reason: "joined u2" }),
+      entry(2, { action: "Commentary", reason: "time_limit" }),
+      ...Array.from({ length: 97 }, (_, i) => entry(i + 3)),
+    ];
+    answer = ({ path }) =>
+      path.startsWith("/servers/S1/tournaments/T1/log")
+        ? path.includes("before=")
+          ? [entry(200, { action: "Create", actor: "u1" })]
+          : first
+        : undefined;
+    const { TournamentLog } = await import("./Organiser");
+    mount(() => (
+      <TournamentLog
+        server={server}
+        tournament={tournament({ status: "Running" })}
+        userName={(id) => (id === "u2" ? "Sam" : id)}
+        targetName={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("log-more")).not.toBeNull());
+    const text = $("tournament-log")!.textContent!;
+    expect(text).toContain("the start moved back");
+    expect(text).toContain("Sam joined as a substitute");
+    expect(text).toContain("today's on-air time is used up");
+    expect(text).not.toContain("time_limit");
+    ($("log-more") as HTMLElement).click();
+    await vi.waitFor(() =>
+      expect($("tournament-log")!.textContent).toContain(
+        "created the tournament",
+      ),
+    );
+    expect(calls.some((c) => c.path.includes("before=L0901"))).toBe(true);
+    expect($("log-more")).toBeNull();
   });
 });
 
@@ -1090,6 +1310,45 @@ describe("Discover tournaments", () => {
     await settle();
     expect(calls.some((c) => c.path.includes("game=Chess"))).toBe(true);
     expect($("discover-list")?.textContent).toContain("Chess Night");
+  });
+
+  it("asks for the next page with the cursor the server sent", async () => {
+    answer = ({ path }) => {
+      if (path === "/discover/tournaments/summary")
+        return { starting_today: 0, open_registration: 0, live_now: 0 };
+      if (!path.startsWith("/discover/tournaments")) return undefined;
+      return path.includes("after=CURSOR")
+        ? {
+            tournaments: [
+              {
+                tournament: tournament({ _id: "x3", name: "Late Cup" }),
+                server_name: "Club",
+                registered: 1,
+                featured: false,
+              },
+            ],
+          }
+        : {
+            tournaments: [
+              {
+                tournament: tournament({ _id: "x2", name: "Early Cup" }),
+                server_name: "Club",
+                registered: 4,
+                featured: false,
+              },
+            ],
+            next: "CURSOR",
+          };
+    };
+    const { DiscoverTournaments } = await import("./DiscoverTournaments");
+    mount(() => <DiscoverTournaments />);
+    await vi.waitFor(() => expect($("discover-more")).not.toBeNull());
+    ($("discover-more") as HTMLElement).click();
+    await vi.waitFor(() =>
+      expect($("discover-list")?.textContent).toContain("Late Cup"),
+    );
+    expect($("discover-list")?.textContent).toContain("Early Cup");
+    expect($("discover-more")).toBeNull();
   });
 
   it("explains an empty result and clears the filters", async () => {

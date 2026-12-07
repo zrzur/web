@@ -151,8 +151,8 @@ export type FinalTable = { group?: number; rows: FinalRow[] };
  * The final standings of an archived tournament (proposal 0007: the free
  * plan keeps the summary, standings and trophies, not the matches).
  * `table` is what the server keeps: a list of tables, one for a league and
- * one per group (index = group); each is shown on its own, ranked by wins,
- * then score difference, and in a league the champion first. Without any
+ * one per group (index = group); each is shown on its own, in the server's
+ * order (it breaks ties head-to-head, which the client cannot redo). Without any
  * table the champion comes first and everyone else who played follows, by
  * seed, then name, with no place (it was decided in the matches that are
  * gone).
@@ -170,19 +170,9 @@ export function finalStandings(
       .map((rows, index) => ({ rows: rows ?? [], index }))
       .filter(({ rows }) => rows.length)
       .map(({ rows, index }) => {
-        const sorted = [...rows].sort(
-          (a, b) =>
-            (groups
-              ? 0
-              : Number(b.participant === champion) -
-                Number(a.participant === champion)) ||
-            b.wins - a.wins ||
-            b.score_for - b.score_against - (a.score_for - a.score_against) ||
-            names(a.participant).localeCompare(names(b.participant)),
-        );
         return {
           group: groups ? index : undefined,
-          rows: sorted.map((row, place) => ({
+          rows: rows.map((row, place) => ({
             participant: row.participant,
             place: place + 1,
             won: row.wins,
