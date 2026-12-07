@@ -1258,13 +1258,13 @@
     },
     {
       "path": "packages/client/components/app/interface/discover/palette.test.ts",
-      "sha256": "2fbdaefa493cfbf921add3da700813b9f40a695e9663e9376f0a97ab188517b6",
+      "sha256": "51ebc452226158c53846ce92698047c909c2f20cb821293041db7d08515b56ce",
       "bytes": 3192,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/app/interface/discover/palette.ts",
-      "sha256": "5ba5fff49e3501fe2b4b877dd3ba6523dd473db637c19e9015c733b0ce9e5cd5",
+      "sha256": "db6d648c130a2bae82bb043832bcd89d1c723ee335eecc2f4261ec7374fc28d8",
       "bytes": 3954,
       "category": "product-source-or-build-manifest"
     },
@@ -11536,13 +11536,13 @@
     },
     {
       "path": "packages/client/components/ui/themes/pwaThemeColour.test.ts",
-      "sha256": "dd89fcd43f828716a0ce59c55ef59256452ccd0a67e06ab80219b5f19d6cf359",
+      "sha256": "35fb8c74a59d04b665fad6bfb63d5be91209bf1fa44d989d24c2e2cfd55591f7",
       "bytes": 892,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/pwaThemeColour.ts",
-      "sha256": "35db03cfdb99fa8ececb7b6a57b98238e5748b27aeb87d8764bc5b461939ac94",
+      "sha256": "f987694dab72cbdf53855b82d169be8eb4567405e9bad7318eb4584763ed17e2",
       "bytes": 967,
       "category": "product-source-or-build-manifest"
     },
@@ -11584,13 +11584,13 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "e8e9a1d82734791ec282f8ed6288f0058dfd2c39550cab6de48f8e4d0e7da29e",
+      "sha256": "f884c0791c51ffda2ff3d64a2bba8b824d2747f980f8fb49c1f7027044ba6bdc",
       "bytes": 14960,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "be22d011e9063da30b886bf68a66cc80e6f2ede8db74540b88c2579012cbbf7c",
+      "sha256": "4349063b225faef37ae28b6a38bc2bf04f17a7adce78c755f6a0924ca2c6cafe",
       "bytes": 42312,
       "category": "product-source-or-build-manifest"
     },
@@ -11614,7 +11614,7 @@
     },
     {
       "path": "packages/client/index.html",
-      "sha256": "3edf4c3bbc7be1d11cbeb5ee649887ce8488673e1ff3e2b7ae6b3c2e57a1b4ea",
+      "sha256": "9152e37d6e954e623d4ab1b51c51a9fa27c6222b5f3324f27ad0c172066a7f7b",
       "bytes": 2447,
       "category": "product-source-or-build-manifest"
     },
