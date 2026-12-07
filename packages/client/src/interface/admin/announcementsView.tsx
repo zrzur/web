@@ -686,7 +686,7 @@ const AppNotice = styled("div", {
     position: "relative",
     "--tone": "#3B82F6",
     borderColor: "color-mix(in srgb, var(--tone) 45%, transparent)",
-    background: "color-mix(in srgb, var(--tone) 12%, var(--z-card-bg))",
+    background: "color-mix(in srgb, var(--tone) 12%, var(--z-box-solid))",
     "--z-icon-color": "var(--tone)",
     "&[data-tone=warning]": { "--tone": "#F59E0B" },
     "&[data-tone=important]": { "--tone": "#EF4444" },

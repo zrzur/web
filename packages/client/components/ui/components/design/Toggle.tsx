@@ -79,7 +79,7 @@ const Target = styled("button", {
       cursor: "not-allowed",
     },
     "&:disabled > span": {
-      opacity: 0.45,
+      opacity: "var(--z-disabled-opacity, 0.5)",
     },
     "@media (max-width: 600px)": {
       width: "44px",
@@ -98,7 +98,7 @@ const Track = styled("span", {
     borderRadius: "11px",
     // off: a recessed track; on: the primary button's flat fill
     border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
+      "1px solid var(--z-field-border-hover, color-mix(in srgb, var(--z-fg-primary) 12%, transparent))",
     background: "var(--z-field-bg, var(--z-bg-input, var(--z-bg-app)))",
     boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
     transition:

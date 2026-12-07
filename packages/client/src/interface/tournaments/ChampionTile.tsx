@@ -115,7 +115,7 @@ const Tile = styled("section", {
     padding: "16px",
     borderRadius: "10px",
     border: "1px solid color-mix(in srgb, var(--gold) 35%, transparent)",
-    background: "color-mix(in srgb, var(--gold) 10%, var(--z-box-bg))",
+    background: "color-mix(in srgb, var(--gold) 10%, var(--z-box-solid))",
     _phone: { gap: "12px", padding: "12px" },
   },
 });

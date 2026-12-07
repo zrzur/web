@@ -121,11 +121,11 @@ const Card = styled("button", {
     "&:has(> [data-glyph])": { paddingInlineEnd: "12px" },
 
     "&:hover": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-solid))",
     },
     "&[aria-checked=true]": {
       borderColor: "var(--z-accent)",
-      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
     },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",

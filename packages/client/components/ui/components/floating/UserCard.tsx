@@ -194,7 +194,7 @@ const Card = styled("div", {
     color: "var(--profile-ink, var(--z-fg-primary))",
     background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     border: "1px solid var(--z-popover-border)",
-    borderRadius: "14px",
+    borderRadius: "var(--z-shape-card, 14px)",
     boxShadow: "var(--z-popover-lift)",
 
     // a phone shows it as a sheet: edge to edge, on the sheet's own edge
@@ -211,7 +211,7 @@ const Card = styled("div", {
       },
       paddingBlockEnd: "var(--z-safe-bottom)",
       border: "none",
-      borderRadius: "14px 14px 0 0",
+      borderRadius: "var(--z-shape-card, 14px) var(--z-shape-card, 14px) 0 0",
       boxShadow: "none",
     },
   },

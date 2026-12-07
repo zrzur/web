@@ -1189,14 +1189,14 @@ const Chat = styled("section", {
       alignSelf: "flex-end",
       borderStartStartRadius: "14px",
       borderStartEndRadius: "4px",
-      background: "color-mix(in srgb, #3B82F6 24%, var(--z-card-bg))",
+      background: "color-mix(in srgb, #3B82F6 24%, var(--z-box-solid))",
       border: "1px solid color-mix(in srgb, #3B82F6 35%, transparent)",
     },
     "& .bubble[data-internal]": {
       alignSelf: "stretch",
       maxWidth: "none",
       borderRadius: "10px",
-      background: "color-mix(in srgb, #F59E0B 10%, var(--z-card-bg))",
+      background: "color-mix(in srgb, #F59E0B 10%, var(--z-box-solid))",
       border: "1px dashed color-mix(in srgb, #F59E0B 60%, transparent)",
     },
     "& > p": { padding: "12px 20px", borderTop: "1px solid var(--z-border-subtle)" },
@@ -1212,7 +1212,7 @@ const Composer = styled("div", {
     gap: "8px",
     background: "var(--z-card-bg)",
     "&[data-note]": {
-      background: "color-mix(in srgb, #F59E0B 7%, var(--z-card-bg))",
+      background: "color-mix(in srgb, #F59E0B 7%, var(--z-box-solid))",
     },
     "& .modes": {
       display: "flex",

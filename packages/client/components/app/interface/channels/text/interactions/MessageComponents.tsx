@@ -1183,7 +1183,7 @@ const ActionButton = styled("button", {
       Success: {
         background: "var(--z-status-success)",
         // readable on the theme's green, light or dark
-        color: "var(--z-on-success, #0D0E16)",
+        color: "var(--z-on-success, #07080D)",
       },
       // solid red with white words, as Discord (owner, 2026-11-27)
       Danger: {

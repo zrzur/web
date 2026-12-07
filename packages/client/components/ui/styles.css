@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--z-bg-frame, #0d0e16);
+  background: var(--z-bg-frame, #07080D);
   font-family: var(--fonts-primary);
 }
 
@@ -95,6 +95,9 @@ body {
    they follow the theme. Phones: a filled card with no frame (2026-11-17). */
 body {
   --z-box-bg: var(--z-card-bg);
+  /* the box as one flat colour, for color-mix (--z-box-bg is a gradient
+     on desktop, and color-mix over a gradient is invalid and drops out) */
+  --z-box-solid: var(--z-card-solid, var(--z-bg-sidebar));
   --z-box-border: 1px solid
     var(
       --z-card-border,
@@ -112,6 +115,7 @@ body {
       --z-sheet-group,
       color-mix(in srgb, var(--z-fg-primary) 5%, transparent)
     );
+    --z-box-solid: var(--z-box-bg);
     --z-box-border: none;
     --z-box-radius: 14px;
     --z-box-shadow: none;
@@ -203,7 +207,7 @@ html[data-installed] {
     max(var(--z-root-safe-bottom), var(--keyboard-inset, 0px)) +
       var(--z-picker-dock, 0px)
   );
-  background: var(--z-bg-frame, #0d0e16);
+  background: var(--z-bg-frame, #07080D);
 }
 
 /* Phones: a page or panel that opens rises from the bottom edge (the

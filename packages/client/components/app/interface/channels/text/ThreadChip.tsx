@@ -149,7 +149,7 @@ const Card = styled("button", {
     transition: "background 120ms ease, border-color 120ms ease",
     _hover: {
       background:
-        "color-mix(in srgb, var(--z-fg-primary) 6%, var(--z-box-bg, var(--z-bg-raised)))",
+        "color-mix(in srgb, var(--z-fg-primary) 6%, var(--z-box-solid))",
       borderColor: "var(--z-border-strong, var(--z-border-subtle))",
     },
     _focusVisible: {

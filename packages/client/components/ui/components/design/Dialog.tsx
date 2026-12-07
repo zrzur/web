@@ -555,7 +555,7 @@ const Scrim = styled("div", {
         "--background": "rgba(0, 0, 0, 0.88)",
       },
       false: {
-        "--background": "rgba(6, 8, 12, 0.7)",
+        "--background": "var(--z-scrim, rgba(6, 8, 12, 0.7))",
       },
     },
   },
@@ -615,7 +615,7 @@ const Container = styled("div", {
     // footer actions stay reachable on short windows
     // never the full window height: tall content scrolls inside (owner review)
     maxHeight: "min(calc(100dvh - 96px), 640px)",
-    borderRadius: "14px",
+    borderRadius: "var(--z-shape-dialog, 16px)",
     border: "1px solid var(--z-popover-border, var(--z-border-strong))",
     // floating surface language shared with menus and popovers
     boxShadow: "var(--z-popover-lift)",
@@ -646,7 +646,7 @@ const Container = styled("div", {
       boxSizing: "border-box",
       width: "min(100%, var(--z-dialog-width, 440px))",
       padding: "20px",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-dialog, 16px)",
       // a creation form shows whole where the window allows it, so its last
       // row is not cut in half at the fold
       maxHeight: "min(calc(100dvh - 96px), 720px)",

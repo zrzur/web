@@ -212,7 +212,7 @@ const Backdrop = styled("div", {
     padding: "16px",
     overflowY: "auto",
     background:
-      "color-mix(in srgb, var(--z-bg-rail, #0D0E16) 72%, transparent)",
+      "color-mix(in srgb, var(--z-bg-rail, #07080D) 72%, transparent)",
   },
 });
 

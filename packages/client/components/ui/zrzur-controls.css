@@ -25,10 +25,10 @@ mdui-navigation-rail-item,
 mdui-fab {
   --mdui-color-primary: var(--z-accent-fill, #e0195f) !important;
   --mdui-color-on-primary: var(--z-on-accent, #ffffff) !important;
-  --mdui-color-surface: var(--z-bg-chat, #1d1f2d) !important;
+  --mdui-color-surface: var(--z-bg-chat, #0E0F17) !important;
   --mdui-color-on-surface: var(--z-fg-primary, #e6e1ee) !important;
-  --mdui-color-surface-container: var(--z-bg-raised, #242638) !important;
-  --mdui-color-surface-container-high: var(--z-bg-raised, #242638) !important;
+  --mdui-color-surface-container: var(--z-bg-raised, #151622) !important;
+  --mdui-color-surface-container-high: var(--z-bg-raised, #151622) !important;
   --mdui-color-outline: color-mix(
     in srgb,
     var(--z-fg-muted, #968da6) 45%,
@@ -44,7 +44,7 @@ mdui-menu-item {
 
 mdui-snackbar {
   border-radius: 12px !important;
-  background: var(--z-bg-raised, #242638) !important;
+  background: var(--z-bg-raised, #151622) !important;
   color: var(--z-fg-primary, #e6e1ee) !important;
 }
 

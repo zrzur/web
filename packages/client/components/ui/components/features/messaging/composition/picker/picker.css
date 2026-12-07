@@ -2,9 +2,9 @@
 .z-media-picker {
   box-sizing: border-box;
   /* the panel's own fill, so pinned section titles never show as a darker band */
-  --picker-bg: var(--z-popover-bg, var(--z-bg-sidebar, #171925));
-  --picker-raised: var(--z-bg-raised, #242638);
-  --picker-input: var(--z-bg-input, #0d0e16);
+  --picker-bg: var(--z-popover-bg, var(--z-bg-sidebar, #0E0F17));
+  --picker-raised: var(--z-bg-raised, #151622);
+  --picker-input: var(--z-bg-input, #07080D);
   --picker-border: var(--z-border-subtle, #342c40);
   --picker-text: var(--z-fg-primary, #e6e1ee);
   --picker-muted: var(--z-fg-muted, #968da6);
@@ -240,8 +240,8 @@
 .z-gif-trending {
   background: linear-gradient(
     130deg,
-    color-mix(in srgb, var(--picker-accent) 75%, var(--z-bg-sidebar, #171925)),
-    color-mix(in srgb, var(--picker-accent) 28%, var(--z-bg-sidebar, #171925))
+    color-mix(in srgb, var(--picker-accent) 75%, var(--z-bg-sidebar, #0E0F17)),
+    color-mix(in srgb, var(--picker-accent) 28%, var(--z-bg-sidebar, #0E0F17))
   );
 }
 .z-gif-trending::after {

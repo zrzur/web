@@ -303,7 +303,7 @@ const SelectTrigger = styled("button", {
     minHeight: "36px",
     paddingBlock: "7px",
     paddingInline: "12px 10px",
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-field, var(--z-radius))",
     // same recessed surface as text fields
     border: "1px solid var(--z-field-border)",
     background: "var(--z-field-bg)",
@@ -317,7 +317,7 @@ const SelectTrigger = styled("button", {
     transition: "border-color 0.12s ease, box-shadow 0.12s ease",
 
     "&:hover": {
-      borderColor: "color-mix(in srgb, var(--z-fg-muted) 45%, transparent)",
+      borderColor: "var(--z-field-border-hover)",
     },
 
     "&:focus-visible": {
@@ -339,7 +339,7 @@ const SelectTrigger = styled("button", {
     disabled: {
       true: {
         cursor: "not-allowed",
-        opacity: 0.45,
+        opacity: "var(--z-disabled-opacity, 0.5)",
       },
     },
   },
@@ -371,7 +371,7 @@ const DropdownMenu = styled("div", {
     "& > *": { flexShrink: 0, minWidth: 0 },
     overflowY: "auto",
     scrollbarWidth: "thin",
-    borderRadius: "12px",
+    borderRadius: "var(--z-shape-menu, 12px)",
     padding: "6px",
     background: "var(--z-float-sheen, none), var(--z-popover-bg)",
     color: "var(--z-fg-primary)",
@@ -385,10 +385,10 @@ const DropdownMenu = styled("div", {
       padding: "4px",
       background:
         "color-mix(in srgb, var(--z-fg-primary) 9%, var(--z-bg-frame))",
-      "& > *": { borderRadius: "10px" },
+      "& > *": { borderRadius: "var(--z-shape-row, 8px)" },
       "& [data-chosen]": {
         fontWeight: 600,
-        background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+        background: "var(--z-float-hover, color-mix(in srgb, var(--z-fg-primary) 8%, transparent))",
       },
     },
   },

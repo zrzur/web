@@ -754,7 +754,7 @@ const voiceAction = cva({
     justifyContent: "center",
     gap: "6px",
     border: "none",
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-row, 8px)",
     fontFamily: "inherit",
     fontSize: "12px",
     fontWeight: 600,
@@ -777,7 +777,7 @@ const voiceAction = cva({
       background: "var(--z-accent-fill, var(--z-accent))",
     },
     "&[aria-disabled='true']": {
-      opacity: 0.4,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
   },
@@ -804,7 +804,7 @@ const voiceTarget = cva({
     padding: "4px 6px",
     marginInlineStart: "-6px",
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     background: "transparent",
     color: "inherit",
     cursor: "pointer",
@@ -986,6 +986,8 @@ const Bar = styled("div", {
     border: "1px solid var(--z-dock-border)",
     boxShadow: "var(--z-dock-lift)",
     boxSizing: "border-box",
+    // the status dot's cut-out matches the dock, not the channel list
+    "--avatar-status-ring": "var(--z-dock-bg)",
 
     // full pages (Discover, Designs) put their own menu where the channel
     // list is: the card spans the rail and that menu, as on every page
@@ -1031,7 +1033,7 @@ const identity = cva({
     background: "transparent",
     color: "inherit",
     cursor: "pointer",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     textAlign: "start",
 
     _hover: {
@@ -1120,7 +1122,7 @@ const chevronButton = cva({
     marginInlineStart: "-4px",
     padding: 0,
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     background: "transparent",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
@@ -1144,7 +1146,7 @@ const controlButton = cva({
     height: "32px",
     padding: 0,
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     background: "transparent",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-icon-neutral)",
@@ -1170,12 +1172,12 @@ const controlButton = cva({
     },
 
     _disabled: {
-      opacity: 0.4,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
 
     "&[data-danger='true']": {
-      color: "var(--z-danger, var(--md-sys-color-error, #F87171))",
+      color: "var(--z-danger)",
       "--z-icon-color": "var(--z-icon-danger)",
     },
     // Leaving the call sits with the call's other buttons (camera, screen,
@@ -1186,7 +1188,7 @@ const controlButton = cva({
       _phone: {
         width: "48px",
         height: "36px",
-        borderRadius: "8px",
+        borderRadius: "var(--z-shape-row, 8px)",
         background: "var(--z-danger-muted)",
       },
     },

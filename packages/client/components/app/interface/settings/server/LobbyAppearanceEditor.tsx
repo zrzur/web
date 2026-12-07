@@ -446,7 +446,7 @@ const ThemeSwatch = styled("span", {
     boxShadow: "inset 0 0 0 1px color-mix(in srgb, white 10%, transparent)",
     "&[data-app]": {
       background:
-        "linear-gradient(135deg, var(--z-bg-rail, #0D0E16), var(--z-bg-chat, #1D1F2D) 60%, var(--z-accent, #E0195F))",
+        "linear-gradient(135deg, var(--z-bg-rail, #07080D), var(--z-bg-chat, #0E0F17) 60%, var(--z-accent, #E0195F))",
     },
   },
 });

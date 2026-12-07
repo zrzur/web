@@ -111,7 +111,7 @@ const Square = styled("span", {
     borderRadius: "6px",
     border:
       "1.5px solid color-mix(in srgb, var(--z-fg-primary) 38%, transparent)",
-    background: "var(--z-field-bg, var(--z-bg-input, #2A2C3C))",
+    background: "var(--z-field-bg, var(--z-bg-input, #0A0B12))",
     color: "var(--z-on-accent, #FFFFFF)",
     transition: "background-color 0.12s ease, border-color 0.12s ease",
     "label:hover > &": {

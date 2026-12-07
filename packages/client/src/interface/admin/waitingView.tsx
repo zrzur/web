@@ -157,7 +157,7 @@ const Box = styled("section", {
       padding: "14px 16px",
       borderRadius: "14px",
       border: "1px solid color-mix(in srgb, #F59E0B 45%, transparent)",
-      background: "color-mix(in srgb, #F59E0B 10%, var(--z-card-bg))",
+      background: "color-mix(in srgb, #F59E0B 10%, var(--z-box-solid))",
       color: "var(--z-fg-primary)",
       cursor: "pointer",
       textAlign: "start",

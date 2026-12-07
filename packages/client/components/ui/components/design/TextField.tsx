@@ -272,7 +272,7 @@ const ControlWrap = styled("div", {
     gap: "10px",
     minHeight: "44px",
     padding: "0 14px",
-    borderRadius: "calc(var(--z-radius, 10px))",
+    borderRadius: "var(--z-shape-field, var(--z-radius, 10px))",
     background: "var(--z-field-bg)",
     // the theme can strengthen the edge (library themes reach 3:1)
     border:
@@ -310,7 +310,7 @@ const ControlWrap = styled("div", {
       boxShadow: "0 0 0 1px var(--z-danger)",
     },
     "&[data-disabled='true']": {
-      opacity: 0.55,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       boxShadow: "none",
     },
   },

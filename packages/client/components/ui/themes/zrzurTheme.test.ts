@@ -302,7 +302,7 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
 
   it("gives every area the same shapes, tied to the corner setting", () => {
     const z = tokens(true);
-    expect(z["--z-shape-button"]).toBe("var(--z-radius-sm)");
+    expect(z["--z-shape-button"]).toBe("var(--z-radius)");
     expect(z["--z-shape-chip"]).toBe("var(--z-radius-sm)");
     expect(z["--z-shape-field"]).toBe("var(--z-radius)");
     expect(z["--z-shape-card"]).toBe("calc(var(--z-radius) + 4px)");

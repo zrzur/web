@@ -64,12 +64,12 @@ export const Choice = styled("button", {
     // direction icons turn by themselves in right-to-left (styles.css)
     "& > .z-icon": { flexShrink: 0 },
     _hover: {
-      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-fg-primary) 3%, var(--z-box-solid))",
       borderColor: "color-mix(in srgb, var(--z-accent) 45%, transparent)",
       "--z-icon-color": "var(--z-fg-secondary)",
     },
     "&:active": {
-      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
     },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",

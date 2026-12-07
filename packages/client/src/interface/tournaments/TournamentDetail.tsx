@@ -1018,7 +1018,7 @@ const CancelBox = styled("div", {
     padding: "12px 16px",
     borderRadius: "var(--z-radius, 10px)",
     border: "1px solid color-mix(in srgb, var(--z-danger) 40%, transparent)",
-    background: "color-mix(in srgb, var(--z-danger) 10%, var(--z-box-bg))",
+    background: "color-mix(in srgb, var(--z-danger) 10%, var(--z-box-solid))",
     fontSize: "13px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",

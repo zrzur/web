@@ -19,7 +19,7 @@ export const TooltipBase = styled("div", {
     maxWidth: "260px",
     // the same corners as the status bubble, with room round the words
     padding: "6px 10px",
-    borderRadius: "10px",
+    borderRadius: "var(--z-radius, 10px)",
     fontSize: "13px",
     fontWeight: 500,
     lineHeight: "20px",

@@ -722,6 +722,13 @@ export function createZrzurSemanticVariables(
     "--z-field-focus-shadow":
       // a crisp ring, no coloured glow around the field
       "0 0 0 1px var(--z-accent)",
+    // a field under the pointer: its hairline one step stronger
+    "--z-field-border-hover":
+      "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    // the dim layer under a dialog
+    "--z-scrim": dark ? "rgb(3 4 8 / 0.72)" : "rgb(28 23 36 / 0.45)",
+    // one look for every control that cannot be used right now
+    "--z-disabled-opacity": "0.5",
     // floating surfaces: menus, popovers, profile cards, pickers, save bars
     // flat brand ink; the border and the inset top line in --z-popover-lift
     // separate it from what it opens over
@@ -879,19 +886,27 @@ export function createZrzurSemanticVariables(
     "--z-radius-lg": "16px",
     "--z-radius-xl": "16px",
     "--z-radius-pill": "9999px",
+    "--z-radius-full": "var(--z-radius-pill)",
     /*
      * One set of shapes for the app, Designs, Discover and the website:
      * only colours differ per area. Taken from what the app's own parts
      * draw (Button, TextField, Segmented, settings cards, Dialog), tied to
      * --z-radius so the user's corner setting reaches every area.
      */
-    "--z-shape-button": "var(--z-radius-sm)",
+    // buttons wear the field's corner, so a button beside a field matches
+    "--z-shape-button": "var(--z-radius)",
     "--z-shape-chip": "var(--z-radius-sm)",
     "--z-shape-field": "var(--z-radius)",
     "--z-shape-track": "var(--z-radius)",
     "--z-shape-track-item": "calc(var(--z-radius) - 3px)",
     "--z-shape-card": "calc(var(--z-radius) + 4px)",
     "--z-shape-dialog": "calc(var(--z-radius) + 6px)",
+    // menus, dropdowns, pickers and tooltips sit between a card and a field
+    "--z-shape-menu": "calc(var(--z-radius) + 2px)",
+    // a row inside a list or a menu, one step inside its menu
+    "--z-shape-row": "calc(var(--z-radius) - 2px)",
+    // a control the size of a button or a field (used by the lobby editor)
+    "--z-shape-control": "var(--z-radius)",
     "--z-shape-sheet": "22px",
     "--z-shape-pill": "var(--z-radius-pill)",
     // the big search of Designs and Discover (owner choice 2026-10-30)

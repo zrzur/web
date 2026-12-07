@@ -123,8 +123,8 @@ const trackPaint = {
   borderRadius: "999px",
   background: `linear-gradient(
       var(--z-slider-dir),
-      var(--z-accent, #E0195F) 0%,
-      var(--z-accent, #E0195F) var(--z-slider-pct, 0%),
+      var(--z-accent-fill, #E0195F) 0%,
+      var(--z-accent-fill, #E0195F) var(--z-slider-pct, 0%),
       var(--z-slate-2, #4A3F59) var(--z-slider-pct, 0%),
       var(--z-slate-2, #4A3F59) 100%
     )`,
@@ -156,22 +156,22 @@ const Range = styled("input", {
       // centred on the 6 px line
       marginTop: "-6px",
       borderRadius: "50%",
-      background: "#FFFFFF",
-      border: "2px solid var(--z-accent, #E0195F)",
+      background: "var(--z-on-accent, #FFFFFF)",
+      border: "2px solid var(--z-accent-fill, #E0195F)",
       cursor: "pointer",
       transition: "box-shadow 120ms ease",
     },
     "&:active::-webkit-slider-thumb, &:hover::-webkit-slider-thumb": {
       boxShadow:
-        "0 0 0 4px color-mix(in srgb, var(--z-accent, #E0195F) 20%, transparent)",
+        "0 0 0 4px color-mix(in srgb, var(--z-accent-fill, #E0195F) 20%, transparent)",
     },
     "&::-moz-range-thumb": {
       width: "18px",
       height: "18px",
       boxSizing: "border-box",
       borderRadius: "50%",
-      background: "#FFFFFF",
-      border: "2px solid var(--z-accent, #E0195F)",
+      background: "var(--z-on-accent, #FFFFFF)",
+      border: "2px solid var(--z-accent-fill, #E0195F)",
       cursor: "pointer",
     },
     // the ring goes around the knob, where the eye already is

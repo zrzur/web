@@ -116,7 +116,7 @@ const DownloadButton = styled("a", {
     alignItems: "center",
     marginTop: "24px",
     padding: "12px 20px",
-    color: "var(--z-fg-primary, #171925)",
+    color: "var(--z-fg-primary, #0E0F17)",
     background: "var(--z-btn-surface-bg, #F5F6FB)",
     border: "1px solid var(--z-btn-surface-border, transparent)",
     boxShadow: "var(--z-btn-surface-lift)",

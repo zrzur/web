@@ -28,7 +28,7 @@ const Base = styled("div", {
     minWidth: "220px",
     maxWidth: "280px",
     overflow: "hidden",
-    borderRadius: "12px",
+    borderRadius: "var(--z-shape-menu, 12px)",
     // the same layered surface as dialogs and buttons: a soft two-shade
     // fill, a light top edge, a fine border and a deep, soft shadow
     border:
@@ -150,7 +150,7 @@ export const ContextMenuItem = styled("a", {
     padding: "0 10px",
     // the same row in every menu (owner, 2026-11-29, design "calm"): words
     // that read clearly, one icon size, a softly rounded row
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-row, 8px)",
     fontSize: "15px",
     fontWeight: 500,
     lineHeight: "20px",

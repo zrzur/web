@@ -418,7 +418,7 @@ const Content = styled("div", {
     minWidth: 0,
     minHeight: 0,
     _phone: {
-      background: "var(--z-bg-shell, #1d1f2d)",
+      background: "var(--z-bg-shell, #0E0F17)",
       // a tab's page: the floating tab bar lies over its bottom edge, the
       // page ends above it, and the bar steps aside while the keyboard is up
       "&[data-tab-page]": {

@@ -963,7 +963,7 @@ const Current = styled("button", {
     padding: "12px",
     borderRadius: "var(--z-radius, 10px)",
     border: "1px solid var(--z-accent)",
-    background: "color-mix(in srgb, var(--z-accent) 8%, var(--z-box-bg))",
+    background: "color-mix(in srgb, var(--z-accent) 8%, var(--z-box-solid))",
     color: "var(--z-fg-primary)",
     font: "inherit",
     fontSize: "14px",
@@ -971,11 +971,11 @@ const Current = styled("button", {
     cursor: "pointer",
     transition: "background var(--z-motion-fast, 120ms) ease",
     _hover: {
-      background: "color-mix(in srgb, var(--z-accent) 14%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-accent) 14%, var(--z-box-solid))",
     },
     "&[data-status=Disputed]": {
       borderColor: "var(--z-warning)",
-      background: "color-mix(in srgb, var(--z-warning) 8%, var(--z-box-bg))",
+      background: "color-mix(in srgb, var(--z-warning) 8%, var(--z-box-solid))",
     },
     "&[data-status=Pending]": {
       borderColor: "var(--z-border-strong)",

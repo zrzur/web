@@ -74,7 +74,7 @@ const Group = styled("div", {
     // the choice fills the frame: a 2 px rim all round, corners that follow
     // the frame (owner, 2026-12-06: the pill did not fill its box)
     padding: "2px",
-    borderRadius: "10px",
+    borderRadius: "var(--z-shape-track, var(--z-radius))",
     // the one box of the app, as in the invite window (owner, 2026-12-06:
     // the light grey track fitted nothing, the dark field colour neither)
     background: "var(--z-box-bg)",
@@ -93,7 +93,7 @@ const Item = styled("button", {
     // short labels ("All") still make a full-size target on phones
     _phone: { minWidth: "44px" },
     border: "none",
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-track-item, 7px)",
     background: "transparent",
     color: "var(--z-fg-secondary)",
     fontSize: "13px",
@@ -110,8 +110,8 @@ const Item = styled("button", {
     // the choice: a stronger tint of the same colour, no lift or shadow
     "&[aria-checked='true']": {
       color: "var(--z-fg-primary)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
-      boxShadow: "0 1px 2px rgb(0 0 0 / 25%)",
+      background: "var(--z-tab-active-bg)",
+      boxShadow: "var(--z-tab-active-lift)",
       "--z-icon-color": "var(--z-fg-primary)",
     },
     "&:focus-visible": {

@@ -224,7 +224,7 @@ const Choice = styled("label", {
     "&[data-checked='true']": {
       borderColor: "var(--z-accent)",
       background:
-        "color-mix(in srgb, var(--z-accent) 7%, var(--z-card-bg, var(--z-box-bg)))",
+        "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
     },
     "&:has(input:focus-visible)": {
       outline: "2px solid var(--z-focus)",
