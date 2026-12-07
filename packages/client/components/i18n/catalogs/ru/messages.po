@@ -171,6 +171,11 @@ msgstr "{0, plural, one {# заявка ждёт} few {# заявки ждут} 
 msgid "{0, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{0, plural, one {# заблокированное сообщение} few {# заблокированных сообщения} many {# заблокированных сообщений} other {# заблокированных сообщений}}"
 
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, one {по # дню} few {по # дня} many {по # дней} other {по # дня}}, время выбирают игроки"
+
 #. placeholder {0}: failed()
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "{0, plural, one {# design couldn't be deleted. Try again.} other {# designs couldn't be deleted. Try again.}}"
@@ -200,6 +205,17 @@ msgstr "{0, plural, one {# установка.} few {# установки.} many
 #: src/interface/tournaments/DiscoverTournaments.tsx
 msgid "{0, plural, one {# live now} other {# live now}}"
 msgstr "{0, plural, one {# идёт сейчас} few {# идут сейчас} many {# идут сейчас} other {# идут сейчас}}"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}, {1, plural, one {# бан} few {# бана} many {# банов} other {# бана}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Сторона A банит первой, дальше по очереди."
 
 #. placeholder {0}: onlineNow()
 #: src/interface/Discover.tsx
@@ -245,6 +261,11 @@ msgstr "{0, plural, one {# сообщение будет удалено для �
 #: src/interface/channels/text/ThreadsPanel.tsx
 msgid "{0, plural, one {# message} other {# messages}}"
 msgstr "{0, plural, one {# сообщение} few {# сообщения} many {# сообщений} other {# сообщения}}"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "За {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
 
 #. placeholder {0}: friends()
 #: components/ui/components/features/profiles/ProfileMutuals.tsx
@@ -370,6 +391,16 @@ msgstr "{0, plural, one {# предстоящее событие} few {# пре�
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, one {# голос} few {# голоса} many {# голосов} other {# голоса}}"
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
+msgstr "{0, plural, one {Человек может состоять не более чем в # команде.} few {Человек может состоять не более чем в # командах.} many {Человек может состоять не более чем в # командах.} other {Человек может состоять не более чем в # команды.}}"
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {После отказа подать заявку снова можно через # день.} few {После отказа подать заявку снова можно через # дня.} many {После отказа подать заявку снова можно через # дней.} other {После отказа подать заявку снова можно через # дня.}}"
+
 #. placeholder {0}: pickedItems().length
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "{0, plural, one {Delete # design for good?} other {Delete # designs for good?}}"
@@ -395,6 +426,16 @@ msgstr "{0, plural, one {Опубликовать # дизайн} few {Опуб�
 msgid "{0, plural, one {Save # draft} other {Save # drafts}}"
 msgstr "{0, plural, one {Сохранить # черновик} few {Сохранить # черновика} many {Сохранить # черновиков} other {Сохранить # черновика}}"
 
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
+msgstr "{0, plural, one {До # игры.} few {До # игр.} many {До # игр.} other {До # игры.}}"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
+msgstr "{0, plural, one {До # вопроса с Feather} few {До # вопросов с Feather} many {До # вопросов с Feather} other {До # вопроса с Feather}}"
+
 #. placeholder {0}: invitation.uses
 #: src/interface/events/EventShare.tsx
 msgid "{0, plural, one {Used # time} other {Used # times}}"
@@ -405,10 +446,20 @@ msgstr "{0, plural, one {Использован # раз} few {Использо�
 msgid "{0, plural, one {With # file} other {With # files}}"
 msgstr "{0, plural, one {С # файлом} few {С # файлами} many {С # файлами} other {С # файлами}}"
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
+msgstr "{0, plural, one {Вы станете капитаном. Человек может состоять не более чем в # команде.} few {Вы станете капитаном. Человек может состоять не более чем в # командах.} many {Вы станете капитаном. Человек может состоять не более чем в # командах.} other {Вы станете капитаном. Человек может состоять не более чем в # команды.}}"
+
 #. placeholder {0}: homeNotifications()
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "{0, plural, one {You have # pending friend request.} other {You have # pending friend requests.}}"
 msgstr "{0, plural, one {У вас # непринятая заявка в друзья.} few {У вас # непринятые заявки в друзья.} many {У вас # непринятых заявок в друзья.} other {У вас # непринятой заявки в друзья.}}"
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
+msgstr "{0, plural, one {У вас # приглашение в команду.} few {У вас # приглашения в команды.} many {У вас # приглашений в команды.} other {У вас # приглашения в команды.}}"
 
 #. placeholder {0}: date(grant.granted_at)
 #. placeholder {1}: date( grant.revoked_at ?? grant.expires_at ?? undefined, )
@@ -566,8 +617,8 @@ msgstr "Не удалось открыть {0}."
 
 #. placeholder {0}: labels.number(days())
 #: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "по {0} дн., время выбирают игроки"
+#~ msgid "{0} days each, players pick the time"
+#~ msgstr "по {0} дн., время выбирают игроки"
 
 #. placeholder {0}: left.value
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
@@ -811,13 +862,13 @@ msgstr "{0} назначил {1} владельцем группы"
 #. placeholder {0}: labels.number(veto().maps.length)
 #. placeholder {1}: labels.number(veto().bans)
 #: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "Карт: {0}, банов: {1}"
+#~ msgid "{0} maps, {1} bans"
+#~ msgstr "Карт: {0}, банов: {1}"
 
 #. placeholder {0}: labels.number(draft().vetoMaps.length)
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "Карт: {0}. Сторона A банит первой, дальше по очереди."
+#~ msgid "{0} maps. Side A bans first; the sides take turns."
+#~ msgstr "Карт: {0}. Сторона A банит первой, дальше по очереди."
 
 #. placeholder {0}: new Intl.NumberFormat(i18n().locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
@@ -844,8 +895,8 @@ msgstr "Осталось {0} мин"
 
 #. placeholder {0}: value().checkin_minutes
 #: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "За {0} мин до начала"
+#~ msgid "{0} minutes before the start"
+#~ msgstr "За {0} мин до начала"
 
 #. placeholder {0}: list().length - CELL_EVENTS
 #: src/interface/events/EventCalendar.tsx
@@ -859,8 +910,8 @@ msgid "{0} more for Level {1}"
 msgstr "Ещё {0} до уровня {1}"
 
 #: components/app/interface/settings/user/Account.tsx
-msgid "{0} more signed in. Only the open one gets notifications."
-msgstr "Ещё {0} в системе. Уведомления получает только открытый."
+#~ msgid "{0} more signed in. Only the open one gets notifications."
+#~ msgstr "Ещё {0} в системе. Уведомления получает только открытый."
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
@@ -888,6 +939,26 @@ msgstr "У {0} теперь есть Zrzur Plus. Пользователь уви
 #: components/modal/modals/GiftPlus.tsx
 #~ msgid "{0} now has Zrzur Plus. They'll see your note in their subscriptions."
 #~ msgstr ""
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "Сыграно {0} из {1, plural, one {# матча} few {# матчей} many {# матчей} other {# матча}}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: limits().members
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1, plural, one {# member} other {# members}}"
+msgstr "{0} из {1, plural, one {# участника} few {# участников} many {# участников} other {# участника}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} из {1, plural, one {# игрока} few {# игроков} many {# игроков} other {# игрока}}"
 
 #. placeholder {0}: draft.options.length
 #. placeholder {0}: labels.number(props.members.length)
@@ -940,8 +1011,8 @@ msgstr "{0} из {1} полей"
 #. placeholder {0}: done()
 #. placeholder {1}: matches().length
 #: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "Сыграно матчей: {0} из {1}"
+#~ msgid "{0} of {1} matches played"
+#~ msgstr "Сыграно матчей: {0} из {1}"
 
 #. placeholder {0}: labels.number(members().length)
 #. placeholder {1}: labels.number(limits().members)
@@ -976,8 +1047,8 @@ msgstr "Использовано блоков: {0} из {1}"
 #. placeholder {0}: labels.number(taken)
 #. placeholder {1}: labels.number(max)
 #: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "Мест: {0} из {1}"
+#~ msgid "{0} of {1} places"
+#~ msgstr "Мест: {0} из {1}"
 
 #. placeholder {0}: left()
 #. placeholder {1}: tier.capacity
@@ -990,8 +1061,8 @@ msgstr "Осталось мест: {0} из {1}"
 #. placeholder {1}: props.tournament.team_size
 #: src/interface/tournaments/EntryPanel.tsx
 #: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "Игроков: {0} из {1}"
+#~ msgid "{0} of {1} players"
+#~ msgstr "Игроков: {0} из {1}"
 
 #. placeholder {0}: used().rows
 #. placeholder {1}: LIMITS.rows
@@ -1073,8 +1144,13 @@ msgstr "Ждут {0} из {1}."
 
 #. placeholder {0}: fields()
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
-msgid "{0} of {MAX_FIELDS} fields"
-msgstr "Полей: {0} из {MAX_FIELDS}"
+#~ msgid "{0} of {MAX_FIELDS} fields"
+#~ msgstr "Полей: {0} из {MAX_FIELDS}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} из {max, plural, one {# места} few {# мест} many {# мест} other {# места}}"
 
 #. placeholder {0}: tierName("TopRow")
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -1127,8 +1203,8 @@ msgstr "{0} закрепил сообщение"
 
 #. placeholder {0}: labels.number(max)
 #: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "Мест: {0}"
+#~ msgid "{0} places"
+#~ msgstr "Мест: {0}"
 
 #. placeholder {0}: name()
 #: components/plugins/PluginHostRoot.tsx
@@ -1296,7 +1372,15 @@ msgstr "Пользователей: {0}"
 msgid "{0} uses"
 msgstr "Использований: {0}"
 
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} В · {1} П"
+
 #. placeholder {0}: labels.number(waiting())
+#. placeholder {0}: labels.number(waiting(value()))
+#: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "{0} waiting"
 msgstr "Ожидают: {0}"
@@ -1356,6 +1440,11 @@ msgstr "Перья: {0} · ещё {1} до уровня {2}"
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
 msgstr "Перья: {0} · достигнут высший уровень"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "{0} на уровне 3"
 
 #. placeholder {0}: labels.number(listeners().top!)
 #: src/interface/tournaments/TournamentForm.tsx
@@ -1513,10 +1602,22 @@ msgstr "Разрешений: {count}"
 msgid "{count} Wings, {name}"
 msgstr "Перья: {count}, {name}"
 
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {Аккаунт: меньше дня} one {Аккаунт: # день} few {Аккаунт: # дня} many {Аккаунт: # дней} other {Аккаунт: # дня}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {В сервере меньше дня} one {В сервере # день} few {В сервере # дня} many {В сервере # дней} other {В сервере # дня}}"
+
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {time}"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{feathers, plural, one {# Feather} other {# Feathers}}"
@@ -1526,9 +1627,25 @@ msgstr "{feathers, plural, one {# Перо} few {# Пера} many {# Перье�
 msgid "{inside} in the room now"
 msgstr "Сейчас в комнате: {inside}"
 
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, one {# место} few {# места} many {# мест} other {# места}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {Вашему аккаунту не меньше # дня.} few {Вашему аккаунту не меньше # дней.} many {Вашему аккаунту не меньше # дней.} other {Вашему аккаунту не меньше # дня.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {Вы в сервере не меньше # дня.} few {Вы в сервере не меньше # дней.} many {Вы в сервере не меньше # дней.} other {Вы в сервере не меньше # дня.}}"
+
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# ban in all} other {# bans in all}}"
 msgstr "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
@@ -1539,8 +1656,8 @@ msgid "{n, plural, one {Players pick a time, # day per round} other {Players pic
 msgstr "{n, plural, one {Время выбирают игроки, # день на тур} few {Время выбирают игроки, # дня на тур} many {Время выбирают игроки, # дней на тур} other {Время выбирают игроки, # дня на тур}}"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} мин"
+#~ msgid "{n} minutes"
+#~ msgstr "{n} мин"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "{NAME_TOKEN} stands for the member. Empty: the room carries the member's name alone."
@@ -1642,6 +1759,14 @@ msgstr "{value} дБ"
 #: components/modal/modals/CloseTicket.tsx
 #~ msgid "{value} out of 5"
 #~ msgstr "{value} из 5"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: нет"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: да"
 
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "{who}'s camera"
@@ -1810,6 +1935,11 @@ msgstr "<0>{0}</0> приглашает вас в свою команду."
 #: components/app/interface/channels/text/CompositionInfo.tsx
 msgid "<0>{0}</0> is typing…"
 msgstr "<0>{0}</0> печатает…"
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "Сегодня осталось <0>{0}</0>"
 
 #. placeholder {0}: name()
 #: components/app/interface/settings/user/ConnectedApps.tsx
@@ -2367,8 +2497,8 @@ msgstr "Друг прислал вам ссылку? Вставьте её сю�
 #~ msgstr "Галактика вокруг вас."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-msgstr "Игра, запущенная от имени администратора, скрывает свои клавиши от других приложений; запустите Zrzur тоже от имени администратора, чтобы они работали."
+#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+#~ msgstr "Игра, запущенная от имени администратора, скрывает свои клавиши от других приложений; запустите Zrzur тоже от имени администратора, чтобы они работали."
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2475,8 +2605,8 @@ msgid "A message holds one menu of ticket actions."
 msgstr "В сообщении может быть только одно меню действий тикета."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "A message holds one menu."
-msgstr "В одном сообщении может быть только одно меню."
+#~ msgid "A message holds one menu."
+#~ msgstr "В одном сообщении может быть только одно меню."
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -2747,7 +2877,7 @@ msgstr "Короткий пример"
 msgid "A shorter profile shows less here"
 msgstr "В коротком профиле здесь видно меньше"
 
-#. placeholder {0}: clock(noShowLeft()!)
+#. placeholder {0}: labels.countdown(noShowLeft()!)
 #: src/interface/tournaments/MatchView.tsx
 msgid "A side not ready in {0} loses by no-show."
 msgstr "Сторона, не готовая через {0}, проигрывает из-за неявки."
@@ -3218,8 +3348,8 @@ msgstr "Аккаунт, конфиденциальность, внешний в�
 
 #. placeholder {0}: labels.number(accountDays())
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "Account: {0} days old"
-msgstr "Аккаунт: {0} дн."
+#~ msgid "Account: {0} days old"
+#~ msgstr "Аккаунт: {0} дн."
 
 #: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/overviewView.tsx
@@ -3395,8 +3525,8 @@ msgid "Add a button"
 msgstr "Добавить кнопку"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "Add a button or a menu that opens a ticket."
-msgstr "Добавьте кнопку или меню, которые открывают тикет."
+#~ msgid "Add a button or a menu that opens a ticket."
+#~ msgstr "Добавьте кнопку или меню, которые открывают тикет."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -3945,8 +4075,8 @@ msgstr "После отказа новую заявку можно подать 
 
 #. placeholder {0}: number(form.cooldown_days)
 #: src/interface/applications/labels.tsx
-msgid "After a refusal, you can apply again after {0} days."
-msgstr "После отказа подать заявку снова можно через {0} дн."
+#~ msgid "After a refusal, you can apply again after {0} days."
+#~ msgstr "После отказа подать заявку снова можно через {0} дн."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "After approval the bot shows a check in its Bot label. It ends if the bot changes hands, is suspended or is deleted."
@@ -4382,8 +4512,8 @@ msgid "Already has an account"
 msgstr "Уже есть аккаунт"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Already have a community somewhere else?"
-msgstr "Уже есть сообщество где-то ещё?"
+#~ msgid "Already have a community somewhere else?"
+#~ msgstr "Уже есть сообщество где-то ещё?"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -4941,8 +5071,8 @@ msgid "App blocked from activities"
 msgstr "Приложению запрещено показывать активность"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "App settings"
-msgstr "Настройки приложения"
+#~ msgid "App settings"
+#~ msgstr "Настройки приложения"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -5056,6 +5186,7 @@ msgid "Application"
 msgstr "Заявка"
 
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Application sent"
 msgstr "Заявка отправлена"
 
@@ -6891,8 +7022,16 @@ msgstr "Кнопки, меню и формы"
 
 #. placeholder {0}: personName(client(), props.server.id, application().decided_by!)
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "By {0}"
-msgstr "Решение: {0}"
+#~ msgid "By {0}"
+#~ msgstr "Решение: {0}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "Решение: {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "Решение: {who} · {at}"
 
 #. placeholder {0}: creatorName(creator())
 #. placeholder {0}: props.tile.maker
@@ -7429,8 +7568,8 @@ msgid "Categories, channels, roles and their colours."
 msgstr "Категории, каналы, роли и их цвета."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-msgstr "Категории, текстовые и голосовые каналы, темы, порядок, роли и цвета. Разрешения — настолько близко, насколько Zrzur может их воспроизвести."
+#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+#~ msgstr "Категории, текстовые и голосовые каналы, темы, порядок, роли и цвета. Разрешения — настолько близко, насколько Zrzur может их воспроизвести."
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -7480,6 +7619,8 @@ msgstr "Чемпион"
 
 #. placeholder {0}: champion()
 #. placeholder {0}: name(id())
+#. placeholder {0}: props.name(props.tournament.champion)
+#: src/interface/tournaments/Archived.tsx
 #: src/interface/tournaments/PublicTournament.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Champion: <0>{0}</0>"
@@ -8130,7 +8271,7 @@ msgstr "Подтверждение участия"
 msgid "Check-in is off, or 5 to 180 minutes."
 msgstr "Подтверждение выключено или от 5 до 180 минут."
 
-#. placeholder {0}: clock(window()!.opens - props.now)
+#. placeholder {0}: labels.countdown(window()!.opens - props.now)
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Check-in opens in {0}."
 msgstr "Подтверждение откроется через {0}."
@@ -8678,8 +8819,8 @@ msgid "Client secret"
 msgstr "Секрет клиента"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Client settings"
-msgstr "Настройки клиента"
+#~ msgid "Client settings"
+#~ msgstr "Настройки клиента"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -8867,7 +9008,7 @@ msgstr "Закрытые тикеты перемещаются в"
 msgid "Closed: the owners and the founder only"
 msgstr "Закрыто: только владельцы и основатель"
 
-#. placeholder {0}: clock(window()!.closes - props.now)
+#. placeholder {0}: labels.countdown(window()!.closes - props.now)
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Closes in {0}"
 msgstr "Закроется через {0}"
@@ -11368,8 +11509,8 @@ msgid "Design"
 msgstr "Дизайн"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника, напоминание от команды и закрытие."
+#~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
+#~ msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника, напоминание от команды и закрытие."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -11396,8 +11537,8 @@ msgid "Design the lobby"
 msgstr "Оформить лобби"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-msgstr "Оформите сообщение, которое сервер пишет при открытии тикета. Без оформления используется простое сообщение из настроек."
+#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+#~ msgstr "Оформите сообщение, которое сервер пишет при открытии тикета. Без оформления используется простое сообщение из настроек."
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -11565,8 +11706,8 @@ msgid "Device (optional)"
 msgstr "Устройство (необязательно)"
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Device is offline"
-msgstr "Устройство не в сети"
+#~ msgid "Device is offline"
+#~ msgstr "Устройство не в сети"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: src/interface/navigation/channels/DeviceMenu.tsx
@@ -13795,6 +13936,11 @@ msgstr "финал Bo{0}"
 msgid "Final results"
 msgstr "Итоговые результаты"
 
+#: src/interface/tournaments/Archived.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Final standings"
+msgstr "Итоговая таблица"
+
 #: src/interface/admin/dataView.tsx
 msgid "Find"
 msgstr "Найти"
@@ -13939,8 +14085,8 @@ msgid "First in line"
 msgstr "Первые в очереди"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
-msgid "First message"
-msgstr "Первое сообщение"
+#~ msgid "First message"
+#~ msgstr "Первое сообщение"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -14407,6 +14553,11 @@ msgstr "Мошеннические ссылки"
 #: src/interface/designs/DesignPage.tsx
 msgid "Free"
 msgstr "Бесплатно"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Бесплатные серверы ведут эфир до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничения нет."
 
 #: src/interface/designs/Looks.tsx
 msgid "Fresh mint"
@@ -15728,8 +15879,8 @@ msgid "Help"
 msgstr "Помощь"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Help & safety"
-msgstr "Помощь и безопасность"
+#~ msgid "Help & safety"
+#~ msgstr "Помощь и безопасность"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -17258,6 +17409,7 @@ msgstr "Джиттер"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/Invite.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
@@ -17830,6 +17982,10 @@ msgstr "Большие изображения ждут нажатия. Мале�
 msgid "Large space"
 msgstr "Большой отступ"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Larger logos with Feather"
+msgstr "Логотипы крупнее с Feather"
+
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Larger than {COMMUNITY_MAX_DIMENSION} px"
 msgstr "Больше {COMMUNITY_MAX_DIMENSION} пикс."
@@ -18188,6 +18344,14 @@ msgstr "Уровень {0}"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Level {0} unlocked for everyone here"
 msgstr "Уровень {0} открыт для всех здесь"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "На уровне 3 эфир не ограничен."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "На уровне 3 сохраняется всё."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Level Rise"
@@ -19732,8 +19896,8 @@ msgstr "Количество участников"
 
 #. placeholder {0}: labels.number(memberDays())
 #: src/interface/applications/ApplicationDetail.tsx
-msgid "Member for {0} days"
-msgstr "В сервере {0} дн."
+#~ msgid "Member for {0} days"
+#~ msgstr "В сервере {0} дн."
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 msgid "Member joined"
@@ -20235,8 +20399,8 @@ msgid "Messages, members, bots, emoji and files."
 msgstr "Сообщения, участники, боты, эмодзи и файлы."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-msgstr "Сообщения, участники, боты, эмодзи, файлы и закрепы. Каналы-форумы, каналы объявлений и сцены в шаблон не входят."
+#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+#~ msgstr "Сообщения, участники, боты, эмодзи, файлы и закрепы. Каналы-форумы, каналы объявлений и сцены в шаблон не входят."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -20868,6 +21032,11 @@ msgstr "MVP"
 #: src/interface/tournaments/ProfileTournaments.tsx
 msgid "MVP · {0}"
 msgstr "MVP · {0}"
+
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "MVP: <0>{0}</0>"
 
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
@@ -21648,7 +21817,6 @@ msgstr "нет"
 #: src/interface/admin/ranksView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/usersView.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 #: src/interface/channels/text/searchLabels.ts
 #: src/interface/developers/docs/Directives.tsx
 msgid "No"
@@ -22424,6 +22592,10 @@ msgstr "Без пробелов в начале и в конце."
 #: components/modal/modals/CreateBot.tsx
 msgid "No spam: send messages only when people ask for them or expect them."
 msgstr "Никакого спама: отправляйте сообщения только тогда, когда люди их просят или ждут."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "Таблица этого турнира не сохранилась."
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "No sudden burst of joins or new accounts"
@@ -23507,6 +23679,10 @@ msgstr "На сервере бот получает:"
 msgid "On a server's events, if you manage events."
 msgstr "В событиях сервера, если вы управляете событиями."
 
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "В эфире"
+
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "On dark"
 #~ msgstr "На тёмном"
@@ -23544,6 +23720,11 @@ msgstr "На iPhone и iPad трансляция экрана останавли
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "On the event's page."
 msgstr "На странице события."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "На бесплатном тарифе полная история турнира (матчи, журнал и голосования) хранится {0, plural, one {# день} few {# дня} many {# дней} other {# дня}}. Итоги, итоговая таблица и трофеи остаются."
 
 #: src/interface/developers/docs/GettingStarted.tsx
 #~ msgid "On the Overview tab of your application choose Add to a server, and pick a server where you have Manage Server."
@@ -23666,8 +23847,8 @@ msgid "One press turns the call's sound off, the next on."
 msgstr "Одно нажатие выключает звук звонка, следующее включает."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "One press turns the call's sound off, the next turns it back on."
-msgstr "Одно нажатие выключает звук звонка, следующее — включает."
+#~ msgid "One press turns the call's sound off, the next turns it back on."
+#~ msgstr "Одно нажатие выключает звук звонка, следующее — включает."
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -24572,8 +24753,12 @@ msgid "Opens"
 msgstr "Открывается"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "Открывается за {n} мин до начала"
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "Открывается за {n, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
+
+#: src/interface/tournaments/TournamentForm.tsx
+#~ msgid "Opens {n} minutes before the start"
+#~ msgstr "Открывается за {n} мин до начала"
 
 #: components/modal/modals/InstallApp.tsx
 msgid "Opens faster every time"
@@ -24772,8 +24957,8 @@ msgid "Others hear you while you hold it."
 msgstr "Другие слышат вас, пока вы её держите."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-msgstr "Вас слышат, пока вы удерживаете клавишу. Если клавиша здесь не задана, используется ваша клавиша режима рации."
+#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+#~ msgstr "Вас слышат, пока вы удерживаете клавишу. Если клавиша здесь не задана, используется ваша клавиша режима рации."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -25955,7 +26140,7 @@ msgstr "Воспроизвести превью"
 msgid "Play starts"
 msgstr "Начало игры"
 
-#. placeholder {0}: clock(startsIn())
+#. placeholder {0}: labels.countdown(startsIn())
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Play starts in {0}."
 msgstr "Игра начнётся через {0}."
@@ -27056,8 +27241,8 @@ msgid "Questions players answer when they register, such as an in-game name or a
 msgstr "Вопросы, на которые игроки отвечают при записи, например ник в игре или ранг. Ответы видят организаторы и судьи."
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Questions when opening (optional)"
-msgstr "Вопросы при открытии (необязательно)"
+#~ msgid "Questions when opening (optional)"
+#~ msgstr "Вопросы при открытии (необязательно)"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -27446,8 +27631,8 @@ msgstr "Рекомендуется"
 #~ msgstr ""
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Reconnect now"
-msgstr "Подключиться сейчас"
+#~ msgid "Reconnect now"
+#~ msgstr "Подключиться сейчас"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -27940,7 +28125,6 @@ msgstr "Удалённый сервер"
 #: src/interface/admin/ticketFiles.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/Designs.tsx
-#: src/interface/tournaments/TournamentForm.tsx
 msgid "Remove"
 msgstr "Удалить"
 
@@ -28288,8 +28472,8 @@ msgid "Remove this kind"
 msgstr "Удалить этот вид"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Remove this question"
-msgstr "Удалить этот вопрос"
+#~ msgid "Remove this question"
+#~ msgstr "Удалить этот вопрос"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -28417,6 +28601,10 @@ msgstr "Продление: {date}"
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 msgid "Reopen"
 msgstr "Открыть снова"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "Снова открыть эфир"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Reopen the ticket"
@@ -30163,6 +30351,11 @@ msgstr "Экран: {0}"
 msgid "Screen share"
 msgstr "Демонстрация экрана"
 
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "Демонстрация экрана в комнате комментаторов: до {0}"
+
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Screen share settings"
 msgstr "Настройки демонстрации экрана"
@@ -30928,7 +31121,7 @@ msgid "Sent"
 msgstr "Отправлено"
 
 #. placeholder {0}: date(application.submitted_at)
-#. placeholder {0}: date(sentAt(application()))
+#. placeholder {0}: isolate(date(sentAt(application())))
 #. placeholder {0}: sentAt()
 #: components/app/interface/channels/text/ForwardedFrame.tsx
 #: components/app/interface/settings/user/badges/MyApplications.tsx
@@ -31296,8 +31489,8 @@ msgid "Services"
 msgstr "Сервисы"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Sessions"
-msgstr "Сессии"
+#~ msgid "Sessions"
+#~ msgstr "Сессии"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -31952,8 +32145,8 @@ msgid "Shows the site you choose, never the page or its title."
 msgstr "Показывает выбранный вами сайт, но никогда — страницу или её заголовок."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-msgstr "Показывает, слышит ли Zrzur клавишу, когда на переднем плане другое окно. Работает и вне звонка."
+#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+#~ msgstr "Показывает, слышит ли Zrzur клавишу, когда на переднем плане другое окно. Работает и вне звонка."
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -32363,6 +32556,10 @@ msgid "Someone else changed this design first. Reload and try again."
 msgstr "Кто-то уже изменил этот дизайн. Перезагрузите страницу и попробуйте ещё раз."
 
 #: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "Кто-то другой только что изменил этот турнир. Попробуйте ещё раз."
+
+#: components/i18n/errors.tsx
 msgid "Someone else from the team has taken this ticket."
 msgstr "Этот тикет уже взял другой участник команды."
 
@@ -32709,18 +32906,19 @@ msgstr "Отряд"
 #: components/modal/lib/CreateServerFlow.tsx
 #: components/modal/lib/ServerImportFlow.tsx
 #: components/modal/modals/ServerIdentity.tsx
+#: src/interface/tournaments/TournamentForm.tsx
 msgid "Square"
 msgstr "Квадрат"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-msgid "Square, 512 × 512 px, up to {0}."
-msgstr "Квадрат, 512 × 512 px, до {0}."
+#~ msgid "Square, 512 × 512 px, up to {0}."
+#~ msgstr "Квадрат, 512 × 512 px, до {0}."
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-msgid "Square, up to {0}"
-msgstr "Квадрат, до {0}"
+#~ msgid "Square, up to {0}"
+#~ msgstr "Квадрат, до {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -33399,8 +33597,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "Отправлено. Проверяющий Zrzur посмотрит заявку; результат вы увидите здесь."
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Subscriptions"
-msgstr "Подписки"
+#~ msgid "Subscriptions"
+#~ msgstr "Подписки"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Substitute in…"
@@ -34588,8 +34786,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "Не удалось связаться с панелью администратора. Попробуйте снова."
 
 #: src/interface/admin/Admin.tsx
-msgid "The admin panel is for the Zrzur Team only."
-msgstr "Панель администратора — только для команды Zrzur."
+#~ msgid "The admin panel is for the Zrzur Team only."
+#~ msgstr "Панель администратора — только для команды Zrzur."
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -34772,6 +34970,20 @@ msgstr "Число серверов бота накручено за счёт с
 msgid "The bracket is drawn when the tournament starts."
 msgstr "Сетка строится при старте турнира."
 
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "Эфир закончится через {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "Эфир завершён"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Время эфира на сегодня исчерпано; завтра оно появится снова. На уровне 3 ограничения нет."
+
 #: components/app/interface/settings/user/voice/CameraTestOptions.tsx
 msgid "The camera could not be opened. Check that the browser may use it and that no other app holds it."
 msgstr "Не удалось открыть камеру. Проверьте, что браузеру разрешено её использовать и что её не занимает другое приложение."
@@ -34875,6 +35087,14 @@ msgstr "Команды работают и делают то, что заявл�
 #: components/i18n/errors.tsx
 msgid "The commentary room is full. Try again in a moment."
 msgstr "Комната комментаторов заполнена. Попробуйте чуть позже."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "Комната комментаторов в этом турнире выключена."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "Комнаты комментаторов больше нет, поэтому эфир нельзя открыть снова."
 
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 msgid "The community gallery couldn't be loaded."
@@ -35071,6 +35291,10 @@ msgstr "Значение активации основателя"
 #: src/interface/designs/FrameGuide.tsx
 msgid "The frame lies over the card as it is. The avatar, the name and the text area must stay fully transparent in every frame of an animation, or the upload is refused."
 msgstr "Рамка накладывается на карточку как есть. Аватар, имя и область текста должны оставаться полностью прозрачными в каждом кадре анимации, иначе загрузка будет отклонена."
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "Полная история этого турнира (матчи, журнал и голосования) больше не хранится. Итоги, итоговая таблица и трофеи остаются."
 
 #: src/interface/tournaments/labels.tsx
 msgid "The game's name can be 48 characters at most."
@@ -35501,10 +35725,15 @@ msgstr "Роли, которые видят тикеты и отвечают н�
 msgid "The roles you choose, and the organisers."
 msgstr "Выбранные вами роли и организаторы."
 
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "Комната вмещает {0, plural, one {# слушателя} few {# слушателей} many {# слушателей} other {# слушателя}}."
+
 #. placeholder {0}: labels.number(listeners().max!)
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "Комната вмещает слушателей: {0}."
+#~ msgid "The room holds {0} listeners."
+#~ msgstr "Комната вмещает слушателей: {0}."
 
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "The room shows in the channel list."
@@ -36656,8 +36885,8 @@ msgid "This is not valid JSON."
 msgstr "Это не допустимый JSON."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "This is taking longer than usual."
-msgstr "Это занимает больше времени, чем обычно."
+#~ msgid "This is taking longer than usual."
+#~ msgstr "Это занимает больше времени, чем обычно."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -36866,6 +37095,24 @@ msgstr "Настройки приватности этого человека н
 msgid "This person's privacy settings don't let you send them a friend request."
 msgstr "Настройки приватности этого человека не позволяют отправить ему заявку в друзья."
 
+#. placeholder {0}: sizeLabel(size(), i18n().locale)
+#. placeholder {1}: sizeLabel(max(), i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+msgid "This picture is {0}. A team logo can be at most {1}."
+msgstr "Размер этого изображения {0}. Логотип команды может быть не больше {1}."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large for a team logo."
+msgstr "Это изображение слишком большое для логотипа команды."
+
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
+#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#: components/app/interface/teams/TeamForm.tsx
+#: components/i18n/errors.tsx
+msgid "This picture is too large. A team logo can be at most {0}."
+msgstr "Это изображение слишком большое. Логотип команды может быть не больше {0}."
+
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "This picture is too large. Choose a smaller one."
 msgstr "Изображение слишком большое. Выберите поменьше."
@@ -36953,6 +37200,11 @@ msgstr "Эта комната ваша, пока вы в ней. Она удал
 msgid "This room's messages"
 msgstr "Сообщения этой комнаты"
 
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "На этом сервере уже {0, plural, one {# незавершённый турнир} few {# незавершённых турнира} many {# незавершённых турниров} other {# незавершённого турнира}}. Сначала завершите или отмените один."
+
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "This server already has {0} event drafts. Publish or delete one first."
@@ -36960,8 +37212,8 @@ msgstr "На этом сервере уже {0} черновиков событ�
 
 #. placeholder {0}: extra.max
 #: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один."
+#~ msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
+#~ msgstr "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один."
 
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
@@ -36986,8 +37238,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "Этот сервер просит подтвердить адрес электронной почты, прежде чем вы сможете писать здесь."
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-msgid "This server can't have a custom link yet"
-msgstr "Этому серверу пока недоступна собственная ссылка"
+#~ msgid "This server can't have a custom link yet"
+#~ msgstr "Этому серверу пока недоступна собственная ссылка"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -37169,8 +37421,12 @@ msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "Уровень этого сервера позволяет команды до {maxTeam}."
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "Уровень этого сервера позволяет до {maxPlaces} мест."
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}."
+
+#: src/interface/tournaments/TournamentForm.tsx
+#~ msgid "This server's level allows up to {maxPlaces} places."
+#~ msgstr "Уровень этого сервера позволяет до {maxPlaces} мест."
 
 #: components/i18n/errors.tsx
 msgid "This sign up is marked as spam."
@@ -38016,8 +38272,8 @@ msgstr "Пробует функции Zrzur раньше всех."
 #~ msgstr "Тропические листья"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "Troubleshooting"
-msgstr "Устранение неполадок"
+#~ msgid "Troubleshooting"
+#~ msgstr "Устранение неполадок"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -38794,6 +39050,12 @@ msgstr "Вверх и вниз"
 msgid "Up late, {name}?"
 msgstr "Не спится, {name}?"
 
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
+msgstr "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с Feather"
+
 #. placeholder {0}: humanFileSize(avatarLimit())
 #. placeholder {0}: number(props.max!)
 #: components/modal/modals/ServerIdentity.tsx
@@ -38842,7 +39104,9 @@ msgid "Up to {0}; {1} with Level 3"
 msgstr "До {0}; {1} на уровне 3"
 
 #. placeholder {0}: best()
+#. placeholder {0}: sizeLabel(max(), i18n().locale)
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Up to {0}."
 msgstr "До {0}."
 
@@ -39738,6 +40002,7 @@ msgstr "Фиолетовый свет для поздних разговоров
 #~ msgid "Visibility"
 #~ msgstr "Видимость"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/Discover.tsx
 msgid "Visit"
 msgstr "Перейти"
@@ -40612,8 +40877,8 @@ msgid "What is it, and why does it fit this program?"
 msgstr "Что это и почему это подходит для этой программы?"
 
 #: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "What is your in-game name?"
-msgstr "Какой у тебя ник в игре?"
+#~ msgid "What is your in-game name?"
+#~ msgstr "Какой у тебя ник в игре?"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
@@ -41519,8 +41784,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Без времени окончания событие завершится через 12 часов после начала или когда его завершит управляющий."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-msgid "Without category"
-msgstr "Без категории"
+#~ msgid "Without category"
+#~ msgstr "Без категории"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -41773,7 +42038,6 @@ msgstr "да"
 #: src/interface/admin/discoverView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/usersView.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 #: src/interface/channels/text/searchLabels.ts
 #: src/interface/developers/docs/Directives.tsx
 msgid "Yes"
@@ -42325,8 +42589,8 @@ msgstr "У вас столько Перьев, сколько может быт�
 
 #. placeholder {0}: number(min_member_days)
 #: src/interface/applications/labels.tsx
-msgid "You have been a member for at least {0} days."
-msgstr "Вы в сервере не меньше {0} дн."
+#~ msgid "You have been a member for at least {0} days."
+#~ msgstr "Вы в сервере не меньше {0} дн."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -42422,8 +42686,8 @@ msgid "You joined voice from another tab or device."
 msgstr "Вы подключились к голосу с другой вкладки или устройства."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "You may be experiencing connection issues."
-msgstr "Кажется, интернет решил немного отдохнуть. Мы его ждём."
+#~ msgid "You may be experiencing connection issues."
+#~ msgstr "Кажется, интернет решил немного отдохнуть. Мы его ждём."
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -42815,8 +43079,8 @@ msgstr "У вашего аккаунта нет ранга сотрудника.
 
 #. placeholder {0}: number(min_account_age_days)
 #: src/interface/applications/labels.tsx
-msgid "Your account is at least {0} days old."
-msgstr "Вашему аккаунту не меньше {0} дн."
+#~ msgid "Your account is at least {0} days old."
+#~ msgstr "Вашему аккаунту не меньше {0} дн."
 
 #: components/auth/src/flows/FlowRestricted.tsx
 msgid "Your account is banned"
@@ -43387,8 +43651,8 @@ msgid "Your server is under review"
 msgstr "Ваш сервер на проверке"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-msgstr "Ваш сервер — место, где вы проводите время с друзьями. Начните с нуля или выберите готовый."
+#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+#~ msgstr "Ваш сервер — место, где вы проводите время с друзьями. Начните с нуля или выберите готовый."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -43599,8 +43863,8 @@ msgid "Zrzur badges"
 msgstr "Значки Zrzur"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-msgstr "Zrzur создаёт их из шаблона сервера, который вы делаете в Discord. Zrzur никогда не просит ваш пароль от Discord."
+#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+#~ msgstr "Zrzur создаёт их из шаблона сервера, который вы делаете в Discord. Zrzur никогда не просит ваш пароль от Discord."
 
 #: components/i18n/errors.tsx
 #: components/modal/lib/ServerImportFlow.tsx
@@ -43700,8 +43964,8 @@ msgid "Zrzur hears only the keys you choose here, also while a game is in front.
 msgstr "Zrzur слышит только выбранные здесь клавиши, даже когда впереди игра. Ничего не записывается и не отправляется."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-msgstr "Zrzur слышит эти клавиши, когда на переднем плане игра или другое приложение. Игра по-прежнему получает каждое нажатие."
+#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+#~ msgstr "Zrzur слышит эти клавиши, когда на переднем плане игра или другое приложение. Игра по-прежнему получает каждое нажатие."
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -43710,6 +43974,10 @@ msgstr "Главная Zrzur"
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."
 msgstr "Zrzur создают добровольцы. Проверки проводятся, когда доброволец свободен; сроков проверки мы не обещаем."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur сейчас перегружен. Попробуйте позже."
 
 #: components/client/ageTexts.tsx
 msgid "Zrzur is only for people aged 16 and older. If you continue, a new account is removed. An account that already exists is limited and our team reviews it; entering an older age afterwards does not lift the limit. If you made a mistake, go back."
@@ -43724,13 +43992,17 @@ msgstr "Zrzur только для тех, кому исполнилось 16 л�
 msgid "Zrzur is reconnecting…"
 msgstr "Zrzur переподключается…"
 
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Сейчас Zrzur передаёт только звук: смотрящих слишком много."
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 #~ msgid "Zrzur keeps only a fingerprint of it, so it can't be shown again. Reset it to get a new one."
 #~ msgstr "Zrzur хранит только его отпечаток, поэтому показать его снова нельзя. Сбросьте его, чтобы получить новый."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-msgstr "Zrzur сохраняет только то, что станет вашим сервером. В Discord ничего не меняется. Zrzur не связан с Discord."
+#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+#~ msgstr "Zrzur сохраняет только то, что станет вашим сервером. В Discord ничего не меняется. Zrzur не связан с Discord."
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
@@ -43799,8 +44071,8 @@ msgid "Zrzur Plus, one year"
 msgstr "Zrzur Plus, один год"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-msgstr "Zrzur реагирует только на клавиши, выбранные здесь. Он ничего не записывает и ничего не отправляет."
+#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+#~ msgstr "Zrzur реагирует только на клавиши, выбранные здесь. Он ничего не записывает и ничего не отправляет."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -43897,274 +44169,10 @@ msgstr "Zrzur — прямо на <0>вашем рабочем столе.</0>"
 msgid "zrzur.cc/{0} is already taken. Pick another name."
 msgstr "zrzur.cc/{0} уже занято. Выберите другое имя."
 
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-#~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
-#~ msgstr ""
-
-#: components/app/interface/teams/TeamForm.tsx
-msgid "Larger logos with Feather"
-msgstr "Логотипы крупнее с Feather"
-
-#. placeholder {0}: sizeLabel(size(), i18n().locale)
-#. placeholder {1}: sizeLabel(max(), i18n().locale)
-#: components/app/interface/teams/TeamForm.tsx
-msgid "This picture is {0}. A team logo can be at most {1}."
-msgstr "Размер этого изображения {0}. Логотип команды может быть не больше {1}."
-
-#: components/app/interface/teams/TeamForm.tsx
-#: components/i18n/errors.tsx
-msgid "This picture is too large for a team logo."
-msgstr "Это изображение слишком большое для логотипа команды."
-
-#. placeholder {0}: sizeLabel(max(), i18n().locale)
-#. placeholder {0}: sizeLabel(team.max, i18n().locale)
-#: components/app/interface/teams/TeamForm.tsx
-#: components/i18n/errors.tsx
-msgid "This picture is too large. A team logo can be at most {0}."
-msgstr "Это изображение слишком большое. Логотип команды может быть не больше {0}."
-
-#. placeholder {0}: TEAM_LIMITS.teamsPerUser
-#: components/app/interface/teams/MyTeams.tsx
-msgid "{0, plural, one {A person can be in up to # team.} other {A person can be in up to # teams.}}"
-msgstr "{0, plural, one {Человек может состоять не более чем в # команде.} few {Человек может состоять не более чем в # командах.} many {Человек может состоять не более чем в # командах.} other {Человек может состоять не более чем в # команды.}}"
-
-#. placeholder {0}: TEAM_LIMITS.games
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # game.} other {Up to # games.}}"
-msgstr "{0, plural, one {До # игры.} few {До # игр.} many {До # игр.} other {До # игры.}}"
-
-#. placeholder {0}: PLUS_TEAM_LIMITS.questions
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {Up to # question with Feather} other {Up to # questions with Feather}}"
-msgstr "{0, plural, one {До # вопроса с Feather} few {До # вопросов с Feather} many {До # вопросов с Feather} other {До # вопроса с Feather}}"
-
-#. placeholder {0}: TEAM_LIMITS.teamsPerUser
-#: components/app/interface/teams/TeamForm.tsx
-msgid "{0, plural, one {You become the captain. A person can be in up to # team.} other {You become the captain. A person can be in up to # teams.}}"
-msgstr "{0, plural, one {Вы станете капитаном. Человек может состоять не более чем в # команде.} few {Вы станете капитаном. Человек может состоять не более чем в # командах.} many {Вы станете капитаном. Человек может состоять не более чем в # командах.} other {Вы станете капитаном. Человек может состоять не более чем в # команды.}}"
-
-#. placeholder {0}: pending.length
-#: components/app/interface/teams/TeamInviteNotices.tsx
-msgid "{0, plural, one {You have # team invite.} other {You have # team invites.}}"
-msgstr "{0, plural, one {У вас # приглашение в команду.} few {У вас # приглашения в команды.} many {У вас # приглашений в команды.} other {У вас # приглашения в команды.}}"
-
-#. placeholder {0}: labels.number(members().length)
-#. placeholder {1}: limits().members
-#: components/app/interface/teams/TeamPage.tsx
-msgid "{0} of {1, plural, one {# member} other {# members}}"
-msgstr "{0} из {1, plural, one {# участника} few {# участников} many {# участников} other {# участника}}"
-
-#. placeholder {0}: PLUS_TEAM_LIMITS.members
-#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
-#: components/app/interface/teams/TeamManage.tsx
-msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
-msgstr "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с Feather"
-
-#. placeholder {0}: form.cooldown_days
-#: src/interface/applications/labels.tsx
-msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
-msgstr "{0, plural, one {После отказа подать заявку снова можно через # день.} few {После отказа подать заявку снова можно через # дня.} many {После отказа подать заявку снова можно через # дней.} other {После отказа подать заявку снова можно через # дня.}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
-msgstr "{days, plural, =0 {Аккаунт: меньше дня} one {Аккаунт: # день} few {Аккаунт: # дня} many {Аккаунт: # дней} other {Аккаунт: # дня}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
-msgstr "{days, plural, =0 {В сервере меньше дня} one {В сервере # день} few {В сервере # дня} many {В сервере # дней} other {В сервере # дня}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
-msgstr "{min_account_age_days, plural, one {Вашему аккаунту не меньше # дня.} few {Вашему аккаунту не меньше # дней.} many {Вашему аккаунту не меньше # дней.} other {Вашему аккаунту не меньше # дня.}}"
-
-#: src/interface/applications/labels.tsx
-msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
-msgstr "{min_member_days, plural, one {Вы в сервере не меньше # дня.} few {Вы в сервере не меньше # дней.} many {Вы в сервере не меньше # дней.} other {Вы в сервере не меньше # дня.}}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "{voter}: no"
-msgstr "{voter}: нет"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "{voter}: yes"
-msgstr "{voter}: да"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "By {who}"
-msgstr "Решение: {who}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgid "By {who} · {at}"
-msgstr "Решение: {who} · {at}"
-
-#. placeholder {0}: row.won
-#. placeholder {1}: row.lost ?? 0
-#: src/interface/tournaments/Archived.tsx
-msgid "{0} W · {1} L"
-msgstr "{0} В · {1} П"
-
-#. placeholder {0}: label(top())
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "{0} with Level 3"
-msgstr "{0} на уровне 3"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "Final standings"
-msgstr "Итоговая таблица"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "Level 3 keeps everything."
-msgstr "На уровне 3 сохраняется всё."
-
-#. placeholder {0}: props.userName(props.tournament.mvp!)
-#: src/interface/tournaments/Archived.tsx
-msgid "MVP: <0>{0}</0>"
-msgstr "MVP: <0>{0}</0>"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "No standings were kept for this tournament."
-msgstr "Таблица этого турнира не сохранилась."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "On air"
-msgstr "В эфире"
-
-#. placeholder {0}: days()
-#: src/interface/tournaments/Archived.tsx
-msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
-msgstr "На бесплатном тарифе полная история турнира (матчи, журнал и голосования) хранится {0, plural, one {# день} few {# дня} many {# дней} other {# дня}}. Итоги, итоговая таблица и трофеи остаются."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Reopen the broadcast"
-msgstr "Снова открыть эфир"
-
-#. placeholder {0}: label(props.cap)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Screen share in the commentary room: up to {0}"
-msgstr "Демонстрация экрана в комнате комментаторов: до {0}"
-
-#. placeholder {0}: minutesLeft(air().left ?? 0)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
-msgstr "Эфир закончится через {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast ended"
-msgstr "Эфир завершён"
-
-#: src/interface/tournaments/Archived.tsx
-msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
-msgstr "Полная история этого турнира (матчи, журнал и голосования) больше не хранится. Итоги, итоговая таблица и трофеи остаются."
-
-#: components/i18n/errors.tsx
-msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
-msgstr "Комнаты комментаторов больше нет, поэтому эфир нельзя открыть снова."
-
-#: components/i18n/errors.tsx
-msgid "The commentary room is turned off for this tournament."
-msgstr "Комната комментаторов в этом турнире выключена."
-
-#. placeholder {0}: clockOf(air().left!)
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "<0>{0}</0> left today"
-msgstr "Сегодня осталось <0>{0}</0>"
-
-#. placeholder {0}: hours()
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
-msgstr "Бесплатные серверы ведут эфир до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничения нет."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Level 3 has no broadcast limit."
-msgstr "На уровне 3 эфир не ограничен."
-
-#: components/i18n/errors.tsx
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
-msgstr "Время эфира на сегодня исчерпано; завтра оно появится снова. На уровне 3 ограничения нет."
-
-#: components/i18n/errors.tsx
-msgid "Zrzur is busy right now. Try again later."
-msgstr "Zrzur сейчас перегружен. Попробуйте позже."
-
 #: components/i18n/errors.tsx
 msgid "Zrzur's live rooms are full right now. Try again later."
 msgstr "Прямые эфиры Zrzur сейчас заполнены. Попробуйте позже."
 
-#. placeholder {0}: days()
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
-msgstr "{0, plural, one {по # дню} few {по # дня} many {по # дней} other {по # дня}}, время выбирают игроки"
-
-#. placeholder {0}: veto().maps.length
-#. placeholder {1}: veto().bans
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
-msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}, {1, plural, one {# бан} few {# бана} many {# банов} other {# бана}}"
-
-#. placeholder {0}: draft().vetoMaps.length
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
-msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Сторона A банит первой, дальше по очереди."
-
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
-msgstr "За {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
-
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
-msgstr "Сыграно {0} из {1, plural, one {# матча} few {# матчей} many {# матчей} other {# матча}}"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1, plural, one {# player} other {# players}}"
-msgstr "{0} из {1, plural, one {# игрока} few {# игроков} many {# игроков} other {# игрока}}"
-
-#. placeholder {0}: labels.number(taken)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {max, plural, one {# place} other {# places}}"
-msgstr "{0} из {max, plural, one {# места} few {# мест} many {# мест} other {# места}}"
-
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{max, plural, one {# place} other {# places}}"
-msgstr "{max, plural, one {# место} few {# места} many {# мест} other {# места}}"
-
-#: src/interface/tournaments/labels.tsx
-msgid "{days, plural, one {# day} other {# days}} {time}"
-msgstr "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {time}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n, plural, one {# minute} other {# minutes}}"
-msgstr "{n, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
-msgstr "Открывается за {n, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
-
-#: components/i18n/errors.tsx
-msgid "Someone else changed this tournament just now. Try again."
-msgstr "Кто-то другой только что изменил этот турнир. Попробуйте ещё раз."
-
-#. placeholder {0}: listeners().max
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
-msgstr "Комната вмещает {0, plural, one {# слушателя} few {# слушателей} many {# слушателей} other {# слушателя}}."
-
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
-msgstr "На этом сервере уже {0, plural, one {# незавершённый турнир} few {# незавершённых турнира} many {# незавершённых турниров} other {# незавершённого турнира}}. Сначала завершите или отмените один."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
-msgstr "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}."
-
-#: src/interface/tournaments/CommentaryRoom.tsx
-msgid "Zrzur is showing the voice only right now: too many people are watching."
-msgstr "Сейчас Zrzur передаёт только звук: смотрящих слишком много."
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+#~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
+#~ msgstr ""

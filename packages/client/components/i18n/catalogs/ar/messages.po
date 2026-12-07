@@ -1544,7 +1544,7 @@ msgstr "{inside} في الغرفة الآن"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {# ban in all} other {# bans in all}}"
-msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظرات إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
+msgstr "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}"
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "{n, plural, one {# person} other {# people}}"
