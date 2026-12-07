@@ -1169,8 +1169,12 @@ const Row = styled("button", {
     },
     "&[data-mine]": { boxShadow: "inset 3px 0 0 var(--z-accent)" },
     _rtl: { "&[data-mine]": { boxShadow: "inset -3px 0 0 var(--z-accent)" } },
+    // a disputed match keeps the box's own border; a thin bar of the
+    // warning colour on its start edge marks it (owner, 2026-12-07: whole
+    // yellow outlines read as alarms)
     "&[data-status=Disputed]": {
-      borderColor: "var(--z-warning, var(--md-sys-color-error))",
+      boxShadow: "inset 3px 0 0 var(--z-warning)",
+      _rtl: { boxShadow: "inset -3px 0 0 var(--z-warning)" },
     },
   },
 });

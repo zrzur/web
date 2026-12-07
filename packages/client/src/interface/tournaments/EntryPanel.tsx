@@ -970,8 +970,10 @@ const Current = styled("button", {
       background: "color-mix(in srgb, var(--z-accent) 14%, var(--z-box-solid))",
     },
     "&[data-status=Disputed]": {
-      borderColor: "var(--z-warning)",
-      background: "color-mix(in srgb, var(--z-warning) 8%, var(--z-box-solid))",
+      borderColor: "var(--z-card-border)",
+      background: "var(--z-box-solid)",
+      boxShadow: "inset 3px 0 0 var(--z-warning)",
+      _rtl: { boxShadow: "inset -3px 0 0 var(--z-warning)" },
     },
     "&[data-status=Pending]": {
       borderColor: "var(--z-border-strong)",

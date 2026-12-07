@@ -7,17 +7,20 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import { Button, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { eventAppOrigin } from "../events/eventLinks";
 
+import { gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { Box, BoxHead, Chip, Note, Problem, TournamentError } from "./parts";
 import {
   type MvpVote,
   type Participant,
   type Tournament,
+  stampMs,
   tournamentApi,
 } from "./tournamentApi";
 import { mvpCandidates, mvpOpen } from "./tournamentRules";
@@ -37,8 +40,10 @@ export function saveCalendar(text: string, name: string) {
 }
 
 /**
- * "Add to calendar": the tournament, and your own scheduled matches, as an
- * .ics file (in UTC: the calendar shows it in your time zone)
+ * "Add to calendar": puts the tournament in the calendar of your account
+ * (My events → Calendar, on every device), beside the events you go to
+ * (owner, 2026-12-07). Pressed again it comes out. The small button next
+ * to it still downloads an .ics file for Google, Outlook or Apple.
  */
 export function CalendarButton(props: {
   server: Server;
@@ -46,9 +51,25 @@ export function CalendarButton(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
+  const state = useState();
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
-  const add = async () => {
+  const saved = () => state.calendar.has(props.tournament._id);
+  const toggle = () => {
+    if (saved()) {
+      state.calendar.remove(props.tournament._id);
+      return;
+    }
+    const starts = stampMs(props.tournament.starts_at);
+    if (Number.isNaN(starts)) return;
+    state.calendar.add(props.tournament._id, {
+      server: props.server.id,
+      name: props.tournament.name,
+      starts_at: new Date(starts).toISOString(),
+      game: gameName(props.tournament),
+    });
+  };
+  const download = async () => {
     if (pending()) return;
     setPending(true);
     setError(undefined);
@@ -66,17 +87,31 @@ export function CalendarButton(props: {
   };
   return (
     <>
-      <Button
-        size="sm"
-        variant="tonal"
-        isDisabled={pending()}
-        data-testid="calendar-add"
-        aria-label={t`Add to calendar: an .ics file for Google Calendar, Outlook or Apple Calendar`}
-        onPress={() => void add()}
-      >
-        <Icon name="calendar" size={16} />
-        <Trans>Add to calendar</Trans>
-      </Button>
+      <CalendarPair>
+        <Button
+          size="sm"
+          variant={saved() ? "filled" : "tonal"}
+          data-testid="calendar-add"
+          data-saved={saved() || undefined}
+          aria-pressed={saved()}
+          onPress={toggle}
+        >
+          <Icon name={saved() ? "check" : "calendar"} size={16} />
+          <Show when={saved()} fallback={<Trans>Add to calendar</Trans>}>
+            <Trans>In your calendar</Trans>
+          </Show>
+        </Button>
+        <Button
+          size="sm"
+          variant="tonal"
+          isDisabled={pending()}
+          data-testid="calendar-download"
+          aria-label={t`Download an .ics file for Google Calendar, Outlook or Apple Calendar`}
+          onPress={() => void download()}
+        >
+          <Icon name="download-simple" size={16} />
+        </Button>
+      </CalendarPair>
       <Show when={error()}>
         <Problem role="alert">
           <TournamentError error={error()} server={props.server} />
@@ -85,6 +120,10 @@ export function CalendarButton(props: {
     </>
   );
 }
+
+const CalendarPair = styled("span", {
+  base: { display: "inline-flex", alignItems: "center", gap: "6px" },
+});
 
 /** The public page's address (`/t/<id>`), for anyone, signed in or not */
 export const publicLink = (origin: string, t: Pick<Tournament, "_id">) =>

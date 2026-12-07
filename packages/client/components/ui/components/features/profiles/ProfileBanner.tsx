@@ -1,4 +1,4 @@
-import { JSX, Show } from "solid-js";
+import { JSX, Show, createEffect, createSignal, on } from "solid-js";
 
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { TextWithEmoji } from "@revolt/markdown/emoji/TextWithEmoji";
@@ -8,6 +8,8 @@ import { styled } from "styled-system/jsx";
 import { Avatar, UserStatus } from "../../design";
 
 import { AvatarDecoration } from "./AvatarDecoration";
+import { avatarTone, toneBanner } from "./avatarTone";
+import { withDefaultAvatar } from "./sampleAvatars";
 import { userStyleOf } from "./userStyle";
 
 /**
@@ -42,8 +44,33 @@ export function ProfileBanner(props: {
       ? undefined
       : statusLine(props.user.statusEmoji, props.user.status?.text);
 
+  // no banner: the banner takes the colour of the picture (a themed profile
+  // still shows its own colours, it sets --profile-banner-fallback)
+  const [tone, setTone] = createSignal<string>();
+  createEffect(
+    on(
+      // the picture people see: ours in place of the server's default
+      () =>
+        props.bannerUrl || props.locked
+          ? undefined
+          : withDefaultAvatar(props.user.avatarURL),
+      (url) => {
+        setTone(undefined);
+        if (!url) return;
+        void avatarTone(url).then((value) => {
+          if (withDefaultAvatar(props.user.avatarURL) === url) setTone(value);
+        });
+      },
+    ),
+  );
+
   return (
-    <Header data-size={props.size}>
+    <Header
+      data-size={props.size}
+      style={{
+        "--profile-avatar-banner": tone() ? toneBanner(tone()!) : undefined,
+      }}
+    >
       <Banner
         data-link={typeof props.onClick !== "undefined" || undefined}
         onClick={props.onClick}
@@ -139,7 +166,7 @@ const Banner = styled("div", {
     // no banner: a quiet wash of the accent (or, on a themed profile, the
     // profile's own colours show through)
     backgroundImage:
-      "var(--profile-banner-fallback, linear-gradient(135deg, color-mix(in srgb, var(--z-accent) 55%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 18%, var(--z-bg-app))))",
+      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, color-mix(in srgb, var(--z-accent) 55%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 18%, var(--z-bg-app)))))",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

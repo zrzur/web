@@ -1539,7 +1539,7 @@ msgid "{0}–{1} s"
 msgstr "{0}–{1} 秒"
 
 #. placeholder {0}: longDay(key)
-#. placeholder {1}: list().length
+#. placeholder {1}: list().length + extrasOn(key).length
 #: src/interface/events/EventCalendar.tsx
 msgid "{0}, {1} events"
 msgstr "{0}，{1} 个活动"
@@ -1823,6 +1823,10 @@ msgstr "{usernames} 回应了"
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "{v} ms"
 msgstr "{v} 毫秒"
+
+#: src/interface/applications/labels.tsx
+msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+msgstr "{value, plural, =0 {不到一天} other {# 天}}"
 
 #: components/modal/modals/BulkDeleteMessages.tsx
 msgid "{value, plural, one {Last # message} other {Last # messages}}"
@@ -3393,6 +3397,11 @@ msgstr "无障碍"
 #: src/interface/admin/ticketsView.tsx
 msgid "Account"
 msgstr "账号"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "Account age"
+msgstr "账号年龄"
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "Account age in days (at least)"
@@ -12389,6 +12398,10 @@ msgstr "下载 {0}"
 #~ msgid "Download a copy"
 #~ msgstr "下载副本"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Download an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "下载适用于 Google 日历、Outlook 或 Apple 日历的 .ics 文件"
+
 #: components/auth/src/AppUpsell.tsx
 msgid "Download for desktop"
 msgstr "下载桌面版"
@@ -17027,6 +17040,11 @@ msgstr "置顶展示至 {0}"
 msgid "In this server"
 msgstr "在此服务器中"
 
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "In this server"
+msgstr "在此服务器"
+
 #: src/interface/events/EventStats.tsx
 msgid "In voice at the start"
 msgstr "开始时在语音中"
@@ -17039,6 +17057,10 @@ msgstr "正在语音中"
 #: src/interface/admin/overviewView.tsx
 msgid "in voice, in {0} rooms"
 msgstr "语音中，分布在 {0} 个房间"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "In your calendar"
+msgstr "已在你的日历中"
 
 #: components/app/interface/discover/Detail.tsx
 #~ msgid "In your chat"
@@ -19071,6 +19093,7 @@ msgstr "只在某人说话时显示此人。"
 
 #: src/interface/tournaments/labels.tsx
 #: src/interface/tournaments/TournamentList.tsx
+#: src/interface/tournaments/TournamentsLink.tsx
 msgctxt "tournament status"
 msgid "Live"
 msgstr "进行中"
@@ -31624,12 +31647,15 @@ msgstr "高级及以上"
 msgid "Sent"
 msgstr "已发送"
 
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application sent"
+msgid "Sent"
+msgstr "提交时间"
+
 #. placeholder {0}: date(application.submitted_at)
-#. placeholder {0}: isolate(date(sentAt(application())))
 #. placeholder {0}: sentAt()
 #: components/app/interface/channels/text/ForwardedFrame.tsx
 #: components/app/interface/settings/user/badges/MyApplications.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 msgid "Sent {0}"
 msgstr "发送于 {0}"
 
@@ -44979,22 +45005,3 @@ msgstr "Zrzur 的直播房间现在已满，请稍后再试。"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
-
-#: src/interface/applications/labels.tsx
-msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
-msgstr "{value, plural, =0 {不到一天} other {# 天}}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application sent"
-msgid "Sent"
-msgstr "提交时间"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application facts"
-msgid "Account age"
-msgstr "账号年龄"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application facts"
-msgid "In this server"
-msgstr "在此服务器"

@@ -312,7 +312,9 @@ const Cover = styled("div", {
       position: "absolute",
       inset: 0,
       background:
-        "linear-gradient(to bottom, transparent 20%, var(--z-box-bg) 100%)",
+        // the flat box colour: --z-box-bg is itself a gradient, and a
+        // gradient inside a gradient is dropped
+        "linear-gradient(to bottom, transparent 20%, var(--z-box-solid) 100%)",
     },
   },
 });

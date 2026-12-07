@@ -4,6 +4,7 @@ import { SetStoreFunction } from "solid-js/store";
 import { State } from "..";
 
 import { TypeAuth } from "./Auth";
+import { TypeCalendar } from "./Calendar";
 import { TypeCollectibles } from "./Collectibles";
 import { TypeDraft } from "./Draft";
 import { TypeExperiments } from "./Experiments";
@@ -41,6 +42,7 @@ export type UnsyncedStore = {
 };
 
 export type SyncedStore = {
+  calendar: TypeCalendar;
   collectibles: TypeCollectibles;
   keybinds: TypeKeybinds;
   "lobby-steps": TypeLobbySteps;
@@ -55,6 +57,7 @@ export type SyncedStore = {
  * store into the SyncedStore type above, add its string key value here.
  */
 export const SYNCED_KEYS: (keyof SyncedStore)[] = [
+  "calendar",
   "collectibles",
   "keybinds",
   "lobby-steps",

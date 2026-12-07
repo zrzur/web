@@ -1539,7 +1539,7 @@ msgid "{0}–{1} s"
 msgstr "{0}–{1} s"
 
 #. placeholder {0}: longDay(key)
-#. placeholder {1}: list().length
+#. placeholder {1}: list().length + extrasOn(key).length
 #: src/interface/events/EventCalendar.tsx
 msgid "{0}, {1} events"
 msgstr "{0}, {1} événements"
@@ -1823,6 +1823,10 @@ msgstr "{usernames} ont réagi"
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "{v} ms"
 msgstr "{v} ms"
+
+#: src/interface/applications/labels.tsx
+msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+msgstr "{value, plural, =0 {Moins d’un jour} one {# jour} other {# jours}}"
 
 #: components/modal/modals/BulkDeleteMessages.tsx
 msgid "{value, plural, one {Last # message} other {Last # messages}}"
@@ -3393,6 +3397,11 @@ msgstr "Accessibilité"
 #: src/interface/admin/ticketsView.tsx
 msgid "Account"
 msgstr "Compte"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "Account age"
+msgstr "Âge du compte"
 
 #: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
 msgid "Account age in days (at least)"
@@ -12389,6 +12398,10 @@ msgstr "Télécharger {0}"
 #~ msgid "Download a copy"
 #~ msgstr "Télécharger une copie"
 
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Download an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "Télécharger un fichier .ics pour Google Agenda, Outlook ou Apple Calendrier"
+
 #: components/auth/src/AppUpsell.tsx
 msgid "Download for desktop"
 msgstr "Télécharger pour ordinateur"
@@ -17027,6 +17040,11 @@ msgstr "En tête de liste jusqu’au {0}"
 msgid "In this server"
 msgstr "Sur ce serveur"
 
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "In this server"
+msgstr "Sur ce serveur"
+
 #: src/interface/events/EventStats.tsx
 msgid "In voice at the start"
 msgstr "En vocal au début"
@@ -17039,6 +17057,10 @@ msgstr "En vocal maintenant"
 #: src/interface/admin/overviewView.tsx
 msgid "in voice, in {0} rooms"
 msgstr "en vocal, dans {0} salons"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "In your calendar"
+msgstr "Dans ton agenda"
 
 #: components/app/interface/discover/Detail.tsx
 #~ msgid "In your chat"
@@ -19071,6 +19093,7 @@ msgstr "N’affiche une personne que pendant qu’elle parle."
 
 #: src/interface/tournaments/labels.tsx
 #: src/interface/tournaments/TournamentList.tsx
+#: src/interface/tournaments/TournamentsLink.tsx
 msgctxt "tournament status"
 msgid "Live"
 msgstr "En direct"
@@ -31624,12 +31647,15 @@ msgstr "Seniors et au-dessus"
 msgid "Sent"
 msgstr "Envoyé"
 
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application sent"
+msgid "Sent"
+msgstr "Envoyée"
+
 #. placeholder {0}: date(application.submitted_at)
-#. placeholder {0}: isolate(date(sentAt(application())))
 #. placeholder {0}: sentAt()
 #: components/app/interface/channels/text/ForwardedFrame.tsx
 #: components/app/interface/settings/user/badges/MyApplications.tsx
-#: src/interface/applications/ApplicationDetail.tsx
 msgid "Sent {0}"
 msgstr "Envoyé le {0}"
 
@@ -44979,22 +45005,3 @@ msgstr "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus t
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
-
-#: src/interface/applications/labels.tsx
-msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
-msgstr "{value, plural, =0 {Moins d’un jour} one {# jour} other {# jours}}"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application sent"
-msgid "Sent"
-msgstr "Envoyée"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application facts"
-msgid "Account age"
-msgstr "Âge du compte"
-
-#: src/interface/applications/ApplicationDetail.tsx
-msgctxt "application facts"
-msgid "In this server"
-msgstr "Sur ce serveur"

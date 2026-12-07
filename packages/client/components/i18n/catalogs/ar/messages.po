@@ -46836,3 +46836,11 @@ msgstr "في هذا السيرفر"
 msgctxt "application sent"
 msgid "Sent"
 msgstr "أُرسل"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Download an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "نزّل ملف ‎.ics‎ لتقويم Google أو Outlook أو Apple"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "In your calendar"
+msgstr "في تقويمك"

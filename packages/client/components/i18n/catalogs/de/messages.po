@@ -46675,3 +46675,11 @@ msgstr "Auf diesem Server"
 msgctxt "application sent"
 msgid "Sent"
 msgstr "Gesendet"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "Download an .ics file for Google Calendar, Outlook or Apple Calendar"
+msgstr "Eine .ics-Datei für Google Kalender, Outlook oder Apple Kalender herunterladen"
+
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "In your calendar"
+msgstr "In deinem Kalender"

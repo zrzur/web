@@ -35,6 +35,7 @@ import { EventCard, EventGroup } from "./EventCard";
 import { eventsEnabled } from "./EventsLink";
 import { EventFind, NothingFound } from "./EventsPage";
 import { settled } from "./settled";
+import { tournamentHref } from "../tournaments/tournamentApi";
 
 type Which = "mine" | "all" | "calendar";
 
@@ -187,6 +188,24 @@ export function MyEventsPage() {
           <Switch>
             <Match when={which() === "calendar"}>
               <EventCalendar
+                extras={() =>
+                  state.calendar
+                    .tournaments()
+                    .filter(
+                      (item) =>
+                        !search().trim() ||
+                        item.name
+                          .toLocaleLowerCase()
+                          .includes(search().trim().toLocaleLowerCase()),
+                    )
+                    .map((item) => ({
+                      id: item.id,
+                      starts_at: item.starts_at,
+                      title: item.name,
+                      detail: item.game,
+                      href: tournamentHref(client(), item.server, item.id),
+                    }))
+                }
                 load={async (from, to) =>
                   (
                     await client().serverEvents.fetchMine({

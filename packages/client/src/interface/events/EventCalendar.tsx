@@ -54,6 +54,8 @@ export function EventCalendar(props: {
   filter?: (event: Event) => boolean;
   /** Events known without asking (made or changed since the load) */
   known?: () => Event[];
+  /** Other things in your calendar on their day (tournaments you added) */
+  extras?: () => CalendarExtra[];
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
@@ -95,6 +97,17 @@ export function EventCalendar(props: {
       );
   });
   const byDay = createMemo(() => eventsByDay(events()));
+  const extrasByDay = createMemo(() => {
+    const days = new Map<string, CalendarExtra[]>();
+    for (const extra of props.extras?.() ?? []) {
+      const at = Date.parse(extra.starts_at);
+      if (Number.isNaN(at)) continue;
+      const key = dayKey(new Date(at));
+      days.set(key, [...(days.get(key) ?? []), extra]);
+    }
+    return days;
+  });
+  const extrasOn = (key: string) => extrasByDay().get(key) ?? [];
   const weeks = createMemo(() => {
     const days = range().days;
     return Array.from({ length: days.length / 7 }, (_, index) =>
@@ -103,13 +116,26 @@ export function EventCalendar(props: {
   });
   const chosenEvents = () => byDay().get(chosen()) ?? [];
 
-  const time = (event: Event) =>
+  const time = (event: Pick<Event, "starts_at">) =>
     new Intl.DateTimeFormat(locale(), {
       numberingSystem: "latn",
       hour: "numeric",
       minute: "2-digit",
       hour12: hour12From(timeLocale()[1].formats?.LT),
     }).format(new Date(event.starts_at));
+  const open = (click: MouseEvent, href: string) => {
+    // a modified click opens a new tab, as links do
+    if (
+      click.button !== 0 ||
+      click.metaKey ||
+      click.ctrlKey ||
+      click.shiftKey ||
+      click.altKey
+    )
+      return;
+    click.preventDefault();
+    navigate(href);
+  };
   const weekday = (date: Date, long = false) =>
     new Intl.DateTimeFormat(locale(), {
       weekday: long ? "long" : "short",
@@ -255,8 +281,8 @@ export function EventCalendar(props: {
                         data-today={today() === key || undefined}
                         aria-current={today() === key ? "date" : undefined}
                         aria-label={
-                          list().length
-                            ? t`${longDay(key)}, ${list().length} events`
+                          list().length + extrasOn(key).length
+                            ? t`${longDay(key)}, ${list().length + extrasOn(key).length} events`
                             : longDay(key)
                         }
                         aria-pressed={chosen() === key}
@@ -274,6 +300,9 @@ export function EventCalendar(props: {
                                 data-mine={mine(event) || undefined}
                               />
                             )}
+                          </For>
+                          <For each={extrasOn(key).slice(0, CELL_EVENTS)}>
+                            {() => <i data-mine data-kind="tournament" />}
                           </For>
                         </Marks>
                       </DayButton>
@@ -318,6 +347,32 @@ export function EventCalendar(props: {
                             </Chip>
                           )}
                         </For>
+                        <For
+                          each={
+                            view() === "week"
+                              ? extrasOn(key)
+                              : extrasOn(key).slice(
+                                  0,
+                                  Math.max(0, CELL_EVENTS - list().length),
+                                )
+                          }
+                        >
+                          {(extra) => (
+                            <Chip
+                              href={extra.href}
+                              onClick={(click) => open(click, extra.href)}
+                              data-mine
+                              data-kind="tournament"
+                              data-testid="calendar-extra"
+                            >
+                              <time datetime={extra.starts_at}>
+                                <Icon name="trophy" size={11} />
+                                {time(extra)}
+                              </time>
+                              <span dir="auto">{extra.title}</span>
+                            </Chip>
+                          )}
+                        </For>
                         <Show
                           when={
                             view() === "month" && list().length > CELL_EVENTS
@@ -339,6 +394,31 @@ export function EventCalendar(props: {
 
       <DaySection data-testid="calendar-day-list">
         <h3>{longDay(chosen())}</h3>
+        <Show when={extrasOn(chosen()).length}>
+          <ExtraList>
+            <For each={extrasOn(chosen())}>
+              {(extra) => (
+                <a
+                  href={extra.href}
+                  onClick={(click) => open(click, extra.href)}
+                  data-testid="calendar-extra-row"
+                >
+                  <span data-icon>
+                    <Icon name="trophy" size={18} />
+                  </span>
+                  <span data-text>
+                    <strong dir="auto">{extra.title}</strong>
+                    <small dir="auto">
+                      {time(extra)}
+                      <Show when={extra.detail}> · {extra.detail}</Show>
+                    </small>
+                  </span>
+                  <Icon name="caret-right" size={16} />
+                </a>
+              )}
+            </For>
+          </ExtraList>
+        </Show>
         <Switch>
           <Match when={chosenEvents().length}>
             {props.day(chosenEvents())}
@@ -348,7 +428,7 @@ export function EventCalendar(props: {
               <Trans>Loading events</Trans>
             </Quiet>
           </Match>
-          <Match when={true}>
+          <Match when={!extrasOn(chosen()).length}>
             <Quiet>
               <Trans>Nothing on this day.</Trans>
             </Quiet>
@@ -358,6 +438,60 @@ export function EventCalendar(props: {
     </Box>
   );
 }
+
+/** Something else in your calendar: a tournament you added */
+export type CalendarExtra = {
+  id: string;
+  starts_at: string;
+  title: string;
+  /** A second line (the game) */
+  detail?: string;
+  href: string;
+};
+
+/** Tournaments of the chosen day, above its events: one row each */
+const ExtraList = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& > a": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      minHeight: "56px",
+      padding: "10px 12px",
+      borderRadius: "var(--z-shape-card, 14px)",
+      border: "1px solid var(--z-card-border)",
+      background: "var(--z-box-bg)",
+      boxShadow: "var(--z-card-lift)",
+      color: "var(--z-fg-primary)",
+      textDecoration: "none",
+      "--z-icon-color": "var(--z-fg-muted)",
+      _hover: { background: "var(--z-box-selected)" },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+    },
+    "& [data-icon]": {
+      flex: "none",
+      display: "grid",
+      placeItems: "center",
+      width: "36px",
+      height: "36px",
+      borderRadius: "10px",
+      background: "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
+      "--z-icon-color": "var(--z-premium, var(--z-accent))",
+    },
+    "& [data-text]": {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      "& strong": { fontSize: "14px", fontWeight: 600 },
+      "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
+    },
+  },
+});
 
 const Box = styled("div", {
   base: {
@@ -565,6 +699,9 @@ const Marks = styled("span", {
     },
     "& i[data-mine]": { background: "var(--z-fg-primary)" },
     "& i[data-live]": { background: "var(--z-live)" },
+    "& i[data-kind=tournament]": {
+      background: "var(--z-premium, var(--z-accent))",
+    },
     _phone: { display: "flex" },
   },
 });
@@ -611,6 +748,16 @@ const Chip = styled("a", {
       fontWeight: 500,
     },
     "&[data-mine] span": { fontWeight: 650 },
+    // a tournament you added: the gold of trophies, so it stands apart
+    "&[data-kind=tournament]": {
+      background:
+        "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
+      "--z-icon-color": "var(--z-premium, var(--z-accent))",
+      "&:hover": {
+        background:
+          "color-mix(in srgb, var(--z-premium, var(--z-accent)) 24%, transparent)",
+      },
+    },
     "&[data-off] span": {
       textDecoration: "line-through",
       color: "var(--z-fg-muted)",

@@ -48,6 +48,7 @@ describe("synced settings when switching accounts", () => {
       },
     };
     for (const key of [
+      "calendar",
       "collectibles",
       "keybinds",
       "lobby-steps",

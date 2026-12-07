@@ -805,7 +805,7 @@ const HeroArt = styled("div", {
     display: "flex",
     "[data-cover] &": {
       borderRadius: "17px",
-      boxShadow: "0 0 0 3px var(--z-box-bg)",
+      boxShadow: "0 0 0 4px var(--z-box-solid)",
     },
   },
 });
@@ -827,6 +827,12 @@ const HeroText = styled("div", {
     },
     // Arabic needs more room between lines than Latin
     "&:lang(ar) > h2, & > h2:lang(ar)": { lineHeight: 1.5 },
+    // over a cover only the game's mark overlaps the picture; the name,
+    // the status and the title start under it (owner, 2026-12-07)
+    "[data-cover] &": {
+      paddingBlockStart: "52px",
+      _phone: { paddingBlockStart: 0 },
+    },
     "& > dl": {
       paddingBlockStart: "14px",
       borderBlockStart:
@@ -942,8 +948,9 @@ const Alert = styled("span", {
     placeItems: "center",
     fontSize: "11px",
     fontWeight: 700,
-    background: "var(--z-warning, var(--md-sys-color-error))",
-    color: "var(--z-bg-chat)",
+    // the app's counter: red with white figures, like unread mentions
+    background: "var(--z-badge)",
+    color: "#FFFFFF",
   },
 });
 
