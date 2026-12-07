@@ -44639,3 +44639,12 @@ msgstr "Zurückziehen"
 msgctxt "standings"
 msgid "Won"
 msgstr "Siege"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgctxt "discover: featured row"
+msgid "Featured"
+msgstr "Empfohlen"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Standings"
+msgstr "Tabelle"

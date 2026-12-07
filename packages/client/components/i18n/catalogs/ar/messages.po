@@ -42893,7 +42893,7 @@ msgstr "اعرضها في «اكتشف»"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Listed on Discover. A place in Discover's featured row comes with level 3."
-msgstr "معروضة في «اكتشف». مكان في صف المختارات يأتي مع المستوى 3."
+msgstr "معروضة في «اكتشف». مكان في صف البطولات المميّزة يأتي مع المستوى 3."
 
 #: src/interface/tournaments/Commentary.tsx
 msgid "Listening"
@@ -44836,3 +44836,12 @@ msgstr "انسحب"
 msgctxt "standings"
 msgid "Won"
 msgstr "فوز"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgctxt "discover: featured row"
+msgid "Featured"
+msgstr "مميّزة"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Standings"
+msgstr "الترتيب"

@@ -43139,3 +43139,12 @@ msgstr "Se retirer"
 msgctxt "standings"
 msgid "Won"
 msgstr "Victoires"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgctxt "discover: featured row"
+msgid "Featured"
+msgstr "En vedette"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Standings"
+msgstr "Classement"

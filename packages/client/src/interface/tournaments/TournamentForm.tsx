@@ -1399,6 +1399,14 @@ const QuestionRow = styled(ControlRow, {
       fontSize: "13px",
       color: "var(--z-fg-secondary)",
     },
+    // the remove button keeps a 44 px target; its icon meets the end edge
+    // like the fields above it
+    "& > button:last-child": {
+      width: "44px",
+      minWidth: "44px",
+      paddingInline: 0,
+      justifyContent: "flex-end",
+    },
     _phone: {
       "& > label": { flex: "1 1 auto" },
       "& > button": { flex: "none" },

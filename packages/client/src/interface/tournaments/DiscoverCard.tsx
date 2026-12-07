@@ -133,7 +133,7 @@ export function DiscoverCard(props: {
             {labels.when(props.tournament.starts_at)}
           </span>
           <span>
-            <Icon name="trophy" size={14} />
+            <Icon name="bracket" size={14} />
             {labels.format(props.tournament.format)}
           </span>
         </Facts>
@@ -145,7 +145,9 @@ export function DiscoverCard(props: {
               )}
             </For>
             <Show when={tags().length > SHOWN}>
-              <Tag data-more="">+{labels.number(tags().length - SHOWN)}</Tag>
+              <Tag data-more="">
+                <bdi dir="ltr">+{labels.number(tags().length - SHOWN)}</bdi>
+              </Tag>
             </Show>
           </Tags>
         </Show>

@@ -31,7 +31,7 @@ import {
   LimitHint,
   Note,
   Problem,
-  Tabs,
+  SubFilters,
   TournamentError,
   moveWithArrows,
 } from "./parts";
@@ -637,49 +637,45 @@ export function Participants(props: {
 
   return (
     <Stack data-testid="participants">
-      <Tabs
-        role="tablist"
-        aria-label={t`Which entries`}
-        onKeyDown={moveWithArrows}
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={filter() === "all"}
-          aria-controls="participants-panel"
-          tabIndex={filter() === "all" ? 0 : -1}
-          onClick={() => {
-            setFilter("all");
-            setShown(PAGE);
-          }}
+      <Show when={statuses.filter((status) => count(status)).length > 1}>
+        <SubFilters
+          role="radiogroup"
+          aria-label={t`Which entries`}
+          onKeyDown={moveWithArrows}
         >
-          {t`All`} <small>{labels.number(props.participants.length)}</small>
-        </button>
-        <For each={statuses.filter((status) => count(status))}>
-          {(status) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter() === status}
-              aria-controls="participants-panel"
-              tabIndex={filter() === status ? 0 : -1}
-              data-testid={`participants-${status}`}
-              onClick={() => {
-                setFilter(status);
-                setShown(PAGE);
-              }}
-            >
-              {labels.participantStatus(status)}{" "}
-              <small>{labels.number(count(status))}</small>
-            </button>
-          )}
-        </For>
-      </Tabs>
-      <div
-        role="tabpanel"
-        id="participants-panel"
-        style={{ display: "contents" }}
-      >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={filter() === "all"}
+            tabIndex={filter() === "all" ? 0 : -1}
+            onClick={() => {
+              setFilter("all");
+              setShown(PAGE);
+            }}
+          >
+            {t`All`} <small>{labels.number(props.participants.length)}</small>
+          </button>
+          <For each={statuses.filter((status) => count(status))}>
+            {(status) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={filter() === status}
+                tabIndex={filter() === status ? 0 : -1}
+                data-testid={`participants-${status}`}
+                onClick={() => {
+                  setFilter(status);
+                  setShown(PAGE);
+                }}
+              >
+                {labels.participantStatus(status)}{" "}
+                <small>{labels.number(count(status))}</small>
+              </button>
+            )}
+          </For>
+        </SubFilters>
+      </Show>
+      <div id="participants-panel" style={{ display: "contents" }}>
         <Show
           when={list().length}
           fallback={

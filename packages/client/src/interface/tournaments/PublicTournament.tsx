@@ -300,7 +300,9 @@ export function PublicTournamentPage() {
               >
                 <Box>
                   <h2>
-                    <Trans>Bracket</Trans>
+                    {value().tournament.format === "RoundRobin"
+                      ? t`Standings`
+                      : t`Bracket`}
                   </h2>
                   <Bracket
                     tournament={value().tournament}
@@ -438,7 +440,10 @@ const Row = styled("div", {
   },
 });
 
-/** The app's facts grid; two columns on a phone, as in the app */
+/** The app's facts grid: four columns, two on a phone, as in the app */
 const PublicFacts = styled(Facts, {
-  base: { _phone: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" } },
+  base: {
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    _phone: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
+  },
 });

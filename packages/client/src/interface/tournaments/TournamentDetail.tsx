@@ -493,8 +493,10 @@ export function TournamentDetail(props: {
                                   value().best_of.default
                               }
                             >
-                              {" · "}
-                              {t`final best of ${value().best_of.final!}`}
+                              {/* its own line: a part never breaks inside */}
+                              <small data-line="">
+                                {t`final best of ${value().best_of.final!}`}
+                              </small>
                             </Show>
                           </dd>
                         </div>

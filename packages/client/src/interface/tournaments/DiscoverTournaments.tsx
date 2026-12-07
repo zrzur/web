@@ -289,7 +289,7 @@ export function DiscoverTournaments() {
             <Show when={featured().length}>
               <h2>
                 <Icon name="star" size={16} />
-                <Trans>Featured</Trans>
+                {t({ message: "Featured", context: "discover: featured row" })}
               </h2>
               <Wall data-testid="discover-featured">
                 <For each={featured()}>{card}</For>

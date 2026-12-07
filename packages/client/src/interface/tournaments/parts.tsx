@@ -439,6 +439,56 @@ export const Facts = styled("dl", {
       fontSize: "12px",
       color: "var(--z-fg-muted)",
     },
+    // a second part of the value (the final's format): a line of its own
+    "& dd > small[data-line]": {
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+    },
+  },
+});
+
+/**
+ * Sub-filters inside a tab (who is registered, waitlisted…): segmented
+ * chips, so they never read as the page's tabs (layout spec §7). Shown only
+ * when there is more than one choice. Buttons are radios (`aria-checked`).
+ */
+export const SubFilters = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px",
+    "& > button": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      minHeight: "32px",
+      paddingInline: "12px",
+      borderRadius: "999px",
+      border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      font: "inherit",
+      fontSize: "13px",
+      fontWeight: 600,
+      cursor: "pointer",
+      "& small": {
+        fontSize: "12px",
+        color: "var(--z-fg-muted)",
+        fontVariantNumeric: "tabular-nums",
+      },
+      "@media (hover: hover)": {
+        _hover: { background: "var(--z-nav-hover)" },
+      },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus, var(--z-accent))",
+        outlineOffset: "2px",
+      },
+      "&[aria-checked=true]": {
+        background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+        borderColor: "color-mix(in srgb, var(--z-accent) 50%, transparent)",
+        color: "var(--z-fg-primary)",
+      },
+    },
   },
 });
 

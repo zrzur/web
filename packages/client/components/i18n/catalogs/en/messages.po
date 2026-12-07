@@ -44579,3 +44579,12 @@ msgstr "Withdraw"
 msgctxt "standings"
 msgid "Won"
 msgstr "Won"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgctxt "discover: featured row"
+msgid "Featured"
+msgstr "Featured"
+
+#: src/interface/tournaments/PublicTournament.tsx
+msgid "Standings"
+msgstr "Standings"

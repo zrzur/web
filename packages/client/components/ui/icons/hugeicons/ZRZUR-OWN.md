@@ -11,3 +11,4 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `chat-circle-dots.svg`: a speech bubble with three dots and a filled dot at the top corner (a new or unread message); Hugeicons' bubble with an eye inside read as "seen", not "unread".
 - `arrows-in.svg`: "exit full screen", four corners pointing in, drawn to match `arrows-out` (the upstream drawing was a box with an arrow inside a dashed square).
 - `trophy.svg`: a cup with two handles on a short stem and base, for tournaments and the trophies won in them.
+- `bracket.svg`: a knockout bracket, two pairs meeting in a final box, for a tournament's format; the trophy stays for the prize and the champion.
