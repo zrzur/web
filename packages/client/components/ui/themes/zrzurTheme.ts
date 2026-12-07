@@ -17,14 +17,16 @@ import type { SelectedTheme } from "@revolt/state/stores/Theme";
  */
 export const ZRZUR_UNIFIED_DARK = {
   // surfaces: rail/top bar, channel list, chat (member list = chat)
-  bgApp: "#0D0E16",
-  bgRail: "#0D0E16",
-  bgSidebar: "#171925",
-  bgChat: "#171925",
+  // "Night, one colour" (Maher, 2026-12-07): the channel list, chat and
+  // member list share one surface; the rail sits a step below it
+  bgApp: "#0A0B12",
+  bgRail: "#0A0B12",
+  bgSidebar: "#11121C",
+  bgChat: "#11121C",
   // cards, selected messages, buttons above the chat
-  bgRaised: "#242638",
-  // fields / wells: one soft step above raised
-  bgInput: "#2A2C3C",
+  bgRaised: "#191B2A",
+  // fields / wells: a touch darker than the surface they sit on
+  bgInput: "#0D0E17",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
   bgFloating: "#1F2130",
@@ -50,8 +52,8 @@ export const ZRZUR_UNIFIED_DARK = {
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
-  hover: "#242638",
-  selected: "#303348",
+  hover: "#161827",
+  selected: "#1D1F31",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
   // Secondary is 3 points of lightness above muted, one level to the eye;
@@ -75,7 +77,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // links and info
   link: "#64A9FF",
   // selected rows: calm ink (not an accent wash)
-  accentSoft: "#303348",
+  accentSoft: "#1D1F31",
   // outline chrome icons stay muted; selected rows use accentText
   iconDefault: "#A1A5B8",
   // Neon Pink: mentions, invites, highlights
