@@ -6,7 +6,7 @@ import type { User } from "@zrzur/sdk/solid";
 import { cx } from "styled-system/css";
 
 import { useClient } from "@revolt/client";
-import { teamApi, teamFileUrl } from "@revolt/client/teams";
+import { teamApi, teamFileUrl, teamsAvailable } from "@revolt/client/teams";
 
 import { Avatar } from "../../design";
 
@@ -31,7 +31,8 @@ export default function ProfileTeams(props: {
   const navigate = useNavigate();
 
   const [teams] = createResource(
-    () => props.user.id,
+    // nothing is asked for while this Zrzur turns Teams off
+    () => (teamsAvailable(client()) ? props.user.id : undefined),
     (id) =>
       teamApi(client())
         .userTeams(id)
@@ -46,7 +47,7 @@ export default function ProfileTeams(props: {
     })[value] ?? value;
 
   return (
-    <Show when={teams()?.length}>
+    <Show when={teamsAvailable(client()) && teams()?.length}>
       <ProfileSection title={<Trans>Teams</Trans>}>
         <ProfileChipRow items={teams()!} all={props.full}>
           {(entry) => (

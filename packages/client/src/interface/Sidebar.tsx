@@ -29,6 +29,7 @@ import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { teamsAvailable } from "@revolt/client/teams";
 import { pendingUpdate } from "../serviceWorkerInterface";
 import { HomeSidebar, ServerList, ServerSidebar } from "./navigation";
 import { MentionsHost } from "./navigation/MentionsPanel";
@@ -226,9 +227,11 @@ export const Sidebar = (props: {
       <MentionsHost />
       <YouSheetHost />
       {/* team invites as they arrive; its code loads after the first screen */}
-      <Suspense>
-        <TeamInviteNotices />
-      </Suspense>
+      <Show when={teamsAvailable(client())}>
+        <Suspense>
+          <TeamInviteNotices />
+        </Suspense>
+      </Show>
     </MainBar>
   );
 };

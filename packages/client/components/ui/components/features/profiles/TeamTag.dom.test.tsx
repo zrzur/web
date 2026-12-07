@@ -4,7 +4,7 @@ import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const raw = vi.fn();
-const client = { api: { raw } };
+const client = { api: { raw }, configuration: { features: { teams: true } } };
 vi.mock("@revolt/client", () => ({ useClient: () => () => client }));
 
 import {
@@ -57,6 +57,17 @@ beforeEach(() => {
 afterEach(() => dispose?.());
 
 describe("TeamTag", () => {
+  it("draws nothing while this Zrzur turns Teams off", async () => {
+    client.configuration.features.teams = false;
+    raw.mockResolvedValue(team("ZRZ"));
+    noteUser("U1", { _id: "U1", username: "maher", shown_team: "T1" });
+    show("U1");
+    await settle();
+    expect(tag()).toBeNull();
+    expect(raw).not.toHaveBeenCalled();
+    client.configuration.features.teams = true;
+  });
+
   it("draws nothing for a person who shows no team", () => {
     noteUser("U1", { _id: "U1", username: "maher" });
     show("U1");

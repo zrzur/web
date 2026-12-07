@@ -5,7 +5,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { setShownTeamOf, shownTeamOf } from "@revolt/client/teamTags";
-import { teamApi } from "@revolt/client/teams";
+import { teamApi, teamsAvailable } from "@revolt/client/teams";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import {
@@ -28,6 +28,16 @@ const NONE = "none";
  * several teams picks one.
  */
 export function TeamTagSetting() {
+  const client = useClient();
+  // hidden, and nothing asked for, while this Zrzur turns Teams off
+  return (
+    <Show when={teamsAvailable(client())}>
+      <TagSetting />
+    </Show>
+  );
+}
+
+function TagSetting() {
   const { t } = useLingui();
   const client = useClient();
   const navigate = useNavigate();

@@ -6,6 +6,7 @@ import { css } from "styled-system/css";
 
 import { useClient } from "@revolt/client";
 import { cachedTeam, knownTag, shownTeamOf } from "@revolt/client/teamTags";
+import { teamsAvailable } from "@revolt/client/teams";
 
 /**
  * The tag of the team a person shows, beside their name (proposal 0008):
@@ -43,7 +44,8 @@ export function TeamTag(props: {
 
   const team = () => {
     if (props.team) return props.team;
-    if (!props.userId) return undefined;
+    // no tags beside names while this Zrzur turns Teams off
+    if (!props.userId || !teamsAvailable(client())) return undefined;
     const id = shownTeamOf(props.userId);
     if (!id) return undefined;
     // the tag the person carries shows at once; the team (its name and

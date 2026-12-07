@@ -9,6 +9,17 @@ import type { Client } from "@zrzur/sdk/solid";
  * them.
  */
 
+/**
+ * Whether this Zrzur turns Teams on: the root config carries
+ * `features.teams`. Off, or not said, hides every part of Teams.
+ */
+export function teamsAvailable(client?: Client) {
+  return (
+    (client?.configuration?.features as { teams?: boolean } | undefined)
+      ?.teams === true
+  );
+}
+
 export type TeamRole = "Captain" | "CoCaptain" | "Member";
 export const TEAM_ROLES: TeamRole[] = ["Captain", "CoCaptain", "Member"];
 

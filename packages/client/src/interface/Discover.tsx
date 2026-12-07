@@ -40,6 +40,7 @@ import {
 } from "@revolt/app/interface/discover";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { billingAvailable } from "@revolt/client/billing";
+import { teamsAvailable } from "@revolt/client/teams";
 import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import type { PromoteTarget } from "@revolt/modal/modals/PromoteServer";
@@ -118,8 +119,10 @@ export function Discover() {
     return rest.split("/").filter(Boolean);
   };
   const first = () => segments()[0];
-  /** Teams recruiting players (proposal 0008): in the app, for people signed in */
-  const teamsTab = () => !site && isLoggedIn() && first() === "teams";
+  /** Teams recruiting players (proposal 0008): in the app, for people
+   * signed in, when this Zrzur turns Teams on */
+  const teamsHere = () => !site && isLoggedIn() && teamsAvailable(client());
+  const teamsTab = () => teamsHere() && first() === "teams";
   const kind = (): DiscoverKind => (first() === "bots" ? "bots" : "servers");
   const topicPage = () =>
     CATEGORIES.servers.find((item) => item.id === first())?.id;
@@ -128,7 +131,7 @@ export function Discover() {
   const serverSlug = () => {
     const [a, b] = segments();
     if (a === "servers") return b;
-    if (a && a !== "bots" && !topicPage() && !languagePage() && !teamsTab())
+    if (a && a !== "bots" && a !== "teams" && !topicPage() && !languagePage())
       return a;
     return undefined;
   };
@@ -862,7 +865,7 @@ export function Discover() {
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
     // teams need an account: the standalone site lists servers and bots
-    ...(!site && isLoggedIn()
+    ...(teamsHere()
       ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }]
       : []),
   ];
