@@ -1,0 +1,1430 @@
+{
+  "{0, plural, one {# live now} other {# live now}}": [
+    "{0, plural, zero {لا شيء مباشر الآن} one {واحدة مباشرة الآن} two {اثنتان مباشرتان الآن} few {# مباشرة الآن} many {# مباشرة الآن} other {# مباشرة الآن}}",
+    "{0, plural, one {# läuft gerade} other {# laufen gerade}}"
+  ],
+  "{0, plural, one {# open for sign-up} other {# open for sign-up}}": [
+    "{0, plural, zero {لا تسجيل مفتوح} one {واحدة تقبل التسجيل} two {اثنتان تقبلان التسجيل} few {# تقبل التسجيل} many {# تقبل التسجيل} other {# تقبل التسجيل}}",
+    "{0, plural, one {# mit offener Anmeldung} other {# mit offener Anmeldung}}"
+  ],
+  "{0, plural, one {# starts today} other {# start today}}": [
+    "{0, plural, zero {لا شيء يبدأ اليوم} one {واحدة تبدأ اليوم} two {اثنتان تبدآن اليوم} few {# تبدأ اليوم} many {# تبدأ اليوم} other {# تبدأ اليوم}}",
+    "{0, plural, one {# beginnt heute} other {# beginnen heute}}"
+  ],
+  "{0, plural, one {# tournament coming up or live} other {# tournaments coming up or live}}": [
+    "{0, plural, zero {لا بطولات قادمة أو جارية} one {بطولة واحدة قادمة أو جارية} two {بطولتان قادمتان أو جاريتان} few {# بطولات قادمة أو جارية} many {# بطولة قادمة أو جارية} other {# بطولة قادمة أو جارية}}",
+    "{0, plural, one {# Turnier steht an oder läuft} other {# Turniere stehen an oder laufen}}"
+  ],
+  "{0, plural, one {# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.} other {# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone.}}": [
+    "{0, plural, one {ما زالت بطولة واحدة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} two {ما زالت بطولتان جاريتين في هذا السيرفر. ستُلغيان ويُبلَّغ لاعبوهما. لا يمكن التراجع عن ذلك.} few {ما زالت # بطولات جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} many {ما زالت # بطولة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.} other {ما زالت # بطولة جارية في هذا السيرفر. ستُلغى ويُبلَّغ لاعبوها. لا يمكن التراجع عن ذلك.}}",
+    "{0, plural, one {# Turnier läuft in diesem Server noch. Es wird abgesagt und seine Spieler werden benachrichtigt. Das lässt sich nicht rückgängig machen.} other {# Turniere laufen in diesem Server noch. Sie werden abgesagt und ihre Spieler werden benachrichtigt. Das lässt sich nicht rückgängig machen.}}"
+  ],
+  "{0} against {1}: {2}": [
+    "{0} ضد {1}: {2}",
+    "{0} gegen {1}: {2}"
+  ],
+  "{0} disputed": [
+    "{0} في نزاع",
+    "{0} strittig"
+  ],
+  "{0} has started. Good luck to everyone!": [
+    "بدأت {0}. بالتوفيق للجميع!",
+    "{0} hat begonnen. Viel Glück allen!"
+  ],
+  "{0} minutes before the start": [
+    "قبل البداية بـ{0} دقيقة",
+    "{0} Minuten vor dem Start"
+  ],
+  "{0} of {1} matches played": [
+    "لُعبت {0} من {1} مباراة",
+    "{0} von {1} Matches gespielt"
+  ],
+  "{0} of {1} places": [
+    "{0} من {1} مقعدًا",
+    "{0} von {1} Plätzen"
+  ],
+  "{0} of {1} players": [
+    "{0} من {1} لاعبين",
+    "{0} von {1} Spielern"
+  ],
+  "{0} places": [
+    "{0} مقعدًا",
+    "{0} Plätze"
+  ],
+  "{0} waiting": [
+    "{0} بالانتظار",
+    "{0} wartend"
+  ],
+  "{0} with Level 3.": [
+    "{0} مع المستوى 3.",
+    "{0} mit Level 3."
+  ],
+  "{0} won {1}–{2}.": [
+    "فاز {0} بنتيجة {1}–{2}.",
+    "{0} hat {1}–{2} gewonnen."
+  ],
+  "{n} minutes": [
+    "{n} دقيقة",
+    "{n} Minuten"
+  ],
+  "standings: difference::+/−": [
+    "+/−",
+    "+/−"
+  ],
+  "<0>{0}</0> beat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4}.": [
+    "فاز <0>{0}</0> على <1>{1}</1> <2><3>{2}–{3}</3></2> في {4}.",
+    "<0>{0}</0> hat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4} geschlagen."
+  ],
+  "<0>{0}</0> invited you to their team.": [
+    "دعاك <0>{0}</0> إلى فريقه.",
+    "<0>{0}</0> hat dich in sein Team eingeladen."
+  ],
+  "<0>{0}</0> won {1}. Congratulations!": [
+    "فاز <0>{0}</0> بـ{1}. مبارك!",
+    "<0>{0}</0> hat {1} gewonnen. Glückwunsch!"
+  ],
+  "0 lets every account in. Keeps out new throwaway accounts.": [
+    "0 يقبل كل الحسابات. يمنع الحسابات الجديدة المؤقتة.",
+    "0 lässt jedes Konto zu. Hält neue Wegwerfkonten fern."
+  ],
+  "0 to 3650 days.": [
+    "من 0 إلى 3650 يومًا.",
+    "0 bis 3650 Tage."
+  ],
+  "1 means solo: everyone plays for themselves.": [
+    "1 يعني فرديًا: كل لاعب يلعب لنفسه.",
+    "1 heißt solo: Jeder spielt für sich."
+  ],
+  "1 to 4 go on from each group.": [
+    "يتأهل من 1 إلى 4 من كل مجموعة.",
+    "1 bis 4 kommen aus jeder Gruppe weiter."
+  ],
+  "2 to 32 groups.": [
+    "من 2 إلى 32 مجموعة.",
+    "2 bis 32 Gruppen."
+  ],
+  "5 to 60 minutes.": [
+    "من 5 إلى 60 دقيقة.",
+    "5 bis 60 Minuten."
+  ],
+  "A draft: only organisers see it until registration opens.": [
+    "مسودة: لا يراها إلا المنظِّمون حتى يُفتح التسجيل.",
+    "Ein Entwurf: Nur Organisatoren sehen ihn, bis die Anmeldung öffnet."
+  ],
+  "A label for Discover; nobody is kept out by it.": [
+    "وسم للظهور في «اكتشف»؛ لا يُمنع أحد بسببه.",
+    "Eine Angabe für Entdecken; niemand wird dadurch ausgeschlossen."
+  ],
+  "a match": [
+    "مباراة",
+    "ein Match"
+  ],
+  "A match has a winner: the scores can't be level.": [
+    "للمباراة فائز: لا يمكن أن تتعادل النتيجتان.",
+    "Ein Match hat einen Sieger: Die Ergebnisse dürfen nicht gleich sein."
+  ],
+  "A side not ready in {0} loses by no-show.": [
+    "الطرف غير الجاهز خلال {0} يخسر لعدم الحضور.",
+    "Eine Seite, die in {0} nicht bereit ist, verliert durch Nichtantritt."
+  ],
+  "A side not ready this long after its match is ready loses the match.": [
+    "الطرف الذي لا يكون جاهزًا بعد هذه المدة من جاهزية مباراته يخسرها.",
+    "Eine Seite, die so lange nach Matchbeginn nicht bereit ist, verliert das Match."
+  ],
+  "A stream address starts with https://": [
+    "يبدأ رابط البث بـ https://",
+    "Eine Stream-Adresse beginnt mit https://"
+  ],
+  "A team has 1 to 10 players.": [
+    "يضم الفريق من 1 إلى 10 لاعبين.",
+    "Ein Team hat 1 bis 10 Spieler."
+  ],
+  "A tournament has its champion.": [
+    "لبطولةٍ بطلٌ جديد.",
+    "Ein Turnier hat seinen Champion."
+  ],
+  "A tournament has news.": [
+    "لدى بطولةٍ أخبار جديدة.",
+    "Es gibt Neues von einem Turnier."
+  ],
+  "A tournament has started.": [
+    "بدأت بطولة.",
+    "Ein Turnier hat begonnen."
+  ],
+  "A voice room where commentators talk over the matches. Everyone else listens without a microphone and reacts in the room's chat.": [
+    "غرفة صوتية يعلّق فيها المعلّقون على المباريات. يستمع الباقون دون ميكروفون ويتفاعلون في دردشة الغرفة.",
+    "Ein Sprachraum, in dem Kommentatoren die Matches kommentieren. Alle anderen hören ohne Mikrofon zu und reagieren im Chat des Raums."
+  ],
+  "Account at least this many days old": [
+    "عمر الحساب بالأيام على الأقل",
+    "Konto mindestens so viele Tage alt"
+  ],
+  "Add screenshots": [
+    "أضف لقطات شاشة",
+    "Screenshots hinzufügen"
+  ],
+  "tournament region::All regions": [
+    "كل المناطق",
+    "Alle Regionen"
+  ],
+  "All tournaments": [
+    "كل البطولات",
+    "Alle Turniere"
+  ],
+  "An organiser approves each entry.": [
+    "يوافق منظِّم على كل مشاركة.",
+    "Ein Organisator bestätigt jede Anmeldung."
+  ],
+  "Any tournament still going in this server is cancelled. This can't be undone.": [
+    "ستُلغى كل بطولة ما زالت جارية في هذا السيرفر. لا يمكن التراجع عن ذلك.",
+    "Jedes noch laufende Turnier in diesem Server wird abgesagt. Das lässt sich nicht rückgängig machen."
+  ],
+  "Anyone on Zrzur can find it in Discover → Tournaments.": [
+    "يمكن لأي شخص في زرزور إيجادها في «اكتشف» ← البطولات.",
+    "Alle auf Zrzur finden es unter Entdecken → Turniere."
+  ],
+  "Approve each entry": [
+    "الموافقة على كل مشاركة",
+    "Jede Anmeldung bestätigen"
+  ],
+  "approved an entry": [
+    "وافق على مشاركة",
+    "hat eine Anmeldung bestätigt"
+  ],
+  "Automatic match rooms (a private text and voice channel for every match) come with level 3.": [
+    "غرف المباريات التلقائية (قناة نصية وصوتية خاصة لكل مباراة) تأتي مع المستوى 3.",
+    "Automatische Matchräume (ein privater Text- und Sprachkanal für jedes Match) gibt es ab Level 3."
+  ],
+  "Best of {0}": [
+    "الأفضل من {0}",
+    "Best of {0}"
+  ],
+  "Best of {n}": [
+    "الأفضل من {n}",
+    "Best of {n}"
+  ],
+  "Between 2 and 1024 places.": [
+    "بين 2 و1024 مقعدًا.",
+    "Zwischen 2 und 1024 Plätzen."
+  ],
+  "Both sides agreed": [
+    "اتفق الطرفان",
+    "Beide Seiten einig"
+  ],
+  "Bots can't take part in tournaments.": [
+    "لا يمكن للبوتات المشاركة في البطولات.",
+    "Bots können nicht an Turnieren teilnehmen."
+  ],
+  "Bracket": [
+    "الشجرة",
+    "Turnierbaum"
+  ],
+  "tournament match::Bye": [
+    "تأهل تلقائي",
+    "Freilos"
+  ],
+  "Cancel the tournament": [
+    "ألغِ البطولة",
+    "Turnier absagen"
+  ],
+  "tournament status::Cancelled": [
+    "أُلغيت",
+    "Abgesagt"
+  ],
+  "cancelled the tournament": [
+    "ألغى البطولة",
+    "hat das Turnier abgesagt"
+  ],
+  "Captain": [
+    "القائد",
+    "Kapitän"
+  ],
+  "Champion": [
+    "البطل",
+    "Champion"
+  ],
+  "Champion: <0>{0}</0>": [
+    "البطل: <0>{0}</0>",
+    "Champion: <0>{0}</0>"
+  ],
+  "Change the result as referee": [
+    "غيّر النتيجة بصفتك حكمًا",
+    "Ergebnis als Schiedsrichter ändern"
+  ],
+  "Change your report": [
+    "غيّر نتيجتك المُبلَّغة",
+    "Meldung ändern"
+  ],
+  "changed the referees": [
+    "غيّر الحكام",
+    "hat die Schiedsrichter geändert"
+  ],
+  "changed the seeding": [
+    "غيّر التصنيف",
+    "hat die Setzliste geändert"
+  ],
+  "Check in": [
+    "أكّد حضورك",
+    "Einchecken"
+  ],
+  "Check-in": [
+    "تأكيد الحضور",
+    "Check-in"
+  ],
+  "Check-in is off, or 5 to 180 minutes.": [
+    "تأكيد الحضور مُطفأ، أو من 5 إلى 180 دقيقة.",
+    "Check-in aus oder 5 bis 180 Minuten."
+  ],
+  "Check-in opens in {0}.": [
+    "يُفتح تأكيد الحضور بعد {0}.",
+    "Der Check-in öffnet in {0}."
+  ],
+  "tournament entry::Checked in": [
+    "أكّد حضوره",
+    "Eingecheckt"
+  ],
+  "Choose a game picture": [
+    "اختر صورة للعبة",
+    "Spielbild wählen"
+  ],
+  "Closes in {0}": [
+    "يُغلق بعد {0}",
+    "Schließt in {0}"
+  ],
+  "Comment on this match": [
+    "علّق على هذه المباراة",
+    "Dieses Match kommentieren"
+  ],
+  "Commentary room": [
+    "غرفة التعليق",
+    "Kommentarraum"
+  ],
+  "Commentators": [
+    "المعلّقون",
+    "Kommentatoren"
+  ],
+  "Commentators at this server's level: up to {maxVoices}.": [
+    "المعلّقون في مستوى هذا السيرفر: حتى {maxVoices}.",
+    "Kommentatoren auf dem Level dieses Servers: bis zu {maxVoices}."
+  ],
+  "Commentators can share their screen to show the game.": [
+    "يمكن للمعلّقين مشاركة شاشتهم لعرض اللعب.",
+    "Kommentatoren können ihren Bildschirm teilen, um das Spiel zu zeigen."
+  ],
+  "Create as draft": [
+    "أنشئها مسودة",
+    "Als Entwurf erstellen"
+  ],
+  "Create team and register": [
+    "أنشئ الفريق وسجّل",
+    "Team erstellen und anmelden"
+  ],
+  "Create, edit, seed and run tournaments, and approve or turn away players": [
+    "إنشاء البطولات وتعديلها وتصنيفها وإدارتها، وقبول اللاعبين أو رفضهم",
+    "Turniere erstellen, bearbeiten, setzen und leiten sowie Spieler annehmen oder ablehnen"
+  ],
+  "created the tournament": [
+    "أنشأ البطولة",
+    "hat das Turnier erstellt"
+  ],
+  "Dates": [
+    "المواعيد",
+    "Termine"
+  ],
+  "Decide as referee": [
+    "قرّر بصفتك حكمًا",
+    "Als Schiedsrichter entscheiden"
+  ],
+  "decided a no-show": [
+    "قرّر عدم الحضور",
+    "hat einen Nichtantritt festgestellt"
+  ],
+  "Default referees": [
+    "الحكام الافتراضيون",
+    "Standard-Schiedsrichter"
+  ],
+  "Defaults for new tournaments": [
+    "الإعدادات الافتراضية للبطولات الجديدة",
+    "Standards für neue Turniere"
+  ],
+  "tournament match::Disputed": [
+    "في نزاع",
+    "Strittig"
+  ],
+  "tournament match::Disqualification": [
+    "استبعاد",
+    "Disqualifikation"
+  ],
+  "Disqualified": [
+    "مُستبعَد",
+    "Disqualifiziert"
+  ],
+  "tournament entry::Disqualified": [
+    "مُستبعَد",
+    "Disqualifiziert"
+  ],
+  "disqualified an entry": [
+    "استبعد مشاركة",
+    "hat eine Anmeldung disqualifiziert"
+  ],
+  "Disqualify": [
+    "استبعد",
+    "Disqualifizieren"
+  ],
+  "Disqualify {0}": [
+    "استبعد {0}",
+    "{0} disqualifizieren"
+  ],
+  "tournament match::Done": [
+    "انتهت",
+    "Beendet"
+  ],
+  "Double elimination": [
+    "إقصاء مزدوج",
+    "Doppel-K.-o."
+  ],
+  "tournament status::Draft": [
+    "مسودة",
+    "Entwurf"
+  ],
+  "e.g. a champion role and a shout-out": [
+    "مثلًا: رتبة البطل وإشادة علنية",
+    "z. B. eine Champion-Rolle und ein Shoutout"
+  ],
+  "e.g. EA SPORTS FC, Valorant, Chess": [
+    "مثلًا: EA SPORTS FC أو Valorant أو الشطرنج",
+    "z. B. EA SPORTS FC, Valorant, Schach"
+  ],
+  "Each step also happens by itself at its time. Take it now by hand if you need to.": [
+    "كل خطوة تحدث تلقائيًا في وقتها. نفّذها يدويًا الآن إن احتجت.",
+    "Jeder Schritt passiert zu seiner Zeit auch von selbst. Mach ihn jetzt von Hand, wenn nötig."
+  ],
+  "Edit tournament": [
+    "عدّل البطولة",
+    "Turnier bearbeiten"
+  ],
+  "edited the tournament": [
+    "عدّل البطولة",
+    "hat das Turnier bearbeitet"
+  ],
+  "tournament region::Egypt": [
+    "مصر",
+    "Ägypten"
+  ],
+  "tournament entry::Eliminated": [
+    "خرج",
+    "Ausgeschieden"
+  ],
+  "Entries": [
+    "المشاركات",
+    "Anmeldungen"
+  ],
+  "Entries wait until an organiser approves them.": [
+    "تنتظر المشاركات حتى يوافق عليها منظِّم.",
+    "Anmeldungen warten, bis ein Organisator sie bestätigt."
+  ],
+  "Every group needs at least two places.": [
+    "تحتاج كل مجموعة إلى مقعدين على الأقل.",
+    "Jede Gruppe braucht mindestens zwei Plätze."
+  ],
+  "Every new tournament starts with these; organisers can change them for each tournament.": [
+    "تبدأ كل بطولة جديدة بهذه الإعدادات؛ ويمكن للمنظِّمين تغييرها لكل بطولة.",
+    "Jedes neue Turnier startet damit; Organisatoren können sie pro Turnier ändern."
+  ],
+  "Every region": [
+    "كل المناطق",
+    "Jede Region"
+  ],
+  "Everyone plays everyone; the table decides.": [
+    "يلعب الجميع ضد الجميع؛ والترتيب يحسم.",
+    "Jeder gegen jeden; die Tabelle entscheidet."
+  ],
+  "Everyone registered gets it.": [
+    "يحصل عليها كل المسجَّلين.",
+    "Alle Angemeldeten bekommen sie."
+  ],
+  "tournament round::Final": [
+    "النهائي",
+    "Finale"
+  ],
+  "final best of {0}": [
+    "النهائي: الأفضل من {0}",
+    "Finale Best of {0}"
+  ],
+  "Finish the tournament": [
+    "أنهِ البطولة",
+    "Turnier beenden"
+  ],
+  "tournament list::Finished": [
+    "المنتهية",
+    "Beendet"
+  ],
+  "tournament status::Finished": [
+    "انتهت",
+    "Beendet"
+  ],
+  "finished the tournament": [
+    "أنهى البطولة",
+    "hat das Turnier beendet"
+  ],
+  "Game picture": [
+    "صورة اللعبة",
+    "Spielbild"
+  ],
+  "Give a role Manage tournaments": [
+    "امنح رتبةً صلاحية إدارة البطولات",
+    "Einer Rolle „Turniere verwalten“ geben"
+  ],
+  "Give the tournament a name.": [
+    "أعطِ البطولة اسمًا.",
+    "Gib dem Turnier einen Namen."
+  ],
+  "Go on from each group": [
+    "المتأهلون من كل مجموعة",
+    "Weiter aus jeder Gruppe"
+  ],
+  "Grand final": [
+    "النهائي الكبير",
+    "Großes Finale"
+  ],
+  "Group {letter}": [
+    "المجموعة {letter}",
+    "Gruppe {letter}"
+  ],
+  "Groups": [
+    "المجموعات",
+    "Gruppen"
+  ],
+  "Groups play a league; the best of each go on to a knockout.": [
+    "تلعب المجموعات دوريًا؛ ويتأهل أفضلها إلى الإقصاء.",
+    "Gruppen spielen eine Liga; die Besten jeder Gruppe kommen in die K.-o.-Runde."
+  ],
+  "Groups, then knockout": [
+    "مجموعات ثم إقصاء",
+    "Gruppen, dann K.-o."
+  ],
+  "tournament region::Gulf": [
+    "الخليج",
+    "Golf"
+  ],
+  "In this server": [
+    "في هذا السيرفر",
+    "In diesem Server"
+  ],
+  "Invite a player": [
+    "ادعُ لاعبًا",
+    "Spieler einladen"
+  ],
+  "It stays a draft, seen by organisers only, until you open registration or its opening time comes.": [
+    "تبقى مسودة لا يراها إلا المنظِّمون حتى تفتح التسجيل أو يحين موعد فتحه.",
+    "Es bleibt ein Entwurf, nur für Organisatoren sichtbar, bis du die Anmeldung öffnest oder ihre Startzeit kommt."
+  ],
+  "Join the team": [
+    "انضم إلى الفريق",
+    "Dem Team beitreten"
+  ],
+  "standings: lost::L": [
+    "خ",
+    "N"
+  ],
+  "League": [
+    "الدوري",
+    "Liga"
+  ],
+  "League (round robin)": [
+    "دوري (الكل ضد الكل)",
+    "Liga (jeder gegen jeden)"
+  ],
+  "Leave the team": [
+    "غادر الفريق",
+    "Team verlassen"
+  ],
+  "tournament region::Levant": [
+    "بلاد الشام",
+    "Levante"
+  ],
+  "Like the other matches": [
+    "مثل باقي المباريات",
+    "Wie die anderen Matches"
+  ],
+  "List new tournaments on Discover": [
+    "اعرض البطولات الجديدة في «اكتشف»",
+    "Neue Turniere in Entdecken zeigen"
+  ],
+  "List on Discover": [
+    "اعرضها في «اكتشف»",
+    "In Entdecken zeigen"
+  ],
+  "Listed on Discover. A place in Discover's featured row comes with level 3.": [
+    "معروضة في «اكتشف». مكان في صف المختارات يأتي مع المستوى 3.",
+    "In Entdecken gelistet. Ein Platz in der Empfohlen-Reihe gibt es ab Level 3."
+  ],
+  "Listening": [
+    "تستمع",
+    "Hörst zu"
+  ],
+  "tournament status::Live": [
+    "مباشر",
+    "Live"
+  ],
+  "Live commentary": [
+    "تعليق مباشر",
+    "Live-Kommentar"
+  ],
+  "Lose once and you are out. Top seeds meet late.": [
+    "تخسر مرة فتخرج. يلتقي المصنَّفون الأوائل متأخرين.",
+    "Einmal verlieren und du bist raus. Die Topgesetzten treffen spät aufeinander."
+  ],
+  "Losers' bracket": [
+    "شجرة الخاسرين",
+    "Verliererrunde"
+  ],
+  "Lost": [
+    "خسر",
+    "Verloren"
+  ],
+  "tournament region::Maghreb": [
+    "المغرب العربي",
+    "Maghreb"
+  ],
+  "Manage tournaments": [
+    "إدارة البطولات",
+    "Turniere verwalten"
+  ],
+  "Match": [
+    "المباراة",
+    "Match"
+  ],
+  "Match chat": [
+    "دردشة المباراة",
+    "Match-Chat"
+  ],
+  "Match voice": [
+    "صوت المباراة",
+    "Match-Sprachkanal"
+  ],
+  "Matches": [
+    "المباريات",
+    "Matches"
+  ],
+  "Members only": [
+    "للأعضاء فقط",
+    "Nur Mitglieder"
+  ],
+  "More games than a best of {0} has.": [
+    "ألعاب أكثر مما يتسع له «الأفضل من {0}».",
+    "Mehr Spiele, als ein Best of {0} hat."
+  ],
+  "moved an entry up from the waitlist": [
+    "رفع مشاركة من قائمة الانتظار",
+    "hat eine Anmeldung von der Warteliste nachrücken lassen"
+  ],
+  "Name one or two commentators.": [
+    "سمِّ معلّقًا أو اثنين.",
+    "Nenne einen oder zwei Kommentatoren."
+  ],
+  "Needs a server at level {0}. Open Wings": [
+    "يحتاج سيرفرًا في المستوى {0}. افتح الريش",
+    "Braucht einen Server auf Level {0}. Federn öffnen"
+  ],
+  "Neither side showed up in time.": [
+    "لم يحضر أي من الطرفين في الوقت.",
+    "Keine Seite ist rechtzeitig erschienen."
+  ],
+  "New tournament": [
+    "بطولة جديدة",
+    "Neues Turnier"
+  ],
+  "No announcements": [
+    "دون إعلانات",
+    "Keine Ankündigungen"
+  ],
+  "No check-in": [
+    "دون تأكيد حضور",
+    "Kein Check-in"
+  ],
+  "No finished tournaments yet.": [
+    "لا بطولات منتهية بعد.",
+    "Noch keine beendeten Turniere."
+  ],
+  "No public tournaments right now.": [
+    "لا بطولات عامة حاليًا.",
+    "Gerade keine öffentlichen Turniere."
+  ],
+  "No role": [
+    "دون رتبة",
+    "Keine Rolle"
+  ],
+  "No tournament is being played right now.": [
+    "لا تُلعب أي بطولة الآن.",
+    "Gerade läuft kein Turnier."
+  ],
+  "No tournament matches these filters.": [
+    "لا بطولة تطابق هذه التصفية.",
+    "Kein Turnier passt zu diesen Filtern."
+  ],
+  "No tournaments coming up.": [
+    "لا بطولات قادمة.",
+    "Keine anstehenden Turniere."
+  ],
+  "No-show": [
+    "عدم حضور",
+    "Nichtantritt"
+  ],
+  "No-show after": [
+    "عدم الحضور بعد",
+    "Nichtantritt nach"
+  ],
+  "Not over yet": [
+    "لم تنتهِ بعد",
+    "Noch nicht vorbei"
+  ],
+  "Not ready yet": [
+    "لم يجهز بعد",
+    "Noch nicht bereit"
+  ],
+  "Nothing has been decided yet.": [
+    "لم يُحسم شيء بعد.",
+    "Noch ist nichts entschieden."
+  ],
+  "tournament entry::On the waitlist": [
+    "في قائمة الانتظار",
+    "Auf der Warteliste"
+  ],
+  "Only members of this server can register.": [
+    "التسجيل لأعضاء هذا السيرفر فقط.",
+    "Nur Mitglieder dieses Servers können sich anmelden."
+  ],
+  "Only members of this server can take part.": [
+    "المشاركة لأعضاء هذا السيرفر فقط.",
+    "Nur Mitglieder dieses Servers können teilnehmen."
+  ],
+  "Only the team's captain can do this.": [
+    "لا يستطيع ذلك إلا قائد الفريق.",
+    "Das kann nur der Kapitän des Teams."
+  ],
+  "Open check-in": [
+    "افتح تأكيد الحضور",
+    "Check-in öffnen"
+  ],
+  "Open registration": [
+    "افتح التسجيل",
+    "Anmeldung öffnen"
+  ],
+  "opened check-in": [
+    "فتح تأكيد الحضور",
+    "hat den Check-in geöffnet"
+  ],
+  "opened registration": [
+    "فتح التسجيل",
+    "hat die Anmeldung geöffnet"
+  ],
+  "Opens {n} minutes before the start": [
+    "يُفتح قبل البداية بـ{n} دقيقة",
+    "Öffnet {n} Minuten vor dem Start"
+  ],
+  "Opens the roles; turn on Manage tournaments for a role.": [
+    "يفتح الرتب؛ فعّل «إدارة البطولات» لرتبة.",
+    "Öffnet die Rollen; schalte „Turniere verwalten“ für eine Rolle ein."
+  ],
+  "standings: played::P": [
+    "ل",
+    "Sp"
+  ],
+  "Participant": [
+    "المشارك",
+    "Teilnehmer"
+  ],
+  "Paused until Level 3: what you saved here is kept and works again once the server is at Level 3.": [
+    "موقوف حتى المستوى 3: ما حفظته هنا محفوظ ويعمل مجددًا حين يصل السيرفر إلى المستوى 3.",
+    "Pausiert bis Level 3: Was du hier gespeichert hast, bleibt erhalten und wirkt wieder, sobald der Server Level 3 hat."
+  ],
+  "Places": [
+    "المقاعد",
+    "Plätze"
+  ],
+  "Play starts": [
+    "بداية اللعب",
+    "Spielbeginn"
+  ],
+  "Play starts in {0}.": [
+    "يبدأ اللعب بعد {0}.",
+    "Das Spiel beginnt in {0}."
+  ],
+  "Played": [
+    "لُعبت",
+    "Gespielt"
+  ],
+  "Players per entry": [
+    "اللاعبون في كل مشاركة",
+    "Spieler pro Anmeldung"
+  ],
+  "tournament match::Playing": [
+    "تُلعب",
+    "Läuft"
+  ],
+  "pointed the commentary at a match": [
+    "وجّه التعليق إلى مباراة",
+    "hat den Kommentar auf ein Match gerichtet"
+  ],
+  "Press again to confirm": [
+    "اضغط مجددًا للتأكيد",
+    "Zum Bestätigen erneut drücken"
+  ],
+  "Prize": [
+    "الجائزة",
+    "Preis"
+  ],
+  "Prize (optional)": [
+    "الجائزة (اختيارية)",
+    "Preis (optional)"
+  ],
+  "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments.": [
+    "الجوائز نص فقط. لا رسوم اشتراك ولا رهانات ولا جوائز مالية في بطولات زرزور.",
+    "Preise sind nur Text. Zrzur hat bei Turnieren keine Startgebühren, Wetten oder Geldpreise."
+  ],
+  "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members.": [
+    "تظهر البطولات العامة في «اكتشف» ← البطولات لكل من في زرزور مع اسم هذا السيرفر. ولا يرى غيرها إلا أعضاؤه.",
+    "Öffentliche Turniere erscheinen für alle auf Zrzur unter Entdecken → Turniere, mit dem Namen dieses Servers. Andere sehen nur seine Mitglieder."
+  ],
+  "Quarter-finals": [
+    "ربع النهائي",
+    "Viertelfinale"
+  ],
+  "tournament match::Ready": [
+    "جاهزة",
+    "Bereit"
+  ],
+  "Reason (shown to them and in the log)": [
+    "السبب (يظهر لهم وفي السجل)",
+    "Grund (für sie sichtbar und im Protokoll)"
+  ],
+  "Referees": [
+    "الحكام",
+    "Schiedsrichter"
+  ],
+  "Referees saved.": [
+    "حُفظ الحكام.",
+    "Schiedsrichter gespeichert."
+  ],
+  "Referees settle disputes, set results and can disqualify, always with a reason that is logged.": [
+    "يفصل الحكام في النزاعات ويحددون النتائج ويمكنهم الاستبعاد، دائمًا مع سبب يُسجَّل.",
+    "Schiedsrichter klären Streitfälle, setzen Ergebnisse und können disqualifizieren, immer mit einem protokollierten Grund."
+  ],
+  "Referees settle disputes, set results and can disqualify, always with a reason. Organisers can always do the same.": [
+    "يفصل الحكام في النزاعات ويحددون النتائج ويمكنهم الاستبعاد، دائمًا مع سبب. ويستطيع المنظِّمون ذلك دائمًا أيضًا.",
+    "Schiedsrichter klären Streitfälle, setzen Ergebnisse und können disqualifizieren, immer mit Grund. Organisatoren können das immer auch."
+  ],
+  "Region": [
+    "المنطقة",
+    "Region"
+  ],
+  "Register": [
+    "سجّل",
+    "Anmelden"
+  ],
+  "tournament entry::Registered": [
+    "مسجَّل",
+    "Angemeldet"
+  ],
+  "Registration": [
+    "التسجيل",
+    "Anmeldung"
+  ],
+  "Registration closes": [
+    "يُغلق التسجيل",
+    "Anmeldeschluss"
+  ],
+  "Registration closes {0}.": [
+    "يُغلق التسجيل {0}.",
+    "Anmeldeschluss: {0}."
+  ],
+  "Registration for a tournament is open.": [
+    "التسجيل في بطولة مفتوح.",
+    "Die Anmeldung für ein Turnier ist offen."
+  ],
+  "Registration has to close after it opens.": [
+    "يجب أن يُغلق التسجيل بعد فتحه.",
+    "Die Anmeldung muss nach dem Öffnen schließen."
+  ],
+  "Registration is closed.": [
+    "التسجيل مغلق.",
+    "Die Anmeldung ist geschlossen."
+  ],
+  "Registration is open for {0}. Sign up now!": [
+    "التسجيل مفتوح في {0}. سجّل الآن!",
+    "Die Anmeldung für {0} ist offen. Jetzt anmelden!"
+  ],
+  "Registration open": [
+    "التسجيل مفتوح",
+    "Anmeldung offen"
+  ],
+  "Registration opening, the start, results and the champion are posted here.": [
+    "يُنشر هنا فتح التسجيل والبداية والنتائج والبطل.",
+    "Hier werden Anmeldestart, Beginn, Ergebnisse und der Champion gepostet."
+  ],
+  "Registration opens": [
+    "يُفتح التسجيل",
+    "Anmeldestart"
+  ],
+  "Registration opens {0}.": [
+    "يُفتح التسجيل {0}.",
+    "Anmeldestart: {0}."
+  ],
+  "rejected an entry": [
+    "رفض مشاركة",
+    "hat eine Anmeldung abgelehnt"
+  ],
+  "Remove stream": [
+    "أزل البث",
+    "Stream entfernen"
+  ],
+  "Report the score": [
+    "أبلغ عن النتيجة",
+    "Ergebnis melden"
+  ],
+  "reported {0}–{1}": [
+    "أبلغ {0}–{1}",
+    "hat {0}–{1} gemeldet"
+  ],
+  "Role for participants": [
+    "رتبة المشاركين",
+    "Rolle für Teilnehmer"
+  ],
+  "Role for the champion": [
+    "رتبة البطل",
+    "Rolle für den Champion"
+  ],
+  "Roles with Manage tournaments create, edit, seed and run tournaments. Admins have it already.": [
+    "الرتب التي لديها «إدارة البطولات» تنشئ البطولات وتعدّلها وتصنّفها وتديرها. يملكها المشرفون أصلًا.",
+    "Rollen mit „Turniere verwalten“ erstellen, bearbeiten, setzen und leiten Turniere. Admins haben das schon."
+  ],
+  "Room full": [
+    "الغرفة ممتلئة",
+    "Raum voll"
+  ],
+  "Round {0}": [
+    "الجولة {0}",
+    "Runde {0}"
+  ],
+  "Round {number}": [
+    "الجولة {number}",
+    "Runde {number}"
+  ],
+  "Rules and prize": [
+    "القواعد والجائزة",
+    "Regeln und Preis"
+  ],
+  "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone.": [
+    "أدِر بطولات إقصاء ودوريات بالتسجيل وتأكيد الحضور والنتائج والبطل. يظهر صف «البطولات» للجميع.",
+    "Führe K.-o.-Turniere und Ligen mit Anmeldung, Check-in, Ergebnissen und Champion durch. Eine Zeile „Turniere“ erscheint für alle."
+  ],
+  "Run the tournament": [
+    "أدِر البطولة",
+    "Turnier leiten"
+  ],
+  "Save referees": [
+    "احفظ الحكام",
+    "Schiedsrichter speichern"
+  ],
+  "Save seeding": [
+    "احفظ التصنيف",
+    "Setzliste speichern"
+  ],
+  "Save stream": [
+    "احفظ البث",
+    "Stream speichern"
+  ],
+  "Say which game is played.": [
+    "حدّد اللعبة التي تُلعب.",
+    "Gib an, welches Spiel gespielt wird."
+  ],
+  "Say why, for the log.": [
+    "اذكر السبب للسجل.",
+    "Sag warum, für das Protokoll."
+  ],
+  "Score difference": [
+    "فارق النقاط",
+    "Punktedifferenz"
+  ],
+  "Scores are whole numbers, 0 or more.": [
+    "النتائج أعداد صحيحة، 0 أو أكثر.",
+    "Ergebnisse sind ganze Zahlen ab 0."
+  ],
+  "Scores go up to {MAX_SCORE}.": [
+    "تصل النتائج حتى {MAX_SCORE}.",
+    "Ergebnisse gehen bis {MAX_SCORE}."
+  ],
+  "Screenshot {0}": [
+    "لقطة الشاشة {0}",
+    "Screenshot {0}"
+  ],
+  "Screenshots (optional)": [
+    "لقطات شاشة (اختيارية)",
+    "Screenshots (optional)"
+  ],
+  "Search by game": [
+    "ابحث حسب اللعبة",
+    "Nach Spiel suchen"
+  ],
+  "Seed": [
+    "التصنيف",
+    "Setzplatz"
+  ],
+  "Seeding": [
+    "التصنيف",
+    "Setzliste"
+  ],
+  "Seeding order": [
+    "ترتيب التصنيف",
+    "Reihenfolge der Setzliste"
+  ],
+  "Seeding saved.": [
+    "حُفظ التصنيف.",
+    "Setzliste gespeichert."
+  ],
+  "Seeds are drawn at random when it starts, unless you save an order here. The strongest go first: top seeds meet late.": [
+    "يُسحب التصنيف عشوائيًا عند البداية ما لم تحفظ ترتيبًا هنا. الأقوى أولًا: يلتقي المصنَّفون الأوائل متأخرين.",
+    "Die Setzliste wird beim Start zufällig gelost, außer du speicherst hier eine Reihenfolge. Die Stärksten zuerst: Topgesetzte treffen spät aufeinander."
+  ],
+  "Semi-finals": [
+    "نصف النهائي",
+    "Halbfinale"
+  ],
+  "set a match result": [
+    "حدّد نتيجة مباراة",
+    "hat ein Matchergebnis festgelegt"
+  ],
+  "set a match stream": [
+    "حدّد بث مباراة",
+    "hat einen Match-Stream festgelegt"
+  ],
+  "Set by a referee": [
+    "حدّدها حكم",
+    "Von einem Schiedsrichter festgelegt"
+  ],
+  "Set one up: registration, check-in, the bracket and the match rooms all run here.": [
+    "أنشئ واحدة: التسجيل وتأكيد الحضور والشجرة وغرف المباريات كلها تجري هنا.",
+    "Richte eins ein: Anmeldung, Check-in, Turnierbaum und Matchräume laufen alle hier."
+  ],
+  "Set the result": [
+    "حدّد النتيجة",
+    "Ergebnis festlegen"
+  ],
+  "Settings, maps, how to report a score, what counts as a no-show…": [
+    "الإعدادات، الخرائط، طريقة الإبلاغ عن النتيجة، ما يُعدّ غيابًا…",
+    "Einstellungen, Maps, wie man ein Ergebnis meldet, was als Nichtantritt zählt…"
+  ],
+  "Show more ({0} left)": [
+    "اعرض المزيد (بقي {0})",
+    "Mehr zeigen (noch {0})"
+  ],
+  "Single elimination": [
+    "إقصاء مباشر",
+    "K.-o.-System"
+  ],
+  "Solo": [
+    "فردي",
+    "Solo"
+  ],
+  "Some fields need a look before it can be saved.": [
+    "بعض الحقول تحتاج مراجعة قبل الحفظ.",
+    "Einige Felder brauchen noch einen Blick, bevor gespeichert werden kann."
+  ],
+  "Some matches are not decided yet.": [
+    "بعض المباريات لم تُحسم بعد.",
+    "Einige Matches sind noch nicht entschieden."
+  ],
+  "Start the tournament": [
+    "ابدأ البطولة",
+    "Turnier starten"
+  ],
+  "started the tournament": [
+    "بدأ البطولة",
+    "hat das Turnier gestartet"
+  ],
+  "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket.": [
+    "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويسحب الشجرة.",
+    "Der Start entfernt Anmeldungen ohne Check-in, füllt freie Plätze von der Warteliste auf und lost den Turnierbaum."
+  ],
+  "Stream": [
+    "البث",
+    "Stream"
+  ],
+  "Stream address": [
+    "رابط البث",
+    "Stream-Adresse"
+  ],
+  "Switching tournaments on, and what new ones start with.": [
+    "تشغيل البطولات، وما تبدأ به البطولات الجديدة.",
+    "Turniere einschalten und womit neue starten."
+  ],
+  "Team {0}": [
+    "الفريق {0}",
+    "Team {0}"
+  ],
+  "Team name": [
+    "اسم الفريق",
+    "Teamname"
+  ],
+  "Teams of {0}": [
+    "فرق من {0}",
+    "Teams zu {0}"
+  ],
+  "Teams of {0}: a captain registers and invites the others.": [
+    "فرق من {0}: يسجّل القائد ويدعو الباقين.",
+    "Teams zu {0}: Ein Kapitän meldet an und lädt die anderen ein."
+  ],
+  "The bracket is drawn when the tournament starts.": [
+    "تُسحب الشجرة عند بدء البطولة.",
+    "Der Turnierbaum wird beim Start gelost."
+  ],
+  "The final": [
+    "النهائي",
+    "Das Finale"
+  ],
+  "The game's name can be 48 characters at most.": [
+    "اسم اللعبة 48 حرفًا على الأكثر.",
+    "Der Spielname darf höchstens 48 Zeichen haben."
+  ],
+  "The grand final decided the champion.": [
+    "حسم النهائي الكبير البطل.",
+    "Das große Finale hat den Champion entschieden."
+  ],
+  "The groups are drawn when the tournament starts.": [
+    "تُسحب المجموعات عند بدء البطولة.",
+    "Die Gruppen werden beim Start gelost."
+  ],
+  "The matches are drawn when the tournament starts.": [
+    "تُسحب المباريات عند بدء البطولة.",
+    "Die Matches werden beim Start gelost."
+  ],
+  "The name can be 64 characters at most.": [
+    "الاسم 64 حرفًا على الأكثر.",
+    "Der Name darf höchstens 64 Zeichen haben."
+  ],
+  "The prize can be 200 characters at most.": [
+    "الجائزة 200 حرف على الأكثر.",
+    "Der Preis darf höchstens 200 Zeichen haben."
+  ],
+  "The reports don't match. A referee looks at both and decides.": [
+    "النتيجتان المُبلَّغتان غير متطابقتين. ينظر حكم في الاثنتين ويقرّر.",
+    "Die Meldungen passen nicht zusammen. Ein Schiedsrichter sieht sich beide an und entscheidet."
+  ],
+  "The room holds {0} listeners.": [
+    "تتسع الغرفة لـ{0} مستمع.",
+    "Der Raum fasst {0} Zuhörer."
+  ],
+  "The rules can be 4000 characters at most.": [
+    "القواعد 4000 حرف على الأكثر.",
+    "Die Regeln dürfen höchstens 4000 Zeichen haben."
+  ],
+  "The team doesn't have all its players yet.": [
+    "لم يكتمل لاعبو الفريق بعد.",
+    "Das Team hat noch nicht alle Spieler."
+  ],
+  "The team gets its place once it is complete.": [
+    "يحصل الفريق على مقعده حين يكتمل.",
+    "Das Team bekommt seinen Platz, sobald es vollständig ist."
+  ],
+  "The team is full.": [
+    "الفريق مكتمل.",
+    "Das Team ist voll."
+  ],
+  "The top {0} of each group go on to the knockout.": [
+    "يتأهل أول {0} من كل مجموعة إلى الإقصاء.",
+    "Die besten {0} jeder Gruppe kommen in die K.-o.-Runde."
+  ],
+  "The tournament": [
+    "البطولة",
+    "Das Turnier"
+  ],
+  "The tournament can't start before registration closes.": [
+    "لا يمكن أن تبدأ البطولة قبل إغلاق التسجيل.",
+    "Das Turnier kann nicht vor Anmeldeschluss beginnen."
+  ],
+  "The tournament is under way: its dates, size and format stay as they are.": [
+    "البطولة جارية: تبقى مواعيدها وحجمها ونظامها كما هي.",
+    "Das Turnier läuft: Termine, Größe und Format bleiben, wie sie sind."
+  ],
+  "The winner gets it when the tournament ends.": [
+    "يحصل عليها الفائز عند انتهاء البطولة.",
+    "Der Sieger bekommt sie, wenn das Turnier endet."
+  ],
+  "The winner needs {0} wins in a best of {1}.": [
+    "يحتاج الفائز إلى {0} انتصارات في «الأفضل من {1}».",
+    "Der Sieger braucht {0} Siege in einem Best of {1}."
+  ],
+  "The winner's score is lower than the other side's.": [
+    "نتيجة الفائز أقل من نتيجة الطرف الآخر.",
+    "Das Ergebnis des Siegers ist niedriger als das der anderen Seite."
+  ],
+  "There aren't enough participants to start.": [
+    "لا يوجد مشاركون كافون للبدء.",
+    "Es gibt nicht genug Teilnehmer für den Start."
+  ],
+  "This can't be done at this stage of the tournament.": [
+    "لا يمكن ذلك في هذه المرحلة من البطولة.",
+    "Das geht in dieser Phase des Turniers nicht."
+  ],
+  "This format needs a server at level 3.": [
+    "هذا النظام يحتاج سيرفرًا في المستوى 3.",
+    "Dieses Format braucht einen Server auf Level 3."
+  ],
+  "This invitation is no longer open.": [
+    "هذه الدعوة لم تعد مفتوحة.",
+    "Diese Einladung ist nicht mehr offen."
+  ],
+  "This match is not part of the tournament.": [
+    "هذه المباراة ليست جزءًا من البطولة.",
+    "Dieses Match gehört nicht zum Turnier."
+  ],
+  "This needs a server at level {level}. Supercharge the server with Wings to unlock it.": [
+    "يحتاج هذا سيرفرًا في المستوى {level}. ادعم السيرفر بالريش لفتحه.",
+    "Dafür braucht der Server Level {level}. Lade den Server mit Federn auf, um es freizuschalten."
+  ],
+  "This needs a server at Level 3.": [
+    "يحتاج هذا سيرفرًا في المستوى 3.",
+    "Dafür braucht der Server Level 3."
+  ],
+  "This server already has {0} tournaments that are not over. Finish or cancel one first.": [
+    "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا.",
+    "Dieser Server hat schon {0} Turniere, die nicht vorbei sind. Beende oder sage zuerst eins ab."
+  ],
+  "This server has as many tournaments as it can run at once. Finish or cancel one first.": [
+    "لدى هذا السيرفر أقصى عدد من البطولات يمكنه إدارته معًا. أنهِ واحدة أو ألغِها أولًا.",
+    "Dieser Server hat so viele Turniere, wie er gleichzeitig führen kann. Beende oder sage zuerst eins ab."
+  ],
+  "This server is running as many tournaments as its level allows ({0}). Finish or cancel one to start another.": [
+    "يدير هذا السيرفر أقصى عدد من البطولات يسمح به مستواه ({0}). أنهِ واحدة أو ألغِها لتبدأ غيرها.",
+    "Dieser Server führt so viele Turniere, wie sein Level erlaubt ({0}). Beende oder sage eins ab, um ein neues zu starten."
+  ],
+  "This server's level allows teams of up to {maxTeam}.": [
+    "يسمح مستوى هذا السيرفر بفرق حتى {maxTeam}.",
+    "Das Level dieses Servers erlaubt Teams bis {maxTeam}."
+  ],
+  "This server's level allows up to {maxPlaces} places.": [
+    "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا.",
+    "Das Level dieses Servers erlaubt bis zu {maxPlaces} Plätze."
+  ],
+  "This tournament was cancelled.": [
+    "أُلغيت هذه البطولة.",
+    "Dieses Turnier wurde abgesagt."
+  ],
+  "This tournament was deleted.": [
+    "حُذفت هذه البطولة.",
+    "Dieses Turnier wurde gelöscht."
+  ],
+  "To be decided": [
+    "لم يُحدَّد بعد",
+    "Steht noch aus"
+  ],
+  "Tournaments": [
+    "البطولات",
+    "Turniere"
+  ],
+  "Tournaments and trophies": [
+    "البطولات والكؤوس",
+    "Turniere und Trophäen"
+  ],
+  "Tournaments are switched off on this Zrzur server for everyone.": [
+    "البطولات مُطفأة للجميع في نسخة زرزور هذه.",
+    "Turniere sind auf diesem Zrzur-Server für alle ausgeschaltet."
+  ],
+  "Tournaments are turned off in this server.": [
+    "البطولات مُطفأة في هذا السيرفر.",
+    "Turniere sind in diesem Server ausgeschaltet."
+  ],
+  "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments.": [
+    "البطولات مُطفأة في هذا السيرفر. يمكن لمن يدير السيرفر تشغيلها من إعدادات السيرفر ← البطولات.",
+    "Turniere sind in diesem Server ausgeschaltet. Wer den Server verwalten darf, kann sie unter Servereinstellungen → Turniere einschalten."
+  ],
+  "Tournaments in this server": [
+    "البطولات في هذا السيرفر",
+    "Turniere in diesem Server"
+  ],
+  "Turn off and cancel": [
+    "أطفئ وألغِ",
+    "Ausschalten und absagen"
+  ],
+  "Turn off tournaments?": [
+    "إطفاء البطولات؟",
+    "Turniere ausschalten?"
+  ],
+  "Turning tournaments off hides the Tournaments row and cancels tournaments still going; finished ones and trophies stay.": [
+    "إطفاء البطولات يُخفي صف «البطولات» ويلغي البطولات الجارية؛ وتبقى المنتهية والكؤوس.",
+    "Das Ausschalten blendet die Zeile „Turniere“ aus und sagt laufende Turniere ab; beendete und Trophäen bleiben."
+  ],
+  "Two losses to go out: winners' and losers' brackets, then a grand final.": [
+    "خسارتان للخروج: شجرة الفائزين وشجرة الخاسرين، ثم نهائي كبير.",
+    "Zwei Niederlagen bis zum Aus: Gewinner- und Verliererrunde, dann ein großes Finale."
+  ],
+  "Unknown entry": [
+    "مشاركة غير معروفة",
+    "Unbekannte Anmeldung"
+  ],
+  "Up to {0}; {1} with Level 3": [
+    "حتى {0}؛ و{1} مع المستوى 3",
+    "Bis {0}; {1} mit Level 3"
+  ],
+  "Up to {MAX_EVIDENCE}. They help a referee if the reports differ.": [
+    "حتى {MAX_EVIDENCE}. تساعد الحكم إن اختلفت النتائج المُبلَّغة.",
+    "Bis zu {MAX_EVIDENCE}. Sie helfen einem Schiedsrichter, wenn die Meldungen abweichen."
+  ],
+  "tournament match::vs": [
+    "ضد",
+    "vs."
+  ],
+  "standings: won::W": [
+    "ف",
+    "S"
+  ],
+  "tournament match::Waiting": [
+    "بالانتظار",
+    "Wartet"
+  ],
+  "tournament entry::Waiting for approval": [
+    "بانتظار الموافقة",
+    "Wartet auf Bestätigung"
+  ],
+  "Waiting for approval ({0})": [
+    "بانتظار الموافقة ({0})",
+    "Wartet auf Bestätigung ({0})"
+  ],
+  "Waiting for the other side's report. The same score from both decides the match.": [
+    "بانتظار إبلاغ الطرف الآخر. تطابق النتيجة من الطرفين يحسم المباراة.",
+    "Warten auf die Meldung der anderen Seite. Das gleiche Ergebnis von beiden entscheidet das Match."
+  ],
+  "Watch the stream": [
+    "شاهد البث",
+    "Stream ansehen"
+  ],
+  "We're ready": [
+    "نحن جاهزون",
+    "Wir sind bereit"
+  ],
+  "When it is full, new entries join the waitlist.": [
+    "حين تمتلئ، تنضم المشاركات الجديدة إلى قائمة الانتظار.",
+    "Wenn es voll ist, kommen neue Anmeldungen auf die Warteliste."
+  ],
+  "Which entries": [
+    "أي المشاركات",
+    "Welche Anmeldungen"
+  ],
+  "Which tournaments": [
+    "أي البطولات",
+    "Welche Turniere"
+  ],
+  "Who can take part": [
+    "من يستطيع المشاركة",
+    "Wer teilnehmen kann"
+  ],
+  "Who hasn't checked in when play starts loses their place to the waitlist.": [
+    "من لم يؤكد حضوره عند بدء اللعب يفقد مقعده لقائمة الانتظار.",
+    "Wer beim Spielbeginn nicht eingecheckt ist, verliert seinen Platz an die Warteliste."
+  ],
+  "Who organises": [
+    "من ينظّم",
+    "Wer organisiert"
+  ],
+  "Winner": [
+    "الفائز",
+    "Sieger"
+  ],
+  "Winners' bracket": [
+    "شجرة الفائزين",
+    "Gewinnerrunde"
+  ],
+  "Withdraw the team": [
+    "اسحب الفريق",
+    "Team abmelden"
+  ],
+  "tournament entry::Withdrawn": [
+    "انسحب",
+    "Abgemeldet"
+  ],
+  "Won": [
+    "فاز",
+    "Gewonnen"
+  ],
+  "You can't take part in this tournament.": [
+    "لا يمكنك المشاركة في هذه البطولة.",
+    "Du kannst an diesem Turnier nicht teilnehmen."
+  ],
+  "You need the Manage tournaments permission to create or edit tournaments.": [
+    "تحتاج إلى صلاحية «إدارة البطولات» لإنشاء البطولات أو تعديلها.",
+    "Du brauchst die Berechtigung „Turniere verwalten“, um Turniere zu erstellen oder zu bearbeiten."
+  ],
+  "You said you're ready. The match starts when both sides are.": [
+    "أعلنتَ أنك جاهز. تبدأ المباراة حين يجهز الطرفان.",
+    "Du hast gesagt, dass du bereit bist. Das Match beginnt, wenn beide Seiten es sind."
+  ],
+  "You're already in this tournament.": [
+    "أنت مشارك في هذه البطولة أصلًا.",
+    "Du bist schon in diesem Turnier."
+  ],
+  "You're checked in. Be ready when play starts.": [
+    "أكّدتَ حضورك. كن جاهزًا عند بدء اللعب.",
+    "Du bist eingecheckt. Sei bereit, wenn das Spiel beginnt."
+  ],
+  "You're not in this tournament.": [
+    "لست مشاركًا في هذه البطولة.",
+    "Du bist nicht in diesem Turnier."
+  ],
+  "You're not taking part in this tournament.": [
+    "لا تشارك في هذه البطولة.",
+    "Du nimmst an diesem Turnier nicht teil."
+  ],
+  "You're number {0} on the waitlist. If a place frees up, you move up by yourself.": [
+    "أنت رقم {0} في قائمة الانتظار. إن شغر مقعد، تتقدّم تلقائيًا.",
+    "Du bist Nummer {0} auf der Warteliste. Wird ein Platz frei, rückst du von selbst nach."
+  ],
+  "Your account is too new to take part in this tournament.": [
+    "حسابك جديد جدًا للمشاركة في هذه البطولة.",
+    "Dein Konto ist zu neu, um an diesem Turnier teilzunehmen."
+  ],
+  "Your captain checks the team in.": [
+    "يؤكد قائدك حضور الفريق.",
+    "Dein Kapitän checkt das Team ein."
+  ],
+  "Your decision ends any dispute and is written in the tournament's log.": [
+    "قرارك يُنهي أي نزاع ويُكتب في سجل البطولة.",
+    "Deine Entscheidung beendet jeden Streitfall und wird im Turnierprotokoll vermerkt."
+  ],
+  "Your entry": [
+    "مشاركتك",
+    "Deine Anmeldung"
+  ],
+  "Your entry waits for an organiser's approval.": [
+    "مشاركتك بانتظار موافقة منظِّم.",
+    "Deine Anmeldung wartet auf die Bestätigung eines Organisators."
+  ],
+  "Your match in {0} is ready. <0>Open the match</0> and mark yourselves ready.": [
+    "مباراتك في {0} جاهزة. <0>افتح المباراة</0> وأعلنوا جاهزيتكم.",
+    "Dein Match in {0} ist bereit. <0>Öffne das Match</0> und meldet euch bereit."
+  ],
+  "Your match is disputed: a referee decides.": [
+    "مباراتك في نزاع: يقرّر حكم.",
+    "Dein Match ist strittig: Ein Schiedsrichter entscheidet."
+  ],
+  "Your match is ready. Open it to play and report the score.": [
+    "مباراتك جاهزة. افتحها لتلعب وتبلّغ النتيجة.",
+    "Dein Match ist bereit. Öffne es, um zu spielen und das Ergebnis zu melden."
+  ],
+  "Your match is ready. Say so when your side is there.": [
+    "مباراتك جاهزة. أعلِن ذلك حين يحضر فريقك.",
+    "Dein Match ist bereit. Sag Bescheid, wenn deine Seite da ist."
+  ],
+  "Your next match waits for its other side.": [
+    "مباراتك التالية بانتظار خصمها.",
+    "Dein nächstes Match wartet auf die andere Seite."
+  ],
+  "Your order is used. The strongest go first.": [
+    "يُعتمد ترتيبك. الأقوى أولًا.",
+    "Deine Reihenfolge wird verwendet. Die Stärksten zuerst."
+  ],
+  "Zrzur (on schedule)": [
+    "زرزور (حسب الموعد)",
+    "Zrzur (planmäßig)"
+  ]
+}
