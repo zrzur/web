@@ -666,6 +666,7 @@ export function useError() {
               case "characters":
                 return t`This has characters a team can't use.`;
               case "too_many":
+              case "count":
                 return t`There are too many of these.`;
               case "length":
                 return t`This is too long or too short.`;
