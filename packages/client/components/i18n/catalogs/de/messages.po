@@ -43087,3 +43087,34 @@ msgctxt "team badge"
 msgid "Wolf"
 msgstr "Wolf"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "Gegründet"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "Spiele"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Schenke die kostenlose Feder aus Plus oder verschiebe eine deiner Federn hierher."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "Sprachen"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "Öffne ein Team, um dich zu bewerben, oder gründe dein eigenes."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "Region"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "Teams suchen <0>Spieler</0>"

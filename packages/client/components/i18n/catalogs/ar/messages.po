@@ -12659,7 +12659,7 @@ msgstr "ميّزه"
 
 #: src/interface/admin/discoverView.tsx
 msgid "Featured"
-msgstr "مختارات"
+msgstr "مميّزة"
 
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Features"
@@ -42644,11 +42644,11 @@ msgstr "اضغط مرة أخرى ليصبح {0} القائد"
 #: components/app/interface/teams/TeamForm.tsx
 #: components/app/interface/teams/TeamPage.tsx
 msgid "Recruiting"
-msgstr "يبحث عن لاعبين"
+msgstr "تبحث عن لاعبين"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Recruiting now"
-msgstr "تبحث عن لاعبين الآن"
+msgstr "فرق تبحث عن لاعبين"
 
 #: components/app/interface/teams/labels.tsx
 msgctxt "team request"
@@ -43085,7 +43085,7 @@ msgstr "بلغ أعلى مستوى"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
 msgid "Highlighted in Recruiting now"
-msgstr "مُبرز في «يبحث عن لاعبين الآن»"
+msgstr "مُبرز في «فرق تبحث عن لاعبين»"
 
 #: components/app/interface/teams/labels.tsx
 msgctxt "team badge"
@@ -43283,3 +43283,34 @@ msgctxt "team badge"
 msgid "Wolf"
 msgstr "ذئب"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Founded"
+msgstr "تاريخ التأسيس"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Games"
+msgstr "الألعاب"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "أهدِ الريشة المجانية التي تأتي مع بلس، أو انقل إلى هنا ريشة من ريشك."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Languages"
+msgstr "اللغات"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "افتح فريقًا لتقدّم طلبًا، أو أنشئ فريقك."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
+msgid "Region"
+msgstr "المنطقة"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "فرق تبحث عن <0>لاعبين</0>"

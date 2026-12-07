@@ -38,6 +38,7 @@ msgstr "[上]ddddLT"
 msgid "dddd [at] LT"
 msgstr "dddd [在] LT"
 
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 msgid ", "
@@ -336,8 +337,10 @@ msgstr "{0, plural, other {# 个即将举行的活动}}"
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, other {# 票}}"
 
+#. placeholder {0}: count()
 #. placeholder {0}: wings()
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0, plural, one {# Wing} other {# Wings}}"
 msgstr "{0, plural, other {# 个羽毛}}"
 
@@ -363,6 +366,7 @@ msgstr "{0, plural, one {拖放文件} other {拖放 # 个文件}}"
 
 #. placeholder {0}: entry.wings
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0, plural, one {From # Wing} other {From # Wings}}"
 msgstr "{0, plural, other {# 个羽毛起}}"
 
@@ -816,10 +820,8 @@ msgid "{0} more"
 msgstr "还有 {0} 个"
 
 #. placeholder {0}: next()!.supercharges - count()
-#. placeholder {0}: next()!.wings - count()
 #. placeholder {1}: next()!.level
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more for Level {1}"
 msgstr "再有 {0} 个即可升至 {1} 级"
 
@@ -827,16 +829,16 @@ msgstr "再有 {0} 个即可升至 {1} 级"
 msgid "{0} more signed in. Only the open one gets notifications."
 msgstr "另有 {0} 个已登录。只有当前打开的账号会收到通知。"
 
+#. placeholder {0}: Math.max(0, next()!.wings - count())
 #. placeholder {0}: Math.max(0, next()!.wings - wings())
 #. placeholder {1}: next()!.level
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more to level {1}"
 msgstr "距离等级 {1} 还差 {0}"
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
-#. placeholder {0}: Math.max(0, entry.wings - count())
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more to unlock"
 msgstr "还差 {0} 个即可解锁"
 
@@ -13621,6 +13623,11 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "发现了一个经 Zrzur 团队确认的真实漏洞。"
 
 #: components/app/interface/teams/TeamPage.tsx
+#~ msgid "Founded"
+#~ msgstr "成立于"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Founded"
 msgstr "成立于"
 
@@ -13924,9 +13931,13 @@ msgstr "游戏叠加层"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Games"
+msgstr "游戏"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Games"
 msgstr "游戏"
 
@@ -14300,6 +14311,10 @@ msgstr "授予或撤销级别"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Give the floor"
 msgstr "给予发言"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "赠送 Plus 附带的免费羽毛，或把你的一个羽毛移到这里。"
 
 #: src/interface/admin/officialView.tsx
 msgid "Give the mark"
@@ -15127,11 +15142,11 @@ msgstr "高风险"
 #~ msgstr "画质越高，占用的上传带宽越多。"
 
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "highest level reached"
 msgstr "已达到最高等级"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Highest level!"
 msgstr "已达最高等级！"
 
@@ -17004,7 +17019,11 @@ msgstr "语言：{0}"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
+msgid "Languages"
+msgstr "语言"
+
 #: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Languages"
 msgstr "语言"
 
@@ -21054,6 +21073,7 @@ msgstr "没有与“{0}”匹配的语言。"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "No level yet"
 msgstr "暂无等级"
 
@@ -23090,6 +23110,10 @@ msgstr "打开服务器菜单，选择“赠送羽毛”。每枚每月 {0}。"
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
 msgstr "开启员工会话"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "打开队伍即可申请，或创建你自己的队伍。"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/TicketPanels.tsx
@@ -26356,8 +26380,12 @@ msgid "Refused (24 h / 7 days)"
 msgstr "已拒绝（24 小时 / 7 天）"
 
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "地区"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Region"
 msgstr "地区"
 
@@ -32424,6 +32452,7 @@ msgstr "团队负责人"
 #. placeholder {0}: props.level
 #: components/app/interface/teams/parts.tsx
 #: components/app/interface/teams/TeamTagWear.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Team level {0}"
 msgstr "队伍等级 {0}"
 
@@ -32464,6 +32493,10 @@ msgstr "队伍功能暂时关闭。"
 #: components/app/interface/teams/TeamsRoutes.tsx
 msgid "Teams aren't available here."
 msgstr "此处未开放队伍功能。"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "正在招募<0>玩家</0>的队伍"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for players. Open one to apply."

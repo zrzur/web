@@ -38,6 +38,7 @@ msgstr "dddd [dernier à] LT"
 msgid "dddd [at] LT"
 msgstr "dddd [à] LT"
 
+#: components/modal/modals/SuperchargeTeam.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
 msgid ", "
@@ -336,8 +337,10 @@ msgstr "{0, plural, one {# événement à venir} other {# événements à venir}
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, one {# vote} other {# votes}}"
 
+#. placeholder {0}: count()
 #. placeholder {0}: wings()
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0, plural, one {# Wing} other {# Wings}}"
 msgstr "{0, plural, one {# Plume} other {# Plumes}}"
 
@@ -363,6 +366,7 @@ msgstr "{0, plural, one {Déposer un fichier} other {Déposer # fichiers}}"
 
 #. placeholder {0}: entry.wings
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0, plural, one {From # Wing} other {From # Wings}}"
 msgstr "{0, plural, one {À partir de # Plume} other {À partir de # Plumes}}"
 
@@ -816,10 +820,8 @@ msgid "{0} more"
 msgstr "{0} de plus"
 
 #. placeholder {0}: next()!.supercharges - count()
-#. placeholder {0}: next()!.wings - count()
 #. placeholder {1}: next()!.level
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more for Level {1}"
 msgstr "Encore {0} pour le niveau {1}"
 
@@ -827,16 +829,16 @@ msgstr "Encore {0} pour le niveau {1}"
 msgid "{0} more signed in. Only the open one gets notifications."
 msgstr "{0} autre(s) connecté(s). Seul le compte ouvert reçoit des notifications."
 
+#. placeholder {0}: Math.max(0, next()!.wings - count())
 #. placeholder {0}: Math.max(0, next()!.wings - wings())
 #. placeholder {1}: next()!.level
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more to level {1}"
 msgstr "Encore {0} pour le niveau {1}"
 
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
-#. placeholder {0}: Math.max(0, entry.wings - count())
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "{0} more to unlock"
 msgstr "Encore {0} à débloquer"
 
@@ -13621,8 +13623,13 @@ msgid "Found a real bug that the Zrzur team verified."
 msgstr "A trouvé un vrai bug que l’équipe Zrzur a vérifié."
 
 #: components/app/interface/teams/TeamPage.tsx
+#~ msgid "Founded"
+#~ msgstr "Créée le"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Founded"
-msgstr "Créée le"
+msgstr "Fondée"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Founded Zrzur."
@@ -13924,9 +13931,13 @@ msgstr "Overlay en jeu"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Games"
+msgstr "Jeux"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Games"
 msgstr "Jeux"
 
@@ -14300,6 +14311,10 @@ msgstr "Attribuer ou retirer un rang"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Give the floor"
 msgstr "Donner la parole"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Give the free Wing that comes with Plus, or move one of yours here."
+msgstr "Donne la Plume gratuite incluse avec Plus, ou déplace ici l'une des tiennes."
 
 #: src/interface/admin/officialView.tsx
 msgid "Give the mark"
@@ -15127,11 +15142,11 @@ msgstr "Risque élevé"
 #~ msgstr "Une qualité plus élevée utilise plus de bande passante en envoi."
 
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "highest level reached"
 msgstr "niveau maximal atteint"
 
 #: components/modal/modals/SuperchargeServer.tsx
-#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Highest level!"
 msgstr "Niveau maximal !"
 
@@ -17004,7 +17019,11 @@ msgstr "Langue : {0}"
 
 #: components/app/interface/discover/categories.tsx
 #: components/app/interface/teams/TeamForm.tsx
+msgid "Languages"
+msgstr "Langues"
+
 #: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Languages"
 msgstr "Langues"
 
@@ -21054,6 +21073,7 @@ msgstr "Aucune langue ne correspond à « {0} »."
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/interface/teams/TeamWings.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "No level yet"
 msgstr "Pas encore de niveau"
 
@@ -23090,6 +23110,10 @@ msgstr "Ouvre le menu d’un serveur et choisis Offrir des Plumes. Chacune coût
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
 msgstr "Ouvrir une session staff"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Open a team to apply, or start your own."
+msgstr "Ouvre une équipe pour postuler, ou crée la tienne."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/TicketPanels.tsx
@@ -26356,8 +26380,12 @@ msgid "Refused (24 h / 7 days)"
 msgstr "Refusés (24 h / 7 jours)"
 
 #: components/app/interface/teams/TeamForm.tsx
-#: components/app/interface/teams/TeamPage.tsx
 #: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "Région"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team fact"
 msgid "Region"
 msgstr "Région"
 
@@ -32424,6 +32452,7 @@ msgstr "Chef d'équipe"
 #. placeholder {0}: props.level
 #: components/app/interface/teams/parts.tsx
 #: components/app/interface/teams/TeamTagWear.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
 msgid "Team level {0}"
 msgstr "Niveau d'équipe {0}"
 
@@ -32464,6 +32493,10 @@ msgstr "Les équipes sont désactivées pour le moment."
 #: components/app/interface/teams/TeamsRoutes.tsx
 msgid "Teams aren't available here."
 msgstr "Les équipes ne sont pas disponibles ici."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for <0>players</0>"
+msgstr "Des équipes cherchent des <0>joueurs</0>"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for players. Open one to apply."
