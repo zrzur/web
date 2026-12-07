@@ -42101,36 +42101,6 @@ msgstr "{0} disputed"
 msgid "{0} has started. Good luck to everyone!"
 msgstr "{0} has started. Good luck to everyone!"
 
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "{0} minutes before the start"
-
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "{0} of {1} matches played"
-
-#. placeholder {0}: labels.number(taken)
-#. placeholder {1}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "{0} of {1} places"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "{0} of {1} players"
-
-#. placeholder {0}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "{0} places"
-
 #. placeholder {0}: labels.number(waiting())
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "{0} waiting"
@@ -42147,10 +42117,6 @@ msgstr "{0} with Level 3."
 #: src/interface/tournaments/MatchView.tsx
 msgid "{0} won {1}–{2}."
 msgstr "{0} won {1}–{2}."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} minutes"
 
 #: src/interface/tournaments/Bracket.tsx
 msgctxt "standings: difference"
@@ -42859,10 +42825,6 @@ msgstr "opened check-in"
 msgid "opened registration"
 msgstr "opened registration"
 
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "Opens {n} minutes before the start"
-
 #: components/app/interface/settings/server/TournamentsSettings.tsx
 msgid "Opens the roles; turn on Manage tournaments for a role."
 msgstr "Opens the roles; turn on Manage tournaments for a role."
@@ -43276,11 +43238,6 @@ msgstr "The prize can be 200 characters at most."
 msgid "The reports don't match. A referee looks at both and decides."
 msgstr "The reports don't match. A referee looks at both and decides."
 
-#. placeholder {0}: labels.number(listeners().max!)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "The room holds {0} listeners."
-
 #: src/interface/tournaments/labels.tsx
 msgid "The rules can be 4000 characters at most."
 msgstr "The rules can be 4000 characters at most."
@@ -43356,11 +43313,6 @@ msgstr "This needs a server at level {level}. Supercharge the server with Wings 
 msgid "This needs a server at Level 3."
 msgstr "This needs a server at Level 3."
 
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "This server already has {0} tournaments that are not over. Finish or cancel one first."
-
 #: components/i18n/errors.tsx
 msgid "This server has as many tournaments as it can run at once. Finish or cancel one first."
 msgstr "This server has as many tournaments as it can run at once. Finish or cancel one first."
@@ -43373,10 +43325,6 @@ msgstr "This server is running as many tournaments as its level allows ({0}). Fi
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "This server's level allows teams of up to {maxTeam}."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "This server's level allows up to {maxPlaces} places."
 
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "This tournament was cancelled."
@@ -43623,22 +43571,6 @@ msgstr "Zrzur (on schedule)"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "{0} (optional)"
 msgstr "{0} (optional)"
-
-#. placeholder {0}: labels.number(days())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "{0} days each, players pick the time"
-
-#. placeholder {0}: labels.number(veto().maps.length)
-#. placeholder {1}: labels.number(veto().bans)
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "{0} maps, {1} bans"
-
-#. placeholder {0}: labels.number(draft().vetoMaps.length)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "{0} maps. Side A bans first; the sides take turns."
 
 #. placeholder {0}: labels.number((props.match.veto ?? []).length)
 #. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
@@ -44212,3 +44144,77 @@ msgstr "Zrzur is busy right now. Try again later."
 #: components/i18n/errors.tsx
 msgid "Zrzur's live rooms are full right now. Try again later."
 msgstr "Zrzur's live rooms are full right now. Try again later."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, one {# day each} other {# days each}}, players pick the time"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "{0} of {1, plural, one {# match played} other {# matches played}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} of {1, plural, one {# player} other {# players}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} of {max, plural, one {# place} other {# places}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, one {# place} other {# places}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, one {# day} other {# days}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, one {# minute} other {# minutes}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "Someone else changed this tournament just now. Try again."
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "The room holds {0, plural, one {# listener} other {# listeners}}."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."

@@ -8,6 +8,7 @@ import {
   on,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -47,6 +48,9 @@ import { moveSeed, nextSteps, nextWeekly } from "./tournamentRules";
 /** Entries shown per page of the participants list */
 export const PAGE = 50;
 
+/** The parts of the organiser's tools an action's answer shows in */
+type Section = "run" | "approvals" | "referees" | "seeding";
+
 /**
  * The organiser's tools: the steps taken by hand, editing, referees,
  * seeding (drag, or the arrow buttons) and entries waiting for approval
@@ -65,9 +69,16 @@ export function OrganiserTools(props: {
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
   const [saved, setSaved] = createSignal<string>();
+  /** Where the last action was: its answer shows there, next to it */
+  const [at, setAt] = createSignal<Section>("run");
 
-  async function run(action: () => Promise<unknown>, done?: string) {
+  async function run(
+    action: () => Promise<unknown>,
+    done?: string,
+    section: Section = "run",
+  ) {
     if (pending()) return;
+    setAt(section);
     setPending(true);
     setError(undefined);
     setSaved(undefined);
@@ -82,6 +93,26 @@ export function OrganiserTools(props: {
       setPending(false);
     }
   }
+
+  const runAt = (
+    section: Section,
+    action: () => Promise<unknown>,
+    done?: string,
+  ) => run(action, done, section);
+
+  /** The answer of the last action, when it was in this section */
+  const feedback = (section: Section) => (
+    <>
+      <Show when={at() === section && saved()}>
+        <Note role="status">{saved()}</Note>
+      </Show>
+      <Show when={at() === section && error()}>
+        <Problem role="alert" data-testid="organiser-error">
+          <TournamentError error={error()} server={props.server} />
+        </Problem>
+      </Show>
+    </>
+  );
 
   const steps = () =>
     nextSteps(props.tournament.status, props.tournament.checkin_minutes);
@@ -268,6 +299,7 @@ export function OrganiserTools(props: {
             </Show>
           </Again>
         </Show>
+        {feedback("run")}
       </Box>
 
       <Show when={pendingEntries().length}>
@@ -280,7 +312,7 @@ export function OrganiserTools(props: {
                   <span dir="auto">{entry.name}</span>
                   <Show when={props.tournament.team_size > 1}>
                     <Note>
-                      {t`${entry.members.length} of ${props.tournament.team_size} players`}
+                      {t`${entry.members.length} of ${plural(props.tournament.team_size, { one: "# player", other: "# players" })}`}
                     </Note>
                   </Show>
                   <EntryAnswers tournament={props.tournament} entry={entry} />
@@ -291,7 +323,7 @@ export function OrganiserTools(props: {
                       isDisabled={pending()}
                       data-testid="approve"
                       onPress={() =>
-                        void run(async () => {
+                        void runAt("approvals", async () => {
                           await api().approve(
                             props.server.id,
                             props.tournament._id,
@@ -307,7 +339,7 @@ export function OrganiserTools(props: {
                       disabled={pending()}
                       testId="reject"
                       onConfirm={() =>
-                        run(async () => {
+                        runAt("approvals", async () => {
                           await api().reject(
                             props.server.id,
                             props.tournament._id,
@@ -324,6 +356,7 @@ export function OrganiserTools(props: {
               )}
             </For>
           </List>
+          {feedback("approvals")}
         </Box>
       </Show>
 
@@ -354,7 +387,8 @@ export function OrganiserTools(props: {
               isDisabled={pending()}
               data-testid="referees-save"
               onPress={() =>
-                void run(
+                void runAt(
+                  "referees",
                   () =>
                     api().referees(
                       props.server.id,
@@ -369,6 +403,7 @@ export function OrganiserTools(props: {
             </Button>
           </Actions>
         </Show>
+        {feedback("referees")}
       </Box>
 
       <Show when={canSeed() && seedable().length > 1}>
@@ -445,7 +480,8 @@ export function OrganiserTools(props: {
                 isDisabled={pending()}
                 data-testid="seeds-save"
                 onPress={() =>
-                  void run(
+                  void runAt(
+                    "seeding",
                     async () => {
                       await api().seeds(
                         props.server.id,
@@ -469,16 +505,8 @@ export function OrganiserTools(props: {
               </Button>
             </Actions>
           </Show>
+          {feedback("seeding")}
         </Box>
-      </Show>
-
-      <Show when={saved()}>
-        <Note role="status">{saved()}</Note>
-      </Show>
-      <Show when={error()}>
-        <Problem role="alert" data-testid="organiser-error">
-          <TournamentError error={error()} server={props.server} />
-        </Problem>
       </Show>
     </Stack>
   );

@@ -42358,36 +42358,6 @@ msgstr "{0} في نزاع"
 msgid "{0} has started. Good luck to everyone!"
 msgstr "بدأت {0}. بالتوفيق للجميع!"
 
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "قبل البداية بـ{0} دقيقة"
-
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "لُعبت {0} من {1} مباراة"
-
-#. placeholder {0}: labels.number(taken)
-#. placeholder {1}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "{0} من {1} مقعدًا"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "{0} من {1} لاعبين"
-
-#. placeholder {0}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "{0} مقعدًا"
-
 #. placeholder {0}: labels.number(waiting())
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "{0} waiting"
@@ -42404,10 +42374,6 @@ msgstr "{0} مع المستوى 3."
 #: src/interface/tournaments/MatchView.tsx
 msgid "{0} won {1}–{2}."
 msgstr "فاز {0} بنتيجة {1}–{2}."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} دقيقة"
 
 #: src/interface/tournaments/Bracket.tsx
 msgctxt "standings: difference"
@@ -43116,10 +43082,6 @@ msgstr "فتح تأكيد الحضور"
 msgid "opened registration"
 msgstr "فتح التسجيل"
 
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "يُفتح قبل البداية بـ{n} دقيقة"
-
 #: components/app/interface/settings/server/TournamentsSettings.tsx
 msgid "Opens the roles; turn on Manage tournaments for a role."
 msgstr "يفتح الرتب؛ فعّل «إدارة البطولات» لرتبة."
@@ -43533,11 +43495,6 @@ msgstr "الجائزة 200 حرف على الأكثر."
 msgid "The reports don't match. A referee looks at both and decides."
 msgstr "النتيجتان المُبلَّغتان غير متطابقتين. ينظر حكم في الاثنتين ويقرّر."
 
-#. placeholder {0}: labels.number(listeners().max!)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "تتسع الغرفة لـ{0} مستمع."
-
 #: src/interface/tournaments/labels.tsx
 msgid "The rules can be 4000 characters at most."
 msgstr "القواعد 4000 حرف على الأكثر."
@@ -43613,11 +43570,6 @@ msgstr "يحتاج هذا سيرفرًا في المستوى {level}. ادعم �
 msgid "This needs a server at Level 3."
 msgstr "يحتاج هذا سيرفرًا في المستوى 3."
 
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا."
-
 #: components/i18n/errors.tsx
 msgid "This server has as many tournaments as it can run at once. Finish or cancel one first."
 msgstr "لدى هذا السيرفر أقصى عدد من البطولات يمكنه إدارته معًا. أنهِ واحدة أو ألغِها أولًا."
@@ -43630,10 +43582,6 @@ msgstr "يدير هذا السيرفر أقصى عدد من البطولات ي�
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "يسمح مستوى هذا السيرفر بفرق حتى {maxTeam}."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا."
 
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "This tournament was cancelled."
@@ -43880,22 +43828,6 @@ msgstr "زرزور (حسب الموعد)"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "{0} (optional)"
 msgstr "{0} (اختياري)"
-
-#. placeholder {0}: labels.number(days())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "{0} أيام لكل جولة، ويختار اللاعبون الوقت"
-
-#. placeholder {0}: labels.number(veto().maps.length)
-#. placeholder {1}: labels.number(veto().bans)
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "{0} خرائط، {1} حظر"
-
-#. placeholder {0}: labels.number(draft().vetoMaps.length)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
 
 #. placeholder {0}: labels.number((props.match.veto ?? []).length)
 #. placeholder {1}: labels.number( Math.min( props.veto.maps.length, props.veto.bans + props.match.best_of, ), )
@@ -44469,3 +44401,77 @@ msgstr "زرزور مشغول الآن. حاول مجددًا لاحقًا."
 #: components/i18n/errors.tsx
 msgid "Zrzur's live rooms are full right now. Try again later."
 msgstr "غرف البث المباشر في زرزور ممتلئة الآن. حاول مجددًا لاحقًا."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, zero {# يوم لكل جولة} one {يوم واحد لكل جولة} two {يومان لكل جولة} few {# أيام لكل جولة} many {# يومًا لكل جولة} other {# يوم لكل جولة}}، ويختار اللاعبون الوقت"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}، {1, plural, zero {بلا حظر} one {حظر واحد} two {حظران} few {# حظر} many {# حظرًا} other {# حظر}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان."
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "قبل البداية بـ{0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "لُعبت {0} من {1, plural, zero {# مباراة} one {مباراة واحدة} two {مباراتين} few {# مباريات} many {# مباراة} other {# مباراة}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} من {1, plural, zero {# لاعب} one {لاعب واحد} two {لاعبَين} few {# لاعبين} many {# لاعبًا} other {# لاعب}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} من {max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, zero {# مقعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "يُفتح قبل البداية بـ{n, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "عدّل شخص آخر هذه البطولة للتو. حاول مجددًا."
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "تتسع الغرفة لـ{0, plural, zero {# مستمع} one {مستمع واحد} two {مستمعَين} few {# مستمعين} many {# مستمعًا} other {# مستمع}}."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "لدى هذا السيرفر {0, plural, zero {# بطولة لم تنتهِ} one {بطولة واحدة لم تنتهِ} two {بطولتان لم تنتهيا} few {# بطولات لم تنتهِ} many {# بطولة لم تنتهِ} other {# بطولة لم تنتهِ}}. أنهِ واحدة أو ألغِها أولًا."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlaces, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}."

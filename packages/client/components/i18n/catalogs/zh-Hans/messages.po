@@ -554,11 +554,6 @@ msgstr "{0} 核，负载 {1}"
 msgid "{0} could not be opened."
 msgstr "无法打开 {0}。"
 
-#. placeholder {0}: labels.number(days())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "每轮 {0} 天，由选手选择时间"
-
 #. placeholder {0}: left.value
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "{0} days left"
@@ -798,17 +793,6 @@ msgstr "{0} 离开了"
 msgid "{0} made {1} the new group owner"
 msgstr "{0} 将 {1} 设定新群主所有者"
 
-#. placeholder {0}: labels.number(veto().maps.length)
-#. placeholder {1}: labels.number(veto().bans)
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "{0} 张地图，禁用 {1} 次"
-
-#. placeholder {0}: labels.number(draft().vetoMaps.length)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "{0} 张地图。A 方先禁，双方轮流进行。"
-
 #. placeholder {0}: new Intl.NumberFormat(i18n().locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "{0} MB"
@@ -831,11 +815,6 @@ msgstr "{0} 位成员，{1} 位计入，{2} 位集中涌入，{3} 个新账号"
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "{0} min left"
 msgstr "还剩 {0} 分钟"
-
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "开始前 {0} 分钟"
 
 #. placeholder {0}: list().length - CELL_EVENTS
 #: src/interface/events/EventCalendar.tsx
@@ -919,12 +898,6 @@ msgstr "{0}/{1} 个字符"
 msgid "{0} of {1} done"
 msgstr "已完成 {0} / {1}"
 
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "已进行 {0}/{1} 场对局"
-
 #. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
 #. placeholder {1}: num(a.live_checks.length)
 #: src/interface/admin/badgesView.tsx
@@ -949,25 +922,11 @@ msgstr "{0} / {1} 位参与者"
 msgid "{0} of {1} parts used"
 msgstr "已使用 {0}/{1} 个部件"
 
-#. placeholder {0}: labels.number(taken)
-#. placeholder {1}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "{0}/{1} 个名额"
-
 #. placeholder {0}: left()
 #. placeholder {1}: tier.capacity
 #: components/modal/modals/PromoteServer.tsx
 msgid "{0} of {1} places left"
 msgstr "还剩 {0} / {1} 个名额"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "{0}/{1} 名选手"
 
 #. placeholder {0}: used().rows
 #. placeholder {1}: LIMITS.rows
@@ -1100,11 +1059,6 @@ msgstr "已拿起 {0}，用方向键移动，按空格键放下"
 #: components/client/NotificationsWorker.tsx
 msgid "{0} pinned a message"
 msgstr "{0} 在此频道标注了一条消息"
-
-#. placeholder {0}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "{0} 个名额"
 
 #. placeholder {0}: name()
 #: components/plugins/PluginHostRoot.tsx
@@ -1509,10 +1463,6 @@ msgstr "{n, plural, other {# 人}}"
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
 msgstr "{n, plural, other {由选手选择时间，每轮 # 天}}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} 分钟"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "{NAME_TOKEN} stands for the member. Empty: the room carries the member's name alone."
@@ -23953,10 +23903,6 @@ msgstr "正在打开"
 msgid "Opens"
 msgstr "开放"
 
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "开始前 {n} 分钟开放"
-
 #: components/modal/modals/InstallApp.tsx
 msgid "Opens faster every time"
 msgstr "每次打开都更快"
@@ -34633,11 +34579,6 @@ msgstr "可以查看并回复工单的身份组。"
 msgid "The roles you choose, and the organisers."
 msgstr "你选择的角色，以及组织者。"
 
-#. placeholder {0}: labels.number(listeners().max!)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "房间可容纳 {0} 名听众。"
-
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "The room shows in the channel list."
 msgstr "房间会显示在频道列表中。"
@@ -35988,11 +35929,6 @@ msgstr "此房间的消息"
 msgid "This server already has {0} event drafts. Publish or delete one first."
 msgstr "此服务器已有 {0} 个活动草稿。请先发布或删除一个。"
 
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "此服务器已有 {0} 场未结束的锦标赛。请先结束或取消一场。"
-
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "This server already has {0} upcoming events. Cancel or delete one first."
@@ -36189,10 +36125,6 @@ msgstr "此服务器当前的链接 <0>{0}</0> 将被机器人的链接取代。
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "此服务器等级允许每队最多 {maxTeam} 人。"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "此服务器等级最多允许 {maxPlaces} 个名额。"
 
 #: components/i18n/errors.tsx
 msgid "This sign up is marked as spam."
@@ -42772,3 +42704,77 @@ msgstr "Zrzur 现在很忙，请稍后再试。"
 #: components/i18n/errors.tsx
 msgid "Zrzur's live rooms are full right now. Try again later."
 msgstr "Zrzur 的直播房间现在已满，请稍后再试。"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "每轮 {0, plural, other {# 天}}，由选手选择时间"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, other {# 张地图}}，{1, plural, other {禁用 # 次}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "开始前 {0, plural, other {# 分钟}}"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "已进行 {0}/{1, plural, other {# 场对局}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0}/{1, plural, other {# 名选手}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0}/{max, plural, other {# 个名额}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, other {# 个名额}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, other {# 天}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, other {# 分钟}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "开始前 {n, plural, other {# 分钟}}开放"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "其他人刚刚修改了这场锦标赛。请重试。"
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "房间可容纳 {0, plural, other {# 名听众}}。"
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "此服务器已有 {0, plural, other {# 场未结束的锦标赛}}。请先结束或取消一场。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "此服务器等级最多允许 {maxPlaces, plural, other {# 个名额}}。"

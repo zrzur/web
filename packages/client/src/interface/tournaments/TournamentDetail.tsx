@@ -10,6 +10,7 @@ import {
   onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -410,7 +411,7 @@ export function TournamentDetail(props: {
                         <dt>{t`Check-in`}</dt>
                         <dd>
                           {value().checkin_minutes
-                            ? t`${value().checkin_minutes} minutes before the start`
+                            ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
                             : t`No check-in`}
                         </dd>
                       </div>

@@ -7,6 +7,7 @@ import {
   onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -247,8 +248,8 @@ export function TournamentCard(props: {
     const taken = props.tournament.participant_count;
     const max = props.tournament.max_participants;
     return taken === undefined
-      ? t`${labels.number(max)} places`
-      : t`${labels.number(taken)} of ${labels.number(max)} places`;
+      ? t`${plural(max, { one: "# place", other: "# places" })}`
+      : t`${labels.number(taken)} of ${plural(max, { one: "# place", other: "# places" })}`;
   };
 
   return (

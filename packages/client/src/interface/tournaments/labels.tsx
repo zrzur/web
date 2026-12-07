@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 
 import type { BracketPart, RoundName } from "./bracketLayout";
@@ -12,7 +13,12 @@ import {
   type VetoAction,
   stampMs,
 } from "./tournamentApi";
-import type { DraftProblem } from "./tournamentRules";
+import {
+  type DraftProblem,
+  clock,
+  countdown,
+  keepTimeTogether,
+} from "./tournamentRules";
 
 /**
  * Every word of the feature that names a value of the API, in the reader's
@@ -151,18 +157,31 @@ export function useTournamentLabels() {
       Decider: t({ message: "Decider", context: "map veto" }),
     })[value] ?? value;
 
-  /** A moment in the reader's language: "Sat, 14 Dec, 20:00" */
+  /**
+   * A moment in the reader's language: "Sat, 14 Dec, 20:00". The time stays
+   * on one line («7:00 م» broke between the time and its period)
+   */
   const when = (value?: Stamp | null, withYear = false) => {
     const ms = stampMs(value);
     if (Number.isNaN(ms)) return "";
-    return new Intl.DateTimeFormat(i18n().locale, {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      ...(withYear ? { year: "numeric" } : {}),
-      hour: "numeric",
-      minute: "2-digit",
-    }).format(new Date(ms));
+    return keepTimeTogether(
+      new Intl.DateTimeFormat(i18n().locale, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        ...(withYear ? { year: "numeric" } : {}),
+        hour: "numeric",
+        minute: "2-digit",
+      }).formatToParts(new Date(ms)),
+    );
+  };
+
+  /** A countdown with the days in words: "7 days 09:50", «7 أيام 09:50» */
+  const countdownText = (ms: number) => {
+    const { days } = countdown(ms);
+    const time = clock(ms);
+    if (days <= 0) return time;
+    return t`${plural(days, { one: "# day", other: "# days" })} ${time}`;
   };
 
   /** The reader's time zone, as times on the page are in it: "GMT+1" */
@@ -192,6 +211,7 @@ export function useTournamentLabels() {
     problem,
     vetoAction,
     when,
+    countdown: countdownText,
     zone,
     number,
   };

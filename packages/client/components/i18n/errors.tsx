@@ -654,7 +654,7 @@ export function useError() {
           return t`Tournaments are turned off in this server.`;
         if (extra.type === "TooManyTournaments")
           return extra.max
-            ? t`This server already has ${extra.max} tournaments that are not over. Finish or cancel one first.`
+            ? t`This server already has ${plural(extra.max, { one: "# tournament", other: "# tournaments" })} that are not over. Finish or cancel one first.`
             : t`This server has as many tournaments as it can run at once. Finish or cancel one first.`;
         if (extra.type === "TournamentIneligible")
           switch (extra.reason) {
@@ -693,6 +693,8 @@ export function useError() {
               return t`The veto is already over.`;
             case "no_veto":
               return t`This tournament has no map veto.`;
+            case "busy":
+              return t`Someone else changed this tournament just now. Try again.`;
             case "match_in_play":
               return t`Swap players between matches, not while one is being played.`;
             case "no_room":

@@ -30,6 +30,17 @@ import {
   publicCalendarPath,
 } from "./tournamentApi";
 import { MoreFacts } from "./TournamentExtras";
+import { placesTaken } from "./tournamentRules";
+
+/**
+ * Places taken, counted as the tournament page counts them: the waitlist
+ * is not a place ("5 of 4" was shown)
+ */
+const taken = (value: PublicTournament) =>
+  value.tournament.participant_count ??
+  placesTaken(value.entries as unknown as Participant[]);
+const waiting = (value: PublicTournament) =>
+  value.entries.filter((entry) => entry.status === "Waitlisted").length;
 
 /** How often a live bracket asks again (ms) */
 const REFRESH = 30_000;
@@ -179,8 +190,12 @@ export function PublicTournamentPage() {
                   </div>
                   <div>
                     <dt>{t`Entries`}</dt>
-                    <dd>
-                      {t`${labels.number(value().entries.length)} of ${labels.number(value().tournament.max_participants)}`}
+                    <dd data-testid="public-places">
+                      {t`${labels.number(taken(value()))} of ${labels.number(value().tournament.max_participants)}`}
+                      <Show when={waiting(value())}>
+                        {" · "}
+                        {t`${labels.number(waiting(value()))} waiting`}
+                      </Show>
                     </dd>
                   </div>
                   <div>

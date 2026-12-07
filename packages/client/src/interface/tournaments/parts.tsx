@@ -252,6 +252,10 @@ export const Body = styled("div", {
     padding: "24px",
     _phone: { padding: "12px 16px" },
     "&[data-wide]": { maxWidth: "none" },
+    // the page scrolls, its parts never shrink: a part that clips its own
+    // overflow (the tab strip scrolls sideways) has no minimum height of
+    // its own, and the column squeezed it to 0 px (browser test 2026-12-08)
+    "& > *": { flexShrink: 0 },
   },
 });
 
@@ -375,6 +379,7 @@ export const Facts = styled("dl", {
 export const Tabs = styled("div", {
   base: {
     display: "flex",
+    flexShrink: 0,
     alignItems: "center",
     gap: "4px",
     minWidth: 0,

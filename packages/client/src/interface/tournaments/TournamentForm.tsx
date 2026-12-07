@@ -193,7 +193,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
       maxPlaces &&
       draft().maxParticipants > maxPlaces
     )
-      out.maxParticipants = t`This server's level allows up to ${maxPlaces} places.`;
+      out.maxParticipants = t`This server's level allows up to ${plural(maxPlaces, { one: "# place", other: "# places" })}.`;
     const maxTeam = teamSize().max;
     if (!out.teamSize && maxTeam && draft().teamSize > maxTeam)
       out.teamSize = t`This server's level allows teams of up to ${maxTeam}.`;
@@ -276,12 +276,17 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
         saved = created._id;
         // the server's default referees, when it has any
         const referees = settings()?.referees ?? [];
-        if (referees.length)
+        if (saved && referees.length)
           await api()
             .referees(props.server.id, saved, referees)
             .catch(() => undefined);
       }
-      navigate(`/server/${props.server.id}/tournaments/${saved}`);
+      // never `/tournaments/undefined`: without an id the list opens
+      navigate(
+        saved
+          ? `/server/${props.server.id}/tournaments/${saved}`
+          : `/server/${props.server.id}/tournaments`,
+      );
     } catch (err) {
       setError(err);
     } finally {
@@ -693,7 +698,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                             <MenuItem value={String(n)}>
                               {n === 0
                                 ? t`No check-in`
-                                : t`Opens ${n} minutes before the start`}
+                                : t`Opens ${plural(n, { one: "# minute before the start", other: "# minutes before the start" })}`}
                             </MenuItem>
                           )}
                         </For>
@@ -724,7 +729,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           {(n) => (
                             <MenuItem
                               value={String(n)}
-                            >{t`${n} minutes`}</MenuItem>
+                            >{t`${plural(n, { one: "# minute", other: "# minutes" })}`}</MenuItem>
                           )}
                         </For>
                       </Select>
@@ -1051,7 +1056,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </For>
                         </Select>
                         <small>
-                          {t`${labels.number(draft().vetoMaps.length)} maps. Side A bans first; the sides take turns.`}
+                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. Side A bans first; the sides take turns.`}
                         </small>
                         {problemLine("vetoBans")}
                       </Field>
@@ -1204,7 +1209,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                     {problemLine("commentators")}
                     <Show when={listeners().max !== undefined}>
                       <Note>
-                        {t`The room holds ${labels.number(listeners().max!)} listeners.`}{" "}
+                        {t`The room holds ${plural(listeners().max!, { one: "# listener", other: "# listeners" })}.`}{" "}
                         <Show when={listeners().raised}>
                           <Show when={listeners().top}>
                             {t`${labels.number(listeners().top!)} with Level 3.`}

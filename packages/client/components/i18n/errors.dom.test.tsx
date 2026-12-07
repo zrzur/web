@@ -305,3 +305,16 @@ describe("commentary daily limit and Zrzur's capacity", () => {
     );
   });
 });
+
+describe("tournament edits at the same time", () => {
+  it("says someone else changed the tournament", () => {
+    expect(
+      translate(
+        new ApiError(409, "POST", "/servers/1/tournaments/2/state", {
+          type: "TournamentConflict",
+          reason: "busy",
+        }),
+      ),
+    ).toBe("Someone else changed this tournament just now. Try again.");
+  });
+});

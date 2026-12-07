@@ -833,6 +833,30 @@ describe("public tournament page", () => {
     ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
   });
 
+  it("counts the places as the tournament page does, without the waitlist", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({ max_participants: 4 }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "P1", name: "One", status: "Registered" },
+              { _id: "P2", name: "Two", status: "Registered" },
+              { _id: "P3", name: "Three", status: "Registered" },
+              { _id: "P4", name: "Four", status: "Registered" },
+              { _id: "P5", name: "Five", status: "Waitlisted" },
+            ],
+            matches: [],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("public-places")).not.toBeNull());
+    expect($("public-places")!.textContent).toBe("4 of 4 · 1 waiting");
+  });
+
   it("says so when the tournament is not public", async () => {
     params.id = "nope";
     answer = () => new Error("NotFound");
@@ -841,6 +865,49 @@ describe("public tournament page", () => {
     await vi.waitFor(() =>
       expect($("public-tournament-missing")).not.toBeNull(),
     );
+  });
+});
+
+describe("organiser tools", () => {
+  it("shows an action's error next to that action", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/approve")
+        ? Object.assign(new Error("busy"), {
+            type: "TournamentConflict",
+            reason: "busy",
+          })
+        : undefined;
+    const { OrganiserTools } = await import("./Organiser");
+    mount(() => (
+      <OrganiserTools
+        server={server}
+        tournament={tournament({
+          eligibility: {
+            members_only: true,
+            min_account_age_days: 0,
+            approval_required: true,
+          },
+        })}
+        participants={[
+          {
+            _id: "PW",
+            tournament: "T1",
+            name: "Waiting",
+            captain: "u3",
+            members: ["u3"],
+            invited: [],
+            status: "Pending",
+          },
+        ]}
+        onTournament={() => undefined}
+        onParticipants={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("approve")).not.toBeNull());
+    ($("approve") as HTMLButtonElement).click();
+    await vi.waitFor(() => expect($("organiser-error")).not.toBeNull());
+    expect($("approvals")!.contains($("organiser-error"))).toBe(true);
+    expect($$("organiser-error").length).toBe(1);
   });
 });
 

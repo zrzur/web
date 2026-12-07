@@ -554,11 +554,6 @@ msgstr "Ядер: {0}, нагрузка {1}"
 msgid "{0} could not be opened."
 msgstr "Не удалось открыть {0}."
 
-#. placeholder {0}: labels.number(days())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} days each, players pick the time"
-msgstr "по {0} дн., время выбирают игроки"
-
 #. placeholder {0}: left.value
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "{0} days left"
@@ -798,17 +793,6 @@ msgstr "{0} вышел"
 msgid "{0} made {1} the new group owner"
 msgstr "{0} назначил {1} владельцем группы"
 
-#. placeholder {0}: labels.number(veto().maps.length)
-#. placeholder {1}: labels.number(veto().bans)
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "{0} maps, {1} bans"
-msgstr "Карт: {0}, банов: {1}"
-
-#. placeholder {0}: labels.number(draft().vetoMaps.length)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{0} maps. Side A bans first; the sides take turns."
-msgstr "Карт: {0}. Сторона A банит первой, дальше по очереди."
-
 #. placeholder {0}: new Intl.NumberFormat(i18n().locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000)
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "{0} MB"
@@ -831,11 +815,6 @@ msgstr "Участников: {0}, учтено: {1}, вошли волной: {
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "{0} min left"
 msgstr "Осталось {0} мин"
-
-#. placeholder {0}: value().checkin_minutes
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} minutes before the start"
-msgstr "За {0} мин до начала"
 
 #. placeholder {0}: list().length - CELL_EVENTS
 #: src/interface/events/EventCalendar.tsx
@@ -919,12 +898,6 @@ msgstr "{0} из {1} символов"
 msgid "{0} of {1} done"
 msgstr "Выполнено: {0} из {1}"
 
-#. placeholder {0}: done()
-#. placeholder {1}: matches().length
-#: src/interface/tournaments/Bracket.tsx
-msgid "{0} of {1} matches played"
-msgstr "Сыграно матчей: {0} из {1}"
-
 #. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
 #. placeholder {1}: num(a.live_checks.length)
 #: src/interface/admin/badgesView.tsx
@@ -949,25 +922,11 @@ msgstr "Участников: {0} из {1}"
 msgid "{0} of {1} parts used"
 msgstr "Использовано блоков: {0} из {1}"
 
-#. placeholder {0}: labels.number(taken)
-#. placeholder {1}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} of {1} places"
-msgstr "Мест: {0} из {1}"
-
 #. placeholder {0}: left()
 #. placeholder {1}: tier.capacity
 #: components/modal/modals/PromoteServer.tsx
 msgid "{0} of {1} places left"
 msgstr "Осталось мест: {0} из {1}"
-
-#. placeholder {0}: entry().members.length
-#. placeholder {0}: entry.members.length
-#. placeholder {1}: props.tournament.team_size
-#: src/interface/tournaments/EntryPanel.tsx
-#: src/interface/tournaments/Organiser.tsx
-msgid "{0} of {1} players"
-msgstr "Игроков: {0} из {1}"
 
 #. placeholder {0}: used().rows
 #. placeholder {1}: LIMITS.rows
@@ -1100,11 +1059,6 @@ msgstr "{0} удерживается. Используйте стрелки дл
 #: components/client/NotificationsWorker.tsx
 msgid "{0} pinned a message"
 msgstr "{0} закрепил сообщение"
-
-#. placeholder {0}: labels.number(max)
-#: src/interface/tournaments/TournamentList.tsx
-msgid "{0} places"
-msgstr "Мест: {0}"
 
 #. placeholder {0}: name()
 #: components/plugins/PluginHostRoot.tsx
@@ -1509,10 +1463,6 @@ msgstr "{n, plural, one {# человек} few {# человека} many {# че
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}"
 msgstr "{n, plural, one {Время выбирают игроки, # день на тур} few {Время выбирают игроки, # дня на тур} many {Время выбирают игроки, # дней на тур} other {Время выбирают игроки, # дня на тур}}"
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "{n} minutes"
-msgstr "{n} мин"
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "{NAME_TOKEN} stands for the member. Empty: the room carries the member's name alone."
@@ -23953,10 +23903,6 @@ msgstr "Открытие"
 msgid "Opens"
 msgstr "Открывается"
 
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "Opens {n} minutes before the start"
-msgstr "Открывается за {n} мин до начала"
-
 #: components/modal/modals/InstallApp.tsx
 msgid "Opens faster every time"
 msgstr "Каждый раз открывается быстрее"
@@ -34633,11 +34579,6 @@ msgstr "Роли, которые видят тикеты и отвечают н�
 msgid "The roles you choose, and the organisers."
 msgstr "Выбранные вами роли и организаторы."
 
-#. placeholder {0}: labels.number(listeners().max!)
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "The room holds {0} listeners."
-msgstr "Комната вмещает слушателей: {0}."
-
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "The room shows in the channel list."
 msgstr "Комната показывается в списке каналов."
@@ -35988,11 +35929,6 @@ msgstr "Сообщения этой комнаты"
 msgid "This server already has {0} event drafts. Publish or delete one first."
 msgstr "На этом сервере уже {0} черновиков событий. Сначала опубликуйте или удалите один."
 
-#. placeholder {0}: extra.max
-#: components/i18n/errors.tsx
-msgid "This server already has {0} tournaments that are not over. Finish or cancel one first."
-msgstr "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один."
-
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
 msgid "This server already has {0} upcoming events. Cancel or delete one first."
@@ -36189,10 +36125,6 @@ msgstr "Текущая ссылка этого сервера <0>{0}</0> буд�
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "This server's level allows teams of up to {maxTeam}."
 msgstr "Уровень этого сервера позволяет команды до {maxTeam}."
-
-#: src/interface/tournaments/TournamentForm.tsx
-msgid "This server's level allows up to {maxPlaces} places."
-msgstr "Уровень этого сервера позволяет до {maxPlaces} мест."
 
 #: components/i18n/errors.tsx
 msgid "This sign up is marked as spam."
@@ -42772,3 +42704,77 @@ msgstr "Zrzur сейчас перегружен. Попробуйте позже
 #: components/i18n/errors.tsx
 msgid "Zrzur's live rooms are full right now. Try again later."
 msgstr "Прямые эфиры Zrzur сейчас заполнены. Попробуйте позже."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, one {по # дню} few {по # дня} many {по # дней} other {по # дня}}, время выбирают игроки"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}, {1, plural, one {# бан} few {# бана} many {# банов} other {# бана}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Сторона A банит первой, дальше по очереди."
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "За {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "Сыграно {0} из {1, plural, one {# матча} few {# матчей} many {# матчей} other {# матча}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} из {1, plural, one {# игрока} few {# игроков} many {# игроков} other {# игрока}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} из {max, plural, one {# места} few {# мест} many {# мест} other {# места}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, one {# место} few {# места} many {# мест} other {# места}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "Открывается за {n, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "Кто-то другой только что изменил этот турнир. Попробуйте ещё раз."
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "Комната вмещает {0, plural, one {# слушателя} few {# слушателей} many {# слушателей} other {# слушателя}}."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "На этом сервере уже {0, plural, one {# незавершённый турнир} few {# незавершённых турнира} many {# незавершённых турниров} other {# незавершённого турнира}}. Сначала завершите или отмените один."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}."
