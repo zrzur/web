@@ -1,4 +1,4 @@
-import { Show, createSignal } from "solid-js";
+import { type JSX, For, Show, createSignal } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
@@ -8,7 +8,7 @@ import { useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { CommentaryBadge } from "./Commentary";
-import { GameArt, gameHue, gameName } from "./GameArt";
+import { GameArt, gameBanner, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { StatusChip } from "./parts";
 import type { Tournament } from "./tournamentApi";
@@ -38,6 +38,39 @@ export function DiscoverCard(props: {
       : t`${labels.number(taken)} of ${plural(max, { one: "# place", other: "# places" })}`;
   };
 
+  /** The tags in one row: two, then "+N" for the rest */
+  const tags = () => {
+    const list: { key: string; node: JSX.Element; prize?: boolean }[] = [];
+    if (props.tournament.team_size > 1)
+      list.push({
+        key: "team",
+        node: <>{t`Teams of ${props.tournament.team_size}`}</>,
+      });
+    if (props.tournament.region !== "All")
+      list.push({
+        key: "region",
+        node: (
+          <>
+            <Icon name="globe" size={14} />
+            {labels.region(props.tournament.region)}
+          </>
+        ),
+      });
+    if (props.tournament.prize)
+      list.push({
+        key: "prize",
+        prize: true,
+        node: (
+          <>
+            <Icon name="medal" size={14} />
+            <bdi>{props.tournament.prize}</bdi>
+          </>
+        ),
+      });
+    return list;
+  };
+  const SHOWN = 2;
+
   return (
     <Card
       href={props.href}
@@ -51,8 +84,11 @@ export function DiscoverCard(props: {
     >
       <Banner
         aria-hidden="true"
-        style={{ "--game-hue": String(gameHue(gameName(props.tournament))) }}
-        data-plain={cover() ? undefined : ""}
+        style={
+          cover()
+            ? undefined
+            : { background: gameBanner(gameName(props.tournament)) }
+        }
       >
         <Show when={cover()}>
           {(src) => (
@@ -89,30 +125,30 @@ export function DiscoverCard(props: {
             </span>
           </Show>
         </Meta>
+        {/* the listing card's description slot: when, then the format,
+            each on its own line so both sit in the same place in any language */}
         <Facts>
           <span>
             <Icon name="calendar" size={14} />
             {labels.when(props.tournament.starts_at)}
           </span>
-          <span>{labels.format(props.tournament.format)}</span>
+          <span>
+            <Icon name="trophy" size={14} />
+            {labels.format(props.tournament.format)}
+          </span>
         </Facts>
-        <Tags>
-          <Show when={props.tournament.team_size > 1}>
-            <Tag>{t`Teams of ${props.tournament.team_size}`}</Tag>
-          </Show>
-          <Show when={props.tournament.region !== "All"}>
-            <Tag>
-              <Icon name="globe" size={14} />
-              {labels.region(props.tournament.region)}
-            </Tag>
-          </Show>
-          <Show when={props.tournament.prize}>
-            <Tag data-prize="">
-              <Icon name="medal" size={14} />
-              <bdi>{props.tournament.prize}</bdi>
-            </Tag>
-          </Show>
-        </Tags>
+        <Show when={tags().length}>
+          <Tags>
+            <For each={tags().slice(0, SHOWN)}>
+              {(tag) => (
+                <Tag data-prize={tag.prize ? "" : undefined}>{tag.node}</Tag>
+              )}
+            </For>
+            <Show when={tags().length > SHOWN}>
+              <Tag data-more="">+{labels.number(tags().length - SHOWN)}</Tag>
+            </Show>
+          </Tags>
+        </Show>
         <Footer>
           <span>
             <Icon name="users" size={16} />
@@ -165,8 +201,15 @@ const Banner = styled("div", {
     flexShrink: 0,
     overflow: "hidden",
     background: "var(--dz-glass-hover, var(--z-bg-raised))",
-    // no cover: a flat band in the game's own hue
-    "&[data-plain]": { background: "hsl(var(--game-hue) 30% 22%)" },
+    // a scrim at the top, so the outlined status reads over any art
+    _after: {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+      background:
+        "linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent 55%)",
+      pointerEvents: "none",
+    },
     "& img": {
       width: "100%",
       height: "100%",
@@ -177,16 +220,18 @@ const Banner = styled("div", {
   },
 });
 
-/** The status on a solid plate, readable over any artwork */
+/** The status, outlined like every chip, on the banner's scrim */
 const Mark = styled("div", {
   base: {
     position: "absolute",
+    zIndex: 1,
     top: "8px",
     insetInlineEnd: "8px",
     display: "flex",
     "& > span": {
-      background: "var(--dz-glass, var(--z-bg-raised))",
-      borderColor: "var(--dz-edge, var(--z-border-subtle))",
+      background: "rgb(0 0 0 / 25%)",
+      borderColor: "rgb(255 255 255 / 28%)",
+      color: "#fff",
       minHeight: "24px",
     },
   },
@@ -199,7 +244,7 @@ const Ring = styled("div", {
     top: "calc(var(--banner-h) - var(--avatar-ring) / 2)",
     insetInlineStart: "8px",
     padding: "4px",
-    borderRadius: "16px",
+    borderRadius: "18px",
     background: "var(--ring)",
     lineHeight: 0,
   },
@@ -251,6 +296,9 @@ const Meta = styled("div", { base: metaLine });
 const Facts = styled("div", {
   base: {
     ...metaLine,
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "0",
     fontSize: "13px",
     lineHeight: "20px",
     fontWeight: 400,
@@ -261,10 +309,10 @@ const Facts = styled("div", {
 const Tags = styled("div", {
   base: {
     display: "flex",
-    flexWrap: "wrap",
     gap: "4px",
+    flexWrap: "nowrap",
     marginTop: "4px",
-    maxHeight: "52px",
+    minWidth: 0,
     overflow: "hidden",
   },
 });
@@ -283,6 +331,9 @@ const Tag = styled("span", {
     fontWeight: 600,
     whiteSpace: "nowrap",
     "--z-icon-color": "var(--z-fg-muted)",
+    minWidth: 0,
+    "& bdi": { overflow: "hidden", textOverflow: "ellipsis" },
+    "&[data-more]": { flex: "none" },
     "&[data-prize]": {
       color: "var(--z-fg-primary)",
       "--z-icon-color": "var(--z-premium, var(--z-fg-secondary))",

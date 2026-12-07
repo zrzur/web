@@ -8,7 +8,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
 import { Button, FloatingSelect } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { TOP_LEVEL, levelRequired } from "./serverSettings";
 import type { TournamentStatus } from "./tournamentApi";
@@ -128,6 +128,8 @@ export function ConfirmButton(props: {
   testId?: string;
   /** "xl" beside form fields (layout spec section 1) */
   size?: "sm" | "xl";
+  /** Outlined in red until it asks (the danger zone, spec section 7) */
+  outline?: boolean;
 }) {
   const { t } = useLingui();
   const [armed, setArmed] = createSignal(false);
@@ -136,7 +138,14 @@ export function ConfirmButton(props: {
   return (
     <Button
       size={props.size ?? "sm"}
-      variant={armed() || props.danger ? "_error" : "tonal"}
+      variant={
+        armed() || (props.danger && !props.outline)
+          ? "_error"
+          : props.outline
+            ? "outlined"
+            : "tonal"
+      }
+      data-danger-outline={props.outline && !armed() ? "" : undefined}
       isDisabled={props.disabled}
       data-testid={props.testId}
       data-armed={armed() ? "" : undefined}
@@ -213,8 +222,10 @@ export const Chip = styled("span", {
     },
     "&[data-status=Running]": { color: "var(--z-fg-primary)" },
     "&[data-status=Finished]": { "--chip-dot": "var(--z-fg-secondary)" },
+    // cancelled reads as the danger tone it is (layout spec §6)
     "&[data-status=Cancelled]": {
-      color: "var(--z-fg-muted)",
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      borderColor: "color-mix(in srgb, var(--z-danger) 45%, transparent)",
       "--chip-dot": "var(--z-danger)",
     },
     "&[data-tone=success]": {
@@ -258,6 +269,12 @@ export const Page = styled("div", {
     height: "100%",
     background: "var(--z-bg-chat)",
     color: "var(--z-fg-primary)",
+    // red text and edge, nothing filled, until it asks (spec section 7)
+    "& button[data-danger-outline]": {
+      color: "var(--z-danger)",
+      borderColor: "color-mix(in srgb, var(--z-danger) 55%, transparent)",
+      "--z-icon-color": "var(--z-danger)",
+    },
   },
 });
 
@@ -416,6 +433,12 @@ export const Facts = styled("dl", {
       color: "var(--z-fg-primary)",
       overflowWrap: "anywhere",
     },
+    // the reader's time zone, under the date it belongs to
+    "& dd > small": {
+      display: "block",
+      fontSize: "12px",
+      color: "var(--z-fg-muted)",
+    },
   },
 });
 
@@ -495,9 +518,13 @@ export const Tabs = styled("div", {
         color: "var(--z-fg-primary)",
       },
       _focusVisible: { outline: "2px solid var(--z-focus)" },
+      // the chosen tab: full colour and an accent line under it, as on
+      // Discover's tabs; one look for every tab strip in tournaments
       "&[aria-selected=true]": {
-        background: "var(--z-nav-active)",
+        background: "transparent",
         color: "var(--z-fg-primary)",
+        borderRadius: "8px 8px 0 0",
+        boxShadow: "inset 0 -2px 0 var(--z-accent)",
       },
       _phone: { minHeight: "40px" },
     },
@@ -528,6 +555,62 @@ export function Select(props: {
   );
 }
 
+/**
+ * The one empty state (layout spec §8): a muted icon, one bold line saying
+ * what is missing, one line on what happens next, at most one action
+ */
+export function EmptyState(props: {
+  icon: IconName;
+  title: string;
+  hint?: string;
+  children?: JSX.Element;
+  dashed?: boolean;
+  role?: "alert" | "status";
+  "data-testid"?: string;
+}) {
+  return (
+    <EmptyBox
+      role={props.role}
+      data-dashed={props.dashed ? "" : undefined}
+      data-testid={props["data-testid"]}
+    >
+      <Icon name={props.icon} size={24} />
+      <strong>{props.title}</strong>
+      <Show when={props.hint}>
+        <span>{props.hint}</span>
+      </Show>
+      {props.children}
+    </EmptyBox>
+  );
+}
+
+const EmptyBox = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    textAlign: "center",
+    gap: "8px",
+    padding: "32px 16px",
+    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "13px",
+    lineHeight: "20px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& strong": {
+      fontSize: "15px",
+      fontWeight: 650,
+      color: "var(--z-fg-primary)",
+    },
+    "&[data-dashed]": {
+      background: "transparent",
+      border: "1px dashed var(--z-border-strong)",
+    },
+  },
+});
+
 /** A select as tall as a text field, with the field's corners (§1) */
 export const SelectHeight = styled("div", {
   base: {
@@ -536,6 +619,8 @@ export const SelectHeight = styled("div", {
       minHeight: "var(--z-control-xl, 44px)",
       borderRadius: "var(--z-shape-field, var(--z-radius))",
       paddingInline: "14px 12px",
+      // the value reads as a value, not as the field's label over it
+      fontWeight: 400,
     },
   },
 });

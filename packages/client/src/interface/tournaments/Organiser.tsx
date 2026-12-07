@@ -27,6 +27,7 @@ import {
   Chip,
   ConfirmButton,
   ControlRow,
+  EmptyState,
   LimitHint,
   Note,
   Problem,
@@ -234,14 +235,18 @@ export function OrganiserTools(props: {
           </Trans>
         </Note>
         <Actions>
-          <For each={steps()}>
+          <For each={steps().filter((to) => to !== "cancel")}>
             {(to) => (
               <Show
-                when={to === "cancel" || to === "start" || to === "finish"}
+                when={to === "start" || to === "finish"}
                 fallback={
                   <Button
                     size="sm"
-                    variant={steps()[0] === to ? "filled" : "tonal"}
+                    variant={
+                      steps().filter((s) => s !== "cancel")[0] === to
+                        ? "filled"
+                        : "tonal"
+                    }
                     isDisabled={pending()}
                     data-testid={`step-${to}`}
                     onPress={() => void step(to)}
@@ -251,7 +256,6 @@ export function OrganiserTools(props: {
                 }
               >
                 <ConfirmButton
-                  danger={to === "cancel"}
                   disabled={pending()}
                   testId={`step-${to}`}
                   onConfirm={() => step(to)}
@@ -537,6 +541,31 @@ export function OrganiserTools(props: {
           {feedback("seeding")}
         </Box>
       </Show>
+
+      {/* what can't be undone, apart from the steps (spec section 7) */}
+      <Show when={steps().includes("cancel")}>
+        <DangerZone data-testid="danger-zone">
+          <h2>
+            <Trans>Danger zone</Trans>
+          </h2>
+          <Note>
+            <Trans>
+              Cancelling ends the tournament for everyone. It can't be undone.
+            </Trans>
+          </Note>
+          <div>
+            <ConfirmButton
+              danger
+              outline
+              disabled={pending()}
+              testId="step-cancel"
+              onConfirm={() => step("cancel")}
+            >
+              {stepLabel("cancel")}
+            </ConfirmButton>
+          </div>
+        </DangerZone>
+      </Show>
     </Stack>
   );
 }
@@ -654,9 +683,16 @@ export function Participants(props: {
         <Show
           when={list().length}
           fallback={
-            <Note data-testid="participants-empty">
-              <Trans>Nobody here yet.</Trans>
-            </Note>
+            <EmptyState
+              data-testid="participants-empty"
+              icon="users"
+              title={t`Nobody here yet.`}
+              hint={
+                props.tournament.status === "Registration"
+                  ? t`Entries show here as players register.`
+                  : undefined
+              }
+            />
           }
         >
           <List>
@@ -712,6 +748,7 @@ export function Participants(props: {
                     <Button
                       size="xs"
                       variant="text"
+                      data-danger-outline=""
                       data-testid="disqualify-open"
                       onPress={() =>
                         setDq(dq() === entry._id ? undefined : entry._id)
@@ -961,9 +998,11 @@ export function TournamentLog(props: {
         <Show
           when={log()!.length}
           fallback={
-            <Note>
-              <Trans>Nothing has been decided yet.</Trans>
-            </Note>
+            <EmptyState
+              icon="list-checks"
+              title={t`Nothing has been decided yet.`}
+              hint={t`Steps, rulings and disqualifications are written here.`}
+            />
           }
         >
           <LogList>
@@ -1045,6 +1084,14 @@ const List = styled("ul", {
       color: "var(--z-fg-secondary)",
     },
     "& > li[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+/** The danger zone at the end of Manage: a red edge, nothing filled */
+const DangerZone = styled(Box, {
+  base: {
+    borderColor:
+      "color-mix(in srgb, var(--z-danger) 40%, var(--z-border-subtle))",
   },
 });
 

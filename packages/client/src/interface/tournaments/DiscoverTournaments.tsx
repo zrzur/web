@@ -4,13 +4,15 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+// the module itself: the discover index pulls in the whole Discover app
+import { Hero } from "@revolt/app/interface/discover/Hero";
 import { useClient } from "@revolt/client";
 import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { DiscoverCard } from "./DiscoverCard";
 import { useTournamentLabels } from "./labels";
-import { SelectHeight, TournamentError } from "./parts";
+import { EmptyState, SelectHeight, TournamentError } from "./parts";
 import {
   type DiscoverSummary,
   type Tournament,
@@ -134,10 +136,18 @@ export function DiscoverTournaments() {
 
   return (
     <Wrap data-testid="discover-tournaments">
-      <header>
+      {/* the servers tab's header: the sky, the title on its lower part */}
+      <Hero lit={summary()?.live_now ?? 0}>
         <h1 tabIndex={-1} data-view-heading>
-          <Trans>Tournaments</Trans>
+          <Trans>
+            Find your next <em>tournament</em>
+          </Trans>
         </h1>
+        <p>
+          <Trans>Public tournaments of every server on Zrzur.</Trans>
+        </p>
+      </Hero>
+      <header>
         <Show when={summary()}>
           {(line) => (
             <Summary data-testid="discover-summary">
@@ -216,12 +226,18 @@ export function DiscoverTournaments() {
       </Filters>
 
       <Show when={error()}>
-        <Empty role="alert" data-testid="discover-error">
+        <EmptyState
+          role="alert"
+          dashed
+          data-testid="discover-error"
+          icon="warning"
+          title={t`Tournaments couldn't be loaded`}
+        >
           <TournamentError error={error()} />
           <Button size="sm" variant="tonal" onPress={() => void load()}>
             <Trans>Try again</Trans>
           </Button>
-        </Empty>
+        </EmptyState>
       </Show>
 
       <Show when={!error()}>
@@ -238,13 +254,21 @@ export function DiscoverTournaments() {
           <Show
             when={items().length}
             fallback={
-              <Empty data-testid="discover-empty">
-                <Icon name="trophy" size={24} />
-                <strong>
-                  {filtered()
+              <EmptyState
+                dashed
+                data-testid="discover-empty"
+                icon="trophy"
+                title={
+                  filtered()
                     ? t`No tournament matches these filters.`
-                    : t`No public tournaments right now.`}
-                </strong>
+                    : t`No public tournaments right now.`
+                }
+                hint={
+                  filtered()
+                    ? undefined
+                    : t`Public tournaments of every server show here.`
+                }
+              >
                 <Show when={filtered()}>
                   <Button
                     size="sm"
@@ -259,7 +283,7 @@ export function DiscoverTournaments() {
                     <Trans>Clear filters</Trans>
                   </Button>
                 </Show>
-              </Empty>
+              </EmptyState>
             }
           >
             <Show when={featured().length}>
@@ -304,13 +328,7 @@ const Wrap = styled("section", {
     display: "flex",
     flexDirection: "column",
     gap: "16px",
-    paddingBlock: "16px 32px",
-    "& h1": {
-      margin: 0,
-      fontSize: "24px",
-      fontWeight: 700,
-      _phone: { fontSize: "20px" },
-    },
+    paddingBlock: "0 32px",
     "& h2": {
       display: "flex",
       alignItems: "center",
@@ -400,45 +418,25 @@ const Wall = styled("div", {
     "@media (min-width: 601px) and (max-width: 899px)": {
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     },
-    gridAutoRows: "1fr",
+    // rows as tall as their tallest card; every card in a row stretches to
+    // it and pins its footer, so there is no dead space and no fixed height
+    gridAutoRows: "auto",
+    alignItems: "stretch",
     gap: "8px",
-    // Discover's card room, less the three lines of description a
-    // tournament card does not have; on a phone, as tall as its content
-    "--card-h": "300px",
-    _phone: {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      gridAutoRows: "auto",
-      "--card-h": "0px",
-    },
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
 
 /** Discover's card skeleton: the banner, then a quiet body */
 const Skeleton = styled("div", {
   base: {
-    height: "var(--card-h)",
+    // about a card with one tag row
+    height: "264px",
     minHeight: "220px",
     borderRadius: "var(--z-shape-card)",
     border: "1px solid var(--dz-edge, var(--z-border-subtle))",
     background:
       "linear-gradient(var(--dz-glass-hover, var(--z-bg-raised)) 100px, var(--z-card-bg) 100px)",
-  },
-});
-
-/** Discover's empty state: dashed, centred, one line and one action */
-const Empty = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "8px",
-    padding: "48px 16px",
-    textAlign: "center",
-    borderRadius: "var(--z-shape-card)",
-    border: "1px dashed var(--z-border-strong, var(--dz-edge))",
-    background: "transparent",
-    "--z-icon-color": "var(--z-fg-muted)",
-    "& strong": { fontSize: "16px", color: "var(--z-fg-primary)" },
   },
 });
 

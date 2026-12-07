@@ -9,7 +9,7 @@ import {
 } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import {
@@ -20,7 +20,7 @@ import {
   sections,
 } from "./bracketLayout";
 import { useTournamentLabels } from "./labels";
-import { Note } from "./parts";
+import { EmptyState, Note } from "./parts";
 import { participantsOf, signed, standings } from "./standings";
 import type { Match, ServerStanding, Tournament } from "./tournamentApi";
 
@@ -45,6 +45,7 @@ export function Bracket(props: {
   hrefOf?: (match: Match) => string;
   onOpen?: (match: Match) => void;
 }) {
+  const { t } = useLingui();
   const parts = createMemo(() => sections(props.matches));
   // Keyed by the part's key (a string), so an update re-renders the cards in
   // place instead of remounting each tree (which reset its scroll position)
@@ -59,9 +60,20 @@ export function Bracket(props: {
     <Show
       when={parts().length}
       fallback={
-        <Note data-testid="bracket-empty">
-          <Trans>The bracket is drawn when the tournament starts.</Trans>
-        </Note>
+        <EmptyState
+          data-testid="bracket-empty"
+          icon={props.tournament.status === "Cancelled" ? "x-circle" : "trophy"}
+          title={
+            props.tournament.status === "Cancelled"
+              ? t`Cancelled before the bracket was drawn.`
+              : t`No bracket yet`
+          }
+          hint={
+            props.tournament.status === "Cancelled"
+              ? undefined
+              : t`The bracket is drawn when the tournament starts.`
+          }
+        />
       }
     >
       <Parts data-testid="bracket">
@@ -120,7 +132,14 @@ function Tree(props: PartProps) {
 
   return (
     <Part data-testid={`bracket-part-${props.section.key}`}>
-      <h3>{labels.part(props.section.part)}</h3>
+      <Show
+        when={
+          props.tournament.format !== "SingleElimination" ||
+          props.section.part.kind !== "Winners"
+        }
+      >
+        <h3>{labels.part(props.section.part)}</h3>
+      </Show>
       <Scroller
         ref={scroller}
         tabIndex={0}
@@ -138,12 +157,6 @@ function Tree(props: PartProps) {
           <For each={props.section.rounds}>
             {(_, column) => (
               <RoundHead
-                data-final={
-                  column() === columns() - 1 &&
-                  props.section.part.kind !== "Losers"
-                    ? ""
-                    : undefined
-                }
                 style={{
                   "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
                   width: `${TREE_SIZE.card}px`,
@@ -255,7 +268,9 @@ function MatchBox(props: {
             <Show when={side(slot).seed}>
               {(seed) => <Seed title={t`Seed ${seed()}`}>{seed()}</Seed>}
             </Show>
-            <span dir="auto">{side(slot).name}</span>
+            <span>
+              <bdi>{side(slot).name}</bdi>
+            </span>
             <Show when={side(slot).score !== undefined}>
               <b>{side(slot).score}</b>
             </Show>
@@ -317,21 +332,38 @@ function Table(props: PartProps) {
         <Standings data-testid="standings">
           <thead>
             <tr>
-              <th scope="col">#</th>
-              <th scope="col">{t`Participant`}</th>
-              <th scope="col" title={t`Played`}>
+              <th scope="col" data-rank="">
+                #
+              </th>
+              <th scope="col" data-name="">
+                {t`Participant`}
+              </th>
+              <th
+                scope="col"
+                title={t({ message: "Played", context: "standings" })}
+              >
                 {t({ message: "P", context: "standings: played" })}
               </th>
-              <th scope="col" title={t`Won`}>
+              <th
+                scope="col"
+                title={t({ message: "Won", context: "standings" })}
+              >
                 {t({ message: "W", context: "standings: won" })}
               </th>
-              <th scope="col" title={t`Lost`}>
+              <th
+                scope="col"
+                title={t({ message: "Lost", context: "standings" })}
+              >
                 {t({ message: "L", context: "standings: lost" })}
               </th>
               <th scope="col" title={t`Score difference`}>
                 {t({ message: "+/−", context: "standings: difference" })}
               </th>
-              <th scope="col">{t`Form`}</th>
+              <Show when={done()}>
+                <th scope="col">
+                  {t({ message: "Form", context: "standings: recent results" })}
+                </th>
+              </Show>
             </tr>
           </thead>
           <tbody>
@@ -351,25 +383,27 @@ function Table(props: PartProps) {
                   >
                     {row.rank}
                   </td>
-                  <th scope="row" dir="auto">
-                    {props.name(row.participant)}
+                  <th scope="row">
+                    <bdi>{props.name(row.participant)}</bdi>
                   </th>
                   <td>{row.played}</td>
                   <td>{row.won}</td>
                   <td>{row.lost}</td>
                   <td>{signed(row.diff)}</td>
-                  <td>
-                    <Form>
-                      <For each={row.form.slice(-5)}>
-                        {(result) => (
-                          <i
-                            data-result={result}
-                            title={result === "W" ? t`Won` : t`Lost`}
-                          />
-                        )}
-                      </For>
-                    </Form>
-                  </td>
+                  <Show when={done()}>
+                    <td>
+                      <Form>
+                        <For each={row.form.slice(-5)}>
+                          {(result) => (
+                            <i
+                              data-result={result}
+                              title={result === "W" ? t`Won` : t`Lost`}
+                            />
+                          )}
+                        </For>
+                      </Form>
+                    </td>
+                  </Show>
                 </tr>
               )}
             </For>
@@ -382,9 +416,11 @@ function Table(props: PartProps) {
         </Note>
       </Show>
       <Show when={participantsOf(matches()).length === 0}>
-        <Note>
-          <Trans>The groups are drawn when the tournament starts.</Trans>
-        </Note>
+        <EmptyState
+          icon="list-numbers"
+          title={t`No table yet`}
+          hint={t`The groups are drawn when the tournament starts.`}
+        />
       </Show>
     </Part>
   );
@@ -463,7 +499,6 @@ const RoundHead = styled("span", {
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
-    "&[data-final]": { color: "var(--z-premium, var(--z-fg-primary))" },
   },
 });
 
@@ -504,7 +539,8 @@ const Box = styled("a", {
     flexDirection: "column",
     justifyContent: "center",
     borderRadius: "var(--z-radius-sm, 8px)",
-    border: "var(--z-box-border)",
+    // a plain edge on every screen (the box token drops it on phones)
+    border: "1px solid var(--z-border-subtle)",
     background: "var(--z-box-bg)",
     color: "inherit",
     textDecoration: "none",
@@ -538,6 +574,7 @@ const SideRow = styled("span", {
     "& span": {
       flex: 1,
       minWidth: 0,
+      textAlign: "start",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
@@ -545,20 +582,16 @@ const SideRow = styled("span", {
     "& b": {
       flex: "none",
       minWidth: "20px",
-      paddingInline: "4px",
-      borderRadius: "4px",
-      textAlign: "center",
+      textAlign: "end",
       fontVariantNumeric: "tabular-nums",
-      fontWeight: 650,
+      fontWeight: 500,
     },
-    // the winner: full colour, bold, the score on an accent tile
+    // the winner: a brighter row, bold name and score; nothing filled
     "&[data-won]": {
       color: "var(--z-fg-primary)",
       fontWeight: 650,
-      "& b": {
-        background: "var(--z-accent)",
-        color: "var(--z-on-accent, #fff)",
-      },
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      "& b": { fontWeight: 700 },
     },
     "&[data-lost]": { color: "var(--z-fg-muted)" },
     "&[data-empty]": { fontStyle: "italic", color: "var(--z-fg-muted)" },
@@ -592,6 +625,9 @@ const Standings = styled("table", {
       fontWeight: 650,
       color: "var(--z-fg-muted)",
     },
+    // the place: a fixed narrow column; the name: start-aligned, header too
+    "& [data-rank], & tbody td:first-child": { width: "40px" },
+    "& thead th[data-name]": { textAlign: "start" },
     "& tbody th": {
       textAlign: "start",
       fontWeight: 600,

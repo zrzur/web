@@ -585,6 +585,13 @@ describe("game catalogue", () => {
     expect(gameInitials("كرة القدم")).toBe("كا");
     expect(gameInitials("  ")).toBe("?");
     expect(gameHue("Valorant")).toBe(gameHue(" valorant "));
+    // the short names players use, and only curated hues
+    expect(gameInitials("League of Legends")).toBe("LoL");
+    expect(gameInitials("Counter-Strike 2")).toBe("CS2");
+    expect(gameInitials("Valorant")).toBe("VAL");
+    const { GAME_HUES } = await import("./GameArt");
+    for (const game of ["Chess", "Some Indie Game", "لعبة"])
+      expect(GAME_HUES).toContain(gameHue(game));
   });
 });
 
@@ -1269,7 +1276,10 @@ describe("public tournament page", () => {
     expect($("bracket")?.textContent).toContain("Alpha");
     expect($("public-sign-in")).not.toBeNull();
     expect(
-      ($("public-calendar") as HTMLAnchorElement).getAttribute("href"),
+      // one Button like the app's; it downloads the address it carries
+      $("public-calendar")
+        ?.closest("[data-calendar]")
+        ?.getAttribute("data-calendar"),
     ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
   });
 

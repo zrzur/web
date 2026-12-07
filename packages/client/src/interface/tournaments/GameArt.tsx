@@ -22,6 +22,8 @@ export function gameName(tournament: WithGame) {
  * emoji are not cut in half.
  */
 export function gameInitials(name: string) {
+  const known = KNOWN[normal(name)];
+  if (known) return known.short;
   const words = name
     .trim()
     .split(/[\s\-_:·.]+/u)
@@ -35,16 +37,71 @@ export function gameInitials(name: string) {
 }
 
 /**
+ * The hues a game may get without a picture: a small curated set that sits
+ * well on the dark surfaces (no raw hash colours, layout spec §3)
+ */
+export const GAME_HUES = [212, 262, 328, 12, 32, 148, 184, 236] as const;
+
+const normal = (name: string) =>
+  name
+    .trim()
+    .toLowerCase()
+    .replace(/[\s:_\-]+/g, " ");
+
+/** Well-known games: the short name players use, and the game's own hue */
+const KNOWN: Record<string, { short: string; hue: number }> = {
+  "league of legends": { short: "LoL", hue: 212 },
+  "counter strike 2": { short: "CS2", hue: 32 },
+  cs2: { short: "CS2", hue: 32 },
+  "counter strike": { short: "CS", hue: 32 },
+  valorant: { short: "VAL", hue: 12 },
+  "rocket league": { short: "RL", hue: 236 },
+  "dota 2": { short: "DOTA", hue: 12 },
+  fortnite: { short: "FN", hue: 262 },
+  "apex legends": { short: "APEX", hue: 12 },
+  "overwatch 2": { short: "OW2", hue: 32 },
+  "call of duty": { short: "CoD", hue: 148 },
+  "ea sports fc": { short: "FC", hue: 148 },
+  "ea sports fc 25": { short: "FC25", hue: 148 },
+  pubg: { short: "PUBG", hue: 32 },
+  "pubg mobile": { short: "PUBG", hue: 32 },
+  minecraft: { short: "MC", hue: 148 },
+  "free fire": { short: "FF", hue: 32 },
+  "street fighter 6": { short: "SF6", hue: 328 },
+  "tekken 8": { short: "T8", hue: 12 },
+  "mobile legends": { short: "MLBB", hue: 212 },
+  "clash royale": { short: "CR", hue: 212 },
+  "brawl stars": { short: "BS", hue: 32 },
+  "rainbow six siege": { short: "R6", hue: 236 },
+  chess: { short: "CH", hue: 184 },
+};
+
+/**
  * A steady hue for a game's name, so the same game always has the same
- * colour without a picture (FNV-1a over the lower-cased name)
+ * colour without a picture: the game's own when it is well known, else one
+ * of the curated hues picked by its name (FNV-1a over the lower-cased name)
  */
 export function gameHue(name: string) {
+  const known = KNOWN[normal(name)];
+  if (known) return known.hue;
   let hash = 0x811c9dc5;
   for (const char of name.trim().toLowerCase()) {
     hash ^= char.codePointAt(0)!;
     hash = Math.imul(hash, 0x01000193);
   }
-  return (hash >>> 0) % 360;
+  return GAME_HUES[(hash >>> 0) % GAME_HUES.length];
+}
+
+/**
+ * A banner without a picture (Discover cards, layout spec §3): two stops of
+ * the game's hue and a 6 % dot grid; no glyph on top
+ */
+export function gameBanner(name: string) {
+  const hue = gameHue(name);
+  return [
+    "radial-gradient(rgb(255 255 255 / 6%) 1px, transparent 1.4px) 0 0 / 12px 12px",
+    `linear-gradient(135deg, hsl(${hue} 46% 32%), hsl(${(hue + 24) % 360} 42% 17%))`,
+  ].join(", ");
 }
 
 /** Pictures for a tournament's game, best first */
@@ -95,7 +152,9 @@ export function GameArt(props: {
         width: `${props.size}px`,
         height: `${props.size}px`,
         "border-radius": props.radius ?? "10px",
-        "font-size": `${Math.round(props.size * 0.36)}px`,
+        "font-size": `${Math.round(
+          props.size * (gameInitials(name()).length > 2 ? 0.28 : 0.36),
+        )}px`,
         "--game-hue": String(gameHue(name())),
       }}
     >
@@ -127,9 +186,13 @@ const Mark = styled("span", {
     lineHeight: 1,
     userSelect: "none",
     // the game's own colour: a deep tone of its hue, light letters on it
+    // with a light from the top corner and a faint inner ring
     "&[data-initials]": {
-      background: "hsl(var(--game-hue) 42% 30%)",
-      color: "hsl(var(--game-hue) 70% 90%)",
+      background:
+        "linear-gradient(145deg, hsl(var(--game-hue) 48% 38%), hsl(var(--game-hue) 44% 22%))",
+      boxShadow: "inset 0 0 0 1px hsl(var(--game-hue) 70% 80% / 0.18)",
+      color: "hsl(var(--game-hue) 70% 92%)",
+      letterSpacing: "0",
     },
     "& img": {
       width: "100%",

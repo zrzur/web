@@ -20,7 +20,6 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
-  ControlRow,
   Note,
   Problem,
   Select,
@@ -144,6 +143,17 @@ export function EntryPanel(props: {
   /** What still keeps the register button off: a required answer, the rules */
   const missing = () =>
     registrationMissing(props.tournament, answers(), accepted());
+  /** Why the register button is off, in the form's own order */
+  const why = () => {
+    const unanswered = questions().some(
+      (q) => q.required && !(answers()[q.id] ?? "").trim(),
+    );
+    if (unanswered) return t`Answer the required questions to register.`;
+    if (!solo() && !teamName().trim()) return t`Name your team to register.`;
+    if (props.tournament.rules_acceptance && !accepted())
+      return t`Accept the rules to register.`;
+    return undefined;
+  };
   const register = () =>
     run(
       () =>
@@ -213,7 +223,7 @@ export function EntryPanel(props: {
             </Note>
           }
         >
-          <Show when={questions().length || props.tournament.rules_acceptance}>
+          <Show when={questions().length}>
             <Questions data-testid="entry-questions">
               <For each={questions()}>
                 {(question) => (
@@ -236,30 +246,33 @@ export function EntryPanel(props: {
                   />
                 )}
               </For>
-              <Show when={props.tournament.rules_acceptance}>
-                <Checkbox
-                  checked={accepted()}
-                  onChange={(event) => setAccepted(event.currentTarget.checked)}
-                  data-testid="accept-rules"
-                >
-                  <Trans>I have read the rules and accept them.</Trans>
-                </Checkbox>
-              </Show>
             </Questions>
           </Show>
-          <Show
-            when={solo()}
-            fallback={
-              <ControlRow>
-                <TextField
-                  label={t`Team name`}
-                  value={teamName()}
-                  maxlength={32}
-                  onInput={(event) => setTeamName(event.currentTarget.value)}
-                  data-testid="team-name"
-                />
+          <Show when={!solo()}>
+            <TextField
+              label={t`Team name`}
+              value={teamName()}
+              maxlength={32}
+              onInput={(event) => setTeamName(event.currentTarget.value)}
+              data-testid="team-name"
+            />
+          </Show>
+          {/* the rules come last, right before the button they unlock */}
+          <Show when={props.tournament.rules_acceptance}>
+            <Checkbox
+              checked={accepted()}
+              onChange={(event) => setAccepted(event.currentTarget.checked)}
+              data-testid="accept-rules"
+            >
+              <Trans>I have read the rules and accept them.</Trans>
+            </Checkbox>
+          </Show>
+          <Actions>
+            <Show
+              when={solo()}
+              fallback={
                 <Button
-                  size="xl"
+                  size="sm"
                   variant="filled"
                   isDisabled={pending() || !teamName().trim() || missing()}
                   onPress={() => void register()}
@@ -268,10 +281,8 @@ export function EntryPanel(props: {
                   <Icon name="users-three" size={16} />
                   <Trans>Create team and register</Trans>
                 </Button>
-              </ControlRow>
-            }
-          >
-            <Actions>
+              }
+            >
               <Button
                 size="sm"
                 variant="filled"
@@ -281,11 +292,12 @@ export function EntryPanel(props: {
               >
                 <Trans>Register</Trans>
               </Button>
-              <Note>
-                {t`Registration closes ${labels.when(props.tournament.registration_closes_at)}.`}
-              </Note>
-            </Actions>
-          </Show>
+            </Show>
+            <Note data-testid="register-why">
+              {why() ??
+                t`Registration closes ${labels.when(props.tournament.registration_closes_at)}.`}
+            </Note>
+          </Actions>
           <Show when={props.tournament.eligibility.approval_required}>
             <Note>
               <Trans>An organiser approves each entry.</Trans>
@@ -830,7 +842,9 @@ export function EntryPanel(props: {
                     )
                   }
                 >
-                  {solo() ? t`Withdraw` : t`Withdraw the team`}
+                  {solo()
+                    ? t({ message: "Withdraw", context: "tournament entry" })
+                    : t`Withdraw the team`}
                 </ConfirmButton>
               </Show>
             </Actions>

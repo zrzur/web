@@ -456,43 +456,49 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         data-testid="field-name"
                       />
                     </div>
-                    <GamePicker
-                      name={draft().game}
-                      picked={draft().gameRef}
-                      maxlength={LIMITS.game}
-                      error={shownProblem("game")}
-                      onName={(name) => set("game", name)}
-                      onPick={(game) => set("gameRef", game)}
-                      onBlur={() => touch("game")}
-                      search={(query) => api().searchGames(query)}
-                    />
-                    <Field>
-                      <span>
-                        <Trans>Game picture</Trans>
-                      </span>
-                      <IconRow>
-                        <FileInput
-                          accept="image/*"
-                          file={gamePicture()}
-                          onFiles={pickGamePicture}
-                          label={t`Choose a game picture`}
-                          removeCorner
-                          imageJustify={false}
-                          imageHeight={56}
-                          maxSize={
-                            instance.limits?.()?.file_upload_size_limits?.icons
-                          }
-                          process={cropProcess({
-                            ratio: 1,
-                            ratioLabel: t`Square`,
-                            openModal,
-                            allowModeToggle: false,
-                          })}
-                          required={false}
-                          disabled={uploading()}
-                        />
-                      </IconRow>
-                    </Field>
+                    {/* the game and its picture: one row, the tile at the
+                        field's height (layout spec §1) */}
+                    <GameRow data-span>
+                      <GamePicker
+                        name={draft().game}
+                        picked={draft().gameRef}
+                        maxlength={LIMITS.game}
+                        error={shownProblem("game")}
+                        onName={(name) => set("game", name)}
+                        onPick={(game) => set("gameRef", game)}
+                        onBlur={() => touch("game")}
+                        search={(query) => api().searchGames(query)}
+                      />
+                      <Field data-testid="field-game-picture">
+                        <span>
+                          <Trans>Picture</Trans>
+                        </span>
+                        <IconRow>
+                          <FileInput
+                            accept="image/*"
+                            file={gamePicture()}
+                            onFiles={pickGamePicture}
+                            label={t`Choose a game picture`}
+                            removeCorner
+                            imageJustify={false}
+                            imageRounded={false}
+                            imageHeight={44}
+                            maxSize={
+                              instance.limits?.()?.file_upload_size_limits
+                                ?.icons
+                            }
+                            process={cropProcess({
+                              ratio: 1,
+                              ratioLabel: t`Square`,
+                              openModal,
+                              allowModeToggle: false,
+                            })}
+                            required={false}
+                            disabled={uploading()}
+                          />
+                        </IconRow>
+                      </Field>
+                    </GameRow>
                   </FormGrid>
                 </Box>
 
@@ -1051,7 +1057,11 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         label={t`Maps (one per line)`}
                         value={mapsText()}
                         autosize
-                        min-rows={3}
+                        // grows with the list: four lines at least, fifteen at most
+                        rows={Math.min(
+                          15,
+                          Math.max(4, mapsText().split("\n").length),
+                        )}
                         max-rows={15}
                         disabled={locked()}
                         placeholder={t`e.g. Ascent, Bind, Haven… or characters`}
@@ -1274,6 +1284,14 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 </Show>
 
                 <Bar>
+                  <Show when={!props.editing}>
+                    <Note data-testid="draft-note">
+                      <Trans>
+                        It stays a draft, seen by organisers only, until you
+                        open registration or its opening time comes.
+                      </Trans>
+                    </Note>
+                  </Show>
                   <Button
                     size="sm"
                     variant="text"
@@ -1291,14 +1309,6 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                     {props.editing ? t`Save changes` : t`Create as draft`}
                   </Button>
                 </Bar>
-                <Show when={!props.editing}>
-                  <Note>
-                    <Trans>
-                      It stays a draft, seen by organisers only, until you open
-                      registration or its opening time comes.
-                    </Trans>
-                  </Note>
-                </Show>
               </Stack>
             </form>
           </Show>
@@ -1396,14 +1406,35 @@ const QuestionRow = styled(ControlRow, {
   },
 });
 
+/** A switch row, then what unlocks it: the row keeps the whole width */
 const LockedLine = styled("div", {
-  base: { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "stretch",
+    gap: "8px",
+  },
 });
 
+/** The game field and its 44 px picture tile */
+const GameRow = styled(ControlRow, {
+  base: {
+    _phone: { "& > :not(:first-child)": { flex: "none" } },
+  },
+});
+
+/** The draft note at the start, the buttons at the end */
 const Bar = styled("div", {
   base: {
     display: "flex",
+    alignItems: "center",
     justifyContent: "flex-end",
+    flexWrap: "wrap",
     gap: "8px",
+    "& > p, & > div:first-child": {
+      flex: "1 1 260px",
+      minWidth: 0,
+      margin: 0,
+    },
   },
 });

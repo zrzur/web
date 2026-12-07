@@ -195,6 +195,34 @@ export function useTournamentLabels() {
     );
   };
 
+  /**
+   * From one moment to another, the day said once when it is the same day:
+   * "Mon, Dec 7, 2:44 – 5:43 PM". A date never breaks inside itself; the
+   * line may only break at the dash
+   */
+  const range = (from?: Stamp | null, to?: Stamp | null) => {
+    const a = stampMs(from);
+    const b = stampMs(to);
+    if (Number.isNaN(a) || Number.isNaN(b)) return when(from) || when(to);
+    const format = new Intl.DateTimeFormat(i18n().locale, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+    if (typeof format.formatRangeToParts !== "function")
+      return `${when(from)} – ${when(to)}`;
+    return format
+      .formatRangeToParts(new Date(a), new Date(b))
+      .map((part) =>
+        part.source === "shared" && /[–-]/.test(part.value)
+          ? part.value
+          : part.value.replace(/\s/g, " "),
+      )
+      .join("");
+  };
+
   /** A countdown with the days in words: "7 days 09:50", «7 أيام 09:50» */
   const countdownText = (ms: number) => {
     const { days } = countdown(ms);
@@ -274,6 +302,7 @@ export function useTournamentLabels() {
     problem,
     vetoAction,
     when,
+    range,
     countdown: countdownText,
     zone,
     number,

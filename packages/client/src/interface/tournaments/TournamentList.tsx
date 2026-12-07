@@ -18,8 +18,8 @@ import { useTournamentLabels } from "./labels";
 import { useServerTournaments } from "./live";
 import {
   Body,
+  EmptyState,
   LevelLock,
-  Note,
   Page,
   Problem,
   StatusChip,
@@ -196,29 +196,30 @@ export function TournamentList(props: { server: Server }) {
             <Show
               when={shown().length}
               fallback={
-                <Empty data-testid="tournaments-empty">
-                  <Icon name="trophy" size={24} />
-                  <strong>
-                    {tab() === "upcoming"
+                <EmptyState
+                  data-testid="tournaments-empty"
+                  icon="trophy"
+                  title={
+                    tab() === "upcoming"
                       ? t`No tournaments coming up.`
                       : tab() === "live"
                         ? t`No tournament is being played right now.`
-                        : t`No finished tournaments yet.`}
-                  </strong>
+                        : t`No finished tournaments yet.`
+                  }
+                  hint={
+                    organiser() && tab() === "upcoming" && !atLimit()
+                      ? t`Set one up: registration, check-in, the bracket and the match rooms all run here.`
+                      : undefined
+                  }
+                >
                   <Show
                     when={organiser() && tab() === "upcoming" && !atLimit()}
                   >
-                    <Note>
-                      <Trans>
-                        Set one up: registration, check-in, the bracket and the
-                        match rooms all run here.
-                      </Trans>
-                    </Note>
                     <Button size="sm" variant="tonal" onPress={create}>
                       <Trans>New tournament</Trans>
                     </Button>
                   </Show>
-                </Empty>
+                </EmptyState>
               }
             >
               <Cards data-testid="tournaments-list">
