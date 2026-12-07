@@ -32,7 +32,12 @@ const fake: any = {
   uploadFile: vi.fn(async () => "file1"),
 };
 
-vi.mock("@revolt/client", () => ({ useClient: () => () => fake }));
+const params: Record<string, string> = {};
+vi.mock("@revolt/client", () => ({
+  useClient: () => () => fake,
+  useApi: () => ({ ...fake.api, baseURL: "https://api.test" }),
+  useClientLifecycle: () => ({ isLoggedIn: () => false }),
+}));
 vi.mock("@revolt/instance", () => ({
   useInstance: () => ({
     mediaUrl: "https://media.test",
@@ -45,10 +50,14 @@ vi.mock("@revolt/modal", () => ({
 vi.mock("@revolt/routing", () => ({
   useNavigate: () => navigate,
   useLocation: () => ({ pathname: "/" }),
+  useParams: () => params,
   Navigate: () => null,
 }));
 vi.mock("@revolt/state", () => ({
-  useState: () => ({ appDrawer: () => undefined }),
+  useState: () => ({
+    appDrawer: () => undefined,
+    layout: { setNextPath: () => undefined },
+  }),
 }));
 vi.mock("@revolt/rtc", () => ({
   useVoice: () => ({ channel: () => undefined, connect: vi.fn() }),
@@ -611,6 +620,152 @@ describe("match extras", () => {
     });
     mount(() => <SchedulePanel {...p} />);
     expect($("schedule")).toBeNull();
+  });
+});
+
+/* ---------- substitutes, MVP, the public page ---------- */
+
+describe("substitutes", () => {
+  it("lets the captain swap a substitute in", async () => {
+    const team: any = {
+      _id: "PA",
+      tournament: "T1",
+      name: "Alpha",
+      captain: "me",
+      members: ["me", "u5"],
+      invited: [],
+      substitutes: ["u9"],
+      status: "Registered",
+    };
+    answer = ({ path }) =>
+      path.endsWith("/swap")
+        ? { ...team, members: ["me", "u9"], substitutes: ["u5"] }
+        : undefined;
+    const onChanged = vi.fn();
+    const { EntryPanel } = await import("./EntryPanel");
+    mount(() => (
+      <EntryPanel
+        server={server}
+        tournament={tournament({ team_size: 2, status: "Running" })}
+        participants={[team]}
+        entry={team}
+        now={Date.parse("2026-12-31T19:00:00Z")}
+        name={(id) => id}
+        onChanged={onChanged}
+        onOpenMatch={() => undefined}
+      />
+    ));
+    expect($("substitutes")?.textContent).toContain("Substitutes (1 of 2)");
+    expect($$("substitute")).toHaveLength(1);
+    const swap = () => $("swap-button") as HTMLButtonElement;
+    expect(swap().disabled).toBe(true);
+    ($("swap-out")!.querySelector('[data-value="u5"]') as HTMLElement).click();
+    ($("swap-in")!.querySelector('[data-value="u9"]') as HTMLElement).click();
+    expect(swap().disabled).toBe(false);
+    swap().click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/swap"))).toMatchObject({
+      path: "/servers/S1/tournaments/T1/teams/PA/swap",
+      body: { out: "u5", in: "u9" },
+    });
+    expect(onChanged).toHaveBeenCalled();
+  });
+});
+
+describe("MVP vote", () => {
+  const players = [
+    { ...participants[0], members: ["me"], status: "CheckedIn" },
+    { ...participants[1], members: ["u2"], status: "Eliminated" },
+  ];
+
+  it("lets a player vote for someone else who played", async () => {
+    answer = ({ method, path }) =>
+      path.endsWith("/mvp")
+        ? {
+            counts: method === "post" ? [{ user: "u2", votes: 1 }] : [],
+            mine: method === "post" ? "u2" : null,
+            closes_at: "2027-01-03T18:00:00Z",
+          }
+        : undefined;
+    const { MvpPanel } = await import("./TournamentExtras");
+    mount(() => (
+      <MvpPanel
+        server={server}
+        tournament={tournament({ status: "Finished" })}
+        participants={players}
+        now={Date.parse("2027-01-01T18:00:00Z")}
+        userName={(id) => (id === "u2" ? "Bravo player" : id)}
+      />
+    ));
+    await settle();
+    expect($("mvp-closes")).not.toBeNull();
+    // never yourself
+    expect($$("mvp-vote")).toHaveLength(1);
+    ($$("mvp-vote")[0] as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.method === "post")?.body).toEqual({
+      user: "u2",
+    });
+    expect($("mvp-mine")?.textContent).toContain("Bravo player");
+    expect($("mvp-tally")?.textContent).toContain("Bravo player");
+  });
+
+  it("names the MVP once the vote closed", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/mvp")
+        ? { counts: [], closes_at: "2027-01-03T18:00:00Z", mvp: "u2" }
+        : undefined;
+    const { MvpPanel } = await import("./TournamentExtras");
+    mount(() => (
+      <MvpPanel
+        server={server}
+        tournament={tournament({ status: "Finished", mvp: "u2" })}
+        participants={players}
+        now={Date.parse("2027-01-05T18:00:00Z")}
+        userName={(id) => (id === "u2" ? "Bravo player" : id)}
+      />
+    ));
+    await settle();
+    expect($("mvp-winner")?.textContent).toContain("Bravo player");
+    expect($("mvp-vote")).toBeNull();
+  });
+});
+
+describe("public tournament page", () => {
+  it("shows the bracket with entry names, signed out", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({ status: "Running", champion: null }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "PA", name: "Alpha", status: "CheckedIn" },
+              { _id: "PB", name: "Bravo", status: "CheckedIn" },
+            ],
+            matches: [match({ round: 1, position: 0 })],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("bracket")).not.toBeNull());
+    expect(document.body.textContent).toContain("Chess Club");
+    expect($("bracket")?.textContent).toContain("Alpha");
+    expect($("public-sign-in")).not.toBeNull();
+    expect(
+      ($("public-calendar") as HTMLAnchorElement).getAttribute("href"),
+    ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
+  });
+
+  it("says so when the tournament is not public", async () => {
+    params.id = "nope";
+    answer = () => new Error("NotFound");
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() =>
+      expect($("public-tournament-missing")).not.toBeNull(),
+    );
   });
 });
 

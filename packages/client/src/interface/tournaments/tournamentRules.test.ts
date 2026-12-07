@@ -16,8 +16,11 @@ import {
   listOf,
   mapsOf,
   moveSeed,
+  mvpCandidates,
+  mvpOpen,
   newQuestionId,
   nextSteps,
+  nextWeekly,
   registrationMissing,
   registrationOpen,
   roundWindow,
@@ -439,5 +442,35 @@ describe("league scheduling", () => {
       until: start + 9 * day,
     });
     expect(roundWindow({ ...t, round_days: 0 }, 1)).toBeUndefined();
+  });
+});
+
+describe("editions and the MVP vote", () => {
+  it("runs again on the same weekday and time, after now", () => {
+    const week = 7 * 24 * 60 * 60_000;
+    const start = Date.parse("2026-11-28T18:00:00Z");
+    const now = Date.parse("2026-12-07T12:00:00Z");
+    const next = nextWeekly("2026-11-28T18:00:00Z", now).getTime();
+    expect(next).toBe(start + 2 * week);
+    expect(nextWeekly("2027-01-01T18:00:00Z", now).toISOString()).toBe(
+      "2027-01-01T18:00:00.000Z",
+    );
+  });
+
+  it("lets everyone who played vote, once the final is over", () => {
+    const list = [
+      entry({ _id: "a", members: ["u1", "u2"], status: "CheckedIn" }),
+      entry({ _id: "b", members: ["u3"], status: "Eliminated" }),
+      entry({ _id: "c", members: ["u4"], status: "Withdrawn" }),
+      entry({ _id: "d", members: ["u2"], status: "Registered" }),
+    ];
+    expect(mvpCandidates(list)).toEqual(["u1", "u2", "u3"]);
+    const t = { status: "Finished" as const, mvp: null, mvp_closed: false };
+    const vote = { closes_at: "2026-12-10T00:00:00Z", mvp: null };
+    const now = Date.parse("2026-12-08T00:00:00Z");
+    expect(mvpOpen(t, vote, now)).toBe(true);
+    expect(mvpOpen({ ...t, mvp_closed: true }, vote, now)).toBe(false);
+    expect(mvpOpen(t, vote, Date.parse("2026-12-11T00:00:00Z"))).toBe(false);
+    expect(mvpOpen({ ...t, status: "Running" }, vote, now)).toBe(false);
   });
 });

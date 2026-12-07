@@ -5,7 +5,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { Button, Checkbox, TextField } from "@revolt/ui";
+import { Button, Checkbox, MenuItem, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -19,6 +19,7 @@ import {
   ConfirmButton,
   Note,
   Problem,
+  Select,
   TournamentError,
 } from "./parts";
 import {
@@ -30,6 +31,7 @@ import {
 } from "./tournamentApi";
 import {
   ANSWER_MAX,
+  LIMITS,
   answersOf,
   checkInWindow,
   clock,
@@ -108,6 +110,15 @@ export function EntryPanel(props: {
     props.entry.members.length + props.entry.invited.length <
       props.tournament.team_size;
   const startsIn = () => stampMs(props.tournament.starts_at) - props.now;
+
+  // substitutes: up to 2 per team, swapped in by the captain between matches
+  const subs = () => props.entry?.substitutes ?? [];
+  const subsOpen = () =>
+    !solo() && !["Finished", "Cancelled"].includes(props.tournament.status);
+  const [swapOut, setSwapOut] = createSignal("");
+  const [swapIn, setSwapIn] = createSignal("");
+  const swapOuts = () =>
+    (props.entry?.members ?? []).filter((m) => m !== props.entry?.captain);
 
   const questions = () => props.tournament.questions ?? [];
   /** What still keeps the register button off: a required answer, the rules */
@@ -312,6 +323,154 @@ export function EntryPanel(props: {
                     <Trans>The team gets its place once it is complete.</Trans>
                   </Show>
                 </Note>
+                <Show when={subsOpen() && (subs().length || captain())}>
+                  <Subs data-testid="substitutes">
+                    <span>
+                      {t`Substitutes (${subs().length} of ${LIMITS.substitutes})`}
+                    </span>
+                    <Show
+                      when={subs().length}
+                      fallback={
+                        <Note>
+                          <Trans>
+                            Name up to two substitutes. You can swap one in for
+                            a player between matches.
+                          </Trans>
+                        </Note>
+                      }
+                    >
+                      <ul>
+                        <For each={subs()}>
+                          {(sub) => (
+                            <li data-testid="substitute">
+                              <span dir="auto">{props.name(sub)}</span>
+                              <Show when={captain()}>
+                                <Button
+                                  size="xs"
+                                  variant="text"
+                                  isDisabled={pending()}
+                                  aria-label={t`Remove ${props.name(sub)}`}
+                                  onPress={() =>
+                                    void run(
+                                      () =>
+                                        api().removeSubstitute(
+                                          props.server.id,
+                                          props.tournament._id,
+                                          entry()._id,
+                                          sub,
+                                        ),
+                                      (value) => props.onChanged(value),
+                                    )
+                                  }
+                                >
+                                  <Icon name="x" size={12} />
+                                </Button>
+                              </Show>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
+                    <Show
+                      when={captain() && subs().length < LIMITS.substitutes}
+                    >
+                      <MemberPicker
+                        server={props.server}
+                        label={t`Add a substitute`}
+                        value={[]}
+                        max={1}
+                        exclude={[
+                          ...entry().members,
+                          ...entry().invited,
+                          ...subs(),
+                        ]}
+                        onChange={(ids) => {
+                          const user = ids[0];
+                          if (user)
+                            void run(
+                              () =>
+                                api().addSubstitute(
+                                  props.server.id,
+                                  props.tournament._id,
+                                  entry()._id,
+                                  user,
+                                ),
+                              (value) => props.onChanged(value),
+                            );
+                        }}
+                        testId="substitute-picker"
+                      />
+                    </Show>
+                    <Show
+                      when={captain() && subs().length && swapOuts().length}
+                    >
+                      <Swap data-testid="swap">
+                        <Select
+                          value={swapOut()}
+                          aria-label={t`Player to take out`}
+                          data-testid="swap-out"
+                          onChange={(event) =>
+                            setSwapOut(event.currentTarget.value)
+                          }
+                        >
+                          <MenuItem value="">{t`Player out…`}</MenuItem>
+                          <For each={swapOuts()}>
+                            {(member) => (
+                              <MenuItem value={member}>
+                                {props.name(member)}
+                              </MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <Icon name="arrows-down-up" size={16} />
+                        <Select
+                          value={swapIn()}
+                          aria-label={t`Substitute to bring in`}
+                          data-testid="swap-in"
+                          onChange={(event) =>
+                            setSwapIn(event.currentTarget.value)
+                          }
+                        >
+                          <MenuItem value="">{t`Substitute in…`}</MenuItem>
+                          <For each={subs()}>
+                            {(sub) => (
+                              <MenuItem value={sub}>{props.name(sub)}</MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                        <Button
+                          size="sm"
+                          variant="tonal"
+                          isDisabled={
+                            pending() ||
+                            !swapOuts().includes(swapOut()) ||
+                            !subs().includes(swapIn())
+                          }
+                          data-testid="swap-button"
+                          onPress={() =>
+                            void run(
+                              () =>
+                                api().swap(
+                                  props.server.id,
+                                  props.tournament._id,
+                                  entry()._id,
+                                  swapOut(),
+                                  swapIn(),
+                                ),
+                              (value) => {
+                                setSwapOut("");
+                                setSwapIn("");
+                                props.onChanged(value);
+                              },
+                            )
+                          }
+                        >
+                          <Trans>Swap</Trans>
+                        </Button>
+                      </Swap>
+                    </Show>
+                  </Subs>
+                </Show>
                 <Show when={captain() && teamOpen()}>
                   <MemberPicker
                     server={props.server}
@@ -502,6 +661,32 @@ export function EntryPanel(props: {
     </Box>
   );
 }
+
+const Subs = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    paddingTop: "8px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    "& > span": {
+      fontSize: "12px",
+      fontWeight: 650,
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const Swap = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "8px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& > :not(svg):not(button)": { flex: "1 1 160px", minWidth: 0 },
+  },
+});
 
 const Questions = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },

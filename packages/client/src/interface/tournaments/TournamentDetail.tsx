@@ -47,6 +47,13 @@ import {
   canManageTournaments,
   fileUrl,
 } from "./tournamentApi";
+import {
+  CalendarButton,
+  Editions,
+  MoreFacts,
+  MvpPanel,
+  ShareButton,
+} from "./TournamentExtras";
 import { entryOf, placesTaken } from "./tournamentRules";
 
 type Tab = "bracket" | "matches" | "participants" | "manage" | "log";
@@ -371,6 +378,7 @@ export function TournamentDetail(props: {
                         <dt>{t`Region`}</dt>
                         <dd>{labels.region(value().region)}</dd>
                       </div>
+                      <MoreFacts tournament={value()} />
                       <Show when={value().prize}>
                         <div>
                           <dt>{t`Prize`}</dt>
@@ -378,6 +386,23 @@ export function TournamentDetail(props: {
                         </div>
                       </Show>
                     </Facts>
+                    <HeroActions>
+                      <Show
+                        when={
+                          !["Finished", "Cancelled"].includes(value().status)
+                        }
+                      >
+                        <CalendarButton
+                          server={props.server}
+                          tournament={value()}
+                        />
+                      </Show>
+                      <ShareButton tournament={value()} />
+                      <small data-testid="tournament-zone">
+                        {labels.zone()}
+                      </small>
+                      <Editions server={props.server} tournament={value()} />
+                    </HeroActions>
                     <Show when={value().rules}>
                       <Rules>
                         <button
@@ -428,6 +453,13 @@ export function TournamentDetail(props: {
                     onOpenMatch={openMatch}
                   />
                 </Show>
+                <MvpPanel
+                  server={props.server}
+                  tournament={value()}
+                  participants={participants()}
+                  now={now()}
+                  userName={userName}
+                />
 
                 <Tabs role="tablist" aria-label={t`Tournament`}>
                   <For each={tabs()}>
@@ -605,6 +637,16 @@ const Champion = styled("span", {
     fontSize: "15px",
     fontWeight: 650,
     "--z-icon-color": "var(--z-accent)",
+  },
+});
+
+const HeroActions = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    "& > small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });
 

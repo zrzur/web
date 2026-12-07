@@ -14,7 +14,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
-import { Button, TextField } from "@revolt/ui";
+import { Button, DateTimeField, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -42,7 +42,7 @@ import {
   stampMs,
   tournamentApi,
 } from "./tournamentApi";
-import { moveSeed, nextSteps } from "./tournamentRules";
+import { moveSeed, nextSteps, nextWeekly } from "./tournamentRules";
 
 /** Entries shown per page of the participants list */
 export const PAGE = 50;
@@ -135,6 +135,22 @@ export function OrganiserTools(props: {
   const pendingEntries = () =>
     props.participants.filter((p) => p.status === "Pending");
 
+  // a new edition: same settings, a new start (a week on by default)
+  const over = () =>
+    ["Finished", "Cancelled"].includes(props.tournament.status);
+  const [againAt, setAgainAt] = createSignal(
+    nextWeekly(props.tournament.starts_at, Date.now()),
+  );
+  const runAgain = () =>
+    run(async () => {
+      const copy = await api().clone(
+        props.server.id,
+        props.tournament._id,
+        againAt(),
+      );
+      navigate(`/server/${props.server.id}/tournaments/${copy.tournament._id}`);
+    });
+
   return (
     <Stack data-testid="organiser-tools">
       <Box>
@@ -198,6 +214,59 @@ export function OrganiserTools(props: {
               from the waitlist and draws the bracket.
             </Trans>
           </Note>
+        </Show>
+        <Show when={over()}>
+          <Again data-testid="run-again">
+            <Show
+              when={props.tournament.next_edition}
+              fallback={
+                <>
+                  <Note>
+                    <Trans>
+                      Run it again: a new draft with the same settings, rules
+                      and questions. Entries and results don't carry over.
+                    </Trans>
+                  </Note>
+                  <AgainRow>
+                    <DateTimeField
+                      label={t`The new edition starts`}
+                      value={againAt()}
+                      min={new Date()}
+                      testId="run-again-at"
+                      onChange={setAgainAt}
+                    />
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      isDisabled={pending() || againAt().getTime() < Date.now()}
+                      data-testid="run-again-button"
+                      onPress={() => void runAgain()}
+                    >
+                      <Icon name="arrows-clockwise" size={16} />
+                      <Trans>Run again</Trans>
+                    </Button>
+                  </AgainRow>
+                </>
+              }
+            >
+              {(next) => (
+                <Note>
+                  <Trans>The next edition is already made.</Trans>{" "}
+                  <Button
+                    size="xs"
+                    variant="text"
+                    onPress={() =>
+                      navigate(
+                        `/server/${props.server.id}/tournaments/${next()}`,
+                      )
+                    }
+                  >
+                    <Trans>Open it</Trans>
+                  </Button>
+                </Note>
+              )}
+            </Show>
+          </Again>
         </Show>
       </Box>
 
@@ -538,6 +607,13 @@ export function Participants(props: {
                         .map((member) => props.userName(member))
                         .join(" · ")}
                     </Note>
+                    <Show when={entry.substitutes?.length}>
+                      <Note data-testid="participant-subs">
+                        {t`Substitutes: ${entry
+                          .substitutes!.map((sub) => props.userName(sub))
+                          .join(" · ")}`}
+                      </Note>
+                    </Show>
                   </Show>
                   <Show when={entry.dq_reason}>
                     <Note dir="auto">{entry.dq_reason}</Note>
@@ -790,6 +866,20 @@ const List = styled("ul", {
       color: "var(--z-fg-secondary)",
     },
     "& > li[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+const Again = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
+});
+
+const AgainRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    "& > :first-child": { flex: "1 1 280px" },
   },
 });
 

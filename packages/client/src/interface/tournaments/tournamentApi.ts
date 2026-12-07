@@ -313,6 +313,8 @@ export type ProfileEntry = {
   result?: ParticipantStatus;
   /** Their entry won it */
   champion?: boolean;
+  /** Voted most valuable player of the tournament */
+  mvp?: boolean;
   /** The team's name (team tournaments) */
   team?: string;
   starts_at?: Stamp;
@@ -739,6 +741,7 @@ export function profileOf(answer: unknown): {
       status: t.status,
       result: p.status,
       champion: item.champion === true,
+      mvp: item.mvp === true,
       team: (t.team_size ?? 1) > 1 ? p.name : undefined,
       starts_at: t.starts_at,
       at: t.updated_at,

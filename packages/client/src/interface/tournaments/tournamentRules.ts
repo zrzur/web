@@ -3,7 +3,9 @@ import {
   type BestOf,
   type Match,
   type MatchSlot,
+  type MvpVote,
   type Participant,
+  type Stamp,
   type Tournament,
   type TournamentAnswer,
   type TournamentBody,
@@ -195,6 +197,7 @@ export const LIMITS = {
   vetoMap: 32,
   vetoBans: [0, 6],
   roundDays: [1, 14],
+  substitutes: 2,
 } as const;
 
 /** The server's defaults a new tournament starts from (its settings page) */
@@ -606,4 +609,39 @@ export function roundWindow(
   const from =
     stampMs(t.starts_at) + t.round_days * day * (Math.max(1, round) - 1);
   return { from, until: from + t.round_days * day };
+}
+
+/* ---------- the MVP vote ---------- */
+
+/** Everyone who played (entries that took part to the end or went out) */
+export function mvpCandidates(participants: Participant[]): string[] {
+  const out = new Set<string>();
+  for (const p of participants)
+    if (["Registered", "CheckedIn", "Eliminated"].includes(p.status))
+      for (const member of p.members) out.add(member);
+  return [...out];
+}
+
+/** Whether the vote still takes votes */
+export function mvpOpen(
+  t: Pick<Tournament, "status" | "mvp" | "mvp_closed">,
+  vote: Pick<MvpVote, "closes_at" | "mvp">,
+  now: number,
+): boolean {
+  return (
+    t.status === "Finished" &&
+    !t.mvp_closed &&
+    !t.mvp &&
+    !vote.mvp &&
+    now < stampMs(vote.closes_at)
+  );
+}
+
+/** The same weekday and time as `from`, the first such moment after `now` */
+export function nextWeekly(from: Stamp, now: number): Date {
+  const week = 7 * 24 * 60 * 60_000;
+  let at = stampMs(from);
+  if (Number.isNaN(at)) at = now;
+  if (at <= now) at += Math.ceil((now - at + 1) / week) * week;
+  return new Date(at);
 }

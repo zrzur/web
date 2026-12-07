@@ -56,11 +56,13 @@ export default function ProfileTournaments(props: {
   const result = (entry: ProfileEntry) =>
     entry.champion
       ? t`Champion`
-      : entry.result
-        ? labels.participantStatus(entry.result)
-        : entry.status
-          ? labels.status(entry.status)
-          : undefined;
+      : entry.mvp
+        ? t`MVP`
+        : entry.result
+          ? labels.participantStatus(entry.result)
+          : entry.status
+            ? labels.status(entry.status)
+            : undefined;
 
   return (
     <Show when={trophies().length || entries().length}>
@@ -79,8 +81,12 @@ export default function ProfileTournaments(props: {
                   disabled={!trophy.server}
                   onClick={() => open(trophy)}
                 >
-                  <Icon name="trophy" size={14} />
-                  <span dir="auto">{trophy.name}</span>
+                  <Icon name={trophy.champion ? "trophy" : "star"} size={14} />
+                  <span dir="auto">
+                    {trophy.champion || !trophy.mvp
+                      ? trophy.name
+                      : t`MVP · ${trophy.name}`}
+                  </span>
                 </button>
               )}
             </For>
