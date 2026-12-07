@@ -30,11 +30,8 @@ const Root = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-frame)",
     overflow: "hidden",
-    // the fields in the mobile app's colour: the page's ink with 5 % of the
-    // text colour (dark: #181921 on #0D0E16), the same 9 % hairline (owner,
-    // 2026-12-06: "take the inner colour from the mobile version")
-    "--z-field-bg":
-      "color-mix(in srgb, var(--z-fg-primary) 5%, var(--z-bg-frame))",
+    // the fields as everywhere in the app: a touch darker than the card they
+    // sit in (owner, 2026-12-07: the lighter fields did not belong to the card)
     "--z-field-border":
       "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
   },
@@ -80,6 +77,10 @@ const SkyBand = styled("div", {
     top: 0,
     height: "320px",
     overflow: "hidden",
+    // a low glow of the brand under the flock: raspberry at the centre fading
+    // into the night's indigo, gone before the card's text
+    background:
+      "radial-gradient(55% 90% at 50% 0%, rgb(224 25 95 / 0.14), transparent 70%), radial-gradient(80% 100% at 50% 0%, rgb(84 96 214 / 0.10), transparent 75%)",
     // phones: a plain sign-in page, as in the mobile app
     _phone: { display: "none" },
   },

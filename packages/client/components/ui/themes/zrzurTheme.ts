@@ -29,26 +29,26 @@ export const ZRZUR_UNIFIED_DARK = {
   bgInput: "#0D0E17",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  bgFloating: "#1F2130",
-  floatBorder: "#2E3145",
+  bgFloating: "#171928",
+  floatBorder: "#262A3D",
   // cards inside a dialog (server card, About, Details)
-  floatCard: "#262838",
+  floatCard: "#1A1C2C",
   // card edges, row dividers, menu separators
-  floatDivider: "#33364D",
+  floatDivider: "#242739",
   // menu row hover
-  floatHover: "#2C2F44",
+  floatHover: "#1F2234",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
-  floatLabel: "#8A8FA8",
+  floatLabel: "#9095AE",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
   floatMuted: "#9AA0B8",
   // row icons: 3.8:1 on the cards
   floatIcon: "#7C82A0",
   // server icon fallback tile
-  floatTile: "#2F3248",
+  floatTile: "#22253A",
   // secondary buttons in a dialog
-  floatButton: "#2C2F44",
-  floatButtonHover: "#363A52",
-  floatButtonBorder: "#383C55",
+  floatButton: "#20233A",
+  floatButtonHover: "#292D45",
+  floatButtonBorder: "#2E3249",
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
@@ -94,12 +94,12 @@ export const ZRZUR_UNIFIED_DARK = {
    * The ink ladder above the cards (secondary buttons rest/hover/pressed,
    * strong borders, supporting greys)
    */
-  slate1: "#303348",
-  slate2: "#3B3F58",
-  slate3: "#4A4E6A",
+  slate1: "#20233A",
+  slate2: "#292D45",
+  slate3: "#383C57",
   support: "#5E6280",
   slate5: "#7E8299",
-  borderSoft: "#303348",
+  borderSoft: "#22253A",
   // lighter steps of the raspberry (soft #FAD7E4 from the identity pack)
   accentBright: "#FF7AA8",
   accentLight: "#FAD7E4",
@@ -109,7 +109,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // error as text and icons (coral, 5.4:1 on cards)
   error: "#F27488",
   onError: "#1A0A0E",
-  errorContainer: "#3A1D2A",
+  errorContainer: "#2E1622",
   onErrorContainer: "#FFD9DF",
   // destructive filled buttons: a plain red, white text (4.8:1)
   danger: "#D92D2D",
@@ -807,7 +807,7 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: the voice and account panels were too light; one
     // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? "#20222F"
+      ? "#161826"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
