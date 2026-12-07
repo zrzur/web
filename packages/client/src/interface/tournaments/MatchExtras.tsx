@@ -233,7 +233,8 @@ export function SchedulePanel(props: Props) {
   const labels = useTournamentLabels();
   const { pending, error, run } = useRun(props);
 
-  const window = () => roundWindow(props.tournament, props.match.round);
+  const window = () =>
+    roundWindow(props.tournament, props.match.round, props.match.ready_at);
   const scheduled = () => stampMs(props.match.scheduled_at);
   const proposal = () => props.match.proposal ?? undefined;
   const theirs = () =>
