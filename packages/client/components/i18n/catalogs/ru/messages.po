@@ -44979,3 +44979,22 @@ msgstr "Прямые эфиры Zrzur сейчас заполнены. Попр�
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#: src/interface/applications/labels.tsx
+msgid "{value, plural, =0 {Less than a day} one {# day} other {# days}}"
+msgstr "{value, plural, =0 {Меньше дня} one {# день} few {# дня} many {# дней} other {# дня}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application sent"
+msgid "Sent"
+msgstr "Отправлена"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "Account age"
+msgstr "Возраст аккаунта"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgctxt "application facts"
+msgid "In this server"
+msgstr "На этом сервере"

@@ -12,3 +12,6 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `arrows-in.svg`: "exit full screen", four corners pointing in, drawn to match `arrows-out` (the upstream drawing was a box with an arrow inside a dashed square).
 - `trophy.svg`: a cup with two handles on a short stem and base, for tournaments and the trophies won in them.
 - `bracket.svg`: a knockout bracket, two pairs meeting in a final box, for a tournament's format; the trophy stays for the prize and the champion.
+- `file-pen.svg`: a page with a folded corner, two lines and a pen, for sending an application ("Apply").
+- `inbox-check.svg`: an open tray with a check dropping in, for reviewing applications; the rules channel keeps `clipboard-check`, so the two never share a drawing.
+- `file-clock.svg`: a page with a folded corner and a clock, for "My applications" and where each one stands.
