@@ -46864,3 +46864,11 @@ msgstr "بطولات وفعاليات ومستويات"
 #: components/auth/src/AuthPage.tsx
 msgid "Where your people meet"
 msgstr "حيث يلتقي أصحابك"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close pinned messages"
+msgstr "إغلاق الرسائل المثبّتة"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close threads"
+msgstr "إغلاق الخيوط"

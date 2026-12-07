@@ -9100,6 +9100,10 @@ msgstr "关闭目录"
 msgid "Close conversation with {0}?"
 msgstr "要关闭与 {0} 的对话吗？"
 
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close pinned messages"
+msgstr "关闭置顶消息"
+
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
 msgstr "安静的工单在这么多小时后自动关闭（0 表示关闭此功能）"
@@ -9109,6 +9113,7 @@ msgid "Close room chat"
 msgstr "关闭房间聊天"
 
 #: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/text/TextChannel.tsx
 msgid "Close search"
 msgstr "关闭搜索"
 
@@ -9147,6 +9152,10 @@ msgstr "关闭此工单？"
 
 #: src/interface/channels/text/ThreadBeside.tsx
 msgid "Close thread"
+msgstr "关闭子区"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close threads"
 msgstr "关闭子区"
 
 #: components/modal/modals/CloseTicket.tsx

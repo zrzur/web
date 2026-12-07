@@ -46703,3 +46703,11 @@ msgstr "Turniere, Events und Level"
 #: components/auth/src/AuthPage.tsx
 msgid "Where your people meet"
 msgstr "Wo sich deine Leute treffen"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close pinned messages"
+msgstr "Angepinnte Nachrichten schließen"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close threads"
+msgstr "Threads schließen"

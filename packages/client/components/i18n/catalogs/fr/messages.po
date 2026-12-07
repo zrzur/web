@@ -9100,6 +9100,10 @@ msgstr "Fermer le sommaire"
 msgid "Close conversation with {0}?"
 msgstr "Fermer la conversation avec {0} ?"
 
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close pinned messages"
+msgstr "Fermer les messages épinglés"
+
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
 msgstr "Fermer les tickets inactifs après ce nombre d’heures (0 = désactivé)"
@@ -9109,6 +9113,7 @@ msgid "Close room chat"
 msgstr "Fermer la discussion du salon"
 
 #: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/text/TextChannel.tsx
 msgid "Close search"
 msgstr "Fermer la recherche"
 
@@ -9148,6 +9153,10 @@ msgstr "Fermer ce ticket ?"
 #: src/interface/channels/text/ThreadBeside.tsx
 msgid "Close thread"
 msgstr "Fermer le fil"
+
+#: src/interface/channels/text/TextChannel.tsx
+msgid "Close threads"
+msgstr "Fermer les fils"
 
 #: components/modal/modals/CloseTicket.tsx
 #: src/interface/tickets/TicketAction.tsx

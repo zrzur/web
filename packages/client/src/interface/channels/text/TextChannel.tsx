@@ -10,7 +10,7 @@ import {
   onCleanup,
 } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { cva } from "styled-system/css";
@@ -67,6 +67,7 @@ import {
 import { writeAccess } from "@revolt/app/interface/channels/threadAccess";
 import { MessageComposition } from "./Composition";
 import { isLargeServer } from "./largeServer";
+import { SidePanel } from "../SidePanel";
 import { MemberSidebar } from "./MemberSidebar";
 
 import type { DetailsTab } from "./ChannelDetailsPhone";
@@ -374,16 +375,40 @@ export function TextChannel(props: ChannelPageProps) {
     ),
   );
 
+  const { t } = useLingui();
+
+  // desktop: pins, the list of threads and search results open as a card of
+  // their own beside the conversation, as the voice room's chat and a thread
+  // do (owner, 2026-12-07); the members list stays inside, as it was
+  const besidePanel = () => {
+    if (overlaySidebar()) return undefined;
+    const state = sidebarState().state;
+    return state === "pins" || state === "threads" || state === "search"
+      ? state
+      : undefined;
+  };
+  const closePanel = () => setSidebarState({ state: "default" });
+
+  // desktop: fetch the side panels' code while the channel sits on screen, so
+  // the first click opens them at once (the first part loaded on demand
+  // after the app started could stay empty: pins showed nothing, 2026-12-07)
+  if (!overlaySidebar()) {
+    const early = setTimeout(() => {
+      void TextSearchSidebar.preload();
+      void ThreadsPanel.preload();
+      void ThreadBeside.preload();
+    }, 1500);
+    onCleanup(() => clearTimeout(early));
+  }
+  const split = () => !!threadBeside() || !!besidePanel();
+
   /** Whether this person may write here, when this is a thread */
   const threadBlock = () =>
     props.channel.isThread ? writeAccess(props.channel) : "allowed";
 
   return (
-    <Split
-      beside={!!threadBeside()}
-      data-split-beside={!!threadBeside() ? "" : undefined}
-    >
-      <Column beside={!!threadBeside()}>
+    <Split beside={split()} data-split-beside={split() ? "" : undefined}>
+      <Column beside={split()}>
         {/* phones: the details screen has its own top line (back, search,
           notifications, settings); the channel's line would be a second one */}
         <Show
@@ -543,14 +568,15 @@ export function TextChannel(props: ChannelPageProps) {
             area="panels"
             appear={false}
             when={
-              (!overlaySidebar() &&
+              !besidePanel() &&
+              ((!overlaySidebar() &&
                 !threadBeside() &&
                 state.layout.getSectionState(
                   LAYOUT_SECTIONS.MEMBER_SIDEBAR,
                   true,
                 ) &&
                 canIHasSidebar(props.channel)) ||
-              sidebarState().state !== "default"
+                sidebarState().state !== "default")
             }
           >
             <div
@@ -674,6 +700,67 @@ export function TextChannel(props: ChannelPageProps) {
           </Suspense>
         )}
       </Show>
+      <Switch>
+        <Match when={besidePanel() === "pins"}>
+          <SidePanel
+            data-side-panel="pins"
+            icon="push-pin"
+            title={t`Pinned messages`}
+            closeLabel={t`Close pinned messages`}
+            onClose={closePanel}
+          >
+            <PanelInner>
+              <Suspense>
+                <TextSearchSidebar
+                  channel={props.channel}
+                  query={{ pinned: true, sort: "Latest" }}
+                />
+              </Suspense>
+            </PanelInner>
+          </SidePanel>
+        </Match>
+        <Match when={besidePanel() === "threads"}>
+          <SidePanel
+            data-side-panel="threads"
+            icon="chat-circle"
+            title={t`Threads`}
+            closeLabel={t`Close threads`}
+            onClose={closePanel}
+          >
+            <PanelInner>
+              <Suspense>
+                <ThreadsPanel channel={props.channel} />
+              </Suspense>
+            </PanelInner>
+          </SidePanel>
+        </Match>
+        <Match when={besidePanel() === "search"}>
+          <SidePanel
+            data-side-panel="search"
+            icon="magnifying-glass"
+            title={t`Search results`}
+            closeLabel={t`Close search`}
+            onClose={closePanel}
+          >
+            <PanelInner>
+              <Suspense>
+                <TextSearchSidebar
+                  channel={props.channel}
+                  query={{
+                    query: (sidebarState() as { query: string }).query,
+                  }}
+                  onQuery={(query) =>
+                    setSidebarState({ state: "search", query })
+                  }
+                />
+              </Suspense>
+            </PanelInner>
+          </SidePanel>
+        </Match>
+      </Switch>
+      <Show when={besidePanel()}>
+        <Keybind keybind={KeybindAction.CLOSE_SIDEBAR} onPressed={closePanel} />
+      </Show>
     </Split>
   );
 }
@@ -775,6 +862,14 @@ const sidebar = cva({
       },
       false: {},
     },
+  },
+});
+
+/** Inside a side panel: the panel's own air around the list */
+const PanelInner = styled("div", {
+  base: {
+    paddingInline: "8px",
+    paddingBlock: "8px 16px",
   },
 });
 
