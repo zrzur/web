@@ -370,7 +370,7 @@ const Card = styled("a", {
     color: "inherit",
     textDecoration: "none",
     transition: "background 120ms ease",
-    _hover: { background: "var(--z-bg-raised)" },
+    _hover: { background: "var(--z-box-selected, var(--z-bg-raised))" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

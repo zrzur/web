@@ -417,6 +417,8 @@ const Hero = styled("section", {
     padding: "24px",
     borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
     border: "1px solid var(--z-card-border)",
+    // a box like every other box; a profile theme paints over it (inline)
+    background: "var(--z-box-bg)",
     // the theme's text colour; a profile theme sets it to its own ink. A
     // fixed white vanished on the light theme without a profile colour.
     color: "var(--z-fg-primary)",
@@ -508,11 +510,12 @@ const WayButton = styled("button", {
     "--z-icon-color": "var(--z-icon-neutral)",
     transition: "background-color 120ms ease, border-color 120ms ease",
     _motionReduce: { transition: "none" },
+    // one step above the box (the raised colour is the box's own now)
     _hover: {
-      background: "var(--z-bg-raised)",
+      background: "var(--z-box-selected, var(--z-bg-raised))",
       borderColor: "var(--z-border-strong)",
     },
-    "&:active": { background: "var(--z-nav-selected)" },
+    "&:active": { background: "var(--z-slate-2, var(--z-nav-selected))" },
     "& > span": {
       flexGrow: 1,
       minWidth: 0,

@@ -608,7 +608,7 @@ const Box = styled("a", {
     color: "inherit",
     textDecoration: "none",
     overflow: "hidden",
-    _hover: { background: "var(--z-bg-raised)" },
+    _hover: { background: "var(--z-box-selected, var(--z-bg-raised))" },
     "&:not([href])": { _hover: { background: "var(--z-box-bg)" } },
     // in the list of rounds: in the flow, full width, each side a 44 px row
     "&[data-flow]": {

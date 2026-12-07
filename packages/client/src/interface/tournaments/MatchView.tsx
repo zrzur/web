@@ -1159,7 +1159,7 @@ const Row = styled("button", {
     },
     "& span:nth-of-type(1)": { textAlign: "end" },
     "& b": { fontVariantNumeric: "tabular-nums" },
-    _hover: { background: "var(--z-bg-raised)" },
+    _hover: { background: "var(--z-box-selected, var(--z-bg-raised))" },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

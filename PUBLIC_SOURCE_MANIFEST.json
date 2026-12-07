@@ -2944,8 +2944,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/profile/ReviewQueue.tsx",
-      "sha256": "7ace8e5aa118f7fe9cbc3a39edc594cbfc0aa5339893fa8e183841575c4e2d41",
-      "bytes": 25408,
+      "sha256": "9b59610c7af6d863bd3eaea0e6b64fc85ffc4a5611ca68b802b5617ebb444e16",
+      "bytes": 25431,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38122,8 +38122,8 @@
     },
     {
       "path": "packages/client/src/interface/Home.tsx",
-      "sha256": "ec92771b29863bd46f2fa2d0f423653309d84c79ac333dd987bab7b7aed574a1",
-      "bytes": 23679,
+      "sha256": "d5c0e7a88385c987320b4a5cf67181d1ebcb62cd016a83e000ba706bc7c2f7db",
+      "bytes": 23901,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40144,8 +40144,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/MentionsPanel.tsx",
-      "sha256": "85bd1d28fb84503c138223c73876d81feead3466e94538f1660af540c2bd0a20",
-      "bytes": 22917,
+      "sha256": "15ad96474dedd6a7d9496924ef2e61af352228e4fcca6e6fa8d9a23bdbebeaac",
+      "bytes": 23458,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40414,8 +40414,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Bracket.tsx",
-      "sha256": "d0914eed3c15931a35e7727a6b647f2f7fac7db82c57540eae819ee109612241",
-      "bytes": 22721,
+      "sha256": "2c0cc0775e2dcdc2bb96e8ea2411b40d2d481deedbc479199589040c03a5b26a",
+      "bytes": 22744,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40444,8 +40444,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverCard.tsx",
-      "sha256": "cae1bc669d1a10e2f6e85c45a6999f8bd428162fac061ba89bce3b0176b526af",
-      "bytes": 9645,
+      "sha256": "aead43523c048cb0314bed261603110b4f80f2897fdfb45e2ad4e223cedd8936",
+      "bytes": 9668,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40480,8 +40480,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/MatchView.tsx",
-      "sha256": "cee6b3ffa321a40d9e3762b91577a7c699c0f296e72033b352ec39f3312b1c30",
-      "bytes": 34956,
+      "sha256": "eed22fc7f5cc5ddd0362055d3a307798ec2fdbeeb7154e51412055dfe8beda1e",
+      "bytes": 34979,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40522,8 +40522,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentList.tsx",
-      "sha256": "ab31119c9e7f062c72d815f33aaee5f4ba2b48aaa25c2359eb1f92aab1cc87ca",
-      "bytes": 13704,
+      "sha256": "bd6dfa3b29b00fa898b527f37454e194553e8b9b07f438fcf7bb28f0531f536b",
+      "bytes": 13727,
       "category": "product-source-or-build-manifest"
     },
     {
