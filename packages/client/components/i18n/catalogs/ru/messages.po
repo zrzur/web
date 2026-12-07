@@ -25933,9 +25933,13 @@ msgid "Reconnecting…"
 msgstr "Переподключение…"
 
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
-#: components/app/interface/teams/TeamPage.tsx
 msgid "Record"
 msgstr "Записать"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "Статистика"
 
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Record {MIC_TEST_SECONDS} seconds and hear each noise filter."

@@ -42729,3 +42729,8 @@ msgstr "Du bist jetzt im Team {name}."
 #: components/app/interface/teams/TeamTagSetting.tsx
 msgid "Your teams"
 msgstr "Deine Teams"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "Bilanz"

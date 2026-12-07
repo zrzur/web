@@ -511,9 +511,7 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
       </Box>
 
       <Box data-testid="team-record">
-        <h2>
-          <Trans>Record</Trans>
-        </h2>
+        <h2>{t({ message: "Record", context: "team record" })}</h2>
         <Facts>
           <div>
             <dt>
