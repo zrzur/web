@@ -1,6 +1,7 @@
 import { bracketOf } from "./bracketLayout";
 import {
   type BestOf,
+  type Game,
   type Match,
   type MatchSlot,
   type MvpVote,
@@ -183,7 +184,17 @@ export function withInvitingTeam(
   return [...participants, viewEntry];
 }
 
-/** Teams that invited the viewer and wait for an answer */
+/** The team the viewer stands by for as a substitute, if any */
+export function substituteFor(
+  participants: Participant[],
+  me?: string,
+): Participant | undefined {
+  if (!me) return undefined;
+  return participants.find(
+    (p) => (p.substitutes ?? []).includes(me) && !p.members.includes(me),
+  );
+}
+
 /**
  * Teams that asked you to be one of their substitutes (an answer while
  * the tournament is not over)
@@ -274,6 +285,9 @@ export function keepTimeTogether(parts: Intl.DateTimeFormatPart[]): string {
     .join("");
 }
 
+/** A league has no final: its table decides, so no final best-of */
+export const hasFinal = (format: TournamentFormat) => format !== "RoundRobin";
+
 // ---- the create and edit form ----
 
 /** The form, before it becomes a body */
@@ -281,6 +295,8 @@ export type TournamentDraft = {
   name: string;
   game: string;
   gameIcon?: string;
+  /** The game picked from the catalogue (its name is `game`) */
+  gameRef?: Game;
   format: TournamentFormat;
   teamSize: number;
   maxParticipants: number;
@@ -408,6 +424,7 @@ export function draftFrom(t: Tournament): TournamentDraft {
     name: t.name,
     game: t.game.name,
     gameIcon: typeof t.game.icon === "string" ? t.game.icon : t.game.icon?._id,
+    gameRef: t.game_ref ?? undefined,
     format: t.format,
     teamSize: t.team_size,
     maxParticipants: t.max_participants,
@@ -514,7 +531,10 @@ export function draftProblems(
   if (d.veto) {
     const maps = d.vetoMaps.map((m) => m.trim()).filter(Boolean);
     const unique = new Set(maps.map((m) => m.toLowerCase()));
-    const longest = Math.max(d.bestOf, d.finalBestOf ?? 0);
+    const longest = Math.max(
+      d.bestOf,
+      hasFinal(d.format) ? (d.finalBestOf ?? 0) : 0,
+    );
     if (
       maps.length < LIMITS.vetoMaps[0] ||
       maps.length > LIMITS.vetoMaps[1] ||
@@ -543,6 +563,9 @@ export function bodyOf(d: TournamentDraft): TournamentBody {
     name: d.name.trim(),
     game_name: d.game.trim(),
     ...(d.gameIcon ? { game_icon: d.gameIcon } : {}),
+    ...(d.gameRef
+      ? { game_ref: { id: d.gameRef.id, source: d.gameRef.source } }
+      : {}),
     format: d.format,
     team_size: d.teamSize,
     max_participants: d.maxParticipants,
@@ -552,7 +575,7 @@ export function bodyOf(d: TournamentDraft): TournamentBody {
     checkin_minutes: d.checkinMinutes,
     best_of: {
       default: d.bestOf,
-      ...(d.finalBestOf ? { final: d.finalBestOf } : {}),
+      ...(d.finalBestOf && hasFinal(d.format) ? { final: d.finalBestOf } : {}),
     },
     ...(d.format === "GroupsKnockout"
       ? { groups: { count: d.groupCount, advance: d.groupAdvance } }

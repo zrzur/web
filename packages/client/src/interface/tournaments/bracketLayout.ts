@@ -102,6 +102,19 @@ export type TreeSize = {
   gapY: number;
 };
 
+/** Narrower than this (a phone), a tree that does not fit is a list of rounds */
+export const STACK_BELOW = 640;
+
+/**
+ * Whether a tree `treeWidth` wide is shown round under round instead of
+ * side by side: only on a narrow screen, and only when it would not fit, so
+ * a phone never has to scroll a tree sideways and wider screens keep it.
+ * `available` is 0 before anything was measured (and in tests): a tree.
+ */
+export function stacks(available: number, treeWidth: number) {
+  return available > 0 && available < STACK_BELOW && treeWidth > available;
+}
+
 export const TREE_SIZE: TreeSize = {
   card: 208,
   height: 64,

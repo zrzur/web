@@ -475,3 +475,15 @@ div[class*="virtual-container-"] > div {
   text-align: start;
   unicode-bidi: plaintext;
 }
+
+/* The browser's number spin arrows ignore the theme (white boxes on a dark
+   field): never shown. Steppers come from NumberStepper. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

@@ -8,7 +8,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
 import { Button, FloatingSelect } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { TOP_LEVEL, levelRequired } from "./serverSettings";
 import type { TournamentStatus } from "./tournamentApi";
@@ -126,6 +126,10 @@ export function ConfirmButton(props: {
   disabled?: boolean;
   danger?: boolean;
   testId?: string;
+  /** "xl" beside form fields (layout spec section 1) */
+  size?: "sm" | "xl";
+  /** Outlined in red until it asks (the danger zone, spec section 7) */
+  outline?: boolean;
 }) {
   const { t } = useLingui();
   const [armed, setArmed] = createSignal(false);
@@ -133,8 +137,15 @@ export function ConfirmButton(props: {
   onCleanup(() => clearTimeout(timer));
   return (
     <Button
-      size="sm"
-      variant={armed() || props.danger ? "_error" : "tonal"}
+      size={props.size ?? "sm"}
+      variant={
+        armed() || (props.danger && !props.outline)
+          ? "_error"
+          : props.outline
+            ? "outlined"
+            : "tonal"
+      }
+      data-danger-outline={props.outline && !armed() ? "" : undefined}
       isDisabled={props.disabled}
       data-testid={props.testId}
       data-armed={armed() ? "" : undefined}
@@ -160,7 +171,11 @@ export function ConfirmButton(props: {
 /** The status as a small chip; live gets the live dot */
 export function StatusChip(props: { status: TournamentStatus; label: string }) {
   return (
-    <Chip data-status={props.status} data-testid="tournament-status">
+    <Chip
+      data-status={props.status}
+      data-dot=""
+      data-testid="tournament-status"
+    >
       <Show when={props.status === "Running"}>
         <LiveDot aria-hidden="true" />
       </Show>
@@ -169,28 +184,68 @@ export function StatusChip(props: { status: TournamentStatus; label: string }) {
   );
 }
 
+/**
+ * A status label. Chips are outlined and never filled, with a dot of the
+ * state's colour, so they never read as buttons (filled, tonal or plain)
+ */
 export const Chip = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
     flex: "none",
-    minHeight: "24px",
+    minHeight: "22px",
     paddingInline: "8px",
     borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
     fontSize: "12px",
     fontWeight: 600,
     lineHeight: "16px",
     whiteSpace: "nowrap",
-    background: "var(--z-bg-input)",
+    background: "transparent",
     color: "var(--z-fg-secondary)",
+    cursor: "default",
+    userSelect: "none",
+    "--chip-dot": "var(--z-fg-muted)",
+    // a dot for chips that ask for one (data-dot), except the live one
+    "&[data-dot]:not([data-status=Running])::before": {
+      content: '""',
+      width: "6px",
+      height: "6px",
+      flex: "none",
+      borderRadius: "999px",
+      background: "var(--chip-dot)",
+    },
     "&[data-status=Registration], &[data-status=CheckIn]": {
       color: "var(--z-fg-primary)",
+      "--chip-dot": "var(--z-accent)",
     },
     "&[data-status=Running]": { color: "var(--z-fg-primary)" },
-    "&[data-status=Cancelled]": { color: "var(--z-fg-muted)" },
-    "&[data-tone=warning]": { color: "var(--z-warning, var(--z-fg-primary))" },
-    "&[data-tone=danger]": { color: "var(--md-sys-color-error)" },
+    "&[data-status=Finished]": { "--chip-dot": "var(--z-fg-secondary)" },
+    // cancelled reads as the danger tone it is (layout spec §6)
+    "&[data-status=Cancelled]": {
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      borderColor: "color-mix(in srgb, var(--z-danger) 45%, transparent)",
+      "--chip-dot": "var(--z-danger)",
+    },
+    "&[data-tone=success]": {
+      color: "var(--z-fg-primary)",
+      "--chip-dot": "var(--z-status-success, var(--z-accent))",
+    },
+    "&[data-tone=warning]": {
+      color: "var(--z-warning, var(--z-fg-primary))",
+      "--chip-dot": "var(--z-warning)",
+    },
+    "&[data-tone=danger]": {
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      "--chip-dot": "var(--z-danger)",
+    },
+    "&[data-tone=quiet]": { color: "var(--z-fg-muted)" },
+    "&[data-tone=champion]": {
+      color: "var(--z-premium, var(--z-fg-primary))",
+      borderColor: "currentColor",
+      "--z-icon-color": "currentColor",
+    },
   },
 });
 
@@ -214,6 +269,12 @@ export const Page = styled("div", {
     height: "100%",
     background: "var(--z-bg-chat)",
     color: "var(--z-fg-primary)",
+    // red text and edge, nothing filled, until it asks (spec section 7)
+    "& button[data-danger-outline]": {
+      color: "var(--z-danger)",
+      borderColor: "color-mix(in srgb, var(--z-danger) 55%, transparent)",
+      "--z-icon-color": "var(--z-danger)",
+    },
   },
 });
 
@@ -286,7 +347,7 @@ export const Box = styled("section", {
     gap: "12px",
     minWidth: 0,
     padding: "16px",
-    borderRadius: "var(--z-box-radius)",
+    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
     border: "var(--z-box-border)",
     background: "var(--z-box-bg)",
     "& > h2, & > header h2": {
@@ -372,6 +433,62 @@ export const Facts = styled("dl", {
       color: "var(--z-fg-primary)",
       overflowWrap: "anywhere",
     },
+    // the reader's time zone, under the date it belongs to
+    "& dd > small": {
+      display: "block",
+      fontSize: "12px",
+      color: "var(--z-fg-muted)",
+    },
+    // a second part of the value (the final's format): a line of its own
+    "& dd > small[data-line]": {
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+    },
+  },
+});
+
+/**
+ * Sub-filters inside a tab (who is registered, waitlisted…): segmented
+ * chips, so they never read as the page's tabs (layout spec §7). Shown only
+ * when there is more than one choice. Buttons are radios (`aria-checked`).
+ */
+export const SubFilters = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "8px",
+    "& > button": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      minHeight: "32px",
+      paddingInline: "12px",
+      borderRadius: "999px",
+      border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      font: "inherit",
+      fontSize: "13px",
+      fontWeight: 600,
+      cursor: "pointer",
+      "& small": {
+        fontSize: "12px",
+        color: "var(--z-fg-muted)",
+        fontVariantNumeric: "tabular-nums",
+      },
+      "@media (hover: hover)": {
+        _hover: { background: "var(--z-nav-hover)" },
+      },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus, var(--z-accent))",
+        outlineOffset: "2px",
+      },
+      "&[aria-checked=true]": {
+        background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+        borderColor: "color-mix(in srgb, var(--z-accent) 50%, transparent)",
+        color: "var(--z-fg-primary)",
+      },
+    },
   },
 });
 
@@ -451,9 +568,13 @@ export const Tabs = styled("div", {
         color: "var(--z-fg-primary)",
       },
       _focusVisible: { outline: "2px solid var(--z-focus)" },
+      // the chosen tab: full colour and an accent line under it, as on
+      // Discover's tabs; one look for every tab strip in tournaments
       "&[aria-selected=true]": {
-        background: "var(--z-nav-active)",
+        background: "transparent",
         color: "var(--z-fg-primary)",
+        borderRadius: "8px 8px 0 0",
+        boxShadow: "inset 0 -2px 0 var(--z-accent)",
       },
       _phone: { minHeight: "40px" },
     },
@@ -470,66 +591,148 @@ export function Select(props: {
   "aria-label"?: string;
 }) {
   return (
-    <FloatingSelect
-      value={String(props.value)}
-      disabled={props.disabled}
-      aria-label={props["aria-label"]}
-      data-testid={props["data-testid"]}
-      onChange={(event) => props.onChange(event)}
-    >
-      {props.children}
-    </FloatingSelect>
+    <SelectHeight>
+      <FloatingSelect
+        value={String(props.value)}
+        disabled={props.disabled}
+        aria-label={props["aria-label"]}
+        data-testid={props["data-testid"]}
+        onChange={(event) => props.onChange(event)}
+      >
+        {props.children}
+      </FloatingSelect>
+    </SelectHeight>
   );
 }
+
+/**
+ * The one empty state (layout spec §8): a muted icon, one bold line saying
+ * what is missing, one line on what happens next, at most one action
+ */
+export function EmptyState(props: {
+  icon: IconName;
+  title: string;
+  hint?: string;
+  children?: JSX.Element;
+  dashed?: boolean;
+  role?: "alert" | "status";
+  "data-testid"?: string;
+}) {
+  return (
+    <EmptyBox
+      role={props.role}
+      data-dashed={props.dashed ? "" : undefined}
+      data-testid={props["data-testid"]}
+    >
+      <Icon name={props.icon} size={24} />
+      <strong>{props.title}</strong>
+      <Show when={props.hint}>
+        <span>{props.hint}</span>
+      </Show>
+      {props.children}
+    </EmptyBox>
+  );
+}
+
+const EmptyBox = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    textAlign: "center",
+    gap: "8px",
+    padding: "32px 16px",
+    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "13px",
+    lineHeight: "20px",
+    "--z-icon-color": "var(--z-fg-muted)",
+    "& strong": {
+      fontSize: "15px",
+      fontWeight: 650,
+      color: "var(--z-fg-primary)",
+    },
+    "&[data-dashed]": {
+      background: "transparent",
+      border: "1px dashed var(--z-border-strong)",
+    },
+  },
+});
+
+/** A select as tall as a text field, with the field's corners (§1) */
+export const SelectHeight = styled("div", {
+  base: {
+    display: "contents",
+    "& button[aria-haspopup]": {
+      minHeight: "var(--z-control-xl, 44px)",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      paddingInline: "14px 12px",
+      // the value reads as a value, not as the field's label over it
+      fontWeight: 400,
+    },
+  },
+});
+
+/**
+ * Controls side by side (tournaments-layout.md §1): one height, bottoms in
+ * line, the first one takes the room. A button here is `size="xl"`, the
+ * fields' height. Helper and error text go after the row, never inside it.
+ */
+export const ControlRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    minWidth: 0,
+    "& > :first-child": { flex: "1 1 240px", minWidth: 0 },
+    "& > :not(:first-child)": { flex: "none" },
+    _phone: { "& > :not(:first-child)": { flex: "1 1 auto" } },
+  },
+});
 
 /** A label over a field */
 export const Field = styled("label", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "6px",
+    gap: "8px",
     minWidth: 0,
     fontSize: "13px",
     fontWeight: 600,
+    lineHeight: "20px",
     color: "var(--z-fg-secondary)",
     "& small": {
       fontSize: "12px",
       fontWeight: 400,
+      lineHeight: "16px",
       color: "var(--z-fg-muted)",
     },
     "& [data-problem]": {
       fontSize: "12px",
       fontWeight: 500,
-      color: "var(--md-sys-color-error)",
+      color: "var(--z-danger, var(--md-sys-color-error))",
+    },
+    // a choice that stands for a field: the field's width and 44 px (§1)
+    "&[data-wide] > [role=radiogroup]": { display: "flex" },
+    "&[data-wide] > [role=radiogroup] > button": {
+      flex: "1 1 0",
+      minWidth: 0,
+      height: "38px",
     },
   },
 });
 
-/** A plain number field, for scores and counts */
-export const NumberInput = styled("input", {
-  base: {
-    width: "100%",
-    minHeight: "40px",
-    paddingInline: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    border: "1px solid var(--z-border-strong)",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-primary)",
-    font: "inherit",
-    fontSize: "14px",
-    fontVariantNumeric: "tabular-nums",
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "1px",
-    },
-    "&[aria-invalid=true]": { borderColor: "var(--md-sys-color-error)" },
-  },
-});
-
-/** Two-column form rows that fall to one column on phones */
+/**
+ * Two-column form rows that fall to one column on phones. Fields start at
+ * the same top, so their controls line up when their labels do (§1).
+ */
 export const FormGrid = styled("div", {
   base: {
     display: "grid",
+    alignItems: "start",
     gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: "16px",
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },

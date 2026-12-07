@@ -23,8 +23,10 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
+import { ChampionTile, finalOf } from "./ChampionTile";
+import { GameArt, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
-import { Box, Facts, Note, StatusChip } from "./parts";
+import { Box, EmptyState, Facts, Note, StatusChip } from "./parts";
 import {
   type Participant,
   type PublicTournament,
@@ -118,13 +120,20 @@ export function PublicTournamentPage() {
   const name = (id?: string | null) =>
     id ? (names().get(id) ?? t`Unknown entry`) : t`To be decided`;
   const tournament = () => loaded()?.tournament;
-  const icon = () =>
-    fileUrl(instance.mediaUrl, loaded()?.server_icon, "icons") ??
-    fileUrl(instance.mediaUrl, tournament()?.game.icon, "icons");
+  /** The server's own icon; without one, the game's art */
+  const icon = () => fileUrl(instance.mediaUrl, loaded()?.server_icon, "icons");
   const calendar = () =>
     tournament() &&
     !["Finished", "Cancelled"].includes(tournament()!.status) &&
     `${api.baseURL}${publicCalendarPath(tournament()!._id)}`;
+
+  /** The calendar file, fetched as a download like the app's button does */
+  function download(href: string, title: string) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = `${title}.ics`;
+    link.click();
+  }
 
   /** After signing in the app comes back to this page */
   function signIn() {
@@ -136,77 +145,81 @@ export function PublicTournamentPage() {
     <Shell data-testid="public-tournament">
       <Switch>
         <Match when={data.error && !last()}>
-          <Empty data-testid="public-tournament-missing">
-            <Icon name="trophy" size={32} />
-            <h1>
-              <Trans>This tournament can't be shown</Trans>
-            </h1>
-            <Note>
-              <Trans>
-                It may have been removed, or it is only for the members of its
-                server.
-              </Trans>
-            </Note>
+          <EmptyState
+            data-testid="public-tournament-missing"
+            icon="trophy"
+            title={t`This tournament can't be shown`}
+            hint={t`It may have been removed, or it is only for the members of its server.`}
+          >
             <Button size="sm" variant="tonal" onPress={() => void refetch()}>
               <Trans>Try again</Trans>
             </Button>
-          </Empty>
+          </EmptyState>
         </Match>
         <Match when={loaded()}>
           {(value) => (
             <>
               <Hero>
-                <Logo aria-hidden="true">
-                  <Show
-                    when={icon()}
-                    fallback={<Icon name="trophy" size={24} />}
-                  >
-                    {(src) => <img src={src()} alt="" />}
-                  </Show>
-                </Logo>
+                <GameArt
+                  tournament={value().tournament}
+                  size={72}
+                  radius="14px"
+                />
                 <div>
-                  <Server dir="auto">{value().server_name}</Server>
-                  <h1 dir="auto">{value().tournament.name}</h1>
+                  <Server>
+                    <Show when={icon()}>
+                      {(src) => (
+                        <Logo aria-hidden="true">
+                          <img src={src()} alt="" />
+                        </Logo>
+                      )}
+                    </Show>
+                    <bdi>{value().server_name}</bdi>
+                  </Server>
+                  <h1>
+                    <bdi>{value().tournament.name}</bdi>
+                  </h1>
                   <Line>
                     <StatusChip
                       status={value().tournament.status}
                       label={labels.status(value().tournament.status)}
                     />
-                    <span dir="auto">{value().tournament.game.name}</span>
+                    <span dir="auto">{gameName(value().tournament)}</span>
                   </Line>
                 </div>
               </Hero>
 
               <Show when={value().tournament.champion}>
                 {(id) => (
-                  <Champion data-testid="public-champion">
-                    <Icon name="trophy" size={16} />
-                    <Trans>
-                      Champion: <bdi>{name(id())}</bdi>
-                    </Trans>
-                  </Champion>
+                  <ChampionTile
+                    data-testid="public-champion"
+                    name={name(id())}
+                    final={finalOf(value().tournament, value().matches, name)}
+                    prize={value().tournament.prize}
+                  />
                 )}
               </Show>
 
               <Box>
-                <Facts>
-                  <div>
-                    <dt>{t`Format`}</dt>
-                    <dd>{labels.format(value().tournament.format)}</dd>
-                  </div>
+                <PublicFacts>
                   <div>
                     <dt>{t`Starts`}</dt>
-                    <dd>{labels.when(value().tournament.starts_at, true)}</dd>
+                    <dd>
+                      {labels.when(value().tournament.starts_at, true)}
+                      <small>{labels.zone()}</small>
+                    </dd>
                   </div>
                   <div>
                     <dt>{t`Registration`}</dt>
                     <dd>
-                      {labels.when(value().tournament.registration_opens_at)} –{" "}
-                      {labels.when(value().tournament.registration_closes_at)}
+                      {labels.range(
+                        value().tournament.registration_opens_at,
+                        value().tournament.registration_closes_at,
+                      )}
                     </dd>
                   </div>
                   <div>
-                    <dt>{t`Entries`}</dt>
+                    <dt>{t`Places`}</dt>
                     <dd data-testid="public-places">
                       {t`${labels.number(taken(value()))} of ${labels.number(value().tournament.max_participants)}`}
                       <Show when={waiting(value())}>
@@ -217,6 +230,22 @@ export function PublicTournamentPage() {
                         })}
                       </Show>
                     </dd>
+                  </div>
+                  <div>
+                    <dt>{t`Format`}</dt>
+                    <dd>{labels.format(value().tournament.format)}</dd>
+                  </div>
+                  <div>
+                    <dt>{t`Entries`}</dt>
+                    <dd>
+                      {value().tournament.team_size > 1
+                        ? t`Teams of ${value().tournament.team_size}`
+                        : t`Solo`}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t`Matches`}</dt>
+                    <dd>{t`Best of ${value().tournament.best_of.default}`}</dd>
                   </div>
                   <div>
                     <dt>{t`Region`}</dt>
@@ -231,22 +260,24 @@ export function PublicTournamentPage() {
                       </dd>
                     </div>
                   </Show>
-                </Facts>
-                <Line>
-                  <Show when={calendar()}>
-                    {(href) => (
-                      <CalendarLink
-                        href={href()}
-                        download={`${value().tournament.name}.ics`}
+                </PublicFacts>
+                <Show when={calendar()}>
+                  {(href) => (
+                    <Line data-calendar={href()}>
+                      <Button
+                        size="sm"
+                        variant="tonal"
                         data-testid="public-calendar"
+                        onPress={() =>
+                          download(href(), value().tournament.name)
+                        }
                       >
                         <Icon name="calendar" size={16} />
                         <Trans>Add to calendar</Trans>
-                      </CalendarLink>
-                    )}
-                  </Show>
-                  <small>{labels.zone()}</small>
-                </Line>
+                      </Button>
+                    </Line>
+                  )}
+                </Show>
               </Box>
 
               {/* an archived tournament (proposal 0007) kept its standings,
@@ -269,13 +300,18 @@ export function PublicTournamentPage() {
               >
                 <Box>
                   <h2>
-                    <Trans>Bracket</Trans>
+                    {value().tournament.format === "RoundRobin"
+                      ? t`Standings`
+                      : t`Bracket`}
                   </h2>
                   <Bracket
                     tournament={value().tournament}
                     matches={value().matches}
                     standings={value().standings}
                     name={name}
+                    seedOf={(id) =>
+                      value().entries.find((e) => e._id === id)?.seed
+                    }
                   />
                 </Box>
               </Show>
@@ -329,10 +365,12 @@ const Shell = styled("main", {
     maxWidth: "1100px",
     minHeight: "100dvh",
     marginInline: "auto",
-    padding: "32px 16px",
+    padding: "32px 16px 64px",
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-chat)",
-    _phone: { padding: "16px 12px" },
+    _phone: {
+      padding: "16px 12px calc(96px + var(--z-safe-bottom, 0px))",
+    },
   },
 });
 
@@ -359,23 +397,26 @@ const Hero = styled("header", {
   },
 });
 
+/** The server's own icon, by its name */
 const Logo = styled("span", {
   base: {
     flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "56px",
-    height: "56px",
-    borderRadius: "14px",
+    width: "20px",
+    height: "20px",
+    borderRadius: "6px",
     overflow: "hidden",
-    background: "var(--z-bg-input)",
-    "--z-icon-color": "var(--z-fg-secondary)",
     "& img": { width: "100%", height: "100%", objectFit: "cover" },
   },
 });
 
 const Server = styled("span", {
-  base: { fontSize: "13px", color: "var(--z-fg-secondary)" },
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "13px",
+    color: "var(--z-fg-secondary)",
+  },
 });
 
 const Line = styled("div", {
@@ -389,39 +430,6 @@ const Line = styled("div", {
   },
 });
 
-const Champion = styled("p", {
-  base: {
-    margin: 0,
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    fontSize: "15px",
-    fontWeight: 650,
-    "--z-icon-color": "var(--z-accent)",
-  },
-});
-
-const CalendarLink = styled("a", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    minHeight: "32px",
-    paddingInline: "12px",
-    borderRadius: "999px",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-primary)",
-    fontSize: "13px",
-    fontWeight: 600,
-    textDecoration: "none",
-    _hover: { background: "var(--z-nav-hover)" },
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "2px",
-    },
-  },
-});
-
 const Row = styled("div", {
   base: {
     display: "flex",
@@ -432,16 +440,10 @@ const Row = styled("div", {
   },
 });
 
-const Empty = styled("div", {
+/** The app's facts grid: four columns, two on a phone, as in the app */
+const PublicFacts = styled(Facts, {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: "8px",
-    margin: "auto",
-    textAlign: "center",
-    maxWidth: "420px",
-    "--z-icon-color": "var(--z-fg-muted)",
-    "& h1": { margin: 0, fontSize: "20px", fontWeight: 700 },
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    _phone: { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" },
   },
 });

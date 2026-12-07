@@ -1,7 +1,15 @@
-import { For, Index, Show, createMemo } from "solid-js";
+import {
+  For,
+  Index,
+  Show,
+  createMemo,
+  createSignal,
+  onCleanup,
+  onMount,
+} from "solid-js";
 
 import { plural } from "@lingui/core/macro";
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import {
@@ -10,9 +18,10 @@ import {
   layoutTree,
   roundName,
   sections,
+  stacks,
 } from "./bracketLayout";
 import { useTournamentLabels } from "./labels";
-import { Note } from "./parts";
+import { EmptyState, Note } from "./parts";
 import { participantsOf, signed, standings } from "./standings";
 import type { Match, ServerStanding, Tournament } from "./tournamentApi";
 
@@ -21,7 +30,9 @@ import type { Match, ServerStanding, Tournament } from "./tournamentApi";
  * (single elimination, the winners' and losers' brackets, the grand final,
  * the knockout of groups → knockout), league parts as a table. In Arabic
  * the tree reads from the right: cards sit at `inset-inline-start` and the
- * connector layer is mirrored with them.
+ * connector layer is mirrored with them. On a phone a tree too wide for
+ * the screen is shown round under round instead (`stacks`), each round
+ * under its own heading, so nothing has to be scrolled sideways.
  */
 export function Bracket(props: {
   tournament: Tournament;
@@ -31,10 +42,13 @@ export function Bracket(props: {
   name: (participant?: string | null) => string;
   /** The viewer's own entry, marked wherever it plays */
   mine?: string;
+  /** An entry's seed, shown beside its name in the tree */
+  seedOf?: (participant: string) => number | null | undefined;
   /** Without these the bracket only shows (the public page) */
   hrefOf?: (match: Match) => string;
   onOpen?: (match: Match) => void;
 }) {
+  const { t } = useLingui();
   const parts = createMemo(() => sections(props.matches));
   // Keyed by the part's key (a string), so an update re-renders the cards in
   // place instead of remounting each tree (which reset its scroll position)
@@ -49,9 +63,20 @@ export function Bracket(props: {
     <Show
       when={parts().length}
       fallback={
-        <Note data-testid="bracket-empty">
-          <Trans>The bracket is drawn when the tournament starts.</Trans>
-        </Note>
+        <EmptyState
+          data-testid="bracket-empty"
+          icon={props.tournament.status === "Cancelled" ? "x-circle" : "trophy"}
+          title={
+            props.tournament.status === "Cancelled"
+              ? t`Cancelled before the bracket was drawn.`
+              : t`No bracket yet`
+          }
+          hint={
+            props.tournament.status === "Cancelled"
+              ? undefined
+              : t`The bracket is drawn when the tournament starts.`
+          }
+        />
       }
     >
       <Parts data-testid="bracket">
@@ -89,69 +114,138 @@ function Tree(props: PartProps) {
   );
   const columns = () => props.section.rounds.length;
   const head = 28;
+  const headOf = (column: number) =>
+    props.section.part.kind === "GrandFinal"
+      ? labels.part(props.section.part)
+      : props.section.part.kind === "Losers"
+        ? labels.round({ kind: "round", number: column + 1 })
+        : labels.round(roundName(column, columns()));
+
+  // the room the part has decides between the tree and the list of rounds
+  let part!: HTMLElement;
+  let scroller: HTMLDivElement | undefined;
+  const [room, setRoom] = createSignal(0);
+  const stacked = createMemo(() => stacks(room(), layout().width));
+
+  // fades at the edges say there is more of the tree to scroll to
+  const [edges, setEdges] = createSignal({ start: false, end: false });
+  function measure() {
+    setRoom(part.clientWidth);
+    if (!scroller?.isConnected) return;
+    const more = scroller.scrollWidth - scroller.clientWidth;
+    // scrollLeft runs negative in right-to-left
+    const done = Math.abs(scroller.scrollLeft);
+    setEdges({ start: more > 1 && done > 1, end: more > 1 && done < more - 1 });
+  }
+  onMount(() => {
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(measure);
+    watch.observe(part);
+    onCleanup(() => watch.disconnect());
+  });
 
   return (
-    <Part data-testid={`bracket-part-${props.section.key}`}>
-      <h3>{labels.part(props.section.part)}</h3>
-      <Scroller tabIndex={0} aria-label={labels.part(props.section.part)}>
-        <Canvas
-          style={{
-            width: `${layout().width}px`,
-            height: `${layout().height + head}px`,
-          }}
-        >
-          <For each={props.section.rounds}>
-            {(_, column) => (
-              <RoundHead
-                style={{
-                  "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
-                  width: `${TREE_SIZE.card}px`,
-                }}
-              >
-                {props.section.part.kind === "GrandFinal"
-                  ? labels.part(props.section.part)
-                  : props.section.part.kind === "Losers"
-                    ? labels.round({ kind: "round", number: column() + 1 })
-                    : labels.round(roundName(column(), columns()))}
-              </RoundHead>
-            )}
-          </For>
-          <Lines
-            width={layout().width}
-            height={layout().height}
-            style={{ top: `${head}px` }}
-            aria-hidden="true"
-          >
-            <For each={layout().edges}>
-              {(edge) => (
-                <path
-                  d={edge.d}
-                  data-done={
-                    statusOf().get(edge.from) === "Done" ? "" : undefined
-                  }
-                />
+    <Part ref={part} data-testid={`bracket-part-${props.section.key}`}>
+      <Show
+        when={
+          props.tournament.format !== "SingleElimination" ||
+          props.section.part.kind !== "Winners"
+        }
+      >
+        <h3>{labels.part(props.section.part)}</h3>
+      </Show>
+      <Show
+        when={!stacked()}
+        fallback={
+          <Rounds data-testid="bracket-rounds">
+            <For each={props.section.rounds}>
+              {(round, column) => (
+                <Round>
+                  <h4>{headOf(column())}</h4>
+                  <For each={round}>
+                    {(match) => (
+                      <MatchBox
+                        match={match}
+                        name={props.name}
+                        mine={props.mine}
+                        seedOf={props.seedOf}
+                        href={props.hrefOf?.(match)}
+                        onOpen={props.onOpen}
+                        flow
+                      />
+                    )}
+                  </For>
+                </Round>
               )}
             </For>
-          </Lines>
-          <Index each={layout().nodes}>
-            {(node) => (
-              <MatchBox
-                match={node().match}
-                name={props.name}
-                mine={props.mine}
-                href={props.hrefOf?.(node().match)}
-                onOpen={props.onOpen}
-                style={{
-                  "inset-inline-start": `${node().x}px`,
-                  top: `${node().y + head}px`,
-                  width: `${TREE_SIZE.card}px`,
-                  height: `${TREE_SIZE.height}px`,
-                }}
-              />
-            )}
-          </Index>
-        </Canvas>
-      </Scroller>
+          </Rounds>
+        }
+      >
+        <Scroller
+          ref={scroller}
+          tabIndex={0}
+          aria-label={labels.part(props.section.part)}
+          data-more-start={edges().start ? "" : undefined}
+          data-more-end={edges().end ? "" : undefined}
+          onScroll={measure}
+        >
+          <Canvas
+            style={{
+              width: `${layout().width}px`,
+              height: `${layout().height + head}px`,
+            }}
+          >
+            <For each={props.section.rounds}>
+              {(_, column) => (
+                <RoundHead
+                  style={{
+                    "inset-inline-start": `${column() * (TREE_SIZE.card + TREE_SIZE.gapX)}px`,
+                    width: `${TREE_SIZE.card}px`,
+                  }}
+                >
+                  {headOf(column())}
+                </RoundHead>
+              )}
+            </For>
+            <Lines
+              width={layout().width}
+              height={layout().height}
+              style={{ top: `${head}px` }}
+              aria-hidden="true"
+            >
+              <For each={layout().edges}>
+                {(edge) => (
+                  <path
+                    d={edge.d}
+                    data-done={
+                      statusOf().get(edge.from) === "Done" ? "" : undefined
+                    }
+                  />
+                )}
+              </For>
+            </Lines>
+            <Index each={layout().nodes}>
+              {(node) => (
+                <MatchBox
+                  match={node().match}
+                  name={props.name}
+                  mine={props.mine}
+                  seedOf={props.seedOf}
+                  href={props.hrefOf?.(node().match)}
+                  onOpen={props.onOpen}
+                  style={{
+                    "inset-inline-start": `${node().x}px`,
+                    top: `${node().y + head}px`,
+                    width: `${TREE_SIZE.card}px`,
+                    height: `${TREE_SIZE.height}px`,
+                  }}
+                />
+              )}
+            </Index>
+          </Canvas>
+        </Scroller>
+      </Show>
     </Part>
   );
 }
@@ -161,9 +255,13 @@ function MatchBox(props: {
   match: Match;
   name: (participant?: string | null) => string;
   mine?: string;
+  seedOf?: (participant: string) => number | null | undefined;
   href?: string;
   onOpen?: (match: Match) => void;
-  style: Record<string, string>;
+  /** Placed by the tree; without it the card runs in the list of rounds */
+  style?: Record<string, string>;
+  /** In the list of rounds (phones): full width, rows tall enough to tap */
+  flow?: boolean;
 }) {
   const { t } = useLingui();
   const labels = useTournamentLabels();
@@ -185,12 +283,14 @@ function MatchBox(props: {
       won: !!result && !!id && result.winner === id,
       lost: !!result && !!id && result.winner !== id,
       mine: !!id && id === props.mine,
+      seed: id ? (props.seedOf?.(id) ?? undefined) : undefined,
     };
   };
   return (
     <Box
       href={props.href}
       style={props.style}
+      data-flow={props.flow ? "" : undefined}
       data-status={props.match.status}
       data-testid="bracket-match"
       aria-label={t`${side("a").name} against ${side("b").name}: ${labels.matchStatus(props.match.status)}`}
@@ -208,7 +308,12 @@ function MatchBox(props: {
             data-mine={side(slot).mine ? "" : undefined}
             data-empty={side(slot).id ? undefined : ""}
           >
-            <span dir="auto">{side(slot).name}</span>
+            <Show when={side(slot).seed}>
+              {(seed) => <Seed title={t`Seed ${seed()}`}>{seed()}</Seed>}
+            </Show>
+            <span>
+              <bdi>{side(slot).name}</bdi>
+            </span>
             <Show when={side(slot).score !== undefined}>
               <b>{side(slot).score}</b>
             </Show>
@@ -270,21 +375,38 @@ function Table(props: PartProps) {
         <Standings data-testid="standings">
           <thead>
             <tr>
-              <th scope="col">#</th>
-              <th scope="col">{t`Participant`}</th>
-              <th scope="col" title={t`Played`}>
+              <th scope="col" data-rank="">
+                #
+              </th>
+              <th scope="col" data-name="">
+                {t`Participant`}
+              </th>
+              <th
+                scope="col"
+                title={t({ message: "Played", context: "standings" })}
+              >
                 {t({ message: "P", context: "standings: played" })}
               </th>
-              <th scope="col" title={t`Won`}>
+              <th
+                scope="col"
+                title={t({ message: "Won", context: "standings" })}
+              >
                 {t({ message: "W", context: "standings: won" })}
               </th>
-              <th scope="col" title={t`Lost`}>
+              <th
+                scope="col"
+                title={t({ message: "Lost", context: "standings" })}
+              >
                 {t({ message: "L", context: "standings: lost" })}
               </th>
               <th scope="col" title={t`Score difference`}>
                 {t({ message: "+/−", context: "standings: difference" })}
               </th>
-              <th scope="col">{t`Form`}</th>
+              <Show when={done()}>
+                <th scope="col">
+                  {t({ message: "Form", context: "standings: recent results" })}
+                </th>
+              </Show>
             </tr>
           </thead>
           <tbody>
@@ -304,25 +426,27 @@ function Table(props: PartProps) {
                   >
                     {row.rank}
                   </td>
-                  <th scope="row" dir="auto">
-                    {props.name(row.participant)}
+                  <th scope="row">
+                    <bdi>{props.name(row.participant)}</bdi>
                   </th>
                   <td>{row.played}</td>
                   <td>{row.won}</td>
                   <td>{row.lost}</td>
                   <td>{signed(row.diff)}</td>
-                  <td>
-                    <Form>
-                      <For each={row.form.slice(-5)}>
-                        {(result) => (
-                          <i
-                            data-result={result}
-                            title={result === "W" ? t`Won` : t`Lost`}
-                          />
-                        )}
-                      </For>
-                    </Form>
-                  </td>
+                  <Show when={done()}>
+                    <td>
+                      <Form>
+                        <For each={row.form.slice(-5)}>
+                          {(result) => (
+                            <i
+                              data-result={result}
+                              title={result === "W" ? t`Won` : t`Lost`}
+                            />
+                          )}
+                        </For>
+                      </Form>
+                    </td>
+                  </Show>
                 </tr>
               )}
             </For>
@@ -335,9 +459,11 @@ function Table(props: PartProps) {
         </Note>
       </Show>
       <Show when={participantsOf(matches()).length === 0}>
-        <Note>
-          <Trans>The groups are drawn when the tournament starts.</Trans>
-        </Note>
+        <EmptyState
+          icon="list-numbers"
+          title={t`No table yet`}
+          hint={t`The groups are drawn when the tournament starts.`}
+        />
       </Show>
     </Part>
   );
@@ -369,15 +495,54 @@ const Part = styled("section", {
   },
 });
 
+const fade = "32px";
+
 const Scroller = styled("div", {
   base: {
     overflowX: "auto",
     overflowY: "hidden",
     paddingBlockEnd: "8px",
     borderRadius: "var(--z-box-radius)",
+    scrollbarWidth: "thin",
+    // a fade on each side the tree goes on past; the mask uses physical
+    // sides, so in right-to-left "start" is the right edge
+    "--fade-left": "0px",
+    "--fade-right": "0px",
+    "&[data-more-start]": { "--fade-left": fade },
+    "&[data-more-end]": { "--fade-right": fade },
+    _rtl: {
+      "&[data-more-start]": { "--fade-left": "0px", "--fade-right": fade },
+      "&[data-more-end]": { "--fade-right": "0px", "--fade-left": fade },
+      "&[data-more-start][data-more-end]": {
+        "--fade-left": fade,
+        "--fade-right": fade,
+      },
+    },
+    maskImage:
+      "linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%)",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
+    },
+  },
+});
+
+/** The rounds of a tree one under the other (phones) */
+const Rounds = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "16px" },
+});
+
+const Round = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    // the tree's round label (RoundHead), as a heading of its own
+    "& > h4": {
+      margin: 0,
+      fontSize: "12px",
+      fontWeight: 650,
+      color: "var(--z-fg-muted)",
     },
   },
 });
@@ -400,6 +565,18 @@ const RoundHead = styled("span", {
   },
 });
 
+const Seed = styled("small", {
+  base: {
+    flex: "none",
+    minWidth: "14px",
+    fontSize: "11px",
+    fontWeight: 600,
+    textAlign: "center",
+    color: "var(--z-fg-muted)",
+    fontVariantNumeric: "tabular-nums",
+  },
+});
+
 const Lines = styled("svg", {
   base: {
     position: "absolute",
@@ -413,7 +590,8 @@ const Lines = styled("svg", {
       stroke: "var(--z-border-strong)",
       strokeWidth: 1.5,
     },
-    "& path[data-done]": { stroke: "var(--z-fg-muted)" },
+    // the way a winner went on is drawn brighter
+    "& path[data-done]": { stroke: "var(--z-fg-secondary)" },
   },
 });
 
@@ -424,13 +602,19 @@ const Box = styled("a", {
     flexDirection: "column",
     justifyContent: "center",
     borderRadius: "var(--z-radius-sm, 8px)",
-    border: "var(--z-box-border)",
+    // a plain edge on every screen (the box token drops it on phones)
+    border: "1px solid var(--z-border-subtle)",
     background: "var(--z-box-bg)",
     color: "inherit",
     textDecoration: "none",
     overflow: "hidden",
     _hover: { background: "var(--z-bg-raised)" },
     "&:not([href])": { _hover: { background: "var(--z-box-bg)" } },
+    // in the list of rounds: in the flow, full width, each side a 44 px row
+    "&[data-flow]": {
+      position: "relative",
+      "& > span": { flex: "none", minHeight: "44px" },
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
@@ -458,12 +642,25 @@ const SideRow = styled("span", {
     "& span": {
       flex: 1,
       minWidth: 0,
+      textAlign: "start",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
     },
-    "& b": { fontVariantNumeric: "tabular-nums", fontWeight: 650 },
-    "&[data-won]": { color: "var(--z-fg-primary)", fontWeight: 650 },
+    "& b": {
+      flex: "none",
+      minWidth: "20px",
+      textAlign: "end",
+      fontVariantNumeric: "tabular-nums",
+      fontWeight: 500,
+    },
+    // the winner: a brighter row, bold name and score; nothing filled
+    "&[data-won]": {
+      color: "var(--z-fg-primary)",
+      fontWeight: 650,
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      "& b": { fontWeight: 700 },
+    },
     "&[data-lost]": { color: "var(--z-fg-muted)" },
     "&[data-empty]": { fontStyle: "italic", color: "var(--z-fg-muted)" },
     "&[data-mine]": { boxShadow: "inset 3px 0 0 var(--z-accent)" },
@@ -496,6 +693,9 @@ const Standings = styled("table", {
       fontWeight: 650,
       color: "var(--z-fg-muted)",
     },
+    // the place: a fixed narrow column; the name: start-aligned, header too
+    "& [data-rank], & tbody td:first-child": { width: "40px" },
+    "& thead th[data-name]": { textAlign: "start" },
     "& tbody th": {
       textAlign: "start",
       fontWeight: 600,

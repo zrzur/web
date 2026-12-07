@@ -6,7 +6,6 @@ import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { useInstance } from "@revolt/instance";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Button, Header } from "@revolt/ui";
@@ -14,12 +13,13 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { HeaderIcon } from "../common/CommonHeader";
 
+import { GameArt, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { useServerTournaments } from "./live";
 import {
   Body,
+  EmptyState,
   LevelLock,
-  Note,
   Page,
   Problem,
   StatusChip,
@@ -32,7 +32,6 @@ import { TOP_LEVEL, serverPerks } from "./serverSettings";
 import {
   type Tournament,
   canManageTournaments,
-  fileUrl,
   stampMs,
 } from "./tournamentApi";
 import { type ListKind, listOf } from "./tournamentRules";
@@ -197,29 +196,30 @@ export function TournamentList(props: { server: Server }) {
             <Show
               when={shown().length}
               fallback={
-                <Empty data-testid="tournaments-empty">
-                  <Icon name="trophy" size={24} />
-                  <strong>
-                    {tab() === "upcoming"
+                <EmptyState
+                  data-testid="tournaments-empty"
+                  icon="trophy"
+                  title={
+                    tab() === "upcoming"
                       ? t`No tournaments coming up.`
                       : tab() === "live"
                         ? t`No tournament is being played right now.`
-                        : t`No finished tournaments yet.`}
-                  </strong>
+                        : t`No finished tournaments yet.`
+                  }
+                  hint={
+                    organiser() && tab() === "upcoming" && !atLimit()
+                      ? t`Set one up: registration, check-in, the bracket and the match rooms all run here.`
+                      : undefined
+                  }
+                >
                   <Show
                     when={organiser() && tab() === "upcoming" && !atLimit()}
                   >
-                    <Note>
-                      <Trans>
-                        Set one up: registration, check-in, the bracket and the
-                        match rooms all run here.
-                      </Trans>
-                    </Note>
                     <Button size="sm" variant="tonal" onPress={create}>
                       <Trans>New tournament</Trans>
                     </Button>
                   </Show>
-                </Empty>
+                </EmptyState>
               }
             >
               <Cards data-testid="tournaments-list">
@@ -262,10 +262,7 @@ export function TournamentCard(props: {
 }) {
   const { t } = useLingui();
   const navigate = useNavigate();
-  const instance = useInstance();
   const labels = useTournamentLabels();
-  const icon = () =>
-    fileUrl(instance.mediaUrl, props.tournament.game.icon, "icons");
   const places = () => {
     const taken = props.tournament.participant_count;
     const max = props.tournament.max_participants;
@@ -285,23 +282,18 @@ export function TournamentCard(props: {
         navigate(props.href);
       }}
     >
-      <GameMark aria-hidden="true">
-        <Show
-          when={icon()}
-          fallback={<Icon name="game-controller" size={24} />}
-        >
-          <img src={icon()} alt="" loading="lazy" />
-        </Show>
-      </GameMark>
+      <GameArt tournament={props.tournament} size={56} radius="12px" />
       <CardText>
         <CardTop>
-          <Game dir="auto">{props.tournament.game.name}</Game>
+          <Game dir="auto">{gameName(props.tournament)}</Game>
           <StatusChip
             status={props.tournament.status}
             label={labels.status(props.tournament.status)}
           />
         </CardTop>
-        <CardName dir="auto">{props.tournament.name}</CardName>
+        <CardName>
+          <bdi>{props.tournament.name}</bdi>
+        </CardName>
         <CardFacts>
           <span>
             <Icon name="calendar" size={14} />
@@ -384,21 +376,6 @@ const Card = styled("a", {
       outlineOffset: "2px",
     },
     "&[data-status=Cancelled]": { opacity: 0.7 },
-  },
-});
-
-const GameMark = styled("span", {
-  base: {
-    flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "48px",
-    height: "48px",
-    borderRadius: "12px",
-    overflow: "hidden",
-    background: "var(--z-bg-input)",
-    "--z-icon-color": "var(--z-fg-secondary)",
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
   },
 });
 

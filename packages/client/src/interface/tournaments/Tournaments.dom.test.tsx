@@ -172,6 +172,35 @@ vi.mock("@revolt/ui", () => {
         {props.children}
       </button>
     ),
+    NumberStepper: (props: any) => (
+      <label>
+        {props.label}
+        <input
+          role="spinbutton"
+          data-testid={props["data-testid"]}
+          value={props.value ?? ""}
+          onInput={(e) => {
+            const text = e.currentTarget.value;
+            props.onChange?.(text === "" ? undefined : Number(text));
+          }}
+        />
+      </label>
+    ),
+    Segmented: (props: any) => (
+      <div role="radiogroup" aria-label={props["aria-label"]}>
+        {props.options.map((option: any) => (
+          <button
+            type="button"
+            role="radio"
+            data-value={option.value}
+            aria-checked={option.value === props.value}
+            onClick={() => props.onChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    ),
   };
 });
 
@@ -472,6 +501,97 @@ describe("game picture", () => {
     } finally {
       URL.createObjectURL = created;
     }
+  });
+});
+
+describe("game catalogue", () => {
+  const rocket = {
+    id: "igdb:11198",
+    name: "Rocket League",
+    cover: "https://media.test/proxy?url=cover",
+    source: "Igdb",
+  };
+
+  it("offers catalogue games while typing and keeps the one picked", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1"
+        ? { tournaments: { enabled: true } }
+        : path.startsWith("/games/search")
+          ? [rocket]
+          : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await vi.waitFor(() => expect($("field-game")).not.toBeNull());
+    type($("field-game"), "rock");
+    await vi.waitFor(() => expect($("game-result")).not.toBeNull());
+    expect(calls.find((c) => c.path.startsWith("/games/search"))?.path).toBe(
+      "/games/search?q=rock&limit=8",
+    );
+    ($("game-result") as HTMLElement).click();
+    await settle();
+    expect(($("field-game") as HTMLInputElement).value).toBe("Rocket League");
+    expect($("game-picked")?.textContent).toContain("Rocket League");
+    // typing another name lets go of the catalogue game
+    type($("field-game"), "Rocket League 2");
+    await settle();
+    expect($("game-picked")).toBeNull();
+  });
+
+  it("keeps the name alone when the catalogue is off", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1"
+        ? { tournaments: { enabled: true } }
+        : path.startsWith("/games/search")
+          ? Object.assign(new Error("off"), {
+              type: "GameCatalogueUnavailable",
+            })
+          : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await vi.waitFor(() => expect($("field-game")).not.toBeNull());
+    type($("field-game"), "Chess");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await settle();
+    expect($("game-result")).toBeNull();
+    expect(($("field-game") as HTMLInputElement).value).toBe("Chess");
+  });
+
+  it("shows the catalogue's art, else the game's initials, never a generic icon", async () => {
+    const { TournamentCard } = await import("./TournamentList");
+    mount(() => (
+      <div>
+        <TournamentCard
+          tournament={tournament({ game_ref: rocket })}
+          href="/t/1"
+        />
+        <TournamentCard
+          tournament={tournament({ game: { name: "Rocket League" } })}
+          href="/t/2"
+        />
+      </div>
+    ));
+    const [art, initials] = $$("game-art");
+    expect(art.querySelector("img")?.getAttribute("src")).toBe(rocket.cover);
+    expect(initials.querySelector("img")).toBeNull();
+    expect(initials.textContent).toBe("RL");
+    expect(initials.hasAttribute("data-initials")).toBe(true);
+  });
+
+  it("makes initials from letters, in any script", async () => {
+    const { gameInitials, gameHue } = await import("./GameArt");
+    expect(gameInitials("Rocket League")).toBe("RL");
+    expect(gameInitials("Chess")).toBe("CH");
+    expect(gameInitials("EA SPORTS FC 26")).toBe("ES");
+    expect(gameInitials("كرة القدم")).toBe("كا");
+    expect(gameInitials("  ")).toBe("?");
+    expect(gameHue("Valorant")).toBe(gameHue(" valorant "));
+    // the short names players use, and only curated hues
+    expect(gameInitials("League of Legends")).toBe("LoL");
+    expect(gameInitials("Counter-Strike 2")).toBe("CS2");
+    expect(gameInitials("Valorant")).toBe("VAL");
+    const { GAME_HUES } = await import("./GameArt");
+    for (const game of ["Chess", "Some Indie Game", "لعبة"])
+      expect(GAME_HUES).toContain(gameHue(game));
   });
 });
 
@@ -1156,7 +1276,10 @@ describe("public tournament page", () => {
     expect($("bracket")?.textContent).toContain("Alpha");
     expect($("public-sign-in")).not.toBeNull();
     expect(
-      ($("public-calendar") as HTMLAnchorElement).getAttribute("href"),
+      // one Button like the app's; it downloads the address it carries
+      $("public-calendar")
+        ?.closest("[data-calendar]")
+        ?.getAttribute("data-calendar"),
     ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
   });
 
@@ -1301,7 +1424,7 @@ describe("tournament log", () => {
     const text = $("tournament-log")!.textContent!;
     expect(text).toContain("the start moved back");
     expect(text).toContain("Sam joined as a substitute");
-    expect(text).toContain("today's on-air time is used up");
+    expect(text).toContain("today's commentary time is used up");
     expect(text).not.toContain("time_limit");
     ($("log-more") as HTMLElement).click();
     await vi.waitFor(() =>
@@ -1361,6 +1484,51 @@ describe("bracket", () => {
     expect(document.querySelectorAll("svg path").length).toBe(2);
     expect(document.body.textContent).toContain("Alpha");
     expect(document.body.textContent).toContain("Final");
+  });
+
+  it("lists the rounds one under the other on a phone", async () => {
+    // jsdom has no layout: a phone-wide part, and an observer that measures once
+    const width = vi
+      .spyOn(Element.prototype, "clientWidth", "get")
+      .mockReturnValue(327);
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(private run: () => void) {}
+        observe() {
+          this.run();
+        }
+        disconnect() {}
+      },
+    );
+    try {
+      const list = [
+        match({ _id: "s1", round: 1, position: 0, a: "PA", b: "PB" }),
+        match({ _id: "s2", round: 1, position: 1, a: null, b: null }),
+        match({ _id: "f", round: 2, position: 0, a: null, b: null }),
+      ];
+      const { Bracket } = await import("./Bracket");
+      mount(() => (
+        <Bracket
+          tournament={tournament({ status: "Running" })}
+          matches={list}
+          name={(id) => participants.find((p) => p._id === id)?.name ?? ""}
+        />
+      ));
+      const rounds = document.querySelectorAll(
+        "[data-testid=bracket-rounds] > section",
+      );
+      expect(rounds.length).toBe(2);
+      expect(rounds[0].querySelector("h4")?.textContent).toBe("Semi-finals");
+      expect(rounds[0].querySelectorAll("[data-flow]").length).toBe(2);
+      expect(rounds[1].querySelector("h4")?.textContent).toBe("Final");
+      expect(rounds[1].querySelectorAll("[data-flow]").length).toBe(1);
+      // no sideways tree, no connectors
+      expect(document.querySelectorAll("svg path").length).toBe(0);
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("shows a league as a table", async () => {

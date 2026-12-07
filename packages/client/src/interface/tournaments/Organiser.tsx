@@ -26,10 +26,12 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
+  ControlRow,
+  EmptyState,
   LimitHint,
   Note,
   Problem,
-  Tabs,
+  SubFilters,
   TournamentError,
   moveWithArrows,
 } from "./parts";
@@ -233,14 +235,18 @@ export function OrganiserTools(props: {
           </Trans>
         </Note>
         <Actions>
-          <For each={steps()}>
+          <For each={steps().filter((to) => to !== "cancel")}>
             {(to) => (
               <Show
-                when={to === "cancel" || to === "start" || to === "finish"}
+                when={to === "start" || to === "finish"}
                 fallback={
                   <Button
                     size="sm"
-                    variant="filled"
+                    variant={
+                      steps().filter((s) => s !== "cancel")[0] === to
+                        ? "filled"
+                        : "tonal"
+                    }
                     isDisabled={pending()}
                     data-testid={`step-${to}`}
                     onPress={() => void step(to)}
@@ -250,7 +256,6 @@ export function OrganiserTools(props: {
                 }
               >
                 <ConfirmButton
-                  danger={to === "cancel"}
                   disabled={pending()}
                   testId={`step-${to}`}
                   onConfirm={() => step(to)}
@@ -281,7 +286,7 @@ export function OrganiserTools(props: {
                       and questions. Entries and results don't carry over.
                     </Trans>
                   </Note>
-                  <AgainRow>
+                  <ControlRow>
                     <DateTimeField
                       label={t`The new edition starts`}
                       value={againAt()}
@@ -290,7 +295,7 @@ export function OrganiserTools(props: {
                       onChange={setAgainAt}
                     />
                     <Button
-                      size="sm"
+                      size="xl"
                       variant="filled"
                       isDisabled={pending() || againAt().getTime() < Date.now()}
                       data-testid="run-again-button"
@@ -299,7 +304,7 @@ export function OrganiserTools(props: {
                       <Icon name="arrows-clockwise" size={16} />
                       <Trans>Run again</Trans>
                     </Button>
-                  </AgainRow>
+                  </ControlRow>
                 </>
               }
             >
@@ -536,6 +541,31 @@ export function OrganiserTools(props: {
           {feedback("seeding")}
         </Box>
       </Show>
+
+      {/* what can't be undone, apart from the steps (spec section 7) */}
+      <Show when={steps().includes("cancel")}>
+        <DangerZone data-testid="danger-zone">
+          <h2>
+            <Trans>Danger zone</Trans>
+          </h2>
+          <Note>
+            <Trans>
+              Cancelling ends the tournament for everyone. It can't be undone.
+            </Trans>
+          </Note>
+          <div>
+            <ConfirmButton
+              danger
+              outline
+              disabled={pending()}
+              testId="step-cancel"
+              onConfirm={() => step("cancel")}
+            >
+              {stepLabel("cancel")}
+            </ConfirmButton>
+          </div>
+        </DangerZone>
+      </Show>
     </Stack>
   );
 }
@@ -607,55 +637,58 @@ export function Participants(props: {
 
   return (
     <Stack data-testid="participants">
-      <Tabs
-        role="tablist"
-        aria-label={t`Which entries`}
-        onKeyDown={moveWithArrows}
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={filter() === "all"}
-          aria-controls="participants-panel"
-          tabIndex={filter() === "all" ? 0 : -1}
-          onClick={() => {
-            setFilter("all");
-            setShown(PAGE);
-          }}
+      <Show when={statuses.filter((status) => count(status)).length > 1}>
+        <SubFilters
+          role="radiogroup"
+          aria-label={t`Which entries`}
+          onKeyDown={moveWithArrows}
         >
-          {t`All`} <small>{labels.number(props.participants.length)}</small>
-        </button>
-        <For each={statuses.filter((status) => count(status))}>
-          {(status) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter() === status}
-              aria-controls="participants-panel"
-              tabIndex={filter() === status ? 0 : -1}
-              data-testid={`participants-${status}`}
-              onClick={() => {
-                setFilter(status);
-                setShown(PAGE);
-              }}
-            >
-              {labels.participantStatus(status)}{" "}
-              <small>{labels.number(count(status))}</small>
-            </button>
-          )}
-        </For>
-      </Tabs>
-      <div
-        role="tabpanel"
-        id="participants-panel"
-        style={{ display: "contents" }}
-      >
+          <button
+            type="button"
+            role="radio"
+            aria-checked={filter() === "all"}
+            tabIndex={filter() === "all" ? 0 : -1}
+            onClick={() => {
+              setFilter("all");
+              setShown(PAGE);
+            }}
+          >
+            {t`All`} <small>{labels.number(props.participants.length)}</small>
+          </button>
+          <For each={statuses.filter((status) => count(status))}>
+            {(status) => (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={filter() === status}
+                tabIndex={filter() === status ? 0 : -1}
+                data-testid={`participants-${status}`}
+                onClick={() => {
+                  setFilter(status);
+                  setShown(PAGE);
+                }}
+              >
+                {labels.participantStatus(status)}{" "}
+                <small>{labels.number(count(status))}</small>
+              </button>
+            )}
+          </For>
+        </SubFilters>
+      </Show>
+      <div id="participants-panel" style={{ display: "contents" }}>
         <Show
           when={list().length}
           fallback={
-            <Note data-testid="participants-empty">
-              <Trans>Nobody here yet.</Trans>
-            </Note>
+            <EmptyState
+              data-testid="participants-empty"
+              icon="users"
+              title={t`Nobody here yet.`}
+              hint={
+                props.tournament.status === "Registration"
+                  ? t`Entries show here as players register.`
+                  : undefined
+              }
+            />
           }
         >
           <List>
@@ -694,7 +727,12 @@ export function Participants(props: {
                       />
                     </Show>
                   </span>
-                  <Chip>{labels.participantStatus(entry.status)}</Chip>
+                  <Chip
+                    data-dot=""
+                    data-tone={labels.entryStatus(entry, props.tournament).tone}
+                  >
+                    {labels.entryStatus(entry, props.tournament).label}
+                  </Chip>
                   <Show
                     when={
                       props.canRule &&
@@ -706,6 +744,7 @@ export function Participants(props: {
                     <Button
                       size="xs"
                       variant="text"
+                      data-danger-outline=""
                       data-testid="disqualify-open"
                       onPress={() =>
                         setDq(dq() === entry._id ? undefined : entry._id)
@@ -727,6 +766,7 @@ export function Participants(props: {
                       />
                       <ConfirmButton
                         danger
+                        size="xl"
                         disabled={pending() || !reason().trim()}
                         testId="disqualify-confirm"
                         onConfirm={() => disqualify(entry)}
@@ -861,7 +901,7 @@ export function TournamentLog(props: {
     if (entry.action === "Commentary") {
       if (entry.reason === "open") return t`opened the commentary room`;
       if (entry.reason === "time_limit")
-        return t`closed the commentary room: today's on-air time is used up`;
+        return t`closed the commentary room: today's commentary time is used up`;
       if (!entry.target) return t`changed the commentary`;
     }
     return (
@@ -954,9 +994,11 @@ export function TournamentLog(props: {
         <Show
           when={log()!.length}
           fallback={
-            <Note>
-              <Trans>Nothing has been decided yet.</Trans>
-            </Note>
+            <EmptyState
+              icon="list-checks"
+              title={t`Nothing has been decided yet.`}
+              hint={t`Steps, rulings and disqualifications are written here.`}
+            />
           }
         >
           <LogList>
@@ -1041,18 +1083,16 @@ const List = styled("ul", {
   },
 });
 
-const Again = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "8px" },
+/** The danger zone at the end of Manage: a red edge, nothing filled */
+const DangerZone = styled(Box, {
+  base: {
+    borderColor:
+      "color-mix(in srgb, var(--z-danger) 40%, var(--z-border-subtle))",
+  },
 });
 
-const AgainRow = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    flexWrap: "wrap",
-    gap: "8px 12px",
-    "& > :first-child": { flex: "1 1 280px" },
-  },
+const Again = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
 
 const Answers = styled("dl", {
@@ -1073,15 +1113,9 @@ const Answers = styled("dl", {
   },
 });
 
-const DqForm = styled("div", {
-  base: {
-    flexBasis: "100%",
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "8px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 240px" },
-  },
+/** The reason and its button: a ControlRow across the whole entry row */
+const DqForm = styled(ControlRow, {
+  base: { flexBasis: "100%" },
 });
 
 const Seeds = styled("ol", {

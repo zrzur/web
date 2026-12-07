@@ -4,14 +4,15 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+// the module itself: the discover index pulls in the whole Discover app
+import { Hero } from "@revolt/app/interface/discover/Hero";
 import { useClient } from "@revolt/client";
 import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { CommentaryBadge } from "./Commentary";
-import { Cards, Empty, Skeleton, TournamentCard } from "./TournamentList";
+import { DiscoverCard } from "./DiscoverCard";
 import { useTournamentLabels } from "./labels";
-import { TournamentError } from "./parts";
+import { EmptyState, SelectHeight, TournamentError } from "./parts";
 import {
   type DiscoverSummary,
   type Tournament,
@@ -126,22 +127,27 @@ export function DiscoverTournaments() {
   const rest = () => items().filter((item) => !item.featured);
 
   const card = (item: Tournament) => (
-    <CardWrap>
-      <TournamentCard
-        tournament={item}
-        href={href(item)}
-        serverName={item.server_name}
-      />
-      <CommentaryBadge tournament={item} compact />
-    </CardWrap>
+    <DiscoverCard
+      tournament={item}
+      href={href(item)}
+      serverName={item.server_name}
+    />
   );
 
   return (
     <Wrap data-testid="discover-tournaments">
-      <header>
+      {/* the servers tab's header: the sky, the title on its lower part */}
+      <Hero lit={summary()?.live_now ?? 0}>
         <h1 tabIndex={-1} data-view-heading>
-          <Trans>Tournaments</Trans>
+          <Trans>
+            Find your next <em>tournament</em>
+          </Trans>
         </h1>
+        <p>
+          <Trans>Public tournaments of every server on Zrzur.</Trans>
+        </p>
+      </Hero>
+      <header>
         <Show when={summary()}>
           {(line) => (
             <Summary data-testid="discover-summary">
@@ -166,7 +172,9 @@ export function DiscoverTournaments() {
         <label>
           <Icon name="magnifying-glass" size={16} />
           <input
-            type="search"
+            type="text"
+            enterkeyhint="search"
+            autocomplete="off"
             value={typed()}
             maxLength={48}
             placeholder={t`Game`}
@@ -180,69 +188,87 @@ export function DiscoverTournaments() {
             }}
           />
         </label>
-        <FloatingSelect
-          aria-label={t`Region`}
-          value={region()}
-          data-testid="discover-region"
-          onChange={(event) =>
-            setRegion(event.currentTarget.value as TournamentRegion | "")
-          }
-        >
-          <MenuItem value="">{t`Every region`}</MenuItem>
-          <For each={REGIONS.filter((value) => value !== "All")}>
-            {(value) => (
-              <MenuItem value={value}>{labels.region(value)}</MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
-        <FloatingSelect
-          aria-label={t`Status`}
-          value={status()}
-          data-testid="discover-status"
-          onChange={(event) =>
-            setStatus(event.currentTarget.value as TournamentStatus | "")
-          }
-        >
-          <For each={STATUSES}>
-            {(value) => (
-              <MenuItem value={value}>
-                {value ? labels.status(value) : t`Not over yet`}
-              </MenuItem>
-            )}
-          </For>
-        </FloatingSelect>
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Region`}
+            value={region()}
+            data-testid="discover-region"
+            onChange={(event) =>
+              setRegion(event.currentTarget.value as TournamentRegion | "")
+            }
+          >
+            <MenuItem value="">{t`Every region`}</MenuItem>
+            <For each={REGIONS.filter((value) => value !== "All")}>
+              {(value) => (
+                <MenuItem value={value}>{labels.region(value)}</MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
+        <SelectHeight>
+          <FloatingSelect
+            aria-label={t`Status`}
+            value={status()}
+            data-testid="discover-status"
+            onChange={(event) =>
+              setStatus(event.currentTarget.value as TournamentStatus | "")
+            }
+          >
+            <For each={STATUSES}>
+              {(value) => (
+                <MenuItem value={value}>
+                  {value ? labels.status(value) : t`Not over yet`}
+                </MenuItem>
+              )}
+            </For>
+          </FloatingSelect>
+        </SelectHeight>
       </Filters>
 
       <Show when={error()}>
-        <Empty role="alert" data-testid="discover-error">
+        <EmptyState
+          role="alert"
+          dashed
+          data-testid="discover-error"
+          icon="warning"
+          title={t`Tournaments couldn't be loaded`}
+        >
           <TournamentError error={error()} />
           <Button size="sm" variant="tonal" onPress={() => void load()}>
             <Trans>Try again</Trans>
           </Button>
-        </Empty>
+        </EmptyState>
       </Show>
 
       <Show when={!error()}>
         <Show
           when={!loading() || items().length}
           fallback={
-            <Cards aria-busy="true">
-              <Skeleton />
-              <Skeleton />
-              <Skeleton />
-            </Cards>
+            <Wall aria-busy="true">
+              <For each={[0, 1, 2, 3, 4, 5, 6, 7]}>
+                {() => <Skeleton data-skeleton aria-hidden="true" />}
+              </For>
+            </Wall>
           }
         >
           <Show
             when={items().length}
             fallback={
-              <Empty data-testid="discover-empty">
-                <Icon name="trophy" size={24} />
-                <strong>
-                  {filtered()
+              <EmptyState
+                dashed
+                data-testid="discover-empty"
+                icon="trophy"
+                title={
+                  filtered()
                     ? t`No tournament matches these filters.`
-                    : t`No public tournaments right now.`}
-                </strong>
+                    : t`No public tournaments right now.`
+                }
+                hint={
+                  filtered()
+                    ? undefined
+                    : t`Public tournaments of every server show here.`
+                }
+              >
                 <Show when={filtered()}>
                   <Button
                     size="sm"
@@ -257,26 +283,26 @@ export function DiscoverTournaments() {
                     <Trans>Clear filters</Trans>
                   </Button>
                 </Show>
-              </Empty>
+              </EmptyState>
             }
           >
             <Show when={featured().length}>
               <h2>
                 <Icon name="star" size={16} />
-                <Trans>Featured</Trans>
+                {t({ message: "Featured", context: "discover: featured row" })}
               </h2>
-              <Cards data-testid="discover-featured">
+              <Wall data-testid="discover-featured">
                 <For each={featured()}>{card}</For>
-              </Cards>
+              </Wall>
               <Show when={rest().length}>
                 <h2>
                   <Trans>All tournaments</Trans>
                 </h2>
               </Show>
             </Show>
-            <Cards data-testid="discover-list">
+            <Wall data-testid="discover-list">
               <For each={rest()}>{card}</For>
-            </Cards>
+            </Wall>
             <Show when={more()}>
               <More>
                 <Button
@@ -302,13 +328,7 @@ const Wrap = styled("section", {
     display: "flex",
     flexDirection: "column",
     gap: "16px",
-    paddingBlock: "16px 32px",
-    "& h1": {
-      margin: 0,
-      fontSize: "24px",
-      fontWeight: 700,
-      _phone: { fontSize: "20px" },
-    },
+    paddingBlock: "0 32px",
     "& h2": {
       display: "flex",
       alignItems: "center",
@@ -351,19 +371,28 @@ const Filters = styled("div", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
-    "& label": {
+    // one toolbar row: the search takes the room, the two selects share
+    // the rest (the select's own box is 100 % wide, so it needs a basis)
+    "& > div > div": { flex: "1 1 180px", width: "auto", minWidth: 0 },
+    "& > label": {
       display: "flex",
       alignItems: "center",
       gap: "8px",
-      flex: "1 1 220px",
+      flex: "2 1 260px",
       minWidth: 0,
-      minHeight: "40px",
-      paddingInline: "12px",
-      borderRadius: "var(--z-radius-sm, 8px)",
-      border: "1px solid var(--z-border-strong)",
-      background: "var(--z-bg-input)",
+      paddingInline: "14px",
+      borderRadius: "var(--z-shape-field, var(--z-radius))",
+      border: "1px solid var(--z-field-border, var(--z-border-strong))",
+      background: "var(--z-field-bg, var(--z-bg-input))",
       "--z-icon-color": "var(--z-fg-muted)",
-      _focusWithin: { outline: "2px solid var(--z-focus)" },
+      minHeight: "var(--z-control-xl, 44px)",
+      transition:
+        "border-color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease)",
+      _focusWithin: {
+        borderColor: "var(--z-accent)",
+        boxShadow: "var(--z-field-focus-shadow, none)",
+        "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
+      },
     },
     "& input": {
       flex: 1,
@@ -378,13 +407,36 @@ const Filters = styled("div", {
   },
 });
 
-const CardWrap = styled("div", {
+/** Discover's wall (Discover.tsx `Rows`): 4, 3, 2, 1 columns, one card size */
+const Wall = styled("div", {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "6px",
-    minWidth: 0,
-    "& > [data-testid=commentary-badge]": { alignSelf: "flex-start" },
+    display: "grid",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+    "@media (min-width: 900px) and (max-width: 1099px)": {
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+    },
+    "@media (min-width: 601px) and (max-width: 899px)": {
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    },
+    // rows as tall as their tallest card; every card in a row stretches to
+    // it and pins its footer, so there is no dead space and no fixed height
+    gridAutoRows: "auto",
+    alignItems: "stretch",
+    gap: "8px",
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+/** Discover's card skeleton: the banner, then a quiet body */
+const Skeleton = styled("div", {
+  base: {
+    // about a card with one tag row
+    height: "264px",
+    minHeight: "220px",
+    borderRadius: "var(--z-shape-card)",
+    border: "1px solid var(--dz-edge, var(--z-border-subtle))",
+    background:
+      "linear-gradient(var(--dz-glass-hover, var(--z-bg-raised)) 100px, var(--z-card-bg) 100px)",
   },
 });
 

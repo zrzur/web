@@ -1,0 +1,52 @@
+{
+  "By <0>{0}</0>, {1}": ["بواسطة <0>{0}</0>، {1}", "Von <0>{0}</0>, {1}"],
+  "Cancelled before the bracket was drawn.": [
+    "أُلغيت قبل إجراء القرعة.",
+    "Abgesagt, bevor der Turnierbaum ausgelost wurde."
+  ],
+  "Cancelling ends the tournament for everyone. It can't be undone.": [
+    "الإلغاء يُنهي البطولة للجميع، ولا يمكن التراجع عنه.",
+    "Eine Absage beendet das Turnier für alle. Das lässt sich nicht rückgängig machen."
+  ],
+  "Entries show here as players register.": [
+    "تظهر المشاركات هنا عند تسجيل اللاعبين.",
+    "Anmeldungen erscheinen hier, sobald sich Spieler eintragen."
+  ],
+  "Fewer details": ["تفاصيل أقل", "Weniger Details"],
+  "Final <0>{0}</0> against <1>{1}</1>": [
+    "النهائي <0>{0}</0> ضد <1>{1}</1>",
+    "Finale <0>{0}</0> gegen <1>{1}</1>"
+  ],
+  "Find your next <0>tournament</0>": [
+    "اعثر على <0>بطولتك</0> القادمة",
+    "Finde dein nächstes <0>Turnier</0>"
+  ],
+  "standings: recent results::Form": ["آخر النتائج", "Form"],
+  "standings::Lost": ["خسارة", "Niederlagen"],
+  "standings::Played": ["لعب", "Gespielt"],
+  "standings::Won": ["فوز", "Siege"],
+  "Name your team to register.": [
+    "سمِّ فريقك لتتمكن من التسجيل.",
+    "Gib deinem Team einen Namen, um dich anzumelden."
+  ],
+  "No bracket yet": ["لا شجرة بعد", "Noch kein Turnierbaum"],
+  "No matches yet": ["لا مباريات بعد", "Noch keine Matches"],
+  "No table yet": ["لا جدول بعد", "Noch keine Tabelle"],
+  "Public tournaments of every server on Zrzur.": [
+    "البطولات العامة لكل سيرفر على زرزور.",
+    "Öffentliche Turniere aller Server auf Zrzur."
+  ],
+  "Public tournaments of every server show here.": [
+    "تظهر هنا البطولات العامة لكل سيرفر.",
+    "Hier erscheinen die öffentlichen Turniere aller Server."
+  ],
+  "Steps, rulings and disqualifications are written here.": [
+    "تُسجَّل هنا الخطوات والقرارات والإقصاءات.",
+    "Schritte, Entscheidungen und Disqualifikationen stehen hier."
+  ],
+  "Tournaments couldn't be loaded": [
+    "تعذّر تحميل البطولات",
+    "Turniere konnten nicht geladen werden"
+  ],
+  "tournament entry::Withdraw": ["انسحب", "Zurückziehen"]
+}

@@ -5,8 +5,10 @@ import type { BracketPart, RoundName } from "./bracketLayout";
 import {
   type MatchDecided,
   type MatchStatus,
+  type Participant,
   type ParticipantStatus,
   type Stamp,
+  type Tournament,
   type TournamentFormat,
   type TournamentRegion,
   type TournamentStatus,
@@ -24,6 +26,23 @@ import {
  * Every word of the feature that names a value of the API, in the reader's
  * language; one place, so a status reads the same on every page.
  */
+/** Tone of an entry's status: how it reads at a glance (layout spec §6) */
+export function entryToneOf(status: string) {
+  switch (status) {
+    case "Registered":
+    case "CheckedIn":
+      return "success";
+    case "Pending":
+    case "Waitlisted":
+      return "warning";
+    case "Disqualified":
+      return "danger";
+    default:
+      // eliminated, withdrawn: over, not wrong
+      return "quiet";
+  }
+}
+
 export function useTournamentLabels() {
   const { t, i18n } = useLingui();
 
@@ -176,6 +195,34 @@ export function useTournamentLabels() {
     );
   };
 
+  /**
+   * From one moment to another, the day said once when it is the same day:
+   * "Mon, Dec 7, 2:44 – 5:43 PM". A date never breaks inside itself; the
+   * line may only break at the dash
+   */
+  const range = (from?: Stamp | null, to?: Stamp | null) => {
+    const a = stampMs(from);
+    const b = stampMs(to);
+    if (Number.isNaN(a) || Number.isNaN(b)) return when(from) || when(to);
+    const format = new Intl.DateTimeFormat(i18n().locale, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    });
+    if (typeof format.formatRangeToParts !== "function")
+      return `${when(from)} – ${when(to)}`;
+    return format
+      .formatRangeToParts(new Date(a), new Date(b))
+      .map((part) =>
+        part.source === "shared" && /[–-]/.test(part.value)
+          ? part.value
+          : part.value.replace(/\s/g, " "),
+      )
+      .join("");
+  };
+
   /** A countdown with the days in words: "7 days 09:50", «7 أيام 09:50» */
   const countdownText = (ms: number) => {
     const { days } = countdown(ms);
@@ -195,6 +242,49 @@ export function useTournamentLabels() {
     return t`Your time (${name})`;
   };
 
+  /**
+   * An entry's status as people read it, with its chip tone
+   * (tournaments-layout.md §6): the champion says so; a team that is still
+   * filling up says that, not "waiting for approval", unless the
+   * organisers do approve entries
+   */
+  const entryStatus = (
+    entry: Pick<Participant, "_id" | "status" | "members">,
+    tournament: Pick<
+      Tournament,
+      "champion" | "status" | "team_size" | "eligibility"
+    >,
+  ): { label: string; tone: string } => {
+    if (tournament.champion && tournament.champion === entry._id)
+      return { label: t`Champion`, tone: "champion" };
+    if (entry.status === "Pending") {
+      const incomplete =
+        tournament.team_size > 1 &&
+        (entry.members?.length ?? 0) < tournament.team_size;
+      if (incomplete && !tournament.eligibility?.approval_required)
+        return {
+          label: t({
+            message: "Team not complete",
+            context: "tournament entry",
+          }),
+          tone: "warning",
+        };
+    }
+    // after the finish an entry still in it ended there, without losing
+    if (
+      tournament.status === "Finished" &&
+      ["Registered", "CheckedIn"].includes(entry.status)
+    )
+      return {
+        label: t({ message: "Finished", context: "tournament entry" }),
+        tone: "quiet",
+      };
+    return {
+      label: participantStatus(entry.status),
+      tone: entryToneOf(entry.status),
+    };
+  };
+
   /** A number in the reader's digits */
   const number = (value: number) =>
     new Intl.NumberFormat(i18n().locale).format(value);
@@ -204,6 +294,7 @@ export function useTournamentLabels() {
     region,
     status,
     participantStatus,
+    entryStatus,
     matchStatus,
     decided,
     part,
@@ -211,6 +302,7 @@ export function useTournamentLabels() {
     problem,
     vetoAction,
     when,
+    range,
     countdown: countdownText,
     zone,
     number,

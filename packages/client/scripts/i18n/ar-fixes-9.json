@@ -1,0 +1,16 @@
+{
+  "Withdraw the team": "انسحب بالفريق",
+  "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket.": "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويُجري القرعة.",
+  "The bracket is drawn when the tournament starts.": "تُجرى القرعة عند بدء البطولة.",
+  "The groups are drawn when the tournament starts.": "تُوزَّع المجموعات بالقرعة عند بدء البطولة.",
+  "The matches are drawn when the tournament starts.": "تُحدَّد المباريات بالقرعة عند بدء البطولة.",
+  "Check-in opens in {0}.": "يُفتح تأكيد الحضور بعد {0}",
+  "Play starts in {0}.": "يبدأ اللعب بعد {0}",
+  "Best of {0}": "الأفضل من {0}",
+  "Final: best of {0}": "النهائي: الأفضل من {0}",
+  "standings: played::P": "لعب",
+  "standings: won::W": "فوز",
+  "standings: lost::L": "خسارة",
+  "Best of {n}": "الأفضل من {n}",
+  "Listed on Discover. A place in Discover's featured row comes with level 3.": "معروضة في «اكتشف». مكان في صف البطولات المميّزة يأتي مع المستوى 3."
+}

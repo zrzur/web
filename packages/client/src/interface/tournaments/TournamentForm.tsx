@@ -24,6 +24,7 @@ import {
   DateTimeField,
   Header,
   MenuItem,
+  NumberStepper,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -32,17 +33,18 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
 
+import { GamePicker } from "./GamePicker";
 import { useTournamentLabels } from "./labels";
 import {
   BackLink,
   Body,
   Box,
+  ControlRow,
   Field,
   FormGrid,
   LevelLock,
   LimitHint,
   Note,
-  NumberInput,
   Page,
   Problem,
   Select,
@@ -75,6 +77,7 @@ import {
   defaultDraft,
   draftFrom,
   draftProblems,
+  hasFinal,
   mapsOf,
   newQuestionId,
   roundsScheduled,
@@ -302,6 +305,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
         const before = original()!;
         if (before.prize && !body.prize) remove.push("Prize");
         if (before.game.icon && !body.game_icon) remove.push("GameIcon");
+        if (before.game_ref && !body.game_ref) remove.push("GameRef");
         if (before.announce_channel && !body.announce_channel)
           remove.push("AnnounceChannel");
         if (before.participant_role && !body.participant_role)
@@ -328,6 +332,9 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
               : before.game.icon?._id)
         )
           delete sent.game_icon;
+        // the same catalogue game is not looked up again
+        if (sent.game_ref && sent.game_ref.id === before.game_ref?.id)
+          delete sent.game_ref;
         await api().edit(props.server.id, before._id, {
           ...sent,
           ...(remove.length ? { remove } : {}),
@@ -449,46 +456,49 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         data-testid="field-name"
                       />
                     </div>
-                    <TextField
-                      label={t`Game`}
-                      value={draft().game}
-                      maxlength={LIMITS.game}
-                      required
-                      placeholder={t`e.g. EA SPORTS FC, Valorant, Chess`}
-                      error={shownProblem("game")}
-                      onInput={(event) =>
-                        set("game", event.currentTarget.value)
-                      }
-                      onBlur={() => touch("game")}
-                      data-testid="field-game"
-                    />
-                    <Field>
-                      <span>
-                        <Trans>Game picture</Trans>
-                      </span>
-                      <IconRow>
-                        <FileInput
-                          accept="image/*"
-                          file={gamePicture()}
-                          onFiles={pickGamePicture}
-                          label={t`Choose a game picture`}
-                          removeCorner
-                          imageJustify={false}
-                          imageHeight={56}
-                          maxSize={
-                            instance.limits?.()?.file_upload_size_limits?.icons
-                          }
-                          process={cropProcess({
-                            ratio: 1,
-                            ratioLabel: t`Square`,
-                            openModal,
-                            allowModeToggle: false,
-                          })}
-                          required={false}
-                          disabled={uploading()}
-                        />
-                      </IconRow>
-                    </Field>
+                    {/* the game and its picture: one row, the tile at the
+                        field's height (layout spec §1) */}
+                    <GameRow data-span>
+                      <GamePicker
+                        name={draft().game}
+                        picked={draft().gameRef}
+                        maxlength={LIMITS.game}
+                        error={shownProblem("game")}
+                        onName={(name) => set("game", name)}
+                        onPick={(game) => set("gameRef", game)}
+                        onBlur={() => touch("game")}
+                        search={(query) => api().searchGames(query)}
+                      />
+                      <Field data-testid="field-game-picture">
+                        <span>
+                          <Trans>Picture</Trans>
+                        </span>
+                        <IconRow>
+                          <FileInput
+                            accept="image/*"
+                            file={gamePicture()}
+                            onFiles={pickGamePicture}
+                            label={t`Choose a game picture`}
+                            removeCorner
+                            imageJustify={false}
+                            imageRounded={false}
+                            imageHeight={44}
+                            maxSize={
+                              instance.limits?.()?.file_upload_size_limits
+                                ?.icons
+                            }
+                            process={cropProcess({
+                              ratio: 1,
+                              ratioLabel: t`Square`,
+                              openModal,
+                              allowModeToggle: false,
+                            })}
+                            required={false}
+                            disabled={uploading()}
+                          />
+                        </IconRow>
+                      </Field>
+                    </GameRow>
                   </FormGrid>
                 </Box>
 
@@ -542,20 +552,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Players per entry</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Players per entry`}
                         min={LIMITS.teamSize[0]}
                         max={teamSize().max ?? LIMITS.teamSize[1]}
                         value={draft().teamSize}
                         disabled={locked()}
                         aria-invalid={!!shownProblem("teamSize")}
                         data-testid="field-team-size"
-                        onInput={(event) =>
-                          set(
-                            "teamSize",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("teamSize", n ?? 0)}
                         onBlur={() => touch("teamSize")}
                       />
                       <small>
@@ -570,20 +575,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Places</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Places`}
                         min={LIMITS.maxParticipants[0]}
                         max={places().max ?? LIMITS.maxParticipants[1]}
                         value={draft().maxParticipants}
                         disabled={locked()}
                         aria-invalid={!!shownProblem("maxParticipants")}
                         data-testid="field-max"
-                        onInput={(event) =>
-                          set(
-                            "maxParticipants",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("maxParticipants", n ?? 0)}
                         onBlur={() => touch("maxParticipants")}
                       />
                       <small>
@@ -599,20 +599,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <span>
                           <Trans>Groups</Trans>
                         </span>
-                        <NumberInput
-                          type="number"
+                        <NumberStepper
+                          aria-label={t`Groups`}
                           min={LIMITS.groups[0]}
                           max={LIMITS.groups[1]}
                           value={draft().groupCount}
                           disabled={locked()}
                           aria-invalid={!!shownProblem("groupCount")}
                           data-testid="field-groups"
-                          onInput={(event) =>
-                            set(
-                              "groupCount",
-                              event.currentTarget.valueAsNumber || 0,
-                            )
-                          }
+                          onChange={(n) => set("groupCount", n ?? 0)}
                           onBlur={() => touch("groupCount")}
                         />
                         {problemLine("groupCount")}
@@ -621,20 +616,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <span>
                           <Trans>Go on from each group</Trans>
                         </span>
-                        <NumberInput
-                          type="number"
+                        <NumberStepper
+                          aria-label={t`Go on from each group`}
                           min={LIMITS.advance[0]}
                           max={LIMITS.advance[1]}
                           value={draft().groupAdvance}
                           disabled={locked()}
                           aria-invalid={!!shownProblem("groupAdvance")}
                           data-testid="field-advance"
-                          onInput={(event) =>
-                            set(
-                              "groupAdvance",
-                              event.currentTarget.valueAsNumber || 0,
-                            )
-                          }
+                          onChange={(n) => set("groupAdvance", n ?? 0)}
                           onBlur={() => touch("groupAdvance")}
                         />
                         {problemLine("groupAdvance")}
@@ -663,31 +653,33 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         </For>
                       </Select>
                     </Field>
-                    <Field>
-                      <span>
-                        <Trans>The final</Trans>
-                      </span>
-                      <Select
-                        value={draft().finalBestOf ?? 0}
-                        data-testid="field-final-best-of"
-                        onChange={(event) => {
-                          const value = Number(event.currentTarget.value);
-                          set(
-                            "finalBestOf",
-                            value ? (value as BestOf) : undefined,
-                          );
-                        }}
-                      >
-                        <MenuItem value="0">{t`Like the other matches`}</MenuItem>
-                        <For each={BEST_OF}>
-                          {(n) => (
-                            <MenuItem
-                              value={String(n)}
-                            >{t`Best of ${n}`}</MenuItem>
-                          )}
-                        </For>
-                      </Select>
-                    </Field>
+                    <Show when={hasFinal(draft().format)}>
+                      <Field>
+                        <span>
+                          <Trans>The final</Trans>
+                        </span>
+                        <Select
+                          value={draft().finalBestOf ?? 0}
+                          data-testid="field-final-best-of"
+                          onChange={(event) => {
+                            const value = Number(event.currentTarget.value);
+                            set(
+                              "finalBestOf",
+                              value ? (value as BestOf) : undefined,
+                            );
+                          }}
+                        >
+                          <MenuItem value="0">{t`Like the other matches`}</MenuItem>
+                          <For each={BEST_OF}>
+                            {(n) => (
+                              <MenuItem
+                                value={String(n)}
+                              >{t`Best of ${n}`}</MenuItem>
+                            )}
+                          </For>
+                        </Select>
+                      </Field>
+                    </Show>
                   </FormGrid>
                 </Box>
 
@@ -865,18 +857,13 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                       <span>
                         <Trans>Account at least this many days old</Trans>
                       </span>
-                      <NumberInput
-                        type="number"
+                      <NumberStepper
+                        aria-label={t`Account at least this many days old`}
                         min={0}
                         max={LIMITS.accountAge[1]}
                         value={draft().minAccountAgeDays}
                         aria-invalid={!!shownProblem("minAccountAgeDays")}
-                        onInput={(event) =>
-                          set(
-                            "minAccountAgeDays",
-                            event.currentTarget.valueAsNumber || 0,
-                          )
-                        }
+                        onChange={(n) => set("minAccountAgeDays", n ?? 0)}
                         onBlur={() => touch("minAccountAgeDays")}
                       />
                       <small>
@@ -1004,7 +991,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </span>
                         </label>
                         <Button
-                          size="xs"
+                          size="xl"
                           variant="text"
                           isDisabled={locked()}
                           aria-label={t`Remove question`}
@@ -1070,7 +1057,11 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         label={t`Maps (one per line)`}
                         value={mapsText()}
                         autosize
-                        min-rows={3}
+                        // grows with the list: four lines at least, fifteen at most
+                        rows={Math.min(
+                          15,
+                          Math.max(4, mapsText().split("\n").length),
+                        )}
                         max-rows={15}
                         disabled={locked()}
                         placeholder={t`e.g. Ascent, Bind, Haven… or characters`}
@@ -1106,7 +1097,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </For>
                         </Select>
                         <small>
-                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. Side A bans first; the sides take turns.`}
+                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. The side listed first in each match bans first, then the sides take turns.`}
                         </small>
                         {problemLine("vetoBans")}
                       </Field>
@@ -1293,6 +1284,14 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                 </Show>
 
                 <Bar>
+                  <Show when={!props.editing}>
+                    <Note data-testid="draft-note">
+                      <Trans>
+                        It stays a draft, seen by organisers only, until you
+                        open registration or its opening time comes.
+                      </Trans>
+                    </Note>
+                  </Show>
                   <Button
                     size="sm"
                     variant="text"
@@ -1310,14 +1309,6 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                     {props.editing ? t`Save changes` : t`Create as draft`}
                   </Button>
                 </Bar>
-                <Show when={!props.editing}>
-                  <Note>
-                    <Trans>
-                      It stays a draft, seen by organisers only, until you open
-                      registration or its opening time comes.
-                    </Trans>
-                  </Note>
-                </Show>
               </Stack>
             </form>
           </Show>
@@ -1397,32 +1388,61 @@ const IconRow = styled("div", {
   },
 });
 
-const QuestionRow = styled("div", {
+/** A question, its switch and its remove button: one 44 px row (§1) */
+const QuestionRow = styled(ControlRow, {
   base: {
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "12px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 240px" },
     "& > label": {
       display: "inline-flex",
       alignItems: "center",
       gap: "8px",
-      minHeight: "40px",
+      minHeight: "var(--z-control-xl, 44px)",
       fontSize: "13px",
       color: "var(--z-fg-secondary)",
+    },
+    // the remove button keeps a 44 px target; its icon meets the end edge
+    // like the fields above it
+    "& > button:last-child": {
+      width: "44px",
+      minWidth: "44px",
+      paddingInline: 0,
+      justifyContent: "flex-end",
+    },
+    _phone: {
+      "& > label": { flex: "1 1 auto" },
+      "& > button": { flex: "none" },
     },
   },
 });
 
+/** A switch row, then what unlocks it: the row keeps the whole width */
 const LockedLine = styled("div", {
-  base: { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "stretch",
+    gap: "8px",
+  },
 });
 
+/** The game field and its 44 px picture tile */
+const GameRow = styled(ControlRow, {
+  base: {
+    _phone: { "& > :not(:first-child)": { flex: "none" } },
+  },
+});
+
+/** The draft note at the start, the buttons at the end */
 const Bar = styled("div", {
   base: {
     display: "flex",
+    alignItems: "center",
     justifyContent: "flex-end",
+    flexWrap: "wrap",
     gap: "8px",
+    "& > p, & > div:first-child": {
+      flex: "1 1 260px",
+      minWidth: 0,
+      margin: 0,
+    },
   },
 });

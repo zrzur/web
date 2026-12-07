@@ -9,6 +9,8 @@ import { useClient } from "@revolt/client";
 import { Button, Checkbox, MenuItem, TextField } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { GameArt } from "./GameArt";
+
 import { MemberPicker } from "../events/MemberPicker";
 
 import { useTournamentLabels } from "./labels";
@@ -39,6 +41,7 @@ import {
   invitesFor,
   registrationMissing,
   registrationOpen,
+  substituteFor,
   substituteInvitesFor,
   waitlistPosition,
 } from "./tournamentRules";
@@ -95,6 +98,15 @@ export function EntryPanel(props: {
   // the server takes a check-in only in the CheckIn status
   const checkInOpen = () => props.tournament.status === "CheckIn";
   const captain = () => !!props.entry && props.entry.captain === me();
+  /** The team you are a substitute for */
+  const standingBy = () => substituteFor(props.participants, me());
+  /** The other side of your match, once it is known */
+  const opponent = (match: Match) => {
+    const other = match.a === props.entry?._id ? match.b : match.a;
+    return other
+      ? props.participants.find((p) => p._id === other)?.name
+      : undefined;
+  };
   const invites = () => invitesFor(props.participants, me());
   /** Open invitations to you: to play (registration open) or to stand by */
   const invitations = () => [
@@ -131,6 +143,17 @@ export function EntryPanel(props: {
   /** What still keeps the register button off: a required answer, the rules */
   const missing = () =>
     registrationMissing(props.tournament, answers(), accepted());
+  /** Why the register button is off, in the form's own order */
+  const why = () => {
+    const unanswered = questions().some(
+      (q) => q.required && !(answers()[q.id] ?? "").trim(),
+    );
+    if (unanswered) return t`Answer the required questions to register.`;
+    if (!solo() && !teamName().trim()) return t`Name your team to register.`;
+    if (props.tournament.rules_acceptance && !accepted())
+      return t`Accept the rules to register.`;
+    return undefined;
+  };
   const register = () =>
     run(
       () =>
@@ -149,16 +172,43 @@ export function EntryPanel(props: {
           <Trans>You</Trans>
         </h2>
         <Show when={props.entry}>
-          {(entry) => (
-            <Chip data-testid="entry-status">
-              {labels.participantStatus(entry().status)}
-            </Chip>
-          )}
+          {(entry) => {
+            const status = () => labels.entryStatus(entry(), props.tournament);
+            return (
+              <Chip
+                data-testid="entry-status"
+                data-dot={status().tone === "champion" ? undefined : ""}
+                data-tone={status().tone}
+              >
+                <Show when={status().tone === "champion"}>
+                  <Icon name="trophy" size={14} />
+                </Show>
+                {status().label}
+              </Chip>
+            );
+          }}
+        </Show>
+        <Show when={!props.entry && standingBy()}>
+          <Chip data-testid="entry-status" data-dot="" data-tone="success">
+            {t({ message: "Substitute", context: "tournament entry" })}
+          </Chip>
         </Show>
       </BoxHead>
 
+      {/* a substitute: in a team's squad, not an entry of their own */}
+      <Show when={!props.entry && standingBy()}>
+        {(team) => (
+          <Note data-testid="entry-substitute">
+            <Trans>
+              You're a substitute for <bdi>{team().name}</bdi>. The captain can
+              swap you in between matches.
+            </Trans>
+          </Note>
+        )}
+      </Show>
+
       {/* not in it yet */}
-      <Show when={!props.entry}>
+      <Show when={!props.entry && !standingBy()}>
         <Show
           when={open()}
           fallback={
@@ -173,7 +223,7 @@ export function EntryPanel(props: {
             </Note>
           }
         >
-          <Show when={questions().length || props.tournament.rules_acceptance}>
+          <Show when={questions().length}>
             <Questions data-testid="entry-questions">
               <For each={questions()}>
                 {(question) => (
@@ -196,28 +246,31 @@ export function EntryPanel(props: {
                   />
                 )}
               </For>
-              <Show when={props.tournament.rules_acceptance}>
-                <Checkbox
-                  checked={accepted()}
-                  onChange={(event) => setAccepted(event.currentTarget.checked)}
-                  data-testid="accept-rules"
-                >
-                  <Trans>I have read the rules and accept them.</Trans>
-                </Checkbox>
-              </Show>
             </Questions>
           </Show>
-          <Show
-            when={solo()}
-            fallback={
-              <TeamForm>
-                <TextField
-                  label={t`Team name`}
-                  value={teamName()}
-                  maxlength={32}
-                  onInput={(event) => setTeamName(event.currentTarget.value)}
-                  data-testid="team-name"
-                />
+          <Show when={!solo()}>
+            <TextField
+              label={t`Team name`}
+              value={teamName()}
+              maxlength={32}
+              onInput={(event) => setTeamName(event.currentTarget.value)}
+              data-testid="team-name"
+            />
+          </Show>
+          {/* the rules come last, right before the button they unlock */}
+          <Show when={props.tournament.rules_acceptance}>
+            <Checkbox
+              checked={accepted()}
+              onChange={(event) => setAccepted(event.currentTarget.checked)}
+              data-testid="accept-rules"
+            >
+              <Trans>I have read the rules and accept them.</Trans>
+            </Checkbox>
+          </Show>
+          <Actions>
+            <Show
+              when={solo()}
+              fallback={
                 <Button
                   size="sm"
                   variant="filled"
@@ -228,10 +281,8 @@ export function EntryPanel(props: {
                   <Icon name="users-three" size={16} />
                   <Trans>Create team and register</Trans>
                 </Button>
-              </TeamForm>
-            }
-          >
-            <Actions>
+              }
+            >
               <Button
                 size="sm"
                 variant="filled"
@@ -241,11 +292,12 @@ export function EntryPanel(props: {
               >
                 <Trans>Register</Trans>
               </Button>
-              <Note>
-                {t`Registration closes ${labels.when(props.tournament.registration_closes_at)}.`}
-              </Note>
-            </Actions>
-          </Show>
+            </Show>
+            <Note data-testid="register-why">
+              {why() ??
+                t`Registration closes ${labels.when(props.tournament.registration_closes_at)}.`}
+            </Note>
+          </Actions>
           <Show when={props.tournament.eligibility.approval_required}>
             <Note>
               <Trans>An organiser approves each entry.</Trans>
@@ -566,7 +618,7 @@ export function EntryPanel(props: {
                           </For>
                         </Select>
                         <Button
-                          size="sm"
+                          size="xl"
                           variant="tonal"
                           isDisabled={
                             pending() ||
@@ -720,17 +772,33 @@ export function EntryPanel(props: {
                 <Current
                   type="button"
                   data-testid="current-match"
+                  data-status={match().status}
                   onClick={() => props.onOpenMatch(match())}
                 >
-                  <Icon name="game-controller" size={16} />
+                  <GameArt
+                    tournament={props.tournament}
+                    size={40}
+                    radius="8px"
+                  />
                   <span>
-                    {match().status === "Disputed"
-                      ? t`Your match is disputed: a referee decides.`
-                      : match().status === "Pending"
-                        ? t`Your next match waits for its other side.`
-                        : t`Your match is ready. Open it to play and report the score.`}
+                    <strong>
+                      {match().status === "Disputed"
+                        ? t`Your match is disputed: a referee decides.`
+                        : match().status === "Pending"
+                          ? t`Your next match waits for its other side.`
+                          : t`Your match is ready. Open it to play and report the score.`}
+                    </strong>
+                    <Show when={opponent(match())}>
+                      {(name) => (
+                        <small>
+                          <Trans>
+                            Against <bdi>{name()}</bdi>
+                          </Trans>
+                        </small>
+                      )}
+                    </Show>
                   </span>
-                  <Icon name="caret-right" size={16} />
+                  <Icon name="caret-right" size={18} />
                 </Current>
               )}
             </Show>
@@ -774,7 +842,9 @@ export function EntryPanel(props: {
                     )
                   }
                 >
-                  {solo() ? t`Withdraw` : t`Withdraw the team`}
+                  {solo()
+                    ? t({ message: "Withdraw", context: "tournament entry" })
+                    : t`Withdraw the team`}
                 </ConfirmButton>
               </Show>
             </Actions>
@@ -814,21 +884,12 @@ const Swap = styled("div", {
     gap: "8px",
     "--z-icon-color": "var(--z-fg-muted)",
     "& > :not(svg):not(button)": { flex: "1 1 160px", minWidth: 0 },
+    "& > button": { flex: "none" },
   },
 });
 
 const Questions = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
-});
-
-const TeamForm = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "flex-end",
-    gap: "8px",
-    flexWrap: "wrap",
-    "& > :first-child": { flex: "1 1 220px" },
-  },
 });
 
 const Invite = styled("div", {
@@ -898,18 +959,38 @@ const Current = styled("button", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
+    gap: "12px",
     padding: "12px",
-    borderRadius: "var(--z-radius-sm, 8px)",
+    borderRadius: "var(--z-radius, 10px)",
     border: "1px solid var(--z-accent)",
-    background: "var(--z-bg-input)",
+    background: "color-mix(in srgb, var(--z-accent) 8%, var(--z-box-bg))",
     color: "var(--z-fg-primary)",
     font: "inherit",
     fontSize: "14px",
-    fontWeight: 600,
     textAlign: "start",
     cursor: "pointer",
-    "& > span": { flex: 1, minWidth: 0 },
+    transition: "background var(--z-motion-fast, 120ms) ease",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-accent) 14%, var(--z-box-bg))",
+    },
+    "&[data-status=Disputed]": {
+      borderColor: "var(--z-warning)",
+      background: "color-mix(in srgb, var(--z-warning) 8%, var(--z-box-bg))",
+    },
+    "&[data-status=Pending]": {
+      borderColor: "var(--z-border-strong)",
+      background: "var(--z-box-bg)",
+    },
+    "& > span": {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
+    "& strong": { fontWeight: 650, lineHeight: 1.45 },
+    "& small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
+    "--z-icon-color": "var(--z-fg-secondary)",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
