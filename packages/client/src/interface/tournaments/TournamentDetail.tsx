@@ -10,6 +10,7 @@ import {
   onCleanup,
 } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -20,6 +21,7 @@ import { useNavigate } from "@revolt/routing";
 import { Button, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { ArchivedNote, ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
 import { currentMatchOf } from "./bracketLayout";
 import { CommentaryBadge } from "./Commentary";
@@ -56,7 +58,13 @@ import {
 } from "./TournamentExtras";
 import { entryOf, placesTaken } from "./tournamentRules";
 
-type Tab = "bracket" | "matches" | "participants" | "manage" | "log";
+type Tab =
+  | "bracket"
+  | "matches"
+  | "participants"
+  | "manage"
+  | "log"
+  | "standings";
 
 /**
  * A tournament's page: what it is (game, format, dates, region, prize,
@@ -109,9 +117,14 @@ export function TournamentDetail(props: {
       (value) => {
         if (
           value &&
-          ["bracket", "matches", "participants", "manage", "log"].includes(
-            value,
-          )
+          [
+            "bracket",
+            "matches",
+            "participants",
+            "manage",
+            "log",
+            "standings",
+          ].includes(value)
         )
           setTab(value as Tab);
       },
@@ -172,13 +185,36 @@ export function TournamentDetail(props: {
     void data.reloadParticipants();
   };
 
-  const tabs = (): { id: Tab; label: string }[] => [
-    { id: "bracket", label: t`Bracket` },
-    { id: "matches", label: t`Matches` },
-    { id: "participants", label: t`Participants` },
-    ...(organiser() ? [{ id: "manage" as Tab, label: t`Manage` }] : []),
-    ...(organiser() || referee() ? [{ id: "log" as Tab, label: t`Log` }] : []),
-  ];
+  /**
+   * The free plan kept the full history for its days (proposal 0007): the
+   * summary, final standings and trophies stay; bracket, matches and log go
+   */
+  const archived = () => tournament()?.archived === true;
+  createEffect(
+    on(
+      () => [archived(), tab()] as const,
+      ([gone, now]) => {
+        if (gone && now !== "standings" && now !== "manage")
+          setTab("standings");
+      },
+    ),
+  );
+
+  const tabs = (): { id: Tab; label: string }[] =>
+    archived()
+      ? [
+          { id: "standings", label: t`Final standings` },
+          ...(organiser() ? [{ id: "manage" as Tab, label: t`Manage` }] : []),
+        ]
+      : [
+          { id: "bracket", label: t`Bracket` },
+          { id: "matches", label: t`Matches` },
+          { id: "participants", label: t`Participants` },
+          ...(organiser() ? [{ id: "manage" as Tab, label: t`Manage` }] : []),
+          ...(organiser() || referee()
+            ? [{ id: "log" as Tab, label: t`Log` }]
+            : []),
+        ];
   const sortedMatches = createMemo(() => {
     const rank = {
       Disputed: 0,
@@ -250,6 +286,11 @@ export function TournamentDetail(props: {
           </Match>
           <Match when={!tournament()}>
             <Skeleton aria-hidden="true" />
+          </Match>
+          <Match when={props.matchId && archived()}>
+            <Problem role="status">
+              <ArchivedNote server={props.server} />
+            </Problem>
           </Match>
           <Match when={props.matchId}>
             <Show
@@ -370,7 +411,7 @@ export function TournamentDetail(props: {
                         <dt>{t`Check-in`}</dt>
                         <dd>
                           {value().checkin_minutes
-                            ? t`${value().checkin_minutes} minutes before the start`
+                            ? t`${plural(value().checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })}`
                             : t`No check-in`}
                         </dd>
                       </div>
@@ -382,7 +423,9 @@ export function TournamentDetail(props: {
                       <Show when={value().prize}>
                         <div>
                           <dt>{t`Prize`}</dt>
-                          <dd dir="auto">{value().prize}</dd>
+                          <dd>
+                            <bdi>{value().prize}</bdi>
+                          </dd>
                         </div>
                       </Show>
                     </Facts>
@@ -431,6 +474,9 @@ export function TournamentDetail(props: {
                   <Problem role="status">
                     <Trans>This tournament was cancelled.</Trans>
                   </Problem>
+                </Show>
+                <Show when={archived()}>
+                  <ArchivedNote server={props.server} />
                 </Show>
                 <Show when={value().status === "Draft"}>
                   <Note>
@@ -487,6 +533,21 @@ export function TournamentDetail(props: {
                 </Tabs>
 
                 <Switch>
+                  <Match when={archived() && tab() === "standings"}>
+                    <ArchivedStandings
+                      tournament={value()}
+                      participants={participants()}
+                      standings={
+                        data.standings().length
+                          ? data.standings()
+                          : (value().final_standings ?? [])
+                      }
+                      name={name}
+                      userName={userName}
+                      mine={entry()?._id}
+                    />
+                  </Match>
+                  <Match when={archived() && tab() !== "manage"}>{null}</Match>
                   <Match when={tab() === "bracket"}>
                     <Show
                       when={data.matches()}

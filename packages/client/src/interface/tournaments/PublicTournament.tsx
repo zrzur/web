@@ -19,15 +19,28 @@ import { useState } from "@revolt/state";
 import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
 import { useTournamentLabels } from "./labels";
 import { Box, Facts, Note, StatusChip } from "./parts";
 import {
+  type Participant,
   type PublicTournament,
   fileUrl,
   publicCalendarPath,
 } from "./tournamentApi";
 import { MoreFacts } from "./TournamentExtras";
+import { placesTaken } from "./tournamentRules";
+
+/**
+ * Places taken, counted as the tournament page counts them: the waitlist
+ * is not a place ("5 of 4" was shown)
+ */
+const taken = (value: PublicTournament) =>
+  value.tournament.participant_count ??
+  placesTaken(value.entries as unknown as Participant[]);
+const waiting = (value: PublicTournament) =>
+  value.entries.filter((entry) => entry.status === "Waitlisted").length;
 
 /** How often a live bracket asks again (ms) */
 const REFRESH = 30_000;
@@ -177,8 +190,12 @@ export function PublicTournamentPage() {
                   </div>
                   <div>
                     <dt>{t`Entries`}</dt>
-                    <dd>
-                      {t`${labels.number(value().entries.length)} of ${labels.number(value().tournament.max_participants)}`}
+                    <dd data-testid="public-places">
+                      {t`${labels.number(taken(value()))} of ${labels.number(value().tournament.max_participants)}`}
+                      <Show when={waiting(value())}>
+                        {" · "}
+                        {t`${labels.number(waiting(value()))} waiting`}
+                      </Show>
                     </dd>
                   </div>
                   <div>
@@ -189,7 +206,9 @@ export function PublicTournamentPage() {
                   <Show when={value().tournament.prize}>
                     <div>
                       <dt>{t`Prize`}</dt>
-                      <dd dir="auto">{value().tournament.prize}</dd>
+                      <dd>
+                        <bdi>{value().tournament.prize}</bdi>
+                      </dd>
                     </div>
                   </Show>
                 </Facts>
@@ -210,17 +229,36 @@ export function PublicTournamentPage() {
                 </Line>
               </Box>
 
-              <Box>
-                <h2>
-                  <Trans>Bracket</Trans>
-                </h2>
-                <Bracket
-                  tournament={value().tournament}
-                  matches={value().matches}
-                  standings={value().standings}
-                  name={name}
-                />
-              </Box>
+              {/* an archived tournament (proposal 0007) kept its standings,
+                  not its matches */}
+              <Show
+                when={!value().tournament.archived}
+                fallback={
+                  <ArchivedStandings
+                    tournament={{ ...value().tournament, mvp: undefined }}
+                    participants={value().entries as unknown as Participant[]}
+                    standings={
+                      value().standings?.length
+                        ? value().standings
+                        : (value().tournament.final_standings ?? [])
+                    }
+                    name={name}
+                    userName={() => ""}
+                  />
+                }
+              >
+                <Box>
+                  <h2>
+                    <Trans>Bracket</Trans>
+                  </h2>
+                  <Bracket
+                    tournament={value().tournament}
+                    matches={value().matches}
+                    standings={value().standings}
+                    name={name}
+                  />
+                </Box>
+              </Show>
 
               <Row>
                 <Show

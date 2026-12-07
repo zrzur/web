@@ -43996,3 +43996,175 @@ msgstr "由 {who} 决定"
 #: src/interface/applications/ApplicationDetail.tsx
 msgid "By {who} · {at}"
 msgstr "由 {who} 决定 · {at}"
+
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} 胜 · {1} 负"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "等级 3 可达 {0}"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Final standings"
+msgstr "最终排名"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "等级 3 会保留全部内容。"
+
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "MVP：<0>{0}</0>"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "此锦标赛未保留排名。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "直播中"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "免费方案会将锦标赛的完整记录（对局、日志和投票）保留 {0, plural, other {# 天}}。摘要、最终排名和奖杯会一直保留。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "重新开启直播"
+
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "解说房间的屏幕共享：最高 {0}"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "直播将在 {0, plural, other {# 分钟}}后结束。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "直播已结束"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "此锦标赛的完整记录（对局、日志和投票）已不再保留。摘要、最终排名和奖杯会一直保留。"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "解说房间已不存在，因此无法重新开启直播。"
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "此锦标赛已关闭解说房间。"
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "今天剩余 <0>{0}</0>"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "免费服务器每天最多直播 {0, plural, other {# 小时}}；等级 3 不限时长。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "等级 3 不限直播时长。"
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "今天的直播时长已用完，明天会重新开放。等级 3 不限时长。"
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur 现在很忙，请稍后再试。"
+
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Zrzur 的直播房间现在已满，请稍后再试。"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "每轮 {0, plural, other {# 天}}，由选手选择时间"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, other {# 张地图}}，{1, plural, other {禁用 # 次}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "开始前 {0, plural, other {# 分钟}}"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "已进行 {0}/{1, plural, other {# 场对局}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0}/{1, plural, other {# 名选手}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0}/{max, plural, other {# 个名额}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, other {# 个名额}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, other {# 天}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, other {# 分钟}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "开始前 {n, plural, other {# 分钟}}开放"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "其他人刚刚修改了这场锦标赛。请重试。"
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "房间可容纳 {0, plural, other {# 名听众}}。"
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "此服务器已有 {0, plural, other {# 场未结束的锦标赛}}。请先结束或取消一场。"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "此服务器等级最多允许 {maxPlaces, plural, other {# 个名额}}。"
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "观看人数过多，Zrzur 目前只提供语音。"

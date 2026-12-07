@@ -94,7 +94,10 @@ export function VoiceCallCardPiP() {
         title={t`Return to voice channel`}
         onClick={backToCall}
       >
-        <Show when={pill() || !hasFocusVideo()} fallback={<MiniVideoTile />}>
+        <Show
+          when={pill() || !hasFocusVideo() || voice.voiceOnly()}
+          fallback={<MiniVideoTile />}
+        >
           <Row align justify grow wrap>
             <TrackLoop tracks={audTracks}>{() => <ConnectedUser />}</TrackLoop>
           </Row>

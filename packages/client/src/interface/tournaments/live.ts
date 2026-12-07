@@ -39,7 +39,14 @@ export type TournamentEvent =
       server?: string;
       object?: Participant;
     }
-  | { kind: "match"; tournament?: string; server?: string; object?: Match };
+  | { kind: "match"; tournament?: string; server?: string; object?: Match }
+  | {
+      /** The time limit closes the commentary room at `closesAt` (ms) */
+      kind: "closing";
+      tournament?: string;
+      server?: string;
+      closesAt?: number;
+    };
 
 type Raw = Record<string, unknown>;
 
@@ -94,6 +101,21 @@ export function readEvent(event: unknown): TournamentEvent | undefined {
           | undefined,
         server: (object?.server ?? e.server) as string | undefined,
         object,
+      };
+    }
+    case "TournamentCommentaryClosing": {
+      const raw = (data?.closes_at ?? e.closes_at) as unknown;
+      const at =
+        typeof raw === "number"
+          ? raw
+          : typeof raw === "string"
+            ? Date.parse(raw)
+            : Number.NaN;
+      return {
+        kind: "closing",
+        tournament: idOf(e.id) ?? idOf(e.tournament) ?? idOf(data?.id),
+        server: (e.server ?? data?.server) as string | undefined,
+        closesAt: Number.isFinite(at) ? at : undefined,
       };
     }
     case "TournamentMatchUpdate": {
@@ -248,6 +270,10 @@ export function useTournamentData(
         else later("participants", loadParticipants);
         // counts and the viewer's own entry
         later("tournament", loadTournament);
+        return;
+      case "closing":
+        // the commentary room shows it (CommentaryRoom); the page's own
+        // copy of the tournament is told by the TournamentUpdate after it
         return;
       case "match":
         if (event.object && matches())

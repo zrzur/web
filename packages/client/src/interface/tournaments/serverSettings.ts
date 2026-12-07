@@ -54,6 +54,12 @@ export type ServerPerks = {
   tournament_commentators?: number;
   /** Listeners the commentary room holds */
   tournament_listeners?: number;
+  /** The most a commentator's screen share sends: 720 (720p 30 FPS) or 1080 (1080p 60 FPS) */
+  tournament_screen_quality?: number;
+  /** Hours a broadcast stays on air before the room closes; 0 = no limit */
+  tournament_commentary_hours?: number;
+  /** Days a finished tournament keeps its full history; 0 = kept */
+  tournament_history_days?: number;
   /** Formats a new tournament may use */
   tournament_formats?: string[];
   /** Automatic match rooms (text + voice) */

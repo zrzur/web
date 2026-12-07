@@ -1,5 +1,6 @@
 import { For, Show, createMemo, createResource, createSignal } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -138,8 +139,8 @@ export function MoreFacts(props: { tournament: Tournament }) {
         {(veto) => (
           <div>
             <dt>{t`Map veto`}</dt>
-            <dd dir="auto" title={veto().maps.join(" · ")}>
-              {t`${labels.number(veto().maps.length)} maps, ${labels.number(veto().bans)} bans`}
+            <dd title={veto().maps.join(" · ")}>
+              {t`${plural(veto().maps.length, { one: "# map", other: "# maps" })}, ${plural(veto().bans, { one: "# ban", other: "# bans" })}`}
             </dd>
           </div>
         )}
@@ -148,7 +149,7 @@ export function MoreFacts(props: { tournament: Tournament }) {
         {(days) => (
           <div>
             <dt>{t`Rounds`}</dt>
-            <dd>{t`${labels.number(days())} days each, players pick the time`}</dd>
+            <dd>{t`${plural(days(), { one: "# day each", other: "# days each" })}, players pick the time`}</dd>
           </div>
         )}
       </Show>

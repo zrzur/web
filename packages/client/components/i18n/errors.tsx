@@ -791,18 +791,22 @@ export function useError() {
           max?: number;
           reason?: string;
           field?: string;
+          instance?: boolean;
         };
         if (extra.type === "LevelRequired") {
           const level = extra.level ?? 3;
           return t`This needs a server at level ${level}. Supercharge the server with Wings to unlock it.`;
         }
         if (extra.type === "CommentaryRoomFull")
-          return t`The commentary room is full. Try again in a moment.`;
+          // Zrzur's own capacity, not the server's level: no level helps
+          return extra.instance === true
+            ? t`Zrzur's live rooms are full right now. Try again later.`
+            : t`The commentary room is full. Try again in a moment.`;
         if (extra.type === "TournamentsDisabled")
           return t`Tournaments are turned off in this server.`;
         if (extra.type === "TooManyTournaments")
           return extra.max
-            ? t`This server already has ${extra.max} tournaments that are not over. Finish or cancel one first.`
+            ? t`This server already has ${plural(extra.max, { one: "# tournament", other: "# tournaments" })} that are not over. Finish or cancel one first.`
             : t`This server has as many tournaments as it can run at once. Finish or cancel one first.`;
         if (extra.type === "TournamentIneligible")
           switch (extra.reason) {
@@ -841,8 +845,18 @@ export function useError() {
               return t`The veto is already over.`;
             case "no_veto":
               return t`This tournament has no map veto.`;
+            case "busy":
+              return t`Someone else changed this tournament just now. Try again.`;
             case "match_in_play":
               return t`Swap players between matches, not while one is being played.`;
+            case "no_room":
+              return t`The commentary room isn't there any more, so the broadcast can't be reopened.`;
+            case "commentary_off":
+              return t`The commentary room is turned off for this tournament.`;
+            case "daily_limit":
+              return t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`;
+            case "instance_busy":
+              return t`Zrzur is busy right now. Try again later.`;
             default:
               return t`This can't be done at this stage of the tournament.`;
           }

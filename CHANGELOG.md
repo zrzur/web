@@ -24,6 +24,7 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Substitutes: up to two per team, swapped in by the captain between matches.
 - Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
 - A team logo is at most the plan's size (`team_logo_size`, 1 MB on the free plan): a larger picture is refused before it is uploaded, naming the limit, with the Feather hint when Feather allows more; the server's refusal (`TeamLogoTooLarge`) reads the same.
+- Commentary room limits by server level: a commentator's screen share is sent at 720p 30 FPS on free servers and up to 1080p 60 FPS on Level 3; the room shows how long it has been on air and, on a free server (a set number of broadcast hours per server per day, UTC), the time left today, a calm notice ten minutes before the close, and "The broadcast ended" with a reopen button for organisers, referees and commentators. When Zrzur's own live rooms are full or busy, the message says so, without a Level 3 hint. Finished free tournaments past their history days keep the summary, final standings, champion and trophies.
 
 ## [26.4.0] - 2026-12-06
 

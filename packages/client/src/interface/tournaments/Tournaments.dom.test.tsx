@@ -78,6 +78,29 @@ vi.mock("@revolt/i18n/errors", () => ({
   ),
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
+vi.mock("@revolt/modal/modals/CropProcess", () => ({
+  cropProcess: () => undefined,
+}));
+vi.mock("@revolt/ui/components/utils/files", () => ({
+  // the app's picker: clears, then hands over the file, as the real one does
+  FileInput: (props: any) => (
+    <div data-testid="game-picture" data-file={String(props.file ?? "")}>
+      <button
+        type="button"
+        data-testid="game-picture-pick"
+        onClick={() => {
+          props.onFiles(null);
+          props.onFiles([new File(["x"], "game.png", { type: "image/png" })]);
+        }}
+      />
+      <button
+        type="button"
+        data-testid="game-picture-clear"
+        onClick={() => props.onFiles(null)}
+      />
+    </div>
+  ),
+}));
 vi.mock("../events/MemberPicker", () => ({
   MemberPicker: (props: any) => <div data-testid={props.testId} />,
 }));
@@ -355,6 +378,39 @@ describe("tournament form", () => {
     const double = $("format-DoubleElimination")!;
     expect(double.querySelector('[data-testid="level-lock"]')).not.toBeNull();
     expect($("format-RoundRobin")!.getAttribute("aria-disabled")).toBe("false");
+  });
+});
+
+describe("game picture", () => {
+  it("uses the app's image picker: a new picture uploads, a clear removes it", async () => {
+    const created = URL.createObjectURL;
+    URL.createObjectURL = () => "blob:game";
+    try {
+      answer = ({ path }) =>
+        path === "/servers/S1" ? { tournaments: { enabled: true } } : undefined;
+      const { TournamentForm } = await import("./TournamentForm");
+      mount(() => <TournamentForm server={server} />);
+      await vi.waitFor(() => expect($("game-picture")).not.toBeNull());
+      expect(document.querySelector('input[type="file"]')).toBeNull();
+      ($("game-picture-pick") as HTMLElement).click();
+      await vi.waitFor(() =>
+        expect($("game-picture")!.getAttribute("data-file")).toBe("blob:game"),
+      );
+      expect(fake.uploadFile).toHaveBeenCalledWith(
+        "icons",
+        expect.any(File),
+        "https://media.test",
+      );
+      // the clear before the file did not remove it
+      await settle();
+      expect($("game-picture")!.getAttribute("data-file")).toBe("blob:game");
+      ($("game-picture-clear") as HTMLElement).click();
+      await vi.waitFor(() =>
+        expect($("game-picture")!.getAttribute("data-file")).toBe(""),
+      );
+    } finally {
+      URL.createObjectURL = created;
+    }
   });
 });
 
@@ -759,6 +815,54 @@ describe("MVP vote", () => {
 });
 
 describe("public tournament page", () => {
+  it("shows an archived tournament's group tables instead of a bracket", async () => {
+    params.id = "T1";
+    const row = (participant: string, wins: number) => ({
+      participant,
+      played: 1,
+      wins,
+      losses: 1 - wins,
+      score_for: wins,
+      score_against: 1 - wins,
+    });
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({
+              status: "Finished",
+              format: "GroupsKnockout",
+              archived: true,
+              champion: "PA",
+            }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "PA", name: "Alpha", status: "CheckedIn" },
+              { _id: "PB", name: "Bravo", status: "Eliminated" },
+              { _id: "PC", name: "Charlie", status: "Eliminated" },
+              { _id: "PD", name: "Delta", status: "Eliminated" },
+            ],
+            matches: [],
+            standings: [
+              [row("PB", 0), row("PA", 1)],
+              [row("PC", 1), row("PD", 0)],
+            ],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($$("archived-table").length).toBe(2));
+    expect($("bracket")).toBeNull();
+    expect($("bracket-empty")).toBeNull();
+    const tables = $$("archived-table");
+    expect(tables[0].querySelector("h3")?.textContent).toBe("Group A");
+    expect(tables[0].textContent?.indexOf("Alpha")).toBeLessThan(
+      tables[0].textContent!.indexOf("Bravo"),
+    );
+    expect(tables[1].textContent?.indexOf("Charlie")).toBeLessThan(
+      tables[1].textContent!.indexOf("Delta"),
+    );
+  });
+
   it("shows the bracket with entry names, signed out", async () => {
     params.id = "T1";
     answer = ({ path }) =>
@@ -785,6 +889,30 @@ describe("public tournament page", () => {
     ).toBe("https://api.test/discover/tournaments/T1/calendar.ics");
   });
 
+  it("counts the places as the tournament page does, without the waitlist", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({ max_participants: 4 }),
+            server_name: "Chess Club",
+            entries: [
+              { _id: "P1", name: "One", status: "Registered" },
+              { _id: "P2", name: "Two", status: "Registered" },
+              { _id: "P3", name: "Three", status: "Registered" },
+              { _id: "P4", name: "Four", status: "Registered" },
+              { _id: "P5", name: "Five", status: "Waitlisted" },
+            ],
+            matches: [],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("public-places")).not.toBeNull());
+    expect($("public-places")!.textContent).toBe("4 of 4 · 1 waiting");
+  });
+
   it("says so when the tournament is not public", async () => {
     params.id = "nope";
     answer = () => new Error("NotFound");
@@ -793,6 +921,49 @@ describe("public tournament page", () => {
     await vi.waitFor(() =>
       expect($("public-tournament-missing")).not.toBeNull(),
     );
+  });
+});
+
+describe("organiser tools", () => {
+  it("shows an action's error next to that action", async () => {
+    answer = ({ method, path }) =>
+      method === "post" && path.endsWith("/approve")
+        ? Object.assign(new Error("busy"), {
+            type: "TournamentConflict",
+            reason: "busy",
+          })
+        : undefined;
+    const { OrganiserTools } = await import("./Organiser");
+    mount(() => (
+      <OrganiserTools
+        server={server}
+        tournament={tournament({
+          eligibility: {
+            members_only: true,
+            min_account_age_days: 0,
+            approval_required: true,
+          },
+        })}
+        participants={[
+          {
+            _id: "PW",
+            tournament: "T1",
+            name: "Waiting",
+            captain: "u3",
+            members: ["u3"],
+            invited: [],
+            status: "Pending",
+          },
+        ]}
+        onTournament={() => undefined}
+        onParticipants={() => undefined}
+      />
+    ));
+    await vi.waitFor(() => expect($("approve")).not.toBeNull());
+    ($("approve") as HTMLButtonElement).click();
+    await vi.waitFor(() => expect($("organiser-error")).not.toBeNull());
+    expect($("approvals")!.contains($("organiser-error"))).toBe(true);
+    expect($$("organiser-error").length).toBe(1);
   });
 });
 

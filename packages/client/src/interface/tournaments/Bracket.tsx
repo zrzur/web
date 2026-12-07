@@ -1,5 +1,6 @@
 import { For, Show, createMemo } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -240,7 +241,7 @@ function Table(props: PartProps) {
     <Part data-testid={`bracket-part-${props.section.key}`}>
       <h3>
         {labels.part(props.section.part)}
-        <small>{t`${done()} of ${matches().length} matches played`}</small>
+        <small>{t`${done()} of ${plural(matches().length, { one: "# match played", other: "# matches played" })}`}</small>
       </h3>
       <TableScroll>
         <Standings data-testid="standings">

@@ -13,6 +13,7 @@ import {
   defaultDraft,
   draftProblems,
   entryOf,
+  keepTimeTogether,
   listOf,
   mapsOf,
   moveSeed,
@@ -81,6 +82,30 @@ describe("lists and windows", () => {
   it("shows a countdown as a clock", () => {
     expect(clock(65_000)).toMatch(/1:05$/);
     expect(clock(3 * 3600_000 + 61_000)).toMatch(/^0?3:01:01$/);
+  });
+
+  // the days are words of the reader's language (labels.countdown), never "7d"
+  it("leaves the days out of the clock", () => {
+    expect(clock(7 * 86_400_000 + 9 * 3600_000 + 50 * 60_000)).toBe("09:50");
+  });
+
+  it("keeps a time and its period on one line", () => {
+    const parts = new Intl.DateTimeFormat("ar", {
+      weekday: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    }).formatToParts(new Date("2026-12-07T19:00:00Z"));
+    const text = keepTimeTogether(parts);
+    const time = parts.findIndex((part) => part.type === "hour");
+    const tail = text.slice(text.indexOf(parts[time].value));
+    expect(tail).not.toContain(" ");
+    expect(tail).toMatch(/[  ]/);
+    expect(keepTimeTogether(parts).replace(/\u00a0/g, " ")).toBe(
+      parts
+        .map((part) => part.value)
+        .join("")
+        .replace(/\u00a0/g, " "),
+    );
   });
 });
 

@@ -49,6 +49,8 @@ export type ScreenShareLimits = {
   resolution: [number, number];
   /** highest frame rate the user's plan or the server level allows */
   framerate: number;
+  /** most bits per second a share may send (the commentary room's cap) */
+  maxBitrate?: number;
 };
 
 /** Every quality, smallest first */
@@ -98,6 +100,74 @@ export function probeSteadyShare(): Promise<void> {
     }
   })();
   return steadyProbe;
+}
+
+/**
+ * The most a commentator may publish in a tournament's commentary room
+ * (proposal 0007, "Server cost"): 720 = 1280×720 at 30 FPS (free servers),
+ * 1080 = 1920×1080 at 60 FPS (Level 3). The join answer carries it as
+ * `screen_quality`; any other call has none.
+ */
+export type ShareCap = 720 | 1080;
+
+/** `screen_quality` of a join answer; undefined when missing or unknown */
+export function shareCapOf(answer: unknown): ShareCap | undefined {
+  const value = (answer as { screen_quality?: unknown } | null | undefined)
+    ?.screen_quality;
+  return value === 720 || value === 1080 ? value : undefined;
+}
+
+/**
+ * `screen_max_bitrate` of a commentator's join answer (bits per second): the
+ * most the commentary room's share may send. Undefined when missing.
+ */
+export function shareBitrateOf(answer: unknown): number | undefined {
+  const value = (answer as { screen_max_bitrate?: unknown } | null | undefined)
+    ?.screen_max_bitrate;
+  return typeof value === "number" && Number.isFinite(value) && value > 0
+    ? value
+    : undefined;
+}
+
+/**
+ * `video` of a join answer: false when Zrzur sends a commentary listener
+ * the voice only (too many people watching). Any other answer: video.
+ */
+export function voiceOnlyOf(answer: unknown): boolean {
+  return (answer as { video?: unknown } | null | undefined)?.video === false;
+}
+
+/** Size and frame rate of a cap */
+export function shareCapSize(cap: ShareCap) {
+  return cap === 720
+    ? { width: 1280, height: 720, frameRate: 30 }
+    : { width: 1920, height: 1080, frameRate: 60 };
+}
+
+/**
+ * The plan's limits, lowered to a commentary cap: never above it, never
+ * above what the plan already allowed. Without a cap they stay as they are.
+ */
+export function capShareLimits(
+  limits: ScreenShareLimits,
+  cap: ShareCap | undefined,
+  maxBitrate?: number,
+): ScreenShareLimits {
+  const withBitrate = maxBitrate
+    ? {
+        ...limits,
+        maxBitrate: Math.min(limits.maxBitrate ?? maxBitrate, maxBitrate),
+      }
+    : limits;
+  if (!cap) return withBitrate;
+  const size = shareCapSize(cap);
+  const [w, h] = limits.resolution;
+  const fits = w !== 0 && h !== 0 && w * h <= size.width * size.height;
+  return {
+    ...withBitrate,
+    resolution: fits ? [w, h] : [size.width, size.height],
+    framerate: Math.min(limits.framerate, size.frameRate),
+  };
 }
 
 export function screenShareQualities(
@@ -168,6 +238,15 @@ export function screenShareQualities(
       };
     }
   }
+
+  // the commentary room's bitrate cap: no quality sends more
+  const cap = limits.maxBitrate;
+  if (cap)
+    for (const quality of Object.values(qualities))
+      quality!.encoding = {
+        ...quality!.encoding,
+        maxBitrate: Math.min(quality!.encoding.maxBitrate, cap),
+      };
 
   return qualities;
 }

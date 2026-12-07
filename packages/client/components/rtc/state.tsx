@@ -102,7 +102,9 @@ import {
   startOutgoingRing,
 } from "./ringing";
 import {
+  type ShareCap,
   applyQuality,
+  capShareLimits,
   captureOptions,
   isCaptureBlocked,
   isShareCancelled,
@@ -115,6 +117,9 @@ import {
   screenShareQualities,
   ScreenShareQuality,
   setDisplayMediaCap,
+  shareBitrateOf,
+  shareCapOf,
+  voiceOnlyOf,
   watchRetiredCodecs,
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
@@ -298,6 +303,28 @@ class Voice {
   screenshare: Accessor<boolean>;
   #setScreenshare: Setter<boolean>;
 
+  /**
+   * The most a commentator publishes in a tournament's commentary room
+   * (`screen_quality` of the join answer, 720 or 1080); undefined in any
+   * other call
+   */
+  shareCap: Accessor<ShareCap | undefined>;
+  #setShareCap: Setter<ShareCap | undefined>;
+
+  /**
+   * The most a commentator's share sends in the commentary room (bits per
+   * second, `screen_max_bitrate` of the join answer); undefined elsewhere
+   */
+  shareBitrate: Accessor<number | undefined>;
+  #setShareBitrate: Setter<number | undefined>;
+
+  /**
+   * Zrzur sends this commentary listener the voice only (`video: false`:
+   * too many people are watching); no camera or screen is received
+   */
+  voiceOnly: Accessor<boolean>;
+  #setVoiceOnly: Setter<boolean>;
+
   layout: Accessor<VoiceLayout>;
   #setLayout: Setter<VoiceLayout>;
 
@@ -426,6 +453,16 @@ class Voice {
     const [screenshare, setScreenshare] = createSignal(false);
     this.screenshare = screenshare;
     this.#setScreenshare = setScreenshare;
+
+    const [shareCap, setShareCap] = createSignal<ShareCap | undefined>();
+    this.shareCap = shareCap;
+    this.#setShareCap = setShareCap;
+    const [shareBitrate, setShareBitrate] = createSignal<number>();
+    this.shareBitrate = shareBitrate;
+    this.#setShareBitrate = setShareBitrate;
+    const [voiceOnly, setVoiceOnly] = createSignal(false);
+    this.voiceOnly = voiceOnly;
+    this.#setVoiceOnly = setVoiceOnly;
 
     const [layout, setLayout] = createSignal<VoiceLayout>();
     this.layout = layout;
@@ -644,6 +681,11 @@ class Voice {
       ? (takeShare(this.room()) ?? this.#takeCarried())
       : undefined;
     const cameraWasOn = !!previousSession && this.video();
+    // a move to another node or a rejoin keeps the room's share cap when
+    // the new answer does not say it again
+    const sameRoom = this.channel()?.id === channel.id;
+    const keptCap = sameRoom ? this.shareCap() : undefined;
+    const keptBitrate = sameRoom ? this.shareBitrate() : undefined;
 
     const ringing = previousSession ? ringState().outgoing : undefined;
     // a rejoin after a network drop is the same call: it keeps its start
@@ -917,6 +959,10 @@ class Voice {
       if (attempt !== this.#connectionAttempt) return;
       if (!auth.token || !auth.url)
         throw new Error("Missing voice connection token");
+      this.#setShareCap(shareCapOf(auth) ?? keptCap);
+      this.#setShareBitrate(shareBitrateOf(auth) ?? keptBitrate);
+      // each answer says it again: a listener let back to video gets it
+      this.#setVoiceOnly(voiceOnlyOf(auth));
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
       joinedUrl = auth.url;
       // the microphone opens while the connection is made, so it can be
@@ -1076,6 +1122,9 @@ class Voice {
     // notices belong to the call that ends here
     clearTimeout(this.#noticeTimer);
     this.#setNotice();
+    this.#setShareCap(undefined);
+    this.#setShareBitrate(undefined);
+    this.#setVoiceOnly(false);
     ++this.#connectionAttempt;
     this.device.releaseWakeLock();
     try {
@@ -1359,7 +1408,12 @@ class Voice {
       perks?.video_framerate ?? 30,
     );
 
-    return { resolution: [limit[0], limit[1]], framerate: fps };
+    // the commentary room's cap comes last: never above it
+    return capShareLimits(
+      { resolution: [limit[0], limit[1]], framerate: fps },
+      this.shareCap(),
+      this.shareBitrate(),
+    );
   }
 
   /** Set by VoiceContext: the settings streamer mode follows a share with */

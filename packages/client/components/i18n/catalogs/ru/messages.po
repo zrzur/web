@@ -43996,3 +43996,175 @@ msgstr "Решение: {who}"
 #: src/interface/applications/ApplicationDetail.tsx
 msgid "By {who} · {at}"
 msgstr "Решение: {who} · {at}"
+
+#. placeholder {0}: row.won
+#. placeholder {1}: row.lost ?? 0
+#: src/interface/tournaments/Archived.tsx
+msgid "{0} W · {1} L"
+msgstr "{0} В · {1} П"
+
+#. placeholder {0}: label(top())
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "{0} with Level 3"
+msgstr "{0} на уровне 3"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Final standings"
+msgstr "Итоговая таблица"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "Level 3 keeps everything."
+msgstr "На уровне 3 сохраняется всё."
+
+#. placeholder {0}: props.userName(props.tournament.mvp!)
+#: src/interface/tournaments/Archived.tsx
+msgid "MVP: <0>{0}</0>"
+msgstr "MVP: <0>{0}</0>"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "No standings were kept for this tournament."
+msgstr "Таблица этого турнира не сохранилась."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "On air"
+msgstr "В эфире"
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/Archived.tsx
+msgid "On the free plan, the full history of a tournament (matches, log and votes) is kept for {0, plural, one {# day} other {# days}}. The summary, final standings and trophies stay."
+msgstr "На бесплатном тарифе полная история турнира (матчи, журнал и голосования) хранится {0, plural, one {# день} few {# дня} many {# дней} other {# дня}}. Итоги, итоговая таблица и трофеи остаются."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Reopen the broadcast"
+msgstr "Снова открыть эфир"
+
+#. placeholder {0}: label(props.cap)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Screen share in the commentary room: up to {0}"
+msgstr "Демонстрация экрана в комнате комментаторов: до {0}"
+
+#. placeholder {0}: minutesLeft(air().left ?? 0)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast closes in {0, plural, one {# minute} other {# minutes}}."
+msgstr "Эфир закончится через {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast ended"
+msgstr "Эфир завершён"
+
+#: src/interface/tournaments/Archived.tsx
+msgid "The full history of this tournament (matches, log and votes) is no longer kept. The summary, final standings and trophies stay."
+msgstr "Полная история этого турнира (матчи, журнал и голосования) больше не хранится. Итоги, итоговая таблица и трофеи остаются."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room isn't there any more, so the broadcast can't be reopened."
+msgstr "Комнаты комментаторов больше нет, поэтому эфир нельзя открыть снова."
+
+#: components/i18n/errors.tsx
+msgid "The commentary room is turned off for this tournament."
+msgstr "Комната комментаторов в этом турнире выключена."
+
+#. placeholder {0}: clockOf(air().left!)
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "<0>{0}</0> left today"
+msgstr "Сегодня осталось <0>{0}</0>"
+
+#. placeholder {0}: hours()
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Free servers broadcast for up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit."
+msgstr "Бесплатные серверы ведут эфир до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничения нет."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Level 3 has no broadcast limit."
+msgstr "На уровне 3 эфир не ограничен."
+
+#: components/i18n/errors.tsx
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Время эфира на сегодня исчерпано; завтра оно появится снова. На уровне 3 ограничения нет."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur сейчас перегружен. Попробуйте позже."
+
+#: components/i18n/errors.tsx
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Прямые эфиры Zrzur сейчас заполнены. Попробуйте позже."
+
+#. placeholder {0}: days()
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# day each} other {# days each}}, players pick the time"
+msgstr "{0, plural, one {по # дню} few {по # дня} many {по # дней} other {по # дня}}, время выбирают игроки"
+
+#. placeholder {0}: veto().maps.length
+#. placeholder {1}: veto().bans
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}"
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}, {1, plural, one {# бан} few {# бана} many {# банов} other {# бана}}"
+
+#. placeholder {0}: draft().vetoMaps.length
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns."
+msgstr "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Сторона A банит первой, дальше по очереди."
+
+#. placeholder {0}: value().checkin_minutes
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "За {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
+
+#. placeholder {0}: done()
+#. placeholder {1}: matches().length
+#: src/interface/tournaments/Bracket.tsx
+msgid "{0} of {1, plural, one {# match played} other {# matches played}}"
+msgstr "Сыграно {0} из {1, plural, one {# матча} few {# матчей} many {# матчей} other {# матча}}"
+
+#. placeholder {0}: entry().members.length
+#. placeholder {0}: entry.members.length
+#. placeholder {1}: props.tournament.team_size
+#: src/interface/tournaments/EntryPanel.tsx
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} of {1, plural, one {# player} other {# players}}"
+msgstr "{0} из {1, plural, one {# игрока} few {# игроков} many {# игроков} other {# игрока}}"
+
+#. placeholder {0}: labels.number(taken)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {max, plural, one {# place} other {# places}}"
+msgstr "{0} из {max, plural, one {# места} few {# мест} many {# мест} other {# места}}"
+
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{max, plural, one {# place} other {# places}}"
+msgstr "{max, plural, one {# место} few {# места} many {# мест} other {# места}}"
+
+#: src/interface/tournaments/labels.tsx
+msgid "{days, plural, one {# day} other {# days}} {time}"
+msgstr "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {time}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "{n, plural, one {# minute} other {# minutes}}"
+msgstr "{n, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}"
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}"
+msgstr "Открывается за {n, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала"
+
+#: components/i18n/errors.tsx
+msgid "Someone else changed this tournament just now. Try again."
+msgstr "Кто-то другой только что изменил этот турнир. Попробуйте ещё раз."
+
+#. placeholder {0}: listeners().max
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "The room holds {0, plural, one {# listener} other {# listeners}}."
+msgstr "Комната вмещает {0, plural, one {# слушателя} few {# слушателей} many {# слушателей} other {# слушателя}}."
+
+#. placeholder {0}: extra.max
+#: components/i18n/errors.tsx
+msgid "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first."
+msgstr "На этом сервере уже {0, plural, one {# незавершённый турнир} few {# незавершённых турнира} many {# незавершённых турниров} other {# незавершённого турнира}}. Сначала завершите или отмените один."
+
+#: src/interface/tournaments/TournamentForm.tsx
+msgid "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}."
+msgstr "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}."
+
+#: src/interface/tournaments/CommentaryRoom.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Сейчас Zrzur передаёт только звук: смотрящих слишком много."

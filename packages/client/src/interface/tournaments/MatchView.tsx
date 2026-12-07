@@ -38,7 +38,7 @@ import {
   stampMs,
   tournamentApi,
 } from "./tournamentApi";
-import { MAX_SCORE, clock, scoreProblem } from "./tournamentRules";
+import { MAX_SCORE, scoreProblem } from "./tournamentRules";
 
 /** Screenshots a report may carry (the server's limit) */
 const MAX_EVIDENCE = 4;
@@ -443,7 +443,7 @@ export function MatchView(props: {
                 <Trans>We're ready</Trans>
               </Button>
               <Show when={noShowLeft() !== undefined}>
-                <Note>{t`A side not ready in ${clock(noShowLeft()!)} loses by no-show.`}</Note>
+                <Note>{t`A side not ready in ${labels.countdown(noShowLeft()!)} loses by no-show.`}</Note>
               </Show>
             </Actions>
           </Show>

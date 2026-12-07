@@ -123,12 +123,30 @@ export function countdown(ms: number) {
   };
 }
 
-/** "02:05:09" or "3d 02:05": short and the same in every language */
+/**
+ * The clock part of a countdown: "02:05:09", or "02:05" past a day, when
+ * the days come before it in words (`labels.countdown`)
+ */
 export function clock(ms: number): string {
   const { days, hours, minutes, seconds } = countdown(ms);
   const two = (n: number) => String(n).padStart(2, "0");
-  if (days > 0) return `${days}d ${two(hours)}:${two(minutes)}`;
+  if (days > 0) return `${two(hours)}:${two(minutes)}`;
   return `${two(hours)}:${two(minutes)}:${two(seconds)}`;
+}
+
+const TIME_PARTS = new Set(["hour", "minute", "second", "dayPeriod"]);
+
+/** Joins formatted parts with no line break inside the time */
+export function keepTimeTogether(parts: Intl.DateTimeFormatPart[]): string {
+  return parts
+    .map((part, i) =>
+      part.type === "literal" &&
+      TIME_PARTS.has(parts[i - 1]?.type) &&
+      TIME_PARTS.has(parts[i + 1]?.type)
+        ? part.value.replace(/\s/g, "\u00a0")
+        : part.value,
+    )
+    .join("");
 }
 
 // ---- the create and edit form ----

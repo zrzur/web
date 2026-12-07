@@ -131,6 +131,17 @@ export type Tournament = {
   /** The most valuable player, once the vote closed */
   mvp?: string | null;
   mvp_closed?: boolean;
+  /**
+   * A finished tournament past the free plan's history days (proposal 0007):
+   * only the summary, standings, champion and trophies are kept. Sent only
+   * when true.
+   */
+  archived?: boolean;
+  /**
+   * The final tables an archived tournament keeps (the same rows as the
+   * `standings` of `GET /<t>/matches`, which also sends them)
+   */
+  final_standings?: ServerStanding[][] | null;
 };
 
 /** A question asked at registration (`id` stays, the label can change) */
@@ -167,6 +178,15 @@ export type TournamentCommentary = {
   match?: string | null;
   /** The voice room, once Zrzur made it */
   channel?: string | null;
+  /** When the current broadcast went on air (the free time limit counts from here) */
+  on_air_since?: Stamp | null;
+  /** Set when the time limit closed the room; cleared when it is reopened */
+  closed_at?: Stamp | null;
+  /**
+   * When the room closes, while on air on a limited server: the free
+   * broadcast time is counted per server per day (UTC)
+   */
+  closes_at?: Stamp | null;
 };
 
 export type Participant = {
@@ -462,6 +482,16 @@ export function tournamentApi(client: Client) {
   ) => client.api.raw<T>(method, path, body);
   const base = (server: string) => `/servers/${id(server)}/tournaments`;
   const one = (server: string, t: string) => `${base(server)}/${id(t)}`;
+  /**
+   * A route that answers with the tournament: the server may wrap it as a
+   * view (`{tournament, registered, …}`), so it is unwrapped here
+   */
+  const tournamentCall = async (
+    method: "get" | "post" | "put" | "patch" | "delete",
+    path: string,
+    body?: unknown,
+  ): Promise<Tournament> =>
+    tournamentOf(await call<unknown>(method, path, body));
 
   return {
     list: async (
@@ -473,18 +503,18 @@ export function tournamentApi(client: Client) {
         "tournaments",
       ),
     create: (server: string, body: TournamentBody) =>
-      call<Tournament>("post", base(server), body),
+      tournamentCall("post", base(server), body),
     get: async (server: string, t: string) =>
       viewOf(await call("get", one(server, t))),
     edit: (
       server: string,
       t: string,
       body: Partial<TournamentBody> & { remove?: RemovableField[] },
-    ) => call<Tournament>("patch", one(server, t), body),
+    ) => tournamentCall("patch", one(server, t), body),
     state: (server: string, t: string, to: StateStep) =>
-      call<Tournament>("post", `${one(server, t)}/state`, { to }),
+      tournamentCall("post", `${one(server, t)}/state`, { to }),
     referees: (server: string, t: string, referees: string[]) =>
-      call<Tournament>("put", `${one(server, t)}/referees`, { referees }),
+      tournamentCall("put", `${one(server, t)}/referees`, { referees }),
 
     register: (
       server: string,
@@ -578,9 +608,15 @@ export function tournamentApi(client: Client) {
       call<Match>("post", `${one(server, t)}/matches/${id(m)}/stream`, {
         url: url.trim() ? url.trim() : null,
       }),
+    /**
+     * Put a commentary room the time limit closed back on air (organisers,
+     * referees and the commentators); `on_air_since` starts again
+     */
+    commentaryOpen: (server: string, t: string) =>
+      tournamentCall("post", `${one(server, t)}/commentary/open`),
     /** Point the commentary room at another match (organiser or commentator) */
     commentaryMatch: (server: string, t: string, match: string) =>
-      call<Tournament>("post", `${one(server, t)}/commentary/match`, { match }),
+      tournamentCall("post", `${one(server, t)}/commentary/match`, { match }),
     /** League and group play: propose, agree or (organiser) set a time */
     schedule: (server: string, t: string, m: string, at: Date) =>
       call<Match>("post", `${one(server, t)}/matches/${id(m)}/schedule`, {
@@ -682,6 +718,11 @@ export async function allParticipants(
     after = fresh[fresh.length - 1]._id;
   }
   return out;
+}
+
+/** The tournament of an answer that is either the tournament or its view */
+export function tournamentOf(answer: unknown): Tournament {
+  return viewOf(answer).tournament;
 }
 
 /** `GET /<t>` sends a view; an older answer is the bare tournament */

@@ -15,6 +15,8 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
+import { useModals } from "@revolt/modal";
+import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { useNavigate } from "@revolt/routing";
 import {
   Button,
@@ -24,6 +26,7 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
+import { FileInput } from "@revolt/ui/components/utils/files";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -111,6 +114,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const { t } = useLingui();
   const client = useClient();
   const instance = useInstance();
+  const { openModal } = useModals();
   const navigate = useNavigate();
   const labels = useTournamentLabels();
   const api = () => tournamentApi(client());
@@ -193,7 +197,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
       maxPlaces &&
       draft().maxParticipants > maxPlaces
     )
-      out.maxParticipants = t`This server's level allows up to ${maxPlaces} places.`;
+      out.maxParticipants = t`This server's level allows up to ${plural(maxPlaces, { one: "# place", other: "# places" })}.`;
     const maxTeam = teamSize().max;
     if (!out.teamSize && maxTeam && draft().teamSize > maxTeam)
       out.teamSize = t`This server's level allows teams of up to ${maxTeam}.`;
@@ -212,6 +216,38 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
   const shownProblem = (key: keyof TournamentDraft) =>
     tried() || left().has(key) ? problems()[key] : undefined;
   const valid = () => Object.keys(problems()).length === 0;
+
+  /** The game picture shown in the picker: the new one, or the saved one */
+  const gamePicture = () =>
+    iconPreview() ??
+    (draft().gameIcon
+      ? fileUrl(
+          instance.mediaUrl,
+          original()?.game.icon ?? draft().gameIcon,
+          "icons",
+        )
+      : null) ??
+    null;
+
+  /**
+   * The picker clears before it hands over a new file, in the same turn:
+   * only a clear that no file follows removes the picture
+   */
+  let picks = 0;
+  function pickGamePicture(files: File[] | null) {
+    const file = files?.[0];
+    if (file) {
+      picks++;
+      void uploadIcon(file);
+      return;
+    }
+    const at = picks;
+    queueMicrotask(() => {
+      if (picks !== at) return;
+      set("gameIcon", undefined);
+      setIconPreview(undefined);
+    });
+  }
 
   async function uploadIcon(file?: File) {
     if (!file) return;
@@ -276,12 +312,17 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
         saved = created._id;
         // the server's default referees, when it has any
         const referees = settings()?.referees ?? [];
-        if (referees.length)
+        if (saved && referees.length)
           await api()
             .referees(props.server.id, saved, referees)
             .catch(() => undefined);
       }
-      navigate(`/server/${props.server.id}/tournaments/${saved}`);
+      // never `/tournaments/undefined`: without an id the list opens
+      navigate(
+        saved
+          ? `/server/${props.server.id}/tournaments/${saved}`
+          : `/server/${props.server.id}/tournaments`,
+      );
     } catch (err) {
       setError(err);
     } finally {
@@ -400,43 +441,26 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         <Trans>Game picture</Trans>
                       </span>
                       <IconRow>
-                        <GameIcon aria-hidden="true">
-                          <Show
-                            when={
-                              iconPreview() ??
-                              (draft().gameIcon &&
-                                fileUrl(
-                                  instance.mediaUrl,
-                                  original()?.game.icon ?? draft().gameIcon,
-                                  "icons",
-                                ))
-                            }
-                            fallback={<Icon name="game-controller" size={20} />}
-                          >
-                            {(src) => <img src={src()} alt="" />}
-                          </Show>
-                        </GameIcon>
-                        <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp,image/gif"
-                          aria-label={t`Choose a game picture`}
-                          disabled={uploading()}
-                          onChange={(event) =>
-                            void uploadIcon(event.currentTarget.files?.[0])
+                        <FileInput
+                          accept="image/*"
+                          file={gamePicture()}
+                          onFiles={pickGamePicture}
+                          label={t`Choose a game picture`}
+                          removeCorner
+                          imageJustify={false}
+                          imageHeight={56}
+                          maxSize={
+                            instance.limits?.()?.file_upload_size_limits?.icons
                           }
+                          process={cropProcess({
+                            ratio: 1,
+                            ratioLabel: t`Square`,
+                            openModal,
+                            allowModeToggle: false,
+                          })}
+                          required={false}
+                          disabled={uploading()}
                         />
-                        <Show when={draft().gameIcon}>
-                          <Button
-                            size="xs"
-                            variant="text"
-                            onPress={() => {
-                              set("gameIcon", undefined);
-                              setIconPreview(undefined);
-                            }}
-                          >
-                            <Trans>Remove</Trans>
-                          </Button>
-                        </Show>
                       </IconRow>
                     </Field>
                   </FormGrid>
@@ -693,7 +717,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                             <MenuItem value={String(n)}>
                               {n === 0
                                 ? t`No check-in`
-                                : t`Opens ${n} minutes before the start`}
+                                : t`Opens ${plural(n, { one: "# minute before the start", other: "# minutes before the start" })}`}
                             </MenuItem>
                           )}
                         </For>
@@ -724,7 +748,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           {(n) => (
                             <MenuItem
                               value={String(n)}
-                            >{t`${n} minutes`}</MenuItem>
+                            >{t`${plural(n, { one: "# minute", other: "# minutes" })}`}</MenuItem>
                           )}
                         </For>
                       </Select>
@@ -1051,7 +1075,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           </For>
                         </Select>
                         <small>
-                          {t`${labels.number(draft().vetoMaps.length)} maps. Side A bans first; the sides take turns.`}
+                          {t`${plural(draft().vetoMaps.length, { one: "# map", other: "# maps" })}. Side A bans first; the sides take turns.`}
                         </small>
                         {problemLine("vetoBans")}
                       </Field>
@@ -1204,7 +1228,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                     {problemLine("commentators")}
                     <Show when={listeners().max !== undefined}>
                       <Note>
-                        {t`The room holds ${labels.number(listeners().max!)} listeners.`}{" "}
+                        {t`The room holds ${plural(listeners().max!, { one: "# listener", other: "# listeners" })}.`}{" "}
                         <Show when={listeners().raised}>
                           <Show when={listeners().top}>
                             {t`${labels.number(listeners().top!)} with Level 3.`}
@@ -1336,21 +1360,6 @@ const IconRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    "& input": { fontSize: "13px", minWidth: 0 },
-  },
-});
-
-const GameIcon = styled("span", {
-  base: {
-    flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "40px",
-    height: "40px",
-    borderRadius: "10px",
-    overflow: "hidden",
-    background: "var(--z-bg-input)",
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
   },
 });
 

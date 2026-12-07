@@ -229,7 +229,11 @@ export function ParticipantTile(props: TileProps) {
         }}
       >
         <Show
-          when={(isVideo() || isScreenShare()) && !heldVideo()}
+          when={
+            (isVideo() || isScreenShare()) &&
+            !heldVideo() &&
+            (participant.isLocal || !voice.voiceOnly())
+          }
           fallback={
             <Show
               when={heldVideo()}

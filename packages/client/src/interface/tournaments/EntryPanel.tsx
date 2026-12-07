@@ -1,5 +1,6 @@
 import { For, Show, createSignal } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
@@ -34,7 +35,6 @@ import {
   LIMITS,
   answersOf,
   checkInWindow,
-  clock,
   invitesFor,
   registrationMissing,
   registrationOpen,
@@ -312,7 +312,7 @@ export function EntryPanel(props: {
                   </For>
                 </ul>
                 <Note>
-                  {t`${entry().members.length} of ${props.tournament.team_size} players`}
+                  {t`${entry().members.length} of ${plural(props.tournament.team_size, { one: "# player", other: "# players" })}`}
                   <Show
                     when={
                       entry().members.length < props.tournament.team_size &&
@@ -547,7 +547,7 @@ export function EntryPanel(props: {
                     when={checkInOpen()}
                     fallback={
                       <span>
-                        {t`Check-in opens in ${clock(window()!.opens - props.now)}.`}
+                        {t`Check-in opens in ${labels.countdown(window()!.opens - props.now)}.`}
                       </span>
                     }
                   >
@@ -578,7 +578,7 @@ export function EntryPanel(props: {
                       </Button>
                     </Show>
                     <Countdown data-testid="checkin-countdown" aria-live="off">
-                      {t`Closes in ${clock(window()!.closes - props.now)}`}
+                      {t`Closes in ${labels.countdown(window()!.closes - props.now)}`}
                     </Countdown>
                   </Show>
                 </Show>
@@ -610,7 +610,7 @@ export function EntryPanel(props: {
                 props.tournament.status === "Registration" && startsIn() > 0
               }
             >
-              <Note>{t`Play starts in ${clock(startsIn())}.`}</Note>
+              <Note>{t`Play starts in ${labels.countdown(startsIn())}.`}</Note>
             </Show>
 
             <Actions>
