@@ -19,6 +19,7 @@ import {
   Box,
   BoxHead,
   Chip,
+  ToneIcon,
   ConfirmButton,
   Note,
   Problem,
@@ -175,21 +176,16 @@ export function EntryPanel(props: {
           {(entry) => {
             const status = () => labels.entryStatus(entry(), props.tournament);
             return (
-              <Chip
-                data-testid="entry-status"
-                data-dot={status().tone === "champion" ? undefined : ""}
-                data-tone={status().tone}
-              >
-                <Show when={status().tone === "champion"}>
-                  <Icon name="trophy" size={14} />
-                </Show>
+              <Chip data-testid="entry-status" data-tone={status().tone}>
+                <ToneIcon tone={status().tone} />
                 {status().label}
               </Chip>
             );
           }}
         </Show>
         <Show when={!props.entry && standingBy()}>
-          <Chip data-testid="entry-status" data-dot="" data-tone="success">
+          <Chip data-testid="entry-status" data-tone="success">
+            <ToneIcon tone="success" />
             {t({ message: "Substitute", context: "tournament entry" })}
           </Chip>
         </Show>

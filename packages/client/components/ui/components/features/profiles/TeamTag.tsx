@@ -115,7 +115,7 @@ export function TeamTag(props: {
   const inner = () => (
     <>
       <Show when={!props.plain}>
-        <TeamBadge name={look()!.badge} size={11} />
+        <TeamBadge name={look()!.badge} size={13} />
       </Show>
       <bdi dir="ltr">{look()!.tag}</bdi>
     </>
@@ -164,49 +164,44 @@ export function TeamTag(props: {
 }
 
 /**
- * The pill: the badge and the tag in the team colour on a faint wash of it;
- * without a colour of its own, the theme's quiet chip
+ * The pill: a calm neutral pill, one step lighter than what it sits on,
+ * the badge in the team colour and the tag in the text colour (owner,
+ * 2026-12-07: the tinted, bordered pill read cramped next to names). No
+ * letter spacing, so an Arabic tag keeps its joined letters.
  */
 const pill = css({
   display: "inline-flex",
   alignItems: "center",
-  gap: "3px",
+  gap: "4px",
   flexShrink: 0,
-  height: "18px",
+  height: "20px",
   // always apart from the name before it, on either side in RTL; a row that
   // already spaces its items with a gap sets --team-tag-space to 0
   margin: 0,
   marginInlineStart: "var(--team-tag-space, 6px)",
-  paddingInline: "5px 6px",
+  paddingInline: "6px 7px",
   borderRadius: "6px",
+  border: "none",
   verticalAlign: "middle",
   font: "inherit",
-  fontSize: "11px",
-  fontWeight: 700,
+  fontSize: "12px",
+  fontWeight: 600,
   lineHeight: 1,
-  letterSpacing: "0.04em",
+  letterSpacing: 0,
   fontVariantNumeric: "tabular-nums",
   textDecoration: "none",
   whiteSpace: "nowrap",
   // the pill follows the text around it, so margin-inline-start is the
   // side of the name in RTL too; the tag itself is <bdi dir="ltr">
   unicodeBidi: "isolate",
-  "--tone": "var(--z-fg-secondary)",
-  color: "var(--tone)",
-  background: "var(--z-btn-surface-bg)",
-  border: "1px solid var(--z-btn-surface-border)",
+  color: "var(--z-fg-primary)",
+  background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
   cursor: "pointer",
-  "& svg": { flexShrink: 0 },
-  "&[data-coloured]": {
-    // the team colour, kept readable on light and dark themes
-    "--tone": "color-mix(in srgb, var(--team-tag) 78%, var(--z-fg-primary))",
-    background: "color-mix(in srgb, var(--team-tag) 14%, transparent)",
-    borderColor: "color-mix(in srgb, var(--team-tag) 38%, transparent)",
-    "& svg": { color: "var(--team-tag)" },
-  },
+  transition: "background var(--z-motion-fast, 120ms) ease",
+  "& svg": { flexShrink: 0, color: "var(--z-fg-secondary)" },
+  "&[data-coloured] svg": { color: "var(--team-tag)" },
   _hover: {
-    background:
-      "color-mix(in srgb, var(--team-tag, var(--z-fg-primary)) 20%, transparent)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 13%, transparent)",
   },
   _focusVisible: {
     outline: "2px solid var(--z-focus)",
@@ -214,11 +209,8 @@ const pill = css({
   },
   "&:is(span)": {
     cursor: "default",
-    _hover: { background: "var(--z-btn-surface-bg)" },
-    "&[data-coloured]": {
-      _hover: {
-        background: "color-mix(in srgb, var(--team-tag) 14%, transparent)",
-      },
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     },
   },
 });

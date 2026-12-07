@@ -145,8 +145,10 @@ const Consent = styled("label", {
 
     "& a": {
       color: "var(--z-link)",
-      fontWeight: 500,
-      textDecoration: "underline",
+      fontWeight: 600,
+      // the links of the sign-in page: no underline until pointed at
+      textDecoration: "none",
+      _hover: { textDecoration: "underline" },
       borderRadius: "var(--z-radius-xs, 4px)",
       _focusVisible: {
         outline: "2px solid var(--z-focus)",

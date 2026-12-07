@@ -32,6 +32,7 @@ import {
   Note,
   Problem,
   SubFilters,
+  ToneIcon,
   TournamentError,
   moveWithArrows,
 } from "./parts";
@@ -728,9 +729,11 @@ export function Participants(props: {
                     </Show>
                   </span>
                   <Chip
-                    data-dot=""
                     data-tone={labels.entryStatus(entry, props.tournament).tone}
                   >
+                    <ToneIcon
+                      tone={labels.entryStatus(entry, props.tournament).tone}
+                    />
                     {labels.entryStatus(entry, props.tournament).label}
                   </Chip>
                   <Show

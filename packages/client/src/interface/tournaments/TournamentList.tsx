@@ -140,9 +140,6 @@ export function TournamentList(props: { server: Server }) {
                 data-testid={`tournaments-tab-${id}`}
                 onClick={() => setTab(id)}
               >
-                <Show when={id === "live" && count("live")}>
-                  <LiveMark aria-hidden="true" />
-                </Show>
                 {label}
                 <Show when={count(id)}>
                   <Small>{countLabel(id)}</Small>
@@ -337,15 +334,6 @@ const Small = styled("span", {
     fontWeight: 600,
     color: "var(--z-fg-muted)",
     fontVariantNumeric: "tabular-nums",
-  },
-});
-
-const LiveMark = styled("span", {
-  base: {
-    width: "8px",
-    height: "8px",
-    borderRadius: "999px",
-    background: "var(--z-live)",
   },
 });
 

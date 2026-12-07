@@ -21,6 +21,7 @@ import {
   Box,
   BoxHead,
   Chip,
+  ToneIcon,
   ControlRow,
   Field,
   Note,
@@ -329,12 +330,14 @@ export function MatchView(props: {
             {t`Round ${props.match.round}`}
           </h2>
           <Chip
-            data-dot=""
             data-testid="match-status"
             data-tone={
               props.match.status === "Disputed" ? "warning" : undefined
             }
           >
+            <ToneIcon
+              tone={props.match.status === "Disputed" ? "warning" : undefined}
+            />
             {labels.matchStatus(props.match.status)}
           </Chip>
           <Chip>{t`Best of ${props.match.best_of}`}</Chip>

@@ -169,23 +169,84 @@ export function ConfirmButton(props: {
 }
 
 /** The status as a small chip; live gets the live dot */
+/** Each tournament status has its own small icon; live is a red badge */
+const STATUS_ICON: Partial<Record<TournamentStatus, IconName>> = {
+  Draft: "pencil-simple",
+  Registration: "user-plus",
+  CheckIn: "check-circle",
+  Finished: "flag",
+  Cancelled: "x-circle",
+};
+
 export function StatusChip(props: { status: TournamentStatus; label: string }) {
   return (
-    <Chip
-      data-status={props.status}
-      data-dot=""
-      data-testid="tournament-status"
+    <Show
+      when={props.status !== "Running"}
+      fallback={
+        <LiveBadge data-status="Running" data-testid="tournament-status">
+          {props.label}
+        </LiveBadge>
+      }
     >
-      <Show when={props.status === "Running"}>
-        <LiveDot aria-hidden="true" />
-      </Show>
-      {props.label}
-    </Chip>
+      <Chip data-status={props.status} data-testid="tournament-status">
+        <Show when={STATUS_ICON[props.status]}>
+          {(name) => <Icon name={name()} size={14} />}
+        </Show>
+        {props.label}
+      </Chip>
+    </Show>
   );
 }
 
+/** The icon for a chip's tone (an entry's or a match's state) */
+export function ToneIcon(props: { tone?: string }) {
+  const name = (): IconName | undefined =>
+    (
+      {
+        success: "check-circle",
+        warning: "hourglass",
+        danger: "prohibit",
+        champion: "trophy",
+      } as Record<string, IconName>
+    )[props.tone ?? ""];
+  return <Show when={name()}>{(icon) => <Icon name={icon()} size={14} />}</Show>;
+}
+
 /**
- * A status label. Chips are outlined and never filled, with a dot of the
+ * Live: a small solid red badge with white letters, the one filled status,
+ * so a live tournament is seen at a glance (owner, 2026-12-07)
+ */
+export const LiveBadge = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    flex: "none",
+    minHeight: "20px",
+    paddingInline: "7px",
+    borderRadius: "4px",
+    background: "var(--z-live-badge)",
+    color: "#FFFFFF",
+    fontSize: "11px",
+    fontWeight: 800,
+    lineHeight: "14px",
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+    whiteSpace: "nowrap",
+    userSelect: "none",
+    "&[data-size=sm]": {
+      minHeight: "16px",
+      paddingInline: "5px",
+      fontSize: "10px",
+      lineHeight: "12px",
+      borderRadius: "3px",
+    },
+    // Arabic letters do not take letter spacing
+    "&:lang(ar)": { letterSpacing: 0 },
+  },
+});
+
+/**
+ * A status label. Chips are outlined and never filled, with an icon in the
  * state's colour, so they never read as buttons (filled, tonal or plain)
  */
 export const Chip = styled("span", {
@@ -207,15 +268,9 @@ export const Chip = styled("span", {
     cursor: "default",
     userSelect: "none",
     "--chip-dot": "var(--z-fg-muted)",
-    // a dot for chips that ask for one (data-dot), except the live one
-    "&[data-dot]:not([data-status=Running])::before": {
-      content: '""',
-      width: "6px",
-      height: "6px",
-      flex: "none",
-      borderRadius: "999px",
-      background: "var(--chip-dot)",
-    },
+    // the state's icon takes the state's colour
+    "--z-icon-color": "var(--chip-dot)",
+    "& svg": { flex: "none" },
     "&[data-status=Registration], &[data-status=CheckIn]": {
       color: "var(--z-fg-primary)",
       "--chip-dot": "var(--z-accent)",

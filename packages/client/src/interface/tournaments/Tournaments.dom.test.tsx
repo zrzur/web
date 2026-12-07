@@ -573,7 +573,9 @@ describe("game catalogue", () => {
     const [art, initials] = $$("game-art");
     expect(art.querySelector("img")?.getAttribute("src")).toBe(rocket.cover);
     expect(initials.querySelector("img")).toBeNull();
-    expect(initials.textContent).toBe("RL");
+    // no art: the game's colour and a controller icon, no letters
+    expect(initials.textContent).toBe("");
+    expect(initials.querySelector("svg")).not.toBeNull();
     expect(initials.hasAttribute("data-initials")).toBe(true);
   });
 

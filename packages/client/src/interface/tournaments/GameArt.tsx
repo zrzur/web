@@ -3,8 +3,14 @@ import { Show, createEffect, createSignal, on } from "solid-js";
 import { styled } from "styled-system/jsx";
 
 import { useInstance } from "@revolt/instance";
+import { Icon } from "@revolt/ui/icons/Icon";
 
-import { type Tournament, fileUrl } from "./tournamentApi";
+import {
+  type Game,
+  type Tournament,
+  fileUrl,
+  tournamentApi,
+} from "./tournamentApi";
 
 type WithGame = Pick<Tournament, "game"> & {
   game_ref?: Tournament["game_ref"];
@@ -120,6 +126,30 @@ export function gamePictures(
 }
 
 /**
+ * A tournament made without picking a game from the catalogue has only a
+ * name; look the name up once per session and keep the catalogue game whose
+ * name is the same, so the art shows instead of letters (owner, 2026-12-07).
+ * Only an exact name counts: a near match would show another game's art.
+ */
+const lookedUp = new Map<string, Promise<Game | undefined>>();
+
+function catalogueGame(
+  search: (name: string) => Promise<Game[]>,
+  name: string,
+): Promise<Game | undefined> {
+  const key = normal(name);
+  if (key.length < 2) return Promise.resolve(undefined);
+  let found = lookedUp.get(key);
+  if (!found) {
+    found = search(name)
+      .then((games) => games.find((game) => normal(game.name) === key))
+      .catch(() => undefined);
+    lookedUp.set(key, found);
+  }
+  return found;
+}
+
+/**
  * The game's picture as a square mark: the catalogue's art, an uploaded
  * icon, or else the game's initials on a colour of its own. A picture that
  * fails to load falls through to the next.
@@ -133,12 +163,34 @@ export function GameArt(props: {
 }) {
   const instance = useInstance();
   const [failed, setFailed] = createSignal(0);
-  const pictures = () =>
-    gamePictures(
-      props.tournament,
-      instance.mediaUrl,
-      props.size >= 48 ? "cover" : "icon",
-    );
+  const [found, setFound] = createSignal<Game>();
+  const prefer = () => (props.size >= 48 ? "cover" : "icon");
+  const own = () =>
+    gamePictures(props.tournament, instance.mediaUrl, prefer());
+  // no picture of its own: ask the catalogue by name (signed in only)
+  createEffect(
+    on(
+      () => [own().length, gameName(props.tournament)] as const,
+      ([count, name]) => {
+        setFound(undefined);
+        if (count || !instance.client?.user) return;
+        void catalogueGame(
+          (query) => tournamentApi(instance.client).searchGames(query, 5),
+          name,
+        ).then((game) => {
+          if (game && gameName(props.tournament) === name) setFound(game);
+        });
+      },
+    ),
+  );
+  const pictures = () => {
+    const list = own();
+    const game = found();
+    if (list.length || !game) return list;
+    return (
+      prefer() === "cover" ? [game.cover, game.icon] : [game.icon, game.cover]
+    ).filter((url): url is string => !!url);
+  };
   createEffect(on(pictures, () => setFailed(0), { defer: true }));
   const picture = () => pictures()[failed()];
   const name = () => gameName(props.tournament);
@@ -158,7 +210,17 @@ export function GameArt(props: {
         "--game-hue": String(gameHue(name())),
       }}
     >
-      <Show when={picture()} fallback={gameInitials(name())}>
+      <Show
+        when={picture()}
+        fallback={
+          // no art anywhere: the game's colour and a controller, not letters
+          // (owner, 2026-12-07: "VAL" and "CH" read as placeholders)
+          <Icon
+            name="game-controller"
+            size={Math.max(16, Math.round(props.size * 0.5))}
+          />
+        }
+      >
         {(url) => (
           <img
             src={url()}
@@ -192,6 +254,7 @@ const Mark = styled("span", {
         "linear-gradient(145deg, hsl(var(--game-hue) 48% 38%), hsl(var(--game-hue) 44% 22%))",
       boxShadow: "inset 0 0 0 1px hsl(var(--game-hue) 70% 80% / 0.18)",
       color: "hsl(var(--game-hue) 70% 92%)",
+      "--z-icon-color": "hsl(var(--game-hue) 70% 92%)",
       letterSpacing: "0",
     },
     "& img": {

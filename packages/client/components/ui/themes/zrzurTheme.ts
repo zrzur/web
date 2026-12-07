@@ -1087,6 +1087,8 @@ export function createZrzurSemanticVariables(
      * speaking, online) and success. Never used for static UI.
      */
     "--z-live": live,
+    // the solid LIVE badge: white letters on it read 4.9:1
+    "--z-live-badge": "#D62C36",
     "--z-live-muted": `color-mix(in srgb, ${live} 16%, transparent)`,
     "--z-presence-online": d.live,
     "--z-presence-idle": d.idle,

@@ -10,13 +10,14 @@ import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useServerTournaments } from "./live";
+import { LiveBadge } from "./parts";
 import { tournamentsOn } from "./serverSettings";
 
 /**
  * "Tournaments" row at the top of a server's channel list, beside Events
  * and the Lobby, only while the server has tournaments turned on. The
- * green dot shows while a tournament is live (owner, 2026-12-07: the
- * number pill beside it read as noise).
+ * small red LIVE badge shows while a tournament is live (owner,
+ * 2026-12-07: the number pill beside it read as noise).
  */
 export function TournamentsLink(props: { server: Server }) {
   const { t } = useLingui();
@@ -48,11 +49,9 @@ export function TournamentsLink(props: { server: Server }) {
         <Icon name="trophy" size={20} />
         <Label>{t`Tournaments`}</Label>
         <Show when={live()}>
-          <Dot
-            role="img"
-            data-testid="tournaments-live"
-            aria-label={t({ message: "Live", context: "tournament status" })}
-          />
+          <LiveBadge data-size="sm" data-testid="tournaments-live">
+            {t({ message: "Live", context: "tournament status" })}
+          </LiveBadge>
         </Show>
       </Row>
     </Show>
@@ -92,15 +91,5 @@ const Label = styled("span", {
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
-  },
-});
-
-const Dot = styled("span", {
-  base: {
-    width: "8px",
-    height: "8px",
-    flexShrink: 0,
-    borderRadius: "999px",
-    background: "var(--z-live)",
   },
 });
