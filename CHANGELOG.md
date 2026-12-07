@@ -4,6 +4,11 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Applications: a server can let members apply, for example to join the staff. In Server settings → Applications, managers switch them on, choose reviewer roles and a log channel, and make forms: the questions (the same field kinds as ticket forms, dragged into order), the roles given on acceptance, the form's own reviewers, who may apply (account age, days as a member, roles) and how long to wait after a refusal. A panel message with an Apply button opens the form; the server menu has Apply, Review applications with the number waiting, and My applications (withdraw a waiting one). Reviewers see each application with its answers, the applicant's account and member age and roles, vote and keep private notes (Level 3), and accept or refuse with a reason. Limits follow the server's level and show a lock where Level 3 gives more.
+- The ticket form editor can also reorder fields by dragging their handle.
+
 ## [26.4.0] - 2026-12-06
 
 A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
