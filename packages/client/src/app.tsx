@@ -37,6 +37,16 @@ const Friends = lazy(() =>
 const You = lazy(() =>
   import("./interface/You").then((m) => ({ default: m.You })),
 );
+const TeamsHome = lazy(() =>
+  import("@revolt/app/interface/teams/TeamsRoutes").then((m) => ({
+    default: m.TeamsHome,
+  })),
+);
+const TeamRoute = lazy(() =>
+  import("@revolt/app/interface/teams/TeamsRoutes").then((m) => ({
+    default: m.TeamRoute,
+  })),
+);
 const MyEventsPage = lazy(() =>
   import("./interface/events/MyEventsPage").then((m) => ({
     default: m.MyEventsPage,
@@ -125,10 +135,7 @@ const appRoutes = () => (
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/voice-sign-in" component={VoiceSignIn} />
       <Route path="/connections/steam/return" component={SteamReturn} />
-      <Route
-        path="/connections/:service/return"
-        component={ServiceReturn}
-      />
+      <Route path="/connections/:service/return" component={ServiceReturn} />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
       <Route path="/settings/:page" component={SettingsRedirect} />
@@ -138,6 +145,8 @@ const appRoutes = () => (
       <Route path="/b/:code" component={BotRedirect} />
       <Route path="/friends" component={Friends} />
       <Route path="/events" component={MyEventsPage} />
+      <Route path="/teams/:page?" component={TeamsHome} />
+      <Route path="/team/:team/:tab?" component={TeamRoute} />
       <Route path="/you" component={You} />
       <Route path="/server/:server/*">
         <Route path="/channel/:channel/*" component={ChannelPage} />

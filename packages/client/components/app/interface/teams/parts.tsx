@@ -1,0 +1,440 @@
+import { type JSX, Show, createSignal, onCleanup } from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
+
+import { TranslatedError } from "@revolt/i18n/errors";
+import { useModals } from "@revolt/modal";
+import { Avatar, Button } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+/**
+ * The small parts every team page shares: the same surfaces, borders,
+ * corners and sizes as the Events and Tournaments pages (`--z-box-*`,
+ * `--z-fg-*`), no colour of their own.
+ */
+
+/**
+ * The captain's Plus raises this (proposal 0008, Limits): the existing
+ * Feather hint (as in Reminders), which opens the Feather page
+ */
+export function FeatherHint(props: { children: JSX.Element; testId?: string }) {
+  const { openModal } = useModals();
+  return (
+    <Button
+      size="xs"
+      variant="text"
+      data-testid={props.testId ?? "team-feather-hint"}
+      onPress={() =>
+        openModal({
+          type: "settings",
+          config: "user",
+          context: { page: "plus" },
+        })
+      }
+    >
+      {props.children}
+    </Button>
+  );
+}
+
+/** A button that asks once more before it acts */
+export function ConfirmButton(props: {
+  children: JSX.Element;
+  confirm?: string;
+  onConfirm: () => void | Promise<void>;
+  disabled?: boolean;
+  danger?: boolean;
+  testId?: string;
+}) {
+  const { t } = useLingui();
+  const [armed, setArmed] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
+  return (
+    <Button
+      size="sm"
+      variant={armed() || props.danger ? "_error" : "tonal"}
+      isDisabled={props.disabled}
+      data-testid={props.testId}
+      data-armed={armed() ? "" : undefined}
+      onPress={() => {
+        if (!armed()) {
+          setArmed(true);
+          clearTimeout(timer);
+          timer = setTimeout(() => setArmed(false), 5000);
+          return;
+        }
+        clearTimeout(timer);
+        setArmed(false);
+        void props.onConfirm();
+      }}
+    >
+      <Show when={armed()} fallback={props.children}>
+        {props.confirm ?? t`Press again to confirm`}
+      </Show>
+    </Button>
+  );
+}
+
+/** What went wrong, in the reader's language */
+export function TeamProblem(props: { error: unknown }) {
+  return (
+    <Problem role="alert" data-testid="team-error">
+      <span>
+        <TranslatedError error={props.error} />
+      </span>
+    </Problem>
+  );
+}
+
+/** A team's logo, or its initials as for a server without an icon */
+export function TeamLogo(props: { url?: string; name: string; size: number }) {
+  return (
+    <Avatar
+      size={props.size}
+      src={props.url}
+      fallback={props.name}
+      shape="rounded-square"
+    />
+  );
+}
+
+/** Nothing to show yet, and how to change that */
+export function Empty(props: { children: JSX.Element; testId?: string }) {
+  return (
+    <EmptyLine data-testid={props.testId}>
+      <Icon name="users-three" size={20} />
+      <span>{props.children}</span>
+    </EmptyLine>
+  );
+}
+
+/** A loading line, the same in every list */
+export function Loading() {
+  return (
+    <EmptyLine role="status">
+      <span>
+        <Trans>Loading…</Trans>
+      </span>
+    </EmptyLine>
+  );
+}
+
+const EmptyLine = styled("p", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    margin: 0,
+    fontSize: "14px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-fg-muted)",
+  },
+});
+
+export const Chip = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    flex: "none",
+    minHeight: "24px",
+    paddingInline: "8px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 600,
+    lineHeight: "16px",
+    whiteSpace: "nowrap",
+    background: "var(--z-bg-input)",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "&[data-tone=open]": { color: "var(--z-fg-primary)" },
+  },
+});
+
+export const Page = styled("div", {
+  base: {
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    minWidth: 0,
+    height: "100%",
+    background: "var(--z-bg-chat)",
+    color: "var(--z-fg-primary)",
+  },
+});
+
+export const Title = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flex: "1 1 auto",
+    minWidth: 0,
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "& h1": {
+      margin: 0,
+      minWidth: 0,
+      fontSize: "18px",
+      fontWeight: 650,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+  },
+});
+
+export const Body = styled("div", {
+  base: {
+    flex: 1,
+    minHeight: 0,
+    overflowY: "auto",
+    overflowX: "hidden",
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    width: "100%",
+    maxWidth: "1008px",
+    marginInline: "auto",
+    padding: "24px",
+    _phone: { padding: "12px 16px" },
+  },
+});
+
+export const BackLink = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    flex: "none",
+    alignSelf: "flex-start",
+    color: "var(--z-fg-secondary)",
+    fontSize: "15px",
+    textDecoration: "none",
+    borderRadius: "var(--z-radius-sm, 6px)",
+    "--z-icon-color": "currentColor",
+    "&:hover": { color: "var(--z-fg-primary)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    _phone: { minHeight: "44px" },
+  },
+});
+
+/** A group of things, as the groups in Settings */
+export const Box = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    minWidth: 0,
+    padding: "16px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    "& > h2, & > header h2": {
+      margin: 0,
+      fontSize: "15px",
+      fontWeight: 650,
+      color: "var(--z-fg-primary)",
+    },
+    "& p": { margin: 0 },
+  },
+});
+
+export const BoxHead = styled("header", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+    "& > h2": {
+      margin: 0,
+      flex: 1,
+      minWidth: 0,
+      fontSize: "15px",
+      fontWeight: 650,
+    },
+  },
+});
+
+export const Note = styled("p", {
+  base: {
+    margin: 0,
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-fg-secondary)",
+  },
+});
+
+export const Problem = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "8px",
+    padding: "12px 16px",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
+    fontSize: "14px",
+    lineHeight: "20px",
+  },
+});
+
+export const Actions = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+  },
+});
+
+/** Facts in columns: what, then its value */
+export const Facts = styled("dl", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+    gap: "12px 16px",
+    margin: 0,
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
+    "& dt": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "& dd": {
+      margin: 0,
+      fontSize: "14px",
+      color: "var(--z-fg-primary)",
+      overflowWrap: "anywhere",
+      fontVariantNumeric: "tabular-nums",
+    },
+  },
+});
+
+/** Filter tabs inside a page (the same look as the list tabs) */
+export const Tabs = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "4px",
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    "&::-webkit-scrollbar": { display: "none" },
+    "& button": {
+      flex: "none",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      minHeight: "32px",
+      paddingInline: "12px",
+      border: 0,
+      borderRadius: "8px",
+      background: "transparent",
+      color: "var(--z-fg-secondary)",
+      font: "inherit",
+      fontSize: "14px",
+      fontWeight: 600,
+      cursor: "pointer",
+      _hover: {
+        background: "var(--z-nav-hover)",
+        color: "var(--z-fg-primary)",
+      },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+      "&[aria-selected=true]": {
+        background: "var(--z-nav-active)",
+        color: "var(--z-fg-primary)",
+      },
+      _phone: { minHeight: "40px" },
+    },
+  },
+});
+
+/** A label over a field */
+export const Field = styled("label", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    minWidth: 0,
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    "& small": {
+      fontSize: "12px",
+      fontWeight: 400,
+      color: "var(--z-fg-muted)",
+    },
+  },
+});
+
+/** Two-column form rows that fall to one column on phones */
+export const FormGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+    gap: "16px",
+    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
+    "& > [data-span]": { gridColumn: "1 / -1" },
+  },
+});
+
+/** A person in a list: picture, name, what they are, and what can be done */
+export const PersonRow = styled("li", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    minWidth: 0,
+    minHeight: "48px",
+    paddingBlock: "4px",
+    "& > [data-who]": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      flex: 1,
+      minWidth: 0,
+    },
+    "& [data-name]": {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      minWidth: 0,
+      fontSize: "14px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& [data-sub]": {
+      fontSize: "12px",
+      color: "var(--z-fg-secondary)",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+export const PeopleList = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+  },
+});

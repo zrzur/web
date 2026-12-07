@@ -1,0 +1,93 @@
+import { useLingui } from "@lingui/solid/macro";
+
+import type {
+  TeamDraftProblem,
+  TeamRegion,
+  TeamRequestStatus,
+  TeamRole,
+} from "@revolt/client/teams";
+
+/**
+ * Every word of the feature that names a value of the API, in the reader's
+ * language; one place, so a role reads the same on every page.
+ */
+export function useTeamLabels() {
+  const { t, i18n } = useLingui();
+
+  const role = (value: TeamRole | string) =>
+    ({
+      Captain: t({ message: "Captain", context: "team role" }),
+      CoCaptain: t({ message: "Co-captain", context: "team role" }),
+      Member: t({ message: "Member", context: "team role" }),
+    })[value as TeamRole] ?? value;
+
+  const region = (value?: TeamRegion | string) =>
+    value
+      ? ({
+          All: t({ message: "All regions", context: "team region" }),
+          Gulf: t({ message: "Gulf", context: "team region" }),
+          Levant: t({ message: "Levant", context: "team region" }),
+          Egypt: t({ message: "Egypt", context: "team region" }),
+          Maghreb: t({ message: "Maghreb", context: "team region" }),
+        }[value as TeamRegion] ?? value)
+      : "";
+
+  const requestStatus = (value: TeamRequestStatus) =>
+    ({
+      Pending: t({ message: "Waiting", context: "team request" }),
+      Accepted: t({ message: "Accepted", context: "team request" }),
+      Refused: t({ message: "Refused", context: "team request" }),
+      Withdrawn: t({ message: "Withdrawn", context: "team request" }),
+    })[value] ?? value;
+
+  /** A language code in the reader's language ("ar" → "Arabic") */
+  const language = (code: string) => {
+    try {
+      return (
+        new Intl.DisplayNames([i18n().locale], { type: "language" }).of(code) ??
+        code
+      );
+    } catch {
+      return code;
+    }
+  };
+
+  const problem = (value: TeamDraftProblem) =>
+    ({
+      name_length: t`A team name has 2 to 32 characters.`,
+      tag_format: t`A tag has 2 to 4 letters (A–Z or Arabic) or digits.`,
+      description_length: t`The description is too long.`,
+      games_count: t`A team lists at most 5 games.`,
+      question_length: t`A question has at most 100 characters.`,
+    })[value];
+
+  /** "1st", "2nd"… for a trophy */
+  const placed = (value: number) =>
+    value === 1 ? t`Champion` : value === 2 ? t`Runner-up` : t`Place ${value}`;
+
+  const number = (value: number) =>
+    new Intl.NumberFormat(i18n().locale).format(value);
+
+  const date = (value?: string | number) => {
+    if (value === undefined || value === null || value === "") return "";
+    const when = new Date(value);
+    if (Number.isNaN(when.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat(i18n().locale, {
+        dateStyle: "medium",
+      }).format(when);
+    } catch {
+      return when.toDateString();
+    }
+  };
+  return {
+    role,
+    region,
+    requestStatus,
+    language,
+    problem,
+    placed,
+    number,
+    date,
+  };
+}
