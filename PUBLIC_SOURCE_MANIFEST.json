@@ -39904,14 +39904,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverCard.tsx",
-      "sha256": "9175f498c2d09e50bc3f5d346ba0d2db8b019a608b7adfd54365b3a4e516ab3f",
-      "bytes": 8298,
+      "sha256": "5b96a038e702775d0efa5fd23db062a66303bb1fea08061e6fa71b11fe5e8193",
+      "bytes": 8318,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "30b79ceddd76618929685f7c450a39996afcacf2f02485bbce6c434632e977e2",
-      "bytes": 13294,
+      "sha256": "8f03edaeab1b8a6bbca2eb0107e82666268b944cbabfd0a8a85200b75a1bb1f1",
+      "bytes": 13697,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39958,14 +39958,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/PublicTournament.tsx",
-      "sha256": "acad3b9a95941b5d2a4dde2b427a528bdd2690feeb935ae248d3c008d26b3298",
-      "bytes": 14175,
+      "sha256": "0db2ef10524823f28ff164e303c810cd60e1ed8d85021c72ad65f0888e6faff1",
+      "bytes": 14215,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentDetail.tsx",
-      "sha256": "8d316944023e7fdb9236af322abc90e7a14cd5c6ffe62b60ef0c7ff93c67a49d",
-      "bytes": 31337,
+      "sha256": "32fa393b44318eccab3c983b350f32f13500c9acbf60d7930e356d1664e942bc",
+      "bytes": 31385,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39982,8 +39982,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentList.tsx",
-      "sha256": "5fdc25115109cfc958f8a0f7540234c7d0a2fe352474fd1fb153c765465f8e23",
-      "bytes": 13651,
+      "sha256": "1f3d94fd0a3ea39e936827bb85ad5791c163c04f0b92872a5e3d6d7a4f16856e",
+      "bytes": 13671,
       "category": "product-source-or-build-manifest"
     },
     {
