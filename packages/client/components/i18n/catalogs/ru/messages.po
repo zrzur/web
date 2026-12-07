@@ -7284,7 +7284,7 @@ msgstr ""
 #: components/auth/src/flows/FlowCheck.tsx
 #: components/auth/src/invite/InvitePage.tsx
 msgid "Check your email"
-msgstr "Проверьте почту! (Надеемся, она у вас не голубиная)"
+msgstr "Проверьте почту"
 
 #: components/modal/modals/EditEmail.tsx
 msgid "Check your inbox"
@@ -7425,11 +7425,11 @@ msgstr "Выбрать файл"
 
 #: components/auth/src/flows/FlowConfirmReset.tsx
 msgid "Choose a new password for your Zrzur account."
-msgstr "Выберите новый пароль для своей учетной записи Zrzur ."
+msgstr "Выберите новый пароль для своего аккаунта Zrzur."
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Choose a password"
-msgstr ""
+msgstr "Придумайте пароль"
 
 #: src/interface/admin/page.tsx
 msgid "Choose a picture"
@@ -7473,7 +7473,7 @@ msgstr "Сначала выберите подкоманду."
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Choose a username"
-msgstr "Введие своё имя пользователя"
+msgstr "Выберите имя пользователя"
 
 #: components/app/interface/settings/channel/ForumTags.tsx
 #: components/modal/modals/CustomStatus.tsx
@@ -8041,7 +8041,7 @@ msgstr "Код от сторонних издателей пока нельзя 
 #: components/modal/modals/MFAFlow.tsx
 #: src/interface/admin/parts.tsx
 msgid "Code from your authenticator app"
-msgstr ""
+msgstr "Код из приложения-аутентификатора"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Coin Rush"
@@ -8436,7 +8436,7 @@ msgstr ""
 #: components/auth/src/flows/FlowMfaStep.tsx
 #: components/modal/modals/MFAFlow.tsx
 msgid "Confirm it's you"
-msgstr ""
+msgstr "Подтвердите, что это вы"
 
 #: components/modal/modals/EditPassword.tsx
 msgid "Confirm new password"
@@ -11665,11 +11665,11 @@ msgstr "Введите код"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter one of the recovery codes you saved."
-msgstr ""
+msgstr "Введите один из сохранённых кодов восстановления."
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Введите 6-значный код из приложения-аутентификатора."
 
 #: src/interface/admin/parts.tsx
 msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
@@ -22699,7 +22699,7 @@ msgstr "Другие способы"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Other ways to confirm"
-msgstr ""
+msgstr "Другие способы подтверждения"
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Others hear what plays on your computer."
@@ -27208,7 +27208,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Save and continue"
-msgstr ""
+msgstr "Сохранить и продолжить"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Save and open lobby"
@@ -29690,7 +29690,7 @@ msgstr "Что-то не работает"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Something went wrong"
-msgstr "Что-то пошло не так. Попробуйте ещё раз"
+msgstr "Что-то пошло не так"
 
 #: components/app/interface/settings/user/plugins/text.ts
 #~ msgid "Something went wrong ({id})."
@@ -34701,7 +34701,7 @@ msgstr ""
 #: src/interface/events/EventStats.tsx
 #: src/interface/events/MyEventsPage.tsx
 msgid "Try again"
-msgstr "Время ожидания истекло"
+msgstr "Попробовать снова"
 
 #: components/app/interface/discover/ServerPage.tsx
 msgid "Try again later, or look at similar communities."
@@ -35647,7 +35647,7 @@ msgstr "Используйте настоящий адрес сайта, нап�
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "Использовать код восстановления"
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "Use a single emoji."
@@ -35744,7 +35744,7 @@ msgstr "Использовать этот дизайн"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Использовать приложение-аутентификатор"
 
 #. placeholder {0}: invitation.uses
 #. placeholder {1}: invitation.max_uses
@@ -36864,7 +36864,7 @@ msgstr "Приветствие и прощание"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Welcome back"
-msgstr "С возвращением!"
+msgstr "С возвращением"
 
 #: src/interface/Home.tsx
 msgid "Welcome back to Zrzur."
@@ -37091,7 +37091,7 @@ msgstr ""
 
 #: components/auth/src/flows/Form.tsx
 msgid "What should people call you?"
-msgstr ""
+msgstr "Как к вам обращаться?"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "What stays free"
@@ -39211,7 +39211,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
-msgstr ""
+msgstr "Адрес почты подтвердится, как только вы придумаете пароль. Он понадобится для входа на других устройствах."
 
 #: components/auth/src/flows/FlowCreate.tsx
 #~ msgid "Your email stays private"
@@ -39293,7 +39293,7 @@ msgstr "Микрофон передаёт звук, пока вы говорит
 
 #: components/auth/src/flows/Form.tsx
 msgid "Your name"
-msgstr ""
+msgstr "Ваше имя"
 
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 #~ msgid "Your name and avatar on your designs at designs.zrzur.com, with a page of all your work. Your #tag never shows."
@@ -39501,7 +39501,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
-msgstr "Сеанс завершён — возможно, вы вышли из аккаунта на другом устройстве. Войдите снова, чтобы продолжить. Если это были не вы, рекомендуем сменить пароль."
+msgstr "Сеанс завершён — возможно, вы вышли из аккаунта на другом устройстве. Войдите снова, чтобы продолжить."
 
 #: components/app/interface/settings/user/Keybinds.tsx
 #~ msgid "Your shortcuts"
@@ -40023,3 +40023,19 @@ msgstr "Разрешайте, только если вы сейчас выбра
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Этот запрос пришёл из другой сети. Откройте его на компьютере, где запущен Zrzur Voice."
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Ваш пароль"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Не менее 10 символов"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Ваше имя пользователя"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Ваш код приглашения"

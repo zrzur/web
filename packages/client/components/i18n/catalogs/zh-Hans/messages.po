@@ -7429,7 +7429,7 @@ msgstr "为你的 Zrzur 账号设置新密码。"
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Choose a password"
-msgstr ""
+msgstr "设置密码"
 
 #: src/interface/admin/page.tsx
 msgid "Choose a picture"
@@ -8041,7 +8041,7 @@ msgstr "来自第三方发布者的代码暂时还不能在 Zrzur 上运行。"
 #: components/modal/modals/MFAFlow.tsx
 #: src/interface/admin/parts.tsx
 msgid "Code from your authenticator app"
-msgstr ""
+msgstr "身份验证器应用中的验证码"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Coin Rush"
@@ -8436,7 +8436,7 @@ msgstr ""
 #: components/auth/src/flows/FlowMfaStep.tsx
 #: components/modal/modals/MFAFlow.tsx
 msgid "Confirm it's you"
-msgstr ""
+msgstr "确认是你本人"
 
 #: components/modal/modals/EditPassword.tsx
 msgid "Confirm new password"
@@ -11665,11 +11665,11 @@ msgstr "输入验证码"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter one of the recovery codes you saved."
-msgstr ""
+msgstr "请输入你保存的某个恢复码。"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "请输入身份验证器应用中的 6 位验证码。"
 
 #: src/interface/admin/parts.tsx
 msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
@@ -22699,7 +22699,7 @@ msgstr "其他方式"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Other ways to confirm"
-msgstr ""
+msgstr "其他确认方式"
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Others hear what plays on your computer."
@@ -23522,7 +23522,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
-msgstr "选择一个用户名，让人们能够找到您。您之后也可以在用户设置中修改。"
+msgstr "选择一个用户名，让大家可以通过它找到你。之后可以在用户设置中修改。"
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "Pick an MP3, OGG or WAV file."
@@ -26351,7 +26351,7 @@ msgstr "重新发送"
 #: components/auth/src/flows/FlowResend.tsx
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Resend verification"
-msgstr "重新发送验证码"
+msgstr "重新发送验证邮件"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 #: components/app/interface/settings/server/TicketsSettings.tsx
@@ -27208,7 +27208,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Save and continue"
-msgstr ""
+msgstr "保存并继续"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Save and open lobby"
@@ -35647,7 +35647,7 @@ msgstr "请使用真实的网站地址，例如 https://example.com"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "改用恢复码"
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "Use a single emoji."
@@ -35744,7 +35744,7 @@ msgstr "使用此设计"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "使用身份验证器应用"
 
 #. placeholder {0}: invitation.uses
 #. placeholder {1}: invitation.max_uses
@@ -36071,7 +36071,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Verifying your account…"
-msgstr "验证您的账户…"
+msgstr "正在验证你的账号…"
 
 #. placeholder {0}: number(entry.revision)
 #. placeholder {0}: number(item.pending?.revision ?? item.revision)
@@ -36713,7 +36713,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowCheck.tsx
 msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
-msgstr "我们已向您发送验证邮件。请等待邮件送达，最长可能需要 10 分钟。"
+msgstr "我们已向你发送验证邮件。邮件最多可能需要 10 分钟送达。"
 
 #: components/ui/components/features/voice/connection/ConnectionDetailsPanel.tsx
 msgid "Weak"
@@ -37091,7 +37091,7 @@ msgstr ""
 
 #: components/auth/src/flows/Form.tsx
 msgid "What should people call you?"
-msgstr ""
+msgstr "大家该怎么称呼你？"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "What stays free"
@@ -38958,7 +38958,7 @@ msgstr "你的账号已进入删除队列。"
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your account has been verified!"
-msgstr "您的账户已验证！"
+msgstr "你的账号已验证！"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Your account has existed for full calendar years, counted in UTC from its creation; your profile shows the highest year, up to ten."
@@ -39211,7 +39211,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
-msgstr ""
+msgstr "设置密码后，你的邮箱即完成确认。你将用这个密码在其他设备上登录。"
 
 #: components/auth/src/flows/FlowCreate.tsx
 #~ msgid "Your email stays private"
@@ -39293,7 +39293,7 @@ msgstr "你的麦克风会在你说话时发送声音。"
 
 #: components/auth/src/flows/Form.tsx
 msgid "Your name"
-msgstr ""
+msgstr "你的名字"
 
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 #~ msgid "Your name and avatar on your designs at designs.zrzur.com, with a page of all your work. Your #tag never shows."
@@ -40023,3 +40023,19 @@ msgstr "仅当你刚刚在这台电脑上的 Zrzur Voice 中选择了“通过 Z
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "此请求来自其他网络。请在运行 Zrzur Voice 的电脑上打开它。"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "你的密码"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "至少 10 个字符"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "你的用户名"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "你的邀请码"

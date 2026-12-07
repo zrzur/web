@@ -24893,7 +24893,7 @@ msgstr "Priorität"
 #: components/app/interface/settings/UserSettings.tsx
 #: components/auth/src/AuthPage.tsx
 msgid "Privacy"
-msgstr "Privatsphäre"
+msgstr "Datenschutz"
 
 #: components/app/interface/settings/server/ServerPrivacy.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -41714,3 +41714,19 @@ msgstr "Erlaube es nur, wenn du gerade in Zrzur Voice auf diesem Computer „Mit
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Diese Anfrage kommt aus einem anderen Netzwerk. Öffne sie auf dem Computer, auf dem Zrzur Voice läuft."
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Dein Passwort"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Mindestens 10 Zeichen"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Dein Benutzername"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Dein Einladungscode"

@@ -17019,7 +17019,7 @@ msgstr "غادروا: {0}"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Legal"
-msgstr "قانوني"
+msgstr "معلومات قانونية"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 #: src/interface/admin/reportsView.tsx
@@ -24247,7 +24247,7 @@ msgstr "اختر وقتًا خلال السنة القادمة."
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
-msgstr "اختر اسم مستخدم ليتمكن الآخرون من العثور عليك بواسطته، يمكنك تغييره لاحقاً في الإعدادات."
+msgstr "اختر اسم مستخدم يجدك الناس به. يمكنك تغييره لاحقاً من إعدادات المستخدم."
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "Pick an MP3, OGG or WAV file."
@@ -41911,3 +41911,19 @@ msgstr "اسمح فقط إن كنت اخترت للتو «المتابعة عب�
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "هذا الطلب من شبكة أخرى. افتحه على الكمبيوتر الذي يعمل عليه Zrzur Voice."
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "كلمة مرورك"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "10 أحرف على الأقل"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "اسم مستخدمك"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "رمز دعوتك"

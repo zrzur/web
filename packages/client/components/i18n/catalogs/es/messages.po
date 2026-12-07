@@ -7429,7 +7429,7 @@ msgstr "Escoge una nueva contraseña para tu cuenta de Zrzur."
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Choose a password"
-msgstr ""
+msgstr "Elige una contraseña"
 
 #: src/interface/admin/page.tsx
 msgid "Choose a picture"
@@ -8041,7 +8041,7 @@ msgstr "El código de editores externos aún no puede ejecutarse en Zrzur."
 #: components/modal/modals/MFAFlow.tsx
 #: src/interface/admin/parts.tsx
 msgid "Code from your authenticator app"
-msgstr ""
+msgstr "Código de tu app de autenticación"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Coin Rush"
@@ -8436,7 +8436,7 @@ msgstr ""
 #: components/auth/src/flows/FlowMfaStep.tsx
 #: components/modal/modals/MFAFlow.tsx
 msgid "Confirm it's you"
-msgstr ""
+msgstr "Confirma que eres tú"
 
 #: components/modal/modals/EditPassword.tsx
 msgid "Confirm new password"
@@ -11665,11 +11665,11 @@ msgstr "Introducir código"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter one of the recovery codes you saved."
-msgstr ""
+msgstr "Introduce uno de los códigos de recuperación que guardaste."
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "Introduce el código de 6 dígitos de tu app de autenticación."
 
 #: src/interface/admin/parts.tsx
 msgid "Enter the 6-digit code from your authenticator app. The session lasts ten minutes, and every change asks for a new code."
@@ -12998,7 +12998,7 @@ msgstr "Olvidar mi elección en este dispositivo"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Forgot password?"
-msgstr "¿Te has olvidado de la contraseña?"
+msgstr "¿Olvidaste tu contraseña?"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Form"
@@ -22699,7 +22699,7 @@ msgstr "Otras vías"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Other ways to confirm"
-msgstr ""
+msgstr "Otras formas de confirmar"
 
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Others hear what plays on your computer."
@@ -27208,7 +27208,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Save and continue"
-msgstr ""
+msgstr "Guardar y continuar"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Save and open lobby"
@@ -35647,7 +35647,7 @@ msgstr "Usa la dirección de un sitio real, como https://example.com"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "Usar un código de recuperación"
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "Use a single emoji."
@@ -35744,7 +35744,7 @@ msgstr "Usar este diseño"
 
 #: components/auth/src/flows/FlowMfaStep.tsx
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "Usar tu app de autenticación"
 
 #. placeholder {0}: invitation.uses
 #. placeholder {1}: invitation.max_uses
@@ -36701,7 +36701,7 @@ msgstr "Copiaremos:"
 
 #: components/auth/src/flows/FlowReset.tsx
 msgid "We'll email you a secure link to choose a new password."
-msgstr "Te enviaremos un enlace seguro por correo electrónico para eligir una nueva contraseña."
+msgstr "Te enviaremos por correo un enlace seguro para elegir una contraseña nueva."
 
 #: components/app/interface/settings/user/myData/MyData.tsx
 msgid "We're preparing your copy."
@@ -36864,7 +36864,7 @@ msgstr "Bienvenida y despedida"
 
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Welcome back"
-msgstr "Bienvenido de vuelta"
+msgstr "Hola de nuevo"
 
 #: src/interface/Home.tsx
 msgid "Welcome back to Zrzur."
@@ -37091,7 +37091,7 @@ msgstr ""
 
 #: components/auth/src/flows/Form.tsx
 msgid "What should people call you?"
-msgstr ""
+msgstr "¿Cómo quieres que te llamen?"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "What stays free"
@@ -39211,7 +39211,7 @@ msgstr ""
 
 #: components/auth/src/flows/FlowVerify.tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
-msgstr ""
+msgstr "Tu correo queda confirmado en cuanto elijas una contraseña. La usarás para iniciar sesión en otros dispositivos."
 
 #: components/auth/src/flows/FlowCreate.tsx
 #~ msgid "Your email stays private"
@@ -39293,7 +39293,7 @@ msgstr "Tu micrófono envía audio siempre que hablas."
 
 #: components/auth/src/flows/Form.tsx
 msgid "Your name"
-msgstr ""
+msgstr "Tu nombre"
 
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 #~ msgid "Your name and avatar on your designs at designs.zrzur.com, with a page of all your work. Your #tag never shows."
@@ -40023,3 +40023,19 @@ msgstr "Permítelo solo si acabas de elegir «Continuar con Zrzur» en Zrzur Voi
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr "Esta solicitud viene de otra red. Ábrela en el ordenador donde se está ejecutando Zrzur Voice."
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr "Tu contraseña"
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr "Al menos 10 caracteres"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr "Tu nombre de usuario"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr "Tu código de invitación"

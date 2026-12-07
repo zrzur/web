@@ -25189,3 +25189,19 @@ msgstr ""
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr ""
