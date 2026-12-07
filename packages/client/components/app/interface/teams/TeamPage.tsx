@@ -559,7 +559,7 @@ function TeamOverview(props: { team: Team; members: TeamMember[] }) {
                   </TrophyMark>
                   <div data-who>
                     <span data-name dir="auto">
-                      {trophy.name ?? t`Tournament`}
+                      {trophy.tournament_name || t`Tournament`}
                     </span>
                     <span data-sub>
                       {labels.placed(trophy.placed)}

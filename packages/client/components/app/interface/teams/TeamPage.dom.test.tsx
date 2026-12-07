@@ -109,7 +109,7 @@ const TEAM = {
   },
   record: { tournaments: 4, wins: 1, matches_won: 9, matches_lost: 3 },
   trophies: [
-    { tournament: "TR1", server: "S1", placed: 1, at: 0, name: "Winter Cup" },
+    { tournament: "TR1", server: "S1", placed: 1, at: 0, tournament_name: "Winter Cup" },
   ],
 };
 const MEMBERS = [

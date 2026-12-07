@@ -48,8 +48,8 @@ export type TeamTrophy = {
   server: string;
   placed: number;
   at: string | number;
-  /** The tournament's name, when the answer carries it */
-  name?: string;
+  /** The tournament's and server's names as they were when it was won */
+  tournament_name?: string;
   server_name?: string;
 };
 
