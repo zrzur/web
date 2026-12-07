@@ -30,8 +30,9 @@ export function Bracket(props: {
   name: (participant?: string | null) => string;
   /** The viewer's own entry, marked wherever it plays */
   mine?: string;
-  hrefOf: (match: Match) => string;
-  onOpen: (match: Match) => void;
+  /** Without these the bracket only shows (the public page) */
+  hrefOf?: (match: Match) => string;
+  onOpen?: (match: Match) => void;
 }) {
   const parts = createMemo(() => sections(props.matches));
 
@@ -121,7 +122,7 @@ function Tree(props: PartProps) {
                 match={node.match}
                 name={props.name}
                 mine={props.mine}
-                href={props.hrefOf(node.match)}
+                href={props.hrefOf?.(node.match)}
                 onOpen={props.onOpen}
                 style={{
                   "inset-inline-start": `${node.x}px`,
@@ -143,8 +144,8 @@ function MatchBox(props: {
   match: Match;
   name: (participant?: string | null) => string;
   mine?: string;
-  href: string;
-  onOpen: (match: Match) => void;
+  href?: string;
+  onOpen?: (match: Match) => void;
   style: Record<string, string>;
 }) {
   const { t } = useLingui();
@@ -177,7 +178,7 @@ function MatchBox(props: {
       data-testid="bracket-match"
       aria-label={t`${side("a").name} against ${side("b").name}: ${labels.matchStatus(props.match.status)}`}
       onClick={(event) => {
-        if (event.ctrlKey || event.metaKey) return;
+        if (!props.onOpen || event.ctrlKey || event.metaKey) return;
         event.preventDefault();
         props.onOpen(props.match);
       }}
@@ -397,6 +398,7 @@ const Box = styled("a", {
     textDecoration: "none",
     overflow: "hidden",
     _hover: { background: "var(--z-bg-raised)" },
+    "&:not([href])": { _hover: { background: "var(--z-box-bg)" } },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
