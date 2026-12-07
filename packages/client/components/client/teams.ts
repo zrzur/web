@@ -494,22 +494,34 @@ export function sortMembers<
 }
 
 /**
- * The badge icons a tag may carry (a fixed set, as Discord's server tags):
- * the server keeps the name, `TeamBadge` draws it
+ * The badge icons a tag may carry: the server's fixed list (`v0::TEAM_BADGES`),
+ * in its order; the server keeps the name, `TeamBadge` draws it
  */
 export const TEAM_BADGES = [
-  "shield",
   "sword",
+  "shield",
   "crown",
-  "star",
   "flame",
+  "star",
   "bolt",
   "skull",
-  "heart",
-  "leaf",
-  "moon",
+  "dragon",
+  "wolf",
+  "falcon",
+  "lion",
+  "bird",
+  "trophy",
+  "target",
+  "rocket",
   "gem",
-  "feather",
+  "heart",
+  "moon",
+  "sun",
+  "leaf",
+  "wave",
+  "mountain",
+  "ghost",
+  "controller",
 ] as const;
 export type TeamBadgeName = (typeof TEAM_BADGES)[number];
 
