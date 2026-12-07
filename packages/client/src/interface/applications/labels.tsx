@@ -1,14 +1,44 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
+
+import { useTime } from "@revolt/i18n";
 
 import type { ApplicationForm, ApplicationStatus } from "./applicationApi";
 import type { FormProblem } from "./rules";
 
+/**
+ * A name, a title or a date inside a sentence, kept whole: its own
+ * direction does not mix with the sentence's (first strong isolate … pop)
+ */
+export const isolate = (text: string) => `\u2068${text}\u2069`;
+
 /** The words of the feature that more than one screen uses */
 export function useApplicationLabels() {
   const { t, i18n } = useLingui();
+  const dayjs = useTime();
 
   const number = (value: number) =>
     new Intl.NumberFormat(i18n().locale).format(value);
+
+  /** A day (and time), as the app writes dates (Settings → Language) */
+  const date = (ms: number, withTime = false) =>
+    Number.isNaN(ms) ? "" : dayjs(ms).format(withTime ? "L LT" : "L");
+
+  /** How old an account is, in whole days (less than one: "less than a day") */
+  const accountAge = (days: number) =>
+    t`${plural(days, {
+      0: "Account: less than a day old",
+      one: "Account: # day old",
+      other: "Account: # days old",
+    })}`;
+
+  /** How long someone has been a member, in whole days */
+  const memberFor = (days: number) =>
+    t`${plural(days, {
+      0: "Member for less than a day",
+      one: "Member for # day",
+      other: "Member for # days",
+    })}`;
 
   const status = (value: ApplicationStatus) => {
     switch (value) {
@@ -52,20 +82,37 @@ export function useApplicationLabels() {
       form.requirements;
     if (min_account_age_days)
       out.push(
-        t`Your account is at least ${number(min_account_age_days)} days old.`,
+        t`${plural(min_account_age_days, {
+          one: "Your account is at least # day old.",
+          other: "Your account is at least # days old.",
+        })}`,
       );
     if (min_member_days)
       out.push(
-        t`You have been a member for at least ${number(min_member_days)} days.`,
+        t`${plural(min_member_days, {
+          one: "You have been a member for at least # day.",
+          other: "You have been a member for at least # days.",
+        })}`,
       );
     const roles = roles_any.map(roleName).filter(Boolean).join(", ");
     if (roles) out.push(t`You have one of these roles: ${roles}`);
     if (form.cooldown_days)
       out.push(
-        t`After a refusal, you can apply again after ${number(form.cooldown_days)} days.`,
+        t`${plural(form.cooldown_days, {
+          one: "After a refusal, you can apply again after # day.",
+          other: "After a refusal, you can apply again after # days.",
+        })}`,
       );
     return out;
   };
 
-  return { number, status, formProblem, rules };
+  return {
+    number,
+    date,
+    accountAge,
+    memberFor,
+    status,
+    formProblem,
+    rules,
+  };
 }

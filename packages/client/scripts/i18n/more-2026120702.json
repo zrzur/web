@@ -1,0 +1,56 @@
+{
+  "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}": [
+    "{0, plural, one {Après un refus, vous pouvez postuler à nouveau après # jour.} other {Après un refus, vous pouvez postuler à nouveau après # jours.}}",
+    "{0, plural, one {Tras un rechazo, puedes volver a solicitar después de # día.} other {Tras un rechazo, puedes volver a solicitar después de # días.}}",
+    "{0, plural, one {После отказа подать заявку снова можно через # день.} few {После отказа подать заявку снова можно через # дня.} many {После отказа подать заявку снова можно через # дней.} other {После отказа подать заявку снова можно через # дня.}}",
+    "{0, plural, other {被拒绝后，# 天后可再次申请。}}"
+  ],
+  "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}": [
+    "{days, plural, =0 {Compte : créé il y a moins d’un jour} one {Compte : créé il y a # jour} other {Compte : créé il y a # jours}}",
+    "{days, plural, =0 {Cuenta: menos de un día de antigüedad} one {Cuenta: # día de antigüedad} other {Cuenta: # días de antigüedad}}",
+    "{days, plural, =0 {Аккаунт: меньше дня} one {Аккаунт: # день} few {Аккаунт: # дня} many {Аккаунт: # дней} other {Аккаунт: # дня}}",
+    "{days, plural, =0 {账号：注册不到一天} other {账号：已注册 # 天}}"
+  ],
+  "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}": [
+    "{days, plural, =0 {Membre depuis moins d’un jour} one {Membre depuis # jour} other {Membre depuis # jours}}",
+    "{days, plural, =0 {Miembro desde hace menos de un día} one {Miembro desde hace # día} other {Miembro desde hace # días}}",
+    "{days, plural, =0 {В сервере меньше дня} one {В сервере # день} few {В сервере # дня} many {В сервере # дней} other {В сервере # дня}}",
+    "{days, plural, =0 {成为成员不到一天} other {已成为成员 # 天}}"
+  ],
+  "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}": [
+    "{min_account_age_days, plural, one {Votre compte a au moins # jour.} other {Votre compte a au moins # jours.}}",
+    "{min_account_age_days, plural, one {Tu cuenta tiene al menos # día.} other {Tu cuenta tiene al menos # días.}}",
+    "{min_account_age_days, plural, one {Вашему аккаунту не меньше # дня.} few {Вашему аккаунту не меньше # дней.} many {Вашему аккаунту не меньше # дней.} other {Вашему аккаунту не меньше # дня.}}",
+    "{min_account_age_days, plural, other {你的账号已注册至少 # 天。}}"
+  ],
+  "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}": [
+    "{min_member_days, plural, one {Vous êtes membre depuis au moins # jour.} other {Vous êtes membre depuis au moins # jours.}}",
+    "{min_member_days, plural, one {Eres miembro desde hace al menos # día.} other {Eres miembro desde hace al menos # días.}}",
+    "{min_member_days, plural, one {Вы в сервере не меньше # дня.} few {Вы в сервере не меньше # дней.} many {Вы в сервере не меньше # дней.} other {Вы в сервере не меньше # дня.}}",
+    "{min_member_days, plural, other {你已成为成员至少 # 天。}}"
+  ],
+  "{voter}: no": [
+    "{voter} : non",
+    "{voter}: no",
+    "{voter}: нет",
+    "{voter}：否"
+  ],
+  "{voter}: yes": [
+    "{voter} : oui",
+    "{voter}: sí",
+    "{voter}: да",
+    "{voter}：是"
+  ],
+  "By {who}": [
+    "Par {who}",
+    "Por {who}",
+    "Решение: {who}",
+    "由 {who} 决定"
+  ],
+  "By {who} · {at}": [
+    "Par {who} · {at}",
+    "Por {who} · {at}",
+    "Решение: {who} · {at}",
+    "由 {who} 决定 · {at}"
+  ]
+}

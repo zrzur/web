@@ -50,7 +50,7 @@ import {
   applicationApi,
   sentAt,
 } from "./applicationApi";
-import { useApplicationLabels } from "./labels";
+import { isolate, useApplicationLabels } from "./labels";
 import { personAvatar, personName } from "./people";
 import { tally } from "./rules";
 import {
@@ -137,7 +137,7 @@ function ApplicationsOff(props: { server: Server }) {
 type Tab = ApplicationStatus | "all";
 
 function Review(props: { server: Server; focus?: string }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
   const state = useState();
@@ -249,12 +249,7 @@ function Review(props: { server: Server; focus?: string }) {
   const open = (application: Application) =>
     navigate(`${base()}/${application._id}`);
 
-  const date = (ms: number) =>
-    Number.isNaN(ms)
-      ? ""
-      : new Intl.DateTimeFormat(i18n().locale, { dateStyle: "medium" }).format(
-          ms,
-        );
+  const date = (ms: number) => labels.date(ms);
 
   const tabs: { id: Tab; label: () => string }[] = [
     { id: "Pending", label: () => labels.status("Pending") },
@@ -335,9 +330,12 @@ function Review(props: { server: Server; focus?: string }) {
           <h1>
             <Show
               when={props.focus && opened()}
-              fallback={<Trans context="server applications">Applications</Trans>}
+              fallback={
+                <Trans context="server applications">Applications</Trans>
+              }
             >
-              {nameOf(opened()!.application.user) || t({ message: "Application", context: "server applications" })}
+              {nameOf(opened()!.application.user) ||
+                t({ message: "Application", context: "server applications" })}
             </Show>
           </h1>
         </Title>
@@ -441,7 +439,7 @@ function Review(props: { server: Server; focus?: string }) {
                       <strong dir="auto">
                         {nameOf(application.user) || t`Someone`}
                       </strong>
-                      <small dir="auto">
+                      <small>
                         {[
                           application.title || formOf(application.form)?.title,
                           date(sentAt(application)),
@@ -450,6 +448,7 @@ function Review(props: { server: Server; focus?: string }) {
                             : undefined,
                         ]
                           .filter(Boolean)
+                          .map((part) => isolate(part!))
                           .join(" · ")}
                       </small>
                     </RowText>

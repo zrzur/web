@@ -42594,3 +42594,40 @@ msgstr "Your application was sent. You'll get a message when it's decided."
 #: components/modal/modals/MyApplications.tsx
 msgid "Your application was withdrawn."
 msgstr "Your application was withdrawn."
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: no"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: yes"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "By {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "By {who} · {at}"

@@ -41115,3 +41115,40 @@ msgstr "zrzur.cc/{0} est déjà pris. Choisissez un autre nom."
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {Après un refus, vous pouvez postuler à nouveau après # jour.} other {Après un refus, vous pouvez postuler à nouveau après # jours.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {Compte : créé il y a moins d’un jour} one {Compte : créé il y a # jour} other {Compte : créé il y a # jours}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {Membre depuis moins d’un jour} one {Membre depuis # jour} other {Membre depuis # jours}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {Votre compte a au moins # jour.} other {Votre compte a au moins # jours.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {Vous êtes membre depuis au moins # jour.} other {Vous êtes membre depuis au moins # jours.}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter} : non"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter} : oui"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "Par {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "Par {who} · {at}"

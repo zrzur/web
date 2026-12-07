@@ -1,0 +1,38 @@
+{
+  "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}": [
+    "{0, plural, one {بعد الرفض، يمكنك التقديم مجددًا بعد يوم واحد.} two {بعد الرفض، يمكنك التقديم مجددًا بعد يومين.} few {بعد الرفض، يمكنك التقديم مجددًا بعد # أيام.} many {بعد الرفض، يمكنك التقديم مجددًا بعد # يومًا.} other {بعد الرفض، يمكنك التقديم مجددًا بعد # يوم.}}",
+    "{0, plural, one {Nach einer Ablehnung kannst du dich nach # Tag erneut bewerben.} other {Nach einer Ablehnung kannst du dich nach # Tagen erneut bewerben.}}"
+  ],
+  "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}": [
+    "{days, plural, =0 {الحساب: عمره أقل من يوم} one {الحساب: عمره يوم واحد} two {الحساب: عمره يومان} few {الحساب: عمره # أيام} many {الحساب: عمره # يومًا} other {الحساب: عمره # يوم}}",
+    "{days, plural, =0 {Konto: jünger als ein Tag} one {Konto: # Tag alt} other {Konto: # Tage alt}}"
+  ],
+  "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}": [
+    "{days, plural, =0 {عضو منذ أقل من يوم} one {عضو منذ يوم واحد} two {عضو منذ يومين} few {عضو منذ # أيام} many {عضو منذ # يومًا} other {عضو منذ # يوم}}",
+    "{days, plural, =0 {Seit weniger als einem Tag Mitglied} one {Seit # Tag Mitglied} other {Seit # Tagen Mitglied}}"
+  ],
+  "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}": [
+    "{min_account_age_days, plural, one {عمر حسابك يوم واحد على الأقل.} two {عمر حسابك يومان على الأقل.} few {عمر حسابك # أيام على الأقل.} many {عمر حسابك # يومًا على الأقل.} other {عمر حسابك # يوم على الأقل.}}",
+    "{min_account_age_days, plural, one {Dein Konto ist mindestens # Tag alt.} other {Dein Konto ist mindestens # Tage alt.}}"
+  ],
+  "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}": [
+    "{min_member_days, plural, one {أنت عضو منذ يوم واحد على الأقل.} two {أنت عضو منذ يومين على الأقل.} few {أنت عضو منذ # أيام على الأقل.} many {أنت عضو منذ # يومًا على الأقل.} other {أنت عضو منذ # يوم على الأقل.}}",
+    "{min_member_days, plural, one {Du bist seit mindestens # Tag Mitglied.} other {Du bist seit mindestens # Tagen Mitglied.}}"
+  ],
+  "{voter}: no": [
+    "{voter}: لا",
+    "{voter}: nein"
+  ],
+  "{voter}: yes": [
+    "{voter}: نعم",
+    "{voter}: ja"
+  ],
+  "By {who}": [
+    "بواسطة {who}",
+    "Von {who}"
+  ],
+  "By {who} · {at}": [
+    "بواسطة {who} · {at}",
+    "Von {who} · {at}"
+  ]
+}

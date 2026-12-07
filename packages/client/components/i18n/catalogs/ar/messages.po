@@ -42851,3 +42851,40 @@ msgstr "أُرسل طلبك. ستصلك رسالة حين يُبتّ فيه."
 #: components/modal/modals/MyApplications.tsx
 msgid "Your application was withdrawn."
 msgstr "سُحب طلبك."
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {بعد الرفض، يمكنك التقديم مجددًا بعد يوم واحد.} two {بعد الرفض، يمكنك التقديم مجددًا بعد يومين.} few {بعد الرفض، يمكنك التقديم مجددًا بعد # أيام.} many {بعد الرفض، يمكنك التقديم مجددًا بعد # يومًا.} other {بعد الرفض، يمكنك التقديم مجددًا بعد # يوم.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {الحساب: عمره أقل من يوم} one {الحساب: عمره يوم واحد} two {الحساب: عمره يومان} few {الحساب: عمره # أيام} many {الحساب: عمره # يومًا} other {الحساب: عمره # يوم}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {عضو منذ أقل من يوم} one {عضو منذ يوم واحد} two {عضو منذ يومين} few {عضو منذ # أيام} many {عضو منذ # يومًا} other {عضو منذ # يوم}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {عمر حسابك يوم واحد على الأقل.} two {عمر حسابك يومان على الأقل.} few {عمر حسابك # أيام على الأقل.} many {عمر حسابك # يومًا على الأقل.} other {عمر حسابك # يوم على الأقل.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {أنت عضو منذ يوم واحد على الأقل.} two {أنت عضو منذ يومين على الأقل.} few {أنت عضو منذ # أيام على الأقل.} many {أنت عضو منذ # يومًا على الأقل.} other {أنت عضو منذ # يوم على الأقل.}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: لا"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: نعم"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "بواسطة {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "بواسطة {who} · {at}"

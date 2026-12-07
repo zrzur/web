@@ -41115,3 +41115,40 @@ msgstr "zrzur.cc/{0} уже занято. Выберите другое имя."
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {После отказа подать заявку снова можно через # день.} few {После отказа подать заявку снова можно через # дня.} many {После отказа подать заявку снова можно через # дней.} other {После отказа подать заявку снова можно через # дня.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {Аккаунт: меньше дня} one {Аккаунт: # день} few {Аккаунт: # дня} many {Аккаунт: # дней} other {Аккаунт: # дня}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {В сервере меньше дня} one {В сервере # день} few {В сервере # дня} many {В сервере # дней} other {В сервере # дня}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {Вашему аккаунту не меньше # дня.} few {Вашему аккаунту не меньше # дней.} many {Вашему аккаунту не меньше # дней.} other {Вашему аккаунту не меньше # дня.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {Вы в сервере не меньше # дня.} few {Вы в сервере не меньше # дней.} many {Вы в сервере не меньше # дней.} other {Вы в сервере не меньше # дня.}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: нет"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: да"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "Решение: {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "Решение: {who} · {at}"
