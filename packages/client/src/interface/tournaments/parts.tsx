@@ -173,9 +173,9 @@ export function ConfirmButton(props: {
 const STATUS_ICON: Partial<Record<TournamentStatus, IconName>> = {
   Draft: "pencil-simple",
   Registration: "user-plus",
-  CheckIn: "check-circle",
+  CheckIn: "check",
   Finished: "flag",
-  Cancelled: "x-circle",
+  Cancelled: "x",
 };
 
 export function StatusChip(props: { status: TournamentStatus; label: string }) {
@@ -203,7 +203,7 @@ export function ToneIcon(props: { tone?: string }) {
   const name = (): IconName | undefined =>
     (
       {
-        success: "check-circle",
+        success: "check",
         warning: "hourglass",
         danger: "prohibit",
         champion: "trophy",
@@ -260,10 +260,13 @@ export const Chip = styled("span", {
     alignItems: "center",
     gap: "6px",
     flex: "none",
-    minHeight: "22px",
-    paddingInline: "8px",
-    borderRadius: "999px",
-    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    // a small square tag (owner, 2026-12-07: the round outlined pill with
+    // a ringed icon looked messy): a faint neutral fill, no border, the
+    // state's plain mark in its colour, the words in the text colour
+    minHeight: "24px",
+    paddingInline: "8px 9px",
+    borderRadius: "6px",
+    border: "none",
     fontSize: "12px",
     fontWeight: 600,
     lineHeight: "16px",
@@ -271,7 +274,7 @@ export const Chip = styled("span", {
     // centred on the letters (see LiveBadge)
     textBoxTrim: "trim-both",
     textBoxEdge: "cap alphabetic",
-    background: "transparent",
+    background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
     color: "var(--z-fg-secondary)",
     cursor: "default",
     userSelect: "none",
@@ -288,7 +291,6 @@ export const Chip = styled("span", {
     // cancelled reads as the danger tone it is (layout spec §6)
     "&[data-status=Cancelled]": {
       color: "var(--z-danger, var(--md-sys-color-error))",
-      borderColor: "color-mix(in srgb, var(--z-danger) 45%, transparent)",
       "--chip-dot": "var(--z-danger)",
     },
     "&[data-tone=success]": {
@@ -306,7 +308,6 @@ export const Chip = styled("span", {
     "&[data-tone=quiet]": { color: "var(--z-fg-muted)" },
     "&[data-tone=champion]": {
       color: "var(--z-premium, var(--z-fg-primary))",
-      borderColor: "currentColor",
       "--z-icon-color": "currentColor",
     },
   },

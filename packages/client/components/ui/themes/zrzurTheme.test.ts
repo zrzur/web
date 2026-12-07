@@ -87,7 +87,7 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     expect(d.bgSidebar).toBe("#11121C");
     expect(d.bgChat).toBe("#11121C");
     expect(d.bgRaised).toBe("#191B2A");
-    expect(d.bgInput).toBe("#0D0E17");
+    expect(d.bgInput).toBe("#13141F");
     expect(d.selected).toBe("#1D1F31");
   });
 
@@ -150,10 +150,10 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // owner palette 2026-11-01: menus and dialogs share #171928 with a
     // #262A3D border (the flat rail ink read too dark); every floating
     // surface shares it so a menu and its sub-menu always match. Owner,
-    // 2026-12-06: menus, tooltips and dropdowns take the dialogs' colour
-    expect(tokens(true)["--z-bg-popover"]).toBe(
-      "var(--z-dialog-bg, var(--z-bg-shell))",
-    );
+    // 2026-12-06: menus, tooltips and dropdowns take the dialogs' colour;
+    // 2026-12-07 (Night): they wear the box's colour, so a dropdown opened
+    // inside a box is not a darker hole
+    expect(tokens(true)["--z-bg-popover"]).toBe("var(--z-bg-raised)");
     expect(tokens(true)["--z-bg-floating"]).toBe("#171928");
     expect(tokens(true)["--z-popover-border"]).toBe("#262A3D");
     expect(tokens(true)["--z-popover-bg"]).toBe(

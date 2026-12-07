@@ -25,8 +25,10 @@ export const ZRZUR_UNIFIED_DARK = {
   bgChat: "#11121C",
   // cards, selected messages, buttons above the chat
   bgRaised: "#191B2A",
-  // fields / wells: a touch darker than the surface they sit on
-  bgInput: "#0D0E17",
+  // fields / wells: a shallow well of the box's navy, between the page and
+  // the box (owner, 2026-12-07: "the inside does not match the box"; the
+  // near-black #0D0E17 read as a hole in every box)
+  bgInput: "#13141F",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
   bgFloating: "#171928",
@@ -716,7 +718,8 @@ export function createZrzurSemanticVariables(
     "--z-btn-outline-bg": "transparent",
     "--z-btn-outline-border":
       "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
-    // text fields: soft well on bg-input
+    // text fields: soft well on bg-input. Night (owner, 2026-12-07: "the
+    // inside does not match the box"): see bgInput
     "--z-field-bg": "var(--z-bg-input)",
     "--z-field-border":
       "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
@@ -990,7 +993,12 @@ export function createZrzurSemanticVariables(
     // colour, so every small box that opens is one family with the windows
     // (owner, 2026-12-06: "the Server info colour is the right one, make all
     // of them that"); the crisp border and the lift still lift it off the page
-    "--z-bg-popover": "var(--z-dialog-bg, var(--z-bg-shell))",
+    // Night (owner, 2026-12-07: "when I open this box its colour is unlike
+    // all the others"): what opens wears the box's own colour, lifted by its
+    // border and shadow, so a dropdown opened inside a box is not a dark hole
+    "--z-bg-popover": brandShell
+      ? "var(--z-bg-raised)"
+      : "var(--z-dialog-bg, var(--z-bg-shell))",
     // the second tone of every box (owner, 2026-12-06: "blend another colour
     // in, as the settings boxes have"): the settings card's light top that
     // fades into the base, laid over menus, dialogs, tooltips, dropdowns and

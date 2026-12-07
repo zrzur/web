@@ -192,19 +192,39 @@ const Box = styled("div", {
   },
 });
 
+/**
+ * − and +: two equal small tiles inset in the field, the same at both ends
+ * (owner, 2026-12-07: a bare minus at one end and a dark slab at the other
+ * on hover looked broken)
+ */
 const Step = styled("button", {
   base: {
     display: "grid",
     placeItems: "center",
-    width: "36px",
-    alignSelf: "stretch",
+    width: "32px",
+    height: "32px",
+    marginInline: "6px",
     border: 0,
-    background: "transparent",
+    borderRadius: "8px",
+    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     color: "var(--z-fg-secondary)",
     cursor: "pointer",
-    borderRadius: "var(--z-shape-field, var(--z-radius))",
-    _hover: { color: "var(--z-fg-primary)", background: "var(--z-hover)" },
-    _disabled: { opacity: 0.35, cursor: "default", background: "transparent" },
-    "[data-size=lg] &": { width: "44px" },
+    "--z-icon-color": "currentColor",
+    transition:
+      "background var(--z-motion-fast, 120ms) var(--z-ease-standard, ease), color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease)",
+    _hover: {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 11%, transparent)",
+    },
+    _active: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 15%, transparent)",
+    },
+    _disabled: {
+      opacity: 0.4,
+      cursor: "default",
+      color: "var(--z-fg-secondary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+    },
+    "[data-size=lg] &": { width: "40px", height: "40px", marginInline: "8px" },
   },
 });

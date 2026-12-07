@@ -94,7 +94,9 @@ describe("Night package", () => {
     for (let i = 1; i < up.length; i++) {
       expect(luminance(up[i])).toBeGreaterThan(luminance(up[i - 1]));
     }
-    // a field sits below the surface it is on
-    expect(luminance(d.bgInput)).toBeLessThan(luminance(d.bgChat));
+    // a field is a shallow well inside a box: under the box, a breath over
+    // the page (owner, 2026-12-07)
+    expect(luminance(d.bgInput)).toBeLessThan(luminance(d.bgRaised));
+    expect(luminance(d.bgInput)).toBeGreaterThan(luminance(d.bgChat));
   });
 });
