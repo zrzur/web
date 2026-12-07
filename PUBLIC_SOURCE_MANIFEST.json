@@ -4264,8 +4264,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "ed315450579fefa49721f446d8c30221e6aa9dbcf20c7789c75dff7b973a5da7",
-      "bytes": 1840985,
+      "sha256": "8b2bbf277e546947d8825f34d571d0d9fc21b8cd5593c6d15af37847a9f958ce",
+      "bytes": 1841219,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4408,8 +4408,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "80d2ca031dab824f3348a3e02ff9fe2562cb319798553242ae6b793754758870",
-      "bytes": 1689578,
+      "sha256": "f77ef686388a2788a8a4493ea0938c341b9ed6d5631599300cebaecba3f7b038",
+      "bytes": 1689787,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4444,8 +4444,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "509b0ae52da2d3c3a355d31d7b4f4614ce5f26a2bcb09d03f0844b49e40b3f53",
-      "bytes": 1624148,
+      "sha256": "af6968ab54879c9e8d1214bc4affe8152508e260f5176f6c92643df70d9768a7",
+      "bytes": 1624358,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4468,8 +4468,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "abb9d77ee3644d69ecf0434af08c3a5b8ec26ccaaccfb9d7c14ef1ea5f94d240",
-      "bytes": 1593317,
+      "sha256": "012cbebd132de959fa5b7e92ffc4c22a54d290ed032c4c1063b36cda6b2f17da",
+      "bytes": 1593534,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4528,8 +4528,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "ce85628c2be56b30b6ffecfc4c325578f76aee5a1d62839a69e1f1f0fefe8b94",
-      "bytes": 1618453,
+      "sha256": "a88fe4d90bec9dd1cdc9325c5127c55879e98858e6b1ea473abc0e7aec06dacd",
+      "bytes": 1618666,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4792,8 +4792,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "9754e06baa2a5213e3f03616226b08bf3b66c472680c5dab6ce5a7009836c00a",
-      "bytes": 1842748,
+      "sha256": "69718cf1a28bdd99e24a90bbfb170560f2365416a882579074220e37c426424c",
+      "bytes": 1842973,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4960,8 +4960,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "65288f78f4334776198d960133a9f96dacd7013876b75c699c4e31a9267c8b0f",
-      "bytes": 1544684,
+      "sha256": "427f2e71a72f8edde006211bb2092f1f6af95a6197861b88b6ecf4957f09d8b8",
+      "bytes": 1544892,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9802,8 +9802,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/drawings.ts",
-      "sha256": "23d3730e09ac7751f6a7ebca8ab88812b699784f3c3e0abc7469a66c3b25f08a",
-      "bytes": 93855,
+      "sha256": "2615f8642cd7c9afebfa0f3acb926e7fa4b2961cc40da30acf9d47f41a8ccd82",
+      "bytes": 94019,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9814,8 +9814,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/hugeicons/ZRZUR-OWN.md",
-      "sha256": "d3099ab33adfbd244a2adb121f03c97553f55a83bd8ab659be36f356d8857f09",
-      "bytes": 1334,
+      "sha256": "502b24aceb315aace30174845f632b360de3b204f021f8e49d3e3fffe5bcd596",
+      "bytes": 1481,
       "category": "public-documentation"
     },
     {
@@ -9966,6 +9966,12 @@
       "path": "packages/client/components/ui/icons/hugeicons/books.svg",
       "sha256": "6c9ff5ccd5eb82d9fdb78e458e03b037fc04866c14efc345a7fa505f16cc54a7",
       "bytes": 617,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/icons/hugeicons/bracket.svg",
+      "sha256": "3acc358b3469b84472a289fde570a8c373d88b841510e3060eefb549dc845482",
+      "bytes": 575,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -35704,8 +35710,8 @@
     },
     {
       "path": "packages/client/scripts/i18n/ar-fixes-9.json",
-      "sha256": "e0f2e4c8c5514ebea60e527d44fe6c192722a6a779119f392e9ac5c3d6a4d3ce",
-      "bytes": 1130,
+      "sha256": "16689b123858cc8fd179ba1bef0b569253db9fb4f69e6a736b243d5e3f8c082f",
+      "bytes": 1332,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -35886,6 +35892,12 @@
       "path": "packages/client/scripts/i18n/more-2026120705.json",
       "sha256": "16ebb33b91a4598a217ea289bdd16a2e86425a27039747d707b792c149907b8b",
       "bytes": 4098,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/scripts/i18n/more-2026120706.json",
+      "sha256": "bcc35aa10c1398a590294419b5f46d1e7af06bb8bfe8240a1ab879eaae0a0d60",
+      "bytes": 207,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -36828,6 +36840,12 @@
       "path": "packages/client/scripts/i18n/ui-2026120705.json",
       "sha256": "de69eb8417cbbed196cf22e24ede92bf8f132dee188791e61c9397c69f59d837",
       "bytes": 2428,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/scripts/i18n/ui-2026120706.json",
+      "sha256": "d0c622c2fd3980507d370285eda93cd9a5768a917b0ea2ad14fd355745c1f4db",
+      "bytes": 118,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39928,14 +39946,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverCard.tsx",
-      "sha256": "70d73632c813d1099e56f263663fec3bf563c98f4df047dae5e4b332901b2172",
-      "bytes": 9591,
+      "sha256": "cae1bc669d1a10e2f6e85c45a6999f8bd428162fac061ba89bce3b0176b526af",
+      "bytes": 9645,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "5f45b0a89fe28c93ab142bdf232b4c1a6c3bd66f53a0fa4a3af5bfe22bc1d005",
-      "bytes": 13803,
+      "sha256": "89def658e88cbc95b6fa9484ae7f4b20aff71e3009050d96279c1a8c3b4ce9af",
+      "bytes": 13843,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39970,8 +39988,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Organiser.tsx",
-      "sha256": "bf69f7bfdcdc777e298f30831aebac6d5652a59d5b7bfd5a58f6706fb3dd4766",
-      "bytes": 37141,
+      "sha256": "2e039eb10c2ba52fc8ad132ba6eb10419afedec97f5b61dabb5ef0e061a51ded",
+      "bytes": 37183,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -39982,14 +40000,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/PublicTournament.tsx",
-      "sha256": "62e015369eb218ff7eea4135be54c5f3dcb2e8cac61f69014b5a1d5ba3b49a90",
-      "bytes": 14021,
+      "sha256": "aa0c867fdb71185a3a523c6236224a1c1cea06141dc06463bde6d6c387e15df9",
+      "bytes": 14182,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentDetail.tsx",
-      "sha256": "3e8facd3ddbee9366079679701f7143cba1447278474924d980dadf06ade0d4f",
-      "bytes": 34146,
+      "sha256": "ac1c280d488c5abbc2f7bd3e7791c87c42bba5e084b29f1d011a53c9eef493b5",
+      "bytes": 34278,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40000,8 +40018,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentForm.tsx",
-      "sha256": "0bde47a33f4481a69885514ff57d8c5ba17ff41a5f6ceb89b3b7a61964cda58d",
-      "bytes": 53737,
+      "sha256": "2c5f7891ca5c91152979d393f00027a78497ca66c82cb1c1ca1cf905ed04e48b",
+      "bytes": 53985,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40072,8 +40090,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/parts.tsx",
-      "sha256": "dfb459170ed6fa44a9404545c5326ffe863f16be8b6c20f8f764f0387dcfbb5a",
-      "bytes": 19757,
+      "sha256": "3b6499df65407401f946b4731ebe86418c3a5d256dc9558487c960319712559d",
+      "bytes": 21298,
       "category": "product-source-or-build-manifest"
     },
     {
