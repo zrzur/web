@@ -37965,9 +37965,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/src/interface/applications/ApplicationsPage.dom.test.tsx",
+      "sha256": "c7e93c5cdcee59a7cca42e8ffb2b5e8ddd0a5e9fa2326f36bcc7c762c2210104",
+      "bytes": 5961,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/src/interface/applications/ApplicationsPage.tsx",
-      "sha256": "db6ee718438300931bff689abf729c0d011665324de5dabd0d25d183550ea5dd",
-      "bytes": 19610,
+      "sha256": "48908895915937db24bb1137b94715781c00a9041e3a4310e4e6bbc4f3bcbced",
+      "bytes": 20607,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38026,8 +38032,8 @@
     },
     {
       "path": "packages/client/src/interface/applications/store.ts",
-      "sha256": "26167651ee3828146781d81e4b986d3ff90f4741f9890e42d3bae00b455c3545",
-      "bytes": 8198,
+      "sha256": "0e1d1d397b80b0639894706d852c2055c8b9abe2d482e3ef4823712744eaed95",
+      "bytes": 9341,
       "category": "product-source-or-build-manifest"
     },
     {
