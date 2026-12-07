@@ -43049,3 +43049,93 @@ msgstr "Ton match est prêt. Signale-le quand tu es là."
 #: src/interface/tournaments/MatchView.tsx
 msgid "Your match is ready. Say so when your team is there."
 msgstr "Ton match est prêt. Signale-le quand ton équipe est là."
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "By <0>{0}</0>, {1}"
+msgstr "Par <0>{0}</0>, {1}"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Cancelled before the bracket was drawn."
+msgstr "Annulé avant le tirage de l’arbre."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancelling ends the tournament for everyone. It can't be undone."
+msgstr "L’annulation met fin au tournoi pour tout le monde. C’est irréversible."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Entries show here as players register."
+msgstr "Les inscriptions apparaissent ici au fur et à mesure."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Fewer details"
+msgstr "Moins de détails"
+
+#. placeholder {0}: final().score
+#. placeholder {1}: final().opponent
+#: src/interface/tournaments/ChampionTile.tsx
+msgid "Final <0>{0}</0> against <1>{1}</1>"
+msgstr "Finale <0>{0}</0> contre <1>{1}</1>"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Find your next <0>tournament</0>"
+msgstr "Trouve ton prochain <0>tournoi</0>"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: recent results"
+msgid "Form"
+msgstr "Forme"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Lost"
+msgstr "Défaites"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name your team to register."
+msgstr "Nomme ton équipe pour t’inscrire."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No bracket yet"
+msgstr "Pas encore d’arbre"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "No matches yet"
+msgstr "Pas encore de matchs"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No table yet"
+msgstr "Pas encore de classement"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Played"
+msgstr "Joués"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server on Zrzur."
+msgstr "Les tournois publics de tous les serveurs de Zrzur."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server show here."
+msgstr "Les tournois publics de tous les serveurs apparaissent ici."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Steps, rulings and disqualifications are written here."
+msgstr "Les étapes, décisions et disqualifications sont notées ici."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Tournaments couldn't be loaded"
+msgstr "Impossible de charger les tournois"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Withdraw"
+msgstr "Se retirer"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Won"
+msgstr "Victoires"

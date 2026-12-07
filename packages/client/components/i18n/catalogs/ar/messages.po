@@ -42509,11 +42509,11 @@ msgstr "غرف المباريات التلقائية (قناة نصية وصوت
 #: src/interface/tournaments/MatchView.tsx
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Best of {0}"
-msgstr "الأفضل من {0}"
+msgstr "الأفضل من {0}"
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "Best of {n}"
-msgstr "الأفضل من {n}"
+msgstr "الأفضل من {n}"
 
 #: src/interface/tournaments/labels.tsx
 msgid "Between 2 and 1024 places."
@@ -42596,7 +42596,7 @@ msgstr "تأكيد الحضور مُطفأ، أو من 5 إلى 180 دقيقة."
 #. placeholder {0}: clock(window()!.opens - props.now)
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Check-in opens in {0}."
-msgstr "يُفتح تأكيد الحضور بعد {0}."
+msgstr "يُفتح تأكيد الحضور بعد {0}"
 
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament entry"
@@ -42780,7 +42780,7 @@ msgstr "النهائي"
 #. placeholder {0}: value().best_of.final
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "final best of {0}"
-msgstr "النهائي: الأفضل من {0}"
+msgstr "النهائي: الأفضل من {0}"
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "Finish the tournament"
@@ -42860,7 +42860,7 @@ msgstr "انضم إلى الفريق"
 #: src/interface/tournaments/Bracket.tsx
 msgctxt "standings: lost"
 msgid "L"
-msgstr "خ"
+msgstr "خسارة"
 
 #: src/interface/tournaments/labels.tsx
 msgid "League"
@@ -43079,7 +43079,7 @@ msgstr "يفتح الرتب؛ فعّل «إدارة البطولات» لرتب�
 #: src/interface/tournaments/Bracket.tsx
 msgctxt "standings: played"
 msgid "P"
-msgstr "ل"
+msgstr "لعب"
 
 #: src/interface/tournaments/Bracket.tsx
 msgid "Participant"
@@ -43101,7 +43101,7 @@ msgstr "بداية اللعب"
 #. placeholder {0}: clock(startsIn())
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Play starts in {0}."
-msgstr "يبدأ اللعب بعد {0}."
+msgstr "يبدأ اللعب بعد {0}"
 
 #: src/interface/tournaments/Bracket.tsx
 msgid "Played"
@@ -43409,7 +43409,7 @@ msgstr "بدأ البطولة"
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket."
-msgstr "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويسحب الشجرة."
+msgstr "البدء يُسقط المشاركات التي لم تؤكد حضورها، ويملأ المقاعد الشاغرة من قائمة الانتظار، ويُجري القرعة."
 
 #: src/interface/tournaments/MatchView.tsx
 msgid "Stream"
@@ -43441,7 +43441,7 @@ msgstr "فرق من {0}: يسجّل القائد ويدعو الباقين."
 
 #: src/interface/tournaments/Bracket.tsx
 msgid "The bracket is drawn when the tournament starts."
-msgstr "تُسحب الشجرة عند بدء البطولة."
+msgstr "تُجرى القرعة عند بدء البطولة."
 
 #: src/interface/tournaments/TournamentForm.tsx
 msgid "The final"
@@ -43457,11 +43457,11 @@ msgstr "حسم النهائي الكبير البطل."
 
 #: src/interface/tournaments/Bracket.tsx
 msgid "The groups are drawn when the tournament starts."
-msgstr "تُسحب المجموعات عند بدء البطولة."
+msgstr "تُوزَّع المجموعات بالقرعة عند بدء البطولة."
 
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "The matches are drawn when the tournament starts."
-msgstr "تُسحب المباريات عند بدء البطولة."
+msgstr "تُحدَّد المباريات بالقرعة عند بدء البطولة."
 
 #: src/interface/tournaments/labels.tsx
 msgid "The name can be 64 characters at most."
@@ -43648,7 +43648,7 @@ msgstr "ضد"
 #: src/interface/tournaments/Bracket.tsx
 msgctxt "standings: won"
 msgid "W"
-msgstr "ف"
+msgstr "فوز"
 
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament match"
@@ -43706,7 +43706,7 @@ msgstr "شجرة الفائزين"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Withdraw the team"
-msgstr "اسحب الفريق"
+msgstr "انسحب بالفريق"
 
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament entry"
@@ -44746,3 +44746,93 @@ msgstr "مباراتك جاهزة. أعلِم بذلك حين تحضر."
 #: src/interface/tournaments/MatchView.tsx
 msgid "Your match is ready. Say so when your team is there."
 msgstr "مباراتك جاهزة. أعلِم بذلك حين يحضر فريقك."
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "By <0>{0}</0>, {1}"
+msgstr "بواسطة <0>{0}</0>، {1}"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Cancelled before the bracket was drawn."
+msgstr "أُلغيت قبل إجراء القرعة."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancelling ends the tournament for everyone. It can't be undone."
+msgstr "الإلغاء يُنهي البطولة للجميع، ولا يمكن التراجع عنه."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Entries show here as players register."
+msgstr "تظهر المشاركات هنا عند تسجيل اللاعبين."
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Fewer details"
+msgstr "تفاصيل أقل"
+
+#. placeholder {0}: final().score
+#. placeholder {1}: final().opponent
+#: src/interface/tournaments/ChampionTile.tsx
+msgid "Final <0>{0}</0> against <1>{1}</1>"
+msgstr "النهائي <0>{0}</0> ضد <1>{1}</1>"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Find your next <0>tournament</0>"
+msgstr "اعثر على <0>بطولتك</0> القادمة"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: recent results"
+msgid "Form"
+msgstr "آخر النتائج"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Lost"
+msgstr "خسارة"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name your team to register."
+msgstr "سمِّ فريقك لتتمكن من التسجيل."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No bracket yet"
+msgstr "لا شجرة بعد"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "No matches yet"
+msgstr "لا مباريات بعد"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No table yet"
+msgstr "لا جدول بعد"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Played"
+msgstr "لعب"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server on Zrzur."
+msgstr "البطولات العامة لكل سيرفر على زرزور."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server show here."
+msgstr "تظهر هنا البطولات العامة لكل سيرفر."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Steps, rulings and disqualifications are written here."
+msgstr "تُسجَّل هنا الخطوات والقرارات والإقصاءات."
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Tournaments couldn't be loaded"
+msgstr "تعذّر تحميل البطولات"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Withdraw"
+msgstr "انسحب"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Won"
+msgstr "فوز"

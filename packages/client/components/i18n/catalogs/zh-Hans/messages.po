@@ -43049,3 +43049,93 @@ msgstr "你的对局已就绪。到场后请确认。"
 #: src/interface/tournaments/MatchView.tsx
 msgid "Your match is ready. Say so when your team is there."
 msgstr "你的对局已就绪。队伍到场后请确认。"
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "By <0>{0}</0>, {1}"
+msgstr "由 <0>{0}</0>，{1}"
+
+#: src/interface/tournaments/Bracket.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Cancelled before the bracket was drawn."
+msgstr "在抽签生成对阵图前已取消。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Cancelling ends the tournament for everyone. It can't be undone."
+msgstr "取消会为所有人结束这场锦标赛，且无法撤销。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Entries show here as players register."
+msgstr "玩家报名后会显示在这里。"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Fewer details"
+msgstr "收起详情"
+
+#. placeholder {0}: final().score
+#. placeholder {1}: final().opponent
+#: src/interface/tournaments/ChampionTile.tsx
+msgid "Final <0>{0}</0> against <1>{1}</1>"
+msgstr "决赛 <0>{0}</0> 对阵 <1>{1}</1>"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Find your next <0>tournament</0>"
+msgstr "寻找你的下一场<0>锦标赛</0>"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings: recent results"
+msgid "Form"
+msgstr "近期战绩"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Lost"
+msgstr "负"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Name your team to register."
+msgstr "为队伍命名后即可报名。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No bracket yet"
+msgstr "暂无对阵图"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "No matches yet"
+msgstr "暂无比赛"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "No table yet"
+msgstr "暂无积分榜"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Played"
+msgstr "场次"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server on Zrzur."
+msgstr "Zrzur 上所有服务器的公开锦标赛。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Public tournaments of every server show here."
+msgstr "所有服务器的公开锦标赛会显示在这里。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Steps, rulings and disqualifications are written here."
+msgstr "各阶段、裁决和取消资格都会记录在这里。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Tournaments couldn't be loaded"
+msgstr "无法加载锦标赛"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgctxt "tournament entry"
+msgid "Withdraw"
+msgstr "退出"
+
+#: src/interface/tournaments/Bracket.tsx
+msgctxt "standings"
+msgid "Won"
+msgstr "胜"
