@@ -6172,8 +6172,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/MyApplications.tsx",
-      "sha256": "d330f1110b2de53538445d851bff6f4a0557d5529e8de80a66564f19e0cb4810",
-      "bytes": 7221,
+      "sha256": "ca10464b33ab9e0d76d973f76b1f71ae8631dfc74e69e5d2bdbd273e6fd90baa",
+      "bytes": 7216,
       "category": "product-source-or-build-manifest"
     },
     {
