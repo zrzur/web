@@ -1,4 +1,4 @@
-﻿import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
+import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -128,7 +128,7 @@ export function MyApplicationsModal(
                       ]
                         .filter(Boolean)
                         .map((part) => isolate(part!))
-                        .join(" Â· ")}
+                        .join(" · ")}
                     </small>
                     <Show
                       when={
