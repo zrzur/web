@@ -137,6 +137,11 @@ export type Tournament = {
    * when true.
    */
   archived?: boolean;
+  /**
+   * The final tables an archived tournament keeps (the same rows as the
+   * `standings` of `GET /<t>/matches`, which also sends them)
+   */
+  final_standings?: ServerStanding[][] | null;
 };
 
 /** A question asked at registration (`id` stays, the label can change) */

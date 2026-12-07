@@ -220,7 +220,11 @@ export function PublicTournamentPage() {
                   <ArchivedStandings
                     tournament={{ ...value().tournament, mvp: undefined }}
                     participants={value().entries as unknown as Participant[]}
-                    standings={value().standings ?? []}
+                    standings={
+                      value().standings?.length
+                        ? value().standings
+                        : (value().tournament.final_standings ?? [])
+                    }
                     name={name}
                     userName={() => ""}
                   />

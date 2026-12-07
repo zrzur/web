@@ -432,9 +432,32 @@ describe("archived tournament", () => {
             status: "CheckedIn",
           },
         ];
-      // the matches, log and votes are gone
-      if (path.startsWith("/servers/S1/tournaments/T1/"))
-        return Object.assign(new Error("gone"), { type: "NotFound" });
+      // the matches, log and votes are gone; the final tables stay
+      if (path === "/servers/S1/tournaments/T1/matches")
+        return {
+          matches: [],
+          standings: [
+            [
+              {
+                participant: "PA",
+                played: 3,
+                wins: 2,
+                losses: 1,
+                score_for: 5,
+                score_against: 3,
+              },
+              {
+                participant: "PB",
+                played: 3,
+                wins: 2,
+                losses: 1,
+                score_for: 4,
+                score_against: 3,
+              },
+            ],
+          ],
+        };
+      if (path.startsWith("/servers/S1/tournaments/T1/")) return [];
       return undefined;
     };
     const { TournamentDetail } = await import("./TournamentDetail");
@@ -446,9 +469,12 @@ describe("archived tournament", () => {
       $("tournament-archived")!.querySelector('[data-testid="level-lock"]'),
     ).not.toBeNull();
     const rows = $$("archived-row").map((row) => row.textContent);
+    // the champion first, then the table's order
     expect(rows[0]).toContain("Bravo");
     expect(rows[0]).toContain("1");
+    expect(rows[0]).toContain("2 W · 1 L");
     expect(rows[1]).toContain("Alpha");
+    expect(rows[1]).toContain("2");
     expect($("archived-trophies")!.textContent).toContain("Bravo");
     expect($("tournament-tab-standings")).not.toBeNull();
     for (const gone of ["bracket", "matches", "log", "participants"])

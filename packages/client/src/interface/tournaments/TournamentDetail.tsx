@@ -534,7 +534,11 @@ export function TournamentDetail(props: {
                     <ArchivedStandings
                       tournament={value()}
                       participants={participants()}
-                      standings={data.standings()}
+                      standings={
+                        data.standings().length
+                          ? data.standings()
+                          : (value().final_standings ?? [])
+                      }
                       name={name}
                       userName={userName}
                       mine={entry()?._id}
