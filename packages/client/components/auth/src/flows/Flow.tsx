@@ -130,15 +130,16 @@ const Heading = styled("div", {
     "& h1": {
       margin: 0,
       color: "var(--z-header-primary, var(--z-fg-primary))",
-      fontSize: "32px",
+      // the largest size on the type scale; the next one down on phones
+      fontSize: "28px",
       fontWeight: 700,
-      lineHeight: "40px",
+      lineHeight: "36px",
       textWrap: "balance",
-      "@media (max-width: 640px)": { fontSize: "26px", lineHeight: "34px" },
+      "@media (max-width: 640px)": { fontSize: "24px", lineHeight: "32px" },
       // Arabic letters need more room above and below
       "&:lang(ar)": {
-        lineHeight: "48px",
-        "@media (max-width: 640px)": { lineHeight: "40px" },
+        lineHeight: "44px",
+        "@media (max-width: 640px)": { lineHeight: "38px" },
       },
     },
 
