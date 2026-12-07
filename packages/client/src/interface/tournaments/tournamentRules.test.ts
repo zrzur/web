@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readEvent } from "./live";
 import { levelRequired, limitOf, perkLocked, perksOf } from "./serverSettings";
 import { tournamentKindOf } from "./systemKinds";
-import type { Participant, Tournament } from "./tournamentApi";
+import type { Match, Participant, Tournament } from "./tournamentApi";
 import {
   LIMITS,
   answersOf,
@@ -20,7 +20,12 @@ import {
   nextSteps,
   registrationMissing,
   registrationOpen,
+  roundWindow,
+  schedulable,
   scoreProblem,
+  seriesMaps,
+  vetoRemaining,
+  vetoTurn,
   waitlistPosition,
 } from "./tournamentRules";
 
@@ -378,5 +383,61 @@ describe("system messages", () => {
     );
     expect(tournamentKindOf("poll_ended is not supported.")).toBeUndefined();
     expect(tournamentKindOf("Welcome!")).toBeUndefined();
+  });
+});
+
+describe("map veto", () => {
+  const veto = { maps: ["A", "B", "C", "D", "E"], bans: 2 };
+  const m = (steps: Match["veto"], best_of = 3) =>
+    ({ best_of, veto: steps }) as Match;
+
+  it("bans in turn from side A, then picks, as the API does", () => {
+    expect(vetoTurn(veto, m([]))).toEqual({ slot: "a", action: "Ban" });
+    expect(vetoTurn(veto, m([{ slot: "a", action: "Ban", map: "A" }]))).toEqual(
+      { slot: "b", action: "Ban" },
+    );
+    const twoBans = m([
+      { slot: "a", action: "Ban", map: "A" },
+      { slot: "b", action: "Ban", map: "B" },
+    ]);
+    expect(vetoTurn(veto, twoBans)).toEqual({ slot: "a", action: "Pick" });
+    expect(vetoRemaining(veto, twoBans)).toEqual(["C", "D", "E"]);
+  });
+
+  it("is over once every game has a map", () => {
+    const done = m([
+      { slot: "a", action: "Ban", map: "A" },
+      { slot: "b", action: "Ban", map: "B" },
+      { slot: "a", action: "Pick", map: "D" },
+      { slot: "b", action: "Pick", map: "C" },
+      { action: "Decider", map: "E" },
+    ]);
+    expect(vetoTurn(veto, done)).toBeUndefined();
+    expect(seriesMaps(done)).toEqual(["D", "C", "E"]);
+  });
+});
+
+describe("league scheduling", () => {
+  const t = { round_days: 3, starts_at: "2026-12-10T00:00:00Z" };
+
+  it("schedules league and group matches only, with round days", () => {
+    const league = { bracket: "League" } as Match;
+    expect(schedulable(t, league)).toBe(true);
+    expect(schedulable(t, { bracket: { Group: { index: 0 } } } as Match)).toBe(
+      true,
+    );
+    expect(schedulable(t, { bracket: "Winners" } as Match)).toBe(false);
+    expect(schedulable({ round_days: null }, league)).toBe(false);
+  });
+
+  it("gives each round its days", () => {
+    const day = 24 * 60 * 60_000;
+    const start = Date.parse(t.starts_at);
+    expect(roundWindow(t, 1)).toEqual({ from: start, until: start + 3 * day });
+    expect(roundWindow(t, 3)).toEqual({
+      from: start + 6 * day,
+      until: start + 9 * day,
+    });
+    expect(roundWindow({ ...t, round_days: 0 }, 1)).toBeUndefined();
   });
 });

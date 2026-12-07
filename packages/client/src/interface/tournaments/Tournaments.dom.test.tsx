@@ -502,6 +502,118 @@ describe("match page", () => {
   });
 });
 
+/* ---------- veto and league times ---------- */
+
+describe("match extras", () => {
+  const props = (m: any, extra: any = {}) => ({
+    server,
+    tournament: tournament({
+      status: "Running",
+      veto: { maps: ["Ascent", "Bind", "Haven", "Split"], bans: 2 },
+    }),
+    match: m,
+    mySide: "a" as const,
+    referee: false,
+    now: Date.parse("2026-12-31T19:00:00Z"),
+    sideName: (slot: string) => (slot === "a" ? "Alpha" : "Bravo"),
+    onChanged: vi.fn(),
+    ...extra,
+  });
+
+  it("lets the captain whose turn it is ban a map", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/veto")
+        ? match({ veto: [{ slot: "a", action: "Ban", map: "Bind" }] })
+        : undefined;
+    const { VetoPanel } = await import("./MatchExtras");
+    const p = props(match({ status: "Ready", veto: [] }));
+    mount(() => <VetoPanel {...p} veto={p.tournament.veto} />);
+    expect($("veto-status")?.textContent).toContain("Your turn: ban a map.");
+    const bind = $$("veto-map").find((el) =>
+      el.textContent?.includes("Bind"),
+    ) as HTMLButtonElement;
+    expect(bind.disabled).toBe(false);
+    bind.click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/veto"))?.body).toEqual({
+      map: "Bind",
+    });
+    expect(p.onChanged).toHaveBeenCalled();
+  });
+
+  it("waits for the other side", async () => {
+    const { VetoPanel } = await import("./MatchExtras");
+    const waiting = props(
+      match({
+        status: "Ready",
+        veto: [{ slot: "a", action: "Ban", map: "Bind" }],
+      }),
+    );
+    mount(() => <VetoPanel {...waiting} veto={waiting.tournament.veto} />);
+    expect($("veto-status")?.textContent).toContain("Waiting for Bravo");
+    expect(
+      $$("veto-map").every((el) => (el as HTMLButtonElement).disabled),
+    ).toBe(true);
+  });
+
+  it("shows the series once the veto is over", async () => {
+    const { VetoPanel } = await import("./MatchExtras");
+    const over = props(
+      match({
+        status: "Running",
+        best_of: 1,
+        veto: [
+          { slot: "a", action: "Ban", map: "Bind" },
+          { slot: "b", action: "Ban", map: "Split" },
+          { slot: "a", action: "Pick", map: "Haven" },
+        ],
+      }),
+    );
+    mount(() => <VetoPanel {...over} veto={over.tournament.veto} />);
+    expect($("veto-series")?.textContent).toContain("1. Haven");
+  });
+
+  it("agrees to the other captain's proposed time", async () => {
+    answer = ({ path }) =>
+      path.endsWith("/schedule")
+        ? match({ scheduled_at: "2027-01-02T18:00:00Z" })
+        : undefined;
+    const { SchedulePanel } = await import("./MatchExtras");
+    const p = props(
+      match({
+        bracket: "League",
+        status: "Pending",
+        proposal: { at: "2027-01-02T18:00:00Z", slot: "b" },
+      }),
+      {
+        tournament: tournament({
+          status: "Running",
+          format: "RoundRobin",
+          round_days: 7,
+          starts_at: "2026-12-31T00:00:00Z",
+        }),
+      },
+    );
+    mount(() => <SchedulePanel {...p} />);
+    expect($("schedule-none")).not.toBeNull();
+    expect($("schedule-proposal")?.textContent).toContain("Bravo proposed");
+    ($("schedule-accept") as HTMLElement).click();
+    await settle();
+    expect(calls.find((c) => c.path.endsWith("/schedule"))?.body).toEqual({
+      at: "2027-01-02T18:00:00.000Z",
+    });
+  });
+
+  it("stays away from knockout matches", async () => {
+    const { SchedulePanel } = await import("./MatchExtras");
+    const p = props(match(), {
+      tournament: tournament({ status: "Running", round_days: 7 }),
+    });
+    mount(() => <SchedulePanel {...p} />);
+    expect($("schedule")).toBeNull();
+  });
+});
+
 /* ---------- the bracket ---------- */
 
 describe("bracket", () => {

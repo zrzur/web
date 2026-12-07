@@ -165,6 +165,17 @@ export function useTournamentLabels() {
     }).format(new Date(ms));
   };
 
+  /** The reader's time zone, as times on the page are in it: "GMT+1" */
+  const zone = () => {
+    const short = new Intl.DateTimeFormat(i18n().locale, {
+      timeZoneName: "short",
+    })
+      .formatToParts(new Date())
+      .find((part) => part.type === "timeZoneName")?.value;
+    const name = short ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return t`Your time (${name})`;
+  };
+
   /** A number in the reader's digits */
   const number = (value: number) =>
     new Intl.NumberFormat(i18n().locale).format(value);
@@ -181,6 +192,7 @@ export function useTournamentLabels() {
     problem,
     vetoAction,
     when,
+    zone,
     number,
   };
 }

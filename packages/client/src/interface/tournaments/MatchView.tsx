@@ -14,6 +14,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { bracketOf } from "./bracketLayout";
 import { CommentaryBadge } from "./Commentary";
 import { useTournamentLabels } from "./labels";
+import { SchedulePanel, VetoPanel } from "./MatchExtras";
 import {
   Actions,
   Box,
@@ -88,6 +89,8 @@ export function MatchView(props: {
 
   const participant = (slot: MatchSlot) =>
     props.participants.find((p) => p._id === props.match[slot]);
+  const sideName = (slot: MatchSlot) =>
+    participant(slot)?.name ?? t`To be decided`;
   /** The side the viewer reports for: captain of a side, or the solo player */
   const mySide = (): MatchSlot | undefined => {
     if (!props.entry || props.entry.captain !== me()) return undefined;
@@ -445,6 +448,31 @@ export function MatchView(props: {
             </Actions>
           </Show>
         </Box>
+      </Show>
+
+      {/* league time, map veto */}
+      <SchedulePanel
+        server={props.server}
+        tournament={props.tournament}
+        match={props.match}
+        mySide={mySide()}
+        referee={props.referee || props.organiser}
+        now={props.now}
+        sideName={sideName}
+        onChanged={props.onChanged}
+      />
+      <Show when={props.tournament.veto && props.match.a && props.match.b}>
+        <VetoPanel
+          server={props.server}
+          tournament={props.tournament}
+          veto={props.tournament.veto!}
+          match={props.match}
+          mySide={mySide()}
+          referee={props.referee || props.organiser}
+          now={props.now}
+          sideName={sideName}
+          onChanged={props.onChanged}
+        />
       </Show>
 
       {/* dispute */}

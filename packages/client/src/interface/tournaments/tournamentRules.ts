@@ -1,5 +1,8 @@
+import { bracketOf } from "./bracketLayout";
 import {
   type BestOf,
+  type Match,
+  type MatchSlot,
   type Participant,
   type Tournament,
   type TournamentAnswer,
@@ -7,6 +10,8 @@ import {
   type TournamentFormat,
   type TournamentQuestion,
   type TournamentRegion,
+  type TournamentVeto,
+  type VetoAction,
   stampMs,
 } from "./tournamentApi";
 
@@ -549,4 +554,56 @@ export function scoreProblem(
   if (Math.max(a, b) > need || Math.min(a, b) >= need) return "tooMany";
   if (Math.max(a, b) < need) return "short";
   return undefined;
+}
+
+/* ---------- the map veto (as the API's veto.rs) ---------- */
+
+/** Maps not banned or picked yet, in the tournament's order */
+export function vetoRemaining(veto: TournamentVeto, match: Match): string[] {
+  const used = new Set((match.veto ?? []).map((step) => step.map));
+  return veto.maps.filter((map) => !used.has(map));
+}
+
+/** The maps of the series in play order (picks, then the decider) */
+export function seriesMaps(match: Match): string[] {
+  return (match.veto ?? [])
+    .filter((step) => step.action !== "Ban")
+    .map((step) => step.map);
+}
+
+/** Whose turn it is and what they do; undefined once the veto is over */
+export function vetoTurn(
+  veto: TournamentVeto,
+  match: Match,
+): { slot: MatchSlot; action: Exclude<VetoAction, "Decider"> } | undefined {
+  const steps = match.veto ?? [];
+  if (
+    seriesMaps(match).length >= match.best_of ||
+    !vetoRemaining(veto, match).length
+  )
+    return undefined;
+  return {
+    slot: steps.length % 2 === 0 ? "a" : "b",
+    action: steps.length < veto.bans ? "Ban" : "Pick",
+  };
+}
+
+/* ---------- league scheduling ---------- */
+
+/** League and group matches get a time agreed by the captains */
+export function schedulable(t: Pick<Tournament, "round_days">, match: Match) {
+  const kind = bracketOf(match.bracket).kind;
+  return !!t.round_days && (kind === "League" || kind === "Group");
+}
+
+/** The days a round is played in: from its first day to the next round's */
+export function roundWindow(
+  t: Pick<Tournament, "round_days" | "starts_at">,
+  round: number,
+): { from: number; until: number } | undefined {
+  if (!t.round_days) return undefined;
+  const day = 24 * 60 * 60_000;
+  const from =
+    stampMs(t.starts_at) + t.round_days * day * (Math.max(1, round) - 1);
+  return { from, until: from + t.round_days * day };
 }
