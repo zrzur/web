@@ -160,7 +160,11 @@ export function ConfirmButton(props: {
 /** The status as a small chip; live gets the live dot */
 export function StatusChip(props: { status: TournamentStatus; label: string }) {
   return (
-    <Chip data-status={props.status} data-testid="tournament-status">
+    <Chip
+      data-status={props.status}
+      data-dot=""
+      data-testid="tournament-status"
+    >
       <Show when={props.status === "Running"}>
         <LiveDot aria-hidden="true" />
       </Show>
@@ -169,28 +173,83 @@ export function StatusChip(props: { status: TournamentStatus; label: string }) {
   );
 }
 
+/** Tone of an entry's status: how it reads at a glance */
+export function entryTone(status: string) {
+  switch (status) {
+    case "Registered":
+    case "CheckedIn":
+      return "success";
+    case "Pending":
+    case "Waitlisted":
+      return "warning";
+    case "Disqualified":
+      return "danger";
+    default:
+      // eliminated, withdrawn: over, not wrong
+      return "quiet";
+  }
+}
+
+/**
+ * A status label. Chips are outlined and never filled, with a dot of the
+ * state's colour, so they never read as buttons (filled, tonal or plain)
+ */
 export const Chip = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
     flex: "none",
-    minHeight: "24px",
+    minHeight: "22px",
     paddingInline: "8px",
     borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
     fontSize: "12px",
     fontWeight: 600,
     lineHeight: "16px",
     whiteSpace: "nowrap",
-    background: "var(--z-bg-input)",
+    background: "transparent",
     color: "var(--z-fg-secondary)",
+    cursor: "default",
+    userSelect: "none",
+    "--chip-dot": "var(--z-fg-muted)",
+    // a dot for chips that ask for one (data-dot), except the live one
+    "&[data-dot]:not([data-status=Running])::before": {
+      content: '""',
+      width: "6px",
+      height: "6px",
+      flex: "none",
+      borderRadius: "999px",
+      background: "var(--chip-dot)",
+    },
     "&[data-status=Registration], &[data-status=CheckIn]": {
       color: "var(--z-fg-primary)",
+      "--chip-dot": "var(--z-accent)",
     },
     "&[data-status=Running]": { color: "var(--z-fg-primary)" },
-    "&[data-status=Cancelled]": { color: "var(--z-fg-muted)" },
-    "&[data-tone=warning]": { color: "var(--z-warning, var(--z-fg-primary))" },
-    "&[data-tone=danger]": { color: "var(--md-sys-color-error)" },
+    "&[data-status=Finished]": { "--chip-dot": "var(--z-fg-secondary)" },
+    "&[data-status=Cancelled]": {
+      color: "var(--z-fg-muted)",
+      "--chip-dot": "var(--z-danger)",
+    },
+    "&[data-tone=success]": {
+      color: "var(--z-fg-primary)",
+      "--chip-dot": "var(--z-status-success, var(--z-accent))",
+    },
+    "&[data-tone=warning]": {
+      color: "var(--z-warning, var(--z-fg-primary))",
+      "--chip-dot": "var(--z-warning)",
+    },
+    "&[data-tone=danger]": {
+      color: "var(--z-danger, var(--md-sys-color-error))",
+      "--chip-dot": "var(--z-danger)",
+    },
+    "&[data-tone=quiet]": { color: "var(--z-fg-muted)" },
+    "&[data-tone=champion]": {
+      color: "var(--z-premium, var(--z-fg-primary))",
+      borderColor: "currentColor",
+      "--z-icon-color": "currentColor",
+    },
   },
 });
 

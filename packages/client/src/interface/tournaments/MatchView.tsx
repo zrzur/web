@@ -13,6 +13,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { bracketOf } from "./bracketLayout";
 import { CommentaryBadge } from "./Commentary";
+import { GameArt } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { SchedulePanel, VetoPanel } from "./MatchExtras";
 import {
@@ -321,11 +322,13 @@ export function MatchView(props: {
     <Stack data-testid="match-view">
       <Box>
         <BoxHead>
+          <GameArt tournament={props.tournament} size={36} radius="8px" />
           <h2>
             {labels.part(bracketOf(props.match.bracket))} ·{" "}
             {t`Round ${props.match.round}`}
           </h2>
           <Chip
+            data-dot=""
             data-testid="match-status"
             data-tone={
               props.match.status === "Disputed" ? "warning" : undefined

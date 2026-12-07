@@ -1,6 +1,7 @@
 import { bracketOf } from "./bracketLayout";
 import {
   type BestOf,
+  type Game,
   type Match,
   type MatchSlot,
   type MvpVote,
@@ -281,6 +282,8 @@ export type TournamentDraft = {
   name: string;
   game: string;
   gameIcon?: string;
+  /** The game picked from the catalogue (its name is `game`) */
+  gameRef?: Game;
   format: TournamentFormat;
   teamSize: number;
   maxParticipants: number;
@@ -408,6 +411,7 @@ export function draftFrom(t: Tournament): TournamentDraft {
     name: t.name,
     game: t.game.name,
     gameIcon: typeof t.game.icon === "string" ? t.game.icon : t.game.icon?._id,
+    gameRef: t.game_ref ?? undefined,
     format: t.format,
     teamSize: t.team_size,
     maxParticipants: t.max_participants,
@@ -543,6 +547,9 @@ export function bodyOf(d: TournamentDraft): TournamentBody {
     name: d.name.trim(),
     game_name: d.game.trim(),
     ...(d.gameIcon ? { game_icon: d.gameIcon } : {}),
+    ...(d.gameRef
+      ? { game_ref: { id: d.gameRef.id, source: d.gameRef.source } }
+      : {}),
     format: d.format,
     team_size: d.teamSize,
     max_participants: d.maxParticipants,

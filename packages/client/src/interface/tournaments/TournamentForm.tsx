@@ -33,6 +33,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
 
+import { GamePicker } from "./GamePicker";
 import { useTournamentLabels } from "./labels";
 import {
   BackLink,
@@ -302,6 +303,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
         const before = original()!;
         if (before.prize && !body.prize) remove.push("Prize");
         if (before.game.icon && !body.game_icon) remove.push("GameIcon");
+        if (before.game_ref && !body.game_ref) remove.push("GameRef");
         if (before.announce_channel && !body.announce_channel)
           remove.push("AnnounceChannel");
         if (before.participant_role && !body.participant_role)
@@ -328,6 +330,9 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
               : before.game.icon?._id)
         )
           delete sent.game_icon;
+        // the same catalogue game is not looked up again
+        if (sent.game_ref && sent.game_ref.id === before.game_ref?.id)
+          delete sent.game_ref;
         await api().edit(props.server.id, before._id, {
           ...sent,
           ...(remove.length ? { remove } : {}),
@@ -449,18 +454,15 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                         data-testid="field-name"
                       />
                     </div>
-                    <TextField
-                      label={t`Game`}
-                      value={draft().game}
+                    <GamePicker
+                      name={draft().game}
+                      picked={draft().gameRef}
                       maxlength={LIMITS.game}
-                      required
-                      placeholder={t`e.g. EA SPORTS FC, Valorant, Chess`}
                       error={shownProblem("game")}
-                      onInput={(event) =>
-                        set("game", event.currentTarget.value)
-                      }
+                      onName={(name) => set("game", name)}
+                      onPick={(game) => set("gameRef", game)}
                       onBlur={() => touch("game")}
-                      data-testid="field-game"
+                      search={(query) => api().searchGames(query)}
                     />
                     <Field>
                       <span>

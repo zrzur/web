@@ -206,6 +206,26 @@ describe("the form", () => {
     });
     expect("commentary" in body).toBe(false);
   });
+
+  it("sends a catalogue game as {id, source}, with its name as the fallback", () => {
+    const game = {
+      id: "steam:252950",
+      name: "Rocket League",
+      cover: "https://media.test/proxy?url=x",
+      source: "Steam" as const,
+    };
+    const body = bodyOf({
+      ...defaultDraft(NOW),
+      name: "Cup",
+      game: "Rocket League",
+      gameRef: game,
+    });
+    expect(body.game_ref).toEqual({ id: "steam:252950", source: "Steam" });
+    expect(body.game_name).toBe("Rocket League");
+    expect("game_ref" in bodyOf({ ...defaultDraft(NOW), game: "Chess" })).toBe(
+      false,
+    );
+  });
 });
 
 describe("registration questions", () => {

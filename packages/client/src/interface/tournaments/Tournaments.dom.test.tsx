@@ -504,6 +504,90 @@ describe("game picture", () => {
   });
 });
 
+describe("game catalogue", () => {
+  const rocket = {
+    id: "igdb:11198",
+    name: "Rocket League",
+    cover: "https://media.test/proxy?url=cover",
+    source: "Igdb",
+  };
+
+  it("offers catalogue games while typing and keeps the one picked", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1"
+        ? { tournaments: { enabled: true } }
+        : path.startsWith("/games/search")
+          ? [rocket]
+          : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await vi.waitFor(() => expect($("field-game")).not.toBeNull());
+    type($("field-game"), "rock");
+    await vi.waitFor(() => expect($("game-result")).not.toBeNull());
+    expect(calls.find((c) => c.path.startsWith("/games/search"))?.path).toBe(
+      "/games/search?q=rock&limit=8",
+    );
+    ($("game-result") as HTMLElement).click();
+    await settle();
+    expect(($("field-game") as HTMLInputElement).value).toBe("Rocket League");
+    expect($("game-picked")?.textContent).toContain("Rocket League");
+    // typing another name lets go of the catalogue game
+    type($("field-game"), "Rocket League 2");
+    await settle();
+    expect($("game-picked")).toBeNull();
+  });
+
+  it("keeps the name alone when the catalogue is off", async () => {
+    answer = ({ path }) =>
+      path === "/servers/S1"
+        ? { tournaments: { enabled: true } }
+        : path.startsWith("/games/search")
+          ? Object.assign(new Error("off"), {
+              type: "GameCatalogueUnavailable",
+            })
+          : undefined;
+    const { TournamentForm } = await import("./TournamentForm");
+    mount(() => <TournamentForm server={server} />);
+    await vi.waitFor(() => expect($("field-game")).not.toBeNull());
+    type($("field-game"), "Chess");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await settle();
+    expect($("game-result")).toBeNull();
+    expect(($("field-game") as HTMLInputElement).value).toBe("Chess");
+  });
+
+  it("shows the catalogue's art, else the game's initials, never a generic icon", async () => {
+    const { TournamentCard } = await import("./TournamentList");
+    mount(() => (
+      <div>
+        <TournamentCard
+          tournament={tournament({ game_ref: rocket })}
+          href="/t/1"
+        />
+        <TournamentCard
+          tournament={tournament({ game: { name: "Rocket League" } })}
+          href="/t/2"
+        />
+      </div>
+    ));
+    const [art, initials] = $$("game-art");
+    expect(art.querySelector("img")?.getAttribute("src")).toBe(rocket.cover);
+    expect(initials.querySelector("img")).toBeNull();
+    expect(initials.textContent).toBe("RL");
+    expect(initials.hasAttribute("data-initials")).toBe(true);
+  });
+
+  it("makes initials from letters, in any script", async () => {
+    const { gameInitials, gameHue } = await import("./GameArt");
+    expect(gameInitials("Rocket League")).toBe("RL");
+    expect(gameInitials("Chess")).toBe("CH");
+    expect(gameInitials("EA SPORTS FC 26")).toBe("ES");
+    expect(gameInitials("كرة القدم")).toBe("كا");
+    expect(gameInitials("  ")).toBe("?");
+    expect(gameHue("Valorant")).toBe(gameHue(" valorant "));
+  });
+});
+
 /* ---------- register and check in ---------- */
 
 describe("entry panel", () => {

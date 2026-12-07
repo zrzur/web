@@ -16,7 +16,6 @@ import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
-import { useInstance } from "@revolt/instance";
 import { useNavigate } from "@revolt/routing";
 import { Button, Header, useSnackbar } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -26,6 +25,7 @@ import { Bracket } from "./Bracket";
 import { currentMatchOf } from "./bracketLayout";
 import { CommentaryBadge } from "./Commentary";
 import { EntryPanel } from "./EntryPanel";
+import { GameArt, GameCover, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { upsert, useTournamentData } from "./live";
 import { MatchRow, MatchView } from "./MatchView";
@@ -48,7 +48,6 @@ import {
   type Participant,
   type Match as TMatch,
   canManageTournaments,
-  fileUrl,
 } from "./tournamentApi";
 import {
   CalendarButton,
@@ -81,7 +80,6 @@ export function TournamentDetail(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
-  const instance = useInstance();
   const navigate = useNavigate();
   const labels = useTournamentLabels();
 
@@ -189,8 +187,6 @@ export function TournamentDetail(props: {
     navigate(`${base()}/matches/${match._id}`);
   const opened = () => matches().find((m) => m._id === props.matchId);
 
-  const icon = () =>
-    fileUrl(instance.mediaUrl, tournament()?.game.icon, "icons");
   const champion = () => {
     const id = tournament()?.champion;
     return id ? name(id) : undefined;
@@ -369,18 +365,18 @@ export function TournamentDetail(props: {
             {(value) => (
               <>
                 {/* what it is */}
-                <Hero data-testid="tournament-header">
-                  <GameMark aria-hidden="true">
-                    <Show
-                      when={icon()}
-                      fallback={<Icon name="game-controller" size={28} />}
-                    >
-                      <img src={icon()} alt="" />
-                    </Show>
-                  </GameMark>
+                <Hero
+                  data-testid="tournament-header"
+                  data-cover={value().game_ref?.cover ? "" : undefined}
+                >
+                  <GameCover tournament={value()} />
+                  <HeroBody>
+                  <HeroArt>
+                    <GameArt tournament={value()} size={72} radius="14px" />
+                  </HeroArt>
                   <HeroText>
                     <HeroTop>
-                      <span dir="auto">{value().game.name}</span>
+                      <GameName dir="auto">{gameName(value())}</GameName>
                       <StatusChip
                         status={value().status}
                         label={labels.status(value().status)}
@@ -390,10 +386,22 @@ export function TournamentDetail(props: {
                     <h2 dir="auto">{value().name}</h2>
                     <Show when={champion()}>
                       <Champion data-testid="tournament-champion">
-                        <Icon name="trophy" size={16} />
-                        <Trans>
-                          Champion: <bdi>{champion()}</bdi>
-                        </Trans>
+                        <ChampionMark aria-hidden="true">
+                          <Icon name="trophy" size={22} />
+                        </ChampionMark>
+                        <ChampionText>
+                          <small>{t`Champion`}</small>
+                          <strong dir="auto">{champion()}</strong>
+                        </ChampionText>
+                        <Show when={value().mvp}>
+                          {(mvp) => (
+                            <ChampionMvp data-testid="tournament-mvp">
+                              <Icon name="star" size={14} />
+                              <span>{t`MVP`}</span>
+                              <bdi>{userName(mvp())}</bdi>
+                            </ChampionMvp>
+                          )}
+                        </Show>
                       </Champion>
                     </Show>
                     <Facts>
@@ -511,6 +519,7 @@ export function TournamentDetail(props: {
                       </Rules>
                     </Show>
                   </HeroText>
+                  </HeroBody>
                 </Hero>
 
                 <Show when={value().status === "Cancelled"}>
@@ -707,25 +716,32 @@ export function TournamentDetail(props: {
 
 const Hero = styled(Box, {
   base: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: "16px",
-    _phone: { flexDirection: "column" },
+    gap: 0,
+    padding: 0,
+    overflow: "hidden",
   },
 });
 
-const GameMark = styled("span", {
+const HeroBody = styled("div", {
+  base: {
+    position: "relative",
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "16px",
+    padding: "20px",
+    _phone: { flexDirection: "column", gap: "12px", padding: "16px" },
+  },
+});
+
+/** The game's mark; over a cover it gets a ring of the card's colour */
+const HeroArt = styled("div", {
   base: {
     flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "64px",
-    height: "64px",
-    borderRadius: "16px",
-    overflow: "hidden",
-    background: "var(--z-bg-input)",
-    "--z-icon-color": "var(--z-fg-secondary)",
-    "& img": { width: "100%", height: "100%", objectFit: "cover" },
+    display: "flex",
+    "[data-cover] &": {
+      borderRadius: "17px",
+      boxShadow: "0 0 0 3px var(--z-box-bg)",
+    },
   },
 });
 
@@ -735,13 +751,20 @@ const HeroText = styled("div", {
     minWidth: 0,
     display: "flex",
     flexDirection: "column",
-    gap: "8px",
+    gap: "10px",
     "& > h2": {
       margin: 0,
-      fontSize: "22px",
+      fontSize: "24px",
       fontWeight: 700,
-      lineHeight: "28px",
+      lineHeight: 1.3,
       overflowWrap: "anywhere",
+      _phone: { fontSize: "20px" },
+    },
+    // Arabic needs more room between lines than Latin
+    "&:lang(ar) > h2, & > h2:lang(ar)": { lineHeight: 1.5 },
+    "& > dl": {
+      paddingBlockStart: "14px",
+      borderBlockStart: "1px solid var(--z-border-subtle, var(--z-card-border))",
     },
   },
 });
@@ -758,14 +781,86 @@ const HeroTop = styled("div", {
   },
 });
 
-const Champion = styled("span", {
+const GameName = styled("span", {
+  base: {
+    minWidth: 0,
+    maxWidth: "100%",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+});
+
+/** The finished tournament's winner, then its MVP */
+const Champion = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "12px 14px",
+    padding: "12px 14px",
+    borderRadius: "var(--z-radius, 10px)",
+    border:
+      "1px solid color-mix(in srgb, var(--z-premium, var(--z-accent)) 40%, transparent)",
+    background:
+      "color-mix(in srgb, var(--z-premium, var(--z-accent)) 8%, transparent)",
+  },
+});
+
+const ChampionMark = styled("span", {
+  base: {
+    flex: "none",
+    display: "grid",
+    placeItems: "center",
+    width: "44px",
+    height: "44px",
+    borderRadius: "10px",
+    background:
+      "color-mix(in srgb, var(--z-premium, var(--z-accent)) 18%, transparent)",
+    "--z-icon-color": "var(--z-premium, var(--z-accent))",
+  },
+});
+
+const ChampionText = styled("span", {
+  base: {
+    flex: "1 1 160px",
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    "& small": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-premium, var(--z-fg-secondary))",
+    },
+    "& strong": {
+      fontSize: "18px",
+      fontWeight: 700,
+      lineHeight: 1.35,
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+const ChampionMvp = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    fontSize: "15px",
-    fontWeight: 650,
-    "--z-icon-color": "var(--z-accent)",
+    minHeight: "28px",
+    paddingInline: "10px",
+    borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    fontSize: "13px",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "var(--z-premium, var(--z-accent))",
+    "& span": { fontWeight: 700, color: "var(--z-fg-primary)" },
+    "& bdi": {
+      maxWidth: "220px",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
   },
 });
 

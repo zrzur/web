@@ -23,6 +23,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
+import { GameArt, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { Box, Facts, Note, StatusChip } from "./parts";
 import {
@@ -118,9 +119,8 @@ export function PublicTournamentPage() {
   const name = (id?: string | null) =>
     id ? (names().get(id) ?? t`Unknown entry`) : t`To be decided`;
   const tournament = () => loaded()?.tournament;
-  const icon = () =>
-    fileUrl(instance.mediaUrl, loaded()?.server_icon, "icons") ??
-    fileUrl(instance.mediaUrl, tournament()?.game.icon, "icons");
+  /** The server's own icon; without one, the game's art */
+  const icon = () => fileUrl(instance.mediaUrl, loaded()?.server_icon, "icons");
   const calendar = () =>
     tournament() &&
     !["Finished", "Cancelled"].includes(tournament()!.status) &&
@@ -156,14 +156,22 @@ export function PublicTournamentPage() {
           {(value) => (
             <>
               <Hero>
-                <Logo aria-hidden="true">
-                  <Show
-                    when={icon()}
-                    fallback={<Icon name="trophy" size={24} />}
-                  >
-                    {(src) => <img src={src()} alt="" />}
-                  </Show>
-                </Logo>
+                <Show
+                  when={icon()}
+                  fallback={
+                    <GameArt
+                      tournament={value().tournament}
+                      size={56}
+                      radius="14px"
+                    />
+                  }
+                >
+                  {(src) => (
+                    <Logo aria-hidden="true">
+                      <img src={src()} alt="" />
+                    </Logo>
+                  )}
+                </Show>
                 <div>
                   <Server dir="auto">{value().server_name}</Server>
                   <h1 dir="auto">{value().tournament.name}</h1>
@@ -172,7 +180,14 @@ export function PublicTournamentPage() {
                       status={value().tournament.status}
                       label={labels.status(value().tournament.status)}
                     />
-                    <span dir="auto">{value().tournament.game.name}</span>
+                    <Show when={icon()}>
+                      <GameArt
+                        tournament={value().tournament}
+                        size={20}
+                        radius="6px"
+                      />
+                    </Show>
+                    <span dir="auto">{gameName(value().tournament)}</span>
                   </Line>
                 </div>
               </Hero>

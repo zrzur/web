@@ -62,6 +62,25 @@ export const BEST_OF: BestOf[] = [1, 3, 5, 7];
 /** A file as the API sends it (`File` in the API document) */
 export type FileLike = { _id: string; tag?: string } | string;
 
+/** Where a game in the catalogue comes from */
+export type GameSource = "Igdb" | "Steam";
+
+/**
+ * A game in the catalogue (`GET /games/search`). `cover` and `icon` are
+ * addresses on Zrzur's proxy, used as they are; either may be missing.
+ */
+export type Game = {
+  /** `igdb:<n>` or `steam:<app id>` */
+  id: string;
+  name: string;
+  cover?: string | null;
+  icon?: string | null;
+  source: GameSource;
+};
+
+/** A catalogue game on a tournament, copied when it was picked */
+export type TournamentGameRef = Game;
+
 /** A timestamp: ISO 8601 (as the API sends dates) or milliseconds */
 export type Stamp = string | number;
 
@@ -71,6 +90,8 @@ export type Tournament = {
   creator: string;
   name: string;
   game: { name: string; icon?: FileLike | null };
+  /** The game picked from the catalogue, as it was when picked */
+  game_ref?: TournamentGameRef | null;
   format: TournamentFormat;
   team_size: number;
   max_participants: number;
@@ -366,6 +387,8 @@ export type TournamentBody = {
   game_name: string;
   /** Id of an uploaded icon (tag `icons`) */
   game_icon?: string;
+  /** A game from the catalogue; `game_name` is still sent as the fallback */
+  game_ref?: { id: string; source: GameSource };
   format: TournamentFormat;
   team_size: number;
   max_participants: number;
@@ -399,6 +422,7 @@ export type TournamentBody = {
 /** Fields an edit can remove */
 export type RemovableField =
   | "GameIcon"
+  | "GameRef"
   | "Prize"
   | "AnnounceChannel"
   | "ParticipantRole"
@@ -751,6 +775,13 @@ export function tournamentApi(client: Client) {
       call<PublicTournament>("get", `/discover/tournaments/${id(t)}`),
     discoverSummary: () =>
       call<DiscoverSummary>("get", "/discover/tournaments/summary"),
+
+    /** Games by name from the catalogue (IGDB or Steam, searched on the server) */
+    searchGames: async (query: string, limit = 8) =>
+      listOf<Game>(
+        await call("get", `/games/search${q({ q: query.trim(), limit })}`),
+        "games",
+      ).filter((game) => game && typeof game.id === "string" && game.name),
 
     profile: async (user: string, after?: string) =>
       profileOf(

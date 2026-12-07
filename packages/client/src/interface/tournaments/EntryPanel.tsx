@@ -18,6 +18,7 @@ import {
   BoxHead,
   Chip,
   ConfirmButton,
+  entryTone,
   Note,
   Problem,
   Select,
@@ -150,9 +151,27 @@ export function EntryPanel(props: {
         </h2>
         <Show when={props.entry}>
           {(entry) => (
-            <Chip data-testid="entry-status">
-              {labels.participantStatus(entry().status)}
-            </Chip>
+            <Show
+              when={props.tournament.champion === entry()._id}
+              fallback={
+                <Chip
+                  data-testid="entry-status"
+                  data-dot=""
+                  data-tone={entryTone(entry().status)}
+                >
+                  {labels.participantStatus(entry().status)}
+                </Chip>
+              }
+            >
+              <Chip
+                data-testid="entry-status"
+                data-tone="champion"
+                data-champion=""
+              >
+                <Icon name="trophy" size={14} />
+                {t`Champion`}
+              </Chip>
+            </Show>
           )}
         </Show>
       </BoxHead>
