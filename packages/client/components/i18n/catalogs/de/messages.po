@@ -45636,3 +45636,40 @@ msgstr "{0} von {1, plural, one {# Mitglied} other {# Mitgliedern}}"
 #: components/app/interface/teams/TeamManage.tsx
 msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
 msgstr "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} mit Feather"
+
+#. placeholder {0}: form.cooldown_days
+#: src/interface/applications/labels.tsx
+msgid "{0, plural, one {After a refusal, you can apply again after # day.} other {After a refusal, you can apply again after # days.}}"
+msgstr "{0, plural, one {Nach einer Ablehnung kannst du dich nach # Tag erneut bewerben.} other {Nach einer Ablehnung kannst du dich nach # Tagen erneut bewerben.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Account: less than a day old} one {Account: # day old} other {Account: # days old}}"
+msgstr "{days, plural, =0 {Konto: jünger als ein Tag} one {Konto: # Tag alt} other {Konto: # Tage alt}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{days, plural, =0 {Member for less than a day} one {Member for # day} other {Member for # days}}"
+msgstr "{days, plural, =0 {Seit weniger als einem Tag Mitglied} one {Seit # Tag Mitglied} other {Seit # Tagen Mitglied}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_account_age_days, plural, one {Your account is at least # day old.} other {Your account is at least # days old.}}"
+msgstr "{min_account_age_days, plural, one {Dein Konto ist mindestens # Tag alt.} other {Dein Konto ist mindestens # Tage alt.}}"
+
+#: src/interface/applications/labels.tsx
+msgid "{min_member_days, plural, one {You have been a member for at least # day.} other {You have been a member for at least # days.}}"
+msgstr "{min_member_days, plural, one {Du bist seit mindestens # Tag Mitglied.} other {Du bist seit mindestens # Tagen Mitglied.}}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: no"
+msgstr "{voter}: nein"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "{voter}: yes"
+msgstr "{voter}: ja"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who}"
+msgstr "Von {who}"
+
+#: src/interface/applications/ApplicationDetail.tsx
+msgid "By {who} · {at}"
+msgstr "Von {who} · {at}"

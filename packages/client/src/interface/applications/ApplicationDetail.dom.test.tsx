@@ -11,6 +11,14 @@ const [perks, setPerks] = createSignal<any>({
   limits: { application_votes: true },
 });
 
+vi.mock("@revolt/i18n", async () => {
+  // the app's date formats, in English
+  const { default: dayjs } = await import("dayjs");
+  const { default: localizedFormat } =
+    await import("dayjs/plugin/localizedFormat");
+  dayjs.extend(localizedFormat);
+  return { useTime: () => (date: any) => dayjs(date) };
+});
 vi.mock("@revolt/client", () => ({
   useClient: () => () => ({ user: { id: "ME" } }),
 }));
@@ -113,6 +121,18 @@ vi.mock("./applicationApi", async (original) => {
 
 const { ApplicationDetail } = await import("./ApplicationDetail");
 
+const FSI = String.fromCharCode(0x2068);
+const PDI = String.fromCharCode(0x2069);
+const DAY = 86_400_000;
+/** A ULID made at a moment (its first ten letters carry the time) */
+const ulidAt = (ms: number) => {
+  const letters = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  let time = "";
+  for (let i = 0, n = ms; i < 10; i++, n = Math.floor(n / 32))
+    time = letters[n % 32] + time;
+  return time + "0000000000000000";
+};
+
 const base = {
   _id: "01ARYZ6S41TSV4RRFFQ69G5FAV",
   form: "F",
@@ -199,6 +219,66 @@ describe("an application as a reviewer sees it", () => {
     await flush();
     expect(calls).toEqual([["note", base._id, "Seems kind"]]);
     expect(q("application-detail")!.textContent).toContain("Seems kind");
+  });
+
+  it("names each voter apart from the vote, in a whole sentence", () => {
+    setView({
+      application: {
+        ...base,
+        votes: [
+          { user: "A", vote: "Yes", at: "2026-12-07T00:00:00Z" },
+          { user: "B", vote: "No", at: "2026-12-07T00:00:00Z" },
+        ],
+      },
+      reviewer: true,
+    });
+    expect(q("application-voters")!.textContent).toBe(
+      `${FSI}name-A${PDI}: yes · ${FSI}name-B${PDI}: no`,
+    );
+  });
+
+  it("keeps the decider's name and the date apart", () => {
+    setView({
+      application: {
+        ...base,
+        status: "Refused",
+        decided_by: "D",
+        decided_at: "2026-12-07T09:57:00Z",
+      },
+      reviewer: true,
+    });
+    const line = q("application-decision-byline")!.textContent!;
+    expect(line).toMatch(
+      new RegExp(
+        `^By ${FSI}name-D${PDI} · ${FSI}[0-9]{2}/[0-9]{2}/2026 [0-9]{1,2}:[0-9]{2} [AP]M${PDI}$`,
+      ),
+    );
+  });
+
+  it("says less than a day for a new account and a new member", () => {
+    setView({
+      application: { ...base, user: ulidAt(Date.now() - 3_600_000) },
+      member: { joined_at: new Date(Date.now() - 60_000).toISOString() },
+      reviewer: true,
+    });
+    expect(q("application-account-age")!.textContent).toBe(
+      "Account: less than a day old",
+    );
+    expect(q("application-member-for")!.textContent).toBe(
+      "Member for less than a day",
+    );
+  });
+
+  it("counts days in the plural forms", () => {
+    setView({
+      application: { ...base, user: ulidAt(Date.now() - 7 * DAY - 1000) },
+      member: { joined_at: new Date(Date.now() - DAY - 1000).toISOString() },
+      reviewer: true,
+    });
+    expect(q("application-account-age")!.textContent).toBe(
+      "Account: 7 days old",
+    );
+    expect(q("application-member-for")!.textContent).toBe("Member for 1 day");
   });
 
   it("locks votes and notes below Level 3", () => {

@@ -23,7 +23,7 @@ import {
   stampMs,
   ulidTime,
 } from "./applicationApi";
-import { useApplicationLabels } from "./labels";
+import { isolate, useApplicationLabels } from "./labels";
 import { personAvatar, personName } from "./people";
 import { daysSince, tally } from "./rules";
 
@@ -41,7 +41,7 @@ export function ApplicationDetail(props: {
   onChange: (next: ApplicationView) => void;
 }) {
   const application = () => props.view.application;
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const labels = useApplicationLabels();
   const api = () => applicationApi(client());
@@ -67,13 +67,7 @@ export function ApplicationDetail(props: {
       .filter((role) => !!role)
       .sort((a, b) => a!.rank - b!.rank);
 
-  const date = (ms: number) =>
-    Number.isNaN(ms)
-      ? ""
-      : new Intl.DateTimeFormat(i18n().locale, {
-          dateStyle: "medium",
-          timeStyle: "short",
-        }).format(ms);
+  const date = (ms: number) => labels.date(ms, true);
 
   const votes = () => tally(application().votes);
   const myVote = () =>
@@ -116,6 +110,17 @@ export function ApplicationDetail(props: {
         : api().refuse(props.server.id, application()._id, reason()),
     ).then(() => setReason(""));
 
+  // who decided and when, each kept whole inside the sentence
+  const decisionByline = () => {
+    const when = date(stampMs(application().decided_at));
+    const decider = application().decided_by;
+    if (!decider) return when ? isolate(when) : "";
+    const who = isolate(personName(client(), props.server.id, decider));
+    if (!when) return t`By ${who}`;
+    const at = isolate(when);
+    return t`By ${who} · ${at}`;
+  };
+
   const roleNames = (ids: string[]) =>
     ids
       .map((id) => props.server.roles.get(id)?.name)
@@ -134,7 +139,10 @@ export function ApplicationDetail(props: {
           <PersonText>
             <strong dir="auto">{name()}</strong>
             <small>
-              {[application().title, t`Sent ${date(sentAt(application()))}`]
+              {[
+                application().title ? isolate(application().title!) : "",
+                t`Sent ${isolate(date(sentAt(application())))}`,
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             </small>
@@ -145,7 +153,9 @@ export function ApplicationDetail(props: {
         </Person>
         <Facts>
           <Show when={!Number.isNaN(accountDays())}>
-            <span>{t`Account: ${labels.number(accountDays())} days old`}</span>
+            <span data-testid="application-account-age">
+              {labels.accountAge(accountDays())}
+            </span>
           </Show>
           <Show
             when={!Number.isNaN(memberDays())}
@@ -155,7 +165,9 @@ export function ApplicationDetail(props: {
               </span>
             }
           >
-            <span>{t`Member for ${labels.number(memberDays())} days`}</span>
+            <span data-testid="application-member-for">
+              {labels.memberFor(memberDays())}
+            </span>
           </Show>
         </Facts>
         <Show when={roles().length}>
@@ -241,14 +253,14 @@ export function ApplicationDetail(props: {
             </Button>
           </VoteRow>
           <Show when={application().votes?.length}>
-            <Muted>
+            <Muted data-testid="application-voters">
               {(application().votes ?? [])
-                .map(
-                  (v) =>
-                    `${personName(client(), props.server.id, v.user)}: ${
-                      v.vote === "Yes" ? t`Yes` : t`No`
-                    }`,
-                )
+                .map((v) => {
+                  const voter = isolate(
+                    personName(client(), props.server.id, v.user),
+                  );
+                  return v.vote === "Yes" ? t`${voter}: yes` : t`${voter}: no`;
+                })
                 .join(" · ")}
             </Muted>
           </Show>
@@ -311,15 +323,8 @@ export function ApplicationDetail(props: {
             <SectionTitle>
               <Trans>Decision</Trans>
             </SectionTitle>
-            <Muted>
-              {[
-                application().decided_by
-                  ? t`By ${personName(client(), props.server.id, application().decided_by!)}`
-                  : undefined,
-                date(stampMs(application().decided_at)),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+            <Muted data-testid="application-decision-byline">
+              {decisionByline()}
             </Muted>
             <Show when={application().reason}>
               <NoteText dir="auto">{application().reason}</NoteText>

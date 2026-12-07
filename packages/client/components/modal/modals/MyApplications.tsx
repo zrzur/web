@@ -12,7 +12,10 @@ import {
   applicationApi,
   sentAt,
 } from "../../../src/interface/applications/applicationApi";
-import { useApplicationLabels } from "../../../src/interface/applications/labels";
+import {
+  isolate,
+  useApplicationLabels,
+} from "../../../src/interface/applications/labels";
 import { replaced } from "../../../src/interface/applications/store";
 import { Modals } from "../types";
 
@@ -27,7 +30,7 @@ const PAGE = 50;
 export function MyApplicationsModal(
   props: DialogProps & Modals & { type: "my_applications" },
 ) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const snackbar = useSnackbar();
   const labels = useApplicationLabels();
@@ -74,14 +77,7 @@ export function MyApplicationsModal(
     }
   }
 
-  const when = (application: Application) => {
-    const at = sentAt(application);
-    return Number.isNaN(at)
-      ? ""
-      : new Intl.DateTimeFormat(i18n().locale, {
-          dateStyle: "medium",
-        }).format(at);
-  };
+  const when = (application: Application) => labels.date(sentAt(application));
 
   return (
     <Dialog
@@ -117,9 +113,12 @@ export function MyApplicationsModal(
                     <strong dir="auto">
                       {application.title ||
                         client().servers.get(application.server)?.name ||
-                        t({ message: "Application", context: "server applications" })}
+                        t({
+                          message: "Application",
+                          context: "server applications",
+                        })}
                     </strong>
-                    <small dir="auto">
+                    <small>
                       {[
                         application.title
                           ? client().servers.get(application.server)?.name
@@ -127,6 +126,7 @@ export function MyApplicationsModal(
                         when(application),
                       ]
                         .filter(Boolean)
+                        .map((part) => isolate(part!))
                         .join(" · ")}
                     </small>
                     <Show

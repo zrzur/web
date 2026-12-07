@@ -31,6 +31,7 @@ import {
   applicationApi,
   formBody,
 } from "../../../../../../src/interface/applications/applicationApi";
+import { createFormDraft } from "../../../../../../src/interface/applications/formDraft";
 import { useApplicationLabels } from "../../../../../../src/interface/applications/labels";
 import {
   applyModal,
@@ -82,30 +83,27 @@ function FormPage(props: { server: Server; formId: string }) {
   const labels = useApplicationLabels();
   const { navigate } = useSettingsNavigation();
 
-  const isNew = () => props.formId === "new";
+  // a new form, once saved, is edited from then on (the page also moves
+  // to its address, which keeps the same form)
+  const [savedId, setSavedId] = createSignal<string>();
+  const formId = () =>
+    props.formId === "new" ? (savedId() ?? props.formId) : props.formId;
+  const isNew = () => formId() === "new";
   const canManage = () => props.server.havePermission("ManageServer");
   const forms = () => serverForms(client(), props.server.id);
   const stored = (): ApplicationForm | undefined =>
     isNew()
       ? emptyForm(props.server.id)
-      : forms().find((form) => form._id === props.formId);
+      : forms().find((form) => form._id === formId());
 
   const perks = () => serverPerks(client(), props.server.id);
   const questionLimit = () => limitOf(perks(), "application_questions");
   const roleLimit = () => limitOf(perks(), "application_roles");
 
-  const [draft, setDraft] = createSignal<ApplicationForm>(
-    emptyForm(props.server.id),
-  );
-  const dirty = () =>
-    !!stored() &&
-    JSON.stringify(formBody(draft())) !== JSON.stringify(formBody(stored()!));
-  // take the saved form, unless it is being edited
-  createEffect(
-    on(stored, (now) => {
-      if (now && !dirty()) setDraft(now);
-    }),
-  );
+  // the copy being edited: it takes the saved form once that has loaded,
+  // and counts as changed only while it differs from it
+  const edit = createFormDraft(stored, () => emptyForm(props.server.id));
+  const { draft, setDraft, dirty } = edit;
   const set = <K extends keyof ApplicationForm>(
     key: K,
     value: ApplicationForm[K],
@@ -161,17 +159,24 @@ function FormPage(props: { server: Server; formId: string }) {
     try {
       const api = applicationApi(client());
       const body = formBody(draft());
-      const kept = isNew()
+      const created = isNew();
+      const kept = created
         ? await api.createForm(props.server.id, body)
         : await api.editForm(
             props.server.id,
-            props.formId,
+            formId(),
             changedOnly(body, formBody(stored()!)),
           );
-      const next = kept._id ? kept : { ...draft(), _id: props.formId };
+      const next = kept._id ? kept : { ...draft(), _id: formId() };
       keepForm(props.server.id, next);
-      setDraft(next);
-      if (isNew() && next._id) navigate(`applications/${next._id}`);
+      edit.saved(next);
+      if (created && next._id) {
+        // nothing is unsaved any more: the page may move to the form's
+        // address, and a second save edits this form
+        setSavedId(next._id);
+        setSaving(false);
+        navigate(`applications/${next._id}`);
+      }
     } catch (err) {
       setError(err);
       throw err;
@@ -181,11 +186,11 @@ function FormPage(props: { server: Server; formId: string }) {
   }
 
   usePageSaveRegistration({
-    dirty: () => canManage() && (dirty() || (isNew() && !!draft().title)),
+    dirty: () => canManage() && dirty(),
     saving,
     error: () => (error() ? errorText(error()) : undefined),
     canSave: () => !problems().length && !questionIssues().length,
-    reset: () => stored() && setDraft(stored()!),
+    reset: edit.reset,
     save,
   });
 
@@ -205,7 +210,7 @@ function FormPage(props: { server: Server; formId: string }) {
     try {
       const kept = await applicationApi(client()).postPanel(
         props.server.id,
-        props.formId,
+        formId(),
         panelChannel(),
         panelLabel().trim() || undefined,
       );
@@ -223,8 +228,8 @@ function FormPage(props: { server: Server; formId: string }) {
 
   const [deleting, setDeleting] = createSignal(false);
   async function remove() {
-    await applicationApi(client()).deleteForm(props.server.id, props.formId);
-    dropForm(props.server.id, props.formId);
+    await applicationApi(client()).deleteForm(props.server.id, formId());
+    dropForm(props.server.id, formId());
     setDeleting(false);
     navigate("applications");
   }
@@ -566,7 +571,10 @@ function FormPage(props: { server: Server; formId: string }) {
                     <LabelWidth>
                       <TextField
                         aria-label={t`Button label`}
-                        placeholder={t({ message: "Apply", context: "server applications" })}
+                        placeholder={t({
+                          message: "Apply",
+                          context: "server applications",
+                        })}
                         maxlength={40}
                         disabled={!canManage()}
                         value={panelLabel()}
