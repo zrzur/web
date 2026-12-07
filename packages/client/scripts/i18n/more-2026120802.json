@@ -1,0 +1,353 @@
+{
+  "{0, plural, one {# Wing} other {# Wings}}": [
+    "{0, plural, one {# Plume} other {# Plumes}}",
+    "{0, plural, one {# Pluma} other {# Plumas}}",
+    "{0, plural, one {# Перо} few {# Пера} many {# Перьев} other {# Пера}}",
+    "{0, plural, other {# 个羽毛}}"
+  ],
+  "{0, plural, one {From # Wing} other {From # Wings}}": [
+    "{0, plural, one {À partir de # Plume} other {À partir de # Plumes}}",
+    "{0, plural, one {Desde # Pluma} other {Desde # Plumas}}",
+    "{0, plural, one {От # Пера} few {От # Перьев} many {От # Перьев} other {От # Пера}}",
+    "{0, plural, other {# 个羽毛起}}"
+  ],
+  "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}": [
+    "{0, plural, one {Jusqu'à # question à partir d'un niveau supérieur.} other {Jusqu'à # questions à partir d'un niveau supérieur.}}",
+    "{0, plural, one {Hasta # pregunta desde un nivel superior.} other {Hasta # preguntas desde un nivel superior.}}",
+    "{0, plural, one {До # вопроса с более высокого уровня.} few {До # вопросов с более высокого уровня.} many {До # вопросов с более высокого уровня.} other {До # вопроса с более высокого уровня.}}",
+    "{0, plural, other {更高等级最多 # 个问题。}}"
+  ],
+  "{0} more to level {1}": [
+    "Encore {0} pour le niveau {1}",
+    "Faltan {0} para el nivel {1}",
+    "Ещё {0} до уровня {1}",
+    "距离等级 {1} 还差 {0}"
+  ],
+  "{servers} servers and {bots} bots on Discover": [
+    "{servers} serveurs et {bots} bots dans Découvrir",
+    "{servers} servidores y {bots} bots en Descubrir",
+    "Серверов: {servers}, ботов: {bots} в Обзоре",
+    "发现中有 {servers} 个服务器和 {bots} 个机器人"
+  ],
+  "{wings, plural, one {# Wing} other {# Wings}}": [
+    "{wings, plural, one {# Plume} other {# Plumes}}",
+    "{wings, plural, one {# Pluma} other {# Plumas}}",
+    "{wings, plural, one {# Перо} few {# Пера} many {# Перьев} other {# Пера}}",
+    "{wings, plural, other {# 个羽毛}}"
+  ],
+  "A banner comes with team level {0}. Without one, Discover draws one from the team colour.": [
+    "La bannière arrive au niveau d'équipe {0}. Sans elle, Découvrir en dessine une à partir de la couleur de l'équipe.",
+    "El banner llega con el nivel de equipo {0}. Sin él, Descubrir dibuja uno con el color del equipo.",
+    "Баннер открывается на уровне команды {0}. Без него Обзор рисует баннер из цвета команды.",
+    "横幅在队伍等级 {0} 解锁。没有横幅时，发现会用队伍颜色绘制一个。"
+  ],
+  "A deleted account": [
+    "Un compte supprimé",
+    "Una cuenta eliminada",
+    "Удалённый аккаунт",
+    "已删除的账号"
+  ],
+  "A moving team logo": [
+    "Un logo d'équipe animé",
+    "Un logo de equipo animado",
+    "Анимированный логотип команды",
+    "动态队伍标志"
+  ],
+  "After your name:": [
+    "Après ton nom :",
+    "Después de tu nombre:",
+    "После вашего имени:",
+    "在你的名字后："
+  ],
+  "Analytics on": [
+    "Statistiques activées",
+    "Analíticas activadas",
+    "Аналитика включена",
+    "分析已开启"
+  ],
+  "Animated logo": [
+    "Logo animé",
+    "Logo animado",
+    "Анимированный логотип",
+    "动态标志"
+  ],
+  "Animated logos from team level {0}.": [
+    "Logos animés à partir du niveau d'équipe {0}.",
+    "Logos animados desde el nivel de equipo {0}.",
+    "Анимированные логотипы с уровня команды {0}.",
+    "队伍等级 {0} 起可用动态标志。"
+  ],
+  "Beside your name everywhere.": [
+    "À côté de ton nom, partout.",
+    "Junto a tu nombre en todas partes.",
+    "Рядом с вашим именем везде.",
+    "在所有地方显示在你的名字旁。"
+  ],
+  "Co-captains": ["Co-capitaines", "Cocapitanes", "Сокапитаны", "副队长"],
+  "team badge\u0004Crown": ["Couronne", "Corona", "Корона", "王冠"],
+  "team badge\u0004Feather": ["Plume", "Pluma", "Перо", "羽毛"],
+  "Featured teams": [
+    "Équipes en vedette",
+    "Equipos destacados",
+    "Избранные команды",
+    "精选队伍"
+  ],
+  "team badge\u0004Flame": ["Flamme", "Llama", "Пламя", "火焰"],
+  "Follows an official appointment (a team rank)": [
+    "Suit une nomination officielle (un rang d'équipe)",
+    "Sigue un nombramiento oficial (un rango de equipo)",
+    "Следует официальному назначению (рангу в команде)",
+    "跟随正式任命（队伍职级）"
+  ],
+  "For a leaked token: the owner sees the new one in their bot settings.": [
+    "Pour un jeton divulgué : le propriétaire voit le nouveau dans les paramètres de son bot.",
+    "Para un token filtrado: el propietario ve el nuevo en los ajustes de su bot.",
+    "Если токен утёк: владелец увидит новый в настройках своего бота.",
+    "令牌泄露时：所有者会在机器人设置中看到新令牌。"
+  ],
+  "team badge\u0004Gem": ["Gemme", "Gema", "Самоцвет", "宝石"],
+  "Given automatically from the account's record": [
+    "Attribué automatiquement d'après l'historique du compte",
+    "Se otorga automáticamente según el historial de la cuenta",
+    "Выдаётся автоматически по истории аккаунта",
+    "根据账号记录自动授予"
+  ],
+  "team badge\u0004Heart": ["Cœur", "Corazón", "Сердце", "爱心"],
+  "highest level reached": [
+    "niveau maximal atteint",
+    "nivel máximo alcanzado",
+    "достигнут высший уровень",
+    "已达到最高等级"
+  ],
+  "Highlighted in Recruiting now": [
+    "Mis en avant dans « Recrute maintenant »",
+    "Destacado en «Reclutando ahora»",
+    "Выделяется в разделе «Набирают сейчас»",
+    "在“正在招募”中突出显示"
+  ],
+  "Its page names who made it": [
+    "Sa page indique qui l'a créé",
+    "Su página indica quién lo creó",
+    "На его странице указан автор",
+    "其页面会注明创建者"
+  ],
+  "team badge\u0004Leaf": ["Feuille", "Hoja", "Лист", "叶子"],
+  "team badge\u0004Lightning": ["Éclair", "Rayo", "Молния", "闪电"],
+  "Listed now": [
+    "Listé maintenant",
+    "Publicado ahora",
+    "Сейчас в списке",
+    "已上架"
+  ],
+  "Locked: follows the founder setting": [
+    "Verrouillé : suit le réglage du fondateur",
+    "Bloqueado: sigue el ajuste del fundador",
+    "Заблокировано: следует настройке основателя",
+    "已锁定：遵循创始人设置"
+  ],
+  "Make a new token (the old one stops working at once)": [
+    "Créer un nouveau jeton (l'ancien cesse de fonctionner immédiatement)",
+    "Crear un token nuevo (el anterior deja de funcionar al instante)",
+    "Создать новый токен (старый сразу перестанет работать)",
+    "生成新令牌（旧令牌立即失效）"
+  ],
+  "Members give the team Wings to level it up.": [
+    "Les membres donnent des Plumes à l'équipe pour la faire monter de niveau.",
+    "Los miembros dan Plumas al equipo para subirlo de nivel.",
+    "Участники дарят команде Перья, чтобы повысить её уровень.",
+    "成员赠送羽毛给队伍来提升等级。"
+  ],
+  "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour.": [
+    "Les membres donnent des Plumes à l'équipe. Plus de Plumes débloquent des niveaux plus élevés et ce qui fait ressortir une équipe : le tag, la bannière et la couleur.",
+    "Los miembros dan Plumas al equipo. Más Plumas desbloquean niveles más altos y lo que hace destacar a un equipo: la etiqueta, el banner y el color.",
+    "Участники дарят команде Перья. Больше Перьев открывают более высокие уровни и то, что выделяет команду: тег, баннер и цвет.",
+    "成员赠送羽毛给队伍。更多羽毛会解锁更高等级，以及让队伍脱颖而出的外观：标签、横幅和颜色。"
+  ],
+  "team badge\u0004Moon": ["Lune", "Luna", "Луна", "月亮"],
+  "No request on file": [
+    "Aucune demande enregistrée",
+    "No hay ninguna solicitud",
+    "Заявок нет",
+    "没有记录的申请"
+  ],
+  "No team yet": [
+    "Pas encore d'équipe",
+    "Aún no hay equipo",
+    "Пока нет команды",
+    "还没有队伍"
+  ],
+  "Not beside your name.": [
+    "Pas à côté de ton nom.",
+    "No junto a tu nombre.",
+    "Не рядом с вашим именем.",
+    "不显示在你的名字旁。"
+  ],
+  "Not on your own account": [
+    "Pas sur ton propre compte",
+    "No en tu propia cuenta",
+    "Не для собственного аккаунта",
+    "不能用于你自己的账号"
+  ],
+  "Nothing is listed on Discover.": [
+    "Rien n'est listé dans Découvrir.",
+    "No hay nada publicado en Descubrir.",
+    "В Обзоре ничего нет.",
+    "发现中没有任何内容。"
+  ],
+  "On the team page and Discover": [
+    "Sur la page de l'équipe et dans Découvrir",
+    "En la página del equipo y en Descubrir",
+    "На странице команды и в Обзоре",
+    "在队伍页面和发现中"
+  ],
+  "Owner or Leadership: given directly": [
+    "Propriétaire ou direction : attribué directement",
+    "Propietario o dirección: se otorga directamente",
+    "Владелец или руководство: выдаётся напрямую",
+    "所有者或管理层：直接授予"
+  ],
+  "Permissions it asks for (a number or 0x…)": [
+    "Permissions demandées (un nombre ou 0x…)",
+    "Permisos que solicita (un número o 0x…)",
+    "Запрашиваемые права (число или 0x…)",
+    "请求的权限（数字或 0x…）"
+  ],
+  "Reports about this account": [
+    "Signalements concernant ce compte",
+    "Denuncias sobre esta cuenta",
+    "Жалобы на этот аккаунт",
+    "关于此账号的举报"
+  ],
+  "Rooms made here use the same chat.": [
+    "Les salons créés ici utilisent le même chat.",
+    "Las salas creadas aquí usan el mismo chat.",
+    "Комнаты, созданные здесь, используют тот же чат.",
+    "在这里创建的房间使用同一个聊天。"
+  ],
+  "team badge\u0004Shield": ["Bouclier", "Escudo", "Щит", "盾牌"],
+  "Show the tag of {0}": [
+    "Afficher le tag de {0}",
+    "Mostrar la etiqueta de {0}",
+    "Показывать тег {0}",
+    "显示 {0} 的标签"
+  ],
+  "Show this tag": [
+    "Afficher ce tag",
+    "Mostrar esta etiqueta",
+    "Показывать этот тег",
+    "显示此标签"
+  ],
+  "team badge\u0004Skull": ["Crâne", "Calavera", "Череп", "骷髅"],
+  "Sound settings": [
+    "Paramètres du son",
+    "Ajustes de sonido",
+    "Настройки звука",
+    "声音设置"
+  ],
+  "team badge\u0004Star": ["Étoile", "Estrella", "Звезда", "星星"],
+  "Start your own team: it is free, and you can recruit players here.": [
+    "Crée ta propre équipe : c'est gratuit, et tu peux recruter des joueurs ici.",
+    "Crea tu propio equipo: es gratis y puedes reclutar jugadores aquí.",
+    "Создайте свою команду: это бесплатно, и здесь можно набирать игроков.",
+    "创建你自己的队伍：完全免费，还可以在这里招募玩家。"
+  ],
+  "Stop sending its interactions to": [
+    "Ne plus envoyer ses interactions à",
+    "Dejar de enviar sus interacciones a",
+    "Больше не отправлять его взаимодействия на",
+    "停止将其交互发送到"
+  ],
+  "team badge\u0004Sword": ["Épée", "Espada", "Меч", "剑"],
+  "Team level {0}": [
+    "Niveau d'équipe {0}",
+    "Nivel de equipo {0}",
+    "Уровень команды {0}",
+    "队伍等级 {0}"
+  ],
+  "Team level {0} unlocked": [
+    "Niveau d'équipe {0} débloqué",
+    "Nivel de equipo {0} desbloqueado",
+    "Уровень команды {0} открыт",
+    "已解锁队伍等级 {0}"
+  ],
+  "The Owner only": [
+    "Le propriétaire uniquement",
+    "Solo el propietario",
+    "Только владелец",
+    "仅所有者"
+  ],
+  "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason.": [
+    "L'historique ne justifie pas encore ce badge. Le propriétaire ou la direction l'attribue directement ; cela figure au journal d'audit avec ta raison.",
+    "El historial aún no respalda esta insignia. El propietario o la dirección la otorga directamente; queda en el registro de auditoría con tu motivo.",
+    "История пока не подтверждает этот значок. Владелец или руководство выдают его напрямую; это попадает в журнал аудита с вашей причиной.",
+    "记录尚不支持此徽章。由所有者或管理层直接授予，并连同你的理由写入审计日志。"
+  ],
+  "The tag of one of your teams after your name, in chats, member lists and your profile.": [
+    "Le tag d'une de tes équipes après ton nom, dans les chats, les listes de membres et ton profil.",
+    "La etiqueta de uno de tus equipos después de tu nombre, en chats, listas de miembros y tu perfil.",
+    "Тег одной из ваших команд после вашего имени — в чатах, списках участников и профиле.",
+    "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
+  ],
+  "The team colour on the tag": [
+    "La couleur de l'équipe sur le tag",
+    "El color del equipo en la etiqueta",
+    "Цвет команды на теге",
+    "标签使用队伍颜色"
+  ],
+  "This needs a higher Wings level.": [
+    "Il faut un niveau de Plumes plus élevé.",
+    "Esto necesita un nivel de Plumas más alto.",
+    "Для этого нужен более высокий уровень Перьев.",
+    "这需要更高的羽毛等级。"
+  ],
+  "This needs Wings level {level}.": [
+    "Il faut le niveau de Plumes {level}.",
+    "Esto necesita el nivel de Plumas {level}.",
+    "Для этого нужен уровень Перьев {level}.",
+    "这需要羽毛等级 {level}。"
+  ],
+  "This team can't be seen.": [
+    "Cette équipe n'est pas visible.",
+    "Este equipo no se puede ver.",
+    "Эту команду нельзя посмотреть.",
+    "无法查看此队伍。"
+  ],
+  "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level.": [
+    "Jusqu'à {0, plural, one {# membre} other {# membres}} et {1, plural, one {# co-capitaine} other {# co-capitaines}} à partir d'un niveau supérieur.",
+    "Hasta {0, plural, one {# miembro} other {# miembros}} y {1, plural, one {# cocapitán} other {# cocapitanes}} desde un nivel superior.",
+    "До {0, plural, one {# участника} few {# участников} many {# участников} other {# участника}} и {1, plural, one {# сокапитана} few {# сокапитанов} many {# сокапитанов} other {# сокапитана}} с более высокого уровня.",
+    "更高等级最多 {0, plural, other {# 名成员}}和{1, plural, other {# 名副队长}}。"
+  ],
+  "View team": ["Voir l'équipe", "Ver equipo", "Открыть команду", "查看队伍"],
+  "With a badge, after members' names": [
+    "Avec un badge, après le nom des membres",
+    "Con una insignia, después del nombre de los miembros",
+    "Со значком, после имён участников",
+    "带徽章，显示在成员名字后"
+  ],
+  "Write a whole number, or 0x and hex digits.": [
+    "Écris un nombre entier, ou 0x suivi de chiffres hexadécimaux.",
+    "Escribe un número entero, o 0x y dígitos hexadecimales.",
+    "Введите целое число или 0x и шестнадцатеричные цифры.",
+    "请输入整数，或 0x 加十六进制数字。"
+  ],
+  "You gave this team ×{0}": [
+    "Tu as donné à cette équipe ×{0}",
+    "Diste a este equipo ×{0}",
+    "Вы подарили этой команде ×{0}",
+    "你已赠送此队伍 ×{0}"
+  ],
+  "Your own camera is sent smaller.": [
+    "Ta propre caméra est envoyée en plus petit.",
+    "Tu propia cámara se envía más pequeña.",
+    "Ваша камера передаётся в меньшем размере.",
+    "你自己的摄像头会以较小尺寸发送。"
+  ],
+  "Your rank may not give it": [
+    "Ton rang ne permet pas de l'attribuer",
+    "Tu rango no puede otorgarlo",
+    "Ваш ранг не позволяет его выдать",
+    "你的职级无法授予它"
+  ],
+  "Your tag": ["Ton tag", "Tu etiqueta", "Ваш тег", "你的标签"]
+}

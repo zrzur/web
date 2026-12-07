@@ -1,0 +1,190 @@
+{
+  "{0, plural, one {# Wing} other {# Wings}}": [
+    "{0, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}",
+    "{0, plural, one {# Feder} other {# Federn}}"
+  ],
+  "{0, plural, one {From # Wing} other {From # Wings}}": [
+    "{0, plural, zero {بلا ريش} one {ابتداءً من ريشة واحدة} two {ابتداءً من ريشتين} few {ابتداءً من # ريشات} many {ابتداءً من # ريشة} other {ابتداءً من # ريشة}}",
+    "{0, plural, one {Ab # Feder} other {Ab # Federn}}"
+  ],
+  "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}": [
+    "{0, plural, zero {بلا أسئلة حتى مستوى أعلى.} one {حتى سؤال واحد من مستوى أعلى.} two {حتى سؤالين من مستوى أعلى.} few {حتى # أسئلة من مستوى أعلى.} many {حتى # سؤالًا من مستوى أعلى.} other {حتى # سؤال من مستوى أعلى.}}",
+    "{0, plural, one {Bis zu # Frage ab einer höheren Stufe.} other {Bis zu # Fragen ab einer höheren Stufe.}}"
+  ],
+  "{0} more to level {1}": ["يتبقى {0} للمستوى {1}", "Noch {0} bis Stufe {1}"],
+  "{servers} servers and {bots} bots on Discover": [
+    "سيرفرات: {servers}، وبوتات: {bots} في «اكتشف»",
+    "{servers} Server und {bots} Bots in Entdecken"
+  ],
+  "{wings, plural, one {# Wing} other {# Wings}}": [
+    "{wings, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}",
+    "{wings, plural, one {# Feder} other {# Federn}}"
+  ],
+  "A banner comes with team level {0}. Without one, Discover draws one from the team colour.": [
+    "يأتي البانر مع مستوى الفريق {0}. وبدونه يرسم «اكتشف» بانرًا من لون الفريق.",
+    "Ein Banner gibt es ab Teamstufe {0}. Ohne eines zeichnet Entdecken eines aus der Teamfarbe."
+  ],
+  "A deleted account": ["حساب محذوف", "Ein gelöschtes Konto"],
+  "A moving team logo": ["شعار فريق متحرك", "Ein bewegtes Teamlogo"],
+  "After your name:": ["بعد اسمك:", "Nach deinem Namen:"],
+  "Analytics on": ["التحليلات مفعّلة", "Analysen an"],
+  "Animated logo": ["شعار متحرك", "Animiertes Logo"],
+  "Animated logos from team level {0}.": [
+    "الشعارات المتحركة ابتداءً من مستوى الفريق {0}.",
+    "Animierte Logos ab Teamstufe {0}."
+  ],
+  "Beside your name everywhere.": [
+    "بجانب اسمك في كل مكان.",
+    "Überall neben deinem Namen."
+  ],
+  "Co-captains": ["نواب القائد", "Co-Kapitäne"],
+  "team badge::Crown": ["تاج", "Krone"],
+  "team badge::Feather": ["ريشة", "Feder"],
+  "Featured teams": ["فرق مميّزة", "Empfohlene Teams"],
+  "team badge::Flame": ["لهب", "Flamme"],
+  "Follows an official appointment (a team rank)": [
+    "يتبع تعيينًا رسميًا (رتبة في الفريق)",
+    "Folgt einer offiziellen Ernennung (einem Teamrang)"
+  ],
+  "For a leaked token: the owner sees the new one in their bot settings.": [
+    "إذا تسرّب الرمز: يرى المالك الرمز الجديد في إعدادات البوت.",
+    "Bei einem geleakten Token: Der Besitzer sieht den neuen in seinen Bot-Einstellungen."
+  ],
+  "team badge::Gem": ["جوهرة", "Edelstein"],
+  "Given automatically from the account's record": [
+    "يُمنح تلقائيًا من سجل الحساب",
+    "Wird automatisch aus dem Verlauf des Kontos vergeben"
+  ],
+  "team badge::Heart": ["قلب", "Herz"],
+  "highest level reached": ["بلغ أعلى مستوى", "höchste Stufe erreicht"],
+  "Highlighted in Recruiting now": [
+    "مُبرز في «يبحث عن لاعبين الآن»",
+    "Hervorgehoben unter „Sucht jetzt Spieler“"
+  ],
+  "Its page names who made it": [
+    "تذكر صفحته من صنعه",
+    "Seine Seite nennt, wer ihn gemacht hat"
+  ],
+  "team badge::Leaf": ["ورقة", "Blatt"],
+  "team badge::Lightning": ["برق", "Blitz"],
+  "Listed now": ["مُدرج الآن", "Jetzt gelistet"],
+  "Locked: follows the founder setting": [
+    "مقفل: يتبع إعداد المؤسس",
+    "Gesperrt: folgt der Einstellung des Gründers"
+  ],
+  "Make a new token (the old one stops working at once)": [
+    "أنشئ رمزًا جديدًا (يتوقف القديم عن العمل فورًا)",
+    "Neues Token erstellen (das alte funktioniert sofort nicht mehr)"
+  ],
+  "Members give the team Wings to level it up.": [
+    "يهدي الأعضاء الفريقَ ريشًا ليرفعوا مستواه.",
+    "Mitglieder schenken dem Team Federn, um seine Stufe zu erhöhen."
+  ],
+  "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour.": [
+    "يهدي الأعضاء الفريقَ ريشًا. وكلما زاد الريش فُتحت مستويات أعلى ومظاهر تميّز الفريق: الوسم والبانر واللون.",
+    "Mitglieder schenken dem Team Federn. Mehr Federn schalten höhere Stufen frei und alles, was ein Team hervorhebt: das Kürzel, das Banner und die Farbe."
+  ],
+  "team badge::Moon": ["قمر", "Mond"],
+  "No request on file": ["لا يوجد طلب مسجّل", "Keine Anfrage vorhanden"],
+  "No team yet": ["لا فريق بعد", "Noch kein Team"],
+  "Not beside your name.": ["ليس بجانب اسمك.", "Nicht neben deinem Namen."],
+  "Not on your own account": [
+    "ليس على حسابك أنت",
+    "Nicht für dein eigenes Konto"
+  ],
+  "Nothing is listed on Discover.": [
+    "لا شيء مُدرج في «اكتشف».",
+    "In Entdecken ist nichts gelistet."
+  ],
+  "On the team page and Discover": [
+    "في صفحة الفريق وفي «اكتشف»",
+    "Auf der Teamseite und in Entdecken"
+  ],
+  "Owner or Leadership: given directly": [
+    "المالك أو القيادة: يُمنح مباشرة",
+    "Besitzer oder Leitung: direkt vergeben"
+  ],
+  "Permissions it asks for (a number or 0x…)": [
+    "الصلاحيات التي يطلبها (رقم أو 0x…)",
+    "Berechtigungen, die er anfragt (eine Zahl oder 0x…)"
+  ],
+  "Reports about this account": [
+    "البلاغات عن هذا الحساب",
+    "Meldungen zu diesem Konto"
+  ],
+  "Rooms made here use the same chat.": [
+    "الغرف المنشأة هنا تستخدم الدردشة نفسها.",
+    "Hier erstellte Räume nutzen denselben Chat."
+  ],
+  "team badge::Shield": ["درع", "Schild"],
+  "Show the tag of {0}": ["أظهر وسم {0}", "Kürzel von {0} zeigen"],
+  "Show this tag": ["أظهر هذا الوسم", "Dieses Kürzel zeigen"],
+  "team badge::Skull": ["جمجمة", "Totenkopf"],
+  "Sound settings": ["إعدادات الصوت", "Toneinstellungen"],
+  "team badge::Star": ["نجمة", "Stern"],
+  "Start your own team: it is free, and you can recruit players here.": [
+    "أنشئ فريقك: الأمر مجاني، ويمكنك البحث عن لاعبين هنا.",
+    "Gründe dein eigenes Team: Es ist kostenlos, und du kannst hier Spieler suchen."
+  ],
+  "Stop sending its interactions to": [
+    "أوقف إرسال تفاعلاته إلى",
+    "Seine Interaktionen nicht mehr senden an"
+  ],
+  "team badge::Sword": ["سيف", "Schwert"],
+  "Team level {0}": ["مستوى الفريق {0}", "Teamstufe {0}"],
+  "Team level {0} unlocked": [
+    "فُتح مستوى الفريق {0}",
+    "Teamstufe {0} freigeschaltet"
+  ],
+  "The Owner only": ["المالك فقط", "Nur der Besitzer"],
+  "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason.": [
+    "السجل لا يدعم هذه الشارة بعد. يمنحها المالك أو القيادة مباشرة، وتُسجَّل في سجل التدقيق مع سببك.",
+    "Der Verlauf deckt dieses Abzeichen noch nicht. Der Besitzer oder die Leitung vergibt es direkt; es kommt mit deiner Begründung ins Prüfprotokoll."
+  ],
+  "The tag of one of your teams after your name, in chats, member lists and your profile.": [
+    "وسم أحد فرقك بعد اسمك، في الدردشات وقوائم الأعضاء وملفك الشخصي.",
+    "Das Kürzel eines deiner Teams nach deinem Namen, in Chats, Mitgliederlisten und deinem Profil."
+  ],
+  "The team colour on the tag": [
+    "لون الفريق على الوسم",
+    "Die Teamfarbe auf dem Kürzel"
+  ],
+  "This needs a higher Wings level.": [
+    "يحتاج هذا إلى مستوى ريش أعلى.",
+    "Dafür braucht es eine höhere Federn-Stufe."
+  ],
+  "This needs Wings level {level}.": [
+    "يحتاج هذا إلى مستوى الريش {level}.",
+    "Dafür braucht es Federn-Stufe {level}."
+  ],
+  "This team can't be seen.": [
+    "لا يمكن عرض هذا الفريق.",
+    "Dieses Team ist nicht sichtbar."
+  ],
+  "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level.": [
+    "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب للقائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} من مستوى أعلى.",
+    "Bis zu {0, plural, one {# Mitglied} other {# Mitglieder}} und {1, plural, one {# Co-Kapitän} other {# Co-Kapitäne}} ab einer höheren Stufe."
+  ],
+  "View team": ["عرض الفريق", "Team ansehen"],
+  "With a badge, after members' names": [
+    "مع شارة، بعد أسماء الأعضاء",
+    "Mit Abzeichen, nach den Namen der Mitglieder"
+  ],
+  "Write a whole number, or 0x and hex digits.": [
+    "اكتب عددًا صحيحًا، أو 0x متبوعًا بأرقام ست عشرية.",
+    "Gib eine ganze Zahl ein oder 0x und Hex-Ziffern."
+  ],
+  "You gave this team ×{0}": [
+    "أهديت هذا الفريق ×{0}",
+    "Du hast diesem Team ×{0} geschenkt"
+  ],
+  "Your own camera is sent smaller.": [
+    "تُرسَل كاميرتك أنت بحجم أصغر.",
+    "Deine eigene Kamera wird kleiner gesendet."
+  ],
+  "Your rank may not give it": [
+    "رتبتك لا تسمح بمنحه",
+    "Dein Rang darf es nicht vergeben"
+  ],
+  "Your tag": ["وسمك", "Dein Kürzel"]
+}

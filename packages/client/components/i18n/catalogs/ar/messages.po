@@ -41581,73 +41581,73 @@ msgid "A message to everyone reaches every account. Use it for things that matte
 msgstr "الرسالة إلى الجميع تصل إلى كل حساب. استخدمها لما يهمّ الجميع، مثل تغيير القواعد."
 
 msgid "Owner or Leadership: given directly"
-msgstr "المالك أو القيادة: يُمنح مباشرةً"
+msgstr "المالك أو القيادة: يُمنح مباشرة"
 
 msgid "The record does not back this badge yet. The Owner or Leadership gives it directly; it goes to the audit log with your reason."
-msgstr "السجلّ لا يدعم هذه الشارة بعد. يمنحها المالك أو القيادة مباشرةً، وتُسجَّل في سجلّ التدقيق مع سببك."
+msgstr "السجل لا يدعم هذه الشارة بعد. يمنحها المالك أو القيادة مباشرة، وتُسجَّل في سجل التدقيق مع سببك."
 
 msgid "For a leaked token: the owner sees the new one in their bot settings."
-msgstr "لرمزٍ مسرَّب: يرى المالك الرمز الجديد في إعدادات بوته."
+msgstr "إذا تسرّب الرمز: يرى المالك الرمز الجديد في إعدادات البوت."
 
 msgid "Listed"
 msgstr "منشور"
 
 msgid "Nothing is listed on Discover."
-msgstr "لا شيء منشور في الاكتشاف."
+msgstr "لا شيء مُدرج في «اكتشف»."
 
 msgid "Reports about this account"
 msgstr "البلاغات عن هذا الحساب"
 
 msgid "Write a whole number, or 0x and hex digits."
-msgstr "اكتب عددًا صحيحًا، أو 0x متبوعًا بأرقام ستّ عشرية."
+msgstr "اكتب عددًا صحيحًا، أو 0x متبوعًا بأرقام ست عشرية."
 
 msgid "{servers} servers and {bots} bots on Discover"
-msgstr "{servers} سيرفر و{bots} بوت في الاكتشاف"
+msgstr "سيرفرات: {servers}، وبوتات: {bots} في «اكتشف»"
 
 msgid "Analytics on"
 msgstr "التحليلات مفعّلة"
 
 msgid "Its page names who made it"
-msgstr "صفحته تذكر صانعه"
+msgstr "تذكر صفحته من صنعه"
 
 msgid "Listed now"
-msgstr "المنشور الآن"
+msgstr "مُدرج الآن"
 
 msgid "Make a new token (the old one stops working at once)"
-msgstr "إنشاء رمز جديد (يتوقف القديم عن العمل فورًا)"
+msgstr "أنشئ رمزًا جديدًا (يتوقف القديم عن العمل فورًا)"
 
 msgid "No request on file"
-msgstr "لا يوجد طلب مسجَّل"
+msgstr "لا يوجد طلب مسجّل"
 
 msgid "Permissions it asks for (a number or 0x…)"
-msgstr "الصلاحيات التي يطلبها (عدد أو 0x…)"
+msgstr "الصلاحيات التي يطلبها (رقم أو 0x…)"
 
 msgid "Search by name"
 msgstr "ابحث بالاسم"
 
 msgid "Stop sending its interactions to"
-msgstr "إيقاف إرسال تفاعلاته إلى"
+msgstr "أوقف إرسال تفاعلاته إلى"
 
 msgid "Locked: follows the founder setting"
-msgstr "مقفلة: تتبع إعداد المؤسس"
+msgstr "مقفل: يتبع إعداد المؤسس"
 
 msgid "Follows an official appointment (a team rank)"
-msgstr "تتبع تعيينًا رسميًا (رتبة في الفريق)"
+msgstr "يتبع تعيينًا رسميًا (رتبة في الفريق)"
 
 msgid "Given automatically from the account's record"
-msgstr "تُمنح تلقائيًا من سجلّ الحساب"
+msgstr "يُمنح تلقائيًا من سجل الحساب"
 
 msgid "Not on your own account"
 msgstr "ليس على حسابك أنت"
 
 msgid "The Owner only"
-msgstr "للمالك فقط"
+msgstr "المالك فقط"
 
 msgid "A deleted account"
 msgstr "حساب محذوف"
 
 msgid "Your rank may not give it"
-msgstr "رتبتك لا تسمح بمنحها"
+msgstr "رتبتك لا تسمح بمنحه"
 
 #. placeholder {0}: props.count
 #: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
@@ -42225,7 +42225,7 @@ msgstr "الدردشة التي يراها كل من في المكالمة: في
 
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Rooms made here use the same chat."
-msgstr "الغرف التي تُنشأ هنا تستخدم الدردشة نفسها."
+msgstr "الغرف المنشأة هنا تستخدم الدردشة نفسها."
 #: components/modal/modals/ScreenSharePicker.tsx
 msgid "Optimise for"
 msgstr "الأنسب لـ"
@@ -42994,3 +42994,223 @@ msgstr "{0} من {1, plural, zero {# عضو} one {# عضو} two {# عضوين} f
 #: components/app/interface/teams/TeamManage.tsx
 msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} with Feather"
 msgstr "حتى {0, plural, zero {# عضو} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {# نائب للقائد} one {نائب واحد للقائد} two {نائبين للقائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} مع ريشة"
+
+#. placeholder {0}: wings()
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {# Wing} other {# Wings}}"
+msgstr "{0, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}"
+
+#. placeholder {0}: entry.wings
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {From # Wing} other {From # Wings}}"
+msgstr "{0, plural, zero {بلا ريش} one {ابتداءً من ريشة واحدة} two {ابتداءً من ريشتين} few {ابتداءً من # ريشات} many {ابتداءً من # ريشة} other {ابتداءً من # ريشة}}"
+
+#. placeholder {0}: TOP_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "{0, plural, one {Up to # question from a higher level.} other {Up to # questions from a higher level.}}"
+msgstr "{0, plural, zero {بلا أسئلة حتى مستوى أعلى.} one {حتى سؤال واحد من مستوى أعلى.} two {حتى سؤالين من مستوى أعلى.} few {حتى # أسئلة من مستوى أعلى.} many {حتى # سؤالًا من مستوى أعلى.} other {حتى # سؤال من مستوى أعلى.}}"
+
+#. placeholder {0}: Math.max(0, next()!.wings - wings())
+#. placeholder {1}: next()!.level
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0} more to level {1}"
+msgstr "يتبقى {0} للمستوى {1}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "{wings, plural, one {# Wing} other {# Wings}}"
+msgstr "{wings, plural, zero {لا ريش} one {ريشة واحدة} two {ريشتان} few {# ريشات} many {# ريشة} other {# ريشة}}"
+
+#. placeholder {0}: unlockLevel("banner")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A banner comes with team level {0}. Without one, Discover draws one from the team colour."
+msgstr "يأتي البانر مع مستوى الفريق {0}. وبدونه يرسم «اكتشف» بانرًا من لون الفريق."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "A moving team logo"
+msgstr "شعار فريق متحرك"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "After your name:"
+msgstr "بعد اسمك:"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Animated logo"
+msgstr "شعار متحرك"
+
+#. placeholder {0}: unlockLevel("animated_logo")
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Animated logos from team level {0}."
+msgstr "الشعارات المتحركة ابتداءً من مستوى الفريق {0}."
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Beside your name everywhere."
+msgstr "بجانب اسمك في كل مكان."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Co-captains"
+msgstr "نواب القائد"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Crown"
+msgstr "تاج"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Feather"
+msgstr "ريشة"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Featured teams"
+msgstr "فرق مميّزة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Flame"
+msgstr "لهب"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Gem"
+msgstr "جوهرة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Heart"
+msgstr "قلب"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "highest level reached"
+msgstr "بلغ أعلى مستوى"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "Highlighted in Recruiting now"
+msgstr "مُبرز في «يبحث عن لاعبين الآن»"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Leaf"
+msgstr "ورقة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Lightning"
+msgstr "برق"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Members give the team Wings to level it up."
+msgstr "يهدي الأعضاء الفريقَ ريشًا ليرفعوا مستواه."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "Members give the team Wings. More Wings unlock higher levels and the looks that make a team stand out: the tag, the banner and the colour."
+msgstr "يهدي الأعضاء الفريقَ ريشًا. وكلما زاد الريش فُتحت مستويات أعلى ومظاهر تميّز الفريق: الوسم والبانر واللون."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Moon"
+msgstr "قمر"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No team yet"
+msgstr "لا فريق بعد"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Not beside your name."
+msgstr "ليس بجانب اسمك."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "On the team page and Discover"
+msgstr "في صفحة الفريق وفي «اكتشف»"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Shield"
+msgstr "درع"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show the tag of {0}"
+msgstr "أظهر وسم {0}"
+
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Show this tag"
+msgstr "أظهر هذا الوسم"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Skull"
+msgstr "جمجمة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Star"
+msgstr "نجمة"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Start your own team: it is free, and you can recruit players here."
+msgstr "أنشئ فريقك: الأمر مجاني، ويمكنك البحث عن لاعبين هنا."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team badge"
+msgid "Sword"
+msgstr "سيف"
+
+#. placeholder {0}: level()
+#. placeholder {0}: props.level
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "Team level {0}"
+msgstr "مستوى الفريق {0}"
+
+#. placeholder {0}: level()
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Team level {0} unlocked"
+msgstr "فُتح مستوى الفريق {0}"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+msgstr "وسم أحد فرقك بعد اسمك، في الدردشات وقوائم الأعضاء وملفك الشخصي."
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "The team colour on the tag"
+msgstr "لون الفريق على الوسم"
+
+#: components/i18n/errors.tsx
+msgid "This needs a higher Wings level."
+msgstr "يحتاج هذا إلى مستوى ريش أعلى."
+
+#: components/i18n/errors.tsx
+msgid "This needs Wings level {level}."
+msgstr "يحتاج هذا إلى مستوى الريش {level}."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "This team can't be seen."
+msgstr "لا يمكن عرض هذا الفريق."
+
+#. placeholder {0}: TOP_TEAM_LIMITS.members
+#. placeholder {1}: TOP_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0, plural, one {# member} other {# members}} and {1, plural, one {# co-captain} other {# co-captains}} from a higher level."
+msgstr "حتى {0, plural, zero {لا أعضاء} one {عضو واحد} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}} و{1, plural, zero {لا نواب للقائد} one {نائب قائد واحد} two {نائبَي قائد} few {# نواب للقائد} many {# نائبًا للقائد} other {# نائب للقائد}} من مستوى أعلى."
+
+#: components/ui/components/features/profiles/TeamTagCard.tsx
+msgid "View team"
+msgstr "عرض الفريق"
+
+#: components/ui/components/features/profiles/teamPerkList.tsx
+msgid "With a badge, after members' names"
+msgstr "مع شارة، بعد أسماء الأعضاء"
+
+#. placeholder {0}: mineHere().length
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "You gave this team ×{0}"
+msgstr "أهديت هذا الفريق ×{0}"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
+msgstr "تُرسَل كاميرتك أنت بحجم أصغر."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Your tag"
+msgstr "وسمك"
+
