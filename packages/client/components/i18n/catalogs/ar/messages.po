@@ -42742,7 +42742,7 @@ msgstr "مصر"
 #: src/interface/tournaments/labels.tsx
 msgctxt "tournament entry"
 msgid "Eliminated"
-msgstr "خرج"
+msgstr "أُقصي"
 
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Entries"
