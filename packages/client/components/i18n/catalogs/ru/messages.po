@@ -575,11 +575,6 @@ msgstr "Осталось дней: {0}"
 #~ msgid "{0} designs · worn by {1}"
 #~ msgstr ""
 
-#. placeholder {0}: disputed()
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} disputed"
-msgstr "Спорных: {0}"
-
 #. placeholder {0}: name(held)
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
@@ -1225,11 +1220,6 @@ msgstr "Пользователей: {0}"
 #: src/interface/admin/serverMore.tsx
 msgid "{0} uses"
 msgstr "Использований: {0}"
-
-#. placeholder {0}: labels.number(waiting())
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} waiting"
-msgstr "Ожидают: {0}"
 
 #. placeholder {0}: app.name
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
@@ -30883,11 +30873,6 @@ msgstr "Показывать участников отдельно"
 msgid "Show more"
 msgstr "Показать ещё"
 
-#. placeholder {0}: list().length - shown()
-#: src/interface/tournaments/Organiser.tsx
-msgid "Show more ({0} left)"
-msgstr "Показать ещё (осталось {0})"
-
 #. placeholder {0}: members().length - shown()
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Show more ({0})"
@@ -33211,11 +33196,6 @@ msgstr "Помощник учителя"
 #: src/interface/admin/ranksView.tsx
 msgid "Team"
 msgstr "Команда"
-
-#. placeholder {0}: entry.team
-#: src/interface/tournaments/ProfileTournaments.tsx
-msgid "Team {0}"
-msgstr "Команда {0}"
 
 #: src/interface/admin/sectionNames.ts
 msgid "Team and ranks"
@@ -38864,11 +38844,6 @@ msgctxt "tournament entry"
 msgid "Waiting for approval"
 msgstr "Ждёт одобрения"
 
-#. placeholder {0}: pendingEntries().length
-#: src/interface/tournaments/Organiser.tsx
-msgid "Waiting for approval ({0})"
-msgstr "Ждут одобрения ({0})"
-
 #: src/interface/admin/labels.ts
 msgid "Waiting for more information"
 msgstr "Ожидается доп. информация"
@@ -41275,11 +41250,6 @@ msgstr "Вы входите с этим адресом, и мы использу
 msgid "You stopped {0}. It can't send you messages."
 msgstr "Вы остановили {0}. Он не может отправлять вам сообщения."
 
-#. placeholder {0}: props.userName(mine())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "You voted for {0}. You can change your vote until it closes."
-msgstr "Вы проголосовали за {0}. Голос можно изменить до закрытия."
-
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: src/interface/designs/Wall.tsx
 msgid "You wear this"
@@ -42782,3 +42752,152 @@ msgstr "Уровень этого сервера позволяет до {maxPla
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Zrzur is showing the voice only right now: too many people are watching."
 msgstr "Сейчас Zrzur передаёт только звук: смотрящих слишком много."
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# disputed match} other {# disputed matches}}"
+msgstr "{0, plural, one {# спорный матч} few {# спорных матча} many {# спорных матчей} other {# спорного матча}}"
+
+#. placeholder {0}: waiting()
+#. placeholder {0}: waiting(value())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, one {# в ожидании} few {# в ожидании} many {# в ожидании} other {# в ожидании}}"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
+msgstr "{0, plural, one {Показать ещё (остался #)} few {Показать ещё (осталось #)} many {Показать ещё (осталось #)} other {Показать ещё (осталось #)}}"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}"
+msgstr "{0, plural, one {Ждёт одобрения (#)} few {Ждут одобрения (#)} many {Ждут одобрения (#)} other {Ждут одобрения (#)}}"
+
+#. placeholder {0}: props.userName(swap[0])
+#. placeholder {1}: props.userName(swap[1])
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} came in for {1}"
+msgstr "{0} вышел(а) вместо {1}"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} joined as a substitute"
+msgstr "{0} присоединился(-ась) как запасной"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the commentary"
+msgstr "изменил(а) комментарий"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in a moment."
+msgstr "Подтверждение участия скоро откроется."
+
+#: components/i18n/errors.tsx
+msgid "Choose one or two commentators."
+msgstr "Выберите одного или двух комментаторов."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's on-air time is used up"
+msgstr "закрыл комнату комментаторов: эфирное время на сегодня исчерпано"
+
+#: components/i18n/errors.tsx
+msgid "Commentators have to be members of this server."
+msgstr "Комментаторы должны быть участниками этого сервера."
+
+#: components/i18n/errors.tsx
+msgid "Give the team a name."
+msgstr "Дайте команде название."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Goes on to the knockout"
+msgstr "Проходит в плей-офф"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "invited {0} as a substitute"
+msgstr "пригласил(а) {0} в запасные"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It opened late, so the start moved back to leave the whole check-in time."
+msgstr "Оно открылось с опозданием, поэтому старт перенесли, чтобы сохранить всё время на подтверждение."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It stopped repeating weekly: the server's level no longer includes it."
+msgstr "Еженедельный повтор остановлен: уровень сервера его больше не включает."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Made by the weekly repeat."
+msgstr "Создано еженедельным повтором."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Maps"
+msgstr "Карты"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Neither side showed up."
+msgstr "Не явилась ни одна из сторон."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened the commentary room"
+msgstr "открыл(а) комнату комментаторов"
+
+#: components/i18n/errors.tsx
+msgid "Pick a start time that hasn't passed and isn't too far ahead."
+msgstr "Выберите время старта, которое ещё не прошло и не слишком далеко."
+
+#: components/i18n/errors.tsx
+msgid "Registration has to close after it opens and before the start."
+msgstr "Регистрация должна закрываться после открытия и до старта."
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "removed the substitute {0}"
+msgstr "убрал(а) запасного {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show older entries"
+msgstr "Показать более ранние записи"
+
+#. placeholder {0}: entry.team
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Team <0>{0}</0>"
+msgstr "Команда <0>{0}</0>"
+
+#: components/i18n/errors.tsx
+msgid "The captain can't leave the team. Withdraw the entry instead."
+msgstr "Капитан не может покинуть команду. Вместо этого отзовите заявку."
+
+#: components/i18n/errors.tsx
+msgid "The team size can't change once people have registered."
+msgstr "Размер команды нельзя изменить, когда уже есть заявки."
+
+#: components/i18n/errors.tsx
+msgid "The waitlist is full."
+msgstr "Лист ожидания заполнен."
+
+#: components/i18n/errors.tsx
+msgid "This match already has a result."
+msgstr "У этого матча уже есть результат."
+
+#: components/i18n/errors.tsx
+msgid "This server's level allows fewer commentators."
+msgstr "Уровень этого сервера допускает меньше комментаторов."
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no check-in."
+msgstr "В этом турнире нет подтверждения участия."
+
+#: components/i18n/errors.tsx
+msgid "Use a link that starts with https://."
+msgstr "Используйте ссылку, начинающуюся с https://."
+
+#: components/i18n/errors.tsx
+msgid "You already voted. A vote can't be changed."
+msgstr "Вы уже проголосовали. Голос нельзя изменить."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for <0>{0}</0>. A vote can't be changed."
+msgstr "Вы проголосовали за <0>{0}</0>. Голос нельзя изменить."

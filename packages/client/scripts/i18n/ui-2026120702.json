@@ -3,18 +3,6 @@
     "{0} (اختياري)",
     "{0} (optional)"
   ],
-  "{0} days each, players pick the time": [
-    "{0} أيام لكل جولة، ويختار اللاعبون الوقت",
-    "je {0} Tage, die Spieler wählen die Zeit"
-  ],
-  "{0} maps, {1} bans": [
-    "{0} خرائط، {1} حظر",
-    "{0} Maps, {1} Banns"
-  ],
-  "{0} maps. Side A bans first; the sides take turns.": [
-    "{0} خرائط. يبدأ الطرف A بالحظر، ثم يتناوب الطرفان.",
-    "{0} Maps. Seite A bannt zuerst, dann abwechselnd."
-  ],
   "{0} of {1} steps": [
     "{0} من {1} خطوات",
     "{0} von {1} Schritten"
@@ -22,10 +10,6 @@
   "{0} proposed {1}.": [
     "اقترح {0} الموعد {1}.",
     "{0} hat {1} vorgeschlagen."
-  ],
-  "{n, plural, one {# ban in all} other {# bans in all}}": [
-    "{n, plural, zero {لا حظر} one {حظر واحد إجمالًا} two {حظران إجمالًا} few {# حظر إجمالًا} many {# حظرًا إجمالًا} other {# حظر إجمالًا}}",
-    "{n, plural, one {# Bann insgesamt} other {# Banns insgesamt}}"
   ],
   "{n, plural, one {Players pick a time, # day per round} other {Players pick a time, # days per round}}": [
     "{n, plural, zero {يختار اللاعبون الوقت} one {يختار اللاعبون الوقت، يوم واحد لكل جولة} two {يختار اللاعبون الوقت، يومان لكل جولة} few {يختار اللاعبون الوقت، # أيام لكل جولة} many {يختار اللاعبون الوقت، # يومًا لكل جولة} other {يختار اللاعبون الوقت، # يوم لكل جولة}}",
@@ -442,10 +426,6 @@
   "You can't vote for yourself.": [
     "لا يمكنك التصويت لنفسك.",
     "Du kannst nicht für dich selbst stimmen."
-  ],
-  "You voted for {0}. You can change your vote until it closes.": [
-    "صوّتَّ لـ{0}. يمكنك تغيير صوتك حتى إغلاق التصويت.",
-    "Du hast für {0} gestimmt. Bis zum Ende kannst du deine Stimme ändern."
   ],
   "Your time ({name})": [
     "بتوقيتك ({name})",

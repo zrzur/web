@@ -575,11 +575,6 @@ msgstr "Quedan {0} días"
 #~ msgid "{0} designs · worn by {1}"
 #~ msgstr ""
 
-#. placeholder {0}: disputed()
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} disputed"
-msgstr "{0} en disputa"
-
 #. placeholder {0}: name(held)
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
@@ -1225,11 +1220,6 @@ msgstr "{0} usuarios"
 #: src/interface/admin/serverMore.tsx
 msgid "{0} uses"
 msgstr "{0} usos"
-
-#. placeholder {0}: labels.number(waiting())
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} waiting"
-msgstr "{0} en espera"
 
 #. placeholder {0}: app.name
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
@@ -30883,11 +30873,6 @@ msgstr "Mostrar miembros por separado"
 msgid "Show more"
 msgstr "Mostrar más"
 
-#. placeholder {0}: list().length - shown()
-#: src/interface/tournaments/Organiser.tsx
-msgid "Show more ({0} left)"
-msgstr "Mostrar más (quedan {0})"
-
 #. placeholder {0}: members().length - shown()
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Show more ({0})"
@@ -33211,11 +33196,6 @@ msgstr "Auxiliar docente"
 #: src/interface/admin/ranksView.tsx
 msgid "Team"
 msgstr "Equipo"
-
-#. placeholder {0}: entry.team
-#: src/interface/tournaments/ProfileTournaments.tsx
-msgid "Team {0}"
-msgstr "Equipo {0}"
 
 #: src/interface/admin/sectionNames.ts
 msgid "Team and ranks"
@@ -38864,11 +38844,6 @@ msgctxt "tournament entry"
 msgid "Waiting for approval"
 msgstr "Pendiente de aprobación"
 
-#. placeholder {0}: pendingEntries().length
-#: src/interface/tournaments/Organiser.tsx
-msgid "Waiting for approval ({0})"
-msgstr "Pendientes de aprobación ({0})"
-
 #: src/interface/admin/labels.ts
 msgid "Waiting for more information"
 msgstr "Esperando más información"
@@ -41275,11 +41250,6 @@ msgstr "Inicias sesión con esta dirección y la usamos para avisos de seguridad
 msgid "You stopped {0}. It can't send you messages."
 msgstr "Detuviste a {0}. No puede enviarte mensajes."
 
-#. placeholder {0}: props.userName(mine())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "You voted for {0}. You can change your vote until it closes."
-msgstr "Votaste por {0}. Puedes cambiar tu voto hasta el cierre."
-
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: src/interface/designs/Wall.tsx
 msgid "You wear this"
@@ -42782,3 +42752,152 @@ msgstr "El nivel de este servidor permite hasta {maxPlaces, plural, one {# plaza
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Zrzur is showing the voice only right now: too many people are watching."
 msgstr "Zrzur solo muestra el audio ahora mismo: hay demasiadas personas mirando."
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# disputed match} other {# disputed matches}}"
+msgstr "{0, plural, one {# partida en disputa} other {# partidas en disputa}}"
+
+#. placeholder {0}: waiting()
+#. placeholder {0}: waiting(value())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, one {# en espera} other {# en espera}}"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
+msgstr "{0, plural, one {Mostrar más (queda #)} other {Mostrar más (quedan #)}}"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}"
+msgstr "{0, plural, one {Pendiente de aprobación (#)} other {Pendientes de aprobación (#)}}"
+
+#. placeholder {0}: props.userName(swap[0])
+#. placeholder {1}: props.userName(swap[1])
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} came in for {1}"
+msgstr "{0} entró por {1}"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} joined as a substitute"
+msgstr "{0} se unió como suplente"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the commentary"
+msgstr "cambió el comentario"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in a moment."
+msgstr "El check-in abre en un momento."
+
+#: components/i18n/errors.tsx
+msgid "Choose one or two commentators."
+msgstr "Elige uno o dos comentaristas."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's on-air time is used up"
+msgstr "cerró la sala de comentarios: se agotó el tiempo de emisión de hoy"
+
+#: components/i18n/errors.tsx
+msgid "Commentators have to be members of this server."
+msgstr "Los comentaristas tienen que ser miembros de este servidor."
+
+#: components/i18n/errors.tsx
+msgid "Give the team a name."
+msgstr "Ponle un nombre al equipo."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Goes on to the knockout"
+msgstr "Pasa a la fase eliminatoria"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "invited {0} as a substitute"
+msgstr "invitó a {0} como suplente"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It opened late, so the start moved back to leave the whole check-in time."
+msgstr "Abrió tarde, así que el inicio se retrasó para dejar todo el tiempo de check-in."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It stopped repeating weekly: the server's level no longer includes it."
+msgstr "Dejó de repetirse cada semana: el nivel del servidor ya no lo incluye."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Made by the weekly repeat."
+msgstr "Creado por la repetición semanal."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Maps"
+msgstr "Mapas"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Neither side showed up."
+msgstr "Ninguno de los dos lados se presentó."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened the commentary room"
+msgstr "abrió la sala de comentarios"
+
+#: components/i18n/errors.tsx
+msgid "Pick a start time that hasn't passed and isn't too far ahead."
+msgstr "Elige una hora de inicio que no haya pasado y no esté demasiado lejos."
+
+#: components/i18n/errors.tsx
+msgid "Registration has to close after it opens and before the start."
+msgstr "La inscripción tiene que cerrar después de abrir y antes del inicio."
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "removed the substitute {0}"
+msgstr "quitó al suplente {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show older entries"
+msgstr "Mostrar entradas anteriores"
+
+#. placeholder {0}: entry.team
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Team <0>{0}</0>"
+msgstr "Equipo <0>{0}</0>"
+
+#: components/i18n/errors.tsx
+msgid "The captain can't leave the team. Withdraw the entry instead."
+msgstr "El capitán no puede salir del equipo. Retira la inscripción en su lugar."
+
+#: components/i18n/errors.tsx
+msgid "The team size can't change once people have registered."
+msgstr "El tamaño del equipo no puede cambiar cuando ya hay inscripciones."
+
+#: components/i18n/errors.tsx
+msgid "The waitlist is full."
+msgstr "La lista de espera está llena."
+
+#: components/i18n/errors.tsx
+msgid "This match already has a result."
+msgstr "Esta partida ya tiene un resultado."
+
+#: components/i18n/errors.tsx
+msgid "This server's level allows fewer commentators."
+msgstr "El nivel de este servidor permite menos comentaristas."
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no check-in."
+msgstr "Este torneo no tiene check-in."
+
+#: components/i18n/errors.tsx
+msgid "Use a link that starts with https://."
+msgstr "Usa un enlace que empiece por https://."
+
+#: components/i18n/errors.tsx
+msgid "You already voted. A vote can't be changed."
+msgstr "Ya votaste. Un voto no se puede cambiar."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for <0>{0}</0>. A vote can't be changed."
+msgstr "Votaste por <0>{0}</0>. Un voto no se puede cambiar."

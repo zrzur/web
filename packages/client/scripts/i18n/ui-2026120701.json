@@ -23,37 +23,9 @@
     "{0} ضد {1}: {2}",
     "{0} gegen {1}: {2}"
   ],
-  "{0} disputed": [
-    "{0} في نزاع",
-    "{0} strittig"
-  ],
   "{0} has started. Good luck to everyone!": [
     "بدأت {0}. بالتوفيق للجميع!",
     "{0} hat begonnen. Viel Glück allen!"
-  ],
-  "{0} minutes before the start": [
-    "قبل البداية بـ{0} دقيقة",
-    "{0} Minuten vor dem Start"
-  ],
-  "{0} of {1} matches played": [
-    "لُعبت {0} من {1} مباراة",
-    "{0} von {1} Matches gespielt"
-  ],
-  "{0} of {1} places": [
-    "{0} من {1} مقعدًا",
-    "{0} von {1} Plätzen"
-  ],
-  "{0} of {1} players": [
-    "{0} من {1} لاعبين",
-    "{0} von {1} Spielern"
-  ],
-  "{0} places": [
-    "{0} مقعدًا",
-    "{0} Plätze"
-  ],
-  "{0} waiting": [
-    "{0} بالانتظار",
-    "{0} wartend"
   ],
   "{0} with Level 3.": [
     "{0} مع المستوى 3.",
@@ -62,10 +34,6 @@
   "{0} won {1}–{2}.": [
     "فاز {0} بنتيجة {1}–{2}.",
     "{0} hat {1}–{2} gewonnen."
-  ],
-  "{n} minutes": [
-    "{n} دقيقة",
-    "{n} Minuten"
   ],
   "standings: difference::+/−": [
     "+/−",
@@ -719,10 +687,6 @@
     "فتح التسجيل",
     "hat die Anmeldung geöffnet"
   ],
-  "Opens {n} minutes before the start": [
-    "يُفتح قبل البداية بـ{n} دقيقة",
-    "Öffnet {n} Minuten vor dem Start"
-  ],
   "Opens the roles; turn on Manage tournaments for a role.": [
     "يفتح الرتب؛ فعّل «إدارة البطولات» لرتبة.",
     "Öffnet die Rollen; schalte „Turniere verwalten“ für eine Rolle ein."
@@ -1015,10 +979,6 @@
     "الإعدادات، الخرائط، طريقة الإبلاغ عن النتيجة، ما يُعدّ غيابًا…",
     "Einstellungen, Maps, wie man ein Ergebnis meldet, was als Nichtantritt zählt…"
   ],
-  "Show more ({0} left)": [
-    "اعرض المزيد (بقي {0})",
-    "Mehr zeigen (noch {0})"
-  ],
   "Single elimination": [
     "إقصاء مباشر",
     "K.-o.-System"
@@ -1058,10 +1018,6 @@
   "Switching tournaments on, and what new ones start with.": [
     "تشغيل البطولات، وما تبدأ به البطولات الجديدة.",
     "Turniere einschalten und womit neue starten."
-  ],
-  "Team {0}": [
-    "الفريق {0}",
-    "Team {0}"
   ],
   "Team name": [
     "اسم الفريق",
@@ -1110,10 +1066,6 @@
   "The reports don't match. A referee looks at both and decides.": [
     "النتيجتان المُبلَّغتان غير متطابقتين. ينظر حكم في الاثنتين ويقرّر.",
     "Die Meldungen passen nicht zusammen. Ein Schiedsrichter sieht sich beide an und entscheidet."
-  ],
-  "The room holds {0} listeners.": [
-    "تتسع الغرفة لـ{0} مستمع.",
-    "Der Raum fasst {0} Zuhörer."
   ],
   "The rules can be 4000 characters at most.": [
     "القواعد 4000 حرف على الأكثر.",
@@ -1187,10 +1139,6 @@
     "يحتاج هذا سيرفرًا في المستوى 3.",
     "Dafür braucht der Server Level 3."
   ],
-  "This server already has {0} tournaments that are not over. Finish or cancel one first.": [
-    "لدى هذا السيرفر {0} بطولات لم تنتهِ. أنهِ واحدة أو ألغِها أولًا.",
-    "Dieser Server hat schon {0} Turniere, die nicht vorbei sind. Beende oder sage zuerst eins ab."
-  ],
   "This server has as many tournaments as it can run at once. Finish or cancel one first.": [
     "لدى هذا السيرفر أقصى عدد من البطولات يمكنه إدارته معًا. أنهِ واحدة أو ألغِها أولًا.",
     "Dieser Server hat so viele Turniere, wie er gleichzeitig führen kann. Beende oder sage zuerst eins ab."
@@ -1202,10 +1150,6 @@
   "This server's level allows teams of up to {maxTeam}.": [
     "يسمح مستوى هذا السيرفر بفرق حتى {maxTeam}.",
     "Das Level dieses Servers erlaubt Teams bis {maxTeam}."
-  ],
-  "This server's level allows up to {maxPlaces} places.": [
-    "يسمح مستوى هذا السيرفر بحتى {maxPlaces} مقعدًا.",
-    "Das Level dieses Servers erlaubt bis zu {maxPlaces} Plätze."
   ],
   "This tournament was cancelled.": [
     "أُلغيت هذه البطولة.",
@@ -1286,10 +1230,6 @@
   "tournament entry::Waiting for approval": [
     "بانتظار الموافقة",
     "Wartet auf Bestätigung"
-  ],
-  "Waiting for approval ({0})": [
-    "بانتظار الموافقة ({0})",
-    "Wartet auf Bestätigung ({0})"
   ],
   "Waiting for the other side's report. The same score from both decides the match.": [
     "بانتظار إبلاغ الطرف الآخر. تطابق النتيجة من الطرفين يحسم المباراة.",

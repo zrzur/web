@@ -42348,20 +42348,10 @@ msgstr "{0, plural, one {ما زالت بطولة واحدة جارية في ه�
 msgid "{0} against {1}: {2}"
 msgstr "{0} ضد {1}: {2}"
 
-#. placeholder {0}: disputed()
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} disputed"
-msgstr "{0} في نزاع"
-
 #. placeholder {0}: link()
 #: src/interface/tournaments/TournamentSystemMessage.tsx
 msgid "{0} has started. Good luck to everyone!"
 msgstr "بدأت {0}. بالتوفيق للجميع!"
-
-#. placeholder {0}: labels.number(waiting())
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} waiting"
-msgstr "{0} بالانتظار"
 
 #. placeholder {0}: labels.number(listeners().top!)
 #: src/interface/tournaments/TournamentForm.tsx
@@ -43393,11 +43383,6 @@ msgstr "حدّد النتيجة"
 msgid "Settings, maps, how to report a score, what counts as a no-show…"
 msgstr "الإعدادات، الخرائط، طريقة الإبلاغ عن النتيجة، ما يُعدّ غيابًا…"
 
-#. placeholder {0}: list().length - shown()
-#: src/interface/tournaments/Organiser.tsx
-msgid "Show more ({0} left)"
-msgstr "اعرض المزيد (بقي {0})"
-
 #: src/interface/tournaments/labels.tsx
 msgid "Single elimination"
 msgstr "إقصاء مباشر"
@@ -43437,11 +43422,6 @@ msgstr "رابط البث"
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Switching tournaments on, and what new ones start with."
 msgstr "تشغيل البطولات، وما تبدأ به البطولات الجديدة."
-
-#. placeholder {0}: entry.team
-#: src/interface/tournaments/ProfileTournaments.tsx
-msgid "Team {0}"
-msgstr "الفريق {0}"
 
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Team name"
@@ -43679,11 +43659,6 @@ msgstr "بالانتظار"
 msgctxt "tournament entry"
 msgid "Waiting for approval"
 msgstr "بانتظار الموافقة"
-
-#. placeholder {0}: pendingEntries().length
-#: src/interface/tournaments/Organiser.tsx
-msgid "Waiting for approval ({0})"
-msgstr "بانتظار الموافقة ({0})"
 
 #: src/interface/tournaments/MatchView.tsx
 msgid "Waiting for the other side's report. The same score from both decides the match."
@@ -44282,11 +44257,6 @@ msgstr "اكتب القواعد أولًا: لا يمكن للاعبين قبو�
 msgid "You can't vote for yourself."
 msgstr "لا يمكنك التصويت لنفسك."
 
-#. placeholder {0}: props.userName(mine())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "You voted for {0}. You can change your vote until it closes."
-msgstr "صوّتَّ لـ{0}. يمكنك تغيير صوتك حتى إغلاق التصويت."
-
 #: src/interface/tournaments/labels.tsx
 msgid "Your time ({name})"
 msgstr "بتوقيتك ({name})"
@@ -44479,3 +44449,152 @@ msgstr "يسمح مستوى هذا السيرفر بما يصل إلى {maxPlace
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Zrzur is showing the voice only right now: too many people are watching."
 msgstr "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا."
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# disputed match} other {# disputed matches}}"
+msgstr "{0, plural, zero {لا مباريات في نزاع} one {مباراة واحدة في نزاع} two {مباراتان في نزاع} few {# مباريات في نزاع} many {# مباراة في نزاع} other {# مباراة في نزاع}}"
+
+#. placeholder {0}: waiting()
+#. placeholder {0}: waiting(value())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, zero {لا أحد بالانتظار} one {واحد بالانتظار} two {اثنان بالانتظار} few {# بالانتظار} many {# بالانتظار} other {# بالانتظار}}"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
+msgstr "{0, plural, zero {اعرض المزيد} one {اعرض المزيد (بقي واحد)} two {اعرض المزيد (بقي اثنان)} few {اعرض المزيد (بقي #)} many {اعرض المزيد (بقي #)} other {اعرض المزيد (بقي #)}}"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}"
+msgstr "{0, plural, zero {بانتظار الموافقة (#)} one {بانتظار الموافقة (#)} two {بانتظار الموافقة (#)} few {بانتظار الموافقة (#)} many {بانتظار الموافقة (#)} other {بانتظار الموافقة (#)}}"
+
+#. placeholder {0}: props.userName(swap[0])
+#. placeholder {1}: props.userName(swap[1])
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} came in for {1}"
+msgstr "دخل {0} بدلًا من {1}"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} joined as a substitute"
+msgstr "انضم {0} لاعبًا احتياطيًا"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the commentary"
+msgstr "غيّر إعدادات التعليق"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in a moment."
+msgstr "يُفتح تأكيد الحضور بعد قليل."
+
+#: components/i18n/errors.tsx
+msgid "Choose one or two commentators."
+msgstr "اختر معلّقًا واحدًا أو اثنين."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's on-air time is used up"
+msgstr "أغلق غرفة التعليق: نفد وقت البث لهذا اليوم"
+
+#: components/i18n/errors.tsx
+msgid "Commentators have to be members of this server."
+msgstr "يجب أن يكون المعلّقون أعضاءً في هذا السيرفر."
+
+#: components/i18n/errors.tsx
+msgid "Give the team a name."
+msgstr "اختر اسمًا للفريق."
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Goes on to the knockout"
+msgstr "يتأهل إلى الأدوار الإقصائية"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "invited {0} as a substitute"
+msgstr "دعا {0} ليكون لاعبًا احتياطيًا"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It opened late, so the start moved back to leave the whole check-in time."
+msgstr "فُتح متأخرًا، فتأخرت البداية ليبقى وقت تأكيد الحضور كاملًا."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It stopped repeating weekly: the server's level no longer includes it."
+msgstr "توقف التكرار الأسبوعي: مستوى السيرفر لم يعد يشمله."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Made by the weekly repeat."
+msgstr "أنشأه التكرار الأسبوعي."
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Maps"
+msgstr "الخرائط"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Neither side showed up."
+msgstr "لم يحضر أيٌّ من الطرفين."
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened the commentary room"
+msgstr "فتح غرفة التعليق"
+
+#: components/i18n/errors.tsx
+msgid "Pick a start time that hasn't passed and isn't too far ahead."
+msgstr "اختر وقت بداية لم يمضِ وليس بعيدًا جدًا."
+
+#: components/i18n/errors.tsx
+msgid "Registration has to close after it opens and before the start."
+msgstr "يجب أن يُغلق التسجيل بعد فتحه وقبل البداية."
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "removed the substitute {0}"
+msgstr "أزال اللاعب الاحتياطي {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show older entries"
+msgstr "اعرض الإدخالات الأقدم"
+
+#. placeholder {0}: entry.team
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Team <0>{0}</0>"
+msgstr "الفريق <0>{0}</0>"
+
+#: components/i18n/errors.tsx
+msgid "The captain can't leave the team. Withdraw the entry instead."
+msgstr "لا يمكن للقائد مغادرة الفريق. اسحب المشاركة بدلًا من ذلك."
+
+#: components/i18n/errors.tsx
+msgid "The team size can't change once people have registered."
+msgstr "لا يمكن تغيير حجم الفريق بعد أن سجّل أحد."
+
+#: components/i18n/errors.tsx
+msgid "The waitlist is full."
+msgstr "قائمة الانتظار ممتلئة."
+
+#: components/i18n/errors.tsx
+msgid "This match already has a result."
+msgstr "لهذه المباراة نتيجة بالفعل."
+
+#: components/i18n/errors.tsx
+msgid "This server's level allows fewer commentators."
+msgstr "مستوى هذا السيرفر يسمح بعدد أقل من المعلّقين."
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no check-in."
+msgstr "لا يوجد تأكيد حضور في هذه البطولة."
+
+#: components/i18n/errors.tsx
+msgid "Use a link that starts with https://."
+msgstr "استخدم رابطًا يبدأ بـ https://."
+
+#: components/i18n/errors.tsx
+msgid "You already voted. A vote can't be changed."
+msgstr "صوّتَّ بالفعل. لا يمكن تغيير الصوت."
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for <0>{0}</0>. A vote can't be changed."
+msgstr "صوّتَّ لـ<0>{0}</0>. لا يمكن تغيير الصوت."

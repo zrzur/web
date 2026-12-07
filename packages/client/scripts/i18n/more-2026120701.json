@@ -35,53 +35,11 @@
     "{0} против {1}: {2}",
     "{0} 对阵 {1}：{2}"
   ],
-  "{0} disputed": [
-    "{0} en litige",
-    "{0} en disputa",
-    "Спорных: {0}",
-    "{0} 场有争议"
-  ],
   "{0} has started. Good luck to everyone!": [
     "{0} a commencé. Bonne chance à tous !",
     "{0} ha empezado. ¡Suerte a todos!",
     "{0} начался. Всем удачи!",
     "{0} 已开始。祝大家好运！"
-  ],
-  "{0} minutes before the start": [
-    "{0} minutes avant le début",
-    "{0} minutos antes del inicio",
-    "За {0} мин до начала",
-    "开始前 {0} 分钟"
-  ],
-  "{0} of {1} matches played": [
-    "{0} matchs joués sur {1}",
-    "{0} de {1} partidas jugadas",
-    "Сыграно матчей: {0} из {1}",
-    "已进行 {0}/{1} 场对局"
-  ],
-  "{0} of {1} places": [
-    "{0} places sur {1}",
-    "{0} de {1} plazas",
-    "Мест: {0} из {1}",
-    "{0}/{1} 个名额"
-  ],
-  "{0} of {1} players": [
-    "{0} joueurs sur {1}",
-    "{0} de {1} jugadores",
-    "Игроков: {0} из {1}",
-    "{0}/{1} 名选手"
-  ],
-  "{0} places": [
-    "{0} places",
-    "{0} plazas",
-    "Мест: {0}",
-    "{0} 个名额"
-  ],
-  "{0} waiting": [
-    "{0} en attente",
-    "{0} en espera",
-    "Ожидают: {0}",
-    "{0} 个待处理"
   ],
   "{0} with Level 3.": [
     "{0} avec le niveau 3.",
@@ -94,12 +52,6 @@
     "{0} ganó {1}–{2}.",
     "{0} победил со счётом {1}–{2}.",
     "{0} 以 {1}–{2} 获胜。"
-  ],
-  "{n} minutes": [
-    "{n} minutes",
-    "{n} minutos",
-    "{n} мин",
-    "{n} 分钟"
   ],
   "standings: difference\u0004+/−": [
     "+/−",
@@ -1079,12 +1031,6 @@
     "открыл регистрацию",
     "开放了报名"
   ],
-  "Opens {n} minutes before the start": [
-    "Ouvre {n} minutes avant le début",
-    "Se abre {n} minutos antes del inicio",
-    "Открывается за {n} мин до начала",
-    "开始前 {n} 分钟开放"
-  ],
   "Opens the roles; turn on Manage tournaments for a role.": [
     "Ouvre les rôles ; activez « Gérer les tournois » pour un rôle.",
     "Abre los roles; activa «Gestionar torneos» en un rol.",
@@ -1523,12 +1469,6 @@
     "Настройки, карты, как сообщать счёт, что считается неявкой…",
     "设置、地图、如何上报比分、什么算缺席……"
   ],
-  "Show more ({0} left)": [
-    "Afficher plus ({0} restants)",
-    "Mostrar más (quedan {0})",
-    "Показать ещё (осталось {0})",
-    "显示更多（还有 {0} 个）"
-  ],
   "Single elimination": [
     "Élimination directe",
     "Eliminación directa",
@@ -1588,12 +1528,6 @@
     "Activar los torneos y con qué empiezan los nuevos.",
     "Включение турниров и настройки новых.",
     "开启锦标赛，以及新锦标赛的默认设置。"
-  ],
-  "Team {0}": [
-    "Équipe {0}",
-    "Equipo {0}",
-    "Команда {0}",
-    "队伍 {0}"
   ],
   "Team name": [
     "Nom de l'équipe",
@@ -1666,12 +1600,6 @@
     "Los reportes no coinciden. Un árbitro revisa ambos y decide.",
     "Отчёты не совпадают. Судья посмотрит оба и решит.",
     "双方上报的比分不一致。裁判会查看并裁定。"
-  ],
-  "The room holds {0} listeners.": [
-    "Le salon accueille {0} auditeurs.",
-    "La sala admite {0} oyentes.",
-    "Комната вмещает слушателей: {0}.",
-    "房间可容纳 {0} 名听众。"
   ],
   "The rules can be 4000 characters at most.": [
     "Les règles font 4000 caractères au maximum.",
@@ -1781,12 +1709,6 @@
     "Нужен сервер уровня 3.",
     "需要等级 3 的服务器。"
   ],
-  "This server already has {0} tournaments that are not over. Finish or cancel one first.": [
-    "Ce serveur a déjà {0} tournois non terminés. Terminez-en ou annulez-en un d'abord.",
-    "Este servidor ya tiene {0} torneos sin terminar. Termina o cancela uno primero.",
-    "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один.",
-    "此服务器已有 {0} 场未结束的锦标赛。请先结束或取消一场。"
-  ],
   "This server has as many tournaments as it can run at once. Finish or cancel one first.": [
     "Ce serveur a déjà autant de tournois qu'il peut en gérer en même temps. Terminez-en ou annulez-en un d'abord.",
     "Este servidor tiene tantos torneos como puede llevar a la vez. Termina o cancela uno primero.",
@@ -1804,12 +1726,6 @@
     "El nivel de este servidor permite equipos de hasta {maxTeam}.",
     "Уровень этого сервера позволяет команды до {maxTeam}.",
     "此服务器等级允许每队最多 {maxTeam} 人。"
-  ],
-  "This server's level allows up to {maxPlaces} places.": [
-    "Le niveau de ce serveur autorise jusqu'à {maxPlaces} places.",
-    "El nivel de este servidor permite hasta {maxPlaces} plazas.",
-    "Уровень этого сервера позволяет до {maxPlaces} мест.",
-    "此服务器等级最多允许 {maxPlaces} 个名额。"
   ],
   "This tournament was cancelled.": [
     "Ce tournoi a été annulé.",
@@ -1930,12 +1846,6 @@
     "Pendiente de aprobación",
     "Ждёт одобрения",
     "待批准"
-  ],
-  "Waiting for approval ({0})": [
-    "En attente d'approbation ({0})",
-    "Pendientes de aprobación ({0})",
-    "Ждут одобрения ({0})",
-    "待批准（{0}）"
   ],
   "Waiting for the other side's report. The same score from both decides the match.": [
     "En attente de la déclaration de l'autre camp. Le même score des deux côtés décide du match.",

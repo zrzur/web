@@ -1,0 +1,302 @@
+{
+  "{0, plural, one {# day each} other {# days each}}, players pick the time": [
+    "{0, plural, one {# jour chacun} other {# jours chacun}}, les joueurs choisissent l'heure",
+    "{0, plural, one {# día cada una} other {# días cada una}}, los jugadores eligen la hora",
+    "{0, plural, one {по # дню} few {по # дня} many {по # дней} other {по # дня}}, время выбирают игроки",
+    "每轮 {0, plural, other {# 天}}，由选手选择时间"
+  ],
+  "{0, plural, one {# map} other {# maps}}, {1, plural, one {# ban} other {# bans}}": [
+    "{0, plural, one {# carte} other {# cartes}}, {1, plural, one {# bannissement} other {# bannissements}}",
+    "{0, plural, one {# mapa} other {# mapas}}, {1, plural, one {# veto} other {# vetos}}",
+    "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}, {1, plural, one {# бан} few {# бана} many {# банов} other {# бана}}",
+    "{0, plural, other {# 张地图}}，{1, plural, other {禁用 # 次}}"
+  ],
+  "{0, plural, one {# map} other {# maps}}. Side A bans first; the sides take turns.": [
+    "{0, plural, one {# carte} other {# cartes}}. Le camp A bannit en premier, puis chacun son tour.",
+    "{0, plural, one {# mapa} other {# mapas}}. El lado A veta primero y luego se turnan.",
+    "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Сторона A банит первой, дальше по очереди.",
+    "{0, plural, other {# 张地图}}。A 方先禁，双方轮流进行。"
+  ],
+  "{0, plural, one {# minute before the start} other {# minutes before the start}}": [
+    "{0, plural, one {# minute avant le début} other {# minutes avant le début}}",
+    "{0, plural, one {# minuto antes del inicio} other {# minutos antes del inicio}}",
+    "За {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала",
+    "开始前 {0, plural, other {# 分钟}}"
+  ],
+  "{0} of {1, plural, one {# match played} other {# matches played}}": [
+    "{0} sur {1, plural, one {# match joué} other {# matchs joués}}",
+    "{0} de {1, plural, one {# partida jugada} other {# partidas jugadas}}",
+    "Сыграно {0} из {1, plural, one {# матча} few {# матчей} many {# матчей} other {# матча}}",
+    "已进行 {0}/{1, plural, other {# 场对局}}"
+  ],
+  "{0} of {1, plural, one {# player} other {# players}}": [
+    "{0} sur {1, plural, one {# joueur} other {# joueurs}}",
+    "{0} de {1, plural, one {# jugador} other {# jugadores}}",
+    "{0} из {1, plural, one {# игрока} few {# игроков} many {# игроков} other {# игрока}}",
+    "{0}/{1, plural, other {# 名选手}}"
+  ],
+  "{0} of {max, plural, one {# place} other {# places}}": [
+    "{0} sur {max, plural, one {# place} other {# places}}",
+    "{0} de {max, plural, one {# plaza} other {# plazas}}",
+    "{0} из {max, plural, one {# места} few {# мест} many {# мест} other {# места}}",
+    "{0}/{max, plural, other {# 个名额}}"
+  ],
+  "{max, plural, one {# place} other {# places}}": [
+    "{max, plural, one {# place} other {# places}}",
+    "{max, plural, one {# plaza} other {# plazas}}",
+    "{max, plural, one {# место} few {# места} many {# мест} other {# места}}",
+    "{max, plural, other {# 个名额}}"
+  ],
+  "{days, plural, one {# day} other {# days}} {time}": [
+    "{days, plural, one {# jour} other {# jours}} {time}",
+    "{days, plural, one {# día} other {# días}} {time}",
+    "{days, plural, one {# день} few {# дня} many {# дней} other {# дня}} {time}",
+    "{days, plural, other {# 天}} {time}"
+  ],
+  "{n, plural, one {# minute} other {# minutes}}": [
+    "{n, plural, one {# minute} other {# minutes}}",
+    "{n, plural, one {# minuto} other {# minutos}}",
+    "{n, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+    "{n, plural, other {# 分钟}}"
+  ],
+  "Opens {n, plural, one {# minute before the start} other {# minutes before the start}}": [
+    "Ouvre {n, plural, one {# minute} other {# minutes}} avant le début",
+    "Se abre {n, plural, one {# minuto} other {# minutos}} antes del inicio",
+    "Открывается за {n, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} до начала",
+    "开始前 {n, plural, other {# 分钟}}开放"
+  ],
+  "Someone else changed this tournament just now. Try again.": [
+    "Quelqu'un d'autre vient de modifier ce tournoi. Réessaie.",
+    "Otra persona acaba de cambiar este torneo. Inténtalo de nuevo.",
+    "Кто-то другой только что изменил этот турнир. Попробуйте ещё раз.",
+    "其他人刚刚修改了这场锦标赛。请重试。"
+  ],
+  "The room holds {0, plural, one {# listener} other {# listeners}}.": [
+    "Le salon accueille {0, plural, one {# auditeur} other {# auditeurs}}.",
+    "La sala admite {0, plural, one {# oyente} other {# oyentes}}.",
+    "Комната вмещает {0, plural, one {# слушателя} few {# слушателей} many {# слушателей} other {# слушателя}}.",
+    "房间可容纳 {0, plural, other {# 名听众}}。"
+  ],
+  "This server already has {0, plural, one {# tournament} other {# tournaments}} that are not over. Finish or cancel one first.": [
+    "Ce serveur a déjà {0, plural, one {# tournoi non terminé} other {# tournois non terminés}}. Terminez-en ou annulez-en un d'abord.",
+    "Este servidor ya tiene {0, plural, one {# torneo sin terminar} other {# torneos sin terminar}}. Termina o cancela uno primero.",
+    "На этом сервере уже {0, plural, one {# незавершённый турнир} few {# незавершённых турнира} many {# незавершённых турниров} other {# незавершённого турнира}}. Сначала завершите или отмените один.",
+    "此服务器已有 {0, plural, other {# 场未结束的锦标赛}}。请先结束或取消一场。"
+  ],
+  "This server's level allows up to {maxPlaces, plural, one {# place} other {# places}}.": [
+    "Le niveau de ce serveur autorise jusqu'à {maxPlaces, plural, one {# place} other {# places}}.",
+    "El nivel de este servidor permite hasta {maxPlaces, plural, one {# plaza} other {# plazas}}.",
+    "Уровень этого сервера позволяет до {maxPlaces, plural, one {# места} few {# мест} many {# мест} other {# места}}.",
+    "此服务器等级最多允许 {maxPlaces, plural, other {# 个名额}}。"
+  ],
+  "{0, plural, one {# disputed match} other {# disputed matches}}": [
+    "{0, plural, one {# match en litige} other {# matchs en litige}}",
+    "{0, plural, one {# partida en disputa} other {# partidas en disputa}}",
+    "{0, plural, one {# спорный матч} few {# спорных матча} many {# спорных матчей} other {# спорного матча}}",
+    "{0, plural, other {# 场有争议的对局}}"
+  ],
+  "{0, plural, one {# waiting} other {# waiting}}": [
+    "{0, plural, one {# en attente} other {# en attente}}",
+    "{0, plural, one {# en espera} other {# en espera}}",
+    "{0, plural, one {# в ожидании} few {# в ожидании} many {# в ожидании} other {# в ожидании}}",
+    "{0, plural, other {# 个在等候}}"
+  ],
+  "{0, plural, one {Show more (# left)} other {Show more (# left)}}": [
+    "{0, plural, one {Afficher plus (# restant)} other {Afficher plus (# restants)}}",
+    "{0, plural, one {Mostrar más (queda #)} other {Mostrar más (quedan #)}}",
+    "{0, plural, one {Показать ещё (остался #)} few {Показать ещё (осталось #)} many {Показать ещё (осталось #)} other {Показать ещё (осталось #)}}",
+    "{0, plural, other {显示更多（还有 # 个）}}"
+  ],
+  "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}": [
+    "{0, plural, one {En attente d'approbation (#)} other {En attente d'approbation (#)}}",
+    "{0, plural, one {Pendiente de aprobación (#)} other {Pendientes de aprobación (#)}}",
+    "{0, plural, one {Ждёт одобрения (#)} few {Ждут одобрения (#)} many {Ждут одобрения (#)} other {Ждут одобрения (#)}}",
+    "{0, plural, other {待批准（#）}}"
+  ],
+  "{0} came in for {1}": [
+    "{0} est entré à la place de {1}",
+    "{0} entró por {1}",
+    "{0} вышел(а) вместо {1}",
+    "{0} 替换了 {1}"
+  ],
+  "{0} joined as a substitute": [
+    "{0} a rejoint l'équipe comme remplaçant",
+    "{0} se unió como suplente",
+    "{0} присоединился(-ась) как запасной",
+    "{0} 作为替补加入"
+  ],
+  "changed the commentary": [
+    "a modifié le commentaire",
+    "cambió el comentario",
+    "изменил(а) комментарий",
+    "更改了解说设置"
+  ],
+  "Check-in opens in a moment.": [
+    "Le check-in ouvre dans un instant.",
+    "El check-in abre en un momento.",
+    "Подтверждение участия скоро откроется.",
+    "签到即将开放。"
+  ],
+  "Choose one or two commentators.": [
+    "Choisis un ou deux commentateurs.",
+    "Elige uno o dos comentaristas.",
+    "Выберите одного или двух комментаторов.",
+    "请选择一到两名解说员。"
+  ],
+  "closed the commentary room: today's on-air time is used up": [
+    "a fermé le salon de commentaire : le temps d'antenne du jour est épuisé",
+    "cerró la sala de comentarios: se agotó el tiempo de emisión de hoy",
+    "закрыл комнату комментаторов: эфирное время на сегодня исчерпано",
+    "关闭了解说房间：今天的直播时间已用完"
+  ],
+  "Commentators have to be members of this server.": [
+    "Les commentateurs doivent être membres de ce serveur.",
+    "Los comentaristas tienen que ser miembros de este servidor.",
+    "Комментаторы должны быть участниками этого сервера.",
+    "解说员必须是此服务器的成员。"
+  ],
+  "Give the team a name.": [
+    "Donne un nom à l'équipe.",
+    "Ponle un nombre al equipo.",
+    "Дайте команде название.",
+    "请给队伍起个名字。"
+  ],
+  "Goes on to the knockout": [
+    "Se qualifie pour la phase à élimination",
+    "Pasa a la fase eliminatoria",
+    "Проходит в плей-офф",
+    "晋级淘汰赛"
+  ],
+  "invited {0} as a substitute": [
+    "a invité {0} comme remplaçant",
+    "invitó a {0} como suplente",
+    "пригласил(а) {0} в запасные",
+    "邀请 {0} 担任替补"
+  ],
+  "It opened late, so the start moved back to leave the whole check-in time.": [
+    "Il a ouvert en retard : le début a été repoussé pour garder tout le temps du check-in.",
+    "Abrió tarde, así que el inicio se retrasó para dejar todo el tiempo de check-in.",
+    "Оно открылось с опозданием, поэтому старт перенесли, чтобы сохранить всё время на подтверждение.",
+    "签到开放得晚，开始时间已顺延，以保留完整的签到时间。"
+  ],
+  "It stopped repeating weekly: the server's level no longer includes it.": [
+    "Il ne se répète plus chaque semaine : le niveau du serveur ne l'inclut plus.",
+    "Dejó de repetirse cada semana: el nivel del servidor ya no lo incluye.",
+    "Еженедельный повтор остановлен: уровень сервера его больше не включает.",
+    "已停止每周重复：服务器等级不再包含此功能。"
+  ],
+  "Made by the weekly repeat.": [
+    "Créé par la répétition hebdomadaire.",
+    "Creado por la repetición semanal.",
+    "Создано еженедельным повтором.",
+    "由每周重复自动创建。"
+  ],
+  "Maps": [
+    "Cartes",
+    "Mapas",
+    "Карты",
+    "地图"
+  ],
+  "Neither side showed up.": [
+    "Aucun des deux camps ne s'est présenté.",
+    "Ninguno de los dos lados se presentó.",
+    "Не явилась ни одна из сторон.",
+    "双方均未到场。"
+  ],
+  "opened the commentary room": [
+    "a ouvert le salon de commentaire",
+    "abrió la sala de comentarios",
+    "открыл(а) комнату комментаторов",
+    "开启了解说房间"
+  ],
+  "Pick a start time that hasn't passed and isn't too far ahead.": [
+    "Choisis une heure de début qui n'est pas passée et pas trop lointaine.",
+    "Elige una hora de inicio que no haya pasado y no esté demasiado lejos.",
+    "Выберите время старта, которое ещё не прошло и не слишком далеко.",
+    "请选择一个尚未过去且不太遥远的开始时间。"
+  ],
+  "Registration has to close after it opens and before the start.": [
+    "Les inscriptions doivent fermer après leur ouverture et avant le début.",
+    "La inscripción tiene que cerrar después de abrir y antes del inicio.",
+    "Регистрация должна закрываться после открытия и до старта.",
+    "报名截止时间必须晚于开放时间，并早于开始时间。"
+  ],
+  "removed the substitute {0}": [
+    "a retiré le remplaçant {0}",
+    "quitó al suplente {0}",
+    "убрал(а) запасного {0}",
+    "移除了替补 {0}"
+  ],
+  "Show older entries": [
+    "Afficher les entrées plus anciennes",
+    "Mostrar entradas anteriores",
+    "Показать более ранние записи",
+    "显示更早的记录"
+  ],
+  "Team <0>{0}</0>": [
+    "Équipe <0>{0}</0>",
+    "Equipo <0>{0}</0>",
+    "Команда <0>{0}</0>",
+    "队伍 <0>{0}</0>"
+  ],
+  "The captain can't leave the team. Withdraw the entry instead.": [
+    "Le capitaine ne peut pas quitter l'équipe. Retire plutôt l'inscription.",
+    "El capitán no puede salir del equipo. Retira la inscripción en su lugar.",
+    "Капитан не может покинуть команду. Вместо этого отзовите заявку.",
+    "队长不能离开队伍，请改为撤回报名。"
+  ],
+  "The team size can't change once people have registered.": [
+    "La taille des équipes ne peut plus changer une fois des inscriptions faites.",
+    "El tamaño del equipo no puede cambiar cuando ya hay inscripciones.",
+    "Размер команды нельзя изменить, когда уже есть заявки.",
+    "已有人报名后，队伍人数不能再更改。"
+  ],
+  "The waitlist is full.": [
+    "La liste d'attente est complète.",
+    "La lista de espera está llena.",
+    "Лист ожидания заполнен.",
+    "候补名单已满。"
+  ],
+  "This match already has a result.": [
+    "Ce match a déjà un résultat.",
+    "Esta partida ya tiene un resultado.",
+    "У этого матча уже есть результат.",
+    "这场对局已有结果。"
+  ],
+  "This server's level allows fewer commentators.": [
+    "Le niveau de ce serveur permet moins de commentateurs.",
+    "El nivel de este servidor permite menos comentaristas.",
+    "Уровень этого сервера допускает меньше комментаторов.",
+    "此服务器的等级允许的解说员更少。"
+  ],
+  "This tournament has no check-in.": [
+    "Ce tournoi n'a pas de check-in.",
+    "Este torneo no tiene check-in.",
+    "В этом турнире нет подтверждения участия.",
+    "此锦标赛没有签到。"
+  ],
+  "Use a link that starts with https://.": [
+    "Utilise un lien qui commence par https://.",
+    "Usa un enlace que empiece por https://.",
+    "Используйте ссылку, начинающуюся с https://.",
+    "请使用以 https:// 开头的链接。"
+  ],
+  "You already voted. A vote can't be changed.": [
+    "Tu as déjà voté. Un vote ne peut pas être modifié.",
+    "Ya votaste. Un voto no se puede cambiar.",
+    "Вы уже проголосовали. Голос нельзя изменить.",
+    "你已经投过票了，投票无法更改。"
+  ],
+  "You voted for <0>{0}</0>. A vote can't be changed.": [
+    "Tu as voté pour <0>{0}</0>. Un vote ne peut pas être modifié.",
+    "Votaste por <0>{0}</0>. Un voto no se puede cambiar.",
+    "Вы проголосовали за <0>{0}</0>. Голос нельзя изменить.",
+    "你投给了 <0>{0}</0>。投票无法更改。"
+  ],
+  "{n, plural, one {# ban in all} other {# bans in all}}": [
+    "{n, plural, one {# bannissement au total} other {# bannissements au total}}",
+    "{n, plural, one {# veto en total} other {# vetos en total}}",
+    "{n, plural, one {# бан всего} few {# бана всего} many {# банов всего} other {# бана всего}}",
+    "{n, plural, other {共禁用 # 次}}"
+  ]
+}

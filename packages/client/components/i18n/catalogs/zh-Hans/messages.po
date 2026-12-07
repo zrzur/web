@@ -575,11 +575,6 @@ msgstr "还剩 {0} 天"
 #~ msgid "{0} designs · worn by {1}"
 #~ msgstr ""
 
-#. placeholder {0}: disputed()
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} disputed"
-msgstr "{0} 场有争议"
-
 #. placeholder {0}: name(held)
 #. placeholder {0}: name(id)
 #: src/interface/navigation/servers/railDrag.ts
@@ -1225,11 +1220,6 @@ msgstr "{0} 位用户"
 #: src/interface/admin/serverMore.tsx
 msgid "{0} uses"
 msgstr "已使用 {0} 次"
-
-#. placeholder {0}: labels.number(waiting())
-#: src/interface/tournaments/TournamentDetail.tsx
-msgid "{0} waiting"
-msgstr "{0} 个待处理"
 
 #. placeholder {0}: app.name
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
@@ -30883,11 +30873,6 @@ msgstr "单独显示成员"
 msgid "Show more"
 msgstr "显示更多"
 
-#. placeholder {0}: list().length - shown()
-#: src/interface/tournaments/Organiser.tsx
-msgid "Show more ({0} left)"
-msgstr "显示更多（还有 {0} 个）"
-
 #. placeholder {0}: members().length - shown()
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Show more ({0})"
@@ -33211,11 +33196,6 @@ msgstr "助教"
 #: src/interface/admin/ranksView.tsx
 msgid "Team"
 msgstr "团队"
-
-#. placeholder {0}: entry.team
-#: src/interface/tournaments/ProfileTournaments.tsx
-msgid "Team {0}"
-msgstr "队伍 {0}"
 
 #: src/interface/admin/sectionNames.ts
 msgid "Team and ranks"
@@ -38864,11 +38844,6 @@ msgctxt "tournament entry"
 msgid "Waiting for approval"
 msgstr "待批准"
 
-#. placeholder {0}: pendingEntries().length
-#: src/interface/tournaments/Organiser.tsx
-msgid "Waiting for approval ({0})"
-msgstr "待批准（{0}）"
-
 #: src/interface/admin/labels.ts
 msgid "Waiting for more information"
 msgstr "等待更多信息"
@@ -41275,11 +41250,6 @@ msgstr "你使用此地址登录，我们也用它发送账号安全通知。请
 msgid "You stopped {0}. It can't send you messages."
 msgstr "你已停止 {0}，它无法再给你发消息。"
 
-#. placeholder {0}: props.userName(mine())
-#: src/interface/tournaments/TournamentExtras.tsx
-msgid "You voted for {0}. You can change your vote until it closes."
-msgstr "你投给了 {0}。截止前可以更改投票。"
-
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: src/interface/designs/Wall.tsx
 msgid "You wear this"
@@ -42782,3 +42752,152 @@ msgstr "此服务器等级最多允许 {maxPlaces, plural, other {# 个名额}}�
 #: src/interface/tournaments/CommentaryRoom.tsx
 msgid "Zrzur is showing the voice only right now: too many people are watching."
 msgstr "观看人数过多，Zrzur 目前只提供语音。"
+
+#. placeholder {0}: disputed()
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# disputed match} other {# disputed matches}}"
+msgstr "{0, plural, other {# 场有争议的对局}}"
+
+#. placeholder {0}: waiting()
+#. placeholder {0}: waiting(value())
+#: src/interface/tournaments/PublicTournament.tsx
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "{0, plural, one {# waiting} other {# waiting}}"
+msgstr "{0, plural, other {# 个在等候}}"
+
+#. placeholder {0}: list().length - shown()
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
+msgstr "{0, plural, other {显示更多（还有 # 个）}}"
+
+#. placeholder {0}: pendingEntries().length
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0, plural, one {Waiting for approval (#)} other {Waiting for approval (#)}}"
+msgstr "{0, plural, other {待批准（#）}}"
+
+#. placeholder {0}: props.userName(swap[0])
+#. placeholder {1}: props.userName(swap[1])
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} came in for {1}"
+msgstr "{0} 替换了 {1}"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "{0} joined as a substitute"
+msgstr "{0} 作为替补加入"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "changed the commentary"
+msgstr "更改了解说设置"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Check-in opens in a moment."
+msgstr "签到即将开放。"
+
+#: components/i18n/errors.tsx
+msgid "Choose one or two commentators."
+msgstr "请选择一到两名解说员。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "closed the commentary room: today's on-air time is used up"
+msgstr "关闭了解说房间：今天的直播时间已用完"
+
+#: components/i18n/errors.tsx
+msgid "Commentators have to be members of this server."
+msgstr "解说员必须是此服务器的成员。"
+
+#: components/i18n/errors.tsx
+msgid "Give the team a name."
+msgstr "请给队伍起个名字。"
+
+#: src/interface/tournaments/Bracket.tsx
+msgid "Goes on to the knockout"
+msgstr "晋级淘汰赛"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "invited {0} as a substitute"
+msgstr "邀请 {0} 担任替补"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It opened late, so the start moved back to leave the whole check-in time."
+msgstr "签到开放得晚，开始时间已顺延，以保留完整的签到时间。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "It stopped repeating weekly: the server's level no longer includes it."
+msgstr "已停止每周重复：服务器等级不再包含此功能。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Made by the weekly repeat."
+msgstr "由每周重复自动创建。"
+
+#: src/interface/tournaments/MatchExtras.tsx
+msgid "Maps"
+msgstr "地图"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Neither side showed up."
+msgstr "双方均未到场。"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "opened the commentary room"
+msgstr "开启了解说房间"
+
+#: components/i18n/errors.tsx
+msgid "Pick a start time that hasn't passed and isn't too far ahead."
+msgstr "请选择一个尚未过去且不太遥远的开始时间。"
+
+#: components/i18n/errors.tsx
+msgid "Registration has to close after it opens and before the start."
+msgstr "报名截止时间必须晚于开放时间，并早于开始时间。"
+
+#. placeholder {0}: props.userName(user)
+#: src/interface/tournaments/Organiser.tsx
+msgid "removed the substitute {0}"
+msgstr "移除了替补 {0}"
+
+#: src/interface/tournaments/Organiser.tsx
+msgid "Show older entries"
+msgstr "显示更早的记录"
+
+#. placeholder {0}: entry.team
+#: src/interface/tournaments/ProfileTournaments.tsx
+msgid "Team <0>{0}</0>"
+msgstr "队伍 <0>{0}</0>"
+
+#: components/i18n/errors.tsx
+msgid "The captain can't leave the team. Withdraw the entry instead."
+msgstr "队长不能离开队伍，请改为撤回报名。"
+
+#: components/i18n/errors.tsx
+msgid "The team size can't change once people have registered."
+msgstr "已有人报名后，队伍人数不能再更改。"
+
+#: components/i18n/errors.tsx
+msgid "The waitlist is full."
+msgstr "候补名单已满。"
+
+#: components/i18n/errors.tsx
+msgid "This match already has a result."
+msgstr "这场对局已有结果。"
+
+#: components/i18n/errors.tsx
+msgid "This server's level allows fewer commentators."
+msgstr "此服务器的等级允许的解说员更少。"
+
+#: components/i18n/errors.tsx
+msgid "This tournament has no check-in."
+msgstr "此锦标赛没有签到。"
+
+#: components/i18n/errors.tsx
+msgid "Use a link that starts with https://."
+msgstr "请使用以 https:// 开头的链接。"
+
+#: components/i18n/errors.tsx
+msgid "You already voted. A vote can't be changed."
+msgstr "你已经投过票了，投票无法更改。"
+
+#. placeholder {0}: props.userName(mine())
+#: src/interface/tournaments/TournamentExtras.tsx
+msgid "You voted for <0>{0}</0>. A vote can't be changed."
+msgstr "你投给了 <0>{0}</0>。投票无法更改。"
