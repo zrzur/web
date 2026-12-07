@@ -801,7 +801,7 @@ msgstr "{0} لا تستجيب"
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "صار لدى {0} اشتراك زرزور بلس الآن. سيرى رسالتك في صفحة الاشتراكات."
+msgstr "صار لدى {0} اشتراك ريشة زرزور الآن. سيرى رسالتك في صفحة الاشتراكات."
 
 #. placeholder {0}: draft.options.length
 #. placeholder {1}: LIMITS.options
@@ -1194,12 +1194,12 @@ msgstr "لن يتمكن {0} من التفاعل مع السيرفر حتى ين�
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} من الريش · يتبقى {1} للمستوى {2}"
+msgstr "{0} من الأجنحة · يتبقى {1} للمستوى {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} من الريش · بلغ أعلى مستوى"
+msgstr "{0} من الأجنحة · بلغ أعلى مستوى"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1325,7 +1325,7 @@ msgstr "{count} أشهر"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} من الريش، {name}"
+msgstr "{count} أجنحة، {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
@@ -5622,7 +5622,7 @@ msgstr "رفع ملفات أكبر وبث أفضل، وتُبقي زرزور م�
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وريشة مجانية، مقابل {0} شهرياً."
+msgstr "ملفات أكبر، رسائل أطول، بث أوضح، وجناح مجاني، مقابل {0} شهرياً."
 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
@@ -11390,7 +11390,7 @@ msgstr "كل صفحة إعدادات عند فتحها."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "كل ريشة تُحسب في مستوى السيرفر. انقلها متى شئت، وهي تخرج معك إذا غادرت السيرفر."
+msgstr "كل جناح يُحسب في مستوى السيرفر. انقله متى شئت، وهو يخرج معك إذا غادرت السيرفر."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -12629,7 +12629,7 @@ msgstr "شارة ريشة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "بلس يأتي مع ريشة مجانية"
+msgstr "ريشة تأتي مع جناح مجاني"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
@@ -13533,7 +13533,7 @@ msgstr "من {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "ابتداءً من {0} من الريش"
+msgstr "ابتداءً من {0} من الأجنحة"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -13766,7 +13766,7 @@ msgstr "أحداث البوابة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "أهدوا ريشاً"
+msgstr "أهدوا أجنحة"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -13880,7 +13880,7 @@ msgstr "احصل على تطبيق سطح المكتب لأنظمة Windows وma
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "احصل على زرزور بلس"
+msgstr "احصل على ريشة زرزور"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -14003,7 +14003,7 @@ msgstr "منح رتبة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "أهدِ ريشة"
+msgstr "أهدِ جناحاً"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -14087,7 +14087,7 @@ msgstr "انقله إلى مالك آخر"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "إهداء ريشة"
+msgstr "إهداء جناح"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -14096,11 +14096,11 @@ msgstr "إهداء ريشة"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "أهدِ ريشاً"
+msgstr "أهدِ أجنحة"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "أهدِ ريشتك المجانية"
+msgstr "أهدِ جناحك المجاني"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15611,7 +15611,7 @@ msgstr "ضمّ صوتي"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "الريش المشمول"
+msgstr "الأجنحة المشمولة"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
@@ -18708,7 +18708,7 @@ msgstr "الأعضاء الموجودون"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "يمنح الأعضاء السيرفر ريشاً. المزيد من الريش يفتح مستويات أعلى ومزاياها للجميع."
+msgstr "يمنح الأعضاء السيرفر أجنحة. المزيد من الأجنحة يفتح مستويات أعلى ومزاياها للجميع."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -19498,7 +19498,7 @@ msgstr "نقل للأعلى"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "نقل الريشة"
+msgstr "نقل الجناح"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -21246,7 +21246,7 @@ msgstr "لا توجد خطافات بعد."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "لا يوجد ريش بعد"
+msgstr "لا توجد أجنحة بعد"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -22814,7 +22814,7 @@ msgstr "فتح إعدادات فئة"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "افتح قائمة السيرفر واختر «أهدِ ريشاً». كل ريشة بـ {0} شهرياً."
+msgstr "افتح قائمة السيرفر واختر «أهدِ أجنحة». كل جناح بـ {0} شهرياً."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -23248,7 +23248,7 @@ msgstr "أو اجعل قناة لديك غرفة تذاكر"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "أو بلّغ مستوى الريش {0} ({1} من الريش)"
+msgstr "أو بلّغ مستوى الأجنحة {0} ({1} من الأجنحة)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -25691,7 +25691,7 @@ msgstr "حدود المعدل"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "بلّغ المستوى {0} لفتحه ({1} من الريش)"
+msgstr "بلّغ المستوى {0} لفتحه ({1} من الأجنحة)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -26027,7 +26027,7 @@ msgstr "مسجَّل من سيرفر يعمل"
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "Recording needs Wings on this server."
-msgstr "يحتاج التسجيل إلى ريش في هذا السيرفر."
+msgstr "يحتاج التسجيل إلى أجنحة في هذا السيرفر."
 
 #. placeholder {0}: clock(left().recording_seconds_left)
 #. placeholder {1}: clock(left().recording_seconds_per_month)
@@ -33674,7 +33674,7 @@ msgstr "بلغ عدد الأصوات في لوحة الأصوات الحد ال�
 
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف ريشاً إلى السيرفر لمزيد من الأصوات."
+msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف أجنحة إلى السيرفر لمزيد من الأصوات."
 
 #: components/ui/components/features/voice/soundboard/SoundsUnavailable.tsx
 msgid "The sounds could not load. Close them and open them again."
@@ -34877,7 +34877,7 @@ msgstr "هذا السيرفر هو بالفعل السيرفر الرسمي لب
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الريش."
+msgstr "هذا السيرفر في المستوى {0} ولديه {1} من الأجنحة."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -34912,7 +34912,7 @@ msgstr "يحتفظ هذا السيرفر برابطه <0>{0}</0>، ويفتحه 
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "يحتاج هذا السيرفر إلى مستوى ريش أعلى للحصول على رابط مخصص."
+msgstr "يحتاج هذا السيرفر إلى مستوى أجنحة أعلى للحصول على رابط مخصص."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -38879,7 +38879,7 @@ msgstr "النوافذ التي تُفتح فوق التطبيق."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "ريشة، {name}"
+msgstr "جناح، {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
@@ -38890,12 +38890,12 @@ msgstr "ريش"
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "ريش"
+msgstr "أجنحة"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "ريش لـ {0}"
+msgstr "أجنحة لـ {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -38904,7 +38904,7 @@ msgstr "ريش لـ {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "مستوى الريش {0}"
+msgstr "أجنحة المستوى {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -38912,12 +38912,12 @@ msgstr "مستوى الريش {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "تجديد الريش، {name}"
+msgstr "تجديد الأجنحة، {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "الريش: {0}"
+msgstr "الأجنحة: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Winner's Cup"
@@ -39699,7 +39699,7 @@ msgstr "لك مقعد محفوظ. غيّر إجابتك متى شئت."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "وصلت إلى الحد الأقصى من الريش المسموح به للعضو الواحد."
+msgstr "وصلت إلى الحد الأقصى من الأجنحة المسموح بها للعضو الواحد."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -39739,7 +39739,7 @@ msgstr "لديك ثلاثة طلبات مفتوحة. أكمل أحدها أو ا
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "لديك زرزور بلس"
+msgstr "لديك ريشة زرزور"
 
 #: src/interface/Friends.tsx
 msgid "You haven't blocked anyone"
@@ -40098,7 +40098,7 @@ msgstr "أرسلت طلبات صداقة كثيرة جدًا، الحد الأق
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "{max, plural, one {استخدمت كل ريشك. يمكنك منح ريشة واحدة فقط.} two {استخدمت كل ريشك. يمكنك منح ريشتين كحد أقصى.} few {استخدمت كل ريشك. يمكنك منح حتى # ريشات.} many {استخدمت كل ريشك. يمكنك منح حتى # ريشة.} other {استخدمت كل ريشك. يمكنك منح حتى # ريشة.}}"
+msgstr "{max, plural, one {استخدمت كل أجنحتك. يمكنك منح جناح واحد فقط.} two {استخدمت كل أجنحتك. يمكنك منح جناحين كحد أقصى.} few {استخدمت كل أجنحتك. يمكنك منح حتى # أجنحة.} many {استخدمت كل أجنحتك. يمكنك منح حتى # جناحًا.} other {استخدمت كل أجنحتك. يمكنك منح حتى # جناح.}}"
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -40974,16 +40974,16 @@ msgstr "يرسم زرزور شريط عنوانه بدل شريط النظام. 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "زرزور بلس"
+msgstr "ريشة زرزور"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "زرزور بلس، شهرياً"
+msgstr "ريشة زرزور، شهرياً"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "زرزور بلس، تجديد شهري"
+msgstr "ريشة زرزور، تجديد شهري"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."
@@ -41937,7 +41937,7 @@ msgstr "لوحات بنفسجية عميقة مع أزرار بلون الخزا
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Nebula"
-msgstr "سديم"
+msgstr "السديم"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep space indigo with orchid actions and icy blue highlights."
@@ -41945,7 +41945,7 @@ msgstr "نيلي الفضاء العميق مع أزرار بلون الأورك
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Royal Navy"
-msgstr "كحلي ملكي"
+msgstr "الكحلي الملكي"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark navy panels with bright blue actions and gold highlights."
@@ -41961,7 +41961,7 @@ msgstr "أزرق مخضر بلون البحر الداكن مع أزرار في�
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Emerald Night"
-msgstr "ليلة زمردية"
+msgstr "ليلة الزمرد"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Night green panels with emerald actions and gold highlights."
@@ -41969,7 +41969,7 @@ msgstr "لوحات خضراء ليلية مع أزرار زمردية وإبرا
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Crimson Eclipse"
-msgstr "كسوف قرمزي"
+msgstr "الكسوف القرمزي"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark wine panels with crimson actions and amber highlights."
@@ -41977,7 +41977,7 @@ msgstr "لوحات بلون النبيذ الداكن مع أزرار قرمزي
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Amber Noir"
-msgstr "كهرمان داكن"
+msgstr "العنبر الداكن"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
@@ -42315,3 +42315,623 @@ msgstr "{count} أعضاء"
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
 msgstr "العدّ من بين أول {0} عضو فقط."
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: labels.number(limits().members)
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1} members"
+msgstr "{0} من {1} أعضاء"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{by} invited you to the team {name}."
+msgstr "دعاك {by} إلى الفريق {name}."
+
+#. placeholder {0}: request.reason
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application: {0}"
+msgstr "رفض {name} طلب انضمامك: {0}"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application."
+msgstr "رفض {name} طلب انضمامك."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A person can be in up to {0} teams."
+msgstr "يمكن للشخص أن يكون في {0} فرق كحد أقصى."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A question has at most 100 characters."
+msgstr "السؤال 100 حرف كحد أقصى."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still or animated picture."
+msgstr "صورة ثابتة أو متحركة."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still picture."
+msgstr "صورة ثابتة."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "الوسم من 2 إلى 4 أحرف (A–Z أو عربية) أو أرقام."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "a team"
+msgstr "فريق"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A team"
+msgstr "فريق"
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team lists at most 5 games."
+msgstr "يذكر الفريق 5 ألعاب كحد أقصى."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team name has 2 to 32 characters."
+msgstr "اسم الفريق من 2 إلى 32 حرفًا."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "About the team"
+msgstr "عن الفريق"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Accepted"
+msgstr "مقبول"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Add a game"
+msgstr "أضف لعبة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "All regions"
+msgstr "كل المناطق"
+
+#: components/i18n/errors.tsx
+msgid "Another team already has this name or tag."
+msgstr "يستخدم فريق آخر هذا الاسم أو الوسم."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any language"
+msgstr "أي لغة"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any region"
+msgstr "أي منطقة"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Application sent"
+msgstr "أُرسل الطلب"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Applications sent"
+msgstr "الطلبات المرسلة"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Apply to {0}"
+msgstr "قدّم طلبًا للانضمام إلى {0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Apply to join"
+msgstr "اطلب الانضمام"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "اللافتة ولون الوسم مع ريشة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Beside your name:"
+msgstr "بجانب اسمك:"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Captain"
+msgstr "القائد"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Champion"
+msgstr "البطل"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "نائب القائد"
+
+#. placeholder {0}: labels.number(coCaptains())
+#. placeholder {1}: labels.number(props.limits.cocaptains)
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Co-captains: {0} of {1}."
+msgstr "نواب القائد: {0} من {1}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create a team"
+msgstr "أنشئ فريقًا"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create team"
+msgstr "إنشاء الفريق"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Default colour"
+msgstr "اللون الافتراضي"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband"
+msgstr "حلّ الفريق"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband the team"
+msgstr "حلّ الفريق"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "لا تُظهر وسمًا"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "مثلًا: EA SPORTS FC أو Valorant أو الشطرنج"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "مثلًا: نلعب مساء أيام الأسبوع ونحتاج إلى حارس مرمى."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Edit team"
+msgstr "تعديل الفريق"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Egypt"
+msgstr "مصر"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Filter teams"
+msgstr "تصفية الفرق"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Find a team"
+msgstr "ابحث عن فريق"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Founded"
+msgstr "تاريخ التأسيس"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Gulf"
+msgstr "الخليج"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invite players"
+msgstr "ادعُ لاعبين"
+
+#. placeholder {0}: nameOf(by())
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Invited by <0>{0}</0>"
+msgstr "دعاك <0>{0}</0>"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invites sent"
+msgstr "الدعوات المرسلة"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Invites, applications, and creating a team."
+msgstr "الدعوات وطلبات الانضمام وإنشاء فريق."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "انضم إلى فريق أو أنشئ فريقًا لإظهار وسمه."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Leave team"
+msgstr "مغادرة الفريق"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Levant"
+msgstr "بلاد الشام"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "المغرب العربي"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Make captain"
+msgstr "اجعله القائد"
+
+#: components/i18n/errors.tsx
+msgid "Make someone else captain before you leave."
+msgstr "اجعل شخصًا آخر القائد قبل أن تغادر."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches lost"
+msgstr "المباريات الخاسرة"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches won"
+msgstr "المباريات الرابحة"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Member"
+msgstr "عضو"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Message (optional)"
+msgstr "رسالة (اختياري)"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "My teams"
+msgstr "فرقي"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Name and tag"
+msgstr "الاسم والوسم"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No applications are waiting."
+msgstr "لا توجد طلبات انضمام بانتظار الرد."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No members yet."
+msgstr "لا يوجد أعضاء بعد."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "لم يُعثر على أحد. لا يظهر هنا إلا من تشاركه سيرفرًا أو محادثة."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No tag beside your name."
+msgstr "لا وسم بجانب اسمك."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team is recruiting right now."
+msgstr "لا يوجد فريق يبحث عن لاعبين حاليًا."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team matches these filters."
+msgstr "لا يوجد فريق يطابق هذه المرشحات."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No trophies yet."
+msgstr "لا توجد ألقاب بعد."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Note for players (optional)"
+msgstr "ملاحظة للاعبين (اختياري)"
+
+#: components/i18n/errors.tsx
+msgid "Only the captain can do this."
+msgstr "لا يستطيع ذلك إلا القائد."
+
+#: components/i18n/errors.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "لا يستطيع ذلك إلا القائد أو نائبه."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Open for applications"
+msgstr "مفتوح لطلبات الانضمام"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Open team"
+msgstr "افتح الفريق"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Place {value}"
+msgstr "المركز {value}"
+
+#: components/app/interface/teams/parts.tsx
+msgid "Press again to confirm"
+msgstr "اضغط مرة أخرى للتأكيد"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "اضغط مرة أخرى ليصبح {0} القائد"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Recruiting"
+msgstr "يبحث عن لاعبين"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Recruiting now"
+msgstr "تبحث عن لاعبين الآن"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Refused"
+msgstr "مرفوض"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "المنطقة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove {name}"
+msgstr "إزالة {name}"
+
+#. placeholder {0}: index + 1
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove question {0}"
+msgstr "إزالة السؤال {0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Report team"
+msgstr "الإبلاغ عن الفريق"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Role of {0}"
+msgstr "دور {0}"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Runner-up"
+msgstr "الوصيف"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Say who you are and what you play."
+msgstr "عرّف بنفسك وبما تلعبه."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Search your friends and people you know"
+msgstr "ابحث في أصدقائك ومن تعرفهم"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "إظهار الوسم"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag"
+msgstr "الوسم"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag colour"
+msgstr "لون الوسم"
+
+#. placeholder {0}: team()!.name
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team {0}"
+msgstr "الفريق {0}"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team banner"
+msgstr "لافتة الفريق"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team chat"
+msgstr "محادثة الفريق"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Team invite"
+msgstr "دعوة إلى فريق"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team name"
+msgstr "اسم الفريق"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "وسم الفريق"
+
+#. placeholder {0}: team()!.tag
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "وسم الفريق {0}"
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+#: src/interface/Discover.tsx
+msgid "Teams"
+msgstr "الفرق"
+
+#: components/i18n/errors.tsx
+msgid "Teams are off at the moment."
+msgstr "الفرق متوقفة حاليًا."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "فرق تبحث عن لاعبين. افتح أحدها لتقديم طلب."
+
+#: components/app/interface/teams/labels.tsx
+msgid "The description is too long."
+msgstr "الوصف طويل جدًا."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "وسم أحد فرقك بجانب اسمك في المحادثات وقوائم الأعضاء وملفك الشخصي."
+
+#: components/i18n/errors.tsx
+msgid "The team chat couldn't be changed."
+msgstr "تعذّر تغيير محادثة الفريق."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team is full."
+msgstr "الفريق مكتمل."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "يظهر الفريق في «تبحث عن لاعبين الآن» في «اكتشف»، ويمكن للاعبين التقديم من صفحته."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "سيُحذف الفريق ووسمه وسجله لدى الجميع. لا يمكن التراجع عن ذلك."
+
+#: components/i18n/errors.tsx
+msgid "There are too many of these."
+msgstr "العدد كبير جدًا."
+
+#: components/i18n/errors.tsx
+msgid "There's already a request waiting."
+msgstr "هناك طلب بانتظار الرد بالفعل."
+
+#: components/i18n/errors.tsx
+msgid "This can't be done right now."
+msgstr "لا يمكن فعل ذلك حاليًا."
+
+#: components/i18n/errors.tsx
+msgid "This has characters a team can't use."
+msgstr "يحتوي على أحرف لا يمكن للفريق استخدامها."
+
+#: components/i18n/errors.tsx
+msgid "This is too long or too short."
+msgstr "هذا طويل جدًا أو قصير جدًا."
+
+#: components/i18n/errors.tsx
+msgid "This name or tag can't be used. Choose another one."
+msgstr "لا يمكن استخدام هذا الاسم أو الوسم. اختر غيره."
+
+#: components/i18n/errors.tsx
+msgid "This needs the captain's Feather."
+msgstr "يتطلب هذا اشتراك القائد في ريشة."
+
+#: components/i18n/errors.tsx
+msgid "This person isn't in the team."
+msgstr "هذا الشخص ليس في الفريق."
+
+#: components/i18n/errors.tsx
+msgid "This request has expired."
+msgstr "انتهت صلاحية هذا الطلب."
+
+#: components/i18n/errors.tsx
+msgid "This request was already answered."
+msgstr "تم الرد على هذا الطلب بالفعل."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "This team is full: it has {0} members."
+msgstr "هذا الفريق مكتمل: فيه {0} أعضاء."
+
+#: components/i18n/errors.tsx
+msgid "This team is full."
+msgstr "هذا الفريق مكتمل."
+
+#: components/i18n/errors.tsx
+msgid "This team isn't looking for players right now."
+msgstr "هذا الفريق لا يبحث عن لاعبين حاليًا."
+
+#: components/i18n/errors.tsx
+msgid "This team said no recently. Try again later."
+msgstr "رفض هذا الفريق طلبك مؤخرًا. حاول مرة أخرى لاحقًا."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournament wins"
+msgstr "البطولات المحرزة"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournaments"
+msgstr "البطولات"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Type the team's name to confirm"
+msgstr "اكتب اسم الفريق للتأكيد"
+
+#: components/i18n/errors.tsx
+msgid "Type the team's name to confirm."
+msgstr "اكتب اسم الفريق للتأكيد."
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} games."
+msgstr "حتى {0} ألعاب."
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "حتى {0} أعضاء و{1} نواب للقائد مع ريشة"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "حتى {0} أسئلة مع ريشة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload banner"
+msgstr "رفع لافتة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload logo"
+msgstr "رفع شعار"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invite"
+msgstr "عرض الدعوة"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invites"
+msgstr "عرض الدعوات"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "بانتظار الرد"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "ماذا تلعبون، ومتى تلعبون، وما الذي تبحثون عنه."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "ستصبح القائد. يمكن للشخص أن يكون في {0} فرق كحد أقصى."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "You can be in up to {0} teams."
+msgstr "يمكنك أن تكون في {0} فرق كحد أقصى."
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You have {0} team invites."
+msgstr "لديك {0} دعوات إلى فرق."
+
+#: components/i18n/errors.tsx
+msgid "You're already in this team."
+msgstr "أنت في هذا الفريق بالفعل."
+
+#: components/i18n/errors.tsx
+msgid "You're in as many teams as you can be."
+msgstr "أنت في العدد الأقصى من الفرق."
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "لست في أي فريق بعد. أنشئ فريقًا أو ابحث عن فريق يبحث عن لاعبين."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You're now in the team {name}."
+msgstr "أصبحت الآن في الفريق {name}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "فرقك"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "السجل"
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "الفرق غير متاحة هنا."

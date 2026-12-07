@@ -1,0 +1,803 @@
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
+
+import { Trans, useLingui } from "@lingui/solid/macro";
+import { styled } from "styled-system/jsx";
+
+import { useClient } from "@revolt/client";
+import { plusActive } from "@revolt/client/billing";
+import {
+  type Team,
+  type TeamMember,
+  type TeamRequest,
+  TEAM_LIMITS,
+  canRecruit,
+  sortMembers,
+  teamApi,
+  teamFileUrl,
+  teamLimits,
+} from "@revolt/client/teams";
+import { onTeamEvent, setShownTeamOf } from "@revolt/client/teamTags";
+import { useModals } from "@revolt/modal";
+import { useNavigate } from "@revolt/routing";
+import { Avatar, Button, Header, TextField } from "@revolt/ui";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { useTeamLabels } from "./labels";
+import {
+  Actions,
+  BackLink,
+  Body,
+  Box,
+  BoxHead,
+  Chip,
+  ConfirmButton,
+  Empty,
+  Facts,
+  Loading,
+  Note,
+  Page,
+  PeopleList,
+  PersonRow,
+  Tabs,
+  TeamLogo,
+  TeamProblem,
+  Title,
+} from "./parts";
+import { nameOf, personOf } from "./people";
+import { TeamManage } from "./TeamManage";
+
+export type TeamTab = "overview" | "manage";
+
+/**
+ * A team's page (proposal 0008): logo, banner, name, tag, description,
+ * games, region, members with their roles, record and trophies, and the
+ * way in (accept an invite, or apply). Captains and co-captains also get
+ * the Manage tab (TeamManage).
+ */
+export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
+  const { t } = useLingui();
+  const client = useClient();
+  const navigate = useNavigate();
+  const { openModal } = useModals();
+  const labels = useTeamLabels();
+  const api = () => teamApi(client());
+  const me = () => client().user?.id ?? "";
+
+  const [team, setTeam] = createSignal<Team>();
+  const [members, setMembers] = createSignal<TeamMember[]>([]);
+  const [mine, setMine] = createSignal<TeamRequest[]>([]);
+  const [failed, setFailed] = createSignal<unknown>();
+  const [error, setError] = createSignal<unknown>();
+  const [busy, setBusy] = createSignal(false);
+  const [applying, setApplying] = createSignal(false);
+
+  let latest = 0;
+  async function load() {
+    const ask = ++latest;
+    const id = props.teamId;
+    try {
+      const [read, people, requests] = await Promise.all([
+        api().get(id),
+        api().members(id),
+        api()
+          .myRequests()
+          .catch(() => [] as TeamRequest[]),
+      ]);
+      if (ask !== latest) return;
+      setTeam(read);
+      setMembers(people);
+      setMine(
+        requests.filter(
+          (request) => request.team === id && request.status === "Pending",
+        ),
+      );
+      setFailed(undefined);
+    } catch (err) {
+      if (ask === latest) setFailed(err);
+    }
+  }
+  createEffect(
+    on(
+      () => props.teamId,
+      () => void load(),
+    ),
+  );
+
+  // live: the team, its roster and the requests about it
+  const stop = onTeamEvent((event) => {
+    if (event.kind === "delete" && event.team === props.teamId) {
+      setTeam(undefined);
+      setFailed({ type: "NotFound" });
+      return;
+    }
+    if (event.kind === "team" && event.team === props.teamId) {
+      if (event.object) setTeam(event.object);
+      else void load();
+      return;
+    }
+    if (
+      (event.kind === "member" && event.team === props.teamId) ||
+      (event.kind === "request" &&
+        (!event.request || event.request.team === props.teamId))
+    )
+      void load();
+  });
+  onCleanup(stop);
+
+  const myRole = createMemo(
+    () => members().find((member) => member._id.user === me())?.role,
+  );
+  const isCaptain = () => myRole() === "Captain";
+  const recruiter = () => canRecruit(myRole());
+  const limits = () =>
+    teamLimits(team(), isCaptain() ? plusActive() : undefined);
+  const invite = () => mine().find((request) => request.kind === "Invite");
+  const application = () =>
+    mine().find((request) => request.kind === "Application");
+  const tab = (): TeamTab =>
+    props.tab === "manage" && recruiter() ? "manage" : "overview";
+
+  const logo = () =>
+    teamFileUrl(
+      client().configuration?.features.autumn.url,
+      team()?.logo,
+      "icons",
+    );
+  // the banner is a paid look: it pauses while the captain has no Plus
+  const banner = () =>
+    limits().banner
+      ? teamFileUrl(
+          client().configuration?.features.autumn.url,
+          team()?.banner,
+          "banners",
+        )
+      : undefined;
+  const shownTeam = () =>
+    team() && {
+      ...team()!,
+      tag_colour: limits().tag_colour ? team()!.tag_colour : undefined,
+    };
+
+  const run = async (action: () => Promise<unknown>) => {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await action();
+      await load();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const base = () => `/team/${props.teamId}`;
+
+  return (
+    <Page data-testid="team-page">
+      <Header placement="primary">
+        <Title>
+          <BackLink
+            href="/teams"
+            aria-label={t`My teams`}
+            onClick={(event) => {
+              event.preventDefault();
+              navigate("/teams");
+            }}
+          >
+            <Icon name="arrow-left" size={20} />
+          </BackLink>
+          <Icon name="users-three" size={20} />
+          <h1 dir="auto">{team()?.name ?? t`Team`}</h1>
+        </Title>
+      </Header>
+      <Body>
+        <Switch>
+          <Match when={failed()}>
+            <TeamProblem error={failed()} />
+          </Match>
+          <Match when={!team()}>
+            <Loading />
+          </Match>
+          <Match when={team()}>
+            <Box data-testid="team-head">
+              <Show when={banner()}>
+                <Banner
+                  style={{ "background-image": `url("${banner()}")` }}
+                  role="img"
+                  aria-label={t`Team banner`}
+                  data-testid="team-banner"
+                />
+              </Show>
+              <Identity>
+                <TeamLogo url={logo()} name={team()!.name} size={64} />
+                <div>
+                  <NameLine>
+                    <h2 dir="auto" data-testid="team-name">
+                      {team()!.name}
+                    </h2>
+                    <TeamTag team={shownTeam()} inert />
+                  </NameLine>
+                  <Actions>
+                    <Show when={team()!.region}>
+                      <Chip>
+                        <Icon name="globe" size={14} />
+                        {labels.region(team()!.region)}
+                      </Chip>
+                    </Show>
+                    <Chip data-testid="team-member-count">
+                      <Icon name="users" size={14} />
+                      <Trans>
+                        {labels.number(members().length)} of{" "}
+                        {labels.number(limits().members)} members
+                      </Trans>
+                    </Chip>
+                    <Show when={team()!.recruiting.open}>
+                      <Chip data-tone="open" data-testid="team-recruiting">
+                        <Icon name="megaphone" size={14} />
+                        <Trans>Recruiting</Trans>
+                      </Chip>
+                    </Show>
+                  </Actions>
+                </div>
+              </Identity>
+
+              <Actions data-testid="team-actions">
+                <Switch>
+                  <Match when={invite()}>
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      isDisabled={busy()}
+                      data-testid="team-join"
+                      onPress={() =>
+                        run(() => api().acceptInvite(invite()!._id))
+                      }
+                    >
+                      <Trans>Join</Trans>
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="tonal"
+                      isDisabled={busy()}
+                      data-testid="team-decline"
+                      onPress={() => run(() => api().decline(invite()!._id))}
+                    >
+                      <Trans>Decline</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={application()}>
+                    <Chip data-testid="team-applied">
+                      <Icon name="clock" size={14} />
+                      <Trans>Application sent</Trans>
+                    </Chip>
+                    <Button
+                      size="sm"
+                      variant="tonal"
+                      isDisabled={busy()}
+                      data-testid="team-withdraw"
+                      onPress={() =>
+                        run(() => api().withdraw(application()!._id))
+                      }
+                    >
+                      <Trans>Withdraw</Trans>
+                    </Button>
+                  </Match>
+                  <Match when={!myRole() && team()!.recruiting.open}>
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      isDisabled={busy() || applying()}
+                      data-testid="team-apply"
+                      onPress={() => setApplying(true)}
+                    >
+                      <Trans>Apply to join</Trans>
+                    </Button>
+                  </Match>
+                </Switch>
+                <Show when={myRole()}>
+                  <Chip data-testid="team-my-role">
+                    {labels.role(myRole()!)}
+                  </Chip>
+                </Show>
+                <Show when={isCaptain()}>
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    data-testid="team-edit"
+                    onPress={() => navigate(`${base()}/edit`)}
+                  >
+                    <Icon name="pencil-simple" size={16} />
+                    <Trans>Edit team</Trans>
+                  </Button>
+                </Show>
+                <Show when={myRole() && team()!.chat}>
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    data-testid="team-chat"
+                    onPress={() => navigate(`/channel/${team()!.chat}`)}
+                  >
+                    <Icon name="chat-circle" size={16} />
+                    <Trans>Team chat</Trans>
+                  </Button>
+                </Show>
+                <Show when={!myRole()}>
+                  <Button
+                    size="sm"
+                    variant="text"
+                    data-testid="team-report"
+                    onPress={() =>
+                      openModal({
+                        type: "report_content",
+                        client: client(),
+                        target: {
+                          kind: "Team" as never,
+                          id: team()!._id,
+                          label: team()!.name,
+                        } as never,
+                      })
+                    }
+                  >
+                    <Trans>Report team</Trans>
+                  </Button>
+                </Show>
+                <Show when={myRole() && !isCaptain()}>
+                  <ConfirmButton
+                    testId="team-leave"
+                    disabled={busy()}
+                    onConfirm={() =>
+                      run(async () => {
+                        await api().remove(props.teamId, me());
+                        if (client().user)
+                          setShownTeamOf(client().user!.id, null);
+                      })
+                    }
+                  >
+                    <Trans>Leave team</Trans>
+                  </ConfirmButton>
+                </Show>
+              </Actions>
+              <Show when={error()}>
+                <TeamProblem error={error()} />
+              </Show>
+            </Box>
+
+            <Show when={applying()}>
+              <ApplyForm
+                team={team()!}
+                onCancel={() => setApplying(false)}
+                onSent={() => {
+                  setApplying(false);
+                  void load();
+                }}
+              />
+            </Show>
+
+            <Show when={recruiter()}>
+              <Tabs role="tablist" aria-label={t`Team`}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab() === "overview"}
+                  data-testid="team-tab-overview"
+                  onClick={() => navigate(base())}
+                >
+                  <Trans>Overview</Trans>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab() === "manage"}
+                  data-testid="team-tab-manage"
+                  onClick={() => navigate(`${base()}/manage`)}
+                >
+                  <Trans>Manage</Trans>
+                </button>
+              </Tabs>
+            </Show>
+
+            <Switch>
+              <Match when={tab() === "manage"}>
+                <TeamManage
+                  team={team()!}
+                  members={members()}
+                  myRole={myRole()!}
+                  limits={limits()}
+                  onChanged={load}
+                />
+              </Match>
+              <Match when>
+                <TeamOverview team={team()!} members={members()} />
+              </Match>
+            </Switch>
+          </Match>
+        </Switch>
+      </Body>
+    </Page>
+  );
+}
+
+/** About, record, trophies and the roster: what everyone sees */
+function TeamOverview(props: { team: Team; members: TeamMember[] }) {
+  const { t, i18n } = useLingui();
+  const client = useClient();
+  const { openModal } = useModals();
+  const labels = useTeamLabels();
+
+  const founded = () => {
+    const at = props.team.created_at;
+    if (at === undefined) return undefined;
+    const date = new Date(typeof at === "number" ? at : Date.parse(at));
+    return Number.isNaN(date.getTime())
+      ? undefined
+      : new Intl.DateTimeFormat(i18n().locale, { dateStyle: "medium" }).format(
+          date,
+        );
+  };
+
+  return (
+    <>
+      <Box data-testid="team-about">
+        <h2>
+          <Trans>About</Trans>
+        </h2>
+        <Show
+          when={props.team.description}
+          fallback={
+            <Note>
+              <Trans>No description yet.</Trans>
+            </Note>
+          }
+        >
+          <About dir="auto" data-testid="team-description">
+            {props.team.description}
+          </About>
+        </Show>
+        <Facts>
+          <Show when={props.team.games.length}>
+            <div>
+              <dt>
+                <Trans>Games</Trans>
+              </dt>
+              <dd dir="auto" data-testid="team-games">
+                {props.team.games.join(" · ")}
+              </dd>
+            </div>
+          </Show>
+          <Show when={props.team.region}>
+            <div>
+              <dt>
+                <Trans>Region</Trans>
+              </dt>
+              <dd>{labels.region(props.team.region)}</dd>
+            </div>
+          </Show>
+          <Show when={props.team.languages.length}>
+            <div>
+              <dt>
+                <Trans>Languages</Trans>
+              </dt>
+              <dd data-testid="team-languages">
+                {props.team.languages.map(labels.language).join(" · ")}
+              </dd>
+            </div>
+          </Show>
+          <Show when={founded()}>
+            <div>
+              <dt>
+                <Trans>Founded</Trans>
+              </dt>
+              <dd>{founded()}</dd>
+            </div>
+          </Show>
+        </Facts>
+        <Show when={props.team.recruiting.open && props.team.recruiting.note}>
+          <Note dir="auto" data-testid="team-recruiting-note">
+            <Icon name="megaphone" size={14} /> {props.team.recruiting.note}
+          </Note>
+        </Show>
+      </Box>
+
+      <Box data-testid="team-record">
+        <h2>{t({ message: "Record", context: "team record" })}</h2>
+        <Facts>
+          <div>
+            <dt>
+              <Trans>Tournaments</Trans>
+            </dt>
+            <dd data-testid="team-record-tournaments">
+              {labels.number(props.team.record.tournaments)}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Trans>Tournament wins</Trans>
+            </dt>
+            <dd data-testid="team-record-wins">
+              {labels.number(props.team.record.wins)}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Trans>Matches won</Trans>
+            </dt>
+            <dd>{labels.number(props.team.record.matches_won)}</dd>
+          </div>
+          <div>
+            <dt>
+              <Trans>Matches lost</Trans>
+            </dt>
+            <dd>{labels.number(props.team.record.matches_lost)}</dd>
+          </div>
+        </Facts>
+        <Show
+          when={props.team.trophies.length}
+          fallback={
+            <Note>
+              <Trans>No trophies yet.</Trans>
+            </Note>
+          }
+        >
+          <PeopleList data-testid="team-trophies">
+            <For each={props.team.trophies}>
+              {(trophy) => (
+                <PersonRow>
+                  <TrophyMark data-place={trophy.placed}>
+                    <Icon name="medal" size={20} />
+                  </TrophyMark>
+                  <div data-who>
+                    <span data-name dir="auto">
+                      {trophy.tournament_name || t`Tournament`}
+                    </span>
+                    <span data-sub>
+                      {labels.placed(trophy.placed)}
+                      <Show when={trophy.server_name}>
+                        {" · "}
+                        <bdi>{trophy.server_name}</bdi>
+                      </Show>
+                      <Show when={labels.date(trophy.at)}>
+                        {" · "}
+                        {labels.date(trophy.at)}
+                      </Show>
+                    </span>
+                  </div>
+                </PersonRow>
+              )}
+            </For>
+          </PeopleList>
+        </Show>
+      </Box>
+
+      <Box data-testid="team-members">
+        <h2>
+          <Trans>Members</Trans>
+        </h2>
+        <Show
+          when={props.members.length}
+          fallback={<Empty>{t`No members yet.`}</Empty>}
+        >
+          <PeopleList>
+            <For each={sortMembers(props.members)}>
+              {(member) => {
+                const user = () => personOf(client(), member._id.user);
+                return (
+                  <PersonRow data-member={member._id.user}>
+                    <Avatar
+                      size={32}
+                      src={user()?.avatarURL}
+                      fallback={nameOf(user())}
+                    />
+                    <div data-who>
+                      <PersonButton
+                        type="button"
+                        data-name
+                        dir="auto"
+                        disabled={!user()}
+                        onClick={() =>
+                          user() &&
+                          openModal({ type: "user_profile", user: user()! })
+                        }
+                      >
+                        {nameOf(user())}
+                      </PersonButton>
+                    </div>
+                    <Chip data-role={member.role}>
+                      <Show when={member.role === "Captain"}>
+                        <Icon name="crown" size={14} />
+                      </Show>
+                      {labels.role(member.role)}
+                    </Chip>
+                  </PersonRow>
+                );
+              }}
+            </For>
+          </PeopleList>
+        </Show>
+      </Box>
+    </>
+  );
+}
+
+/** A short message and the team's questions; the captain decides */
+function ApplyForm(props: {
+  team: Team;
+  onCancel: () => void;
+  onSent: () => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const [message, setMessage] = createSignal("");
+  const [answers, setAnswers] = createSignal<string[]>(
+    props.team.recruiting.questions.map(() => ""),
+  );
+  const [busy, setBusy] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+
+  async function send() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await teamApi(client()).apply(props.team._id, {
+        message: message().trim() || undefined,
+        answers: answers().map((answer) => answer.trim()),
+      });
+      props.onSent();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Box data-testid="team-apply-form">
+      <BoxHead>
+        <h2>
+          <Trans>Apply to {props.team.name}</Trans>
+        </h2>
+      </BoxHead>
+      <TextField
+        label={t`Message (optional)`}
+        value={message()}
+        maxlength={TEAM_LIMITS.message}
+        counter
+        autosize
+        min-rows={2}
+        max-rows={6}
+        placeholder={t`Say who you are and what you play.`}
+        onInput={(event) => setMessage(event.currentTarget.value)}
+        data-testid="team-apply-message"
+      />
+      <For each={props.team.recruiting.questions}>
+        {(question, index) => (
+          <TextField
+            label={question}
+            value={answers()[index()]}
+            maxlength={TEAM_LIMITS.answer}
+            counter
+            required
+            onInput={(event) => {
+              const next = [...answers()];
+              next[index()] = event.currentTarget.value;
+              setAnswers(next);
+            }}
+            data-testid="team-apply-answer"
+          />
+        )}
+      </For>
+      <Show when={error()}>
+        <TeamProblem error={error()} />
+      </Show>
+      <Actions>
+        <Button
+          size="sm"
+          variant="filled"
+          isDisabled={busy() || answers().some((answer) => !answer.trim())}
+          data-testid="team-apply-send"
+          onPress={() => void send()}
+        >
+          <Trans>Send application</Trans>
+        </Button>
+        <Button size="sm" variant="text" onPress={props.onCancel}>
+          <Trans>Cancel</Trans>
+        </Button>
+      </Actions>
+    </Box>
+  );
+}
+
+const Banner = styled("div", {
+  base: {
+    height: "120px",
+    marginBlockStart: "-4px",
+    borderRadius: "var(--z-radius-md, 10px)",
+    backgroundColor: "var(--z-bg-input)",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    _phone: { height: "88px" },
+  },
+});
+
+const Identity = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
+    minWidth: 0,
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "8px",
+      minWidth: 0,
+    },
+  },
+});
+
+const NameLine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    minWidth: 0,
+    "& h2": {
+      margin: 0,
+      minWidth: 0,
+      fontSize: "20px",
+      fontWeight: 700,
+      lineHeight: "28px",
+      overflowWrap: "anywhere",
+    },
+  },
+});
+
+const About = styled("p", {
+  base: {
+    margin: 0,
+    fontSize: "14px",
+    lineHeight: "22px",
+    whiteSpace: "pre-wrap",
+    overflowWrap: "anywhere",
+    color: "var(--z-fg-primary)",
+  },
+});
+
+const PersonButton = styled("button", {
+  base: {
+    padding: 0,
+    border: 0,
+    background: "none",
+    font: "inherit",
+    textAlign: "start",
+    cursor: "pointer",
+    borderRadius: "4px",
+    _hover: { textDecoration: "underline" },
+    _focusVisible: { outline: "2px solid var(--z-focus)" },
+    _disabled: { cursor: "default", textDecoration: "none" },
+  },
+});
+
+const TrophyMark = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flex: "none",
+    width: "32px",
+    height: "32px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    background: "var(--z-bg-input)",
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "&[data-place='1']": { "--z-icon-color": "var(--z-warning)" },
+  },
+});

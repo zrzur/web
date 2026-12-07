@@ -629,6 +629,77 @@ export function useError() {
         if (voice.type === "VoiceNotAgreed")
           return t`Someone in it did not agree to be recorded. Nothing was saved.`;
       }
+
+      // teams (proposal 0008): not in the SDK's error list yet
+      {
+        const team = err as unknown as {
+          type: string;
+          max?: number;
+          reason?: string;
+          field?: string;
+          role?: string;
+        };
+        switch (team.type) {
+          case "PlusRequired":
+            return t`This needs the captain's Feather.`;
+          case "TeamsDisabled":
+            return t`Teams are off at the moment.`;
+          case "TeamNameTaken":
+            return t`Another team already has this name or tag.`;
+          case "TooManyTeams":
+            return team.max
+              ? t`You can be in up to ${team.max} teams.`
+              : t`You're in as many teams as you can be.`;
+          case "TeamFull":
+            return team.max
+              ? t`This team is full: it has ${team.max} members.`
+              : t`This team is full.`;
+          case "TeamRoleRequired":
+            return team.role === "Captain"
+              ? t`Only the captain can do this.`
+              : t`Only the captain or a co-captain can do this.`;
+          case "TeamInvalid":
+            switch (team.reason) {
+              case "filtered":
+              case "reserved":
+                return t`This name or tag can't be used. Choose another one.`;
+              case "characters":
+                return t`This has characters a team can't use.`;
+              case "too_many":
+              case "count":
+                return t`There are too many of these.`;
+              case "length":
+                return t`This is too long or too short.`;
+              default:
+                return t`Something you entered isn't valid. Check it and try again.`;
+            }
+          case "TeamConflict":
+            switch (team.reason) {
+              case "already_member":
+                return t`You're already in this team.`;
+              case "not_member":
+                return t`This person isn't in the team.`;
+              case "pending":
+                return t`There's already a request waiting.`;
+              case "refused_recently":
+                return t`This team said no recently. Try again later.`;
+              case "expired":
+                return t`This request has expired.`;
+              case "not_pending":
+                return t`This request was already answered.`;
+              case "captain_must_hand_over":
+                return t`Make someone else captain before you leave.`;
+              case "not_recruiting":
+                return t`This team isn't looking for players right now.`;
+              case "confirm_name":
+                return t`Type the team's name to confirm.`;
+              case "team_chat":
+                return t`The team chat couldn't be changed.`;
+              default:
+                return t`This can't be done right now.`;
+            }
+        }
+      }
       switch (err.type) {
         case "AlreadyFriends":
           return t`Already friends with this user.`;

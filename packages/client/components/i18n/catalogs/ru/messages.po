@@ -780,6 +780,10 @@ msgstr "Ещё {0}"
 msgid "{0} more for Level {1}"
 msgstr "Ещё {0} до уровня {1}"
 
+#: components/app/interface/settings/user/Account.tsx
+#~ msgid "{0} more signed in. Only the open one gets notifications."
+#~ msgstr "Ещё {0} в системе. Уведомления получает только открытый."
+
 #. placeholder {0}: Math.max(0, entry.supercharges - count())
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "{0} more to unlock"
@@ -808,8 +812,14 @@ msgstr "У {0} теперь есть Zrzur Plus. Пользователь уви
 #~ msgstr ""
 
 #. placeholder {0}: draft.options.length
+#. placeholder {0}: labels.number(props.members.length)
+#. placeholder {0}: teams()?.length ?? 0
 #. placeholder {1}: LIMITS.options
+#. placeholder {1}: TEAM_LIMITS.teamsPerUser
+#. placeholder {1}: labels.number(props.limits.members)
 #: components/app/interface/settings/user/bots/CommandManager.tsx
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamManage.tsx
 msgid "{0} of {1}"
 msgstr "{0} из {1}"
 
@@ -839,6 +849,12 @@ msgstr "{0} из {1} символов"
 #: src/interface/lobby/Lobby.tsx
 msgid "{0} of {1} done"
 msgstr "Выполнено: {0} из {1}"
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: labels.number(limits().members)
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1} members"
+msgstr "{0} из {1} участников"
 
 #. placeholder {0}: num(a.live_checks.filter((c) => c.met).length)
 #. placeholder {1}: num(a.live_checks.length)
@@ -928,8 +944,11 @@ msgid "{0} of {1} sounds left. Up to {2} seconds each."
 msgstr "Осталось звуков: {0} из {1}. До {2} с каждый."
 
 #. placeholder {0}: invite.uses
+#. placeholder {0}: num(invite.uses)
 #. placeholder {1}: invite.maxUses
+#. placeholder {1}: num(invite.max_uses)
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "{0} of {1} uses"
 msgstr "Использований: {0} из {1}"
 
@@ -1147,7 +1166,9 @@ msgid "{0} users"
 msgstr "Пользователей: {0}"
 
 #. placeholder {0}: invite.uses
+#. placeholder {0}: num(invite.uses)
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "{0} uses"
 msgstr "Использований: {0}"
 
@@ -1306,6 +1327,10 @@ msgstr "{by} изменил(а) тип на {0}"
 msgid "{by} closed the ticket"
 msgstr "{by} закрыл(а) тикет"
 
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{by} invited you to the team {name}."
+msgstr "{by} приглашает вас в команду {name}."
+
 #: src/interface/admin/ticketsView.tsx
 msgid "{by} let go of the ticket"
 msgstr "{by} отказался(-ась) от тикета"
@@ -1331,9 +1356,17 @@ msgstr "{count, plural, one {# строка} few {# строки} many {# стр
 #~ msgid "{count} feathers, {name}"
 #~ msgstr ""
 
+#: src/interface/admin/serverParts.tsx
+msgid "{count} members"
+msgstr "Участников: {count}"
+
 #: components/modal/modals/GiftPlus.tsx
 msgid "{count} months"
 msgstr "{count} мес."
+
+#: src/interface/admin/serverParts.tsx
+msgid "{count} permissions"
+msgstr "Разрешений: {count}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
@@ -1367,6 +1400,15 @@ msgstr "{name} — американская компания: то, что мы 
 #: components/app/interface/channels/text/interactions/EphemeralMessages.tsx
 msgid "{name} is thinking…"
 msgstr "{name} думает…"
+
+#. placeholder {0}: request.reason
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application: {0}"
+msgstr "{name} отклонила вашу заявку: {0}"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application."
+msgstr "{name} отклонила вашу заявку."
 
 #: src/interface/designs/Wall.tsx
 msgid "{name} set"
@@ -1831,7 +1873,11 @@ msgstr "4 часа"
 #~ msgid "5. Write your first bot"
 #~ msgstr "5. Напишите своего первого бота"
 
+#. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
+#. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #. placeholder {0}: humanFileSize(avatarLimit())
+#: components/app/interface/settings/channel/Overview.tsx
+#: components/app/interface/settings/server/Overview.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "512 × 512 px · up to {0}"
 msgstr "512 × 512 пикс. · до {0}"
@@ -1943,6 +1989,10 @@ msgstr "Канал"
 #: components/app/interface/settings/category/Overview.tsx
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "Канал следует правам категории, пока вы не измените права самого канала."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr "Канал, который вы не видите"
 
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "A checkbox"
@@ -2106,8 +2156,8 @@ msgstr "Друг прислал вам ссылку? Вставьте её сю�
 #~ msgstr "Галактика вокруг вас."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
-msgstr "Игра, запущенная от имени администратора, скрывает свои клавиши от других приложений; запустите Zrzur тоже от имени администратора, чтобы они работали."
+#~ msgid "A game started as administrator hides its keys from other apps; start Zrzur as administrator too to use them there."
+#~ msgstr "Игра, запущенная от имени администратора, скрывает свои клавиши от других приложений; запустите Zrzur тоже от имени администратора, чтобы они работали."
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "A GIF or animated WebP plays."
@@ -2136,6 +2186,10 @@ msgstr "Неверный код языка."
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "A link button needs an address starting with https://"
 msgstr "Кнопке-ссылке нужен адрес, начинающийся с https://"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr "Ссылка здесь начинается с http:// или https://."
 
 #: src/interface/admin/announcementsView.tsx
 msgid "A link must start with https://"
@@ -2196,6 +2250,10 @@ msgstr "Сообщение от команды Zrzur"
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "A message holds one menu of ticket actions."
 msgstr "В сообщении может быть только одно меню действий тикета."
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#~ msgid "A message holds one menu."
+#~ msgstr "В одном сообщении может быть только одно меню."
 
 #: src/interface/admin/reportsView.tsx
 msgid "A message to check"
@@ -2284,6 +2342,11 @@ msgstr "Страница или документация о боте."
 msgid "A panel is a message the server posts in a channel, designed by you, with buttons or a menu that open a ticket."
 msgstr "Панель — это сообщение вашего оформления, которое сервер публикует в канале, с кнопками или меню для открытия тикета."
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A person can be in up to {0} teams."
+msgstr "Человек может состоять не более чем в {0} командах."
+
 #: components/app/interface/settings/user/badges/ProgramChecklist.tsx
 msgid "a person checks it"
 msgstr "проверяет человек"
@@ -2343,6 +2406,10 @@ msgstr "Приватный канал"
 #: components/modal/modals/OpenTicket.tsx
 msgid "A private channel between you and the staff of this server."
 msgstr "Личный канал между вами и командой этого сервера."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A question has at most 100 characters."
+msgstr "Вопрос — не более 100 символов."
 
 #: src/interface/navigation/MentionsPanel.tsx
 msgid "A reminder is due, but its message is no longer available."
@@ -2473,6 +2540,14 @@ msgstr "Аккаунт сотрудника или защищённый акка
 msgid "A staff thread and direct messages"
 msgstr "Ветка для сотрудников и личные сообщения"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still or animated picture."
+msgstr "Статичное или анимированное изображение."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still picture."
+msgstr "Статичное изображение."
+
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "A sub-command cannot hold sub-commands."
 msgstr "Подкоманда не может содержать подкоманды."
@@ -2484,6 +2559,26 @@ msgstr "У подкоманды есть только имя, описание �
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "A suspended bot can't be verified."
 msgstr "Приостановленного бота нельзя верифицировать."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "Тег — от 2 до 4 букв (A–Z или арабских) или цифр."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "a team"
+msgstr "команда"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A team"
+msgstr "Команда"
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team lists at most 5 games."
+msgstr "Команда указывает не более 5 игр."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team name has 2 to 32 characters."
+msgstr "Название команды — от 2 до 32 символов."
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "A text block is empty."
@@ -2591,6 +2686,7 @@ msgstr "Возможность говорить в голосовом канал
 #: components/app/interface/settings/user/Native.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/modal/modals/ServerInfo.tsx
 #: src/interface/admin/officialView.tsx
 #: src/interface/admin/reportsView.tsx
@@ -2630,6 +2726,10 @@ msgstr "Обо мне"
 #: src/interface/developers/docs/GettingStarted.tsx
 #~ msgid "About the SDKs"
 #~ msgstr "Об SDK"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "About the team"
+msgstr "О команде"
 
 #: components/app/interface/discover/Detail.tsx
 #: components/ui/components/features/profiles/ProfileBotAbout.tsx
@@ -2687,6 +2787,7 @@ msgstr "Акцентный цвет"
 #~ msgstr "Акцентный цвет окрашивает действия и выбранное. Контурные значки остаются приглушёнными."
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
+#: components/app/interface/teams/TeamManage.tsx
 #: components/ui/components/features/voice/ringing/CallRinging.tsx
 #: src/interface/Friends.tsx
 #: src/interface/navigation/NotificationsPhone.tsx
@@ -2734,6 +2835,11 @@ msgstr "Примите правила сервера, чтобы начать п
 msgid "Accept with video"
 msgstr "Принять с видео"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Accepted"
+msgstr "Принята"
+
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Accepted into the closed beta and following its rules and confidentiality."
 msgstr "Принят(а) в закрытую бету, соблюдает её правила и конфиденциальность."
@@ -2760,6 +2866,7 @@ msgid "Accessibility"
 msgstr "Специальные возможности"
 
 #: components/app/interface/settings/user/bots/ViewBot.tsx
+#: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/labels.ts
 #: src/interface/admin/officialView.tsx
 #: src/interface/admin/ticketsView.tsx
@@ -2821,6 +2928,14 @@ msgstr "Аккаунты (вход)"
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "Accounts created before the early adopter cut-off."
 #~ msgstr "Аккаунты, созданные до даты отсечения для первых пользователей."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Accounts on this device"
+msgstr "Аккаунты на этом устройстве"
+
+#: components/modal/modals/SwitchAccounts.tsx
+msgid "Accounts signed in on this device. Only the open one gets notifications."
+msgstr "Аккаунты, в которые выполнен вход на этом устройстве. Уведомления получает только открытый."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "Achievements"
@@ -2941,6 +3056,7 @@ msgstr "Реклама"
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 #: components/app/interface/settings/user/bots/BotVerification.tsx
+#: components/app/interface/teams/TeamForm.tsx
 #: components/modal/modals/AddMembersToGroup.tsx
 #: components/ui/components/features/messaging/composition/picker/CompositionMediaPicker.tsx
 #: src/interface/admin/reportsView.tsx
@@ -2972,6 +3088,10 @@ msgstr "Сначала добавьте бота на сервер (Прилож
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Add a button"
 msgstr "Добавить кнопку"
+
+#: components/app/interface/settings/server/tickets/MessageStudio.tsx
+#~ msgid "Add a button or a menu that opens a ticket."
+#~ msgstr "Добавьте кнопку или меню, которые открывают тикет."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 msgid "Add a channel here"
@@ -3006,6 +3126,10 @@ msgstr "Добавить файл в «{label}»."
 #: src/interface/Home.tsx
 msgid "Add a friend"
 msgstr "Добавить друга"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Add a game"
+msgstr "Добавить игру"
 
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Add a helper"
@@ -3044,6 +3168,7 @@ msgid "Add a program"
 msgstr "Добавить программу"
 
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Add a question"
 msgstr "Добавить вопрос"
 
@@ -3093,6 +3218,11 @@ msgstr "Добавить тег"
 msgid "Add a TXT record named {0} with this value:"
 msgstr "Добавьте TXT-запись с именем {0} и таким значением:"
 
+#: components/modal/modals/SwitchAccounts.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Add an account"
+msgstr "Добавить аккаунт"
+
 #: components/app/interface/settings/server/LobbyRoleQuestionsEditor.tsx
 msgid "Add an answer"
 msgstr "Добавить ответ"
@@ -3100,6 +3230,10 @@ msgstr "Добавить ответ"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Add and remove the server's sounds"
 msgstr "Добавлять и удалять звуки сервера"
+
+#: src/interface/You.tsx
+msgid "Add another account and move between them."
+msgstr "Добавьте другой аккаунт и переключайтесь между ними."
 
 #: components/modal/modals/CreatePoll.tsx
 msgid "Add answer"
@@ -3335,7 +3469,7 @@ msgstr "Добавить…"
 #~ msgid "Added"
 #~ msgstr "Добавлен"
 
-#. placeholder {0}: new Date(install!.installed_at).toLocaleDateString()
+#. placeholder {0}: date(install!.installed_at)
 #: components/app/interface/settings/server/ServerApps.tsx
 msgid "Added {0}"
 msgstr "Добавлен {0}"
@@ -3418,6 +3552,7 @@ msgstr "Добавляет {face} в ваше сообщение."
 msgid "Admin"
 msgstr "Админ"
 
+#: components/app/interface/desktop/Titlebar.tsx
 #: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/Admin.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
@@ -3701,6 +3836,11 @@ msgstr "Все разрешения выданы"
 msgid "All reasons"
 msgstr "Все причины"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "All regions"
+msgstr "Все регионы"
+
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "All roles"
 msgstr "Все роли"
@@ -3757,6 +3897,7 @@ msgstr "все голосовые каналы вместе"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 #: components/ui/components/design/Switch.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Allow"
 msgstr "Разрешить"
 
@@ -3804,6 +3945,10 @@ msgstr "Разрешите доступ к микрофону или камер�
 #: components/modal/modals/CreatePoll.tsx
 msgid "Allow more than one answer"
 msgstr "Разрешить несколько ответов"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Allow only if you just chose “Continue with Zrzur” in Zrzur Voice on this computer. It gets a sign-in of its own, which you can remove in Settings → Sessions."
+msgstr "Разрешайте, только если вы сейчас выбрали «Продолжить через Zrzur» в Zrzur Voice на этом компьютере. У него будет свой вход, который можно удалить в Настройках → Сеансы."
 
 #: components/app/interface/settings/server/apps/RulesEditor.tsx
 msgid "Allow or deny"
@@ -3877,8 +4022,8 @@ msgid "Already has an account"
 msgstr "Уже есть аккаунт"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Already have a community somewhere else?"
-msgstr "Уже есть сообщество где-то ещё?"
+#~ msgid "Already have a community somewhere else?"
+#~ msgstr "Уже есть сообщество где-то ещё?"
 
 #: components/auth/src/AuthPage.tsx
 msgid "Already have an account?"
@@ -3899,6 +4044,10 @@ msgstr "Также закрывает выбор эмодзи."
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Also marks the channel as read."
 msgstr "Также отмечает канал прочитанным."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Also over other apps"
+msgstr "И поверх других приложений"
 
 #: components/app/interface/settings/user/voice/VoiceProcessingOptions.tsx
 msgid "Also quietens typing and breathing."
@@ -3937,6 +4086,10 @@ msgid "Always there"
 msgstr "Всегда рядом"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Amber Noir"
+msgstr "Янтарный нуар"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "AMOLED"
 msgstr "AMOLED"
 
@@ -3947,6 +4100,10 @@ msgstr "Амстердам"
 #: components/modal/modals/CreatePoll.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "Ответ может быть не длиннее {ANSWER_MAX} символов."
+
+#: components/modal/modals/CreatePoll.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "Ответу с эмодзи нужен и текст."
 
 #: components/i18n/errors.tsx
 msgid "An app can have up to {max} commands."
@@ -3995,6 +4152,10 @@ msgstr "Устоявшееся сообщество с долгой активн
 msgid "An event can last up to 31 days."
 msgstr "Событие может длиться не больше 31 дня."
 
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr "Событие может начаться не позже чем через год."
+
 #: src/interface/events/EventShare.tsx
 msgid "An event has at most 10 invitation links."
 msgstr "У события может быть не больше 10 ссылок-приглашений."
@@ -4033,6 +4194,10 @@ msgstr "Официально назначенный сотрудник кома�
 #: components/app/interface/settings/server/AutoModSettings.tsx
 msgid "An optional list that blocks common Arabic insults. Switch it on and it becomes a rule you can edit."
 msgstr "Необязательный список, блокирующий распространённые арабские оскорбления. Включите его, и он станет правилом, которое можно изменять."
+
+#: src/interface/admin/serversView.tsx
+msgid "An ordinary server"
+msgstr "Обычный сервер"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #~ msgid "An outstanding designer of Zrzur profile designs and decorations, chosen by the team."
@@ -4134,6 +4299,7 @@ msgid "Announce a policy change"
 msgstr "Объявить об изменении правил"
 
 #: components/modal/modals/CreateChannel.tsx
+#: src/interface/admin/serverParts.tsx
 msgid "Announcement"
 msgstr "Объявление"
 
@@ -4174,7 +4340,12 @@ msgstr "Такое название ссылки уже занято други�
 msgid "Another system's keys, to read. You change your own on this device's set."
 msgstr "Ключи другой системы, для чтения. Свои вы меняете в наборе этого устройства."
 
+#: components/i18n/errors.tsx
+msgid "Another team already has this name or tag."
+msgstr "Это название или тег уже заняты другой командой."
+
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: components/app/interface/teams/TeamManage.tsx
 msgid "Answer"
 msgstr "Ответ"
 
@@ -4291,6 +4462,10 @@ msgstr "Отсутствуют меры против спама, рейдов и
 msgid "Any channel"
 msgstr "Любой канал"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any language"
+msgstr "Любой язык"
+
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Any letter"
 msgstr "Любая буква"
@@ -4302,6 +4477,10 @@ msgstr "Любая буква сразу попадает в поле сообщ
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "Any priority"
 msgstr "Любой приоритет"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any region"
+msgstr "Любой регион"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 #: components/modal/modals/BulkDeleteMessages.tsx
@@ -4373,6 +4552,10 @@ msgstr "Приложение"
 #: components/app/interface/safety/labels.tsx
 msgid "App blocked from activities"
 msgstr "Приложению запрещено показывать активность"
+
+#: components/app/interface/settings/UserSettings.tsx
+#~ msgid "App settings"
+#~ msgstr "Настройки приложения"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "App theme"
@@ -4479,6 +4662,11 @@ msgstr "Заявитель"
 msgid "Application"
 msgstr "Приложение"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Application sent"
+msgstr "Заявка отправлена"
+
+#: components/app/interface/teams/TeamManage.tsx
 #: src/interface/admin/badgesView.tsx
 msgid "Applications"
 msgstr "Заявки"
@@ -4486,6 +4674,10 @@ msgstr "Заявки"
 #: src/interface/developers/docs/DocsPortal.tsx
 msgid "Applications and tokens"
 msgstr "Приложения и токены"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Applications sent"
+msgstr "Отправленные заявки"
 
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 msgid "Applied whenever this plugin runs."
@@ -4521,6 +4713,16 @@ msgstr "Подать заявку на {0}"
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #~ msgid "Apply for verification"
 #~ msgstr "Подать заявку на верификацию"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Apply to {0}"
+msgstr "Подать заявку в {0}"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Apply to join"
+msgstr "Подать заявку"
 
 #: components/app/menus/VoiceParticipantContextMenu.tsx
 msgid "Applying…"
@@ -4660,6 +4862,7 @@ msgstr "в архиве"
 #: components/app/interface/settings/user/profile/ReviewQueue.tsx
 #: src/interface/admin/labels.ts
 #: src/interface/channels/forum/ForumChannel.tsx
+#: src/interface/channels/text/ThreadBeside.tsx
 #: src/interface/channels/text/ThreadsPanel.tsx
 msgid "Archived"
 msgstr "В архиве"
@@ -5177,6 +5380,7 @@ msgstr "Выдаётся известным авторам оригинальн�
 #: components/app/interface/settings/user/_AccountCard.tsx
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+#: components/app/interface/teams/TeamForm.tsx
 #: components/auth/src/flows/Flow.tsx
 #: components/auth/src/invite/InvitePage.tsx
 #: components/modal/lib/CreateServerFlow.tsx
@@ -5195,6 +5399,10 @@ msgstr "Назад"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Back of the Net"
 #~ msgstr "Мяч в сетке"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Back to {name}"
+msgstr "Вернуться к {name}"
 
 #: components/ui/components/features/messaging/composition/picker/GifPicker.tsx
 msgid "Back to categories"
@@ -5379,8 +5587,13 @@ msgstr "Забаненные участники"
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 #: components/app/interface/settings/server/Overview.tsx
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Banner"
 msgstr "Баннер"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "Баннер и цвет тега с Feather"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "Banner height"
@@ -5485,6 +5698,10 @@ msgstr "Ниже минимального возраста: ваш аккаун�
 #~ msgid "Benin"
 #~ msgstr "Бенин"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Beside your name:"
+msgstr "Рядом с вашим именем:"
+
 #: components/ui/components/design/ReleaseBadge.tsx
 msgid "Beta"
 msgstr "Бета"
@@ -5565,6 +5782,7 @@ msgstr "Загрузки побольше, трансляции получше �
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
 msgstr "Загрузки побольше, сообщения подлиннее, более чёткие трансляции и бесплатное Перо — за {0} в месяц."
 
+#: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
 msgid "Billing"
@@ -5636,12 +5854,15 @@ msgstr "Заблокировать пользователя"
 msgid "Block words, mention spam, links from new members or the same message in many channels."
 msgstr "Блокируйте слова, спам упоминаниями, ссылки от новых участников и одинаковые сообщения в разных каналах."
 
+#: components/app/interface/settings/user/BlockedUsers.tsx
 #: components/app/interface/settings/user/plugins/common.tsx
+#: components/app/interface/settings/UserSettings.tsx
 #: src/interface/admin/reportsView.tsx
 #: src/interface/Friends.tsx
 msgid "Blocked"
 msgstr "Заблокированный"
 
+#: components/app/interface/settings/user/BlockedUsers.tsx
 #: src/interface/Friends.tsx
 msgid "Blocked people can't message you or send requests."
 msgstr "Заблокированные не могут писать вам или отправлять заявки."
@@ -5828,6 +6049,7 @@ msgstr "Токен бота (x-bot-token) или сессия пользоват
 #: src/interface/admin/overviewView.tsx
 #: src/interface/admin/searchView.tsx
 #: src/interface/admin/sectionNames.ts
+#: src/interface/admin/serversView.tsx
 #: src/interface/Discover.tsx
 msgid "Bots"
 msgstr "Боты"
@@ -5893,6 +6115,10 @@ msgstr "Боты никогда не считаются участниками, 
 #~ msgid "Bots people built for their servers. See what each one does and which permissions it asks for."
 #~ msgstr "Боты, которых люди создали для своих серверов. Посмотрите, что делает каждый и какие разрешения запрашивает."
 
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr "Боты, которыми он владеет"
+
 #: src/interface/admin/waitingView.tsx
 msgid "Bots to verify"
 msgstr "Боты на верификацию"
@@ -5912,6 +6138,14 @@ msgstr "Не учитываются боты, удалённые, забанен
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Botswana"
 #~ msgstr "Ботсвана"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom left"
+msgstr "Слева внизу"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom right"
+msgstr "Справа внизу"
 
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 msgid "Bouncy"
@@ -6244,6 +6478,10 @@ msgstr "Вызов…"
 msgid "Calls"
 msgstr "Звонки"
 
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Звонки и уведомления"
+
 #: src/interface/designs/Looks.tsx
 msgid "Calm"
 msgstr "Спокойный"
@@ -6375,6 +6613,9 @@ msgstr "Не видит этот канал"
 #: components/app/interface/settings/user/support/ContactSupport.tsx
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
 #: components/app/interface/settings/user/voice/PushToTalkOptions.tsx
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamManage.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/modal/modals/AddBot.tsx
 #: components/modal/modals/BanMember.tsx
@@ -6436,6 +6677,7 @@ msgstr "Не видит этот канал"
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/events/EventDetail.tsx
 #: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Cancel"
 msgstr "Отменить"
 
@@ -6583,6 +6825,12 @@ msgstr "Можно использовать заглавные буквы и п�
 #~ msgid "Capricorn"
 #~ msgstr "Козерог"
 
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Captain"
+msgstr "Капитан"
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Caravan"
 #~ msgstr "Караван"
@@ -6641,8 +6889,12 @@ msgid "Categories"
 msgstr "Категории"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
-msgstr "Категории, текстовые и голосовые каналы, темы, порядок, роли и цвета. Разрешения — настолько близко, насколько Zrzur может их воспроизвести."
+msgid "Categories, channels, roles and their colours."
+msgstr "Категории, каналы, роли и их цвета."
+
+#: components/modal/lib/ServerImportFlow.tsx
+#~ msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+#~ msgstr "Категории, текстовые и голосовые каналы, темы, порядок, роли и цвета. Разрешения — настолько близко, насколько Zrzur может их воспроизвести."
 
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
@@ -6685,11 +6937,16 @@ msgstr "Причина"
 #~ msgid "Chad"
 #~ msgstr "Чад"
 
+#: components/app/interface/teams/labels.tsx
+msgid "Champion"
+msgstr "Чемпион"
+
 #: components/app/interface/settings/user/Account.tsx
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 #: components/app/interface/settings/user/Language.tsx
 #: components/modal/modals/EditBotUsername.tsx
 #: components/modal/modals/EditEmoji.tsx
+#: components/modal/modals/ServerIdentity.tsx
 #: src/interface/admin/serverParts.tsx
 #: src/interface/admin/ticketsView.tsx
 msgid "Change"
@@ -7204,6 +7461,10 @@ msgstr "Каналы: {0}"
 msgid "Chat"
 msgstr "Чат"
 
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Чат в Zrzur Voice"
+
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Chat message"
 msgstr "Сообщение в чате"
@@ -7329,6 +7590,10 @@ msgstr "Оплата включена у провайдера"
 #: src/interface/admin/badgesView.tsx
 msgid "Checks now"
 msgstr "Проверяет сейчас"
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Checks your keys while another window is in front."
+msgstr "Проверяет клавиши, пока впереди другое окно."
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Cherry"
@@ -7753,6 +8018,7 @@ msgstr "Не закрывает лицо"
 #: src/interface/designs/Stage.tsx
 #: src/interface/designs/Wall.tsx
 #: src/interface/Discover.tsx
+#: src/interface/Friends.tsx
 msgid "Clear search"
 msgstr "Очистить поиск"
 
@@ -7817,8 +8083,8 @@ msgid "Client secret"
 msgstr "Секрет клиента"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Client settings"
-msgstr "Настройки клиента"
+#~ msgid "Client settings"
+#~ msgstr "Настройки клиента"
 
 #: components/app/interface/settings/UserSettings.tsx
 #~ msgid "Client Settings"
@@ -7887,6 +8153,7 @@ msgstr "Клипы включены. Включил(а): {0}."
 #: src/interface/navigation/RemindersPanel.tsx
 #: src/interface/navigation/SavedPanel.tsx
 #: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Close"
 msgstr "Закрыть"
 
@@ -7916,6 +8183,10 @@ msgstr "Закрыть беседу с {0}?"
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
 msgstr "Закрывать неактивные тикеты через столько часов (0 — выключено)"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr "Закрыть чат комнаты"
 
 #: src/interface/channels/ChannelHeader.tsx
 msgid "Close search"
@@ -7953,6 +8224,10 @@ msgstr "Закройте тикет, прежде чем удалить его."
 #: components/modal/modals/CloseTicket.tsx
 msgid "Close this ticket?"
 msgstr "Закрыть этот тикет?"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Close thread"
+msgstr "Закрыть ветку"
 
 #: components/modal/modals/CloseTicket.tsx
 #: src/interface/tickets/TicketAction.tsx
@@ -8011,6 +8286,18 @@ msgstr "Клуб"
 #: components/modal/lib/serverTemplateText.ts
 msgid "Club Room"
 msgstr "Клубная комната"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "Сокапитан"
+
+#. placeholder {0}: labels.number(coCaptains())
+#. placeholder {1}: labels.number(props.limits.cocaptains)
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Co-captains: {0} of {1}."
+msgstr "Сокапитаны: {0} из {1}."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Coast Cruise"
@@ -8928,6 +9215,10 @@ msgstr "Авторские права или товарный знак"
 msgid "Core concepts"
 msgstr "Основные понятия"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Corner"
+msgstr "Угол"
+
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "Corner radius"
 msgstr "Радиус углов"
@@ -9042,6 +9333,11 @@ msgstr "Не удалось обновить статус. Попробуйте 
 msgid "Count me in. Give me ten minutes."
 msgstr "Я в деле. Дайте мне десять минут."
 
+#. placeholder {0}: num(props.census.scanned)
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr "Подсчёт только среди первых {0} участников."
+
 #. placeholder {0}: formatDay(since(), locale(), true)
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 msgid "Counted since {0}."
@@ -9137,6 +9433,11 @@ msgstr "Создать опрос"
 msgid "Create a server"
 msgstr "Создать сервер"
 
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create a team"
+msgstr "Создать команду"
+
 #: components/modal/modals/CreateWebhook.tsx
 #~ msgid "Create a webhook"
 #~ msgstr "Создать вебхук"
@@ -9228,6 +9529,10 @@ msgstr "Создать плагин"
 msgid "Create poll"
 msgstr "Создать опрос"
 
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Create polls"
+msgstr "Создавать опросы"
+
 #: components/app/interface/settings/server/roles/ServerRoleOverview.tsx
 #: components/modal/modals/CreateRole.tsx
 msgid "Create role"
@@ -9248,6 +9553,10 @@ msgstr "Создать секрет"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Create server emoji"
 msgstr "Создать эмодзи сервера"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create team"
+msgstr "Создать команду"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/modal/modals/permissionTitles.ts
@@ -9336,6 +9645,7 @@ msgstr "Доступ автора приостановлен"
 msgid "Creator program"
 msgstr "Программа для авторов"
 
+#: components/app/interface/desktop/Titlebar.tsx
 #: components/app/interface/settings/user/Keybinds.tsx
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #: components/app/interface/settings/user/profile/EditProfile.tsx
@@ -9401,6 +9711,10 @@ msgstr "Окно герба"
 #: components/app/interface/settings/user/profile/studio/LivePreview.tsx
 msgid "Crest window: may be drawn on"
 msgstr "Окно герба: можно рисовать поверх"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Crimson Eclipse"
+msgstr "Багровое затмение"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Crisp and smooth for everyone watching. A 1080p60 stream sends about four times the data of 720p30 through our voice servers."
@@ -9569,6 +9883,7 @@ msgid "Custom invite link zrzur.cc/your-name"
 msgstr "Своя ссылка-приглашение zrzur.cc/your-name"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "Custom link"
 msgstr "Своя ссылка"
 
@@ -9637,6 +9952,10 @@ msgstr "Опасная зона"
 msgid "Dark"
 msgstr "Тёмные"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark navy panels with bright blue actions and gold highlights."
+msgstr "Тёмно-синие панели, ярко-синие кнопки и золотые выделения."
+
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Dark or light"
 msgstr "Тёмный или светлый"
@@ -9644,6 +9963,14 @@ msgstr "Тёмный или светлый"
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Dark or light background"
 msgstr "Тёмный или светлый фон"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark sea teal with turquoise actions and coral highlights."
+msgstr "Тёмная морская бирюза, бирюзовые кнопки и коралловые выделения."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark wine panels with crimson actions and amber highlights."
+msgstr "Тёмные винные панели, багровые кнопки и янтарные выделения."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Data and retention"
@@ -9784,6 +10111,8 @@ msgid "Decisions about this account"
 msgstr "Решения по этому аккаунту"
 
 #: components/app/interface/settings/user/account/ChangeRequests.tsx
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/auth/src/flows/FlowConfirmChange.tsx
 #: components/ui/components/features/voice/ringing/CallRinging.tsx
 #: src/interface/navigation/NotificationsPhone.tsx
@@ -9846,9 +10175,21 @@ msgstr "Украшения, плашки имён и эффекты от вер�
 #~ msgid "Deep Glow"
 #~ msgstr "Свет глубин"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep Ocean"
+msgstr "Глубокий океан"
+
 #: src/interface/designs/Looks.tsx
 msgid "Deep sea"
 msgstr "Глубокое море"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep space indigo with orchid actions and icy blue highlights."
+msgstr "Индиго далёкого космоса, кнопки цвета орхидеи и ледяные голубые выделения."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep violet panels with lavender actions and pink highlights."
+msgstr "Глубокие фиолетовые панели, лавандовые кнопки и розовые выделения."
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Deeper navy base with cool blue accent."
@@ -9861,12 +10202,17 @@ msgstr "Глубокое море"
 #: components/ui/components/design/ColourPicker.tsx
 #: components/ui/components/design/Switch.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Default"
 msgstr "По умолчанию"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Default (inherit)"
 msgstr "По умолчанию (наследовать)"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Default colour"
+msgstr "Цвет по умолчанию"
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Default font"
@@ -10280,6 +10626,7 @@ msgstr "описание"
 #: components/app/interface/settings/server/Overview.tsx
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
+#: components/app/interface/teams/TeamForm.tsx
 #: components/i18n/errors.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/serverParts.tsx
@@ -10322,7 +10669,7 @@ msgstr "Дизайн"
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 #~ msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-#~ msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника из формы, напоминания команды и закрытие."
+#~ msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника, напоминание от команды и закрытие."
 
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it is taken, closed, reopened or deleted."
@@ -10347,6 +10694,10 @@ msgstr "Дизайн приостановлен"
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "Design the lobby"
 msgstr "Оформить лобби"
+
+#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
+#~ msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
+#~ msgstr "Оформите сообщение, которое сервер пишет при открытии тикета. Без оформления используется простое сообщение из настроек."
 
 #: src/interface/admin/emailsView.tsx
 msgid "Designed"
@@ -10431,6 +10782,7 @@ msgstr "Приложение для компьютера, во время зво
 msgid "Desktop app, during a push-to-talk call, once turned on in voice settings."
 msgstr "Приложение для компьютера, во время звонка в режиме «нажми и говори», если это включено в настройках голоса."
 
+#: components/app/interface/settings/user/Native.tsx
 #: components/app/interface/settings/user/notifications/Notifications.tsx
 msgid "Desktop notifications"
 msgstr "Уведомления на рабочем столе"
@@ -10513,14 +10865,16 @@ msgid "Device (optional)"
 msgstr "Устройство (необязательно)"
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Device is offline"
-msgstr "Устройство не в сети"
+#~ msgid "Device is offline"
+#~ msgstr "Устройство не в сети"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Device names appear after you allow access once."
 msgstr "Названия устройств появятся после того, как вы один раз разрешите доступ."
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+#: components/app/interface/settings/UserSettings.tsx
 msgid "Devices"
 msgstr "Устройства"
 
@@ -10639,6 +10993,14 @@ msgstr "Отключить бота"
 msgid "Disabled"
 msgstr "Отключено"
 
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband"
+msgstr "Распустить"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband the team"
+msgstr "Распустить команду"
+
 #: components/app/interface/settings/server/OnJoinSettings.tsx
 msgid "Discard"
 msgstr "Отменить"
@@ -10659,7 +11021,6 @@ msgstr "Отключиться"
 msgid "Disconnect from voice"
 msgstr "Отключиться от голосового канала"
 
-#: components/app/interface/desktop/Titlebar.tsx
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 #: src/interface/navigation/channels/AccountBar.tsx
 msgid "Disconnected"
@@ -10885,6 +11246,10 @@ msgstr "Не удалять сообщения"
 msgid "Don't notify others that you've left"
 msgstr "Не уведомлять других о вашем выходе"
 
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "Не показывать тег"
+
 #: src/AndroidNag.tsx
 msgid "Don't show this again"
 msgstr "Больше не показывать это"
@@ -10905,6 +11270,7 @@ msgstr "Поддержать Zrzur пожертвованием"
 #: components/modal/modals/ResetBotToken.tsx
 #: components/modal/modals/RoomControls.tsx
 #: src/interface/admin/manageViews.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Done"
 msgstr "Готово"
 
@@ -11103,6 +11469,10 @@ msgstr "Длительность: {0}"
 msgid "During a server call."
 msgstr "Во время звонка на сервере."
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "например, EA SPORTS FC, Valorant, шахматы"
+
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "e.g. she/her, they/them"
 msgstr "например: она/её, они/их"
@@ -11110,6 +11480,10 @@ msgstr "например: она/её, они/их"
 #: components/modal/modals/ServerIdentity.tsx
 msgid "e.g. they/them"
 msgstr "например: они/их"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "например, играем по будним вечерам, нужен вратарь."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #~ msgid "Each feather counts towards a server's level. Move them any time; they leave a server with you."
@@ -11269,6 +11643,7 @@ msgstr "Изменить панель"
 #: components/app/interface/settings/UserSettings.tsx
 #: components/app/menus/UserContextMenu.tsx
 #: components/ui/components/features/profiles/ProfileActions.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
 #: src/interface/You.tsx
 msgid "Edit profile"
 msgstr "Изменить профиль"
@@ -11289,6 +11664,11 @@ msgstr "Изменить правило"
 #: src/interface/You.tsx
 msgid "Edit status"
 msgstr "Изменить статус"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Edit team"
+msgstr "Изменить команду"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "Edit the server's information and settings"
@@ -11375,6 +11755,11 @@ msgstr "Усилия: в работах мало реального труда, 
 #~ msgid "Egypt"
 #~ msgstr "Египет"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Egypt"
+msgstr "Египет"
+
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Eight Years on Zrzur"
 msgstr "Восемь лет в Zrzur"
@@ -11440,6 +11825,10 @@ msgstr "Уголёк"
 #: components/ui/components/features/profiles/labels.ts
 #~ msgid "Embers"
 #~ msgstr "Угли"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Emerald Night"
+msgstr "Изумрудная ночь"
 
 #: components/app/interface/settings/server/pages.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -11560,6 +11949,7 @@ msgstr "Завершить партнёрство"
 #: components/app/interface/settings/user/badges/useProgramText.ts
 #: src/interface/admin/announcementsView.tsx
 #: src/interface/admin/labels.ts
+#: src/interface/events/EventLinkCard.tsx
 msgid "Ended"
 msgstr "Завершено"
 
@@ -11582,6 +11972,7 @@ msgid "Endpoints"
 msgstr "Эндпоинты"
 
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "Ends"
 msgstr "Заканчивается"
 
@@ -12555,6 +12946,10 @@ msgstr "Фильтр публикаций"
 msgid "Filter results"
 msgstr "Фильтр результатов"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Filter teams"
+msgstr "Фильтр команд"
+
 #: components/app/interface/settings/server/pages.tsx
 #: components/app/interface/settings/server/ServerEmergency.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -12597,6 +12992,10 @@ msgstr "Найти участника этого сервера"
 #: src/interface/admin/reviewViews.tsx
 msgid "Find a person to make a creator"
 msgstr "Найти человека, чтобы сделать его автором"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Find a team"
+msgstr "Найти команду"
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Find new servers to join"
@@ -12682,6 +13081,10 @@ msgstr "Первый вариант"
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "First in line"
 msgstr "Первые в очереди"
+
+#: components/app/interface/settings/server/TicketsSettings.tsx
+#~ msgid "First message"
+#~ msgstr "Первое сообщение"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "First message (optional)"
@@ -12902,6 +13305,10 @@ msgstr "На 3 часа"
 msgid "For 8 hours"
 msgstr "На 8 часов"
 
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "For a game run as administrator, run Zrzur as administrator too."
+msgstr "Если игра запущена от администратора, запустите Zrzur тоже от администратора."
+
 #: src/interface/admin/botsView.tsx
 msgid "For a leaked token: the owner sees the new one in their bot settings."
 msgstr "При утечке токена: владелец увидит новый токен в настройках бота."
@@ -13027,6 +13434,7 @@ msgid "Formats"
 msgstr "Форматы"
 
 #: components/modal/modals/CreateChannel.tsx
+#: src/interface/admin/serverParts.tsx
 msgid "Forum"
 msgstr "Форум"
 
@@ -13068,6 +13476,10 @@ msgstr "Переслано в {0}"
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Found a real bug that the Zrzur team verified."
 msgstr "Найдена настоящая ошибка, подтверждённая командой Zrzur."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Founded"
+msgstr "Основана"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Founded Zrzur."
@@ -13346,6 +13758,7 @@ msgstr "Галерея"
 #~ msgstr "Гамбия"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: components/modal/modals/SteamGames.tsx
 msgid "Game"
 msgstr "Игра"
@@ -13353,6 +13766,10 @@ msgstr "Игра"
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Game night"
 msgstr "Игровой вечер"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Game overlay"
+msgstr "Оверлей в играх"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Game Shelf"
@@ -13363,12 +13780,15 @@ msgstr "Игровой вечер"
 #~ msgstr ""
 
 #: components/app/interface/discover/categories.tsx
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/ui/components/features/profiles/labels.ts
 #: components/ui/components/features/profiles/ProfileSections.tsx
 msgid "Games"
 msgstr "Игры"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
+#: components/app/interface/settings/user/Native.tsx
 msgid "Games and apps on this computer"
 msgstr "Игры и приложения на этом компьютере"
 
@@ -14133,6 +14553,11 @@ msgstr "Руководства, туториалы и полный справо�
 #~ msgid "Guinea-Bissau"
 #~ msgstr "Гвинея-Бисау"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Gulf"
+msgstr "Залив"
+
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Guyana"
 #~ msgstr "Гайана"
@@ -14190,6 +14615,7 @@ msgid "Hangout"
 msgstr "Посиделки"
 
 #: src/interface/events/EventDetail.tsx
+#: src/interface/events/EventLinkCard.tsx
 #: src/interface/events/EventsLink.tsx
 #: src/interface/events/EventsPage.tsx
 msgid "Happening now"
@@ -14370,13 +14796,14 @@ msgstr "Канал приветствий"
 msgid "Hello World"
 msgstr "Hello World"
 
+#: components/app/interface/settings/UserSettings.tsx
 #: components/auth/src/AuthPage.tsx
 msgid "Help"
 msgstr "Помощь"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Help & safety"
-msgstr "Помощь и безопасность"
+#~ msgid "Help & safety"
+#~ msgstr "Помощь и безопасность"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Help desk"
@@ -14458,6 +14885,7 @@ msgid "Hide details"
 msgstr "Скрыть подробности"
 
 #: components/ui/components/features/voice/callCard/CallFocus.tsx
+#: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 msgid "Hide others"
 msgstr "Скрыть остальных"
 
@@ -15283,6 +15711,7 @@ msgid "Input sensitivity threshold"
 msgstr "Порог чувствительности ввода"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Input volume"
 msgstr "Громкость микрофона"
 
@@ -15445,6 +15874,7 @@ msgstr "Приглашения на события"
 
 #: components/app/interface/safety/labels.tsx
 #: components/app/interface/settings/user/badges/BetaAdmin.tsx
+#: components/app/interface/teams/TeamManage.tsx
 #: components/app/menus/ServerContextMenu.tsx
 #: components/modal/modals/CreateInvite.tsx
 #: src/interface/admin/labels.ts
@@ -15506,6 +15936,10 @@ msgstr "Пригласить людей"
 msgid "Invite people button"
 msgstr "Кнопка «Пригласить людей»"
 
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invite players"
+msgstr "Пригласить игроков"
+
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "Invite testers and turn beta features on."
 msgstr "Приглашайте тестировщиков и включайте бета-функции."
@@ -15519,6 +15953,11 @@ msgstr "Приглашайте тестировщиков и включайте 
 msgid "Invited"
 msgstr "Приглашён"
 
+#. placeholder {0}: nameOf(by())
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Invited by <0>{0}</0>"
+msgstr "Приглашение от <0>{0}</0>"
+
 #: components/modal/modals/ServerEventEditor.tsx
 #: src/interface/events/EventCard.tsx
 msgid "Invited only"
@@ -15526,7 +15965,9 @@ msgstr "Только приглашённые"
 
 #: components/app/interface/settings/server/ServerAccess.tsx
 #: components/app/interface/settings/ServerSettings.tsx
+#: components/app/interface/teams/MyTeams.tsx
 #: src/interface/admin/dataView.tsx
+#: src/interface/admin/serversView.tsx
 msgid "Invites"
 msgstr "Приглашения"
 
@@ -15546,6 +15987,14 @@ msgstr "Приглашения приостановлены на 1 час."
 #: components/app/interface/settings/server/invites/ListServerInvites.tsx
 msgid "Invites couldn't be loaded"
 msgstr "Не удалось загрузить приглашения"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invites sent"
+msgstr "Отправленные приглашения"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Invites, applications, and creating a team."
+msgstr "Приглашения, заявки и создание команды."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Invoice"
@@ -15638,6 +16087,10 @@ msgstr "Публикуется после одобрения проверяющ�
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "It has a name of at least 2 letters"
 #~ msgstr "В названии не менее 2 символов"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr "Событие уже началось, поэтому время начала не меняется."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "It is at or above your highest role. Only someone higher can change it."
@@ -15844,6 +16297,8 @@ msgstr "Его тикеты попадают в"
 msgid "Jitter"
 msgstr "Джиттер"
 
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/modal/modals/Invite.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/voice/dmCall/DmCallStage.tsx
@@ -15876,6 +16331,10 @@ msgstr "Присоединиться к звонку"
 #: src/interface/channels/voice/VoiceChannel.tsx
 msgid "Join muted"
 msgstr "Войти без звука"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "Вступите в команду или создайте её, чтобы показывать тег."
 
 #: components/app/interface/settings/server/ServerAccess.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -15934,6 +16393,7 @@ msgid "Join with video"
 msgstr "Присоединиться с видео"
 
 #: src/interface/admin/badgesView.tsx
+#: src/interface/admin/serverMore.tsx
 #: src/interface/admin/usersView.tsx
 msgid "Joined"
 msgstr "Присоединившиеся"
@@ -16220,6 +16680,7 @@ msgstr "Хранится только на этом устройстве. Соо
 msgid "Keyboard shortcuts"
 msgstr "Горячие клавиши"
 
+#: components/app/interface/settings/user/Native.tsx
 #: components/app/interface/settings/user/voice/VoiceSettings.tsx
 msgid "Keys in games"
 msgstr "Клавиши в играх"
@@ -16349,6 +16810,7 @@ msgstr "Подпись"
 #: components/app/interface/settings/user/Language.tsx
 #: components/app/interface/settings/user/Sync.tsx
 #: components/app/interface/settings/UserSettings.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/admin/discoverView.tsx
 msgid "Language"
 msgstr "Язык"
@@ -16367,6 +16829,8 @@ msgid "Language: {0}"
 msgstr "Язык: {0}"
 
 #: components/app/interface/discover/categories.tsx
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
 msgid "Languages"
 msgstr "Языки"
 
@@ -16549,6 +17013,10 @@ msgstr "Без меня"
 msgid "Leave server"
 msgstr "Покинуть сервер"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Leave team"
+msgstr "Покинуть команду"
+
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "Leave the beta"
 msgstr "Выйти из беты"
@@ -16707,6 +17175,11 @@ msgstr "Буквы, цифры и одиночные дефисы. От 3 до 3
 #: components/modal/modals/BotNameField.tsx
 msgid "Letters, numbers, spaces between words, and _ . -"
 msgstr "Буквы, цифры, пробелы между словами и _ . -"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Levant"
+msgstr "Левант"
 
 #: components/app/interface/settings/server/ServerVerification.tsx
 msgid "Level"
@@ -17001,6 +17474,7 @@ msgid "List members with this role in their own group in the member list."
 msgstr "Показывать участников с этой ролью отдельной группой в списке участников."
 
 #: src/interface/admin/discoverView.tsx
+#: src/interface/admin/serversView.tsx
 msgid "Listed"
 msgstr "Размещено"
 
@@ -17047,6 +17521,10 @@ msgstr "Слушают: {0}"
 #: src/interface/navigation/MentionsPanel.tsx
 msgid "Lists"
 msgstr "Списки"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Lists a person only while they talk."
+msgstr "Человек виден, только пока говорит."
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Lithuania"
@@ -17101,6 +17579,7 @@ msgstr "Загрузить плеер {provider}: {title}"
 msgid "Load file ({0})"
 msgstr "Загрузить файл ({0})"
 
+#: components/app/interface/teams/TeamsDiscover.tsx
 #: src/interface/admin/emailsView.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/Discover.tsx
@@ -17214,12 +17693,12 @@ msgstr "При загрузке устанавливается соединен�
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/app/interface/settings/user/support/ContactSupport.tsx
+#: components/app/interface/teams/parts.tsx
 #: components/modal/modals/PromoteServer.tsx
 #: components/modal/modals/ReportContent.tsx
 #: components/ui/components/features/messaging/elements/Invite.tsx
 #: components/ui/components/features/voice/soundboard/SoundboardPicker.tsx
 #: components/ui/components/features/voice/StreamPreviewCard.tsx
-#: src/interface/admin/Admin.tsx
 #: src/interface/admin/kit.tsx
 #: src/interface/admin/sectionViews.tsx
 #: src/interface/admin/serverParts.tsx
@@ -17231,7 +17710,9 @@ msgstr "При загрузке устанавливается соединен�
 #: src/interface/Developers.tsx
 #: src/interface/developers/docs/DocsPortal.tsx
 #: src/interface/Discover.tsx
+#: src/interface/events/EventLinkCard.tsx
 #: src/interface/OAuth.tsx
+#: src/interface/VoiceSignIn.tsx
 msgid "Loading…"
 msgstr "Загрузка…"
 
@@ -17320,6 +17801,7 @@ msgstr "Войдите, чтобы сохранять дизайны и нахо
 #: components/app/interface/settings/UserSettings.tsx
 #: components/auth/src/flows/FlowLogin.tsx
 #: components/modal/modals/SignOutSessions.tsx
+#: components/modal/modals/SwitchAccounts.tsx
 msgid "Log out"
 msgstr "Выйти"
 
@@ -17379,6 +17861,10 @@ msgstr "Самый длинный текст"
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Look"
 msgstr "Внешний вид"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Вид и язык"
 
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #~ msgid "Look at my new decoration"
@@ -17508,6 +17994,7 @@ msgstr "Сделали бота?"
 msgid "made a new address for webhook {0}"
 msgstr "создан новый адрес для вебхука {0}"
 
+#: src/interface/admin/serverMore.tsx
 #: src/interface/designs/DesignPage.tsx
 msgid "Made by"
 msgstr "Автор"
@@ -17549,6 +18036,11 @@ msgstr "Создаётся при загрузке"
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
 msgid "Made today"
 msgstr "Создано сегодня"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "Магриб"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Magma Flow"
@@ -17624,6 +18116,10 @@ msgstr "Сделать все следующими"
 msgid "Make an invite from the server's menu when you are ready to bring people in."
 msgstr "Создайте приглашение в меню сервера, когда будете готовы позвать людей."
 
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Make captain"
+msgstr "Сделать капитаном"
+
 #: components/app/interface/settings/user/profile/CreatorsAdmin.tsx
 msgid "Make creator"
 msgstr "Назначить автором"
@@ -17664,6 +18160,10 @@ msgstr "Создать секрет"
 #: components/app/interface/settings/user/profile/EditProfile.tsx
 msgid "Make someone a creator, or pause or revoke them."
 msgstr "Назначайте авторов, приостанавливайте или отзывайте их права."
+
+#: components/i18n/errors.tsx
+msgid "Make someone else captain before you leave."
+msgstr "Перед уходом назначьте другого капитана."
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 msgid "Make the lobby yours. Everything here shows in the lobby after saving."
@@ -17749,8 +18249,13 @@ msgstr "Вредоносное ПО"
 #: components/app/interface/settings/server/roles/ViewAsRoleRow.tsx
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+#: components/app/interface/teams/TeamPage.tsx
 msgid "Manage"
 msgstr "Управлять"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Управление аккаунтами"
 
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "Manage badges"
@@ -17784,6 +18289,10 @@ msgstr "Управление персонализацией"
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #~ msgid "Manage Customisation"
 #~ msgstr "Управление персонализацией"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage events"
+msgstr "Управлять событиями"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/modal/modals/permissionTitles.ts
@@ -17997,6 +18506,14 @@ msgstr "Массовые упоминания"
 #~ msgid "Master Rank"
 #~ msgstr "Ранг «Мастер»"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches lost"
+msgstr "Проиграно матчей"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches won"
+msgstr "Выиграно матчей"
+
 #: components/app/interface/settings/channel/Overview.tsx
 msgid "Mature channels are paused: nobody can open mature content until Zrzur offers an age check."
 msgstr "Каналы 18+ приостановлены: никто не сможет открыть контент 18+, пока Zrzur не предложит проверку возраста."
@@ -18016,6 +18533,10 @@ msgstr "Контент 18+ скрыт для вашего возраста."
 #: components/modal/modals/CreateInvite.tsx
 msgid "Max uses"
 msgstr "Макс. использований"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "Развернуть"
 
 #: src/interface/designs/Scenes.tsx
 msgid "Maya"
@@ -18097,6 +18618,12 @@ msgstr "Встречи"
 msgid "Member"
 msgstr "Участник"
 
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Member"
+msgstr "Участник"
+
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Member actions"
 msgstr "Действия с участником"
@@ -18157,6 +18684,8 @@ msgstr "Участник с {0}"
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/ServerSettings.tsx
+#: components/app/interface/teams/TeamManage.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/modal/lib/serverTemplateText.ts
 #: components/modal/modals/permissionTitles.ts
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
@@ -18411,6 +18940,10 @@ msgstr "Меню, которые открываются правым щелчк�
 msgid "Message"
 msgstr "Сообщение"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Message (optional)"
+msgstr "Сообщение (необязательно)"
+
 #. placeholder {0}: friend.displayName
 #. placeholder {0}: props.channel.name
 #. placeholder {0}: props.channel.recipient?.displayName ?? props.channel.recipient?.username
@@ -18587,8 +19120,12 @@ msgid "Messages, images, GIFs and links"
 msgstr "Сообщения, изображения, GIF и ссылки"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-msgstr "Сообщения, участники, боты, эмодзи, файлы и закрепы. Каналы-форумы, каналы объявлений и сцены в шаблон не входят."
+msgid "Messages, members, bots, emoji and files."
+msgstr "Сообщения, участники, боты, эмодзи и файлы."
+
+#: components/modal/lib/ServerImportFlow.tsx
+#~ msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+#~ msgstr "Сообщения, участники, боты, эмодзи, файлы и закрепы. Каналы-форумы, каналы объявлений и сцены в шаблон не входят."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Members join only through your invite link."
@@ -18616,6 +19153,7 @@ msgstr "Выполнено"
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Microphone"
 msgstr "Микрофон"
 
@@ -18626,6 +19164,10 @@ msgstr "Доступ к микрофону заблокирован. Разре�
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Microphone level"
 msgstr "Уровень микрофона"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "Настройки микрофона"
 
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Microphone test"
@@ -18646,6 +19188,10 @@ msgstr "Полночь"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Midnight Pulse"
 msgstr "Midnight Pulse"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Midnight Purple"
+msgstr "Полуночный фиолетовый"
 
 #: src/interface/admin/reportsView.tsx
 #: src/interface/admin/ticketsView.tsx
@@ -18851,6 +19397,10 @@ msgstr "Ещё"
 #~ msgid "More about installing"
 #~ msgstr "Подробнее об установке"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "More for the desktop app"
+msgstr "Ещё для настольного приложения"
+
 #: src/interface/admin/labels.ts
 msgid "More information asked"
 msgstr "Запрошена доп. информация"
@@ -18907,6 +19457,10 @@ msgstr "Максимум вариантов"
 #: src/interface/admin/overviewView.tsx
 msgid "Most used"
 msgstr "Самые используемые"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr "Больше всего голосов"
 
 #: src/interface/designs/Home.tsx
 #~ msgid "Most worn"
@@ -19129,6 +19683,10 @@ msgstr "Отключить звук трансляции"
 msgid "Mute the soundboard"
 msgstr "Отключить звуковую панель"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Mute, deafen and push to talk while a game is in front."
+msgstr "Выключение микрофона, звука и рация, пока игра на переднем плане."
+
 #: components/ui/components/features/voice/callCard/VoiceCallCardPiP.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 #: components/ui/components/features/voice/VoiceStatefulUserIcons.tsx
@@ -19197,6 +19755,7 @@ msgstr "Мои приложения"
 msgid "My data"
 msgstr "Мои данные"
 
+#: components/app/interface/desktop/Titlebar.tsx
 #: src/interface/events/EventsPage.tsx
 #: src/interface/events/MyEventsPage.tsx
 #: src/interface/navigation/channels/HomeSidebar.tsx
@@ -19211,6 +19770,11 @@ msgstr "Моя проблема решена"
 #: components/modal/modals/ReportContent.tsx
 msgid "My reports"
 msgstr "Мои жалобы"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "My teams"
+msgstr "Мои команды"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Myanmar"
@@ -19232,6 +19796,7 @@ msgstr "имя"
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 #: components/app/interface/settings/user/profile/studio/StudioPack.tsx
+#: components/app/interface/teams/TeamManage.tsx
 #: components/i18n/errors.tsx
 #: components/modal/modals/CreateCategory.tsx
 #: components/modal/modals/EditServerFolder.tsx
@@ -19255,6 +19820,10 @@ msgstr "Название (видят только администраторы)"
 #: components/app/interface/settings/server/members/ListMembers.tsx
 msgid "Name A–Z"
 msgstr "Название от А до Я"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Name and tag"
+msgstr "Название и тег"
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Name and words"
@@ -19343,6 +19912,10 @@ msgstr "Шильдик"
 msgid "Nameplates"
 msgstr "Шильдики"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names and pictures of the people in your call, with a ring around whoever speaks."
+msgstr "Имена и фото людей в звонке, вокруг говорящего — кольцо."
+
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Names in other languages"
 msgstr "Имена на других языках"
@@ -19371,6 +19944,14 @@ msgstr "Навигация"
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Почти чёрная для OLED-экранов. Плавные переходы, чтобы глазам было комфортно."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Near-black stone with soft rose actions and warm gold highlights."
+msgstr "Почти чёрный камень, мягкие розовые кнопки и тёплое золото для выделений."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Nebula"
+msgstr "Туманность"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/app/interface/settings/server/tickets/TicketPanels.tsx
@@ -19852,6 +20433,10 @@ msgstr "Ночь"
 msgid "Night glow"
 msgstr "Ночное свечение"
 
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Night green panels with emerald actions and gold highlights."
+msgstr "Ночные зелёные панели, изумрудные кнопки и золотые выделения."
+
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Night Visit"
 #~ msgstr "Ночной визит"
@@ -19916,6 +20501,10 @@ msgstr "Апелляций здесь нет."
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "No appeals waiting."
 msgstr "Апелляций в ожидании нет."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No applications are waiting."
+msgstr "Нет ожидающих заявок."
 
 #: src/interface/admin/badgesView.tsx
 msgid "No applications here."
@@ -19986,6 +20575,7 @@ msgid "No bots are listed yet."
 msgstr "Ботов в списке пока нет."
 
 #: components/app/interface/settings/server/ServerApps.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "No bots in this server."
 msgstr "На этом сервере нет ботов."
 
@@ -20105,6 +20695,7 @@ msgstr "Описание не указано."
 #: components/app/interface/discover/Cards.tsx
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/discover/ServerPage.tsx
+#: components/app/interface/teams/TeamPage.tsx
 msgid "No description yet."
 msgstr "Описания пока нет."
 
@@ -20313,6 +20904,10 @@ msgstr "Подходящих участников нет"
 msgid "No member with this name."
 msgstr "Нет участника с таким именем."
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No members yet."
+msgstr "Пока нет участников."
+
 #: src/interface/navigation/MentionsPanel.tsx
 msgid "No mentions in the last 30 days."
 msgstr "За последние 30 дней упоминаний нет."
@@ -20345,9 +20940,17 @@ msgstr "Примечание не оставлено."
 msgid "No notices yet."
 msgstr "Уведомлений пока нет."
 
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "Без уведомлений и звуков"
+
 #: src/interface/admin/ranksView.tsx
 msgid "No one can give a rank to themselves or above their own. The server checks every rule again on each change."
 msgstr "Никто не может выдать ранг себе или выше своего. Сервер заново проверяет все правила при каждом изменении."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "Никого не найдено. Здесь можно найти только тех, с кем у вас общий сервер или чат."
 
 #: src/interface/admin/ranksView.tsx
 msgid "No one holds a team rank yet."
@@ -20463,6 +21066,10 @@ msgstr "Причина не указана"
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "No reminders. Choose \"Remind me\" in a message's menu and it comes back to you at the time you pick."
 msgstr "Напоминаний нет. Выберите «Напомнить мне» в меню сообщения, и оно вернётся к вам в выбранное время."
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr "Жалоб на этот сервер нет."
 
 #: src/interface/admin/discoverView.tsx
 msgid "No request on file"
@@ -20585,9 +21192,21 @@ msgstr "Нет внезапного наплыва новых участнико
 msgid "No suggestions match. You can still type a value."
 msgstr "Нет подходящих подсказок. Вы всё равно можете ввести значение."
 
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No tag beside your name."
+msgstr "Без тега рядом с именем."
+
 #: components/app/interface/settings/channel/ForumTags.tsx
 msgid "No tags yet."
 msgstr "Тегов пока нет."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team is recruiting right now."
+msgstr "Сейчас ни одна команда не набирает игроков."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team matches these filters."
+msgstr "Нет команд, подходящих под эти фильтры."
 
 #: src/interface/admin/labels.ts
 msgid "No test address of the provider"
@@ -20628,6 +21247,10 @@ msgstr "Темы пока нет"
 #: components/app/interface/discover/SiteFrame.tsx
 #~ msgid "No trackers, and no ads based on your data. The code is open under AGPL-3.0."
 #~ msgstr ""
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No trophies yet."
+msgstr "Пока нет трофеев."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 #: components/app/interface/settings/user/badges/BetaAdmin.tsx
@@ -20799,6 +21422,7 @@ msgstr "Ничего не выбрано: любой канал."
 msgid "None yet. Without one, your app must use PKCE."
 msgstr "Пока нет. Без него ваше приложение должно использовать PKCE."
 
+#: src/interface/admin/serverMore.tsx
 #: src/interface/admin/usersView.tsx
 #: src/interface/developers/docs/EndpointReference.tsx
 msgid "None."
@@ -20940,6 +21564,10 @@ msgstr "Не в программе"
 msgid "Not linked"
 msgstr "Не привязано"
 
+#: src/interface/admin/serversView.tsx
+msgid "Not listed"
+msgstr "Не в списке"
+
 #: components/modal/modals/PromoteServer.tsx
 #~ msgid "Not listed on Discover yet"
 #~ msgstr "Ещё не размещён в «Обзоре»"
@@ -21064,6 +21692,10 @@ msgstr "Заметка"
 #: components/modal/modals/GiftPlus.tsx
 msgid "Note (optional)"
 msgstr "Сообщение (необязательно)"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Note for players (optional)"
+msgstr "Заметка для игроков (необязательно)"
 
 #: src/interface/admin/badgesView.tsx
 msgid "Note for the applicant"
@@ -21299,6 +21931,10 @@ msgstr "Уведомления включены. Так будет выгляд�
 msgid "Notifications for messages and mentions"
 msgstr "Уведомления о сообщениях и упоминаниях"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Notifications while Zrzur is open or in the tray."
+msgstr "Уведомления, пока Zrzur открыт или в трее."
+
 #: components/app/interface/settings/server/ServerDefaultNotifications.tsx
 msgid "Notify members about"
 msgstr "Уведомлять участников о"
@@ -21353,6 +21989,10 @@ msgstr "OAuth2"
 #: components/ui/components/features/messaging/composition/picker/EmojiPicker.tsx
 msgid "Objects"
 msgstr "Объекты"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Obsidian Rose"
+msgstr "Обсидиановая роза"
 
 #: components/app/interface/settings/server/LobbyAppearanceEditor.tsx
 #: components/app/interface/settings/user/profile/styleLabels.tsx
@@ -21595,6 +22235,7 @@ msgid "On designs.zrzur.com. Your #tag never shows."
 msgstr "На designs.zrzur.com. Ваш #тег никогда не показывается."
 
 #: src/interface/admin/botsView.tsx
+#: src/interface/admin/serversView.tsx
 msgid "On Discover"
 msgstr "В Обзоре"
 
@@ -21726,8 +22367,12 @@ msgid "One press mutes you, the next unmutes."
 msgstr "Одно нажатие выключает микрофон, следующее — включает."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "One press turns the call's sound off, the next turns it back on."
-msgstr "Одно нажатие выключает звук звонка, следующее — включает."
+msgid "One press turns the call's sound off, the next on."
+msgstr "Одно нажатие выключает звук звонка, следующее включает."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+#~ msgid "One press turns the call's sound off, the next turns it back on."
+#~ msgstr "Одно нажатие выключает звук звонка, следующее — включает."
 
 #: components/app/interface/settings/category/Overview.tsx
 msgid "One short line about this category"
@@ -21841,6 +22486,10 @@ msgstr "Только приглашения от тех, кому разреше
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Only members with all the permissions picked below see and use it. Your bot should still check them."
 msgstr "Видят и используют её только участники со всеми выбранными ниже разрешениями. Боту всё равно стоит их проверять."
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "Уведомляют только упоминания"
 
 #: components/app/interface/support/OfficialBanner.tsx
 #~ msgid "Only official messages from the Zrzur team arrive here."
@@ -21959,6 +22608,14 @@ msgstr "Варианты бывают только у текстовых и чи
 msgid "Only the authentication header."
 msgstr "Только заголовок аутентификации."
 
+#: components/i18n/errors.tsx
+msgid "Only the captain can do this."
+msgstr "Это может только капитан."
+
+#: components/i18n/errors.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "Это может только капитан или сокапитан."
+
 #: src/interface/developers/docs/EndpointReference.tsx
 msgid "Only the common errors (see Errors)."
 msgstr "Только обычные ошибки (см. «Ошибки»)."
@@ -22074,6 +22731,10 @@ msgstr "Только итоги, никогда — кто именно. Каж�
 #: components/i18n/errors.tsx
 msgid "Only verified creators and Zrzur staff can do this."
 msgstr "Это могут делать только проверенные авторы и команда Zrzur."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Only who is speaking"
+msgstr "Только говорящие"
 
 #: components/app/interface/settings/user/Privacy.tsx
 #: components/modal/modals/ForwardMessage.tsx
@@ -22266,6 +22927,10 @@ msgstr "Открыт"
 msgid "Open for {0}"
 msgstr "Открыт: {0}"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Open for applications"
+msgstr "Принимает заявки"
+
 #: src/interface/channels/text/Composition.tsx
 msgid "Open GIF picker"
 msgstr "Открыть выбор GIF"
@@ -22359,6 +23024,7 @@ msgstr "Открыть настройки сервера"
 msgid "Open sessions"
 msgstr "Открытые сеансы"
 
+#: src/interface/admin/Admin.tsx
 #: src/interface/Home.tsx
 msgid "Open settings"
 msgstr "Открыть настройки"
@@ -22371,6 +23037,10 @@ msgstr "Открыть сеанс сотрудника"
 msgid "Open Steam profile"
 msgstr "Открыть профиль Steam"
 
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Open team"
+msgstr "Открыть команду"
+
 #: src/interface/admin/badgesView.tsx
 msgid "Open the account"
 msgstr "Открыть аккаунт"
@@ -22380,6 +23050,10 @@ msgstr "Открыть аккаунт"
 #: src/interface/admin/discoverView.tsx
 msgid "Open the bot"
 msgstr "Открыть бота"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr "Открыть канал"
 
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 msgid "Open the chat"
@@ -22448,6 +23122,10 @@ msgstr "Открыть события сервера"
 msgid "Open the template's address in your browser, copy all the text on that page and paste it here."
 msgstr "Откройте адрес шаблона в браузере, скопируйте весь текст на этой странице и вставьте его сюда."
 
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Open the thread as a page"
+msgstr "Открыть ветку на отдельной странице"
+
 #: src/interface/admin/ticketsView.tsx
 msgid "Open the ticket again"
 msgstr "Открыть тикет снова"
@@ -22467,6 +23145,11 @@ msgstr "Откройте приглашение, чтобы узнать, куд
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Open thread"
 msgstr "Открыть ветку"
+
+#. placeholder {0}: thread().name
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "Open thread {0}"
+msgstr "Открыть ветку {0}"
 
 #: components/modal/modals/OpenTicket.tsx
 msgid "Open ticket"
@@ -22544,6 +23227,10 @@ msgstr "Каждый раз открывается быстрее"
 #: components/modal/modals/InstallApp.tsx
 msgid "Opens from your home screen, in full screen."
 msgstr "Открывается с главного экрана, во весь экран."
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Оптимизировать для"
 
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Option description"
@@ -22693,6 +23380,10 @@ msgstr "Другие разрешения"
 msgid "Other reports about this"
 msgstr "Другие жалобы на это"
 
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr "Другие серверы, в которых он состоит"
+
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 msgid "Other ways"
 msgstr "Другие способы"
@@ -22714,8 +23405,12 @@ msgid "Others hear you only while you hold the key."
 msgstr "Другие слышат вас, только пока вы держите клавишу."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
-msgstr "Вас слышат, пока вы удерживаете клавишу. Если клавиша здесь не задана, используется ваша клавиша режима рации."
+msgid "Others hear you while you hold it."
+msgstr "Другие слышат вас, пока вы её держите."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+#~ msgid "Others hear you while you hold it. Without a key here, your push-to-talk key is used."
+#~ msgstr "Вас слышат, пока вы удерживаете клавишу. Если клавиша здесь не задана, используется ваша клавиша режима рации."
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Oud Night"
@@ -22746,6 +23441,7 @@ msgstr "Исходящая заявка в друзья"
 #~ msgstr ""
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Output volume"
 msgstr "Громкость вывода"
 
@@ -22785,6 +23481,7 @@ msgstr "Отменено"
 #: components/app/interface/settings/ChannelSettings.tsx
 #: components/app/interface/settings/server/assistant/AssistantPage.tsx
 #: components/app/interface/settings/ServerSettings.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: src/interface/admin/sectionNames.ts
 #: src/interface/developers/docs/DocsPortal.tsx
 msgid "Overview"
@@ -22826,6 +23523,7 @@ msgstr "Собственные права"
 #: src/interface/admin/discoverView.tsx
 #: src/interface/admin/parts.tsx
 #: src/interface/admin/ranksView.tsx
+#: src/interface/admin/serverMore.tsx
 #: src/interface/admin/serverParts.tsx
 #: src/interface/admin/serversView.tsx
 #: src/interface/lobby/Lobby.tsx
@@ -23738,6 +24436,10 @@ msgstr "Пиксельная сетка"
 msgid "Place"
 msgstr "Разместить"
 
+#: components/app/interface/teams/labels.tsx
+msgid "Place {value}"
+msgstr "{value}-е место"
+
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Plain"
 msgstr "Простой"
@@ -23769,6 +24471,10 @@ msgstr "Запланируйте игровой вечер, турнир или 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Plan a new event"
 msgstr "Запланировать новое событие"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr "Планировать события и менять или отменять любые события сервера"
 
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "Plan game nights and meetups; an Events row shows for everyone."
@@ -24098,6 +24804,10 @@ msgstr "Нажмите клавишу…"
 #~ msgid "Press a shortcut's keys to choose new ones. Your shortcuts follow you to every device you sign in on."
 #~ msgstr "Нажмите на клавиши сочетания, чтобы выбрать новые. Ваши сочетания доступны на каждом устройстве, где вы входите в аккаунт."
 
+#: components/app/interface/teams/parts.tsx
+msgid "Press again to confirm"
+msgstr "Нажмите ещё раз для подтверждения"
+
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Press again to remove"
 msgstr "Нажмите ещё раз, чтобы убрать"
@@ -24105,6 +24815,11 @@ msgstr "Нажмите ещё раз, чтобы убрать"
 #: components/app/interface/settings/user/bots/OfficialServer.tsx
 msgid "Press again to unlink"
 msgstr "Нажмите ещё раз, чтобы отвязать"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "Нажмите ещё раз: {0} станет капитаном"
 
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Press Esc again to discard your changes."
@@ -24247,6 +24962,10 @@ msgstr "Приоритет"
 msgid "Privacy"
 msgstr "Конфиденциальность"
 
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Privacy & safety"
+msgstr "Приватность и защита"
+
 #: components/app/interface/discover/Detail.tsx
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #: components/app/interface/settings/user/bots/ViewBot.tsx
@@ -24295,6 +25014,7 @@ msgstr "Закрытая категория"
 #: components/app/interface/settings/channel/permissions/ChannelVisibility.tsx
 #: components/markdown/plugins/anchors.tsx
 #: components/modal/modals/CreateChannel.tsx
+#: src/interface/navigation/channels/ServerSidebar.tsx
 msgid "Private channel"
 msgstr "Приватный канал"
 
@@ -24514,6 +25234,7 @@ msgstr "Положение"
 
 #: components/app/interface/settings/server/ServerAccess.tsx
 #: src/interface/admin/botsView.tsx
+#: src/interface/admin/serverMore.tsx
 msgid "Public"
 msgstr "Публичный"
 
@@ -24782,10 +25503,12 @@ msgstr "Параметры запроса"
 msgid "Question"
 msgstr "Вопрос"
 
+#. placeholder {0}: index + 1
 #. placeholder {0}: index() + 1
 #. placeholder {0}: qi + 1
 #: components/app/interface/settings/server/LobbyRoleQuestionsEditor.tsx
 #: components/app/interface/settings/server/LobbySettings.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Question {0}"
 msgstr "Вопрос {0}"
 
@@ -24814,6 +25537,10 @@ msgstr "Вопросы об Обзоре? Задайте их на <0>серве
 #: src/interface/lobby/Lobby.tsx
 msgid "Questions and answers"
 msgstr "Вопросы и ответы"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+#~ msgid "Questions when opening (optional)"
+#~ msgstr "Вопросы при открытии (необязательно)"
 
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Questions, problems with your account…"
@@ -25068,6 +25795,7 @@ msgstr "Причина (сохраняется в журнале аудита)"
 msgid "Reason (optional, kept in the audit log)"
 msgstr "Причина (необязательно, сохраняется в журнале аудита)"
 
+#: components/app/interface/teams/TeamManage.tsx
 #: components/modal/modals/KickMember.tsx
 msgid "Reason (optional)"
 msgstr "Причина (необязательно)"
@@ -25189,8 +25917,8 @@ msgstr "Рекомендуется"
 #~ msgstr ""
 
 #: components/app/interface/desktop/Titlebar.tsx
-msgid "Reconnect now"
-msgstr "Подключиться сейчас"
+#~ msgid "Reconnect now"
+#~ msgstr "Подключиться сейчас"
 
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Reconnected"
@@ -25200,7 +25928,6 @@ msgstr "Подключение восстановлено"
 msgid "Reconnecting"
 msgstr "Переподключение"
 
-#: components/app/interface/desktop/Titlebar.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 msgid "Reconnecting…"
 msgstr "Переподключение…"
@@ -25208,6 +25935,11 @@ msgstr "Переподключение…"
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Record"
 msgstr "Записать"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "Статистика"
 
 #: components/app/interface/settings/user/voice/MicTestOptions.tsx
 msgid "Record {MIC_TEST_SECONDS} seconds and hear each noise filter."
@@ -25256,6 +25988,15 @@ msgstr "Код восстановления"
 #: components/app/interface/settings/user/Account.tsx
 msgid "Recovery codes"
 msgstr "Коды восстановления"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Recruiting"
+msgstr "Набирает игроков"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Recruiting now"
+msgstr "Набирают сейчас"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 msgid "Red"
@@ -25338,6 +26079,7 @@ msgid "Refunded"
 msgstr "Возвращено"
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
+#: components/app/interface/teams/TeamManage.tsx
 #: src/interface/admin/badgesView.tsx
 #: src/interface/admin/botsView.tsx
 #: src/interface/admin/discoverView.tsx
@@ -25371,9 +26113,20 @@ msgstr "Отказать в верификации {name}"
 msgid "Refused"
 msgstr "Отказано"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Refused"
+msgstr "Отклонена"
+
 #: src/interface/admin/manageViews.tsx
 msgid "Refused (24 h / 7 days)"
 msgstr "Отказы (24 ч / 7 дней)"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "Регион"
 
 #: components/app/interface/settings/user/bots/BotCommands.tsx
 #~ msgid "Register a command from your bot to see it here."
@@ -25547,6 +26300,8 @@ msgstr "Удалённый сервер"
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamManage.tsx
 #: components/modal/modals/CreatePoll.tsx
 #: components/modal/modals/RemoveMember.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -25588,6 +26343,10 @@ msgstr "Удалить {0} из комнаты"
 #: components/app/interface/settings/channel/permissions/VisibilityPeople.tsx
 msgid "Remove {0} from this list"
 msgstr "Удалить {0} из этого списка"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove {name}"
+msgstr "Удалить {name}"
 
 #: src/interface/admin/ticketsView.tsx
 msgid "Remove a saved reply"
@@ -25744,6 +26503,11 @@ msgstr "Убрать предпросмотр"
 msgid "Remove question"
 msgstr "Убрать вопрос"
 
+#. placeholder {0}: index + 1
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove question {0}"
+msgstr "Удалить вопрос {0}"
+
 #: components/app/menus/MessageContextMenu.tsx
 msgid "Remove reaction"
 msgstr "Убрать реакцию"
@@ -25886,6 +26650,10 @@ msgstr "Удалить это приложение?"
 #: components/app/interface/settings/server/TicketsSettings.tsx
 msgid "Remove this kind"
 msgstr "Удалить этот вид"
+
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+#~ msgid "Remove this question"
+#~ msgstr "Удалить этот вопрос"
 
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/RemoveTimeout.tsx
@@ -26097,9 +26865,7 @@ msgstr "Ответ {name}"
 
 #: components/app/interface/channels/text/MessageRequestBanner.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
-#: components/app/interface/settings/user/profile/CommunityGallery.tsx
-#: src/interface/Designs.tsx
-#: src/interface/designs/DesignPage.tsx
+#: components/ui/components/design/ReportButton.tsx
 msgid "Report"
 msgstr "Пожаловаться"
 
@@ -26157,6 +26923,10 @@ msgstr "Пожаловаться на сообщение"
 msgid "Report server"
 msgstr "Пожаловаться на сервер"
 
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Report team"
+msgstr "Пожаловаться на команду"
+
 #: components/app/menus/UserContextMenu.tsx
 #: components/modal/modals/ReportContent.tsx
 msgid "Report this effect"
@@ -26190,6 +26960,10 @@ msgstr "Жалоба отправлена"
 msgid "Reported a security issue responsibly."
 msgstr "Ответственно сообщено об уязвимости."
 
+#: src/interface/admin/reportsView.tsx
+msgid "Reported by"
+msgstr "Пожаловался"
+
 #: components/ui/components/features/activity/ProfileActivity.tsx
 msgid "Reported by the app"
 msgstr "Передано приложением"
@@ -26215,6 +26989,7 @@ msgstr "Жалоба сама по себе ничего не удаляет. П
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/reviewViews.tsx
+#: src/interface/admin/serversView.tsx
 msgid "Reports"
 msgstr "Жалобы"
 
@@ -26314,6 +27089,10 @@ msgstr "Не удалось загрузить заявки"
 #: components/app/interface/settings/user/account/ChangeRequests.tsx
 msgid "Requests from Zrzur"
 msgstr "Запросы от Zrzur"
+
+#: src/interface/VoiceSignIn.tsx
+msgid "Requests last five minutes and work once. Choose “Continue with Zrzur” in Zrzur Voice again."
+msgstr "Запрос действует пять минут и только один раз. Снова выберите «Продолжить через Zrzur» в Zrzur Voice."
 
 #: src/interface/developers/docs/Directives.tsx
 msgid "Requests per window"
@@ -26459,6 +27238,10 @@ msgstr "Перезапустить сейчас"
 #: components/app/interface/settings/user/Native.tsx
 msgid "Restart Zrzur to apply your changes"
 msgstr "Перезапустите Zrzur, чтобы применить изменения"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "Свернуть в окно"
 
 #: src/interface/developers/docs/EndpointReference.tsx
 msgid "Restrictions"
@@ -26750,6 +27533,11 @@ msgstr "Название роли"
 #~ msgid "Role Name"
 #~ msgstr "Название роли"
 
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Role of {0}"
+msgstr "Роль: {0}"
+
 #: components/app/interface/settings/category/CategoryPermissionsOverview.tsx
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsOverview.tsx
 msgid "Role overrides"
@@ -26859,6 +27647,12 @@ msgstr "Ролей: {0}"
 msgid "Room between cards and inside them."
 msgstr "Свободное место между карточками и внутри них."
 
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr "Чат комнаты"
+
 #: components/ui/components/features/voice/callCard/VoiceCallCardActions.tsx
 #: components/ui/components/features/voice/callCard/VoiceCallCardActiveRoom.tsx
 #: src/interface/navigation/channels/AccountBar.tsx
@@ -26894,6 +27688,10 @@ msgstr "Размер комнаты «{0}»"
 msgid "Rooms and panels"
 msgstr "Каналы и панели"
 
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Комнаты, созданные здесь, используют этот же чат."
+
 #: src/interface/admin/overviewView.tsx
 msgid "Rooms now"
 msgstr "Комнат сейчас"
@@ -26917,6 +27715,10 @@ msgstr "Маршрут"
 #: components/app/interface/settings/server/pages.tsx
 #~ msgid "Rows at the top of the channel list. Both start off."
 #~ msgstr "Строки вверху списка каналов. Обе сначала выключены."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Royal Navy"
+msgstr "Королевский синий"
 
 #: src/interface/admin/reportsView.tsx
 msgid "Rule"
@@ -26997,6 +27799,10 @@ msgstr "Выполнить выбранную команду"
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Rune Circle"
 #~ msgstr "Рунический круг"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Runner-up"
+msgstr "Второе место"
 
 #: components/app/interface/settings/user/plugins/common.tsx
 #: src/interface/admin/overviewView.tsx
@@ -27168,6 +27974,7 @@ msgstr "Сара"
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
+#: components/app/interface/teams/TeamForm.tsx
 #: components/client/AgePrompt.tsx
 #: components/modal/modals/CustomStatus.tsx
 #: components/modal/modals/EditServerFolder.tsx
@@ -27487,6 +28294,10 @@ msgstr "Поздороваться"
 #: components/app/interface/settings/user/profile/CreatorSuspension.tsx
 msgid "Say in a sentence why."
 msgstr "Объясните в одном предложении, почему."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Say who you are and what you play."
+msgstr "Расскажите, кто вы и во что играете."
 
 #: components/app/interface/settings/user/appearance/AnimationSettings.tsx
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
@@ -27824,6 +28635,10 @@ msgstr "Поиск пользователей по имени или ID"
 msgid "Search your designs"
 msgstr "Поиск по вашим дизайнам"
 
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Search your friends and people you know"
+msgstr "Поиск среди друзей и знакомых"
+
 #: components/app/interface/settings/ServerSettings.tsx
 msgid "Search, change roles, time out, kick or ban, and see who is banned."
 msgstr "Поиск, изменение ролей, тайм-аут, кик или бан и список забаненных."
@@ -28086,6 +28901,7 @@ msgid "Send appeal"
 msgstr "Отправить апелляцию"
 
 #: components/app/interface/settings/user/badges/ProgramDialog.tsx
+#: components/app/interface/teams/TeamPage.tsx
 msgid "Send application"
 msgstr "Отправить заявку"
 
@@ -28316,6 +29132,7 @@ msgstr "Отправлено {0}"
 msgid "Sent {0} attachments"
 msgstr "Отправлено {0} вложений"
 
+#: components/app/interface/channels/text/ThreadChip.tsx
 #: components/ui/components/features/messaging/elements/MessageReply.tsx
 #: src/interface/navigation/channels/HomeSidebarPhone.tsx
 msgid "Sent an attachment"
@@ -28433,6 +29250,7 @@ msgstr "С засечками"
 #: components/modal/modals/QuickSwitcher.tsx
 #: src/interface/admin/discoverView.tsx
 #: src/interface/admin/labels.ts
+#: src/interface/admin/reportsView.tsx
 #: src/interface/navigation/servers/railDrag.ts
 msgid "Server"
 msgstr "Серверы"
@@ -28571,6 +29389,7 @@ msgid "Server profile"
 msgstr "Профиль на сервере"
 
 #: components/app/interface/settings/user/profile/EditProfile.tsx
+#: components/app/interface/settings/UserSettings.tsx
 msgid "Server profiles"
 msgstr "Профили на серверах"
 
@@ -28609,6 +29428,10 @@ msgstr "Версия сервера:"
 msgid "Servers"
 msgstr "Серверы"
 
+#: src/interface/admin/usersView.tsx
+msgid "Servers and bots"
+msgstr "Серверы и боты"
+
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Servers and bots you send to Discover are reviewed ahead of the queue. Same rules, just faster."
 #~ msgstr "Серверы и боты, отправленные в «Обзор», проверяются вне очереди. Правила те же, просто быстрее."
@@ -28645,6 +29468,10 @@ msgstr "Чтобы попасть в список, серверу нужно {0}
 msgid "Servers that count: {value} of {needed}"
 msgstr "Учитываемых серверов: {value} из {needed}"
 
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr "Серверы, которыми он владеет"
+
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Servers you can join"
 msgstr "Серверы, к которым можно присоединиться"
@@ -28660,8 +29487,8 @@ msgid "Services"
 msgstr "Сервисы"
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Sessions"
-msgstr "Сессии"
+#~ msgid "Sessions"
+#~ msgstr "Сессии"
 
 #: src/interface/admin/manageViews.tsx
 msgid "Sessions ended by the team"
@@ -28908,6 +29735,7 @@ msgstr "Самый короткий текст"
 
 #: components/app/interface/settings/user/badges/BetaAdmin.tsx
 #: components/app/interface/settings/user/badges/BugQueue.tsx
+#: components/app/interface/settings/user/Native.tsx
 #: components/ui/components/features/messaging/elements/IgnoredMessage.tsx
 #: components/ui/components/features/messaging/elements/ShieldedMedia.tsx
 msgid "Show"
@@ -29052,6 +29880,7 @@ msgstr "Показывать в моём профиле"
 #~ msgstr ""
 
 #: components/ui/components/features/voice/callCard/CallFocus.tsx
+#: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
 msgid "Show others"
 msgstr "Показать остальных"
 
@@ -29091,6 +29920,10 @@ msgstr "Показать результаты"
 msgid "Show screen"
 msgstr "Показать экран"
 
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "Показывать тег"
+
 #: components/app/interface/settings/user/badges/ProgramDialog.tsx
 msgid "Show that the channel is yours"
 msgstr "Докажите, что канал ваш"
@@ -29114,6 +29947,10 @@ msgstr "Показать список"
 #: components/app/interface/settings/server/LobbySettings.tsx
 msgid "Show the lobby"
 msgstr "Показывать лобби"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Show the overlay over games"
+msgstr "Показывать оверлей в играх"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "Show webhooks made by"
@@ -29255,13 +30092,21 @@ msgstr "Показано с примерными данными; в настоя
 msgid "Shows its maker"
 msgstr "Показывает автора"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows over every app in front, not only games."
+msgstr "Показывается поверх любого активного приложения, не только игр."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows sample people in that corner for ten seconds."
+msgstr "Показывает примерных людей в этом углу десять секунд."
+
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Shows the site you choose, never the page or its title."
 msgstr "Показывает выбранный вами сайт, но никогда — страницу или её заголовок."
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
-msgstr "Показывает, слышит ли Zrzur клавишу, когда на переднем плане другое окно. Работает и вне звонка."
+#~ msgid "Shows whether Zrzur hears a key while another window is in front. Works outside a call."
+#~ msgstr "Показывает, слышит ли Zrzur клавишу, когда на переднем плане другое окно. Работает и вне звонка."
 
 #: components/app/interface/settings/server/ThreadFeatures.tsx
 msgid "Side conversations in the text channels of this server."
@@ -29624,6 +30469,7 @@ msgstr "Некоторые роли"
 msgid "someone"
 msgstr "кто-то"
 
+#: components/app/interface/teams/TeamInviteNotices.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
 msgid "Someone"
@@ -29771,6 +30617,10 @@ msgctxt "search filter"
 msgid "Sound"
 msgstr "Звук"
 
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "Настройки звука"
+
 #: components/app/interface/settings/ServerSettings.tsx
 #: components/app/interface/settings/user/voice/SoundboardOptions.tsx
 #: components/ui/components/features/voice/soundboard/SoundboardButton.tsx
@@ -29876,6 +30726,7 @@ msgstr "Говорите: зелёный означает, что вас слы�
 
 #: components/app/interface/settings/user/voice/VoiceInputOptions.tsx
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Speaker"
 msgstr "Динамик"
 
@@ -29984,13 +30835,13 @@ msgstr "Квадрат"
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/server/Overview.tsx
-msgid "Square, 512 × 512 px, up to {0}."
-msgstr "Квадрат, 512 × 512 px, до {0}."
+#~ msgid "Square, 512 × 512 px, up to {0}."
+#~ msgstr "Квадрат, 512 × 512 px, до {0}."
 
 #. placeholder {0}: humanFileSize( instance.limits().file_upload_size_limits["icons"], )
 #: components/app/interface/settings/channel/Overview.tsx
-msgid "Square, up to {0}"
-msgstr "Квадрат, до {0}"
+#~ msgid "Square, up to {0}"
+#~ msgstr "Квадрат, до {0}"
 
 #: components/ui/components/features/profiles/plateNames.ts
 #~ msgid "Sri Lanka"
@@ -30061,6 +30912,10 @@ msgstr "Начать звонок"
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "Start a design"
 #~ msgstr "Начать дизайн"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Start a poll for others to vote on"
+msgstr "Запускать опросы, в которых голосуют другие"
 
 #: components/modal/modals/CreateThread.tsx
 msgid "Start a thread"
@@ -30237,6 +31092,11 @@ msgctxt "activity"
 msgid "Started {0}"
 msgstr "Начато {0}"
 
+#. placeholder {0}: user().displayName ?? user().username
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Started by <0>{0}</0>"
+msgstr "Начал(а) <0>{0}</0>"
+
 #: components/app/interface/channels/text/interactions/InteractionHeader.tsx
 msgid "started the bot"
 msgstr "запустил(а) бота"
@@ -30284,6 +31144,7 @@ msgstr "Обоснование решений и квитанции"
 #: src/interface/admin/botsView.tsx
 #: src/interface/admin/discoverView.tsx
 #: src/interface/admin/reviewViews.tsx
+#: src/interface/admin/serversView.tsx
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/developers/docs/Directives.tsx
 #: src/interface/developers/docs/EndpointReference.tsx
@@ -30632,8 +31493,8 @@ msgid "Submitted. A Zrzur reviewer will look at it; you'll see the result here."
 msgstr "Отправлено. Проверяющий Zrzur посмотрит заявку; результат вы увидите здесь."
 
 #: components/app/interface/settings/UserSettings.tsx
-msgid "Subscriptions"
-msgstr "Подписки"
+#~ msgid "Subscriptions"
+#~ msgstr "Подписки"
 
 #: components/app/interface/settings/user/profile/studio/StudioEditor.tsx
 msgid "Such as a font or a drawing under an open licence. Name the source and the licence."
@@ -30893,6 +31754,12 @@ msgstr "Заменяет движение и масштабирование ко
 #~ msgid "Sweet Frame"
 #~ msgstr "Сладкая рамка"
 
+#: components/modal/modals/SwitchAccounts.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+#: src/interface/You.tsx
+msgid "Switch accounts"
+msgstr "Сменить аккаунт"
+
 #: components/app/interface/settings/user/plugins/text.ts
 msgid "Switch compact mode on or off when you run its command."
 msgstr "Включает или выключает компактный режим при запуске его команды."
@@ -30991,6 +31858,14 @@ msgstr "Системные сообщения, ветки и включение 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Table of Damascus"
 #~ msgstr "Дамасский стол"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag"
+msgstr "Тег"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag colour"
+msgstr "Цвет тега"
 
 #: components/app/interface/settings/channel/ForumTags.tsx
 msgid "Tag name"
@@ -31229,14 +32104,34 @@ msgstr "Учитель"
 msgid "Teaching assistant"
 msgstr "Помощник учителя"
 
+#: components/app/interface/teams/TeamInviteNotices.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: components/modal/lib/serverTemplateText.ts
 #: src/interface/admin/ranksView.tsx
 msgid "Team"
 msgstr "Команда"
 
+#. placeholder {0}: team()!.name
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team {0}"
+msgstr "Команда {0}"
+
 #: src/interface/admin/sectionNames.ts
 msgid "Team and ranks"
 msgstr "Команда и ранги"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team banner"
+msgstr "Баннер команды"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team chat"
+msgstr "Чат команды"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Team invite"
+msgstr "Приглашение в команду"
 
 #: src/interface/admin/parts.tsx
 msgid "Team Lead"
@@ -31245,6 +32140,38 @@ msgstr "Руководитель команды"
 #: src/interface/admin/ranksView.tsx
 msgid "Team members"
 msgstr "Сотрудники команды"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team name"
+msgstr "Название команды"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "Тег команды"
+
+#. placeholder {0}: team()!.tag
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "Тег команды {0}"
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamsRoutes.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+#: src/interface/Discover.tsx
+msgid "Teams"
+msgstr "Команды"
+
+#: components/i18n/errors.tsx
+msgid "Teams are off at the moment."
+msgstr "Команды сейчас отключены."
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "Команды здесь недоступны."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "Команды, которые ищут игроков. Откройте любую, чтобы подать заявку."
 
 #: components/app/interface/discover/categories.tsx
 msgid "Technology"
@@ -31422,6 +32349,7 @@ msgstr "Тестировщики"
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 #: components/modal/modals/CreateChannel.tsx
 #: src/interface/admin/announcementsView.tsx
+#: src/interface/admin/serverParts.tsx
 msgid "Text"
 msgstr "Текст"
 
@@ -31439,6 +32367,7 @@ msgid "Text and picture"
 msgstr "Текст и изображение"
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+#: components/modal/modals/ScreenSharePicker.tsx
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Text and slides"
 msgstr "Текст и слайды"
@@ -31452,7 +32381,6 @@ msgstr "Текст и слайды"
 msgid "Text block"
 msgstr "Текстовый блок"
 
-#: components/app/interface/settings/server/channels/ChannelsSettings.tsx
 #: components/modal/modals/ServerEventEditor.tsx
 #: src/interface/channels/text/ChannelDetailsPhone.tsx
 #: src/interface/events/EventDetail.tsx
@@ -31695,8 +32623,8 @@ msgid "The admin panel could not be reached. Try again."
 msgstr "Не удалось связаться с панелью администратора. Попробуйте снова."
 
 #: src/interface/admin/Admin.tsx
-msgid "The admin panel is for the Zrzur Team only."
-msgstr "Панель администратора — только для команды Zrzur."
+#~ msgid "The admin panel is for the Zrzur Team only."
+#~ msgstr "Панель администратора — только для команды Zrzur."
 
 #: src/interface/admin/Admin.tsx
 msgid "The admin panel is not open to your rank yet."
@@ -31926,6 +32854,14 @@ msgstr "Каналы и их категории."
 msgid "The channels match what the server says it is"
 msgstr "Каналы соответствуют тому, чем сервер себя называет"
 
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "Чат, который видят все участники звонка: в Zrzur Voice и здесь, рядом с комнатой. Выберите текстовый канал, чтобы у нескольких комнат был один общий чат."
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "Чат, привязанный к этой комнате, вам недоступен. Здесь показаны собственные сообщения комнаты."
+
 #: src/interface/admin/overviewView.tsx
 msgid "The check could not run. Try again in a moment."
 msgstr "Не удалось выполнить проверку. Попробуйте через минуту."
@@ -31997,6 +32933,10 @@ msgstr "По умолчанию. Меню и страницы появляютс
 msgid "The description is clear and true"
 msgstr "Описание понятное и правдивое"
 
+#: components/app/interface/teams/labels.tsx
+msgid "The description is too long."
+msgstr "Описание слишком длинное."
+
 #: src/interface/admin/botsView.tsx
 msgid "The description says clearly what the bot does"
 msgstr "В описании понятно сказано, что делает бот"
@@ -32052,6 +32992,10 @@ msgstr "Отправленное письмо"
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "The end must be after the start."
 msgstr "Окончание должно быть позже начала."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr "Время окончания уже прошло. Выберите более позднее время."
 
 #: components/app/interface/settings/user/safety/ReportsAndStanding.tsx
 msgid "The European Commission publishes the list of certified bodies on its website."
@@ -32683,9 +33627,17 @@ msgstr "Время начала уже прошло. Выберите более
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "Самые грубые ругательства; лёгкая брань допускается."
 
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "Тег одной из ваших команд рядом с именем — в чатах, списках участников и профиле."
+
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The team also looks at"
 msgstr "Команда также смотрит на"
+
+#: components/i18n/errors.tsx
+msgid "The team chat couldn't be changed."
+msgstr "Не удалось изменить чат команды."
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -32707,6 +33659,10 @@ msgstr "Команда не увидела активной и ответств�
 msgid "The team found signs of bought members or fake activity."
 msgstr "Команда нашла признаки купленных участников или фальшивой активности."
 
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team is full."
+msgstr "Команда заполнена."
+
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "The team looks at the servers that count: your own never do, and one owner's count at most twice."
 msgstr "Команда смотрит на учитываемые серверы: ваши собственные никогда не учитываются, а серверы одного владельца — не больше двух раз."
@@ -32714,6 +33670,10 @@ msgstr "Команда смотрит на учитываемые серверы
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 msgid "The team needs a few changes before it can verify the bot. Make them, then send the request again. There's no waiting time."
 msgstr "Перед верификацией бота команде нужны некоторые изменения. Внесите их и отправьте запрос снова. Ждать не нужно."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "Команда появится в разделе «Набирают сейчас» в «Обзоре», и игроки смогут подать заявку на её странице."
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team took the badge away."
@@ -32726,6 +33686,10 @@ msgstr "Команда сняла отметку."
 #: components/app/interface/settings/user/badges/MyBadges.tsx
 msgid "The team will let you know when you are in."
 msgstr "Команда сообщит вам, когда вы будете допущены."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "Команда, её тег и статистика исчезнут для всех. Это нельзя отменить."
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
@@ -32858,6 +33822,14 @@ msgstr "Цвета темы"
 #~ msgid "Then the file is deleted."
 #~ msgstr "После этого файл удаляется."
 
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "There are no recent messages in this thread."
+msgstr "В этой ветке нет недавних сообщений."
+
+#: components/i18n/errors.tsx
+msgid "There are too many of these."
+msgstr "Их слишком много."
+
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "There are unresolved serious safety violations."
 msgstr "Есть нерешённые серьёзные нарушения безопасности."
@@ -32878,6 +33850,10 @@ msgstr "Такого письма нет."
 msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
 msgstr "Удалять нечего: вместе можно удалить только сообщения за последние 7 дней."
 
+#: components/i18n/errors.tsx
+msgid "There's already a request waiting."
+msgstr "Уже есть ожидающий запрос."
+
 #: components/app/interface/settings/user/profile/studio/refusalWords.ts
 msgid "There's nothing to see in this file. Every frame is transparent."
 msgstr "В этом файле нечего показывать. Все кадры прозрачные."
@@ -32885,6 +33861,10 @@ msgstr "В этом файле нечего показывать. Все кад�
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "These are fixed rules, not a trial. We don't lower them for people who already have them."
 #~ msgstr "Это жёсткие правила, а не пробный период. Мы не смягчаем их для тех, кто уже на них опирается."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "These live with the settings they belong to."
+msgstr "Они находятся в тех настройках, к которым относятся."
 
 #: components/app/interface/settings/channel/permissions/VisibilityPeople.tsx
 msgid "These people can't see it, whatever their roles allow."
@@ -33085,12 +34065,17 @@ msgid "This browser cannot share sound from here."
 msgstr "Этот браузер не может передавать звук отсюда."
 
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "This browser plays calls on the device's own speaker choice."
 msgstr "Этот браузер воспроизводит звонки через динамик, выбранный устройством."
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "This can change almost anything in the server"
 msgstr "Это может изменить почти всё на сервере"
+
+#: components/i18n/errors.tsx
+msgid "This can't be done right now."
+msgstr "Сейчас это невозможно."
 
 #: components/i18n/errors.tsx
 msgid "This can't be done right now. Check what you entered and try again."
@@ -33230,6 +34215,7 @@ msgid "This design isn't available."
 msgstr "Этот дизайн недоступен."
 
 #: components/app/interface/settings/user/Sessions.tsx
+#: components/app/interface/settings/UserSettings.tsx
 msgid "This device"
 msgstr "Это устройство"
 
@@ -33274,6 +34260,7 @@ msgstr "Событие нельзя сохранить в таком виде. �
 msgid "This event has no waiting list."
 msgstr "У этого события нет листа ожидания."
 
+#: src/interface/events/EventLinkCard.tsx
 #: src/interface/events/EventsPage.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "Этого события больше нет, или вы не видите, где оно проходит."
@@ -33291,6 +34278,7 @@ msgstr "Это событие приватное, и вы не его орган
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "Это событие приватное. Напишите, зачем вам нужен его список людей; ваш доступ будет отмечен в журнале аудита."
 
+#: src/interface/events/EventLinkCard.tsx
 #: src/interface/events/EventLinkPage.tsx
 msgid "This event was called off."
 msgstr "Это событие отменено."
@@ -33318,6 +34306,10 @@ msgstr "Не удалось проверить этот файл, поэтому
 #: components/i18n/errors.tsx
 msgid "This file is empty."
 msgstr "Этот файл пуст."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr "Этот файл не картинка. Выберите файл PNG, JPEG, GIF или WebP."
 
 #: components/app/interface/settings/user/profile/studio/refusalWords.ts
 msgid "This file is set to repeat. Export it to play once."
@@ -33353,6 +34345,10 @@ msgstr "Эта группа достигла своего лимита в {0} п
 #: components/i18n/errors.tsx
 msgid "This has already been sent."
 msgstr "Это уже было отправлено."
+
+#: components/i18n/errors.tsx
+msgid "This has characters a team can't use."
+msgstr "Содержит символы, недоступные для команды."
 
 #: components/app/interface/channels/text/interactions/errorText.ts
 msgid "This has expired."
@@ -33469,8 +34465,8 @@ msgid "This is not valid JSON."
 msgstr "Это не допустимый JSON."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "This is taking longer than usual."
-msgstr "Это занимает больше времени, чем обычно."
+#~ msgid "This is taking longer than usual."
+#~ msgstr "Это занимает больше времени, чем обычно."
 
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your conversation."
@@ -33479,6 +34475,10 @@ msgstr "Это начало вашей беседы."
 #: components/ui/components/features/messaging/elements/ConversationStart.tsx
 msgid "This is the start of your notes."
 msgstr "Это начало ваших заметок."
+
+#: components/i18n/errors.tsx
+msgid "This is too long or too short."
+msgstr "Слишком длинно или слишком коротко."
 
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "This is what will be built"
@@ -33582,6 +34582,14 @@ msgstr "Сегодня утром"
 msgid "This name can't be used for a link. Pick another name."
 msgstr "Это имя нельзя использовать для ссылки. Выберите другое."
 
+#: components/i18n/errors.tsx
+msgid "This name or tag can't be used. Choose another one."
+msgstr "Это название или тег нельзя использовать. Выберите другое."
+
+#: components/i18n/errors.tsx
+msgid "This needs the captain's Feather."
+msgstr "Для этого капитану нужен Feather."
+
 #: src/interface/admin/announcementsView.tsx
 msgid "This notice is not there any more."
 msgstr "Этого уведомления больше нет."
@@ -33635,6 +34643,10 @@ msgid "This person is no longer in the server."
 msgstr "Этого человека больше нет на сервере."
 
 #: components/i18n/errors.tsx
+msgid "This person isn't in the team."
+msgstr "Этот человек не состоит в команде."
+
+#: components/i18n/errors.tsx
 msgid "This person's privacy settings don't let you add them to group chats."
 msgstr "Настройки приватности этого человека не позволяют добавлять его в групповые чаты."
 
@@ -33682,9 +34694,29 @@ msgstr "Этот ранг назначаемый: человек должен б
 msgid "This recovery code didn't work. Check it and try again."
 msgstr "Код восстановления не сработал. Проверьте его и попробуйте снова."
 
+#: src/interface/VoiceSignIn.tsx
+msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
+msgstr "Этот запрос пришёл из другой сети. Откройте его на компьютере, где запущен Zrzur Voice."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired"
+msgstr "Срок действия запроса истёк"
+
+#: components/i18n/errors.tsx
+msgid "This request has expired."
+msgstr "Срок действия запроса истёк."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "This request has expired. Start again in Zrzur Voice."
+msgstr "Срок действия запроса истёк. Начните заново в Zrzur Voice."
+
 #: components/i18n/errors.tsx
 msgid "This request is too large. Try again."
 msgstr "Этот запрос слишком большой. Попробуйте ещё раз."
+
+#: components/i18n/errors.tsx
+msgid "This request was already answered."
+msgstr "На этот запрос уже ответили."
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 msgid "This role can do everything in the server"
@@ -33708,6 +34740,10 @@ msgstr "Комната закрыта. Её владелец может вас �
 #: components/modal/modals/RoomControls.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "Эта комната ваша, пока вы в ней. Она удаляется, когда все выйдут."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "This room's messages"
+msgstr "Сообщения этой комнаты"
 
 #. placeholder {0}: err.max
 #: components/i18n/errors.tsx
@@ -33737,8 +34773,8 @@ msgid "This server asks you to verify your email address before you talk here."
 msgstr "Этот сервер просит подтвердить адрес электронной почты, прежде чем вы сможете писать здесь."
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
-msgid "This server can't have a custom link yet"
-msgstr "Этому серверу пока недоступна собственная ссылка"
+#~ msgid "This server can't have a custom link yet"
+#~ msgstr "Этому серверу пока недоступна собственная ссылка"
 
 #: components/modal/modals/InteractionsEndpoint.tsx
 msgid "This server does not offer HTTP interactions."
@@ -33768,6 +34804,10 @@ msgstr "На этом сервере пока нет каналов"
 #: src/interface/admin/serverParts.tsx
 msgid "This server has no channels."
 msgstr "На этом сервере нет каналов."
+
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr "У этого сервера нет приглашений."
 
 #: components/app/interface/settings/server/tickets/TicketRules.tsx
 msgid "This server has no roles yet: every member can."
@@ -33935,6 +34975,23 @@ msgstr "Эта учётная запись Steam или сведения об и
 msgid "this tag"
 msgstr "этот тег"
 
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "This team is full: it has {0} members."
+msgstr "Команда заполнена: в ней {0} участников."
+
+#: components/i18n/errors.tsx
+msgid "This team is full."
+msgstr "Команда заполнена."
+
+#: components/i18n/errors.tsx
+msgid "This team isn't looking for players right now."
+msgstr "Сейчас эта команда не набирает игроков."
+
+#: components/i18n/errors.tsx
+msgid "This team said no recently. Try again later."
+msgstr "Эта команда недавно отказала. Попробуйте позже."
+
 #: components/modal/lib/ServerImportFlow.tsx
 msgid "This template has no channels or roles to copy."
 msgstr "В этом шаблоне нет каналов или ролей для копирования."
@@ -33958,10 +35015,12 @@ msgid "This thread follows who can see its channel."
 msgstr "Эта ветка видна тем же, кто видит её канал."
 
 #: src/interface/channels/text/TextChannel.tsx
+#: src/interface/channels/text/ThreadBeside.tsx
 msgid "This thread is archived. A new message reopens it."
 msgstr "Эта ветка в архиве. Новое сообщение вернёт её."
 
 #: src/interface/channels/text/TextChannel.tsx
+#: src/interface/channels/text/ThreadBeside.tsx
 msgid "This thread is locked. Only moderators can write."
 msgstr "Эта ветка закрыта. Писать могут только модераторы."
 
@@ -34057,6 +35116,10 @@ msgstr "Не удаётся прочитать этот ZIP. Возможно, �
 #~ msgid "Thorn roses"
 #~ msgstr "Шипастые розы"
 
+#: src/interface/admin/serverParts.tsx
+msgid "Thread"
+msgstr "Ветка"
+
 #: components/modal/modals/CreateThread.tsx
 msgid "Thread name"
 msgstr "Название ветки"
@@ -34080,6 +35143,7 @@ msgid "Threads are off in this server. Existing ones can only be read."
 msgstr "На этом сервере ветки отключены. Существующие можно только читать."
 
 #: src/interface/channels/text/TextChannel.tsx
+#: src/interface/channels/text/ThreadBeside.tsx
 msgid "Threads are off in this server. This thread can only be read."
 msgstr "На этом сервере ветки отключены. Эту ветку можно только читать."
 
@@ -34140,6 +35204,7 @@ msgid "Ticked at first"
 msgstr "Отмечено по умолчанию"
 
 #: components/app/interface/settings/user/support/ContactSupport.tsx
+#: src/interface/admin/serverParts.tsx
 msgid "Ticket"
 msgstr "Тикет"
 
@@ -34508,6 +35573,14 @@ msgstr "Подсказки"
 msgid "Top {0}"
 msgstr "Топ-{0}"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top left"
+msgstr "Слева вверху"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top right"
+msgstr "Справа вверху"
+
 #: components/app/interface/discover/tiers.tsx
 #: components/modal/modals/PromoteServer.tsx
 #: src/interface/Discover.tsx
@@ -34530,9 +35603,18 @@ msgstr "Тема"
 msgid "Total, paid once"
 msgstr "Итого, разовый платёж"
 
+#: components/app/interface/teams/TeamPage.tsx
 #: components/modal/modals/ServerEventEditor.tsx
 msgid "Tournament"
 msgstr "Турнир"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournament wins"
+msgstr "Победы в турнирах"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournaments"
+msgstr "Турниры"
 
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #~ msgid "Toxic"
@@ -34637,8 +35719,8 @@ msgstr "Пробует функции Zrzur раньше всех."
 #~ msgstr "Тропические листья"
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "Troubleshooting"
-msgstr "Устранение неполадок"
+#~ msgid "Troubleshooting"
+#~ msgstr "Устранение неполадок"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "True black surfaces for OLED displays."
@@ -34670,6 +35752,7 @@ msgstr "Попробуйте текст"
 #: components/app/interface/settings/user/ConnectedApps.tsx
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/myData/MyData.tsx
+#: components/app/interface/settings/user/notifications/EventNotices.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/app/interface/settings/user/profile/CommunityGallery.tsx
 #: components/app/interface/settings/user/profile/LookShelf.tsx
@@ -34686,6 +35769,7 @@ msgstr "Попробуйте текст"
 #: components/ui/components/features/messaging/elements/MediaPlayer.tsx
 #: components/ui/components/features/messaging/elements/VoiceMessage.tsx
 #: components/ui/components/utils/PageBoundary.tsx
+#: src/interface/admin/Admin.tsx
 #: src/interface/admin/manageViews.tsx
 #: src/interface/channels/forum/ForumChannel.tsx
 #: src/interface/channels/text/ChannelDetailsPhone.tsx
@@ -34729,6 +35813,10 @@ msgstr "Попробуйте другое слово, тег или катего
 #: src/interface/designs/Home.tsx
 #~ msgid "Try colours"
 #~ msgstr ""
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Try it"
+msgstr "Попробовать"
 
 #: src/interface/designs/DesignPage.tsx
 msgid "Try it in the fitting room"
@@ -34889,6 +35977,10 @@ msgstr "Twitch, GitHub и Battle.net — товарные знаки их вла
 msgid "Twitter emoji"
 msgstr "Эмодзи Twitter"
 
+#: components/modal/modals/CreatePoll.tsx
+msgid "Two answers say the same thing."
+msgstr "Два ответа совпадают."
+
 #: components/app/interface/settings/user/bots/CommandManager.tsx
 msgid "Two choices have this name."
 msgstr "Два варианта с таким именем."
@@ -34948,6 +36040,14 @@ msgstr "Введите название. Начните с # для канало
 #: components/app/interface/settings/user/appearance/MyThemes.tsx
 #~ msgid "Type a new name above, then rename"
 #~ msgstr "Введите новое название выше, затем переименуйте"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Type the team's name to confirm"
+msgstr "Введите название команды для подтверждения"
+
+#: components/i18n/errors.tsx
+msgid "Type the team's name to confirm."
+msgstr "Введите название команды для подтверждения."
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Type this code in the extension:"
@@ -35033,6 +36133,7 @@ msgstr "Разбанить"
 msgid "unbanned {0}"
 msgstr "снят бан с {0}"
 
+#: components/app/interface/settings/user/BlockedUsers.tsx
 #: src/interface/Friends.tsx
 msgid "Unblock"
 msgstr "Разблокировать"
@@ -35364,6 +36465,11 @@ msgstr "Не спится, {name}?"
 msgid "Up to {0}"
 msgstr "До {0}"
 
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} games."
+msgstr "До {0} игр."
+
 #. placeholder {0}: megabytes()
 #: components/app/interface/settings/user/profile/studio/StudioHome.tsx
 msgid "Up to {0} MB"
@@ -35374,7 +36480,20 @@ msgstr "До {0} МБ"
 #~ msgid "Up to {0} MB (WebM up to 8 MB)"
 #~ msgstr "До {0} МБ (WebM до 8 МБ)"
 
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "До {0} участников и {1} сокапитанов с Feather"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "До {0} вопросов с Feather"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
 #. placeholder {0}: answer()!.max_active_plus
+#: components/app/interface/teams/TeamManage.tsx
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
 msgstr "До {0} с Plus"
@@ -35530,6 +36649,10 @@ msgstr "Загрузить изображение"
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
 msgstr "Загрузите своё изображение; оно будет обрезано до 16:9. Если своего нет, есть готовые обложки."
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload banner"
+msgstr "Загрузить баннер"
+
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 #~ msgid "Upload design"
 #~ msgstr "Загрузить дизайн"
@@ -35556,6 +36679,10 @@ msgstr "Загрузить файлы"
 #~ msgid "Upload limits"
 #~ msgstr "Лимиты загрузки"
 
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload logo"
+msgstr "Загрузить логотип"
+
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 msgid "Upload one above to get started."
 msgstr "Загрузите один выше, чтобы начать."
@@ -35578,6 +36705,7 @@ msgstr "Загрузка {0}"
 #: components/app/interface/channels/text/interactions/InteractionModalForm.tsx
 #: components/app/interface/settings/server/emojis/EmojiList.tsx
 #: components/app/interface/settings/server/soundboard/SoundboardList.tsx
+#: components/app/interface/teams/TeamForm.tsx
 msgid "Uploading…"
 msgstr "Загрузка…"
 
@@ -36117,6 +37245,7 @@ msgid "Video"
 msgstr "Видео"
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
+#: components/modal/modals/ScreenSharePicker.tsx
 #: components/modal/modals/ScreenShareSettings.tsx
 msgid "Video and games"
 msgstr "Видео и игры"
@@ -36174,9 +37303,21 @@ msgstr "Просматривать каналы"
 #~ msgid "View currently active bug reports here."
 #~ msgstr "Посмотреть активные в настоящее время отчеты об ошибках можно здесь."
 
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "Открыть событие"
+
 #: components/app/menus/UserContextMenu.tsx
 msgid "View full profile"
 msgstr "Открыть полный профиль"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invite"
+msgstr "Посмотреть приглашение"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invites"
+msgstr "Посмотреть приглашения"
 
 #. placeholder {0}: service()
 #: components/ui/components/features/profiles/ProfileConnections.tsx
@@ -36252,6 +37393,7 @@ msgstr "Перейти"
 #: components/auth/src/invite/InvitePage.tsx
 #: components/modal/modals/CreateChannel.tsx
 #: components/modal/modals/permissionTitles.ts
+#: src/interface/admin/serverParts.tsx
 #: src/interface/developers/docs/DocsPortal.tsx
 msgid "Voice"
 msgstr "Голос"
@@ -36383,6 +37525,7 @@ msgid "Voice servers"
 msgstr "Голосовые серверы"
 
 #: components/ui/components/features/voice/dmCall/DmCallRoom.tsx
+#: src/interface/navigation/channels/DeviceMenu.tsx
 msgid "Voice settings"
 msgstr "Настройки голоса"
 
@@ -36422,6 +37565,11 @@ msgstr "против {0}"
 #: src/interface/admin/ticketsView.tsx
 #: src/interface/events/EventDetail.tsx
 #: src/interface/events/EventStats.tsx
+msgid "Waiting"
+msgstr "Ожидает"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
 msgid "Waiting"
 msgstr "Ожидает"
 
@@ -36509,9 +37657,18 @@ msgstr "запрашивает доступ к вашей учётной зап�
 msgid "wants to join one of your servers"
 msgstr "хочет присоединиться к одному из ваших серверов"
 
+#. placeholder {0}: me()?.displayName ?? me()?.username
+#: src/interface/VoiceSignIn.tsx
+msgid "wants to sign in as {0}"
+msgstr "хочет войти как {0}"
+
 #: src/interface/designs/Looks.tsx
 msgid "Warm"
 msgstr "Тёплый"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Warm black with amber actions and coral highlights."
+msgstr "Тёплый чёрный, янтарные кнопки и коралловые выделения."
 
 #: src/interface/designs/Looks.tsx
 #~ msgid "Warm sunset colours and a gold ring."
@@ -37022,6 +38179,10 @@ msgstr "О чём речь?"
 msgid "What is it, and why does it fit this program?"
 msgstr "Что это и почему это подходит для этой программы?"
 
+#: components/app/interface/settings/server/tickets/KindExtras.tsx
+#~ msgid "What is your in-game name?"
+#~ msgstr "Какой у тебя ник в игре?"
+
 #: components/app/interface/settings/server/tickets/FormBuilder.tsx
 msgid "What is your order number?"
 msgstr "Какой у вас номер заказа?"
@@ -37164,6 +38325,10 @@ msgstr "Что у вас общего"
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
 msgstr "То, во что вы там играете или что публикуете, может говорить о ваших убеждениях, здоровье или сексуальности."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "Во что вы играете, когда и кого ищете."
 
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
 msgid "What you usually share"
@@ -37410,6 +38575,10 @@ msgstr "Что описывает это лучше всего?"
 msgid "Which events"
 msgstr "Какие события"
 
+#: components/app/interface/settings/user/Native.tsx
+msgid "Which games and apps Zrzur recognises and shares as your activity."
+msgstr "Какие игры и приложения Zrzur узнаёт и показывает как твою активность."
+
 #: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
 msgid "Which message"
 msgstr "Какое сообщение"
@@ -37531,6 +38700,10 @@ msgstr "Кто получает"
 #: src/interface/events/EventDetail.tsx
 msgid "Who is coming"
 msgstr "Кто придёт"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
+msgstr "Кто в твоём звонке — в углу поверх игры. Показывается, пока в звонке есть кто-то ещё."
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "Who is it for?"
@@ -37772,6 +38945,8 @@ msgstr "Когда категория выбрана в списке канал�
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #: components/app/interface/settings/user/plugins/DeveloperTab.tsx
 #: components/app/interface/settings/user/profile/studio/StudioDesign.tsx
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamPage.tsx
 #: src/interface/admin/announcementsView.tsx
 #: src/interface/admin/manageViews.tsx
 msgid "Withdraw"
@@ -37814,6 +38989,11 @@ msgstr "Отзыв…"
 msgid "Withdrawn"
 msgstr "Отозван"
 
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Withdrawn"
+msgstr "Отозвана"
+
 #: src/interface/admin/labels.ts
 msgid "Withdrawn by staff"
 msgstr "Отозвано сотрудником"
@@ -37839,8 +39019,8 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Без времени окончания событие завершится через 12 часов после начала или когда его завершит управляющий."
 
 #: components/app/interface/settings/server/channels/ChannelsSettings.tsx
-msgid "Without category"
-msgstr "Без категории"
+#~ msgid "Without category"
+#~ msgstr "Без категории"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Without Feathers"
@@ -37932,6 +39112,10 @@ msgstr "Напишите вопрос."
 #: components/app/interface/settings/user/profile/StaffErase.tsx
 msgid "Write a reason first. The creator will see it."
 msgstr "Сначала напишите причину. Автор её увидит."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr "Напишите название."
 
 #: src/interface/admin/botsView.tsx
 msgid "Write a whole number, or 0x and hex digits."
@@ -38216,6 +39400,11 @@ msgstr "Вы в листе ожидания"
 msgid "You are timed out and can't send messages right now."
 msgstr "У вас тайм-аут. Самое время сделать перерыв от чата."
 
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "Вы станете капитаном. Человек может состоять не более чем в {0} командах."
+
 #: components/i18n/errors.tsx
 msgid "You can add up to {max} files to one message."
 msgstr "В одно сообщение можно добавить до {max} файлов."
@@ -38249,6 +39438,16 @@ msgstr "Подать заявку снова можно с {0}."
 msgid "You can ask again in {0} h {1} min."
 msgstr "Запросить снова можно через {0} ч {1} мин."
 
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "You can be in up to {0} teams."
+msgstr "Вы можете состоять не более чем в {0} командах."
+
+#: components/modal/modals/SwitchAccounts.tsx
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "You can be signed in to up to {MAX_ACCOUNTS} accounts on one device."
+msgstr "На одном устройстве можно войти максимум в {MAX_ACCOUNTS} аккаунтов."
+
 #: components/rtc/messages.ts
 msgid "You can call once they accept your message."
 msgstr "Позвонить можно, когда ваше сообщение примут."
@@ -38260,6 +39459,10 @@ msgstr "Вы можете изменить эту комнату, потому �
 #: components/modal/modals/ReportContent.tsx
 msgid "You can follow it under Settings → Reports & standing."
 msgstr "Следить за ней можно в разделе «Настройки» → «Жалобы и репутация»."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You can go back to Zrzur Voice now."
+msgstr "Теперь можно вернуться в Zrzur Voice."
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 #~ msgid "You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, contact privacy@zrzur.com."
@@ -38399,6 +39602,10 @@ msgid "You can't sign in until support turns your account back on. Your data is 
 msgstr "Вы не сможете войти, пока поддержка снова не включит ваш аккаунт. Ваши данные сохранены."
 
 #: components/i18n/errors.tsx
+msgid "You can't start polls in this channel."
+msgstr "Вы не можете запускать опросы в этом канале."
+
+#: components/i18n/errors.tsx
 #: src/interface/channels/forum/ForumChannel.tsx
 msgid "You can't start posts in this forum."
 msgstr "Вы не можете создавать посты в этом форуме."
@@ -38411,8 +39618,13 @@ msgstr "Вы не можете создавать ветки в этом кан�
 msgid "You can't use Zrzur for a while."
 msgstr "Вы не можете пользоваться Zrzur некоторое время."
 
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "Вы не можете голосовать в этом канале"
+
 #: components/i18n/errors.tsx
 #: src/interface/channels/text/TextChannel.tsx
+#: src/interface/channels/text/ThreadBeside.tsx
 msgid "You can't write in this thread."
 msgstr "Вы не можете писать в этой ветке."
 
@@ -38517,6 +39729,11 @@ msgstr "От людей, которых вы игнорируете, не при
 #~ msgid "You have {0} pending friend requests."
 #~ msgstr "{0, plural, one {У вас # неотвеченная заявка в друзья.} few {У вас # неотвеченные заявки в друзья.} other {У вас # неотвеченных заявок в друзья.}}"
 
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You have {0} team invites."
+msgstr "У вас приглашений в команды: {0}."
+
 #: components/i18n/errors.tsx
 msgid "You have {max} friends, the most one person can have. Remove a friend first."
 msgstr "У вас {max} друзей, больше одному человеку нельзя. Сначала удалите кого-нибудь из друзей."
@@ -38589,6 +39806,7 @@ msgstr "У вас есть Zrzur Plus"
 #~ msgid "You have Zrzur Plus"
 #~ msgstr ""
 
+#: components/app/interface/settings/user/BlockedUsers.tsx
 #: src/interface/Friends.tsx
 msgid "You haven't blocked anyone"
 msgstr "Вы никого не заблокировали"
@@ -38630,8 +39848,8 @@ msgid "You joined voice from another tab or device."
 msgstr "Вы подключились к голосу с другой вкладки или устройства."
 
 #: components/ui/components/design/LoadingScreen.tsx
-msgid "You may be experiencing connection issues."
-msgstr "Кажется, интернет решил немного отдохнуть. Мы его ждём."
+#~ msgid "You may be experiencing connection issues."
+#~ msgstr "Кажется, интернет решил немного отдохнуть. Мы его ждём."
 
 #: components/i18n/errors.tsx
 msgid "You may not submit this item to discover."
@@ -38814,6 +40032,10 @@ msgid "You're already in this call."
 msgstr "Вы уже в этом звонке."
 
 #: components/i18n/errors.tsx
+msgid "You're already in this team."
+msgstr "Вы уже в этой команде."
+
+#: components/i18n/errors.tsx
 msgid "You're already part of this group."
 msgstr "Вы уже в этой группе."
 
@@ -38822,9 +40044,17 @@ msgstr "Вы уже в этой группе."
 msgid "You're already part of this server."
 msgstr "Вы уже на этом сервере."
 
+#: components/i18n/errors.tsx
+msgid "You're in as many teams as you can be."
+msgstr "Вы уже состоите в максимальном числе команд."
+
 #: components/app/interface/settings/user/profile/CreatorStudio.tsx
 msgid "You're no longer a creator. Your published designs stay up, but you can't submit new ones."
 msgstr "Вы больше не автор. Опубликованные дизайны остаются, но отправлять новые вы не можете."
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "Вы пока не в команде. Создайте свою или найдите ту, что набирает игроков."
 
 #: components/app/interface/settings/user/profile/EditProfile.tsx
 msgid "You're not in any servers yet"
@@ -38837,6 +40067,14 @@ msgstr "Вы не в этом звонке."
 #: components/i18n/errors.tsx
 msgid "You're not in this group any more."
 msgstr "Вы больше не состоите в этой группе."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You're now in the team {name}."
+msgstr "Теперь вы в команде {name}."
+
+#: src/interface/VoiceSignIn.tsx
+msgid "You're signed in to Zrzur Voice"
+msgstr "Вы вошли в Zrzur Voice"
 
 #: src/interface/designs/Looks.tsx
 msgid "You're wearing it"
@@ -39306,6 +40544,10 @@ msgstr "Ваше имя"
 msgid "Your new token"
 msgstr "Ваш новый токен"
 
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
+msgstr "Ваша камера передаётся в меньшем размере."
+
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your own message."
 msgstr "Ваше собственное сообщение."
@@ -39475,8 +40717,8 @@ msgid "Your server is under review"
 msgstr "Ваш сервер на проверке"
 
 #: components/modal/lib/CreateServerFlow.tsx
-msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-msgstr "Ваш сервер — место, где вы проводите время с друзьями. Начните с нуля или выберите готовый."
+#~ msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
+#~ msgstr "Ваш сервер — место, где вы проводите время с друзьями. Начните с нуля или выберите готовый."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 msgid "Your server isn't on Discover"
@@ -39533,6 +40775,11 @@ msgstr "Система оставляет <0>{keys}</0> за собой. Выб�
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your talk key holds these keys while talking from other apps is on."
 msgstr "Ваша клавиша разговора удерживает эти клавиши, пока включён разговор из других приложений."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "Ваши команды"
 
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Your ticket"
@@ -39661,8 +40908,8 @@ msgid "Zrzur badges"
 msgstr "Значки Zrzur"
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
-msgstr "Zrzur создаёт их из шаблона сервера, который вы делаете в Discord. Zrzur никогда не просит ваш пароль от Discord."
+#~ msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+#~ msgstr "Zrzur создаёт их из шаблона сервера, который вы делаете в Discord. Zrzur никогда не просит ваш пароль от Discord."
 
 #: components/i18n/errors.tsx
 #: components/modal/lib/ServerImportFlow.tsx
@@ -39688,6 +40935,10 @@ msgstr "Zrzur не смог начать прослушивание клавиш
 #: components/app/interface/discover/SiteFrame.tsx
 msgid "Zrzur Designs server"
 msgstr "Сервер Zrzur Designs"
+
+#: components/app/interface/settings/user/Sessions.tsx
+msgid "Zrzur Desktop on {os}"
+msgstr "Zrzur Desktop на {os}"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Zrzur Developer"
@@ -39754,8 +41005,12 @@ msgid "Zrzur Founder"
 msgstr "Основатель Zrzur"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
-msgstr "Zrzur слышит эти клавиши, когда на переднем плане игра или другое приложение. Игра по-прежнему получает каждое нажатие."
+msgid "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
+msgstr "Zrzur слышит только выбранные здесь клавиши, даже когда впереди игра. Ничего не записывается и не отправляется."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+#~ msgid "Zrzur hears these keys while a game or another app is in front. The game still gets every key."
+#~ msgstr "Zrzur слышит эти клавиши, когда на переднем плане игра или другое приложение. Игра по-прежнему получает каждое нажатие."
 
 #: src/interface/navigation/servers/ServerList.tsx
 msgid "Zrzur home"
@@ -39773,17 +41028,26 @@ msgstr "Zrzur только для тех, кому исполнилось 16 л�
 msgid "Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up."
 msgstr "Zrzur только для тех, кому исполнилось 16 лет. Мы ничего не сохранили из вашей регистрации."
 
+#: components/app/interface/desktop/Titlebar.tsx
+#: components/ui/components/design/LoadingScreen.tsx
+msgid "Zrzur is reconnecting…"
+msgstr "Zrzur переподключается…"
+
 #: components/app/interface/settings/user/bots/ViewBot.tsx
 #~ msgid "Zrzur keeps only a fingerprint of it, so it can't be shown again. Reset it to get a new one."
 #~ msgstr "Zrzur хранит только его отпечаток, поэтому показать его снова нельзя. Сбросьте его, чтобы получить новый."
 
 #: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
-msgstr "Zrzur сохраняет только то, что станет вашим сервером. В Discord ничего не меняется. Zrzur не связан с Discord."
+#~ msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+#~ msgstr "Zrzur сохраняет только то, что станет вашим сервером. В Discord ничего не меняется. Zrzur не связан с Discord."
 
 #: components/app/interface/settings/user/appearance/LivePreview.tsx
 msgid "Zrzur Lounge"
 msgstr "Zrzur Лаунж"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
+msgstr "Zrzur никогда не просит пароль от Discord и не связан с Discord."
 
 #: components/client/AgePrompt.tsx
 msgid "Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed."
@@ -39844,8 +41108,8 @@ msgid "Zrzur Plus, one year"
 msgstr "Zrzur Plus, один год"
 
 #: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
-msgstr "Zrzur реагирует только на клавиши, выбранные здесь. Он ничего не записывает и ничего не отправляет."
+#~ msgid "Zrzur reacts only to the keys you choose here. It records nothing and sends nothing."
+#~ msgstr "Zrzur реагирует только на клавиши, выбранные здесь. Он ничего не записывает и ничего не отправляет."
 
 #: components/app/interface/settings/server/roles/ServerRoleEditor.tsx
 msgid "Zrzur rocks!"
@@ -39945,517 +41209,3 @@ msgstr "zrzur.cc/{0} уже занято. Выберите другое имя."
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "Privacy & safety"
-msgstr "Приватность и защита"
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "App settings"
-msgstr "Настройки приложения"
-
-#: components/modal/modals/SwitchAccounts.tsx
-#: components/app/interface/settings/user/Account.tsx
-#: src/interface/navigation/servers/UserMenu.tsx
-#: src/interface/You.tsx
-msgid "Switch accounts"
-msgstr "Сменить аккаунт"
-
-#: components/app/interface/settings/user/Account.tsx
-#: components/auth/src/flows/FlowLogin.tsx
-msgid "Accounts on this device"
-msgstr "Аккаунты на этом устройстве"
-
-#: components/modal/modals/SwitchAccounts.tsx
-msgid "Accounts signed in on this device. Only the open one gets notifications."
-msgstr "Аккаунты, в которые выполнен вход на этом устройстве. Уведомления получает только открытый."
-
-#: components/modal/modals/SwitchAccounts.tsx
-msgid "Add an account"
-msgstr "Добавить аккаунт"
-
-#: components/modal/modals/SwitchAccounts.tsx
-msgid "You can be signed in to up to {MAX_ACCOUNTS} accounts on one device."
-msgstr "На одном устройстве можно войти максимум в {MAX_ACCOUNTS} аккаунтов."
-
-#: components/app/interface/settings/user/Account.tsx
-msgid "{0} more signed in. Only the open one gets notifications."
-msgstr "Ещё {0} в системе. Уведомления получает только открытый."
-
-#: components/app/interface/settings/user/Account.tsx
-#: src/interface/You.tsx
-msgid "Add another account and move between them."
-msgstr "Добавьте другой аккаунт и переключайтесь между ними."
-
-#: components/auth/src/flows/FlowLogin.tsx
-msgid "Back to {name}"
-msgstr "Вернуться к {name}"
-
-#: src/interface/VoiceSignIn.tsx
-msgid "This request has expired. Start again in Zrzur Voice."
-msgstr "Срок действия запроса истёк. Начните заново в Zrzur Voice."
-
-#: src/interface/VoiceSignIn.tsx
-msgid "This request has expired"
-msgstr "Срок действия запроса истёк"
-
-#: src/interface/VoiceSignIn.tsx
-msgid "Requests last five minutes and work once. Choose “Continue with Zrzur” in Zrzur Voice again."
-msgstr "Запрос действует пять минут и только один раз. Снова выберите «Продолжить через Zrzur» в Zrzur Voice."
-
-#: src/interface/VoiceSignIn.tsx
-msgid "You're signed in to Zrzur Voice"
-msgstr "Вы вошли в Zrzur Voice"
-
-#: src/interface/VoiceSignIn.tsx
-msgid "You can go back to Zrzur Voice now."
-msgstr "Теперь можно вернуться в Zrzur Voice."
-
-#: src/interface/VoiceSignIn.tsx
-msgid "wants to sign in as {0}"
-msgstr "хочет войти как {0}"
-
-#: src/interface/VoiceSignIn.tsx
-msgid "Allow only if you just chose “Continue with Zrzur” in Zrzur Voice on this computer. It gets a sign-in of its own, which you can remove in Settings → Sessions."
-msgstr "Разрешайте, только если вы сейчас выбрали «Продолжить через Zrzur» в Zrzur Voice на этом компьютере. У него будет свой вход, который можно удалить в Настройках → Сеансы."
-
-#: src/interface/VoiceSignIn.tsx
-msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
-msgstr "Этот запрос пришёл из другой сети. Откройте его на компьютере, где запущен Zrzur Voice."
-
-#: components/app/interface/desktop/Titlebar.tsx
-msgid "Maximise"
-msgstr "Развернуть"
-
-#: components/app/interface/desktop/Titlebar.tsx
-msgid "Restore down"
-msgstr "Свернуть в окно"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Obsidian Rose"
-msgstr "Обсидиановая роза"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Near-black stone with soft rose actions and warm gold highlights."
-msgstr "Почти чёрный камень, мягкие розовые кнопки и тёплое золото для выделений."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Midnight Purple"
-msgstr "Полуночный фиолетовый"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Deep violet panels with lavender actions and pink highlights."
-msgstr "Глубокие фиолетовые панели, лавандовые кнопки и розовые выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Nebula"
-msgstr "Туманность"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Deep space indigo with orchid actions and icy blue highlights."
-msgstr "Индиго далёкого космоса, кнопки цвета орхидеи и ледяные голубые выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Royal Navy"
-msgstr "Королевский синий"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Dark navy panels with bright blue actions and gold highlights."
-msgstr "Тёмно-синие панели, ярко-синие кнопки и золотые выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Deep Ocean"
-msgstr "Глубокий океан"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Dark sea teal with turquoise actions and coral highlights."
-msgstr "Тёмная морская бирюза, бирюзовые кнопки и коралловые выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Emerald Night"
-msgstr "Изумрудная ночь"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Night green panels with emerald actions and gold highlights."
-msgstr "Ночные зелёные панели, изумрудные кнопки и золотые выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Crimson Eclipse"
-msgstr "Багровое затмение"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Dark wine panels with crimson actions and amber highlights."
-msgstr "Тёмные винные панели, багровые кнопки и янтарные выделения."
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Amber Noir"
-msgstr "Янтарный нуар"
-
-#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
-msgid "Warm black with amber actions and coral highlights."
-msgstr "Тёплый чёрный, янтарные кнопки и коралловые выделения."
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "Look & language"
-msgstr "Вид и язык"
-
-#: components/app/interface/settings/UserSettings.tsx
-msgid "Calls & notifications"
-msgstr "Звонки и уведомления"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Game overlay"
-msgstr "Оверлей в играх"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
-msgstr "Кто в твоём звонке — в углу поверх игры. Показывается, пока в звонке есть кто-то ещё."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Show the overlay over games"
-msgstr "Показывать оверлей в играх"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Names and pictures of the people in your call, with a ring around whoever speaks."
-msgstr "Имена и фото людей в звонке, вокруг говорящего — кольцо."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Also over other apps"
-msgstr "И поверх других приложений"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Shows over every app in front, not only games."
-msgstr "Показывается поверх любого активного приложения, не только игр."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Only who is speaking"
-msgstr "Только говорящие"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Lists a person only while they talk."
-msgstr "Человек виден, только пока говорит."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Corner"
-msgstr "Угол"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Top left"
-msgstr "Слева вверху"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Top right"
-msgstr "Справа вверху"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Bottom left"
-msgstr "Слева внизу"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Bottom right"
-msgstr "Справа внизу"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Try it"
-msgstr "Попробовать"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Shows sample people in that corner for ten seconds."
-msgstr "Показывает примерных людей в этом углу десять секунд."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "More for the desktop app"
-msgstr "Ещё для настольного приложения"
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "These live with the settings they belong to."
-msgstr "Они находятся в тех настройках, к которым относятся."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Mute, deafen and push to talk while a game is in front."
-msgstr "Выключение микрофона, звука и рация, пока игра на переднем плане."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Which games and apps Zrzur recognises and shares as your activity."
-msgstr "Какие игры и приложения Zrzur узнаёт и показывает как твою активность."
-
-#: components/app/interface/settings/user/Native.tsx
-msgid "Notifications while Zrzur is open or in the tray."
-msgstr "Уведомления, пока Zrzur открыт или в трее."
-
-#: components/app/interface/desktop/Titlebar.tsx
-msgid "Zrzur is reconnecting…"
-msgstr "Zrzur переподключается…"
-
-
-
-
-
-
-#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Others hear you while you hold it."
-msgstr "Другие слышат вас, пока вы её держите."
-
-#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "One press turns the call's sound off, the next on."
-msgstr "Одно нажатие выключает звук звонка, следующее включает."
-
-#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
-msgstr "Zrzur слышит только выбранные здесь клавиши, даже когда впереди игра. Ничего не записывается и не отправляется."
-
-#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "For a game run as administrator, run Zrzur as administrator too."
-msgstr "Если игра запущена от администратора, запустите Zrzur тоже от администратора."
-
-#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
-msgid "Checks your keys while another window is in front."
-msgstr "Проверяет клавиши, пока впереди другое окно."
-
-#: src/interface/navigation/servers/UserMenu.tsx
-msgid "No notifications or sounds"
-msgstr "Без уведомлений и звуков"
-
-#: src/interface/navigation/servers/UserMenu.tsx
-msgid "Only mentions notify you"
-msgstr "Уведомляют только упоминания"
-
-#: components/modal/lib/ServerImportFlow.tsx
-msgid "Categories, channels, roles and their colours."
-msgstr "Категории, каналы, роли и их цвета."
-
-#: components/modal/lib/ServerImportFlow.tsx
-msgid "Messages, members, bots, emoji and files."
-msgstr "Сообщения, участники, боты, эмодзи и файлы."
-
-#: components/modal/lib/ServerImportFlow.tsx
-msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
-msgstr "Zrzur никогда не просит пароль от Discord и не связан с Discord."
-
-#: components/app/interface/settings/user/Sessions.tsx
-msgid "Zrzur Desktop on {os}"
-msgstr "Zrzur Desktop на {os}"
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "An event can start up to a year from now."
-msgstr "Событие может начаться не позже чем через год."
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "The end time has passed. Choose a later time."
-msgstr "Время окончания уже прошло. Выберите более позднее время."
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "Write a title."
-msgstr "Напишите название."
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "A link here starts with http:// or https://."
-msgstr "Ссылка здесь начинается с http:// или https://."
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
-msgstr "Этот файл не картинка. Выберите файл PNG, JPEG, GIF или WebP."
-
-#: components/modal/modals/ServerEventEditor.tsx
-msgid "It has started, so the start stays as it is."
-msgstr "Событие уже началось, поэтому время начала не меняется."
-
-#: src/interface/events/EventLinkCard.tsx
-msgid "View event"
-msgstr "Открыть событие"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Create polls"
-msgstr "Создавать опросы"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Start a poll for others to vote on"
-msgstr "Запускать опросы, в которых голосуют другие"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Manage events"
-msgstr "Управлять событиями"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Plan events and change or cancel every event of the server"
-msgstr "Планировать события и менять или отменять любые события сервера"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "You can't start polls in this channel."
-msgstr "Вы не можете запускать опросы в этом канале."
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "An answer with an emoji needs words too."
-msgstr "Ответу с эмодзи нужен и текст."
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Two answers say the same thing."
-msgstr "Два ответа совпадают."
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "Most votes"
-msgstr "Больше всего голосов"
-
-#: components/app/interface/channels/text/poll/PollCard.tsx
-msgid "You can't vote in this channel"
-msgstr "Вы не можете голосовать в этом канале"
-
-#: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "A message holds one menu."
-msgstr "В одном сообщении может быть только одно меню."
-
-#: components/app/interface/settings/server/tickets/MessageStudio.tsx
-msgid "Add a button or a menu that opens a ticket."
-msgstr "Добавьте кнопку или меню, которые открывают тикет."
-
-#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design what the server writes when a ticket opens. Without a design, the plain message from Settings is used."
-msgstr "Оформите сообщение, которое сервер пишет при открытии тикета. Без оформления используется простое сообщение из настроек."
-
-#: components/app/interface/settings/server/TicketsSettings.tsx
-msgid "First message"
-msgstr "Первое сообщение"
-
-#: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Questions when opening (optional)"
-msgstr "Вопросы при открытии (необязательно)"
-
-#: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "Remove this question"
-msgstr "Удалить этот вопрос"
-
-#: components/app/interface/settings/server/tickets/KindExtras.tsx
-msgid "What is your in-game name?"
-msgstr "Какой у тебя ник в игре?"
-
-#: components/app/interface/settings/server/tickets/WelcomeEditor.tsx
-msgid "Design every message the server writes in a ticket: when it opens, what the member filled in, when the team reminds them, and when it closes."
-msgstr "Оформите каждое сообщение, которое сервер пишет в тикете: при открытии, ответы участника, напоминание от команды и закрытие."
-
-#: src/interface/channels/ChannelHeader.tsx
-#: src/interface/channels/voice/VoiceChannel.tsx
-#: src/interface/channels/voice/VoiceRoomChat.tsx
-msgid "Room chat"
-msgstr "Чат комнаты"
-
-#: components/app/interface/settings/channel/Overview.tsx
-#: src/interface/channels/voice/VoiceRoomChat.tsx
-msgid "This room's messages"
-msgstr "Сообщения этой комнаты"
-
-#: src/interface/channels/voice/VoiceRoomChat.tsx
-msgid "Open the channel"
-msgstr "Открыть канал"
-
-#: src/interface/channels/voice/VoiceRoomChat.tsx
-msgid "Close room chat"
-msgstr "Закрыть чат комнаты"
-
-#: src/interface/channels/voice/VoiceRoomChat.tsx
-msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
-msgstr "Чат, привязанный к этой комнате, вам недоступен. Здесь показаны собственные сообщения комнаты."
-
-#: components/app/interface/settings/channel/Overview.tsx
-msgid "Chat in Zrzur Voice"
-msgstr "Чат в Zrzur Voice"
-
-#: components/app/interface/settings/channel/Overview.tsx
-msgid "A channel you can't see"
-msgstr "Канал, который вы не видите"
-
-#: components/app/interface/settings/channel/Overview.tsx
-msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
-msgstr "Чат, который видят все участники звонка: в Zrzur Voice и здесь, рядом с комнатой. Выберите текстовый канал, чтобы у нескольких комнат был один общий чат."
-
-#: components/app/interface/settings/channel/Overview.tsx
-msgid "Rooms made here use the same chat."
-msgstr "Комнаты, созданные здесь, используют этот же чат."
-#: components/modal/modals/ScreenSharePicker.tsx
-msgid "Optimise for"
-msgstr "Оптимизировать для"
-
-#: src/interface/channels/text/ThreadBeside.tsx
-msgid "Open the thread as a page"
-msgstr "Открыть ветку на отдельной странице"
-
-#: src/interface/channels/text/ThreadBeside.tsx
-msgid "Close thread"
-msgstr "Закрыть ветку"
-
-#: components/app/interface/channels/text/ThreadChip.tsx
-msgid "Open thread {0}"
-msgstr "Открыть ветку {0}"
-
-#: components/app/interface/channels/text/ThreadChip.tsx
-msgid "There are no recent messages in this thread."
-msgstr "В этой ветке нет недавних сообщений."
-
-#: components/ui/components/features/messaging/elements/ConversationStart.tsx
-msgid "Started by <0>{0}</0>"
-msgstr "Начал(а) <0>{0}</0>"
-
-#: src/interface/navigation/servers/UserMenu.tsx
-msgid "Manage accounts"
-msgstr "Управление аккаунтами"
-
-#: src/interface/navigation/channels/AccountBar.tsx
-msgid "Microphone settings"
-msgstr "Настройки микрофона"
-
-#: src/interface/navigation/channels/AccountBar.tsx
-msgid "Sound settings"
-msgstr "Настройки звука"
-#: components/app/interface/settings/user/SaveData.tsx
-msgid "Your own camera is sent smaller."
-msgstr "Ваша камера передаётся в меньшем размере."
-#: src/interface/admin/serverMore.tsx
-msgid "This server has no invites."
-msgstr "У этого сервера нет приглашений."
-
-#: src/interface/admin/serverMore.tsx
-msgid "No reports about this server."
-msgstr "Жалоб на этот сервер нет."
-
-#: src/interface/admin/serverMore.tsx
-msgid "Servers they own"
-msgstr "Серверы, которыми он владеет"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Other servers they are in"
-msgstr "Другие серверы, в которых он состоит"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Bots they own"
-msgstr "Боты, которыми он владеет"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Servers and bots"
-msgstr "Серверы и боты"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Not listed"
-msgstr "Не в списке"
-
-#: src/interface/admin/serverMore.tsx
-msgid "An ordinary server"
-msgstr "Обычный сервер"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Thread"
-msgstr "Ветка"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Reported by"
-msgstr "Пожаловался"
-
-#: src/interface/admin/serverMore.tsx
-msgid "{count} permissions"
-msgstr "Разрешений: {count}"
-
-#: src/interface/admin/serverMore.tsx
-msgid "{count} members"
-msgstr "Участников: {count}"
-
-#: src/interface/admin/serverMore.tsx
-msgid "Counted among the first {0} members only."
-msgstr "Подсчёт только среди первых {0} участников."

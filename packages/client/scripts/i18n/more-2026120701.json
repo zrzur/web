@@ -1,0 +1,848 @@
+{
+  "{0} of {1} members": [
+    "{0} membres sur {1}",
+    "{0} de {1} miembros",
+    "{0} из {1} участников",
+    "{0}/{1} 名成员"
+  ],
+  "{by} invited you to the team {name}.": [
+    "{by} t'a invité dans l'équipe {name}.",
+    "{by} te invitó al equipo {name}.",
+    "{by} приглашает вас в команду {name}.",
+    "{by} 邀请你加入队伍 {name}。"
+  ],
+  "{name} said no to your application: {0}": [
+    "{name} a refusé ta candidature : {0}",
+    "{name} rechazó tu solicitud: {0}",
+    "{name} отклонила вашу заявку: {0}",
+    "{name} 拒绝了你的申请：{0}"
+  ],
+  "{name} said no to your application.": [
+    "{name} a refusé ta candidature.",
+    "{name} rechazó tu solicitud.",
+    "{name} отклонила вашу заявку.",
+    "{name} 拒绝了你的申请。"
+  ],
+  "A person can be in up to {0} teams.": [
+    "Une personne peut être dans {0} équipes au maximum.",
+    "Una persona puede estar en hasta {0} equipos.",
+    "Человек может состоять не более чем в {0} командах.",
+    "每人最多可加入 {0} 个队伍。"
+  ],
+  "A question has at most 100 characters.": [
+    "Une question fait au maximum 100 caractères.",
+    "Una pregunta tiene como máximo 100 caracteres.",
+    "Вопрос — не более 100 символов.",
+    "每个问题最多 100 个字符。"
+  ],
+  "A still or animated picture.": [
+    "Une image fixe ou animée.",
+    "Una imagen fija o animada.",
+    "Статичное или анимированное изображение.",
+    "静态或动态图片。"
+  ],
+  "A still picture.": [
+    "Une image fixe.",
+    "Una imagen fija.",
+    "Статичное изображение.",
+    "静态图片。"
+  ],
+  "A tag has 2 to 4 letters (A–Z or Arabic) or digits.": [
+    "Un tag compte 2 à 4 lettres (A–Z ou arabes) ou chiffres.",
+    "Una etiqueta tiene de 2 a 4 letras (A–Z o árabes) o dígitos.",
+    "Тег — от 2 до 4 букв (A–Z или арабских) или цифр.",
+    "标签由 2 到 4 个字母（A–Z 或阿拉伯字母）或数字组成。"
+  ],
+  "a team": [
+    "une équipe",
+    "un equipo",
+    "команда",
+    "一个队伍"
+  ],
+  "A team": [
+    "Une équipe",
+    "Un equipo",
+    "Команда",
+    "一个队伍"
+  ],
+  "A team lists at most 5 games.": [
+    "Une équipe indique au maximum 5 jeux.",
+    "Un equipo indica como máximo 5 juegos.",
+    "Команда указывает не более 5 игр.",
+    "每个队伍最多列出 5 款游戏。"
+  ],
+  "A team name has 2 to 32 characters.": [
+    "Un nom d'équipe compte 2 à 32 caractères.",
+    "El nombre de un equipo tiene de 2 a 32 caracteres.",
+    "Название команды — от 2 до 32 символов.",
+    "队伍名称为 2 到 32 个字符。"
+  ],
+  "About the team": [
+    "À propos de l'équipe",
+    "Sobre el equipo",
+    "О команде",
+    "关于队伍"
+  ],
+  "team request\u0004Accepted": [
+    "Acceptée",
+    "Aceptada",
+    "Принята",
+    "已接受"
+  ],
+  "Add a game": [
+    "Ajouter un jeu",
+    "Añadir un juego",
+    "Добавить игру",
+    "添加游戏"
+  ],
+  "team region\u0004All regions": [
+    "Toutes les régions",
+    "Todas las regiones",
+    "Все регионы",
+    "所有地区"
+  ],
+  "Another team already has this name or tag.": [
+    "Une autre équipe a déjà ce nom ou ce tag.",
+    "Otro equipo ya tiene este nombre o esta etiqueta.",
+    "Это название или тег уже заняты другой командой.",
+    "已有其他队伍使用此名称或标签。"
+  ],
+  "Any language": [
+    "Toutes les langues",
+    "Cualquier idioma",
+    "Любой язык",
+    "任何语言"
+  ],
+  "Any region": [
+    "Toutes les régions",
+    "Cualquier región",
+    "Любой регион",
+    "任何地区"
+  ],
+  "Application sent": [
+    "Candidature envoyée",
+    "Solicitud enviada",
+    "Заявка отправлена",
+    "申请已发送"
+  ],
+  "Applications sent": [
+    "Candidatures envoyées",
+    "Solicitudes enviadas",
+    "Отправленные заявки",
+    "已发送的申请"
+  ],
+  "Apply to {0}": [
+    "Postuler chez {0}",
+    "Solicitar unirse a {0}",
+    "Подать заявку в {0}",
+    "申请加入 {0}"
+  ],
+  "Apply to join": [
+    "Postuler",
+    "Solicitar unirse",
+    "Подать заявку",
+    "申请加入"
+  ],
+  "Banner and tag colour with Feather": [
+    "Bannière et couleur du tag avec Feather",
+    "Banner y color de etiqueta con Feather",
+    "Баннер и цвет тега с Feather",
+    "使用 Feather 可设置横幅和标签颜色"
+  ],
+  "Beside your name:": [
+    "À côté de ton nom :",
+    "Junto a tu nombre:",
+    "Рядом с вашим именем:",
+    "显示在你的名字旁："
+  ],
+  "team role\u0004Captain": [
+    "Capitaine",
+    "Capitán",
+    "Капитан",
+    "队长"
+  ],
+  "Champion": [
+    "Champion",
+    "Campeón",
+    "Чемпион",
+    "冠军"
+  ],
+  "team role\u0004Co-captain": [
+    "Co-capitaine",
+    "Cocapitán",
+    "Сокапитан",
+    "副队长"
+  ],
+  "Co-captains: {0} of {1}.": [
+    "Co-capitaines : {0} sur {1}.",
+    "Cocapitanes: {0} de {1}.",
+    "Сокапитаны: {0} из {1}.",
+    "副队长：{0}/{1}。"
+  ],
+  "Create a team": [
+    "Créer une équipe",
+    "Crear un equipo",
+    "Создать команду",
+    "创建队伍"
+  ],
+  "Create team": [
+    "Créer l'équipe",
+    "Crear equipo",
+    "Создать команду",
+    "创建队伍"
+  ],
+  "Default colour": [
+    "Couleur par défaut",
+    "Color predeterminado",
+    "Цвет по умолчанию",
+    "默认颜色"
+  ],
+  "Disband": [
+    "Dissoudre",
+    "Disolver",
+    "Распустить",
+    "解散"
+  ],
+  "Disband the team": [
+    "Dissoudre l'équipe",
+    "Disolver el equipo",
+    "Распустить команду",
+    "解散队伍"
+  ],
+  "Don't show a tag": [
+    "Ne pas afficher de tag",
+    "No mostrar etiqueta",
+    "Не показывать тег",
+    "不显示标签"
+  ],
+  "e.g. EA SPORTS FC, Valorant, Chess": [
+    "ex. EA SPORTS FC, Valorant, Échecs",
+    "p. ej. EA SPORTS FC, Valorant, Ajedrez",
+    "например, EA SPORTS FC, Valorant, шахматы",
+    "例如：EA SPORTS FC、Valorant、国际象棋"
+  ],
+  "e.g. We play weekday evenings and need a goalkeeper.": [
+    "ex. On joue en soirée en semaine et on cherche un gardien.",
+    "p. ej. Jugamos entre semana por la tarde y necesitamos un portero.",
+    "например, играем по будним вечерам, нужен вратарь.",
+    "例如：我们工作日晚上打比赛，需要一名守门员。"
+  ],
+  "Edit team": [
+    "Modifier l'équipe",
+    "Editar equipo",
+    "Изменить команду",
+    "编辑队伍"
+  ],
+  "team region\u0004Egypt": [
+    "Égypte",
+    "Egipto",
+    "Египет",
+    "埃及"
+  ],
+  "Filter teams": [
+    "Filtrer les équipes",
+    "Filtrar equipos",
+    "Фильтр команд",
+    "筛选队伍"
+  ],
+  "Find a team": [
+    "Trouver une équipe",
+    "Buscar un equipo",
+    "Найти команду",
+    "寻找队伍"
+  ],
+  "Founded": [
+    "Créée le",
+    "Fundado",
+    "Основана",
+    "成立于"
+  ],
+  "team region\u0004Gulf": [
+    "Golfe",
+    "Golfo",
+    "Залив",
+    "海湾地区"
+  ],
+  "Invite players": [
+    "Inviter des joueurs",
+    "Invitar jugadores",
+    "Пригласить игроков",
+    "邀请玩家"
+  ],
+  "Invited by <0>{0}</0>": [
+    "Invité par <0>{0}</0>",
+    "Invitación de <0>{0}</0>",
+    "Приглашение от <0>{0}</0>",
+    "由 <0>{0}</0> 邀请"
+  ],
+  "Invites sent": [
+    "Invitations envoyées",
+    "Invitaciones enviadas",
+    "Отправленные приглашения",
+    "已发送的邀请"
+  ],
+  "Invites, applications, and creating a team.": [
+    "Invitations, candidatures et création d'équipe.",
+    "Invitaciones, solicitudes y crear un equipo.",
+    "Приглашения, заявки и создание команды.",
+    "邀请、申请与创建队伍。"
+  ],
+  "Join or create a team to show its tag.": [
+    "Rejoins ou crée une équipe pour afficher son tag.",
+    "Únete a un equipo o crea uno para mostrar su etiqueta.",
+    "Вступите в команду или создайте её, чтобы показывать тег.",
+    "加入或创建队伍即可显示其标签。"
+  ],
+  "Leave team": [
+    "Quitter l'équipe",
+    "Salir del equipo",
+    "Покинуть команду",
+    "退出队伍"
+  ],
+  "team region\u0004Levant": [
+    "Levant",
+    "Levante",
+    "Левант",
+    "黎凡特"
+  ],
+  "team region\u0004Maghreb": [
+    "Maghreb",
+    "Magreb",
+    "Магриб",
+    "马格里布"
+  ],
+  "Make captain": [
+    "Nommer capitaine",
+    "Hacer capitán",
+    "Сделать капитаном",
+    "设为队长"
+  ],
+  "Make someone else captain before you leave.": [
+    "Nomme quelqu'un d'autre capitaine avant de partir.",
+    "Haz capitán a otra persona antes de salir.",
+    "Перед уходом назначьте другого капитана.",
+    "离开前请先将队长移交给他人。"
+  ],
+  "Matches lost": [
+    "Matchs perdus",
+    "Partidas perdidas",
+    "Проиграно матчей",
+    "败场"
+  ],
+  "Matches won": [
+    "Matchs gagnés",
+    "Partidas ganadas",
+    "Выиграно матчей",
+    "胜场"
+  ],
+  "team role\u0004Member": [
+    "Membre",
+    "Miembro",
+    "Участник",
+    "成员"
+  ],
+  "Message (optional)": [
+    "Message (facultatif)",
+    "Mensaje (opcional)",
+    "Сообщение (необязательно)",
+    "留言（可选）"
+  ],
+  "My teams": [
+    "Mes équipes",
+    "Mis equipos",
+    "Мои команды",
+    "我的队伍"
+  ],
+  "Name and tag": [
+    "Nom et tag",
+    "Nombre y etiqueta",
+    "Название и тег",
+    "名称和标签"
+  ],
+  "No applications are waiting.": [
+    "Aucune candidature en attente.",
+    "No hay solicitudes pendientes.",
+    "Нет ожидающих заявок.",
+    "没有待处理的申请。"
+  ],
+  "No members yet.": [
+    "Pas encore de membres.",
+    "Aún no hay miembros.",
+    "Пока нет участников.",
+    "暂无成员。"
+  ],
+  "No one found. Only people you share a server or a chat with can be found here.": [
+    "Personne trouvé. Seules les personnes avec qui tu partages un serveur ou une discussion apparaissent ici.",
+    "No se encontró a nadie. Aquí solo aparecen personas con las que compartes un servidor o un chat.",
+    "Никого не найдено. Здесь можно найти только тех, с кем у вас общий сервер или чат.",
+    "未找到任何人。这里只能找到与你有共同服务器或聊天的人。"
+  ],
+  "No tag beside your name.": [
+    "Aucun tag à côté de ton nom.",
+    "Sin etiqueta junto a tu nombre.",
+    "Без тега рядом с именем.",
+    "你的名字旁不显示标签。"
+  ],
+  "No team is recruiting right now.": [
+    "Aucune équipe ne recrute pour le moment.",
+    "Ningún equipo está reclutando ahora mismo.",
+    "Сейчас ни одна команда не набирает игроков.",
+    "目前没有队伍在招募。"
+  ],
+  "No team matches these filters.": [
+    "Aucune équipe ne correspond à ces filtres.",
+    "Ningún equipo coincide con estos filtros.",
+    "Нет команд, подходящих под эти фильтры.",
+    "没有符合这些筛选条件的队伍。"
+  ],
+  "No trophies yet.": [
+    "Pas encore de trophées.",
+    "Aún no hay trofeos.",
+    "Пока нет трофеев.",
+    "暂无奖杯。"
+  ],
+  "Note for players (optional)": [
+    "Note pour les joueurs (facultatif)",
+    "Nota para los jugadores (opcional)",
+    "Заметка для игроков (необязательно)",
+    "给玩家的说明（可选）"
+  ],
+  "Only the captain can do this.": [
+    "Seul le capitaine peut faire ça.",
+    "Solo el capitán puede hacer esto.",
+    "Это может только капитан.",
+    "只有队长可以执行此操作。"
+  ],
+  "Only the captain or a co-captain can do this.": [
+    "Seuls le capitaine ou un co-capitaine peuvent faire ça.",
+    "Solo el capitán o un cocapitán pueden hacer esto.",
+    "Это может только капитан или сокапитан.",
+    "只有队长或副队长可以执行此操作。"
+  ],
+  "Open for applications": [
+    "Ouverte aux candidatures",
+    "Abierto a solicitudes",
+    "Принимает заявки",
+    "开放申请"
+  ],
+  "Open team": [
+    "Ouvrir l'équipe",
+    "Abrir equipo",
+    "Открыть команду",
+    "打开队伍"
+  ],
+  "Place {value}": [
+    "{value}e place",
+    "Puesto {value}",
+    "{value}-е место",
+    "第 {value} 名"
+  ],
+  "Press again to confirm": [
+    "Appuie à nouveau pour confirmer",
+    "Pulsa de nuevo para confirmar",
+    "Нажмите ещё раз для подтверждения",
+    "再按一次以确认"
+  ],
+  "Press again: {0} becomes captain": [
+    "Appuie à nouveau : {0} devient capitaine",
+    "Pulsa de nuevo: {0} será capitán",
+    "Нажмите ещё раз: {0} станет капитаном",
+    "再按一次：{0} 将成为队长"
+  ],
+  "Recruiting": [
+    "Recrute",
+    "Reclutando",
+    "Набирает игроков",
+    "招募中"
+  ],
+  "Recruiting now": [
+    "Recrutent en ce moment",
+    "Reclutando ahora",
+    "Набирают сейчас",
+    "正在招募"
+  ],
+  "team request\u0004Refused": [
+    "Refusée",
+    "Rechazada",
+    "Отклонена",
+    "已拒绝"
+  ],
+  "Region": [
+    "Région",
+    "Región",
+    "Регион",
+    "地区"
+  ],
+  "Remove {name}": [
+    "Retirer {name}",
+    "Quitar a {name}",
+    "Удалить {name}",
+    "移除 {name}"
+  ],
+  "Remove question {0}": [
+    "Retirer la question {0}",
+    "Quitar la pregunta {0}",
+    "Удалить вопрос {0}",
+    "移除问题 {0}"
+  ],
+  "Report team": [
+    "Signaler l'équipe",
+    "Denunciar equipo",
+    "Пожаловаться на команду",
+    "举报队伍"
+  ],
+  "Role of {0}": [
+    "Rôle de {0}",
+    "Rol de {0}",
+    "Роль: {0}",
+    "{0} 的角色"
+  ],
+  "Runner-up": [
+    "Finaliste",
+    "Subcampeón",
+    "Второе место",
+    "亚军"
+  ],
+  "Say who you are and what you play.": [
+    "Dis qui tu es et à quoi tu joues.",
+    "Cuenta quién eres y a qué juegas.",
+    "Расскажите, кто вы и во что играете.",
+    "介绍一下你自己和你玩的游戏。"
+  ],
+  "Search your friends and people you know": [
+    "Rechercher parmi tes amis et les personnes que tu connais",
+    "Busca entre tus amigos y personas que conoces",
+    "Поиск среди друзей и знакомых",
+    "搜索你的好友和认识的人"
+  ],
+  "Show tag": [
+    "Afficher le tag",
+    "Mostrar etiqueta",
+    "Показывать тег",
+    "显示标签"
+  ],
+  "Tag": [
+    "Tag",
+    "Etiqueta",
+    "Тег",
+    "标签"
+  ],
+  "Tag colour": [
+    "Couleur du tag",
+    "Color de la etiqueta",
+    "Цвет тега",
+    "标签颜色"
+  ],
+  "Team {0}": [
+    "Équipe {0}",
+    "Equipo {0}",
+    "Команда {0}",
+    "队伍 {0}"
+  ],
+  "Team banner": [
+    "Bannière de l'équipe",
+    "Banner del equipo",
+    "Баннер команды",
+    "队伍横幅"
+  ],
+  "Team chat": [
+    "Discussion d'équipe",
+    "Chat del equipo",
+    "Чат команды",
+    "队伍聊天"
+  ],
+  "Team invite": [
+    "Invitation d'équipe",
+    "Invitación de equipo",
+    "Приглашение в команду",
+    "队伍邀请"
+  ],
+  "Team name": [
+    "Nom de l'équipe",
+    "Nombre del equipo",
+    "Название команды",
+    "队伍名称"
+  ],
+  "Team tag": [
+    "Tag d'équipe",
+    "Etiqueta del equipo",
+    "Тег команды",
+    "队伍标签"
+  ],
+  "Team tag {0}": [
+    "Tag d'équipe {0}",
+    "Etiqueta del equipo {0}",
+    "Тег команды {0}",
+    "队伍标签 {0}"
+  ],
+  "Teams": [
+    "Équipes",
+    "Equipos",
+    "Команды",
+    "队伍"
+  ],
+  "Teams are off at the moment.": [
+    "Les équipes sont désactivées pour le moment.",
+    "Los equipos están desactivados por ahora.",
+    "Команды сейчас отключены.",
+    "队伍功能暂时关闭。"
+  ],
+  "Teams looking for players. Open one to apply.": [
+    "Des équipes qui cherchent des joueurs. Ouvres-en une pour postuler.",
+    "Equipos que buscan jugadores. Abre uno para solicitar unirte.",
+    "Команды, которые ищут игроков. Откройте любую, чтобы подать заявку.",
+    "正在寻找玩家的队伍。打开一个即可申请。"
+  ],
+  "The description is too long.": [
+    "La description est trop longue.",
+    "La descripción es demasiado larga.",
+    "Описание слишком длинное.",
+    "描述太长。"
+  ],
+  "The tag of one of your teams beside your name, in chats, member lists and your profile.": [
+    "Le tag d'une de tes équipes à côté de ton nom, dans les discussions, les listes de membres et ton profil.",
+    "La etiqueta de uno de tus equipos junto a tu nombre, en chats, listas de miembros y tu perfil.",
+    "Тег одной из ваших команд рядом с именем — в чатах, списках участников и профиле.",
+    "在聊天、成员列表和个人资料中，你的名字旁显示你某个队伍的标签。"
+  ],
+  "The team chat couldn't be changed.": [
+    "La discussion d'équipe n'a pas pu être modifiée.",
+    "No se pudo cambiar el chat del equipo.",
+    "Не удалось изменить чат команды.",
+    "无法更改队伍聊天。"
+  ],
+  "The team is full.": [
+    "L'équipe est complète.",
+    "El equipo está completo.",
+    "Команда заполнена.",
+    "队伍已满。"
+  ],
+  "The team shows in \"Recruiting now\" on Discover, and players can apply from its page.": [
+    "L'équipe apparaît dans « Recrutent en ce moment » sur Découvrir, et les joueurs peuvent postuler depuis sa page.",
+    "El equipo aparece en «Reclutando ahora» en Descubrir y los jugadores pueden solicitar unirse desde su página.",
+    "Команда появится в разделе «Набирают сейчас» в «Обзоре», и игроки смогут подать заявку на её странице.",
+    "队伍会出现在“发现”的“正在招募”中，玩家可以在其页面申请。"
+  ],
+  "The team, its tag and its record are gone for everyone. This can't be undone.": [
+    "L'équipe, son tag et son palmarès disparaissent pour tout le monde. C'est irréversible.",
+    "El equipo, su etiqueta y su historial desaparecen para todos. No se puede deshacer.",
+    "Команда, её тег и статистика исчезнут для всех. Это нельзя отменить.",
+    "队伍、其标签和战绩将对所有人消失，且无法撤销。"
+  ],
+  "There are too many of these.": [
+    "Il y en a trop.",
+    "Hay demasiados.",
+    "Их слишком много.",
+    "数量过多。"
+  ],
+  "There's already a request waiting.": [
+    "Une demande est déjà en attente.",
+    "Ya hay una solicitud pendiente.",
+    "Уже есть ожидающий запрос.",
+    "已有一个待处理的请求。"
+  ],
+  "This can't be done right now.": [
+    "Impossible pour le moment.",
+    "No se puede hacer ahora mismo.",
+    "Сейчас это невозможно.",
+    "目前无法执行此操作。"
+  ],
+  "This has characters a team can't use.": [
+    "Contient des caractères qu'une équipe ne peut pas utiliser.",
+    "Contiene caracteres que un equipo no puede usar.",
+    "Содержит символы, недоступные для команды.",
+    "包含队伍无法使用的字符。"
+  ],
+  "This is too long or too short.": [
+    "C'est trop long ou trop court.",
+    "Es demasiado largo o demasiado corto.",
+    "Слишком длинно или слишком коротко.",
+    "太长或太短。"
+  ],
+  "This name or tag can't be used. Choose another one.": [
+    "Ce nom ou ce tag ne peut pas être utilisé. Choisis-en un autre.",
+    "Este nombre o etiqueta no se puede usar. Elige otro.",
+    "Это название или тег нельзя использовать. Выберите другое.",
+    "此名称或标签无法使用，请换一个。"
+  ],
+  "This needs the captain's Feather.": [
+    "Il faut que le capitaine ait Feather.",
+    "Esto requiere que el capitán tenga Feather.",
+    "Для этого капитану нужен Feather.",
+    "这需要队长拥有 Feather。"
+  ],
+  "This person isn't in the team.": [
+    "Cette personne n'est pas dans l'équipe.",
+    "Esta persona no está en el equipo.",
+    "Этот человек не состоит в команде.",
+    "此人不在队伍中。"
+  ],
+  "This request has expired.": [
+    "Cette demande a expiré.",
+    "Esta solicitud ha caducado.",
+    "Срок действия запроса истёк.",
+    "此请求已过期。"
+  ],
+  "This request was already answered.": [
+    "Cette demande a déjà reçu une réponse.",
+    "Esta solicitud ya fue respondida.",
+    "На этот запрос уже ответили.",
+    "此请求已被处理。"
+  ],
+  "This team is full: it has {0} members.": [
+    "Cette équipe est complète : elle compte {0} membres.",
+    "Este equipo está completo: tiene {0} miembros.",
+    "Команда заполнена: в ней {0} участников.",
+    "此队伍已满：共有 {0} 名成员。"
+  ],
+  "This team is full.": [
+    "Cette équipe est complète.",
+    "Este equipo está completo.",
+    "Команда заполнена.",
+    "此队伍已满。"
+  ],
+  "This team isn't looking for players right now.": [
+    "Cette équipe ne recrute pas pour le moment.",
+    "Este equipo no busca jugadores ahora mismo.",
+    "Сейчас эта команда не набирает игроков.",
+    "此队伍目前不招募玩家。"
+  ],
+  "This team said no recently. Try again later.": [
+    "Cette équipe a refusé récemment. Réessaie plus tard.",
+    "Este equipo dijo que no hace poco. Inténtalo más tarde.",
+    "Эта команда недавно отказала. Попробуйте позже.",
+    "该队伍最近拒绝过你，请稍后再试。"
+  ],
+  "Tournament wins": [
+    "Tournois gagnés",
+    "Torneos ganados",
+    "Победы в турнирах",
+    "锦标赛冠军"
+  ],
+  "Tournaments": [
+    "Tournois",
+    "Torneos",
+    "Турниры",
+    "锦标赛"
+  ],
+  "Type the team's name to confirm": [
+    "Saisis le nom de l'équipe pour confirmer",
+    "Escribe el nombre del equipo para confirmar",
+    "Введите название команды для подтверждения",
+    "输入队伍名称以确认"
+  ],
+  "Type the team's name to confirm.": [
+    "Saisis le nom de l'équipe pour confirmer.",
+    "Escribe el nombre del equipo para confirmar.",
+    "Введите название команды для подтверждения.",
+    "输入队伍名称以确认。"
+  ],
+  "Up to {0} games.": [
+    "Jusqu'à {0} jeux.",
+    "Hasta {0} juegos.",
+    "До {0} игр.",
+    "最多 {0} 款游戏。"
+  ],
+  "Up to {0} members and {1} co-captains with Feather": [
+    "Jusqu'à {0} membres et {1} co-capitaines avec Feather",
+    "Hasta {0} miembros y {1} cocapitanes con Feather",
+    "До {0} участников и {1} сокапитанов с Feather",
+    "使用 Feather 最多 {0} 名成员和 {1} 名副队长"
+  ],
+  "Up to {0} questions with Feather": [
+    "Jusqu'à {0} questions avec Feather",
+    "Hasta {0} preguntas con Feather",
+    "До {0} вопросов с Feather",
+    "使用 Feather 最多 {0} 个问题"
+  ],
+  "Upload banner": [
+    "Importer une bannière",
+    "Subir banner",
+    "Загрузить баннер",
+    "上传横幅"
+  ],
+  "Upload logo": [
+    "Importer un logo",
+    "Subir logo",
+    "Загрузить логотип",
+    "上传标志"
+  ],
+  "View invite": [
+    "Voir l'invitation",
+    "Ver invitación",
+    "Посмотреть приглашение",
+    "查看邀请"
+  ],
+  "View invites": [
+    "Voir les invitations",
+    "Ver invitaciones",
+    "Посмотреть приглашения",
+    "查看邀请"
+  ],
+  "team request\u0004Waiting": [
+    "En attente",
+    "Pendiente",
+    "Ожидает",
+    "等待中"
+  ],
+  "What you play, when you play and what you are looking for.": [
+    "À quoi vous jouez, quand vous jouez et ce que vous cherchez.",
+    "A qué jugáis, cuándo jugáis y qué buscáis.",
+    "Во что вы играете, когда и кого ищете.",
+    "你们玩什么、什么时候玩，以及在寻找什么样的队友。"
+  ],
+  "team request\u0004Withdrawn": [
+    "Retirée",
+    "Retirada",
+    "Отозвана",
+    "已撤回"
+  ],
+  "You become the captain. A person can be in up to {0} teams.": [
+    "Tu deviens capitaine. Une personne peut être dans {0} équipes au maximum.",
+    "Serás el capitán. Una persona puede estar en hasta {0} equipos.",
+    "Вы станете капитаном. Человек может состоять не более чем в {0} командах.",
+    "你将成为队长。每人最多可加入 {0} 个队伍。"
+  ],
+  "You can be in up to {0} teams.": [
+    "Tu peux être dans {0} équipes au maximum.",
+    "Puedes estar en hasta {0} equipos.",
+    "Вы можете состоять не более чем в {0} командах.",
+    "你最多可加入 {0} 个队伍。"
+  ],
+  "You have {0} team invites.": [
+    "Tu as {0} invitations d'équipe.",
+    "Tienes {0} invitaciones de equipo.",
+    "У вас приглашений в команды: {0}.",
+    "你有 {0} 个队伍邀请。"
+  ],
+  "You're already in this team.": [
+    "Tu es déjà dans cette équipe.",
+    "Ya estás en este equipo.",
+    "Вы уже в этой команде.",
+    "你已在此队伍中。"
+  ],
+  "You're in as many teams as you can be.": [
+    "Tu es déjà dans le nombre maximal d'équipes.",
+    "Ya estás en el máximo de equipos posible.",
+    "Вы уже состоите в максимальном числе команд.",
+    "你加入的队伍已达上限。"
+  ],
+  "You're not in a team yet. Create one, or find one that is recruiting.": [
+    "Tu n'es pas encore dans une équipe. Crées-en une ou trouve une équipe qui recrute.",
+    "Aún no estás en un equipo. Crea uno o busca uno que esté reclutando.",
+    "Вы пока не в команде. Создайте свою или найдите ту, что набирает игроков.",
+    "你还没有加入队伍。创建一个，或寻找正在招募的队伍。"
+  ],
+  "You're now in the team {name}.": [
+    "Tu fais maintenant partie de l'équipe {name}.",
+    "Ahora estás en el equipo {name}.",
+    "Теперь вы в команде {name}.",
+    "你已加入队伍 {name}。"
+  ],
+  "Your teams": [
+    "Tes équipes",
+    "Tus equipos",
+    "Ваши команды",
+    "你的队伍"
+  ]
+}

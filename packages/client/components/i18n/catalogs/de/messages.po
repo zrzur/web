@@ -801,7 +801,7 @@ msgstr "{0} antworten nicht"
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "{0} hat jetzt Zrzur Plus. Deine Nachricht steht in den Abos."
+msgstr "{0} hat jetzt Zrzur Feather. Deine Nachricht steht in den Abos."
 
 #. placeholder {0}: draft.options.length
 #. placeholder {1}: LIMITS.options
@@ -1194,12 +1194,12 @@ msgstr "{0} kann bis zum Ende des Timeouts nicht mit dem Server interagieren."
 #. placeholder {2}: next()!.level
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · {1} more to level {2}"
-msgstr "{0} Federn · noch {1} bis Stufe {2}"
+msgstr "{0} Flügel · noch {1} bis Stufe {2}"
 
 #. placeholder {0}: count()
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "{0} Wings · highest level reached"
-msgstr "{0} Federn · höchste Stufe erreicht"
+msgstr "{0} Flügel · höchste Stufe erreicht"
 
 #. placeholder {0}: page() * itemsPerPage() + 1
 #. placeholder {1}: Math.min( props.itemCount!, page() * itemsPerPage() + itemsPerPage(), )
@@ -1325,7 +1325,7 @@ msgstr "{count} Monate"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "{count} Wings, {name}"
-msgstr "{count} Federn, {name}"
+msgstr "{count} Flügel, {name}"
 
 #: components/app/interface/settings/server/insights/InsightsPage.tsx
 #: components/modal/modals/PromoteServer.tsx
@@ -5595,7 +5595,7 @@ msgstr "Größere Uploads, bessere Streams, und du hältst Zrzur in der Luft"
 #. placeholder {0}: price(plans().plus_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und eine kostenlose Feder für {0} im Monat."
+msgstr "Größere Uploads, längere Nachrichten, schärfere Streams und ein kostenloser Flügel für {0} im Monat."
 
 #: src/interface/admin/labels.ts
 #: src/interface/admin/sectionNames.ts
@@ -5892,7 +5892,7 @@ msgstr "Bots können das nicht."
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "Bots können kein Plus haben."
+msgstr "Bots können kein Feather haben."
 
 #. placeholder {0}: endpoint.botRejectedWith
 #: src/interface/developers/docs/Directives.tsx
@@ -6500,7 +6500,7 @@ msgstr "Jederzeit kündbar"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "Kündige jederzeit unter Einstellungen → Abos. Plus bleibt bis zum Ende des bezahlten Monats."
+msgstr "Kündige jederzeit unter Einstellungen → Abos. Feather bleibt bis zum Ende des bezahlten Monats."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 #~ msgid "Cancel discover request"
@@ -6516,7 +6516,7 @@ msgstr "Event absagen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "Plus kündigen"
+msgstr "Feather kündigen"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -6595,7 +6595,7 @@ msgstr "Gekündigt, endet am {date}"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "Gekündigt. Plus bleibt dir bis {0}."
+msgstr "Gekündigt. Feather bleibt dir bis {0}."
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Cancer"
@@ -11359,7 +11359,7 @@ msgstr "Jede Einstellungsseite beim Öffnen."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Jede Feder zählt zur Stufe eines Servers. Du kannst sie jederzeit verschieben; verlässt du einen Server, geht sie mit."
+msgstr "Jeder Flügel zählt zur Stufe eines Servers. Du kannst ihn jederzeit verschieben; verlässt du einen Server, geht er mit."
 
 #: src/interface/navigation/NotificationsPhone.tsx
 msgid "Earlier"
@@ -12582,20 +12582,20 @@ msgstr "Favoriten"
 
 #: components/app/interface/settings/UserSettings.tsx
 msgid "Feather"
-msgstr "Plus"
+msgstr "Feather"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "Plus-Abzeichen"
+msgstr "Feather-Abzeichen"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
-msgstr "Plus enthält eine kostenlose Feder"
+msgstr "Feather enthält einen kostenlosen Flügel"
 
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "Plus-Geschenk für {name}, {0} Monate"
+msgstr "Feather-Geschenk für {name}, {0} Monate"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
@@ -13494,7 +13494,7 @@ msgstr "Aus {0} · {1}"
 #. placeholder {0}: entry.supercharges
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "From {0} Wings"
-msgstr "Ab {0} Federn"
+msgstr "Ab {0} Flügeln"
 
 #. placeholder {0}: a().username
 #: src/interface/admin/officialView.tsx
@@ -13727,7 +13727,7 @@ msgstr "Gateway-Ereignisse"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Gave Wings"
-msgstr "Haben Federn geschenkt"
+msgstr "Haben Flügel geschenkt"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #~ msgid "Gears"
@@ -13811,7 +13811,7 @@ msgstr "Neuen Code holen"
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "Plus für {0}/Monat holen"
+msgstr "Feather für {0}/Monat holen"
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -13841,7 +13841,7 @@ msgstr "Hol dir die Desktop-App für Windows, macOS und Linux – deine Unterhal
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "Zrzur Plus holen"
+msgstr "Zrzur Feather holen"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -13894,11 +13894,11 @@ msgstr "GIFs sind noch nicht verfügbar"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "Plus verschenken"
+msgstr "Feather verschenken"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "Plus verschenken: eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. 1 Monat, 3 Monate oder ein Jahr."
+msgstr "Feather verschenken: eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. 1 Monat, 3 Monate oder ein Jahr."
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -13916,7 +13916,7 @@ msgstr "Geschenk gesendet"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "Geschenktes Plus, endet am {date}"
+msgstr "Geschenktes Feather, endet am {date}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Gifts"
@@ -13964,7 +13964,7 @@ msgstr "Rang vergeben"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give a Wing"
-msgstr "Eine Feder schenken"
+msgstr "Einen Flügel schenken"
 
 #: src/interface/tickets/TicketAction.tsx
 msgid "Give back"
@@ -14042,7 +14042,7 @@ msgstr "An anderen Inhaber übergeben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Give wing"
-msgstr "Feder schenken"
+msgstr "Flügel schenken"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Give Wing"
@@ -14051,11 +14051,11 @@ msgstr "Feder schenken"
 #: components/app/interface/settings/server/WingsSettings.tsx
 #: components/app/menus/ServerContextMenu.tsx
 msgid "Give Wings"
-msgstr "Federn schenken"
+msgstr "Flügel schenken"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Give your free Wing"
-msgstr "Deine kostenlose Feder schenken"
+msgstr "Deinen kostenlosen Flügel schenken"
 
 #: src/interface/admin/botsView.tsx
 msgid "Given"
@@ -15561,11 +15561,11 @@ msgstr "Meine Stimme aufnehmen"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Included Wings"
-msgstr "Enthaltene Federn"
+msgstr "Enthaltene Flügel"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "In Plus enthalten"
+msgstr "In Feather enthalten"
 
 #: src/interface/Designs.tsx
 #~ msgid "Included with Zrzur"
@@ -16436,7 +16436,7 @@ msgstr "Verschlüsselte Protokolle aufbewahren"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "Plus behalten"
+msgstr "Feather behalten"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -18652,7 +18652,7 @@ msgstr "Gefundene Mitglieder"
 
 #: components/app/interface/settings/server/WingsSettings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Mitglieder schenken dem Server Federn. Mehr Federn schalten höhere Stufen und ihre Vorteile für alle frei."
+msgstr "Mitglieder schenken dem Server Flügel. Mehr Flügel schalten höhere Stufen und ihre Vorteile für alle frei."
 
 #: components/app/interface/settings/server/assistant/labels.ts
 msgid "Members joining, leaving and changing roles"
@@ -19438,7 +19438,7 @@ msgstr "Nach oben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 msgid "Move wing"
-msgstr "Feder verschieben"
+msgstr "Flügel verschieben"
 
 #: components/modal/modals/MoveSupercharge.tsx
 #~ msgid "Move Wing"
@@ -21174,7 +21174,7 @@ msgstr "Noch keine Webhooks."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "No Wings yet"
-msgstr "Noch keine Federn"
+msgstr "Noch keine Flügel"
 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -22231,7 +22231,7 @@ msgstr "Ein eigener, reproduzierbarer Fehlerbericht mit ausreichenden Angaben, v
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "Eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. Hat die Person schon Plus, wird die Zeit angehängt."
+msgstr "Eine Zahlung, direkt auf das Konto, mit einer Nachricht von dir. Hat die Person schon Feather, wird die Zeit angehängt."
 
 #: components/app/interface/settings/server/AutoModSettings.tsx
 msgid "One per line, for example zrzur.com"
@@ -22734,7 +22734,7 @@ msgstr "Einstellungen einer Kategorie öffnen"
 #. placeholder {0}: price(plans().supercharge_price)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "Öffne das Menü eines Servers und wähle „Federn schenken“. Jede kostet {0} im Monat."
+msgstr "Öffne das Menü eines Servers und wähle „Flügel schenken“. Jeder kostet {0} im Monat."
 
 #: components/app/interface/settings/user/badges/BadgeAdmin.tsx
 msgid "Open a staff session"
@@ -23156,7 +23156,7 @@ msgstr "Oder mach einen vorhandenen Kanal zum Ticket-Raum"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Or reach Wings level {0} ({1} Wings)"
-msgstr "Oder erreiche Feder-Stufe {0} ({1} Federn)"
+msgstr "Oder erreiche Flügel-Stufe {0} ({1} Flügel)"
 
 #: components/modal/modals/CreateInvite.tsx
 msgid "Or send an invite link to a friend"
@@ -25599,7 +25599,7 @@ msgstr "Ratenlimits"
 #. placeholder {1}: required()!.supercharges
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "Reach level {0} to unlock ({1} Wings)"
-msgstr "Erreiche Stufe {0} zum Freischalten ({1} Federn)"
+msgstr "Erreiche Stufe {0} zum Freischalten ({1} Flügel)"
 
 #: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
 #: components/app/menus/MessageContextMenu.tsx
@@ -28694,7 +28694,7 @@ msgstr "Alles Kommende ansehen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "Plus ansehen"
+msgstr "Feather ansehen"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -29779,7 +29779,7 @@ msgstr "Code anzeigen"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "Plus-Abzeichen anzeigen"
+msgstr "Feather-Abzeichen anzeigen"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -30914,7 +30914,7 @@ msgstr "Kamera starten"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "Plus starten"
+msgstr "Feather starten"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -31618,7 +31618,7 @@ msgstr "Unterstützer"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "Unterstützt Zrzur mit einem aktiven Plus-Abo."
+msgstr "Unterstützt Zrzur mit einem aktiven Feather-Abo."
 
 #: components/app/menus/shared/SuppressMentionsMenuItems.tsx
 msgid "Suppress @everyone and @here"
@@ -32939,11 +32939,11 @@ msgstr "Die Events konnten nicht geladen werden."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "Das Plus-Abzeichen neben deinem Namen im Profil."
+msgstr "Das Feather-Abzeichen neben deinem Namen im Profil."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "Die Plus-Lounge im Zrzur HQ"
+msgstr "Die Feather-Lounge im Zrzur HQ"
 
 #: src/interface/designs/FrameGuide.tsx
 msgid "The file"
@@ -34728,7 +34728,7 @@ msgstr "Dieser Server ist bereits der offizielle Server eines anderen Bots."
 #. placeholder {1}: props.server.supercharge?.count ?? 0
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "This server is at level {0} with {1} Wings."
-msgstr "Dieser Server ist auf Stufe {0} mit {1} Federn."
+msgstr "Dieser Server ist auf Stufe {0} mit {1} Flügeln."
 
 #. placeholder {0}: required()?.level
 #. placeholder {1}: date((state() as { ends: Date }).ends)
@@ -34763,7 +34763,7 @@ msgstr "Dieser Server behält seinen eigenen Link <0>{0}</0>, und der Support-Se
 
 #: components/i18n/errors.tsx
 msgid "This server needs a higher Wings level for a custom link."
-msgstr "Dieser Server braucht eine höhere Feder-Stufe für einen eigenen Link."
+msgstr "Dieser Server braucht eine höhere Flügel-Stufe für einen eigenen Link."
 
 #: components/i18n/errors.tsx
 msgid "This server needs at least {members} members for a custom link."
@@ -36307,7 +36307,7 @@ msgstr "Bis zu {0} MB"
 #. placeholder {0}: answer()!.max_active_plus
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
-msgstr "Bis zu {0} mit Plus"
+msgstr "Bis zu {0} mit Feather"
 
 #. placeholder {0}: best()
 #: components/app/interface/settings/user/voice/ScreenShareOptions.tsx
@@ -38726,7 +38726,7 @@ msgstr "Fenster, die sich über der App öffnen."
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wing, {name}"
-msgstr "Feder, {name}"
+msgstr "Flügel, {name}"
 
 #: components/app/interface/settings/server/channels/ChannelExtras.tsx
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
@@ -38737,12 +38737,12 @@ msgstr "Federn"
 #: components/app/interface/settings/ServerSettings.tsx
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Federn"
+msgstr "Flügel"
 
 #. placeholder {0}: isolate(props.server.name)
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for {0}"
-msgstr "Federn für {0}"
+msgstr "Flügel für {0}"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "Wings for servers"
@@ -38751,7 +38751,7 @@ msgstr "Federn für {0}"
 #. placeholder {0}: level()
 #: src/interface/lobby/Lobby.tsx
 msgid "Wings level {0}"
-msgstr "Feder-Stufe {0}"
+msgstr "Flügel-Stufe {0}"
 
 #: components/app/interface/settings/ServerSettings.tsx
 #~ msgid "Wings level perks boost"
@@ -38759,12 +38759,12 @@ msgstr "Feder-Stufe {0}"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Wings renewal, {name}"
-msgstr "Verlängerung Federn, {name}"
+msgstr "Verlängerung Flügel, {name}"
 
 #. placeholder {0}: format(value(stat))
 #: src/interface/navigation/channels/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Federn: {0}"
+msgstr "Flügel: {0}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Winner's Cup"
@@ -39483,7 +39483,7 @@ msgstr "Du hast nicht die notwendigen Berechtigungen dafür."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "Du hast kein Plus"
+msgstr "Du hast kein Feather"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -39546,7 +39546,7 @@ msgstr "Du hast einen Platz. Du kannst deine Antwort jederzeit ändern."
 
 #: components/modal/modals/billingErrors.ts
 msgid "You have as many Wings as one member can hold."
-msgstr "Du hast so viele Federn, wie ein Mitglied haben kann."
+msgstr "Du hast so viele Flügel, wie ein Mitglied haben kann."
 
 #: components/i18n/errors.tsx
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -39586,7 +39586,7 @@ msgstr "Du hast drei offene Bewerbungen. Schließe zuerst eine ab oder ziehe sie
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "Du hast Zrzur Plus"
+msgstr "Du hast Zrzur Feather"
 
 #: src/interface/Friends.tsx
 msgid "You haven't blocked anyone"
@@ -39731,7 +39731,7 @@ msgstr "Du hast gerade erst aktualisiert. {0, plural, one {Versuch es in # Minut
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "You shared all {0} clips of this month. Feather gives you more."
-msgstr "Du hast alle {0} Clips dieses Monats geteilt. Mit Plus bekommst du mehr."
+msgstr "Du hast alle {0} Clips dieses Monats geteilt. Mit Feather bekommst du mehr."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
@@ -39945,7 +39945,7 @@ msgstr "Du hast zu viele Freundschaftsanfragen verschickt, das Maximum ist {0}"
 
 #: components/i18n/errors.tsx
 msgid "You've used all your Wings. You can give up to {max}."
-msgstr "Du hast alle deine Federn vergeben. Du kannst bis zu {max} vergeben."
+msgstr "Du hast alle deine Flügel vergeben. Du kannst bis zu {max} vergeben."
 
 #: components/app/interface/settings/user/account/AgeSettings.tsx
 msgid "Younger any time; older only once, within your age group. Anything else: privacy@zrzur.com."
@@ -40309,7 +40309,7 @@ msgstr "Deine Interessen"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "Deine letzte Zahlung ist nicht durchgegangen. Aktualisiere deine Zahlungsmethode; Plus läuft bis {0} weiter, während die Zahlung erneut versucht wird."
+msgstr "Deine letzte Zahlung ist nicht durchgegangen. Aktualisiere deine Zahlungsmethode; Feather läuft bis {0} weiter, während die Zahlung erneut versucht wird."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #~ msgid "Your last request was not approved."
@@ -40813,16 +40813,16 @@ msgstr "Zrzur zeichnet seine eigene Titelleiste statt der des Systems. Ändert s
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "Zrzur Plus"
+msgstr "Zrzur Feather"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "Zrzur Plus, monatlich"
+msgstr "Zrzur Feather, monatlich"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "Zrzur Plus, monatliche Verlängerung"
+msgstr "Zrzur Feather, monatliche Verlängerung"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."
@@ -41724,7 +41724,7 @@ msgstr "Verkleinern"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Obsidian Rose"
-msgstr "Obsidianrose"
+msgstr "Obsidian Rose"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Near-black stone with soft rose actions and warm gold highlights."
@@ -41732,7 +41732,7 @@ msgstr "Fast schwarzer Stein mit sanftem Rosé für Aktionen und warmem Gold fü
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Midnight Purple"
-msgstr "Mitternachtslila"
+msgstr "Midnight Purple"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep violet panels with lavender actions and pink highlights."
@@ -41740,7 +41740,7 @@ msgstr "Tiefviolette Flächen mit Lavendel für Aktionen und Pink für Hervorheb
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Nebula"
-msgstr "Nebel"
+msgstr "Nebula"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep space indigo with orchid actions and icy blue highlights."
@@ -41748,7 +41748,7 @@ msgstr "Indigo des tiefen Alls mit Orchidee für Aktionen und eisblauen Hervorhe
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Royal Navy"
-msgstr "Königsmarine"
+msgstr "Royal Navy"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark navy panels with bright blue actions and gold highlights."
@@ -41756,7 +41756,7 @@ msgstr "Dunkle Marineblau-Flächen mit hellem Blau für Aktionen und Gold für H
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Deep Ocean"
-msgstr "Tiefsee"
+msgstr "Deep Ocean"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark sea teal with turquoise actions and coral highlights."
@@ -41764,7 +41764,7 @@ msgstr "Dunkles Meeresgrün-Blau mit Türkis für Aktionen und Koralle für Herv
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Emerald Night"
-msgstr "Smaragdnacht"
+msgstr "Emerald Night"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Night green panels with emerald actions and gold highlights."
@@ -41772,7 +41772,7 @@ msgstr "Nachtgrüne Flächen mit Smaragd für Aktionen und Gold für Hervorhebun
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Crimson Eclipse"
-msgstr "Purpurfinsternis"
+msgstr "Crimson Eclipse"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Dark wine panels with crimson actions and amber highlights."
@@ -41780,7 +41780,7 @@ msgstr "Dunkle Weinrot-Flächen mit Karmesin für Aktionen und Bernstein für He
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Amber Noir"
-msgstr "Bernstein Noir"
+msgstr "Amber Noir"
 
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 msgid "Warm black with amber actions and coral highlights."
@@ -42118,3 +42118,624 @@ msgstr "{count} Mitglieder"
 #: src/interface/admin/serverMore.tsx
 msgid "Counted among the first {0} members only."
 msgstr "Nur unter den ersten {0} Mitgliedern gezählt."
+
+#. placeholder {0}: labels.number(members().length)
+#. placeholder {1}: labels.number(limits().members)
+#: components/app/interface/teams/TeamPage.tsx
+msgid "{0} of {1} members"
+msgstr "{0} von {1} Mitgliedern"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{by} invited you to the team {name}."
+msgstr "{by} hat dich ins Team {name} eingeladen."
+
+#. placeholder {0}: request.reason
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application: {0}"
+msgstr "{name} hat deine Bewerbung abgelehnt: {0}"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "{name} said no to your application."
+msgstr "{name} hat deine Bewerbung abgelehnt."
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A person can be in up to {0} teams."
+msgstr "Eine Person kann in bis zu {0} Teams sein."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A question has at most 100 characters."
+msgstr "Eine Frage hat höchstens 100 Zeichen."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still or animated picture."
+msgstr "Ein festes oder animiertes Bild."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A still picture."
+msgstr "Ein festes Bild."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "Ein Kürzel hat 2 bis 4 Buchstaben (A–Z oder arabisch) oder Ziffern."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "a team"
+msgstr "ein Team"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "A team"
+msgstr "Ein Team"
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team lists at most 5 games."
+msgstr "Ein Team nennt höchstens 5 Spiele."
+
+#: components/app/interface/teams/labels.tsx
+msgid "A team name has 2 to 32 characters."
+msgstr "Ein Teamname hat 2 bis 32 Zeichen."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "About the team"
+msgstr "Über das Team"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Accepted"
+msgstr "Angenommen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Add a game"
+msgstr "Spiel hinzufügen"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "All regions"
+msgstr "Alle Regionen"
+
+#: components/i18n/errors.tsx
+msgid "Another team already has this name or tag."
+msgstr "Ein anderes Team hat diesen Namen oder dieses Kürzel schon."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any language"
+msgstr "Jede Sprache"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Any region"
+msgstr "Jede Region"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Application sent"
+msgstr "Bewerbung gesendet"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Applications sent"
+msgstr "Gesendete Bewerbungen"
+
+#. placeholder {0}: props.team.name
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Apply to {0}"
+msgstr "Bei {0} bewerben"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Apply to join"
+msgstr "Bewerben"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "Banner und Kürzelfarbe mit Feather"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Beside your name:"
+msgstr "Neben deinem Namen:"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Captain"
+msgstr "Kapitän"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Champion"
+msgstr "Sieger"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "Co-Kapitän"
+
+#. placeholder {0}: labels.number(coCaptains())
+#. placeholder {1}: labels.number(props.limits.cocaptains)
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Co-captains: {0} of {1}."
+msgstr "Co-Kapitäne: {0} von {1}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create a team"
+msgstr "Team gründen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Create team"
+msgstr "Team erstellen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Default colour"
+msgstr "Standardfarbe"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband"
+msgstr "Auflösen"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Disband the team"
+msgstr "Team auflösen"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "Kein Kürzel zeigen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "z. B. EA SPORTS FC, Valorant, Schach"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "z. B. Wir spielen wochentags abends und brauchen einen Torwart."
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Edit team"
+msgstr "Team bearbeiten"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Egypt"
+msgstr "Ägypten"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Filter teams"
+msgstr "Teams filtern"
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Find a team"
+msgstr "Team finden"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Founded"
+msgstr "Gegründet"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Gulf"
+msgstr "Golfregion"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invite players"
+msgstr "Spieler einladen"
+
+#. placeholder {0}: nameOf(by())
+#: components/app/interface/teams/MyTeams.tsx
+msgid "Invited by <0>{0}</0>"
+msgstr "Eingeladen von <0>{0}</0>"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Invites sent"
+msgstr "Gesendete Einladungen"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Invites, applications, and creating a team."
+msgstr "Einladungen, Bewerbungen und ein Team gründen."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "Tritt einem Team bei oder gründe eines, um sein Kürzel zu zeigen."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Leave team"
+msgstr "Team verlassen"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Levant"
+msgstr "Levante"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "Maghreb"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Make captain"
+msgstr "Zum Kapitän machen"
+
+#: components/i18n/errors.tsx
+msgid "Make someone else captain before you leave."
+msgstr "Mach jemand anderen zum Kapitän, bevor du gehst."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches lost"
+msgstr "Verlorene Spiele"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Matches won"
+msgstr "Gewonnene Spiele"
+
+#: components/app/interface/teams/labels.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+msgctxt "team role"
+msgid "Member"
+msgstr "Mitglied"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Message (optional)"
+msgstr "Nachricht (optional)"
+
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "My teams"
+msgstr "Meine Teams"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Name and tag"
+msgstr "Name und Kürzel"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No applications are waiting."
+msgstr "Es warten keine Bewerbungen."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No members yet."
+msgstr "Noch keine Mitglieder."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "Niemand gefunden. Hier findest du nur Leute, mit denen du einen Server oder Chat teilst."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "No tag beside your name."
+msgstr "Kein Kürzel neben deinem Namen."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team is recruiting right now."
+msgstr "Gerade sucht kein Team Spieler."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "No team matches these filters."
+msgstr "Kein Team passt zu diesen Filtern."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "No trophies yet."
+msgstr "Noch keine Trophäen."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Note for players (optional)"
+msgstr "Hinweis für Spieler (optional)"
+
+#: components/i18n/errors.tsx
+msgid "Only the captain can do this."
+msgstr "Das kann nur der Kapitän."
+
+#: components/i18n/errors.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "Das können nur der Kapitän oder ein Co-Kapitän."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Open for applications"
+msgstr "Offen für Bewerbungen"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Open team"
+msgstr "Team öffnen"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Place {value}"
+msgstr "Platz {value}"
+
+#: components/app/interface/teams/parts.tsx
+msgid "Press again to confirm"
+msgstr "Zum Bestätigen erneut drücken"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "Erneut drücken: {0} wird Kapitän"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Recruiting"
+msgstr "Sucht Spieler"
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Recruiting now"
+msgstr "Suchen gerade Spieler"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Refused"
+msgstr "Abgelehnt"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Region"
+msgstr "Region"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove {name}"
+msgstr "{name} entfernen"
+
+#. placeholder {0}: index + 1
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Remove question {0}"
+msgstr "Frage {0} entfernen"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Report team"
+msgstr "Team melden"
+
+#. placeholder {0}: nameOf(user())
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Role of {0}"
+msgstr "Rolle von {0}"
+
+#: components/app/interface/teams/labels.tsx
+msgid "Runner-up"
+msgstr "Zweiter Platz"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Say who you are and what you play."
+msgstr "Sag, wer du bist und was du spielst."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Search your friends and people you know"
+msgstr "Freunde und Bekannte suchen"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "Kürzel zeigen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag"
+msgstr "Kürzel"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Tag colour"
+msgstr "Kürzelfarbe"
+
+#. placeholder {0}: team()!.name
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team {0}"
+msgstr "Team {0}"
+
+#: components/app/interface/teams/TeamForm.tsx
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team banner"
+msgstr "Team-Banner"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Team chat"
+msgstr "Team-Chat"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "Team invite"
+msgstr "Team-Einladung"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team name"
+msgstr "Teamname"
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "Team-Kürzel"
+
+#. placeholder {0}: team()!.tag
+#: components/ui/components/features/profiles/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "Team-Kürzel {0}"
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/ui/components/features/profiles/ProfileTeams.tsx
+#: src/interface/Discover.tsx
+msgid "Teams"
+msgstr "Teams"
+
+#: components/i18n/errors.tsx
+msgid "Teams are off at the moment."
+msgstr "Teams sind gerade ausgeschaltet."
+
+#: components/app/interface/teams/TeamsDiscover.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "Teams, die Spieler suchen. Öffne eines, um dich zu bewerben."
+
+#: components/app/interface/teams/labels.tsx
+msgid "The description is too long."
+msgstr "Die Beschreibung ist zu lang."
+
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "Das Kürzel eines deiner Teams neben deinem Namen, in Chats, Mitgliederlisten und deinem Profil."
+
+#: components/i18n/errors.tsx
+msgid "The team chat couldn't be changed."
+msgstr "Der Team-Chat konnte nicht geändert werden."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team is full."
+msgstr "Das Team ist voll."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "Das Team erscheint unter „Suchen gerade Spieler“ in Entdecken, und Spieler können sich auf seiner Seite bewerben."
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "Das Team, sein Kürzel und seine Bilanz verschwinden für alle. Das lässt sich nicht rückgängig machen."
+
+#: components/i18n/errors.tsx
+msgid "There are too many of these."
+msgstr "Das sind zu viele."
+
+#: components/i18n/errors.tsx
+msgid "There's already a request waiting."
+msgstr "Es wartet schon eine Anfrage."
+
+#: components/i18n/errors.tsx
+msgid "This can't be done right now."
+msgstr "Das geht gerade nicht."
+
+#: components/i18n/errors.tsx
+msgid "This has characters a team can't use."
+msgstr "Das enthält Zeichen, die ein Team nicht verwenden kann."
+
+#: components/i18n/errors.tsx
+msgid "This is too long or too short."
+msgstr "Das ist zu lang oder zu kurz."
+
+#: components/i18n/errors.tsx
+msgid "This name or tag can't be used. Choose another one."
+msgstr "Dieser Name oder dieses Kürzel ist nicht erlaubt. Wähle ein anderes."
+
+#: components/i18n/errors.tsx
+msgid "This needs the captain's Feather."
+msgstr "Dafür braucht der Kapitän Feather."
+
+#: components/i18n/errors.tsx
+msgid "This person isn't in the team."
+msgstr "Diese Person ist nicht im Team."
+
+#: components/i18n/errors.tsx
+msgid "This request has expired."
+msgstr "Diese Anfrage ist abgelaufen."
+
+#: components/i18n/errors.tsx
+msgid "This request was already answered."
+msgstr "Diese Anfrage wurde schon beantwortet."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "This team is full: it has {0} members."
+msgstr "Dieses Team ist voll: Es hat {0} Mitglieder."
+
+#: components/i18n/errors.tsx
+msgid "This team is full."
+msgstr "Dieses Team ist voll."
+
+#: components/i18n/errors.tsx
+msgid "This team isn't looking for players right now."
+msgstr "Dieses Team sucht gerade keine Spieler."
+
+#: components/i18n/errors.tsx
+msgid "This team said no recently. Try again later."
+msgstr "Dieses Team hat vor Kurzem abgelehnt. Versuch es später noch mal."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournament wins"
+msgstr "Turniersiege"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Tournaments"
+msgstr "Turniere"
+
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Type the team's name to confirm"
+msgstr "Gib zum Bestätigen den Teamnamen ein"
+
+#: components/i18n/errors.tsx
+msgid "Type the team's name to confirm."
+msgstr "Gib zum Bestätigen den Teamnamen ein."
+
+#. placeholder {0}: TEAM_LIMITS.games
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} games."
+msgstr "Bis zu {0} Spiele."
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.members
+#. placeholder {1}: PLUS_TEAM_LIMITS.cocaptains
+#: components/app/interface/teams/TeamManage.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "Bis zu {0} Mitglieder und {1} Co-Kapitäne mit Feather"
+
+#. placeholder {0}: PLUS_TEAM_LIMITS.questions
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "Bis zu {0} Fragen mit Feather"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload banner"
+msgstr "Banner hochladen"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Upload logo"
+msgstr "Logo hochladen"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invite"
+msgstr "Einladung ansehen"
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "View invites"
+msgstr "Einladungen ansehen"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "Wartet"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "Was ihr spielt, wann ihr spielt und wen ihr sucht."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "team request"
+msgid "Withdrawn"
+msgstr "Zurückgezogen"
+
+#. placeholder {0}: TEAM_LIMITS.teamsPerUser
+#: components/app/interface/teams/TeamForm.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "Du wirst Kapitän. Eine Person kann in bis zu {0} Teams sein."
+
+#. placeholder {0}: team.max
+#: components/i18n/errors.tsx
+msgid "You can be in up to {0} teams."
+msgstr "Du kannst in bis zu {0} Teams sein."
+
+#. placeholder {0}: pending.length
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You have {0} team invites."
+msgstr "Du hast {0} Team-Einladungen."
+
+#: components/i18n/errors.tsx
+msgid "You're already in this team."
+msgstr "Du bist schon in diesem Team."
+
+#: components/i18n/errors.tsx
+msgid "You're in as many teams as you can be."
+msgstr "Du bist schon in so vielen Teams, wie möglich."
+
+#: components/app/interface/teams/MyTeams.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "Du bist noch in keinem Team. Gründe eines oder finde eines, das Spieler sucht."
+
+#: components/app/interface/teams/TeamInviteNotices.tsx
+msgid "You're now in the team {name}."
+msgstr "Du bist jetzt im Team {name}."
+
+#: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "Deine Teams"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "Bilanz"
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "Teams sind hier nicht verfügbar."
+

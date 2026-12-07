@@ -1,8 +1,10 @@
+import { lazy } from "@revolt/common/lib/lazyPart";
 import {
   Component,
   JSX,
   Match,
   Show,
+  Suspense,
   Switch,
   createEffect,
   createMemo,
@@ -27,12 +29,20 @@ import { useState } from "@revolt/state";
 import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { teamsAvailable } from "@revolt/client/teams";
 import { pendingUpdate } from "../serviceWorkerInterface";
 import { HomeSidebar, ServerList, ServerSidebar } from "./navigation";
 import { MentionsHost } from "./navigation/MentionsPanel";
 import { PhoneTabs, PhoneUpdateRow } from "./navigation/PhoneTabs";
 import { YouSheetHost } from "./navigation/YouSheet";
 import { AccountBar } from "./navigation/channels/AccountBar";
+
+// team invites as they arrive: kept out of the first download
+const TeamInviteNotices = lazy(() =>
+  import("@revolt/app/interface/teams/TeamInviteNotices").then((m) => ({
+    default: m.TeamInviteNotices,
+  })),
+);
 
 const MainBar = styled("div", {
   base: {
@@ -216,6 +226,12 @@ export const Sidebar = (props: {
       <PhoneTabs />
       <MentionsHost />
       <YouSheetHost />
+      {/* team invites as they arrive; its code loads after the first screen */}
+      <Show when={teamsAvailable(client())}>
+        <Suspense>
+          <TeamInviteNotices />
+        </Suspense>
+      </Show>
     </MainBar>
   );
 };
