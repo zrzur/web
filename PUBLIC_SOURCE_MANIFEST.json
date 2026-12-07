@@ -2067,6 +2067,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/settings/server/roles/RolesArt.tsx",
+      "sha256": "a8781451ba1947482e0ae31541486738e2418e6db616a0236e63a364fb5c37c9",
+      "bytes": 5174,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/app/interface/settings/server/roles/ServerRoleEditor.tsx",
       "sha256": "c6253e8c8f35c4fb002e7fbccb707b092ddb66efba311801feb8729ec569fe38",
       "bytes": 13065,
@@ -2074,8 +2080,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/roles/ServerRoleOverview.tsx",
-      "sha256": "4de60807cead35aef1b6e5ef9a8916bb4ff55223d58ac6b717722032032d4e1f",
-      "bytes": 8697,
+      "sha256": "2786c32787f3f9e93ee0eb49a9f41241a779c31f22bc7325d12a09d3c26eec1c",
+      "bytes": 9602,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8530,8 +8536,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileBanner.tsx",
-      "sha256": "2b44bcfc44b0f0086035294daa136d57d8acb27df2966139c3313809005a0f4a",
-      "bytes": 8173,
+      "sha256": "d97e6e3623d46f6b8bc1a8202e2b8fffb4e6345552fd420c4df9e9cc66cd189a",
+      "bytes": 8112,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8650,8 +8656,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/ProfileSections.tsx",
-      "sha256": "372f69da75ae396032140d03e00b4ee7dd7cbbad12910ca6c03b6364b78b1e0f",
-      "bytes": 10612,
+      "sha256": "6ab207034a46f8de6a757dbe09e139641c18e7043210a848c5fcb21f42821c39",
+      "bytes": 10214,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11608,8 +11614,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "4e541889e0216df1e51c2194bf6031beefbfad460285077f40e6e4b4ac869a05",
-      "bytes": 45780,
+      "sha256": "20c5b6aca97ba841cc9be60072cd6e49ac7aeb7caf7b7e43bcb354e84896b6c0",
+      "bytes": 45836,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38770,8 +38776,8 @@
     },
     {
       "path": "packages/client/src/interface/common/ListPageHeader.tsx",
-      "sha256": "4e7f959e898d9b7da08fe00a0443acf5ec4544cba79298411c79f3b6dc17105f",
-      "bytes": 4705,
+      "sha256": "c3409713b285c50abf9956c5306b47d4e5195553ec4de469a7409dba08e893a1",
+      "bytes": 4806,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40456,8 +40462,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Bracket.tsx",
-      "sha256": "05c7eaee384a7639c14470ba074b53dc81b243369a2eba2743fb9beaed919923",
-      "bytes": 22956,
+      "sha256": "3327e1306211ba29df26148238b8aaaf2155e011e7817e46e1db5d668426099e",
+      "bytes": 22843,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40498,8 +40504,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/EntryPanel.tsx",
-      "sha256": "ab986918c68172a3b4e361fcc59d96997d12e8b50116c7330c32a89e31c30175",
-      "bytes": 36091,
+      "sha256": "db0f33983077ebf06796183e491429517567e14642da7663f5b1b09cb6bbf3ab",
+      "bytes": 35978,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40522,8 +40528,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/MatchView.tsx",
-      "sha256": "05f9d52e44efb07c8b1c0fba5b987ad22969a7335b3d0a2e8b645861402a2dc6",
-      "bytes": 35295,
+      "sha256": "5dda70c4ed1a6e5fceab301235e50c11a8178672f49d89e011345adc79ad8601",
+      "bytes": 35182,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40576,8 +40582,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Tournaments.dom.test.tsx",
-      "sha256": "8af76aebbec2a6b89484f9c56cfeeca9166939cb608abfde67285011ef4e8f7e",
-      "bytes": 55493,
+      "sha256": "2506d8f9efa23ee6ed2256defc95f8c1bd60a0a8880f9dc588e87ec37bb66a4e",
+      "bytes": 55509,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -40630,8 +40636,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/parts.tsx",
-      "sha256": "d332f5481729c41cbc067f7060494d8e70d67ef66f95f2c89a88efec112b245d",
-      "bytes": 23049,
+      "sha256": "3745809022d2f61924a62cf70b7d83268e3402c1efc11bf4f5140640a44a9d1c",
+      "bytes": 23259,
       "category": "product-source-or-build-manifest"
     },
     {
