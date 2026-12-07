@@ -5,13 +5,9 @@ import { isolate } from "@revolt/common/lib/isolate";
 
 import { useClient } from "@revolt/client";
 import {
-  type OrderProduct,
   billingApi,
   billingOverview,
   billingPlans,
-  checkoutAvailable,
-  formatPrice,
-  newOrderKey,
   plusActive,
   refreshBilling,
   storeOverview,
@@ -35,13 +31,10 @@ import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
 import { useModals } from "..";
 import { Modals } from "../types";
 
-import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
-import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
 import {
   Close,
   Content,
-  Divider,
   ErrorLine,
   FeatherFlight,
   GiveButton,
@@ -77,12 +70,10 @@ import {
 export function SuperchargeTeamModal(
   props: DialogProps & Modals & { type: "supercharge_team" },
 ) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const { openModal } = useModals();
   const describe = useBillingError();
-  const startPurchase = useStartPurchase();
-  const pay = usePaymentMethod();
   const perkLines = useTeamPerkLines();
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<string>();
@@ -103,13 +94,6 @@ export function SuperchargeTeamModal(
       ),
   );
 
-  const plans = () => billingPlans();
-  const price = () =>
-    formatPrice(
-      plans()?.supercharge_price ?? 0,
-      plans()?.currency ?? "",
-      i18n().locale,
-    );
   const levels = () => perks()?.levels ?? [];
   const count = () => perks()?.wings ?? props.team.wings ?? 0;
   const level = () => perks()?.level ?? props.team.level ?? 0;
@@ -150,30 +134,26 @@ export function SuperchargeTeamModal(
   const [flight, setFlight] = createSignal(0);
   const celebrate = () => setFlight((n) => n + 1);
 
-  const give = () =>
-    run(async () =>
-      unplaced().length
-        ? (storeOverview(
-            await billingApi.supercharge(client(), {
-              team: props.team._id,
-              supercharge: unplaced()[0]._id,
-            }),
-          ),
-          celebrate())
-        : startPurchase(
-            client(),
-            {
-              type: "Supercharge",
-              team: props.team._id,
-            } as unknown as OrderProduct,
-            newOrderKey(),
-            pay.method(),
-            pay.consent(),
-          ).then((result) => {
-            if (result === "checkout") props.onClose();
-            else celebrate();
-          }),
+  // Wings are not bought for a team: a free one is placed, or one of yours
+  // moves here from a server or another team (POST /billing/supercharges)
+  const elsewhere = () =>
+    mine().filter(
+      (item) =>
+        (item.server_id || item.team_id) && item.team_id !== props.team._id,
     );
+  const pick = () => unplaced()[0] ?? elsewhere()[0];
+  const give = () =>
+    run(async () => {
+      const wing = pick();
+      if (!wing) return;
+      storeOverview(
+        await billingApi.supercharge(client(), {
+          team: props.team._id,
+          supercharge: wing._id,
+        }),
+      );
+      celebrate();
+    });
 
   const takeBack = () =>
     run(async () =>
@@ -293,9 +273,6 @@ export function SuperchargeTeamModal(
           </ErrorLine>
         </Show>
 
-        <Show when={!unplaced().length && checkoutAvailable()}>
-          <PaymentMethodPicker choice={pay} disabled={pending()} />
-        </Show>
         <GiveWrap>
           <Show when={flight()} keyed>
             {(_count) => <FeatherFlight />}
@@ -303,38 +280,32 @@ export function SuperchargeTeamModal(
           <GiveButton
             type="button"
             data-testid="team-give-wing"
-            disabled={pending() || (!unplaced().length && !checkoutAvailable())}
-            title={
-              !unplaced().length && !checkoutAvailable()
-                ? t`Purchases aren't open yet.`
-                : undefined
-            }
+            disabled={pending() || !pick()}
             onClick={() => void give()}
           >
             <FeatherIcon size={18} tone="plain" />
-            <Show
-              when={unplaced().length}
-              fallback={
-                <>
-                  <span>
-                    <Trans>Give a Wing</Trans>
-                  </span>
-                  <Divider aria-hidden="true" />
-                  <small>{t`${price()}/month`}</small>
-                </>
-              }
-            >
-              <span>
+            <span>
+              <Show
+                when={unplaced().length}
+                fallback={
+                  <Show
+                    when={elsewhere().length}
+                    fallback={<Trans>Give a Wing</Trans>}
+                  >
+                    <Trans>Move wing</Trans>
+                  </Show>
+                }
+              >
                 <Trans>Give your free Wing</Trans>
-              </span>
-            </Show>
+              </Show>
+            </span>
           </GiveButton>
         </GiveWrap>
-        <Show when={!unplaced().length}>
-          <Note>
+        <Show when={!pick()}>
+          <Note data-testid="team-wings-how">
             <Trans>
-              {price()} a month, renews automatically until you cancel. Cancel
-              any time in Settings, Subscriptions.
+              A team gets Wings you already have: Plus comes with a free one,
+              and you can move one here from a server.
             </Trans>
           </Note>
         </Show>
