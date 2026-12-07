@@ -32155,6 +32155,7 @@ msgid "Team tag {0}"
 msgstr "Etiqueta del equipo {0}"
 
 #: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamsRoutes.tsx
 #: components/ui/components/features/profiles/ProfileTeams.tsx
 #: src/interface/Discover.tsx
 msgid "Teams"
@@ -32163,6 +32164,10 @@ msgstr "Equipos"
 #: components/i18n/errors.tsx
 msgid "Teams are off at the moment."
 msgstr "Los equipos están desactivados por ahora."
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "Los equipos no están disponibles aquí."
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for players. Open one to apply."

@@ -32155,6 +32155,7 @@ msgid "Team tag {0}"
 msgstr "队伍标签 {0}"
 
 #: components/app/interface/teams/MyTeams.tsx
+#: components/app/interface/teams/TeamsRoutes.tsx
 #: components/ui/components/features/profiles/ProfileTeams.tsx
 #: src/interface/Discover.tsx
 msgid "Teams"
@@ -32163,6 +32164,10 @@ msgstr "队伍"
 #: components/i18n/errors.tsx
 msgid "Teams are off at the moment."
 msgstr "队伍功能暂时关闭。"
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "此处未开放队伍功能。"
 
 #: components/app/interface/teams/TeamsDiscover.tsx
 msgid "Teams looking for players. Open one to apply."

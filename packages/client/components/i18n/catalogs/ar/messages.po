@@ -42931,3 +42931,7 @@ msgstr "فرقك"
 msgctxt "team record"
 msgid "Record"
 msgstr "السجل"
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "الفرق غير متاحة هنا."

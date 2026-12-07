@@ -42674,3 +42674,8 @@ msgstr "Your teams"
 msgctxt "team record"
 msgid "Record"
 msgstr "Record"
+
+#: components/app/interface/teams/TeamsRoutes.tsx
+msgid "Teams aren't available here."
+msgstr "Teams aren't available here."
+
