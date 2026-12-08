@@ -1378,8 +1378,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/ServerSettings.tsx",
-      "sha256": "ff07a2da03f88044d76a9ab5d59ce1c2e4e96a12f30afd8932aaf225732c3db2",
-      "bytes": 16823,
+      "sha256": "3db1b9b6db0cbf33b1429abc121a28b1859d8cf1ef5a474d760abf1ae24eb878",
+      "bytes": 16822,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10114,8 +10114,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/drawings.ts",
-      "sha256": "dfb2da13bc69f017db603dbf5e141028f842a63ac24e4adef10130c746bac950",
-      "bytes": 96174,
+      "sha256": "c15222942d54c6404ebb7ac0cb306dd57fa061235ac202efcbc69293f36a9c1b",
+      "bytes": 96299,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10126,8 +10126,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/hugeicons/ZRZUR-OWN.md",
-      "sha256": "924d5e97efe816a1631cea85e821a24e041790ced926392867bb3dcb40ffc3a9",
-      "bytes": 2082,
+      "sha256": "d6a753f7ed9647ca57989a25022a8794702fbca42fa76194bbab42af2dc8332b",
+      "bytes": 2169,
       "category": "public-documentation"
     },
     {
@@ -10551,12 +10551,6 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "packages/client/components/ui/icons/hugeicons/file-check.svg",
-      "sha256": "39ed4f2754305334e143b72784632cc5d1abbae8d717fa18fc5208300091aa66",
-      "bytes": 1078,
-      "category": "product-source-or-build-manifest"
-    },
-    {
       "path": "packages/client/components/ui/icons/hugeicons/file-clock.svg",
       "sha256": "91e6c800c26fd724b7bc0a29a8cf752141c170b69c32bb75a1e712a07f3edce2",
       "bytes": 962,
@@ -10572,6 +10566,12 @@
       "path": "packages/client/components/ui/icons/hugeicons/file-text.svg",
       "sha256": "2370424c9397f4760e907ceef5c00ddcdba357266229c82b9fe27774587df0c7",
       "bytes": 904,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/icons/hugeicons/file-user.svg",
+      "sha256": "283350e1d78799b8668bfcc323bdc7b325d1b0c7c51a9f5bf3c9661d04fa97f7",
+      "bytes": 1166,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38524,20 +38524,20 @@
     },
     {
       "path": "packages/client/src/interface/applications/ApplicationsPage.tsx",
-      "sha256": "3ec1d35f653641adb0f52a7f05394f302ee3970ae158a2eedc7abf1608df5bf0",
-      "bytes": 21020,
+      "sha256": "d9a05f465a1311cf17b42c2c28a4d318b90f5c7433f5a5566052c2235007dfcb",
+      "bytes": 20995,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/applications/MenuItems.dom.test.tsx",
-      "sha256": "74cede86f172759e59adecdb30ff92cd9188fe1bda15c7e7ccc826e310dac71c",
-      "bytes": 4005,
+      "sha256": "a01a005d910db96069fab908509ce2690224ab4bf159a6aa7f32f5e0e1585166",
+      "bytes": 4157,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/src/interface/applications/MenuItems.tsx",
-      "sha256": "bda567fb0ab96f7628b20b8395908bea6cfdba03aa3688e54f6554b0f2198d9a",
-      "bytes": 3149,
+      "sha256": "53deaaeed42a0ca5cc4c325949f8600710c9d1cf510ebfffdf1d77e6858f0b90",
+      "bytes": 4056,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38860,8 +38860,8 @@
     },
     {
       "path": "packages/client/src/interface/common/ListPageHeader.tsx",
-      "sha256": "c3409713b285c50abf9956c5306b47d4e5195553ec4de469a7409dba08e893a1",
-      "bytes": 4806,
+      "sha256": "54b60dde078053dfb51302aebbf67737a900cb8080b7ff991ed7a77b74779feb",
+      "bytes": 5043,
       "category": "product-source-or-build-manifest"
     },
     {
