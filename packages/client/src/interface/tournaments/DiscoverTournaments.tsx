@@ -388,6 +388,15 @@ const Filters = styled("div", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
+    // on Discover's page the fields take the raised colour of the teams
+    // filter and "My teams" (owner, 2026-12-08: the field colour sat darker
+    // than the page and the two selects nearly vanished); Discover only
+    "--z-field-bg": "var(--z-btn-tonal-bg, var(--z-btn-surface-bg))",
+    "--z-field-border":
+      "var(--z-btn-tonal-border, var(--z-btn-surface-border))",
+    "& button[aria-haspopup]:hover": {
+      background: "var(--z-btn-tonal-hover, var(--z-btn-surface-hover))",
+    },
     // one toolbar row: the search takes the room, the two selects share
     // the rest (the select's own box is 100 % wide, so it needs a basis)
     "& > div > div": { flex: "1 1 180px", width: "auto", minWidth: 0 },
