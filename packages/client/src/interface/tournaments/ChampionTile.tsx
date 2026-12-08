@@ -75,7 +75,7 @@ export function ChampionTile(props: {
       style={{ "--gold": ZRZUR_WINGS.solid }}
     >
       <Trophy aria-hidden="true">
-        <Icon name="trophy" size={24} />
+        <Icon name="trophy" size={28} />
       </Trophy>
       <Text>
         <small>{t`Champion`}</small>
@@ -152,11 +152,13 @@ const Tile = styled("section", {
 const Trophy = styled("span", {
   base: {
     flex: "none",
-    alignSelf: "flex-start",
+    // centred on the name and prize beside it (owner, 2026-12-08: at the
+    // top it did not line up with anything)
+    alignSelf: "center",
     display: "grid",
     placeItems: "center",
-    width: "48px",
-    height: "48px",
+    width: "56px",
+    height: "56px",
     borderRadius: "var(--z-shape-inner, 12px)",
     background: "color-mix(in srgb, var(--gold) 14%, transparent)",
     boxShadow:

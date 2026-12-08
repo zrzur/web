@@ -305,52 +305,63 @@ export function MatchView(props: {
     return !!a && !!b && (a.score_a !== b.score_a || a.score_b !== b.score_b);
   };
 
-  const side = (slot: MatchSlot) => {
+  /** Who won: a side's entry id against the result */
+  const won = (slot: MatchSlot) => {
     const p = participant(slot);
     const result = props.match.result;
+    return !!result && !!p && result.winner === p._id;
+  };
+
+  /**
+   * One side of the face-off: the picture over the name, who plays, and
+   * the side's state under them (winner, ready), centred in its half
+   */
+  const side = (slot: MatchSlot) => {
+    const p = participant(slot);
     return (
-      <SideCard
-        data-won={result && p && result.winner === p._id ? "" : undefined}
+      <Fighter
+        data-won={won(slot) ? "" : undefined}
+        data-lost={props.match.result && !won(slot) ? "" : undefined}
         data-mine={p && p._id === props.entry?._id ? "" : undefined}
         data-testid={`match-side-${slot}`}
       >
-        <SideTop>
+        <Portrait>
           <Avatar
-            size={52}
+            size={64}
             src={p ? pictureOf(p.captain) : undefined}
             fallback={p ? p.name : "?"}
           />
-          <SideText>
-            <SideName dir="auto">{p ? p.name : t`To be decided`}</SideName>
-            <Show
-              when={p && props.tournament.team_size > 1}
-              fallback={
-                <Show when={p && client().users.get(p.captain)?.username}>
-                  {(username) => <small>@{username()}</small>}
-                </Show>
-              }
-            >
-              <Members>
-                <For each={p!.members}>
-                  {(member) => (
-                    <span>
-                      <Avatar
-                        size={20}
-                        src={pictureOf(member)}
-                        fallback={props.userName(member)}
-                      />
-                      <bdi>{props.userName(member)}</bdi>
-                    </span>
-                  )}
-                </For>
-              </Members>
-            </Show>
-          </SideText>
-          <Show when={result}>
-            <Score>{slot === "a" ? result!.score_a : result!.score_b}</Score>
+          <Show when={won(slot)}>
+            <Crown aria-hidden="true">
+              <Icon name="trophy" size={14} />
+            </Crown>
           </Show>
-        </SideTop>
-        <Show when={result && p && result.winner === p._id}>
+        </Portrait>
+        <SideName dir="auto">{p ? p.name : t`To be decided`}</SideName>
+        <Show
+          when={p && props.tournament.team_size > 1}
+          fallback={
+            <Show when={p && client().users.get(p.captain)?.username}>
+              {(username) => <Handle>@{username()}</Handle>}
+            </Show>
+          }
+        >
+          <Members>
+            <For each={p!.members}>
+              {(member) => (
+                <span>
+                  <Avatar
+                    size={20}
+                    src={pictureOf(member)}
+                    fallback={props.userName(member)}
+                  />
+                  <bdi>{props.userName(member)}</bdi>
+                </span>
+              )}
+            </For>
+          </Members>
+        </Show>
+        <Show when={won(slot)}>
           <Chip data-tone="success">
             <Icon name="trophy" size={14} />
             {t`Winner`}
@@ -381,7 +392,7 @@ export function MatchView(props: {
             <Trans>Report</Trans>
           </Button>
         </Show>
-      </SideCard>
+      </Fighter>
     );
   };
 
@@ -460,19 +471,40 @@ export function MatchView(props: {
               {labels.matchStatus(props.match.status)}
             </Chip>
           </Show>
-          <Chip>{t`Best of ${props.match.best_of}`}</Chip>
         </BoxHead>
         <CommentaryBadge
           tournament={props.tournament}
           match={props.match._id}
         />
-        <Sides>
+        {/* the face-off: side A, the score between them, side B; in
+            Arabic A sits on the right, as it is read first */}
+        <Faceoff>
           {side("a")}
-          <Versus aria-hidden="true">
-            <Trans context="tournament match">vs</Trans>
-          </Versus>
+          <Middle>
+            <Show
+              when={props.match.result}
+              fallback={
+                <Versus aria-hidden="true">
+                  <Trans context="tournament match">vs</Trans>
+                </Versus>
+              }
+            >
+              {(result) => (
+                <ScoreLine data-testid="match-score">
+                  <Score data-won={won("a") ? "" : undefined}>
+                    {result().score_a}
+                  </Score>
+                  <Colon aria-hidden="true">:</Colon>
+                  <Score data-won={won("b") ? "" : undefined}>
+                    {result().score_b}
+                  </Score>
+                </ScoreLine>
+              )}
+            </Show>
+            <small>{t`Best of ${props.match.best_of}`}</small>
+          </Middle>
           {side("b")}
-        </Sides>
+        </Faceoff>
         <Show when={props.match.result}>
           {(result) => (
             <Note data-testid="match-result">
@@ -1104,70 +1136,82 @@ const Stack = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 },
 });
 
-const Sides = styled("div", {
+/**
+ * The face-off: two halves and the score between them. One band in the
+ * box's own tones (no colour on the surface); the winner shows on their
+ * picture (an accent ring and a trophy) and in the bright score, the other
+ * side steps back.
+ */
+const Faceoff = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
-    alignItems: "stretch",
-    gap: "12px",
-    _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
-  },
-});
-
-/**
- * Each side of the match: the picture, the name and who plays, the score
- * at the end; the same quiet inner box as the tournament's numbers (owner,
- * 2026-12-08: the dark square cards did not match)
- */
-const SideCard = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "12px",
-    padding: "16px",
-    minWidth: 0,
+    // both pictures on one line, whatever is under each name
+    alignItems: "start",
+    gap: "16px",
+    padding: "24px 16px",
     borderRadius: "var(--z-shape-inner, 12px)",
     border: "1px solid var(--z-border-subtle, var(--z-card-border))",
     background: "color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent)",
-    "&[data-won]": {
-      borderColor: "color-mix(in srgb, var(--z-accent) 70%, transparent)",
-      background:
-        "color-mix(in srgb, var(--z-accent) 5%, color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent))",
-    },
+    _phone: { gap: "8px", padding: "16px 8px" },
   },
 });
 
-const SideTop = styled("div", {
+const Fighter = styled("div", {
   base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    width: "100%",
-    minWidth: 0,
-    "& > :first-child": { flex: "none" },
-  },
-});
-
-const SideText = styled("div", {
-  base: {
-    flex: 1,
-    minWidth: 0,
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
-    "& > small": { fontSize: "13px", color: "var(--z-fg-secondary)" },
+    alignItems: "center",
+    textAlign: "center",
+    gap: "6px",
+    minWidth: 0,
+    "& > [data-tone]": { marginTop: "4px" },
+  },
+});
+
+/** The picture, with the winner's ring and trophy */
+const Portrait = styled("div", {
+  base: {
+    position: "relative",
+    marginBottom: "6px",
+    borderRadius: "50%",
+    padding: "3px",
+    boxShadow: "0 0 0 2px transparent",
+    "[data-won] > &": { boxShadow: "0 0 0 2px var(--z-accent)" },
+    "[data-lost] > &": { opacity: 0.7 },
+  },
+});
+
+const Crown = styled("span", {
+  base: {
+    position: "absolute",
+    insetInlineEnd: "-4px",
+    bottom: "-2px",
+    display: "grid",
+    placeItems: "center",
+    width: "26px",
+    height: "26px",
+    borderRadius: "50%",
+    background: "var(--z-accent)",
+    border: "3px solid var(--z-box-solid)",
+    color: "white",
+    "--z-icon-color": "white",
   },
 });
 
 const SideName = styled("strong", {
   base: {
-    fontSize: "16px",
+    maxWidth: "100%",
+    fontSize: "18px",
     lineHeight: "24px",
     fontWeight: 700,
     overflowWrap: "anywhere",
-    textAlign: "start",
+    "[data-lost] > &": { color: "var(--z-fg-secondary)" },
   },
+});
+
+const Handle = styled("small", {
+  base: { fontSize: "13px", color: "var(--z-fg-muted)" },
 });
 
 /** Who plays for a team: each with their small picture */
@@ -1175,6 +1219,7 @@ const Members = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
+    justifyContent: "center",
     gap: "4px 12px",
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
@@ -1182,31 +1227,80 @@ const Members = styled("div", {
   },
 });
 
+/** Between the sides: the score (or "vs"), the best-of under it */
+const Middle = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "8px",
+    // the score level with the pictures' middle (picture 64 + ring 6)
+    paddingTop: "10px",
+    "& > small": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+      whiteSpace: "nowrap",
+    },
+  },
+});
+
+/** Side A's score first in reading order, as the sides are */
+const ScoreLine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    padding: "4px 18px",
+    borderRadius: "14px",
+    background: "var(--z-bg-input)",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+  },
+});
+
 const Score = styled("span", {
   base: {
-    flex: "none",
-    minWidth: "40px",
-    textAlign: "end",
+    minWidth: "28px",
+    textAlign: "center",
     fontSize: "28px",
-    lineHeight: "36px",
+    lineHeight: "44px",
     fontWeight: 750,
     fontVariantNumeric: "tabular-nums",
     color: "var(--z-fg-muted)",
-    "[data-won] &": { color: "var(--z-fg-primary)" },
+    "&[data-won]": { color: "var(--z-fg-primary)" },
+    _phone: { fontSize: "24px", lineHeight: "36px", minWidth: "20px" },
+  },
+});
+
+const Colon = styled("span", {
+  base: {
+    fontSize: "24px",
+    fontWeight: 700,
+    color: "var(--z-fg-muted)",
   },
 });
 
 const Versus = styled("span", {
   base: {
-    alignSelf: "center",
-    fontSize: "13px",
-    fontWeight: 650,
-    color: "var(--z-fg-muted)",
-    _phone: { justifySelf: "center" },
+    display: "grid",
+    placeItems: "center",
+    width: "52px",
+    height: "52px",
+    borderRadius: "50%",
+    background: "var(--z-bg-input)",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    fontSize: "14px",
+    fontWeight: 800,
+    letterSpacing: "0.04em",
+    textTransform: "uppercase",
+    color: "var(--z-fg-secondary)",
   },
 });
 
-/** A dispute waiting for a referee: the warning tone, its icon first */
+/**
+ * A dispute waiting for a referee: the plain box, the warning colour only
+ * on its small icon (owner: no yellow frames, bars or fills)
+ */
 const DisputeNote = styled("div", {
   base: {
     display: "flex",
@@ -1214,8 +1308,8 @@ const DisputeNote = styled("div", {
     gap: "12px",
     padding: "12px 16px",
     borderRadius: "var(--z-box-radius)",
-    border: "1px solid color-mix(in srgb, var(--z-warning) 45%, transparent)",
-    background: "color-mix(in srgb, var(--z-warning) 9%, var(--z-box-solid))",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
     fontSize: "14px",
     lineHeight: "20px",
     "--z-icon-color": "var(--z-warning)",

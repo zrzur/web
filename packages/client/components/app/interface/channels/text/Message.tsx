@@ -27,6 +27,7 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
+import { ZRZUR_WINGS } from "@revolt/ui/themes/zrzurTheme";
 import { decodeTime } from "ulid";
 import {
   tournamentKindOf,
@@ -501,8 +502,10 @@ export function Message(props: Props) {
             <Show
               when={!tournamentKind()}
               fallback={
-                <TournamentIcon>
-                  <Icon name="trophy" size={16} />
+                <TournamentIcon style={{ "--gold": ZRZUR_WINGS.solid }}>
+                  <span>
+                    <Icon name="trophy" size={15} />
+                  </span>
                 </TournamentIcon>
               }
             >
@@ -620,11 +623,29 @@ export function Message(props: Props) {
 /**
  * New user indicator
  */
+/**
+ * A tournament's news: the trophy in a small gold tile, as on the
+ * champion card, centred on the first line of the text beside it (owner,
+ * 2026-12-08: the thin grey trophy did not sit with the text)
+ */
 const TournamentIcon = styled("div", {
   base: {
     display: "flex",
     justifyContent: "center",
-    "--z-icon-color": "var(--z-fg-secondary)",
+    alignItems: "center",
+    height: "24px",
+    "& > span": {
+      display: "grid",
+      placeItems: "center",
+      width: "24px",
+      height: "24px",
+      borderRadius: "7px",
+      background: "color-mix(in srgb, var(--gold) 16%, transparent)",
+      boxShadow:
+        "inset 0 0 0 1px color-mix(in srgb, var(--gold) 24%, transparent)",
+      color: "var(--gold)",
+      "--z-icon-color": "currentColor",
+    },
   },
 });
 
