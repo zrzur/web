@@ -9981,6 +9981,18 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/utils/sortList.dom.test.tsx",
+      "sha256": "b98d4f85d0099250cb009262516a5bdde8dcdc636b6b2eab780e9acf8058a172",
+      "bytes": 4023,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/utils/sortList.ts",
+      "sha256": "254913ab3febddd24b29f6ac05c1e1c2a4c829c9de02393701e6b238ff2996d8",
+      "bytes": 16459,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/ui/components/utils/touchHitArea.ts",
       "sha256": "40c0a470f8c5ceadcb046f856d2355040cb9389de499a5cd813161d8456f6288",
       "bytes": 1524,
@@ -40606,8 +40618,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Organiser.tsx",
-      "sha256": "edff384b6c111fa68df2e6c147e440d2b2c86554d8272eaab321c73d4ca9a3eb",
-      "bytes": 44298,
+      "sha256": "4412925a6b3adb60c81a7b197b0b4f2b48547a27186a258f17fe502a45f5a051",
+      "bytes": 44358,
       "category": "product-source-or-build-manifest"
     },
     {
