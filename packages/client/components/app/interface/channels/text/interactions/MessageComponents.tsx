@@ -11,7 +11,7 @@ import {
   onCleanup,
   useContext,
 } from "solid-js";
-import { type TicketHead, ticketHeadOf } from "./ticketHead";
+import { ticketHeadOf } from "./ticketHead";
 
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/solid/macro";
@@ -187,6 +187,7 @@ function Blocks(props: { blocks: ComponentBlock[]; context: Context }) {
 }
 
 function BlockView(props: { block: ComponentBlock; context: Context }) {
+  const ticketLine = useTicketLine();
   const isNative = () =>
     props.context.message?.authorId === SYSTEM_AUTHOR ||
     (!!props.context.message?.author?.bot &&
@@ -221,21 +222,21 @@ function BlockView(props: { block: ComponentBlock; context: Context }) {
       </Match>
       <Match when={props.block.type === "Text" && props.block}>
         {(text) => (
-          <Show
-            when={isNative() && ticketHeadOf(text().content)}
-            fallback={
-              <BlockText>
-                <Markdown content={text().content} />
-              </BlockText>
-            }
-          >
-            {(head) => (
-              <TicketHeadView
-                head={head()}
-                channelName={props.context.message?.channel?.name}
-              />
-            )}
-          </Show>
+          <BlockText>
+            <Markdown
+              content={
+                // the server's ticket lines carry only an emoji and a
+                // mention: the app words them in the reader's language,
+                // drawn as any other message text (no design of their own)
+                (isNative() &&
+                  ticketLine(
+                    text().content,
+                    props.context.message?.channel?.name,
+                  )) ||
+                text().content
+              }
+            />
+          </BlockText>
         )}
       </Match>
       <Match when={props.block.type === "Section" && props.block}>
@@ -523,25 +524,9 @@ function ComponentView(props: {
                     data-square={
                       !label()?.replace(/[\s\u200b]/g, "") || undefined
                     }
-                    data-ticket={
-                      (props.native && ticketTone(button().custom_id)) ||
-                      undefined
-                    }
                     onClick={() => use()}
                   >
-                    <Show
-                      when={props.native && ticketIcon(button().custom_id)}
-                      fallback={
-                        <ButtonContent emoji={button().emoji} label={label()} />
-                      }
-                    >
-                      {(icon) => (
-                        <>
-                          <Icon name={icon()} size={16} />
-                          <span>{label()}</span>
-                        </>
-                      )}
-                    </Show>
+                    <ButtonContent emoji={button().emoji} label={label()} />
                     <Show when={busy()}>
                       <Spinner aria-hidden="true" data-spinner />
                     </Show>
@@ -578,121 +563,29 @@ function ComponentView(props: {
 }
 
 /**
- * The server's own ticket actions get the app's line icons instead of the
- * emoji they are stored with, so the card reads as one design
+ * A ticket line of the server ("🎫 <@id>" and the like) as ordinary
+ * message text in the reader's language: "🎫 **New ticket** · @who · #name"
  */
-function ticketIcon(customId?: string) {
-  switch (customId) {
-    case "zt:close":
-      return "lock-simple" as const;
-    case "zt:claim":
-      return "headset" as const;
-    case "zt:transcript":
-      return "file-text" as const;
-    case "zt:remind":
-      return "bell" as const;
-    case "zt:reopen":
-      return "lock-simple-open" as const;
-    case "zt:delete":
-      return "trash" as const;
-  }
-}
-
-/** Closing and deleting are the red ones, quietly; the rest are calm */
-function ticketTone(customId?: string) {
-  if (!ticketIcon(customId)) return undefined;
-  return customId === "zt:close" || customId === "zt:delete"
-    ? "danger"
-    : "calm";
-}
-
-function TicketHeadView(props: { head: TicketHead; channelName?: string }) {
+function useTicketLine() {
   const { t } = useLingui();
-  const title = () => {
-    switch (props.head.kind) {
-      case "opened":
-        return t`New ticket`;
-      case "closed":
-        return t`Ticket closed`;
-      case "reopened":
-        return t`Ticket reopened`;
-      case "taken":
-        return t`Ticket taken`;
-    }
+  return (content: string, channelName?: string) => {
+    const head = ticketHeadOf(content);
+    if (!head) return undefined;
+    const title = {
+      opened: t`New ticket`,
+      closed: t`Ticket closed`,
+      reopened: t`Ticket reopened`,
+      taken: t`Ticket taken`,
+    }[head.kind];
+    const emoji = { opened: "🎫", closed: "🔒", reopened: "🔓", taken: "🙋" }[
+      head.kind
+    ];
+    const where = channelName
+      ? ` · ${channelName.replace(/([\\*_~`|<>[\]])/g, "\\$1")}`
+      : "";
+    return `${emoji} **${title}** · <@${head.user}>${where}`;
   };
-  const icon = () =>
-    (
-      ({
-        opened: "ticket",
-        closed: "lock-simple",
-        reopened: "lock-simple-open",
-        taken: "headset",
-      }) as const
-    )[props.head.kind];
-  return (
-    <TicketHeadRow data-ticket-head={props.head.kind}>
-      <TicketTile aria-hidden="true" data-kind={props.head.kind}>
-        <Icon name={icon()} size={20} />
-      </TicketTile>
-      <div>
-        <strong>{title()}</strong>
-        <TicketSub>
-          <Markdown content={`<@${props.head.user}>`} />
-          <Show when={props.channelName}>
-            <span dir="auto">· {props.channelName}</span>
-          </Show>
-        </TicketSub>
-      </div>
-    </TicketHeadRow>
-  );
 }
-
-const TicketHeadRow = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    minWidth: 0,
-    "& strong": {
-      display: "block",
-      fontSize: "15px",
-      lineHeight: "20px",
-      fontWeight: 700,
-      color: "var(--z-header-primary, var(--z-fg-primary))",
-    },
-  },
-});
-
-/** The ticket's mark: accent while open, grey once closed */
-const TicketTile = styled("span", {
-  base: {
-    flex: "none",
-    display: "grid",
-    placeItems: "center",
-    width: "40px",
-    height: "40px",
-    borderRadius: "12px",
-    background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
-    "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
-    "&[data-kind=closed]": {
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
-      "--z-icon-color": "var(--z-fg-secondary)",
-    },
-  },
-});
-
-const TicketSub = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "4px 6px",
-    marginBlockStart: "2px",
-    fontSize: "13px",
-    color: "var(--z-fg-secondary)",
-    "& p": { margin: 0 },
-  },
-});
 
 /** Why the button or menu next to it did not work */
 const ComponentError = styled("span", {
@@ -1330,24 +1223,6 @@ const buttonBase = {
   // an emoji alone: the same button as any other (60 by 32, as Discord),
   // the emoji a little larger than text; every one the same width, so a
   // game board lines up
-  // the server's ticket actions: one calm family, the red ones softly red
-  "&[data-ticket]": {
-    minHeight: "34px",
-    paddingInline: "12px 14px",
-    borderRadius: "10px",
-    fontWeight: 600,
-    "--z-icon-color": "currentColor",
-  },
-  "&[data-ticket=calm]": {
-    background:
-      "color-mix(in srgb, var(--z-fg-primary) 9%, var(--z-bg-raised))",
-    color: "var(--z-fg-primary)",
-  },
-  "&[data-ticket=danger]": {
-    background: "color-mix(in srgb, var(--z-danger) 16%, transparent)",
-    borderColor: "color-mix(in srgb, var(--z-danger) 35%, transparent)",
-    color: "var(--z-menu-danger, var(--z-danger))",
-  },
   "&[data-square]": {
     width: "60px",
     minWidth: "60px",
