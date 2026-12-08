@@ -38194,8 +38194,8 @@
     },
     {
       "path": "packages/client/src/interface/Discover.tsx",
-      "sha256": "001685c697c49bf547666bb59b7a6d8b5b4cbb4e18d1da67066e2cb91a4a0d3e",
-      "bytes": 66865,
+      "sha256": "db0cd1539fdc4705ba84a061849ee5ef5e18b8c3dc7c46db94c54acb516a1f07",
+      "bytes": 67550,
       "category": "product-source-or-build-manifest"
     },
     {
