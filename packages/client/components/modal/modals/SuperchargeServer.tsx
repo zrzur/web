@@ -23,6 +23,7 @@ import {
   newOrderKey,
   nextLevel,
   plusActive,
+  refreshBilling,
   storeOverview,
 } from "@revolt/client/billing";
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
@@ -37,6 +38,8 @@ import { Modals } from "../types";
 import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
 import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
+import { VatNote } from "./VatNote";
+import { giveBlocked } from "./wingsGive";
 
 /**
  * Server feathers: members give a server feathers and it levels up for
@@ -58,10 +61,26 @@ export function SuperchargeServerModal(
   const [info, { refetch }] = createResource<ServerSuperchargeInfo>(() =>
     billingApi.server(client(), props.server.id),
   );
+  /** the server's Wings, or nothing while loading or when that failed */
+  const data = () => (info.error ? undefined : info());
+
+  // the plans (price, levels) normally load with the app; if they didn't,
+  // ask once more, and say so when they still aren't there
+  const [plansTried, setPlansTried] = createSignal(!!billingPlans());
+  const loadPlans = () =>
+    refreshBilling(client()).finally(() => setPlansTried(true));
+  onMount(() => {
+    if (!billingPlans()) void loadPlans();
+  });
+  const loadFailed = () => !!info.error || (plansTried() && !billingPlans());
+  const retry = () => {
+    if (info.error) void refetch();
+    if (!billingPlans()) void loadPlans();
+  };
 
   // supporters we haven't seen yet are fetched, so nobody shows as unknown
   createEffect(() => {
-    for (const entry of info()?.superchargers ?? []) {
+    for (const entry of data()?.superchargers ?? []) {
       if (!client().users.get(entry.user_id)) {
         client()
           .users.fetch(entry.user_id)
@@ -81,8 +100,8 @@ export function SuperchargeServerModal(
     );
 
   // the server object updates live; the info call fills in who
-  const count = () => props.server.supercharge?.count ?? info()?.count ?? 0;
-  const level = () => props.server.supercharge?.level ?? info()?.level ?? 0;
+  const count = () => props.server.supercharge?.count ?? data()?.count ?? 0;
+  const level = () => props.server.supercharge?.level ?? data()?.level ?? 0;
   const top = () => levels().at(-1)?.supercharges ?? 1;
   const next = () => nextLevel(count());
   // how far to the next level, for the ring round the server's icon
@@ -100,6 +119,11 @@ export function SuperchargeServerModal(
   const mineHere = () =>
     mine().filter((item) => item.server_id === props.server.id);
   const unplaced = () => mine().filter((item) => !item.server_id);
+  // a Wing of your own not on a server: the free one from Feather, or a
+  // bought one taken off another server
+  const freeWing = () => (unplaced()[0]?.source as string) === "Plus";
+  /** giving means buying one: it needs the store and the start-now box */
+  const buying = () => !unplaced().length;
 
   async function run(action: () => Promise<unknown>) {
     setPending(true);
@@ -275,6 +299,17 @@ export function SuperchargeServerModal(
             {error()}
           </ErrorLine>
         </Show>
+        <Show when={loadFailed()}>
+          <ErrorLine role="alert">
+            <Icon name="warning-circle" size={16} />
+            <span>
+              <Trans>Wings for this server couldn't be loaded.</Trans>
+            </span>
+            <TextButton type="button" disabled={info.loading} onClick={retry}>
+              <Trans>Try again</Trans>
+            </TextButton>
+          </ErrorLine>
+        </Show>
 
         {/* a free Wing needs no payment */}
         <Show when={!unplaced().length && checkoutAvailable()}>
@@ -286,12 +321,13 @@ export function SuperchargeServerModal(
           </Show>
           <GiveButton
             type="button"
-            disabled={pending() || (!unplaced().length && !checkoutAvailable())}
-            title={
-              !unplaced().length && !checkoutAvailable()
-                ? t`Purchases aren't open yet.`
-                : undefined
-            }
+            disabled={giveBlocked({
+              pending: pending(),
+              unplaced: unplaced().length,
+              checkoutOpen: checkoutAvailable(),
+              consent: pay.consent(),
+              plansLoaded: !!billingPlans(),
+            })}
             onClick={() => void give()}
           >
             <FeatherIcon size={18} tone="plain" />
@@ -308,17 +344,26 @@ export function SuperchargeServerModal(
               }
             >
               <span>
-                <Trans>Give your free Wing</Trans>
+                <Show
+                  when={freeWing()}
+                  fallback={<Trans>Give your Wing</Trans>}
+                >
+                  <Trans>Give your free Wing</Trans>
+                </Show>
               </span>
             </Show>
           </GiveButton>
         </GiveWrap>
-        <Show when={!unplaced().length}>
+        <Show when={buying() && billingPlans() && !checkoutAvailable()}>
+          <Note data-closed>{t`Purchases aren't open yet.`}</Note>
+        </Show>
+        <Show when={buying() && billingPlans()}>
           <Note>
             <Trans>
               {price()} a month, renews automatically until you cancel. Cancel
               any time in Settings, Subscriptions.
             </Trans>
+            <VatNote />
           </Note>
         </Show>
 
@@ -483,13 +528,13 @@ export function SuperchargeServerModal(
           </For>
         </Levels>
 
-        <Show when={info()?.superchargers.length}>
+        <Show when={data()?.superchargers.length}>
           <People>
             <PeopleTitle>
               <Trans>Gave Wings</Trans>
             </PeopleTitle>
             <PeopleList>
-              <For each={info()!.superchargers}>
+              <For each={data()!.superchargers}>
                 {(entry) => {
                   const user = () => client().users.get(entry.user_id);
                   return (
@@ -748,6 +793,7 @@ const ErrorLine = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-box-bg)",
     "& svg": { color: "var(--z-danger, #F27488)", flexShrink: 0 },
+    "& > span": { flex: 1 },
     border: "var(--z-box-border)",
   },
 });
@@ -801,6 +847,8 @@ const Note = styled("p", {
     textAlign: "center",
     fontSize: "12px",
     color: "var(--z-fg-muted)",
+    // the store is closed: said in words, not only by a dimmed button
+    "&[data-closed]": { fontSize: "13px", color: "var(--z-fg-primary)" },
   },
 });
 

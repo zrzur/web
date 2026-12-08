@@ -45594,3 +45594,83 @@ msgstr "添加到这一天"
 #: components/modal/modals/CalendarEntry.tsx
 msgid "Events you answer, tournaments you join and anything you add yourself show up here."
 msgstr "你回复的活动、加入的锦标赛以及你自己添加的内容都会显示在这里。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give your Wing"
+msgstr "赠送你的羽毛"
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "Hidden token"
+msgstr "已隐藏的令牌"
+
+#: components/modal/modals/VatNote.tsx
+msgid "incl. VAT"
+msgstr "含增值税"
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. A manager of this server paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "<0>{0}</0> 的付费展示位，由此服务器的一位管理者付费。付费展示每小时轮流进入首行，加推的位置会随你的搜索而变化。它不是根据你的数据或消息选择的。"
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. The bot's owner paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "<0>{0}</0> 的付费展示位，由机器人的所有者付费。付费展示每小时轮流进入首行，加推的位置会随你的搜索而变化。它不是根据你的数据或消息选择的。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "Purchases are for people aged 16 or older. You can check the month and year of birth you gave in Settings, My account."
+msgstr "购买仅限 16 岁及以上的用户。你可以在“设置”>“我的账号”中查看你填写的出生年月。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "Something in the purchase wasn't accepted. Check it and try again."
+msgstr "此次购买中有内容未被接受。请检查后重试。"
+
+#: components/modal/modals/PaymentMethodPicker.tsx
+msgid "Start as soon as a place frees up, even within 14 days. I know that I can still withdraw within 14 days, and that I then pay only for the time already used."
+msgstr "一有空位就开始，即使在 14 天之内。我知道我仍可在 14 天内撤回，届时只需支付已使用时间的费用。"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Subscriptions couldn't be loaded."
+msgstr "无法加载订阅。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "Teams are off at the moment, so Wings can't go to a team."
+msgstr "队伍功能暂时关闭，因此无法将羽毛赠送给队伍。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "That's more Wings than one purchase can hold."
+msgstr "羽毛数量超过了单次购买的上限。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "The gift note is too long. Keep it under 200 characters."
+msgstr "礼物留言太长了，请控制在 200 个字符以内。"
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "The token couldn't be copied. Show it and copy it by hand, or try again."
+msgstr "无法复制令牌。请显示后手动复制，或重试。"
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The token couldn't be copied. Try again."
+msgstr "无法复制令牌，请重试。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "This bot has to be public and listed on Discover first."
+msgstr "此机器人需要先设为公开并在“发现”中列出。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs a higher Wings level for this."
+msgstr "此服务器需要更高的羽毛等级才能使用此功能。"
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs Wings level {level} for this."
+msgstr "此服务器需要羽毛等级 {level} 才能使用此功能。"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Unlocked while Wings aren't on sale"
+msgstr "羽毛开售前已全部解锁"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Wings aren't on sale yet. Until they are, tickets, applications and tournaments work on every server as if it had the highest level."
+msgstr "羽毛尚未开售。在此之前，工单、申请和锦标赛在每个服务器上都按最高等级运作。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Wings for this server couldn't be loaded."
+msgstr "无法加载此服务器的羽毛。"

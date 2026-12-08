@@ -21,6 +21,7 @@ import { Modals } from "../types";
 import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
 import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
+import { VatNote } from "./VatNote";
 
 /**
  * Confirm starting Zrzur Plus
@@ -143,7 +144,10 @@ export function PlusCheckoutModal(
                 <span>
                   <Trans>Zrzur Feather, monthly</Trans>
                 </span>
-                <bdi>{t`${price()}/month`}</bdi>
+                <PriceCell>
+                  <bdi>{t`${price()}/month`}</bdi>
+                  <VatNote />
+                </PriceCell>
               </Line>
               <Line data-muted>
                 <span>
@@ -158,7 +162,10 @@ export function PlusCheckoutModal(
             <span>
               <Trans>Zrzur Plus, one year</Trans>
             </span>
-            <bdi>{yearPrice()}</bdi>
+            <PriceCell>
+              <bdi>{yearPrice()}</bdi>
+              <VatNote />
+            </PriceCell>
           </Line>
           <Line data-muted>
             <span>
@@ -228,6 +235,16 @@ export const Summary = styled("div", {
     background: "var(--z-box-bg)",
     fontSize: "14px",
     border: "var(--z-box-border)",
+  },
+});
+
+/** a price with its "incl. VAT" under it, at the line's end */
+const PriceCell = styled("span", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    textAlign: "end",
   },
 });
 

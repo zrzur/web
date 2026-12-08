@@ -30,6 +30,9 @@ export function WingsSettings(props: { server: Server }) {
   });
 
   const levels = () => billingPlans()?.levels ?? [];
+  // the store is closed (Wings not on sale yet): the server then treats every
+  // server as the top level for tickets, applications and tournaments
+  const storeClosed = () => !!billingPlans() && !billingPlans()!.available;
   const count = () => props.server.supercharge?.count ?? 0;
   const level = () => props.server.supercharge?.level ?? 0;
   const next = () => nextLevel(count());
@@ -56,10 +59,33 @@ export function WingsSettings(props: { server: Server }) {
           </Button>
         }
       >
+        <Show when={storeClosed()}>
+          <SettingsRow
+            icon={<Icon name="lock-simple-open" size={20} />}
+            title={<Trans>Unlocked while Wings aren't on sale</Trans>}
+            description={
+              <Trans>
+                Wings aren't on sale yet. Until they are, tickets, applications
+                and tournaments work on every server as if it had the highest
+                level.
+              </Trans>
+            }
+          />
+        </Show>
         <SettingsRow
           icon={<FeatherIcon size={20} />}
           title={
-            <Show when={level()} fallback={<Trans>No level yet</Trans>}>
+            <Show
+              when={level()}
+              fallback={
+                <Show
+                  when={storeClosed()}
+                  fallback={<Trans>No level yet</Trans>}
+                >
+                  <Trans>No Wings yet</Trans>
+                </Show>
+              }
+            >
               <Trans>Level {level()}</Trans>
             </Show>
           }

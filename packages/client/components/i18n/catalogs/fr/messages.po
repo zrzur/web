@@ -16127,7 +16127,7 @@ msgstr "En-têtes"
 
 #: components/app/interface/discover/tiers.tsx
 msgid "Headline"
-msgstr "À la une"
+msgstr "Gros titre"
 
 #: components/app/interface/settings/user/profile/StyleEditors.tsx
 #~ msgid "Headphones"
@@ -33459,7 +33459,7 @@ msgstr "Sport"
 
 #: components/app/interface/discover/tiers.tsx
 msgid "Spotlight"
-msgstr "À la une"
+msgstr "Coup de projecteur"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Spring Day"
@@ -45594,3 +45594,83 @@ msgstr "Ajouter à ce jour"
 #: components/modal/modals/CalendarEntry.tsx
 msgid "Events you answer, tournaments you join and anything you add yourself show up here."
 msgstr "Les événements auxquels tu réponds, les tournois que tu rejoins et tout ce que tu ajoutes toi-même apparaissent ici."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give your Wing"
+msgstr "Offrir ta Plume"
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "Hidden token"
+msgstr "Jeton masqué"
+
+#: components/modal/modals/VatNote.tsx
+msgid "incl. VAT"
+msgstr "TVA incluse"
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. A manager of this server paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Placement payant pour <0>{0}</0>. Un gestionnaire de ce serveur l’a payé. Les placements payants se relaient chaque heure dans la première rangée, et les boostés changent de place selon ta recherche. Il n’est pas choisi à partir de tes données ou de tes messages."
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. The bot's owner paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Placement payant pour <0>{0}</0>. Le propriétaire du bot l’a payé. Les placements payants se relaient chaque heure dans la première rangée, et les boostés changent de place selon ta recherche. Il n’est pas choisi à partir de tes données ou de tes messages."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Purchases are for people aged 16 or older. You can check the month and year of birth you gave in Settings, My account."
+msgstr "Les achats sont réservés aux personnes de 16 ans ou plus. Tu peux vérifier le mois et l’année de naissance indiqués dans Paramètres, Mon compte."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Something in the purchase wasn't accepted. Check it and try again."
+msgstr "Un élément de l’achat n’a pas été accepté. Vérifie-le et réessaie."
+
+#: components/modal/modals/PaymentMethodPicker.tsx
+msgid "Start as soon as a place frees up, even within 14 days. I know that I can still withdraw within 14 days, and that I then pay only for the time already used."
+msgstr "Commencer dès qu’une place se libère, même dans les 14 jours. Je sais que je peux encore me rétracter sous 14 jours, et que je ne paie alors que le temps déjà utilisé."
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Subscriptions couldn't be loaded."
+msgstr "Impossible de charger les abonnements."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Teams are off at the moment, so Wings can't go to a team."
+msgstr "Les équipes sont désactivées pour le moment : les Plumes ne peuvent pas aller à une équipe."
+
+#: components/modal/modals/billingErrors.ts
+msgid "That's more Wings than one purchase can hold."
+msgstr "C’est plus de Plumes qu’un seul achat ne peut en contenir."
+
+#: components/modal/modals/billingErrors.ts
+msgid "The gift note is too long. Keep it under 200 characters."
+msgstr "Le mot du cadeau est trop long. Reste sous les 200 caractères."
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "The token couldn't be copied. Show it and copy it by hand, or try again."
+msgstr "Impossible de copier le jeton. Affiche-le et copie-le à la main, ou réessaie."
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The token couldn't be copied. Try again."
+msgstr "Impossible de copier le jeton. Réessaie."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This bot has to be public and listed on Discover first."
+msgstr "Ce bot doit d’abord être public et listé dans Découvrir."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs a higher Wings level for this."
+msgstr "Ce serveur a besoin d’un niveau de Plumes plus élevé pour cela."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs Wings level {level} for this."
+msgstr "Ce serveur a besoin du niveau de Plumes {level} pour cela."
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Unlocked while Wings aren't on sale"
+msgstr "Débloqué tant que les Plumes ne sont pas en vente"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Wings aren't on sale yet. Until they are, tickets, applications and tournaments work on every server as if it had the highest level."
+msgstr "Les Plumes ne sont pas encore en vente. D’ici là, les tickets, les candidatures et les tournois fonctionnent sur chaque serveur comme s’il avait le niveau le plus élevé."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Wings for this server couldn't be loaded."
+msgstr "Impossible de charger les Plumes de ce serveur."

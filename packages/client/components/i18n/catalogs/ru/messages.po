@@ -45594,3 +45594,83 @@ msgstr "Добавить на этот день"
 #: components/modal/modals/CalendarEntry.tsx
 msgid "Events you answer, tournaments you join and anything you add yourself show up here."
 msgstr "Здесь появляются события, на которые вы ответили, турниры, в которых участвуете, и всё, что вы добавили сами."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give your Wing"
+msgstr "Подарить своё Перо"
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "Hidden token"
+msgstr "Скрытый токен"
+
+#: components/modal/modals/VatNote.tsx
+msgid "incl. VAT"
+msgstr "включая НДС"
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. A manager of this server paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Платное размещение для <0>{0}</0>. За него заплатил управляющий этого сервера. Платные места сменяют друг друга в верхней строке каждый час, а продвигаемые смещаются в зависимости от вашего поиска. Оно не выбирается на основе ваших данных или сообщений."
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. The bot's owner paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Платное размещение для <0>{0}</0>. За него заплатил владелец бота. Платные места сменяют друг друга в верхней строке каждый час, а продвигаемые смещаются в зависимости от вашего поиска. Оно не выбирается на основе ваших данных или сообщений."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Purchases are for people aged 16 or older. You can check the month and year of birth you gave in Settings, My account."
+msgstr "Покупки доступны с 16 лет. Указанные вами месяц и год рождения можно проверить в разделе «Настройки», «Моя учётная запись»."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Something in the purchase wasn't accepted. Check it and try again."
+msgstr "Часть покупки не принята. Проверьте её и попробуйте снова."
+
+#: components/modal/modals/PaymentMethodPicker.tsx
+msgid "Start as soon as a place frees up, even within 14 days. I know that I can still withdraw within 14 days, and that I then pay only for the time already used."
+msgstr "Начать, как только освободится место, даже в течение 14 дней. Я знаю, что могу отказаться в течение 14 дней и тогда оплачу только уже использованное время."
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Subscriptions couldn't be loaded."
+msgstr "Не удалось загрузить подписки."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Teams are off at the moment, so Wings can't go to a team."
+msgstr "Команды сейчас отключены, поэтому Перья нельзя отдать команде."
+
+#: components/modal/modals/billingErrors.ts
+msgid "That's more Wings than one purchase can hold."
+msgstr "Это больше Перьев, чем допускает одна покупка."
+
+#: components/modal/modals/billingErrors.ts
+msgid "The gift note is too long. Keep it under 200 characters."
+msgstr "Записка к подарку слишком длинная. Уложитесь в 200 символов."
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "The token couldn't be copied. Show it and copy it by hand, or try again."
+msgstr "Не удалось скопировать токен. Покажите его и скопируйте вручную или попробуйте снова."
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The token couldn't be copied. Try again."
+msgstr "Не удалось скопировать токен. Попробуйте снова."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This bot has to be public and listed on Discover first."
+msgstr "Сначала этот бот должен быть публичным и указан в «Обзоре»."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs a higher Wings level for this."
+msgstr "Для этого серверу нужен более высокий уровень Перьев."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs Wings level {level} for this."
+msgstr "Для этого серверу нужен уровень Перьев {level}."
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Unlocked while Wings aren't on sale"
+msgstr "Открыто, пока Перья не продаются"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Wings aren't on sale yet. Until they are, tickets, applications and tournaments work on every server as if it had the highest level."
+msgstr "Перья пока не продаются. До тех пор тикеты, заявки и турниры работают на каждом сервере так, будто у него самый высокий уровень."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Wings for this server couldn't be loaded."
+msgstr "Не удалось загрузить Перья этого сервера."

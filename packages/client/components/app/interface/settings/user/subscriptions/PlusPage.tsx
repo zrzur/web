@@ -13,6 +13,7 @@ import {
 import { plusYear } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
+import { VatNote } from "@revolt/modal/modals/VatNote";
 import { SettingsSection } from "@revolt/ui";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
@@ -208,6 +209,7 @@ export function PlusPage() {
                     <Trans>/month</Trans>
                   </span>
                 </Price>
+                <VatNote />
                 <PriceNote>
                   <Trans>Cancel any time</Trans>
                 </PriceNote>

@@ -1,4 +1,4 @@
-import { For, Match, Show, Switch, createSignal } from "solid-js";
+import { For, Match, Show, Switch, createSignal, onMount } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -48,7 +48,21 @@ export function Subscriptions() {
   const [historyVersion, setHistoryVersion] = createSignal(0);
   const [error, setError] = createSignal<string>();
 
-  const plans = () => billingPlans()!;
+  // undefined while loading or when loading failed: nothing below may
+  // assume it (it used to crash the page)
+  const plans = () => billingPlans();
+  const [plansTried, setPlansTried] = createSignal(!!billingPlans());
+  const [loadingPlans, setLoadingPlans] = createSignal(false);
+  const loadPlans = () => {
+    setLoadingPlans(true);
+    return refreshBilling(client()).finally(() => {
+      setLoadingPlans(false);
+      setPlansTried(true);
+    });
+  };
+  onMount(() => {
+    if (!billingPlans()) void loadPlans();
+  });
   // the store is off: only what Zrzur gave shows, nothing to buy or renew
   const store = () => billingAvailable();
   const given = (item: Supercharge) => (item.source as string) === "Grant";
@@ -56,7 +70,7 @@ export function Subscriptions() {
   const plus = () => overview()?.plus;
   const date = (iso?: string) => (iso ? dayjs(iso).format("LL") : "");
   const price = (minor: number) =>
-    formatPrice(minor, plans().currency, i18n().locale);
+    formatPrice(minor, plans()?.currency ?? "", i18n().locale);
   const giver = () => {
     const source = plus()?.source;
     return source?.type === "Gift"
@@ -101,183 +115,203 @@ export function Subscriptions() {
           {error()}
         </ErrorLine>
       </Show>
+      <Show when={plansTried() && !plans()}>
+        <ErrorLine role="alert">
+          <Icon name="warning-circle" size={16} />
+          <span>
+            <Trans>Subscriptions couldn't be loaded.</Trans>
+          </span>
+          <Button
+            size="sm"
+            variant="tonal"
+            isDisabled={loadingPlans()}
+            onPress={() => void loadPlans()}
+          >
+            <Trans>Try again</Trans>
+          </Button>
+        </ErrorLine>
+      </Show>
 
       <Show when={store() || plusActive()}>
-      <SettingsSection title={<Trans>Zrzur Feather</Trans>}>
-        <Show when={overview()?.staff && !plus()}>
-          <SettingsRow
-            icon={<PlusIcon />}
-            title={<Trans>Zrzur Feather</Trans>}
-            description={
-              <Trans>
-                Comes with your Zrzur Staff badge. Free, nothing to pay and
-                nothing renews.
-              </Trans>
-            }
-          />
-          <SettingsRow
-            icon={<Icon name="seal-check" size={20} />}
-            title={<Trans>Show Feather badge</Trans>}
-            description={
-              <Trans>
-                The Feather badge next to your name on your profile.
-              </Trans>
-            }
-            onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
-            control={({ labelId }) => (
-              <Toggle
-                checked={!overview()!.hide_badge}
-                disabled={pending()}
-                aria-labelledby={labelId}
-                onChange={(show) => editPlus({ hide_badge: !show })}
-              />
-            )}
-          />
-        </Show>
-        <Show
-          when={plusActive() && plus()}
-          fallback={
-            <Show when={!overview()?.staff}>
+        <SettingsSection title={<Trans>Zrzur Feather</Trans>}>
+          <Show when={overview()?.staff && !plus()}>
             <SettingsRow
               icon={<PlusIcon />}
-              title={<Trans>You don't have Feather</Trans>}
+              title={<Trans>Zrzur Feather</Trans>}
               description={
                 <Trans>
-                  Bigger uploads, longer messages, sharper streams and a free
-                  Wing, for {price(plans().plus_price)} a month.
+                  Comes with your Zrzur Staff badge. Free, nothing to pay and
+                  nothing renews.
                 </Trans>
               }
-              control={() => (
-                <Button size="sm" onPress={() => navigate("plus")}>
-                  <Trans>See Feather</Trans>
-                </Button>
+            />
+            <SettingsRow
+              icon={<Icon name="seal-check" size={20} />}
+              title={<Trans>Show Feather badge</Trans>}
+              description={
+                <Trans>
+                  The Feather badge next to your name on your profile.
+                </Trans>
+              }
+              onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
+              control={({ labelId }) => (
+                <Toggle
+                  checked={!overview()!.hide_badge}
+                  disabled={pending()}
+                  aria-labelledby={labelId}
+                  onChange={(show) => editPlus({ hide_badge: !show })}
+                />
               )}
             />
-            </Show>
-          }
-        >
-          <SettingsRow
-            icon={<PlusIcon />}
-            title={<Trans>Zrzur Feather</Trans>}
-            description={
-              <Switch>
-                <Match when={plus()!.source.type === "Gift"}>
-                  <Trans>
-                    Gift from {giver()?.displayName ?? t`a friend`}. Ends on{" "}
-                    {date(plus()!.current_period_end)}, nothing renews.
-                  </Trans>
-                </Match>
-                <Match when={(plus()!.source.type as string) === "Prepaid"}>
-                  <Trans>
-                    Paid for a year. Ends on {date(plus()!.current_period_end)},
-                    nothing renews.
-                  </Trans>
-                </Match>
-                <Match when={plus()!.source.type === "Grant"}>
-                  <Trans>
-                    Given by Zrzur. Ends on {date(plus()!.current_period_end)},
-                    nothing renews.
-                  </Trans>
-                </Match>
-                <Match
-                  when={
-                    plus()!.status === "PastDue" ||
-                    plus()!.status === "Incomplete"
-                  }
-                >
-                  <Trans>
-                    Your last payment didn't go through. Update your payment
-                    method; Feather continues until{" "}
-                    {date(plus()!.current_period_end)} while the payment is
-                    retried.
-                  </Trans>
-                </Match>
-                <Match when={plus()!.cancel_at_period_end}>
-                  <Trans>
-                    Cancelled. You keep Feather until{" "}
-                    {date(plus()!.current_period_end)}.
-                  </Trans>
-                </Match>
-                <Match when>
-                  <Trans>
-                    {price(plans().plus_price)} a month. Renews on{" "}
-                    {date(plus()!.current_period_end)}.
-                  </Trans>
-                </Match>
-              </Switch>
-            }
-            control={() => (
-              <Show when={plus()!.source.type === "Purchase"}>
-                <Show
-                  when={plus()!.cancel_at_period_end}
-                  fallback={
-                    <Button
-                      size="sm"
-                      variant="tonal"
-                      isDisabled={pending()}
-                      onPress={() => editPlus({ cancel_at_period_end: true })}
-                    >
-                      <Trans>Cancel Feather</Trans>
-                    </Button>
-                  }
-                >
-                  <Button
-                    size="sm"
-                    isDisabled={pending()}
-                    onPress={() => editPlus({ cancel_at_period_end: false })}
-                  >
-                    <Trans>Keep Feather</Trans>
-                  </Button>
-                </Show>
-              </Show>
-            )}
-          />
+          </Show>
           <Show
-            when={
-              plus()!.source.type === "Gift" &&
-              (plus()!.source as { note?: string }).note
+            when={plusActive() && plus()}
+            fallback={
+              <Show when={!overview()?.staff}>
+                <SettingsRow
+                  icon={<PlusIcon />}
+                  title={<Trans>You don't have Feather</Trans>}
+                  description={
+                    <Trans>
+                      Bigger uploads, longer messages, sharper streams and a
+                      free Wing, for {price(plans()?.plus_price ?? 0)} a month.
+                    </Trans>
+                  }
+                  control={() => (
+                    <Button size="sm" onPress={() => navigate("plus")}>
+                      <Trans>See Feather</Trans>
+                    </Button>
+                  )}
+                />
+              </Show>
             }
           >
             <SettingsRow
-              icon={<Icon name="gift" size={20} />}
-              title={
-                <Trans>Note from {giver()?.displayName ?? t`a friend`}</Trans>
+              icon={<PlusIcon />}
+              title={<Trans>Zrzur Feather</Trans>}
+              description={
+                <Switch>
+                  <Match when={plus()!.source.type === "Gift"}>
+                    <Trans>
+                      Gift from {giver()?.displayName ?? t`a friend`}. Ends on{" "}
+                      {date(plus()!.current_period_end)}, nothing renews.
+                    </Trans>
+                  </Match>
+                  <Match when={(plus()!.source.type as string) === "Prepaid"}>
+                    <Trans>
+                      Paid for a year. Ends on{" "}
+                      {date(plus()!.current_period_end)}, nothing renews.
+                    </Trans>
+                  </Match>
+                  <Match when={plus()!.source.type === "Grant"}>
+                    <Trans>
+                      Given by Zrzur. Ends on {date(plus()!.current_period_end)}
+                      , nothing renews.
+                    </Trans>
+                  </Match>
+                  <Match
+                    when={
+                      plus()!.status === "PastDue" ||
+                      plus()!.status === "Incomplete"
+                    }
+                  >
+                    <Trans>
+                      Your last payment didn't go through. Update your payment
+                      method; Feather continues until{" "}
+                      {date(plus()!.current_period_end)} while the payment is
+                      retried.
+                    </Trans>
+                  </Match>
+                  <Match when={plus()!.cancel_at_period_end}>
+                    <Trans>
+                      Cancelled. You keep Feather until{" "}
+                      {date(plus()!.current_period_end)}.
+                    </Trans>
+                  </Match>
+                  <Match when>
+                    <Trans>
+                      {price(plans()?.plus_price ?? 0)} a month. Renews on{" "}
+                      {date(plus()!.current_period_end)}.
+                    </Trans>
+                  </Match>
+                </Switch>
               }
-              description={<q>{(plus()!.source as { note?: string }).note}</q>}
+              control={() => (
+                <Show when={plus()!.source.type === "Purchase"}>
+                  <Show
+                    when={plus()!.cancel_at_period_end}
+                    fallback={
+                      <Button
+                        size="sm"
+                        variant="tonal"
+                        isDisabled={pending()}
+                        onPress={() => editPlus({ cancel_at_period_end: true })}
+                      >
+                        <Trans>Cancel Feather</Trans>
+                      </Button>
+                    }
+                  >
+                    <Button
+                      size="sm"
+                      isDisabled={pending()}
+                      onPress={() => editPlus({ cancel_at_period_end: false })}
+                    >
+                      <Trans>Keep Feather</Trans>
+                    </Button>
+                  </Show>
+                </Show>
+              )}
+            />
+            <Show
+              when={
+                plus()!.source.type === "Gift" &&
+                (plus()!.source as { note?: string }).note
+              }
+            >
+              <SettingsRow
+                icon={<Icon name="gift" size={20} />}
+                title={
+                  <Trans>Note from {giver()?.displayName ?? t`a friend`}</Trans>
+                }
+                description={
+                  <q>{(plus()!.source as { note?: string }).note}</q>
+                }
+              />
+            </Show>
+            <SettingsRow
+              icon={<Icon name="seal-check" size={20} />}
+              title={<Trans>Show Feather badge</Trans>}
+              description={
+                <Trans>
+                  The Feather badge next to your name on your profile.
+                </Trans>
+              }
+              onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
+              control={({ labelId }) => (
+                <Toggle
+                  checked={!overview()!.hide_badge}
+                  disabled={pending()}
+                  aria-labelledby={labelId}
+                  onChange={(show) => editPlus({ hide_badge: !show })}
+                />
+              )}
             />
           </Show>
-          <SettingsRow
-            icon={<Icon name="seal-check" size={20} />}
-            title={<Trans>Show Feather badge</Trans>}
-            description={
-              <Trans>
-                The Feather badge next to your name on your profile.
-              </Trans>
-            }
-            onClick={() => editPlus({ hide_badge: !overview()!.hide_badge })}
-            control={({ labelId }) => (
-              <Toggle
-                checked={!overview()!.hide_badge}
-                disabled={pending()}
-                aria-labelledby={labelId}
-                onChange={(show) => editPlus({ hide_badge: !show })}
-              />
-            )}
-          />
-        </Show>
-        <Show when={store()}>
-          <SettingsRow
-            icon={<Icon name="gift" size={20} />}
-            title={<Trans>Gift Feather to a friend</Trans>}
-            description={<Trans>1 month, 3 months or a year, paid once.</Trans>}
-            navigational
-            onClick={() => openModal({ type: "gift_plus" })}
-          />
-        </Show>
-      </SettingsSection>
+          <Show when={store()}>
+            <SettingsRow
+              icon={<Icon name="gift" size={20} />}
+              title={<Trans>Gift Feather to a friend</Trans>}
+              description={
+                <Trans>1 month, 3 months or a year, paid once.</Trans>
+              }
+              navigational
+              onClick={() => openModal({ type: "gift_plus" })}
+            />
+          </Show>
+        </SettingsSection>
       </Show>
 
-      <Show when={plans().portal_available}>
+      <Show when={plans()?.portal_available}>
         <SettingsSection title={<Trans>Payment</Trans>}>
           <SettingsRow
             icon={<Icon name="currency-circle-dollar" size={20} />}
@@ -308,134 +342,136 @@ export function Subscriptions() {
       </Show>
 
       <Show when={store() || overview()?.supercharges.length}>
-      <SettingsSection
-        title={<Trans>Wings</Trans>}
-        description={
-          <Trans>
-            Each Wing counts towards a server's level. Move them any time; they
-            leave a server with you.
-          </Trans>
-        }
-      >
-        <Show
-          when={overview()?.supercharges.length}
-          fallback={
-            <SettingsRow
-              icon={<Icon name="feather" size={20} />}
-              title={<Trans>No Wings yet</Trans>}
-              description={
-                <Trans>
-                  Open a server's menu and choose Give Wings. Each one is{" "}
-                  {price(plans().supercharge_price)} a month.
-                </Trans>
-              }
-            />
+        <SettingsSection
+          title={<Trans>Wings</Trans>}
+          description={
+            <Trans>
+              Each Wing counts towards a server's level. Move them any time;
+              they leave a server with you.
+            </Trans>
           }
         >
-          <For each={overview()!.supercharges}>
-            {(item) => (
+          <Show
+            when={overview()?.supercharges.length}
+            fallback={
               <SettingsRow
-                icon={
-                  <Show
-                    when={serverOf(item)}
-                    fallback={<Icon name="feather" size={20} />}
-                  >
-                    <Avatar
-                      src={serverOf(item)!.iconURL}
-                      fallback={serverOf(item)!.name}
-                      size={28}
-                      shape="rounded-square"
-                    />
-                  </Show>
-                }
-                title={
-                  <Show
-                    when={serverOf(item)}
-                    fallback={<Trans>Not on a server yet</Trans>}
-                  >
-                    {serverOf(item)!.name}
-                  </Show>
-                }
+                icon={<Icon name="feather" size={20} />}
+                title={<Trans>No Wings yet</Trans>}
                 description={
-                  <Switch>
-                    <Match when={item.source === "Plus"}>
-                      <Trans>Included with Feather</Trans>
-                    </Match>
-                    <Match when={given(item)}>
-                      <Trans>
-                        Given by Zrzur. Ends on {date(item.current_period_end)},
-                        nothing renews.
-                      </Trans>
-                    </Match>
-                    <Match when={item.cancel_at_period_end}>
-                      <Trans>
-                        Cancelled, ends on {date(item.current_period_end)}
-                      </Trans>
-                    </Match>
-                    <Match when>
-                      <Trans>
-                        {price(plans().supercharge_price)} a month. Renews on{" "}
-                        {date(item.current_period_end)}.
-                      </Trans>
-                    </Match>
-                  </Switch>
+                  <Trans>
+                    Open a server's menu and choose Give Wings. Each one is{" "}
+                    {price(plans()?.supercharge_price ?? 0)} a month.
+                  </Trans>
                 }
-                control={() => (
-                  <Actions>
-                    <Button
-                      size="sm"
-                      variant="tonal"
-                      isDisabled={pending()}
-                      onPress={() =>
-                        openModal({
-                          type: "move_supercharge",
-                          supercharge: item,
-                        })
-                      }
+              />
+            }
+          >
+            <For each={overview()!.supercharges}>
+              {(item) => (
+                <SettingsRow
+                  icon={
+                    <Show
+                      when={serverOf(item)}
+                      fallback={<Icon name="feather" size={20} />}
                     >
-                      <Show
-                        when={item.server_id}
-                        fallback={<Trans>Place</Trans>}
-                      >
-                        <Trans>Move</Trans>
-                      </Show>
-                    </Button>
-                    <Show when={item.server_id}>
-                      <Button
-                        size="sm"
-                        variant="text"
-                        isDisabled={pending()}
-                        onPress={() => editSupercharge(item, { unplace: true })}
-                      >
-                        <Trans>Take off</Trans>
-                      </Button>
+                      <Avatar
+                        src={serverOf(item)!.iconURL}
+                        fallback={serverOf(item)!.name}
+                        size={28}
+                        shape="rounded-square"
+                      />
                     </Show>
-                    <Show when={item.source === "Purchase"}>
+                  }
+                  title={
+                    <Show
+                      when={serverOf(item)}
+                      fallback={<Trans>Not on a server yet</Trans>}
+                    >
+                      {serverOf(item)!.name}
+                    </Show>
+                  }
+                  description={
+                    <Switch>
+                      <Match when={item.source === "Plus"}>
+                        <Trans>Included with Feather</Trans>
+                      </Match>
+                      <Match when={given(item)}>
+                        <Trans>
+                          Given by Zrzur. Ends on{" "}
+                          {date(item.current_period_end)}, nothing renews.
+                        </Trans>
+                      </Match>
+                      <Match when={item.cancel_at_period_end}>
+                        <Trans>
+                          Cancelled, ends on {date(item.current_period_end)}
+                        </Trans>
+                      </Match>
+                      <Match when>
+                        <Trans>
+                          {price(plans()?.supercharge_price ?? 0)} a month.
+                          Renews on {date(item.current_period_end)}.
+                        </Trans>
+                      </Match>
+                    </Switch>
+                  }
+                  control={() => (
+                    <Actions>
                       <Button
                         size="sm"
-                        variant="text"
+                        variant="tonal"
                         isDisabled={pending()}
                         onPress={() =>
-                          editSupercharge(item, {
-                            cancel_at_period_end: !item.cancel_at_period_end,
+                          openModal({
+                            type: "move_supercharge",
+                            supercharge: item,
                           })
                         }
                       >
                         <Show
-                          when={item.cancel_at_period_end}
-                          fallback={<Trans>Cancel</Trans>}
+                          when={item.server_id}
+                          fallback={<Trans>Place</Trans>}
                         >
-                          <Trans>Keep</Trans>
+                          <Trans>Move</Trans>
                         </Show>
                       </Button>
-                    </Show>
-                  </Actions>
-                )}
-              />
-            )}
-          </For>
-        </Show>
-      </SettingsSection>
+                      <Show when={item.server_id}>
+                        <Button
+                          size="sm"
+                          variant="text"
+                          isDisabled={pending()}
+                          onPress={() =>
+                            editSupercharge(item, { unplace: true })
+                          }
+                        >
+                          <Trans>Take off</Trans>
+                        </Button>
+                      </Show>
+                      <Show when={item.source === "Purchase"}>
+                        <Button
+                          size="sm"
+                          variant="text"
+                          isDisabled={pending()}
+                          onPress={() =>
+                            editSupercharge(item, {
+                              cancel_at_period_end: !item.cancel_at_period_end,
+                            })
+                          }
+                        >
+                          <Show
+                            when={item.cancel_at_period_end}
+                            fallback={<Trans>Cancel</Trans>}
+                          >
+                            <Trans>Keep</Trans>
+                          </Show>
+                        </Button>
+                      </Show>
+                    </Actions>
+                  )}
+                />
+              )}
+            </For>
+          </Show>
+        </SettingsSection>
       </Show>
 
       <Show when={store()}>
@@ -493,6 +529,7 @@ const ErrorLine = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-box-bg)",
     "& svg": { color: "var(--z-danger, #F27488)" },
+    "& > span": { flex: 1 },
     border: "var(--z-box-border)",
   },
 });

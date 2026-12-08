@@ -45594,3 +45594,83 @@ msgstr "Añadir a este día"
 #: components/modal/modals/CalendarEntry.tsx
 msgid "Events you answer, tournaments you join and anything you add yourself show up here."
 msgstr "Aquí aparecen los eventos que respondes, los torneos a los que te unes y todo lo que añades tú."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give your Wing"
+msgstr "Da tu Pluma"
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "Hidden token"
+msgstr "Token oculto"
+
+#: components/modal/modals/VatNote.tsx
+msgid "incl. VAT"
+msgstr "IVA incluido"
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. A manager of this server paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Posición de pago para <0>{0}</0>. La pagó un gestor de este servidor. Las posiciones de pago se turnan cada hora en la fila superior, y las impulsadas cambian de lugar según lo que busques. No se elige con tus datos ni tus mensajes."
+
+#: components/app/interface/discover/AdLabel.tsx
+msgid "Paid placement for <0>{0}</0>. The bot's owner paid for it. Paid listings take turns in the top row every hour, and boosted ones move with what you search for. It is not chosen using your data or messages."
+msgstr "Posición de pago para <0>{0}</0>. La pagó el dueño del bot. Las posiciones de pago se turnan cada hora en la fila superior, y las impulsadas cambian de lugar según lo que busques. No se elige con tus datos ni tus mensajes."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Purchases are for people aged 16 or older. You can check the month and year of birth you gave in Settings, My account."
+msgstr "Las compras son para personas de 16 años o más. Puedes revisar el mes y el año de nacimiento que indicaste en Ajustes, Mi cuenta."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Something in the purchase wasn't accepted. Check it and try again."
+msgstr "Algo de la compra no se aceptó. Revísalo y vuelve a intentarlo."
+
+#: components/modal/modals/PaymentMethodPicker.tsx
+msgid "Start as soon as a place frees up, even within 14 days. I know that I can still withdraw within 14 days, and that I then pay only for the time already used."
+msgstr "Empezar en cuanto quede un lugar libre, incluso dentro de los 14 días. Sé que aún puedo desistir en un plazo de 14 días y que en ese caso solo pago el tiempo ya usado."
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Subscriptions couldn't be loaded."
+msgstr "No se pudieron cargar las suscripciones."
+
+#: components/modal/modals/billingErrors.ts
+msgid "Teams are off at the moment, so Wings can't go to a team."
+msgstr "Los equipos están desactivados por ahora, así que las Plumas no pueden ir a un equipo."
+
+#: components/modal/modals/billingErrors.ts
+msgid "That's more Wings than one purchase can hold."
+msgstr "Son más Plumas de las que admite una sola compra."
+
+#: components/modal/modals/billingErrors.ts
+msgid "The gift note is too long. Keep it under 200 characters."
+msgstr "La nota del regalo es demasiado larga. Usa menos de 200 caracteres."
+
+#: components/modal/modals/ResetBotToken.tsx
+msgid "The token couldn't be copied. Show it and copy it by hand, or try again."
+msgstr "No se pudo copiar el token. Muéstralo y cópialo a mano, o vuelve a intentarlo."
+
+#: components/app/interface/settings/user/bots/ViewBot.tsx
+msgid "The token couldn't be copied. Try again."
+msgstr "No se pudo copiar el token. Vuelve a intentarlo."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This bot has to be public and listed on Discover first."
+msgstr "Este bot debe ser público y estar en Discover primero."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs a higher Wings level for this."
+msgstr "Este servidor necesita un nivel de Plumas más alto para esto."
+
+#: components/modal/modals/billingErrors.ts
+msgid "This server needs Wings level {level} for this."
+msgstr "Este servidor necesita el nivel de Plumas {level} para esto."
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Unlocked while Wings aren't on sale"
+msgstr "Desbloqueado mientras las Plumas no estén a la venta"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Wings aren't on sale yet. Until they are, tickets, applications and tournaments work on every server as if it had the highest level."
+msgstr "Las Plumas aún no están a la venta. Hasta entonces, los tickets, las solicitudes y los torneos funcionan en todos los servidores como si tuvieran el nivel más alto."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Wings for this server couldn't be loaded."
+msgstr "No se pudieron cargar las Plumas de este servidor."
