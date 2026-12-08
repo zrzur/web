@@ -58,6 +58,7 @@ import {
   developersUrl,
   publicReportUrl,
 } from "@revolt/app/interface/discover/sites";
+import { Words } from "@revolt/app/interface/discover/Words";
 import { TeamsDiscover } from "@revolt/app/interface/teams/TeamsDiscover";
 import { discoverBase, isDiscoverSite } from "../siteHost";
 import { OfficialServerLink } from "./OfficialServerLink";
@@ -1780,77 +1781,6 @@ const MainList = styled("div", {
 });
 
 /** The topics as big words, the kinds of Designs: the current one lit */
-const Words = styled("nav", {
-  base: {
-    position: "sticky",
-    top: "64px",
-    zIndex: 3,
-    display: "flex",
-    gap: "0 20px",
-    minWidth: 0,
-    marginBlock: "8px 0",
-    paddingBlock: "4px",
-    overflowX: "auto",
-    scrollPaddingInline: "16px",
-    scrollbarWidth: "none",
-    background: "var(--dz-page)",
-    "&::-webkit-scrollbar": { display: "none" },
-    "& > a, & > button": {
-      flexShrink: 0,
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "8px",
-      minHeight: "44px",
-      padding: 0,
-      border: "none",
-      background: "none",
-      color: "var(--z-fg-muted)",
-      font: "inherit",
-      // the size of a section title, not of the page title: at 22 px the
-      // words took three heavy rows (owner test, 2026-12-06)
-      fontSize: "18px",
-      lineHeight: "24px",
-      fontWeight: 600,
-      textDecoration: "none",
-      whiteSpace: "nowrap",
-      cursor: "pointer",
-      "--z-icon-color": "currentColor",
-      transition: "color 120ms cubic-bezier(0.2, 0, 0, 1)",
-      _hover: { color: "var(--z-fg-primary)" },
-      _focusVisible: {
-        outline: "2px solid var(--z-focus)",
-        outlineOffset: "-2px",
-        borderRadius: "var(--z-shape-chip)",
-      },
-      // a short word ("All") still gets a 44 px target
-      _phone: {
-        fontSize: "16px",
-        lineHeight: "24px",
-        minWidth: "44px",
-        justifyContent: "center",
-      },
-    },
-    "& > [aria-current]": { color: "var(--z-fg-primary)" },
-    // a mouse has no sideways scroll: every word on the page, in as many rows
-    // as it takes, which scroll away with it
-    "@media (min-width: 601px)": {
-      position: "static",
-      flexWrap: "wrap",
-      overflowX: "visible",
-      // the words as on the old Discover (owner, 2026-12-08, later: the
-      // chips "do not match, before was nicer"): the current one bright,
-      // the others muted, a little more room between them
-      gap: "4px 24px",
-    },
-    _phone: {
-      top: 0,
-      marginInline: "-16px",
-      paddingInline: "16px",
-      gap: "16px",
-    },
-  },
-});
-
 const SectionBase = styled("section", {
   base: {
     display: "flex",

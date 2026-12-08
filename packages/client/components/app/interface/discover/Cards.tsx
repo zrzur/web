@@ -599,9 +599,13 @@ const Tags = styled("div", {
     display: "flex",
     flexWrap: "wrap",
     gap: "4px",
-    marginTop: "4px",
+    // the tags sit on the footer, the same place on every card of a row,
+    // whatever the length of the words above (owner, 2026-12-08)
+    marginTop: "auto",
+    paddingTop: "4px",
+    "& + [data-footer]": { marginTop: 0 },
     // at most two rows: the rest wait on its page
-    maxHeight: "52px",
+    maxHeight: "56px",
     overflow: "hidden",
   },
 });

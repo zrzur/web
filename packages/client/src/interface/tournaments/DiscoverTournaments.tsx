@@ -6,13 +6,14 @@ import { styled } from "styled-system/jsx";
 
 // the module itself: the discover index pulls in the whole Discover app
 import { Hero } from "@revolt/app/interface/discover/Hero";
+import { WordMenu, Words } from "@revolt/app/interface/discover/Words";
 import { useClient } from "@revolt/client";
-import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
+import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { DiscoverCard } from "./DiscoverCard";
 import { useTournamentLabels } from "./labels";
-import { EmptyState, SelectHeight, TournamentError } from "./parts";
+import { EmptyState, TournamentError } from "./parts";
 import {
   type DiscoverSummary,
   type Tournament,
@@ -184,8 +185,8 @@ export function DiscoverTournaments(
         </Show>
       </header>
 
-      <Filters role="search" data-no-game={props.query ? "" : undefined}>
-        <Show when={!props.query}>
+      <Show when={!props.query}>
+        <Filters role="search">
           <label>
             <Icon name="magnifying-glass" size={16} />
             <input
@@ -205,43 +206,37 @@ export function DiscoverTournaments(
               }}
             />
           </label>
-        </Show>
-        <SelectHeight>
-          <FloatingSelect
-            aria-label={t`Region`}
-            value={region()}
-            data-testid="discover-region"
-            onChange={(event) =>
-              setRegion(event.currentTarget.value as TournamentRegion | "")
-            }
-          >
-            <MenuItem value="">{t`Every region`}</MenuItem>
-            <For each={REGIONS.filter((value) => value !== "All")}>
-              {(value) => (
-                <MenuItem value={value}>{labels.region(value)}</MenuItem>
-              )}
-            </For>
-          </FloatingSelect>
-        </SelectHeight>
-        <SelectHeight>
-          <FloatingSelect
-            aria-label={t`Status`}
-            value={status()}
-            data-testid="discover-status"
-            onChange={(event) =>
-              setStatus(event.currentTarget.value as TournamentStatus | "")
-            }
-          >
-            <For each={STATUSES}>
-              {(value) => (
-                <MenuItem value={value}>
-                  {value ? labels.status(value) : t`Not over yet`}
-                </MenuItem>
-              )}
-            </For>
-          </FloatingSelect>
-        </SelectHeight>
-      </Filters>
+        </Filters>
+      </Show>
+
+      {/* region as Discover's words, the status a word with a list (owner,
+          2026-12-08: "just words, like Servers") */}
+      <Words aria-label={t`Region`} data-testid="discover-tournament-words">
+        <For each={REGIONS}>
+          {(value) => (
+            <button
+              type="button"
+              aria-current={
+                region() === (value === "All" ? "" : value) ? "true" : undefined
+              }
+              data-testid={`discover-region-${value}`}
+              onClick={() => setRegion(value === "All" ? "" : value)}
+            >
+              {value === "All" ? t`All` : labels.region(value)}
+            </button>
+          )}
+        </For>
+        <WordMenu
+          label={t`Status`}
+          value={status()}
+          data-testid="discover-status"
+          options={STATUSES.map((value) => ({
+            value,
+            label: value ? labels.status(value) : t`Not over yet`,
+          }))}
+          onChange={(value) => setStatus(value as TournamentStatus | "")}
+        />
+      </Words>
 
       <Show when={error()}>
         <EmptyState
@@ -388,21 +383,9 @@ const Filters = styled("div", {
     flexWrap: "wrap",
     alignItems: "center",
     gap: "8px",
-    // on Discover's page the fields take the raised colour of the teams
-    // filter and "My teams" (owner, 2026-12-08: the field colour sat darker
-    // than the page and the two selects nearly vanished); Discover only
-    "--z-field-bg": "var(--z-btn-tonal-bg, var(--z-btn-surface-bg))",
-    "--z-field-border":
-      "var(--z-btn-tonal-border, var(--z-btn-surface-border))",
-    "& button[aria-haspopup]:hover": {
-      background: "var(--z-btn-tonal-hover, var(--z-btn-surface-hover))",
-    },
-    // one toolbar row: the search takes the room, the two selects share
-    // the rest (the select's own box is 100 % wide, so it needs a basis)
-    "& > div > div": { flex: "1 1 180px", width: "auto", minWidth: 0 },
-    // the game is searched at the top of Discover: the two selects alone
-    "&[data-no-game] > div > div": { flex: "0 1 220px" },
+    // the game search, when Discover's own search is not there
     "& > label": {
+      maxWidth: "480px",
       display: "flex",
       alignItems: "center",
       gap: "8px",
