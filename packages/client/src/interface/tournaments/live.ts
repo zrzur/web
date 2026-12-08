@@ -170,11 +170,22 @@ export function mergeEntry(
   next: Participant,
 ): Participant {
   if (!before) return next;
+  // Live updates go to the whole server, so the server leaves pending
+  // invitations out of them; keep the ones already here, less anyone who
+  // has joined since
+  const joined = new Set([...next.members, ...(next.substitutes ?? [])]);
+  const keep = (fresh: string[] | undefined, old: string[] | undefined) =>
+    fresh?.length ? fresh : old?.filter((id) => !joined.has(id));
   return {
     ...before,
     ...next,
     answers: next.answers ?? before.answers,
     rules_accepted_at: next.rules_accepted_at ?? before.rules_accepted_at,
+    invited: keep(next.invited, before.invited) ?? [],
+    invited_substitutes: keep(
+      next.invited_substitutes,
+      before.invited_substitutes,
+    ),
   };
 }
 
