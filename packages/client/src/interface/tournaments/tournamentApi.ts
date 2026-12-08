@@ -784,10 +784,13 @@ export function tournamentApi(client: Client) {
 
     /** Games by name from the catalogue (IGDB or Steam, searched on the server) */
     searchGames: async (query: string, limit = 8) =>
-      listOf<Game>(
-        await call("get", `/games/search${q({ q: query.trim(), limit })}`),
-        "games",
-      ).filter((game) => game && typeof game.id === "string" && game.name),
+      rankGames(
+        listOf<Game>(
+          await call("get", `/games/search${q({ q: query.trim(), limit })}`),
+          "games",
+        ).filter((game) => game && typeof game.id === "string" && game.name),
+        query,
+      ),
 
     profile: async (user: string, after?: string) =>
       profileOf(
@@ -797,6 +800,32 @@ export function tournamentApi(client: Client) {
 }
 
 export type TournamentApi = ReturnType<typeof tournamentApi>;
+
+/**
+ * Games found for a search, the one named exactly as typed first, then
+ * names that start with it, then the rest in the catalogue's order
+ * ("Valorant" before "Grit & Valor: 1949")
+ */
+export function rankGames<T extends { name: string }>(
+  games: T[],
+  query: string,
+): T[] {
+  const fold = (text: string) => text.trim().toLocaleLowerCase();
+  const typed = fold(query);
+  if (!typed) return games;
+  const rank = (name: string) => {
+    const folded = fold(name);
+    if (folded === typed) return 0;
+    if (folded.startsWith(typed)) return 1;
+    if (folded.split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(typed)))
+      return 2;
+    return 3;
+  };
+  return games
+    .map((game, index) => ({ game, index, rank: rank(game.name) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((entry) => entry.game);
+}
 
 /** Page sizes the server allows */
 export const TOURNAMENT_PAGE = 50;

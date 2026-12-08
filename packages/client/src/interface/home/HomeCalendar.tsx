@@ -173,10 +173,15 @@ export function HomeCalendar() {
     const day = startOfDay(at).getTime();
     if (day === today.getTime()) return t`Today, ${time}`;
     if (day === addDays(today, 1).getTime()) return t`Tomorrow, ${time}`;
-    const weekday = new Intl.DateTimeFormat(locale(), {
-      weekday: "long",
+    // within the coming week the day's name is enough; later, the date too
+    const soon = day < addDays(today, 7).getTime();
+    const date = new Intl.DateTimeFormat(locale(), {
+      numberingSystem: "latn",
+      ...(soon
+        ? { weekday: "long" }
+        : { weekday: "short", day: "numeric", month: "short" }),
     }).format(at);
-    return `${weekday}, ${time}`;
+    return `${date}, ${time}`;
   };
   const stateLabel = (item: CalendarItem) => {
     if (item.live) return t`Now`;
