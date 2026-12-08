@@ -1184,7 +1184,7 @@ const Lengths = styled("div", {
       cursor: "pointer",
     },
     "& button[data-active=true]": {
-      background: "var(--z-premium, var(--z-accent))",
+      background: "var(--z-premium-fill, var(--z-accent))",
       borderColor: "transparent",
       color: "var(--z-on-premium, #fff)",
       fontWeight: 600,

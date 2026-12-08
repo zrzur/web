@@ -568,7 +568,7 @@ const PromoteCta = styled("div", {
       fontSize: "13px",
       fontWeight: 700,
       color: "var(--z-on-premium)",
-      background: "var(--z-premium)",
+      background: "var(--z-premium-fill)",
       cursor: "pointer",
       whiteSpace: "nowrap",
     },

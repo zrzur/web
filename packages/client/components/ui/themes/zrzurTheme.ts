@@ -21,47 +21,46 @@ export const ZRZUR_UNIFIED_DARK = {
   // old colour was nicer, the boxes were neater"): restored from main; the
   // field, the button hover and the section label moved one small step so
   // every text still reads at 4.5:1 on them (nightPackage.test.ts)
-  // the Zrzur colour package (owner, 2026-12-08: "a complete, professional
-  // package so everything matches"): one indigo family in clear steps,
-  // frame < page < box < tile < field < hover < selected, each a little
-  // richer than the grey-navy before (it read as washed out), all leaning
-  // to violet so the raspberry sits in it as one family
-  bgApp: "#0C0D17",
-  bgRail: "#0C0D17",
-  bgSidebar: "#15172A",
-  bgChat: "#15172A",
+  // "توت ليلي" (Night Raspberry), chosen by the owner 2026-12-08
+  // (docs/design/palette/tut-layli-colours.md): the Night surfaces, frame
+  // < field < page < dock < box < selected, with the raspberry as the one
+  // brand colour (mentions included) and indigo hairlines
+  bgApp: "#0A0B12",
+  bgRail: "#0A0B12",
+  bgSidebar: "#11121C",
+  bgChat: "#11121C",
   // a box (Settings groups, cards, dialog boxes): one real step above the
   // page, not the page's own colour with a hairline
-  box: "#1B1E35",
-  boxTop: "#1F2240",
+  box: "#191B2A",
+  boxTop: "#1C1E2E",
   // cards, selected messages, buttons above the chat
-  bgRaised: "#22253F",
+  bgRaised: "#191B2A",
   // fields / wells: a shallow well of the box's navy, between the page and
   // the box (owner, 2026-12-07: "the inside does not match the box"; the
   // near-black #0D0E17 read as a hole in every box)
-  bgInput: "#272A48",
+  bgInput: "#0D0E17",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  bgFloating: "#1C1F37",
-  floatBorder: "#30345A",
+  bgFloating: "#11121C",
+  floatBorder: "#212335",
   // cards inside a dialog (server card, About, Details)
-  floatCard: "#23263F",
+  floatCard: "#191B2A",
   // card edges, row dividers, menu separators
-  floatDivider: "#2E3254",
+  floatDivider: "#242739",
   // menu row hover
-  floatHover: "#2A2E4E",
+  floatHover: "#1F2234",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
-  floatLabel: "#969BB3",
+  floatLabel: "#9095AE",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
   floatMuted: "#9AA0B8",
   // row icons: 3.8:1 on the cards
   floatIcon: "#7C82A0",
   // server icon fallback tile
-  floatTile: "#2D3155",
+  floatTile: "#191B2A",
   // secondary buttons in a dialog
-  floatButton: "#262A47",
-  floatButtonHover: "#2C3050",
-  floatButtonBorder: "#3A3F66",
+  floatButton: "#20233A",
+  floatButtonHover: "#292D45",
+  floatButtonBorder: "#2E3249",
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
@@ -69,8 +68,8 @@ export const ZRZUR_UNIFIED_DARK = {
   // row (owner, 2026-12-07: the white wash read lighter than selected)
   // (owner, 2026-12-08: the grey-blue hover and selected "do not match my
   // colours"): the same indigo, a step and two steps up
-  hover: "#1F2240",
-  selected: "#2B2F55",
+  hover: "#181A27",
+  selected: "#1D1F31",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
   // Secondary is 3 points of lightness above muted, one level to the eye;
@@ -79,7 +78,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // that stays ≥4.5:1 on selected rows (lifted 2026-11-01, theme test).
   fgSecondary: "#A1A5B8",
   fgMuted: "#979BB1",
-  channelsDefault: "#979BB1",
+  channelsDefault: "#9095AE",
   // Raspberry: actions, focus, selection (not every chrome icon)
   accentDefault: "#E0195F",
   // filled primary buttons (white text 4.7:1) and their hover / pressed
@@ -90,33 +89,33 @@ export const ZRZUR_UNIFIED_DARK = {
   accentText: "#FF7AA8",
   // focus outlines: one shade lighter so they reach 3:1 next to fields and
   // the message dock too (#E0195F is 2.9:1 on #2A2C3C)
-  accentFocus: "#EC3D78",
+  accentFocus: "#F03C78",
   // links and info
   link: "#64A9FF",
   // selected rows: calm ink (not an accent wash)
-  accentSoft: "#2B2F55",
+  accentSoft: "#1D1F31",
   // outline chrome icons stay muted; selected rows use accentText
   iconDefault: "#A1A5B8",
   // Neon Pink: mentions, invites, highlights
-  highlight: "#FF5BA8",
-  highlightLight: "#FFADD4",
-  mentionBg: "rgb(255 91 168 / 0.10)",
-  mentionPill: "rgb(255 91 168 / 0.28)",
-  mentionText: "#FFADD4",
+  highlight: "#FF7AA8",
+  highlightLight: "#FFC4DA",
+  mentionBg: "rgb(224 25 95 / 0.09)",
+  mentionPill: "rgb(255 122 168 / 0.20)",
+  mentionText: "#FFC4DA",
   // filled mention count badges: darker pink so white text stays ≥4.5:1
   // (white on raw #FF5BA8 is ~2.9:1 — forbidden by brand.md §4)
-  mentionBadge: "#C2337A",
+  mentionBadge: "#E0195F",
   onMentionBadge: "#FFFFFF",
   /*
    * The ink ladder above the cards (secondary buttons rest/hover/pressed,
    * strong borders, supporting greys)
    */
-  slate1: "#2E3256",
-  slate2: "#393E66",
-  slate3: "#484D79",
+  slate1: "#20233A",
+  slate2: "#2E3249",
+  slate3: "#3A3F5C",
   support: "#5E6390",
   slate5: "#7E82A6",
-  borderSoft: "#2E3256",
+  borderSoft: "#22253A",
   // lighter steps of the raspberry (soft #FAD7E4 from the identity pack)
   accentBright: "#FF7AA8",
   accentLight: "#FAD7E4",
@@ -184,8 +183,12 @@ export const ZRZUR_LIGHT = {
  * White text reads on every stop of the gradient (4.8:1 or more).
  */
 export const ZRZUR_FEATHER = {
+  // fills with white words (4.8:1)
   solid: "#D92654",
-  text: "#FF7A9C",
+  // "توت ليلي" (owner, 2026-12-08): Plus as a colour on the night, icons
+  // and words (5.1:1 on the page); white words never sit on it (3.6:1)
+  glow: "#F2455A",
+  text: "#FF9B8A",
   light: "#FFB3C6",
   deep: "#2A0E17",
   end: "#AD1A40",
@@ -228,9 +231,9 @@ export const ZRZUR_FEATURES = {
     textLight: "#8A5A00",
   },
   voice: {
-    solid: "#79E0BD",
+    solid: "#55DCC8",
     on: "#191B27",
-    textDark: "#79E0BD",
+    textDark: "#55DCC8",
     textLight: "#0B7A5C",
   },
   invite: {
@@ -268,6 +271,28 @@ type RetiredDefault = {
  * themes are kept.
  */
 export const RETIRED_DEFAULTS: readonly RetiredDefault[] = [
+  {
+    // the Midnight Pulse set before "توت ليلي" (until 2026-12-08), and the
+    // indigo package tried the same day
+    accents: [],
+    surfaces: {
+      bgApp: "#0D0E16",
+      bgRail: "#0D0E16",
+      bgSidebar: "#171925",
+      bgChat: "#171925",
+      bgRaised: "#242638",
+    },
+  },
+  {
+    accents: [],
+    surfaces: {
+      bgApp: "#0C0D17",
+      bgRail: "#0C0D17",
+      bgSidebar: "#15172A",
+      bgChat: "#15172A",
+      bgRaised: "#22253F",
+    },
+  },
   {
     // the short-lived neutral grey set (2026-10-28)
     accents: [],
@@ -734,15 +759,17 @@ export function createZrzurSemanticVariables(
     // text fields: soft well on bg-input. Night (owner, 2026-12-07: "the
     // inside does not match the box"): see bgInput
     "--z-field-bg": "var(--z-bg-input)",
-    "--z-field-border":
-      "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+    "--z-field-border": brandShell
+      ? "rgb(160 170 255 / 0.09)"
+      : "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
     "--z-field-shadow": "none",
     "--z-field-focus-shadow":
       // a crisp ring, no coloured glow around the field
       "0 0 0 1px var(--z-accent)",
     // a field under the pointer: its hairline one step stronger
-    "--z-field-border-hover":
-      "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    "--z-field-border-hover": brandShell
+      ? "rgb(160 170 255 / 0.16)"
+      : "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
     // the dim layer under a dialog
     "--z-scrim": dark ? "rgb(3 4 8 / 0.72)" : "rgb(28 23 36 / 0.45)",
     // one look for every control that cannot be used right now
@@ -826,13 +853,13 @@ export function createZrzurSemanticVariables(
     // bands, with a soft plum glow from the top edge (fixed size, so tall
     // and short boxes carry the same glow). Same in both directions.
     "--z-card-bg": brandShell
-      ? `linear-gradient(180deg, ${d.boxTop}, ${d.box} 120px)`
+      ? `linear-gradient(180deg, ${d.boxTop}, ${d.box})`
       : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
     // a lavender hairline in our own set, so the edge is of the same family
     "--z-card-border": brandShell
-      ? "color-mix(in srgb, #A9B0FF 13%, transparent)"
+      ? "rgb(160 170 255 / 0.08)"
       : "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     // a hairline of light on the top edge and a soft shadow under the box
     "--z-card-lift": dark
@@ -844,11 +871,13 @@ export function createZrzurSemanticVariables(
     "--z-box-glow": brandShell ? "transparent" : "transparent",
     // a box under the pointer: the same two tones, a breath brighter,
     // never a flat colour (a flat hover read as another box)
-    "--z-card-bg-hover": dark
-      ? "linear-gradient(rgb(169 176 255 / 0.035), rgb(169 176 255 / 0.035)), var(--z-card-bg)"
-      : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",
+    "--z-card-bg-hover": brandShell
+      ? "linear-gradient(180deg, #202336, #1C1E2F)"
+      : dark
+        ? "linear-gradient(rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.025)), var(--z-card-bg)"
+        : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",
     "--z-card-border-hover": brandShell
-      ? "color-mix(in srgb, #A9B0FF 26%, transparent)"
+      ? "rgb(160 170 255 / 0.14)"
       : "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
     // nested tiles inside a card
     "--z-tile-bg": "var(--z-bg-input)",
@@ -875,7 +904,7 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: the voice and account panels were too light; one
     // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? "#1B1E35"
+      ? "#161826"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
@@ -1029,7 +1058,7 @@ export function createZrzurSemanticVariables(
     // all the others"): what opens wears the box's own colour, lifted by its
     // border and shadow, so a dropdown opened inside a box is not a dark hole
     "--z-bg-popover": brandShell
-      ? "var(--z-bg-raised)"
+      ? "var(--z-bg-floating)"
       : "var(--z-dialog-bg, var(--z-bg-shell))",
     // the second tone of every box (owner, 2026-12-06: "blend another colour
     // in, as the settings boxes have"): the settings card's light top that
@@ -1110,7 +1139,8 @@ export function createZrzurSemanticVariables(
      * tokens are for Feather and paid features only
      */
     "--z-feather": ZRZUR_FEATHER.gradient,
-    "--z-premium": ZRZUR_FEATHER.solid,
+    "--z-premium": ZRZUR_FEATHER.glow,
+    "--z-premium-fill": ZRZUR_FEATHER.solid,
     "--z-premium-text": dark ? ZRZUR_FEATHER.text : l.accentText,
     "--z-premium-light": ZRZUR_FEATHER.light,
     "--z-premium-deep": ZRZUR_FEATHER.deep,
@@ -1168,7 +1198,13 @@ export function createZrzurSemanticVariables(
         ? d.mentionText
         : l.mentionText
       : "var(--z-accent-text)",
-    "--z-mention-bar": pink ? "var(--z-highlight)" : dark ? accent : fill,
+    "--z-mention-bar": pink
+      ? dark
+        ? d.mentionBadge
+        : "var(--z-highlight)"
+      : dark
+        ? accent
+        : fill,
     // count badges only — never put white on raw --z-highlight
     "--z-mention-badge": pink ? (dark ? d.mentionBadge : l.mentionBadge) : fill,
     "--z-on-mention-badge": pink

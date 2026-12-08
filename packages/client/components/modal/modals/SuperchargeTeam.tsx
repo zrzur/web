@@ -315,7 +315,7 @@ const Bar = styled("div", {
       display: "block",
       height: "100%",
       borderRadius: "inherit",
-      background: "var(--z-premium)",
+      background: "var(--z-premium-fill)",
     },
   },
 });

@@ -90,13 +90,19 @@ describe("Night package", () => {
   });
 
   it("orders the surfaces from the frame up", () => {
-    const up = [d.bgApp, d.bgChat, d.bgRaised, d.floatButton, d.selected];
+    // "توت ليلي" (owner, 2026-12-08): frame < field < page < dock < box <
+    // selected < the active tab and secondary button
+    const up = [
+      d.bgApp,
+      d.bgInput,
+      d.bgChat,
+      "#161826",
+      d.bgRaised,
+      d.selected,
+      d.floatButton,
+    ];
     for (let i = 1; i < up.length; i++) {
       expect(luminance(up[i])).toBeGreaterThan(luminance(up[i - 1]));
     }
-    // the old Zrzur ladder (owner, 2026-12-08): a field is one soft step
-    // above the raised tiles, both over the page
-    expect(luminance(d.bgInput)).toBeGreaterThan(luminance(d.bgRaised));
-    expect(luminance(d.bgInput)).toBeGreaterThan(luminance(d.bgChat));
   });
 });
