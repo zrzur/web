@@ -2,7 +2,13 @@ import { Show, createSignal } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
-import { teamColour, teamMonogram } from "@revolt/client/teams";
+import {
+  type TeamCrest as Crest,
+  teamColour,
+  teamMonogram,
+} from "@revolt/client/teams";
+
+import { TeamCrest } from "./TeamCrest";
 
 /**
  * A team's logo or, without one (or if it fails to load), its monogram on
@@ -10,7 +16,13 @@ import { teamColour, teamMonogram } from "@revolt/client/teams";
  * corners as a server's icon (Avatar's `rounded-square` on its 32 grid).
  */
 export function TeamAvatar(props: {
-  team: { _id?: string; name: string; tag_colour?: string | null };
+  team: {
+    _id?: string;
+    name: string;
+    tag_colour?: string | null;
+    /** Its ready-made crest, drawn when there is no logo */
+    crest?: Crest | null;
+  };
   /** The logo's address, when it has one */
   url?: string;
   size: number;
@@ -20,28 +32,39 @@ export function TeamAvatar(props: {
   const [failed, setFailed] = createSignal<string>();
   const colour = () => teamColour(props.team, props.colourAllowed ?? true);
   const letters = () => teamMonogram(props.team.name);
+  const logo = () => !!props.url && failed() !== props.url;
+  const crest = () => (!logo() ? props.team.crest : undefined);
 
   return (
     <Frame
       style={{
         width: `${props.size}px`,
         height: `${props.size}px`,
-        "border-radius": `calc(var(--borderRadius-md, 8px) * ${props.size / 32})`,
+        "border-radius": crest()
+          ? "0"
+          : `calc(var(--borderRadius-md, 8px) * ${props.size / 32})`,
         "--team-colour": colour(),
       }}
     >
       <Show
-        when={props.url && failed() !== props.url}
+        when={logo()}
         fallback={
-          <Monogram
-            data-team-monogram={letters()}
-            dir="auto"
-            style={{
-              "font-size": `${Math.round(props.size * ([...letters()].length > 1 ? 0.36 : 0.44))}px`,
-            }}
+          <Show
+            when={crest()}
+            fallback={
+              <Monogram
+                data-team-monogram={letters()}
+                dir="auto"
+                style={{
+                  "font-size": `${Math.round(props.size * ([...letters()].length > 1 ? 0.36 : 0.44))}px`,
+                }}
+              >
+                {letters()}
+              </Monogram>
+            }
           >
-            {letters()}
-          </Monogram>
+            {(value) => <TeamCrest crest={value()} size={props.size} />}
+          </Show>
         }
       >
         <img

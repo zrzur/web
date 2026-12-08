@@ -130,6 +130,12 @@ export type Team = {
   chat?: string | null;
   /** Discover: highlighted in "Recruiting now" (team level 3) */
   featured?: boolean;
+  /** Its ready-made crest, drawn by the app (no upload) */
+  crest?: TeamCrest | null;
+  /** The id of its home server */
+  server?: string | null;
+  /** Its home server's name and icon, as an invite shows them */
+  home?: { _id: string; name: string; icon?: TeamFileLike | null } | null;
 };
 
 export type TeamMember = {
@@ -170,8 +176,11 @@ export type TeamDraftBody = {
   banner?: string;
   tag_colour?: string;
   tag_badge?: string;
+  crest?: TeamCrest;
+  /** The home server (needed to create a team) */
+  server?: string;
   recruiting?: Partial<TeamRecruiting>;
-  remove?: ("Logo" | "Banner" | "TagColour" | "Description")[];
+  remove?: ("Logo" | "Banner" | "TagColour" | "Description" | "Crest")[];
 };
 
 /** Lengths and counts the server checks (proposal 0008, Data) */
@@ -527,6 +536,49 @@ export const teamBadgeOf = (value?: string | null): TeamBadgeName =>
     ? (value as TeamBadgeName)
     : "shield";
 
+/** Shapes of a ready-made crest: the server's list (`v0::TEAM_CREST_SHAPES`) */
+export const TEAM_CREST_SHAPES = [
+  "shield",
+  "round",
+  "hexagon",
+  "diamond",
+  "badge",
+  "pennant",
+] as const;
+export type TeamCrestShape = (typeof TEAM_CREST_SHAPES)[number];
+
+/** Colours of a ready-made crest: the server's list (`v0::TEAM_CREST_COLOURS`) */
+export const TEAM_CREST_COLOURS = [
+  "raspberry",
+  "ember",
+  "gold",
+  "lime",
+  "emerald",
+  "teal",
+  "sky",
+  "cobalt",
+  "violet",
+  "rose",
+  "slate",
+  "night",
+] as const;
+export type TeamCrestColour = (typeof TEAM_CREST_COLOURS)[number];
+
+/** A team's ready-made crest: a shape, a symbol and a colour from the lists */
+export type TeamCrest = { shape: string; symbol: string; colour: string };
+
+/** A crest the client can draw: unknown parts fall back to the first ones */
+export function crestOf(crest?: TeamCrest | null) {
+  if (!crest) return undefined;
+  const pick = <T extends string>(list: readonly T[], value: string) =>
+    (list as readonly string[]).includes(value) ? (value as T) : list[0];
+  return {
+    shape: pick(TEAM_CREST_SHAPES, crest.shape),
+    symbol: teamBadgeOf(crest.symbol),
+    colour: pick(TEAM_CREST_COLOURS, crest.colour),
+  };
+}
+
 /**
  * Calm tones for a team without a colour of its own: picked by its id, so
  * a team keeps the same one everywhere. All carry white text.
@@ -761,6 +813,12 @@ export function teamApi(client: Client) {
     },
     edit: async (team: string, body: TeamDraftBody) =>
       teamOf(await call("patch", one(team), body)),
+    /** The teams whose home is a server (its members may ask) */
+    ofServer: async (server: string) =>
+      listOf<unknown>(
+        await call("get", `/servers/${enc(server)}/teams`),
+        "teams",
+      ).map(teamOf),
     /** Captain only; the team's name confirms it */
     disband: (team: string, name: string) =>
       call("delete", one(team), { name }),

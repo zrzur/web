@@ -6,7 +6,7 @@ import { type TeamBadgeName, teamBadgeOf } from "@revolt/client/teams";
  * The names are the server's (`tag_badge`); an unknown one draws the shield.
  * The ids follow the server's list (`v0::TEAM_BADGES`).
  */
-const PATHS: Record<TeamBadgeName, string> = {
+export const BADGE_PATHS: Record<TeamBadgeName, string> = {
   shield: "M12 2.2 20 5.2v6c0 5.1-3.4 9.4-8 10.9-4.6-1.5-8-5.8-8-10.9v-6z",
   sword:
     "M21 3v4.2l-9.4 9.4-3.8-3.8L17.2 3zM5.6 11.9l6.5 6.5-1.6 1.6-1.4-1.4-2.9 2.9-1.7-1.7 2.9-2.9-1.4-1.4z",
@@ -44,14 +44,14 @@ const PATHS: Record<TeamBadgeName, string> = {
 };
 
 /** Lines cut into the fill (the facet of the gem, the lion's face) */
-const CUTS: Partial<Record<TeamBadgeName, string>> = {
+export const BADGE_CUTS: Partial<Record<TeamBadgeName, string>> = {
   gem: "M2.8 9.1h18.4",
   lion: "M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6",
   mountain: "m7.2 10.3 1.8 1.4 1.6-1.4",
 };
 
 /** Lines in the badge's own colour (the sun's rays, the cup's handles, spray) */
-const STROKES: Partial<Record<TeamBadgeName, string>> = {
+export const BADGE_STROKES: Partial<Record<TeamBadgeName, string>> = {
   sun: "M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8",
   trophy:
     "M6.2 5H3.6v1.8a3.4 3.4 0 0 0 3 3.4M17.8 5h2.6v1.8a3.4 3.4 0 0 1-3 3.4",
@@ -74,10 +74,10 @@ export function TeamBadge(props: {
       aria-hidden="true"
       data-team-badge={name()}
     >
-      <path d={PATHS[name()]} fill-rule="evenodd" />
-      {CUTS[name()] && (
+      <path d={BADGE_PATHS[name()]} fill-rule="evenodd" />
+      {BADGE_CUTS[name()] && (
         <path
-          d={CUTS[name()]}
+          d={BADGE_CUTS[name()]}
           fill="none"
           stroke="var(--team-badge-cut, rgb(0 0 0 / 35%))"
           stroke-width="1.6"
@@ -85,9 +85,9 @@ export function TeamBadge(props: {
           stroke-linejoin="round"
         />
       )}
-      {STROKES[name()] && (
+      {BADGE_STROKES[name()] && (
         <path
-          d={STROKES[name()]}
+          d={BADGE_STROKES[name()]}
           fill="none"
           stroke="currentColor"
           stroke-width="2"

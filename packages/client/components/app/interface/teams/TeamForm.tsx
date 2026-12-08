@@ -15,17 +15,16 @@ import { useClient } from "@revolt/client";
 import { regionChoices } from "@revolt/client/regions";
 import { noteTeam } from "@revolt/client/teamTags";
 import {
+  type TeamCrest as Crest,
   type Team,
   type TeamDraftBody,
   TEAM_BADGES,
+  TEAM_CREST_COLOURS,
+  TEAM_CREST_SHAPES,
   TEAM_LANGUAGES,
   TEAM_LIMITS,
   TOP_TEAM_LIMITS,
-  logoLimit,
-  logoRefusal,
-  logoTooLarge,
   normaliseTag,
-  sizeLabel,
   teamApi,
   teamDraftProblems,
   teamFileId,
@@ -44,6 +43,11 @@ import {
 } from "@revolt/ui";
 import { ColourWell } from "@revolt/ui/components/design";
 import { TeamBadge } from "@revolt/ui/components/features/profiles/TeamBadge";
+import {
+  CREST_COLOURS,
+  CREST_SHAPES,
+  TeamCrest,
+} from "@revolt/ui/components/features/profiles/TeamCrest";
 import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -73,6 +77,9 @@ type Draft = {
   languages: string[];
   logo?: string;
   banner?: string;
+  crest: Crest;
+  /** The home server's id */
+  server: string;
   tagColour: string;
   tagBadge: string;
   open: boolean;
@@ -87,6 +94,8 @@ const EMPTY: Draft = {
   games: [],
   region: "All",
   languages: [],
+  crest: { shape: "shield", symbol: "controller", colour: "raspberry" },
+  server: "",
   tagColour: "",
   tagBadge: "",
   open: true,
@@ -104,6 +113,8 @@ function draftOf(team: Team): Draft {
     languages: [...team.languages],
     logo: teamFileId(team.logo),
     banner: teamFileId(team.banner),
+    crest: team.crest ?? { ...EMPTY.crest },
+    server: team.server ?? "",
     tagColour: team.tag_colour ?? "",
     tagBadge: team.tag_badge ?? "",
     open: team.recruiting.open,
@@ -137,13 +148,6 @@ export function TeamForm(props: { teamId?: string }) {
     banner?: string;
   }>({});
   const [tried, setTried] = createSignal(false);
-  /** A logo refused for its size: before the upload, or by the server */
-  const [logoProblem, setLogoProblem] = createSignal<{
-    size?: number;
-    max?: number;
-    /** A higher team level would allow a larger one */
-    level?: number;
-  }>();
   const [game, setGame] = createSignal("");
 
   createEffect(
@@ -180,30 +184,19 @@ export function TeamForm(props: { teamId?: string }) {
   );
   const shown = (key: keyof ReturnType<typeof problems>) =>
     tried() || key !== "name" ? problems()[key] : undefined;
-  const valid = () => Object.keys(problems()).length === 0;
-
-  /** The largest logo the captain may pick now (proposal 0008, Limits) */
-  const logoMax = () => logoLimit(original());
-  /** The level a larger or moving logo needs, while the team is below it */
-  const logoLevel = () =>
-    !original() || limits().animated_logo
-      ? undefined
-      : unlockLevel("animated_logo");
+  /** The servers the person is in: a team's home is one of them */
+  const servers = () =>
+    client()
+      .servers.toList()
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name));
+  const homeMissing = () => !draft().server;
+  const valid = () => Object.keys(problems()).length === 0 && !homeMissing();
+  const setCrest = <K extends keyof Crest>(key: K, value: Crest[K]) =>
+    set("crest", { ...draft().crest, [key]: value });
 
   async function upload(kind: "logo" | "banner", file?: File) {
     if (!file) return;
-    if (kind === "logo") {
-      setLogoProblem(undefined);
-      // refused here, before anything is sent
-      if (logoTooLarge(file, logoMax())) {
-        setLogoProblem({
-          size: file.size,
-          max: logoMax(),
-          level: logoLevel(),
-        });
-        return;
-      }
-    }
     setUploading(kind);
     setError(undefined);
     try {
@@ -252,6 +245,16 @@ export function TeamForm(props: { teamId?: string }) {
       },
     };
     const remove: NonNullable<TeamDraftBody["remove"]> = [];
+    const crest = before?.crest;
+    if (
+      !crest ||
+      crest.shape !== value.crest.shape ||
+      crest.symbol !== value.crest.symbol ||
+      crest.colour !== value.crest.colour
+    )
+      body.crest = value.crest;
+    if (value.server && value.server !== (before?.server ?? ""))
+      body.server = value.server;
     if (value.logo && value.logo !== teamFileId(before?.logo))
       body.logo = value.logo;
     if (value.banner && value.banner !== teamFileId(before?.banner))
@@ -285,20 +288,6 @@ export function TeamForm(props: { teamId?: string }) {
       noteTeam(saved);
       navigate(`/team/${saved._id ?? original()?._id}`);
     } catch (err) {
-      const refused = logoRefusal(err);
-      if (refused) {
-        // the server gave the file back: pick another one
-        set("logo", teamFileId(original()?.logo));
-        setPreviews({ ...previews(), logo: undefined });
-        setLogoProblem({
-          max: refused.max,
-          level:
-            refused.higherMax !== undefined
-              ? (refused.level ?? logoLevel())
-              : undefined,
-        });
-        return;
-      }
       setError(err);
     } finally {
       setPending(false);
@@ -347,117 +336,151 @@ export function TeamForm(props: { teamId?: string }) {
                 <h2>
                   <Trans>Name and tag</Trans>
                 </h2>
-                <LogoRow>
-                  <TeamLogo
-                    url={logoUrl()}
-                    name={draft().name || "?"}
-                    size={64}
-                    team={{
-                      _id: original()?._id,
-                      tag_colour: draft().tagColour || undefined,
-                    }}
-                    colourAllowed={limits().tag_colour}
-                  />
-                  <div>
-                    <Actions>
-                      <FileButton data-testid="team-logo-upload">
-                        <input
-                          type="file"
-                          accept={
-                            limits().animated_logo
-                              ? "image/*"
-                              : "image/png,image/jpeg,image/webp"
-                          }
-                          onChange={(event) => {
-                            const file =
-                              event.currentTarget.files?.[0] ?? undefined;
-                            // the same file can be picked again after a refusal
-                            event.currentTarget.value = "";
-                            void upload("logo", file);
-                          }}
-                          data-testid="team-logo-input"
+                <CrestMaker data-testid="team-crest-maker">
+                  <CrestStage>
+                    <Show
+                      when={logoUrl()}
+                      fallback={
+                        <TeamCrest
+                          crest={draft().crest}
+                          size={112}
+                          label={t`Team crest`}
                         />
-                        <Icon name="upload-simple" size={16} />
-                        <Show
-                          when={uploading() === "logo"}
-                          fallback={<Trans>Upload logo</Trans>}
-                        >
-                          <Trans>Uploading…</Trans>
-                        </Show>
-                      </FileButton>
-                      <Show when={draft().logo}>
-                        <Button
-                          size="sm"
-                          variant="text"
-                          onPress={() => {
-                            set("logo", undefined);
-                            setPreviews({ ...previews(), logo: undefined });
-                          }}
-                        >
-                          <Trans>Remove</Trans>
-                        </Button>
-                      </Show>
-                    </Actions>
-                    <Note>
-                      <Show
-                        when={limits().animated_logo}
-                        fallback={
-                          <>
-                            <Trans>A still picture.</Trans>{" "}
-                            <Show when={original()}>
-                              <Trans>
-                                Animated logos from team level{" "}
-                                {unlockLevel("animated_logo")}.
-                              </Trans>
-                            </Show>
-                          </>
-                        }
-                      >
-                        <Trans>A still or animated picture.</Trans>
-                      </Show>
-                      <Show when={logoMax()}>
-                        {(max) => (
-                          <> {t`Up to ${sizeLabel(max(), i18n().locale)}.`}</>
-                        )}
-                      </Show>
-                    </Note>
-                    <Show when={logoProblem()}>
-                      {(problem) => (
-                        <LogoProblem
-                          role="alert"
-                          data-testid="team-logo-problem"
-                        >
-                          <span>
-                            <Show
-                              when={problem().max}
-                              fallback={t`This picture is too large for a team logo.`}
-                            >
-                              {(max) => (
-                                <Show
-                                  when={problem().size}
-                                  fallback={t`This picture is too large. A team logo can be at most ${sizeLabel(max(), i18n().locale)}.`}
-                                >
-                                  {(size) =>
-                                    t`This picture is ${sizeLabel(size(), i18n().locale)}. A team logo can be at most ${sizeLabel(max(), i18n().locale)}.`
-                                  }
-                                </Show>
-                              )}
-                            </Show>
-                          </span>
-                          <Show when={problem().level}>
-                            {(level) => (
-                              <LevelLock
-                                level={level()}
-                                team={original()}
-                                testId="team-logo-hint"
-                              />
-                            )}
-                          </Show>
-                        </LogoProblem>
-                      )}
+                      }
+                    >
+                      <TeamLogo
+                        url={logoUrl()}
+                        name={draft().name || "?"}
+                        size={96}
+                      />
                     </Show>
-                  </div>
-                </LogoRow>
+                    <Show when={draft().logo}>
+                      <Button
+                        size="sm"
+                        variant="text"
+                        onPress={() => {
+                          set("logo", undefined);
+                          setPreviews({ ...previews(), logo: undefined });
+                        }}
+                        data-testid="team-logo-remove"
+                      >
+                        <Trans>Use a crest instead</Trans>
+                      </Button>
+                    </Show>
+                  </CrestStage>
+                  <CrestPickers>
+                    <CrestGroup role="radiogroup" aria-label={t`Shape`}>
+                      <span>
+                        <Trans>Shape</Trans>
+                      </span>
+                      <div>
+                        <For each={TEAM_CREST_SHAPES}>
+                          {(shape) => (
+                            <CrestChoice
+                              type="button"
+                              role="radio"
+                              aria-checked={draft().crest.shape === shape}
+                              aria-label={labels.crestShape(shape)}
+                              title={labels.crestShape(shape)}
+                              data-testid={`team-crest-shape-${shape}`}
+                              onClick={() => setCrest("shape", shape)}
+                            >
+                              <svg width="26" height="26" viewBox="0 0 64 64">
+                                <path
+                                  d={CREST_SHAPES[shape]}
+                                  fill="currentColor"
+                                />
+                              </svg>
+                            </CrestChoice>
+                          )}
+                        </For>
+                      </div>
+                    </CrestGroup>
+                    <CrestGroup role="radiogroup" aria-label={t`Symbol`}>
+                      <span>
+                        <Trans>Symbol</Trans>
+                      </span>
+                      <div>
+                        <For each={TEAM_BADGES}>
+                          {(symbol) => (
+                            <CrestChoice
+                              type="button"
+                              role="radio"
+                              aria-checked={draft().crest.symbol === symbol}
+                              aria-label={labels.badge(symbol)}
+                              title={labels.badge(symbol)}
+                              data-testid={`team-crest-symbol-${symbol}`}
+                              onClick={() => setCrest("symbol", symbol)}
+                            >
+                              <TeamBadge name={symbol} size={20} />
+                            </CrestChoice>
+                          )}
+                        </For>
+                      </div>
+                    </CrestGroup>
+                    <CrestGroup role="radiogroup" aria-label={t`Colour`}>
+                      <span>
+                        <Trans>Colour</Trans>
+                      </span>
+                      <div>
+                        <For each={TEAM_CREST_COLOURS}>
+                          {(colour) => (
+                            <CrestSwatch
+                              type="button"
+                              role="radio"
+                              aria-checked={draft().crest.colour === colour}
+                              aria-label={labels.crestColour(colour)}
+                              title={labels.crestColour(colour)}
+                              data-testid={`team-crest-colour-${colour}`}
+                              onClick={() => setCrest("colour", colour)}
+                              style={{
+                                background: `linear-gradient(160deg, ${CREST_COLOURS[colour].light}, ${CREST_COLOURS[colour].deep})`,
+                              }}
+                            />
+                          )}
+                        </For>
+                      </div>
+                    </CrestGroup>
+                  </CrestPickers>
+                </CrestMaker>
+                <FieldGroup>
+                  <span>
+                    <Trans>Home server</Trans>
+                  </span>
+                  <FloatingSelect
+                    aria-label={t`Home server`}
+                    value={draft().server}
+                    onChange={(event) =>
+                      set("server", event.currentTarget.value)
+                    }
+                    data-testid="team-field-server"
+                  >
+                    <Show when={!draft().server}>
+                      <MenuItem value="">{t`Choose a server`}</MenuItem>
+                    </Show>
+                    <For each={servers()}>
+                      {(server) => (
+                        <MenuItem value={server.id}>{server.name}</MenuItem>
+                      )}
+                    </For>
+                  </FloatingSelect>
+                  <small
+                    data-testid="team-server-note"
+                    data-problem={tried() && homeMissing() ? "" : undefined}
+                  >
+                    <Show
+                      when={tried() && homeMissing()}
+                      fallback={
+                        <Trans>
+                          Where the team lives: its members meet, play and enter
+                          that server's tournaments there.
+                        </Trans>
+                      }
+                    >
+                      <Trans>Choose the server your team belongs to.</Trans>
+                    </Show>
+                  </small>
+                </FieldGroup>
                 <FormGrid>
                   <TextField
                     label={t`Team name`}
@@ -961,20 +984,6 @@ const Stack = styled("div", {
   },
 });
 
-/** A refused logo: the reason and, below the level, the lock */
-const LogoProblem = styled("p", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "4px 8px",
-    margin: "4px 0 0",
-    fontSize: "13px",
-    lineHeight: "20px",
-    color: "var(--md-sys-color-error)",
-  },
-});
-
 /** The badge icons, one button each; the chosen one in the tag colour */
 /** The 24 badges in an even grid: 12 × 2, on phones 8 × 3 */
 const BadgePicker = styled("div", {
@@ -1012,12 +1021,100 @@ const BadgePicker = styled("div", {
   },
 });
 
-const LogoRow = styled("div", {
+/** The crest: a large preview beside its three pickers */
+const CrestMaker = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "auto 1fr",
+    gap: "20px",
+    alignItems: "start",
+    padding: "16px",
+    borderRadius: "var(--z-box-radius, 16px)",
+    background:
+      "radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--z-accent) 10%, transparent), transparent 60%), var(--z-box-inner, transparent)",
+    border: "1px solid var(--z-box-border, var(--z-border))",
+    "@media (max-width: 560px)": { gridTemplateColumns: "1fr" },
+  },
+});
+
+const CrestStage = styled("div", {
   base: {
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    gap: "16px",
-    "& > div": { display: "flex", flexDirection: "column", gap: "6px" },
+    gap: "8px",
+    width: "128px",
+    paddingBlock: "4px",
+    "& > svg": { filter: "drop-shadow(0 8px 14px rgb(0 0 0 / 28%))" },
+    "@media (max-width: 560px)": { width: "100%" },
+  },
+});
+
+const CrestPickers = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "12px", minWidth: 0 },
+});
+
+const CrestGroup = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    "& > span": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
+    },
+    "& > div": { display: "flex", flexWrap: "wrap", gap: "6px" },
+  },
+});
+
+const CrestChoice = styled("button", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "36px",
+    height: "36px",
+    padding: 0,
+    borderRadius: "10px",
+    border: "1px solid var(--z-box-border, var(--z-border))",
+    background: "transparent",
+    color: "var(--z-fg-secondary)",
+    cursor: "pointer",
+    transition: "background .12s, color .12s, border-color .12s",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      color: "var(--z-fg-primary)",
+    },
+    "&[aria-checked=true]": {
+      borderColor: "var(--z-accent)",
+      background: "color-mix(in srgb, var(--z-accent) 16%, transparent)",
+      color: "var(--z-accent-text, var(--z-accent))",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
+const CrestSwatch = styled("button", {
+  base: {
+    width: "28px",
+    height: "28px",
+    padding: 0,
+    borderRadius: "999px",
+    border: "2px solid transparent",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 18%)",
+    cursor: "pointer",
+    "&[aria-checked=true]": {
+      outline: "2px solid var(--z-fg-primary)",
+      outlineOffset: "2px",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
   },
 });
 

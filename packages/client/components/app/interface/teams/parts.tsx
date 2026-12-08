@@ -138,7 +138,11 @@ export function TeamLogo(props: {
   url?: string;
   name: string;
   size: number;
-  team?: { _id?: string; tag_colour?: string | null };
+  team?: {
+    _id?: string;
+    tag_colour?: string | null;
+    crest?: import("@revolt/client/teams").TeamCrest | null;
+  };
   colourAllowed?: boolean;
 }) {
   return (

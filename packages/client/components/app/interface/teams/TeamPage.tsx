@@ -193,6 +193,24 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
       team()?.logo,
       "icons",
     );
+  /** Its home server: the name and icon the team carries, or the joined one */
+  const home = () => {
+    const id = team()?.server ?? team()?.home?._id;
+    if (!id) return undefined;
+    const joined = client().servers.get(id);
+    return {
+      id,
+      name: joined?.name ?? team()?.home?.name,
+      icon: joined
+        ? joined.iconURL
+        : teamFileUrl(
+            client().configuration?.features.autumn.url,
+            team()?.home?.icon,
+            "icons",
+          ),
+      joined: !!joined,
+    };
+  };
   // the banner is a paid look: it pauses while the captain has no Plus
   const banner = () =>
     limits().banner
@@ -304,6 +322,31 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                           </Chip>
                         </Show>
                       </MetaLead>
+                    </Show>
+                    <Show when={home()?.name ? home() : undefined}>
+                      {(server) => (
+                        <HomeChip
+                          href={
+                            server().joined
+                              ? `/server/${server().id}`
+                              : undefined
+                          }
+                          data-testid="team-home"
+                          onClick={(event) => {
+                            if (!server().joined) return;
+                            event.preventDefault();
+                            navigate(`/server/${server().id}`);
+                          }}
+                        >
+                          <Show
+                            when={server().icon}
+                            fallback={<Icon name="house" size={14} />}
+                          >
+                            <img src={server().icon} alt="" />
+                          </Show>
+                          <bdi>{server().name}</bdi>
+                        </HomeChip>
+                      )}
                     </Show>
                     <Show when={team()!.region}>
                       <Chip>
@@ -927,6 +970,40 @@ const MetaLead = styled("span", {
       flexWrap: "wrap",
       gap: "8px",
       flexBasis: "100%",
+    },
+  },
+});
+
+/** The home server: a chip that opens it for its members */
+const HomeChip = styled("a", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    minHeight: "24px",
+    paddingInline: "4px 10px",
+    borderRadius: "999px",
+    border: "1px solid color-mix(in srgb, var(--z-accent) 45%, transparent)",
+    background: "color-mix(in srgb, var(--z-accent) 10%, transparent)",
+    color: "var(--z-fg-primary)",
+    fontSize: "13px",
+    fontWeight: 600,
+    textDecoration: "none",
+    "--z-icon-color": "var(--z-accent)",
+    "&[href]": { cursor: "pointer" },
+    "&[href]:hover": {
+      background: "color-mix(in srgb, var(--z-accent) 18%, transparent)",
+    },
+    "&:not([href])": { paddingInlineStart: "6px" },
+    "& img": {
+      width: "18px",
+      height: "18px",
+      borderRadius: "6px",
+      objectFit: "cover",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
     },
   },
 });

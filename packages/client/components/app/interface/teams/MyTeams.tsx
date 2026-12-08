@@ -161,6 +161,7 @@ export function MyTeams() {
                       <TeamLogo
                         url={logo(request.team_info)}
                         name={request.team_info?.name ?? "?"}
+                        team={request.team_info}
                         size={40}
                       />
                       <div data-who>
@@ -241,6 +242,7 @@ export function MyTeams() {
                       <TeamLogo
                         url={logo(entry.team)}
                         name={entry.team.name}
+                        team={entry.team}
                         size={40}
                       />
                       <div data-who>
@@ -286,6 +288,7 @@ export function MyTeams() {
                     <TeamLogo
                       url={logo(request.team_info)}
                       name={request.team_info?.name ?? "?"}
+                      team={request.team_info}
                       size={40}
                     />
                     <div data-who>

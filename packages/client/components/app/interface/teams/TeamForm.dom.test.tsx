@@ -5,9 +5,8 @@ import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * Proposal 0008, Limits / 0007 "Server cost": a team logo is at most
- * `team_logo_size` bytes (free 1 MB). A larger one is refused before the
- * upload, and the server's `TeamLogoTooLarge` is shown the same way.
+ * A team's look is a ready-made crest (shape, symbol, colour), never an
+ * uploaded picture, and every team belongs to a home server.
  */
 
 type Route = (body?: unknown) => unknown;
@@ -24,6 +23,13 @@ const client = {
   configuration: { features: { autumn: { url: "https://media.test" } } },
   uploadFile,
   users: { get: () => undefined, fetch: vi.fn(async () => undefined) },
+  servers: {
+    toList: () => [
+      { id: "S2", name: "Zeta" },
+      { id: "S1", name: "Alpha" },
+    ],
+    get: () => undefined,
+  },
 };
 let plus = false;
 vi.mock("@revolt/client", () => ({ useClient: () => () => client }));
@@ -59,8 +65,19 @@ vi.mock("@revolt/ui", () => ({
     <input data-testid={props["data-testid"]} value={props.value ?? ""} />
   ),
   Toggle: () => <input type="checkbox" />,
-  FloatingSelect: (props: { children?: JSX.Element }) => (
-    <select>{props.children}</select>
+  FloatingSelect: (props: {
+    children?: JSX.Element;
+    value?: string;
+    onChange?: (event: { currentTarget: HTMLSelectElement }) => void;
+    "data-testid"?: string;
+  }) => (
+    <select
+      data-testid={props["data-testid"]}
+      value={props.value}
+      onChange={(event) => props.onChange?.(event)}
+    >
+      {props.children}
+    </select>
   ),
   MenuItem: (props: { children?: JSX.Element; value: string }) => (
     <option value={props.value}>{props.children}</option>
@@ -75,7 +92,6 @@ vi.mock("@revolt/i18n/errors", () => ({
 
 import { TeamForm } from "./TeamForm";
 
-const MIB = 1_048_576;
 const TEAM = {
   _id: "T1",
   name: "Zrzur Falcons",
@@ -108,15 +124,6 @@ function show(teamId?: string) {
   );
 }
 
-/** Pick a file of this many bytes in the logo picker */
-function pick(bytes: number, type = "image/png") {
-  const input = byTest("team-logo-input") as HTMLInputElement;
-  const file = new File(["x"], "logo.png", { type });
-  Object.defineProperty(file, "size", { value: bytes });
-  Object.defineProperty(input, "files", { value: [file], configurable: true });
-  input.dispatchEvent(new Event("change", { bubbles: true }));
-}
-
 beforeEach(() => {
   i18n.loadAndActivate({ locale: "en", messages: {} });
   document.body.replaceChildren(document.createElement("div"));
@@ -129,82 +136,69 @@ beforeEach(() => {
 });
 afterEach(() => dispose?.());
 
-describe("team logo size", () => {
-  it("refuses a picture over 1 MB on a new team before uploading", async () => {
+describe("a team's crest and home", () => {
+  it("draws the crest as it is picked, and sends it with the home server", async () => {
+    routes["post /teams"] = (body) => ({ ...TEAM, ...(body as object) });
     show();
     await settle();
-    expect(byTest("team-form")!.textContent).toContain("Up to 1 MB.");
-    pick(2_000_000);
+    expect(byTest("team-logo-upload")).toBeNull();
+    const crest = () =>
+      document
+        .querySelector("[data-testid=team-crest-maker] [data-team-crest]")!
+        .getAttribute("data-team-crest");
+    expect(crest()).toBe("shield:controller:raspberry");
+    byTest("team-crest-shape-hexagon")!.click();
+    byTest("team-crest-symbol-falcon")!.click();
+    byTest("team-crest-colour-gold")!.click();
     await settle();
-    expect(uploadFile).not.toHaveBeenCalled();
-    expect(byTest("team-logo-problem")!.textContent).toContain(
-      "This picture is 2 MB. A team logo can be at most 1 MB.",
+    expect(crest()).toBe("hexagon:falcon:gold");
+    expect(byTest("team-crest-colour-gold")!.getAttribute("aria-checked")).toBe(
+      "true",
     );
-    // a new team has no Wings yet: nothing to give them to
-    expect(byTest("team-logo-hint")).toBeNull();
+    // the servers, by name, after the empty choice
+    const select = byTest("team-field-server") as HTMLSelectElement;
+    expect([...select.options].map((option) => option.value)).toEqual([
+      "",
+      "S1",
+      "S2",
+    ]);
   });
 
-  it("uploads a picture that fits", async () => {
+  it("asks for a home server before it creates the team", async () => {
     show();
     await settle();
-    pick(MIB);
-    await settle();
-    expect(uploadFile).toHaveBeenCalledTimes(1);
-    expect(byTest("team-logo-problem")).toBeNull();
-  });
-
-  it("follows the team's team_logo_size, without the hint on Plus", async () => {
-    plus = true;
-    routes["get /teams/T1"] = () => ({
-      ...TEAM,
-      perks: { plus: true, team_logo_size: 2_500_000 },
-    });
-    show("T1");
-    await settle();
-    pick(2_000_000);
-    await settle();
-    expect(uploadFile).toHaveBeenCalledTimes(1);
-    pick(3_000_000);
-    await settle();
-    expect(uploadFile).toHaveBeenCalledTimes(1);
-    expect(byTest("team-logo-problem")!.textContent).toContain(
-      "A team logo can be at most 2.5 MB.",
-    );
-    expect(byTest("team-logo-hint")).toBeNull();
-  });
-
-  it("checks nothing for a team whose server does not say the size", async () => {
-    routes["get /teams/T1"] = () => TEAM;
-    show("T1");
-    await settle();
-    pick(5_000_000);
-    await settle();
-    expect(uploadFile).toHaveBeenCalledTimes(1);
-    expect(byTest("team-logo-problem")).toBeNull();
-  });
-
-  it("shows the server's TeamLogoTooLarge with the limit and the hint", async () => {
-    routes["get /teams/T1"] = () => TEAM;
-    routes["patch /teams/T1"] = () => {
-      throw { type: "TeamLogoTooLarge", max: MIB, plus_max: 2_500_000 };
-    };
-    show("T1");
-    await settle();
-    pick(900_000);
-    await settle();
-    expect(uploadFile).toHaveBeenCalledTimes(1);
     byTest("team-submit")!.click();
     await settle();
+    expect(raw).not.toHaveBeenCalled();
+    expect(byTest("team-server-note")!.hasAttribute("data-problem")).toBe(true);
+  });
+
+  it("shows an old uploaded logo until the captain takes a crest", async () => {
+    routes["get /teams/T1"] = () => ({
+      ...TEAM,
+      server: "S1",
+      logo: { _id: "L1", tag: "icons" },
+    });
+    routes["patch /teams/T1"] = (body) => ({ ...TEAM, ...(body as object) });
+    show("T1");
+    await settle();
     expect(
-      raw.mock.calls.some(
-        ([method, path]) => method === "patch" && path === "/teams/T1",
+      document.querySelector("[data-testid=team-crest-maker] img"),
+    ).not.toBeNull();
+    byTest("team-logo-remove")!.click();
+    await settle();
+    expect(
+      document.querySelector(
+        "[data-testid=team-crest-maker] [data-team-crest]",
       ),
-    ).toBe(true);
-    expect(byTest("team-logo-problem")!.textContent).toContain(
-      "This picture is too large. A team logo can be at most 1 MB.",
-    );
-    expect(byTest("team-logo-hint")).not.toBeNull();
-    expect(byTest("team-error")).toBeNull();
-    expect(navigate).not.toHaveBeenCalled();
+    ).not.toBeNull();
+    byTest("team-submit")!.click();
+    await settle();
+    const patch = raw.mock.calls.find(([method]) => method === "patch");
+    expect(patch?.[2]).toMatchObject({
+      crest: { shape: "shield", symbol: "controller", colour: "raspberry" },
+      remove: ["Logo"],
+    });
+    expect((patch?.[2] as { server?: string }).server).toBeUndefined();
   });
 });

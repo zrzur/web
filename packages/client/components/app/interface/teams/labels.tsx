@@ -103,8 +103,38 @@ export function useTeamLabels() {
       ghost: t({ message: "Ghost", context: "team badge" }),
       controller: t({ message: "Controller", context: "team badge" }),
     })[value as TeamBadgeName] ?? value;
+  const crestShape = (value: string) =>
+    (
+      ({
+        shield: t({ message: "Shield", context: "crest shape" }),
+        round: t({ message: "Round", context: "crest shape" }),
+        hexagon: t({ message: "Hexagon", context: "crest shape" }),
+        diamond: t({ message: "Diamond", context: "crest shape" }),
+        badge: t({ message: "Badge", context: "crest shape" }),
+        pennant: t({ message: "Pennant", context: "crest shape" }),
+      }) as Record<string, string>
+    )[value] ?? value;
+  const crestColour = (value: string) =>
+    (
+      ({
+        raspberry: t({ message: "Raspberry", context: "crest colour" }),
+        ember: t({ message: "Ember", context: "crest colour" }),
+        gold: t({ message: "Gold", context: "crest colour" }),
+        lime: t({ message: "Lime", context: "crest colour" }),
+        emerald: t({ message: "Emerald", context: "crest colour" }),
+        teal: t({ message: "Teal", context: "crest colour" }),
+        sky: t({ message: "Sky", context: "crest colour" }),
+        cobalt: t({ message: "Cobalt", context: "crest colour" }),
+        violet: t({ message: "Violet", context: "crest colour" }),
+        rose: t({ message: "Rose", context: "crest colour" }),
+        slate: t({ message: "Slate", context: "crest colour" }),
+        night: t({ message: "Night", context: "crest colour" }),
+      }) as Record<string, string>
+    )[value] ?? value;
   return {
     role,
+    crestShape,
+    crestColour,
     region,
     badge,
     requestStatus,
