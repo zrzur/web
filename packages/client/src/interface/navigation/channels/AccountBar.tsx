@@ -151,7 +151,7 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
               // the picture fills the card's height, from the top of the
               // name to the foot of the status (owner, 2026-12-08: the
               // picture larger, the card as tall as the composer); larger
-              // than the pill and past its start edge (owner, 2026-12-08)
+              // than the card, half outside its start (owner, 2026-12-08)
               size={props.compact ? 44 : 56}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
@@ -1001,25 +1001,30 @@ const Bar = styled("div", {
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px))",
     },
 
-    // channel list hidden: no card squeezed into the rail, just the avatar,
-    // centred like the server icons above it
-    // out of a call: a pill, the picture larger than it and reaching past
-    // its start edge (owner, 2026-12-08, from a reference he showed)
+    // out of a call: the card starts behind the picture, at its middle, and
+    // the picture (larger than the card) sits half outside it (owner,
+    // 2026-12-08, design 6 of six; corners as everywhere else)
     "&[data-in-call='false']:not([data-compact='true'])": {
-      borderRadius: "999px",
+      marginInlineStart: "28px",
+    },
+    "&[data-in-call='false'][data-over-page]:not([data-compact='true'])": {
+      width:
+        "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px) - 28px)",
     },
     "&[data-in-call='false']:not([data-compact='true']) > div": {
       paddingInlineEnd: "6px",
     },
     "&[data-in-call='false']:not([data-compact='true']) > div > button:first-child":
       {
-        marginInlineStart: "-12px",
+        marginInlineStart: "-36px",
         paddingBlock: 0,
         paddingInlineStart: 0,
         paddingInlineEnd: "4px",
         borderRadius: "999px",
         gap: "8px",
       },
+    // channel list hidden: no card squeezed into the rail, just the avatar,
+    // centred like the server icons above it
     "&[data-compact='true']": {
       justifyContent: "center",
       insetInline: 0,
