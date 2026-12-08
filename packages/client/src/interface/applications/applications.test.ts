@@ -75,7 +75,7 @@ describe("form rules", () => {
     expect(formProblems(form, { questions: 99 })).toEqual([]);
   });
 
-  it("refuses file uploads and long words", () => {
+  it("takes file questions and refuses long words", () => {
     const form = sample();
     form.title = "x".repeat(65);
     form.form.components.push({
@@ -83,7 +83,7 @@ describe("form rules", () => {
       label: "File",
       component: { type: "FileUpload", custom_id: "f" },
     } as never);
-    expect(formProblems(form)).toEqual(["title_long", "file_upload"]);
+    expect(formProblems(form)).toEqual(["title_long"]);
   });
 
   it("counts fields, not words", () => {

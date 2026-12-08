@@ -13,6 +13,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { LevelLock } from "../perks/LevelLock";
 import { belowTop, perkLocked, serverPerks } from "../perks/serverPerks";
 
+import { AnswerFiles } from "./AnswerFiles";
 import {
   type ApplicationForm,
   type ApplicationView,
@@ -341,14 +342,21 @@ export function ApplicationDetail(props: {
                     <dt dir="auto">{answer.label}</dt>
                     <dd dir="auto">
                       <Show
-                        when={answer.value.trim()}
+                        when={answer.files?.length ? answer.files : undefined}
                         fallback={
-                          <Muted>
-                            <Trans>No answer</Trans>
-                          </Muted>
+                          <Show
+                            when={answer.value.trim()}
+                            fallback={
+                              <Muted>
+                                <Trans>No answer</Trans>
+                              </Muted>
+                            }
+                          >
+                            <Markdown content={answer.value} />
+                          </Show>
                         }
                       >
-                        <Markdown content={answer.value} />
+                        {(files) => <AnswerFiles files={files()} />}
                       </Show>
                     </dd>
                   </Answer>

@@ -117,6 +117,8 @@ export function ModalForm(props: {
   applicationId?: string;
   /** A form of the app's own: the answers go here instead of to a bot */
   onSubmit?: (fields: ModalFieldValue[]) => Promise<void>;
+  /** A try of a form being made: picked files are shown, not uploaded */
+  trial?: boolean;
 }) {
   const { t } = useLingui();
   const client = useClient();
@@ -166,6 +168,13 @@ export function ModalForm(props: {
     try {
       const added = [];
       for (const file of chosen) {
+        if (props.trial) {
+          added.push({
+            id: `try-${added.length}-${file.name}`,
+            name: file.name,
+          });
+          continue;
+        }
         const id = await client().uploadFile(
           "attachments",
           file,
@@ -397,9 +406,11 @@ function FieldView(props: {
   const single = () => (
     <Choice data-single>
       <ChoiceText>
-        <strong>{props.label}</strong>
+        <strong dir="auto">{props.label}</strong>
         <Show when={props.description}>
-          <small id={`${id}-help`}>{props.description}</small>
+          <small id={`${id}-help`} dir="auto">
+            {props.description}
+          </small>
         </Show>
       </ChoiceText>
       <Checkbox
@@ -423,7 +434,8 @@ function FieldView(props: {
         aria-describedby={describedBy()}
       >
         <FieldLabel id={`${id}-label`} for={id}>
-          {props.label}
+          {/* a question in another language than the app's reads right */}
+          <span dir="auto">{props.label}</span>
           <Show when={required()}>
             <Required aria-hidden="true"> *</Required>
           </Show>

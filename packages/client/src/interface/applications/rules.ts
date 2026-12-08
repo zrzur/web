@@ -26,8 +26,7 @@ export type FormProblem =
   | "description_long"
   | "no_questions"
   | "too_many_questions"
-  | "too_many_roles"
-  | "file_upload";
+  | "too_many_roles";
 
 /** The fields of a form (its questions), without its words */
 export const questionsOf = (form: TicketForm) =>
@@ -53,13 +52,6 @@ export function formProblems(
     out.push("too_many_questions");
   if (limits.roles !== undefined && form.roles_on_accept.length > limits.roles)
     out.push("too_many_roles");
-  if (
-    questions.some(
-      (block) =>
-        block.type === "Field" && block.component.type === "FileUpload",
-    )
-  )
-    out.push("file_upload");
   return out;
 }
 

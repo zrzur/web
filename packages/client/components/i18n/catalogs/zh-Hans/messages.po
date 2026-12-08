@@ -45195,3 +45195,104 @@ msgstr "马格里布"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Register a team"
 msgstr "报名一支队伍"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Optional"
+msgstr "可选"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Videos"
+msgstr "视频"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any file"
+msgstr "任意文件"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Empty words"
+msgstr "空白文字"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Accepted files"
+msgstr "接受的文件"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Files at most"
+msgstr "最多文件数"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One line, such as a name"
+msgstr "单行，例如名字"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Several lines of text"
+msgstr "多行文字"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick from a list"
+msgstr "从列表中选择"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One of a few choices"
+msgstr "多选一"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any of a few choices"
+msgstr "可多选"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick members of the server"
+msgstr "选择服务器成员"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick roles of the server"
+msgstr "选择服务器身份组"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick channels of the server"
+msgstr "选择服务器频道"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures and files"
+msgstr "图片和文件"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures, videos or documents"
+msgstr "图片、视频或文档"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {# choice} other {# choices}}"
+msgstr "{0, plural, other {# 个选项}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "up to {0} characters"
+msgstr "最多 {0} 个字符"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {up to # file} other {up to # files}}"
+msgstr "{0, plural, other {最多 # 个文件}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Text between the questions"
+msgstr "问题之间的文字"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} questions"
+msgstr "{0}/{1} 个问题"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, members, roles, channels, pictures or files. Drag to reorder."
+msgstr "文字、选项、成员、身份组、频道、图片或文件。拖动以调整顺序。"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Not posted yet"
+msgstr "尚未发布"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Posted in #{0}"
+msgstr "已发布在 #{0}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgctxt "file kind"
+msgid "Sound"
+msgstr "音频"

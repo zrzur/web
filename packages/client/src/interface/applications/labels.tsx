@@ -75,8 +75,6 @@ export function useApplicationLabels() {
         return t`This form has more questions than the server's level allows.`;
       case "too_many_roles":
         return t`More roles are given than the server's level allows.`;
-      case "file_upload":
-        return t`An application form can't ask for files.`;
     }
   };
 

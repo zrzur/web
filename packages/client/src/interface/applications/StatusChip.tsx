@@ -2,7 +2,7 @@ import { JSX, Show, splitProps } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
-import { Icon, type IconName } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 /** Each state's plain mark */
 const ICON: Record<string, IconName> = {

@@ -45195,3 +45195,104 @@ msgstr "Maghreb"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Register a team"
 msgstr "Inscrire une équipe"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Optional"
+msgstr "Facultatif"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Videos"
+msgstr "Vidéos"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any file"
+msgstr "Tout fichier"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Empty words"
+msgstr "Texte vide"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Accepted files"
+msgstr "Fichiers acceptés"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Files at most"
+msgstr "Fichiers au maximum"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One line, such as a name"
+msgstr "Une ligne, comme un nom"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Several lines of text"
+msgstr "Plusieurs lignes de texte"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick from a list"
+msgstr "Choisir dans une liste"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One of a few choices"
+msgstr "Un choix parmi plusieurs"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any of a few choices"
+msgstr "Plusieurs choix possibles"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick members of the server"
+msgstr "Choisir des membres du serveur"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick roles of the server"
+msgstr "Choisir des rôles du serveur"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick channels of the server"
+msgstr "Choisir des salons du serveur"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures and files"
+msgstr "Images et fichiers"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures, videos or documents"
+msgstr "Images, vidéos ou documents"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {# choice} other {# choices}}"
+msgstr "{0, plural, one {# choix} other {# choix}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "up to {0} characters"
+msgstr "jusqu’à {0} caractères"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {up to # file} other {up to # files}}"
+msgstr "{0, plural, one {jusqu’à # fichier} other {jusqu’à # fichiers}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Text between the questions"
+msgstr "Texte entre les questions"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} questions"
+msgstr "{0} sur {1} questions"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, members, roles, channels, pictures or files. Drag to reorder."
+msgstr "Texte, choix, membres, rôles, salons, images ou fichiers. Faites glisser pour réordonner."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Not posted yet"
+msgstr "Pas encore publié"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Posted in #{0}"
+msgstr "Publié dans #{0}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgctxt "file kind"
+msgid "Sound"
+msgstr "Audio"

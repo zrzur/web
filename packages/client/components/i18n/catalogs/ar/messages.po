@@ -47034,3 +47034,104 @@ msgstr "المغرب العربي"
 #: src/interface/tournaments/EntryPanel.tsx
 msgid "Register a team"
 msgstr "سجّل فريقًا"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Optional"
+msgstr "اختياري"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Videos"
+msgstr "فيديوهات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any file"
+msgstr "أي ملف"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Empty words"
+msgstr "نص فارغ"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Accepted files"
+msgstr "الملفات المقبولة"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Files at most"
+msgstr "أقصى عدد للملفات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One line, such as a name"
+msgstr "سطر واحد، مثل الاسم"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Several lines of text"
+msgstr "عدة أسطر من النص"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick from a list"
+msgstr "اختيار من قائمة"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "One of a few choices"
+msgstr "خيار واحد من عدة خيارات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Any of a few choices"
+msgstr "خيار أو أكثر من عدة خيارات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick members of the server"
+msgstr "اختيار أعضاء من السيرفر"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick roles of the server"
+msgstr "اختيار أدوار من السيرفر"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pick channels of the server"
+msgstr "اختيار قنوات من السيرفر"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures and files"
+msgstr "صور وملفات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Pictures, videos or documents"
+msgstr "صور أو فيديوهات أو مستندات"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {# choice} other {# choices}}"
+msgstr "{0, plural, zero {لا خيارات} one {خيار واحد} two {خياران} few {# خيارات} many {# خيارًا} other {# خيار}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "up to {0} characters"
+msgstr "حتى {0} حرف"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0, plural, one {up to # file} other {up to # files}}"
+msgstr "{0, plural, one {ملف واحد كحد أقصى} two {ملفان كحد أقصى} few {حتى # ملفات} many {حتى # ملفًا} other {حتى # ملف}}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "Text between the questions"
+msgstr "نص بين الأسئلة"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgid "{0} of {1} questions"
+msgstr "{0} من {1} سؤال"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Text, choices, members, roles, channels, pictures or files. Drag to reorder."
+msgstr "نص، خيارات، أعضاء، أدوار، قنوات، صور أو ملفات. اسحب لتغيير الترتيب."
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Not posted yet"
+msgstr "لم يُنشر بعد"
+
+#: components/app/interface/settings/server/applications/ApplicationFormPage.tsx
+msgid "Posted in #{0}"
+msgstr "منشور في #{0}"
+
+#: components/app/interface/settings/server/tickets/FormBuilder.tsx
+msgctxt "file kind"
+msgid "Sound"
+msgstr "صوت"

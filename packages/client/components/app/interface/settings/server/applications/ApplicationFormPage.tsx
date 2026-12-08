@@ -58,6 +58,7 @@ import {
   FormBuilder,
   formProblems as questionProblems,
 } from "../tickets/FormBuilder";
+import { KIND_ICONS, isRequired, kindOf } from "../tickets/form";
 import { RoleChips } from "./RoleChips";
 
 /**
@@ -199,6 +200,14 @@ function FormPage(props: { server: Server; formId: string }) {
     props.server.channels.filter(
       (channel) => channel.type === "TextChannel" && !channel.voice,
     );
+  /** Where the panel was posted, by name, or nothing */
+  const postedIn = () => {
+    const id = stored()?.panel?.channel;
+    return id
+      ? (props.server.channels.find((channel) => channel.id === id)?.name ??
+          undefined)
+      : undefined;
+  };
   const [panelChannel, setPanelChannel] = createSignal("");
   const [panelLabel, setPanelLabel] = createSignal("");
   createEffect(on(stored, (now) => setPanelChannel(now?.panel?.channel ?? "")));
@@ -242,9 +251,14 @@ function FormPage(props: { server: Server; formId: string }) {
   function tryIt() {
     const channel = previewChannel();
     if (!channel) return;
-    openLocalForm(channel, applyModal(draft(), rules()) as never, async () => {
-      // a try: nothing is sent anywhere
-    });
+    openLocalForm(
+      channel,
+      applyModal(draft(), rules()) as never,
+      async () => {
+        // a try: nothing is sent anywhere
+      },
+      { trial: true },
+    );
   }
   const rank = () =>
     props.server.owner?.self ? undefined : props.server.member?.ranking;
@@ -287,7 +301,33 @@ function FormPage(props: { server: Server; formId: string }) {
               <PreviewQuestions>
                 <For each={questions()}>
                   {(question) => (
-                    <li dir="auto">{question.label || t`Untitled question`}</li>
+                    <li>
+                      <PreviewKind>
+                        <Icon
+                          name={
+                            question.type === "Field"
+                              ? KIND_ICONS[kindOf(question.component)]
+                              : "text-aa"
+                          }
+                          size={14}
+                        />
+                      </PreviewKind>
+                      <span dir="auto">
+                        {(question.type === "Field" && question.label) ||
+                          t`Untitled question`}
+                      </span>
+                      <Show
+                        when={
+                          question.type === "Field" &&
+                          question.component.type !== "Checkbox" &&
+                          isRequired(question.component)
+                        }
+                      >
+                        <PreviewRequired aria-label={t`Required`}>
+                          *
+                        </PreviewRequired>
+                      </Show>
+                    </li>
                   )}
                 </For>
               </PreviewQuestions>
@@ -365,8 +405,8 @@ function FormPage(props: { server: Server; formId: string }) {
           title={<Trans context="server applications">Questions</Trans>}
           description={
             <Trans>
-              Text, choices, a checkbox, members, roles or channels. Drag to
-              reorder.
+              Text, choices, members, roles, channels, pictures or files. Drag
+              to reorder.
             </Trans>
           }
         >
@@ -378,16 +418,20 @@ function FormPage(props: { server: Server; formId: string }) {
                 maxBlocks={MAX_FORM_BLOCKS}
                 draggable
                 hideTitle
+                allowFiles
                 disabled={!canManage()}
                 onChange={(form) => set("form", form)}
               />
-              <LimitHint
-                max={questionLimit().max}
-                raised={questionLimit().raised}
-                server={props.server}
-                onOpen={() => navigate("wings")}
-                testId="application-questions-limit"
-              />
+              {/* the builder counts the questions; this only offers more */}
+              <Show when={questionLimit().raised}>
+                <LimitHint
+                  max={questionLimit().max}
+                  raised
+                  server={props.server}
+                  onOpen={() => navigate("wings")}
+                  testId="application-questions-limit"
+                />
+              </Show>
             </Inside>
           </SettingsSection>
         </Anchor>
@@ -541,65 +585,81 @@ function FormPage(props: { server: Server; formId: string }) {
             }
           >
             <SettingsSection>
-              <SettingsRow
-                icon={<Icon name="hash" size={20} />}
-                title={<Trans>Channel</Trans>}
-                control={(ids) => (
-                  <PanelControls>
-                    <SelectWidth>
-                      <FloatingSelect
-                        aria-labelledby={ids.labelId}
-                        value={panelChannel() || "none"}
-                        disabled={!canManage()}
-                        onChange={(e) => {
-                          const value = e.currentTarget.value;
-                          setPanelChannel(value === "none" ? "" : value);
-                        }}
-                      >
-                        <MenuItem value="none">
-                          <Trans>Choose a channel</Trans>
-                        </MenuItem>
-                        <For each={textChannels()}>
-                          {(channel) => (
-                            <MenuItem value={channel.id}>
-                              {`#${channel.name}`}
-                            </MenuItem>
-                          )}
-                        </For>
-                      </FloatingSelect>
-                    </SelectWidth>
-                    <LabelWidth>
-                      <TextField
-                        aria-label={t`Button label`}
-                        placeholder={t({
-                          message: "Apply",
-                          context: "server applications",
-                        })}
-                        maxlength={40}
-                        disabled={!canManage()}
-                        value={panelLabel()}
-                        onInput={(e) => setPanelLabel(e.currentTarget.value)}
-                      />
-                    </LabelWidth>
-                    <Button
-                      size="sm"
-                      variant="tonal"
-                      isDisabled={
-                        !canManage() || !panelChannel() || posting() || dirty()
-                      }
-                      data-testid="application-post-panel"
-                      onPress={() => void postPanel()}
+              <Inside>
+                <Pair>
+                  <Field>
+                    <FieldLabel>
+                      <Trans>Channel</Trans>
+                    </FieldLabel>
+                    <FloatingSelect
+                      aria-label={t`Channel`}
+                      value={panelChannel() || "none"}
+                      disabled={!canManage()}
+                      onChange={(e) => {
+                        const value = e.currentTarget.value;
+                        setPanelChannel(value === "none" ? "" : value);
+                      }}
                     >
-                      <Show
-                        when={stored()?.panel?.channel}
-                        fallback={<Trans>Post panel</Trans>}
-                      >
-                        <Trans>Post again</Trans>
-                      </Show>
-                    </Button>
-                  </PanelControls>
-                )}
-              />
+                      <MenuItem value="none">
+                        <Trans>Choose a channel</Trans>
+                      </MenuItem>
+                      <For each={textChannels()}>
+                        {(channel) => (
+                          <MenuItem value={channel.id}>
+                            {`#${channel.name}`}
+                          </MenuItem>
+                        )}
+                      </For>
+                    </FloatingSelect>
+                  </Field>
+                  <Field>
+                    <FieldLabel>
+                      <Trans>Button label</Trans>
+                    </FieldLabel>
+                    <TextField
+                      aria-label={t`Button label`}
+                      placeholder={t({
+                        message: "Apply",
+                        context: "server applications",
+                      })}
+                      maxlength={40}
+                      disabled={!canManage()}
+                      value={panelLabel()}
+                      onInput={(e) => setPanelLabel(e.currentTarget.value)}
+                    />
+                  </Field>
+                </Pair>
+                <PanelFoot>
+                  <PanelState data-posted={postedIn() ? "" : undefined}>
+                    <Icon
+                      name={postedIn() ? "check-circle" : "info"}
+                      size={16}
+                    />
+                    <Show
+                      when={postedIn()}
+                      fallback={<Trans>Not posted yet</Trans>}
+                    >
+                      {(name) => <Trans>Posted in #{name()}</Trans>}
+                    </Show>
+                  </PanelState>
+                  <Button
+                    size="sm"
+                    variant="tonal"
+                    isDisabled={
+                      !canManage() || !panelChannel() || posting() || dirty()
+                    }
+                    data-testid="application-post-panel"
+                    onPress={() => void postPanel()}
+                  >
+                    <Show
+                      when={stored()?.panel?.channel}
+                      fallback={<Trans>Post panel</Trans>}
+                    >
+                      <Trans>Post again</Trans>
+                    </Show>
+                  </Button>
+                </PanelFoot>
+              </Inside>
             </SettingsSection>
           </Anchor>
 
@@ -697,6 +757,8 @@ const Pair = styled("div", {
     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
     gap: "12px",
     alignItems: "end",
+    // a menu as tall as the text box beside it
+    "& [aria-haspopup=menu]": { minHeight: "44px" },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
@@ -713,21 +775,45 @@ const FieldLabel = styled("span", {
   },
 });
 
-const SelectWidth = styled("div", {
-  base: { width: "min(220px, 100%)" },
-});
-
-const LabelWidth = styled("div", {
-  base: { width: "min(160px, 100%)" },
-});
-
-const PanelControls = styled("div", {
+const PanelFoot = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: "8px",
+    justifyContent: "space-between",
+    gap: "12px",
+    paddingTop: "12px",
+    borderTop: "1px solid var(--z-border-subtle)",
   },
+});
+
+const PanelState = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    fontSize: "13px",
+    color: "var(--z-fg-secondary)",
+    "--z-icon-color": "currentColor",
+    "&[data-posted]": { "--z-icon-color": "var(--z-success, #3BA55D)" },
+  },
+});
+
+const PreviewKind = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "24px",
+    height: "24px",
+    borderRadius: "6px",
+    background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+    "--z-icon-color": "var(--z-accent)",
+  },
+});
+
+const PreviewRequired = styled("span", {
+  base: { color: "var(--z-danger)", fontWeight: 700 },
 });
 
 const Preview = styled("div", {
@@ -787,14 +873,17 @@ const PreviewRules = styled("ul", {
 const PreviewQuestions = styled("ol", {
   base: {
     margin: 0,
-    paddingInlineStart: "20px",
+    padding: 0,
+    listStyle: "none",
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
+    gap: "8px",
     fontSize: "14px",
     lineHeight: "20px",
     color: "var(--z-fg-primary)",
     overflowWrap: "anywhere",
+    "& > li": { display: "flex", alignItems: "center", gap: "8px" },
+    "& > li > span[dir]": { minWidth: 0 },
   },
 });
 

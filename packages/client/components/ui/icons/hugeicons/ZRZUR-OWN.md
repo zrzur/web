@@ -15,3 +15,4 @@ These files in this folder are Zrzur's own drawings, not from Hugeicons, and fal
 - `file-pen.svg`: a page with a folded corner, two lines and a pen, for sending an application ("Apply").
 - `inbox-check.svg`: an open tray with a check dropping in, for reviewing applications; the rules channel keeps `clipboard-check`, so the two never share a drawing.
 - `file-clock.svg`: a page with a folded corner and a clock, for "My applications" and where each one stands.
+- `file-check.svg`: a page with a folded corner and a check (file-text's page), for a server's application forms in settings; `clipboard-check` (two stacked pages) stays the rules channel's and read as crowded at 20 px.

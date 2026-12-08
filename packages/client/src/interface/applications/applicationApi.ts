@@ -1,4 +1,4 @@
-import type { Client } from "@zrzur/sdk/solid";
+import type { API, Client } from "@zrzur/sdk/solid";
 
 import type {
   FieldValue,
@@ -87,7 +87,13 @@ export type Application = {
   /** The form's title when they applied */
   title: string;
   /** Each answer as it was shown: the question's words then, the answer as text */
-  answers: { question: string; label: string; value: string }[];
+  answers: {
+    question: string;
+    label: string;
+    value: string;
+    /** The files sent for a file question */
+    files?: API.File[];
+  }[];
   status: ApplicationStatus;
   /** Reviewers only */
   decided_by?: string | null;
@@ -256,6 +262,9 @@ export function applicationOf(raw: unknown): Application {
       question: str(a?.question),
       label: str(a?.label),
       value: str(a?.value),
+      ...(Array.isArray(a?.files) && a.files.length
+        ? { files: a.files as API.File[] }
+        : {}),
     })),
     status: (STATUSES as string[]).includes(status)
       ? (status as ApplicationStatus)
