@@ -4,9 +4,13 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.4.0] - 2026-12-09
+
+A design pass over the whole app and the Night colours, with tournaments, teams, server applications, a calendar on Home and new sign-in pages: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
+
 ### Added
 
-- Teams (proposal 0008): create a team with a logo, name, tag, description, games, region and languages; its page shows the members with their roles, the record, the trophies and Join or Apply. Captains and co-captains invite players, answer applications and manage roles; the captain edits, hands over or disbands the team. The team's tag shows beside a person's name in chats, member lists and the profile (left to right inside Arabic), chosen under Profile → Team tag. Profiles list a person's teams, Discover has a Teams tab with "Recruiting now" and filters for game, region and language, and invites and answers arrive as notifications. A banner, a tag colour, more members, co-captains and questions come with the captain's Feather; without it the page shows the usual Feather hint.
+- Teams (proposal 0008): create a team with a crest, name, tag, description, games, region and languages; its page shows the members with their roles, the record, the trophies and Join or Apply. Captains and co-captains invite players, answer applications and manage roles; the captain edits, hands over or disbands the team. The team's tag shows beside a person's name in chats, member lists and the profile (left to right inside Arabic), chosen under Profile → Team tag. Profiles list a person's teams, Discover has a Teams tab with "Recruiting now" and filters for game, region and language, and invites and answers arrive as notifications. A banner, a tag colour, more members, co-captains and questions come with the captain's Feather; without it the page shows the usual Feather hint.
 - Teams are hidden when the server turns them off (`features.teams` in the root config): the Discover tab, the Teams section of profiles, the tag setting, the tags beside names and invite notices; `/teams` and `/team/<t>` show that Teams aren't available. Trophies show the tournament's name.
 - Applications: a server can let members apply, for example to join the staff. In Server settings → Applications, managers switch them on, choose reviewer roles and a log channel, and make forms: the questions (the same field kinds as ticket forms, dragged into order), the roles given on acceptance, the form's own reviewers, who may apply (account age, days as a member, roles) and how long to wait after a refusal. A panel message with an Apply button opens the form; the server menu has Apply, Review applications with the number waiting, and My applications (withdraw a waiting one). Reviewers see each application with its answers, the applicant's account and member age and roles, vote and keep private notes (Level 3), and accept or refuse with a reason. Limits follow the server's level and show a lock where Level 3 gives more.
 - The ticket form editor can also reorder fields by dragging their handle.
@@ -25,15 +29,17 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 - Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
 - Team levels from Feathers (proposal 0008, 2026-12-07): any member gives the team Feathers (message ids still say Wings); level 1 (2) brings the tag and its badge, level 2 (7) the banner, tag colour, animated logo, 50 members and 5 co-captains, level 3 (14) a highlight in Recruiting now. The team page has a Feathers tab like a server's boost page and a "Your tag" box; the edit form has a badge picker (12 drawn badges) and colour, with a lock naming the level and a way to give Feathers. The tag pill now sits after the name with its badge and opens a small team card (View team, Join or Apply). Settings > Profile > Team tag shows a live preview and a "Show this tag" switch per team, locked below the team's tag level. Discover team cards match the server cards, with a drawn banner and monogram when a team has none, featured teams on top, skeletons and empty states.
 - The "View invite" notice goes away once the invite is accepted, declined or withdrawn.
-- A team logo is at most the plan's size (`team_logo_size`, 1 MB on the free plan): a larger picture is refused before it is uploaded, naming the limit, with the Feather hint when Feather allows more; the server's refusal (`TeamLogoTooLarge`) reads the same.
 - Commentary room limits by server level: a commentator's screen share is sent at 720p 30 FPS on free servers and up to 1080p 60 FPS on Level 3; the room shows how long it has been on air and, on a free server (a set number of broadcast hours per server per day, UTC), the time left today, a calm notice ten minutes before the close, and "The broadcast ended" with a reopen button for organisers, referees and commentators. When Zrzur's own live rooms are full or busy, the message says so, without a Level 3 hint. Finished free tournaments past their history days keep the summary, final standings, champion and trophies.
-
-## [26.4.0] - 2026-12-06
-
-A design pass over the whole app: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
-
-### Added
-
+- Teams get a crest instead of an uploaded logo (a banner can still be uploaded): a shape, a symbol from four collections (Arena, Sky, Levant, Beasts, plus the classic badges) and a colour, drawn flat and plain like a tag badge. An old logo shows until the captain picks a crest. Every team belongs to a home server, chosen when it is made. A team's chat shows its crest in the conversation list, the header and the title bar, with "Team chat" before the member count.
+- Tournaments: a "Road to the final" tab for knockouts, the draw from both sides towards the final in the middle, which shows the game's art and then the champion's picture; it fits the screen and mirrors in right-to-left.
+- Tournaments: more notices in the announcement channel, each with a link: check-in open and closing soon, called off, a new start time, moved up from or back onto the waitlist, a match that needs a referee and a result waiting for the other side to confirm.
+- Tournaments: every player and team shows its own picture everywhere (the road, the match list, the match page, the entries and the champion): a person's avatar or Zrzur's default face, a team's logo or crest, never initials.
+- Applications: a question builder with one open card at a time, a picker for every question kind and a meter of the questions used, shared with the ticket forms. A new "Pictures and files" question lets applicants send up to ten files, which reviewers open in the picture viewer. The server menu has one Applications row with the number waiting.
+- Home opens with "Your calendar": the events you are going to, the tournaments you joined or added and your own entries, for this week or this month, with a link to the full calendar. Anyone can add private entries of their own (a title, a start, an optional end and a note); nobody else sees them.
+- New sign-in and sign-up pages: the form on its own pane with the language and theme on top, and beside it on wide windows a preview of a voice room, an event and a tournament final. Password fields say when Caps Lock is on, and a new password shows a strength guide.
+- Admin panel: pages for player teams, plugins, bug reports, beta features, billing and users, and safety cases that can be edited.
+- Settings → Profile: the profile card is the editor; click the name, the pronouns, the bio, the banner or the picture to change it.
+- On a stage, those who may change the topic click the topic itself; "On air" shows while someone speaks.
 - Admin panel: a server's page now shows its invites, its bots, its reports, its categories and private channels, how many members each role has, and whether it is on Discover; an account's page lists the servers and bots it owns and the servers it is in. Owners, creators and reported things are links that open their own page.
 - A private profile shows others only the plain picture, the name and the username: no banner, decoration, colours, badges, pronouns, online dot or status.
 - Desktop settings: the game overlay (on, over every app, only who is speaking, corner, a "Try it" preview) and links to the other desktop-related settings.
@@ -46,6 +52,12 @@ A design pass over the whole app: one colour family for every box, settings in c
 
 ### Changed
 
+- Colours: the Night package ("Night Raspberry") is the default look, a deep navy family with one raspberry for mentions and badges and a mint for voice. Themes saved with the earlier default colours move to it.
+- Pinned messages, the thread list and search results open as a panel beside the conversation on the computer, like a thread or a voice room's chat.
+- A profile without a banner takes the colour of the person's picture. Buttons, tabs and choices answer a hover and a press softly (not with reduced motion).
+- Discover: a running tournament says LIVE only while one of its matches is being played. Filters read as words on every tab, and the empty states share one cheerful face.
+- Gift and subscription prices say they include VAT; Wings and Feathers ask for consent before buying, and while the store is closed their windows say so instead of offering a purchase.
+- Regions and languages to choose from cover the whole world.
 - Every small box (menus, context menus, tooltips, dropdowns, dialogs, the voice and account panels and the message box) wears one colour with the settings cards' second tone, a light top fading into the base. The voice and account panels are a step darker.
 - The page behind a dialog dims, also when animations are turned off.
 - Settings are in clear groups, the profile starts with who you are, the settings menu has one icon style, and settings open below the title bar.
@@ -97,6 +109,7 @@ A design pass over the whole app: one colour family for every box, settings in c
 
 - Several security fixes in the app, its links, the developer documentation, the server pages, the "Sign in with Zrzur" consent page and plugins. Details are shared privately with server operators.
 - Container images are published only from the main branch.
+- Safer links and message buttons: more links show the leaving warning before they open, and buttons in messages act only where they should.
 
 ### Fixed
 
