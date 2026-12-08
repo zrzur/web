@@ -788,7 +788,8 @@ const AccountRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "var(--z-space-2, 8px)",
-    height: "calc(var(--z-dock-height, 56px) - 2px)",
+    height: "calc(var(--z-account-height, 64px) - 2px)",
+    paddingBlock: "4px",
     paddingInline: "8px 6px",
   },
 });
@@ -972,7 +973,7 @@ const Bar = styled("div", {
     insetInline: "var(--z-dock-gap, 8px)",
     bottom: "var(--z-dock-gap, 8px)",
     // grows upwards when the voice section is shown
-    minHeight: "var(--z-dock-height, 56px)",
+    minHeight: "var(--z-account-height, 64px)",
 
     display: "flex",
     flexDirection: "column",
@@ -1059,17 +1060,17 @@ const Meta = styled("div", {
 
 const Name = styled("div", {
   base: {
-    fontSize: "14px",
+    fontSize: "15px",
     fontWeight: 600,
-    lineHeight: "16px",
+    lineHeight: "20px",
     color: "var(--z-fg-primary, var(--md-sys-color-on-surface))",
   },
 });
 
 const StatusLine = styled("div", {
   base: {
-    fontSize: "12px",
-    lineHeight: "14px",
+    fontSize: "13px",
+    lineHeight: "16px",
     // the bar is lifted above the sidebar; secondary keeps 4.5:1 there
     color: "var(--z-fg-secondary, var(--md-sys-color-on-surface-variant))",
   },

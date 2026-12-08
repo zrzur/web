@@ -1279,6 +1279,9 @@ export function Discover() {
 
                       <Show when={!waiting() && !failed() && !shown().length}>
                         <Empty data-empty>
+                          <span data-empty-icon aria-hidden="true">
+                            <Icon name="compass" size={24} />
+                          </span>
                           <strong>
                             <Trans>Nothing matches your search.</Trans>
                           </strong>
@@ -1390,6 +1393,9 @@ export function Discover() {
                     }
                   >
                     <Empty data-empty>
+                      <span data-empty-icon aria-hidden="true">
+                        <Icon name="compass" size={24} />
+                      </span>
                       <strong>
                         <Show
                           when={kind() === "servers"}
@@ -1406,6 +1412,9 @@ export function Discover() {
 
               <Show when={failed()}>
                 <Empty data-empty>
+                  <span data-empty-icon aria-hidden="true">
+                    <Icon name="compass" size={24} />
+                  </span>
                   <strong>
                     <Trans>Discover couldn't be loaded right now.</Trans>
                   </strong>
@@ -1793,6 +1802,32 @@ const Words = styled("nav", {
       position: "static",
       flexWrap: "wrap",
       overflowX: "visible",
+      // on a computer the words are chips (owner, 2026-12-08: the big words
+      // in two loose rows did not look finished): one height, the current
+      // one filled, the same hover as every row
+      gap: "8px",
+      "& > a, & > button": {
+        minHeight: "34px",
+        paddingInline: "14px",
+        borderRadius: "999px",
+        border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+        background: "color-mix(in srgb, var(--z-fg-primary) 3%, transparent)",
+        fontSize: "14px",
+        lineHeight: "20px",
+        color: "var(--z-fg-secondary)",
+        transition:
+          "color 120ms cubic-bezier(0.2, 0, 0, 1), background-color 120ms cubic-bezier(0.2, 0, 0, 1)",
+        _hover: {
+          color: "var(--z-fg-primary)",
+          background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+        },
+        _focusVisible: { borderRadius: "999px" },
+      },
+      "& > [aria-current]": {
+        color: "var(--z-fg-primary)",
+        background: "var(--z-nav-selected)",
+        borderColor: "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
+      },
     },
     _phone: {
       top: 0,
@@ -1981,11 +2016,24 @@ const Empty = styled("div", {
     flexDirection: "column",
     alignItems: "center",
     gap: "8px",
-    padding: "48px 16px",
+    padding: "40px 16px",
     textAlign: "center",
-    borderRadius: "var(--z-shape-card)",
-    border: "1px dashed var(--z-border-strong, var(--dz-edge))",
-    background: "transparent",
+    // the box of every page, not a dashed outline (owner, 2026-12-08)
+    borderRadius: "var(--z-box-radius, var(--z-shape-card))",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
+    boxShadow: "var(--z-box-shadow)",
+    "& > [data-empty-icon]": {
+      display: "grid",
+      placeItems: "center",
+      width: "48px",
+      height: "48px",
+      marginBottom: "4px",
+      borderRadius: "var(--z-shape-inner, 12px)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      color: "var(--z-fg-secondary)",
+      "--z-icon-color": "currentColor",
+    },
 
     "& strong": {
       fontSize: "16px",

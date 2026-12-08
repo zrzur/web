@@ -993,6 +993,9 @@ export function createZrzurSemanticVariables(
      * radius, fill, border and lift so they read as one bar across the app.
      */
     "--z-dock-height": "56px",
+    // the account card under the channel list, a step taller than the
+    // composer (owner, 2026-12-08: "make it a little bigger, upwards")
+    "--z-account-height": "64px",
     "--z-dock-gap": "8px",
     "--z-dock-radius": "12px",
     "--z-dock-bg": "var(--z-bg-dock, var(--z-bg-raised))",

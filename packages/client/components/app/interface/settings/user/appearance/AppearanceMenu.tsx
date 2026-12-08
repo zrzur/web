@@ -651,7 +651,9 @@ const SwatchRow = styled("div", {
     flexWrap: "wrap",
     justifyContent: "flex-end",
     gap: "6px",
-    maxWidth: "min(320px, 48vw)",
+    // every colour on one line on a computer (owner, 2026-12-08: the last
+    // two fell onto a second line)
+    maxWidth: "min(400px, 52vw)",
     // phones: each swatch is its own 44 px target, so no gap between them
     _phone: { gap: 0, maxWidth: "min(264px, 60vw)" },
   },

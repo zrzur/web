@@ -136,6 +136,9 @@ export function Titlebar(props: { bare?: boolean }) {
         return { name: t`Creator Studio`, icon: "upload-simple" };
       if (location.pathname.startsWith("/designs"))
         return { name: t`Designs`, icon: "palette" };
+      // the Teams pages said "Home" (owner test, 2026-12-08)
+      if (/^\/teams?(\/|$)/.test(location.pathname))
+        return { name: t`Teams`, icon: "users-three" };
       if (location.pathname.startsWith("/you"))
         return { name: t`You`, icon: "user-circle" };
       return { name: t`Home`, icon: "house" };
