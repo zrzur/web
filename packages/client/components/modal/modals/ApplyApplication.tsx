@@ -133,8 +133,10 @@ const Kind = styled("button", {
     minHeight: "68px",
     padding: "14px",
     borderRadius: "var(--z-shape-inner, 12px)",
-    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
-    background: "var(--z-field-bg, var(--z-bg-input))",
+    // the same choice card as in Settings (owner, 2026-12-08: one design
+    // for every box): the box colour, chosen = the field colour + accent line
+    border: "1px solid var(--z-card-border, var(--z-border-subtle))",
+    background: "var(--z-card-bg, var(--z-bg-raised))",
     color: "var(--z-fg-primary)",
     fontFamily: "inherit",
     fontSize: "14px",
@@ -145,7 +147,7 @@ const Kind = styled("button", {
       "border-color 120ms ease, background 120ms ease, box-shadow 120ms ease",
     _motionReduce: { transition: "none" },
     _hover: {
-      borderColor: "var(--z-field-border-hover, var(--z-border-strong))",
+      background: "var(--z-card-bg-hover, var(--z-card-bg))",
     },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
@@ -153,8 +155,7 @@ const Kind = styled("button", {
     },
     "&[aria-checked=true]": {
       borderColor: "var(--z-accent)",
-      background:
-        "color-mix(in srgb, var(--z-accent) 6%, var(--z-field-bg, var(--z-bg-input)))",
+      background: "var(--z-field-bg, var(--z-bg-input))",
       boxShadow: "0 0 0 1px var(--z-accent)",
     },
   },

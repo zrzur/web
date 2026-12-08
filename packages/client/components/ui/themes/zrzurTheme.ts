@@ -759,10 +759,14 @@ export function createZrzurSemanticVariables(
     "--z-btn-primary-bg": "var(--z-accent-fill)",
     "--z-btn-primary-hover": "var(--z-accent-hover)",
     "--z-btn-lift": "none",
-    "--z-btn-surface-bg": "var(--z-slate-1)",
-    "--z-btn-surface-hover": "var(--z-slate-2)",
-    "--z-btn-surface-border":
-      "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+    // with "توت ليلي" every secondary button is the breath-lit button of
+    // design 6 (owner, 2026-12-08: "when I choose something, apply it to
+    // all the boxes"): chips, round row actions, upload buttons alike
+    "--z-btn-surface-bg": brandShell ? d.button : "var(--z-slate-1)",
+    "--z-btn-surface-hover": brandShell ? d.buttonHover : "var(--z-slate-2)",
+    "--z-btn-surface-border": brandShell
+      ? d.buttonLine
+      : "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
     "--z-btn-surface-lift": "none",
     // the tonal button (Edit, Change, Cancel): with "توت ليلي" its own
     // breath-lit fill so it belongs to the boxes; other themes the surface
@@ -1095,9 +1099,11 @@ export function createZrzurSemanticVariables(
       ? "linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0))"
       : "none",
     "--z-bg-modal": bgChat,
+    // no dark holes inside a box (owner, 2026-12-08): with "توت ليلي" the
+    // wells (picture slots, radio dots, tiles) are the field colour
     "--z-bg-input": dark
       ? brandShell
-        ? d.bgInput
+        ? d.field
         : `color-mix(in srgb, white 6%, ${bgChat})`
       : l.bgInput,
     "--z-fg-disabled": dark
