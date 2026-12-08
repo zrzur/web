@@ -4,7 +4,6 @@ import { useLingui } from "@lingui/solid/macro";
 import { css } from "styled-system/css";
 
 import { useClient } from "@revolt/client";
-import { lazy } from "@revolt/common/lib/lazyPart";
 import {
   cachedTeam,
   knownTag,
@@ -12,6 +11,7 @@ import {
   wornTagOf,
 } from "@revolt/client/teamTags";
 import { isHexColour, teamLimits, teamsAvailable } from "@revolt/client/teams";
+import { lazy } from "@revolt/common/lib/lazyPart";
 
 import { TeamBadge } from "./TeamBadge";
 

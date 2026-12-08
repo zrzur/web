@@ -388,7 +388,8 @@ const DropdownMenu = styled("div", {
       "& > *": { borderRadius: "var(--z-shape-row, 8px)" },
       "& [data-chosen]": {
         fontWeight: 600,
-        background: "var(--z-float-hover, color-mix(in srgb, var(--z-fg-primary) 8%, transparent))",
+        background:
+          "var(--z-float-hover, color-mix(in srgb, var(--z-fg-primary) 8%, transparent))",
       },
     },
   },

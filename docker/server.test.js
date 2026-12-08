@@ -81,15 +81,26 @@ test("an encoded slash dot-dot path does not borrow a long cache from /assets/",
   writeFileSync(join(root, "index.html"), "<!doctype html><title>x</title>");
   const port = await freePort();
   const server = spawn(process.execPath, [join(__dirname, "server.js"), root], {
-    env: { ...process.env, PORT: String(port), HOST: "127.0.0.1", VITE_API_URL: "http://127.0.0.1:9/" },
+    env: {
+      ...process.env,
+      PORT: String(port),
+      HOST: "127.0.0.1",
+      VITE_API_URL: "http://127.0.0.1:9/",
+    },
     stdio: ["ignore", "pipe", "pipe"],
   });
   try {
     await new Promise((done, fail) => {
-      server.stdout.on("data", (chunk) => String(chunk).includes("Serving") && done());
+      server.stdout.on(
+        "data",
+        (chunk) => String(chunk).includes("Serving") && done(),
+      );
       server.once("exit", (code) => fail(new Error(`server exited ${code}`)));
     });
-    for (const p of ["/assets/..%2findex.html", "/assets/0123456789ab/..%2f..%2findex.html"]) {
+    for (const p of [
+      "/assets/..%2findex.html",
+      "/assets/0123456789ab/..%2f..%2findex.html",
+    ]) {
       // a raw request: fetch() would tidy the dots away before sending
       const res = await rawGet(port, p);
       assert.equal(res.statusCode, 200, p);

@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { toneBanner, toneOfPixels } from "./avatarTone";
 
-const px = (...colours: [number, number, number, number][]) =>
-  colours.flat();
+const px = (...colours: [number, number, number, number][]) => colours.flat();
 
 describe("avatar tone", () => {
   it("takes the vivid colour and skips black, white and clear pixels", () => {

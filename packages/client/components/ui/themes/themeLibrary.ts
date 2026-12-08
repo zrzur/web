@@ -159,7 +159,8 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "obsidian-rose",
     name: "Obsidian Rose",
-    description: "Near-black stone with soft rose actions and warm gold highlights.",
+    description:
+      "Near-black stone with soft rose actions and warm gold highlights.",
     collection: "luxury",
     mode: "dark",
     rail: "#0B0A0D",
@@ -284,7 +285,8 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "midnight-purple",
     name: "Midnight Purple",
-    description: "Deep violet panels with lavender actions and pink highlights.",
+    description:
+      "Deep violet panels with lavender actions and pink highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#0E0A18",
@@ -316,7 +318,8 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "royal-navy",
     name: "Royal Navy",
-    description: "Dark navy panels with bright blue actions and gold highlights.",
+    description:
+      "Dark navy panels with bright blue actions and gold highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#070C1A",
@@ -380,7 +383,8 @@ export const THEME_LIBRARY: LibraryTheme[] = [
   {
     id: "nebula",
     name: "Nebula",
-    description: "Deep space indigo with orchid actions and icy blue highlights.",
+    description:
+      "Deep space indigo with orchid actions and icy blue highlights.",
     collection: "midnight",
     mode: "dark",
     rail: "#0C0B1D",

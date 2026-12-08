@@ -70,8 +70,20 @@ export function RolesArt() {
       style={{ display: "block", "max-width": "100%", height: "auto" }}
     >
       <defs>
-        <filter id="roles-art-shadow" x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.45" />
+        <filter
+          id="roles-art-shadow"
+          x="-30%"
+          y="-30%"
+          width="160%"
+          height="170%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="10"
+            stdDeviation="10"
+            flood-color="#000"
+            flood-opacity="0.45"
+          />
         </filter>
         <radialGradient id="roles-art-glow" cx="50%" cy="55%" r="50%">
           <stop offset="0%" stop-color="#7B61FF" stop-opacity="0.22" />
@@ -146,7 +158,12 @@ export function RolesArt() {
                             fill="rgb(255 255 255 / 0.06)"
                             stroke="rgb(255 255 255 / 0.12)"
                           />
-                          <circle cx={x + 8} cy={y + 7.5} r="3.5" fill={chip.dot} />
+                          <circle
+                            cx={x + 8}
+                            cy={y + 7.5}
+                            r="3.5"
+                            fill={chip.dot}
+                          />
                           <rect
                             x={x + 15}
                             y={y + 5.5}
@@ -168,7 +185,12 @@ export function RolesArt() {
       {/* the "add a role" plus beside the front card's chips */}
       <g transform="rotate(8 206 88)">
         <circle cx="262" cy="130" r="9" fill="var(--z-accent, #E0195F)" />
-        <path d="M262 125.5v9M257.5 130h9" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+        <path
+          d="M262 125.5v9M257.5 130h9"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
       </g>
     </svg>
   );

@@ -65,9 +65,9 @@ import {
   BotStopped,
 } from "@revolt/app/interface/channels/text/interactions/botStartParts";
 import { writeAccess } from "@revolt/app/interface/channels/threadAccess";
+import { SidePanel } from "../SidePanel";
 import { MessageComposition } from "./Composition";
 import { isLargeServer } from "./largeServer";
-import { SidePanel } from "../SidePanel";
 import { MemberSidebar } from "./MemberSidebar";
 
 import type { DetailsTab } from "./ChannelDetailsPhone";

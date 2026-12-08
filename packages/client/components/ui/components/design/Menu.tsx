@@ -42,7 +42,10 @@ const Item = styled("button", {
     fontFamily: "inherit",
     fontSize: "13px",
     cursor: "pointer",
-    _disabled: { opacity: "var(--z-disabled-opacity, 0.5)", cursor: "not-allowed" },
+    _disabled: {
+      opacity: "var(--z-disabled-opacity, 0.5)",
+      cursor: "not-allowed",
+    },
     borderRadius: "var(--z-shape-row, 8px)",
     _phone: { minHeight: "48px" },
 

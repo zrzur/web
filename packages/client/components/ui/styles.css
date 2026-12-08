@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--z-bg-frame, #0A0B12);
+  background: var(--z-bg-frame, #0a0b12);
   font-family: var(--fonts-primary);
 }
 
@@ -207,7 +207,7 @@ html[data-installed] {
     max(var(--z-root-safe-bottom), var(--keyboard-inset, 0px)) +
       var(--z-picker-dock, 0px)
   );
-  background: var(--z-bg-frame, #0A0B12);
+  background: var(--z-bg-frame, #0a0b12);
 }
 
 /* Phones: a page or panel that opens rises from the bottom edge (the

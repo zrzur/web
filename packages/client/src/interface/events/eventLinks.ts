@@ -125,13 +125,15 @@ export function reminderSpan(minutes: number, locale: string): string {
 
 /** Escape a text value of a calendar file (RFC 5545, 3.3.11) */
 function icsText(text: string) {
-  return text
-    .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\\;")
-    .replace(/,/g, "\\,")
-    // any line break, a lone carriage return too: a raw one would end the
-    // property and let the text add lines of its own to the file
-    .replace(/\r\n|\r|\n|\u2028|\u2029/g, "\\n");
+  return (
+    text
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      // any line break, a lone carriage return too: a raw one would end the
+      // property and let the text add lines of its own to the file
+      .replace(/\r\n|\r|\n|\u2028|\u2029/g, "\\n")
+  );
 }
 
 /** Lines of a calendar file are at most 75 bytes; longer ones are folded */
