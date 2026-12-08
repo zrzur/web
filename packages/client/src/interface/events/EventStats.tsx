@@ -81,7 +81,7 @@ export function EventStats(props: {
               control={number(answered(), "event-stats-answered")}
             />
             <SettingsRow
-              icon={<Icon name="check" size={20} />}
+              icon={<Icon name="hand-waving" size={20} />}
               title={<Trans context="event answer">Going</Trans>}
               control={number(now().counts.going)}
             />

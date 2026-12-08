@@ -271,4 +271,37 @@ describe("the calendar of events", () => {
     );
     expect(document.querySelector("[data-testid=app-loading]")).toBeNull();
   });
+
+  it("puts tournaments among the events of their day by time", async () => {
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <EventCalendar
+            load={(from, to) => fake.serverEvents.fetchRange(SV, from, to)}
+            extras={() => [
+              {
+                id: "T1",
+                starts_at: on(today, 12),
+                title: "Cup",
+                href: "/t/T1",
+              },
+            ]}
+            day={() => <ul />}
+          />
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    await vi.waitFor(() =>
+      expect(
+        cell(today).querySelectorAll("[data-testid=calendar-event]").length,
+      ).toBe(2),
+    );
+    const order = [
+      ...cell(today).querySelectorAll(
+        "[data-testid=calendar-event] > span, [data-testid=calendar-extra] > span",
+      ),
+    ].map((node) => node.textContent);
+    expect(order).toEqual(["Event B", "Cup", "Event A"]);
+  });
 });

@@ -313,6 +313,23 @@ function ComponentView(props: {
   const apply = useApply();
   const { openModal } = modals;
   const { t } = useLingui();
+  /** What a ticket button of the server does, in the reader's language */
+  const ticketWord = (customId?: string) => {
+    switch (customId) {
+      case "zt:close":
+        return t`Close ticket`;
+      case "zt:claim":
+        return t`Take ticket`;
+      case "zt:transcript":
+        return t`Save the conversation`;
+      case "zt:remind":
+        return t`Remind the member`;
+      case "zt:reopen":
+        return t`Reopen ticket`;
+      case "zt:delete":
+        return t`Delete ticket`;
+    }
+  };
   // none outside the app (a preview drawn on its own)
   const snackbar = useContext(SnackbarContext);
   // drawn outside the app's router (a preview), our links open as links
@@ -437,62 +454,67 @@ function ComponentView(props: {
     <>
       <Switch>
         <Match when={props.component.type === "Button" && props.component}>
-          {(button) => (
-            <Switch>
-              <Match when={button().style === "Link" && button().url}>
-                {(url) => (
-                  <LinkButton
-                    href={safeUrl(url())}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-disabled={button().disabled}
-                    onClick={(event) =>
-                      // an editor's preview goes nowhere
-                      props.preview
-                        ? event.preventDefault()
-                        : warnBeforeLeaving(event, url())
+          {(button) => {
+            const label = () =>
+              // a panel's default word, in the reader's language
+              props.native &&
+              button().label === "Apply" &&
+              isApplicationAction(button().custom_id ?? "")
+                ? t({
+                    message: "Apply",
+                    context: "server applications",
+                  })
+                : (button().label ??
+                  // the server's own ticket cards carry only emoji:
+                  // the app names each action in the reader's language
+                  (props.native ? ticketWord(button().custom_id) : undefined));
+            return (
+              <Switch>
+                <Match when={button().style === "Link" && button().url}>
+                  {(url) => (
+                    <LinkButton
+                      href={safeUrl(url())}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-disabled={button().disabled}
+                      onClick={(event) =>
+                        // an editor's preview goes nowhere
+                        props.preview
+                          ? event.preventDefault()
+                          : warnBeforeLeaving(event, url())
+                      }
+                    >
+                      <ButtonContent
+                        emoji={button().emoji}
+                        label={button().label}
+                      />
+                      <Icon name="arrow-square-out" size={16} />
+                    </LinkButton>
+                  )}
+                </Match>
+                <Match when={button().style !== "Link"}>
+                  <ActionButton
+                    type="button"
+                    tone={button().style as Exclude<ButtonStyle, "Link">}
+                    disabled={button().disabled || busy() || !allowed()}
+                    aria-busy={busy()}
+                    title={notForYou()}
+                    data-restricted={allowed() ? undefined : ""}
+                    // emoji-only buttons are square, so game boards line up
+                    data-square={
+                      !label()?.replace(/[\s\u200b]/g, "") || undefined
                     }
+                    onClick={() => use()}
                   >
-                    <ButtonContent
-                      emoji={button().emoji}
-                      label={button().label}
-                    />
-                    <Icon name="arrow-square-out" size={16} />
-                  </LinkButton>
-                )}
-              </Match>
-              <Match when={button().style !== "Link"}>
-                <ActionButton
-                  type="button"
-                  tone={button().style as Exclude<ButtonStyle, "Link">}
-                  disabled={button().disabled || busy() || !allowed()}
-                  aria-busy={busy()}
-                  title={notForYou()}
-                  data-restricted={allowed() ? undefined : ""}
-                  // emoji-only buttons are square, so game boards line up
-                  data-square={
-                    !button().label?.replace(/[\s\u200b]/g, "") || undefined
-                  }
-                  onClick={() => use()}
-                >
-                  <ButtonContent
-                    emoji={button().emoji}
-                    label={
-                      // a panel's default word, in the reader's language
-                      props.native &&
-                      button().label === "Apply" &&
-                      isApplicationAction(button().custom_id ?? "")
-                        ? t({ message: "Apply", context: "server applications" })
-                        : button().label
-                    }
-                  />
-                  <Show when={busy()}>
-                    <Spinner aria-hidden="true" data-spinner />
-                  </Show>
-                </ActionButton>
-              </Match>
-            </Switch>
-          )}
+                    <ButtonContent emoji={button().emoji} label={label()} />
+                    <Show when={busy()}>
+                      <Spinner aria-hidden="true" data-spinner />
+                    </Show>
+                  </ActionButton>
+                </Match>
+              </Switch>
+            );
+          }}
         </Match>
         <Match when={isSelect(props.component)}>
           <SelectMenu

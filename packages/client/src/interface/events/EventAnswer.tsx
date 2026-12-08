@@ -146,7 +146,7 @@ export function EventAnswer(props: {
           data-testid="event-answer-going"
         >
           <Show when={seated()}>
-            <Icon name="check" size={16} />
+            <Icon name="ticket" size={16} />
           </Show>
           <Switch fallback={<Trans context="event answer">Going</Trans>}>
             <Match when={waiting()}>

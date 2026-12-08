@@ -265,6 +265,19 @@ export function EventCalendar(props: {
                 {(day) => {
                   const key = dayKey(day);
                   const list = () => byDay().get(key) ?? [];
+                  const cellItems = () =>
+                    [
+                      ...list().map((event) => ({
+                        at: Date.parse(event.starts_at),
+                        event,
+                        extra: undefined,
+                      })),
+                      ...extrasOn(key).map((extra) => ({
+                        at: Date.parse(extra.starts_at),
+                        event: undefined,
+                        extra,
+                      })),
+                    ].sort((x, y) => x.at - y.at);
                   const outside = () =>
                     view() === "month" &&
                     day.getMonth() !== anchor().getMonth();
@@ -307,79 +320,85 @@ export function EventCalendar(props: {
                         </Marks>
                       </DayButton>
                       <Chips>
+                        {/* events and tournaments together, by time */}
                         <For
                           each={
                             view() === "week"
-                              ? list()
-                              : list().slice(0, CELL_EVENTS)
+                              ? cellItems()
+                              : cellItems().slice(0, CELL_EVENTS)
                           }
                         >
-                          {(event) => (
-                            <Chip
-                              href={eventPath(event.server, event._id)}
-                              onClick={(click) => {
-                                // a modified click opens a new tab, as links do
-                                if (
-                                  click.button !== 0 ||
-                                  click.metaKey ||
-                                  click.ctrlKey ||
-                                  click.shiftKey ||
-                                  click.altKey
-                                )
-                                  return;
-                                click.preventDefault();
-                                navigate(eventPath(event.server, event._id));
-                              }}
-                              data-live={event.status === "Active" || undefined}
-                              data-mine={mine(event) || undefined}
-                              data-off={
-                                event.status === "Cancelled" || undefined
-                              }
-                              data-testid="calendar-event"
+                          {(item) => (
+                            <Show
+                              when={item.event}
+                              fallback={(() => {
+                                const extra = item.extra!;
+                                return (
+                                  <Chip
+                                    href={extra.href}
+                                    onClick={(click) => open(click, extra.href)}
+                                    data-mine
+                                    data-kind="tournament"
+                                    data-testid="calendar-extra"
+                                  >
+                                    <time datetime={extra.starts_at}>
+                                      <Icon name="trophy" size={11} />
+                                      {time(extra)}
+                                    </time>
+                                    <span dir="auto">{extra.title}</span>
+                                  </Chip>
+                                );
+                              })()}
                             >
-                              <time datetime={event.starts_at}>
-                                <Show when={event.status === "Active"}>
-                                  <LiveMark aria-hidden="true" />
-                                </Show>
-                                {time(event)}
-                              </time>
-                              <span dir="auto">{event.title}</span>
-                            </Chip>
-                          )}
-                        </For>
-                        <For
-                          each={
-                            view() === "week"
-                              ? extrasOn(key)
-                              : extrasOn(key).slice(
-                                  0,
-                                  Math.max(0, CELL_EVENTS - list().length),
-                                )
-                          }
-                        >
-                          {(extra) => (
-                            <Chip
-                              href={extra.href}
-                              onClick={(click) => open(click, extra.href)}
-                              data-mine
-                              data-kind="tournament"
-                              data-testid="calendar-extra"
-                            >
-                              <time datetime={extra.starts_at}>
-                                <Icon name="trophy" size={11} />
-                                {time(extra)}
-                              </time>
-                              <span dir="auto">{extra.title}</span>
-                            </Chip>
+                              {(event) => (
+                                <Chip
+                                  href={eventPath(event().server, event()._id)}
+                                  onClick={(click) => {
+                                    // a modified click opens a new tab, as links do
+                                    if (
+                                      click.button !== 0 ||
+                                      click.metaKey ||
+                                      click.ctrlKey ||
+                                      click.shiftKey ||
+                                      click.altKey
+                                    )
+                                      return;
+                                    click.preventDefault();
+                                    navigate(
+                                      eventPath(event().server, event()._id),
+                                    );
+                                  }}
+                                  data-live={
+                                    event().status === "Active" || undefined
+                                  }
+                                  data-mine={mine(event()) || undefined}
+                                  data-off={
+                                    event().status === "Cancelled" || undefined
+                                  }
+                                  data-testid="calendar-event"
+                                >
+                                  <time datetime={event().starts_at}>
+                                    <Show when={event().status === "Active"}>
+                                      <LiveMark aria-hidden="true" />
+                                    </Show>
+                                    {time(event())}
+                                  </time>
+                                  <span dir="auto">{event().title}</span>
+                                </Chip>
+                              )}
+                            </Show>
                           )}
                         </For>
                         <Show
                           when={
-                            view() === "month" && list().length > CELL_EVENTS
+                            view() === "month" &&
+                            cellItems().length > CELL_EVENTS
                           }
                         >
                           <More type="button" onClick={() => setChosen(key)}>
-                            <Trans>{list().length - CELL_EVENTS} more</Trans>
+                            <Trans>
+                              {cellItems().length - CELL_EVENTS} more
+                            </Trans>
                           </More>
                         </Show>
                       </Chips>
@@ -478,7 +497,8 @@ const ExtraList = styled("div", {
       width: "36px",
       height: "36px",
       borderRadius: "10px",
-      background: "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
       "--z-icon-color": "var(--z-premium, var(--z-accent))",
     },
     "& [data-text]": {

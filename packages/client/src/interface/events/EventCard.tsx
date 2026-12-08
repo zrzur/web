@@ -122,7 +122,7 @@ export function OwnAnswerMark(props: { event: API.ServerEvent }) {
       </Match>
       <Match when={mine()?.answer === "Going"}>
         <Stamp data-tone="good" data-testid="event-own-answer">
-          <Icon name="check" size={16} />
+          <Icon name={limited() ? "ticket" : "hand-waving"} size={16} />
           {limited() ? (
             <Trans>You have a seat</Trans>
           ) : (
