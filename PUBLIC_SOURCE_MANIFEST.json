@@ -1612,8 +1612,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/Overview.tsx",
-      "sha256": "40fb280d7208dee3a3545fe58b57a66ad55123419fa52780a8b477ea03687e1e",
-      "bytes": 8871,
+      "sha256": "638c923dbfcd70a4d14dd0b944287cd34cb6697c2b5ec4f04b6c3df03552de75",
+      "bytes": 10139,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1948,8 +1948,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/layout.tsx",
-      "sha256": "3d36f6999d527b8fa901931d52e775b64e8d21fefac4cb52986a877d686dac73",
-      "bytes": 4457,
+      "sha256": "71c4d07d88dec817845d83e3733774ab7cc2e7eb74d67a868f8c08ccc2294233",
+      "bytes": 4622,
       "category": "product-source-or-build-manifest"
     },
     {
