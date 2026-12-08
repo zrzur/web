@@ -455,10 +455,16 @@ export function TeamForm(props: { teamId?: string }) {
                     }
                     data-testid="team-field-server"
                   >
-                    <Show when={!draft().server}>
-                      <MenuItem value="">{t`Choose a server`}</MenuItem>
-                    </Show>
-                    <For each={servers()}>
+
+                    {/* the select reads its items as elements: no <Show> here */}
+                    <For
+                      each={[
+                        ...(draft().server
+                          ? []
+                          : [{ id: "", name: t`Choose a server` }]),
+                        ...servers(),
+                      ]}
+                    >
                       {(server) => (
                         <MenuItem value={server.id}>{server.name}</MenuItem>
                       )}
