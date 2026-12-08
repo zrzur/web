@@ -7600,8 +7600,8 @@
     },
     {
       "path": "packages/client/components/ui/components/design/EmptyState.tsx",
-      "sha256": "185cb8e37e05aef17a8d8427531c51af6e6736e23294fdf67f11751e8c79595f",
-      "bytes": 2569,
+      "sha256": "0a9355ee6de98373785b2ad69d51d4b1c0d2c0aa8329fe736cd73e2adbaad166",
+      "bytes": 2682,
       "category": "product-source-or-build-manifest"
     },
     {
