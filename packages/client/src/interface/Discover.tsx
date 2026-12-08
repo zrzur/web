@@ -1502,6 +1502,20 @@ const Base = styled("main", {
     minHeight: 0,
     color: "var(--z-fg-primary)",
     background: "var(--dz-page)",
+    // Discover's own steps on its near-black page (owner, 2026-12-08: the
+    // box and button colours were too light here): cards, filters and
+    // buttons one quiet step above the page, a hairline round them
+    "--z-card-bg": "linear-gradient(180deg, #151623, #12131E)",
+    "--z-card-bg-hover": "linear-gradient(180deg, #191A29, #151623)",
+    "--z-card-border": "rgb(160 170 255 / 0.08)",
+    "--z-btn-tonal-bg": "#141522",
+    "--z-btn-tonal-hover": "#1A1B2B",
+    "--z-btn-tonal-border": "rgb(160 170 255 / 0.10)",
+    // a button on a card stays one step above the card
+    "& article": {
+      "--z-btn-tonal-bg": "#1D1F31",
+      "--z-btn-tonal-hover": "#24263A",
+    },
     "& ::selection": {
       background: "color-mix(in srgb, var(--z-accent) 35%, transparent)",
     },
