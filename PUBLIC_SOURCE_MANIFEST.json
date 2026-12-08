@@ -682,8 +682,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Message.tsx",
-      "sha256": "bf08ee15fde781df3ef298a64e8adb76bd4c6d393c6143ef4008e3ffec881664",
-      "bytes": 21674,
+      "sha256": "c0448b877ccfb62bcc11480a93e2cd0a86b49e537eba14889d6e31bbe64e1e34",
+      "bytes": 22415,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40510,8 +40510,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/ChampionTile.tsx",
-      "sha256": "5f08fad540d38760a026c8b5dd542799ca2ce45e8299e895e7ccaed00a1c425f",
-      "bytes": 8557,
+      "sha256": "901d52bfd1f9f72bc3b4a5e88ed881e09fdcdbd6085b7a986a4642237b3f228f",
+      "bytes": 8672,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40582,8 +40582,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/MatchView.tsx",
-      "sha256": "4938396abf244aa2eca6ddad0a85b85477644547880727c3e86bcf22d65049d5",
-      "bytes": 39801,
+      "sha256": "4eb27b658f3342662101cedcf742c4bd8c1aa2fc8d1ffda00dee3c306595c769",
+      "bytes": 42405,
       "category": "product-source-or-build-manifest"
     },
     {
