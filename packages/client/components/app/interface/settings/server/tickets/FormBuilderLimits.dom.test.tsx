@@ -11,10 +11,14 @@ vi.mock("@revolt/ui", () => ({
     <button data-testid={props["data-testid"]}>{props.children}</button>
   ),
   FloatingSelect: (props: any) => (
-    <select aria-label={props["aria-label"]}>{props.children}</select>
+    <div role="listbox" aria-label={props["aria-label"]}>
+      {props.children}
+    </div>
   ),
   MenuItem: (props: any) => (
-    <option value={props.value}>{props.children}</option>
+    <div role="option" data-value={props.value}>
+      {props.children}
+    </div>
   ),
   TextField: (props: any) => (
     <input

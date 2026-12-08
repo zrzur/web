@@ -88,10 +88,12 @@ vi.mock("@revolt/ui", () => ({
     );
   },
   FloatingSelect: (props: { children?: JSX.Element }) => (
-    <select>{props.children}</select>
+    <div role="listbox">{props.children}</div>
   ),
   MenuItem: (props: { children?: JSX.Element; value: string }) => (
-    <option value={props.value}>{props.children}</option>
+    <div role="option" data-value={props.value}>
+      {props.children}
+    </div>
   ),
 }));
 vi.mock("@revolt/i18n/errors", () => ({

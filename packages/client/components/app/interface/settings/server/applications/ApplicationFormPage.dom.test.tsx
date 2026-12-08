@@ -38,16 +38,19 @@ vi.mock("@revolt/ui", () => ({
     />
   ),
   FloatingSelect: (props: any) => (
-    <select
-      data-testid="panel-channel"
-      value={props.value}
-      onChange={(e) => props.onChange?.(e)}
-    >
+    <div role="listbox">
+      <input
+        data-testid="panel-channel"
+        value={props.value}
+        onChange={(e) => props.onChange?.(e)}
+      />
       {props.children}
-    </select>
+    </div>
   ),
   MenuItem: (props: any) => (
-    <option value={props.value}>{props.children}</option>
+    <div role="option" data-value={props.value}>
+      {props.children}
+    </div>
   ),
   SettingsNote: (props: any) => <p>{props.children}</p>,
   SettingsRow: (props: any) => (
@@ -243,7 +246,7 @@ describe("a saved form, opened again", () => {
   it("can post its panel", async () => {
     setForms([savedForm()]);
     open("F1");
-    const select = q("panel-channel") as HTMLSelectElement;
+    const select = q("panel-channel") as HTMLInputElement;
     select.value = "C1";
     select.dispatchEvent(new Event("change", { bubbles: true }));
     const post = q("application-post-panel") as HTMLButtonElement;

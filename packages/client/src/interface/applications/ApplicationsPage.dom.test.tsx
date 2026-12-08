@@ -48,9 +48,9 @@ vi.mock("@revolt/ui", () => ({
   EmptyState: (props: any) => (
     <div data-testid="applications-empty">{props.title}</div>
   ),
-  FloatingSelect: () => <select />,
+  FloatingSelect: () => <div role="listbox" />,
   Header: (props: any) => <header>{props.children}</header>,
-  MenuItem: () => <option />,
+  MenuItem: () => <div role="option" />,
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <i /> }));
 vi.mock("../common/CommonHeader", () => ({

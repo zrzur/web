@@ -71,6 +71,7 @@ vi.mock("@revolt/ui", () => ({
     onChange: (value: string) => void;
   }) => (
     <div role="radiogroup">
+      {/* eslint-disable-next-line solid/prefer-for -- a fixed test double */}
       {props.options.map((option) => (
         <button
           type="button"
@@ -87,19 +88,20 @@ vi.mock("@revolt/ui", () => ({
   FloatingSelect: (props: {
     children?: JSX.Element;
     value?: string;
-    onChange?: (event: { currentTarget: HTMLSelectElement }) => void;
     "data-testid"?: string;
   }) => (
-    <select
+    <div
+      role="listbox"
       data-testid={props["data-testid"]}
-      value={props.value}
-      onChange={(event) => props.onChange?.(event)}
+      data-value={props.value}
     >
       {props.children}
-    </select>
+    </div>
   ),
   MenuItem: (props: { children?: JSX.Element; value: string }) => (
-    <option value={props.value}>{props.children}</option>
+    <div role="option" data-value={props.value}>
+      {props.children}
+    </div>
   ),
 }));
 vi.mock("@revolt/ui/components/design", () => ({ ColourWell: () => <i /> }));
@@ -189,8 +191,9 @@ describe("a team's crest and home", () => {
       "true",
     );
     // the servers, by name, after the empty choice
-    const select = byTest("team-field-server") as HTMLSelectElement;
-    expect([...select.options].map((option) => option.value)).toEqual([
+    const select = byTest("team-field-server")!;
+    const options = select.querySelectorAll<HTMLElement>('[role="option"]');
+    expect([...options].map((option) => option.dataset.value)).toEqual([
       "",
       "S1",
       "S2",

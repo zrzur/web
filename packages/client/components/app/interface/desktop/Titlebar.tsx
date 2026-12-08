@@ -5,7 +5,6 @@ import {
   createEffect,
   createMemo,
   createSignal,
-  lazy,
   onCleanup,
 } from "solid-js";
 
@@ -15,6 +14,7 @@ import { styled } from "styled-system/jsx";
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
+import { lazy } from "@revolt/common/lib/lazyPart";
 import { useLocation, useSmartParams } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
 import { Icon, IconName } from "@revolt/ui/icons/Icon";
