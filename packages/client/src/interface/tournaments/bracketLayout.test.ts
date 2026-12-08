@@ -7,6 +7,7 @@ import {
   feeds,
   layoutTree,
   partKey,
+  roadOf,
   roundName,
   roundsOf,
   sections,
@@ -197,5 +198,50 @@ describe("currentMatchOf", () => {
     ];
     expect(currentMatchOf(list, "p")?._id).toBe("now");
     expect(currentMatchOf(list, "nobody")).toBeUndefined();
+  });
+});
+
+describe("the road to the final", () => {
+  it("splits each round in halves, top half on one side", () => {
+    const road = roadOf(single(16).flat())!;
+    expect(road.final._id).toBe("r4p0");
+    expect(road.left.map((c) => c.map((m) => m._id))).toEqual([
+      ["r1p0", "r1p1", "r1p2", "r1p3"],
+      ["r2p0", "r2p1"],
+      ["r3p0"],
+    ]);
+    expect(road.right.map((c) => c.map((m) => m._id))).toEqual([
+      ["r1p4", "r1p5", "r1p6", "r1p7"],
+      ["r2p2", "r2p3"],
+      ["r3p1"],
+    ]);
+  });
+
+  it("is a final and its two semi-finals for four players", () => {
+    const road = roadOf(single(4).flat())!;
+    expect(road.left).toHaveLength(1);
+    expect(road.left[0][0]._id).toBe("r1p0");
+    expect(road.right[0][0]._id).toBe("r1p1");
+  });
+
+  it("draws the knockout of groups → knockout, not the groups", () => {
+    const groups = [
+      match({ round: 1, position: 0, bracket: { Group: 0 } as RawBracket }),
+      match({ round: 1, position: 0, bracket: { Group: 1 } as RawBracket }),
+    ];
+    expect(roadOf([...groups, ...single(8).flat()])?.final._id).toBe("r3p0");
+  });
+
+  it("has none for a league, a losers' bracket or a lone final", () => {
+    expect(
+      roadOf([match({ round: 1, position: 0, bracket: "League" })]),
+    ).toBeUndefined();
+    expect(
+      roadOf([
+        ...single(4).flat(),
+        match({ round: 1, position: 0, bracket: "Losers" }),
+      ]),
+    ).toBeUndefined();
+    expect(roadOf(single(2).flat())).toBeUndefined();
   });
 });

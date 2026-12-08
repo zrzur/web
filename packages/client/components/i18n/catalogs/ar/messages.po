@@ -47513,3 +47513,216 @@ msgstr "الريش غير معروض للبيع بعد. وحتى ذلك الحي
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for this server couldn't be loaded."
 msgstr "تعذّر تحميل ريش هذا السيرفر."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Blade"
+msgstr "نصل"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Royal"
+msgstr "ملكي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Winged"
+msgstr "مجنّح"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Roundel"
+msgstr "حلقة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Star"
+msgstr "نجمة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Chevron"
+msgstr "شارة رتبة"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Crimson"
+msgstr "قرمزي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold metal"
+msgstr "ذهب معدني"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Silver"
+msgstr "فضي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Bronze"
+msgstr "برونزي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Obsidian"
+msgstr "سبج أسود"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest colour"
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Wolf"
+msgstr "ذئب"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Eagle"
+msgstr "نسر"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lion"
+msgstr "أسد"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Dragon"
+msgstr "تنين"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Tiger"
+msgstr "نمر"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Shark"
+msgstr "قرش"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bull"
+msgstr "ثور"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Panther"
+msgstr "فهد أسود"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Fox"
+msgstr "ثعلب"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bear"
+msgstr "دب"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viper"
+msgstr "أفعى"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Raven"
+msgstr "غراب"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Phoenix"
+msgstr "عنقاء"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Spartan"
+msgstr "إسبارطي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Knight"
+msgstr "فارس"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viking"
+msgstr "فايكنغ"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Samurai"
+msgstr "ساموراي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Ninja"
+msgstr "نينجا"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Reaper"
+msgstr "حاصد الأرواح"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyborg"
+msgstr "سايبورغ"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Astronaut"
+msgstr "رائد فضاء"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Oni"
+msgstr "أوني"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Demon"
+msgstr "شيطان"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Golem"
+msgstr "غولم"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyclops"
+msgstr "عملاق بعين واحدة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Beasts"
+msgstr "وحوش"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Warriors"
+msgstr "محاربون"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Mythic"
+msgstr "أساطير"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Classic"
+msgstr "كلاسيكي"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Road to the final"
+msgstr "الطريق إلى النهائي"
+
+#: src/interface/tournaments/RoadToFinal.tsx
+msgid "Who lifts it?"
+msgstr "من سيرفع الكأس؟"

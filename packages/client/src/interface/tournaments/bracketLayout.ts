@@ -282,3 +282,39 @@ export function roundName(column: number, columns: number): RoundName {
   if (fromEnd === 2) return { kind: "quarter" };
   return { kind: "round", number: column + 1 };
 }
+
+/** A knockout drawn from both sides towards the final in the middle */
+export type Road = {
+  /** Columns from the first round inwards: the top half of each round */
+  left: Match[][];
+  /** The same columns for the bottom half, drawn mirrored on the other side */
+  right: Match[][];
+  final: Match;
+};
+
+/**
+ * The road to the final of a knockout (single elimination, or the
+ * knockout of groups → knockout): each round before the final split in
+ * halves, top half on one side, bottom half on the other. Undefined when
+ * there is no such knockout to draw (leagues, groups still playing, a
+ * losers' bracket, or rounds that do not halve).
+ */
+export function roadOf(matches: Match[]): Road | undefined {
+  const parts = sections(matches);
+  if (parts.some((part) => part.part.kind === "Losers")) return undefined;
+  const winners = parts.find((part) => part.part.kind === "Winners");
+  if (!winners || winners.rounds.length < 2) return undefined;
+  const rounds = winners.rounds;
+  const last = rounds[rounds.length - 1];
+  if (last.length !== 1) return undefined;
+  for (let index = 0; index < rounds.length - 1; index++) {
+    const count = rounds[index].length;
+    if (count % 2 || count !== rounds[index + 1].length * 2) return undefined;
+  }
+  const before = rounds.slice(0, -1);
+  return {
+    left: before.map((round) => round.slice(0, round.length / 2)),
+    right: before.map((round) => round.slice(round.length / 2)),
+    final: last[0],
+  };
+}

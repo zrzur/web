@@ -45674,3 +45674,216 @@ msgstr "Перья пока не продаются. До тех пор тике
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for this server couldn't be loaded."
 msgstr "Не удалось загрузить Перья этого сервера."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Blade"
+msgstr "Клинок"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Royal"
+msgstr "Королевский"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Winged"
+msgstr "Крылатый"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Roundel"
+msgstr "Кольцо"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Star"
+msgstr "Звезда"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Chevron"
+msgstr "Шеврон"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Crimson"
+msgstr "Багровый"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold metal"
+msgstr "Золотой металл"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Silver"
+msgstr "Серебро"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Bronze"
+msgstr "Бронза"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Obsidian"
+msgstr "Обсидиан"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest colour"
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Wolf"
+msgstr "Волк"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Eagle"
+msgstr "Орёл"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lion"
+msgstr "Лев"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Dragon"
+msgstr "Дракон"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Tiger"
+msgstr "Тигр"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Shark"
+msgstr "Акула"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bull"
+msgstr "Бык"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Panther"
+msgstr "Пантера"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Fox"
+msgstr "Лиса"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bear"
+msgstr "Медведь"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viper"
+msgstr "Гадюка"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Raven"
+msgstr "Ворон"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Phoenix"
+msgstr "Феникс"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Spartan"
+msgstr "Спартанец"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Knight"
+msgstr "Рыцарь"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viking"
+msgstr "Викинг"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Samurai"
+msgstr "Самурай"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Ninja"
+msgstr "Ниндзя"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Reaper"
+msgstr "Жнец"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyborg"
+msgstr "Киборг"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Astronaut"
+msgstr "Космонавт"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Oni"
+msgstr "Они"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Demon"
+msgstr "Демон"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Golem"
+msgstr "Голем"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyclops"
+msgstr "Циклоп"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Beasts"
+msgstr "Звери"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Warriors"
+msgstr "Воины"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Mythic"
+msgstr "Мифы"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Classic"
+msgstr "Классика"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Road to the final"
+msgstr "Путь к финалу"
+
+#: src/interface/tournaments/RoadToFinal.tsx
+msgid "Who lifts it?"
+msgstr "Кто поднимет кубок?"

@@ -45674,3 +45674,216 @@ msgstr "Las Plumas aún no están a la venta. Hasta entonces, los tickets, las s
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Wings for this server couldn't be loaded."
 msgstr "No se pudieron cargar las Plumas de este servidor."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Blade"
+msgstr "Hoja"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Royal"
+msgstr "Real"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Winged"
+msgstr "Alado"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Roundel"
+msgstr "Escarapela"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Star"
+msgstr "Estrella"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Chevron"
+msgstr "Galón"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Crimson"
+msgstr "Carmesí"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold metal"
+msgstr "Oro metálico"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Silver"
+msgstr "Plata"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Bronze"
+msgstr "Bronce"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Obsidian"
+msgstr "Obsidiana"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest colour"
+msgid "Automatic"
+msgstr "Automático"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Wolf"
+msgstr "Lobo"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Eagle"
+msgstr "Águila"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lion"
+msgstr "León"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Dragon"
+msgstr "Dragón"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Tiger"
+msgstr "Tigre"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Shark"
+msgstr "Tiburón"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bull"
+msgstr "Toro"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Panther"
+msgstr "Pantera"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Fox"
+msgstr "Zorro"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bear"
+msgstr "Oso"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viper"
+msgstr "Víbora"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Raven"
+msgstr "Cuervo"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Phoenix"
+msgstr "Fénix"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Spartan"
+msgstr "Espartano"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Knight"
+msgstr "Caballero"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viking"
+msgstr "Vikingo"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Samurai"
+msgstr "Samurái"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Ninja"
+msgstr "Ninja"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Reaper"
+msgstr "Parca"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyborg"
+msgstr "Cíborg"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Astronaut"
+msgstr "Astronauta"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Oni"
+msgstr "Oni"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Demon"
+msgstr "Demonio"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Golem"
+msgstr "Gólem"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Cyclops"
+msgstr "Cíclope"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Beasts"
+msgstr "Bestias"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Warriors"
+msgstr "Guerreros"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Mythic"
+msgstr "Mítico"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Classic"
+msgstr "Clásico"
+
+#: src/interface/tournaments/TournamentDetail.tsx
+msgid "Road to the final"
+msgstr "Camino a la final"
+
+#: src/interface/tournaments/RoadToFinal.tsx
+msgid "Who lifts it?"
+msgstr "¿Quién la levantará?"

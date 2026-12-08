@@ -23,7 +23,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ArchivedNote, ArchivedStandings } from "./Archived";
 import { Bracket } from "./Bracket";
-import { currentMatchOf } from "./bracketLayout";
+import { currentMatchOf, roadOf } from "./bracketLayout";
 import { ChampionTile, finalOf } from "./ChampionTile";
 import { CommentaryBadge } from "./Commentary";
 import { EntryAction, EntryPanel } from "./EntryPanel";
@@ -50,6 +50,7 @@ import {
   TournamentError,
   moveWithArrows,
 } from "./parts";
+import { RoadToFinal } from "./RoadToFinal";
 import {
   type LogEntry,
   type Participant,
@@ -73,6 +74,7 @@ import {
 } from "./tournamentRules";
 
 type Tab =
+  | "road"
   | "bracket"
   | "matches"
   | "participants"
@@ -160,6 +162,7 @@ export function TournamentDetail(props: {
         if (
           value &&
           [
+            "road",
             "bracket",
             "matches",
             "participants",
@@ -270,6 +273,9 @@ export function TournamentDetail(props: {
           ...(organiser() ? [{ id: "manage" as Tab, label: t`Manage` }] : []),
         ]
       : [
+          ...(roadOf(matches())
+            ? [{ id: "road" as Tab, label: t`Road to the final` }]
+            : []),
           { id: "bracket", label: t`Bracket` },
           { id: "matches", label: t`Matches` },
           { id: "participants", label: t`Participants` },
@@ -321,7 +327,13 @@ export function TournamentDetail(props: {
           </h1>
         </Title>
       </Header>
-      <Body data-wide={tab() === "bracket" && !props.matchId ? "" : undefined}>
+      <Body
+        data-wide={
+          (tab() === "bracket" || tab() === "road") && !props.matchId
+            ? ""
+            : undefined
+        }
+      >
         <Switch>
           <Match when={data.deleted()}>
             <Problem role="alert" data-testid="tournament-gone">
@@ -753,6 +765,16 @@ export function TournamentDetail(props: {
                     </Match>
                     <Match when={archived() && tab() !== "manage"}>
                       {null}
+                    </Match>
+                    <Match when={tab() === "road"}>
+                      <RoadToFinal
+                        tournament={value()}
+                        matches={matches()}
+                        name={name}
+                        mine={entry()?._id}
+                        hrefOf={(match) => `${base()}/matches/${match._id}`}
+                        onOpen={openMatch}
+                      />
                     </Match>
                     <Match when={tab() === "bracket"}>
                       <Show
