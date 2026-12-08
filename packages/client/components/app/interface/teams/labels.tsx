@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/solid/macro";
 
+import { useRegionName } from "@revolt/app/interface/regionNames";
+
 import type {
   TeamBadgeName,
   TeamDraftProblem,
-  TeamRegion,
   TeamRequestStatus,
   TeamRole,
 } from "@revolt/client/teams";
@@ -22,16 +23,7 @@ export function useTeamLabels() {
       Member: t({ message: "Member", context: "team role" }),
     })[value as TeamRole] ?? value;
 
-  const region = (value?: TeamRegion | string) =>
-    value
-      ? ({
-          All: t({ message: "All regions", context: "team region" }),
-          Gulf: t({ message: "Gulf", context: "team region" }),
-          Levant: t({ message: "Levant", context: "team region" }),
-          Egypt: t({ message: "Egypt", context: "team region" }),
-          Maghreb: t({ message: "Maghreb", context: "team region" }),
-        }[value as TeamRegion] ?? value)
-      : "";
+  const region = useRegionName();
 
   const requestStatus = (value: TeamRequestStatus) =>
     ({

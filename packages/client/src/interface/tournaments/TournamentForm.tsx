@@ -15,6 +15,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { regionChoices } from "@revolt/client/regions";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
@@ -67,7 +68,6 @@ import {
   type TournamentFormat,
   BEST_OF,
   FORMATS,
-  REGIONS,
   canManageTournaments,
   fileUrl,
   tournamentApi,
@@ -901,7 +901,7 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                           )
                         }
                       >
-                        <For each={REGIONS}>
+                        <For each={regionChoices(draft().region)}>
                           {(region) => (
                             <MenuItem value={String(region)}>
                               {labels.region(region)}
@@ -1378,7 +1378,8 @@ const Mark = styled("span", {
     display: "grid !important",
     placeItems: "center",
     borderRadius: "999px",
-    border: "1.5px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
+    border:
+      "1.5px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
     color: "transparent",
     "--z-icon-color": "currentColor",
   },

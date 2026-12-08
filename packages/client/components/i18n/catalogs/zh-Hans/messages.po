@@ -45131,3 +45131,63 @@ msgstr "由 <0>{0}</0> 裁定，{1}"
 #: src/interface/tournaments/MatchView.tsx
 msgid "The reports differed"
 msgstr "双方报告不一致"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "All regions"
+msgstr "所有地区"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Europe"
+msgstr "欧洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "North America"
+msgstr "北美洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "South America"
+msgstr "南美洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Middle East & North Africa"
+msgstr "中东和北非"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Africa"
+msgstr "非洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Asia"
+msgstr "亚洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Oceania"
+msgstr "大洋洲"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Gulf"
+msgstr "海湾地区"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Levant"
+msgstr "黎凡特"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Egypt"
+msgstr "埃及"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Maghreb"
+msgstr "马格里布"

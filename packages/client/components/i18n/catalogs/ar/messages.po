@@ -46970,3 +46970,63 @@ msgstr "حسمها <0>{0}</0>، {1}"
 #: src/interface/tournaments/MatchView.tsx
 msgid "The reports differed"
 msgstr "اختلف البلاغان"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "All regions"
+msgstr "كل المناطق"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Europe"
+msgstr "أوروبا"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "North America"
+msgstr "أمريكا الشمالية"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "South America"
+msgstr "أمريكا الجنوبية"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Middle East & North Africa"
+msgstr "الشرق الأوسط وشمال أفريقيا"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Africa"
+msgstr "أفريقيا"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Asia"
+msgstr "آسيا"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Oceania"
+msgstr "أوقيانوسيا"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Gulf"
+msgstr "الخليج"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Levant"
+msgstr "بلاد الشام"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Egypt"
+msgstr "مصر"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Maghreb"
+msgstr "المغرب العربي"

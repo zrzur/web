@@ -45131,3 +45131,63 @@ msgstr "Resuelto por <0>{0}</0>, {1}"
 #: src/interface/tournaments/MatchView.tsx
 msgid "The reports differed"
 msgstr "Los informes no coincidían"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "All regions"
+msgstr "Todas las regiones"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Europe"
+msgstr "Europa"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "North America"
+msgstr "Norteamérica"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "South America"
+msgstr "Sudamérica"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Middle East & North Africa"
+msgstr "Oriente Medio y Norte de África"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Africa"
+msgstr "África"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Asia"
+msgstr "Asia"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Oceania"
+msgstr "Oceanía"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Gulf"
+msgstr "Golfo"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Levant"
+msgstr "Levante"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Egypt"
+msgstr "Egipto"
+
+#: components/app/interface/regionNames.tsx
+msgctxt "world region"
+msgid "Maghreb"
+msgstr "Magreb"

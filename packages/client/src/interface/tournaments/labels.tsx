@@ -1,6 +1,8 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 
+import { useRegionName } from "@revolt/app/interface/regionNames";
+
 import type { BracketPart, RoundName } from "./bracketLayout";
 import {
   type MatchDecided,
@@ -10,7 +12,6 @@ import {
   type Stamp,
   type Tournament,
   type TournamentFormat,
-  type TournamentRegion,
   type TournamentStatus,
   type VetoAction,
   stampMs,
@@ -54,14 +55,7 @@ export function useTournamentLabels() {
       GroupsKnockout: t`Groups, then knockout`,
     })[value] ?? value;
 
-  const region = (value: TournamentRegion) =>
-    ({
-      All: t({ message: "All regions", context: "tournament region" }),
-      Gulf: t({ message: "Gulf", context: "tournament region" }),
-      Levant: t({ message: "Levant", context: "tournament region" }),
-      Egypt: t({ message: "Egypt", context: "tournament region" }),
-      Maghreb: t({ message: "Maghreb", context: "tournament region" }),
-    })[value] ?? value;
+  const region = useRegionName();
 
   const status = (value: TournamentStatus) =>
     ({

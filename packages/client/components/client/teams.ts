@@ -23,18 +23,14 @@ export function teamsAvailable(client?: Client) {
 export type TeamRole = "Captain" | "CoCaptain" | "Member";
 export const TEAM_ROLES: TeamRole[] = ["Captain", "CoCaptain", "Member"];
 
-export type TeamRegion = "All" | "Gulf" | "Levant" | "Egypt" | "Maghreb";
-/** The regions of tournaments (proposal 0006), so a team matches them */
-export const TEAM_REGIONS: TeamRegion[] = [
-  "All",
-  "Gulf",
-  "Levant",
-  "Egypt",
-  "Maghreb",
-];
+import { type Region, PLAY_LANGUAGES, REGION_CHOICES } from "./regions";
 
-/** Languages a team can say it speaks (codes as the app's languages) */
-export const TEAM_LANGUAGES = ["ar", "en", "de", "fr", "es", "ru", "zh", "tr"];
+export type TeamRegion = Region;
+/** The regions of tournaments (world regions), so a team matches them */
+export const TEAM_REGIONS: TeamRegion[] = REGION_CHOICES;
+
+/** Languages a team can say it speaks (codes; names come from Intl) */
+export const TEAM_LANGUAGES = PLAY_LANGUAGES;
 
 export type TeamRequestKind = "Invite" | "Application";
 export type TeamRequestStatus =

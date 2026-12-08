@@ -1,5 +1,11 @@
 import type { Client } from "@zrzur/sdk/solid";
 
+// relative: the unit tests read this file without the app's aliases
+import {
+  type Region,
+  REGION_CHOICES,
+} from "../../../components/client/regions";
+
 /**
  * Zrzur Tournaments: the types and routes of proposal 0006 (workspace
  * `docs/proposals/0006-tournaments.md`). The SDK does not know them yet, so
@@ -20,14 +26,9 @@ export const FORMATS: TournamentFormat[] = [
   "GroupsKnockout",
 ];
 
-export type TournamentRegion = "All" | "Gulf" | "Levant" | "Egypt" | "Maghreb";
-export const REGIONS: TournamentRegion[] = [
-  "All",
-  "Gulf",
-  "Levant",
-  "Egypt",
-  "Maghreb",
-];
+/** World regions, shared with teams (`@revolt/client/regions`) */
+export type TournamentRegion = Region;
+export const REGIONS: TournamentRegion[] = REGION_CHOICES;
 
 export type TournamentStatus =
   | "Draft"

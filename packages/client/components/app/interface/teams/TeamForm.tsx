@@ -12,6 +12,7 @@ import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { regionChoices } from "@revolt/client/regions";
 import { noteTeam } from "@revolt/client/teamTags";
 import {
   type Team,
@@ -19,7 +20,6 @@ import {
   TEAM_BADGES,
   TEAM_LANGUAGES,
   TEAM_LIMITS,
-  TEAM_REGIONS,
   TOP_TEAM_LIMITS,
   logoLimit,
   logoRefusal,
@@ -756,7 +756,7 @@ export function TeamForm(props: { teamId?: string }) {
                         set("region", event.currentTarget.value)
                       }
                     >
-                      <For each={TEAM_REGIONS}>
+                      <For each={regionChoices(draft().region)}>
                         {(region) => (
                           <MenuItem value={region}>
                             {labels.region(region)}
