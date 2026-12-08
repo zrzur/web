@@ -44,6 +44,11 @@ export const ZRZUR_UNIFIED_DARK = {
   card: "#141522",
   cardHover: "#181A28",
   field: "#1D1F31",
+  // the secondary button in a box (Edit, Change; owner, 2026-12-08, design 6
+  // of seven): a breath lighter at the top, an indigo hairline
+  button: "linear-gradient(180deg, #23253B, #1C1E30)",
+  buttonHover: "linear-gradient(180deg, #2A2D45, #222439)",
+  buttonLine: "rgb(160 170 255 / 0.12)",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
   bgFloating: "#11121C",
@@ -759,6 +764,15 @@ export function createZrzurSemanticVariables(
     "--z-btn-surface-border":
       "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
     "--z-btn-surface-lift": "none",
+    // the tonal button (Edit, Change, Cancel): with "توت ليلي" its own
+    // breath-lit fill so it belongs to the boxes; other themes the surface
+    "--z-btn-tonal-bg": brandShell ? d.button : "var(--z-btn-surface-bg)",
+    "--z-btn-tonal-hover": brandShell
+      ? d.buttonHover
+      : "var(--z-btn-surface-hover)",
+    "--z-btn-tonal-border": brandShell
+      ? d.buttonLine
+      : "var(--z-btn-surface-border)",
     "--z-btn-pressed": "inset 0 0 0 100px rgb(0 0 0 / 0.14)",
     "--z-btn-outline-bg": "transparent",
     "--z-btn-outline-border":

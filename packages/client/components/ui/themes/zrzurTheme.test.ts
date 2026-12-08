@@ -191,6 +191,11 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // readable: labels and secondary text ≥4.5:1, icons ≥3:1
     expect(contrast("#9095AE", "#11121C")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#9AA0B8", "#191B2A")).toBeGreaterThanOrEqual(4.5);
+    // the tonal button: breath-lit fill, white words readable on its top
+    expect(dark["--z-btn-tonal-bg"]).toBe(
+      "linear-gradient(180deg, #23253B, #1C1E30)",
+    );
+    expect(contrast("#F0F1F8", "#2A2D45")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#7C82A0", "#191B2A")).toBeGreaterThanOrEqual(3);
     const light = tokens(false);
     expect(light["--z-dialog-bg"]).toBe("var(--z-bg-shell)");
