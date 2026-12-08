@@ -45887,3 +45887,777 @@ msgstr "Route vers la finale"
 #: src/interface/tournaments/RoadToFinal.tsx
 msgid "Who lifts it?"
 msgstr "Qui la soulèvera ?"
+
+#. placeholder {0}: props.user.username
+#: src/interface/admin/userMore.tsx
+msgid "@{0} and the other account belong to one person: from now on their warnings and penalties count together."
+msgstr "@{0} et l’autre compte appartiennent à une même personne : désormais, leurs avertissements et sanctions comptent ensemble."
+
+#: src/interface/admin/reportsView.tsx
+msgid "A legal hold needs a senior rank; the server says no otherwise."
+msgstr "Un gel juridique demande un rang senior ; sinon le serveur refuse."
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "A link goes to {0}'s current email. The new address is used only if they confirm within 24 hours."
+msgstr "Un lien est envoyé à l’e-mail actuel de {0}. La nouvelle adresse n’est utilisée que s’il confirme sous 24 heures."
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "A link goes to {0}'s current email. Two-factor goes off only if they confirm within 24 hours."
+msgstr "Un lien est envoyé à l’e-mail actuel de {0}. La double authentification n’est désactivée que s’il confirme sous 24 heures."
+
+#: src/interface/admin/betaView.tsx
+msgid "A new feature testers can be given"
+msgstr "Une nouvelle fonctionnalité à donner aux testeurs"
+
+#: src/interface/admin/userMore.tsx
+msgid "Accepted"
+msgstr "Accepté"
+
+#: src/interface/admin/betaView.tsx
+msgid "Add a beta feature"
+msgstr "Ajouter une fonctionnalité bêta"
+
+#: src/interface/admin/betaView.tsx
+msgid "Add a feature"
+msgstr "Ajouter une fonctionnalité"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "All plugins"
+msgstr "Tous les plugins"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Also mark the publisher as verified"
+msgstr "Marquer aussi l’éditeur comme vérifié"
+
+#: src/interface/admin/billingView.tsx
+msgid "Amount"
+msgstr "Montant"
+
+#: src/interface/admin/billingView.tsx
+msgid "Amount (empty: everything that is left)"
+msgstr "Montant (vide : tout ce qui reste)"
+
+#: src/interface/admin/bugsView.tsx
+msgid "App version"
+msgstr "Version de l’app"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Approve the release"
+msgstr "Approuver la version"
+
+#: src/interface/admin/userMore.tsx
+msgid "Ask for a change"
+msgstr "Demander un changement"
+
+#: src/interface/admin/userMore.tsx
+msgid "Ask for a profile change"
+msgstr "Demander un changement de profil"
+
+#: src/interface/admin/betaView.tsx
+msgid "Ask someone to test features before everyone else"
+msgstr "Inviter quelqu’un à tester des fonctionnalités avant tout le monde"
+
+#: src/interface/admin/betaView.tsx
+msgid "Asked to join"
+msgstr "Demande à rejoindre"
+
+#: src/interface/admin/betaView.tsx
+msgid "Beta features"
+msgstr "Fonctionnalités bêta"
+
+#: src/interface/admin/billingView.tsx
+msgid "Billing record"
+msgstr "Historique de facturation"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Blocks"
+msgstr "Bloque"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Bring the plugin back"
+msgstr "Rétablir le plugin"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Bring the publisher back"
+msgstr "Rétablir l’éditeur"
+
+#: src/interface/admin/betaView.tsx
+msgid "Change the beta feature"
+msgstr "Modifier la fonctionnalité bêta"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Change the team"
+msgstr "Modifier l’équipe"
+
+#: src/interface/admin/betaView.tsx
+msgid "Change their features"
+msgstr "Modifier ses fonctionnalités"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Changes"
+msgstr "Modifications"
+
+#: src/interface/admin/userMore.tsx
+msgid "Changes they are asked to agree to"
+msgstr "Changements qu’on lui demande d’accepter"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Co-captain"
+msgstr "Co-capitaine"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Decide"
+msgstr "Décider"
+
+#: src/interface/admin/userMore.tsx
+msgid "Declined"
+msgstr "Refusé"
+
+#: src/interface/admin/userMore.tsx
+msgid "Delete their servers and bots"
+msgstr "Supprimer ses serveurs et bots"
+
+#: src/interface/admin/userMore.tsx
+msgid "Deleted <0/>"
+msgstr "Supprimé <0/>"
+
+#: src/interface/admin/billingView.tsx
+msgid "Delivery"
+msgstr "Livraison"
+
+#: src/interface/admin/billingView.tsx
+msgid "Delivery error"
+msgstr "Erreur de livraison"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Device"
+msgstr "Appareil"
+
+#: src/interface/admin/billingView.tsx
+msgid "Dispute"
+msgstr "Litige"
+
+#: src/interface/admin/bugsView.tsx
+#: src/interface/admin/reportsView.tsx
+msgid "Duplicate of"
+msgstr "Doublon de"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the feather grant"
+msgstr "Mettre fin au don de plumes"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the given Plus"
+msgstr "Mettre fin au Plus offert"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the grant"
+msgstr "Mettre fin au don"
+
+#: src/interface/admin/reportsView.tsx
+msgid "End the legal hold"
+msgstr "Lever le gel juridique"
+
+#. placeholder {0}: props.user.username
+#: src/interface/admin/userMore.tsx
+msgid "Every server and bot @{0} owns is deleted for good. Official ones are kept."
+msgstr "Chaque serveur et bot de @{0} est supprimé définitivement. Les officiels sont conservés."
+
+#: src/interface/admin/betaView.tsx
+msgid "Every tester"
+msgstr "Tous les testeurs"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Expected and actual"
+msgstr "Attendu et constaté"
+
+#: src/interface/admin/billingView.tsx
+msgid "Failed payment events"
+msgstr "Événements de paiement en échec"
+
+#: src/interface/admin/billingView.tsx
+msgid "Failure"
+msgstr "Échec"
+
+#: src/interface/admin/billingView.tsx
+msgid "Feathers without payment, for a fixed time: to a person, or straight onto a server."
+msgstr "Des plumes sans paiement, pour une durée fixe : à une personne, ou directement sur un serveur."
+
+#: src/interface/admin/betaView.tsx
+msgid "Features they get"
+msgstr "Fonctionnalités reçues"
+
+#: src/interface/admin/usersView.tsx
+msgid "Find an account"
+msgstr "Trouver un compte"
+
+#: src/interface/admin/betaView.tsx
+msgid "Finished"
+msgstr "Terminé"
+
+#: src/interface/admin/teamsView.tsx
+msgid "First page"
+msgstr "Première page"
+
+#: src/interface/admin/userMore.tsx
+msgid "For a banned account: every server and bot it owns is deleted. Official ones are kept. This cannot be undone."
+msgstr "Pour un compte banni : chaque serveur et bot qu’il possède est supprimé. Les officiels sont conservés. C’est irréversible."
+
+#: src/interface/admin/teamsView.tsx
+msgid "For a name, tag or logo that breaks the rules. Every change needs a reason and a new code, and goes to the audit log."
+msgstr "Pour un nom, un tag ou un logo contraire aux règles. Chaque changement demande une raison et un nouveau code, et va au journal d’audit."
+
+#: src/interface/admin/betaView.tsx
+msgid "For every tester, not only those given it"
+msgstr "Pour tous les testeurs, pas seulement ceux qui l’ont reçue"
+
+#: src/interface/admin/billingView.tsx
+msgid "For how many days (1 to 366)"
+msgstr "Pour combien de jours (1 à 366)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Give Plus"
+msgstr "Offrir Plus"
+
+#: src/interface/admin/billingView.tsx
+msgid "Give feathers"
+msgstr "Offrir des plumes"
+
+#: src/interface/admin/billingView.tsx
+msgid "Grants"
+msgstr "Dons"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Hand the case to someone"
+msgstr "Confier le dossier à quelqu’un"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Hand to someone"
+msgstr "Confier à quelqu’un"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Handle the case"
+msgstr "Traiter le dossier"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Highlighted permissions are new in this release."
+msgstr "Les autorisations en évidence sont nouvelles dans cette version."
+
+#: src/interface/admin/billingView.tsx
+msgid "How many feathers (1 to 14)"
+msgstr "Combien de plumes (1 à 14)"
+
+#: src/interface/admin/userMore.tsx
+msgid "How you know (optional, for the team)"
+msgstr "Comment tu le sais (facultatif, pour l’équipe)"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "I read the code: this release may do a lot, and I accept that."
+msgstr "J’ai lu le code : cette version peut faire beaucoup, et je l’accepte."
+
+#: src/interface/admin/betaView.tsx
+msgid "Id (lowercase letters, digits, - and _)"
+msgstr "Identifiant (minuscules, chiffres, - et _)"
+
+#: src/interface/admin/betaView.tsx
+msgid "Invite someone"
+msgstr "Inviter quelqu’un"
+
+#: src/interface/admin/betaView.tsx
+msgid "Invite to the beta"
+msgstr "Inviter à la bêta"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Joined <0/>"
+msgstr "A rejoint <0/>"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Last 24 hours / last 7 days"
+msgstr "24 dernières heures / 7 derniers jours"
+
+#: src/interface/admin/betaView.tsx
+msgid "Let them in"
+msgstr "L’accepter"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link an account"
+msgstr "Lier un compte"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link another account"
+msgstr "Lier un autre compte"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link for a new email"
+msgstr "Lien pour un nouvel e-mail"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link to turn off two-factor"
+msgstr "Lien pour désactiver la double authentification"
+
+#: src/interface/admin/userMore.tsx
+msgid "Linked accounts"
+msgstr "Comptes liés"
+
+#: src/interface/admin/userMore.tsx
+msgid "Lost email or authenticator: send a link to their current email. Nothing changes until they confirm it."
+msgstr "E-mail ou authentificateur perdu : envoie un lien à son e-mail actuel. Rien ne change tant qu’il ne confirme pas."
+
+#: src/interface/admin/reportsView.tsx
+msgid "Mark as a duplicate"
+msgstr "Marquer comme doublon"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Mark as fixed"
+msgstr "Marquer comme corrigé"
+
+#: src/interface/admin/betaView.tsx
+msgid "Mark the beta as finished for them"
+msgstr "Marquer la bêta comme terminée pour lui"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Matches won and lost"
+msgstr "Matchs gagnés et perdus"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Maybe the same as"
+msgstr "Peut-être identique à"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Needs more information"
+msgstr "Plus d’informations nécessaires"
+
+#: src/interface/admin/userMore.tsx
+msgid "New \"about me\" text (optional)"
+msgstr "Nouveau texte « À propos de moi » (facultatif)"
+
+#: src/interface/admin/userMore.tsx
+msgid "New display name (optional)"
+msgstr "Nouveau nom d’affichage (facultatif)"
+
+#: src/interface/admin/userMore.tsx
+msgid "New pronouns (optional)"
+msgstr "Nouveaux pronoms (facultatif)"
+
+#: src/interface/admin/userMore.tsx
+msgid "New status text (optional)"
+msgstr "Nouveau texte de statut (facultatif)"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Next page"
+msgstr "Page suivante"
+
+#: src/interface/admin/userMore.tsx
+msgid "No account is waiting for deletion."
+msgstr "Aucun compte n’attend sa suppression."
+
+#: src/interface/admin/billingView.tsx
+msgid "No orders yet."
+msgstr "Aucune commande pour l’instant."
+
+#: src/interface/admin/userMore.tsx
+msgid "No other account is linked to this one."
+msgstr "Aucun autre compte n’est lié à celui-ci."
+
+#: src/interface/admin/pluginsView.tsx
+msgid "No plugin found."
+msgstr "Aucun plugin trouvé."
+
+#: src/interface/admin/pluginsView.tsx
+msgid "No release is waiting for review."
+msgstr "Aucune version n’attend de vérification."
+
+#: src/interface/admin/bugsView.tsx
+msgid "No reports here."
+msgstr "Aucun signalement ici."
+
+#: src/interface/admin/teamsView.tsx
+msgid "No team found."
+msgstr "Aucune équipe trouvée."
+
+#: src/interface/admin/betaView.tsx
+msgid "Nobody here."
+msgstr "Personne ici."
+
+#: src/interface/admin/betaView.tsx
+msgid "Note (optional, they may read it)"
+msgstr "Note (facultative, il peut la lire)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Nothing recorded."
+msgstr "Rien d’enregistré."
+
+#: src/interface/admin/userMore.tsx
+msgid "Nothing was asked of them."
+msgstr "Rien ne lui a été demandé."
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Nothing: the first release"
+msgstr "Rien : la première version"
+
+#: src/interface/admin/billingView.tsx
+msgid "Now"
+msgstr "Maintenant"
+
+#: src/interface/admin/billingView.tsx
+msgid "Open mismatches"
+msgstr "Écarts ouverts"
+
+#: src/interface/admin/userMore.tsx
+msgid "Owner: delete what they own"
+msgstr "Propriétaire : supprimer ce qu’il possède"
+
+#: src/interface/admin/billingView.tsx
+msgid "Payment events waiting"
+msgstr "Événements de paiement en attente"
+
+#: src/interface/admin/billingView.tsx
+msgid "Payment provider"
+msgstr "Prestataire de paiement"
+
+#: src/interface/admin/sectionNames.ts
+#: src/interface/admin/teamsView.tsx
+msgid "Player teams"
+msgstr "Équipes de joueurs"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Plugin name"
+msgstr "Nom du plugin"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Plugins are switched off on this server."
+msgstr "Les plugins sont désactivés sur ce serveur."
+
+#: src/interface/admin/billingView.tsx
+msgid "Plus or feathers without payment, for a fixed time. Every grant needs a reason and is kept in the billing record, where it can also be ended. Nobody can give one to themselves."
+msgstr "Plus ou des plumes sans paiement, pour une durée fixe. Chaque don demande une raison et est gardé dans l’historique de facturation, où il peut aussi être arrêté. Personne ne peut s’en offrir à soi-même."
+
+#: src/interface/admin/billingView.tsx
+msgid "Plus without payment, for a fixed time. Nothing renews; the person is told."
+msgstr "Plus sans paiement, pour une durée fixe. Rien ne se renouvelle ; la personne est prévenue."
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Publisher"
+msgstr "Éditeur"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Put on legal hold"
+msgstr "Placer sous gel juridique"
+
+#: src/interface/admin/billingView.tsx
+msgid "Quantity"
+msgstr "Quantité"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Read the code"
+msgstr "Lire le code"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Reject the release"
+msgstr "Refuser la version"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Related cases"
+msgstr "Dossiers liés"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Remove the logo"
+msgstr "Retirer le logo"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Remove the plugin for good"
+msgstr "Retirer le plugin définitivement"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Remove the team's logo"
+msgstr "Retirer le logo de l’équipe"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Rename the team"
+msgstr "Renommer l’équipe"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Replaces"
+msgstr "Remplace"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Reported only"
+msgstr "Signalés uniquement"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Risk"
+msgstr "Risque"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Security reports"
+msgstr "Signalements de sécurité"
+
+#: src/interface/admin/userMore.tsx
+msgid "Send a link for a new email"
+msgstr "Envoyer un lien pour un nouvel e-mail"
+
+#: src/interface/admin/userMore.tsx
+msgid "Send a link to turn off two-factor"
+msgstr "Envoyer un lien pour désactiver la double authentification"
+
+#: src/interface/admin/billingView.tsx
+msgid "Server id (optional: puts them on that server)"
+msgstr "Identifiant du serveur (facultatif : les place sur ce serveur)"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Show decided reports too"
+msgstr "Afficher aussi les signalements tranchés"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Steps to see it"
+msgstr "Étapes pour le voir"
+
+#: src/interface/admin/billingView.tsx
+msgid "Subscription"
+msgstr "Abonnement"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Suspend the plugin"
+msgstr "Suspendre le plugin"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Suspend the publisher"
+msgstr "Suspendre l’éditeur"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch off"
+msgstr "Désactiver"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch on"
+msgstr "Activer"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch the feature off"
+msgstr "Désactiver la fonctionnalité"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch the feature on"
+msgstr "Activer la fonctionnalité"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switched on"
+msgstr "Activée"
+
+#: src/interface/admin/betaView.tsx
+msgid "Take out"
+msgstr "Retirer"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Take the case back"
+msgstr "Reprendre le dossier"
+
+#: src/interface/admin/betaView.tsx
+msgid "Take them out of the beta"
+msgstr "Le retirer de la bêta"
+
+#: src/interface/admin/betaView.tsx
+msgid "Taken out"
+msgstr "Retiré"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Team member"
+msgstr "Membre de l’équipe"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Team name, tag or id"
+msgstr "Nom, tag ou identifiant de l’équipe"
+
+#: src/interface/admin/betaView.tsx
+msgid "Testing"
+msgstr "En test"
+
+#: src/interface/admin/billingView.tsx
+msgid "The Plus the team gave ends now. Bought Plus is never ended here: refund it instead."
+msgstr "Le Plus offert par l’équipe prend fin maintenant. Un Plus acheté n’est jamais arrêté ici : rembourse-le plutôt."
+
+#: src/interface/admin/reportsView.tsx
+msgid "The case"
+msgstr "Le dossier"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The case it repeats (id)"
+msgstr "Le dossier qu’il répète (identifiant)"
+
+#: src/interface/admin/billingView.tsx
+msgid "The order"
+msgstr "La commande"
+
+#: src/interface/admin/userMore.tsx
+msgid "The other account (id)"
+msgstr "L’autre compte (identifiant)"
+
+#: src/interface/admin/bugsView.tsx
+msgid "The report"
+msgstr "Le signalement"
+
+#: src/interface/admin/bugsView.tsx
+msgid "The report it repeats (id)"
+msgstr "Le signalement qu’il répète (identifiant)"
+
+#: src/interface/admin/teamsView.tsx
+msgid "The team"
+msgstr "L’équipe"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Tournaments won"
+msgstr "Tournois gagnés"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Verify the publisher"
+msgstr "Vérifier l’éditeur"
+
+#: src/interface/admin/usersView.tsx
+msgid "Waiting for deletion"
+msgstr "En attente de suppression"
+
+#: src/interface/admin/userMore.tsx
+msgid "Waiting for them"
+msgstr "En attente de sa réponse"
+
+#: src/interface/admin/betaView.tsx
+msgid "What it is (optional)"
+msgstr "Ce que c’est (facultatif)"
+
+#: src/interface/admin/reportsView.tsx
+msgid "What was reported"
+msgstr "Ce qui a été signalé"
+
+#: src/interface/admin/betaView.tsx
+#: src/interface/admin/billingView.tsx
+msgid "Who"
+msgstr "Qui"
+
+#: src/interface/admin/billingView.tsx
+msgid "Who (empty: the server's owner)"
+msgstr "Qui (vide : le propriétaire du serveur)"
+
+#: src/interface/admin/userMore.tsx
+msgid "Withdraw the request"
+msgstr "Retirer la demande"
+
+#: src/interface/admin/billingView.tsx
+msgid "Withdrawal until"
+msgstr "Rétractation jusqu’au"
+
+#. placeholder {0}: request.email
+#: src/interface/admin/userMore.tsx
+msgid "new email {0}"
+msgstr "nouvel e-mail {0}"
+
+#. placeholder {0}: fieldName(field)
+#: src/interface/admin/userMore.tsx
+msgid "remove {0}"
+msgstr "retirer {0}"
+
+#: src/interface/admin/userMore.tsx
+msgid "two-factor off"
+msgstr "double authentification désactivée"
+
+#. placeholder {0}: team.name
+#. placeholder {1}: team.tag
+#. placeholder {2}: num(team.member_count)
+#: src/interface/admin/teamsView.tsx
+msgid "{0} [{1}] ends for good: its {2} members leave it and its tag goes away. This cannot be undone."
+msgstr "{0} [{1}] prend fin définitivement : ses {2} membres la quittent et son tag disparaît. C’est irréversible."
+
+#. placeholder {0}: team.name
+#. placeholder {1}: team.tag
+#: src/interface/admin/teamsView.tsx
+msgid "{0} [{1}]: a new name or tag. The members are told."
+msgstr "{0} [{1}] : un nouveau nom ou tag. Les membres sont prévenus."
+
+#. placeholder {0}: num(row.install_count)
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} installs"
+msgstr "{0} installations"
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "{0} is asked in the app. Nothing changes unless they accept; the request ends after 14 days."
+msgstr "{0} reçoit la demande dans l’app. Rien ne change sans son accord ; la demande expire après 14 jours."
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0} repeats another case and is closed with it"
+msgstr "{0} répète un autre dossier et est clos avec lui"
+
+#. placeholder {0}: item.plugin.name
+#. placeholder {1}: item.release.version
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} {1}: it goes out to everyone who installed the plugin."
+msgstr "{0} {1} : elle est envoyée à tous ceux qui ont installé le plugin."
+
+#. placeholder {0}: item.plugin.name
+#. placeholder {1}: item.release.version
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} {1}: it is not published. The publisher reads your reason."
+msgstr "{0} {1} : elle n’est pas publiée. L’éditeur lit ta raison."
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: its evidence is kept until the hold ends"
+msgstr "{0} : ses preuves sont conservées jusqu’à la fin du gel"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: its evidence may be deleted on the usual schedule again"
+msgstr "{0} : ses preuves peuvent de nouveau être supprimées selon le calendrier habituel"
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: its name, its text and who gets it"
+msgstr "{0} : son nom, son texte et qui la reçoit"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: nobody handles it until someone takes it"
+msgstr "{0} : personne ne s’en occupe jusqu’à ce que quelqu’un le prenne"
+
+#. placeholder {0}: c.reference
+#. placeholder {1}: L.priority(c.priority)
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: now {1}"
+msgstr "{0} : actuellement {1}"
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: testers given it get it now."
+msgstr "{0} : les testeurs qui l’ont reçue l’obtiennent maintenant."
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: testers lose it now."
+msgstr "{0} : les testeurs la perdent maintenant."
+
+#. placeholder {0}: entry.user_id
+#: src/interface/admin/billingView.tsx
+msgid "{0}: the Plus the team gave ends now. Bought Plus is never ended here."
+msgstr "{0} : le Plus offert par l’équipe prend fin maintenant. Un Plus acheté n’est jamais arrêté ici."
+
+#. placeholder {0}: entry.user_id
+#: src/interface/admin/billingView.tsx
+msgid "{0}: the feathers of this grant end now and leave the server they are on."
+msgstr "{0} : les plumes de ce don prennent fin maintenant et quittent le serveur où elles sont."
+
+#. placeholder {0}: team.name
+#: src/interface/admin/teamsView.tsx
+msgid "{0}: the logo is taken away. The team shows its crest or letters instead."
+msgstr "{0} : le logo est retiré. L’équipe affiche à la place son blason ou ses initiales."
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "{0}: the request is withdrawn and disappears from their app."
+msgstr "{0} : la demande est retirée et disparaît de son app."
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: who handles it from now on"
+msgstr "{0} : qui s’en occupe désormais"

@@ -45887,3 +45887,777 @@ msgstr "决赛之路"
 #: src/interface/tournaments/RoadToFinal.tsx
 msgid "Who lifts it?"
 msgstr "谁将捧杯？"
+
+#. placeholder {0}: props.user.username
+#: src/interface/admin/userMore.tsx
+msgid "@{0} and the other account belong to one person: from now on their warnings and penalties count together."
+msgstr "@{0} 和另一个账号属于同一个人：从现在起，它们的警告和处罚合并计算。"
+
+#: src/interface/admin/reportsView.tsx
+msgid "A legal hold needs a senior rank; the server says no otherwise."
+msgstr "法律保全需要资深级别，否则服务器会拒绝。"
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "A link goes to {0}'s current email. The new address is used only if they confirm within 24 hours."
+msgstr "链接会发送到 {0} 当前的邮箱。只有对方在 24 小时内确认，才会使用新地址。"
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "A link goes to {0}'s current email. Two-factor goes off only if they confirm within 24 hours."
+msgstr "链接会发送到 {0} 当前的邮箱。只有对方在 24 小时内确认，才会关闭双重验证。"
+
+#: src/interface/admin/betaView.tsx
+msgid "A new feature testers can be given"
+msgstr "可以授予测试者的新功能"
+
+#: src/interface/admin/userMore.tsx
+msgid "Accepted"
+msgstr "已接受"
+
+#: src/interface/admin/betaView.tsx
+msgid "Add a beta feature"
+msgstr "添加测试版功能"
+
+#: src/interface/admin/betaView.tsx
+msgid "Add a feature"
+msgstr "添加功能"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "All plugins"
+msgstr "全部插件"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Also mark the publisher as verified"
+msgstr "同时将发布者标记为已验证"
+
+#: src/interface/admin/billingView.tsx
+msgid "Amount"
+msgstr "金额"
+
+#: src/interface/admin/billingView.tsx
+msgid "Amount (empty: everything that is left)"
+msgstr "金额（留空：全部剩余金额）"
+
+#: src/interface/admin/bugsView.tsx
+msgid "App version"
+msgstr "应用版本"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Approve the release"
+msgstr "批准此版本"
+
+#: src/interface/admin/userMore.tsx
+msgid "Ask for a change"
+msgstr "请求更改"
+
+#: src/interface/admin/userMore.tsx
+msgid "Ask for a profile change"
+msgstr "请求更改个人资料"
+
+#: src/interface/admin/betaView.tsx
+msgid "Ask someone to test features before everyone else"
+msgstr "邀请某人抢先测试功能"
+
+#: src/interface/admin/betaView.tsx
+msgid "Asked to join"
+msgstr "申请加入"
+
+#: src/interface/admin/betaView.tsx
+msgid "Beta features"
+msgstr "测试版功能"
+
+#: src/interface/admin/billingView.tsx
+msgid "Billing record"
+msgstr "账单记录"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Blocks"
+msgstr "阻止"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Bring the plugin back"
+msgstr "恢复插件"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Bring the publisher back"
+msgstr "恢复发布者"
+
+#: src/interface/admin/betaView.tsx
+msgid "Change the beta feature"
+msgstr "更改测试版功能"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Change the team"
+msgstr "更改战队"
+
+#: src/interface/admin/betaView.tsx
+msgid "Change their features"
+msgstr "更改其功能"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Changes"
+msgstr "更改内容"
+
+#: src/interface/admin/userMore.tsx
+msgid "Changes they are asked to agree to"
+msgstr "请其同意的更改"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Co-captain"
+msgstr "副队长"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Decide"
+msgstr "决定"
+
+#: src/interface/admin/userMore.tsx
+msgid "Declined"
+msgstr "已拒绝"
+
+#: src/interface/admin/userMore.tsx
+msgid "Delete their servers and bots"
+msgstr "删除其服务器和机器人"
+
+#: src/interface/admin/userMore.tsx
+msgid "Deleted <0/>"
+msgstr "删除时间 <0/>"
+
+#: src/interface/admin/billingView.tsx
+msgid "Delivery"
+msgstr "交付"
+
+#: src/interface/admin/billingView.tsx
+msgid "Delivery error"
+msgstr "交付错误"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Device"
+msgstr "设备"
+
+#: src/interface/admin/billingView.tsx
+msgid "Dispute"
+msgstr "争议"
+
+#: src/interface/admin/bugsView.tsx
+#: src/interface/admin/reportsView.tsx
+msgid "Duplicate of"
+msgstr "重复于"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the feather grant"
+msgstr "结束羽毛赠送"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the given Plus"
+msgstr "结束赠送的 Plus"
+
+#: src/interface/admin/billingView.tsx
+msgid "End the grant"
+msgstr "结束赠送"
+
+#: src/interface/admin/reportsView.tsx
+msgid "End the legal hold"
+msgstr "解除法律保全"
+
+#. placeholder {0}: props.user.username
+#: src/interface/admin/userMore.tsx
+msgid "Every server and bot @{0} owns is deleted for good. Official ones are kept."
+msgstr "@{0} 拥有的所有服务器和机器人都将被永久删除。官方的会保留。"
+
+#: src/interface/admin/betaView.tsx
+msgid "Every tester"
+msgstr "所有测试者"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Expected and actual"
+msgstr "预期与实际"
+
+#: src/interface/admin/billingView.tsx
+msgid "Failed payment events"
+msgstr "失败的支付事件"
+
+#: src/interface/admin/billingView.tsx
+msgid "Failure"
+msgstr "失败原因"
+
+#: src/interface/admin/billingView.tsx
+msgid "Feathers without payment, for a fixed time: to a person, or straight onto a server."
+msgstr "免费赠送羽毛，期限固定：送给某人，或直接放到某个服务器上。"
+
+#: src/interface/admin/betaView.tsx
+msgid "Features they get"
+msgstr "获得的功能"
+
+#: src/interface/admin/usersView.tsx
+msgid "Find an account"
+msgstr "查找账号"
+
+#: src/interface/admin/betaView.tsx
+msgid "Finished"
+msgstr "已完成"
+
+#: src/interface/admin/teamsView.tsx
+msgid "First page"
+msgstr "第一页"
+
+#: src/interface/admin/userMore.tsx
+msgid "For a banned account: every server and bot it owns is deleted. Official ones are kept. This cannot be undone."
+msgstr "针对已封禁的账号：删除其拥有的所有服务器和机器人，官方的会保留。此操作无法撤销。"
+
+#: src/interface/admin/teamsView.tsx
+msgid "For a name, tag or logo that breaks the rules. Every change needs a reason and a new code, and goes to the audit log."
+msgstr "用于违反规则的名称、标签或标志。每次更改都需要理由和新验证码，并记入审计日志。"
+
+#: src/interface/admin/betaView.tsx
+msgid "For every tester, not only those given it"
+msgstr "面向所有测试者，而不仅是被授予者"
+
+#: src/interface/admin/billingView.tsx
+msgid "For how many days (1 to 366)"
+msgstr "持续天数（1 到 366）"
+
+#: src/interface/admin/billingView.tsx
+msgid "Give Plus"
+msgstr "赠送 Plus"
+
+#: src/interface/admin/billingView.tsx
+msgid "Give feathers"
+msgstr "赠送羽毛"
+
+#: src/interface/admin/billingView.tsx
+msgid "Grants"
+msgstr "赠送"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Hand the case to someone"
+msgstr "将案件交给某人"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Hand to someone"
+msgstr "交给某人"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Handle the case"
+msgstr "处理案件"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Highlighted permissions are new in this release."
+msgstr "高亮的权限是此版本新增的。"
+
+#: src/interface/admin/billingView.tsx
+msgid "How many feathers (1 to 14)"
+msgstr "羽毛数量（1 到 14）"
+
+#: src/interface/admin/userMore.tsx
+msgid "How you know (optional, for the team)"
+msgstr "你如何得知（可选，仅团队可见）"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "I read the code: this release may do a lot, and I accept that."
+msgstr "我已阅读代码：此版本权限很大，我接受这一点。"
+
+#: src/interface/admin/betaView.tsx
+msgid "Id (lowercase letters, digits, - and _)"
+msgstr "标识（小写字母、数字、- 和 _）"
+
+#: src/interface/admin/betaView.tsx
+msgid "Invite someone"
+msgstr "邀请某人"
+
+#: src/interface/admin/betaView.tsx
+msgid "Invite to the beta"
+msgstr "邀请参加测试"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Joined <0/>"
+msgstr "加入于 <0/>"
+
+#: src/interface/admin/manageViews.tsx
+msgid "Last 24 hours / last 7 days"
+msgstr "最近 24 小时 / 最近 7 天"
+
+#: src/interface/admin/betaView.tsx
+msgid "Let them in"
+msgstr "允许加入"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link an account"
+msgstr "关联账号"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link another account"
+msgstr "关联另一个账号"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link for a new email"
+msgstr "发送更换邮箱链接"
+
+#: src/interface/admin/userMore.tsx
+msgid "Link to turn off two-factor"
+msgstr "发送关闭双重验证链接"
+
+#: src/interface/admin/userMore.tsx
+msgid "Linked accounts"
+msgstr "关联账号"
+
+#: src/interface/admin/userMore.tsx
+msgid "Lost email or authenticator: send a link to their current email. Nothing changes until they confirm it."
+msgstr "丢失邮箱或验证器：向其当前邮箱发送链接。在对方确认之前不会有任何更改。"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Mark as a duplicate"
+msgstr "标记为重复"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Mark as fixed"
+msgstr "标记为已修复"
+
+#: src/interface/admin/betaView.tsx
+msgid "Mark the beta as finished for them"
+msgstr "将其测试标记为已结束"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Matches won and lost"
+msgstr "胜负场次"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Maybe the same as"
+msgstr "可能相同"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Needs more information"
+msgstr "需要更多信息"
+
+#: src/interface/admin/userMore.tsx
+msgid "New \"about me\" text (optional)"
+msgstr "新的“关于我”文本（可选）"
+
+#: src/interface/admin/userMore.tsx
+msgid "New display name (optional)"
+msgstr "新的显示名称（可选）"
+
+#: src/interface/admin/userMore.tsx
+msgid "New pronouns (optional)"
+msgstr "新的代词（可选）"
+
+#: src/interface/admin/userMore.tsx
+msgid "New status text (optional)"
+msgstr "新的状态文本（可选）"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Next page"
+msgstr "下一页"
+
+#: src/interface/admin/userMore.tsx
+msgid "No account is waiting for deletion."
+msgstr "没有等待删除的账号。"
+
+#: src/interface/admin/billingView.tsx
+msgid "No orders yet."
+msgstr "暂无订单。"
+
+#: src/interface/admin/userMore.tsx
+msgid "No other account is linked to this one."
+msgstr "没有其他账号与此账号关联。"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "No plugin found."
+msgstr "未找到插件。"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "No release is waiting for review."
+msgstr "没有等待审核的版本。"
+
+#: src/interface/admin/bugsView.tsx
+msgid "No reports here."
+msgstr "这里没有报告。"
+
+#: src/interface/admin/teamsView.tsx
+msgid "No team found."
+msgstr "未找到战队。"
+
+#: src/interface/admin/betaView.tsx
+msgid "Nobody here."
+msgstr "这里没有人。"
+
+#: src/interface/admin/betaView.tsx
+msgid "Note (optional, they may read it)"
+msgstr "备注（可选，对方可能会看到）"
+
+#: src/interface/admin/billingView.tsx
+msgid "Nothing recorded."
+msgstr "没有记录。"
+
+#: src/interface/admin/userMore.tsx
+msgid "Nothing was asked of them."
+msgstr "尚未向其提出任何请求。"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Nothing: the first release"
+msgstr "无：首个版本"
+
+#: src/interface/admin/billingView.tsx
+msgid "Now"
+msgstr "当前"
+
+#: src/interface/admin/billingView.tsx
+msgid "Open mismatches"
+msgstr "未解决的不一致"
+
+#: src/interface/admin/userMore.tsx
+msgid "Owner: delete what they own"
+msgstr "所有者：删除其拥有的内容"
+
+#: src/interface/admin/billingView.tsx
+msgid "Payment events waiting"
+msgstr "等待中的支付事件"
+
+#: src/interface/admin/billingView.tsx
+msgid "Payment provider"
+msgstr "支付服务商"
+
+#: src/interface/admin/sectionNames.ts
+#: src/interface/admin/teamsView.tsx
+msgid "Player teams"
+msgstr "玩家战队"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Plugin name"
+msgstr "插件名称"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Plugins are switched off on this server."
+msgstr "此服务器已关闭插件。"
+
+#: src/interface/admin/billingView.tsx
+msgid "Plus or feathers without payment, for a fixed time. Every grant needs a reason and is kept in the billing record, where it can also be ended. Nobody can give one to themselves."
+msgstr "免费赠送 Plus 或羽毛，期限固定。每次赠送都需要理由，并记入账单记录，也可在那里结束。任何人都不能赠送给自己。"
+
+#: src/interface/admin/billingView.tsx
+msgid "Plus without payment, for a fixed time. Nothing renews; the person is told."
+msgstr "免费赠送 Plus，期限固定。不会续期，并会通知对方。"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Publisher"
+msgstr "发布者"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Put on legal hold"
+msgstr "设置法律保全"
+
+#: src/interface/admin/billingView.tsx
+msgid "Quantity"
+msgstr "数量"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Read the code"
+msgstr "查看代码"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Reject the release"
+msgstr "拒绝此版本"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Related cases"
+msgstr "相关案件"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Remove the logo"
+msgstr "移除标志"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Remove the plugin for good"
+msgstr "永久移除插件"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Remove the team's logo"
+msgstr "移除战队标志"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Rename the team"
+msgstr "重命名战队"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Replaces"
+msgstr "替换"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Reported only"
+msgstr "仅被举报的"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Risk"
+msgstr "风险"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Security reports"
+msgstr "安全报告"
+
+#: src/interface/admin/userMore.tsx
+msgid "Send a link for a new email"
+msgstr "发送更换邮箱的链接"
+
+#: src/interface/admin/userMore.tsx
+msgid "Send a link to turn off two-factor"
+msgstr "发送关闭双重验证的链接"
+
+#: src/interface/admin/billingView.tsx
+msgid "Server id (optional: puts them on that server)"
+msgstr "服务器 ID（可选：放到该服务器上）"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Show decided reports too"
+msgstr "也显示已处理的报告"
+
+#: src/interface/admin/bugsView.tsx
+msgid "Steps to see it"
+msgstr "复现步骤"
+
+#: src/interface/admin/billingView.tsx
+msgid "Subscription"
+msgstr "订阅"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Suspend the plugin"
+msgstr "暂停插件"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Suspend the publisher"
+msgstr "暂停发布者"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch off"
+msgstr "关闭"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch on"
+msgstr "开启"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch the feature off"
+msgstr "关闭此功能"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switch the feature on"
+msgstr "开启此功能"
+
+#: src/interface/admin/betaView.tsx
+msgid "Switched on"
+msgstr "已开启"
+
+#: src/interface/admin/betaView.tsx
+msgid "Take out"
+msgstr "移出"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Take the case back"
+msgstr "收回案件"
+
+#: src/interface/admin/betaView.tsx
+msgid "Take them out of the beta"
+msgstr "将其移出测试"
+
+#: src/interface/admin/betaView.tsx
+msgid "Taken out"
+msgstr "已移出"
+
+#: src/interface/admin/reportsView.tsx
+msgid "Team member"
+msgstr "团队成员"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Team name, tag or id"
+msgstr "战队名称、标签或 ID"
+
+#: src/interface/admin/betaView.tsx
+msgid "Testing"
+msgstr "测试中"
+
+#: src/interface/admin/billingView.tsx
+msgid "The Plus the team gave ends now. Bought Plus is never ended here: refund it instead."
+msgstr "团队赠送的 Plus 立即结束。购买的 Plus 不能在此结束，请改为退款。"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The case"
+msgstr "案件"
+
+#: src/interface/admin/reportsView.tsx
+msgid "The case it repeats (id)"
+msgstr "重复的案件（ID）"
+
+#: src/interface/admin/billingView.tsx
+msgid "The order"
+msgstr "订单"
+
+#: src/interface/admin/userMore.tsx
+msgid "The other account (id)"
+msgstr "另一个账号（ID）"
+
+#: src/interface/admin/bugsView.tsx
+msgid "The report"
+msgstr "报告"
+
+#: src/interface/admin/bugsView.tsx
+msgid "The report it repeats (id)"
+msgstr "重复的报告（ID）"
+
+#: src/interface/admin/teamsView.tsx
+msgid "The team"
+msgstr "战队"
+
+#: src/interface/admin/teamsView.tsx
+msgid "Tournaments won"
+msgstr "赢得的锦标赛"
+
+#: src/interface/admin/pluginsView.tsx
+msgid "Verify the publisher"
+msgstr "验证发布者"
+
+#: src/interface/admin/usersView.tsx
+msgid "Waiting for deletion"
+msgstr "等待删除"
+
+#: src/interface/admin/userMore.tsx
+msgid "Waiting for them"
+msgstr "等待对方"
+
+#: src/interface/admin/betaView.tsx
+msgid "What it is (optional)"
+msgstr "说明（可选）"
+
+#: src/interface/admin/reportsView.tsx
+msgid "What was reported"
+msgstr "举报内容"
+
+#: src/interface/admin/betaView.tsx
+#: src/interface/admin/billingView.tsx
+msgid "Who"
+msgstr "对象"
+
+#: src/interface/admin/billingView.tsx
+msgid "Who (empty: the server's owner)"
+msgstr "对象（留空：服务器所有者）"
+
+#: src/interface/admin/userMore.tsx
+msgid "Withdraw the request"
+msgstr "撤回请求"
+
+#: src/interface/admin/billingView.tsx
+msgid "Withdrawal until"
+msgstr "可撤回至"
+
+#. placeholder {0}: request.email
+#: src/interface/admin/userMore.tsx
+msgid "new email {0}"
+msgstr "新邮箱 {0}"
+
+#. placeholder {0}: fieldName(field)
+#: src/interface/admin/userMore.tsx
+msgid "remove {0}"
+msgstr "移除{0}"
+
+#: src/interface/admin/userMore.tsx
+msgid "two-factor off"
+msgstr "关闭双重验证"
+
+#. placeholder {0}: team.name
+#. placeholder {1}: team.tag
+#. placeholder {2}: num(team.member_count)
+#: src/interface/admin/teamsView.tsx
+msgid "{0} [{1}] ends for good: its {2} members leave it and its tag goes away. This cannot be undone."
+msgstr "{0} [{1}] 将永久解散：其 {2} 名成员将离开，标签也会消失。此操作无法撤销。"
+
+#. placeholder {0}: team.name
+#. placeholder {1}: team.tag
+#: src/interface/admin/teamsView.tsx
+msgid "{0} [{1}]: a new name or tag. The members are told."
+msgstr "{0} [{1}]：新的名称或标签。成员会收到通知。"
+
+#. placeholder {0}: num(row.install_count)
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} installs"
+msgstr "{0} 次安装"
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "{0} is asked in the app. Nothing changes unless they accept; the request ends after 14 days."
+msgstr "将在应用中询问 {0}。对方不接受就不会有任何更改；请求在 14 天后失效。"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0} repeats another case and is closed with it"
+msgstr "{0} 与另一个案件重复，将随其一同关闭"
+
+#. placeholder {0}: item.plugin.name
+#. placeholder {1}: item.release.version
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} {1}: it goes out to everyone who installed the plugin."
+msgstr "{0} {1}：将推送给所有安装了此插件的人。"
+
+#. placeholder {0}: item.plugin.name
+#. placeholder {1}: item.release.version
+#: src/interface/admin/pluginsView.tsx
+msgid "{0} {1}: it is not published. The publisher reads your reason."
+msgstr "{0} {1}：不会发布。发布者会看到你的理由。"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: its evidence is kept until the hold ends"
+msgstr "{0}：在保全结束前保留其证据"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: its evidence may be deleted on the usual schedule again"
+msgstr "{0}：其证据将再次按常规时间表删除"
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: its name, its text and who gets it"
+msgstr "{0}：名称、说明以及授予对象"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: nobody handles it until someone takes it"
+msgstr "{0}：在有人接手之前无人处理"
+
+#. placeholder {0}: c.reference
+#. placeholder {1}: L.priority(c.priority)
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: now {1}"
+msgstr "{0}：当前为{1}"
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: testers given it get it now."
+msgstr "{0}：被授予的测试者现在即可使用。"
+
+#. placeholder {0}: feature.name
+#: src/interface/admin/betaView.tsx
+msgid "{0}: testers lose it now."
+msgstr "{0}：测试者现在将失去此功能。"
+
+#. placeholder {0}: entry.user_id
+#: src/interface/admin/billingView.tsx
+msgid "{0}: the Plus the team gave ends now. Bought Plus is never ended here."
+msgstr "{0}：团队赠送的 Plus 立即结束。购买的 Plus 不能在此结束。"
+
+#. placeholder {0}: entry.user_id
+#: src/interface/admin/billingView.tsx
+msgid "{0}: the feathers of this grant end now and leave the server they are on."
+msgstr "{0}：此次赠送的羽毛立即结束，并离开所在的服务器。"
+
+#. placeholder {0}: team.name
+#: src/interface/admin/teamsView.tsx
+msgid "{0}: the logo is taken away. The team shows its crest or letters instead."
+msgstr "{0}：标志被移除。战队将改为显示其徽章或字母。"
+
+#. placeholder {0}: handle()
+#: src/interface/admin/userMore.tsx
+msgid "{0}: the request is withdrawn and disappears from their app."
+msgstr "{0}：请求被撤回，并从对方的应用中消失。"
+
+#. placeholder {0}: c.reference
+#: src/interface/admin/reportsView.tsx
+msgid "{0}: who handles it from now on"
+msgstr "{0}：从现在起由谁处理"
