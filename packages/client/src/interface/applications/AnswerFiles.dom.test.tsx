@@ -4,7 +4,7 @@ import { I18nProvider } from "@lingui/solid";
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const opened: any[] = [];
+const asked: { url: string; headers: any }[] = [];
 
 vi.mock("@zrzur/sdk/solid", () => ({
   File: class {
@@ -17,9 +17,10 @@ vi.mock("@zrzur/sdk/solid", () => ({
     }
   },
 }));
-vi.mock("@revolt/client", () => ({ useClient: () => () => ({}) }));
-vi.mock("@revolt/modal", () => ({
-  useModals: () => ({ openModal: (modal: any) => opened.push(modal) }),
+vi.mock("@revolt/client", () => ({
+  useClient: () => () => ({
+    authenticationHeader: ["X-Session-Token", "SESSION"],
+  }),
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({
   Icon: (props: any) => <span data-icon={props.name} />,
@@ -48,12 +49,23 @@ let dispose: (() => void) | undefined;
 beforeEach(() => {
   i18n.loadAndActivate({ locale: "en", messages: {} });
   document.body.innerHTML = '<div id="root"></div>';
-  opened.length = 0;
+  asked.length = 0;
+  globalThis.fetch = vi.fn(async (url: any, init: any) => {
+    asked.push({ url: String(url), headers: init?.headers });
+    return new Response(new Blob(["x"]), { status: 200 });
+  }) as any;
+  let n = 0;
+  URL.createObjectURL = () => `blob:test/${++n}`;
+  URL.revokeObjectURL = () => undefined;
 });
 afterEach(() => dispose?.());
 
+const settle = async () => {
+  for (let i = 0; i < 8; i++) await new Promise((done) => setTimeout(done, 0));
+};
+
 describe("the files sent as an answer", () => {
-  it("shows pictures as tiles that open the viewer and other files as links", () => {
+  it("loads pictures with the session and opens them larger in place", async () => {
     dispose = render(
       () => (
         <I18nProvider i18n={i18n}>
@@ -61,26 +73,58 @@ describe("the files sent as an answer", () => {
             files={[
               file("P1", "rank.png", "image/png"),
               file("D1", "cv.pdf", "application/pdf", 3 * 1024 * 1024),
+              file("S1", "logo.svg", "image/svg+xml"),
             ]}
           />
         </I18nProvider>
       ),
       document.getElementById("root")!,
     );
+    await settle();
+    expect(asked).toEqual([
+      {
+        url: "https://files.test/attachments/P1",
+        headers: { "X-Session-Token": "SESSION" },
+      },
+    ]);
     const img = document.querySelector<HTMLImageElement>("img")!;
-    expect(img.getAttribute("src")).toBe("https://files.test/attachments/P1");
+    expect(img.getAttribute("src")).toMatch(/^blob:/);
     expect(img.alt).toBe("rank.png");
     img.closest("button")!.click();
-    expect(opened).toHaveLength(1);
-    expect(opened[0].type).toBe("image_viewer");
+    await settle();
+    expect(
+      document.querySelector("[data-testid=answer-picture-large] img"),
+    ).not.toBeNull();
+    // an SVG is never a picture tile: it is saved like any other file
+    expect(
+      document.querySelectorAll("[data-testid=answer-picture]"),
+    ).toHaveLength(1);
+    expect(document.querySelector("a[href]")).toBeNull();
+  });
 
-    const link = document.querySelector<HTMLAnchorElement>("a")!;
-    expect(link.href).toBe("https://files.test/attachments/D1");
-    expect(link.target).toBe("_blank");
-    expect(link.textContent).toContain("cv.pdf");
-    expect(link.textContent).toMatch(/3\s?MB/);
-    expect(link.querySelector('[data-icon="file-text"]')).not.toBeNull();
-    // only the picture is a tile
-    expect(document.querySelectorAll("img")).toHaveLength(1);
+  it("saves any other file under its name, never opening it", async () => {
+    const clicked: { href: string; download: string }[] = [];
+    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+      clicked.push({ href: this.href, download: this.download });
+    };
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <AnswerFiles
+            files={[file("D1", "cv.pdf", "application/pdf", 3 * 1024 * 1024)]}
+          />
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    const line = document.querySelector<HTMLButtonElement>("button")!;
+    expect(line.textContent).toContain("cv.pdf");
+    expect(line.textContent).toMatch(/3\s?MB/);
+    expect(line.querySelector('[data-icon="file-text"]')).not.toBeNull();
+    expect(asked).toHaveLength(0);
+    line.click();
+    await settle();
+    expect(asked[0].headers).toEqual({ "X-Session-Token": "SESSION" });
+    expect(clicked).toEqual([{ href: "blob:test/1", download: "cv.pdf" }]);
   });
 });

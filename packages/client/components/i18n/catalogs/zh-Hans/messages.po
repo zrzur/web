@@ -45542,3 +45542,7 @@ msgstr "夜色"
 #: src/interface/tournaments/EntryStamp.tsx
 msgid "You're in"
 msgstr "你已报名"
+
+#: src/interface/applications/AnswerFiles.tsx
+msgid "Save {0}"
+msgstr "保存 {0}"

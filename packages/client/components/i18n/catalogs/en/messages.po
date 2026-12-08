@@ -47221,3 +47221,7 @@ msgstr "Night"
 #: src/interface/tournaments/EntryStamp.tsx
 msgid "You're in"
 msgstr "You're in"
+
+#: src/interface/applications/AnswerFiles.tsx
+msgid "Save {0}"
+msgstr "Save {0}"
