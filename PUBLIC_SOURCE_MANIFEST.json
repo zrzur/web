@@ -3520,8 +3520,8 @@
     },
     {
       "path": "packages/client/components/app/menus/ContextMenu.tsx",
-      "sha256": "a41efa59d3ca37db9ade41b4b1564b29e00790ce7bbc5bc5f508f55aa63c568a",
-      "bytes": 14623,
+      "sha256": "e246b30698cc172329469be4abb7613b502a79909d5da1c842d31875e1f6b8cc",
+      "bytes": 14625,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11608,14 +11608,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "910c920f1a998b52989181e5f6d4e689ee39ef0f1eb3a5e871e26e48578b0789",
-      "bytes": 15481,
+      "sha256": "221dcec009f8a812f77eb58a8e9f933b9f59554a1cc9dd890c8560f29dce3be3",
+      "bytes": 15215,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "d338fe58c92e27dadb891599b23362ec948f1e06035b782ad94e6bbb1d705647",
-      "bytes": 50171,
+      "sha256": "49868f921830ee52460d6348eadff8a0bdc35de9c7131487095444c0912bba84",
+      "bytes": 49518,
       "category": "product-source-or-build-manifest"
     },
     {
