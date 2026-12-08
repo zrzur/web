@@ -6334,8 +6334,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ServerInfo.tsx",
-      "sha256": "f22bc45d26f1e06a8e0475e3a4ea55a767c215b14d0f1b94cec8c30cd76bae11",
-      "bytes": 9728,
+      "sha256": "686ed7b9eaf4ffff554b9edbd09aee95c6391b348b6c1b7dffb66d3611ce85af",
+      "bytes": 9676,
       "category": "product-source-or-build-manifest"
     },
     {
