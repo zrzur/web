@@ -52,7 +52,7 @@ const normal = (name: string) =>
   name
     .trim()
     .toLowerCase()
-    .replace(/[\s:_\-]+/g, " ");
+    .replace(/[\s:_-]+/g, " ");
 
 /** Well-known games: the short name players use, and the game's own hue */
 const KNOWN: Record<string, { short: string; hue: number }> = {

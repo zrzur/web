@@ -109,7 +109,7 @@ describe("lists and windows", () => {
     const time = parts.findIndex((part) => part.type === "hour");
     const tail = text.slice(text.indexOf(parts[time].value));
     expect(tail).not.toContain(" ");
-    expect(tail).toMatch(/[  ]/);
+    expect(tail).toMatch(/[\u00a0\u202f]/);
     expect(keepTimeTogether(parts).replace(/\u00a0/g, " ")).toBe(
       parts
         .map((part) => part.value)

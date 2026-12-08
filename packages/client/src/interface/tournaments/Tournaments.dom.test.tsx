@@ -189,6 +189,7 @@ vi.mock("@revolt/ui", () => {
     ),
     Segmented: (props: any) => (
       <div role="radiogroup" aria-label={props["aria-label"]}>
+        {/* eslint-disable-next-line solid/prefer-for -- a fixed test double */}
         {props.options.map((option: any) => (
           <button
             type="button"
@@ -1436,7 +1437,9 @@ describe("organiser tools", () => {
     await vi.waitFor(() => expect($("organiser-error")).not.toBeNull());
     expect($("approvals")!.contains($("organiser-error"))).toBe(true);
     expect($$("organiser-error").length).toBe(1);
-  });
+    // the first import of the organiser's tools is slow while the whole
+    // suite runs (it timed out at the default 5 s under load)
+  }, 20_000);
 });
 
 describe("tournament log", () => {
