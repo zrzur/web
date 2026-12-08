@@ -442,6 +442,19 @@ div[class*="virtual-container-"] > div {
   scale: -1 1;
 }
 
+/* A name or title written in the other script (an English form title in
+   the Arabic app, an Arabic name in the English one) keeps its own
+   direction with dir="auto", but lines up with its row like the words
+   around it, not with its own start: "maher..dd" beside its picture.
+   In the base layer, so a component's own alignment (centred) wins. */
+@layer base {
+  :is(strong, b, small, h1, h2, h3, h4, h5, h6, dt)[dir="auto"] {
+    /* Chromium knows only the prefixed name; Firefox the plain one */
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+}
+
 /* the technical part of an error, folded away under the message */
 .z-error-details {
   margin-block-start: 8px;
