@@ -880,8 +880,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/interactions/MessageComponents.tsx",
-      "sha256": "49b17e98e5a058831e919dc42b7e8a583758084f3eee96d69e5a05eea0c16553",
-      "bytes": 44125,
+      "sha256": "2116da6a9564fae12fb4a3db41d766b26eafa381bd6a34f8e79c84478e25c126",
+      "bytes": 44947,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40054,20 +40054,20 @@
     },
     {
       "path": "packages/client/src/interface/events/EventAnswer.tsx",
-      "sha256": "becb7e6234d2e6041b4d6984ccc4fe17f7297fd60191efc4a7f49a4f431f2dc2",
-      "bytes": 9273,
+      "sha256": "7c686623e45f952371200151f401fafe39e3d1ab5f313d8ac8cbdab6e3ba9ce9",
+      "bytes": 9274,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/src/interface/events/EventCalendar.dom.test.tsx",
-      "sha256": "5817a2c7edd5791e7697ca939377830a6cfd5b78b5a10c8bc10a0e1ff152847c",
-      "bytes": 9249,
+      "sha256": "94158df081e02a6df487d59bd893d4fc2e6f6514dfc731e2358390ae286df9b7",
+      "bytes": 10225,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/src/interface/events/EventCalendar.tsx",
-      "sha256": "68b70e903920ec77e8f9963eda1bdb405b6db3c397aa186568cd5e1b0f88d6a6",
-      "bytes": 26348,
+      "sha256": "241b11c336a69412bde9b4426aca277b7a5bb7a4debbaa0940cd15865205693e",
+      "bytes": 27378,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40078,8 +40078,8 @@
     },
     {
       "path": "packages/client/src/interface/events/EventCard.tsx",
-      "sha256": "72cacc35bdd69c985f7f07b7050f3643eed334f3b9123b2f9e02d71138ac1988",
-      "bytes": 13995,
+      "sha256": "88b216cc6f508a3ad6dc8b4cf7c07026c560bb69b14043da698867ca2309c5f4",
+      "bytes": 14026,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40108,8 +40108,8 @@
     },
     {
       "path": "packages/client/src/interface/events/EventStats.tsx",
-      "sha256": "5ef0e169b20da74046281d62aa518844a4b76441d6e5a6dc1b6e46b0de670eb1",
-      "bytes": 6972,
+      "sha256": "1dbd0621a69910f10f7664aea1f9adde12023d7a40f20323932a6b6a26af2c04",
+      "bytes": 6978,
       "category": "product-source-or-build-manifest"
     },
     {
