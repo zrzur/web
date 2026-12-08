@@ -519,7 +519,7 @@ export function TeamForm(props: { teamId?: string }) {
                               data-testid={`team-crest-colour-${colour}`}
                               onClick={() => setCrest("colour", colour)}
                               style={{
-                                background: `linear-gradient(160deg, ${CREST_COLOURS[colour].light}, ${CREST_COLOURS[colour].deep})`,
+                                background: CREST_COLOURS[colour].flat,
                               }}
                             />
                           )}
@@ -552,7 +552,7 @@ export function TeamForm(props: { teamId?: string }) {
                               data-testid={`team-crest-accent-${colour}`}
                               onClick={() => setCrest("accent", colour)}
                               style={{
-                                background: `linear-gradient(160deg, ${CREST_COLOURS[colour].light}, ${CREST_COLOURS[colour].deep})`,
+                                background: CREST_COLOURS[colour].flat,
                               }}
                             />
                           )}

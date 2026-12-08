@@ -3,8 +3,8 @@ import { Show, createSignal } from "solid-js";
 import { styled } from "styled-system/jsx";
 
 import {
-  type Team,
   type TeamCrest as Crest,
+  type Team,
   teamLook,
 } from "@revolt/client/teams";
 
@@ -111,9 +111,8 @@ const Monogram = styled("span", {
     lineHeight: 1,
     letterSpacing: "0.02em",
     color: "#fff",
-    background:
-      "radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 28%), transparent 60%), linear-gradient(145deg, var(--team-colour), color-mix(in srgb, var(--team-colour) 62%, #000))",
-    textShadow: "0 1px 1px rgb(0 0 0 / 25%)",
+    // flat, like the crests
+    background: "var(--team-colour)",
     userSelect: "none",
   },
 });
