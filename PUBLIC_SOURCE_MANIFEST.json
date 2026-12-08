@@ -1684,8 +1684,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/TicketsSettings.tsx",
-      "sha256": "8055801c67d40266ad0581e918b1fd533449d3c82ba2cdb162c6fa6d1b861dc0",
-      "bytes": 33664,
+      "sha256": "ea0d81dc167dda671058459b471baddb941e910c47a52f9dc2fc018acb92ee96",
+      "bytes": 33692,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2092,8 +2092,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/roles/ServerRoleOverview.tsx",
-      "sha256": "2786c32787f3f9e93ee0eb49a9f41241a779c31f22bc7325d12a09d3c26eec1c",
-      "bytes": 9602,
+      "sha256": "bf63a4592080d9f092723e451d3d43509f2999421b788f5aa83ccf1b1d0faf60",
+      "bytes": 13122,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2146,8 +2146,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/tickets/FormBuilder.tsx",
-      "sha256": "233f0702f0dfa9c3a52ac49bcfa35a498f01f137936f7057cafc4905310fb2d3",
-      "bytes": 23505,
+      "sha256": "815f809c4e16bf378a388d96ef6b05deef8d19f5dd9e70b1df554d3b2adfa3da",
+      "bytes": 23425,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2158,8 +2158,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/server/tickets/KindExtras.tsx",
-      "sha256": "9442300cb48ec1306765a8690efd53ea52255296849c17db9375ddd3e4e20f0e",
-      "bytes": 4124,
+      "sha256": "34feba2ff910df2dc5e4641638d55762441a3ef3984678468cff3e092a509035",
+      "bytes": 4150,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9982,14 +9982,14 @@
     },
     {
       "path": "packages/client/components/ui/components/utils/sortList.dom.test.tsx",
-      "sha256": "b98d4f85d0099250cb009262516a5bdde8dcdc636b6b2eab780e9acf8058a172",
-      "bytes": 4023,
+      "sha256": "e24aa51cfd12b915105b4c8e1d0cd19e0d5ec559ee4ee5ff3fb678389f0a8666",
+      "bytes": 6075,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/utils/sortList.ts",
-      "sha256": "254913ab3febddd24b29f6ac05c1e1c2a4c829c9de02393701e6b238ff2996d8",
-      "bytes": 16459,
+      "sha256": "dd94c7012c8b6b3b2eaee6fe86126e69147f5eccdbf064cb40311b28d0c87b91",
+      "bytes": 17693,
       "category": "product-source-or-build-manifest"
     },
     {
