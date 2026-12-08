@@ -40228,8 +40228,8 @@
     },
     {
       "path": "packages/client/src/interface/home/HomeCalendar.tsx",
-      "sha256": "89df191c618cce93a837bcde33086e1681051bc470c899cfaacf193f1789b19a",
-      "bytes": 15900,
+      "sha256": "e4319294fe6593fab511591497fd1dbe53e9e7ee8de1b1950c0e5fcf181276ba",
+      "bytes": 16140,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40786,14 +40786,14 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/tournamentApi.test.ts",
-      "sha256": "ffc4844e1229d4b1b971afc0243d645125c94a7648d7b41abd278c72ea582fca",
-      "bytes": 968,
+      "sha256": "9fa362caad280bb38a446cad3df402609a2bb59a9501e8c574ffce17f6edf84c",
+      "bytes": 1682,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/src/interface/tournaments/tournamentApi.ts",
-      "sha256": "d2224578ac57e8e9299e1bff216dc519d75563a768cbceb0485100fa3f7cc528",
-      "bytes": 32533,
+      "sha256": "2f62451aa82a34080a90a62e1b3d9a3f413f9b5a350685270eebeff8668be1cb",
+      "bytes": 33430,
       "category": "product-source-or-build-manifest"
     },
     {
