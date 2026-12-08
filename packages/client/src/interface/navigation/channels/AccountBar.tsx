@@ -129,7 +129,7 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
       <Show when={inCall() && !phoneCall()}>
         <VoiceSection />
       </Show>
-      <AccountRow>
+      <AccountRow data-account-row>
         <button
           class={identity()}
           // with a name on show that name is the label, the tooltip describes
@@ -1001,20 +1001,22 @@ const Bar = styled("div", {
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px))",
     },
 
-    // out of a call: the card starts behind the picture, at its middle, and
+    // in and out of a call (a phone call shows only its strip): the card
+    // starts behind the picture, at its middle, and
     // the picture (larger than the card) sits half outside it (owner,
     // 2026-12-08, design 6 of six; corners as everywhere else)
-    "&[data-in-call='false']:not([data-compact='true'])": {
+    "&:not([data-compact='true']):not([data-phone-call])": {
       marginInlineStart: "28px",
     },
-    "&[data-in-call='false'][data-over-page]:not([data-compact='true'])": {
+    "&[data-over-page]:not([data-compact='true']):not([data-phone-call])": {
       width:
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px) - 28px)",
     },
-    "&[data-in-call='false']:not([data-compact='true']) > div": {
-      paddingInlineEnd: "6px",
-    },
-    "&[data-in-call='false']:not([data-compact='true']) > div > button:first-child":
+    "&:not([data-compact='true']):not([data-phone-call]) > [data-account-row]":
+      {
+        paddingInlineEnd: "6px",
+      },
+    "&:not([data-compact='true']):not([data-phone-call]) > [data-account-row] > button:first-child":
       {
         marginInlineStart: "-36px",
         paddingBlock: 0,
