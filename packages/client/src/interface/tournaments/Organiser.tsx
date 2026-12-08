@@ -5,6 +5,7 @@ import {
   createMemo,
   createSignal,
   on,
+  onCleanup,
 } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
@@ -15,6 +16,10 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useNavigate } from "@revolt/routing";
 import { Button, DateTimeField, TextField } from "@revolt/ui";
+import {
+  createSortList,
+  sortListStyles,
+} from "@revolt/ui/components/utils/sortList";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
@@ -202,7 +207,10 @@ export function OrganiserTools(props: {
       .join();
   const nameOf = (id: string) =>
     props.participants.find((p) => p._id === id)?.name ?? id;
-  const [dragging, setDragging] = createSignal<number>();
+  const seedDrag = createSortList({
+    onMove: (from, to) => setOrder(moveSeed(order(), from, to)),
+  });
+  onCleanup(() => seedDrag.dispose());
   const canSeed = () =>
     ["Draft", "Registration", "CheckIn"].includes(props.tournament.status);
 
@@ -503,29 +511,18 @@ export function OrganiserTools(props: {
               <Trans>Your order is used. The strongest go first.</Trans>
             </Show>
           </Note>
-          <Seeds aria-label={t`Seeding order`}>
+          {/* moved by hand as the channel list is (sortList.ts): the
+              arrows stay for the keyboard */}
+          <Seeds
+            ref={(el) => onCleanup(seedDrag.listen(el))}
+            class={sortListStyles}
+            aria-label={t`Seeding order`}
+          >
             <For each={order()}>
               {(id, index) => (
-                <li
-                  draggable="true"
-                  data-dragging={dragging() === index() ? "" : undefined}
-                  data-testid="seed-row"
-                  onDragStart={(event) => {
-                    setDragging(index());
-                    event.dataTransfer?.setData("text/plain", String(index()));
-                  }}
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    const from = dragging();
-                    if (from !== undefined)
-                      setOrder(moveSeed(order(), from, index()));
-                    setDragging(undefined);
-                  }}
-                  onDragEnd={() => setDragging(undefined)}
-                >
+                <li data-sort-item data-testid="seed-row">
                   <Icon name="dots-six-vertical" size={16} />
-                  <b>{index() + 1}</b>
+                  <b data-sort-number>{index() + 1}</b>
                   <span dir="auto">{nameOf(id)}</span>
                   <button
                     type="button"
@@ -1358,12 +1355,23 @@ const Seeds = styled("ol", {
       borderRadius: "var(--z-radius-sm, 8px)",
       background: "var(--z-bg-input)",
       fontSize: "14px",
-      cursor: "grab",
       "--z-icon-color": "var(--z-fg-muted)",
     },
-    "& li[data-dragging]": { opacity: 0.5 },
-    "& li b": { minWidth: "24px", fontVariantNumeric: "tabular-nums" },
-    "& li span": {
+    // the grip, the seed, the name (the rest of the row), the arrows
+    "& li > [data-icon]": { flexShrink: 0 },
+    "& li b": {
+      minWidth: "24px",
+      flexShrink: 0,
+      fontVariantNumeric: "tabular-nums",
+    },
+    // while a row moves, the seeds read as they will be
+    "& li b[data-sort-at]": { fontSize: 0 },
+    "& li b[data-sort-at]::after": {
+      content: "attr(data-sort-at)",
+      fontSize: "14px",
+    },
+    // the name only: every span would stretch the icons too
+    "& li > span[dir]": {
       flex: 1,
       minWidth: 0,
       overflow: "hidden",
