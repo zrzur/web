@@ -45396,3 +45396,11 @@ msgstr "拉米"
 #: components/auth/src/AuthPage.tsx
 msgid "Nour"
 msgstr "努尔"
+
+#: components/ui/components/features/voice/stage/StagePanel.tsx
+msgid "Change the topic"
+msgstr "更改主题"
+
+#: components/ui/components/features/voice/stage/StagePanel.tsx
+msgid "Add a topic"
+msgstr "添加主题"

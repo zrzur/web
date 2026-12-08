@@ -47075,3 +47075,11 @@ msgstr "Rami"
 #: components/auth/src/AuthPage.tsx
 msgid "Nour"
 msgstr "Nour"
+
+#: components/ui/components/features/voice/stage/StagePanel.tsx
+msgid "Change the topic"
+msgstr "Change the topic"
+
+#: components/ui/components/features/voice/stage/StagePanel.tsx
+msgid "Add a topic"
+msgstr "Add a topic"

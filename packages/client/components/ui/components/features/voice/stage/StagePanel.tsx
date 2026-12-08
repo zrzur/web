@@ -7,7 +7,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useUsers } from "@revolt/markdown/users";
-import { Avatar, Button, TextField } from "@revolt/ui/components/design";
+import { Avatar, Button } from "@revolt/ui/components/design";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -88,73 +88,97 @@ export default function StagePanel(props: { channel: Channel }) {
     setEditing(true);
   }
 
+  /** Enter or leaving the field saves; an unchanged topic just closes */
+  function saveTopic() {
+    if (!editing() || busy()) return;
+    const next = topic().trim();
+    if (next === (stage().state().topic ?? "")) return setEditing(false);
+    void act(async () => {
+      await editStage(client(), props.channel, next).then(keep);
+      setEditing(false);
+    });
+  }
+
   return (
     <Panel data-stage-panel aria-label={t`Stage`}>
       <Head>
         <Mark aria-hidden="true">
           <Icon name="waveform" size={22} />
         </Mark>
-        <Show
-          when={editing()}
-          fallback={
-            <Title>
-              <Kicker>
-                <Trans>Stage</Trans>
-                <Count data-stage-speaker-count>
-                  <Trans>Speakers: {roles().speakers.length}</Trans>
-                </Count>
-                <Count data-stage-audience-count>
-                  <Trans>Listening: {roles().audience.length}</Trans>
-                </Count>
-              </Kicker>
-              <Topic data-stage-topic>
-                {stage().state().topic ?? (
-                  <Muted>
-                    <Trans>No topic yet</Trans>
-                  </Muted>
-                )}
-              </Topic>
-            </Title>
-          }
-        >
-          <form
-            style={{ display: "contents" }}
-            onSubmit={(event) => {
-              event.preventDefault();
-              void act(async () => {
-                await editStage(client(), props.channel, topic()).then(keep);
-                setEditing(false);
-              });
-            }}
+        <Title>
+          <Show
+            when={editing()}
+            fallback={
+              <Show
+                when={moderator()}
+                fallback={
+                  <Topic data-stage-topic>
+                    {stage().state().topic ?? (
+                      <Muted>
+                        <Trans>No topic yet</Trans>
+                      </Muted>
+                    )}
+                  </Topic>
+                }
+              >
+                {/* those who may change it click the topic itself, as on
+                    the profile: no pencil */}
+                <Topic data-stage-topic>
+                  <TopicButton
+                    type="button"
+                    data-stage-topic-edit
+                    title={t`Change the topic`}
+                    onClick={startEdit}
+                  >
+                    {stage().state().topic ?? (
+                      <Muted>
+                        <Trans>Add a topic</Trans>
+                      </Muted>
+                    )}
+                  </TopicButton>
+                </Topic>
+              </Show>
+            }
           >
-            <TopicField>
-              <TextField
-                label={t`Topic`}
-                value={topic()}
-                maxlength={120}
-                counter
-                autofocus
-                onInput={(event) => setTopic(event.currentTarget.value)}
-              />
-            </TopicField>
-            <Button type="submit" size="sm" isDisabled={busy()}>
-              <Trans>Save</Trans>
-            </Button>
-            <Button size="sm" variant="text" onPress={() => setEditing(false)}>
-              <Trans>Cancel</Trans>
-            </Button>
-          </form>
-        </Show>
-        <Show when={moderator() && !editing()}>
-          <EditTopic>
-            <Button size="sm" variant="text" onPress={startEdit}>
-              <Icon name="pencil-simple" size={18} />
-              <Hidden>
-                <Trans>Edit topic</Trans>
-              </Hidden>
-            </Button>
-          </EditTopic>
-        </Show>
+            <TopicInput
+              ref={(element) => queueMicrotask(() => element.select())}
+              aria-label={t`Topic`}
+              data-stage-topic-input
+              value={topic()}
+              maxlength={120}
+              placeholder={t`Add a topic`}
+              disabled={busy()}
+              onInput={(event) => setTopic(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  saveTopic();
+                } else if (event.key === "Escape") {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setEditing(false);
+                }
+              }}
+              onBlur={() => saveTopic()}
+            />
+          </Show>
+          <Kicker>
+            <Show when={roles().speakers.length}>
+              <OnAir>
+                <Trans>On air</Trans>
+              </OnAir>
+            </Show>
+            <Show when={!roles().speakers.length}>
+              <Trans>Stage</Trans>
+            </Show>
+            <Count data-stage-speaker-count>
+              <Trans>Speakers: {roles().speakers.length}</Trans>
+            </Count>
+            <Count data-stage-audience-count>
+              <Trans>Listening: {roles().audience.length}</Trans>
+            </Count>
+          </Kicker>
+        </Title>
       </Head>
 
       <Show when={roles().speakers.length}>
@@ -436,17 +460,12 @@ const Kicker = styled("span", {
 
 const Topic = styled("h2", {
   base: {
-    order: -1,
     margin: 0,
     fontSize: "15px",
     lineHeight: "20px",
     fontWeight: 650,
     overflowWrap: "anywhere",
   },
-});
-
-const TopicField = styled("div", {
-  base: { flex: "1 1 200px", minWidth: 0 },
 });
 
 const Muted = styled("span", {
@@ -544,31 +563,72 @@ const Count = styled("span", {
   },
 });
 
-/** The pencil beside the topic, as round as the icon buttons */
-const EditTopic = styled("span", {
+/** The topic for those who may change it: reads as the title, shows a
+ * soft field on hover and focus, and opens in place when clicked */
+const TopicButton = styled("button", {
   base: {
-    flex: "none",
-    "& button": {
-      width: "32px",
-      minWidth: "32px",
-      height: "32px",
-      paddingInline: 0,
-      borderRadius: "var(--z-shape-control, 10px)",
-      color: "var(--z-fg-secondary)",
-      "--z-icon-color": "currentColor",
+    all: "unset",
+    boxSizing: "border-box",
+    display: "inline-block",
+    maxWidth: "100%",
+    marginInline: "-6px",
+    paddingInline: "6px",
+    borderRadius: "6px",
+    cursor: "text",
+    overflowWrap: "anywhere",
+    transition: "background-color 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: { background: "var(--z-field-bg)" },
+    "&:focus-visible": {
+      background: "var(--z-field-bg)",
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "1px",
     },
   },
 });
 
-/** Read out, not shown */
-const Hidden = styled("span", {
+/** The topic being written: the title's own size, in a field */
+const TopicInput = styled("input", {
   base: {
-    position: "absolute",
-    width: "1px",
-    height: "1px",
-    overflow: "hidden",
-    clipPath: "inset(50%)",
-    whiteSpace: "nowrap",
+    boxSizing: "border-box",
+    width: "100%",
+    maxWidth: "520px",
+    height: "28px",
+    marginInline: "-6px",
+    paddingInline: "6px",
+    border: "1px solid var(--z-accent)",
+    borderRadius: "6px",
+    background: "var(--z-field-bg)",
+    boxShadow: "var(--z-field-focus-shadow)",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    fontSize: "15px",
+    fontWeight: 650,
+    outline: "none",
+    _phone: { fontSize: "16px", height: "36px" },
+  },
+});
+
+/** Someone speaks: a small red dot that breathes */
+const OnAir = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    color: "var(--z-danger)",
+    fontWeight: 700,
+    textTransform: "uppercase",
+    letterSpacing: "0.04em",
+    fontSize: "11px",
+    "&::before": {
+      content: '""',
+      width: "7px",
+      height: "7px",
+      borderRadius: "50%",
+      background: "currentColor",
+      animation: "skeletonPulse 1.6s ease-in-out infinite",
+      _motionReduce: { animation: "none" },
+    },
   },
 });
 

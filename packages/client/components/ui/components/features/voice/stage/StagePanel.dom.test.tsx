@@ -249,24 +249,52 @@ describe("stage panel, moderator", () => {
     expect(action("speak")).not.toBeNull();
   });
 
-  it("sets the topic", async () => {
+  it("sets the topic in place: a click on it, Enter saves", async () => {
     const { channel } = fakeChannel(true);
     mount(channel);
-    (
-      [...document.querySelectorAll("button")].find((b) =>
-        b.textContent?.includes("Edit topic"),
-      ) as HTMLButtonElement
-    ).click();
-    const field =
-      document.querySelector<HTMLInputElement>("[data-topic-field]")!;
+    // no pencil: the topic itself opens
+    expect(document.body.textContent).not.toContain("Edit topic");
+    document
+      .querySelector<HTMLButtonElement>("[data-stage-topic-edit]")!
+      .click();
+    const field = document.querySelector<HTMLInputElement>(
+      "[data-stage-topic-input]",
+    )!;
     field.value = "Launch Q&A";
     field.dispatchEvent(new InputEvent("input", { bubbles: true }));
-    field.closest("form")!.requestSubmit();
+    field.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
     await flush();
     expect(channel.editStage).toHaveBeenCalledWith("Launch Q&A");
     expect(document.querySelector("[data-stage-topic]")!.textContent).toBe(
       "Launch Q&A",
     );
+  });
+
+  it("Escape leaves the topic as it was", async () => {
+    const { channel } = fakeChannel(true);
+    mount(channel);
+    document
+      .querySelector<HTMLButtonElement>("[data-stage-topic-edit]")!
+      .click();
+    const field = document.querySelector<HTMLInputElement>(
+      "[data-stage-topic-input]",
+    )!;
+    field.value = "Something else";
+    field.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    field.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await flush();
+    expect(channel.editStage).not.toHaveBeenCalled();
+    expect(document.querySelector("[data-stage-topic-input]")).toBe(null);
+  });
+
+  it("gives listeners the topic as plain text", () => {
+    const { channel } = fakeChannel(false);
+    mount(channel);
+    expect(document.querySelector("[data-stage-topic-edit]")).toBe(null);
   });
 
   it("asks once more before ending the stage", async () => {
