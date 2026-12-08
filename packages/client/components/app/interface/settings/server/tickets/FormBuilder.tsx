@@ -6,7 +6,7 @@ import {
   Match,
   Show,
   Switch,
-  createMemo,
+  onCleanup,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -20,9 +20,9 @@ import {
   Toggle,
 } from "@revolt/ui";
 import {
-  Draggable,
-  createDragHandle,
-} from "@revolt/ui/components/utils/Draggable";
+  createSortList,
+  sortListStyles,
+} from "@revolt/ui/components/utils/sortList";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { openLocalForm } from "../../../channels/text/interactions/store";
@@ -99,26 +99,27 @@ export function FormBuilder(props: {
   const maxFields = () => props.maxFields ?? MAX_FIELDS;
   const maxBlocks = () => props.maxBlocks ?? MAX_BLOCKS;
   const blocks = () => props.value.components;
-  // one lasting object per place: the drag list keeps a row while its
-  // object stays, so typing in a block does not rebuild it
-  const slotCache: { id: string }[] = [];
-  const slots = createMemo(() =>
-    Array.from(
-      { length: blocks().length },
-      (_, i) => (slotCache[i] ??= { id: `p${i}` }),
-    ),
-  );
   const fields = () => blocks().filter((b) => b.type === "Field").length;
   const setBlocks = (components: ComponentBlock[]) =>
     props.onChange({ ...props.value, components });
   const setBlock = (index: number, block: ComponentBlock) =>
     setBlocks(blocks().map((b, i) => (i === index ? block : b)));
-  const move = (index: number, by: number) => {
+  const moveTo = (from: number, to: number) => {
     const list = [...blocks()];
-    const [item] = list.splice(index, 1);
-    list.splice(index + by, 0, item);
+    const [item] = list.splice(from, 1);
+    list.splice(to, 0, item);
     setBlocks(list);
   };
+  const move = (index: number, by: number) => moveTo(index, index + by);
+
+  // the same hand as the channel list and the roles: a card is held by its
+  // head (the rest of it is fields), the others glide aside
+  const sort = createSortList({
+    onMove: moveTo,
+    enabled: () => !props.disabled,
+    handle: "[data-sort-handle]",
+  });
+  onCleanup(() => sort.dispose());
 
   const issues = () =>
     formProblems(props.value, {
@@ -134,8 +135,8 @@ export function FormBuilder(props: {
     index: number,
     handle?: JSX.Element,
   ) => (
-    <Card>
-      <Head>
+    <Card data-sort-item={handle ? "" : undefined}>
+      <Head data-sort-handle={handle ? "" : undefined}>
         {handle}
         <Icon
           name={
@@ -225,6 +226,16 @@ export function FormBuilder(props: {
     </Card>
   );
 
+  /** A card that can be moved: held by its head, a grip at its start */
+  const renderMovable = (block: Accessor<ComponentBlock>, index: number) =>
+    renderCard(
+      block,
+      index,
+      <Handle title={t`Drag to reorder`} aria-hidden="true">
+        <Icon name="dots-six-vertical" size={16} />
+      </Handle>,
+    );
+
   function tryIt() {
     if (!props.channelId) return;
     openLocalForm(props.channelId, cleanForm(props.value), async () => {
@@ -251,32 +262,13 @@ export function FormBuilder(props: {
         when={props.draggable}
         fallback={<Index each={blocks()}>{renderCard}</Index>}
       >
-        <Draggable<{ id: string }>
-          dragHandles
-          disabled={props.disabled}
-          items={slots()}
-          onChange={(ids) =>
-            setBlocks(
-              ids
-                .map((id) => blocks()[Number(id.slice(1))])
-                .filter((block) => !!block),
-            )
-          }
+        <Cards
+          ref={(el) => onCleanup(sort.listen(el))}
+          class={sortListStyles}
+          data-testid="form-blocks"
         >
-          {(entry) => {
-            const index = Number(entry.item.id.slice(1));
-            return renderCard(
-              () => blocks()[index] ?? EMPTY_TEXT,
-              index,
-              <Handle
-                {...createDragHandle(entry.dragDisabled, entry.setDragDisabled)}
-                aria-label={t`Drag to reorder`}
-              >
-                <Icon name="dots-six-vertical" size={16} />
-              </Handle>,
-            );
-          }}
-        </Draggable>
+          <Index each={blocks()}>{renderMovable}</Index>
+        </Cards>
       </Show>
 
       <AddRow>
@@ -673,28 +665,26 @@ const Builder = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
 });
 
-/** In place of a block that is being taken away */
-const EMPTY_TEXT: ComponentBlock = {
-  type: "Text",
-  content: "",
-} as ComponentBlock;
+/** The cards when they can be moved: the same gap as the builder's */
+const Cards = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    // the head holds the card: the grip, the icon and the name
+    "& [data-sort-handle]": { cursor: "grab", touchAction: "pan-y" },
+    "& [data-sort-handle] button": { cursor: "pointer" },
+  },
+});
 
-const Handle = styled("button", {
+const Handle = styled("span", {
   base: {
     display: "grid",
     placeItems: "center",
     width: "24px",
     height: "24px",
-    padding: 0,
-    border: "none",
-    background: "none",
     color: "var(--z-icon-muted)",
-    cursor: "grab",
     "--z-icon-color": "currentColor",
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      borderRadius: "6px",
-    },
   },
 });
 

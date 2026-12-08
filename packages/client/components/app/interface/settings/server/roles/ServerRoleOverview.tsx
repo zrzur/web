@@ -1,4 +1,12 @@
-import { Show, createSignal } from "solid-js";
+import {
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { useMutation } from "@tanstack/solid-query";
@@ -10,11 +18,13 @@ import {
   Avatar,
   Button,
   Column,
-  Draggable,
   SettingsRow,
   SettingsSection,
 } from "@revolt/ui";
-import { createDragHandle } from "@revolt/ui/components/utils/Draggable";
+import {
+  createSortList,
+  sortListStyles,
+} from "@revolt/ui/components/utils/sortList";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useSettingsNavigation } from "../../Settings";
@@ -34,10 +44,36 @@ export function ServerRoleOverview(props: { context: Server }) {
   const { t } = useLingui();
   const { openModal, showError } = useModals();
 
+  // the order just dropped, shown until the server's own order comes back
+  const [moved, setMoved] = createSignal<string[]>();
   const change = useMutation(() => ({
     mutationFn: (order: string[]) => props.context.setRoleOrdering(order),
-    onError: showError,
+    onError: (error) => {
+      setMoved(undefined);
+      showError(error);
+    },
   }));
+  createEffect(
+    on(
+      () => props.context.orderedRoles,
+      () => setMoved(undefined),
+      { defer: true },
+    ),
+  );
+  const roles = () => {
+    const order = moved();
+    const all = props.context.orderedRoles;
+    if (!order) return all;
+    const byId = new Map(all.map((role) => [role.id, role]));
+    const placed = order.flatMap((id) => byId.get(id) ?? []);
+    return placed.length === all.length ? placed : all;
+  };
+  const roleIds = createMemo(() => roles().map((role) => role.id), undefined, {
+    equals: (a, b) => a.length === b.length && a.every((id, i) => id === b[i]),
+  });
+  const roleById = createMemo(
+    () => new Map(props.context.orderedRoles.map((role) => [role.id, role])),
+  );
 
   // servers from before Zrzur may let everyone post under another name
   // bumped when the notice is closed, so it is read again
@@ -66,6 +102,36 @@ export function ServerRoleOverview(props: { context: Server }) {
   // (the server refuses it too); the owner can do everything
   const locked = (rank: number) =>
     rank <= (props.context.member?.ranking ?? Infinity);
+
+  /** Puts the role at `from` at `to` and sends the new order */
+  function moveRole(from: number, to: number) {
+    const ids = roles().map((role) => role.id);
+    const [id] = ids.splice(from, 1);
+    ids.splice(to, 0, id);
+    setMoved(ids);
+    change.mutate(ids);
+  }
+
+  // the same hand as the channel list and the seeding: the whole row moves
+  const sort = createSortList({ onMove: moveRole });
+  onCleanup(() => sort.dispose());
+
+  /** Alt + arrow up or down moves the focused role by one */
+  function moveByKey(event: KeyboardEvent, index: number) {
+    if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown"))
+      return;
+    const list = roles();
+    const to = index + (event.key === "ArrowUp" ? -1 : 1);
+    if (to < 0 || to >= list.length || locked(list[to].rank)) return;
+    event.preventDefault();
+    moveRole(index, to);
+    const row = event.currentTarget as HTMLElement;
+    queueMicrotask(() =>
+      row.parentElement?.children[to]
+        ?.querySelector<HTMLElement>("[role=button]")
+        ?.focus(),
+    );
+  }
 
   function createRole() {
     openModal({
@@ -120,70 +186,87 @@ export function ServerRoleOverview(props: { context: Server }) {
             </NoRoles>
           }
         >
-          <Draggable
-            dragHandles
-            items={props.context.orderedRoles}
-            onChange={change.mutate}
+          <RoleList
+            ref={(el) => onCleanup(sort.listen(el))}
+            class={sortListStyles}
+            data-testid="role-order"
           >
-            {(entry) => (
-              <SettingsRow
-                icon={
-                  <RoleMarker>
-                    <Show
-                      when={!locked(entry.item.rank)}
-                      fallback={
-                        <Handle data-locked="">
-                          <Icon name="lock-simple" size={16} />
-                        </Handle>
+            <For each={roleIds()}>
+              {(id, index) => {
+                // by id: the server sends new role objects on every change,
+                // and a row must outlive them (a move may be under way)
+                const entry = {
+                  get item() {
+                    return roleById().get(id)!;
+                  },
+                };
+                return (
+                  <div
+                    data-sort-item
+                    data-sort-fixed={locked(entry.item.rank) ? "" : undefined}
+                    data-testid="role-row"
+                    onKeyDown={(event) =>
+                      !locked(entry.item.rank) && moveByKey(event, index())
+                    }
+                  >
+                    <SettingsRow
+                      icon={
+                        <RoleMarker>
+                          <Show
+                            when={!locked(entry.item.rank)}
+                            fallback={
+                              <Handle data-locked="">
+                                <Icon name="lock-simple" size={16} />
+                              </Handle>
+                            }
+                          >
+                            <Handle
+                              title={t`Drag to reorder ${entry.item.name}`}
+                            >
+                              <Icon name="dots-six-vertical" size={16} />
+                            </Handle>
+                          </Show>
+                          <Dot
+                            style={{
+                              background: entry.item.colour || "transparent",
+                            }}
+                            data-empty={!entry.item.colour}
+                          />
+                        </RoleMarker>
                       }
-                    >
-                      <Handle
-                        {...createDragHandle(
-                          entry.dragDisabled,
-                          entry.setDragDisabled,
-                        )}
-                        aria-label={t`Drag to reorder ${entry.item.name}`}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <Icon name="dots-six-vertical" size={16} />
-                      </Handle>
-                    </Show>
-                    <Dot
-                      style={{
-                        background: entry.item.colour || "transparent",
-                      }}
-                      data-empty={!entry.item.colour}
+                      title={
+                        <TitleLine>
+                          <span
+                            style={{ color: entry.item.colour ?? undefined }}
+                          >
+                            {entry.item.name}
+                          </span>
+                          <Show when={entry.item.icon}>
+                            <Avatar
+                              shape="rounded-square"
+                              src={entry.item.icon!.previewUrl}
+                              size={20}
+                            />
+                          </Show>
+                        </TitleLine>
+                      }
+                      description={
+                        locked(entry.item.rank)
+                          ? t`At or above your highest role: only someone higher can change it.`
+                          : undefined
+                      }
+                      onClick={
+                        locked(entry.item.rank)
+                          ? undefined
+                          : () => navigate(`roles/${entry.item.id}`)
+                      }
+                      navigational={!locked(entry.item.rank)}
                     />
-                  </RoleMarker>
-                }
-                title={
-                  <TitleLine>
-                    <span style={{ color: entry.item.colour ?? undefined }}>
-                      {entry.item.name}
-                    </span>
-                    <Show when={entry.item.icon}>
-                      <Avatar
-                        shape="rounded-square"
-                        src={entry.item.icon!.previewUrl}
-                        size={20}
-                      />
-                    </Show>
-                  </TitleLine>
-                }
-                description={
-                  locked(entry.item.rank)
-                    ? t`At or above your highest role: only someone higher can change it.`
-                    : undefined
-                }
-                onClick={
-                  locked(entry.item.rank)
-                    ? undefined
-                    : () => navigate(`roles/${entry.item.id}`)
-                }
-                navigational={!locked(entry.item.rank)}
-              />
-            )}
-          </Draggable>
+                  </div>
+                );
+              }}
+            </For>
+          </RoleList>
         </Show>
       </SettingsSection>
 
@@ -267,6 +350,26 @@ const RoleMarker = styled("span", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+  },
+});
+
+/** The roles, one row each, as the section's own rows */
+const RoleList = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    // the hairline between rows, as between the section's rows
+    "& > [data-sort-item] + [data-sort-item]::before": {
+      content: "''",
+      position: "absolute",
+      top: 0,
+      insetInlineStart: "16px",
+      insetInlineEnd: "16px",
+      height: "1px",
+      background: "var(--z-border-subtle)",
+      zIndex: 1,
+    },
+    "&[data-sorting] > [data-sort-item]::before": { display: "none" },
   },
 });
 

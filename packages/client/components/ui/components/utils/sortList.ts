@@ -20,12 +20,19 @@ import { createTouchHold, isTouchLike } from "./touchHold";
  * moves; a press on a button, link or field in a row never
  * starts a drag. Only transforms move while the hand moves: the renderer
  * gets the order once, at the end, and places the rows itself.
+ *
+ * A row marked `data-sort-fixed` stays where it is: it cannot be picked up
+ * and no row moves past it (roles above your own). With `handle`, a row is
+ * picked up only by the part of it that matches (a card full of fields is
+ * held by its head).
  */
 export type SortListOptions = {
   /** The row at `from` now belongs at `to` (indices in the list) */
   onMove: (from: number, to: number) => void;
   /** Whether rows can be moved right now (default: always) */
   enabled?: () => boolean;
+  /** Rows are picked up only inside this (a selector within the row) */
+  handle?: string;
 };
 
 /** A mouse moves this far before a press becomes a drag */
@@ -53,6 +60,9 @@ type Drag = {
   rows: HTMLElement[];
   from: number;
   to: number;
+  /** the places the row can go: between the fixed rows around it */
+  least: number;
+  most: number;
   /** each row's top and height at the start, from the root's top */
   tops: number[];
   heights: number[];
@@ -98,7 +108,17 @@ export function createSortList(options: SortListOptions) {
     const el = target as HTMLElement | null;
     if (!el?.closest || el.closest(CONTROLS)) return undefined;
     const row = el.closest<HTMLElement>("[data-sort-item]");
-    return row && row.parentElement === root ? row : undefined;
+    if (
+      !row ||
+      row.parentElement !== root ||
+      row.hasAttribute("data-sort-fixed")
+    )
+      return undefined;
+    if (options.handle) {
+      const handle = el.closest(options.handle);
+      if (!handle || !row.contains(handle)) return undefined;
+    }
+    return row;
   }
 
   function scrollerOf(el: HTMLElement): HTMLElement | null {
@@ -129,6 +149,13 @@ export function createSortList(options: SortListOptions) {
     const heights = rects.map((r) => r.height);
     const gap = Math.max(0, tops[1] - (tops[0] + heights[0]));
     const box = rects[from];
+    let least = 0;
+    let most = rows.length - 1;
+    rows.forEach((el, i) => {
+      if (!el.hasAttribute("data-sort-fixed")) return;
+      if (i < from) least = Math.max(least, i + 1);
+      else if (i > from) most = Math.min(most, i - 1);
+    });
 
     // the lifted copy, on the page's top layer so nothing covers it
     const ghost = document.createElement("div");
@@ -162,6 +189,8 @@ export function createSortList(options: SortListOptions) {
       rows,
       from,
       to: from,
+      least,
+      most,
       tops,
       heights,
       gap,
@@ -189,18 +218,20 @@ export function createSortList(options: SortListOptions) {
   function move(x: number, y: number) {
     if (!drag) return;
     drag.pointer = { x, y };
-    const { ghost, grab, heights, from } = drag;
+    const { ghost, grab, from } = drag;
     // the copy keeps to the list's column: it only moves up and down
     const dy = y - grab.y - parseFloat(ghost.style.top);
     ghost.style.transform = `translate3d(0, ${dy}px, 0)`;
 
-    // which place the copy's middle is over, counted in the list
+    // which place the hand is over, counted in the list: the hand, not the
+    // copy's middle, so a tall card held by its head goes where it is held
     const rootTop = drag.root.getBoundingClientRect().top;
-    const middle = y - grab.y + heights[from] / 2 - rootTop;
+    const middle = y - rootTop;
     let to = 0;
     drag.rows.forEach((_, i) => {
       if (i !== from && drag!.tops[i] + drag!.heights[i] / 2 < middle) to++;
     });
+    to = Math.min(drag.most, Math.max(drag.least, to));
     if (to !== drag.to) {
       drag.to = to;
       place();
@@ -378,6 +409,7 @@ export function createSortList(options: SortListOptions) {
     listen(root: HTMLElement) {
       root.addEventListener("pointerdown", onPointerDown);
       root.addEventListener("dragstart", onDragStart);
+      if (options.handle) root.setAttribute("data-sort-by-handle", "");
       const unwatch = hold.watch(root);
       return () => {
         root.removeEventListener("pointerdown", onPointerDown);
@@ -450,6 +482,8 @@ export const sortListStyles = css({
     cursor: "grab",
     touchAction: "pan-y",
   },
+  "& > [data-sort-item][data-sort-fixed], &[data-sort-by-handle] > [data-sort-item]":
+    { cursor: "auto" },
   // the moving row's place: the accent slot, as in the channel list
   "& > [data-sort-slot] > *": { visibility: "hidden" },
   "& > [data-sort-slot]": {

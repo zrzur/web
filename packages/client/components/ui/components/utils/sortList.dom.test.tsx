@@ -127,4 +127,58 @@ describe("createSortList", () => {
     expect(onMove).not.toHaveBeenCalled();
     sort.dispose();
   });
+
+  it("keeps fixed rows in place and moves nothing past them", () => {
+    const root = list(5);
+    // the first two are fixed (roles above your own)
+    root.children[0].setAttribute("data-sort-fixed", "");
+    root.children[1].setAttribute("data-sort-fixed", "");
+    const onMove = vi.fn();
+    const sort = createSortList({ onMove });
+    sort.listen(root);
+
+    // a fixed row is not picked up
+    root.children[0]
+      .querySelector("span")!
+      .dispatchEvent(pointer("pointerdown", 100, 20));
+    window.dispatchEvent(pointer("pointermove", 100, 150));
+    expect(sort.active()).toBe(false);
+    window.dispatchEvent(pointer("pointerup", 100, 150));
+
+    // the last row, dragged to the very top, stops below the fixed ones
+    root.children[4]
+      .querySelector("span")!
+      .dispatchEvent(pointer("pointerdown", 100, 196));
+    window.dispatchEvent(pointer("pointermove", 100, 190));
+    window.dispatchEvent(pointer("pointermove", 100, 5));
+    window.dispatchEvent(pointer("pointerup", 100, 5));
+    expect(onMove).toHaveBeenCalledWith(4, 2);
+    sort.dispose();
+  });
+
+  it("with a handle, picks a row up only by its handle", () => {
+    const root = list(3);
+    for (const row of root.children)
+      row.querySelector("b")!.setAttribute("data-grip", "");
+    const onMove = vi.fn();
+    const sort = createSortList({ onMove, handle: "[data-grip]" });
+    sort.listen(root);
+
+    root.children[0]
+      .querySelector("span")!
+      .dispatchEvent(pointer("pointerdown", 100, 20));
+    window.dispatchEvent(pointer("pointermove", 100, 110));
+    expect(sort.active()).toBe(false);
+    window.dispatchEvent(pointer("pointerup", 100, 110));
+
+    root.children[0]
+      .querySelector("b")!
+      .dispatchEvent(pointer("pointerdown", 10, 20));
+    window.dispatchEvent(pointer("pointermove", 10, 30));
+    expect(sort.active()).toBe(true);
+    window.dispatchEvent(pointer("pointermove", 10, 112));
+    window.dispatchEvent(pointer("pointerup", 10, 112));
+    expect(onMove).toHaveBeenCalledWith(0, 2);
+    sort.dispose();
+  });
 });

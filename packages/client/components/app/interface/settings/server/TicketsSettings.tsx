@@ -479,6 +479,7 @@ export function TicketsSettings(props: { server: Server }) {
               <Inside>
                 <FormBuilder
                   value={form()}
+                  draggable
                   onChange={(next) =>
                     setDraft((now) => ({ ...now, form: next }))
                   }
