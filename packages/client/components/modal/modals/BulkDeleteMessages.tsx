@@ -100,7 +100,7 @@ export function BulkDeleteMessagesModal(
       }
       size="sm"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: (
             <Plural

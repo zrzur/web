@@ -48,7 +48,7 @@ export function ApplyApplicationModal(
       title={<Trans context="server applications">Apply</Trans>}
       description={<Trans>What do you want to apply for?</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Continue</Trans>,
           isDisabled: !chosen(),

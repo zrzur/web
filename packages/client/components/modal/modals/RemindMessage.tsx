@@ -127,7 +127,7 @@ export function RemindMessageModal(
         error() ? <TranslatedError error={error()} /> : (problem() ?? undefined)
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         ...(custom()
           ? [
               {

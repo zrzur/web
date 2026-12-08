@@ -29,7 +29,7 @@ export function DeleteMessageModal(
       title={<Trans>Delete message</Trans>}
       size="md"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           icon: "trash",
           text: <Trans>Delete</Trans>,

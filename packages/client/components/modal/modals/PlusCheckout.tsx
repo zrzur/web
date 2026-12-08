@@ -86,7 +86,7 @@ export function PlusCheckoutModal(
       error={error()}
       isDisabled={pending()}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: checkoutAvailable() ? (
             plans()?.provider && plans()?.provider !== "test" ? (

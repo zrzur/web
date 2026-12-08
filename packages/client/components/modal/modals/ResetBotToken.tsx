@@ -79,7 +79,7 @@ export function ResetBotTokenModal(
               { text: <Trans>Done</Trans>, variant: "primary" },
             ]
           : [
-              { text: <Trans>Cancel</Trans>, variant: "text" },
+              { text: <Trans>Cancel</Trans> },
               {
                 text: <Trans>Reset</Trans>,
                 variant: "destructive",

@@ -44,7 +44,7 @@ export function DeleteBotModal(
         <Trans>Delete {props.bot.user?.displayName ?? props.bot.id}?</Trans>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           icon: "trash",
           text: <Trans>Delete</Trans>,

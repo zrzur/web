@@ -42,7 +42,7 @@ export function BanNonMemberModal(
       onClose={props.onClose}
       title={<Trans>Ban user</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           icon: "prohibit",
           text: <Trans>Ban</Trans>,

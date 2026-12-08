@@ -461,7 +461,7 @@ export function ApplicationDetail(props: {
           )
         }
         actions={[
-          { text: <Trans>Cancel</Trans>, variant: "text" },
+          { text: <Trans>Cancel</Trans> },
           {
             text:
               deciding() === "accept" ? (

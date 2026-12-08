@@ -142,7 +142,7 @@ export function GiftPlusModal(
         sent()
           ? [{ text: <Trans>Done</Trans> }]
           : [
-              { text: <Trans>Cancel</Trans>, variant: "text" },
+              { text: <Trans>Cancel</Trans> },
               {
                 text: <Trans>Send gift for {total()}</Trans>,
                 isLoading: pending(),

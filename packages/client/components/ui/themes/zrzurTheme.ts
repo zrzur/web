@@ -130,6 +130,8 @@ export const ZRZUR_UNIFIED_DARK = {
   // destructive filled buttons: a plain red, white text (4.8:1)
   danger: "#D92D2D",
   dangerHover: "#BF2424",
+  dangerFill: "#D93A40",
+  dangerFillHover: "#C4313A",
   success: "#55DCC8",
   warning: "#F3B96B",
   idle: "#F3B96B",
@@ -789,9 +791,13 @@ export function createZrzurSemanticVariables(
     // the window itself wears the box colour of Settings (owner, 2026-12-08:
     // "this box colour is the nicest"; the error window read as another
     // surface): the same two navy tones, lifted by its border and shadow
-    "--z-dialog-surface": dark
-      ? "var(--z-card-bg)"
-      : "var(--z-float-sheen, none), var(--z-dialog-bg)",
+    // with "توت ليلي" the window is the menus' colour and its boxes the
+    // step above (owner, 2026-12-08, delete dialog design 2 of six)
+    "--z-dialog-surface": brandShell
+      ? d.bgFloating
+      : dark
+        ? "var(--z-card-bg)"
+        : "var(--z-float-sheen, none), var(--z-dialog-bg)",
     "--z-dialog-card": brandShell
       ? d.floatCard
       : dark
@@ -1166,8 +1172,10 @@ export function createZrzurSemanticVariables(
     ),
     // red as text/icons; destructive filled buttons use --z-danger-strong
     "--z-danger": dark ? d.error : l.danger,
-    "--z-danger-strong": dark ? d.danger : l.danger,
-    "--z-danger-hover": d.dangerHover,
+    // destructive buttons: a softer red that sits with the raspberry
+    // (owner, 2026-12-08), white on it still 4.5:1
+    "--z-danger-strong": brandShell ? d.dangerFill : dark ? d.danger : l.danger,
+    "--z-danger-hover": brandShell ? d.dangerFillHover : d.dangerHover,
     "--z-on-danger": "#FFFFFF",
     "--z-danger-muted": dark ? "rgb(218 55 60 / 0.16)" : "rgb(180 35 59 / 0.1)",
     /*

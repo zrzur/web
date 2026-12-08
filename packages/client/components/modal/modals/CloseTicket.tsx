@@ -53,7 +53,7 @@ export function CloseTicketModal(
         </Show>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Close ticket</Trans>,
           isLoading: close.isPending,

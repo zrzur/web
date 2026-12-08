@@ -73,7 +73,7 @@ export function DeleteChannelModal(
         </Switch>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: (
             <Switch fallback={<Trans>Delete</Trans>}>
