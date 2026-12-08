@@ -47019,3 +47019,31 @@ msgstr "Tomorrow, {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "Open the full calendar"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "Fair"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "Password strength"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "Caps Lock is on"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "You were invited to an event"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "Accept to join the people invited to it and open the event."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "Damascus"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "Aleppo"

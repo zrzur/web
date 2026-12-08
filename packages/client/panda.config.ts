@@ -162,6 +162,20 @@ export default defineConfig({
             transform: "translateY(0)",
           },
         },
+        // the sign-in showcase: its cards rise in, a voice level moves,
+        // the LIVE dot breathes (reduced motion: none of it)
+        authFloatIn: {
+          "0%": { opacity: 0, transform: "translateY(18px)" },
+          "100%": { opacity: 1, transform: "none" },
+        },
+        authLevel: {
+          "0%": { transform: "scaleY(0.35)" },
+          "100%": { transform: "scaleY(1)" },
+        },
+        authPulse: {
+          "0%, 100%": { opacity: 1 },
+          "50%": { opacity: 0.35 },
+        },
         authDotIn: {
           "0%": {
             opacity: 0,

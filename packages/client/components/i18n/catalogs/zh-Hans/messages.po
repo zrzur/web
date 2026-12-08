@@ -45340,3 +45340,31 @@ msgstr "明天 {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "打开完整日历"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "一般"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "密码强度"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "大写锁定已开启"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "你被邀请参加一个活动"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "接受后即可加入受邀者并打开该活动。"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "大马士革"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "阿勒颇"

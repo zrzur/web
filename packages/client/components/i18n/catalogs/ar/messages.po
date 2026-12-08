@@ -47179,3 +47179,31 @@ msgstr "غدًا، {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "فتح التقويم الكامل"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "مقبولة"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "قوة كلمة المرور"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "تمت دعوتك إلى فعالية"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "اقبل لتنضم إلى المدعوين إليها وتفتح الفعالية."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "دمشق"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "حلب"

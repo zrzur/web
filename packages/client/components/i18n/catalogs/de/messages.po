@@ -47018,3 +47018,31 @@ msgstr "Morgen, {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "Ganzen Kalender öffnen"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "Mittel"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "Passwortstärke"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "Feststelltaste ist aktiviert"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "Du wurdest zu einem Event eingeladen"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "Nimm an, um zu den Eingeladenen zu gehören und das Event zu öffnen."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "Damaskus"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "Aleppo"

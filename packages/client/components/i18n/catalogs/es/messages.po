@@ -45340,3 +45340,31 @@ msgstr "Mañana, {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "Abrir el calendario completo"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "Aceptable"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "Seguridad de la contraseña"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "Bloq Mayús está activado"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "Te invitaron a un evento"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "Acepta para unirte a los invitados y abrir el evento."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "Damasco"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "Alepo"

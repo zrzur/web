@@ -1,6 +1,7 @@
-import { JSX, Show, createEffect, on } from "solid-js";
+import { For, JSX, Show, createEffect, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Titlebar } from "@revolt/app/interface/desktop/Titlebar";
@@ -8,9 +9,10 @@ import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { brandMarkSrc } from "@revolt/common/lib/brandMark";
 import { SOURCE_CODE_URL } from "@revolt/common/lib/buildInfo";
+import { Language, Languages, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
-import { IconButton, iconSize } from "@revolt/ui";
+import { FloatingSelect, IconButton, MenuItem, iconSize } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
@@ -20,6 +22,15 @@ import { Sky } from "@revolt/ui/components/design/Sky";
 import { FlowBase } from "./flows/Flow";
 
 import GitHub from "./flows/github.svg?component-solid";
+
+/*
+ * The signed-out page (owner, 2026-12-08: "build me a modern one, a page
+ * that looks like a real sign-in page"). Wide screens: the form on the
+ * start side of the window, and a showcase panel on the end side drawn
+ * from the app's own pieces (a voice room, an event, a live match) over
+ * the brand's night gradient with the flock. Narrow screens and phones:
+ * the form alone, the mark above it. No floating card.
+ */
 
 const Root = styled("div", {
   base: {
@@ -31,10 +42,10 @@ const Root = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-frame)",
     overflow: "hidden",
-    // the fields as everywhere in the app: a touch darker than the card they
-    // sit in (owner, 2026-12-07: the lighter fields did not belong to the card)
     "--z-field-border":
-      "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+      "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+    // links on these pages wear the brand, not the chat's link blue
+    "--z-auth-link": "var(--z-accent-text, var(--z-accent))",
   },
 });
 
@@ -45,57 +56,47 @@ const PageViewport = styled("div", {
     minHeight: 0,
     overflowX: "hidden",
     overflowY: "auto",
-    // a field scrolled into view (on-screen keyboard, Tab) keeps some air
-    // above and below instead of sitting on the edge
     scrollPaddingBlock: "24px",
   },
 });
 
-/** One calm column under the flock; the sky runs behind the top of it */
-const Page = styled("main", {
+/** The two halves: the form, then the showcase (wide windows only) */
+const Shell = styled("div", {
   base: {
-    position: "relative",
-    isolation: "isolate",
-    boxSizing: "border-box",
     display: "grid",
-    gridTemplateRows: "auto minmax(0, 1fr) auto",
-    // one column exactly as wide as the page: without this the column took
-    // the width of its longest row (the footer links in German), and at
-    // 320 px the whole form ran past the right edge of the screen
     gridTemplateColumns: "minmax(0, 1fr)",
-    width: "100%",
     minHeight: "100%",
-    padding: "16px 24px",
-    _phone: { padding: "8px 16px 16px" },
+    "@media (min-width: 1024px)": {
+      gridTemplateColumns: "minmax(460px, 5fr) minmax(0, 6fr)",
+    },
   },
 });
 
-const SkyBand = styled("div", {
+const FormPane = styled("main", {
+  base: {
+    position: "relative",
+    boxSizing: "border-box",
+    display: "grid",
+    gridTemplateRows: "auto minmax(0, 1fr) auto",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    minHeight: "100%",
+    padding: "20px 32px",
+    _phone: { padding: "8px 16px 12px" },
+  },
+});
+
+/** A soft brand glow behind the form on narrow screens (no showcase) */
+const NarrowGlow = styled("div", {
   base: {
     position: "absolute",
     zIndex: -1,
     insetInline: 0,
     top: 0,
-    height: "320px",
-    overflow: "hidden",
-    // a low glow of the brand under the flock: raspberry at the centre fading
-    // into the night's indigo, gone before the card's text
+    height: "280px",
+    pointerEvents: "none",
     background:
-      "radial-gradient(55% 90% at 50% 0%, rgb(224 25 95 / 0.14), transparent 70%), radial-gradient(80% 100% at 50% 0%, rgb(84 96 214 / 0.10), transparent 75%)",
-    // phones: a plain sign-in page, as in the mobile app
-    _phone: { display: "none" },
-  },
-});
-
-/** The lockup: the mark, unchanged, and the name as text */
-const Brand = styled("div", {
-  base: {
-    _phone: { visibility: "hidden" },
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    minWidth: 0,
-    "& img": { display: "block", objectFit: "contain" },
+      "radial-gradient(60% 80% at 50% 0%, rgb(224 25 95 / 0.16), transparent 70%)",
+    "@media (min-width: 1024px)": { display: "none" },
   },
 });
 
@@ -109,18 +110,98 @@ const Topbar = styled("header", {
   },
 });
 
+/** The lockup: the mark, unchanged, and the name as text */
+const Brand = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    minWidth: 0,
+    "& img": { display: "block", objectFit: "contain" },
+  },
+});
+
 const TopbarActions = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "12px",
-    "@media (max-width: 460px)": { gap: "8px" },
+    gap: "8px",
   },
 });
 
 /**
- * The other way in, at the foot of the card: "New to Zrzur? Create account"
- * (it sat in the top corner, far from the form: owner, 2026-12-06)
+ * The language: a quiet pill with the globe, opening the app's own select
+ * menu (every name written in its own language)
+ */
+const LanguagePick = styled("div", {
+  base: {
+    position: "relative",
+    width: "fit-content",
+    minWidth: "148px",
+    "--z-icon-color": "currentColor",
+    "& > svg, & > .z-icon": {
+      position: "absolute",
+      insetInlineStart: "12px",
+      top: "50%",
+      transform: "translateY(-50%)",
+      pointerEvents: "none",
+      zIndex: 1,
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const languageTrigger = css({
+  height: "36px",
+  minHeight: "36px !important",
+  paddingInline: "36px 10px !important",
+  borderRadius: "999px !important",
+  background: "transparent !important",
+  boxShadow: "none !important",
+  color: "var(--z-fg-secondary) !important",
+  fontSize: "13px !important",
+  fontWeight: 600,
+  _hover: {
+    color: "var(--z-fg-primary) !important",
+    background: "var(--z-nav-hover) !important",
+  },
+  _phone: { height: "44px", minHeight: "44px !important" },
+});
+
+const FormArea = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 0,
+    paddingBlock: "40px",
+    _phone: { alignItems: "flex-start", paddingBlock: "20px 16px" },
+  },
+});
+
+/** The form's column: 400 px, the whole width on phones */
+const FormColumn = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    maxWidth: "400px",
+  },
+});
+
+/** Narrow screens: the mark above the form (no showcase there) */
+const ColumnMark = styled("div", {
+  base: {
+    display: "flex",
+    marginBlockEnd: "24px",
+    "& img": { display: "block" },
+    _phone: { justifyContent: "center", marginBlockEnd: "20px" },
+    "@media (min-width: 1024px)": { display: "none" },
+  },
+});
+
+/**
+ * The other way in, under the form: "New to Zrzur? Create account"
  */
 const AccountSwitch = styled("div", {
   base: {
@@ -129,8 +210,9 @@ const AccountSwitch = styled("div", {
     alignItems: "center",
     justifyContent: "center",
     gap: "4px 8px",
-    // one quiet line under the form, no rule above it (as in the mobile app)
-    paddingBlockStart: "4px",
+    paddingBlockStart: "20px",
+    borderBlockStart:
+      "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     color: "var(--z-fg-secondary)",
     fontSize: "14px",
     lineHeight: "20px",
@@ -138,173 +220,20 @@ const AccountSwitch = styled("div", {
     "& a": {
       display: "inline-flex",
       alignItems: "center",
+      gap: "4px",
       minHeight: "24px",
       _phone: { minHeight: "44px" },
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-link)",
+      color: "var(--z-auth-link)",
       fontWeight: 600,
       textDecoration: "none",
+      "--z-icon-color": "currentColor",
       _hover: { textDecoration: "underline" },
       _focusVisible: {
         outline: "2px solid var(--z-focus)",
         outlineOffset: "2px",
       },
     },
-
-    "@media (max-width: 480px)": {
-      paddingBlockStart: "16px",
-    },
-  },
-});
-
-const FlowWrap = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 0,
-    paddingBlock: "48px 40px",
-    _phone: { alignItems: "flex-start", paddingBlock: "24px 16px" },
-  },
-});
-
-/** Phones: the mark, centred over the form (the mobile app's sign-in) */
-const PhoneLogo = styled("div", {
-  base: {
-    display: "none",
-    _phone: {
-      display: "flex",
-      justifyContent: "center",
-      width: "100%",
-      marginBlockEnd: "28px",
-      "& img": { display: "block" },
-    },
-  },
-});
-
-/** The card's column: 480 px, the whole width on phones */
-const FlowStack = styled("div", {
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    width: "100%",
-    maxWidth: "480px",
-    margin: "auto 0",
-    // wide screens: the form and the welcome panel side by side
-    "@media (min-width: 960px)": { maxWidth: "880px" },
-  },
-});
-
-/**
- * The card on wide screens: the form at the start, a welcome panel at the
- * end, one box with one frame (owner, 2026-12-07: the sign-in page should
- * look like a real app's). Narrower screens and phones keep the form alone.
- */
-const Split = styled("div", {
-  base: {
-    width: "100%",
-    "@media (min-width: 960px)": {
-      display: "grid",
-      gridTemplateColumns: "minmax(0, 1fr) 380px",
-      overflow: "hidden",
-      borderRadius: "var(--z-radius-lg, 16px)",
-      border: "1px solid var(--z-card-border, var(--z-border-soft))",
-      background: "var(--z-card-bg)",
-      boxShadow: "var(--z-card-lift), 0 24px 64px -32px rgb(0 0 0 / 0.7)",
-      animation: "authCardIn 360ms var(--z-ease-standard, ease) both",
-      _motionReduce: { animation: "none" },
-      // the form's own frame steps back: the split is the box
-      "& .z-auth-card": {
-        background: "transparent",
-        border: "none",
-        borderRadius: 0,
-        boxShadow: "none",
-        animation: "none",
-      },
-    },
-  },
-});
-
-const Aside = styled("aside", {
-  base: {
-    display: "none",
-    "@media (min-width: 960px)": {
-      position: "relative",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      gap: "24px",
-      padding: "40px 36px",
-      overflow: "hidden",
-      borderInlineStart: "1px solid var(--z-card-border)",
-      // raspberry from the top, violet from the foot, over the night
-      background:
-        "radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--z-accent) 22%, transparent), transparent 70%), radial-gradient(110% 60% at 50% 100%, color-mix(in srgb, #7B61FF 20%, transparent), transparent 70%), color-mix(in srgb, var(--z-bg-sidebar) 70%, var(--z-bg-app))",
-    },
-
-    "& h2": {
-      margin: 0,
-      color: "var(--z-header-primary, var(--z-fg-primary))",
-      fontSize: "24px",
-      fontWeight: 700,
-      lineHeight: "32px",
-      textWrap: "balance",
-      "&:lang(ar)": { lineHeight: "40px" },
-    },
-    "& p": {
-      margin: "6px 0 0",
-      color: "var(--z-fg-secondary)",
-      fontSize: "15px",
-      lineHeight: "24px",
-      textWrap: "pretty",
-      "&:lang(ar)": { lineHeight: "28px" },
-    },
-    "& ul": {
-      display: "flex",
-      flexDirection: "column",
-      gap: "12px",
-      margin: 0,
-      padding: 0,
-      listStyle: "none",
-    },
-    "& li": {
-      display: "flex",
-      alignItems: "center",
-      gap: "12px",
-      color: "var(--z-fg-primary)",
-      fontSize: "14px",
-      fontWeight: 500,
-      lineHeight: "20px",
-    },
-    // each feature in a small tile of its own colour
-    "& li > span": {
-      display: "grid",
-      placeItems: "center",
-      flex: "none",
-      width: "36px",
-      height: "36px",
-      borderRadius: "10px",
-      background: "color-mix(in srgb, var(--tone) 16%, transparent)",
-      boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--tone) 24%, transparent)",
-      "--z-icon-color": "var(--tone)",
-    },
-  },
-});
-
-/** The mark on the welcome panel, in a soft tile with a glow under it */
-const AsideMark = styled("div", {
-  base: {
-    display: "grid",
-    placeItems: "center",
-    width: "72px",
-    height: "72px",
-    borderRadius: "20px",
-    background:
-      "linear-gradient(160deg, color-mix(in srgb, var(--z-fg-primary) 10%, transparent), color-mix(in srgb, var(--z-fg-primary) 3%, transparent))",
-    boxShadow:
-      "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 12px 32px -12px color-mix(in srgb, var(--z-accent) 60%, transparent)",
-    "& img": { display: "block" },
   },
 });
 
@@ -312,19 +241,18 @@ const Footer = styled("footer", {
   base: {
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-    // long link names (German) take a second row instead of the page's width
+    justifyContent: "space-between",
     flexWrap: "wrap",
-    gap: "0 16px",
+    gap: "8px 16px",
     minHeight: "44px",
-    color: "var(--z-fg-secondary)",
+    color: "var(--z-fg-muted, var(--z-fg-secondary))",
     fontSize: "13px",
     lineHeight: "20px",
+    _phone: { justifyContent: "center" },
 
     "& nav": {
       display: "flex",
       alignItems: "center",
-      justifyContent: "center",
       flexWrap: "wrap",
       gap: "0 16px",
     },
@@ -332,32 +260,365 @@ const Footer = styled("footer", {
     "& a": {
       display: "inline-flex",
       alignItems: "center",
-      // 24 px target (WCAG 2.5.8), 44 px on phones
       minHeight: "24px",
       _phone: { minHeight: "44px", minWidth: "44px", justifyContent: "center" },
+      borderRadius: "var(--z-radius-xs, 4px)",
       color: "inherit",
       textDecoration: "none",
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
     },
 
     "& a:hover": { color: "var(--z-fg-primary)" },
+    "& svg": { color: "inherit" },
   },
 });
 
-const Socials = styled("nav", {
+/* ── The showcase ─────────────────────────────────────────────────────── */
+
+const Showcase = styled("aside", {
   base: {
-    "& a": {
-      display: "grid",
-      height: "28px",
-      minWidth: "28px",
-      placeItems: "center",
-      _phone: { height: "44px", minWidth: "44px" },
-    },
-
-    "& svg": {
-      color: "inherit",
+    display: "none",
+    "@media (min-width: 1024px)": {
+      position: "relative",
+      isolation: "isolate",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      margin: "12px",
+      marginInlineStart: 0,
+      padding: "56px clamp(40px, 5vw, 80px)",
+      overflow: "hidden",
+      borderRadius: "28px",
+      color: "#F4F4FB",
+      // the night of the app with raspberry rising from one corner and
+      // indigo from the other; the same in the light theme (a picture)
+      background:
+        "radial-gradient(70% 60% at 85% 0%, rgb(224 25 95 / 0.55), transparent 70%), radial-gradient(70% 70% at 0% 100%, rgb(92 84 230 / 0.45), transparent 70%), radial-gradient(50% 40% at 30% 30%, rgb(255 122 168 / 0.10), transparent 70%), linear-gradient(160deg, #191A2C, #0D0E18)",
+      boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
     },
   },
 });
+
+/** The flock across the top of the showcase */
+const ShowcaseSky = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: -1,
+    insetInline: 0,
+    top: 0,
+    height: "45%",
+    opacity: 0.75,
+    pointerEvents: "none",
+    maskImage: "linear-gradient(to bottom, black 40%, transparent)",
+  },
+});
+
+/** A fine grid of dots fading out, for depth */
+const ShowcaseDots = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: -1,
+    inset: 0,
+    pointerEvents: "none",
+    backgroundImage:
+      "radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px)",
+    backgroundSize: "22px 22px",
+    maskImage: "radial-gradient(70% 60% at 50% 60%, black, transparent 80%)",
+  },
+});
+
+const ShowcaseText = styled("div", {
+  base: {
+    maxWidth: "520px",
+    "& h2": {
+      margin: 0,
+      fontSize: "clamp(30px, 2.6vw, 40px)",
+      lineHeight: 1.15,
+      fontWeight: 800,
+      letterSpacing: "-0.01em",
+      textWrap: "balance",
+      "&:lang(ar)": { lineHeight: 1.45, letterSpacing: 0 },
+    },
+    "& p": {
+      margin: "14px 0 0",
+      maxWidth: "440px",
+      color: "rgb(236 236 248 / 0.74)",
+      fontSize: "16px",
+      lineHeight: "26px",
+      textWrap: "pretty",
+      "&:lang(ar)": { lineHeight: "30px" },
+    },
+  },
+});
+
+/** A pill above the headline: the mark and the product's name */
+const Eyebrow = styled("div", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    marginBlockEnd: "20px",
+    padding: "6px 12px 6px 8px",
+    borderRadius: "999px",
+    background: "rgb(255 255 255 / 0.08)",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.10)",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "#f4f4fb",
+    "--z-header-primary": "#f4f4fb",
+    "& img": { display: "block" },
+  },
+});
+
+/** The three pieces of the app, overlapping a little, tilted by nothing */
+const Preview = styled("div", {
+  base: {
+    position: "relative",
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+    gap: "16px",
+    maxWidth: "560px",
+    marginBlock: "40px 36px",
+  },
+});
+
+const Glass = styled("div", {
+  base: {
+    boxSizing: "border-box",
+    padding: "16px",
+    borderRadius: "18px",
+    background: "rgb(20 21 34 / 0.72)",
+    backdropFilter: "blur(14px)",
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 48px -24px rgb(0 0 0 / 0.8)",
+    "--z-icon-color": "rgb(236 236 248 / 0.72)",
+    animation: "authFloatIn 640ms cubic-bezier(0.05, 0.7, 0.1, 1) both",
+    _motionReduce: { animation: "none" },
+  },
+});
+
+const CardHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "13px",
+    fontWeight: 700,
+    "& small": {
+      marginInlineStart: "auto",
+      color: "rgb(236 236 248 / 0.55)",
+      fontSize: "12px",
+      fontWeight: 500,
+    },
+  },
+});
+
+/** Voice room: people in a row, the one talking ringed in green */
+const People = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    marginBlockStart: "14px",
+    "& i": {
+      display: "grid",
+      placeItems: "center",
+      width: "40px",
+      height: "40px",
+      borderRadius: "50%",
+      fontStyle: "normal",
+      fontSize: "15px",
+      fontWeight: 700,
+      color: "#fff",
+      background: "var(--c)",
+    },
+    "& i[data-talking]": {
+      boxShadow: "0 0 0 2px #141522, 0 0 0 4px #3BD67F",
+    },
+  },
+});
+
+/** A voice level: bars that move gently */
+const Level = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "3px",
+    height: "22px",
+    marginBlockStart: "14px",
+    "& span": {
+      flex: "1 1 0",
+      borderRadius: "2px",
+      background:
+        "linear-gradient(to top, rgb(59 214 127 / 0.9), rgb(59 214 127 / 0.35))",
+      transformOrigin: "bottom",
+      animation: "authLevel 1.4s ease-in-out infinite alternate",
+      _motionReduce: { animation: "none" },
+    },
+  },
+});
+
+const EventRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    marginBlockStart: "14px",
+  },
+});
+
+const DateTile = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flex: "none",
+    width: "48px",
+    height: "52px",
+    borderRadius: "12px",
+    background: "rgb(224 25 95 / 0.18)",
+    boxShadow: "inset 0 0 0 1px rgb(224 25 95 / 0.35)",
+    lineHeight: 1,
+    "& b": { fontSize: "20px", fontWeight: 800 },
+    "& span": {
+      fontSize: "11px",
+      fontWeight: 700,
+      color: "#FF8AB3",
+      textTransform: "uppercase",
+    },
+  },
+});
+
+const EventText = styled("div", {
+  base: {
+    minWidth: 0,
+    "& strong": { display: "block", fontSize: "15px", fontWeight: 700 },
+    "& span": {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      marginBlockStart: "4px",
+      color: "rgb(236 236 248 / 0.6)",
+      fontSize: "12px",
+    },
+  },
+});
+
+/** The match: two sides and their scores, LIVE */
+const MatchCard = styled(Glass, {
+  base: {
+    gridColumn: "1 / -1",
+    width: "78%",
+    justifySelf: "end",
+    marginBlockStart: "-4px",
+    animationDelay: "120ms",
+  },
+});
+
+const Side = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    marginBlockStart: "10px",
+    fontSize: "14px",
+    fontWeight: 600,
+    "& i": {
+      width: "24px",
+      height: "24px",
+      borderRadius: "7px",
+      background: "var(--c)",
+    },
+    "& b": {
+      marginInlineStart: "auto",
+      fontSize: "16px",
+      fontWeight: 800,
+      fontVariantNumeric: "tabular-nums",
+    },
+    "&[data-lead] b": { color: "#3BD67F" },
+  },
+});
+
+const LivePill = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    marginInlineStart: "auto",
+    padding: "2px 8px",
+    borderRadius: "999px",
+    background: "#E0195F",
+    color: "#fff",
+    fontSize: "11px",
+    fontWeight: 800,
+    letterSpacing: "0.04em",
+    "&::before": {
+      content: '""',
+      width: "6px",
+      height: "6px",
+      borderRadius: "50%",
+      background: "#fff",
+      animation: "authPulse 1.6s ease-in-out infinite",
+      _motionReduce: { animation: "none" },
+    },
+  },
+});
+
+const Features = styled("ul", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "10px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    "& li": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "8px",
+      padding: "8px 14px 8px 10px",
+      borderRadius: "999px",
+      background: "rgb(255 255 255 / 0.06)",
+      boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.09)",
+      fontSize: "13px",
+      fontWeight: 600,
+      color: "rgb(244 244 251 / 0.9)",
+      "--z-icon-color": "var(--tone)",
+    },
+  },
+});
+
+/** Every language the app speaks, in its own name */
+function LanguagePicker() {
+  const { t, i18n } = useLingui();
+  const { locale } = useState();
+  const current = () => i18n().locale as Language;
+  const name = (id: string) =>
+    Languages[id as Language]?.display ?? id.toUpperCase();
+  return (
+    <LanguagePick data-testid="auth-language">
+      <Icon name="globe" size={16} />
+      <FloatingSelect
+        aria-label={t`Language`}
+        value={current()}
+        class={languageTrigger}
+        onChange={(event) =>
+          locale.switch(event.currentTarget.value as Language)
+        }
+      >
+        <For each={OFFERED_LANGUAGES as string[]}>
+          {(id) => (
+            <MenuItem value={id}>
+              <span lang={id}>{name(id)}</span>
+            </MenuItem>
+          )}
+        </For>
+      </FloatingSelect>
+    </LanguagePick>
+  );
+}
 
 let hasMountedAuthFlow = false;
 
@@ -397,24 +658,24 @@ export function AuthPage(props: { children?: JSX.Element }) {
             const fromX = document.documentElement.dir === "rtl" ? -20 : 20;
             activeFlowAnimation = flowElement?.animate(
               [
-                {
-                  opacity: 0,
-                  transform: `translate3d(${fromX}px, 6px, 0)`,
-                },
-                {
-                  opacity: 1,
-                  transform: "translate3d(0, 0, 0)",
-                },
+                { opacity: 0, transform: `translate3d(${fromX}px, 6px, 0)` },
+                { opacity: 1, transform: "translate3d(0, 0, 0)" },
               ],
-              {
-                duration: 280,
-                easing: "cubic-bezier(0.05, 0.7, 0.1, 1)",
-              },
+              { duration: 280, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)" },
             );
           });
         }
       },
     ),
+  );
+
+  const mark = (size: number, onDark = false) => (
+    <img
+      src={brandMarkSrc(onDark || state.theme.activeTheme.darkMode)}
+      alt=""
+      width={size}
+      height={size}
+    />
   );
 
   return (
@@ -424,59 +685,45 @@ export function AuthPage(props: { children?: JSX.Element }) {
         <Titlebar bare />
       </Show>
       <PageViewport data-auth-scroll>
-        <Page>
-          <SkyBand>
-            <Sky />
-          </SkyBand>
-          <Topbar>
-            {/* the desktop app's title bar already carries the logo: one
-                  logo, not two (owner, 2026-11-13); the spacer keeps the
-                  buttons at the end of the row */}
-            <Show when={!window.native} fallback={<span aria-hidden="true" />}>
-              <Brand data-auth-brand>
-                <img
-                  src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                  alt=""
-                  width={32}
-                  height={32}
-                />
-                <BrandName />
-              </Brand>
-            </Show>
-
-            <TopbarActions>
-              <IconButton
-                aria-label={t`Toggle colour theme`}
-                onPress={() =>
-                  state.theme.setMode(
-                    state.theme.activeTheme.darkMode ? "light" : "dark",
-                  )
-                }
+        <Shell>
+          <FormPane>
+            <NarrowGlow />
+            <Topbar>
+              {/* the desktop app's title bar already carries the logo */}
+              <Show
+                when={!window.native}
+                fallback={<span aria-hidden="true" />}
               >
-                <MdDarkMode {...iconSize("20px")} />
-              </IconButton>
-            </TopbarActions>
-          </Topbar>
-
-          <FlowWrap>
-            <FlowStack>
-              <Show when={!window.native}>
-                <PhoneLogo aria-hidden="true">
-                  <img
-                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                    alt=""
-                    width={56}
-                    height={56}
-                  />
-                </PhoneLogo>
+                <Brand data-auth-brand>
+                  {mark(30)}
+                  <BrandName />
+                </Brand>
               </Show>
-              <Split>
-              <div ref={flowElement} style={{ width: "100%" }}>
+
+              <TopbarActions>
+                <LanguagePicker />
+                <IconButton
+                  aria-label={t`Toggle colour theme`}
+                  onPress={() =>
+                    state.theme.setMode(
+                      state.theme.activeTheme.darkMode ? "light" : "dark",
+                    )
+                  }
+                >
+                  <MdDarkMode {...iconSize("20px")} />
+                </IconButton>
+              </TopbarActions>
+            </Topbar>
+
+            <FormArea>
+              <FormColumn ref={flowElement}>
+                <Show when={!window.native}>
+                  <ColumnMark aria-hidden="true">{mark(52)}</ColumnMark>
+                </Show>
                 <FlowBase class="z-auth-card">
                   {props.children}
                   {/* only where an account is chosen: logging in and
-                        creating one; signed in already (username or age
-                        step) or logging in right now: no switching */}
+                      creating one */}
                   <Show when={showSwitch()}>
                     <AccountSwitch>
                       <Show
@@ -488,6 +735,7 @@ export function AuthPage(props: { children?: JSX.Element }) {
                             </span>
                             <A href="/login/create">
                               <Trans>Create account</Trans>
+                              <Icon name="arrow-right" size={16} />
                             </A>
                           </>
                         }
@@ -497,84 +745,172 @@ export function AuthPage(props: { children?: JSX.Element }) {
                         </span>
                         <A href="/login/auth">
                           <Trans>Log in</Trans>
+                          <Icon name="arrow-right" size={16} />
                         </A>
                       </Show>
                     </AccountSwitch>
                   </Show>
                 </FlowBase>
-              </div>
-              <Aside data-auth-aside>
-                <AsideMark>
-                  <img
-                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                    alt=""
-                    width={44}
-                    height={44}
-                  />
-                </AsideMark>
-                <div>
-                  <h2>
-                    <Trans>Where your people meet</Trans>
-                  </h2>
-                  <p>
-                    <Trans>
-                      Servers, voice and playing together, in your language.
-                    </Trans>
-                  </p>
-                </div>
-                <ul>
-                  <li style={{ "--tone": "var(--z-accent-text, #FF7AA8)" }}>
-                    <span>
-                      <Icon name="users-three" size={20} />
-                    </span>
-                    <Trans>Servers for friends and communities</Trans>
-                  </li>
-                  <li style={{ "--tone": "#9D8CFF" }}>
-                    <span>
-                      <Icon name="speaker-high" size={20} />
-                    </span>
-                    <Trans>Clear voice and screen sharing</Trans>
-                  </li>
-                  <li style={{ "--tone": "#F5C04A" }}>
-                    <span>
-                      <Icon name="trophy" size={20} />
-                    </span>
-                    <Trans>Tournaments, events and levels</Trans>
-                  </li>
-                </ul>
-              </Aside>
-              </Split>
-            </FlowStack>
-          </FlowWrap>
+              </FormColumn>
+            </FormArea>
 
-          <Footer>
-            <nav aria-label={t`Legal`}>
-              {/* the legal pages and the guide live on the website */}
-              <a
-                href="https://zrzur.com/legal/terms"
-                target="_blank"
-                rel="noopener"
-              >
-                <Trans>Terms</Trans>
-              </a>
-              <a
-                href="https://zrzur.com/legal/privacy"
-                target="_blank"
-                rel="noopener"
-              >
-                <Trans>Privacy</Trans>
-              </a>
-              <a href="https://zrzur.com/guide" target="_blank" rel="noopener">
-                <Trans>Help</Trans>
-              </a>
-            </nav>
-            <Socials aria-label={t`Social links`}>
-              <a href={SOURCE_CODE_URL} target="_blank" aria-label="GitHub">
-                <GitHub width={20} height={20} />
-              </a>
-            </Socials>
-          </Footer>
-        </Page>
+            <Footer>
+              <nav aria-label={t`Legal`}>
+                {/* the legal pages and the guide live on the website */}
+                <a
+                  href="https://zrzur.com/legal/terms"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Trans>Terms</Trans>
+                </a>
+                <a
+                  href="https://zrzur.com/legal/privacy"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Trans>Privacy</Trans>
+                </a>
+                <a
+                  href="https://zrzur.com/guide"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Trans>Help</Trans>
+                </a>
+              </nav>
+              <nav aria-label={t`Social links`}>
+                <a
+                  href={SOURCE_CODE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="GitHub"
+                >
+                  <GitHub width={18} height={18} />
+                </a>
+              </nav>
+            </Footer>
+          </FormPane>
+
+          <Showcase data-auth-aside>
+            <ShowcaseSky>
+              <Sky />
+            </ShowcaseSky>
+            <ShowcaseDots />
+            <ShowcaseText>
+              <Eyebrow>
+                {/* the showcase is dark in both themes */}
+                {mark(20, true)}
+                <BrandName />
+              </Eyebrow>
+              <h2>
+                <Trans>Where your people meet</Trans>
+              </h2>
+              <p>
+                <Trans>
+                  Servers, voice and playing together, in your language.
+                </Trans>
+              </p>
+            </ShowcaseText>
+
+            {/* a picture of the app made of its own parts; words in it are
+                read from the headline and the list below, not from here */}
+            <Preview aria-hidden="true">
+              <Glass>
+                <CardHead>
+                  <Icon name="speaker-high" size={16} />
+                  <span>{t`Lobby`}</span>
+                  <small>{t`Voice channel`}</small>
+                </CardHead>
+                <People>
+                  <i style={{ "--c": "#E0195F" }} data-talking>
+                    M
+                  </i>
+                  <i style={{ "--c": "#5C54E6" }}>L</i>
+                  <i style={{ "--c": "#F59E0B" }}>S</i>
+                  <i style={{ "--c": "#14B8A6" }}>R</i>
+                </People>
+                <Level>
+                  <For
+                    each={[0.4, 0.8, 0.55, 1, 0.65, 0.9, 0.35, 0.7, 0.5, 0.85]}
+                  >
+                    {(height, index) => (
+                      <span
+                        style={{
+                          height: `${height * 100}%`,
+                          "animation-delay": `${index() * -0.13}s`,
+                        }}
+                      />
+                    )}
+                  </For>
+                </Level>
+              </Glass>
+              <Glass style={{ "animation-delay": "60ms" }}>
+                <CardHead>
+                  <Icon name="calendar" size={16} />
+                  <span>{t`Events`}</span>
+                </CardHead>
+                <EventRow>
+                  <DateTile>
+                    <span>
+                      {new Intl.DateTimeFormat(undefined, {
+                        weekday: "short",
+                      }).format(new Date(2026, 11, 11))}
+                    </span>
+                    <b>11</b>
+                  </DateTile>
+                  <EventText>
+                    <strong>{t`Game night`}</strong>
+                    <span>
+                      <Icon name="users-three" size={14} />
+                      12 · {t({ message: "Going", context: "event answer" })}
+                    </span>
+                  </EventText>
+                </EventRow>
+              </Glass>
+              <MatchCard>
+                <CardHead>
+                  <Icon name="trophy" size={16} />
+                  <span>
+                    {t({ message: "Final", context: "tournament round" })}
+                  </span>
+                  <LivePill>
+                    {t({ message: "Live", context: "tournament status" })}
+                  </LivePill>
+                </CardHead>
+                <Side data-lead>
+                  <i
+                    style={{ "--c": "linear-gradient(135deg,#E0195F,#FF7AA8)" }}
+                  />
+                  <span>{t`Damascus`}</span>
+                  <b>2</b>
+                </Side>
+                <Side>
+                  <i
+                    style={{ "--c": "linear-gradient(135deg,#5C54E6,#9D8CFF)" }}
+                  />
+                  <span>{t`Aleppo`}</span>
+                  <b>1</b>
+                </Side>
+              </MatchCard>
+            </Preview>
+
+            <Features>
+              <li style={{ "--tone": "#FF8AB3" }}>
+                <Icon name="users-three" size={18} />
+                <Trans>Servers for friends and communities</Trans>
+              </li>
+              <li style={{ "--tone": "#B3A8FF" }}>
+                <Icon name="speaker-high" size={18} />
+                <Trans>Clear voice and screen sharing</Trans>
+              </li>
+              <li style={{ "--tone": "#F5C04A" }}>
+                <Icon name="trophy" size={18} />
+                <Trans>Tournaments, events and levels</Trans>
+              </li>
+            </Features>
+          </Showcase>
+        </Shell>
       </PageViewport>
     </Root>
   );

@@ -144,7 +144,7 @@ const Consent = styled("label", {
     },
 
     "& a": {
-      color: "var(--z-link)",
+      color: "var(--z-auth-link, var(--z-link))",
       fontWeight: 600,
       // the links of the sign-in page: no underline until pointed at
       textDecoration: "none",

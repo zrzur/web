@@ -25,43 +25,43 @@ export const FlowBase = styled("div", {
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
-    gap: "32px",
+    gap: "28px",
     width: "100%",
-    padding: "40px",
     color: "var(--z-fg-primary)",
-    // the same two tones as every box in the app
-    background: "var(--z-card-bg, var(--z-card-solid))",
-    // the hairline every box has
-    border: "1px solid var(--z-card-border, var(--z-border-soft))",
-    borderRadius: "var(--z-radius-lg, 16px)",
-    // the shared box lift: an inset light line and a soft shadow below
-    boxShadow: "var(--z-card-lift)",
-    // a gentle rise the first time the card appears; route changes inside
-    // it slide on their own (AuthPage)
+    // no frame: the page around the form is the surface (owner,
+    // 2026-12-08: a modern sign-in page, not a card on a page)
     animation: "authCardIn 360ms var(--z-ease-standard, ease) both",
     _motionReduce: { animation: "none" },
 
-    // a soft highlight on the top edge, brightest in the middle (invisible
-    // on the light theme's white card, where the hairline does the work)
-    // fields: 52 px, radius 12, label above, filled surface
-    "& .z-auth-form": { gap: "24px" },
-    "& .z-text-field": { gap: "10px" },
+    // fields: 48 px, radius 12, label above, filled surface, a soft
+    // raspberry ring on focus
+    "& .z-auth-form": { gap: "20px" },
+    "& .z-text-field": { gap: "8px" },
     "& .z-text-field label": {
-      fontSize: "14px",
+      fontSize: "13px",
       lineHeight: "20px",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
     },
     "& .z-text-field [data-invalid]": {
-      minHeight: "52px",
-      paddingInline: "16px",
+      minHeight: "48px",
+      paddingInline: "14px",
       borderRadius: "12px",
+      transition:
+        "box-shadow var(--z-motion-fast, 120ms) ease, border-color var(--z-motion-fast, 120ms) ease",
+      _motionReduce: { transition: "none" },
+    },
+    "& .z-text-field [data-invalid]:focus-within": {
+      borderColor: "var(--z-accent)",
+      boxShadow:
+        "0 0 0 4px color-mix(in srgb, var(--z-accent) 22%, transparent)",
     },
     "& .z-text-field input": {
-      fontSize: "16px",
-      lineHeight: "24px",
+      fontSize: "15px",
+      lineHeight: "22px",
       paddingBlock: "13px",
-      // an address typed in Arabic keeps its order (an "@" or a full stop
-      // at the end stays at the end): the text takes its direction from its
-      // own first letter, and still sits at the right, under its label
+      // an address typed in Arabic keeps its order: the text takes its
+      // direction from its own first letter, and still sits at the right
       _rtl: {
         unicodeBidi: "plaintext",
         textAlign: "right",
@@ -71,7 +71,7 @@ export const FlowBase = styled("div", {
     "& .z-text-field [data-invalid] > button": {
       width: "40px",
       height: "40px",
-      marginInlineEnd: "-10px",
+      marginInlineEnd: "-8px",
       marginBlock: 0,
       borderRadius: "10px",
     },
@@ -80,41 +80,31 @@ export const FlowBase = styled("div", {
       lineHeight: "18px",
     },
 
-    // the primary action: as tall as the fields
+    // the primary action: as tall as the fields, a light on its top edge
     "& .z-auth-button > button": {
-      height: "52px",
+      height: "48px",
       borderRadius: "12px",
-      fontSize: "16px",
+      fontSize: "15px",
+      fontWeight: 700,
+      boxShadow:
+        "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px -12px color-mix(in srgb, var(--z-accent) 80%, transparent)",
     },
-    "& [data-back]": { minHeight: "52px", borderRadius: "12px" },
+    "& [data-back]": { minHeight: "48px", borderRadius: "12px" },
 
-    // phones: full width, smaller padding, 56 px controls
+    // phones: 52 px controls for thumbs
     "@media (max-width: 640px)": {
-      gap: "28px",
-      padding: "32px 24px",
-      "& .z-auth-form": { gap: "20px" },
-      "& .z-text-field [data-invalid]": {
-        minHeight: "56px",
-        paddingInline: "16px",
-      },
+      gap: "24px",
+      "& .z-text-field [data-invalid]": { minHeight: "52px" },
       "& .z-text-field input": { paddingBlock: "15px" },
-      "& .z-auth-button > button": { height: "56px" },
-      "& [data-back]": { minHeight: "56px" },
-    },
-
-    // very narrow screens: no frame, the page is the surface
-    "@media (max-width: 360px)": {
-      padding: "8px 0",
-      background: "transparent",
-      border: "none",
-      boxShadow: "none",
+      "& .z-auth-button > button": { height: "52px" },
+      "& [data-back]": { minHeight: "52px" },
     },
   },
 });
 
 const Heading = styled("div", {
   base: {
-    textAlign: "center",
+    textAlign: "start",
     textWrap: "balance",
 
     "& h1": {
@@ -122,8 +112,9 @@ const Heading = styled("div", {
       color: "var(--z-header-primary, var(--z-fg-primary))",
       // the largest size on the type scale; the next one down on phones
       fontSize: "28px",
-      fontWeight: 700,
+      fontWeight: 800,
       lineHeight: "36px",
+      letterSpacing: "-0.01em",
       textWrap: "balance",
       "@media (max-width: 640px)": { fontSize: "24px", lineHeight: "32px" },
       // Arabic letters need more room above and below
@@ -136,7 +127,7 @@ const Heading = styled("div", {
     "& p": {
       margin: "8px 0 0",
       color: "var(--z-fg-secondary)",
-      fontSize: "16px",
+      fontSize: "15px",
       lineHeight: "24px",
       textWrap: "pretty",
       "&:lang(ar)": { lineHeight: "28px" },
@@ -250,7 +241,7 @@ export const FlowLinks = styled("nav", {
       minHeight: "36px",
       paddingInline: "4px",
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-link)",
+      color: "var(--z-auth-link, var(--z-link))",
       fontSize: "15px",
       fontWeight: 500,
       textDecoration: "none",
@@ -271,7 +262,7 @@ export const FlowLinks = styled("nav", {
       border: "none",
       background: "transparent",
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-link)",
+      color: "var(--z-auth-link, var(--z-link))",
       font: "inherit",
       fontSize: "15px",
       fontWeight: 500,
@@ -288,7 +279,7 @@ export const FlowLinks = styled("nav", {
 
 /** One style for every small help link of the flows (13 px, link colour) */
 const helpLink = {
-  color: "var(--z-link)",
+  color: "var(--z-auth-link, var(--z-link))",
   fontSize: "13px",
   lineHeight: "20px",
   fontWeight: 500,

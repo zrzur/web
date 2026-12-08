@@ -45340,3 +45340,31 @@ msgstr "Demain, {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "Ouvrir l’agenda complet"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "Moyen"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "Robustesse du mot de passe"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "Verr. Maj est activé"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "Tu es invité à un événement"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "Accepte pour rejoindre les invités et ouvrir l’événement."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "Damas"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "Alep"

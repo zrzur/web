@@ -45340,3 +45340,31 @@ msgstr "Завтра, {time}"
 #: src/interface/home/HomeCalendar.tsx
 msgid "Open the full calendar"
 msgstr "Открыть весь календарь"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Fair"
+msgstr "Средний"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Password strength"
+msgstr "Надёжность пароля"
+
+#: components/auth/src/flows/Form.tsx
+msgid "Caps Lock is on"
+msgstr "Включён Caps Lock"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "You were invited to an event"
+msgstr "Тебя пригласили на событие"
+
+#: src/interface/events/EventLinkPage.tsx
+msgid "Accept to join the people invited to it and open the event."
+msgstr "Прими приглашение, чтобы присоединиться к приглашённым и открыть событие."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Damascus"
+msgstr "Дамаск"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Aleppo"
+msgstr "Алеппо"
