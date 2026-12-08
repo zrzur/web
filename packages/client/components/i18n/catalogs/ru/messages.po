@@ -21787,6 +21787,10 @@ msgstr "Ни одна сторона не явилась вовремя."
 msgid "Neither side showed up."
 msgstr "Не явилась ни одна из сторон."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "За три часа после начала результата не поступило, поэтому решает судья."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "Неон"

@@ -21787,6 +21787,10 @@ msgstr "Ninguno de los lados se presentó a tiempo."
 msgid "Neither side showed up."
 msgstr "Ninguno de los dos lados se presentó."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "No llegó ningún resultado en las tres horas siguientes al inicio, así que decide un árbitro."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "Neón"

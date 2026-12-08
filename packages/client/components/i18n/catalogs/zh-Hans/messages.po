@@ -21787,6 +21787,10 @@ msgstr "双方均未按时到场。"
 msgid "Neither side showed up."
 msgstr "双方均未到场。"
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "开始后三小时内没有结果，因此由裁判决定。"
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "霓虹"

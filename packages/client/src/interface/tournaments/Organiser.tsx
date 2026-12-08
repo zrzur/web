@@ -1049,7 +1049,10 @@ export function TournamentLog(props: {
           ? t`It opened late, so the start moved back to leave the whole check-in time.`
           : undefined;
       case "NoShow":
-        return text === "both_absent" ? t`Neither side showed up.` : undefined;
+        if (text === "both_absent") return t`Neither side showed up.`;
+        return text === "no_result"
+          ? t`No result came within three hours of the start, so a referee decides.`
+          : undefined;
       case "Edit":
         return text === "repeat_weekly_level"
           ? t`It stopped repeating weekly: the server's level no longer includes it.`

@@ -22483,6 +22483,10 @@ msgstr "Keine Seite ist rechtzeitig erschienen."
 msgid "Neither side showed up."
 msgstr "Keine Seite ist angetreten."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "Innerhalb von drei Stunden nach dem Start kam kein Ergebnis, deshalb entscheidet ein Schiedsrichter."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "Neon"

@@ -22484,6 +22484,10 @@ msgstr "Neither side showed up in time."
 msgid "Neither side showed up."
 msgstr "Neither side showed up."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "No result came within three hours of the start, so a referee decides."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "Neon"

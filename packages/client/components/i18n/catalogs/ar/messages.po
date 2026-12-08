@@ -22543,6 +22543,10 @@ msgstr "لم يحضر أي من الطرفين في الوقت."
 msgid "Neither side showed up."
 msgstr "لم يحضر أيٌّ من الطرفين."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "لم تصل نتيجة خلال ثلاث ساعات من بدء المباراة، لذا يقرّر الحَكَم."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "نيون"

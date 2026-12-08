@@ -21787,6 +21787,10 @@ msgstr "Aucun camp ne s'est présenté à temps."
 msgid "Neither side showed up."
 msgstr "Aucun des deux camps ne s'est présenté."
 
+#: src/interface/tournaments/Organiser.tsx
+msgid "No result came within three hours of the start, so a referee decides."
+msgstr "Aucun résultat n’est arrivé dans les trois heures suivant le début : un arbitre tranche."
+
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 msgid "Neon"
 msgstr "Néon"
