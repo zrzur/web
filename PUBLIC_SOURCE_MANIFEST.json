@@ -40534,8 +40534,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverCard.tsx",
-      "sha256": "4225705f98fb1afdc44871339ec331794719cf9497a219cf45a389aadc59c37b",
-      "bytes": 9563,
+      "sha256": "70765d8fe1611d1075f00f0d9fcc0dd3269ed79984f4ed9e9dc8b04aaeaa687a",
+      "bytes": 9264,
       "category": "product-source-or-build-manifest"
     },
     {
