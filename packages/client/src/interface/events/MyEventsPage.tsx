@@ -72,8 +72,10 @@ export function MyEventsPage() {
     async () => {
       // what is coming up soon, and everything you answered however far
       // ahead (the first list stops at the 200 soonest)
+      // the server reads at most 366 days at once (MAX_DAYS_AHEAD): a
+      // longer span is refused as a whole
       const from = new Date(Date.now() - 31 * 24 * 60 * 60_000);
-      const to = new Date(Date.now() + 366 * 24 * 60 * 60_000);
+      const to = new Date(from.getTime() + 366 * 24 * 60 * 60_000);
       const [coming, answered] = await Promise.all([
         client().serverEvents.fetchMine({ limit: 200 }),
         client().serverEvents.fetchMine({

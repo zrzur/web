@@ -67,18 +67,12 @@ export function Segmented<T extends string>(props: {
   );
 }
 
+/** The same look as the tabs at the top of a page: no box around them */
 const Group = styled("div", {
   base: {
     display: "inline-flex",
-    gap: "2px",
-    // the choice fills the frame: a 2 px rim all round, corners that follow
-    // the frame (owner, 2026-12-06: the pill did not fill its box)
-    padding: "2px",
-    borderRadius: "var(--z-shape-track, var(--z-radius))",
-    // the one box of the app, as in the invite window (owner, 2026-12-06:
-    // the light grey track fitted nothing, the dark field colour neither)
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
+    flexWrap: "wrap",
+    gap: "4px",
   },
 });
 
@@ -93,10 +87,10 @@ const Item = styled("button", {
     // short labels ("All") still make a full-size target on phones
     _phone: { minWidth: "44px" },
     border: "none",
-    borderRadius: "var(--z-shape-track-item, 7px)",
+    borderRadius: "8px",
     background: "transparent",
     color: "var(--z-fg-secondary)",
-    fontSize: "13px",
+    fontSize: "14px",
     fontWeight: 500,
     fontFamily: "inherit",
     cursor: "pointer",
@@ -106,6 +100,7 @@ const Item = styled("button", {
 
     "&:hover": {
       color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
     },
     // the choice: a stronger tint of the same colour, no lift or shadow
     "&[aria-checked='true']": {

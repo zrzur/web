@@ -232,14 +232,6 @@ export function HomeCalendar() {
             <Icon name="calendar" size={18} />
             <Trans>Your calendar</Trans>
           </h2>
-          <AddButton
-            type="button"
-            data-testid="home-calendar-add"
-            onClick={() => openModal({ type: "calendar_entry" })}
-          >
-            <Icon name="plus" size={16} />
-            <Trans>Add</Trans>
-          </AddButton>
           <Segmented<Span>
             aria-label={t`Which span`}
             value={span()}
@@ -402,33 +394,6 @@ const Card = styled("section", {
     border: "1px solid var(--z-card-border)",
     background: "var(--z-box-bg)",
     boxShadow: "var(--z-card-lift)",
-  },
-});
-
-/** Add something of your own: a quiet button beside the title */
-const AddButton = styled("button", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    minHeight: "32px",
-    paddingInline: "10px 12px",
-    marginInlineEnd: "auto",
-    borderRadius: "999px",
-    border:
-      "1px solid var(--z-btn-surface-border, var(--z-box-border-color, transparent))",
-    background: "var(--z-btn-surface-bg, var(--z-field-bg))",
-    color: "var(--z-fg-primary)",
-    font: "inherit",
-    fontSize: "13px",
-    fontWeight: 600,
-    cursor: "pointer",
-    "--z-icon-color": "var(--z-accent)",
-    _hover: { background: "var(--z-btn-surface-hover, var(--z-nav-hover))" },
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "2px",
-    },
   },
 });
 

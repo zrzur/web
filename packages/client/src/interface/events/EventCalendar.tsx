@@ -241,6 +241,15 @@ export function EventCalendar(props: {
         <Tools>
           <Button
             size="sm"
+            variant="tonal"
+            data-testid="calendar-add"
+            onPress={() => addOn(chosen())}
+          >
+            <Icon name="plus" size={16} />
+            <Trans>Add to this day</Trans>
+          </Button>
+          <Button
+            size="sm"
             variant="text"
             onPress={goToday}
             data-testid="calendar-today"
@@ -456,15 +465,6 @@ export function EventCalendar(props: {
       <DaySection data-testid="calendar-day-list">
         <DayHead>
           <h3>{longDay(chosen())}</h3>
-          <Button
-            size="sm"
-            variant="tonal"
-            data-testid="calendar-add"
-            onPress={() => addOn(chosen())}
-          >
-            <Icon name="plus" size={16} />
-            <Trans>Add to this day</Trans>
-          </Button>
         </DayHead>
         <Show when={extrasOn(chosen()).length}>
           <ExtraList>
