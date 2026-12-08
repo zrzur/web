@@ -229,8 +229,23 @@ export function parseOwnLink(
 }
 
 /**
- * One of Zrzur's own domains: zrzur.com and every subdomain (the app, the
- * website, the CDN, the docs), and the short domain zrzur.cc. Only over
+ * Zrzur's own pages, named one by one. Not every subdomain: the CDN and the
+ * media proxy serve what people upload or link, and the API answers with
+ * data, so links there keep the usual warning.
+ */
+const OWN_HOSTS = new Set([
+  "zrzur.com",
+  "www.zrzur.com",
+  "app.zrzur.com",
+  "beta.zrzur.com",
+  "developers.zrzur.com",
+  "discover.zrzur.com",
+  "docs.zrzur.com",
+  "status.zrzur.com",
+]);
+
+/**
+ * One of Zrzur's own pages (the website, the apps, the docs). Only over
  * https, and never with a user name or password in the link.
  */
 export function isOwnDomain(href: string | URL): boolean {
@@ -241,11 +256,26 @@ export function isOwnDomain(href: string | URL): boolean {
     return false;
   }
   if (url.protocol !== "https:" || url.username || url.password) return false;
+  // a page that grants access always shows the warning first
+  if (isSensitivePath(url.pathname)) return false;
   const host = url.hostname.toLowerCase();
   // zrzur.cc is the invite domain: its invite and bot links are known
   // (parseOwnLink) and open in the app; any other path there is not ours to
   // vouch for, and keeps the warning
-  return host === "zrzur.com" || host.endsWith(".zrzur.com");
+  return OWN_HOSTS.has(host);
+}
+
+/**
+ * App pages that hand out access (signing Zrzur Voice in, authorising an
+ * app): a link in a message never opens them directly. They open from the
+ * program that asked, or by typing the address, so nobody is walked into
+ * approving someone else's request by one click in a chat.
+ */
+const SENSITIVE_PATHS = [/^\/voice-sign-in(\/|$)/i, /^\/oauth2?(\/|$)/i];
+
+function isSensitivePath(path: string) {
+  const pathname = path.split(/[?#]/)[0];
+  return SENSITIVE_PATHS.some((pattern) => pattern.test(pathname));
 }
 
 /**
@@ -276,5 +306,6 @@ export function inAppPath(
   if (!origins.includes(url.origin)) return null;
   // "//host/…" is a protocol-relative address, not a path of this app
   if (url.pathname.startsWith("//")) return null;
+  if (isSensitivePath(url.pathname)) return null;
   return `${url.pathname}${url.search}${url.hash}` || "/";
 }

@@ -129,7 +129,9 @@ function icsText(text: string) {
     .replace(/\\/g, "\\\\")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
-    .replace(/\r?\n/g, "\\n");
+    // any line break, a lone carriage return too: a raw one would end the
+    // property and let the text add lines of its own to the file
+    .replace(/\r\n|\r|\n|\u2028|\u2029/g, "\\n");
 }
 
 /** Lines of a calendar file are at most 75 bytes; longer ones are folded */

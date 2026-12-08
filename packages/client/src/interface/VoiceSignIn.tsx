@@ -177,11 +177,16 @@ export function VoiceSignIn() {
                   />
                 </Pair>
                 <Who>
-                  <BotName dir="auto">{request().name}</BotName>
+                  {/* the headline is fixed: the name below is chosen by
+                      whoever asked, so it never stands in for the program */}
+                  <BotName>Zrzur Voice</BotName>
                   <Lead>
                     <Trans>
                       wants to sign in as {me()?.displayName ?? me()?.username}
                     </Trans>
+                  </Lead>
+                  <Lead dir="auto" data-voice-device>
+                    “{request().name}”
                   </Lead>
                 </Who>
                 <Hint>

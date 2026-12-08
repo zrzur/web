@@ -226,7 +226,7 @@ describe("our own links", () => {
     for (const ok of [
       "https://zrzur.com",
       "https://app.zrzur.com/x",
-      "https://cdn.zrzur.com/a",
+      "https://developers.zrzur.com/docs",
     ])
       expect(isOwnDomain(ok), ok).toBe(true);
     for (const no of [
@@ -241,6 +241,13 @@ describe("our own links", () => {
       // (inAppPath below); anything else there keeps the warning
       "https://zrzur.cc/melzo",
       "https://zrzur.cc/Dm8w7T5p/extra",
+      // uploads and proxied media live there: not vouched for
+      "https://cdn.zrzur.com/a",
+      "https://proxy.zrzur.com/?url=x",
+      "https://anything.zrzur.com/",
+      // pages that grant access always warn first
+      "https://app.zrzur.com/voice-sign-in?code=ABCD",
+      "https://app.zrzur.com/oauth2/authorize?client_id=x",
     ])
       expect(isOwnDomain(no), no).toBe(false);
   });
@@ -268,6 +275,16 @@ describe("our own links", () => {
     expect(inAppPath("https://cdn.zrzur.com/icons/x", options)).toBeNull();
     expect(inAppPath("https://example.com/server/x", options)).toBeNull();
     expect(inAppPath("https://a:b@app.zrzur.com/server/x", options)).toBeNull();
+    // pages that grant access never open from a link in a message
+    expect(
+      inAppPath("https://app.zrzur.com/voice-sign-in?code=ABCD", options),
+    ).toBeNull();
+    expect(
+      inAppPath("https://app.zrzur.com/VOICE-SIGN-IN/?code=ABCD", options),
+    ).toBeNull();
+    expect(
+      inAppPath("https://app.zrzur.com/oauth2/authorize?x=1", options),
+    ).toBeNull();
     // a path with an empty first segment is a protocol-relative address
     expect(
       inAppPath("https://app.zrzur.com//evil.example/x", options),

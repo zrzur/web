@@ -151,40 +151,77 @@ export function EventLinkPage() {
 }
 
 /**
- * Where an invitation link (`/e/join/<code>`) lands: the person joins the
- * invited people of the event and goes to it.
+ * Where an invitation link (`/e/join/<code>`) lands: the person sees that
+ * they were invited and, after they accept, joins the invited people of the
+ * event and goes to it. Nothing is accepted just by opening a link (a link
+ * can be opened for someone: in a preview, an embed or a redirect).
  */
 export function EventInvitationPage() {
   const params = useParams();
   const client = useClient();
   const navigate = useNavigate();
   const [problem, setProblem] = createSignal<"member" | "gone">();
+  const [busy, setBusy] = createSignal(false);
+
+  const code = () => params.code ?? "";
 
   createEffect(
-    on(
-      () => params.code ?? "",
-      async (code) => {
-        if (!isInvitationCode(code)) return setProblem("gone");
-        try {
-          const found = await client().serverEvents.acceptInvitation(code);
-          navigate(`/server/${found.server}/events/${found.event}`, {
-            replace: true,
-          });
-        } catch (failure) {
-          setProblem(
-            (failure as { type?: string } | undefined)?.type ===
-              "InvalidOperation"
-              ? "member"
-              : "gone",
-          );
-        }
-      },
-    ),
+    on(code, (code) => {
+      setProblem(isInvitationCode(code) ? undefined : "gone");
+    }),
   );
+
+  async function accept() {
+    if (busy()) return;
+    setBusy(true);
+    try {
+      const found = await client().serverEvents.acceptInvitation(code());
+      navigate(`/server/${found.server}/events/${found.event}`, {
+        replace: true,
+      });
+    } catch (failure) {
+      setProblem(
+        (failure as { type?: string } | undefined)?.type === "InvalidOperation"
+          ? "member"
+          : "gone",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <Page data-testid="event-invitation-page">
-      <Show when={problem()}>
+      <Show
+        when={problem()}
+        fallback={
+          <>
+            <Empty>
+              <Icon name="calendar" size={32} />
+              <h1 data-testid="event-invitation-ask">
+                <Trans>You were invited to an event</Trans>
+              </h1>
+              <Note>
+                <Trans>
+                  Accept to join the people invited to it and open the event.
+                </Trans>
+              </Note>
+            </Empty>
+            <Row>
+              <Button variant="text" onPress={() => navigate("/")}>
+                <Trans>Not now</Trans>
+              </Button>
+              <Button
+                onPress={() => void accept()}
+                isDisabled={busy()}
+                data-testid="event-invitation-accept"
+              >
+                <Trans>Accept invitation</Trans>
+              </Button>
+            </Row>
+          </>
+        }
+      >
         <Empty>
           <Icon name="calendar" size={32} />
           <h1 data-testid="event-invitation-problem" data-problem={problem()}>

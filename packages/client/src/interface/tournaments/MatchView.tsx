@@ -14,7 +14,9 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
+import { isOwnDomain } from "@revolt/modal/modals/ownLink";
 import { useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import {
   Avatar,
   Button,
@@ -88,6 +90,7 @@ export function MatchView(props: {
   const client = useClient();
   const instance = useInstance();
   const { openModal } = useModals();
+  const state = useState();
   const navigate = useNavigate();
   const labels = useTournamentLabels();
   const api = () => tournamentApi(client());
@@ -585,8 +588,30 @@ export function MatchView(props: {
             <StreamLink
               href={props.match.stream_url!}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow ugc"
               data-testid="match-stream"
+              onClick={(event) => {
+                // a referee or organiser typed this address: the same
+                // warning as a link in a message before leaving Zrzur
+                let url: URL;
+                try {
+                  url = new URL(props.match.stream_url!);
+                } catch {
+                  event.preventDefault();
+                  return;
+                }
+                if (url.protocol !== "https:") {
+                  event.preventDefault();
+                  return;
+                }
+                if (isOwnDomain(url) || state.linkSafety.isTrusted(url)) return;
+                event.preventDefault();
+                openModal({
+                  type: "link_warning",
+                  url,
+                  display: url.toString(),
+                });
+              }}
             >
               <Icon name="video-camera" size={16} />
               <Trans>Watch the stream</Trans>

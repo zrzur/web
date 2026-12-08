@@ -87,6 +87,19 @@ describe("the calendar file of an event", () => {
     expect(ics).not.toContain("RRULE");
   });
 
+  it("never lets a text add lines of its own", () => {
+    const ics = eventIcs(
+      { ...event, title: "Quiz\rATTENDEE:mailto:x@example.com" },
+      undefined,
+      "u",
+      NOW,
+    );
+    expect(ics.split("\r\n").some((line) => line.startsWith("ATTENDEE"))).toBe(
+      false,
+    );
+    expect(ics).not.toMatch(/[^\r]\n|\r[^\n]/);
+  });
+
   it("gives an event without an end one hour", () => {
     const ics = eventIcs({ ...event, ends_at: undefined }, undefined, "u", NOW);
     expect(ics).toContain("DTEND:20261120T190000Z");
