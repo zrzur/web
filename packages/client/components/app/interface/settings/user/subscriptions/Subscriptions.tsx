@@ -69,8 +69,10 @@ export function Subscriptions() {
   const overview = () => billingOverview();
   const plus = () => overview()?.plus;
   const date = (iso?: string) => (iso ? dayjs(iso).format("LL") : "");
+  // every price here sits in a sentence, so the VAT note follows it there
+  // (the purchase windows put it under the price)
   const price = (minor: number) =>
-    formatPrice(minor, plans()?.currency ?? "", i18n().locale);
+    `${formatPrice(minor, plans()?.currency ?? "", i18n().locale)} (${t`incl. VAT`})`;
   const giver = () => {
     const source = plus()?.source;
     return source?.type === "Gift"

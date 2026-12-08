@@ -17,7 +17,8 @@ import { Modals } from "../types";
 
 import { anyTextMatches, compareNames } from "@revolt/common/lib/arabicFold";
 import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
-import { Line, Notes, Summary } from "./PlusCheckout";
+import { Line, Notes, PriceCell, Summary } from "./PlusCheckout";
+import { VatNote } from "./VatNote";
 import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
 
@@ -261,7 +262,10 @@ export function GiftPlusModal(
               <span>
                 <Trans>Total, paid once</Trans>
               </span>
-              <bdi>{total()}</bdi>
+              <PriceCell>
+                <bdi>{total()}</bdi>
+                <VatNote />
+              </PriceCell>
             </Line>
           </Summary>
           <PaymentMethodPicker choice={pay} disabled={pending()} />

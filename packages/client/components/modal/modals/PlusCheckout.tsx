@@ -126,7 +126,7 @@ export function PlusCheckoutModal(
             <Radio2.Option value="year">
               <strong>
                 {t`${yearPrice()} a year`}
-                <Saving>−{plusYear()!.saving}%</Saving>
+                <Saving>âˆ’{plusYear()!.saving}%</Saving>
               </strong>
               <small>
                 <Trans>Paid once for a year, nothing renews</Trans>
@@ -239,7 +239,7 @@ export const Summary = styled("div", {
 });
 
 /** a price with its "incl. VAT" under it, at the line's end */
-const PriceCell = styled("span", {
+export const PriceCell = styled("span", {
   base: {
     display: "flex",
     flexDirection: "column",
