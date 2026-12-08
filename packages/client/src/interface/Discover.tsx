@@ -907,6 +907,26 @@ export function Discover() {
         ? tournamentsTab()
         : !teamsTab() && !tournamentsTab() && kind() === id;
 
+  // phones: the tabs scroll sideways; the open one is brought into view
+  // (Tournaments, last, was cut off at the edge)
+  let tabsEl: HTMLElement | undefined;
+  createEffect(
+    on([teamsTab, tournamentsTab, kind], () =>
+      queueMicrotask(() => {
+        const open = tabsEl?.querySelector<HTMLElement>(
+          "[aria-selected='true']",
+        );
+        if (!tabsEl || !open || tabsEl.scrollWidth <= tabsEl.clientWidth)
+          return;
+        const box = tabsEl.getBoundingClientRect();
+        const tab = open.getBoundingClientRect();
+        if (tab.left < box.left) tabsEl.scrollLeft += tab.left - box.left - 8;
+        else if (tab.right > box.right)
+          tabsEl.scrollLeft += tab.right - box.right + 8;
+      }),
+    ),
+  );
+
   const resultsTitle = () =>
     typed().trim() || q()
       ? t`Results for “${typed().trim() || q()}”`
@@ -949,7 +969,7 @@ export function Discover() {
   /** The one bar: Servers and Bots, and the search at its end */
   const discoverBar = () => (
     <Bar data-stuck={stuck()} data-open={searchOpen()}>
-      <Tabs role="tablist" aria-label={t`Discover`}>
+      <Tabs ref={tabsEl} role="tablist" aria-label={t`Discover`}>
         <For each={tabs()}>
           {(item) => (
             <a
@@ -1599,7 +1619,14 @@ const Tabs = styled("nav", {
       color: "var(--z-fg-primary)",
       "&::after": { background: "var(--z-accent-fill)" },
     },
-    "@media (max-width: 899px)": { order: 1 },
+    "@media (max-width: 899px)": {
+      order: 1,
+      flex: "1 1 auto",
+      overflowX: "auto",
+      scrollbarWidth: "none",
+      "&::-webkit-scrollbar": { display: "none" },
+      "& a": { paddingInline: "10px" },
+    },
   },
 });
 
