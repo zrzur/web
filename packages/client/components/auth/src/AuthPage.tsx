@@ -332,10 +332,10 @@ const ShowcaseDots = styled("div", {
 
 const ShowcaseText = styled("div", {
   base: {
-    maxWidth: "520px",
+    maxWidth: "580px",
     "& h2": {
       margin: 0,
-      fontSize: "clamp(30px, 2.6vw, 40px)",
+      fontSize: "clamp(28px, 2.4vw, 36px)",
       lineHeight: 1.15,
       fontWeight: 800,
       letterSpacing: "-0.01em",
@@ -351,25 +351,6 @@ const ShowcaseText = styled("div", {
       textWrap: "pretty",
       "&:lang(ar)": { lineHeight: "30px" },
     },
-  },
-});
-
-/** A pill above the headline: the mark and the product's name */
-const Eyebrow = styled("div", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    marginBlockEnd: "20px",
-    padding: "6px 12px 6px 8px",
-    borderRadius: "999px",
-    background: "rgb(255 255 255 / 0.08)",
-    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.10)",
-    fontSize: "13px",
-    fontWeight: 600,
-    color: "#f4f4fb",
-    "--z-header-primary": "#f4f4fb",
-    "& img": { display: "block" },
   },
 });
 
@@ -416,28 +397,71 @@ const CardHead = styled("div", {
   },
 });
 
-/** Voice room: people in a row, the one talking ringed in green */
+/** Voice room: people in a row (the app's own pictures), the one talking
+ * ringed in green, a muted one with the crossed microphone */
 const People = styled("div", {
   base: {
     display: "flex",
-    alignItems: "center",
-    gap: "10px",
+    alignItems: "flex-start",
+    gap: "12px",
     marginBlockStart: "14px",
-    "& i": {
-      display: "grid",
-      placeItems: "center",
+    "& figure": {
+      position: "relative",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "6px",
+      margin: 0,
+      minWidth: 0,
+    },
+    "& img": {
+      display: "block",
       width: "40px",
       height: "40px",
       borderRadius: "50%",
-      fontStyle: "normal",
-      fontSize: "15px",
-      fontWeight: 700,
-      color: "#fff",
-      background: "var(--c)",
     },
-    "& i[data-talking]": {
+    "& figure[data-talking] img": {
       boxShadow: "0 0 0 2px #141522, 0 0 0 4px #3BD67F",
     },
+    "& em": {
+      position: "absolute",
+      top: "26px",
+      insetInlineEnd: "-4px",
+      display: "grid",
+      placeItems: "center",
+      width: "18px",
+      height: "18px",
+      borderRadius: "50%",
+      background: "#E5484D",
+      boxShadow: "0 0 0 2px #141522",
+      "--z-icon-color": "#fff",
+    },
+    "& figcaption": {
+      maxWidth: "52px",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "11px",
+      fontWeight: 600,
+      color: "rgb(236 236 248 / 0.7)",
+    },
+  },
+});
+
+/** Someone shares a screen in the room */
+const ScreenTag = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    marginInlineStart: "auto",
+    padding: "2px 7px",
+    borderRadius: "6px",
+    background: "rgb(229 72 77 / 0.16)",
+    color: "#FF8E92",
+    fontSize: "11px",
+    fontWeight: 700,
+    "--z-icon-color": "currentColor",
   },
 });
 
@@ -509,11 +533,8 @@ const EventText = styled("div", {
 /** The match: two sides and their scores, LIVE */
 const MatchCard = styled(Glass, {
   base: {
-    gridColumn: "1 / -1",
-    width: "78%",
-    justifySelf: "end",
-    marginBlockStart: "-4px",
-    animationDelay: "120ms",
+    alignSelf: "start",
+    animationDelay: "180ms",
   },
 });
 
@@ -525,11 +546,10 @@ const Side = styled("div", {
     marginBlockStart: "10px",
     fontSize: "14px",
     fontWeight: 600,
-    "& i": {
-      width: "24px",
-      height: "24px",
-      borderRadius: "7px",
-      background: "var(--c)",
+    "& img": {
+      width: "26px",
+      height: "26px",
+      borderRadius: "8px",
     },
     "& b": {
       marginInlineStart: "auto",
@@ -538,6 +558,104 @@ const Side = styled("div", {
       fontVariantNumeric: "tabular-nums",
     },
     "&[data-lead] b": { color: "#3BD67F" },
+  },
+});
+
+/** Under the event: who comes, and your answer stamped like a ticket */
+const StampLine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    marginBlockStart: "14px",
+  },
+});
+
+const Faces = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    "& img": {
+      width: "22px",
+      height: "22px",
+      borderRadius: "50%",
+      boxShadow: "0 0 0 2px #171827",
+      marginInlineEnd: "-6px",
+    },
+    "& b": {
+      marginInlineStart: "12px",
+      fontSize: "11px",
+      fontWeight: 700,
+      color: "rgb(236 236 248 / 0.6)",
+    },
+  },
+});
+
+/** The event page's own stamp: outlined, a little tilted */
+const ShowStamp = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    minHeight: "24px",
+    paddingInline: "9px",
+    borderRadius: "6px",
+    border: "2px solid currentColor",
+    color: "#55DCC8",
+    fontSize: "12px",
+    fontWeight: 700,
+    whiteSpace: "nowrap",
+    transform: "rotate(-4deg)",
+    "--z-icon-color": "currentColor",
+  },
+});
+
+/** Two messages from the server's chat */
+const ChatCard = styled(Glass, {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+  },
+});
+
+const Msg = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "10px",
+    "& > img": {
+      flex: "none",
+      width: "30px",
+      height: "30px",
+      borderRadius: "50%",
+    },
+    "& b": { fontSize: "13px", fontWeight: 700 },
+    "& p": {
+      margin: "2px 0 0",
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "rgb(236 236 248 / 0.78)",
+    },
+  },
+});
+
+const Reactions = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    marginBlockStart: "8px",
+    "& span": {
+      padding: "1px 7px",
+      borderRadius: "999px",
+      background: "rgb(224 25 95 / 0.16)",
+      boxShadow: "inset 0 0 0 1px rgb(224 25 95 / 0.4)",
+      fontSize: "11px",
+      fontWeight: 700,
+    },
+    "& img": { width: "24px", height: "24px" },
   },
 });
 
@@ -620,13 +738,41 @@ function LanguagePicker() {
   );
 }
 
+/** The people of the showcase, with the app's own default pictures */
+const VOICE_PEOPLE: {
+  name: "sami" | "lina" | "rami" | "nour";
+  picture: string;
+  talking?: boolean;
+  muted?: boolean;
+}[] = [
+  { name: "sami", picture: "/avatars/avatar-02-cherry.svg", talking: true },
+  { name: "lina", picture: "/avatars/avatar-15-violet.svg" },
+  { name: "rami", picture: "/avatars/avatar-10-teal.svg" },
+  { name: "nour", picture: "/avatars/avatar-05-amber.svg", muted: true },
+];
+
+/** The showcase's game night: the coming Friday, 21:00 */
+const SHOWCASE_DAY = (() => {
+  const day = new Date();
+  day.setDate(day.getDate() + ((5 - day.getDay() + 7) % 7 || 7));
+  day.setHours(21, 0, 0, 0);
+  return day;
+})();
+
 let hasMountedAuthFlow = false;
 
 /**
  * Shared layout for every logged-out account flow.
  */
 export function AuthPage(props: { children?: JSX.Element }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
+  // first names as people write them in each language
+  const names = () => ({
+    sami: t`Sami`,
+    lina: t`Lina`,
+    rami: t`Rami`,
+    nour: t`Nour`,
+  });
   const state = useState();
   const location = useLocation();
   const { lifecycle } = useClientLifecycle();
@@ -798,37 +944,46 @@ export function AuthPage(props: { children?: JSX.Element }) {
             </ShowcaseSky>
             <ShowcaseDots />
             <ShowcaseText>
-              <Eyebrow>
-                {/* the showcase is dark in both themes */}
-                {mark(20, true)}
-                <BrandName />
-              </Eyebrow>
               <h2>
-                <Trans>Where your people meet</Trans>
+                <Trans>Talk, play and meet up, all in one place</Trans>
               </h2>
               <p>
                 <Trans>
-                  Servers, voice and playing together, in your language.
+                  Text and voice channels, events and tournaments for your
+                  friends and communities, in your own language.
                 </Trans>
               </p>
             </ShowcaseText>
 
-            {/* a picture of the app made of its own parts; words in it are
-                read from the headline and the list below, not from here */}
+            {/* a picture of the app made of its own parts and pictures;
+                words in it are read from the headline and the list below */}
             <Preview aria-hidden="true">
               <Glass>
                 <CardHead>
                   <Icon name="speaker-high" size={16} />
                   <span>{t`Lobby`}</span>
-                  <small>{t`Voice channel`}</small>
+                  <ScreenTag>
+                    <Icon name="monitor" size={12} />
+                    {t`Screen share`}
+                  </ScreenTag>
                 </CardHead>
                 <People>
-                  <i style={{ "--c": "#E0195F" }} data-talking>
-                    M
-                  </i>
-                  <i style={{ "--c": "#5C54E6" }}>L</i>
-                  <i style={{ "--c": "#F59E0B" }}>S</i>
-                  <i style={{ "--c": "#14B8A6" }}>R</i>
+                  <For each={VOICE_PEOPLE}>
+                    {(person) => (
+                      <figure
+                        data-talking={person.talking || undefined}
+                        data-muted={person.muted || undefined}
+                      >
+                        <img src={person.picture} alt="" draggable={false} />
+                        <Show when={person.muted}>
+                          <em>
+                            <Icon name="microphone-slash" size={11} />
+                          </em>
+                        </Show>
+                        <figcaption>{names()[person.name]}</figcaption>
+                      </figure>
+                    )}
+                  </For>
                 </People>
                 <Level>
                   <For
@@ -845,6 +1000,7 @@ export function AuthPage(props: { children?: JSX.Element }) {
                   </For>
                 </Level>
               </Glass>
+
               <Glass style={{ "animation-delay": "60ms" }}>
                 <CardHead>
                   <Icon name="calendar" size={16} />
@@ -853,21 +1009,64 @@ export function AuthPage(props: { children?: JSX.Element }) {
                 <EventRow>
                   <DateTile>
                     <span>
-                      {new Intl.DateTimeFormat(undefined, {
+                      {new Intl.DateTimeFormat(i18n().locale, {
                         weekday: "short",
-                      }).format(new Date(2026, 11, 11))}
+                      }).format(SHOWCASE_DAY)}
                     </span>
-                    <b>11</b>
+                    <b>
+                      {new Intl.DateTimeFormat(i18n().locale, {
+                        day: "numeric",
+                      }).format(SHOWCASE_DAY)}
+                    </b>
                   </DateTile>
                   <EventText>
                     <strong>{t`Game night`}</strong>
                     <span>
-                      <Icon name="users-three" size={14} />
-                      12 · {t({ message: "Going", context: "event answer" })}
+                      <Icon name="clock" size={13} />
+                      {new Intl.DateTimeFormat(i18n().locale, {
+                        hour: "numeric",
+                        minute: "2-digit",
+                      }).format(SHOWCASE_DAY)}
+                      {" · "}
+                      {t`Lobby`}
                     </span>
                   </EventText>
                 </EventRow>
+                <StampLine>
+                  <Faces>
+                    <For each={VOICE_PEOPLE}>
+                      {(person) => <img src={person.picture} alt="" />}
+                    </For>
+                    <b>+8</b>
+                  </Faces>
+                  <ShowStamp>
+                    <Icon name="hand-waving" size={14} />
+                    {t`You are going`}
+                  </ShowStamp>
+                </StampLine>
               </Glass>
+
+              <ChatCard style={{ "animation-delay": "120ms" }}>
+                <Msg>
+                  <img src={VOICE_PEOPLE[1].picture} alt="" />
+                  <div>
+                    <b>{names().lina}</b>
+                    <p dir="auto">{t`Who is in for the final tonight?`}</p>
+                  </div>
+                </Msg>
+                <Msg>
+                  <img src={VOICE_PEOPLE[2].picture} alt="" />
+                  <div>
+                    <b>{names().rami}</b>
+                    <p dir="auto">{t`Me! I am saving you a seat.`}</p>
+                    <Reactions>
+                      <span>🔥 4</span>
+                      <span>🎮 3</span>
+                    </Reactions>
+                  </div>
+                </Msg>
+              </ChatCard>
+
               <MatchCard>
                 <CardHead>
                   <Icon name="trophy" size={16} />
@@ -879,16 +1078,12 @@ export function AuthPage(props: { children?: JSX.Element }) {
                   </LivePill>
                 </CardHead>
                 <Side data-lead>
-                  <i
-                    style={{ "--c": "linear-gradient(135deg,#E0195F,#FF7AA8)" }}
-                  />
+                  <img src="/avatars/avatar-01-raspberry.svg" alt="" />
                   <span>{t`Damascus`}</span>
                   <b>2</b>
                 </Side>
                 <Side>
-                  <i
-                    style={{ "--c": "linear-gradient(135deg,#5C54E6,#9D8CFF)" }}
-                  />
+                  <img src="/avatars/avatar-14-indigo.svg" alt="" />
                   <span>{t`Aleppo`}</span>
                   <b>1</b>
                 </Side>

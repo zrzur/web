@@ -47047,3 +47047,31 @@ msgstr "Damascus"
 #: components/auth/src/AuthPage.tsx
 msgid "Aleppo"
 msgstr "Aleppo"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Talk, play and meet up, all in one place"
+msgstr "Talk, play and meet up, all in one place"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Text and voice channels, events and tournaments for your friends and communities, in your own language."
+msgstr "Text and voice channels, events and tournaments for your friends and communities, in your own language."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Who is in for the final tonight?"
+msgstr "Who is in for the final tonight?"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Me! I am saving you a seat."
+msgstr "Me! I am saving you a seat."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Sami"
+msgstr "Sami"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Rami"
+msgstr "Rami"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Nour"
+msgstr "Nour"

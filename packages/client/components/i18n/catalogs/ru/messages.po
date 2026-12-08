@@ -45368,3 +45368,31 @@ msgstr "Дамаск"
 #: components/auth/src/AuthPage.tsx
 msgid "Aleppo"
 msgstr "Алеппо"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Talk, play and meet up, all in one place"
+msgstr "Общайтесь, играйте и встречайтесь — всё в одном месте"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Text and voice channels, events and tournaments for your friends and communities, in your own language."
+msgstr "Текстовые и голосовые каналы, события и турниры для друзей и сообществ — на твоём языке."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Who is in for the final tonight?"
+msgstr "Кто сегодня вечером на финал?"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Me! I am saving you a seat."
+msgstr "Я! Займу тебе место."
+
+#: components/auth/src/AuthPage.tsx
+msgid "Sami"
+msgstr "Сами"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Rami"
+msgstr "Рами"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Nour"
+msgstr "Нур"

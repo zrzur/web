@@ -45368,3 +45368,31 @@ msgstr "大马士革"
 #: components/auth/src/AuthPage.tsx
 msgid "Aleppo"
 msgstr "阿勒颇"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Talk, play and meet up, all in one place"
+msgstr "聊天、游戏、相聚，尽在一处"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Text and voice channels, events and tournaments for your friends and communities, in your own language."
+msgstr "文字和语音频道、活动与锦标赛，为你的朋友和社区而建，用你自己的语言。"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Who is in for the final tonight?"
+msgstr "今晚谁来看决赛？"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Me! I am saving you a seat."
+msgstr "我！给你留个位子。"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Sami"
+msgstr "萨米"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Rami"
+msgstr "拉米"
+
+#: components/auth/src/AuthPage.tsx
+msgid "Nour"
+msgstr "努尔"
