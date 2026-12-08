@@ -46,21 +46,14 @@ export const ZRZUR_UNIFIED_DARK = {
   field: "#1D1F31",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  // one step above the page (owner, 2026-12-08, member menu design 7 of
-  // seven: the old #11121C was the page's own colour and read as a hole)
-  bgFloating: "#161726",
-  floatBorder: "#24263C",
+  bgFloating: "#11121C",
+  floatBorder: "#212335",
   // cards inside a dialog (server card, About, Details)
   floatCard: "#191B2A",
   // card edges, row dividers, menu separators
-  floatDivider: "#212337",
+  floatDivider: "#242739",
   // menu row hover
-  floatHover: "#20223A",
-  // red rows in menus (Kick, Ban, Block): softer than the alert red, with a
-  // faint red row on hover (owner, 2026-12-08, design 7)
-  menuDanger: "#F28B92",
-  menuDangerHover: "#FFB3B8",
-  menuDangerBg: "rgb(229 72 77 / 0.14)",
+  floatHover: "#1F2234",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
   floatLabel: "#9095AE",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
@@ -837,11 +830,6 @@ export function createZrzurSemanticVariables(
       ? d.floatButtonBorder
       : "var(--z-btn-surface-border)",
     "--z-float-warning": brandShell ? d.floatWarning : "var(--z-danger)",
-    "--z-menu-danger": brandShell ? d.menuDanger : "var(--z-danger)",
-    "--z-menu-danger-hover": brandShell ? d.menuDangerHover : "var(--z-danger)",
-    "--z-menu-danger-bg": brandShell
-      ? d.menuDangerBg
-      : "color-mix(in srgb, var(--z-danger) 11%, transparent)",
     // no accent wash on pop-ups (owner 2026-11-01: the pink at the top did
     // not fit); their touch is the neutral light edge in --z-popover-lift
     "--z-dialog-glow": "none",

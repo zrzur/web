@@ -224,13 +224,13 @@ export const ContextMenuItem = styled("a", {
     },
     destructive: {
       true: {
-        fill: "var(--z-menu-danger, var(--md-sys-color-error))",
-        color: "var(--z-menu-danger, var(--md-sys-color-error))",
-        "--z-icon-color": "var(--z-menu-danger)",
+        fill: "var(--z-danger, var(--md-sys-color-error))",
+        color: "var(--z-danger, var(--md-sys-color-error))",
+        "--z-icon-color": "var(--z-icon-danger)",
         "&:hover, &:focus-visible": {
-          color: "var(--z-menu-danger-hover, var(--md-sys-color-error))",
-          "--z-icon-color": "var(--z-menu-danger-hover)",
-          background: "var(--z-menu-danger-bg)",
+          color: "var(--z-danger, var(--md-sys-color-error))",
+          "--z-icon-color": "var(--z-icon-danger)",
+          background: "color-mix(in srgb, var(--z-danger) 11%, transparent)",
         },
       },
     },

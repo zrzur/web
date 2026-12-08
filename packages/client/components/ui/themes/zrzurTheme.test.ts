@@ -155,8 +155,8 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // 2026-12-07 (Night): they wear the box's colour, so a dropdown opened
     // inside a box is not a darker hole
     expect(tokens(true)["--z-bg-popover"]).toBe("var(--z-bg-floating)");
-    expect(tokens(true)["--z-bg-floating"]).toBe("#161726");
-    expect(tokens(true)["--z-popover-border"]).toBe("#24263C");
+    expect(tokens(true)["--z-bg-floating"]).toBe("#11121C");
+    expect(tokens(true)["--z-popover-border"]).toBe("#212335");
     expect(tokens(true)["--z-popover-bg"]).toBe(
       "var(--z-bg-popover, var(--z-bg-raised))",
     );
@@ -176,24 +176,20 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // boxes are the Settings boxes on it (menus keep the floating family)
     expect(dark["--z-dialog-bg"]).toBe("var(--z-bg-shell)");
     expect(dark["--z-dialog-card"]).toBe("#191B2A");
-    expect(dark["--z-float-divider"]).toBe("#212337");
+    expect(dark["--z-float-divider"]).toBe("#242739");
     // light touches only: the Report label; no accent wash on the sheet
     expect(dark["--z-float-warning"]).toBe("#F07A9A");
     expect(contrast("#F07A9A", "#20233A")).toBeGreaterThanOrEqual(4.5);
     expect(dark["--z-dialog-glow"]).toBe("none");
     expect(dark["--z-field-focus-shadow"]).not.toContain("22px");
-    expect(dark["--z-float-hover"]).toBe("#20223A");
+    expect(dark["--z-float-hover"]).toBe("#1F2234");
     expect(dark["--z-float-label"]).toBe("#9095AE");
     expect(dark["--z-float-muted"]).toBe("#9AA0B8");
     expect(dark["--z-float-icon"]).toBe("#7C82A0");
     expect(dark["--z-float-button"]).toBe("#20233A");
     expect(dark["--z-float-button-hover"]).toBe("#292D45");
     // readable: labels and secondary text ≥4.5:1, icons ≥3:1
-    expect(contrast("#9095AE", "#161726")).toBeGreaterThanOrEqual(4.5);
-    // red menu rows stay readable on the sheet and on the hover row
-    expect(dark["--z-menu-danger"]).toBe("#F28B92");
-    expect(contrast("#F28B92", "#161726")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#FFB3B8", "#331E2B")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#9095AE", "#11121C")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#9AA0B8", "#191B2A")).toBeGreaterThanOrEqual(4.5);
     expect(contrast("#7C82A0", "#191B2A")).toBeGreaterThanOrEqual(3);
     const light = tokens(false);
