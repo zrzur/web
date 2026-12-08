@@ -40324,8 +40324,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "bd6e01c49ab48050c7d7cb1aaf632467579402b07c5e46bb960c87c9129a57fe",
-      "bytes": 48822,
+      "sha256": "a69f3ee3850900c1ca3d994cc718db1f6b3e36a4d07f291bdad9f6513ef47bf9",
+      "bytes": 47527,
       "category": "product-source-or-build-manifest"
     },
     {
