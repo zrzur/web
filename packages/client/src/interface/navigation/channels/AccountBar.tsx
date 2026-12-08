@@ -145,14 +145,14 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
           <AvatarDecoration
             decoration={user()?.style?.decoration}
             file={user()?.style?.decoration_file}
-            size={props.compact ? 44 : 56}
+            size={props.compact || inCall() ? 44 : 56}
           >
             <Avatar
               // the picture fills the card's height, from the top of the
               // name to the foot of the status (owner, 2026-12-08: the
               // picture larger, the card as tall as the composer); larger
               // than the card, half outside its start (owner, 2026-12-08)
-              size={props.compact ? 44 : 56}
+              size={props.compact || inCall() ? 44 : 56}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
               holepunch="bottom-right"
@@ -1001,22 +1001,22 @@ const Bar = styled("div", {
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px))",
     },
 
-    // in and out of a call (a phone call shows only its strip): the card
-    // starts behind the picture, at its middle, and
+    // out of a call the card starts behind the picture, at its middle, and
     // the picture (larger than the card) sits half outside it (owner,
-    // 2026-12-08, design 6 of six; corners as everywhere else)
-    "&:not([data-compact='true']):not([data-phone-call])": {
+    // 2026-12-08, design 6 of six; corners as everywhere else). In a call
+    // the card keeps its place under the channel list and the picture its
+    // 44 px inside the row (owner, 2026-12-08: "back in its place")
+    "&[data-in-call='false']:not([data-compact='true'])": {
       marginInlineStart: "28px",
     },
-    "&[data-over-page]:not([data-compact='true']):not([data-phone-call])": {
+    "&[data-in-call='false'][data-over-page]:not([data-compact='true'])": {
       width:
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px) - 28px)",
     },
-    "&:not([data-compact='true']):not([data-phone-call]) > [data-account-row]":
-      {
-        paddingInlineEnd: "6px",
-      },
-    "&:not([data-compact='true']):not([data-phone-call]) > [data-account-row] > button:first-child":
+    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row]": {
+      paddingInlineEnd: "6px",
+    },
+    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row] > button:first-child":
       {
         marginInlineStart: "-36px",
         paddingBlock: 0,
