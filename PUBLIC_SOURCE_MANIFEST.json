@@ -40246,8 +40246,8 @@
     },
     {
       "path": "packages/client/src/interface/home/HomeCalendar.tsx",
-      "sha256": "e4319294fe6593fab511591497fd1dbe53e9e7ee8de1b1950c0e5fcf181276ba",
-      "bytes": 16140,
+      "sha256": "a444ec0f9d29f1c466af698d30325d490d75b70250a13aa2553ae7c1f31bb4fe",
+      "bytes": 16352,
       "category": "product-source-or-build-manifest"
     },
     {
