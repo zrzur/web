@@ -14,7 +14,7 @@ import {
   onCleanup,
 } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { useLingui } from "@lingui/solid/macro";
 import {
   type API,
   type Channel,
@@ -262,20 +262,12 @@ export const ServerSidebar = (props: Props) => {
   /** Gets a list of channels that are currently not hidden inside a closed category */
   const visibleChannels = () =>
     categories().flatMap((category) => {
-      const channels =
-        category.id === "default"
-          ? [
-              ...category.channels.filter((channel) => !channel.isVoice),
-              ...category.channels.filter((channel) => channel.isVoice),
-            ]
-          : category.channels;
-      return channels.filter((channel) => {
-        const sectionId =
-          category.id === "default"
-            ? `${props.server.id}:default:${channel.isVoice ? "Voice" : "Text"}`
-            : category.id;
+      // the channels in no category are one list in the owner's order, text
+      // and voice mixed (owner, 2026-12-08), and that list never closes
+      if (category.id === "default") return category.channels;
+      return category.channels.filter((channel) => {
         return (
-          state.layout.getSectionState(sectionId, true) ||
+          state.layout.getSectionState(category.id, true) ||
           hasNews(channel) ||
           channel.id === props.channelId
         );
@@ -388,13 +380,8 @@ export const ServerSidebar = (props: Props) => {
     );
 
     // dropped into a closed category: open it, so the channel is seen there
-    const channel = client().channels.get(move.id);
-    const section =
-      move.to === "default"
-        ? `${props.server.id}:default:${channel?.isVoice ? "Voice" : "Text"}`
-        : move.to;
-    if (!state.layout.getSectionState(section, true))
-      state.layout.setSectionState(section, true, true);
+    if (move.to !== "default" && !state.layout.getSectionState(move.to, true))
+      state.layout.setSectionState(move.to, true, true);
   }
 
   const canReorder = () => !noOrdering() && !(phone() && query().trim());
@@ -553,19 +540,11 @@ export const ServerSidebar = (props: Props) => {
           >
             {(category) => (
               <>
-                {/* always mounted: the drag library only knows the zones
-                    that exist when a drag starts */}
+                {/* the channels in no category: one list, text and voice
+                    in any order (owner, 2026-12-08: a voice channel could
+                    not go between text ones, nor text below voice) */}
                 <Category
-                  channelType="Text"
-                  server={props.server}
-                  category={category()}
-                  channelId={props.channelId}
-                  menuGenerator={props.menuGenerator}
-                  noOrdering={noOrdering}
-                  dragging={dragging}
-                />
-                <Category
-                  channelType="Voice"
+                  builtIn
                   server={props.server}
                   category={category()}
                   channelId={props.channelId}
@@ -746,7 +725,8 @@ const ServerName = styled("span", {
  */
 function Category(
   props: {
-    channelType?: "Text" | "Voice";
+    /** the server's own list of channels in no category: no heading */
+    builtIn?: boolean;
     server: Server;
     category: CategoryData;
     channelId: string | undefined;
@@ -763,14 +743,12 @@ function Category(
   const { t } = useLingui();
   const { openModal } = useModals();
   const sectionId = () =>
-    props.channelType
-      ? `${props.server.id}:default:${props.channelType}`
-      : props.category.id;
+    props.builtIn ? `${props.server.id}:default` : props.category.id;
   // channels without a category sit at the top with no title over them
   // (owner, 2026-12-06: a "Text channels" title there was wrong), so the
   // group can't be closed either
   const isOpen = () =>
-    !!props.channelType || state.layout.getSectionState(sectionId(), true);
+    !!props.builtIn || state.layout.getSectionState(sectionId(), true);
 
   // expand and collapse animate the channel rows
   let section: HTMLDivElement | undefined;
@@ -804,15 +782,11 @@ function Category(
   // whenever anything moved (owner, 2026-12-06: "two things appear that I
   // did not add"). Create channel is still on every category, in the menu of
   // this list and in Server settings.
-  const hidden = () =>
-    !!props.channelType &&
-    !props.category.channels.some((channel) =>
-      props.channelType === "Voice" ? channel.isVoice : !channel.isVoice,
-    );
+  const hidden = () => !!props.builtIn && !props.category.channels.length;
 
   /** The stored category behind this group (the built-in groups have none) */
   const stored = createMemo(() =>
-    props.channelType || props.category.id === "default"
+    props.builtIn || props.category.id === "default"
       ? undefined
       : (props.server.categories?.find((c) => c.id === props.category.id) as
           | {
@@ -840,11 +814,7 @@ function Category(
   const channels = createMemo(() =>
     props.category.channels.filter(
       (channel) =>
-        (!props.channelType ||
-          (props.channelType === "Voice"
-            ? channel.isVoice
-            : !channel.isVoice)) &&
-        (isOpen() || hasNews(channel) || channel.id === props.channelId),
+        isOpen() || hasNews(channel) || channel.id === props.channelId,
     ),
   );
 
@@ -853,12 +823,12 @@ function Category(
       ref={section}
       {...{ [DRAG_ATTRS.section]: props.category.id }}
       style={hidden() ? { "padding-top": 0 } : undefined}
-      data-headless={props.channelType ? "" : undefined}
+      data-headless={props.builtIn ? "" : undefined}
     >
       <Show
         when={
-          props.channelType
-            ? // the server's own groups have no heading of their own
+          props.builtIn
+            ? // the server's own list has no heading of its own
               false
             : props.category.id !== "default"
         }
@@ -893,7 +863,7 @@ function Category(
               }
               // a category of its own moves by its name (the server's own
               // Text and Voice groups stay where they are)
-              {...(!props.channelType && props.category.id !== "default"
+              {...(!props.builtIn && props.category.id !== "default"
                 ? {
                     [DRAG_ATTRS.grip]: "",
                     "aria-description": t`Drag to reorder`,
@@ -914,15 +884,7 @@ function Category(
                   <SidebarIcon name="lock" size={13} />
                 </span>
               </Show>
-              <span>
-                {props.channelType === "Text" ? (
-                  <Trans>Text channels</Trans>
-                ) : props.channelType === "Voice" ? (
-                  <Trans>Voice channels</Trans>
-                ) : (
-                  props.category.title
-                )}
-              </span>
+              <span>{props.category.title}</span>
             </CategoryBase>
           </div>
           <Show when={canOpenSettings()}>
@@ -946,7 +908,6 @@ function Category(
                   type: "create_channel",
                   server: props.server,
                   categoryId: props.category.id,
-                  initialType: props.channelType,
                 })
               }
             >
@@ -958,9 +919,7 @@ function Category(
       <div
         {...{
           [DRAG_ATTRS.list]: props.category.id,
-          [DRAG_ATTRS.accepts]: props.channelType
-            ? props.channelType.toLowerCase()
-            : "any",
+          [DRAG_ATTRS.accepts]: "any",
         }}
       >
         <For each={channels()}>
