@@ -145,13 +145,14 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
           <AvatarDecoration
             decoration={user()?.style?.decoration}
             file={user()?.style?.decoration_file}
-            size={44}
+            size={props.compact ? 44 : 56}
           >
             <Avatar
               // the picture fills the card's height, from the top of the
               // name to the foot of the status (owner, 2026-12-08: the
-              // picture larger, the card as tall as the composer)
-              size={44}
+              // picture larger, the card as tall as the composer); larger
+              // than the pill and past its start edge (owner, 2026-12-08)
+              size={props.compact ? 44 : 56}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
               holepunch="bottom-right"
@@ -1002,6 +1003,23 @@ const Bar = styled("div", {
 
     // channel list hidden: no card squeezed into the rail, just the avatar,
     // centred like the server icons above it
+    // out of a call: a pill, the picture larger than it and reaching past
+    // its start edge (owner, 2026-12-08, from a reference he showed)
+    "&[data-in-call='false']:not([data-compact='true'])": {
+      borderRadius: "999px",
+    },
+    "&[data-in-call='false']:not([data-compact='true']) > div": {
+      paddingInlineEnd: "6px",
+    },
+    "&[data-in-call='false']:not([data-compact='true']) > div > button:first-child":
+      {
+        marginInlineStart: "-12px",
+        paddingBlock: 0,
+        paddingInlineStart: 0,
+        paddingInlineEnd: "4px",
+        borderRadius: "999px",
+        gap: "8px",
+      },
     "&[data-compact='true']": {
       justifyContent: "center",
       insetInline: 0,
