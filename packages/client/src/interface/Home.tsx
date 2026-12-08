@@ -22,6 +22,7 @@ import { Icon, IconName } from "@revolt/ui/icons/Icon";
 
 import { compareNames } from "@revolt/common/lib/arabicFold";
 import { HeaderIcon } from "./common/CommonHeader";
+import { HomeCalendar } from "./home/HomeCalendar";
 import { useGreeting } from "./home/greeting";
 
 // the designs strip brings the Designs page code; it loads after the home page shows
@@ -135,6 +136,10 @@ export function HomePage() {
               </div>
             </Who>
           </Hero>
+
+          <Show when={!firstRun()}>
+            <HomeCalendar />
+          </Show>
 
           <Show when={firstRun()}>
             <Start>

@@ -47135,3 +47135,47 @@ msgstr "منشور في #{0}"
 msgctxt "file kind"
 msgid "Sound"
 msgstr "صوت"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Your calendar"
+msgstr "تقويمك"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Which span"
+msgstr "أي مدة"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This week ({0})"
+msgstr "هذا الأسبوع ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This month ({0})"
+msgstr "هذا الشهر ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Loading your calendar…"
+msgstr "جارٍ تحميل تقويمك…"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this month."
+msgstr "لا شيء مخطط له هذا الشهر."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this week."
+msgstr "لا شيء مخطط له هذا الأسبوع."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Events you answer and tournaments you join or add show up here."
+msgstr "تظهر هنا الفعاليات التي ترد عليها والبطولات التي تنضم إليها أو تضيفها."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Today, {time}"
+msgstr "اليوم، {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Tomorrow, {time}"
+msgstr "غدًا، {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Open the full calendar"
+msgstr "فتح التقويم الكامل"

@@ -15,7 +15,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { useDevice } from "@revolt/common";
 import { TranslatedError } from "@revolt/i18n/errors";
-import { Navigate } from "@revolt/routing";
+import { Navigate, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Button, EmptyState, Header } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -29,13 +29,13 @@ import {
   ListTabs,
 } from "../common/ListPageHeader";
 
+import { tournamentHref } from "../tournaments/tournamentApi";
 import { type PlaceFilter, eventMatches } from "./calendarDays";
 import { EventCalendar } from "./EventCalendar";
 import { EventCard, EventGroup } from "./EventCard";
 import { eventsEnabled } from "./EventsLink";
 import { EventFind, NothingFound } from "./EventsPage";
 import { settled } from "./settled";
-import { tournamentHref } from "../tournaments/tournamentApi";
 
 type Which = "mine" | "all" | "calendar";
 
@@ -51,7 +51,13 @@ export function MyEventsPage() {
   const { layout } = useDevice();
   // phones and narrow tablets: the tabs and the search get their own rows
   const phone = () => layout() !== "desktop";
-  const [which, setWhich] = createSignal<Which>("mine");
+  const location = useLocation();
+  // Home's calendar card opens the calendar itself (`?view=calendar`)
+  const [which, setWhich] = createSignal<Which>(
+    new URLSearchParams(location.search).get("view") === "calendar"
+      ? "calendar"
+      : "mine",
+  );
   const [search, setSearch] = createSignal("");
   const [place, setPlace] = createSignal<PlaceFilter>("any");
   const found = (event: API.ServerEvent) =>

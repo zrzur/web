@@ -45296,3 +45296,47 @@ msgstr "已发布在 #{0}"
 msgctxt "file kind"
 msgid "Sound"
 msgstr "音频"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Your calendar"
+msgstr "你的日历"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Which span"
+msgstr "哪个时间段"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This week ({0})"
+msgstr "本周（{0}）"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This month ({0})"
+msgstr "本月（{0}）"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Loading your calendar…"
+msgstr "正在加载你的日历…"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this month."
+msgstr "本月没有安排。"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this week."
+msgstr "本周没有安排。"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Events you answer and tournaments you join or add show up here."
+msgstr "你回复的活动以及你加入或添加的锦标赛会显示在这里。"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Today, {time}"
+msgstr "今天 {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Tomorrow, {time}"
+msgstr "明天 {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Open the full calendar"
+msgstr "打开完整日历"

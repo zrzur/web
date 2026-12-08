@@ -46975,3 +46975,47 @@ msgstr "Posted in #{0}"
 msgctxt "file kind"
 msgid "Sound"
 msgstr "Sound"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Your calendar"
+msgstr "Your calendar"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Which span"
+msgstr "Which span"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This week ({0})"
+msgstr "This week ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This month ({0})"
+msgstr "This month ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Loading your calendar…"
+msgstr "Loading your calendar…"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this month."
+msgstr "Nothing planned this month."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this week."
+msgstr "Nothing planned this week."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Events you answer and tournaments you join or add show up here."
+msgstr "Events you answer and tournaments you join or add show up here."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Today, {time}"
+msgstr "Today, {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Tomorrow, {time}"
+msgstr "Tomorrow, {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Open the full calendar"
+msgstr "Open the full calendar"

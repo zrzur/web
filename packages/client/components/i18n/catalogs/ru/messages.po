@@ -45296,3 +45296,47 @@ msgstr "Опубликовано в #{0}"
 msgctxt "file kind"
 msgid "Sound"
 msgstr "Аудио"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Your calendar"
+msgstr "Твой календарь"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Which span"
+msgstr "Какой период"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This week ({0})"
+msgstr "Эта неделя ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "This month ({0})"
+msgstr "Этот месяц ({0})"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Loading your calendar…"
+msgstr "Загружаем твой календарь…"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this month."
+msgstr "В этом месяце ничего не запланировано."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Nothing planned this week."
+msgstr "На этой неделе ничего не запланировано."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Events you answer and tournaments you join or add show up here."
+msgstr "Здесь появляются события, на которые ты ответил, и турниры, в которые ты записался или которые добавил."
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Today, {time}"
+msgstr "Сегодня, {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Tomorrow, {time}"
+msgstr "Завтра, {time}"
+
+#: src/interface/home/HomeCalendar.tsx
+msgid "Open the full calendar"
+msgstr "Открыть весь календарь"
