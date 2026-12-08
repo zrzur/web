@@ -144,7 +144,11 @@ export function GamePicker(props: {
                   size={32}
                   radius="6px"
                 />
-                <span dir="auto">{game.name}</span>
+                {/* the page's alignment, the name isolated (a Latin name
+                    in an Arabic list still sits next to its art) */}
+                <span data-name>
+                  <bdi>{game.name}</bdi>
+                </span>
                 <small>{game.source === "Steam" ? "Steam" : "IGDB"}</small>
               </li>
             )}
@@ -156,11 +160,13 @@ export function GamePicker(props: {
           <Picked data-testid="game-picked">
             <GameArt
               tournament={{ game: { name: game().name }, game_ref: game() }}
-              size={40}
+              size={44}
               radius="8px"
             />
-            <span>
-              <strong dir="auto">{game().name}</strong>
+            <span data-name>
+              <strong>
+                <bdi>{game().name}</bdi>
+              </strong>
               <small>
                 {t`From the game catalogue: its art shows on the tournament.`}
               </small>
@@ -219,7 +225,8 @@ const Results = styled("ul", {
       cursor: "pointer",
       fontSize: "14px",
     },
-    "& li span": {
+    // only the name grows; the game art keeps its fixed tile
+    "& li [data-name]": {
       flex: 1,
       minWidth: 0,
       overflow: "hidden",
@@ -239,7 +246,7 @@ const Picked = styled("div", {
     padding: "8px",
     borderRadius: "var(--z-radius, 10px)",
     background: "var(--z-tile-bg, var(--z-bg-input))",
-    "& > span": {
+    "& > [data-name]": {
       flex: 1,
       minWidth: 0,
       display: "flex",
