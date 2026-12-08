@@ -1,4 +1,4 @@
-import { type JSX, For, Show, createSignal } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
@@ -6,6 +6,7 @@ import { styled } from "styled-system/jsx";
 
 import { useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { ZRZUR_WINGS } from "@revolt/ui/themes/zrzurTheme";
 
 import { CommentaryBadge } from "./Commentary";
 import { GameArt, gameBanner, gameName } from "./GameArt";
@@ -38,38 +39,15 @@ export function DiscoverCard(props: {
       : t`${labels.number(taken)} of ${plural(max, { one: "# place", other: "# places" })}`;
   };
 
-  /** The tags in one row: two, then "+N" for the rest */
-  const tags = () => {
-    const list: { key: string; node: JSX.Element; prize?: boolean }[] = [];
-    if (props.tournament.team_size > 1)
-      list.push({
-        key: "team",
-        node: <>{t`Teams of ${props.tournament.team_size}`}</>,
-      });
+  /** How it is played, on one line: the format, the region, the team size */
+  const how = () => {
+    const parts = [labels.format(props.tournament.format)];
     if (props.tournament.region !== "All")
-      list.push({
-        key: "region",
-        node: (
-          <>
-            <Icon name="globe" size={14} />
-            {labels.region(props.tournament.region)}
-          </>
-        ),
-      });
-    if (props.tournament.prize)
-      list.push({
-        key: "prize",
-        prize: true,
-        node: (
-          <>
-            <Icon name="medal" size={14} />
-            <bdi>{props.tournament.prize}</bdi>
-          </>
-        ),
-      });
-    return list;
+      parts.push(labels.region(props.tournament.region));
+    if (props.tournament.team_size > 1)
+      parts.push(t`Teams of ${props.tournament.team_size}`);
+    return parts;
   };
-  const SHOWN = 2;
 
   return (
     <Card
@@ -125,8 +103,9 @@ export function DiscoverCard(props: {
             </span>
           </Show>
         </Meta>
-        {/* the listing card's description slot: when, then the format,
-            each on its own line so both sit in the same place in any language */}
+        {/* each fact on its own line, so nothing is cut short (owner,
+            2026-12-08: two tags in one row cut each other, "Leva…"):
+            when; how it is played; the prize */}
         <Facts>
           <span>
             <Icon name="calendar" size={14} />
@@ -134,23 +113,28 @@ export function DiscoverCard(props: {
           </span>
           <span>
             <Icon name="bracket" size={14} />
-            {labels.format(props.tournament.format)}
+            <span data-line>
+              <For each={how()}>
+                {(part, index) => (
+                  <>
+                    <Show when={index() > 0}>
+                      <i aria-hidden="true">·</i>
+                    </Show>
+                    <bdi>{part}</bdi>
+                  </>
+                )}
+              </For>
+            </span>
           </span>
+          <Show when={props.tournament.prize}>
+            {(prize) => (
+              <span data-prize style={{ "--z-icon-color": ZRZUR_WINGS.solid }}>
+                <Icon name="medal" size={14} />
+                <bdi>{prize()}</bdi>
+              </span>
+            )}
+          </Show>
         </Facts>
-        <Show when={tags().length}>
-          <Tags>
-            <For each={tags().slice(0, SHOWN)}>
-              {(tag) => (
-                <Tag data-prize={tag.prize ? "" : undefined}>{tag.node}</Tag>
-              )}
-            </For>
-            <Show when={tags().length > SHOWN}>
-              <Tag data-more="">
-                <bdi dir="ltr">+{labels.number(tags().length - SHOWN)}</bdi>
-              </Tag>
-            </Show>
-          </Tags>
-        </Show>
         <Footer>
           <span>
             <Icon name="users" size={16} />
@@ -256,8 +240,8 @@ const Body = styled("div", {
     flex: 1,
     display: "flex",
     flexDirection: "column",
-    gap: "4px",
-    padding: "calc(var(--avatar-ring) / 2 + 8px) 12px 12px",
+    gap: "6px",
+    padding: "calc(var(--avatar-ring) / 2 + 8px) 12px 10px",
     minWidth: 0,
   },
 });
@@ -298,46 +282,30 @@ const Facts = styled("div", {
   base: {
     ...metaLine,
     flexDirection: "column",
-    alignItems: "flex-start",
-    gap: "0",
+    alignItems: "stretch",
+    gap: "2px",
     fontSize: "13px",
     lineHeight: "20px",
     fontWeight: 400,
     color: "var(--z-fg-secondary)",
-  },
-});
-
-const Tags = styled("div", {
-  base: {
-    display: "flex",
-    gap: "4px",
-    flexWrap: "nowrap",
-    marginTop: "4px",
-    minWidth: 0,
-    overflow: "hidden",
-  },
-});
-
-const Tag = styled("span", {
-  base: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "4px",
-    height: "24px",
-    paddingInline: "8px",
-    borderRadius: "var(--z-shape-chip)",
-    background: "var(--dz-glass-hover, var(--z-bg-raised))",
-    color: "var(--z-fg-secondary)",
-    fontSize: "12px",
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-    "--z-icon-color": "var(--z-fg-muted)",
-    minWidth: 0,
-    "& bdi": { overflow: "hidden", textOverflow: "ellipsis" },
-    "&[data-more]": { flex: "none" },
-    "&[data-prize]": {
+    // every line ends at the card's edge, with an ellipsis
+    "& > span": { ...metaLine["& > span"], maxWidth: "100%" },
+    "& > span > [data-line], & > span > bdi": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& [data-line] > i": {
+      fontStyle: "normal",
+      marginInline: "6px",
+      color: "var(--z-fg-muted)",
+    },
+    // the prize: the reason to play, in the text colour, the medal gold
+    "& > [data-prize]": {
+      marginTop: "2px",
       color: "var(--z-fg-primary)",
-      "--z-icon-color": "var(--z-premium, var(--z-fg-secondary))",
+      fontWeight: 600,
     },
   },
 });
@@ -345,7 +313,11 @@ const Tag = styled("span", {
 const Footer = styled("div", {
   base: {
     marginTop: "auto",
-    paddingTop: "8px",
+    // a hairline above the last row, as in the server cards
+    paddingTop: "10px",
+    borderTop: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    marginInline: "-12px",
+    paddingInline: "12px",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
