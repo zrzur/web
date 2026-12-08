@@ -45546,3 +45546,7 @@ msgstr "你已报名"
 #: src/interface/applications/AnswerFiles.tsx
 msgid "Save {0}"
 msgstr "保存 {0}"
+
+#: src/interface/events/EventDetail.tsx
+msgid "When and where"
+msgstr "时间和地点"

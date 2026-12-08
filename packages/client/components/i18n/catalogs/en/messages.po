@@ -47225,3 +47225,7 @@ msgstr "You're in"
 #: src/interface/applications/AnswerFiles.tsx
 msgid "Save {0}"
 msgstr "Save {0}"
+
+#: src/interface/events/EventDetail.tsx
+msgid "When and where"
+msgstr "When and where"

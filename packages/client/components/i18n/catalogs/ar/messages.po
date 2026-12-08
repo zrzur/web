@@ -47385,3 +47385,7 @@ msgstr "أنت مشارك"
 #: src/interface/applications/AnswerFiles.tsx
 msgid "Save {0}"
 msgstr "حفظ {0}"
+
+#: src/interface/events/EventDetail.tsx
+msgid "When and where"
+msgstr "متى وأين"

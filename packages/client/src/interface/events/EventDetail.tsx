@@ -229,7 +229,7 @@ export function EventDetail(props: Props) {
       data-event={props.event._id}
       data-phase={phase()}
     >
-      <Main>
+      <Top>
         <Show when={props.event.cover}>
           <CoverBox>
             <EventCover event={props.event} />
@@ -266,9 +266,11 @@ export function EventDetail(props: Props) {
             </div>
           </Show>
         </Heading>
+      </Top>
 
+      <Main>
         <div data-testid="event-ticket">
-          <SettingsSection>
+          <SettingsSection title={<Trans>When and where</Trans>}>
             <SettingsRow
               icon={<Icon name="calendar" size={20} />}
               title={<time datetime={props.event.starts_at}>{when()}</time>}
@@ -1075,7 +1077,7 @@ function People(props: {
             {(attendee, index) => (
               <Person data-testid="event-person">
                 <Avatar
-                  size={32}
+                  size={36}
                   src={client().users.get(attendee.user._id)?.avatarURL}
                   fallback={name(attendee)}
                 />
@@ -1163,6 +1165,17 @@ const Layout = styled("div", {
     gap: "24px",
     alignItems: "start",
     "@media (max-width: 900px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+/** The picture, state and name above both columns, so their boxes line up */
+const Top = styled("div", {
+  base: {
+    gridColumn: "1 / -1",
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+    minWidth: 0,
   },
 });
 
@@ -1286,6 +1299,7 @@ const Answers = styled("div", {
 const AnswerTab = styled("button", {
   base: {
     all: "unset",
+    position: "relative",
     boxSizing: "border-box",
     display: "flex",
     alignItems: "center",
@@ -1337,9 +1351,9 @@ const PersonList = styled("ul", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "2px",
+    gap: "4px",
     margin: 0,
-    padding: "6px",
+    padding: "8px",
     listStyle: "none",
     borderRadius: "var(--z-shape-card, 14px)",
     background: "var(--z-card-bg, var(--z-box-bg))",
@@ -1351,9 +1365,9 @@ const Person = styled("li", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    minHeight: "44px",
-    paddingInline: "8px 6px",
+    gap: "12px",
+    minHeight: "52px",
+    paddingInline: "10px 8px",
     borderRadius: "10px",
     _hover: {
       background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
@@ -1390,6 +1404,7 @@ const RowActions = styled("div", {
 const RoundAction = styled("button", {
   base: {
     all: "unset",
+    position: "relative",
     boxSizing: "border-box",
     display: "grid",
     placeItems: "center",

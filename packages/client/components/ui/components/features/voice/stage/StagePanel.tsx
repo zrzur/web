@@ -568,6 +568,7 @@ const Count = styled("span", {
 const TopicButton = styled("button", {
   base: {
     all: "unset",
+    position: "relative",
     boxSizing: "border-box",
     display: "inline-block",
     maxWidth: "100%",
