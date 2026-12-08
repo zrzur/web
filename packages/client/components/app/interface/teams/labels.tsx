@@ -112,6 +112,12 @@ export function useTeamLabels() {
         diamond: t({ message: "Diamond", context: "crest shape" }),
         badge: t({ message: "Badge", context: "crest shape" }),
         pennant: t({ message: "Pennant", context: "crest shape" }),
+        blade: t({ message: "Blade", context: "crest shape" }),
+        royal: t({ message: "Royal", context: "crest shape" }),
+        winged: t({ message: "Winged", context: "crest shape" }),
+        roundel: t({ message: "Roundel", context: "crest shape" }),
+        star: t({ message: "Star", context: "crest shape" }),
+        chevron: t({ message: "Chevron", context: "crest shape" }),
       }) as Record<string, string>
     )[value] ?? value;
   const crestColour = (value: string) =>
@@ -129,11 +135,47 @@ export function useTeamLabels() {
         rose: t({ message: "Rose", context: "crest colour" }),
         slate: t({ message: "Slate", context: "crest colour" }),
         night: t({ message: "Night", context: "crest colour" }),
+        crimson: t({ message: "Crimson", context: "crest colour" }),
+        aurum: t({ message: "Gold metal", context: "crest colour" }),
+        silver: t({ message: "Silver", context: "crest colour" }),
+        bronze: t({ message: "Bronze", context: "crest colour" }),
+        obsidian: t({ message: "Obsidian", context: "crest colour" }),
       }) as Record<string, string>
     )[value] ?? value;
+  const crestFigure = (value: string) =>
+    (
+      ({
+        wolf: t({ message: "Wolf", context: "crest figure" }),
+        eagle: t({ message: "Eagle", context: "crest figure" }),
+        lion: t({ message: "Lion", context: "crest figure" }),
+        dragon: t({ message: "Dragon", context: "crest figure" }),
+        tiger: t({ message: "Tiger", context: "crest figure" }),
+        shark: t({ message: "Shark", context: "crest figure" }),
+        bull: t({ message: "Bull", context: "crest figure" }),
+        panther: t({ message: "Panther", context: "crest figure" }),
+        fox: t({ message: "Fox", context: "crest figure" }),
+        bear: t({ message: "Bear", context: "crest figure" }),
+        viper: t({ message: "Viper", context: "crest figure" }),
+        raven: t({ message: "Raven", context: "crest figure" }),
+        phoenix: t({ message: "Phoenix", context: "crest figure" }),
+        spartan: t({ message: "Spartan", context: "crest figure" }),
+        knight: t({ message: "Knight", context: "crest figure" }),
+        viking: t({ message: "Viking", context: "crest figure" }),
+        samurai: t({ message: "Samurai", context: "crest figure" }),
+        ninja: t({ message: "Ninja", context: "crest figure" }),
+        reaper: t({ message: "Reaper", context: "crest figure" }),
+        cyborg: t({ message: "Cyborg", context: "crest figure" }),
+        astronaut: t({ message: "Astronaut", context: "crest figure" }),
+        oni: t({ message: "Oni", context: "crest figure" }),
+        demon: t({ message: "Demon", context: "crest figure" }),
+        golem: t({ message: "Golem", context: "crest figure" }),
+        cyclops: t({ message: "Cyclops", context: "crest figure" }),
+      }) as Record<string, string>
+    )[value] ?? badge(value);
   return {
     role,
     crestShape,
+    crestFigure,
     crestColour,
     region,
     badge,

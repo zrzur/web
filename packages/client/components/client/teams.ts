@@ -544,12 +544,19 @@ export const TEAM_CREST_SHAPES = [
   "diamond",
   "badge",
   "pennant",
+  "blade",
+  "royal",
+  "winged",
+  "roundel",
+  "star",
+  "chevron",
 ] as const;
 export type TeamCrestShape = (typeof TEAM_CREST_SHAPES)[number];
 
 /** Colours of a ready-made crest: the server's list (`v0::TEAM_CREST_COLOURS`) */
 export const TEAM_CREST_COLOURS = [
   "raspberry",
+  "crimson",
   "ember",
   "gold",
   "lime",
@@ -561,21 +568,77 @@ export const TEAM_CREST_COLOURS = [
   "rose",
   "slate",
   "night",
+  "aurum",
+  "silver",
+  "bronze",
+  "obsidian",
 ] as const;
 export type TeamCrestColour = (typeof TEAM_CREST_COLOURS)[number];
 
-/** A team's ready-made crest: a shape, a symbol and a colour from the lists */
-export type TeamCrest = { shape: string; symbol: string; colour: string };
+/** Drawn mascots of a crest, by collection: the server's list
+ * (`v0::TEAM_CREST_FIGURES`); a crest's symbol is one of these or a badge */
+export const TEAM_CREST_BEASTS = [
+  "wolf",
+  "eagle",
+  "lion",
+  "dragon",
+  "tiger",
+  "shark",
+  "bull",
+  "panther",
+  "fox",
+  "bear",
+  "viper",
+  "raven",
+  "phoenix",
+] as const;
+export const TEAM_CREST_WARRIORS = [
+  "spartan",
+  "knight",
+  "viking",
+  "samurai",
+  "ninja",
+  "reaper",
+  "cyborg",
+  "astronaut",
+] as const;
+export const TEAM_CREST_MYTHIC = ["oni", "demon", "golem", "cyclops"] as const;
+export const TEAM_CREST_FIGURES = [
+  ...TEAM_CREST_BEASTS,
+  ...TEAM_CREST_WARRIORS,
+  ...TEAM_CREST_MYTHIC,
+] as const;
+export type TeamCrestFigure = (typeof TEAM_CREST_FIGURES)[number];
+
+/** A team's ready-made crest: a shape, a symbol and a colour from the
+ * lists, and an optional second colour for eyes, bands and rings */
+export type TeamCrest = {
+  shape: string;
+  symbol: string;
+  colour: string;
+  accent?: string | null;
+};
 
 /** A crest the client can draw: unknown parts fall back to the first ones */
 export function crestOf(crest?: TeamCrest | null) {
   if (!crest) return undefined;
   const pick = <T extends string>(list: readonly T[], value: string) =>
     (list as readonly string[]).includes(value) ? (value as T) : list[0];
+  const figure = (TEAM_CREST_FIGURES as readonly string[]).includes(
+    crest.symbol,
+  )
+    ? (crest.symbol as TeamCrestFigure)
+    : undefined;
   return {
     shape: pick(TEAM_CREST_SHAPES, crest.shape),
-    symbol: teamBadgeOf(crest.symbol),
+    symbol: figure ?? teamBadgeOf(crest.symbol),
+    figure,
     colour: pick(TEAM_CREST_COLOURS, crest.colour),
+    accent:
+      crest.accent &&
+      (TEAM_CREST_COLOURS as readonly string[]).includes(crest.accent)
+        ? (crest.accent as TeamCrestColour)
+        : undefined,
   };
 }
 

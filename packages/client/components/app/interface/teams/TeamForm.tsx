@@ -6,6 +6,7 @@ import {
   createMemo,
   createSignal,
   on,
+  untrack,
 } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
@@ -19,13 +20,17 @@ import {
   type Team,
   type TeamDraftBody,
   TEAM_BADGES,
+  TEAM_CREST_BEASTS,
   TEAM_CREST_COLOURS,
+  TEAM_CREST_MYTHIC,
   TEAM_CREST_SHAPES,
+  TEAM_CREST_WARRIORS,
   TEAM_LANGUAGES,
   TEAM_LIMITS,
   TOP_TEAM_LIMITS,
   normaliseTag,
   teamApi,
+  teamBadgeOf,
   teamDraftProblems,
   teamFileId,
   teamFileUrl,
@@ -38,6 +43,7 @@ import {
   FloatingSelect,
   Header,
   MenuItem,
+  Segmented,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -94,7 +100,7 @@ const EMPTY: Draft = {
   games: [],
   region: "All",
   languages: [],
-  crest: { shape: "shield", symbol: "controller", colour: "raspberry" },
+  crest: { shape: "blade", symbol: "wolf", colour: "raspberry" },
   server: "",
   tagColour: "",
   tagBadge: "",
@@ -194,6 +200,23 @@ export function TeamForm(props: { teamId?: string }) {
   const valid = () => Object.keys(problems()).length === 0 && !homeMissing();
   const setCrest = <K extends keyof Crest>(key: K, value: Crest[K]) =>
     set("crest", { ...draft().crest, [key]: value });
+  /** The collection shown in the symbol picker: the one of the symbol */
+  const [crestSet, setCrestSet] = createSignal<CrestSet>(
+    setOf(untrack(() => draft().crest.symbol)),
+  );
+  // an edited team shows the collection of its own symbol once it loads
+  createEffect(
+    on(loading, (now, before) => {
+      if (before && !now) setCrestSet(setOf(draft().crest.symbol));
+    }),
+  );
+  const setSymbols = (): readonly string[] =>
+    ({
+      beasts: TEAM_CREST_BEASTS,
+      warriors: TEAM_CREST_WARRIORS,
+      mythic: TEAM_CREST_MYTHIC,
+      classic: TEAM_BADGES,
+    })[crestSet()];
 
   async function upload(kind: "logo" | "banner", file?: File) {
     if (!file) return;
@@ -397,22 +420,75 @@ export function TeamForm(props: { teamId?: string }) {
                       </div>
                     </CrestGroup>
                     <CrestGroup role="radiogroup" aria-label={t`Symbol`}>
-                      <span>
-                        <Trans>Symbol</Trans>
-                      </span>
-                      <div>
-                        <For each={TEAM_BADGES}>
+                      <CrestHead>
+                        <span>
+                          <Trans>Symbol</Trans>
+                        </span>
+                        <Segmented<CrestSet>
+                          aria-label={t`Collection`}
+                          value={crestSet()}
+                          onChange={setCrestSet}
+                          options={[
+                            {
+                              value: "beasts",
+                              label: t({
+                                message: "Beasts",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
+                              value: "warriors",
+                              label: t({
+                                message: "Warriors",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
+                              value: "mythic",
+                              label: t({
+                                message: "Mythic",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
+                              value: "classic",
+                              label: t({
+                                message: "Classic",
+                                context: "crest collection",
+                              }),
+                            },
+                          ]}
+                        />
+                      </CrestHead>
+                      <div data-testid={`team-crest-set-${crestSet()}`}>
+                        <For each={setSymbols()}>
                           {(symbol) => (
                             <CrestChoice
                               type="button"
                               role="radio"
+                              data-figure={
+                                crestSet() !== "classic" || undefined
+                              }
                               aria-checked={draft().crest.symbol === symbol}
-                              aria-label={labels.badge(symbol)}
-                              title={labels.badge(symbol)}
+                              aria-label={labels.crestFigure(symbol)}
+                              title={labels.crestFigure(symbol)}
                               data-testid={`team-crest-symbol-${symbol}`}
                               onClick={() => setCrest("symbol", symbol)}
                             >
-                              <TeamBadge name={symbol} size={20} />
+                              <Show
+                                when={crestSet() !== "classic"}
+                                fallback={
+                                  <TeamBadge
+                                    name={teamBadgeOf(symbol)}
+                                    size={20}
+                                  />
+                                }
+                              >
+                                <TeamCrest
+                                  crest={{ ...draft().crest, symbol }}
+                                  size={40}
+                                />
+                              </Show>
                             </CrestChoice>
                           )}
                         </For>
@@ -441,6 +517,39 @@ export function TeamForm(props: { teamId?: string }) {
                         </For>
                       </div>
                     </CrestGroup>
+                    <CrestGroup role="radiogroup" aria-label={t`Second colour`}>
+                      <span>
+                        <Trans>Second colour</Trans>
+                      </span>
+                      <div>
+                        <CrestChoice
+                          type="button"
+                          role="radio"
+                          aria-checked={!draft().crest.accent}
+                          data-testid="team-crest-accent-auto"
+                          onClick={() => setCrest("accent", undefined)}
+                          data-chip
+                        >
+                          <Trans context="crest colour">Automatic</Trans>
+                        </CrestChoice>
+                        <For each={TEAM_CREST_COLOURS}>
+                          {(colour) => (
+                            <CrestSwatch
+                              type="button"
+                              role="radio"
+                              aria-checked={draft().crest.accent === colour}
+                              aria-label={labels.crestColour(colour)}
+                              title={labels.crestColour(colour)}
+                              data-testid={`team-crest-accent-${colour}`}
+                              onClick={() => setCrest("accent", colour)}
+                              style={{
+                                background: `linear-gradient(160deg, ${CREST_COLOURS[colour].light}, ${CREST_COLOURS[colour].deep})`,
+                              }}
+                            />
+                          )}
+                        </For>
+                      </div>
+                    </CrestGroup>
                   </CrestPickers>
                 </CrestMaker>
                 <FieldGroup>
@@ -455,7 +564,6 @@ export function TeamForm(props: { teamId?: string }) {
                     }
                     data-testid="team-field-server"
                   >
-
                     {/* the select reads its items as elements: no <Show> here */}
                     <For
                       each={[
@@ -1027,6 +1135,35 @@ const BadgePicker = styled("div", {
   },
 });
 
+type CrestSet = "beasts" | "warriors" | "mythic" | "classic";
+
+/** The collection a symbol belongs to */
+function setOf(symbol: string): CrestSet {
+  if ((TEAM_CREST_BEASTS as readonly string[]).includes(symbol))
+    return "beasts";
+  if ((TEAM_CREST_WARRIORS as readonly string[]).includes(symbol))
+    return "warriors";
+  if ((TEAM_CREST_MYTHIC as readonly string[]).includes(symbol))
+    return "mythic";
+  return "classic";
+}
+
+const CrestHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "6px 12px",
+    "& > span": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
 /** The crest: a large preview beside its three pickers */
 const CrestMaker = styled("div", {
   base: {
@@ -1100,6 +1237,18 @@ const CrestChoice = styled("button", {
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
+    },
+    // a drawn figure is shown as the crest it makes
+    "&[data-figure]": { width: "50px", height: "50px", borderRadius: "12px" },
+    // a word among the colour swatches, as tall as they are
+    "&[data-chip]": {
+      width: "auto",
+      height: "28px",
+      paddingInline: "10px",
+      borderRadius: "999px",
+      fontSize: "13px",
+      fontWeight: 600,
+      fontFamily: "inherit",
     },
   },
 });

@@ -65,6 +65,25 @@ vi.mock("@revolt/ui", () => ({
     <input data-testid={props["data-testid"]} value={props.value ?? ""} />
   ),
   Toggle: () => <input type="checkbox" />,
+  Segmented: (props: {
+    value: string;
+    options: { value: string; label: JSX.Element }[];
+    onChange: (value: string) => void;
+  }) => (
+    <div role="radiogroup">
+      {props.options.map((option) => (
+        <button
+          type="button"
+          role="radio"
+          data-testid={`set-${option.value}`}
+          aria-checked={props.value === option.value}
+          onClick={() => props.onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  ),
   FloatingSelect: (props: {
     children?: JSX.Element;
     value?: string;
@@ -146,12 +165,26 @@ describe("a team's crest and home", () => {
       document
         .querySelector("[data-testid=team-crest-maker] [data-team-crest]")!
         .getAttribute("data-team-crest");
-    expect(crest()).toBe("shield:controller:raspberry");
+    // a new team starts with a drawn wolf
+    expect(crest()).toBe("blade:wolf:raspberry");
     byTest("team-crest-shape-hexagon")!.click();
+    byTest("set-classic")!.click();
+    await settle();
     byTest("team-crest-symbol-falcon")!.click();
     byTest("team-crest-colour-gold")!.click();
     await settle();
     expect(crest()).toBe("hexagon:falcon:gold");
+    // a figure of another collection, with a second colour
+    byTest("set-warriors")!.click();
+    await settle();
+    expect(byTest("team-crest-symbol-falcon")).toBeNull();
+    byTest("team-crest-symbol-samurai")!.click();
+    byTest("team-crest-accent-crimson")!.click();
+    await settle();
+    expect(crest()).toBe("hexagon:samurai:gold:crimson");
+    byTest("team-crest-accent-auto")!.click();
+    await settle();
+    expect(crest()).toBe("hexagon:samurai:gold");
     expect(byTest("team-crest-colour-gold")!.getAttribute("aria-checked")).toBe(
       "true",
     );
@@ -196,7 +229,7 @@ describe("a team's crest and home", () => {
     await settle();
     const patch = raw.mock.calls.find(([method]) => method === "patch");
     expect(patch?.[2]).toMatchObject({
-      crest: { shape: "shield", symbol: "controller", colour: "raspberry" },
+      crest: { shape: "blade", symbol: "wolf", colour: "raspberry" },
       remove: ["Logo"],
     });
     expect((patch?.[2] as { server?: string }).server).toBeUndefined();
