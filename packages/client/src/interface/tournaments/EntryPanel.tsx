@@ -993,7 +993,8 @@ export function EntryAction(props: {
             </When>
             <When when={props.entry}>
               {(entry) => {
-                const status = () => labels.entryStatus(entry(), tournament());
+                const status = () =>
+                  labels.entryStatus(entry(), tournament(), true);
                 return (
                   <Standing
                     data-testid="entry-status"

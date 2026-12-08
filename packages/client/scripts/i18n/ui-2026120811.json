@@ -1,0 +1,15 @@
+{
+  "your team's tournament entry::Checked in": [
+    "أكّد فريقك حضوره",
+    "Eingecheckt"
+  ],
+  "your tournament entry::Checked in": ["أكّدت حضورك", "Eingecheckt"],
+  "number stepper::Decrease": ["إنقاص", "Verringern"],
+  "number stepper::Increase": ["زيادة", "Erhöhen"],
+  "Reported scores": ["النتائج المُبلَّغة", "Gemeldete Ergebnisse"],
+  "Send the score": ["أرسل النتيجة", "Ergebnis senden"],
+  "says <0>{winnerName}</0> won {score}": [
+    "يفيد بفوز <0>{winnerName}</0> بنتيجة {score}",
+    "meldet: <0>{winnerName}</0> hat {score} gewonnen"
+  ]
+}

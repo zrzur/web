@@ -308,8 +308,9 @@ export function TournamentDetail(props: {
               );
             }}
             data-testid="tournament-back"
+            title={props.matchId ? tournament()?.name : undefined}
           >
-            <span>
+            <span dir="auto">
               {props.matchId
                 ? (tournament()?.name ?? t`Tournaments`)
                 : t`Tournaments`}

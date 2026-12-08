@@ -275,6 +275,8 @@ export function useTournamentLabels() {
       Tournament,
       "champion" | "status" | "team_size" | "eligibility"
     >,
+    /** The reader's own entry: said to them ("You checked in") */
+    own = false,
   ): { label: string; tone: string } => {
     if (tournament.champion && tournament.champion === entry._id)
       return { label: t`Champion`, tone: "champion" };
@@ -308,6 +310,17 @@ export function useTournamentLabels() {
       return {
         label: t({ message: "Finished", context: "tournament entry" }),
         tone: "quiet",
+      };
+    if (own && entry.status === "CheckedIn")
+      return {
+        label:
+          tournament.team_size > 1
+            ? t({
+                message: "Checked in",
+                context: "your team's tournament entry",
+              })
+            : t({ message: "Checked in", context: "your tournament entry" }),
+        tone: entryToneOf(entry.status),
       };
     return {
       label: participantStatus(entry.status),

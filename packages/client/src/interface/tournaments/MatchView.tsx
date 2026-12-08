@@ -164,6 +164,22 @@ export function MatchView(props: {
       ? MAX_SCORE
       : Math.floor(props.match.best_of / 2) + 1;
   const [triedReport, setTriedReport] = createSignal(false);
+  // your own last report fills the form, after a reload too; a live update
+  // never overwrites what you have started to change
+  let scoreTyped = false;
+  createEffect(
+    on(
+      () => {
+        const side = mySide();
+        return side ? report(side) : undefined;
+      },
+      (mine) => {
+        if (!mine || scoreTyped) return;
+        setScoreA(mine.score_a);
+        setScoreB(mine.score_b);
+      },
+    ),
+  );
   const reportProblem = () =>
     scoreProblem(props.match.best_of, scoreA(), scoreB());
   const problemText = (problem?: string) =>
@@ -416,6 +432,8 @@ export function MatchView(props: {
     const winner = value.score_a > value.score_b ? "a" : "b";
     const high = Math.max(value.score_a, value.score_b);
     const low = Math.min(value.score_a, value.score_b);
+    // left to right in every language, as a score is written ("2–1")
+    const score = `⁦${high}–${low}⁩`;
     return (
       <ReportRow data-testid={`report-${slot}`}>
         <strong dir="auto">{participant(slot)?.name ?? "?"}</strong>
@@ -425,14 +443,15 @@ export function MatchView(props: {
             const winnerName = sideName(winner);
             return (
               <Trans>
-                says <bdi>{winnerName}</bdi> won {high}–{low}
+                says <bdi>{winnerName}</bdi> won {score}
               </Trans>
             );
           })()}
         </span>
         <Note>
           <Show when={props.tournament.team_size > 1}>
-            {props.userName(value.by)} ·{" "}
+            <bdi>{props.userName(value.by)}</bdi>
+            {" · "}
           </Show>
           {labels.when(value.at)}
         </Note>
@@ -766,7 +785,7 @@ export function MatchView(props: {
         <Box>
           <BoxHead>
             <h2>
-              <Trans>Reports</Trans>
+              <Trans>Reported scores</Trans>
             </h2>
             <Show when={reportsDiffer()}>
               <Chip data-tone="warning" data-testid="reports-differ">
@@ -818,8 +837,14 @@ export function MatchView(props: {
             b={scoreB()}
             max={scoreMax()}
             invalid={triedReport() && !!reportProblem()}
-            onA={setScoreA}
-            onB={setScoreB}
+            onA={(value) => {
+              scoreTyped = true;
+              setScoreA(value);
+            }}
+            onB={(value) => {
+              scoreTyped = true;
+              setScoreB(value);
+            }}
             id="report-score"
           />
           <Show when={triedReport() && reportProblem()}>
@@ -888,7 +913,7 @@ export function MatchView(props: {
               data-testid="report-send"
               onPress={sendReport}
             >
-              <Trans>Send report</Trans>
+              <Trans>Send the score</Trans>
             </Button>
           </Actions>
         </Box>

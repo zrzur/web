@@ -19227,8 +19227,8 @@ msgstr "الأطوال من 0 إلى {max}، ولا يتجاوز الحد الأ
 #~ msgstr "ليسوتو"
 
 #: components/ui/components/design/NumberStepper.tsx
-msgid "Less"
-msgstr "أقل"
+#~ msgid "Less"
+#~ msgstr "أقل"
 
 #. placeholder {0}: nameOf(id)
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
@@ -30466,7 +30466,6 @@ msgstr "الإبلاغ لا يزيل أي شيء بحد ذاته. يراجع أ�
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/serversView.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Reports"
 msgstr "البلاغات"
 
@@ -32721,7 +32720,6 @@ msgstr "إرسال الرد"
 #: components/app/interface/settings/user/badges/BugReportDialog.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/modal/modals/ReportContent.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Send report"
 msgstr "أرسل البلاغ"
 
@@ -46958,8 +46956,8 @@ msgid "Match {number}"
 msgstr "المباراة {number}"
 
 #: src/interface/tournaments/MatchView.tsx
-msgid "says <0>{winnerName}</0> won {high}–{low}"
-msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {high}–{low}"
+#~ msgid "says <0>{winnerName}</0> won {high}–{low}"
+#~ msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {high}–{low}"
 
 #. placeholder {0}: props.userName(item().actor)
 #. placeholder {1}: labels.when(item().at)
@@ -48608,3 +48606,35 @@ msgstr "أبلغ الطرفان عن نتيجتين مختلفتين في <0>م�
 
 #~ msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
 #~ msgstr "الجوائز نص فقط. لا رسوم اشتراك ولا رهانات ولا جوائز مالية في بطولات زرزور."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your team's tournament entry"
+msgid "Checked in"
+msgstr "أكّد فريقك حضوره"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your tournament entry"
+msgid "Checked in"
+msgstr "أكّدت حضورك"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Decrease"
+msgstr "إنقاص"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Increase"
+msgstr "زيادة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Reported scores"
+msgstr "النتائج المُبلَّغة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Send the score"
+msgstr "أرسل النتيجة"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {score}"
+msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {score}"

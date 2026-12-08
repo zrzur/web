@@ -89,7 +89,7 @@ export function NumberStepper(props: {
         <Step
           type="button"
           tabIndex={-1}
-          aria-label={t`Less`}
+          aria-label={t({ message: "Decrease", context: "number stepper" })}
           disabled={props.disabled || atMin()}
           data-testid={props.id ? `${props.id}-less` : undefined}
           onClick={() => by(-step())}
@@ -122,7 +122,7 @@ export function NumberStepper(props: {
         <Step
           type="button"
           tabIndex={-1}
-          aria-label={t`More`}
+          aria-label={t({ message: "Increase", context: "number stepper" })}
           disabled={props.disabled || atMax()}
           data-testid={props.id ? `${props.id}-more` : undefined}
           onClick={() => by(step())}

@@ -34,7 +34,7 @@ import {
   publicCalendarPath,
 } from "./tournamentApi";
 import { MoreFacts } from "./TournamentExtras";
-import { placesTaken } from "./tournamentRules";
+import { hasFinal, placesTaken } from "./tournamentRules";
 
 /**
  * Places taken, counted as the tournament page counts them: the waitlist
@@ -245,7 +245,22 @@ export function PublicTournamentPage() {
                   </div>
                   <div>
                     <dt>{t`Matches`}</dt>
-                    <dd>{t`Best of ${value().tournament.best_of.default}`}</dd>
+                    <dd data-testid="public-best-of">
+                      {t`Best of ${value().tournament.best_of.default}`}
+                      <Show
+                        when={
+                          value().tournament.best_of.final &&
+                          hasFinal(value().tournament.format) &&
+                          value().tournament.best_of.final !==
+                            value().tournament.best_of.default
+                        }
+                      >
+                        {/* as in the app: the final's own line */}
+                        <small data-line="">
+                          {t`Final: best of ${value().tournament.best_of.final!}`}
+                        </small>
+                      </Show>
+                    </dd>
                   </div>
                   <div>
                     <dt>{t`Region`}</dt>

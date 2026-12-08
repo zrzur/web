@@ -18607,8 +18607,8 @@ msgstr "长度范围为 0 到 {max}，且最小值不能大于最大值。"
 #~ msgstr "莱索托"
 
 #: components/ui/components/design/NumberStepper.tsx
-msgid "Less"
-msgstr "减少"
+#~ msgid "Less"
+#~ msgstr "减少"
 
 #. placeholder {0}: nameOf(id)
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
@@ -29365,7 +29365,6 @@ msgstr "举报本身不会移除任何内容。审核员会对照 Zrzur 准则�
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/serversView.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Reports"
 msgstr "举报"
 
@@ -31539,7 +31538,6 @@ msgstr "发送回复"
 #: components/app/interface/settings/user/badges/BugReportDialog.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/modal/modals/ReportContent.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Send report"
 msgstr "发送举报"
 
@@ -45119,8 +45117,8 @@ msgid "Match {number}"
 msgstr "第 {number} 场"
 
 #: src/interface/tournaments/MatchView.tsx
-msgid "says <0>{winnerName}</0> won {high}–{low}"
-msgstr "报告 <0>{winnerName}</0> 以 {high}–{low} 获胜"
+#~ msgid "says <0>{winnerName}</0> won {high}–{low}"
+#~ msgstr "报告 <0>{winnerName}</0> 以 {high}–{low} 获胜"
 
 #. placeholder {0}: props.userName(item().actor)
 #. placeholder {1}: labels.when(item().at)
@@ -46766,3 +46764,35 @@ msgstr "{0} 的名额已减少：你重新进入候补名单。"
 #: src/interface/tournaments/TournamentSystemMessage.tsx
 msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
 msgstr "{0} 中有一场<0>比赛</0>双方报告的结果不同，需要裁判。"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your team's tournament entry"
+msgid "Checked in"
+msgstr "已签到"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your tournament entry"
+msgid "Checked in"
+msgstr "已签到"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Decrease"
+msgstr "减少"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Increase"
+msgstr "增加"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Reported scores"
+msgstr "上报的比分"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Send the score"
+msgstr "提交比分"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {score}"
+msgstr "报告 <0>{winnerName}</0> 以 {score} 获胜"

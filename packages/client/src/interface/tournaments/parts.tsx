@@ -415,7 +415,19 @@ export const BackLink = styled("a", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    flex: "none",
+    // a long tournament name gives way (with an ellipsis) to the heading,
+    // but keeps enough of itself to be read
+    flex: "0 1 auto",
+    minWidth: "min(96px, 40%)",
+    maxWidth: "55%",
+    // the name, then the caret icon
+    "& > :first-child": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& > :last-child": { flex: "none" },
     color: "var(--z-fg-secondary)",
     fontSize: "15px",
     textDecoration: "none",

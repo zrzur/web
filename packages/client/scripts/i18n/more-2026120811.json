@@ -1,0 +1,44 @@
+{
+  "your team's tournament entry\u0004Checked in": [
+    "Présence confirmée",
+    "Asistencia confirmada",
+    "Участие подтверждено",
+    "已签到"
+  ],
+  "your tournament entry\u0004Checked in": [
+    "Présence confirmée",
+    "Asistencia confirmada",
+    "Участие подтверждено",
+    "已签到"
+  ],
+  "number stepper\u0004Decrease": [
+    "Diminuer",
+    "Disminuir",
+    "Уменьшить",
+    "减少"
+  ],
+  "number stepper\u0004Increase": [
+    "Augmenter",
+    "Aumentar",
+    "Увеличить",
+    "增加"
+  ],
+  "Reported scores": [
+    "Scores déclarés",
+    "Resultados reportados",
+    "Заявленные результаты",
+    "上报的比分"
+  ],
+  "Send the score": [
+    "Envoyer le score",
+    "Enviar el resultado",
+    "Отправить счёт",
+    "提交比分"
+  ],
+  "says <0>{winnerName}</0> won {score}": [
+    "indique que <0>{winnerName}</0> a gagné {score}",
+    "indica que <0>{winnerName}</0> ganó {score}",
+    "сообщает: победа <0>{winnerName}</0>, {score}",
+    "报告 <0>{winnerName}</0> 以 {score} 获胜"
+  ]
+}

@@ -18607,8 +18607,8 @@ msgstr "Las longitudes van de 0 a {max} y el mínimo no supera el máximo."
 #~ msgstr "Lesoto"
 
 #: components/ui/components/design/NumberStepper.tsx
-msgid "Less"
-msgstr "Menos"
+#~ msgid "Less"
+#~ msgstr "Menos"
 
 #. placeholder {0}: nameOf(id)
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
@@ -29365,7 +29365,6 @@ msgstr "Denunciar no elimina nada por sí solo. Un revisor comprueba la denuncia
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/serversView.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Reports"
 msgstr "Denuncias"
 
@@ -31539,7 +31538,6 @@ msgstr "Enviar respuesta"
 #: components/app/interface/settings/user/badges/BugReportDialog.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/modal/modals/ReportContent.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Send report"
 msgstr "Enviar denuncia"
 
@@ -45119,8 +45117,8 @@ msgid "Match {number}"
 msgstr "Partida {number}"
 
 #: src/interface/tournaments/MatchView.tsx
-msgid "says <0>{winnerName}</0> won {high}–{low}"
-msgstr "indica que <0>{winnerName}</0> ganó {high}–{low}"
+#~ msgid "says <0>{winnerName}</0> won {high}–{low}"
+#~ msgstr "indica que <0>{winnerName}</0> ganó {high}–{low}"
 
 #. placeholder {0}: props.userName(item().actor)
 #. placeholder {1}: labels.when(item().at)
@@ -46766,3 +46764,35 @@ msgstr "Se redujeron las plazas de {0}: vuelves a estar en la lista de espera."
 #: src/interface/tournaments/TournamentSystemMessage.tsx
 msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
 msgstr "Los dos lados informaron resultados distintos en una <0>partida</0> de {0}. Se necesita un árbitro."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your team's tournament entry"
+msgid "Checked in"
+msgstr "Asistencia confirmada"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your tournament entry"
+msgid "Checked in"
+msgstr "Asistencia confirmada"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Decrease"
+msgstr "Disminuir"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Increase"
+msgstr "Aumentar"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Reported scores"
+msgstr "Resultados reportados"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Send the score"
+msgstr "Enviar el resultado"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {score}"
+msgstr "indica que <0>{winnerName}</0> ganó {score}"

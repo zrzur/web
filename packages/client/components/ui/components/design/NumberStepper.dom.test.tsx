@@ -68,6 +68,13 @@ describe("NumberStepper", () => {
     expect(value()).toBe(4);
   });
 
+  // the buttons say what they do: "Increase" and "Decrease", never "More"
+  it("names its buttons by what they do", () => {
+    mount(2);
+    expect($("n-more").getAttribute("aria-label")).toBe("Increase");
+    expect($("n-less").getAttribute("aria-label")).toBe("Decrease");
+  });
+
   it("steps with the keyboard like a native spin button", () => {
     mount(1);
     key("ArrowUp");

@@ -862,6 +862,25 @@ describe("entry panel", () => {
     await settle();
     expect(calls.some((c) => c.path.endsWith("/checkin"))).toBe(true);
   });
+
+  // B3: the server takes entries during the check-in, until
+  // registration_closes_at
+  it("lets someone register during the check-in", async () => {
+    const { EntryAction } = await import("./EntryPanel");
+    mount(() => (
+      <EntryAction
+        server={server}
+        tournament={tournament({
+          status: "CheckIn",
+          registration_closes_at: "2026-12-31T18:00:00Z",
+        })}
+        participants={[participants[1]]}
+        now={Date.parse("2026-12-31T17:45:00Z")}
+        onChanged={() => undefined}
+      />
+    ));
+    expect($("register")).not.toBeNull();
+  });
 });
 
 /* ---------- report and dispute ---------- */
@@ -900,6 +919,26 @@ describe("match page", () => {
     await settle();
     const sent = calls.find((c) => c.path.endsWith("/report"));
     expect(sent?.body).toMatchObject({ score_a: 2, score_b: 0 });
+  });
+
+  // B10: after a reload, "Change your report" starts from what you sent
+  it("fills the form with your own last report", async () => {
+    const { MatchView } = await import("./MatchView");
+    const reported = match({
+      reports: {
+        a: {
+          score_a: 2,
+          score_b: 1,
+          evidence: [],
+          by: "me",
+          at: "2026-12-31T19:00:00Z",
+        },
+      },
+    });
+    mount(() => <MatchView {...base(reported)} />);
+    await settle();
+    expect(($("report-score-a") as HTMLInputElement).value).toBe("2");
+    expect(($("report-score-b") as HTMLInputElement).value).toBe("1");
   });
 
   it("lets a referee correct a decided match only while what it fed is open", async () => {
@@ -974,9 +1013,10 @@ describe("match page", () => {
       <MatchView {...base(disputed, { referee: true, entry: undefined })} />
     ));
     expect($("match-disputed")).not.toBeNull();
-    // each report says who it says won, never a bare "0–2"
-    expect($("report-a")?.textContent).toContain("says Alpha won 2–0");
-    expect($("report-b")?.textContent).toContain("says Bravo won 2–0");
+    // each report says who it says won, never a bare "0–2"; the score
+    // reads left to right in every language
+    expect($("report-a")?.textContent).toContain("says Alpha won ⁦2–0⁩");
+    expect($("report-b")?.textContent).toContain("says Bravo won ⁦2–0⁩");
     expect($("reports-differ")).not.toBeNull();
     type($("resolve-score-a"), "2");
     type($("resolve-score-b"), "1");
@@ -1257,6 +1297,26 @@ describe("MVP vote", () => {
 });
 
 describe("public tournament page", () => {
+  // B11: the facts say the final's best-of as the app does
+  it("names the final's best-of next to the matches'", async () => {
+    params.id = "T1";
+    answer = ({ path }) =>
+      path === "/discover/tournaments/T1"
+        ? {
+            tournament: tournament({ best_of: { default: 1, final: 3 } }),
+            server_name: "Chess Club",
+            entries: [],
+            matches: [],
+            standings: [],
+          }
+        : undefined;
+    const { PublicTournamentPage } = await import("./PublicTournament");
+    mount(() => <PublicTournamentPage />);
+    await vi.waitFor(() => expect($("public-best-of")).not.toBeNull());
+    expect($("public-best-of")?.textContent).toContain("Best of 1");
+    expect($("public-best-of")?.textContent).toContain("Final: best of 3");
+  });
+
   it("shows an archived tournament's group tables instead of a bracket", async () => {
     params.id = "T1";
     const row = (participant: string, wins: number) => ({

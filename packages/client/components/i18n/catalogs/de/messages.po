@@ -19177,8 +19177,8 @@ msgstr "Längen gehen von 0 bis {max}, und das Minimum liegt nicht über dem Max
 #~ msgstr "Lesotho"
 
 #: components/ui/components/design/NumberStepper.tsx
-msgid "Less"
-msgstr "Weniger"
+#~ msgid "Less"
+#~ msgstr "Weniger"
 
 #. placeholder {0}: nameOf(id)
 #: components/ui/components/features/voice/rooms/RoomControlsPanel.tsx
@@ -30368,7 +30368,6 @@ msgstr "Eine Meldung entfernt nichts von selbst. Jemand prüft sie anhand der Zr
 #: src/interface/admin/dataView.tsx
 #: src/interface/admin/reviewViews.tsx
 #: src/interface/admin/serversView.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Reports"
 msgstr "Meldungen"
 
@@ -32623,7 +32622,6 @@ msgstr "Antwort senden"
 #: components/app/interface/settings/user/badges/BugReportDialog.tsx
 #: components/app/interface/settings/user/plugins/PluginDetail.tsx
 #: components/modal/modals/ReportContent.tsx
-#: src/interface/tournaments/MatchView.tsx
 msgid "Send report"
 msgstr "Meldung senden"
 
@@ -46797,8 +46795,8 @@ msgid "Match {number}"
 msgstr "Match {number}"
 
 #: src/interface/tournaments/MatchView.tsx
-msgid "says <0>{winnerName}</0> won {high}–{low}"
-msgstr "meldet: <0>{winnerName}</0> hat {high}–{low} gewonnen"
+#~ msgid "says <0>{winnerName}</0> won {high}–{low}"
+#~ msgstr "meldet: <0>{winnerName}</0> hat {high}–{low} gewonnen"
 
 #. placeholder {0}: props.userName(item().actor)
 #. placeholder {1}: labels.when(item().at)
@@ -48447,3 +48445,35 @@ msgstr "Die beiden Seiten haben in einem <0>Match</0> in {0} unterschiedliche Er
 
 #~ msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
 #~ msgstr "Preise sind nur Text. Zrzur hat bei Turnieren keine Startgebühren, Wetten oder Geldpreise."
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your team's tournament entry"
+msgid "Checked in"
+msgstr "Eingecheckt"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "your tournament entry"
+msgid "Checked in"
+msgstr "Eingecheckt"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Decrease"
+msgstr "Verringern"
+
+#: components/ui/components/design/NumberStepper.tsx
+msgctxt "number stepper"
+msgid "Increase"
+msgstr "Erhöhen"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Reported scores"
+msgstr "Gemeldete Ergebnisse"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Send the score"
+msgstr "Ergebnis senden"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {score}"
+msgstr "meldet: <0>{winnerName}</0> hat {score} gewonnen"
