@@ -45550,3 +45550,47 @@ msgstr "Guardar {0}"
 #: src/interface/events/EventDetail.tsx
 msgid "When and where"
 msgstr "Cuándo y dónde"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your calendar entry"
+msgstr "Tu entrada del calendario"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to your calendar"
+msgstr "Añadir a tu calendario"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "What"
+msgstr "Qué"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Dentist, a match with friends, a birthday…"
+msgstr "Dentista, una partida con amigos, un cumpleaños…"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Give it a name."
+msgstr "Ponle un nombre."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add an end time"
+msgstr "Añadir hora de fin"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "It has to end after it starts."
+msgstr "Tiene que terminar después de empezar."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Only you see what you add here."
+msgstr "Solo tú ves lo que añades aquí."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your own"
+msgstr "Tuyo"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to this day"
+msgstr "Añadir a este día"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Events you answer, tournaments you join and anything you add yourself show up here."
+msgstr "Aquí aparecen los eventos que respondes, los torneos a los que te unes y todo lo que añades tú."

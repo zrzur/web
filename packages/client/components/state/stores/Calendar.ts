@@ -13,10 +13,40 @@ export type CalendarTournament = {
   game?: string;
 };
 
-/** Tournaments in the calendar, by tournament id */
+/** Something of your own in your calendar (an appointment, a reminder) */
+export type CalendarEntry = {
+  /** At most 100 characters */
+  title: string;
+  /** When it starts, ISO 8601 */
+  starts_at: string;
+  /** When it ends, ISO 8601, after the start */
+  ends_at?: string;
+  /** At most 500 characters */
+  note?: string;
+};
+
+/** Tournaments in the calendar, by tournament id; your own entries by id */
 export type TypeCalendar = {
   tournaments: Record<string, CalendarTournament>;
+  entries?: Record<string, CalendarEntry>;
 };
+
+/** Most entries of your own kept (the oldest added are dropped past this) */
+const ENTRY_LIMIT = 300;
+export const ENTRY_TITLE_MAX = 100;
+export const ENTRY_NOTE_MAX = 500;
+/** The id of an entry of your own: made on this device */
+const ENTRY_ID = /^p[0-9a-z]{6,24}$/;
+
+/** A new id for an entry of your own */
+export function newEntryId() {
+  const random = new Uint32Array(2);
+  crypto.getRandomValues(random);
+  return `p${Date.now().toString(36)}${[...random].map((n) => n.toString(36)).join("")}`.slice(
+    0,
+    25,
+  );
+}
 
 /** Most tournaments kept (the oldest added are dropped past this) */
 const LIMIT = 300;
@@ -39,6 +69,10 @@ export class Calendar extends AbstractSyncedStore<"calendar", TypeCalendar> {
     this.has = this.has.bind(this);
     this.add = this.add.bind(this);
     this.remove = this.remove.bind(this);
+    this.entries = this.entries.bind(this);
+    this.entry = this.entry.bind(this);
+    this.saveEntry = this.saveEntry.bind(this);
+    this.removeEntry = this.removeEntry.bind(this);
   }
 
   /**
@@ -52,7 +86,7 @@ export class Calendar extends AbstractSyncedStore<"calendar", TypeCalendar> {
    * Generate default values
    */
   default(): TypeCalendar {
-    return { tournaments: {} };
+    return { tournaments: {}, entries: {} };
   }
 
   /**
@@ -75,7 +109,61 @@ export class Calendar extends AbstractSyncedStore<"calendar", TypeCalendar> {
         ...(typeof game === "string" && game.length <= 200 ? { game } : {}),
       };
     }
-    return { tournaments };
+    const own: Record<string, CalendarEntry> = {};
+    const list = Object.entries(input?.entries ?? {}).slice(-ENTRY_LIMIT);
+    for (const [id, item] of list) {
+      if (!ENTRY_ID.test(id) || !item || typeof item !== "object") continue;
+      const { title, starts_at, ends_at, note } = item as CalendarEntry;
+      if (typeof title !== "string") continue;
+      const name = title.trim().slice(0, ENTRY_TITLE_MAX);
+      if (!name) continue;
+      const start = typeof starts_at === "string" ? Date.parse(starts_at) : NaN;
+      if (Number.isNaN(start)) continue;
+      const end = typeof ends_at === "string" ? Date.parse(ends_at) : NaN;
+      own[id] = {
+        title: name,
+        starts_at: new Date(start).toISOString(),
+        ...(end > start ? { ends_at: new Date(end).toISOString() } : {}),
+        ...(typeof note === "string" && note.trim()
+          ? { note: note.trim().slice(0, ENTRY_NOTE_MAX) }
+          : {}),
+      };
+    }
+    return { tournaments, entries: own };
+  }
+
+  /**
+   * Your own entries, soonest first
+   */
+  entries(): (CalendarEntry & { id: string })[] {
+    return Object.entries(this.get().entries ?? {})
+      .map(([id, item]) => ({ id, ...item }))
+      .sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
+  }
+
+  /**
+   * One of your own entries
+   */
+  entry(id: string): CalendarEntry | undefined {
+    return this.get().entries?.[id];
+  }
+
+  /**
+   * Add or change an entry of your own; false when it is not valid
+   */
+  saveEntry(id: string, item: CalendarEntry): boolean {
+    const cleaned = this.clean({ tournaments: {}, entries: { [id]: item } })
+      .entries?.[id];
+    if (!cleaned) return false;
+    this.set("entries", { ...(this.get().entries ?? {}), [id]: cleaned });
+    return true;
+  }
+
+  /**
+   * Take an entry of your own out of the calendar
+   */
+  removeEntry(id: string) {
+    this.set("entries", id, undefined as never);
   }
 
   /**
@@ -107,8 +195,7 @@ export class Calendar extends AbstractSyncedStore<"calendar", TypeCalendar> {
    * Take a tournament out of the calendar
    */
   remove(id: string) {
-    const rest = { ...(this.get().tournaments ?? {}) };
-    delete rest[id];
-    this.set("tournaments", rest);
+    // a store merges objects: the key itself has to be cleared
+    this.set("tournaments", id, undefined as never);
   }
 }

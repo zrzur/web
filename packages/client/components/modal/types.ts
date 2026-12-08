@@ -123,6 +123,13 @@ export type Modals =
       client: Client;
     }
   | {
+      /** Add (or, with its id, change) an entry of your own in your calendar */
+      type: "calendar_entry";
+      id?: string;
+      /** The day a new one goes on */
+      day?: Date;
+    }
+  | {
       /** Put the app on the phone's home screen (components/pwa) */
       type: "install_app";
     }

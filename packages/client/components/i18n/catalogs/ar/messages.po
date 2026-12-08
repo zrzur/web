@@ -47389,3 +47389,47 @@ msgstr "حفظ {0}"
 #: src/interface/events/EventDetail.tsx
 msgid "When and where"
 msgstr "متى وأين"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your calendar entry"
+msgstr "موعدك في التقويم"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to your calendar"
+msgstr "أضف إلى تقويمك"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "What"
+msgstr "ماذا"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Dentist, a match with friends, a birthday…"
+msgstr "طبيب الأسنان، مباراة مع الأصدقاء، عيد ميلاد…"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Give it a name."
+msgstr "أعطه اسمًا."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add an end time"
+msgstr "أضف وقت الانتهاء"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "It has to end after it starts."
+msgstr "يجب أن ينتهي بعد أن يبدأ."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Only you see what you add here."
+msgstr "لا يرى ما تضيفه هنا أحد سواك."
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your own"
+msgstr "خاص بك"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to this day"
+msgstr "أضف إلى هذا اليوم"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Events you answer, tournaments you join and anything you add yourself show up here."
+msgstr "تظهر هنا الفعاليات التي ترد عليها، والبطولات التي تنضم إليها، وكل ما تضيفه بنفسك."

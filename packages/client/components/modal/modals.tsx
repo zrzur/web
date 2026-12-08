@@ -105,6 +105,11 @@ const CreateServerModal = windowPart(() =>
 const CropModal = windowPart(() =>
   import("./modals/CropProcess").then((m) => ({ default: m.CropModal })),
 );
+const CalendarEntryModal = windowPart(() =>
+  import("./modals/CalendarEntry").then((m) => ({
+    default: m.CalendarEntryModal,
+  })),
+);
 const CustomStatusModal = windowPart(() =>
   import("./modals/CustomStatus").then((m) => ({
     default: m.CustomStatusModal,
@@ -465,6 +470,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CreateServerModal {...modalProps} />;
     case "custom_status":
       return <CustomStatusModal {...modalProps} />;
+    case "calendar_entry":
+      return <CalendarEntryModal {...modalProps} />;
     case "install_app":
       return <InstallAppModal {...modalProps} />;
     case "voice_room":

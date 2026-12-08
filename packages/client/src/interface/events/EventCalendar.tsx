@@ -17,7 +17,9 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { timeLocale } from "@revolt/i18n";
 import { TranslatedError } from "@revolt/i18n/errors";
+import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import { Button, Segmented } from "@revolt/ui";
 import { hour12From } from "@revolt/ui/components/design/dateTime";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -60,6 +62,8 @@ export function EventCalendar(props: {
   const { t, i18n } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
+  const state = useState();
+  const { openModal } = useModals();
   const locale = () => i18n().locale ?? "en";
   const weekStart = () => weekStartsOn(locale());
   // today moves on at midnight while the calendar stays open
@@ -99,7 +103,16 @@ export function EventCalendar(props: {
   const byDay = createMemo(() => eventsByDay(events()));
   const extrasByDay = createMemo(() => {
     const days = new Map<string, CalendarExtra[]>();
-    for (const extra of props.extras?.() ?? []) {
+    // what you put in yourself, beside the tournaments you added
+    const own: CalendarExtra[] = state.calendar.entries().map((entry) => ({
+      id: entry.id,
+      starts_at: entry.starts_at,
+      title: entry.title,
+      detail: entry.note,
+      href: "",
+      kind: "personal",
+    }));
+    for (const extra of [...(props.extras?.() ?? []), ...own]) {
       const at = Date.parse(extra.starts_at);
       if (Number.isNaN(at)) continue;
       const key = dayKey(new Date(at));
@@ -135,6 +148,23 @@ export function EventCalendar(props: {
       return;
     click.preventDefault();
     navigate(href);
+  };
+  /** An extra opens its page; one of your own opens to be changed */
+  const openExtra = (click: MouseEvent, extra: CalendarExtra) => {
+    if (extra.kind === "personal") {
+      click.preventDefault();
+      openModal({ type: "calendar_entry", id: extra.id });
+      return;
+    }
+    open(click, extra.href);
+  };
+  /** A new entry of your own on the chosen day */
+  const addOn = (key: string) => {
+    const [year, month, day] = key.split("-").map(Number);
+    openModal({
+      type: "calendar_entry",
+      day: new Date(year, month - 1, day),
+    });
   };
   const weekday = (date: Date, long = false) =>
     new Intl.DateTimeFormat(locale(), {
@@ -315,7 +345,12 @@ export function EventCalendar(props: {
                             )}
                           </For>
                           <For each={extrasOn(key).slice(0, CELL_EVENTS)}>
-                            {() => <i data-mine data-kind="tournament" />}
+                            {(extra) => (
+                              <i
+                                data-mine
+                                data-kind={extra.kind ?? "tournament"}
+                              />
+                            )}
                           </For>
                         </Marks>
                       </DayButton>
@@ -335,14 +370,21 @@ export function EventCalendar(props: {
                                 const extra = item.extra!;
                                 return (
                                   <Chip
-                                    href={extra.href}
-                                    onClick={(click) => open(click, extra.href)}
+                                    href={extra.href || "#"}
+                                    onClick={(click) => openExtra(click, extra)}
                                     data-mine
-                                    data-kind="tournament"
+                                    data-kind={extra.kind ?? "tournament"}
                                     data-testid="calendar-extra"
                                   >
                                     <time datetime={extra.starts_at}>
-                                      <Icon name="trophy" size={11} />
+                                      <Icon
+                                        name={
+                                          extra.kind === "personal"
+                                            ? "note-pencil"
+                                            : "trophy"
+                                        }
+                                        size={11}
+                                      />
                                       {time(extra)}
                                     </time>
                                     <span dir="auto">{extra.title}</span>
@@ -412,18 +454,35 @@ export function EventCalendar(props: {
       </Grid>
 
       <DaySection data-testid="calendar-day-list">
-        <h3>{longDay(chosen())}</h3>
+        <DayHead>
+          <h3>{longDay(chosen())}</h3>
+          <Button
+            size="sm"
+            variant="tonal"
+            data-testid="calendar-add"
+            onPress={() => addOn(chosen())}
+          >
+            <Icon name="plus" size={16} />
+            <Trans>Add to this day</Trans>
+          </Button>
+        </DayHead>
         <Show when={extrasOn(chosen()).length}>
           <ExtraList>
             <For each={extrasOn(chosen())}>
               {(extra) => (
                 <a
-                  href={extra.href}
-                  onClick={(click) => open(click, extra.href)}
+                  href={extra.href || "#"}
+                  onClick={(click) => openExtra(click, extra)}
+                  data-kind={extra.kind ?? "tournament"}
                   data-testid="calendar-extra-row"
                 >
                   <span data-icon>
-                    <Icon name="trophy" size={18} />
+                    <Icon
+                      name={
+                        extra.kind === "personal" ? "note-pencil" : "trophy"
+                      }
+                      size={18}
+                    />
                   </span>
                   <span data-text>
                     <strong dir="auto">{extra.title}</strong>
@@ -458,9 +517,11 @@ export function EventCalendar(props: {
   );
 }
 
-/** Something else in your calendar: a tournament you added */
+/** Something else in your calendar: a tournament you added, or your own */
 export type CalendarExtra = {
   id: string;
+  /** A tournament (the default) or something you put in yourself */
+  kind?: "tournament" | "personal";
   starts_at: string;
   title: string;
   /** A second line (the game) */
@@ -500,6 +561,11 @@ const ExtraList = styled("div", {
       background:
         "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
       "--z-icon-color": "var(--z-premium, var(--z-accent))",
+    },
+    "& [data-kind=personal] [data-icon], &[data-kind=personal] [data-icon]": {
+      background:
+        "color-mix(in srgb, var(--z-status-success, #2fbf9b) 16%, transparent)",
+      "--z-icon-color": "var(--z-status-success, #2fbf9b)",
     },
     "& [data-text]": {
       flex: 1,
@@ -722,6 +788,9 @@ const Marks = styled("span", {
     "& i[data-kind=tournament]": {
       background: "var(--z-premium, var(--z-accent))",
     },
+    "& i[data-kind=personal]": {
+      background: "var(--z-status-success, #2fbf9b)",
+    },
     _phone: { display: "flex" },
   },
 });
@@ -776,6 +845,16 @@ const Chip = styled("a", {
       "&:hover": {
         background:
           "color-mix(in srgb, var(--z-premium, var(--z-accent)) 24%, transparent)",
+      },
+    },
+    // something of your own: its own calm green
+    "&[data-kind=personal]": {
+      background:
+        "color-mix(in srgb, var(--z-status-success, #2fbf9b) 16%, transparent)",
+      "--z-icon-color": "var(--z-status-success, #2fbf9b)",
+      "&:hover": {
+        background:
+          "color-mix(in srgb, var(--z-status-success, #2fbf9b) 24%, transparent)",
       },
     },
     "&[data-off] span": {
@@ -867,5 +946,17 @@ const Problem = styled("div", {
     gap: "8px",
     fontSize: "13px",
     color: "var(--z-danger)",
+  },
+});
+
+/** The chosen day's name and the way to add something to it */
+const DayHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    "& h3": { margin: 0 },
   },
 });

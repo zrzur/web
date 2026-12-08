@@ -45550,3 +45550,47 @@ msgstr "保存 {0}"
 #: src/interface/events/EventDetail.tsx
 msgid "When and where"
 msgstr "时间和地点"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your calendar entry"
+msgstr "你的日历条目"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to your calendar"
+msgstr "添加到你的日历"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "What"
+msgstr "内容"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Dentist, a match with friends, a birthday…"
+msgstr "看牙医、和朋友比赛、生日……"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Give it a name."
+msgstr "给它起个名字。"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add an end time"
+msgstr "添加结束时间"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "It has to end after it starts."
+msgstr "结束时间必须晚于开始时间。"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Only you see what you add here."
+msgstr "只有你能看到你在这里添加的内容。"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Your own"
+msgstr "个人"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Add to this day"
+msgstr "添加到这一天"
+
+#: components/modal/modals/CalendarEntry.tsx
+msgid "Events you answer, tournaments you join and anything you add yourself show up here."
+msgstr "你回复的活动、加入的锦标赛以及你自己添加的内容都会显示在这里。"

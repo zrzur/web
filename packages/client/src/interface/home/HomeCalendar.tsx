@@ -6,6 +6,7 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { timeLocale } from "@revolt/i18n";
+import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Segmented } from "@revolt/ui";
@@ -51,6 +52,7 @@ export function HomeCalendar() {
   const client = useClient();
   const state = useState();
   const navigate = useNavigate();
+  const { openModal } = useModals();
   const locale = () => i18n().locale ?? "en";
   const [span, setSpan] = createSignal<Span>("week");
 
@@ -143,7 +145,18 @@ export function HomeCalendar() {
     return [...byId.values()];
   };
 
-  const all = createMemo(() => [...events(), ...tournaments()]);
+  /** What you put in yourself */
+  const personal = (): CalendarItem[] =>
+    state.calendar.entries().map((entry) => ({
+      id: entry.id,
+      kind: "personal",
+      title: entry.title,
+      starts_at: entry.starts_at,
+      ends_at: entry.ends_at,
+      href: "",
+    }));
+
+  const all = createMemo(() => [...events(), ...tournaments(), ...personal()]);
   const inWeek = () => itemsIn(all(), today, weekEnd());
   const inMonth = () => itemsIn(all(), today, monthEnd);
   const shown = () => (span() === "week" ? inWeek() : inMonth());
@@ -212,13 +225,21 @@ export function HomeCalendar() {
   };
 
   return (
-    <Show when={eventsOn() || tournamentsOn()}>
+    <>
       <Card data-testid="home-calendar" aria-labelledby="home-calendar-title">
         <Head>
           <h2 id="home-calendar-title">
             <Icon name="calendar" size={18} />
             <Trans>Your calendar</Trans>
           </h2>
+          <AddButton
+            type="button"
+            data-testid="home-calendar-add"
+            onClick={() => openModal({ type: "calendar_entry" })}
+          >
+            <Icon name="plus" size={16} />
+            <Trans>Add</Trans>
+          </AddButton>
           <Segmented<Span>
             aria-label={t`Which span`}
             value={span()}
@@ -270,8 +291,8 @@ export function HomeCalendar() {
                 </strong>
                 <span>
                   <Trans>
-                    Events you answer and tournaments you join or add show up
-                    here.
+                    Events you answer, tournaments you join and anything you add
+                    yourself show up here.
                   </Trans>
                 </span>
               </Show>
@@ -282,8 +303,26 @@ export function HomeCalendar() {
             <For each={shown()}>
               {(item) => (
                 <Row
-                  href={item.href}
-                  onClick={(click) => open(click, item.href)}
+                  href={item.href || undefined}
+                  role={item.kind === "personal" ? "button" : undefined}
+                  tabIndex={item.kind === "personal" ? 0 : undefined}
+                  onClick={(click) => {
+                    if (item.kind === "personal") {
+                      click.preventDefault();
+                      openModal({ type: "calendar_entry", id: item.id });
+                      return;
+                    }
+                    open(click, item.href);
+                  }}
+                  onKeyDown={(key) => {
+                    if (
+                      item.kind === "personal" &&
+                      (key.key === "Enter" || key.key === " ")
+                    ) {
+                      key.preventDefault();
+                      openModal({ type: "calendar_entry", id: item.id });
+                    }
+                  }}
                   data-kind={item.kind}
                   data-testid="home-calendar-item"
                 >
@@ -295,14 +334,25 @@ export function HomeCalendar() {
                     <strong dir="auto">{item.title}</strong>
                     <span>
                       <Icon
-                        name={item.kind === "event" ? "calendar" : "trophy"}
+                        name={
+                          item.kind === "event"
+                            ? "calendar"
+                            : item.kind === "personal"
+                              ? "note-pencil"
+                              : "trophy"
+                        }
                         size={14}
                       />
                       <Show
-                        when={item.kind === "event"}
-                        fallback={<Trans>Tournament</Trans>}
+                        when={item.kind !== "personal"}
+                        fallback={<Trans>Your own</Trans>}
                       >
-                        <Trans>Event</Trans>
+                        <Show
+                          when={item.kind === "event"}
+                          fallback={<Trans>Tournament</Trans>}
+                        >
+                          <Trans>Event</Trans>
+                        </Show>
                       </Show>
                       <Show when={client().servers.get(item.server ?? "")}>
                         {(server) => (
@@ -316,9 +366,11 @@ export function HomeCalendar() {
                       <span>{when(item.starts_at)}</span>
                     </span>
                   </Text>
-                  <Pill data-live={item.live || undefined}>
-                    {stateLabel(item)}
-                  </Pill>
+                  <Show when={stateLabel(item)}>
+                    <Pill data-live={item.live || undefined}>
+                      {stateLabel(item)}
+                    </Pill>
+                  </Show>
                 </Row>
               )}
             </For>
@@ -336,7 +388,7 @@ export function HomeCalendar() {
           </Foot>
         </Show>
       </Card>
-    </Show>
+    </>
   );
 }
 
@@ -350,6 +402,33 @@ const Card = styled("section", {
     border: "1px solid var(--z-card-border)",
     background: "var(--z-box-bg)",
     boxShadow: "var(--z-card-lift)",
+  },
+});
+
+/** Add something of your own: a quiet button beside the title */
+const AddButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    minHeight: "32px",
+    paddingInline: "10px 12px",
+    marginInlineEnd: "auto",
+    borderRadius: "999px",
+    border:
+      "1px solid var(--z-btn-surface-border, var(--z-box-border-color, transparent))",
+    background: "var(--z-btn-surface-bg, var(--z-field-bg))",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    fontSize: "13px",
+    fontWeight: 600,
+    cursor: "pointer",
+    "--z-icon-color": "var(--z-accent)",
+    _hover: { background: "var(--z-btn-surface-hover, var(--z-nav-hover))" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
   },
 });
 

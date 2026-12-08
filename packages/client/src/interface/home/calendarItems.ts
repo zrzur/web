@@ -1,7 +1,7 @@
 /** One thing in your calendar, whatever it is */
 export type CalendarItem = {
   id: string;
-  kind: "event" | "tournament";
+  kind: "event" | "tournament" | "personal";
   title: string;
   /** ISO 8601 */
   starts_at: string;
