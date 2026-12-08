@@ -42,7 +42,8 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
-import { groupIconURL } from "@revolt/client/teamTags";
+import { teamOfChat } from "@revolt/client/teamTags";
+import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
 import { SidebarBase } from "./common";
@@ -478,6 +479,9 @@ function Entry(
       {...remote}
       href={`/channel/${local.channel.id}`}
       size="normal"
+      // a name over a second line needs more than a plain row's 34 px; the
+      // list gives each conversation 48 px
+      style={{ "--z-row-height": "44px" }}
       alert={
         !local.active &&
         local.channel.unread &&
@@ -495,13 +499,7 @@ function Entry(
       icon={
         <Switch>
           <Match when={local.channel.type === "Group"}>
-            <Avatar
-              size={32}
-              shape="rounded-square"
-              fallback={local.channel.name}
-              src={groupIconURL(client(), local.channel)}
-              primaryContrast
-            />
+            <GroupPicture channel={local.channel} size={32} />
           </Match>
           <Match when={local.channel.type === "DirectMessage"}>
             <AvatarDecoration
@@ -548,6 +546,10 @@ function Entry(
               <TextWithEmoji content={local.channel.name!} />
             </OverflowingText>
             <span class={typography({ class: "_status" })}>
+              <Show when={teamOfChat(client(), local.channel.id)}>
+                {t`Team chat`}
+                {" · "}
+              </Show>
               <Plural
                 value={local.channel.recipientIds.size}
                 one="# member"

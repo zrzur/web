@@ -8,7 +8,6 @@ import { styled } from "styled-system/jsx";
 import { ChannelContextMenu, UserContextMenu } from "@revolt/app";
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useClient } from "@revolt/client";
-import { groupIconURL } from "@revolt/client/teamTags";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { useTime } from "@revolt/i18n/dayjs";
 import { TextWithEmoji } from "@revolt/markdown";
@@ -17,6 +16,7 @@ import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar, UserStatus } from "@revolt/ui";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
@@ -256,15 +256,7 @@ function Entry(props: { channel: Channel; active: boolean }) {
     >
       <Show
         when={!group()}
-        fallback={
-          <Avatar
-            size={44}
-            shape="rounded-square"
-            fallback={props.channel.name}
-            src={groupIconURL(client(), props.channel)}
-            primaryContrast
-          />
-        }
+        fallback={<GroupPicture channel={props.channel} size={44} />}
       >
         <AvatarDecoration
           decoration={props.channel.recipient?.style?.decoration}

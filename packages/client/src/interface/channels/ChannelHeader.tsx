@@ -31,6 +31,7 @@ import {
   Spacer,
   UserStatus,
 } from "@revolt/ui";
+import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 import { needsCallConfirm } from "@revolt/ui/components/features/voice/dmCall/dmCallView";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
@@ -281,6 +282,11 @@ export function ChannelHeader(props: Props) {
             <HeaderIcon>
               {/* Same type glyphs as the channel list: rules / announce / voice / # */}
               <Switch fallback={<Icon name="hash" size={22} />}>
+                {/* a group is no server channel: its own picture, and a
+                    team chat its team's crest or logo */}
+                <Match when={props.channel.type === "Group"}>
+                  <GroupPicture channel={props.channel} size={24} />
+                </Match>
                 <Match
                   when={
                     props.channel.type === "TextChannel" &&
