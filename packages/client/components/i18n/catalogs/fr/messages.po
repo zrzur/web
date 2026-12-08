@@ -45404,3 +45404,15 @@ msgstr "Changer le sujet"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Add a topic"
 msgstr "Ajouter un sujet"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "New ticket"
+msgstr "Nouveau ticket"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket reopened"
+msgstr "Ticket rouvert"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket taken"
+msgstr "Ticket pris en charge"

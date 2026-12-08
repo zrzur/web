@@ -47243,3 +47243,15 @@ msgstr "تغيير الموضوع"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Add a topic"
 msgstr "أضف موضوعًا"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "New ticket"
+msgstr "تذكرة جديدة"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket reopened"
+msgstr "أُعيد فتح التذكرة"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket taken"
+msgstr "استُلمت التذكرة"

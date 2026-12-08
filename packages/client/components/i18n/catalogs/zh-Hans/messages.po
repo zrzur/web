@@ -45404,3 +45404,15 @@ msgstr "更改主题"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Add a topic"
 msgstr "添加主题"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "New ticket"
+msgstr "新工单"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket reopened"
+msgstr "工单已重新打开"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket taken"
+msgstr "工单已被接手"

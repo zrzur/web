@@ -47082,3 +47082,15 @@ msgstr "Thema ändern"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Add a topic"
 msgstr "Thema hinzufügen"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "New ticket"
+msgstr "Neues Ticket"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket reopened"
+msgstr "Ticket wieder geöffnet"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket taken"
+msgstr "Ticket übernommen"

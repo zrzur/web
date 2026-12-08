@@ -45404,3 +45404,15 @@ msgstr "Изменить тему"
 #: components/ui/components/features/voice/stage/StagePanel.tsx
 msgid "Add a topic"
 msgstr "Добавить тему"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "New ticket"
+msgstr "Новый тикет"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket reopened"
+msgstr "Тикет снова открыт"
+
+#: components/app/interface/channels/text/interactions/MessageComponents.tsx
+msgid "Ticket taken"
+msgstr "Тикет взят в работу"
