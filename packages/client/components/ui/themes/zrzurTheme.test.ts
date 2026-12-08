@@ -93,10 +93,10 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
 
   it("keeps cards and fields flat, on the ladder of surfaces", () => {
     const z = tokens(true);
-    expect(z["--z-field-bg"]).toBe("var(--z-bg-input)");
-    expect(z["--z-card-bg"]).toContain("linear-gradient");
-    // the colour package (owner, 2026-12-08): a box is one step above the page
-    expect(z["--z-card-solid"]).toBe("#191B2A");
+    // set 3 (owner, 2026-12-08): a deep flat box, the field a step lighter
+    expect(z["--z-field-bg"]).toBe("#1D1F31");
+    expect(z["--z-card-bg"]).toBe("#141522");
+    expect(z["--z-card-solid"]).toBe("#141522");
     expect(z["--z-tile-bg"]).toBe("var(--z-bg-input)");
   });
 

@@ -39,6 +39,11 @@ export const ZRZUR_UNIFIED_DARK = {
   // the box (owner, 2026-12-07: "the inside does not match the box"; the
   // near-black #0D0E17 read as a hole in every box)
   bgInput: "#0D0E17",
+  // boxes and the fields in them (owner, 2026-12-08, set 3 of seven): a
+  // deep flat box, the field one step lighter inside it
+  card: "#141522",
+  cardHover: "#181A28",
+  field: "#1D1F31",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
   bgFloating: "#11121C",
@@ -760,9 +765,9 @@ export function createZrzurSemanticVariables(
       "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
     // text fields: soft well on bg-input. Night (owner, 2026-12-07: "the
     // inside does not match the box"): see bgInput
-    "--z-field-bg": "var(--z-bg-input)",
+    "--z-field-bg": brandShell ? d.field : "var(--z-bg-input)",
     "--z-field-border": brandShell
-      ? "rgb(160 170 255 / 0.09)"
+      ? "rgb(160 170 255 / 0.10)"
       : "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
     "--z-field-shadow": "none",
     "--z-field-focus-shadow":
@@ -846,7 +851,7 @@ export function createZrzurSemanticVariables(
     // the old Zrzur box (owner, 2026-12-08): the page's ink with a breath of
     // light at the top, a hairline and a soft lift, as on main
     "--z-card-solid": brandShell
-      ? d.box
+      ? d.card
       : dark
         ? "var(--z-bg-sidebar)"
         : "var(--z-bg-raised)",
@@ -859,7 +864,7 @@ export function createZrzurSemanticVariables(
     // bands, with a soft plum glow from the top edge (fixed size, so tall
     // and short boxes carry the same glow). Same in both directions.
     "--z-card-bg": brandShell
-      ? `linear-gradient(180deg, ${d.boxTop}, ${d.box})`
+      ? d.card
       : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
@@ -878,7 +883,7 @@ export function createZrzurSemanticVariables(
     // a box under the pointer: the same two tones, a breath brighter,
     // never a flat colour (a flat hover read as another box)
     "--z-card-bg-hover": brandShell
-      ? "linear-gradient(180deg, #202336, #1C1E2F)"
+      ? d.cardHover
       : dark
         ? "linear-gradient(rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.025)), var(--z-card-bg)"
         : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",

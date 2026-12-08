@@ -223,7 +223,9 @@ const Choice = styled("label", {
     // (owner, 2026-12-06: one design for every choice)
     "&[data-checked='true']": {
       borderColor: "var(--z-accent)",
-      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
+      // set 3 (2026-12-08): the chosen card wears the field colour and
+      // the raspberry line, no pink inside
+      background: "var(--z-field-bg)",
     },
     "&:has(input:focus-visible)": {
       outline: "2px solid var(--z-focus)",
