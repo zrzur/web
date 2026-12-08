@@ -15,6 +15,8 @@ import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { isolate } from "@revolt/common/lib/isolate";
 import { styled } from "styled-system/jsx";
 
+import { EmptyState } from "@revolt/ui";
+
 import {
   botDmsOn,
   waitForStart,
@@ -1298,24 +1300,25 @@ export function Discover() {
                       </Rows>
 
                       <Show when={!waiting() && !failed() && !shown().length}>
-                        <Empty data-empty>
-                          <span data-empty-icon aria-hidden="true">
-                            <Icon name="compass" size={24} />
-                          </span>
-                          <strong>
-                            <Trans>Nothing matches your search.</Trans>
-                          </strong>
-                          <span>
+                        {/* the empty state of the whole app, as in Friends
+                            (owner, 2026-12-08: the small compass alone was
+                            too small for the page) */}
+                        <EmptyState
+                          art="search"
+                          title={<Trans>Nothing matches your search.</Trans>}
+                          description={
                             <Trans>Try another word, tag or category.</Trans>
-                          </span>
-                          <PrimaryButton
-                            type="button"
-                            data-variant="secondary"
-                            onClick={clearAll}
-                          >
-                            <Trans>Clear filters</Trans>
-                          </PrimaryButton>
-                        </Empty>
+                          }
+                          action={
+                            <PrimaryButton
+                              type="button"
+                              data-variant="secondary"
+                              onClick={clearAll}
+                            >
+                              <Trans>Clear filters</Trans>
+                            </PrimaryButton>
+                          }
+                        />
                         <Show when={popular().length}>
                           <Section
                             icon="lightning"
@@ -1412,40 +1415,36 @@ export function Discover() {
                       !featured().length
                     }
                   >
-                    <Empty data-empty>
-                      <span data-empty-icon aria-hidden="true">
-                        <Icon name="compass" size={24} />
-                      </span>
-                      <strong>
+                    <EmptyState
+                      art="communities"
+                      title={
                         <Show
                           when={kind() === "servers"}
                           fallback={<Trans>No bots are listed yet.</Trans>}
                         >
                           <Trans>No servers are listed yet.</Trans>
                         </Show>
-                      </strong>
-                    </Empty>
+                      }
+                    />
                   </Show>
                   {ownersCard()}
                 </Show>
               </MainList>
 
               <Show when={failed()}>
-                <Empty data-empty>
-                  <span data-empty-icon aria-hidden="true">
-                    <Icon name="compass" size={24} />
-                  </span>
-                  <strong>
-                    <Trans>Discover couldn't be loaded right now.</Trans>
-                  </strong>
-                  <PrimaryButton
-                    type="button"
-                    data-variant="secondary"
-                    onClick={() => load(true)}
-                  >
-                    <Trans>Try again</Trans>
-                  </PrimaryButton>
-                </Empty>
+                <EmptyState
+                  art="offline"
+                  title={<Trans>Discover couldn't be loaded right now.</Trans>}
+                  action={
+                    <PrimaryButton
+                      type="button"
+                      data-variant="secondary"
+                      onClick={() => load(true)}
+                    >
+                      <Trans>Try again</Trans>
+                    </PrimaryButton>
+                  }
+                />
               </Show>
               <OfficialServerLink server="discover" />
             </Show>
@@ -2023,20 +2022,25 @@ const Empty = styled("div", {
     "& > [data-empty-icon]": {
       display: "grid",
       placeItems: "center",
-      width: "48px",
-      height: "48px",
-      marginBottom: "4px",
-      // the icon alone too, no tile behind it (owner, 2026-12-08)
+      // the icon alone too, no tile behind it (owner, 2026-12-08), at the
+      // size of the app's empty-state face
+      width: "64px",
+      height: "64px",
+      marginBottom: "8px",
       color: "var(--z-fg-secondary)",
+      "& > .z-icon": { width: "48px !important", height: "48px !important" },
       "--z-icon-color": "currentColor",
     },
 
+    // the words of the app's empty state (EmptyState): 15 px, 13 px
     "& strong": {
-      fontSize: "16px",
+      fontSize: "15px",
+      lineHeight: "24px",
+      fontWeight: 600,
       color: "var(--z-fg-primary)",
     },
-    "& span": {
-      fontSize: "14px",
+    "& > span:not([data-empty-icon])": {
+      fontSize: "13px",
       lineHeight: "20px",
       maxWidth: "420px",
       color: "var(--z-fg-secondary)",
