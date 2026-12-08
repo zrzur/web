@@ -974,16 +974,17 @@ function People(props: {
         <Answers role="tablist" aria-label={t`Answers`}>
           <For each={filters()}>
             {(entry) => (
-              <Button
-                size="sm"
-                variant={filter() === entry.value ? "filled" : "tonal"}
+              <AnswerTab
+                type="button"
                 role="tab"
                 aria-selected={filter() === entry.value}
-                onPress={() => setFilter(entry.value)}
+                data-active={filter() === entry.value || undefined}
+                onClick={() => setFilter(entry.value)}
                 data-testid={`event-people-${entry.value}`}
               >
-                {entry.label} ({entry.count})
-              </Button>
+                <span>{entry.label}</span>
+                <b>{entry.count}</b>
+              </AnswerTab>
             )}
           </For>
         </Answers>
@@ -1068,72 +1069,72 @@ function People(props: {
         </Show>
       </SettingsFormPanel>
 
-      <For each={people()}>
-        {(attendee, index) => (
-          <SettingsRow
-            icon={
-              <Avatar
-                size={28}
-                src={client().users.get(attendee.user._id)?.avatarURL}
-                fallback={name(attendee)}
-              />
-            }
-            title={name(attendee)}
-            description={
-              filter() === "Waiting" ? (
-                <Trans>Number {index() + 1} in line</Trans>
-              ) : undefined
-            }
-            control={
-              props.organiser
-                ? () => (
-                    <RowActions>
-                      <Show when={filter() === "Waiting"}>
-                        <Button
-                          size="sm"
-                          variant="tonal"
-                          aria-label={t`Give ${name(attendee)} a seat`}
-                          isDisabled={acting() === attendee.user._id}
-                          onPress={() =>
-                            void change(attendee, () =>
-                              client().serverEvents.seatAttendee(
-                                props.server.id,
-                                props.event._id,
-                                attendee.user._id,
-                              ),
-                            )
-                          }
-                          data-testid="event-person-seat"
-                        >
-                          <Icon name="check" size={16} />
-                        </Button>
-                      </Show>
-                      <Button
-                        size="sm"
-                        variant="text"
-                        aria-label={t`Remove ${name(attendee)}`}
-                        isDisabled={acting() === attendee.user._id}
-                        onPress={() =>
+      <Show when={people().length}>
+        <PersonList>
+          <For each={people()}>
+            {(attendee, index) => (
+              <Person data-testid="event-person">
+                <Avatar
+                  size={32}
+                  src={client().users.get(attendee.user._id)?.avatarURL}
+                  fallback={name(attendee)}
+                />
+                <PersonText>
+                  <strong dir="auto">{name(attendee)}</strong>
+                  <Show when={filter() === "Waiting"}>
+                    <small>
+                      <Trans>Number {index() + 1} in line</Trans>
+                    </small>
+                  </Show>
+                </PersonText>
+                <Show when={props.organiser}>
+                  <RowActions>
+                    <Show when={filter() === "Waiting"}>
+                      <RoundAction
+                        type="button"
+                        title={t`Give ${name(attendee)} a seat`}
+                        aria-label={t`Give ${name(attendee)} a seat`}
+                        disabled={acting() === attendee.user._id}
+                        onClick={() =>
                           void change(attendee, () =>
-                            client().serverEvents.removeAttendee(
+                            client().serverEvents.seatAttendee(
                               props.server.id,
                               props.event._id,
                               attendee.user._id,
                             ),
                           )
                         }
-                        data-testid="event-person-remove"
+                        data-testid="event-person-seat"
                       >
-                        <Icon name="x" size={16} />
-                      </Button>
-                    </RowActions>
-                  )
-                : undefined
-            }
-            data-testid="event-person"
-          />
-        )}
-      </For>
+                        <Icon name="ticket" size={16} />
+                      </RoundAction>
+                    </Show>
+                    <RoundAction
+                      type="button"
+                      data-tone="danger"
+                      title={t`Remove ${name(attendee)}`}
+                      aria-label={t`Remove ${name(attendee)}`}
+                      disabled={acting() === attendee.user._id}
+                      onClick={() =>
+                        void change(attendee, () =>
+                          client().serverEvents.removeAttendee(
+                            props.server.id,
+                            props.event._id,
+                            attendee.user._id,
+                          ),
+                        )
+                      }
+                      data-testid="event-person-remove"
+                    >
+                      <Icon name="user-minus" size={16} />
+                    </RoundAction>
+                  </RowActions>
+                </Show>
+              </Person>
+            )}
+          </For>
+        </PersonList>
+      </Show>
       <Show when={next()}>
         <SettingsRow
           icon={<Icon name="caret-down" size={20} />}
@@ -1269,19 +1270,154 @@ const Confirm = styled("div", {
   },
 });
 
+/** The answers as one row of tabs: the word, and the count beside it */
 const Answers = styled("div", {
   base: {
+    display: "grid",
+    gridAutoFlow: "column",
+    gridAutoColumns: "minmax(0, 1fr)",
+    gap: "4px",
+    padding: "4px",
+    borderRadius: "var(--z-shape-control, 12px)",
+    background: "var(--z-field-bg)",
+  },
+});
+
+const AnswerTab = styled("button", {
+  base: {
+    all: "unset",
+    boxSizing: "border-box",
     display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "6px",
+    minWidth: 0,
+    minHeight: "32px",
+    paddingInline: "8px",
+    borderRadius: "calc(var(--z-shape-control, 12px) - 4px)",
+    cursor: "pointer",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    "& span": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& b": {
+      flex: "none",
+      minWidth: "18px",
+      paddingInline: "5px",
+      borderRadius: "999px",
+      background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+      fontSize: "11px",
+      lineHeight: "18px",
+      textAlign: "center",
+      fontVariantNumeric: "tabular-nums",
+    },
+    _hover: { color: "var(--z-fg-primary)" },
+    "&[data-active]": {
+      background: "var(--z-accent)",
+      color: "var(--z-accent-on, #fff)",
+      "& b": { background: "rgb(255 255 255 / 0.22)" },
+    },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "2px",
+    },
+    _phone: { minHeight: "40px" },
+  },
+});
+
+/** The people of the chosen answer: one line each */
+const PersonList = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+    margin: 0,
+    padding: "6px",
+    listStyle: "none",
+    borderRadius: "var(--z-shape-card, 14px)",
+    background: "var(--z-card-bg, var(--z-box-bg))",
+    border: "var(--z-box-border)",
+  },
+});
+
+const Person = styled("li", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    minHeight: "44px",
+    paddingInline: "8px 6px",
+    borderRadius: "10px",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    },
+  },
+});
+
+const PersonText = styled("div", {
+  base: {
+    flex: "1 1 auto",
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    "& strong": {
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "14px",
+      fontWeight: 600,
+    },
+    "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
   },
 });
 
 const RowActions = styled("div", {
   base: {
+    flex: "none",
     display: "flex",
     gap: "4px",
-    justifyContent: "flex-end",
+  },
+});
+
+/** A small round action at the end of a person's line */
+const RoundAction = styled("button", {
+  base: {
+    all: "unset",
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: "50%",
+    cursor: "pointer",
+    color: "var(--z-fg-secondary)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+    "--z-icon-color": "currentColor",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
+    },
+    "&[data-tone=danger]": {
+      _hover: {
+        color: "var(--z-danger)",
+        background: "color-mix(in srgb, var(--z-danger) 14%, transparent)",
+      },
+    },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "2px",
+    },
+    "&:disabled": { opacity: 0.5, cursor: "default" },
+    _phone: { width: "40px", height: "40px" },
   },
 });
 
