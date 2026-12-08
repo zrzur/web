@@ -408,7 +408,7 @@ export default function CapturePanel(props: { channel: Channel }) {
                     </TitleField>
                     <Button
                       type="submit"
-                      size="sm"
+                      size="xl"
                       variant="tonal"
                       data-capture-action="record"
                       isDisabled={
@@ -722,7 +722,8 @@ const Explain = styled("p", {
 const Manage = styled("div", {
   base: {
     display: "flex",
-    alignItems: "center",
+    // a button beside a labelled field sits on the field's line
+    alignItems: "flex-end",
     flexWrap: "wrap",
     gap: "8px",
   },

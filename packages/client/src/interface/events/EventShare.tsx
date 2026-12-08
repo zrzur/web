@@ -174,7 +174,7 @@ export function EventShare(props: {
                 data-testid="event-link-name"
               />
               <Button
-                size="sm"
+                size="xl"
                 variant="tonal"
                 isDisabled={busy() || typedName() === (link()?.name ?? "")}
                 onPress={() =>
@@ -422,10 +422,12 @@ const LinkLine = styled("div", {
   },
 });
 
+// the button sits on the field's line, as tall as the field (44 px), not
+// centred against the label and field together
 const NameLine = styled("div", {
   base: {
     display: "flex",
-    alignItems: "center",
+    alignItems: "flex-end",
     gap: "8px",
     "& > :first-child": { flex: 1, minWidth: 0 },
   },

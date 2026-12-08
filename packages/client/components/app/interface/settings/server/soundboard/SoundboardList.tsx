@@ -228,7 +228,7 @@ export function SoundboardList(props: { server: Server }) {
                 onInput={(event) => setEmoji(event.currentTarget.value)}
               />
             </EmojiField>
-            <Button type="submit" size="md" isDisabled={!canAdd()}>
+            <Button type="submit" size="xl" isDisabled={!canAdd()}>
               <Show when={busy()} fallback={<Trans>Add sound</Trans>}>
                 <Trans>Uploading…</Trans>
               </Show>
