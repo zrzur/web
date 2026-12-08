@@ -2272,8 +2272,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/shared/Discoverable.tsx",
-      "sha256": "1796ad7448bdae65d8cd77e57b6c1a4e7f323f0fe13eec8bb9d07dec8e747151",
-      "bytes": 29091,
+      "sha256": "3d8c8cd3e5b368cbbb58732e5480e043d10006f7999b90f999518c4ca68986fd",
+      "bytes": 29096,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6232,8 +6232,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/PromoteServer.tsx",
-      "sha256": "9eeee97434a6c66dcd819351d583f14c82d3dafba4f42f3ca2cca58030c2ca1b",
-      "bytes": 38295,
+      "sha256": "cb0ba51501754e215dff48ce6473cfbd3d8f979a264c74b3c58d84d09b89a443",
+      "bytes": 38300,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6388,8 +6388,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeTeam.tsx",
-      "sha256": "9e3fa02bf87489c3a4b67ae3ae6cae1a8768dd8be0c72aa07134003b6419bd1f",
-      "bytes": 10759,
+      "sha256": "ed08decfa4e7b9b3ce5d6223a1dc1d986bd6d8cb9b4e8dbee5662ca4d3309a18",
+      "bytes": 10764,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11554,8 +11554,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/nightPackage.test.ts",
-      "sha256": "6488e9ef8dfcefda2f0d05a3bc92f69c022160bfd9848d122fbbea8607d3c31c",
-      "bytes": 3175,
+      "sha256": "c6684a68232b8741f4ac7d7e12f9cf171559800e32edc4429d7c724a685199bb",
+      "bytes": 3114,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -11608,14 +11608,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "93ed5f033402d1c106b38b5eed2ac8599fdfd964309ac586a0e6664365080fc2",
-      "bytes": 15168,
+      "sha256": "f31c81b3a74fa55888da6a0e7bc803b9f40e0a330e41e2150970222ecaed86fa",
+      "bytes": 15242,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "38fa282541b93fd25b54b60a1cf7f476ac351c4d51caf44ed0694a8b6747cb3b",
-      "bytes": 48092,
+      "sha256": "4b1e60b7e9f6bd47feee2ce8068ab819a5e9b234380efe39c5c959966b31f6e9",
+      "bytes": 48944,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38194,8 +38194,8 @@
     },
     {
       "path": "packages/client/src/interface/Discover.tsx",
-      "sha256": "c10fb2dc217ff92ada652ac2cfeca96c648bd08efc8b1c703262123dd42ccaa4",
-      "bytes": 66892,
+      "sha256": "5d6a669aba2464427a0355385e2c7c5f2e1b76fa7fb1dedb6436122a07909fb4",
+      "bytes": 66770,
       "category": "product-source-or-build-manifest"
     },
     {
