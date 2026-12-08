@@ -1150,8 +1150,8 @@
     },
     {
       "path": "packages/client/components/app/interface/discover/Cards.tsx",
-      "sha256": "fe741054cfec1ac0f19e9c84c77e7cf3a644aaa2e7b7e5dfef1c3cc15d31c76a",
-      "bytes": 21135,
+      "sha256": "de37afa3da2f65e3f7e8d408d475b12ca5fdf08c65ef023167ac0ed62e46e1f1",
+      "bytes": 21342,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1194,6 +1194,12 @@
       "path": "packages/client/components/app/interface/discover/SiteFrame.tsx",
       "sha256": "5ef1636edbf1ba65724c84555655679e2af20c2a678b36133d506cd6c0154957",
       "bytes": 10214,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/app/interface/discover/Words.tsx",
+      "sha256": "66f9001ece3423ca2cef591575d881554e40f08297ea801e51c0120518295983",
+      "bytes": 6461,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3460,8 +3466,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamsDiscover.tsx",
-      "sha256": "9528512c50f3b1a26d56fb177481cf14b33149d377bae1998bec21aa8e9a484a",
-      "bytes": 24206,
+      "sha256": "46966f593e156f6a071c2f34bcf293496bdc16b3cb2220de88e0b2c7db0fe297",
+      "bytes": 18059,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38194,8 +38200,8 @@
     },
     {
       "path": "packages/client/src/interface/Discover.tsx",
-      "sha256": "db0cd1539fdc4705ba84a061849ee5ef5e18b8c3dc7c46db94c54acb516a1f07",
-      "bytes": 67550,
+      "sha256": "c024c6e86be95b81d82165b89715fcd0ce8fd9bd91829b2de1bb62a0b5970b9b",
+      "bytes": 65518,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40540,8 +40546,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "76e861e89404dd9ead0172b9725087d6bde7c982e9fe63af28d2ea9b52bbdafc",
-      "bytes": 15008,
+      "sha256": "c316d0353805f69336ba53380db64e331f6313db6d56c73b80f764323eb34069",
+      "bytes": 14097,
       "category": "product-source-or-build-manifest"
     },
     {
