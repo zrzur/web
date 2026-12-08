@@ -162,7 +162,13 @@ export function TextField(rawProps: Props) {
           </Show>
         </LabelRow>
       </Show>
-      <ControlWrap data-invalid={!!local.error} data-disabled={!!rest.disabled}>
+      <ControlWrap
+        data-invalid={!!local.error}
+        data-disabled={!!rest.disabled}
+        // a prefix is the start of an address (zrzur.cc/…), which reads
+        // left to right in every language
+        dir={local.prefix ? "ltr" : undefined}
+      >
         <Show when={local.prefix}>
           <Affix>{local.prefix}</Affix>
         </Show>
