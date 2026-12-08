@@ -6,16 +6,12 @@ import {
   statusLine,
   writeStatusWithRetry,
 } from "@revolt/common/lib/statusWrite";
-import { userHandle } from "@revolt/common/lib/userTag";
 import { useError } from "@revolt/i18n";
 import { TextWithEmoji } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { useState } from "@revolt/state";
 import { MAX_ACCOUNTS } from "@revolt/state/stores/Auth";
 import { Avatar, UserStatus } from "@revolt/ui";
-import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
-import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
-import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { useFloating } from "solid-floating-ui";
 import {
@@ -236,17 +232,6 @@ export function UserMenu(props: Props) {
     }
   }
 
-  async function copyId() {
-    const id = user()?.id;
-    if (!id) return;
-    try {
-      await navigator.clipboard.writeText(id);
-      close(true);
-    } catch {
-      setError(t`Couldn't copy your user ID.`);
-    }
-  }
-
   return (
     <Portal mount={document.getElementById("floating")!}>
       <Show when={show()}>
@@ -265,35 +250,8 @@ export function UserMenu(props: Props) {
             left: `${position.x ?? 0}px`,
           }}
         >
-          <Banner aria-hidden="true" />
-          <Header>
-            <AvatarDecoration
-              decoration={user()?.style?.decoration}
-              file={user()?.style?.decoration_file}
-              size={36}
-            >
-              <Avatar
-                size={36}
-                src={user()?.animatedAvatarURL}
-                fallback={user()?.username}
-                holepunch="bottom-right"
-                overlay={<UserStatus.Graphic status={shown()} />}
-              />
-            </AvatarDecoration>
-            <Identity>
-              <strong
-                class={nameRoom}
-                data-name-room=""
-                style={nameStyle(user()?.style)}
-              >
-                {user()?.displayName ?? user()?.username}
-              </strong>
-              <span>
-                {/* the own tag stays off screen in streamer mode */}
-                {userHandle(user(), state.settings.streamerMode)}
-              </span>
-            </Identity>
-          </Header>
+          {/* the status choices first: the card under the menu already shows
+              who you are (owner, 2026-12-08: banner and header removed) */}
           <For each={choices()}>
             {(choice) => (
               <StatusButton
@@ -478,12 +436,6 @@ export function UserMenu(props: Props) {
               </Action>
             </Accounts>
           </Show>
-          <Action type="button" role="menuitem" onClick={() => void copyId()}>
-            <ActionIcon>
-              <Icon name="copy" size={16} />
-            </ActionIcon>
-            <ActionText>{t`Copy user ID`}</ActionText>
-          </Action>
         </Panel>
       </Show>
     </Portal>
@@ -506,17 +458,7 @@ const Panel = styled("div", {
     "--z-icon-color": "var(--z-fg-secondary)",
   },
 });
-/** An accent strip above who you are, like a profile banner */
-const Banner = styled("div", {
-  base: {
-    height: "36px",
-    marginBottom: "-14px",
-    borderStartStartRadius: "var(--z-radius, 10px)",
-    borderStartEndRadius: "var(--z-radius, 10px)",
-    background:
-      "linear-gradient(135deg, var(--z-accent-fill, var(--z-accent)), color-mix(in srgb, var(--z-accent) 35%, var(--z-bg-raised, transparent)))",
-  },
-});
+
 const Accounts = styled("div", {
   base: {
     display: "flex",
@@ -526,6 +468,7 @@ const Accounts = styled("div", {
     borderInlineStart: "1px solid var(--z-border-subtle)",
   },
 });
+
 const Chevron = styled("span", {
   base: {
     marginInlineStart: "auto",
@@ -534,34 +477,7 @@ const Chevron = styled("span", {
     "&[data-open='true']": { transform: "rotate(180deg)" },
   },
 });
-/** Who you are: a quiet card, not a button */
-const Header = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    padding: "10px",
-    marginBottom: "4px",
-    borderRadius: "var(--z-radius, 10px)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
-  },
-});
-const Identity = styled("span", {
-  base: {
-    flex: 1,
-    minWidth: 0,
-    display: "flex",
-    flexDirection: "column",
-    gap: "2px",
-    "& strong, & span": {
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-    "& strong": { fontSize: "14px", fontWeight: 600 },
-    "& span": { fontSize: "12px", color: "var(--z-fg-muted)" },
-  },
-});
+
 const Divider = styled("div", {
   base: {
     height: "1px",

@@ -1020,8 +1020,9 @@ const Bar = styled("div", {
         paddingBlock: 0,
         paddingInlineStart: 0,
         paddingInlineEnd: "4px",
-        borderRadius: "999px",
         gap: "8px",
+        // no hover shape around the picture and name (owner, 2026-12-08)
+        _hover: { background: "transparent" },
       },
     // channel list hidden: no card squeezed into the rail, just the avatar,
     // centred like the server icons above it
