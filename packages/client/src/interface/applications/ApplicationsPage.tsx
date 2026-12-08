@@ -103,7 +103,7 @@ function ApplicationsOff(props: { server: Server }) {
     <Page data-testid="applications-off">
       <Header placement="primary">
         <Title>
-          <Icon name="inbox-check" size={20} />
+          <Icon name="file-user" size={20} />
           <h1>
             <Trans context="server applications">Applications</Trans>
           </h1>
@@ -309,10 +309,10 @@ function Review(props: { server: Server; focus?: string }) {
             fallback={
               <Show
                 when={state.appDrawer()}
-                fallback={<Icon name="inbox-check" size={20} />}
+                fallback={<Icon name="file-user" size={20} />}
               >
                 <HeaderIcon>
-                  <Icon name="inbox-check" size={20} />
+                  <Icon name="file-user" size={20} />
                 </HeaderIcon>
               </Show>
             }
@@ -346,7 +346,10 @@ function Review(props: { server: Server; focus?: string }) {
         <Show when={!props.focus && !phone()} fallback={<ListSpacer />}>
           <ListDivider />
           {tabsEl()}
-          <ListSpacer />
+          {/* the form filter sits with the tabs, at the header's end */}
+          <Show when={forms().length > 1}>
+            <HeaderFilter>{formFilter()}</HeaderFilter>
+          </Show>
         </Show>
       </Header>
       <Show when={!props.focus && phone()}>
@@ -356,11 +359,6 @@ function Review(props: { server: Server; focus?: string }) {
         </ListPhoneFilters>
       </Show>
       <Body>
-        {/* the form filter over the list, so the tabs keep the header to
-            themselves and "All" is never cut off (owner, 2026-12-08) */}
-        <Show when={!props.focus && !phone() && forms().length > 1}>
-          <Toolbar>{formFilter()}</Toolbar>
-        </Show>
         <Switch>
           <Match when={formsState() === "loading"}>
             <Rows
@@ -581,11 +579,13 @@ const BackLink = styled("a", {
   },
 });
 
-const Toolbar = styled("div", {
+/** The form filter in the header, after the tabs */
+const HeaderFilter = styled("div", {
   base: {
-    display: "flex",
-    justifyContent: "flex-end",
-    marginBlockEnd: "-12px",
+    flex: "none",
+    marginInlineStart: "auto",
+    paddingInlineStart: "12px",
+    "& > div": { width: "200px" },
   },
 });
 

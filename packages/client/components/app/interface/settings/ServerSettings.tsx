@@ -362,7 +362,7 @@ const Config: SettingsConfiguration<Server> = {
             ),
             page(
               "applications",
-              "file-check",
+              "file-user",
               <Trans context="server applications">Applications</Trans>,
               <Trans>
                 Forms members fill in to apply, who reviews them, and the roles

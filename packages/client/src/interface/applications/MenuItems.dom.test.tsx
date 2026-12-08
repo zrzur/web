@@ -38,6 +38,12 @@ vi.mock("@revolt/app/menus/ContextMenu", () => ({
     </button>
   ),
   ContextMenuDivider: () => <hr />,
+  ContextMenuSubMenu: (props: any) => (
+    <div data-testid={props["data-testid"]}>
+      {props.buttonContent}
+      {props.children}
+    </div>
+  ),
 }));
 vi.mock("../common/ListPageHeader", () => ({
   ListCount: (props: any) => (
