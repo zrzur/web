@@ -31,15 +31,18 @@ import {
 } from "./adminApi";
 import { AnnouncementsSection } from "./announcementsView";
 import { BadgesSection } from "./badgesView";
+import { BillingSection } from "./billingView";
 import { BotsSection } from "./botsView";
+import { BugsSection } from "./bugsView";
 import { DataSection } from "./dataView";
 import { DiscoverSection } from "./discoverView";
 import { EmailsSection } from "./emailsView";
 import { type UploadTag, Stack } from "./kit";
-import { AuditSection, BillingSection } from "./manageViews";
+import { AuditSection } from "./manageViews";
 import { OfficialSection } from "./officialView";
 import { OverviewSection, ServicesSection } from "./overviewView";
 import { Actions, Card, PersonBadge, SignIn } from "./parts";
+import { PluginsSection } from "./pluginsView";
 import { RanksSection } from "./ranksView";
 import { ReportsSection } from "./reportsView";
 import { DesignsSection } from "./reviewViews";
@@ -51,8 +54,9 @@ import {
   GROUP_ORDER,
   visibleSections,
 } from "./sections";
-import { GateSection } from "./sectionViews";
+import { SettingsSection } from "./sectionViews";
 import { ServersSection } from "./serversView";
+import { TeamsSection } from "./teamsView";
 import { TicketsSection } from "./ticketsView";
 import { UsersSection } from "./usersView";
 import { WaitingFor, useWaiting, waitingIn } from "./waitingView";
@@ -426,11 +430,20 @@ export function Admin() {
                     <Match when={current() === "tickets"}>
                       <TicketsSection {...common(open().api)} />
                     </Match>
+                    <Match when={current() === "bugs"}>
+                      <BugsSection {...common(open().api)} />
+                    </Match>
                     <Match when={current() === "users"}>
                       <UsersSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "servers"}>
                       <ServersSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "teams"}>
+                      <TeamsSection {...common(open().api)} />
+                    </Match>
+                    <Match when={current() === "plugins"}>
+                      <PluginsSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "bots"}>
                       <BotsSection {...common(open().api)} />
@@ -475,7 +488,7 @@ export function Admin() {
                       <DataSection {...common(open().api)} />
                     </Match>
                     <Match when={current() === "settings"}>
-                      <GateSection api={open().api} onEnded={endSession} />
+                      <SettingsSection {...common(open().api)} />
                     </Match>
                   </Switch>
                 </Main>
@@ -659,7 +672,7 @@ const Menu = styled("nav", {
         placeItems: "center",
         fontSize: "11px",
         fontWeight: 700,
-        background: "#F59E0B",
+        background: "var(--z-status-warning)",
         color: "#1A1205",
       },
     },

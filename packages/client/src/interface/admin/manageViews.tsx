@@ -2,11 +2,12 @@ import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
   ActionButton,
   Buttons,
-  Facts,
   Filters,
   Loaded,
   Muted,
@@ -15,17 +16,15 @@ import {
   Status,
   Tabs,
   can,
-  money,
+  num,
   useActions,
   useLoad,
   useStaff,
   when,
 } from "./kit";
-import { toneOf, useLabels } from "./labels";
-import { Card, Field } from "./parts";
-import type { AdminOrder, AuditEntry, Langs } from "./staffApi";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { Box, Facts } from "./page";
+import { Field } from "./parts";
+import type { AuditEntry, Langs } from "./staffApi";
 
 const LANGS = ["ar", "en", "de"] as const;
 
@@ -127,10 +126,7 @@ export function Policies(props: SectionProps) {
       >
         <actions.Done />
         <Show when={can(props, "platform.settings.manage")}>
-          <Card>
-            <h3>
-              <Trans>Announce a change to a legal page</Trans>
-            </h3>
+          <Box title={t`Announce a change to a legal page`}>
             <Muted>
               <Trans>
                 Everyone is told in the app. Change the page itself on the
@@ -154,7 +150,7 @@ export function Policies(props: SectionProps) {
                   max={90}
                   value={days()}
                   onInput={(e) => setDays(Number(e.currentTarget.value))}
-                  style={{ width: "70px" }}
+                  style={{ "inline-size": "70px" }}
                 />{" "}
                 <Trans>days</Trans>
               </label>
@@ -176,7 +172,7 @@ export function Policies(props: SectionProps) {
                 <Trans>Announce</Trans>
               </ActionButton>
             </Buttons>
-          </Card>
+          </Box>
         </Show>
         <Loaded data={list}>
           {(rows) => (
@@ -370,48 +366,43 @@ function Security(props: SectionProps) {
     <Loaded data={overview}>
       {(o) => (
         <Stack>
-          <Card>
-            <Facts>
-              <dt>{t`Refused (24 h / 7 days)`}</dt>
-              <dd>
-                {o.day.denied} / {o.week.denied}
-              </dd>
-              <dt>{t`Failed (24 h / 7 days)`}</dt>
-              <dd>
-                {o.day.failed} / {o.week.failed}
-              </dd>
-              <dt>{t`Wrong sign-in codes`}</dt>
-              <dd>
-                {o.day.failed_sign_ins} / {o.week.failed_sign_ins}
-              </dd>
-              <dt>{t`Wrong change codes`}</dt>
-              <dd>
-                {o.day.failed_step_ups} / {o.week.failed_step_ups}
-              </dd>
-              <dt>{t`Sessions ended by the team`}</dt>
-              <dd>
-                {o.day.sessions_revoked} / {o.week.sessions_revoked}
-              </dd>
-            </Facts>
-          </Card>
+          <Box title={t`Last 24 hours / last 7 days`}>
+            <Facts
+              rows={[
+                [t`Refused`, `${num(o.day.denied)} / ${num(o.week.denied)}`],
+                [t`Failed`, `${num(o.day.failed)} / ${num(o.week.failed)}`],
+                [
+                  t`Wrong sign-in codes`,
+                  `${num(o.day.failed_sign_ins)} / ${num(o.week.failed_sign_ins)}`,
+                ],
+                [
+                  t`Wrong change codes`,
+                  `${num(o.day.failed_step_ups)} / ${num(o.week.failed_step_ups)}`,
+                ],
+                [
+                  t`Sessions ended by the team`,
+                  `${num(o.day.sessions_revoked)} / ${num(o.week.sessions_revoked)}`,
+                ],
+              ]}
+            />
+          </Box>
           <Show when={o.top_denied.length}>
-            <Card>
-              <h3>
-                <Trans>Most refused this week</Trans>
-              </h3>
+            <Box title={t`Most refused this week`}>
               <Rows>
                 <For each={o.top_denied}>
                   {(row) => (
                     <li>
                       <div>
-                        <span class="grow">{row.actor_id}</span>
-                        <strong>{row.count}</strong>
+                        <span class="grow">
+                          <bdi>{row.actor_id}</bdi>
+                        </span>
+                        <strong>{num(row.count)}</strong>
                       </div>
                     </li>
                   )}
                 </For>
               </Rows>
-            </Card>
+            </Box>
           </Show>
           <Rows>
             <For each={o.recent}>{(entry) => <AuditRow entry={entry} />}</For>
@@ -419,236 +410,5 @@ function Security(props: SectionProps) {
         </Stack>
       )}
     </Loaded>
-  );
-}
-
-/** Billing: the founder's alone. Payments stay off until he opens them. */
-export function BillingSection(props: SectionProps) {
-  const { t } = useLingui();
-  const labels = useLabels();
-  const staff = useStaff(props);
-  const actions = useActions(props);
-  const [tab, setTab] = createSignal<"orders" | "webhooks" | "issues">(
-    "orders",
-  );
-  const [summary, reloadSummary] = useLoad(
-    props,
-    () => true,
-    () => staff.billingSummary(),
-  );
-  const [orders, reloadOrders] = useLoad(
-    props,
-    () => tab() === "orders",
-    () => staff.orders({}),
-  );
-  const [webhooks, reloadHooks] = useLoad(
-    props,
-    () => tab() === "webhooks",
-    () => staff.webhooks(),
-  );
-  const [issues, reloadIssues] = useLoad(
-    props,
-    () => tab() === "issues",
-    () => staff.billingIssues(),
-  );
-  const refresh = () => {
-    reloadSummary();
-    reloadOrders();
-    reloadHooks();
-    reloadIssues();
-  };
-
-  function refund(o: AdminOrder) {
-    actions.ask({
-      title: t`Refund the order`,
-      summary: `${money(o.order.amount - o.order.amount_refunded, o.order.currency)} · ${o.user_id}`,
-      reason: true,
-      run: (reason) => staff.refund(o.order._id, reason),
-      done: refresh,
-    });
-  }
-
-  return (
-    <Stack data-testid="admin-billing">
-      <Loaded data={summary}>
-        {(s) => (
-          <Card>
-            <h3>
-              <Trans>Mode: {labels.billingMode(s.mode)}</Trans>
-            </h3>
-            <Rows>
-              <For each={s.live_gate}>
-                {(g) => (
-                  <li>
-                    <div>
-                      <span class="grow">{labels.liveCheck(g.name)}</span>
-                      <Status tone={g.passed ? "good" : "bad"}>
-                        {g.passed ? t`Ready` : t`Not ready`}
-                      </Status>
-                    </div>
-                  </li>
-                )}
-              </For>
-            </Rows>
-            <Muted>
-              {t`Failed webhooks: ${s.webhooks_failed} · open issues: ${s.open_issues}`}
-            </Muted>
-          </Card>
-        )}
-      </Loaded>
-      <Tabs
-        value={tab()}
-        onChange={(value) => setTab(() => value)}
-        tabs={[
-          { id: "orders", label: t`Orders` },
-          { id: "webhooks", label: t`Payment events` },
-          { id: "issues", label: t`Mismatches` },
-        ]}
-      />
-      <actions.Done />
-      <Show when={tab() === "orders"}>
-        <Loaded data={orders}>
-          {(rows) => (
-            <Rows>
-              <For each={rows}>
-                {(o) => (
-                  <li>
-                    <div>
-                      <span class="grow">
-                        <strong>{o.order.product.type}</strong> ·{" "}
-                        {money(o.order.amount, o.order.currency)}
-                        <Show when={o.order.test}> · {t`test`}</Show>
-                        <br />
-                        <small>
-                          {o.user_id} · {when(o.order.created_at)} ·{" "}
-                          {labels.delivery(o.fulfilment)}
-                        </small>
-                      </span>
-                      <Status tone={toneOf(o.order.status)}>
-                        {labels.orderStatus(o.order.status)}
-                      </Status>
-                      <Buttons>
-                        <Show when={o.fulfilment === "failed"}>
-                          <ActionButton
-                            onClick={() =>
-                              actions.ask({
-                                title: t`Deliver the order again`,
-                                summary: o.order._id,
-                                run: () => staff.deliver(o.order._id),
-                                done: refresh,
-                              })
-                            }
-                          >
-                            <Trans>Deliver</Trans>
-                          </ActionButton>
-                        </Show>
-                        <Show
-                          when={
-                            o.order.status === "Paid" ||
-                            o.order.status === "PartiallyRefunded"
-                          }
-                        >
-                          <ActionButton danger onClick={() => refund(o)}>
-                            <Trans>Refund</Trans>
-                          </ActionButton>
-                        </Show>
-                      </Buttons>
-                    </div>
-                  </li>
-                )}
-              </For>
-            </Rows>
-          )}
-        </Loaded>
-      </Show>
-      <Show when={tab() === "webhooks"}>
-        <Loaded data={webhooks}>
-          {(rows) => (
-            <Rows>
-              <For each={rows}>
-                {(w) => (
-                  <li>
-                    <div>
-                      <span class="grow">
-                        <strong>{w.event_type}</strong>
-                        <br />
-                        <small>
-                          {when(w.received_at)} · {t`${w.attempts} tries`}
-                          <Show when={w.last_error}> · {w.last_error}</Show>
-                        </small>
-                      </span>
-                      <Status tone={toneOf(w.status)}>{w.status}</Status>
-                      <Show when={w.status === "Failed"}>
-                        <Buttons>
-                          <ActionButton
-                            onClick={() =>
-                              actions.ask({
-                                title: t`Try the event again`,
-                                summary: w.event_type,
-                                run: () => staff.retryWebhook(w._id),
-                                done: refresh,
-                              })
-                            }
-                          >
-                            <Trans>Try again</Trans>
-                          </ActionButton>
-                        </Buttons>
-                      </Show>
-                    </div>
-                  </li>
-                )}
-              </For>
-            </Rows>
-          )}
-        </Loaded>
-      </Show>
-      <Show when={tab() === "issues"}>
-        <Buttons>
-          <ActionButton
-            onClick={() =>
-              actions.ask({
-                title: t`Compare with the payment provider`,
-                summary: t`Look for orders that do not match`,
-                run: () => staff.reconcile(),
-                done: refresh,
-              })
-            }
-          >
-            <Trans>Compare now</Trans>
-          </ActionButton>
-        </Buttons>
-        <Loaded data={issues}>
-          {(rows) => (
-            <Show
-              when={rows.length}
-              fallback={
-                <Muted>
-                  <Trans>Everything matches.</Trans>
-                </Muted>
-              }
-            >
-              <Rows>
-                <For each={rows}>
-                  {(i) => (
-                    <li>
-                      <div>
-                        <span class="grow">
-                          <strong>{i.kind.replaceAll("_", " ")}</strong>
-                          <br />
-                          <small>
-                            {i.detail} · {when(i.found_at)}
-                          </small>
-                        </span>
-                      </div>
-                    </li>
-                  )}
-                </For>
-              </Rows>
-            </Show>
-          )}
-        </Loaded>
-      </Show>
-      <actions.Dialog />
-    </Stack>
   );
 }

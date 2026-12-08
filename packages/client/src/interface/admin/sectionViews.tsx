@@ -1,31 +1,40 @@
-import {
-  For,
-  Show,
-  createResource,
-  createSignal,
-} from "solid-js";
+import { For, Show, createResource, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import {
-  sessionEnded,
-} from "./adminApi";
-import {
-  type SectionProps,
-  useChange,
-} from "./kit";
-import {
-  Actions,
-  Card,
-  ConfirmChange,
-  ErrorLine,
-  Field,
-} from "./parts";
 import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
 import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { sessionEnded } from "./adminApi";
+import { BetaSection } from "./betaView";
+import { type SectionProps, Muted, Stack, can, useChange } from "./kit";
+import { Box } from "./page";
+import { Actions, ConfirmChange, ErrorLine, Field } from "./parts";
 
-/** Settings: who the panel opens for (the owner and the founder only) */
+/**
+ * Settings: who the panel opens for (the owner and the founder only), and
+ * the beta program (`platform.settings.read`, changed with
+ * `platform.settings.manage`)
+ */
+export function SettingsSection(props: SectionProps) {
+  return (
+    <Stack data-testid="admin-settings">
+      <Show when={props.owner}>
+        <GateSection {...props} />
+      </Show>
+      <Show
+        when={
+          props.owner ||
+          can(props, "platform.settings.read", "platform.settings.manage")
+        }
+      >
+        <BetaSection {...props} />
+      </Show>
+    </Stack>
+  );
+}
+
+/** Who the panel opens for (the owner and the founder only) */
 export function GateSection(props: SectionProps) {
   const { t } = useLingui();
   const [gate, { refetch }] = createResource(() =>
@@ -89,9 +98,9 @@ export function GateSection(props: SectionProps) {
         <Show
           when={gate.error}
           fallback={
-            <p>
+            <Muted>
               <Trans>Loading…</Trans>
-            </p>
+            </Muted>
           }
         >
           <ErrorLine>
@@ -101,10 +110,7 @@ export function GateSection(props: SectionProps) {
       }
     >
       {(g) => (
-        <Card data-testid="admin-gate">
-          <h2>
-            <Trans>Who may enter the panel</Trans>
-          </h2>
+        <Box title={t`Who may enter the panel`} testid="admin-gate">
           <p>
             <Trans>
               The owners and the founder always may. Opening it to a level lets
@@ -123,7 +129,9 @@ export function GateSection(props: SectionProps) {
               onChange={(e) => setLevel(Number(e.currentTarget.value))}
             >
               <For each={[0, 1, 2, 3, 4, 5]}>
-                {(value) => <MenuItem value={String(value)}>{levelName(value)}</MenuItem>}
+                {(value) => (
+                  <MenuItem value={String(value)}>{levelName(value)}</MenuItem>
+                )}
               </For>
             </FloatingSelect>
           </Field>
@@ -195,7 +203,7 @@ export function GateSection(props: SectionProps) {
               onCancel={() => setConfirming(false)}
             />
           </Show>
-        </Card>
+        </Box>
       )}
     </Show>
   );
@@ -204,9 +212,6 @@ export function GateSection(props: SectionProps) {
 const Department = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
-
-
-
 
 const Choice = styled("div", {
   base: {
@@ -223,5 +228,5 @@ const Choice = styled("div", {
 });
 
 const Done = styled("p", {
-  base: { color: "var(--z-success) !important", fontWeight: 600 },
+  base: { color: "var(--z-status-success) !important", fontWeight: 600 },
 });
