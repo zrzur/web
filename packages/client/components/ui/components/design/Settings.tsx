@@ -223,8 +223,7 @@ const Choice = styled("label", {
     // (owner, 2026-12-06: one design for every choice)
     "&[data-checked='true']": {
       borderColor: "var(--z-accent)",
-      background:
-        "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
+      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
     },
     "&:has(input:focus-visible)": {
       outline: "2px solid var(--z-focus)",
@@ -519,7 +518,9 @@ const RowControl = styled("div", {
     // Text buttons (Reveal), switches and menus keep their own size;
     // phones keep theirs.
     "@media (min-width: 601px)": {
-      "& > button:not([role=switch]):not([aria-haspopup]), & > div > button:last-child":
+      // (not the last choice of a Segmented: "On", "System" and "Spacious"
+      // stood 6 px taller and wider than their neighbours, owner 2026-12-08)
+      "& > button:not([role=switch]):not([aria-haspopup]), & > div:not([role=radiogroup]) > button:last-child":
         {
           minWidth: "96px",
           height: "36px",

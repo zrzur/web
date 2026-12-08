@@ -21,26 +21,35 @@ export const ZRZUR_UNIFIED_DARK = {
   // old colour was nicer, the boxes were neater"): restored from main; the
   // field, the button hover and the section label moved one small step so
   // every text still reads at 4.5:1 on them (nightPackage.test.ts)
-  bgApp: "#0D0E16",
-  bgRail: "#0D0E16",
-  bgSidebar: "#171925",
-  bgChat: "#171925",
+  // the Zrzur colour package (owner, 2026-12-08: "a complete, professional
+  // package so everything matches"): one indigo family in clear steps,
+  // frame < page < box < tile < field < hover < selected, each a little
+  // richer than the grey-navy before (it read as washed out), all leaning
+  // to violet so the raspberry sits in it as one family
+  bgApp: "#0C0D17",
+  bgRail: "#0C0D17",
+  bgSidebar: "#15172A",
+  bgChat: "#15172A",
+  // a box (Settings groups, cards, dialog boxes): one real step above the
+  // page, not the page's own colour with a hairline
+  box: "#1B1E35",
+  boxTop: "#1F2240",
   // cards, selected messages, buttons above the chat
-  bgRaised: "#242638",
+  bgRaised: "#22253F",
   // fields / wells: a shallow well of the box's navy, between the page and
   // the box (owner, 2026-12-07: "the inside does not match the box"; the
   // near-black #0D0E17 read as a hole in every box)
-  bgInput: "#26283A",
+  bgInput: "#272A48",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  bgFloating: "#1F2130",
-  floatBorder: "#2E3145",
+  bgFloating: "#1C1F37",
+  floatBorder: "#30345A",
   // cards inside a dialog (server card, About, Details)
-  floatCard: "#262838",
+  floatCard: "#23263F",
   // card edges, row dividers, menu separators
-  floatDivider: "#33364D",
+  floatDivider: "#2E3254",
   // menu row hover
-  floatHover: "#2C2F44",
+  floatHover: "#2A2E4E",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
   floatLabel: "#969BB3",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
@@ -48,18 +57,20 @@ export const ZRZUR_UNIFIED_DARK = {
   // row icons: 3.8:1 on the cards
   floatIcon: "#7C82A0",
   // server icon fallback tile
-  floatTile: "#2F3248",
+  floatTile: "#2D3155",
   // secondary buttons in a dialog
-  floatButton: "#2C2F44",
-  floatButtonHover: "#2F3247",
-  floatButtonBorder: "#383C55",
+  floatButton: "#262A47",
+  floatButtonHover: "#2C3050",
+  floatButtonBorder: "#3A3F66",
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
   // row hover in the lists: a navy step between the page and the selected
   // row (owner, 2026-12-07: the white wash read lighter than selected)
-  hover: "#242638",
-  selected: "#303348",
+  // (owner, 2026-12-08: the grey-blue hover and selected "do not match my
+  // colours"): the same indigo, a step and two steps up
+  hover: "#1F2240",
+  selected: "#2B2F55",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
   // Secondary is 3 points of lightness above muted, one level to the eye;
@@ -83,7 +94,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // links and info
   link: "#64A9FF",
   // selected rows: calm ink (not an accent wash)
-  accentSoft: "#303348",
+  accentSoft: "#2B2F55",
   // outline chrome icons stay muted; selected rows use accentText
   iconDefault: "#A1A5B8",
   // Neon Pink: mentions, invites, highlights
@@ -100,12 +111,12 @@ export const ZRZUR_UNIFIED_DARK = {
    * The ink ladder above the cards (secondary buttons rest/hover/pressed,
    * strong borders, supporting greys)
    */
-  slate1: "#303348",
-  slate2: "#3B3F58",
-  slate3: "#4A4E6A",
-  support: "#5E6280",
-  slate5: "#7E8299",
-  borderSoft: "#303348",
+  slate1: "#2E3256",
+  slate2: "#393E66",
+  slate3: "#484D79",
+  support: "#5E6390",
+  slate5: "#7E82A6",
+  borderSoft: "#2E3256",
   // lighter steps of the raspberry (soft #FAD7E4 from the identity pack)
   accentBright: "#FF7AA8",
   accentLight: "#FAD7E4",
@@ -801,7 +812,11 @@ export function createZrzurSemanticVariables(
     // Other dark themes keep the page's ink.
     // the old Zrzur box (owner, 2026-12-08): the page's ink with a breath of
     // light at the top, a hairline and a soft lift, as on main
-    "--z-card-solid": dark ? "var(--z-bg-sidebar)" : "var(--z-bg-raised)",
+    "--z-card-solid": brandShell
+      ? d.box
+      : dark
+        ? "var(--z-bg-sidebar)"
+        : "var(--z-bg-raised)",
     // Night: two tones of the package, the box step at the top fading
     // towards the page (owner, 2026-12-07: the blended boxes were the look;
     // the welcome box was strange only because it had no fill of its own)
@@ -811,29 +826,30 @@ export function createZrzurSemanticVariables(
     // bands, with a soft plum glow from the top edge (fixed size, so tall
     // and short boxes carry the same glow). Same in both directions.
     "--z-card-bg": brandShell
-      ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
+      ? `linear-gradient(180deg, ${d.boxTop}, ${d.box} 120px)`
       : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
-    "--z-card-border":
-      "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    // a lavender hairline in our own set, so the edge is of the same family
+    "--z-card-border": brandShell
+      ? "color-mix(in srgb, #A9B0FF 13%, transparent)"
+      : "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     // a hairline of light on the top edge and a soft shadow under the box
     "--z-card-lift": dark
-      ? "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.6)"
+      ? "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 10px 28px -18px rgb(0 0 0 / 0.7)"
       : "none",
     "--z-card-hover-lift": "none",
     // the glow in a box's heart: none (owner, 2026-12-07: the added red
     // read as a stain; the box is its two navy tones only)
-    "--z-box-glow": brandShell
-      ? "transparent"
-      : "transparent",
+    "--z-box-glow": brandShell ? "transparent" : "transparent",
     // a box under the pointer: the same two tones, a breath brighter,
     // never a flat colour (a flat hover read as another box)
     "--z-card-bg-hover": dark
-      ? "linear-gradient(rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.025)), var(--z-card-bg)"
+      ? "linear-gradient(rgb(169 176 255 / 0.035), rgb(169 176 255 / 0.035)), var(--z-card-bg)"
       : "linear-gradient(rgb(0 0 0 / 0.025), rgb(0 0 0 / 0.025)), var(--z-card-bg)",
-    "--z-card-border-hover":
-      "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
+    "--z-card-border-hover": brandShell
+      ? "color-mix(in srgb, #A9B0FF 26%, transparent)"
+      : "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
     // nested tiles inside a card
     "--z-tile-bg": "var(--z-bg-input)",
     "--z-tile-border":
@@ -859,7 +875,7 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: the voice and account panels were too light; one
     // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? "#1E2030"
+      ? "#1B1E35"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
@@ -903,7 +919,9 @@ export function createZrzurSemanticVariables(
       : "color-mix(in srgb, black 3%, transparent)",
     // a row pressed or chosen inside a box: one step above the box, so it
     // shows on the box colour as the selected channel shows on the page
-    "--z-box-selected": brandShell ? "var(--z-slate-1)" : "var(--z-nav-selected)",
+    "--z-box-selected": brandShell
+      ? "var(--z-slate-1)"
+      : "var(--z-nav-selected)",
     "--z-hover": "var(--z-nav-hover)",
     "--z-selected": "var(--z-nav-selected)",
     "--z-nav-icon": "var(--z-icon-muted)",
@@ -1026,7 +1044,7 @@ export function createZrzurSemanticVariables(
     "--z-bg-input": dark
       ? brandShell
         ? d.bgInput
-        : `color-mix(in srgb, ${bgApp} 70%, ${bgChat})`
+        : `color-mix(in srgb, white 6%, ${bgChat})`
       : l.bgInput,
     "--z-fg-disabled": dark
       ? "rgb(230 225 238 / 0.32)"

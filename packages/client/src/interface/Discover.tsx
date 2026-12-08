@@ -1631,19 +1631,21 @@ const Find = styled("label", {
     zIndex: 1,
     border:
       "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
+    // the Designs search (owner, 2026-12-08: "make it like Designs"):
+    // see-through over the page, so the birds pass behind it
     background:
-      "color-mix(in srgb, var(--z-fg-primary) 5%, var(--dz-page, var(--z-bg-frame)))",
+      "color-mix(in srgb, var(--dz-page, var(--z-bg-frame)) 45%, transparent)",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
     transition: "border-color 120ms cubic-bezier(0.2, 0, 0, 1)",
     _hover: {
       borderColor: "color-mix(in srgb, var(--z-fg-primary) 20%, transparent)",
       background:
-        "color-mix(in srgb, var(--z-fg-primary) 8%, var(--dz-page, var(--z-bg-frame)))",
+        "color-mix(in srgb, var(--dz-page, var(--z-bg-frame)) 60%, transparent)",
     },
     _focusWithin: {
       borderColor: "var(--z-focus)",
-      boxShadow: "0 0 0 2px var(--z-focus)",
+      boxShadow: "var(--z-field-focus-shadow)",
     },
     "& input::placeholder": { color: "var(--dz-placeholder)", opacity: 1 },
     "& input::-webkit-search-cancel-button": { display: "none" },
@@ -1822,32 +1824,10 @@ const Words = styled("nav", {
       position: "static",
       flexWrap: "wrap",
       overflowX: "visible",
-      // on a computer the words are chips (owner, 2026-12-08: the big words
-      // in two loose rows did not look finished): one height, the current
-      // one filled, the same hover as every row
-      gap: "8px",
-      "& > a, & > button": {
-        minHeight: "34px",
-        paddingInline: "14px",
-        borderRadius: "999px",
-        border: "1px solid var(--z-border-subtle, var(--z-card-border))",
-        background: "color-mix(in srgb, var(--z-fg-primary) 3%, transparent)",
-        fontSize: "14px",
-        lineHeight: "20px",
-        color: "var(--z-fg-secondary)",
-        transition:
-          "color 120ms cubic-bezier(0.2, 0, 0, 1), background-color 120ms cubic-bezier(0.2, 0, 0, 1)",
-        _hover: {
-          color: "var(--z-fg-primary)",
-          background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
-        },
-        _focusVisible: { borderRadius: "999px" },
-      },
-      "& > [aria-current]": {
-        color: "var(--z-fg-primary)",
-        background: "var(--z-nav-selected)",
-        borderColor: "color-mix(in srgb, var(--z-fg-primary) 14%, transparent)",
-      },
+      // the words as on the old Discover (owner, 2026-12-08, later: the
+      // chips "do not match, before was nicer"): the current one bright,
+      // the others muted, a little more room between them
+      gap: "4px 24px",
     },
     _phone: {
       top: 0,

@@ -83,45 +83,45 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
   it("defaults to Raspberry on the midnight surfaces", () => {
     const d = ZRZUR_UNIFIED_DARK;
     expect(d.accentDefault).toBe("#E0195F");
-    expect(d.bgRail).toBe("#0D0E16");
-    expect(d.bgSidebar).toBe("#171925");
-    expect(d.bgChat).toBe("#171925");
-    expect(d.bgRaised).toBe("#242638");
-    expect(d.bgInput).toBe("#26283A");
-    expect(d.selected).toBe("#303348");
+    expect(d.bgRail).toBe("#0C0D17");
+    expect(d.bgSidebar).toBe("#15172A");
+    expect(d.bgChat).toBe("#15172A");
+    expect(d.bgRaised).toBe("#22253F");
+    expect(d.bgInput).toBe("#272A48");
+    expect(d.selected).toBe("#2B2F55");
   });
 
   it("keeps cards and fields flat, on the ladder of surfaces", () => {
     const z = tokens(true);
     expect(z["--z-field-bg"]).toBe("var(--z-bg-input)");
-    expect(z["--z-card-bg"]).toContain("var(--z-card-solid)");
-    // the old Zrzur box (owner, 2026-12-08): the page's ink, lit at the top
-    expect(z["--z-card-solid"]).toBe("var(--z-bg-sidebar)");
+    expect(z["--z-card-bg"]).toContain("linear-gradient");
+    // the colour package (owner, 2026-12-08): a box is one step above the page
+    expect(z["--z-card-solid"]).toBe("#1B1E35");
     expect(z["--z-tile-bg"]).toBe("var(--z-bg-input)");
   });
 
   it("paints the rail darkest; channel list, room and members share one ink", () => {
     const z = tokens(true);
     // frame: top bar and rail
-    expect(z["--z-bg-frame"]).toBe("#0D0E16");
+    expect(z["--z-bg-frame"]).toBe("#0C0D17");
     // owner, 2026-11-04: the channel list colour everywhere
     expect(z["--z-bg-nav"]).toBe("var(--z-bg-sidebar)");
-    expect(z["--z-bg-sidebar"]).toBe("#171925");
+    expect(z["--z-bg-sidebar"]).toBe("#15172A");
     // content: headers, chat, member list
     expect(z["--z-bg-shell"]).toBe("var(--z-bg-chat)");
     expect(z["--z-bg-members"]).toBe("var(--z-bg-shell)");
-    expect(z["--z-bg-chat"]).toBe("#171925");
+    expect(z["--z-bg-chat"]).toBe("#15172A");
   });
 
   it("keeps selected rows neutral — violet is not a selected wash", () => {
     const z = tokens(true);
     // Night: a navy step between the page and the selected row
-    expect(z["--z-nav-hover"]).toBe("#242638");
+    expect(z["--z-nav-hover"]).toBe("#1F2240");
     // a hint of the toolbar's indigo, so the hovered row and its toolbar
     // read as one (owner, 2026-12-06)
     expect(z["--z-message-hover"]).toContain("#A9B0E8");
     expect(z["--z-message-hover"]).not.toContain("E0195F");
-    expect(z["--z-nav-selected"]).toBe("#303348");
+    expect(z["--z-nav-selected"]).toBe("#2B2F55");
     expect(z["--z-nav-selected"]).not.toContain("E0195F");
     expect(z["--z-hover"]).toBe("var(--z-nav-hover)");
   });
@@ -155,8 +155,8 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // 2026-12-07 (Night): they wear the box's colour, so a dropdown opened
     // inside a box is not a darker hole
     expect(tokens(true)["--z-bg-popover"]).toBe("var(--z-bg-raised)");
-    expect(tokens(true)["--z-bg-floating"]).toBe("#1F2130");
-    expect(tokens(true)["--z-popover-border"]).toBe("#2E3145");
+    expect(tokens(true)["--z-bg-floating"]).toBe("#1C1F37");
+    expect(tokens(true)["--z-popover-border"]).toBe("#30345A");
     expect(tokens(true)["--z-popover-bg"]).toBe(
       "var(--z-bg-popover, var(--z-bg-raised))",
     );
@@ -175,23 +175,23 @@ describe("Midnight Pulse palette (brand.md section 4)", () => {
     // owner, 2026-11-20: a dialog has the Settings page's ground, so its
     // boxes are the Settings boxes on it (menus keep the floating family)
     expect(dark["--z-dialog-bg"]).toBe("var(--z-bg-shell)");
-    expect(dark["--z-dialog-card"]).toBe("#262838");
-    expect(dark["--z-float-divider"]).toBe("#33364D");
+    expect(dark["--z-dialog-card"]).toBe("#23263F");
+    expect(dark["--z-float-divider"]).toBe("#2E3254");
     // light touches only: the Report label; no accent wash on the sheet
     expect(dark["--z-float-warning"]).toBe("#F07A9A");
     expect(contrast("#F07A9A", "#20233A")).toBeGreaterThanOrEqual(4.5);
     expect(dark["--z-dialog-glow"]).toBe("none");
     expect(dark["--z-field-focus-shadow"]).not.toContain("22px");
-    expect(dark["--z-float-hover"]).toBe("#2C2F44");
+    expect(dark["--z-float-hover"]).toBe("#2A2E4E");
     expect(dark["--z-float-label"]).toBe("#969BB3");
     expect(dark["--z-float-muted"]).toBe("#9AA0B8");
     expect(dark["--z-float-icon"]).toBe("#7C82A0");
-    expect(dark["--z-float-button"]).toBe("#2C2F44");
-    expect(dark["--z-float-button-hover"]).toBe("#2F3247");
+    expect(dark["--z-float-button"]).toBe("#262A47");
+    expect(dark["--z-float-button-hover"]).toBe("#2C3050");
     // readable: labels and secondary text ≥4.5:1, icons ≥3:1
-    expect(contrast("#969BB3", "#1F2130")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#9AA0B8", "#262838")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#7C82A0", "#262838")).toBeGreaterThanOrEqual(3);
+    expect(contrast("#969BB3", "#1C1F37")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#9AA0B8", "#23263F")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast("#7C82A0", "#23263F")).toBeGreaterThanOrEqual(3);
     const light = tokens(false);
     expect(light["--z-dialog-bg"]).toBe("var(--z-bg-shell)");
     expect(light["--z-dialog-card"]).toBe("var(--z-bg-sidebar)");
