@@ -173,10 +173,14 @@ const Aside = styled("aside", {
   base: {
     position: "sticky",
     top: "16px",
+    // level with the first section's box, below its heading (24px line
+    // and 12px gap), not with the heading itself
+    marginTop: "36px",
 
     "@media (max-width: 1100px)": {
       position: "static",
       order: -1,
+      marginTop: 0,
     },
   },
 });
