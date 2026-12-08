@@ -847,6 +847,9 @@ const Hero = styled(Box, {
     gap: 0,
     padding: 0,
     overflow: "hidden",
+    // the stats follow the header's own width, not the window's (the
+    // member list or a side panel can narrow it)
+    containerType: "inline-size",
   },
 });
 
@@ -953,7 +956,9 @@ const Stats = styled("div", {
     },
     "& > div:first-child": { paddingInlineStart: 0 },
     "& > div > strong, & > div > small": { whiteSpace: "nowrap" },
-    "@media (max-width: 1100px)": {
+    // too narrow for four in a row: two by two (owner, 2026-12-08: the prize
+    // was cut off at the end)
+    "@container (max-width: 900px)": {
       display: "grid",
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
       rowGap: "20px",

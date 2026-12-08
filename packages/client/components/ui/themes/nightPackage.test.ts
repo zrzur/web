@@ -90,13 +90,13 @@ describe("Night package", () => {
   });
 
   it("orders the surfaces from the frame up", () => {
-    const up = [d.bgApp, d.bgChat, d.bgRaised, d.selected, d.floatButton];
+    const up = [d.bgApp, d.bgChat, d.bgRaised, d.floatButton, d.selected];
     for (let i = 1; i < up.length; i++) {
       expect(luminance(up[i])).toBeGreaterThan(luminance(up[i - 1]));
     }
-    // a field is a shallow well inside a box: under the box, a breath over
-    // the page (owner, 2026-12-07)
-    expect(luminance(d.bgInput)).toBeLessThan(luminance(d.bgRaised));
+    // the old Zrzur ladder (owner, 2026-12-08): a field is one soft step
+    // above the raised tiles, both over the page
+    expect(luminance(d.bgInput)).toBeGreaterThan(luminance(d.bgRaised));
     expect(luminance(d.bgInput)).toBeGreaterThan(luminance(d.bgChat));
   });
 });

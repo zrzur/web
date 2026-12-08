@@ -55,7 +55,7 @@ const MainBar = styled("div", {
     "& > *:not([data-account-panel]):not([data-phone-tabs]):not([data-phone-update])":
       {
         paddingBottom:
-          "calc(var(--z-account-height, 64px) + 2 * var(--z-dock-gap, 8px) + var(--z-voice-panel-space, 0px))",
+          "calc(var(--z-dock-height, 56px) + 2 * var(--z-dock-gap, 8px) + var(--z-voice-panel-space, 0px))",
       },
 
     _phone: {

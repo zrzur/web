@@ -145,10 +145,13 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
           <AvatarDecoration
             decoration={user()?.style?.decoration}
             file={user()?.style?.decoration_file}
-            size={props.compact ? 44 : 40}
+            size={44}
           >
             <Avatar
-              size={props.compact ? 44 : 40}
+              // the picture fills the card's height, from the top of the
+              // name to the foot of the status (owner, 2026-12-08: the
+              // picture larger, the card as tall as the composer)
+              size={44}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
               holepunch="bottom-right"
@@ -788,8 +791,7 @@ const AccountRow = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "var(--z-space-2, 8px)",
-    height: "calc(var(--z-account-height, 64px) - 2px)",
-    paddingBlock: "4px",
+    height: "calc(var(--z-dock-height, 56px) - 2px)",
     paddingInline: "8px 6px",
   },
 });
@@ -973,7 +975,7 @@ const Bar = styled("div", {
     insetInline: "var(--z-dock-gap, 8px)",
     bottom: "var(--z-dock-gap, 8px)",
     // grows upwards when the voice section is shown
-    minHeight: "var(--z-account-height, 64px)",
+    minHeight: "var(--z-dock-height, 56px)",
 
     display: "flex",
     flexDirection: "column",

@@ -121,13 +121,16 @@ export function TeamsDiscover(props: {
   }) => JSX.Element;
   /** Discover's top (the servers tab's title over the sky) */
   Hero?: (props: { lit: number; children: JSX.Element }) => JSX.Element;
+  /** The game typed in Discover's search at the top, in place of our field */
+  query?: () => string;
 }) {
   const { t } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
   const labels = useTeamLabels();
 
-  const [game, setGame] = createSignal("");
+  const [ownGame, setGame] = createSignal("");
+  const game = () => (props.query ? props.query() : ownGame());
   const [region, setRegion] = createSignal("");
   const [language, setLanguage] = createSignal("");
   const [teams, setTeams] = createSignal<Team[]>();
@@ -242,19 +245,25 @@ export function TeamsDiscover(props: {
         })}
       </Show>
 
-      <Filters role="search" aria-label={t`Filter teams`}>
-        <label>
-          <Icon name="magnifying-glass" size={16} />
-          <input
-            type="search"
-            aria-label={t`Game`}
-            value={game()}
-            placeholder={t`Game`}
-            maxLength={48}
-            onInput={(event) => setGame(event.currentTarget.value)}
-            data-testid="discover-team-game"
-          />
-        </label>
+      <Filters
+        role="search"
+        aria-label={t`Filter teams`}
+        data-no-game={props.query ? "" : undefined}
+      >
+        <Show when={!props.query}>
+          <label>
+            <Icon name="magnifying-glass" size={16} />
+            <input
+              type="search"
+              aria-label={t`Game`}
+              value={game()}
+              placeholder={t`Game`}
+              maxLength={48}
+              onInput={(event) => setGame(event.currentTarget.value)}
+              data-testid="discover-team-game"
+            />
+          </label>
+        </Show>
         <SelectHeight>
           <FloatingSelect
             aria-label={t`Region`}
@@ -543,6 +552,12 @@ const Filters = styled("div", {
   base: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto",
+    // the game is searched at the top of Discover: two selects and the
+    // button at the end
+    "&[data-no-game]": {
+      gridTemplateColumns: "repeat(2, minmax(0, 220px)) 1fr auto",
+      "& > :last-child": { gridColumn: "4" },
+    },
     gap: "8px",
     alignItems: "end",
     marginBlockEnd: "8px",

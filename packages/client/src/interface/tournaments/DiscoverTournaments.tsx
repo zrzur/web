@@ -58,7 +58,14 @@ export function lastByStart(items: Tournament[]): string | undefined {
  * ones first, with a line saying how many start today, take sign-ups and
  * are being played right now. Filters: game, region and status.
  */
-export function DiscoverTournaments() {
+export function DiscoverTournaments(
+  props: {
+    /** The game typed in Discover's search at the top, in place of our field */
+    query?: () => string;
+    /** Empty Discover's search too, when the filters are cleared */
+    onClearQuery?: () => void;
+  } = {},
+) {
   const { t } = useLingui();
   const client = useClient();
   const labels = useTournamentLabels();
@@ -83,6 +90,15 @@ export function DiscoverTournaments() {
     wait = setTimeout(() => setGame(value.trim()), 350);
   };
   onCleanup(() => clearTimeout(wait));
+  createEffect(
+    on(
+      () => props.query?.(),
+      (value) => {
+        if (value !== undefined) onType(value);
+      },
+      { defer: true },
+    ),
+  );
 
   let token = 0;
   async function load(after?: string) {
@@ -168,26 +184,28 @@ export function DiscoverTournaments() {
         </Show>
       </header>
 
-      <Filters role="search">
-        <label>
-          <Icon name="magnifying-glass" size={16} />
-          <input
-            type="text"
-            enterkeyhint="search"
-            autocomplete="off"
-            value={typed()}
-            maxLength={48}
-            placeholder={t`Game`}
-            aria-label={t`Search by game`}
-            data-testid="discover-game"
-            onInput={(event) => onType(event.currentTarget.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Enter") return;
-              clearTimeout(wait);
-              setGame(typed().trim());
-            }}
-          />
-        </label>
+      <Filters role="search" data-no-game={props.query ? "" : undefined}>
+        <Show when={!props.query}>
+          <label>
+            <Icon name="magnifying-glass" size={16} />
+            <input
+              type="text"
+              enterkeyhint="search"
+              autocomplete="off"
+              value={typed()}
+              maxLength={48}
+              placeholder={t`Game`}
+              aria-label={t`Search by game`}
+              data-testid="discover-game"
+              onInput={(event) => onType(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+                clearTimeout(wait);
+                setGame(typed().trim());
+              }}
+            />
+          </label>
+        </Show>
         <SelectHeight>
           <FloatingSelect
             aria-label={t`Region`}
@@ -276,6 +294,7 @@ export function DiscoverTournaments() {
                     onPress={() => {
                       setTyped("");
                       setGame("");
+                      props.onClearQuery?.();
                       setRegion("");
                       setStatus("");
                     }}
@@ -374,6 +393,8 @@ const Filters = styled("div", {
     // one toolbar row: the search takes the room, the two selects share
     // the rest (the select's own box is 100 % wide, so it needs a basis)
     "& > div > div": { flex: "1 1 180px", width: "auto", minWidth: 0 },
+    // the game is searched at the top of Discover: the two selects alone
+    "&[data-no-game] > div > div": { flex: "0 1 220px" },
     "& > label": {
       display: "flex",
       alignItems: "center",

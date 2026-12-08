@@ -19,7 +19,7 @@ export const SectionNav = styled("nav", {
     padding: "12px 8px",
     // clear of the account card that floats over the foot of the menu
     paddingBottom:
-      "calc(var(--z-account-height, 64px) + 2 * var(--z-dock-gap, 8px))",
+      "calc(var(--z-dock-height, 56px) + 2 * var(--z-dock-gap, 8px))",
     overflowY: "auto",
     background: "var(--z-bg-nav, var(--z-bg-sidebar))",
     borderInlineEnd: "1px solid var(--z-border-subtle)",

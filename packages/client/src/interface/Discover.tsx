@@ -916,14 +916,26 @@ export function Discover() {
             : t`All servers`;
 
   const searchLabel = () =>
-    kind() === "bots" ? t`Search bots` : t`Search servers`;
+    teamsTab() || tournamentsTab()
+      ? t`Search by game`
+      : kind() === "bots"
+        ? t`Search bots`
+        : t`Search servers`;
+
+  // Teams and Tournaments search by game, in the same field at the top as
+  // Servers and Bots (owner, 2026-12-08: one Discover, one search)
+  const [gameTyped, setGameTyped] = createSignal("");
+  const byGame = () => teamsTab() || tournamentsTab();
+  const fieldValue = () => (byGame() ? gameTyped() : typed());
+  const onField = (value: string) =>
+    byGame() ? setGameTyped(value) : onType(value);
 
   const onSearchKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter") searchNow();
+    if (e.key === "Enter" && !byGame()) searchNow();
     if (e.key !== "Escape") return;
-    if (typed()) {
+    if (fieldValue()) {
       e.preventDefault();
-      onType("");
+      onField("");
     } else if (searchOpen()) {
       e.preventDefault();
       setSearchOpen(false);
@@ -961,9 +973,8 @@ export function Discover() {
       </Tabs>
 
       {/* phones: an icon first, the field when tapped */}
-      <Show when={!tournamentsTab()}>
+      <>
         <SearchToggle
-          hidden={teamsTab()}
           ref={searchToggle}
           type="button"
           aria-label={searchLabel()}
@@ -976,26 +987,26 @@ export function Discover() {
           <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
         </SearchToggle>
 
-        <Find role="search" hidden={teamsTab()}>
+        <Find role="search">
           <Icon name="magnifying-glass" size={16} />
           <input
             ref={searchInput}
             type="search"
-            value={typed()}
+            value={fieldValue()}
             placeholder={searchLabel()}
             aria-label={searchLabel()}
             maxLength={64}
             enterkeyhint="search"
-            onInput={(e) => onType(e.currentTarget.value)}
+            onInput={(e) => onField(e.currentTarget.value)}
             onKeyDown={onSearchKey}
           />
-          <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
+          <Show when={fieldValue()} fallback={<kbd aria-hidden="true">/</kbd>}>
             <button
               type="button"
               aria-label={t`Clear search`}
               onClick={(event) => {
                 event.preventDefault();
-                onType("");
+                onField("");
                 searchInput?.focus();
               }}
             >
@@ -1003,7 +1014,7 @@ export function Discover() {
             </button>
           </Show>
         </Find>
-      </Show>
+      </>
     </Bar>
   );
 
@@ -1125,9 +1136,18 @@ export function Discover() {
           <Show
             when={!teamsTab() && !tournamentsTab()}
             fallback={
-              <Show when={teamsTab()} fallback={<DiscoverTournaments />}>
+              <Show
+                when={teamsTab()}
+                fallback={
+                  <DiscoverTournaments
+                    query={gameTyped}
+                    onClearQuery={() => setGameTyped("")}
+                  />
+                }
+              >
                 <MainList>
                   <TeamsDiscover
+                    query={gameTyped}
                     Grid={Rows}
                     Head={ResultsHead}
                     Skeletons={Skeletons}

@@ -17,47 +17,49 @@ import type { SelectedTheme } from "@revolt/state/stores/Theme";
  */
 export const ZRZUR_UNIFIED_DARK = {
   // surfaces: rail/top bar, channel list, chat (member list = chat)
-  // "Night, one colour" (Maher, 2026-12-07): the channel list, chat and
-  // member list share one surface; the rail sits a step below it
-  bgApp: "#0A0B12",
-  bgRail: "#0A0B12",
-  bgSidebar: "#11121C",
-  bgChat: "#11121C",
+  // the colours of Zrzur before the Night package (owner, 2026-12-08: "our
+  // old colour was nicer, the boxes were neater"): restored from main; the
+  // field, the button hover and the section label moved one small step so
+  // every text still reads at 4.5:1 on them (nightPackage.test.ts)
+  bgApp: "#0D0E16",
+  bgRail: "#0D0E16",
+  bgSidebar: "#171925",
+  bgChat: "#171925",
   // cards, selected messages, buttons above the chat
-  bgRaised: "#191B2A",
+  bgRaised: "#242638",
   // fields / wells: a shallow well of the box's navy, between the page and
   // the box (owner, 2026-12-07: "the inside does not match the box"; the
   // near-black #0D0E17 read as a hole in every box)
-  bgInput: "#13141F",
+  bgInput: "#26283A",
   // menus, dialogs, pop-ups and tooltips: one navy sheet with its own family
   // of steps (owner palette 2026-11-01, replaces the flat rail ink)
-  bgFloating: "#171928",
-  floatBorder: "#262A3D",
+  bgFloating: "#1F2130",
+  floatBorder: "#2E3145",
   // cards inside a dialog (server card, About, Details)
-  floatCard: "#191B2A",
+  floatCard: "#262838",
   // card edges, row dividers, menu separators
-  floatDivider: "#242739",
+  floatDivider: "#33364D",
   // menu row hover
-  floatHover: "#1F2234",
+  floatHover: "#2C2F44",
   // section titles (ABOUT / SERVER DETAILS): 4.8:1 on the sheet
-  floatLabel: "#9095AE",
+  floatLabel: "#969BB3",
   // secondary text (owner, dates, ids): 5.5:1 on the cards
   floatMuted: "#9AA0B8",
   // row icons: 3.8:1 on the cards
   floatIcon: "#7C82A0",
   // server icon fallback tile
-  floatTile: "#22253A",
+  floatTile: "#2F3248",
   // secondary buttons in a dialog
-  floatButton: "#20233A",
-  floatButtonHover: "#292D45",
-  floatButtonBorder: "#2E3249",
+  floatButton: "#2C2F44",
+  floatButtonHover: "#2F3247",
+  floatButtonBorder: "#383C55",
   // warning actions (Report): 5.1:1 on the secondary button
   floatWarning: "#F07A9A",
   // solid raised used for cards; live row hover is a soft white wash (see --z-nav-hover)
   // row hover in the lists: a navy step between the page and the selected
   // row (owner, 2026-12-07: the white wash read lighter than selected)
-  hover: "#181A29",
-  selected: "#1D1F31",
+  hover: "#242638",
+  selected: "#303348",
   headerPrimary: "#F7F8FC",
   fgPrimary: "#F0F1F8",
   // Secondary is 3 points of lightness above muted, one level to the eye;
@@ -81,7 +83,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // links and info
   link: "#64A9FF",
   // selected rows: calm ink (not an accent wash)
-  accentSoft: "#1D1F31",
+  accentSoft: "#303348",
   // outline chrome icons stay muted; selected rows use accentText
   iconDefault: "#A1A5B8",
   // Neon Pink: mentions, invites, highlights
@@ -98,12 +100,12 @@ export const ZRZUR_UNIFIED_DARK = {
    * The ink ladder above the cards (secondary buttons rest/hover/pressed,
    * strong borders, supporting greys)
    */
-  slate1: "#20233A",
-  slate2: "#292D45",
-  slate3: "#383C57",
+  slate1: "#303348",
+  slate2: "#3B3F58",
+  slate3: "#4A4E6A",
   support: "#5E6280",
   slate5: "#7E8299",
-  borderSoft: "#22253A",
+  borderSoft: "#303348",
   // lighter steps of the raspberry (soft #FAD7E4 from the identity pack)
   accentBright: "#FF7AA8",
   accentLight: "#FAD7E4",
@@ -113,7 +115,7 @@ export const ZRZUR_UNIFIED_DARK = {
   // error as text and icons (coral, 5.4:1 on cards)
   error: "#F27488",
   onError: "#1A0A0E",
-  errorContainer: "#2E1622",
+  errorContainer: "#3A1D2A",
   onErrorContainer: "#FFD9DF",
   // destructive filled buttons: a plain red, white text (4.8:1)
   danger: "#D92D2D",
@@ -797,11 +799,9 @@ export function createZrzurSemanticVariables(
     // step, one above the page, the same as every raised tile, so the
     // Settings groups, cards, dialog boxes and raised tiles are one colour.
     // Other dark themes keep the page's ink.
-    "--z-card-solid": dark
-      ? brandShell
-        ? "var(--z-bg-raised)"
-        : "var(--z-bg-sidebar)"
-      : "var(--z-bg-raised)",
+    // the old Zrzur box (owner, 2026-12-08): the page's ink with a breath of
+    // light at the top, a hairline and a soft lift, as on main
+    "--z-card-solid": dark ? "var(--z-bg-sidebar)" : "var(--z-bg-raised)",
     // Night: two tones of the package, the box step at the top fading
     // towards the page (owner, 2026-12-07: the blended boxes were the look;
     // the welcome box was strange only because it had no fill of its own)
@@ -811,7 +811,7 @@ export function createZrzurSemanticVariables(
     // bands, with a soft plum glow from the top edge (fixed size, so tall
     // and short boxes carry the same glow). Same in both directions.
     "--z-card-bg": brandShell
-      ? "radial-gradient(520px 150px at 50% 0%, var(--z-box-glow), transparent 70%), linear-gradient(165deg, color-mix(in srgb, var(--z-card-solid) 78%, var(--z-bg-sidebar)) 0%, color-mix(in srgb, var(--z-card-solid) 42%, var(--z-bg-sidebar)) 100%)"
+      ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
       : dark
         ? "linear-gradient(180deg, color-mix(in srgb, white 3%, var(--z-card-solid)), var(--z-card-solid))"
         : "var(--z-card-solid)",
@@ -859,7 +859,7 @@ export function createZrzurSemanticVariables(
     // (owner, 2026-12-06: the voice and account panels were too light; one
     // step above the page, the sheen gives the second tone)
     "--z-bg-dock": brandShell
-      ? "#161826"
+      ? "#1E2030"
       : dark
         ? "var(--z-bg-raised)"
         : l.bgDock,
