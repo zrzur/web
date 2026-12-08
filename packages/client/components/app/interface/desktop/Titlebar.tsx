@@ -5,6 +5,7 @@ import {
   createEffect,
   createMemo,
   createSignal,
+  lazy,
   onCleanup,
 } from "solid-js";
 
@@ -50,6 +51,14 @@ const ownsFrame = (): boolean => {
  *
  * @param props.bare Window controls only, no location title (sign-in pages)
  */
+// loaded on first use: the bar is drawn before the rest of the app, and a
+// direct import of the team helpers from here leaves the page empty
+const GroupPicture = lazy(() =>
+  import("@revolt/ui/components/features/profiles/GroupPicture").then(
+    (module) => ({ default: module.GroupPicture }),
+  ),
+);
+
 export function Titlebar(props: { bare?: boolean }) {
   const [isMaximised, setIsMaximised] = createSignal(
     isNative ? window.desktopConfig.get().windowState.isMaximised : false,
@@ -107,7 +116,12 @@ export function Titlebar(props: { bare?: boolean }) {
 
   /** What the centre of the bar shows for the current route */
   const context = createMemo(
-    (): { name: string; image?: string; icon?: IconName } => {
+    (): {
+      name: string;
+      image?: string;
+      icon?: IconName;
+      group?: { id: string; type: string; name?: string; iconURL?: string };
+    } => {
       const c = client();
       const { serverId, channelId } = params();
       const server = serverId ? c?.servers.get(serverId) : undefined;
@@ -121,6 +135,8 @@ export function Titlebar(props: { bare?: boolean }) {
               // a direct message goes by the person's name, as in the sidebar
               name: conversationName(channel) ?? "",
               image: channel.animatedIconURL,
+              // a group (a team chat too) is drawn as in the sidebar
+              group: channel.type === "Group" ? channel : undefined,
             };
       }
 
@@ -179,15 +195,22 @@ export function Titlebar(props: { bare?: boolean }) {
             fallback={
               <Context>
                 <Show
-                  when={context().image !== undefined || !context().icon}
-                  fallback={<Icon name={context().icon!} size={16} />}
+                  when={!context().group}
+                  fallback={
+                    <GroupPicture channel={context().group!} size={18} />
+                  }
                 >
-                  <Avatar
-                    size={18}
-                    src={context().image}
-                    fallback={context().name}
-                    shape="rounded-square"
-                  />
+                  <Show
+                    when={context().image !== undefined || !context().icon}
+                    fallback={<Icon name={context().icon!} size={16} />}
+                  >
+                    <Avatar
+                      size={18}
+                      src={context().image}
+                      fallback={context().name}
+                      shape="rounded-square"
+                    />
+                  </Show>
                 </Show>
                 <span>{context().name}</span>
               </Context>
