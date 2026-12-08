@@ -2,17 +2,16 @@ import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
   ActionButton,
   Buttons,
-  Facts,
   Filters,
   Loaded,
   Muted,
-  PickOne,
   Rows,
-  Split,
   Stack,
   Status,
   Tabs,
@@ -21,24 +20,26 @@ import {
   useActions,
   useLoad,
   useStaff,
-  when,
 } from "./kit";
 import { toneOf, useLabels } from "./labels";
-import { Card, Field } from "./parts";
+import { Ago, Box, Columns, CopyId, Facts, Page } from "./page";
+import { Field } from "./parts";
 import { EntityLink } from "./serverMore";
+import { PersonPicker } from "./serverParts";
 import {
   type SafetyActionKind,
   type SafetyAppeal,
   type SafetyCase,
   type SafetyCategory,
+  type SafetyPriority,
   type SafetyStatus,
+  type UserRow,
   type WordCategory,
   WORD_CATEGORIES,
 } from "./staffApi";
 import { CategoryField } from "./usersView";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
 
+const PRIORITIES: SafetyPriority[] = ["Low", "Normal", "High", "Urgent"];
 const OPEN = "Submitted,Queued,UnderReview,MoreInfoRequired,Escalated";
 const DECIDED =
   "ActionTaken,NoViolation,Duplicate,Closed,Appealed,AppealResolved";
@@ -89,42 +90,45 @@ export function ReportsSection(props: SectionProps) {
   const { t } = useLingui();
   const [tab, setTab] = createSignal<Tab>("open");
   return (
-    <Stack data-testid="admin-reports">
-      <Tabs
-        value={tab()}
-        onChange={(value) => setTab(() => value)}
-        tabs={[
-          { id: "open", label: t`Open cases` },
-          { id: "mine", label: t`Mine` },
-          { id: "decided", label: t`Decided` },
-          { id: "appeals", label: t`Appeals` },
-          { id: "words", label: t`Blocked words` },
-        ]}
-      />
-      <Switch>
-        <Match when={tab() === "appeals"}>
-          <Appeals {...props} />
-        </Match>
-        <Match when={tab() === "words"}>
-          <Words {...props} />
-        </Match>
-        <Match when={true}>
-          <Cases {...props} tab={tab() as "open" | "mine" | "decided"} />
-        </Match>
-      </Switch>
-    </Stack>
+    <Show
+      when={props.path?.[0]}
+      fallback={
+        <Stack data-testid="admin-reports">
+          <Tabs
+            value={tab()}
+            onChange={(value) => setTab(() => value)}
+            tabs={[
+              { id: "open", label: t`Open cases` },
+              { id: "mine", label: t`Mine` },
+              { id: "decided", label: t`Decided` },
+              { id: "appeals", label: t`Appeals` },
+              { id: "words", label: t`Blocked words` },
+            ]}
+          />
+          <Switch>
+            <Match when={tab() === "appeals"}>
+              <Appeals {...props} />
+            </Match>
+            <Match when={tab() === "words"}>
+              <Words {...props} />
+            </Match>
+            <Match when={true}>
+              <Cases {...props} tab={tab() as "open" | "mine" | "decided"} />
+            </Match>
+          </Switch>
+        </Stack>
+      }
+    >
+      {(caseId) => <CasePage {...props} caseId={caseId()} />}
+    </Show>
   );
 }
 
 function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
-  const { t } = useLingui();
   const staff = useStaff(props);
   const L = useLabels();
-  const actions = useActions(props);
-  const resolve = () => can(props, "platform.reports.resolve");
-
   const [oldest, setOldest] = createSignal(true);
-  const [list, reload] = useLoad(
+  const [list] = useLoad(
     props,
     () => ({ tab: props.tab, oldest: oldest() }),
     (s) =>
@@ -135,15 +139,82 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
         oldest: s.oldest,
       }),
   );
-  // /admin/reports/<case id> opens that case (from a user's page)
-  const [openId, setOpenId] = createSignal<string | undefined>(props.path?.[0]);
-  const [details, reloadDetails] = useLoad(props, openId, (id) =>
-    staff.caseDetails(id),
+
+  return (
+    <Stack>
+      <Filters>
+        <label>
+          <input
+            type="checkbox"
+            checked={oldest()}
+            onChange={(e) => setOldest(e.currentTarget.checked)}
+          />{" "}
+          <Trans>Oldest first</Trans>
+        </label>
+      </Filters>
+      <Loaded data={list}>
+        {(page) => (
+          <Show
+            when={page.cases.length}
+            fallback={
+              <Muted>
+                <Trans>No cases here.</Trans>
+              </Muted>
+            }
+          >
+            <Rows>
+              <For each={page.cases}>
+                {(c) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-testid="admin-case-row"
+                      onClick={() => props.go?.(`reports/${c._id}`)}
+                    >
+                      <span class="grow">
+                        <strong>{c.reference}</strong> ·{" "}
+                        {L.category(c.category)}
+                        <br />
+                        <small>
+                          {L.targetKind(c.target.kind)} ·{" "}
+                          <Ago ms={c.created_at} />
+                        </small>
+                      </span>
+                      <Show
+                        when={c.priority === "High" || c.priority === "Urgent"}
+                      >
+                        <Status tone={c.priority === "Urgent" ? "bad" : "warn"}>
+                          {L.priority(c.priority)}
+                        </Status>
+                      </Show>
+                      <Status tone={toneOf(c.status)}>
+                        {L.caseStatus(c.status)}
+                      </Status>
+                    </button>
+                  </li>
+                )}
+              </For>
+            </Rows>
+          </Show>
+        )}
+      </Loaded>
+    </Stack>
   );
-  const refresh = () => {
-    reload();
-    reloadDetails();
-  };
+}
+
+/** One case: what it is about, its evidence, decisions and history */
+function CasePage(props: SectionProps & { caseId: string }) {
+  const { t } = useLingui();
+  const staff = useStaff(props);
+  const L = useLabels();
+  const actions = useActions(props);
+  const resolve = () => can(props, "platform.reports.resolve");
+
+  const [details, refresh] = useLoad(
+    props,
+    () => props.caseId,
+    (id) => staff.caseDetails(id),
+  );
 
   const [publicNote, setPublicNote] = createSignal("");
   const [kind, setKind] = createSignal<SafetyActionKind>("Warning");
@@ -151,6 +222,9 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
   const [publicReason, setPublicReason] = createSignal("");
   const [days, setDays] = createSignal(7);
   const [note, setNote] = createSignal("");
+  const [assignee, setAssignee] = createSignal<UserRow>();
+  const [priority, setPriority] = createSignal<SafetyPriority>("Normal");
+  const [duplicate, setDuplicate] = createSignal("");
 
   function move(c: SafetyCase, to: SafetyStatus) {
     setPublicNote("");
@@ -273,316 +347,459 @@ function Cases(props: SectionProps & { tab: "open" | "mine" | "decided" }) {
     });
   }
 
-  return (
-    <Stack>
-      <Filters>
-        <label>
+  function assign(c: SafetyCase) {
+    setAssignee(undefined);
+    actions.ask({
+      title: t`Hand the case to someone`,
+      summary: t`${c.reference}: who handles it from now on`,
+      fields: () => (
+        <Field as="div">
+          <span>
+            <Trans>Team member</Trans>
+          </span>
+          <PersonPicker
+            api={props.api}
+            onEnded={props.onEnded}
+            picked={assignee()}
+            onPick={setAssignee}
+            testid="admin-case-assignee"
+          />
+        </Field>
+      ),
+      fieldsReady: () => !!assignee(),
+      run: () =>
+        staff.editCase(c._id, {
+          assignee_id: assignee()!.id,
+          version: c.version,
+        }),
+      done: refresh,
+    });
+  }
+
+  function unassign(c: SafetyCase) {
+    actions.ask({
+      title: t`Take the case back`,
+      summary: t`${c.reference}: nobody handles it until someone takes it`,
+      run: () => staff.editCase(c._id, { assignee_id: "", version: c.version }),
+      done: refresh,
+    });
+  }
+
+  function reprioritise(c: SafetyCase) {
+    setPriority(c.priority);
+    actions.ask({
+      title: t`Change the priority`,
+      summary: t`${c.reference}: now ${L.priority(c.priority)}`,
+      fields: () => (
+        <Field>
+          <span>
+            <Trans>Priority</Trans>
+          </span>
+          <FloatingSelect
+            data-testid="admin-case-priority"
+            value={priority()}
+            onChange={(e) =>
+              setPriority(e.currentTarget.value as SafetyPriority)
+            }
+          >
+            <For each={PRIORITIES}>
+              {(p) => <MenuItem value={p}>{L.priority(p)}</MenuItem>}
+            </For>
+          </FloatingSelect>
+        </Field>
+      ),
+      fieldsReady: () => priority() !== c.priority,
+      run: () =>
+        staff.editCase(c._id, { priority: priority(), version: c.version }),
+      done: refresh,
+    });
+  }
+
+  function markDuplicate(c: SafetyCase, related: SafetyCase[]) {
+    setDuplicate(related[0]?._id ?? "");
+    actions.ask({
+      title: t`Mark as a duplicate`,
+      summary: t`${c.reference} repeats another case and is closed with it`,
+      fields: () => (
+        <Field>
+          <span>
+            <Trans>The case it repeats (id)</Trans>
+          </span>
           <input
-            type="checkbox"
-            checked={oldest()}
-            onChange={(e) => setOldest(e.currentTarget.checked)}
-          />{" "}
-          <Trans>Oldest first</Trans>
-        </label>
-      </Filters>
-      <actions.Done />
-      <Split>
-        <Loaded data={list}>
-          {(page) => (
-            <Show
-              when={page.cases.length}
-              fallback={
-                <Muted>
-                  <Trans>No cases here.</Trans>
-                </Muted>
-              }
-            >
-              <Rows>
-                <For each={page.cases}>
-                  {(c) => (
-                    <li data-active={openId() === c._id ? "" : undefined}>
-                      <button
-                        type="button"
-                        data-testid="admin-case-row"
-                        onClick={() => setOpenId(c._id)}
-                      >
-                        <span class="grow">
-                          <strong>{c.reference}</strong> ·{" "}
-                          {L.category(c.category)}
-                          <br />
-                          <small>
-                            {L.targetKind(c.target.kind)} · {when(c.created_at)}
-                          </small>
-                        </span>
-                        <Show
-                          when={
-                            c.priority === "High" || c.priority === "Urgent"
-                          }
-                        >
-                          <Status
-                            tone={c.priority === "Urgent" ? "bad" : "warn"}
-                          >
-                            {L.priority(c.priority)}
-                          </Status>
-                        </Show>
-                        <Status tone={toneOf(c.status)}>
-                          {L.caseStatus(c.status)}
-                        </Status>
-                      </button>
-                    </li>
-                  )}
-                </For>
-              </Rows>
-            </Show>
-          )}
-        </Loaded>
-        <Show
-          when={openId()}
-          fallback={
-            <PickOne>
-              <Trans>Open a case to read it and decide.</Trans>
-            </PickOne>
+            dir="ltr"
+            maxLength={64}
+            data-testid="admin-case-duplicate"
+            value={duplicate()}
+            onInput={(e) => setDuplicate(e.currentTarget.value.trim())}
+          />
+        </Field>
+      ),
+      fieldsReady: () => !!duplicate() && duplicate() !== c._id,
+      run: () =>
+        staff.editCase(c._id, {
+          duplicate_of: duplicate(),
+          version: c.version,
+        }),
+      done: refresh,
+    });
+  }
+
+  function hold(c: SafetyCase) {
+    actions.ask({
+      title: c.legal_hold ? t`End the legal hold` : t`Put on legal hold`,
+      summary: c.legal_hold
+        ? t`${c.reference}: its evidence may be deleted on the usual schedule again`
+        : t`${c.reference}: its evidence is kept until the hold ends`,
+      run: () =>
+        staff.editCase(c._id, {
+          legal_hold: !c.legal_hold,
+          version: c.version,
+        }),
+      done: refresh,
+    });
+  }
+
+  return (
+    <Loaded data={details}>
+      {(d) => (
+        <Page
+          testid="admin-case"
+          back={{
+            label: t`Reports and safety`,
+            onClick: () => props.go?.("reports"),
+          }}
+          title={d.case.reference}
+          subtitle={
+            <>
+              <Status tone={toneOf(d.case.status)}>
+                {L.caseStatus(d.case.status)}
+              </Status>
+              <Show when={d.case.priority !== "Normal"}>
+                <Status
+                  tone={
+                    d.case.priority === "Urgent"
+                      ? "bad"
+                      : d.case.priority === "High"
+                        ? "warn"
+                        : "neutral"
+                  }
+                >
+                  {L.priority(d.case.priority)}
+                </Status>
+              </Show>
+              <span>{L.category(d.case.category)}</span>
+              <CopyId id={d.case._id} />
+            </>
           }
         >
-          <Loaded data={details}>
-            {(d) => (
-              <Stack>
-                <Card data-testid="admin-case">
-                  <h2>
-                    {d.case.reference}{" "}
-                    <Status tone={toneOf(d.case.status)}>
-                      {L.caseStatus(d.case.status)}
-                    </Status>
-                  </h2>
-                  <Facts>
-                    <dt>
-                      <Trans>About</Trans>
-                    </dt>
-                    <dd>
-                      {L.targetKind(d.case.target.kind)}{" "}
-                      <Show
-                        when={TARGET_PAGE[d.case.target.kind]}
-                        fallback={d.case.target.id}
+          <actions.Done />
+          <Columns>
+            <div>
+              <Box title={t`What was reported`}>
+                <p
+                  dir="auto"
+                  style={{
+                    "white-space": "pre-wrap",
+                    "unicode-bidi": "plaintext",
+                  }}
+                >
+                  {d.case.description}
+                </p>
+                <Show when={resolve()}>
+                  <Buttons>
+                    <For each={MOVES[d.case.status] ?? []}>
+                      {(to) => (
+                        <ActionButton
+                          testid={`admin-case-move-${to}`}
+                          danger={to === "Escalated"}
+                          onClick={() => move(d.case, to)}
+                        >
+                          {L.caseStatus(to)}
+                        </ActionButton>
+                      )}
+                    </For>
+                    <Show
+                      when={
+                        ![
+                          "NoViolation",
+                          "Duplicate",
+                          "Closed",
+                          "AppealResolved",
+                        ].includes(d.case.status)
+                      }
+                    >
+                      <ActionButton
+                        testid="admin-case-act"
+                        danger
+                        onClick={() => takeAction(d.case)}
                       >
-                        {(page) => (
-                          <EntityLink
-                            to={`${page()}/${d.case.target.id}`}
-                            go={props.go}
-                            testid="admin-case-target"
-                          >
-                            {d.case.target.id}
-                          </EntityLink>
-                        )}
-                      </Show>
-                    </dd>
-                    <Show when={d.case.target_owner_id}>
-                      <dt>
-                        <Trans>Responsible account</Trans>
-                      </dt>
-                      <dd>
+                        <Trans>Take a decision</Trans>
+                      </ActionButton>
+                    </Show>
+                  </Buttons>
+                </Show>
+              </Box>
+
+              <Show when={d.evidence.length}>
+                <Box title={t`Evidence`}>
+                  <Thread>
+                    <For each={d.evidence}>
+                      {(e) => (
+                        <li>
+                          <header>
+                            <strong>{L.targetKind(e.kind)}</strong>
+                            <Ago ms={e.captured_at} />
+                          </header>
+                          {e.content ?? e.title ?? e.object_id}
+                        </li>
+                      )}
+                    </For>
+                  </Thread>
+                </Box>
+              </Show>
+
+              <Show when={d.actions.length}>
+                <Box title={t`Decisions`}>
+                  <Rows>
+                    <For each={d.actions}>
+                      {(a) => (
+                        <li>
+                          <div>
+                            <span class="grow">
+                              <strong>{L.actionKind(a.kind)}</strong>
+                              <br />
+                              <small>
+                                <Ago ms={a.created_at} /> · {a.public_reason}
+                              </small>
+                            </span>
+                            <Show when={a.revoked}>
+                              <Status>
+                                <Trans>Undone</Trans>
+                              </Status>
+                            </Show>
+                          </div>
+                        </li>
+                      )}
+                    </For>
+                  </Rows>
+                </Box>
+              </Show>
+
+              <Box title={t`History`}>
+                <Thread>
+                  <For each={d.log}>
+                    {(entry) => (
+                      <li>
+                        <header>
+                          <strong>{entry.event}</strong>
+                          <Ago ms={entry.created_at} />
+                        </header>
+                        <Show when={entry.from || entry.to}>
+                          {L.caseStatus(entry.from)} →{" "}
+                          {L.caseStatus(entry.to)}{" "}
+                        </Show>
+                        {entry.text}
+                      </li>
+                    )}
+                  </For>
+                </Thread>
+                <Show when={resolve()}>
+                  <Field>
+                    <span>
+                      <Trans>A note for the team</Trans>
+                    </span>
+                    <textarea
+                      data-testid="admin-case-note"
+                      rows={2}
+                      maxLength={2000}
+                      value={note()}
+                      onInput={(e) => setNote(e.currentTarget.value)}
+                    />
+                  </Field>
+                  <Buttons>
+                    <ActionButton
+                      disabled={!note().trim()}
+                      onClick={() => addNote(d.case)}
+                    >
+                      <Trans>Add the note</Trans>
+                    </ActionButton>
+                  </Buttons>
+                </Show>
+              </Box>
+            </div>
+            <div>
+              <Box title={t`The case`}>
+                <Facts
+                  rows={[
+                    [
+                      t`About`,
+                      <>
+                        {L.targetKind(d.case.target.kind)}{" "}
+                        <Show
+                          when={TARGET_PAGE[d.case.target.kind]}
+                          fallback={<bdi>{d.case.target.id}</bdi>}
+                        >
+                          {(page) => (
+                            <EntityLink
+                              to={`${page()}/${d.case.target.id}`}
+                              go={props.go}
+                              testid="admin-case-target"
+                            >
+                              {d.case.target.id}
+                            </EntityLink>
+                          )}
+                        </Show>
+                      </>,
+                    ],
+                    [
+                      t`Responsible account`,
+                      d.case.target_owner_id ? (
                         <EntityLink
                           to={`users/${d.case.target_owner_id}`}
                           go={props.go}
                         >
                           {d.case.target_owner_id}
                         </EntityLink>
-                      </dd>
-                    </Show>
-                    <Show when={d.case.server_id}>
-                      <dt>
-                        <Trans>Server</Trans>
-                      </dt>
-                      <dd>
+                      ) : undefined,
+                    ],
+                    [
+                      t`Server`,
+                      d.case.server_id ? (
                         <EntityLink
                           to={`servers/${d.case.server_id}`}
                           go={props.go}
                         >
                           {d.case.server_id}
                         </EntityLink>
-                      </dd>
-                    </Show>
-                    <Show when={d.case.reporter_id?.length === 26}>
-                      <dt>
-                        <Trans>Reported by</Trans>
-                      </dt>
-                      <dd>
+                      ) : undefined,
+                    ],
+                    [
+                      t`Reported by`,
+                      d.case.reporter_id?.length === 26 ? (
                         <EntityLink
                           to={`users/${d.case.reporter_id}`}
                           go={props.go}
                         >
                           {d.case.reporter_id}
                         </EntityLink>
-                      </dd>
-                    </Show>
-                    <dt>
-                      <Trans>Rule</Trans>
-                    </dt>
-                    <dd>{L.category(d.case.category)}</dd>
-                    <dt>
-                      <Trans>Priority</Trans>
-                    </dt>
-                    <dd>{L.priority(d.case.priority)}</dd>
-                    <dt>
-                      <Trans>Reporters</Trans>
-                    </dt>
-                    <dd>{d.distinct_reporters}</dd>
-                    <dt>
-                      <Trans>Handled by</Trans>
-                    </dt>
-                    <dd>{d.case.assignee_id ?? t`Nobody yet`}</dd>
-                    <dt>
-                      <Trans>Reported</Trans>
-                    </dt>
-                    <dd>{when(d.case.created_at)}</dd>
-                    <Show when={d.case.legal_hold}>
-                      <dt>
-                        <Trans>Legal hold</Trans>
-                      </dt>
-                      <dd>
+                      ) : undefined,
+                    ],
+                    [t`Rule`, L.category(d.case.category)],
+                    [t`Priority`, L.priority(d.case.priority)],
+                    [t`Reporters`, d.distinct_reporters],
+                    [
+                      t`Handled by`,
+                      d.case.assignee_id ? (
+                        <EntityLink
+                          to={`users/${d.case.assignee_id}`}
+                          go={props.go}
+                        >
+                          {d.case.assignee_id}
+                        </EntityLink>
+                      ) : (
+                        t`Nobody yet`
+                      ),
+                    ],
+                    [
+                      t`Duplicate of`,
+                      d.case.duplicate_of ? (
+                        <EntityLink
+                          to={`reports/${d.case.duplicate_of}`}
+                          go={props.go}
+                        >
+                          {d.case.duplicate_of}
+                        </EntityLink>
+                      ) : undefined,
+                    ],
+                    [t`Reported`, <Ago ms={d.case.created_at} />],
+                    [
+                      t`Legal hold`,
+                      d.case.legal_hold ? (
                         <Status tone="bad">
                           <Trans>On</Trans>
                         </Status>
-                      </dd>
+                      ) : undefined,
+                    ],
+                  ]}
+                />
+              </Box>
+              <Show when={resolve()}>
+                <Box title={t`Handle the case`} testid="admin-case-edit">
+                  <Buttons>
+                    <ActionButton
+                      testid="admin-case-assign"
+                      onClick={() => assign(d.case)}
+                    >
+                      <Trans>Hand to someone</Trans>
+                    </ActionButton>
+                    <Show when={d.case.assignee_id}>
+                      <ActionButton onClick={() => unassign(d.case)}>
+                        <Trans>Take back</Trans>
+                      </ActionButton>
                     </Show>
-                  </Facts>
-                  <p>{d.case.description}</p>
-                  <Show when={resolve()}>
-                    <Buttons>
-                      <For each={MOVES[d.case.status] ?? []}>
-                        {(to) => (
-                          <ActionButton
-                            testid={`admin-case-move-${to}`}
-                            danger={to === "Escalated"}
-                            onClick={() => move(d.case, to)}
-                          >
-                            {L.caseStatus(to)}
-                          </ActionButton>
-                        )}
-                      </For>
-                      <Show
-                        when={
-                          ![
-                            "NoViolation",
-                            "Duplicate",
-                            "Closed",
-                            "AppealResolved",
-                          ].includes(d.case.status)
-                        }
+                    <ActionButton
+                      testid="admin-case-reprioritise"
+                      onClick={() => reprioritise(d.case)}
+                    >
+                      <Trans>Priority</Trans>
+                    </ActionButton>
+                    <Show when={!d.case.duplicate_of}>
+                      <ActionButton
+                        onClick={() => markDuplicate(d.case, d.related)}
                       >
-                        <ActionButton
-                          testid="admin-case-act"
-                          danger
-                          onClick={() => takeAction(d.case)}
-                        >
-                          <Trans>Take a decision</Trans>
-                        </ActionButton>
-                      </Show>
-                    </Buttons>
-                  </Show>
-                </Card>
-
-                <Show when={d.evidence.length}>
-                  <Card>
-                    <h3>
-                      <Trans>Evidence</Trans>
-                    </h3>
-                    <Thread>
-                      <For each={d.evidence}>
-                        {(e) => (
-                          <li>
-                            <header>
-                              <strong>{L.targetKind(e.kind)}</strong>
-                              <span>{when(e.captured_at)}</span>
-                            </header>
-                            {e.content ?? e.title ?? e.object_id}
-                          </li>
-                        )}
-                      </For>
-                    </Thread>
-                  </Card>
-                </Show>
-
-                <Show when={d.actions.length}>
-                  <Card>
-                    <h3>
-                      <Trans>Decisions</Trans>
-                    </h3>
-                    <Rows>
-                      <For each={d.actions}>
-                        {(a) => (
-                          <li>
-                            <div>
-                              <span class="grow">
-                                <strong>{L.actionKind(a.kind)}</strong>
-                                <br />
-                                <small>
-                                  {when(a.created_at)} · {a.public_reason}
-                                </small>
-                              </span>
-                              <Show when={a.revoked}>
-                                <Status>
-                                  <Trans>Undone</Trans>
-                                </Status>
-                              </Show>
-                            </div>
-                          </li>
-                        )}
-                      </For>
-                    </Rows>
-                  </Card>
-                </Show>
-
-                <Card>
-                  <h3>
-                    <Trans>History</Trans>
-                  </h3>
-                  <Thread>
-                    <For each={d.log}>
-                      {(entry) => (
+                        <Trans>Duplicate</Trans>
+                      </ActionButton>
+                    </Show>
+                    <ActionButton
+                      danger={!d.case.legal_hold}
+                      onClick={() => hold(d.case)}
+                    >
+                      {d.case.legal_hold
+                        ? t`End the legal hold`
+                        : t`Legal hold`}
+                    </ActionButton>
+                  </Buttons>
+                  <Muted>
+                    <Trans>
+                      A legal hold needs a senior rank; the server says no
+                      otherwise.
+                    </Trans>
+                  </Muted>
+                </Box>
+              </Show>
+              <Show when={d.related.length}>
+                <Box title={t`Related cases`}>
+                  <Rows>
+                    <For each={d.related}>
+                      {(r) => (
                         <li>
-                          <header>
-                            <strong>{entry.event}</strong>
-                            <span>{when(entry.created_at)}</span>
-                          </header>
-                          <Show when={entry.from || entry.to}>
-                            {L.caseStatus(entry.from)} →{" "}
-                            {L.caseStatus(entry.to)}{" "}
-                          </Show>
-                          {entry.text}
+                          <button
+                            type="button"
+                            onClick={() => props.go?.(`reports/${r._id}`)}
+                          >
+                            <span class="grow">
+                              <strong>{r.reference}</strong>
+                              <br />
+                              <small>
+                                <Ago ms={r.created_at} />
+                              </small>
+                            </span>
+                            <Status tone={toneOf(r.status)}>
+                              {L.caseStatus(r.status)}
+                            </Status>
+                          </button>
                         </li>
                       )}
                     </For>
-                  </Thread>
-                  <Show when={resolve()}>
-                    <Field>
-                      <span>
-                        <Trans>A note for the team</Trans>
-                      </span>
-                      <textarea
-                        data-testid="admin-case-note"
-                        rows={2}
-                        maxLength={2000}
-                        value={note()}
-                        onInput={(e) => setNote(e.currentTarget.value)}
-                      />
-                    </Field>
-                    <Buttons>
-                      <ActionButton
-                        disabled={!note().trim()}
-                        onClick={() => addNote(d.case)}
-                      >
-                        <Trans>Add the note</Trans>
-                      </ActionButton>
-                    </Buttons>
-                  </Show>
-                </Card>
-              </Stack>
-            )}
-          </Loaded>
-        </Show>
-      </Split>
-      <actions.Dialog />
-    </Stack>
+                  </Rows>
+                </Box>
+              </Show>
+            </div>
+          </Columns>
+          <actions.Dialog />
+        </Page>
+      )}
+    </Loaded>
   );
 }
 
@@ -648,15 +865,19 @@ function Appeals(props: SectionProps) {
           >
             <For each={rows}>
               {(appeal) => (
-                <Card data-testid="admin-appeal">
-                  <h3>
-                    <Trans>Appeal from {appeal.user_id}</Trans>{" "}
+                <Box
+                  testid="admin-appeal"
+                  title={<Trans>Appeal from {appeal.user_id}</Trans>}
+                  aside={
                     <Status tone={toneOf(appeal.status)}>
                       {L.review(appeal.status)}
                     </Status>
-                  </h3>
-                  <p>{appeal.statement}</p>
-                  <Muted>{when(appeal.created_at)}</Muted>
+                  }
+                >
+                  <p dir="auto">{appeal.statement}</p>
+                  <Muted>
+                    <Ago ms={appeal.created_at} />
+                  </Muted>
                   <Show when={appeal.decision_note}>
                     <Muted>
                       <Trans>Answer: {appeal.decision_note}</Trans>
@@ -681,7 +902,7 @@ function Appeals(props: SectionProps) {
                       </ActionButton>
                     </Buttons>
                   </Show>
-                </Card>
+                </Box>
               )}
             </For>
           </Show>
@@ -756,10 +977,7 @@ function Words(props: SectionProps) {
     <Stack>
       <actions.Done />
       <Show when={can(props, "platform.reports.resolve")}>
-        <Card>
-          <h3>
-            <Trans>Add to the list</Trans>
-          </h3>
+        <Box title={t`Add to the list`}>
           <Filters>
             <input
               data-testid="admin-word-pattern"
@@ -796,12 +1014,9 @@ function Words(props: SectionProps) {
               <Trans>Add</Trans>
             </ActionButton>
           </Buttons>
-        </Card>
+        </Box>
       </Show>
-      <Card>
-        <h3>
-          <Trans>Try a text</Trans>
-        </h3>
+      <Box title={t`Try a text`}>
         <Filters>
           <input
             data-testid="admin-word-sample"
@@ -822,7 +1037,7 @@ function Words(props: SectionProps) {
         <Show when={checked()}>
           <p data-testid="admin-word-result">{checked()}</p>
         </Show>
-      </Card>
+      </Box>
       <Loaded data={list}>
         {(words) => (
           <Rows>
