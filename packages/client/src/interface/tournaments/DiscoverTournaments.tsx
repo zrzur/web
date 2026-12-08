@@ -246,7 +246,6 @@ export function DiscoverTournaments(
       <Show when={error()}>
         <EmptyState
           role="alert"
-          dashed
           data-testid="discover-error"
           icon="warning"
           title={t`Tournaments couldn't be loaded`}
@@ -273,7 +272,6 @@ export function DiscoverTournaments(
             when={items().length}
             fallback={
               <EmptyState
-                dashed
                 data-testid="discover-empty"
                 icon="trophy"
                 title={

@@ -46885,3 +46885,55 @@ msgstr "أكّدتَ حضورك"
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Starts in {0}"
 msgstr "يبدأ بعد {0}"
+
+#. placeholder {0}: live().length - 3
+#: src/interface/tournaments/MatchList.tsx
+msgid "{0, plural, one {# more} other {# more}}"
+msgstr "{0, plural, zero {لا مزيد} one {وواحدة أخرى} two {واثنتان أخريان} few {و# أخرى} many {و# أخرى} other {و# أخرى}}"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted the rules {0}"
+msgstr "تمّت الموافقة على القواعد {0}"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "All"
+msgstr "الكل"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Mine"
+msgstr "مبارياتي"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No match is being played right now"
+msgstr "لا تُلعب أي مباراة الآن"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No matches here"
+msgstr "لا مباريات هنا"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Played"
+msgstr "لُعبت"
+
+#: src/interface/tournaments/Organiser.tsx
+msgctxt "tournament step"
+msgid "Playing"
+msgstr "اللعب"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "Show matches"
+msgstr "عرض المباريات"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Still in"
+msgstr "ما زال في المنافسة"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "To play"
+msgstr "لم تُلعب"

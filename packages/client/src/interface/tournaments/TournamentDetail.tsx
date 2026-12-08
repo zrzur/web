@@ -31,7 +31,8 @@ import { FormatGlyph } from "./FormatGlyph";
 import { GameArt, GameCover, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { upsert, useTournamentData } from "./live";
-import { MatchRow, MatchView } from "./MatchView";
+import { LiveNow, MatchGroups } from "./MatchList";
+import { MatchView } from "./MatchView";
 import { OrganiserTools, Participants, TournamentLog } from "./Organiser";
 import {
   BackLink,
@@ -214,9 +215,15 @@ export function TournamentDetail(props: {
     const id = tournament()?.champion;
     const entry = participants().find((p) => p._id === id);
     if (!entry || tournament()!.team_size > 1) return undefined;
-    return client().users.get(entry.captain)?.avatarURL;
+    return client().users.get(entry.captain)?.avatar?.createFileURL();
   };
   const final = () => finalOf(tournament(), matches(), name);
+  /** A solo entry's picture (a team shows its initials) */
+  const avatarOf = (id: string) => {
+    const entry = participants().find((p) => p._id === id);
+    if (!entry || (tournament()?.team_size ?? 1) > 1) return undefined;
+    return client().users.get(entry.captain)?.avatar?.createFileURL();
+  };
   const [details, setDetails] = createSignal(false);
   // once play has started the server's count leaves out the entries that
   // are out, so the places would read "1 of 4" at the end: count them here
@@ -272,23 +279,6 @@ export function TournamentDetail(props: {
             ? [{ id: "log" as Tab, label: t`Log` }]
             : []),
         ];
-  const sortedMatches = createMemo(() => {
-    const rank = {
-      Disputed: 0,
-      Running: 1,
-      Ready: 2,
-      Pending: 3,
-      Done: 4,
-    } as const;
-    return [...matches()]
-      .filter((m) => m.a || m.b || m.status !== "Done")
-      .sort(
-        (a, b) =>
-          rank[a.status] - rank[b.status] ||
-          a.round - b.round ||
-          a.position - b.position,
-      );
-  });
   const disputed = () =>
     matches().filter((m) => m.status === "Disputed").length;
 
@@ -439,7 +429,9 @@ export function TournamentDetail(props: {
                       <StatIcon>
                         <Icon name="calendar" size={20} />
                       </StatIcon>
-                      <StatHead>{t`Starts`}</StatHead>
+                      <StatHead>
+                        {playing() ? t`Started` : t`Starts`}
+                      </StatHead>
                       <strong>{labels.day(value().starts_at)}</strong>
                       <small>
                         {labels.time(value().starts_at)} · {labels.zone()}
@@ -527,6 +519,13 @@ export function TournamentDetail(props: {
                       </Stat>
                     </Show>
                   </Stats>
+
+                  <LiveNow
+                    tournament={value()}
+                    matches={matches()}
+                    name={name}
+                    onOpen={openMatch}
+                  />
 
                   <MoreDetails>
                     <HeroFacts data-open={details() ? "" : undefined}>
@@ -761,7 +760,7 @@ export function TournamentDetail(props: {
                     </Match>
                     <Match when={tab() === "matches"}>
                       <Show
-                        when={sortedMatches().length}
+                        when={matches().some((m) => m.a && m.b)}
                         fallback={
                           <EmptyState
                             icon="calendar"
@@ -778,18 +777,17 @@ export function TournamentDetail(props: {
                           />
                         }
                       >
-                        <MatchList data-testid="match-list">
-                          <For each={sortedMatches()}>
-                            {(match) => (
-                              <MatchRow
-                                match={match}
-                                name={name}
-                                mine={entry()?._id}
-                                onOpen={openMatch}
-                              />
-                            )}
-                          </For>
-                        </MatchList>
+                        <MatchGroups
+                          tournament={value()}
+                          matches={matches()}
+                          name={name}
+                          mine={entry()?._id}
+                          seedOf={(id) =>
+                            participants().find((p) => p._id === id)?.seed
+                          }
+                          avatarOf={avatarOf}
+                          onOpen={openMatch}
+                        />
                       </Show>
                     </Match>
                     <Match when={tab() === "participants"}>
@@ -824,9 +822,13 @@ export function TournamentDetail(props: {
                         userName={userName}
                         targetName={(id) =>
                           names().get(id) ??
-                          (matches().some((m) => m._id === id)
-                            ? t`a match`
-                            : undefined)
+                          (() => {
+                            // a match by its two sides, as the bracket shows it
+                            const m = matches().find((x) => x._id === id);
+                            return m
+                              ? `${name(m.a)} – ${name(m.b)}`
+                              : undefined;
+                          })()
                         }
                       />
                     </Match>
@@ -1193,10 +1195,6 @@ const Alert = styled("span", {
     background: "var(--z-badge)",
     color: "#FFFFFF",
   },
-});
-
-const MatchList = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "8px" },
 });
 
 const Skeleton = styled("div", {

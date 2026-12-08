@@ -297,6 +297,15 @@ export function useTournamentLabels() {
           tone: "warning",
         };
     }
+    // while it is played an entry not knocked out is still in it
+    if (
+      tournament.status === "Running" &&
+      ["Registered", "CheckedIn"].includes(entry.status)
+    )
+      return {
+        label: t({ message: "Still in", context: "tournament entry" }),
+        tone: "success",
+      };
     // after the finish an entry still in it ended there, without losing
     if (
       tournament.status === "Finished" &&

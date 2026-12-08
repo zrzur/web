@@ -46724,3 +46724,55 @@ msgstr "Du bist eingecheckt"
 #: src/interface/tournaments/TournamentDetail.tsx
 msgid "Starts in {0}"
 msgstr "Beginnt in {0}"
+
+#. placeholder {0}: live().length - 3
+#: src/interface/tournaments/MatchList.tsx
+msgid "{0, plural, one {# more} other {# more}}"
+msgstr "{0, plural, one {# weiteres} other {# weitere}}"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted the rules {0}"
+msgstr "Hat die Regeln {0} akzeptiert"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "All"
+msgstr "Alle"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Mine"
+msgstr "Meine"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No match is being played right now"
+msgstr "Gerade läuft kein Match"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No matches here"
+msgstr "Hier gibt es keine Matches"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Played"
+msgstr "Gespielt"
+
+#: src/interface/tournaments/Organiser.tsx
+msgctxt "tournament step"
+msgid "Playing"
+msgstr "Spielbetrieb"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "Show matches"
+msgstr "Matches anzeigen"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Still in"
+msgstr "Noch dabei"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "To play"
+msgstr "Ausstehend"

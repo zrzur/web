@@ -49,7 +49,9 @@ export function registrationOpen(
   t: Pick<Tournament, "status" | "registration_closes_at">,
   now: number,
 ): boolean {
-  if (t.status !== "Registration") return false;
+  // the server keeps registration open through check-in (an entry made
+  // then still has to check in), until registration_closes_at
+  if (t.status !== "Registration" && t.status !== "CheckIn") return false;
   const closes = stampMs(t.registration_closes_at);
   return Number.isNaN(closes) || now < closes;
 }

@@ -19,6 +19,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { MemberPicker } from "../events/MemberPicker";
 
+import { initialsOf } from "./ChampionTile";
 import { useTournamentLabels } from "./labels";
 import {
   Actions,
@@ -75,6 +76,7 @@ export function OrganiserTools(props: {
   const { t } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
+  const labels = useTournamentLabels();
   const api = () => tournamentApi(client());
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
@@ -126,6 +128,28 @@ export function OrganiserTools(props: {
 
   const steps = () =>
     nextSteps(props.tournament.status, props.tournament.checkin_minutes);
+  /** The life of the tournament as a row of steps, the current one marked */
+  const stages = () => [
+    { status: "Draft", label: t`Draft` },
+    { status: "Registration", label: t`Registration` },
+    ...(props.tournament.checkin_minutes
+      ? [{ status: "CheckIn", label: t`Check-in` }]
+      : []),
+    {
+      status: "Running",
+      label: t({ message: "Playing", context: "tournament step" }),
+    },
+    {
+      status: "Finished",
+      label: t({ message: "Finished", context: "tournament list" }),
+    },
+  ];
+  const stageState = (index: number) => {
+    const now = stages().findIndex((s) => s.status === props.tournament.status);
+    if (props.tournament.status === "Finished") return "done";
+    if (now < 0) return "todo";
+    return index < now ? "done" : index === now ? "now" : "todo";
+  };
   const step = (to: StateStep) =>
     run(() => api().state(props.server.id, props.tournament._id, to));
   const stepLabel = (to: StateStep) =>
@@ -229,12 +253,31 @@ export function OrganiserTools(props: {
             </Button>
           </Show>
         </BoxHead>
-        <Note>
-          <Trans>
-            Each step also happens by itself at its time. Take it now by hand if
-            you need to.
-          </Trans>
-        </Note>
+        <Steps data-testid="tournament-steps">
+          <For each={stages()}>
+            {(stage, index) => (
+              <li data-state={stageState(index())}>
+                <i aria-hidden="true">
+                  <Show
+                    when={stageState(index()) === "done"}
+                    fallback={labels.number(index() + 1)}
+                  >
+                    <Icon name="check" size={14} />
+                  </Show>
+                </i>
+                <span>{stage.label}</span>
+              </li>
+            )}
+          </For>
+        </Steps>
+        <Show when={steps().some((to) => to !== "cancel")}>
+          <Note>
+            <Trans>
+              Each step also happens by itself at its time. Take it now by hand
+              if you need to.
+            </Trans>
+          </Note>
+        </Show>
         <Actions>
           <For each={steps().filter((to) => to !== "cancel")}>
             {(to) => (
@@ -617,6 +660,12 @@ export function Participants(props: {
       ),
   );
 
+  /** A solo entry's picture; a team's logo once it has one */
+  const pictureOf = (entry: Participant) =>
+    props.tournament.team_size > 1
+      ? undefined
+      : client().users.get(entry.captain)?.avatar?.createFileURL();
+
   async function disqualify(entry: Participant) {
     if (!reason().trim() || pending()) return;
     setPending(true);
@@ -701,11 +750,33 @@ export function Participants(props: {
                   data-testid="participant-row"
                   data-mine={entry._id === props.mine ? "" : undefined}
                 >
-                  <Show when={entry.seed}>
-                    <b title={t`Seed`}>{entry.seed}</b>
-                  </Show>
+                  {/* the seed in its own narrow column, empty before seeding */}
+                  <b title={entry.seed ? t`Seed ${entry.seed}` : undefined}>
+                    {entry.seed ?? ""}
+                  </b>
+                  <Pic aria-hidden="true">
+                    <Show
+                      when={pictureOf(entry)}
+                      fallback={<span>{initialsOf(entry.name)}</span>}
+                    >
+                      {(src) => <img src={src()} alt="" />}
+                    </Show>
+                  </Pic>
                   <span>
-                    <strong dir="auto">{entry.name}</strong>
+                    <strong>
+                      <bdi>{entry.name}</bdi>
+                      <Show when={props.canRule && entry.rules_accepted_at}>
+                        {(at) => (
+                          <i
+                            title={t`Accepted the rules ${labels.when(at())}`}
+                            aria-label={t`Accepted the rules ${labels.when(at())}`}
+                            data-testid="rules-accepted"
+                          >
+                            <Icon name="books" size={14} />
+                          </i>
+                        )}
+                      </Show>
+                    </strong>
                     <Show when={props.tournament.team_size > 1}>
                       <Note>
                         {entry.members
@@ -727,6 +798,7 @@ export function Participants(props: {
                       <EntryAnswers
                         tournament={props.tournament}
                         entry={entry}
+                        rules={false}
                       />
                     </Show>
                   </span>
@@ -746,17 +818,18 @@ export function Participants(props: {
                       props.tournament.status !== "Cancelled"
                     }
                   >
-                    <Button
-                      size="xs"
-                      variant="text"
-                      data-danger-outline=""
+                    <Quiet
+                      type="button"
                       data-testid="disqualify-open"
-                      onPress={() =>
+                      aria-expanded={dq() === entry._id}
+                      aria-label={t`Disqualify ${entry.name}`}
+                      title={t`Disqualify`}
+                      onClick={() =>
                         setDq(dq() === entry._id ? undefined : entry._id)
                       }
                     >
-                      <Trans>Disqualify</Trans>
-                    </Button>
+                      <Icon name="prohibit" size={16} />
+                    </Quiet>
                   </Show>
                   <Show when={dq() === entry._id}>
                     <DqForm>
@@ -817,6 +890,8 @@ export function Participants(props: {
 export function EntryAnswers(props: {
   tournament: Tournament;
   entry: Participant;
+  /** The rules line; the list of entries shows it as an icon instead */
+  rules?: boolean;
 }) {
   const { t } = useLingui();
   const labels = useTournamentLabels();
@@ -828,7 +903,12 @@ export function EntryAnswers(props: {
       value: answer.value,
     }));
   return (
-    <Show when={rows().length || props.entry.rules_accepted_at}>
+    <Show
+      when={
+        rows().length ||
+        (props.rules !== false && props.entry.rules_accepted_at)
+      }
+    >
       <Answers data-testid="entry-answers">
         <For each={rows()}>
           {(row) => (
@@ -840,7 +920,7 @@ export function EntryAnswers(props: {
             </div>
           )}
         </For>
-        <Show when={props.entry.rules_accepted_at}>
+        <Show when={props.rules !== false && props.entry.rules_accepted_at}>
           {(at) => (
             <div>
               <dt>{t`Rules`}</dt>
@@ -1081,10 +1161,146 @@ const List = styled("ul", {
     "& > li > b": {
       minWidth: "24px",
       textAlign: "center",
+      fontSize: "12px",
+      fontWeight: 600,
       fontVariantNumeric: "tabular-nums",
-      color: "var(--z-fg-secondary)",
+      color: "var(--z-fg-muted)",
+    },
+    "& > li > span > strong": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      minWidth: 0,
+      fontWeight: 650,
+      "& > bdi": {
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      },
+      "& > i": {
+        display: "inline-grid",
+        color: "var(--z-fg-muted)",
+        "--z-icon-color": "currentColor",
+      },
     },
     "& > li[data-mine]": { background: "var(--z-nav-active)" },
+  },
+});
+
+/** An entry's picture, or its initials */
+const Pic = styled("i", {
+  base: {
+    flex: "none",
+    fontStyle: "normal",
+    display: "grid",
+    placeItems: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: "999px",
+    overflow: "hidden",
+    background: "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "12px",
+    fontWeight: 700,
+    "& img": { width: "100%", height: "100%", objectFit: "cover" },
+  },
+});
+
+/** A quiet icon action at a row's end; the danger colour on hover */
+const Quiet = styled("button", {
+  base: {
+    flex: "none",
+    display: "grid",
+    placeItems: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: "var(--z-radius-sm, 8px)",
+    border: 0,
+    background: "transparent",
+    color: "var(--z-fg-muted)",
+    cursor: "pointer",
+    "--z-icon-color": "currentColor",
+    _hover: {
+      color: "var(--z-danger)",
+      background: "color-mix(in srgb, var(--z-danger) 12%, transparent)",
+    },
+    "&[aria-expanded=true]": {
+      color: "var(--z-danger)",
+      background: "color-mix(in srgb, var(--z-danger) 12%, transparent)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
+/** The steps of a tournament: numbered circles joined by a line */
+const Steps = styled("ol", {
+  base: {
+    display: "flex",
+    margin: "4px 0 0",
+    padding: 0,
+    listStyle: "none",
+    counterReset: "none",
+    "& > li": {
+      position: "relative",
+      flex: 1,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "8px",
+      minWidth: 0,
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+      textAlign: "center",
+    },
+    // the line to the step before
+    "& > li + li::before": {
+      content: '""',
+      position: "absolute",
+      top: "13px",
+      insetInlineEnd: "calc(50% + 18px)",
+      width: "calc(100% - 36px)",
+      height: "2px",
+      borderRadius: "2px",
+      background: "var(--z-border-subtle, var(--z-card-border))",
+    },
+    "& > li[data-state=done] + li::before, & > li[data-state=done] + li[data-state=now]::before":
+      { background: "var(--z-accent)" },
+    "& i": {
+      display: "grid",
+      placeItems: "center",
+      width: "28px",
+      height: "28px",
+      borderRadius: "999px",
+      fontStyle: "normal",
+      fontSize: "12px",
+      fontWeight: 700,
+      border: "2px solid var(--z-border-subtle, var(--z-card-border))",
+      color: "var(--z-fg-muted)",
+      "--z-icon-color": "currentColor",
+    },
+    "& > li[data-state=done]": { color: "var(--z-fg-secondary)" },
+    "& > li[data-state=done] i": {
+      borderColor: "var(--z-accent)",
+      background: "var(--z-accent)",
+      color: "var(--z-on-accent, #fff)",
+    },
+    "& > li[data-state=now]": { color: "var(--z-fg-primary)" },
+    "& > li[data-state=now] i": {
+      borderColor: "var(--z-accent)",
+      color: "var(--z-accent-text, var(--z-accent))",
+      boxShadow:
+        "0 0 0 4px color-mix(in srgb, var(--z-accent) 18%, transparent)",
+    },
+    "& span": {
+      maxWidth: "100%",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
   },
 });
 

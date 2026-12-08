@@ -1,7 +1,9 @@
 import {
+  Match as Case,
   For,
   Index,
   Show,
+  Switch,
   createMemo,
   createSignal,
   onCleanup,
@@ -12,6 +14,8 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { Icon } from "@revolt/ui/icons/Icon";
+
 import {
   type BracketSection,
   TREE_SIZE,
@@ -21,7 +25,7 @@ import {
   stacks,
 } from "./bracketLayout";
 import { useTournamentLabels } from "./labels";
-import { EmptyState, Note } from "./parts";
+import { Chip, EmptyState, LiveBadge, Note } from "./parts";
 import { participantsOf, signed, standings } from "./standings";
 import type { Match, ServerStanding, Tournament } from "./tournamentApi";
 
@@ -107,6 +111,7 @@ type PartProps = Parameters<typeof Bracket>[0] & { section: BracketSection };
 
 /** A knockout part: columns of match cards joined by elbows */
 function Tree(props: PartProps) {
+  const { t } = useLingui();
   const labels = useTournamentLabels();
   const layout = createMemo(() => layoutTree(props.section.rounds));
   const statusOf = createMemo(
@@ -120,6 +125,18 @@ function Tree(props: PartProps) {
       : props.section.part.kind === "Losers"
         ? labels.round({ kind: "round", number: column + 1 })
         : labels.round(roundName(column, columns()));
+  /** A final played longer than the rest says so under its title */
+  const longerFinal = (column: number) => {
+    const final = props.tournament.best_of.final;
+    const last =
+      column === columns() - 1 &&
+      (props.section.part.kind === "GrandFinal" ||
+        (props.section.part.kind === "Winners" &&
+          props.tournament.format === "SingleElimination"));
+    return last && final && final !== props.tournament.best_of.default
+      ? final
+      : undefined;
+  };
 
   // the room the part has decides between the tree and the list of rounds
   let part!: HTMLElement;
@@ -162,7 +179,12 @@ function Tree(props: PartProps) {
             <For each={props.section.rounds}>
               {(round, column) => (
                 <Round>
-                  <h4>{headOf(column())}</h4>
+                  <h4>
+                    {headOf(column())}
+                    <Show when={longerFinal(column())}>
+                      {(n) => <small>{t`Best of ${n()}`}</small>}
+                    </Show>
+                  </h4>
                   <For each={round}>
                     {(match) => (
                       <MatchBox
@@ -205,6 +227,9 @@ function Tree(props: PartProps) {
                   }}
                 >
                   {headOf(column())}
+                  <Show when={longerFinal(column())}>
+                    {(n) => <small>{t`Best of ${n()}`}</small>}
+                  </Show>
                 </RoundHead>
               )}
             </For>
@@ -265,9 +290,11 @@ function MatchBox(props: {
 }) {
   const { t } = useLingui();
   const labels = useTournamentLabels();
+  // a bye is no match: no score, the one side goes on
+  const bye = () => props.match.result?.decided === "Bye";
   const side = (slot: "a" | "b") => {
     const id = props.match[slot];
-    const result = props.match.result;
+    const result = bye() ? undefined : props.match.result;
     return {
       id,
       name: id
@@ -292,6 +319,7 @@ function MatchBox(props: {
       style={props.style}
       data-flow={props.flow ? "" : undefined}
       data-status={props.match.status}
+      data-bye={bye() ? "" : undefined}
       data-testid="bracket-match"
       aria-label={t`${side("a").name} against ${side("b").name}: ${labels.matchStatus(props.match.status)}`}
       onClick={(event) => {
@@ -300,6 +328,24 @@ function MatchBox(props: {
         props.onOpen(props.match);
       }}
     >
+      {/* what is happening now, on the card's top edge */}
+      <Switch>
+        <Case when={props.match.status === "Running"}>
+          <Flag>
+            <LiveBadge data-size="sm" data-testid="bracket-live">
+              {t({ message: "Live", context: "tournament status" })}
+            </LiveBadge>
+          </Flag>
+        </Case>
+        <Case when={props.match.status === "Disputed"}>
+          <Flag>
+            <Chip data-tone="warning" data-size="sm">
+              <Icon name="warning" size={12} />
+              {labels.matchStatus("Disputed")}
+            </Chip>
+          </Flag>
+        </Case>
+      </Switch>
       <For each={["a", "b"] as const}>
         {(slot) => (
           <SideRow
@@ -564,6 +610,13 @@ const RoundHead = styled("span", {
     whiteSpace: "nowrap",
     overflow: "hidden",
     textOverflow: "ellipsis",
+    "& > small": {
+      marginInlineStart: "6px",
+      fontSize: "12px",
+      fontWeight: 500,
+      color: "var(--z-fg-muted)",
+      "&::before": { content: '"· "' },
+    },
   },
 });
 
@@ -614,7 +667,9 @@ const Box = styled("a", {
     boxShadow: "var(--z-card-lift)",
     color: "inherit",
     textDecoration: "none",
-    overflow: "hidden",
+    // not clipped: the state's flag sits on the top edge; the rows round
+    // their own corners instead
+    overflow: "visible",
     transition: "border-color 120ms ease, transform 120ms ease",
     _motionReduce: { transition: "none" },
     _hover: {
@@ -636,8 +691,44 @@ const Box = styled("a", {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",
     },
-    "&[data-status=Ready], &[data-status=Running]": {
-      borderColor: "var(--z-accent)",
+    "&[data-status=Ready]": { borderColor: "var(--z-accent)" },
+    // played now: the live colour, as the flag on it
+    "&[data-status=Running]": {
+      borderColor: "color-mix(in srgb, var(--z-live-badge) 85%, transparent)",
+    },
+    // a bye is quieter than a match
+    "&[data-bye]": {
+      boxShadow: "none",
+      background: "transparent",
+      borderStyle: "dashed",
+    },
+  },
+});
+
+/** The state of a match on its card's top edge */
+const Flag = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: 1,
+    top: "-9px",
+    insetInlineEnd: "10px",
+    display: "flex",
+    alignItems: "flex-start",
+    pointerEvents: "none",
+    // a ring of the page's colour lifts it off the card's edge
+    "& > span": {
+      boxShadow: "0 0 0 2px var(--z-bg-chat, var(--z-bg-app))",
+    },
+    // the warning chip: solid, so the edge line does not run through it
+    "& > [data-tone=warning]": {
+      minHeight: "18px",
+      paddingInline: "5px 7px",
+      gap: "4px",
+      fontSize: "11px",
+      lineHeight: "14px",
+      borderRadius: "4px",
+      background:
+        "color-mix(in srgb, var(--z-warning) 20%, var(--z-bg-raised))",
     },
   },
 });
@@ -651,6 +742,13 @@ const SideRow = styled("span", {
     fontSize: "13px",
     color: "var(--z-fg-secondary)",
     "& + &": { borderTop: "1px solid var(--z-border-subtle)" },
+    // the card no longer clips: the end cells round their own corners
+    "&:first-of-type > b": {
+      borderStartEndRadius: "calc(var(--z-shape-inner, 12px) - 1px)",
+    },
+    "&:last-of-type > b": {
+      borderEndEndRadius: "calc(var(--z-shape-inner, 12px) - 1px)",
+    },
     "& > small": {
       alignSelf: "center",
       marginInlineStart: "10px",

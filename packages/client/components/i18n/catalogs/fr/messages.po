@@ -45046,3 +45046,55 @@ msgstr "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus t
 #: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
 #~ msgid "Zrzur's own look: calm dark panels in one slate family, pink for Plus and teal for anything live."
 #~ msgstr ""
+
+#. placeholder {0}: live().length - 3
+#: src/interface/tournaments/MatchList.tsx
+msgid "{0, plural, one {# more} other {# more}}"
+msgstr "{0, plural, one {# de plus} other {# de plus}}"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted the rules {0}"
+msgstr "A accepté le règlement {0}"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "All"
+msgstr "Tous"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Mine"
+msgstr "Les miens"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No match is being played right now"
+msgstr "Aucun match en cours"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No matches here"
+msgstr "Aucun match ici"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Played"
+msgstr "Joués"
+
+#: src/interface/tournaments/Organiser.tsx
+msgctxt "tournament step"
+msgid "Playing"
+msgstr "En jeu"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "Show matches"
+msgstr "Afficher les matchs"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Still in"
+msgstr "Toujours en lice"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "To play"
+msgstr "À jouer"

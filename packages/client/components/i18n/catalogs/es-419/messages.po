@@ -25540,3 +25540,55 @@ msgstr ""
 #: components/auth/src/flows/Form.tsx
 msgid "Your invite code"
 msgstr ""
+
+#. placeholder {0}: live().length - 3
+#: src/interface/tournaments/MatchList.tsx
+msgid "{0, plural, one {# more} other {# more}}"
+msgstr ""
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted the rules {0}"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "All"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Mine"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No match is being played right now"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No matches here"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Played"
+msgstr ""
+
+#: src/interface/tournaments/Organiser.tsx
+msgctxt "tournament step"
+msgid "Playing"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "Show matches"
+msgstr ""
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Still in"
+msgstr ""
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "To play"
+msgstr ""

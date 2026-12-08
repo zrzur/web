@@ -27,11 +27,11 @@ import {
   Box,
   BoxHead,
   Chip,
-  ToneIcon,
   ControlRow,
   Field,
   Note,
   Problem,
+  ToneIcon,
   TournamentError,
 } from "./parts";
 import {
@@ -274,7 +274,9 @@ export function MatchView(props: {
               when={p && props.tournament.team_size > 1}
               fallback={
                 <Show when={p}>
-                  <small>@{client().users.get(p!.captain)?.username ?? ""}</small>
+                  <small>
+                    @{client().users.get(p!.captain)?.username ?? ""}
+                  </small>
                 </Show>
               }
             >
@@ -894,49 +896,6 @@ export function MatchView(props: {
   );
 }
 
-/** One match in a list: both sides, score, status */
-export function MatchRow(props: {
-  match: Match;
-  name: (participant?: string | null) => string;
-  mine?: string;
-  onOpen: (match: Match) => void;
-}) {
-  const { t } = useLingui();
-  const labels = useTournamentLabels();
-  const result = () => props.match.result;
-  return (
-    <Row
-      type="button"
-      data-status={props.match.status}
-      data-mine={
-        props.mine &&
-        (props.match.a === props.mine || props.match.b === props.mine)
-          ? ""
-          : undefined
-      }
-      data-testid="match-row"
-      onClick={() => props.onOpen(props.match)}
-    >
-      <small>
-        {labels.part(bracketOf(props.match.bracket))} ·{" "}
-        {t`Round ${props.match.round}`}
-      </small>
-      <span dir="auto">{props.name(props.match.a)}</span>
-      <b>
-        {result()
-          ? `${result()!.score_a}–${result()!.score_b}`
-          : t({ message: "vs", context: "tournament match" })}
-      </b>
-      <span dir="auto">{props.name(props.match.b)}</span>
-      <Chip
-        data-tone={props.match.status === "Disputed" ? "warning" : undefined}
-      >
-        {labels.matchStatus(props.match.status)}
-      </Chip>
-    </Row>
-  );
-}
-
 /**
  * Score entry laid out like a scoreboard: each side's name over its
  * stepper, a colon between them. Side A comes first in reading order, so
@@ -1216,51 +1175,6 @@ const Files = styled("ul", {
       height: "28px",
       borderRadius: "6px",
       _hover: { background: "var(--z-nav-hover)" },
-    },
-  },
-});
-
-const Row = styled("button", {
-  base: {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr) auto",
-    gridTemplateRows: "auto auto",
-    alignItems: "center",
-    gap: "4px 12px",
-    width: "100%",
-    padding: "10px 12px",
-    border: "var(--z-box-border)",
-    borderRadius: "var(--z-radius-sm, 8px)",
-    background: "var(--z-box-bg)",
-    color: "var(--z-fg-primary)",
-    font: "inherit",
-    fontSize: "14px",
-    textAlign: "start",
-    cursor: "pointer",
-    "& small": {
-      gridColumn: "1 / -1",
-      fontSize: "12px",
-      color: "var(--z-fg-muted)",
-    },
-    "& span": {
-      minWidth: 0,
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    },
-    "& span:nth-of-type(1)": { textAlign: "end" },
-    "& b": { fontVariantNumeric: "tabular-nums" },
-    _hover: { background: "var(--z-card-bg-hover)" },
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      outlineOffset: "2px",
-    },
-    "&[data-mine]": { boxShadow: "inset 3px 0 0 var(--z-accent)" },
-    _rtl: { "&[data-mine]": { boxShadow: "inset -3px 0 0 var(--z-accent)" } },
-    // a disputed match keeps the box's own border; a thin bar of the
-    // warning colour on its start edge marks it (owner, 2026-12-07: whole
-    // yellow outlines read as alarms)
-    "&[data-status=Disputed]": {
     },
   },
 });

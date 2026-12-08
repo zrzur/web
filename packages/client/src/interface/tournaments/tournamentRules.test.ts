@@ -82,6 +82,9 @@ describe("lists and windows", () => {
     expect(registrationOpen(t, NOW.getTime())).toBe(true);
     expect(registrationOpen(t, NOW.getTime() + 2 * 3600_000)).toBe(false);
     expect(registrationOpen({ ...t, status: "CheckIn" }, NOW.getTime())).toBe(
+      true,
+    );
+    expect(registrationOpen({ ...t, status: "Running" }, NOW.getTime())).toBe(
       false,
     );
   });
@@ -644,7 +647,9 @@ describe("review fixes", () => {
     const now = Date.parse("2026-12-07T10:00:00Z");
     const team = { members: ["a"], invited: ["b", "c"] };
     expect(canInvite(t, team, now)).toBe(true);
-    expect(canInvite({ ...t, status: "CheckIn" }, team, now)).toBe(false);
+    // the server takes entries and invitations through check-in
+    expect(canInvite({ ...t, status: "CheckIn" }, team, now)).toBe(true);
+    expect(canInvite({ ...t, status: "Running" }, team, now)).toBe(false);
     expect(canInvite(t, { members: ["a", "b"], invited: [] }, now)).toBe(false);
     expect(
       canInvite(t, { members: ["a"], invited: Array(10).fill("x") }, now),
