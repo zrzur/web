@@ -45416,3 +45416,129 @@ msgstr "工单已重新打开"
 #: components/app/interface/channels/text/interactions/MessageComponents.tsx
 msgid "Ticket taken"
 msgstr "工单已被接手"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team crest"
+msgstr "战队徽章"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Use a crest instead"
+msgstr "改用徽章"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shape"
+msgstr "形状"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Symbol"
+msgstr "图案"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Home server"
+msgstr "所属服务器"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose a server"
+msgstr "选择服务器"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Where the team lives: its members meet, play and enter that server's tournaments there."
+msgstr "战队的家：成员在这里相聚、游戏，并参加该服务器的锦标赛。"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose the server your team belongs to."
+msgstr "选择你的战队所属的服务器。"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Shield"
+msgstr "盾牌"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Round"
+msgstr "圆形"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Hexagon"
+msgstr "六边形"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Diamond"
+msgstr "菱形"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Badge"
+msgstr "徽标"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Pennant"
+msgstr "锦旗"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Raspberry"
+msgstr "覆盆子红"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Ember"
+msgstr "余烬橙"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold"
+msgstr "金色"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Lime"
+msgstr "青柠绿"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Emerald"
+msgstr "翡翠绿"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Teal"
+msgstr "水鸭绿"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Sky"
+msgstr "天蓝"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Cobalt"
+msgstr "钴蓝"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Violet"
+msgstr "紫罗兰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Rose"
+msgstr "玫瑰粉"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Slate"
+msgstr "石板灰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Night"
+msgstr "夜色"
+
+#: src/interface/tournaments/EntryStamp.tsx
+msgid "You're in"
+msgstr "你已报名"

@@ -28,6 +28,17 @@ export default defineConfig({
   theme: {
     extend: {
       keyframes: {
+        // a rubber stamp pressed onto a card: in from large, settles tilted
+        zStamp: {
+          "0%": {
+            opacity: 0,
+            transform: "rotate(var(--stamp-turn)) scale(1.7)",
+          },
+          "100%": {
+            opacity: 1,
+            transform: "rotate(var(--stamp-turn)) scale(var(--stamp-size, 1))",
+          },
+        },
         zThinking: {
           "0%, 80%, 100%": { opacity: 0.3, transform: "scale(0.8)" },
           "40%": { opacity: 1, transform: "scale(1)" },

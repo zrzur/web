@@ -47255,3 +47255,129 @@ msgstr "أُعيد فتح التذكرة"
 #: components/app/interface/channels/text/interactions/MessageComponents.tsx
 msgid "Ticket taken"
 msgstr "استُلمت التذكرة"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team crest"
+msgstr "شعار الفريق"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Use a crest instead"
+msgstr "استخدم شعارًا جاهزًا بدلًا منها"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shape"
+msgstr "الشكل"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Symbol"
+msgstr "الرمز"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Home server"
+msgstr "سيرفر الفريق"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose a server"
+msgstr "اختر سيرفرًا"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Where the team lives: its members meet, play and enter that server's tournaments there."
+msgstr "بيت الفريق: فيه يلتقي أعضاؤه ويلعبون ويشاركون في بطولات هذا السيرفر."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose the server your team belongs to."
+msgstr "اختر السيرفر الذي ينتمي إليه فريقك."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Shield"
+msgstr "درع"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Round"
+msgstr "دائري"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Hexagon"
+msgstr "سداسي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Diamond"
+msgstr "معيّن"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Badge"
+msgstr "وسام"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Pennant"
+msgstr "راية"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Raspberry"
+msgstr "توتي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Ember"
+msgstr "جمري"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold"
+msgstr "ذهبي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Lime"
+msgstr "ليموني"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Emerald"
+msgstr "زمردي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Teal"
+msgstr "فيروزي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Sky"
+msgstr "سماوي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Cobalt"
+msgstr "كوبالتي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Violet"
+msgstr "بنفسجي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Rose"
+msgstr "وردي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Slate"
+msgstr "رمادي"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Night"
+msgstr "ليلي"
+
+#: src/interface/tournaments/EntryStamp.tsx
+msgid "You're in"
+msgstr "أنت مشارك"

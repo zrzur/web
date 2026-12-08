@@ -47095,3 +47095,129 @@ msgstr "Ticket reopened"
 #: components/app/interface/channels/text/interactions/MessageComponents.tsx
 msgid "Ticket taken"
 msgstr "Ticket taken"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Team crest"
+msgstr "Team crest"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Use a crest instead"
+msgstr "Use a crest instead"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Shape"
+msgstr "Shape"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Symbol"
+msgstr "Symbol"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Home server"
+msgstr "Home server"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose a server"
+msgstr "Choose a server"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Where the team lives: its members meet, play and enter that server's tournaments there."
+msgstr "Where the team lives: its members meet, play and enter that server's tournaments there."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Choose the server your team belongs to."
+msgstr "Choose the server your team belongs to."
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Shield"
+msgstr "Shield"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Round"
+msgstr "Round"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Hexagon"
+msgstr "Hexagon"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Diamond"
+msgstr "Diamond"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Badge"
+msgstr "Badge"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest shape"
+msgid "Pennant"
+msgstr "Pennant"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Raspberry"
+msgstr "Raspberry"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Ember"
+msgstr "Ember"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Gold"
+msgstr "Gold"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Lime"
+msgstr "Lime"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Emerald"
+msgstr "Emerald"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Teal"
+msgstr "Teal"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Sky"
+msgstr "Sky"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Cobalt"
+msgstr "Cobalt"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Violet"
+msgstr "Violet"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Rose"
+msgstr "Rose"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Slate"
+msgstr "Slate"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest colour"
+msgid "Night"
+msgstr "Night"
+
+#: src/interface/tournaments/EntryStamp.tsx
+msgid "You're in"
+msgstr "You're in"

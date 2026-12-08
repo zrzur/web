@@ -27,6 +27,7 @@ import { currentMatchOf } from "./bracketLayout";
 import { ChampionTile, finalOf } from "./ChampionTile";
 import { CommentaryBadge } from "./Commentary";
 import { EntryAction, EntryPanel } from "./EntryPanel";
+import { EntryStamp } from "./EntryStamp";
 import { FormatGlyph } from "./FormatGlyph";
 import { GameArt, GameCover, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
@@ -405,6 +406,7 @@ export function TournamentDetail(props: {
                   <HeroBody>
                     <HeroArt>
                       <GameArt tournament={value()} size={84} radius="16px" />
+                      <EntryStamp tournament={value()} entry={entry()} />
                     </HeroArt>
                     <HeroText>
                       <HeroTop>
@@ -887,6 +889,7 @@ const HeroBody = styled("div", {
 /** The game's mark; over a cover it gets a ring of the card's colour */
 const HeroArt = styled("div", {
   base: {
+    position: "relative",
     flex: "none",
     display: "flex",
     // the mark stands on the band's lower edge, ringed in the box colour
