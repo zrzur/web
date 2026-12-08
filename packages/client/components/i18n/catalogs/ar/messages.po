@@ -46937,3 +46937,32 @@ msgstr "ما زال في المنافسة"
 msgctxt "tournament matches"
 msgid "To play"
 msgstr "لم تُلعب"
+
+#. placeholder {0}: labels.number(state().played)
+#. placeholder {1}: labels.number(state().total)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} matches played"
+msgstr "لُعبت {0} من {1} مباراة"
+
+#: src/interface/tournaments/parts.tsx
+msgctxt "tournament status"
+msgid "In progress"
+msgstr "جارية"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match {number}"
+msgstr "المباراة {number}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {high}–{low}"
+msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {high}–{low}"
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/MatchView.tsx
+msgid "Settled by <0>{0}</0>, {1}"
+msgstr "حسمها <0>{0}</0>، {1}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports differed"
+msgstr "اختلف البلاغان"

@@ -1,4 +1,11 @@
-import { For, Show, createEffect, createSignal, on } from "solid-js";
+import {
+  For,
+  Show,
+  createEffect,
+  createResource,
+  createSignal,
+  on,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -22,6 +29,7 @@ import { CommentaryBadge } from "./Commentary";
 import { GameArt } from "./GameArt";
 import { useTournamentLabels } from "./labels";
 import { SchedulePanel, VetoPanel } from "./MatchExtras";
+import { matchTitle } from "./MatchList";
 import {
   Actions,
   Box,
@@ -29,12 +37,14 @@ import {
   Chip,
   ControlRow,
   Field,
+  LiveBadge,
   Note,
   Problem,
   ToneIcon,
   TournamentError,
 } from "./parts";
 import {
+  type LogEntry,
   type Match,
   type MatchReport,
   type MatchSlot,
@@ -247,10 +257,52 @@ export function MatchView(props: {
       ? `/server/${props.server.id}/channel/${id}`
       : undefined;
 
-  /** A person's picture (their own, else the default one) */
+  /** A person's own picture; none gives their initials */
   const pictureOf = (id: string) => {
-    const user = client().users.get(id);
-    return user?.animatedAvatarURL ?? user?.avatarURL;
+    props.userName(id); // asks the server for people not known yet
+    return client().users.get(id)?.avatar?.createFileURL();
+  };
+
+  /** "Quarter-final · Match 3": the round, and which of its matches */
+  const title = () => {
+    const round = matchTitle(
+      labels,
+      props.tournament,
+      props.matches ?? [props.match],
+      props.match,
+    );
+    const siblings = (props.matches ?? []).filter(
+      (m) =>
+        m.round === props.match.round &&
+        bracketOf(m.bracket).kind === bracketOf(props.match.bracket).kind &&
+        bracketOf(m.bracket).index === bracketOf(props.match.bracket).index,
+    ).length;
+    const number = props.match.position + 1;
+    return siblings > 1 ? `${round} · ${t`Match ${number}`}` : round;
+  };
+
+  /** The referee's decision as the log keeps it (who and why) */
+  const [settled] = createResource(
+    () =>
+      (props.referee || props.organiser) &&
+      props.match.result?.decided === "Referee"
+        ? props.match._id
+        : undefined,
+    async (id) =>
+      (
+        await api()
+          .log(props.server.id, props.tournament._id)
+          .catch(() => [] as LogEntry[])
+      )
+        .filter((item) => item.action === "Resolve" && item.target === id)
+        .at(-1),
+  );
+
+  /** Both sides reported, and not the same score */
+  const reportsDiffer = () => {
+    const a = report("a");
+    const b = report("b");
+    return !!a && !!b && (a.score_a !== b.score_a || a.score_b !== b.score_b);
   };
 
   const side = (slot: MatchSlot) => {
@@ -273,10 +325,8 @@ export function MatchView(props: {
             <Show
               when={p && props.tournament.team_size > 1}
               fallback={
-                <Show when={p}>
-                  <small>
-                    @{client().users.get(p!.captain)?.username ?? ""}
-                  </small>
+                <Show when={p && client().users.get(p.captain)?.username}>
+                  {(username) => <small>@{username()}</small>}
                 </Show>
               }
             >
@@ -335,56 +385,81 @@ export function MatchView(props: {
     );
   };
 
-  const reportLine = (slot: MatchSlot, value: MatchReport) => (
-    <ReportRow data-testid={`report-${slot}`}>
-      <strong dir="auto">{participant(slot)?.name ?? "?"}</strong>
-      <span>{t`reported ${value.score_a}–${value.score_b}`}</span>
-      <Note>
-        {props.userName(value.by)} · {labels.when(value.at)}
-      </Note>
-      <Show when={value.evidence.length}>
-        <Shots>
-          <For each={value.evidence}>
-            {(file, index) => (
-              <a
-                href={fileUrl(instance.mediaUrl, file)}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t`Screenshot ${index() + 1}`}
-              >
-                <img
-                  src={fileUrl(instance.mediaUrl, file)}
-                  alt={t`Screenshot ${index() + 1}`}
-                  loading="lazy"
-                />
-              </a>
-            )}
-          </For>
-        </Shots>
-      </Show>
-    </ReportRow>
-  );
+  /** A report says who won and by how much, never a bare "0–1" */
+  const reportLine = (slot: MatchSlot, value: MatchReport) => {
+    const winner = value.score_a > value.score_b ? "a" : "b";
+    const high = Math.max(value.score_a, value.score_b);
+    const low = Math.min(value.score_a, value.score_b);
+    return (
+      <ReportRow data-testid={`report-${slot}`}>
+        <strong dir="auto">{participant(slot)?.name ?? "?"}</strong>
+        {/* a function child: the names may arrive after the report */}
+        <span>
+          {(() => {
+            const winnerName = sideName(winner);
+            return (
+              <Trans>
+                says <bdi>{winnerName}</bdi> won {high}–{low}
+              </Trans>
+            );
+          })()}
+        </span>
+        <Note>
+          <Show when={props.tournament.team_size > 1}>
+            {props.userName(value.by)} ·{" "}
+          </Show>
+          {labels.when(value.at)}
+        </Note>
+        <Show when={value.evidence.length}>
+          <Shots>
+            <For each={value.evidence}>
+              {(file, index) => (
+                <a
+                  href={fileUrl(instance.mediaUrl, file)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t`Screenshot ${index() + 1}`}
+                >
+                  <img
+                    src={fileUrl(instance.mediaUrl, file)}
+                    alt={t`Screenshot ${index() + 1}`}
+                    loading="lazy"
+                  />
+                </a>
+              )}
+            </For>
+          </Shots>
+        </Show>
+      </ReportRow>
+    );
+  };
 
   return (
     <Stack data-testid="match-view">
       <Box>
         <BoxHead>
           <GameArt tournament={props.tournament} size={36} radius="8px" />
-          <h2>
-            {labels.part(bracketOf(props.match.bracket))} ·{" "}
-            {t`Round ${props.match.round}`}
-          </h2>
-          <Chip
-            data-testid="match-status"
-            data-tone={
-              props.match.status === "Disputed" ? "warning" : undefined
+          <h2 data-testid="match-title">{title()}</h2>
+          <Show
+            when={props.match.status !== "Running"}
+            fallback={
+              <LiveBadge data-testid="match-status">
+                {t({ message: "Live", context: "tournament status" })}
+              </LiveBadge>
             }
           >
-            <ToneIcon
-              tone={props.match.status === "Disputed" ? "warning" : undefined}
-            />
-            {labels.matchStatus(props.match.status)}
-          </Chip>
+            <Chip
+              data-testid="match-status"
+              data-tone={
+                props.match.status === "Disputed" ? "warning" : undefined
+              }
+            >
+              <ToneIcon
+                tone={props.match.status === "Disputed" ? "warning" : undefined}
+              />
+              {labels.matchStatus(props.match.status)}
+            </Chip>
+          </Show>
           <Chip>{t`Best of ${props.match.best_of}`}</Chip>
         </BoxHead>
         <CommentaryBadge
@@ -404,6 +479,26 @@ export function MatchView(props: {
               {t`${props.name(result().winner)} won ${Math.max(result().score_a, result().score_b)}–${Math.min(result().score_a, result().score_b)}.`}{" "}
               {labels.decided(result().decided)}
             </Note>
+          )}
+        </Show>
+        <Show when={settled()}>
+          {(item) => (
+            <Settled data-testid="match-settled">
+              <Icon name="gavel" size={16} />
+              <div>
+                <span>
+                  <Trans>
+                    Settled by <bdi>{props.userName(item().actor)}</bdi>,{" "}
+                    {labels.when(item().at)}
+                  </Trans>
+                </span>
+                <Show when={item().reason}>
+                  <q>
+                    <bdi>{item().reason}</bdi>
+                  </q>
+                </Show>
+              </div>
+            </Settled>
           )}
         </Show>
         <Show when={isFinal() && props.tournament.status === "Finished"}>
@@ -580,26 +675,37 @@ export function MatchView(props: {
 
       {/* dispute */}
       <Show when={props.match.status === "Disputed"}>
-        <Problem role="status" data-testid="match-disputed">
-          <strong>
-            <Trans>
-              The reports don't match. A referee looks at both and decides.
-            </Trans>
-          </strong>
-          <Show when={!report("a") && !report("b")}>
-            <span>
-              <Trans>Neither side showed up in time.</Trans>
-            </span>
-          </Show>
-        </Problem>
+        <DisputeNote role="status" data-testid="match-disputed">
+          <Icon name="warning" size={20} />
+          <div>
+            <strong>
+              <Trans>
+                The reports don't match. A referee looks at both and decides.
+              </Trans>
+            </strong>
+            <Show when={!report("a") && !report("b")}>
+              <span>
+                <Trans>Neither side showed up in time.</Trans>
+              </span>
+            </Show>
+          </div>
+        </DisputeNote>
       </Show>
 
       {/* reports */}
       <Show when={report("a") || report("b")}>
         <Box>
-          <h2>
-            <Trans>Reports</Trans>
-          </h2>
+          <BoxHead>
+            <h2>
+              <Trans>Reports</Trans>
+            </h2>
+            <Show when={reportsDiffer()}>
+              <Chip data-tone="warning" data-testid="reports-differ">
+                <ToneIcon tone="warning" />
+                {t`The reports differed`}
+              </Chip>
+            </Show>
+          </BoxHead>
           <Show when={report("a")}>{(value) => reportLine("a", value())}</Show>
           <Show when={report("b")}>{(value) => reportLine("b", value())}</Show>
           <Show
@@ -1097,6 +1203,49 @@ const Versus = styled("span", {
     fontWeight: 650,
     color: "var(--z-fg-muted)",
     _phone: { justifySelf: "center" },
+  },
+});
+
+/** A dispute waiting for a referee: the warning tone, its icon first */
+const DisputeNote = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+    padding: "12px 16px",
+    borderRadius: "var(--z-box-radius)",
+    border: "1px solid color-mix(in srgb, var(--z-warning) 45%, transparent)",
+    background: "color-mix(in srgb, var(--z-warning) 9%, var(--z-box-solid))",
+    fontSize: "14px",
+    lineHeight: "20px",
+    "--z-icon-color": "var(--z-warning)",
+    "& > svg": { flex: "none" },
+    "& > div": { display: "flex", flexDirection: "column", gap: "2px" },
+    "& span": { fontSize: "13px", color: "var(--z-fg-secondary)" },
+  },
+});
+
+/** The referee's decision: who, when, and the reason in their words */
+const Settled = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "10px",
+    padding: "10px 12px",
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-border-subtle, var(--z-card-border))",
+    background: "color-mix(in srgb, var(--z-fg-primary) 2.5%, transparent)",
+    fontSize: "13px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "& > svg": { flex: "none", marginTop: "2px" },
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      minWidth: 0,
+    },
+    "& q": { color: "var(--z-fg-primary)", overflowWrap: "anywhere" },
   },
 });
 

@@ -40,6 +40,31 @@ const isBye = (m: Match) =>
  * line, both sides with their picture and seed, the score in the middle and
  * its state at the end; filters for what is live, still to play and done.
  */
+/**
+ * A match's round as people say it: "Quarter-final", "Final", or the part
+ * and its round number in other formats
+ */
+export function matchTitle(
+  labels: ReturnType<typeof useTournamentLabels>,
+  tournament: Tournament,
+  matches: Match[],
+  m: Match,
+) {
+  const part = bracketOf(m.bracket);
+  if (part.kind === "GrandFinal") return labels.part(part);
+  if (part.kind === "Winners" && tournament.format === "SingleElimination") {
+    const last = Math.max(
+      m.round,
+      ...matches
+        .filter((x) => bracketOf(x.bracket).kind === "Winners")
+        .map((x) => x.round),
+    );
+    return labels.round(roundName(m.round - 1, last));
+  }
+  const round = labels.round({ kind: "round", number: m.round });
+  return part.kind === "League" ? round : `${labels.part(part)} · ${round}`;
+}
+
 export function MatchGroups(props: {
   tournament: Tournament;
   matches: Match[];
@@ -64,16 +89,6 @@ export function MatchGroups(props: {
       (m.a === props.mine || m.b === props.mine));
   const count = (f: Filter) => playable().filter((m) => test(m, f)).length;
 
-  /** The last round of each part, for the names of the rounds */
-  const lastRound = createMemo(() => {
-    const last = new Map<string, number>();
-    for (const m of props.matches) {
-      const key = bracketOf(m.bracket).kind;
-      last.set(key, Math.max(last.get(key) ?? 0, m.round));
-    }
-    return last;
-  });
-
   const groups = createMemo(() => {
     const byKey = new Map<string, Match[]>();
     for (const m of playable()) {
@@ -90,19 +105,8 @@ export function MatchGroups(props: {
       }));
   });
 
-  const title = (m: Match) => {
-    const part = bracketOf(m.bracket);
-    if (part.kind === "GrandFinal") return labels.part(part);
-    if (
-      part.kind === "Winners" &&
-      props.tournament.format === "SingleElimination"
-    )
-      return labels.round(
-        roundName(m.round - 1, lastRound().get("Winners") ?? m.round),
-      );
-    const round = labels.round({ kind: "round", number: m.round });
-    return part.kind === "League" ? round : `${labels.part(part)} · ${round}`;
-  };
+  const title = (m: Match) =>
+    matchTitle(labels, props.tournament, props.matches, m);
 
   const filters = (): [Filter, string][] => [
     ["all", t({ message: "All", context: "tournament matches" })],
@@ -565,24 +569,8 @@ export function LiveNow(props: {
       .filter((m) => m.status === "Running")
       .sort((x, y) => y.round - x.round || x.position - y.position),
   );
-  const last = createMemo(() =>
-    Math.max(
-      1,
-      ...props.matches
-        .filter((m) => bracketOf(m.bracket).kind === "Winners")
-        .map((m) => m.round),
-    ),
-  );
-  const title = (m: Match) => {
-    const part = bracketOf(m.bracket);
-    if (
-      part.kind === "Winners" &&
-      props.tournament.format === "SingleElimination"
-    )
-      return labels.round(roundName(m.round - 1, last()));
-    if (part.kind === "GrandFinal") return labels.part(part);
-    return labels.round({ kind: "round", number: m.round });
-  };
+  const title = (m: Match) =>
+    matchTitle(labels, props.tournament, props.matches, m);
   return (
     <Show when={live().length}>
       <Strip data-testid="live-now">

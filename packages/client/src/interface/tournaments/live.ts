@@ -547,3 +547,66 @@ export function useServerTournaments(
     },
   };
 }
+
+/** How a running tournament's play stands: matches in play and played */
+export type PlayState = { live: number; played: number; total: number };
+
+/**
+ * The matches of a server's running tournaments, asked once a minute while
+ * one runs (never for a server with none running): LIVE only while a match
+ * is in play (owner, 2026-12-08). Byes are not matches.
+ */
+export function useLiveMatches(
+  client: Accessor<Client>,
+  serverId: Accessor<string | undefined>,
+  tournaments: Accessor<Tournament[]>,
+) {
+  const [state, setState] = createSignal<Map<string, PlayState>>(new Map());
+  const running = () =>
+    tournaments()
+      .filter((item) => item.status === "Running")
+      .map((item) => item._id)
+      .sort()
+      .join(",");
+  createEffect(
+    on([running, serverId], ([ids, server]) => {
+      if (!ids || !server) {
+        setState(new Map());
+        return;
+      }
+      let stop = false;
+      const check = async () => {
+        const next = new Map<string, PlayState>();
+        await Promise.all(
+          ids.split(",").map(async (id) => {
+            try {
+              const { matches } = await tournamentApi(client()).matches(
+                server,
+                id,
+              );
+              // a bye is "Done" with one side: not a match
+              const real = matches.filter(
+                (m) => !(m.status === "Done" && (!m.a || !m.b)),
+              );
+              next.set(id, {
+                live: real.filter((m) => m.status === "Running").length,
+                played: real.filter((m) => m.status === "Done").length,
+                total: real.length,
+              });
+            } catch {
+              // unknown: the tournament shows no play state
+            }
+          }),
+        );
+        if (!stop) setState(next);
+      };
+      void check();
+      const timer = setInterval(() => void check(), 60_000);
+      onCleanup(() => {
+        stop = true;
+        clearInterval(timer);
+      });
+    }),
+  );
+  return state;
+}

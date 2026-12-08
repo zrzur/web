@@ -46776,3 +46776,32 @@ msgstr "Noch dabei"
 msgctxt "tournament matches"
 msgid "To play"
 msgstr "Ausstehend"
+
+#. placeholder {0}: labels.number(state().played)
+#. placeholder {1}: labels.number(state().total)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} matches played"
+msgstr "{0} von {1} Matches gespielt"
+
+#: src/interface/tournaments/parts.tsx
+msgctxt "tournament status"
+msgid "In progress"
+msgstr "Läuft"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match {number}"
+msgstr "Match {number}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {high}–{low}"
+msgstr "meldet: <0>{winnerName}</0> hat {high}–{low} gewonnen"
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/MatchView.tsx
+msgid "Settled by <0>{0}</0>, {1}"
+msgstr "Entschieden von <0>{0}</0>, {1}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports differed"
+msgstr "Die Meldungen wichen ab"

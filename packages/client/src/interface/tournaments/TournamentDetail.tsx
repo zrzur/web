@@ -413,6 +413,9 @@ export function TournamentDetail(props: {
                           <StatusChip
                             status={value().status}
                             label={labels.status(value().status)}
+                            live={matches().some(
+                              (m) => m.status === "Running",
+                            )}
                           />
                         </Show>
                         <CommentaryBadge tournament={value()} />

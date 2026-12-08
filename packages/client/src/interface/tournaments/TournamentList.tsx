@@ -6,8 +6,8 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
-import { useDevice } from "@revolt/common";
 import { useClient } from "@revolt/client";
+import { useDevice } from "@revolt/common";
 import { useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Button, Header } from "@revolt/ui";
@@ -23,7 +23,7 @@ import {
 
 import { GameArt, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
-import { useServerTournaments } from "./live";
+import { type PlayState, useLiveMatches, useServerTournaments } from "./live";
 import {
   Body,
   EmptyState,
@@ -64,6 +64,12 @@ export function TournamentList(props: { server: Server }) {
     finished: true,
   });
 
+  const play = useLiveMatches(
+    client,
+    () => props.server.id,
+    () => list.open(),
+  );
+
   const organiser = () => canManageTournaments(props.server);
   const items = () => [...list.open(), ...list.finished()];
   const shown = createMemo(() =>
@@ -96,37 +102,34 @@ export function TournamentList(props: { server: Server }) {
   const create = () => navigate(`/server/${props.server.id}/tournaments/new`);
 
   const tabItems = (header: boolean) => (
-      <For
-        each={
-          [
-            ["upcoming", t`Upcoming`],
-            ["live", t({ message: "Live", context: "tournament status" })],
-            [
-              "finished",
-              t({ message: "Finished", context: "tournament list" }),
-            ],
-          ] as const
-        }
-      >
-        {([id, label]) => (
-          <Dynamic
-            component={header ? ListTab : "button"}
-            type="button"
-            role="tab"
-            id={`tournaments-tab-${id}`}
-            aria-selected={tab() === id}
-            aria-controls="tournaments-panel"
-            tabIndex={tab() === id ? 0 : -1}
-            data-testid={`tournaments-tab-${id}`}
-            onClick={() => setTab(id)}
-          >
-            {label}
-            <Show when={count(id)}>
-              <Small>{countLabel(id)}</Small>
-            </Show>
-          </Dynamic>
-        )}
-      </For>
+    <For
+      each={
+        [
+          ["upcoming", t`Upcoming`],
+          ["live", t({ message: "Live", context: "tournament status" })],
+          ["finished", t({ message: "Finished", context: "tournament list" })],
+        ] as const
+      }
+    >
+      {([id, label]) => (
+        <Dynamic
+          component={header ? ListTab : "button"}
+          type="button"
+          role="tab"
+          id={`tournaments-tab-${id}`}
+          aria-selected={tab() === id}
+          aria-controls="tournaments-panel"
+          tabIndex={tab() === id ? 0 : -1}
+          data-testid={`tournaments-tab-${id}`}
+          onClick={() => setTab(id)}
+        >
+          {label}
+          <Show when={count(id)}>
+            <Small>{countLabel(id)}</Small>
+          </Show>
+        </Dynamic>
+      )}
+    </For>
   );
 
   return (
@@ -255,6 +258,7 @@ export function TournamentList(props: { server: Server }) {
                   {(item) => (
                     <TournamentCard
                       tournament={item}
+                      play={play().get(item._id)}
                       href={`/server/${props.server.id}/tournaments/${item._id}`}
                     />
                   )}
@@ -287,6 +291,8 @@ export function TournamentCard(props: {
   href: string;
   /** Discover: the server it runs in */
   serverName?: string;
+  /** A running tournament's matches: in play, played */
+  play?: PlayState;
 }) {
   const { t } = useLingui();
   const navigate = useNavigate();
@@ -317,16 +323,30 @@ export function TournamentCard(props: {
           <StatusChip
             status={props.tournament.status}
             label={labels.status(props.tournament.status)}
+            live={props.play ? props.play.live > 0 : undefined}
           />
         </CardTop>
         <CardName>
           <bdi>{props.tournament.name}</bdi>
         </CardName>
         <CardFacts>
-          <span>
-            <Icon name="calendar" size={14} />
-            {labels.when(props.tournament.starts_at)}
-          </span>
+          {/* while it runs: how far play has gone, not when it began */}
+          <Show
+            when={props.tournament.status === "Running" && props.play}
+            fallback={
+              <span>
+                <Icon name="calendar" size={14} />
+                {labels.when(props.tournament.starts_at)}
+              </span>
+            }
+          >
+            {(state) => (
+              <span data-testid="tournament-progress">
+                <Icon name="check" size={14} />
+                {t`${labels.number(state().played)} of ${labels.number(state().total)} matches played`}
+              </span>
+            )}
+          </Show>
           <span>{labels.format(props.tournament.format)}</span>
           <span>
             <Icon name="users" size={14} />

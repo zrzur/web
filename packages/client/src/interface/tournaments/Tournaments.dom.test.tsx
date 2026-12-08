@@ -964,8 +964,10 @@ describe("match page", () => {
       <MatchView {...base(disputed, { referee: true, entry: undefined })} />
     ));
     expect($("match-disputed")).not.toBeNull();
-    expect($("report-a")).not.toBeNull();
-    expect($("report-b")).not.toBeNull();
+    // each report says who it says won, never a bare "0–2"
+    expect($("report-a")?.textContent).toContain("says Alpha won 2–0");
+    expect($("report-b")?.textContent).toContain("says Bravo won 2–0");
+    expect($("reports-differ")).not.toBeNull();
     type($("resolve-score-a"), "2");
     type($("resolve-score-b"), "1");
     ($("resolve-send") as HTMLElement).click();
@@ -983,6 +985,42 @@ describe("match page", () => {
       score_b: 1,
       winner: "PA",
     });
+  });
+
+  it("shows the referee who settled a match, and why, from the log", async () => {
+    const settled = match({
+      status: "Done",
+      result: { score_a: 1, score_b: 0, winner: "PA", decided: "Referee" },
+    });
+    answer = ({ path }) =>
+      path.includes("/log")
+        ? [
+            {
+              _id: "L1",
+              tournament: "T1",
+              actor: "ref1",
+              action: "Resolve",
+              target: "M1",
+              reason: "The screenshot shows 13–10",
+              at: "2026-12-31T19:30:00Z",
+            },
+          ]
+        : undefined;
+    const { MatchView } = await import("./MatchView");
+    mount(() => (
+      <MatchView {...base(settled, { referee: true, entry: undefined })} />
+    ));
+    await settle();
+    expect($("match-settled")?.textContent).toContain("ref1");
+    expect($("match-settled")?.textContent).toContain(
+      "The screenshot shows 13–10",
+    );
+  });
+
+  it("shows LIVE for a match in play", async () => {
+    const { MatchView } = await import("./MatchView");
+    mount(() => <MatchView {...base(match({ status: "Running" }))} />);
+    expect($("match-status")?.textContent).toBe("Live");
   });
 });
 

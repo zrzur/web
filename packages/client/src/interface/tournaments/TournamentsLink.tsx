@@ -1,4 +1,4 @@
-import { Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { Show } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -9,10 +9,9 @@ import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { useServerTournaments } from "./live";
+import { useLiveMatches, useServerTournaments } from "./live";
 import { LiveBadge } from "./parts";
 import { tournamentsOn } from "./serverSettings";
-import { tournamentApi } from "./tournamentApi";
 
 /**
  * "Tournaments" row at the top of a server's channel list, beside Events
@@ -35,48 +34,12 @@ export function TournamentsLink(props: { server: Server }) {
   const list = useServerTournaments(client, () => props.server.id, {
     enabled: shown,
   });
-  const open = () => list.open();
-  const running = () =>
-    open()
-      .filter((item) => item.status === "Running")
-      .map((item) => item._id)
-      .join(",");
-
-  // a match in play in one of the running tournaments; asked again each
-  // minute while one runs, and never for a server with none running
-  const [live, setLive] = createSignal(false);
-  createEffect(() => {
-    const ids = running();
-    const server = props.server.id;
-    if (!ids) {
-      setLive(false);
-      return;
-    }
-    let stop = false;
-    const check = async () => {
-      try {
-        const lists = await Promise.all(
-          ids
-            .split(",")
-            .map((id) => tournamentApi(client()).matches(server, id)),
-        );
-        if (!stop)
-          setLive(
-            lists.some((list) =>
-              list.matches.some((match) => match.status === "Running"),
-            ),
-          );
-      } catch {
-        if (!stop) setLive(false);
-      }
-    };
-    void check();
-    const timer = setInterval(() => void check(), 60_000);
-    onCleanup(() => {
-      stop = true;
-      clearInterval(timer);
-    });
-  });
+  const play = useLiveMatches(
+    client,
+    () => props.server.id,
+    () => list.open(),
+  );
+  const live = () => [...play().values()].some((state) => state.live > 0);
 
   return (
     <Show when={shown()}>

@@ -45098,3 +45098,32 @@ msgstr "仍在赛中"
 msgctxt "tournament matches"
 msgid "To play"
 msgstr "待进行"
+
+#. placeholder {0}: labels.number(state().played)
+#. placeholder {1}: labels.number(state().total)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} matches played"
+msgstr "已进行 {0}/{1} 场对局"
+
+#: src/interface/tournaments/parts.tsx
+msgctxt "tournament status"
+msgid "In progress"
+msgstr "进行中"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match {number}"
+msgstr "第 {number} 场"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {high}–{low}"
+msgstr "报告 <0>{winnerName}</0> 以 {high}–{low} 获胜"
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/MatchView.tsx
+msgid "Settled by <0>{0}</0>, {1}"
+msgstr "由 <0>{0}</0> 裁定，{1}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports differed"
+msgstr "双方报告不一致"

@@ -178,10 +178,20 @@ const STATUS_ICON: Partial<Record<TournamentStatus, IconName>> = {
   Cancelled: "x",
 };
 
-export function StatusChip(props: { status: TournamentStatus; label: string }) {
+/**
+ * A tournament's status. Running shows the red LIVE badge only while a match
+ * is in play; `live={false}` (known: none in play) says "In progress".
+ */
+export function StatusChip(props: {
+  status: TournamentStatus;
+  label: string;
+  /** A match of it is being played now; undefined while unknown */
+  live?: boolean;
+}) {
+  const { t } = useLingui();
   return (
     <Show
-      when={props.status !== "Running"}
+      when={props.status !== "Running" || props.live === false}
       fallback={
         <LiveBadge data-status="Running" data-testid="tournament-status">
           {props.label}
@@ -189,10 +199,14 @@ export function StatusChip(props: { status: TournamentStatus; label: string }) {
       }
     >
       <Chip data-status={props.status} data-testid="tournament-status">
-        <Show when={STATUS_ICON[props.status]}>
-          {(name) => <Icon name={name()} size={14} />}
+        <Show
+          when={props.status === "Running" ? "play" : STATUS_ICON[props.status]}
+        >
+          {(name) => <Icon name={name() as IconName} size={14} />}
         </Show>
-        {props.label}
+        {props.status === "Running"
+          ? t({ message: "In progress", context: "tournament status" })
+          : props.label}
       </Chip>
     </Show>
   );
@@ -202,14 +216,16 @@ export function StatusChip(props: { status: TournamentStatus; label: string }) {
 export function ToneIcon(props: { tone?: string }) {
   const name = (): IconName | undefined =>
     (
-      {
+      ({
         success: "check",
         warning: "hourglass",
         danger: "prohibit",
         champion: "trophy",
-      } as Record<string, IconName>
+      }) as Record<string, IconName>
     )[props.tone ?? ""];
-  return <Show when={name()}>{(icon) => <Icon name={icon()} size={14} />}</Show>;
+  return (
+    <Show when={name()}>{(icon) => <Icon name={icon()} size={14} />}</Show>
+  );
 }
 
 /**
