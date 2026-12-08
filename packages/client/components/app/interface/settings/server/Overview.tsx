@@ -1,5 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { createEffect, createSignal, on } from "solid-js";
+import { For, createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
@@ -214,13 +214,13 @@ export default function ServerOverview(
               />
             }
             caption={
-              // the same form as the banner's line below it
-              <Trans>
-                512 × 512 px · up to{" "}
-                {humanFileSize(
+              // the same form as the banner's line below it; in the narrow picture column each part
+              // is a line of its own, so "· up to" never starts a line
+              <PictureCaption
+                text={t`512 × 512 px · up to ${humanFileSize(
                   instance.limits().file_upload_size_limits["icons"],
-                )}
-              </Trans>
+                )}`}
+              />
             }
           >
             <Form2.TextField
@@ -289,5 +289,14 @@ export default function ServerOverview(
         />
       </Column>
     </form>
+  );
+}
+
+/** A picture's size line, its parts (split at " · ") one per line */
+function PictureCaption(props: { text: string }) {
+  return (
+    <For each={props.text.split(" · ")}>
+      {(part) => <span style={{ display: "block" }}>{part}</span>}
+    </For>
   );
 }

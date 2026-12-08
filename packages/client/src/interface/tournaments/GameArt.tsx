@@ -165,8 +165,7 @@ export function GameArt(props: {
   const [failed, setFailed] = createSignal(0);
   const [found, setFound] = createSignal<Game>();
   const prefer = () => (props.size >= 48 ? "cover" : "icon");
-  const own = () =>
-    gamePictures(props.tournament, instance.mediaUrl, prefer());
+  const own = () => gamePictures(props.tournament, instance.mediaUrl, prefer());
   // no picture of its own: ask the catalogue by name (signed in only)
   createEffect(
     on(
@@ -302,7 +301,8 @@ export function GameCover(props: { tournament: WithGame }) {
   const sharp = () => !!cover() && !failed();
   const src = () => (sharp() ? cover() : soft());
   // the catalogue's wide art found by name is as good as a picked game's
-  const soften = () => !sharp() && !(found()?.cover && src() === found()?.cover);
+  const soften = () =>
+    !sharp() && !(found()?.cover && src() === found()?.cover);
   return (
     <Cover
       data-testid={sharp() ? "game-cover" : "game-band"}
@@ -355,7 +355,8 @@ const Cover = styled("div", {
       content: '""',
       position: "absolute",
       inset: 0,
-      background: "linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 45%)",
+      background:
+        "linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 45%)",
     },
   },
 });

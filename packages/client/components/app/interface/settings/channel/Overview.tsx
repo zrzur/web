@@ -227,13 +227,13 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
                 />
               }
               caption={
-                // the same line as the server picture's
-                <Trans>
-                  512 × 512 px · up to{" "}
-                  {humanFileSize(
+                // the same line as the server picture's; in the narrow picture column each part
+                // is a line of its own, so "· up to" never starts a line
+                <PictureCaption
+                  text={t`512 × 512 px · up to ${humanFileSize(
                     instance.limits().file_upload_size_limits["icons"],
-                  )}
-                </Trans>
+                  )}`}
+                />
               }
             >
               <Form2.TextField
@@ -480,3 +480,12 @@ const MatureRow = styled("div", {
     padding: "14px 16px",
   },
 });
+
+/** A picture's size line, its parts (split at " · ") one per line */
+function PictureCaption(props: { text: string }) {
+  return (
+    <For each={props.text.split(" · ")}>
+      {(part) => <span style={{ display: "block" }}>{part}</span>}
+    </For>
+  );
+}

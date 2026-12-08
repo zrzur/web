@@ -169,12 +169,16 @@ export function ConfirmButton(props: {
 }
 
 /** The status as a small chip; live gets the live dot */
-/** Each tournament status has its own small icon; live is a red badge */
+/**
+ * Each tournament status has its own small icon; live is a red badge. No
+ * tick shapes in states (owner, 2026-12-08): check-in is a raised hand
+ * ("I'm here"), finished the finish flag.
+ */
 const STATUS_ICON: Partial<Record<TournamentStatus, IconName>> = {
   Draft: "pencil-simple",
   Registration: "user-plus",
-  CheckIn: "check",
-  Finished: "seal-check",
+  CheckIn: "hand-waving",
+  Finished: "flag",
   Cancelled: "x",
 };
 
@@ -368,6 +372,9 @@ export const Title = styled("div", {
     gap: "8px",
     flex: "1 1 auto",
     minWidth: 0,
+    // beside tabs the title takes only its own width, so the divider and
+    // the tabs follow it as on Applications and Friends
+    "&[data-fit]": { flex: "0 0 auto" },
     "--z-icon-color": "var(--z-fg-secondary)",
     "& h1": {
       margin: 0,

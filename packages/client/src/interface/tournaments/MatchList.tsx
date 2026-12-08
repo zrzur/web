@@ -299,7 +299,7 @@ function MatchLine(props: {
           </Case>
           <Case when={props.match.status === "Ready"}>
             <Chip data-status="Registration">
-              <Icon name="check" size={14} />
+              <Icon name="hand-waving" size={14} />
               {labels.matchStatus("Ready")}
             </Chip>
           </Case>

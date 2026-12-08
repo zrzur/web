@@ -135,7 +135,7 @@ export function TournamentList(props: { server: Server }) {
   return (
     <Page data-testid="tournaments-page">
       <Header placement="primary">
-        <Title>
+        <Title data-fit="">
           <Show
             when={state.appDrawer()}
             fallback={<Icon name="trophy" size={20} />}
@@ -342,7 +342,7 @@ export function TournamentCard(props: {
           >
             {(state) => (
               <span data-testid="tournament-progress">
-                <Icon name="check" size={14} />
+                <Icon name="bracket" size={14} />
                 {t`${labels.number(state().played)} of ${labels.number(state().total)} matches played`}
               </span>
             )}

@@ -7,8 +7,7 @@ import type { TournamentFormat as Format } from "./tournamentApi";
  */
 const PATHS: Record<string, string> = {
   // four entries meet in pairs, the two winners meet
-  SingleElimination:
-    "M4 5h5v6H4M4 17h5v6H4M9 8h5M9 20h5M14 8v12M14 14h10",
+  SingleElimination: "M4 5h5v6H4M4 17h5v6H4M9 8h5M9 20h5M14 8v12M14 14h10",
   // a winners' bracket above a losers' bracket, both into the final
   DoubleElimination:
     "M4 4h5v5H4M9 6.5h4M4 13h5v5H4M9 15.5h4M13 6.5v9M13 11h4M4 21.5h13M17 11v10.5M17 16h7",

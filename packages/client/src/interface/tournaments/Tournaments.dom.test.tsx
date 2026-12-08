@@ -1660,6 +1660,51 @@ describe("Discover tournaments", () => {
     expect($("discover-list")?.textContent).toContain("Chess Night");
   });
 
+  it("says LIVE on a card only while a match of it is in play", async () => {
+    answer = ({ path }) => {
+      if (path === "/discover/tournaments/summary")
+        return { starting_today: 0, open_registration: 0, live_now: 1 };
+      if (!path.startsWith("/discover/tournaments")) return undefined;
+      return [
+        {
+          tournament: tournament({
+            _id: "r1",
+            name: "Between Matches",
+            status: "Running",
+          }),
+          server_name: "Club",
+          registered: 4,
+          featured: false,
+          in_play: false,
+        },
+        {
+          tournament: tournament({
+            _id: "r2",
+            name: "Playing Now",
+            status: "Running",
+          }),
+          server_name: "Club",
+          registered: 4,
+          featured: false,
+          in_play: true,
+        },
+      ];
+    };
+    const { DiscoverTournaments } = await import("./DiscoverTournaments");
+    mount(() => <DiscoverTournaments />);
+    await settle();
+    const card = (name: string) =>
+      [...document.querySelectorAll<HTMLElement>("a, article")].find(
+        (el) =>
+          el.textContent?.includes(name) &&
+          el.querySelector('[data-testid="tournament-status"]'),
+      )!;
+    const status = (name: string) =>
+      card(name).querySelector('[data-testid="tournament-status"]')!;
+    expect(status("Between Matches").textContent).toContain("In progress");
+    expect(status("Playing Now").textContent).not.toContain("In progress");
+  });
+
   it("asks for the next page with the cursor the server sent", async () => {
     answer = ({ path }) => {
       if (path === "/discover/tournaments/summary")

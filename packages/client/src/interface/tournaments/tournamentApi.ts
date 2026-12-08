@@ -135,6 +135,11 @@ export type Tournament = {
   server_icon?: FileLike | null;
   /** Discover: shown first (the server's level includes it) */
   featured?: boolean;
+  /**
+   * Discover: a match of it is being played now (LIVE only then); unknown
+   * from a server that does not say
+   */
+  in_play?: boolean;
   /** When the final was played */
   ended_at?: Stamp | null;
   /** Up to 5 questions asked at registration */
@@ -972,6 +977,7 @@ export function discoverItemOf(item: unknown): Tournament {
       server_name: record.server_name as string | undefined,
       server_icon: record.server_icon as FileLike | undefined,
       featured: record.featured === true,
+      in_play: typeof record.in_play === "boolean" ? record.in_play : undefined,
       participant_count: record.registered as number | undefined,
     };
   }

@@ -82,6 +82,7 @@ export function DiscoverCard(props: {
           <StatusChip
             status={props.tournament.status}
             label={labels.status(props.tournament.status)}
+            live={props.tournament.in_play}
           />
         </Mark>
       </Banner>
