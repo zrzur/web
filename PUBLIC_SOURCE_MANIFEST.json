@@ -40270,8 +40270,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "4bd93ef9ef1a624aacbfbb87fb88407fdfd5eaea553f261798252a2d40b18879",
-      "bytes": 38996,
+      "sha256": "3d1ea72a307f9342aaa4643a7c23f43119966033919c0019b3d96c70b6c55f86",
+      "bytes": 39086,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40426,8 +40426,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/servers/UserMenu.tsx",
-      "sha256": "8b29780991e9096b0c5f74c28701a475548684bd8528fcca9bb2b25c90300afb",
-      "bytes": 20850,
+      "sha256": "70a31ad149ad5225130296154e7482184da94ce10d69519d7376e2dc35418abc",
+      "bytes": 18078,
       "category": "product-source-or-build-manifest"
     },
     {
