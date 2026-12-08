@@ -15,6 +15,7 @@ import { useClient } from "@revolt/client";
 import {
   ServerSuperchargeInfo,
   billingApi,
+  billingAvailable,
   billingOverview,
   billingPlans,
   checkoutAvailable,
@@ -311,60 +312,70 @@ export function SuperchargeServerModal(
           </ErrorLine>
         </Show>
 
-        {/* a free Wing needs no payment */}
-        <Show when={!unplaced().length && checkoutAvailable()}>
-          <PaymentMethodPicker choice={pay} disabled={pending()} />
-        </Show>
-        <GiveWrap>
-          <Show when={flight()} keyed>
-            {(_count) => <FeatherFlight />}
+        <Show
+          when={unplaced().length || billingAvailable()}
+          fallback={
+            // the store is closed: no dead button, no price, one calm line
+            <Note data-testid="server-wings-soon">
+              <Trans>Feathers come with Zrzur Plus, which opens soon.</Trans>
+            </Note>
+          }
+        >
+          {/* a free Wing needs no payment */}
+          <Show when={!unplaced().length && checkoutAvailable()}>
+            <PaymentMethodPicker choice={pay} disabled={pending()} />
           </Show>
-          <GiveButton
-            type="button"
-            disabled={giveBlocked({
-              pending: pending(),
-              unplaced: unplaced().length,
-              checkoutOpen: checkoutAvailable(),
-              consent: pay.consent(),
-              plansLoaded: !!billingPlans(),
-            })}
-            onClick={() => void give()}
-          >
-            <FeatherIcon size={18} tone="plain" />
-            <Show
-              when={unplaced().length}
-              fallback={
-                <>
-                  <span>
-                    <Trans>Give a Wing</Trans>
-                  </span>
-                  <Divider aria-hidden="true" />
-                  <small>{t`${price()}/month`}</small>
-                </>
-              }
-            >
-              <span>
-                <Show
-                  when={freeWing()}
-                  fallback={<Trans>Give your Wing</Trans>}
-                >
-                  <Trans>Give your free Wing</Trans>
-                </Show>
-              </span>
+          <GiveWrap>
+            <Show when={flight()} keyed>
+              {(_count) => <FeatherFlight />}
             </Show>
-          </GiveButton>
-        </GiveWrap>
-        <Show when={buying() && billingPlans() && !checkoutAvailable()}>
-          <Note data-closed>{t`Purchases aren't open yet.`}</Note>
-        </Show>
-        <Show when={buying() && billingPlans()}>
-          <Note>
-            <Trans>
-              {price()} a month, renews automatically until you cancel. Cancel
-              any time in Settings, Subscriptions.
-            </Trans>
-            <VatNote />
-          </Note>
+            <GiveButton
+              type="button"
+              disabled={giveBlocked({
+                pending: pending(),
+                unplaced: unplaced().length,
+                checkoutOpen: checkoutAvailable(),
+                consent: pay.consent(),
+                plansLoaded: !!billingPlans(),
+              })}
+              onClick={() => void give()}
+            >
+              <FeatherIcon size={18} tone="plain" />
+              <Show
+                when={unplaced().length}
+                fallback={
+                  <>
+                    <span>
+                      <Trans>Give a Wing</Trans>
+                    </span>
+                    <Divider aria-hidden="true" />
+                    <small>{t`${price()}/month`}</small>
+                  </>
+                }
+              >
+                <span>
+                  <Show
+                    when={freeWing()}
+                    fallback={<Trans>Give your Wing</Trans>}
+                  >
+                    <Trans>Give your free Wing</Trans>
+                  </Show>
+                </span>
+              </Show>
+            </GiveButton>
+          </GiveWrap>
+          <Show when={buying() && billingPlans() && !checkoutAvailable()}>
+            <Note data-closed>{t`Purchases aren't open yet.`}</Note>
+          </Show>
+          <Show when={buying() && billingPlans()}>
+            <Note>
+              <Trans>
+                {price()} a month, renews automatically until you cancel. Cancel
+                any time in Settings, Subscriptions.
+              </Trans>
+              <VatNote />
+            </Note>
+          </Show>
         </Show>
 
         <Show when={mineHere().length}>
@@ -383,7 +394,7 @@ export function SuperchargeServerModal(
           </Mine>
         </Show>
 
-        <Show when={!plusActive()}>
+        <Show when={!plusActive() && billingAvailable()}>
           <Upsell
             type="button"
             onClick={() => {

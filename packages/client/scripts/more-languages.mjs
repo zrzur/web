@@ -39,10 +39,13 @@ function entries(locale) {
 }
 
 const texts = {};
+// more-fixes-*.json correct text a catalog already has (a feather is
+// feminine: "En reprendre une"); they replace it, as ar-fixes do
+const fixes = {};
 for (const name of readdirSync("scripts/i18n").sort())
   if (/^more-.*\.json$/.test(name))
     Object.assign(
-      texts,
+      name.startsWith("more-fixes-") ? fixes : texts,
       JSON.parse(readFileSync(`scripts/i18n/${name}`, "utf8")),
     );
 
@@ -98,10 +101,11 @@ for (const [index, locale] of LOCALES.entries()) {
   const all = entries(locale);
   let filled = 0;
   for (const entry of all) {
-    if (entry.obsolete || !entry.id || entry.text) continue;
-    const found =
-      texts[entry.context ? `${entry.context}\u0004${entry.id}` : entry.id];
-    const text = found?.[index];
+    if (entry.obsolete || !entry.id) continue;
+    const key = entry.context ? `${entry.context}\u0004${entry.id}` : entry.id;
+    const fix = fixes[key]?.[index];
+    if (entry.text && (!fix || fix === entry.text)) continue;
+    const text = fix ?? texts[key]?.[index];
     if (!text) {
       left++;
       continue;

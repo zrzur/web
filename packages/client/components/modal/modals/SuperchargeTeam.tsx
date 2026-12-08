@@ -1,4 +1,12 @@
-import { For, Show, createResource, createSignal, onMount } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createResource,
+  createSignal,
+  onMount,
+} from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { isolate } from "@revolt/common/lib/isolate";
@@ -7,6 +15,7 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import {
   billingApi,
+  billingAvailable,
   billingOverview,
   billingPlans,
   plusActive,
@@ -135,7 +144,8 @@ export function SuperchargeTeamModal(
       actions={[
         { text: <Trans>Close</Trans>, variant: "text" },
         // a Feather to give: the main action, at full accent; without Plus
-        // the way to one; with every Feather here already, only the note
+        // the way to one while the store is open (the Plus page is empty
+        // while it is closed); else only the note
         ...(pick()
           ? [
               {
@@ -154,7 +164,7 @@ export function SuperchargeTeamModal(
                 },
               },
             ]
-          : !plusActive()
+          : !plusActive() && billingAvailable()
             ? [
                 {
                   text: <Trans>Get Plus</Trans>,
@@ -214,8 +224,7 @@ export function SuperchargeTeamModal(
 
         <Show when={!pick()}>
           <Hint data-testid="team-wings-how">
-            <Show
-              when={plusActive()}
+            <Switch
               fallback={
                 <Trans>
                   Give the free Wing that comes with Plus, or move one of yours
@@ -223,8 +232,13 @@ export function SuperchargeTeamModal(
                 </Trans>
               }
             >
-              <Trans>All your Feathers are on this team already.</Trans>
-            </Show>
+              <Match when={plusActive()}>
+                <Trans>All your Feathers are on this team already.</Trans>
+              </Match>
+              <Match when={!billingAvailable()}>
+                <Trans>Feathers come with Zrzur Plus, which opens soon.</Trans>
+              </Match>
+            </Switch>
           </Hint>
         </Show>
 

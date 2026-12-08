@@ -480,6 +480,8 @@ function ApplicationRow(props: {
   onRefuse: (reason?: string) => void;
 }) {
   const { t } = useLingui();
+  const question = (index: number) =>
+    props.team.recruiting.questions[index] ?? t`Answer`;
   const client = useClient();
   const [refusing, setRefusing] = createSignal(false);
   const [reason, setReason] = createSignal("");
@@ -500,8 +502,9 @@ function ApplicationRow(props: {
         <For each={props.request.answers ?? []}>
           {(answer, index) => (
             <span data-sub dir="auto">
-              <bdi>{props.team.recruiting.questions[index()] ?? t`Answer`}</bdi>
-              {": "}
+              <bdi>{question(index())}</bdi>
+              {/* a question already ends in its mark: "؟ …", never "؟: …" */}
+              {/[?؟:：]\s*$/.test(question(index())) ? " " : ": "}
               <bdi>{answer}</bdi>
             </span>
           )}

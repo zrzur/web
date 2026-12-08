@@ -29422,7 +29422,7 @@ msgstr "مُسترد"
 #: src/interface/admin/officialView.tsx
 #: src/interface/applications/ApplicationDetail.tsx
 msgid "Refuse"
-msgstr "ارفض"
+msgstr "رفض"
 
 #: src/interface/admin/badgesView.tsx
 msgid "Refuse the badge"
@@ -35961,7 +35961,7 @@ msgstr "إزالة"
 #: components/modal/modals/SuperchargeServer.tsx
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Take one back"
-msgstr "استرجع واحدًا"
+msgstr "استرجع واحدة"
 
 #: src/interface/admin/badgesView.tsx
 msgid "Take the application"
@@ -39258,7 +39258,7 @@ msgid "This picture is too large for a team logo."
 msgstr "هذه الصورة أكبر من أن تكون شعارًا للفريق."
 
 #. placeholder {0}: sizeLabel(max(), i18n().locale)
-#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#. placeholder {0}: sizeText(team.max, i18n().locale)
 #: components/app/interface/teams/TeamForm.tsx
 #: components/i18n/errors.tsx
 msgid "This picture is too large. A team logo can be at most {0}."
@@ -48638,3 +48638,8 @@ msgstr "أرسل النتيجة"
 #: src/interface/tournaments/MatchView.tsx
 msgid "says <0>{winnerName}</0> won {score}"
 msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {score}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Feathers come with Zrzur Plus, which opens soon."
+msgstr "يأتي الريش مع زرزور بلس، وسيُتاح قريبًا."

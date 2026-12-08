@@ -34703,7 +34703,7 @@ msgstr "取下"
 #: components/modal/modals/SuperchargeServer.tsx
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Take one back"
-msgstr "收回一个"
+msgstr "收回一根"
 
 #: src/interface/admin/badgesView.tsx
 msgid "Take the application"
@@ -37833,7 +37833,7 @@ msgid "This picture is too large for a team logo."
 msgstr "这张图片太大，无法用作队伍标志。"
 
 #. placeholder {0}: sizeLabel(max(), i18n().locale)
-#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#. placeholder {0}: sizeText(team.max, i18n().locale)
 #: components/app/interface/teams/TeamForm.tsx
 #: components/i18n/errors.tsx
 msgid "This picture is too large. A team logo can be at most {0}."
@@ -46796,3 +46796,8 @@ msgstr "提交比分"
 #: src/interface/tournaments/MatchView.tsx
 msgid "says <0>{winnerName}</0> won {score}"
 msgstr "报告 <0>{winnerName}</0> 以 {score} 获胜"
+
+#: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Feathers come with Zrzur Plus, which opens soon."
+msgstr "羽毛随 Zrzur Plus 提供，即将开放。"

@@ -35851,7 +35851,7 @@ msgstr "Entfernen"
 #: components/modal/modals/SuperchargeServer.tsx
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Take one back"
-msgstr "Einen zurücknehmen"
+msgstr "Eine zurücknehmen"
 
 #: src/interface/admin/badgesView.tsx
 msgid "Take the application"
@@ -39114,7 +39114,7 @@ msgid "This picture is too large for a team logo."
 msgstr "Dieses Bild ist zu groß für ein Teamlogo."
 
 #. placeholder {0}: sizeLabel(max(), i18n().locale)
-#. placeholder {0}: sizeLabel(team.max, i18n().locale)
+#. placeholder {0}: sizeText(team.max, i18n().locale)
 #: components/app/interface/teams/TeamForm.tsx
 #: components/i18n/errors.tsx
 msgid "This picture is too large. A team logo can be at most {0}."
@@ -48477,3 +48477,8 @@ msgstr "Ergebnis senden"
 #: src/interface/tournaments/MatchView.tsx
 msgid "says <0>{winnerName}</0> won {score}"
 msgstr "meldet: <0>{winnerName}</0> hat {score} gewonnen"
+
+#: components/modal/modals/SuperchargeServer.tsx
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Feathers come with Zrzur Plus, which opens soon."
+msgstr "Federn gibt es mit Zrzur Plus, das bald startet."
