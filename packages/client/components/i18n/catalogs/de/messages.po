@@ -46869,3 +46869,7 @@ msgstr "Ägypten"
 msgctxt "world region"
 msgid "Maghreb"
 msgstr "Maghreb"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register a team"
+msgstr "Team anmelden"

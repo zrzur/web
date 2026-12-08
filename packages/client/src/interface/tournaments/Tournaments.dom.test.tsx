@@ -601,24 +601,35 @@ describe("game catalogue", () => {
 /* ---------- register and check in ---------- */
 
 describe("entry panel", () => {
-  it("registers solo", async () => {
+  it("registers solo with one press at the top, no box", async () => {
     answer = ({ method, path }) =>
       method === "post" && path.endsWith("/register")
         ? { ...participants[0], status: "Registered" }
         : undefined;
     const onChanged = vi.fn();
-    const { EntryPanel } = await import("./EntryPanel");
+    const { EntryAction, EntryPanel } = await import("./EntryPanel");
     mount(() => (
-      <EntryPanel
-        server={server}
-        tournament={tournament()}
-        participants={[]}
-        now={Date.parse("2026-12-10T10:00:00Z")}
-        name={(id) => id}
-        onChanged={onChanged}
-        onOpenMatch={() => undefined}
-      />
+      <>
+        <EntryAction
+          server={server}
+          tournament={tournament()}
+          participants={[]}
+          now={Date.parse("2026-12-10T10:00:00Z")}
+          onChanged={onChanged}
+        />
+        <EntryPanel
+          server={server}
+          tournament={tournament()}
+          participants={[]}
+          now={Date.parse("2026-12-10T10:00:00Z")}
+          name={(id) => id}
+          onChanged={onChanged}
+          onOpenMatch={() => undefined}
+        />
+      </>
     ));
+    // nothing to fill in: the box stays away
+    expect($("entry-panel")).toBeNull();
     ($("register") as HTMLElement).click();
     await settle();
     expect(calls.find((c) => c.method === "post")?.path).toBe(
@@ -834,20 +845,18 @@ describe("entry panel", () => {
       method === "post" && path.endsWith("/checkin")
         ? { ...participants[0], status: "CheckedIn" }
         : undefined;
-    const { EntryPanel } = await import("./EntryPanel");
+    const { EntryAction } = await import("./EntryPanel");
     mount(() => (
-      <EntryPanel
+      <EntryAction
         server={server}
         tournament={tournament({ status: "CheckIn" })}
         participants={[{ ...participants[0], status: "Registered" }]}
         entry={{ ...participants[0], status: "Registered" }}
         now={Date.parse("2026-12-31T17:45:00Z")}
-        name={(id) => id}
         onChanged={() => undefined}
-        onOpenMatch={() => undefined}
       />
     ));
-    expect($("checkin-countdown")?.textContent).toContain("15:00");
+    expect($("entry-line")?.textContent).toContain("15:00");
     ($("checkin-button") as HTMLElement).click();
     await settle();
     expect(calls.some((c) => c.path.endsWith("/checkin"))).toBe(true);

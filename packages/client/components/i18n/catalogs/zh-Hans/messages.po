@@ -45191,3 +45191,7 @@ msgstr "埃及"
 msgctxt "world region"
 msgid "Maghreb"
 msgstr "马格里布"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register a team"
+msgstr "报名一支队伍"

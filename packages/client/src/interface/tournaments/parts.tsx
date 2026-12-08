@@ -217,7 +217,8 @@ export function ToneIcon(props: { tone?: string }) {
   const name = (): IconName | undefined =>
     (
       ({
-        success: "check",
+        // a good state reads in its words and colour alone: no tick
+        // (owner, 2026-12-08: "any tick shape, I don't like it")
         warning: "hourglass",
         danger: "prohibit",
         champion: "trophy",

@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from "solid-js";
+import { For, Show, Switch, Match as When, createSignal } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -23,14 +23,12 @@ import {
   Note,
   Problem,
   Select,
-  ToneIcon,
   TournamentError,
 } from "./parts";
 import {
   type Match,
   type Participant,
   type Tournament,
-  stampMs,
   tournamentApi,
 } from "./tournamentApi";
 import {
@@ -126,7 +124,6 @@ export function EntryPanel(props: {
     !!props.entry &&
     !solo() &&
     canInvite(props.tournament, props.entry, props.now);
-  const startsIn = () => stampMs(props.tournament.starts_at) - props.now;
 
   // substitutes: up to 2 per team, swapped in by the captain between matches
   const subs = () => props.entry?.substitutes ?? [];
@@ -166,13 +163,19 @@ export function EntryPanel(props: {
       (entry) => props.onChanged(entry),
     );
 
-  // once play has begun a box that only says you are not in it is noise:
-  // it shows for those who play, stand by, or can still enter
+  /** One press enters: solo, no questions, no rules to accept */
+  const quick = () =>
+    solo() && !questions().length && !props.tournament.rules_acceptance;
+  // the button at the top (EntryAction) registers, checks in, says where
+  // you stand and withdraws (owner, 2026-12-08: "just press a button and
+  // you are in", no box of its own). This box is for what needs room: the
+  // form, a team, invitations, standing by, a disqualification, your match.
   const shown = () =>
-    !!props.entry ||
     !!standingBy() ||
     invitations().length > 0 ||
-    !["Running", "Finished", "Cancelled"].includes(props.tournament.status);
+    (!props.entry && open() && !quick()) ||
+    (!!props.entry &&
+      (!solo() || props.entry.status === "Disqualified" || !!props.current));
 
   return (
     <Show when={shown()}>
@@ -181,21 +184,8 @@ export function EntryPanel(props: {
           <h2>
             <Trans>You</Trans>
           </h2>
-          <Show when={props.entry}>
-            {(entry) => {
-              const status = () =>
-                labels.entryStatus(entry(), props.tournament);
-              return (
-                <Chip data-testid="entry-status" data-tone={status().tone}>
-                  <ToneIcon tone={status().tone} />
-                  {status().label}
-                </Chip>
-              );
-            }}
-          </Show>
           <Show when={!props.entry && standingBy()}>
             <Chip data-testid="entry-status" data-tone="success">
-              <ToneIcon tone="success" />
               {t({ message: "Substitute", context: "tournament entry" })}
             </Chip>
           </Show>
@@ -215,20 +205,7 @@ export function EntryPanel(props: {
 
         {/* not in it yet */}
         <Show when={!props.entry && !standingBy()}>
-          <Show
-            when={open()}
-            fallback={
-              <Note data-testid="entry-closed">
-                {props.tournament.status === "Draft"
-                  ? t`Registration opens ${labels.when(props.tournament.registration_opens_at)}.`
-                  : ["Running", "Finished", "Cancelled"].includes(
-                        props.tournament.status,
-                      )
-                    ? t`You're not taking part in this tournament.`
-                    : t`Registration is closed.`}
-              </Note>
-            }
-          >
+          <Show when={open() && !quick()}>
             <Show when={questions().length}>
               <Questions data-testid="entry-questions">
                 <For each={questions()}>
@@ -687,12 +664,7 @@ export function EntryPanel(props: {
                 </Team>
               </Show>
 
-              <Show when={entry().status === "Pending" && solo()}>
-                <Note>
-                  <Trans>Your entry waits for an organiser's approval.</Trans>
-                </Note>
-              </Show>
-              <Show when={position()}>
+              <Show when={position() && !solo()}>
                 <Note data-testid="waitlist-position">
                   {t`You're number ${position()} on the waitlist. If a place frees up, you move up by yourself.`}
                 </Note>
@@ -708,82 +680,19 @@ export function EntryPanel(props: {
                 </Problem>
               </Show>
 
-              {/* check-in */}
+              {/* check-in: the captain presses the button at the top */}
               <Show
                 when={
-                  window() &&
-                  ["Registered", "CheckedIn", "Waitlisted"].includes(
-                    entry().status,
-                  ) &&
-                  ["Registration", "CheckIn"].includes(props.tournament.status)
+                  !solo() &&
+                  !captain() &&
+                  checkInOpen() &&
+                  entry().status !== "CheckedIn" &&
+                  !entry().checked_in_at
                 }
               >
-                <CheckIn data-testid="checkin">
-                  <Show
-                    when={
-                      entry().status !== "CheckedIn" && !entry().checked_in_at
-                    }
-                    fallback={
-                      <StateLine data-testid="checked-in">
-                        <StateTile data-tone="success">
-                          <Icon name="check" size={20} />
-                        </StateTile>
-                        <StateText>
-                          <strong>
-                            <Trans>You're checked in</Trans>
-                          </strong>
-                          <small>
-                            <Trans>Be ready when play starts.</Trans>
-                          </small>
-                        </StateText>
-                      </StateLine>
-                    }
-                  >
-                    <Show
-                      when={checkInOpen()}
-                      fallback={
-                        <span>
-                          {window()!.opens > props.now
-                            ? t`Check-in opens in ${labels.countdown(window()!.opens - props.now)}.`
-                            : t`Check-in opens in a moment.`}
-                        </span>
-                      }
-                    >
-                      <Show when={!solo() && !captain()}>
-                        <span>
-                          <Trans>Your captain checks the team in.</Trans>
-                        </span>
-                      </Show>
-                      <Show when={solo() || captain()}>
-                        <Button
-                          size="sm"
-                          variant="filled"
-                          isDisabled={pending()}
-                          data-testid="checkin-button"
-                          onPress={() =>
-                            void run(
-                              () =>
-                                api().checkIn(
-                                  props.server.id,
-                                  props.tournament._id,
-                                ),
-                              (value) => props.onChanged(value),
-                            )
-                          }
-                        >
-                          <Icon name="check" size={16} />
-                          <Trans>Check in</Trans>
-                        </Button>
-                      </Show>
-                      <Countdown
-                        data-testid="checkin-countdown"
-                        aria-live="off"
-                      >
-                        {t`Closes in ${labels.countdown(window()!.closes - props.now)}`}
-                      </Countdown>
-                    </Show>
-                  </Show>
-                </CheckIn>
+                <Note>
+                  <Trans>Your captain checks the team in.</Trans>
+                </Note>
               </Show>
 
               {/* your match */}
@@ -822,13 +731,6 @@ export function EntryPanel(props: {
                   </Current>
                 )}
               </Show>
-              <Show
-                when={
-                  props.tournament.status === "Registration" && startsIn() > 0
-                }
-              >
-                <Note>{t`Play starts in ${labels.countdown(startsIn())}.`}</Note>
-              </Show>
 
               <Actions>
                 <Show when={!solo() && !captain() && canWithdraw()}>
@@ -848,23 +750,6 @@ export function EntryPanel(props: {
                     }
                   >
                     <Trans>Leave the team</Trans>
-                  </ConfirmButton>
-                </Show>
-                <Show when={(solo() || captain()) && canWithdraw()}>
-                  <ConfirmButton
-                    testId="withdraw"
-                    disabled={pending()}
-                    onConfirm={() =>
-                      run(
-                        () =>
-                          api().withdraw(props.server.id, props.tournament._id),
-                        () => props.onChanged(undefined),
-                      )
-                    }
-                  >
-                    {solo()
-                      ? t({ message: "Withdraw", context: "tournament entry" })
-                      : t`Withdraw the team`}
                   </ConfirmButton>
                 </Show>
               </Actions>
@@ -958,72 +843,246 @@ const Team = styled("div", {
  * Check-in, as a small well in the box (owner, 2026-12-07: "check-in is not
  * right yet"): the state in a tile, its words, and the action at the end
  */
-const CheckIn = styled("div", {
+/**
+ * Your place in a tournament, at the top of its page: one button that
+ * enters (registers, or checks in when check-in is open), and once you are
+ * in, where you stand in words with Withdraw beside it. What needs more
+ * room (a form, a team) is in the box below (EntryPanel).
+ */
+export function EntryAction(props: {
+  server: Server;
+  tournament: Tournament;
+  participants: Participant[];
+  entry?: Participant;
+  now: number;
+  onChanged: (entry?: Participant) => void;
+}) {
+  const { t } = useLingui();
+  const client = useClient();
+  const labels = useTournamentLabels();
+  const api = () => tournamentApi(client());
+  const me = () => client().user?.id;
+  const [pending, setPending] = createSignal(false);
+  const [error, setError] = createSignal<unknown>();
+
+  async function run<T>(action: () => Promise<T>, then?: (value: T) => void) {
+    if (pending()) return;
+    setPending(true);
+    setError(undefined);
+    try {
+      then?.(await action());
+    } catch (err) {
+      setError(err);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  const tournament = () => props.tournament;
+  const solo = () => tournament().team_size <= 1;
+  const open = () => registrationOpen(tournament(), props.now);
+  const window = () => checkInWindow(tournament());
+  const captain = () => !!props.entry && props.entry.captain === me();
+  const leads = () => solo() || captain();
+  const standingBy = () => substituteFor(props.participants, me());
+  const quick = () =>
+    solo() &&
+    !(tournament().questions ?? []).length &&
+    !tournament().rules_acceptance;
+  const checkedIn = () =>
+    props.entry?.status === "CheckedIn" || !!props.entry?.checked_in_at;
+  const canCheckIn = () =>
+    !!props.entry &&
+    leads() &&
+    tournament().status === "CheckIn" &&
+    ["Registered", "Waitlisted"].includes(props.entry.status) &&
+    !checkedIn();
+  const canWithdraw = () =>
+    !!props.entry &&
+    leads() &&
+    ["Registration", "CheckIn", "Draft"].includes(tournament().status) &&
+    !["Withdrawn", "Disqualified", "Eliminated"].includes(props.entry.status);
+  const position = () => waitlistPosition(props.participants, props.entry);
+
+  /** The form (questions, a team name, the rules) is in the box below */
+  const toForm = () => {
+    const box = document.querySelector<HTMLElement>(
+      "[data-testid=entry-panel]",
+    );
+    box?.scrollIntoView({ block: "center", behavior: "smooth" });
+    box
+      ?.querySelector<HTMLElement>("input, textarea, button")
+      ?.focus({ preventScroll: true });
+  };
+
+  /** A short line under the button: what comes next */
+  const line = () => {
+    const entry = props.entry;
+    if (!entry) {
+      if (standingBy() || open()) return undefined;
+      if (tournament().status === "Draft")
+        return t`Registration opens ${labels.when(tournament().registration_opens_at)}.`;
+      if (["Registration", "CheckIn"].includes(tournament().status))
+        return t`Registration is closed.`;
+      return undefined;
+    }
+    if (canCheckIn() && window())
+      return t`Closes in ${labels.countdown(window()!.closes - props.now)}`;
+    if (entry.status === "Pending" && solo())
+      return t`Your entry waits for an organiser's approval.`;
+    if (position())
+      return t`You're number ${position()} on the waitlist. If a place frees up, you move up by yourself.`;
+    const w = window();
+    if (
+      w &&
+      !checkedIn() &&
+      tournament().status === "Registration" &&
+      w.opens > props.now
+    )
+      return t`Check-in opens in ${labels.countdown(w.opens - props.now)}.`;
+    return undefined;
+  };
+
+  const shows = () =>
+    tournament().status !== "Cancelled" &&
+    (!!props.entry || (!standingBy() && (open() || !!line())));
+
+  return (
+    <Show when={shows()}>
+      <Action data-testid="entry-action">
+        <div>
+          <Switch>
+            {/* not in yet: one press, or the form below */}
+            <When when={!props.entry && open()}>
+              <Button
+                size="xl"
+                variant="filled"
+                isDisabled={pending()}
+                data-testid="register"
+                onPress={() =>
+                  quick()
+                    ? void run(
+                        () =>
+                          api().register(props.server.id, tournament()._id, {
+                            answers: [],
+                            acceptRules: false,
+                          }),
+                        (entry) => props.onChanged(entry),
+                      )
+                    : toForm()
+                }
+              >
+                {solo() ? t`Register` : t`Register a team`}
+              </Button>
+            </When>
+            <When when={canCheckIn()}>
+              <Button
+                size="xl"
+                variant="filled"
+                isDisabled={pending()}
+                data-testid="checkin-button"
+                onPress={() =>
+                  void run(
+                    () => api().checkIn(props.server.id, tournament()._id),
+                    (value) => props.onChanged(value),
+                  )
+                }
+              >
+                <Trans>Check in</Trans>
+              </Button>
+            </When>
+            <When when={props.entry}>
+              {(entry) => {
+                const status = () => labels.entryStatus(entry(), tournament());
+                return (
+                  <Standing
+                    data-testid="entry-status"
+                    data-tone={status().tone}
+                  >
+                    {status().label}
+                  </Standing>
+                );
+              }}
+            </When>
+          </Switch>
+          <Show when={canWithdraw() && !canCheckIn()}>
+            <ConfirmButton
+              size="xl"
+              testId="withdraw"
+              disabled={pending()}
+              onConfirm={() =>
+                run(
+                  () => api().withdraw(props.server.id, tournament()._id),
+                  () => props.onChanged(undefined),
+                )
+              }
+            >
+              {solo()
+                ? t({ message: "Withdraw", context: "tournament entry" })
+                : t`Withdraw the team`}
+            </ConfirmButton>
+          </Show>
+        </div>
+        <Show when={line()}>
+          <small data-testid="entry-line">{line()}</small>
+        </Show>
+        <Show when={error()}>
+          <Problem role="alert" data-testid="entry-error">
+            <TournamentError error={error()} server={props.server} />
+          </Problem>
+        </Show>
+      </Action>
+    </Show>
+  );
+}
+
+/** The top action: the button, then one quiet line under it */
+const Action = styled("div", {
   base: {
+    flexShrink: 0,
     display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    flexWrap: "wrap",
-    padding: "12px 14px",
-    borderRadius: "var(--z-shape-inner, 12px)",
-    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
-    background: "var(--z-field-bg, var(--z-bg-input))",
-    fontSize: "14px",
-    lineHeight: "20px",
-    "& > span": { display: "inline-flex", alignItems: "center", gap: "6px" },
-  },
-});
-
-/** A state: its tile, then a bold line and a quiet one */
-const StateLine = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    minWidth: 0,
-    flex: 1,
-  },
-});
-
-const StateTile = styled("span", {
-  base: {
-    flex: "none",
-    width: "40px",
-    height: "40px",
-    display: "grid !important",
-    placeItems: "center",
-    borderRadius: "var(--z-shape-control, 10px)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
-    "--z-icon-color": "var(--z-fg-secondary)",
-    "&[data-tone=success]": {
-      background:
-        "color-mix(in srgb, var(--z-status-success, #55DCC8) 14%, transparent)",
-      "--z-icon-color": "var(--z-status-success, #55DCC8)",
-    },
-  },
-});
-
-const StateText = styled("span", {
-  base: {
-    display: "flex !important",
     flexDirection: "column",
-    alignItems: "flex-start !important",
-    gap: "2px !important",
-    minWidth: 0,
-    "& strong": { fontSize: "14px", lineHeight: "20px", fontWeight: 650 },
-    "& small": {
-      fontSize: "13px",
-      lineHeight: "18px",
+    alignItems: "flex-end",
+    gap: "6px",
+    maxWidth: "320px",
+    paddingBlockEnd: "2px",
+    "& > div": {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      flexWrap: "wrap",
+      justifyContent: "flex-end",
+    },
+    "& > small": {
+      fontSize: "12px",
       color: "var(--z-fg-secondary)",
+      textAlign: "end",
+    },
+    _phone: {
+      alignItems: "stretch",
+      maxWidth: "none",
+      width: "100%",
+      "& > div": { justifyContent: "stretch" },
+      "& > div > *": { flex: 1 },
+      "& > small": { textAlign: "start" },
     },
   },
 });
 
-const Countdown = styled("span", {
+/** Where you stand, in words: no badge, no tick (owner, 2026-12-08) */
+const Standing = styled("span", {
   base: {
-    fontVariantNumeric: "tabular-nums",
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: "var(--z-control-xl, 44px)",
+    paddingInline: "4px",
+    fontSize: "15px",
     fontWeight: 650,
-    color: "var(--z-fg-secondary)",
+    color: "var(--z-fg-primary)",
+    "&[data-tone=success]": { color: "var(--z-success, var(--z-fg-primary))" },
+    "&[data-tone=warning]": { color: "var(--z-warning, var(--z-fg-primary))" },
+    "&[data-tone=danger]": { color: "var(--z-danger)" },
+    "&[data-tone=quiet]": { color: "var(--z-fg-secondary)" },
   },
 });
 

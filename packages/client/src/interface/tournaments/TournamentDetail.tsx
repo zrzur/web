@@ -26,7 +26,7 @@ import { Bracket } from "./Bracket";
 import { currentMatchOf } from "./bracketLayout";
 import { ChampionTile, finalOf } from "./ChampionTile";
 import { CommentaryBadge } from "./Commentary";
-import { EntryPanel } from "./EntryPanel";
+import { EntryAction, EntryPanel } from "./EntryPanel";
 import { FormatGlyph } from "./FormatGlyph";
 import { GameArt, GameCover, gameName } from "./GameArt";
 import { useTournamentLabels } from "./labels";
@@ -413,9 +413,7 @@ export function TournamentDetail(props: {
                           <StatusChip
                             status={value().status}
                             label={labels.status(value().status)}
-                            live={matches().some(
-                              (m) => m.status === "Running",
-                            )}
+                            live={matches().some((m) => m.status === "Running")}
                           />
                         </Show>
                         <CommentaryBadge tournament={value()} />
@@ -425,6 +423,20 @@ export function TournamentDetail(props: {
                       </h2>
                       <Editions server={props.server} tournament={value()} />
                     </HeroText>
+                    {/* your place: one button beside the name (owner,
+                        2026-12-08: "press a button and you are in") */}
+                    <EntryAction
+                      server={props.server}
+                      tournament={value()}
+                      participants={withInvitingTeam(
+                        participants(),
+                        data.view().entry,
+                        me(),
+                      )}
+                      entry={entry()}
+                      now={now()}
+                      onChanged={onEntry}
+                    />
                   </HeroBody>
 
                   <Stats data-testid="tournament-stats">
@@ -432,9 +444,7 @@ export function TournamentDetail(props: {
                       <StatIcon>
                         <Icon name="calendar" size={20} />
                       </StatIcon>
-                      <StatHead>
-                        {playing() ? t`Started` : t`Starts`}
-                      </StatHead>
+                      <StatHead>{playing() ? t`Started` : t`Starts`}</StatHead>
                       <strong>{labels.day(value().starts_at)}</strong>
                       <small>
                         {labels.time(value().starts_at)} · {labels.zone()}

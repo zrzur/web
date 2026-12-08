@@ -47030,3 +47030,7 @@ msgstr "مصر"
 msgctxt "world region"
 msgid "Maghreb"
 msgstr "المغرب العربي"
+
+#: src/interface/tournaments/EntryPanel.tsx
+msgid "Register a team"
+msgstr "سجّل فريقًا"
