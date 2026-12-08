@@ -60,8 +60,11 @@ describe("ConfirmChange: a fresh code, then one button", () => {
       go: byTest<HTMLButtonElement>("admin-confirm-go"),
     };
   }
-  const boxes = () =>
-    [...byTest("admin-confirm").querySelectorAll<HTMLInputElement>('[role="group"] input')];
+  const boxes = () => [
+    ...byTest("admin-confirm").querySelectorAll<HTMLInputElement>(
+      '[role="group"] input',
+    ),
+  ];
 
   it("stays shut with nothing filled in", () => {
     const { go, onConfirm } = open();
@@ -72,7 +75,9 @@ describe("ConfirmChange: a fresh code, then one button", () => {
 
   it("asks for no typed word", () => {
     open();
-    expect(document.querySelector('[data-testid="admin-confirm-word"]')).toBeNull();
+    expect(
+      document.querySelector('[data-testid="admin-confirm-word"]'),
+    ).toBeNull();
   });
 
   it("has six boxes and stays shut with a short code", () => {
@@ -85,7 +90,11 @@ describe("ConfirmChange: a fresh code, then one button", () => {
   it("keeps only digits and spreads them over the boxes", () => {
     const { code } = open();
     type(code, "12a3-45");
-    expect(boxes().map((b) => b.value).join("")).toBe("12345");
+    expect(
+      boxes()
+        .map((b) => b.value)
+        .join(""),
+    ).toBe("12345");
   });
 
   it("opens with a six-digit code and hands over the code", () => {
@@ -154,19 +163,25 @@ describe("helpers", () => {
     expect(clock(0)).toBe("0:00");
   });
 
-  it("emails, billing and settings show for the owner only", () => {
-    const all = [
-      "platform.dashboard.read",
-      "platform.staff.read",
-      "platform.billing.manage",
-      "platform.settings.manage",
-    ];
-    const staff = visibleSections(all, false).map((s) => s.id);
+  it("emails show for the owner only; billing and settings follow their permissions", () => {
+    const base = ["platform.dashboard.read", "platform.staff.read"];
+    const staff = visibleSections(base, false).map((s) => s.id);
     expect(staff).toContain("overview");
     expect(staff).toContain("team");
     expect(staff).not.toContain("billing");
     expect(staff).not.toContain("settings");
     expect(staff).not.toContain("emails");
+    const billing = visibleSections(
+      [...base, "platform.billing.read"],
+      false,
+    ).map((s) => s.id);
+    expect(billing).toContain("billing");
+    expect(billing).not.toContain("emails");
+    const settings = visibleSections(
+      [...base, "platform.settings.read"],
+      false,
+    ).map((s) => s.id);
+    expect(settings).toContain("settings");
     const owner = visibleSections([], true).map((s) => s.id);
     expect(owner).toEqual(["emails", "billing", "data", "settings"]);
   });
@@ -234,10 +249,16 @@ describe("department sections", () => {
 describe("the shared section pieces", () => {
   it("a wrong code does not end the staff session", async () => {
     const { sessionEnded } = await import("./adminApi");
-    expect(sessionEnded({ status: 401, body: { type: "InvalidCredentials" } })).toBe(false);
-    expect(sessionEnded({ status: 401, body: { type: "InvalidSession" } })).toBe(true);
+    expect(
+      sessionEnded({ status: 401, body: { type: "InvalidCredentials" } }),
+    ).toBe(false);
+    expect(
+      sessionEnded({ status: 401, body: { type: "InvalidSession" } }),
+    ).toBe(true);
     expect(sessionEnded({ status: 401 })).toBe(true);
-    expect(sessionEnded({ status: 403, body: { type: "NotElevated" } })).toBe(false);
+    expect(sessionEnded({ status: 403, body: { type: "NotElevated" } })).toBe(
+      false,
+    );
   });
 
   it("a list shows the new data after it is loaded again", async () => {
@@ -248,7 +269,9 @@ describe("the shared section pieces", () => {
     mount(() => {
       const [data, { refetch }] = createResource(async () => ++n);
       again = () => void refetch();
-      return <Loaded data={data}>{(v) => <p data-testid="value">{v}</p>}</Loaded>;
+      return (
+        <Loaded data={data}>{(v) => <p data-testid="value">{v}</p>}</Loaded>
+      );
     });
     const read = () => byTest("value")?.textContent;
     await vi.waitFor(() => expect(read()).toBe("1"));
@@ -347,7 +370,9 @@ describe("the shared section pieces", () => {
       return <Loaded data={data}>{() => <p>never</p>}</Loaded>;
     });
     await vi.waitFor(() =>
-      expect(document.body.textContent).toContain("Your rank may not see this."),
+      expect(document.body.textContent).toContain(
+        "Your rank may not see this.",
+      ),
     );
   });
 });
