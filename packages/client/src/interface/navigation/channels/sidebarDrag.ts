@@ -121,6 +121,8 @@ export function createSidebarDrag(options: {
     origin: { left: number; top: number };
     /** where the pointer holds the copy */
     grab: { x: number; y: number };
+    /** half the copy's height: the copy's middle decides where it lands */
+    half: number;
     pointer: { x: number; y: number };
     frame?: number;
     dirty: boolean;
@@ -295,6 +297,11 @@ export function createSidebarDrag(options: {
     copy.removeAttribute("id");
     copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
     copy.removeAttribute("data-drag-lifted");
+    // the copy is the row being carried, not the open one: no selected
+    // look, no row tools, no room kept for them
+    copy.setAttribute("data-active", "false");
+    copy.setAttribute("data-tools", "false");
+    copy.querySelectorAll("[data-channel-tools]").forEach((el) => el.remove());
     copy.style.margin = "0";
     copy.style.width = "100%";
     ghostBody.appendChild(copy);
@@ -314,6 +321,7 @@ export function createSidebarDrag(options: {
         top: faceRect.top - hostRect.top,
       },
       grab: { x: x - faceRect.left, y: y - faceRect.top },
+      half: faceRect.height / 2,
       pointer: { x, y },
       dirty: true,
     };
@@ -332,6 +340,20 @@ export function createSidebarDrag(options: {
     // whatever showed or folded above it, the dragged row stays under the
     // hand (inside the glide, so the rest glides from where it was seen)
     const before = node.getBoundingClientRect().top;
+    // the slot is drawn exactly where the face was: the same width, height
+    // and start edge as the copy, so the copy drops into its own outline
+    const nodeRect = node.getBoundingClientRect();
+    const rtl = getComputedStyle(node).direction === "rtl";
+    node.style.setProperty(
+      "--drag-face-start",
+      `${rtl ? nodeRect.right - faceRect.right : faceRect.left - nodeRect.left}px`,
+    );
+    node.style.setProperty("--drag-face-width", `${faceRect.width}px`);
+    node.style.setProperty("--drag-face-height", `${faceRect.height}px`);
+    node.style.setProperty(
+      "--drag-face-top",
+      `${faceRect.top - nodeRect.top}px`,
+    );
     // the list scrolls smoothly on its own; the drag's corrections and edge
     // scrolling must land at once
     root.style.scrollBehavior = "auto";
@@ -423,7 +445,14 @@ export function createSidebarDrag(options: {
       top - current.origin.top
     }px, 0)`;
 
-    const at = current.pointer.y - rootRect.top + root.scrollTop;
+    // the copy's middle, not the hand, decides the place: wherever the row
+    // was picked up, it swaps when it covers half of the next row
+    const at =
+      current.pointer.y -
+      current.grab.y +
+      current.half -
+      rootRect.top +
+      root.scrollTop;
     if (current.kind === "channel") placeChannel(root, current, at);
     else placeCategory(root, current, at);
   }
@@ -554,8 +583,12 @@ export function createSidebarDrag(options: {
       );
     }
 
-    // the copy settles into the slot, then the slot becomes the row again
+    // the copy settles into the slot, then the slot becomes the row again;
+    // a glide still running on the slot ends first, so the copy lands where
+    // the row will be, not where it was mid-glide
     const face = faceOf(current.slot) ?? current.slot;
+    for (const el of [current.slot, face])
+      el.getAnimations().forEach((a) => a.finish());
     const target = face.getBoundingClientRect();
     const hostRect = current.host.getBoundingClientRect();
     let done = false;
@@ -617,6 +650,13 @@ export function createSidebarDrag(options: {
       // the list changed under the drag: the data redraws it anyway
     }
     current.slot.removeAttribute("data-drag-slot");
+    for (const name of [
+      "--drag-face-start",
+      "--drag-face-width",
+      "--drag-face-height",
+      "--drag-face-top",
+    ])
+      current.slot.style.removeProperty(name);
     root?.removeAttribute("data-dragging");
     if (root) root.style.paddingTop = root.style.paddingBottom = "";
 
@@ -701,6 +741,13 @@ export function createSidebarDrag(options: {
   window.addEventListener("pointerup", onPointerUp);
   window.addEventListener("pointercancel", onPointerCancel);
   window.addEventListener("keydown", onKeyDown, { capture: true });
+  // the window lost the hand (another window, a dialog): the drag ends where
+  // it started instead of staying stuck to a pointer that is gone
+  const onBlur = () => {
+    press = undefined;
+    if (drag) finish(false);
+  };
+  window.addEventListener("blur", onBlur);
 
   return {
     /** Put on the list: where presses start */
@@ -723,6 +770,7 @@ export function createSidebarDrag(options: {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerCancel);
       window.removeEventListener("keydown", onKeyDown, { capture: true });
+      window.removeEventListener("blur", onBlur);
       hold.dispose();
     },
   };
@@ -747,6 +795,8 @@ const ghostBodyClass = css({
     "0 10px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px color-mix(in srgb, var(--z-accent) 45%, transparent)",
   cursor: "grabbing",
   "& *": { cursor: "grabbing !important" },
+  // the carried row has one look, whichever row it was (open, unread)
+  "& :is(a, [aria-disabled])": { background: "transparent !important" },
 });
 
 /**
@@ -763,7 +813,8 @@ export const sidebarDragStyles = css({
   },
   "&[data-dragging] *": { pointerEvents: "none" },
 
-  // the dragged row's place: an open slot in the accent colour
+  // the dragged row's place: the accent slot (owner, 2026-12-08: keep it
+  // red), exactly the copy's size so the copy visibly drops into it
   "& [data-drag-slot]": {
     position: "relative",
   },
@@ -771,16 +822,14 @@ export const sidebarDragStyles = css({
   "& [data-drag-slot]::after": {
     content: '""',
     position: "absolute",
-    inset: "1px 0",
+    insetInlineStart: "var(--drag-face-start, 0px)",
+    top: "var(--drag-face-top, 0px)",
+    width: "var(--drag-face-width, 100%)",
+    height: "var(--drag-face-height, 100%)",
     borderRadius: "8px",
     background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
     boxShadow:
       "inset 0 0 0 1.5px color-mix(in srgb, var(--z-accent) 55%, transparent)",
-  },
-  // a category's slot is only as tall as its name
-  "&[data-dragging='category'] [data-drag-slot]::after": {
-    inset: "auto 0 0 0",
-    height: "34px",
   },
 
   // a category moves: every category folds to its name
