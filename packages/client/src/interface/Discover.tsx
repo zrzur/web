@@ -2026,8 +2026,7 @@ const Empty = styled("div", {
       width: "48px",
       height: "48px",
       marginBottom: "4px",
-      borderRadius: "var(--z-shape-inner, 12px)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
+      // the icon alone too, no tile behind it (owner, 2026-12-08)
       color: "var(--z-fg-secondary)",
       "--z-icon-color": "currentColor",
     },
