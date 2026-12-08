@@ -236,25 +236,27 @@ export function TournamentsSettings(props: { server: Server }) {
               </Field>
             </Fields>
             <Fields>
-              <MemberPicker
-                server={props.server}
-                label={t`Default referees`}
-                value={draft().referees}
-                max={referees().max ?? REFEREES_FALLBACK}
-                onChange={(ids) => set("referees", ids)}
-                testId="tournaments-referees"
-              />
-              <LimitHint
-                {...referees()}
-                server={props.server}
-                testId="tournaments-referees-limit"
-              />
-              <small>
-                <Trans>
-                  Referees settle disputes, set results and can disqualify,
-                  always with a reason that is logged.
-                </Trans>
-              </small>
+              <Field data-wide>
+                <MemberPicker
+                  server={props.server}
+                  label={t`Default referees`}
+                  value={draft().referees}
+                  max={referees().max ?? REFEREES_FALLBACK}
+                  onChange={(ids) => set("referees", ids)}
+                  testId="tournaments-referees"
+                />
+                <small>
+                  <Trans>
+                    Referees settle disputes, set results and can disqualify,
+                    always with a reason that is logged.
+                  </Trans>
+                </small>
+                <LimitHint
+                  {...referees()}
+                  server={props.server}
+                  testId="tournaments-referees-limit"
+                />
+              </Field>
             </Fields>
             <SettingsRow
               icon={<Icon name="compass" size={20} />}
@@ -389,6 +391,7 @@ const Field = styled("div", {
     fontSize: "13px",
     fontWeight: 600,
     color: "var(--z-fg-primary)",
+    "&[data-wide]": { gridColumn: "1 / -1" },
     "& small": {
       fontWeight: 400,
       fontSize: "12px",
