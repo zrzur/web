@@ -15,6 +15,7 @@ import { Bot } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
 import { createProfileResource } from "@revolt/client/resources";
+import { copyText } from "@revolt/common/lib/copyText";
 import { useModals } from "@revolt/modal";
 import {
   Button,
@@ -41,6 +42,7 @@ import {
   linksOf,
 } from "./botLinks";
 import { BotVerification } from "./BotVerification";
+import { takeCreatedToken } from "./createdToken";
 import { OfficialServer } from "./OfficialServer";
 import { PrivilegedIntents } from "./PrivilegedIntents";
 
@@ -102,12 +104,20 @@ export function useBotRecord(bot: Bot) {
   });
 }
 
-/** Copy a value and say so at the bottom of the screen */
+/**
+ * Copy a value and say so at the bottom of the screen; when the browser
+ * refuses, say that instead (never "copied" for nothing)
+ */
 function useCopy() {
   const snackbar = useSnackbar();
-  return (value: string, message: string) => {
-    void navigator.clipboard.writeText(value);
-    snackbar.show({ message, placement: "bottom", closeable: true });
+  return async (value: string, message: string, failed: string) => {
+    const copied = await copyText(value);
+    snackbar.show({
+      message: copied ? message : failed,
+      placement: "bottom",
+      closeable: true,
+    });
+    return copied;
   };
 }
 
@@ -368,11 +378,17 @@ const LinkGrid = styled("div", {
 
 /** Bot: how the code signs in and what it may receive */
 export function BotAccess(props: { bot: Bot }) {
+  const client = useClient();
   const { openModal } = useModals();
   const copy = useCopy();
   const { t } = useLingui();
   // eslint-disable-next-line solid/reactivity
   const intents = useIntentsApi(props.bot);
+  // the token exists only right after creation: it is moved out of the
+  // shared bot object into this tab, so leaving the tab drops it and "It
+  // won't be shown again" holds
+  // eslint-disable-next-line solid/reactivity
+  const [token] = createSignal(takeCreatedToken(client(), props.bot));
 
   return (
     <Column gap="xl">
@@ -386,7 +402,7 @@ export function BotAccess(props: { bot: Bot }) {
       >
         {/* only a hash is stored: the token exists here only right after creation */}
         <Show
-          when={props.bot.token}
+          when={token()}
           fallback={
             <SettingsRow
               icon={<Icon name="key" size={20} />}
@@ -419,7 +435,11 @@ export function BotAccess(props: { bot: Bot }) {
                 size="sm"
                 variant="filled"
                 onPress={() =>
-                  copy(props.bot.token, t`Token copied to clipboard`)
+                  void copy(
+                    token()!,
+                    t`Token copied to clipboard`,
+                    t`The token couldn't be copied. Try again.`,
+                  )
                 }
               >
                 <Trans>Copy token</Trans>

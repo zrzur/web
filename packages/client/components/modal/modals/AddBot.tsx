@@ -29,6 +29,7 @@ import { compareNames, textMatches } from "@revolt/common/lib/arabicFold";
 import {
   askedGroups,
   askedPermissions,
+  canAddBotToGroup,
   hasBit,
   inviteQuery,
   toggleBit,
@@ -91,9 +92,10 @@ export function AddBotModal(props: DialogProps & Modals & { type: "add_bot" }) {
         .filter((server) => server.havePermission("ManageServer"))
         // this won't always work, but we might as well try:
         .filter((server) => !server.getMember(props.invite.id)),
-      ...instance.channels
-        .filter((channel) => channel.type === "Group")
-        .filter((channel) => !channel.recipientIds.has(props.invite.id)),
+      // only your own groups: the server refuses anyone else's (NotOwner)
+      ...instance.channels.filter((channel) =>
+        canAddBotToGroup(channel, instance.user?.id, props.invite.id),
+      ),
     ]
       .filter((place) => textMatches(place.name, filter()))
       .toSorted((a, b) => compareNames(a.name, b.name))
