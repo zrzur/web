@@ -11608,14 +11608,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "221dcec009f8a812f77eb58a8e9f933b9f59554a1cc9dd890c8560f29dce3be3",
-      "bytes": 15215,
+      "sha256": "a473a6205b1cb0abfab1757399e96b3a84497b8430bc80e35287c7eee1a59500",
+      "bytes": 15462,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "49868f921830ee52460d6348eadff8a0bdc35de9c7131487095444c0912bba84",
-      "bytes": 49518,
+      "sha256": "491630edd41657c5c3e843a68aa3fecc0adf7b03a1bdbf5f92aef1e8457b8938",
+      "bytes": 50243,
       "category": "product-source-or-build-manifest"
     },
     {
