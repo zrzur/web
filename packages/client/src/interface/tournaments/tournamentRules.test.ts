@@ -466,6 +466,21 @@ describe("system messages", () => {
     expect(tournamentKindOf("poll_ended is not supported.")).toBeUndefined();
     expect(tournamentKindOf("Welcome!")).toBeUndefined();
   });
+
+  it("knows the check-in, schedule, waitlist and referee notices", () => {
+    for (const kind of [
+      "tournament_checkin_open",
+      "tournament_checkin_reminder",
+      "tournament_checkin_missed",
+      "tournament_cancelled",
+      "tournament_rescheduled",
+      "tournament_promoted",
+      "tournament_waitlisted",
+      "tournament_match_disputed",
+      "tournament_result_reported",
+    ])
+      expect(tournamentKindOf(`${kind} is not supported.`)).toBe(kind);
+  });
 });
 
 describe("map veto", () => {

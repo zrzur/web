@@ -48545,3 +48545,66 @@ msgstr "أفعى"
 msgctxt "crest figure"
 msgid "Bear"
 msgstr "دب"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>."
+msgstr "لـ{0} موعد بدء جديد: <0>{1}</0>."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>. Check-in opens {2} minutes before."
+msgstr "لـ{0} موعد بدء جديد: <0>{1}</0>. يفتح تسجيل الحضور قبله بـ{2} دقيقة."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Entries that did not check in lost their place."
+msgstr "بدأت {0}. المشاركات التي لم تسجّل حضورها فقدت مكانها."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: not enough entries checked in."
+msgstr "أُلغيت {0}: لم يسجّل عدد كافٍ من المشاركين حضورهم."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: tournaments were turned off in this server."
+msgstr "أُلغيت {0}: أُوقفت البطولات في هذا السيرفر."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off."
+msgstr "أُلغيت {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} has no result yet. A referee is needed."
+msgstr "<0>مباراة</0> في {0} بلا نتيجة بعد. يلزم حَكَم."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} needs a referee."
+msgstr "<0>مباراة</0> في {0} تحتاج إلى حَكَم."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A result was reported in {0}: <0><1>{1}–{2}</1></0>. Open the match and report the same score to confirm it."
+msgstr "أُبلغ عن نتيجة في {0}: <0><1>{1}–{2}</1></0>. افتح المباراة وأبلغ عن النتيجة نفسها لتأكيدها."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} closes soon (<0>{1}</0>). If you have not checked in yet, do it now or you lose your place."
+msgstr "يُغلق تسجيل الحضور في {0} قريبًا (<0>{1}</0>). إن لم تسجّل حضورك بعد، فافعل الآن وإلا فقدت مكانك."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} is open until <0>{1}</0>. Check in on the tournament page to keep your place."
+msgstr "تسجيل الحضور في {0} مفتوح حتى <0>{1}</0>. سجّل حضورك في صفحة البطولة لتحتفظ بمكانك."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Good news: you moved up from the waitlist and have a place in {0}."
+msgstr "خبر سار: انتقلت من قائمة الانتظار وصار لك مكان في {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Neither side showed up for a <0>match</0> in {0}. A referee is needed."
+msgstr "لم يحضر أيّ من الطرفين <0>مباراة</0> في {0}. يلزم حَكَم."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The places in {0} were reduced: you are on the waitlist again."
+msgstr "قُلّصت الأماكن في {0}: عدتَ إلى قائمة الانتظار."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
+msgstr "أبلغ الطرفان عن نتيجتين مختلفتين في <0>مباراة</0> في {0}. يلزم حَكَم."
+
+#~ msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
+#~ msgstr "الجوائز نص فقط. لا رسوم اشتراك ولا رهانات ولا جوائز مالية في بطولات زرزور."

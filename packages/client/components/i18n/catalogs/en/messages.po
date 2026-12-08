@@ -48385,3 +48385,63 @@ msgstr "Viper"
 msgctxt "crest figure"
 msgid "Bear"
 msgstr "Bear"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>."
+msgstr "{0} has a new start: <0>{1}</0>."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>. Check-in opens {2} minutes before."
+msgstr "{0} has a new start: <0>{1}</0>. Check-in opens {2} minutes before."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Entries that did not check in lost their place."
+msgstr "{0} has started. Entries that did not check in lost their place."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: not enough entries checked in."
+msgstr "{0} was called off: not enough entries checked in."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: tournaments were turned off in this server."
+msgstr "{0} was called off: tournaments were turned off in this server."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off."
+msgstr "{0} was called off."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} has no result yet. A referee is needed."
+msgstr "A <0>match</0> in {0} has no result yet. A referee is needed."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} needs a referee."
+msgstr "A <0>match</0> in {0} needs a referee."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A result was reported in {0}: <0><1>{1}–{2}</1></0>. Open the match and report the same score to confirm it."
+msgstr "A result was reported in {0}: <0><1>{1}–{2}</1></0>. Open the match and report the same score to confirm it."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} closes soon (<0>{1}</0>). If you have not checked in yet, do it now or you lose your place."
+msgstr "Check-in for {0} closes soon (<0>{1}</0>). If you have not checked in yet, do it now or you lose your place."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} is open until <0>{1}</0>. Check in on the tournament page to keep your place."
+msgstr "Check-in for {0} is open until <0>{1}</0>. Check in on the tournament page to keep your place."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Good news: you moved up from the waitlist and have a place in {0}."
+msgstr "Good news: you moved up from the waitlist and have a place in {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Neither side showed up for a <0>match</0> in {0}. A referee is needed."
+msgstr "Neither side showed up for a <0>match</0> in {0}. A referee is needed."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The places in {0} were reduced: you are on the waitlist again."
+msgstr "The places in {0} were reduced: you are on the waitlist again."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
+msgstr "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."

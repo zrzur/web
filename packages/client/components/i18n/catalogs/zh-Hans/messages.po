@@ -46706,3 +46706,63 @@ msgstr "毒蛇"
 msgctxt "crest figure"
 msgid "Bear"
 msgstr "熊"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>."
+msgstr "{0} 的开始时间已更改：<0>{1}</0>。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>. Check-in opens {2} minutes before."
+msgstr "{0} 的开始时间已更改：<0>{1}</0>。签到在开始前 {2} 分钟开放。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Entries that did not check in lost their place."
+msgstr "{0} 已开始。未签到的参赛者已失去名额。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: not enough entries checked in."
+msgstr "{0} 已取消：签到的参赛者不足。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: tournaments were turned off in this server."
+msgstr "{0} 已取消：此服务器已关闭锦标赛。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off."
+msgstr "{0} 已取消。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} has no result yet. A referee is needed."
+msgstr "{0} 中有一场<0>比赛</0>还没有结果，需要裁判。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} needs a referee."
+msgstr "{0} 中有一场<0>比赛</0>需要裁判。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A result was reported in {0}: <0><1>{1}–{2}</1></0>. Open the match and report the same score to confirm it."
+msgstr "{0} 中有人报告了结果：<0><1>{1}–{2}</1></0>。打开比赛并报告相同比分以确认。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} closes soon (<0>{1}</0>). If you have not checked in yet, do it now or you lose your place."
+msgstr "{0} 的签到即将截止（<0>{1}</0>）。如果你还没签到，请立即签到，否则将失去名额。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} is open until <0>{1}</0>. Check in on the tournament page to keep your place."
+msgstr "{0} 的签到开放至 <0>{1}</0>。请在锦标赛页面签到以保留名额。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Good news: you moved up from the waitlist and have a place in {0}."
+msgstr "好消息：你已从候补名单递补，在 {0} 中获得了名额。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Neither side showed up for a <0>match</0> in {0}. A referee is needed."
+msgstr "{0} 中有一场<0>比赛</0>双方都未到场，需要裁判。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The places in {0} were reduced: you are on the waitlist again."
+msgstr "{0} 的名额已减少：你重新进入候补名单。"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
+msgstr "{0} 中有一场<0>比赛</0>双方报告的结果不同，需要裁判。"

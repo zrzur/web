@@ -46706,3 +46706,63 @@ msgstr "Гадюка"
 msgctxt "crest figure"
 msgid "Bear"
 msgstr "Медведь"
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>."
+msgstr "У {0} новое время начала: <0>{1}</0>."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has a new start: <0>{1}</0>. Check-in opens {2} minutes before."
+msgstr "У {0} новое время начала: <0>{1}</0>. Отметка открывается за {2} мин. до начала."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} has started. Entries that did not check in lost their place."
+msgstr "{0} начался. Участники, которые не отметились, потеряли место."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: not enough entries checked in."
+msgstr "{0} отменён: отметилось недостаточно участников."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off: tournaments were turned off in this server."
+msgstr "{0} отменён: турниры на этом сервере отключены."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "{0} was called off."
+msgstr "{0} отменён."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} has no result yet. A referee is needed."
+msgstr "У <0>матча</0> в {0} ещё нет результата. Нужен судья."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A <0>match</0> in {0} needs a referee."
+msgstr "<0>Матчу</0> в {0} нужен судья."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "A result was reported in {0}: <0><1>{1}–{2}</1></0>. Open the match and report the same score to confirm it."
+msgstr "В {0} сообщён результат: <0><1>{1}–{2}</1></0>. Откройте матч и сообщите тот же счёт, чтобы подтвердить его."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} closes soon (<0>{1}</0>). If you have not checked in yet, do it now or you lose your place."
+msgstr "Отметка в {0} скоро закроется (<0>{1}</0>). Если вы ещё не отметились, сделайте это сейчас, иначе потеряете место."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Check-in for {0} is open until <0>{1}</0>. Check in on the tournament page to keep your place."
+msgstr "Отметка в {0} открыта до <0>{1}</0>. Отметьтесь на странице турнира, чтобы сохранить место."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Good news: you moved up from the waitlist and have a place in {0}."
+msgstr "Хорошая новость: вы перешли из листа ожидания и получили место в {0}."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "Neither side showed up for a <0>match</0> in {0}. A referee is needed."
+msgstr "Ни одна сторона не явилась на <0>матч</0> в {0}. Нужен судья."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The places in {0} were reduced: you are on the waitlist again."
+msgstr "Мест в {0} стало меньше: вы снова в листе ожидания."
+
+#: src/interface/tournaments/TournamentSystemMessage.tsx
+msgid "The two sides reported different results in a <0>match</0> in {0}. A referee is needed."
+msgstr "Стороны сообщили разные результаты <0>матча</0> в {0}. Нужен судья."

@@ -7,6 +7,15 @@ export const TOURNAMENT_KINDS = [
   "tournament_match_result",
   "tournament_champion",
   "tournament_match_ready",
+  "tournament_checkin_open",
+  "tournament_checkin_reminder",
+  "tournament_checkin_missed",
+  "tournament_cancelled",
+  "tournament_rescheduled",
+  "tournament_promoted",
+  "tournament_waitlisted",
+  "tournament_match_disputed",
+  "tournament_result_reported",
 ] as const;
 
 export type TournamentKind = (typeof TOURNAMENT_KINDS)[number];
