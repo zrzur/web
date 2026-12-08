@@ -184,16 +184,16 @@ export function HomeCalendar() {
     return `${date}, ${time}`;
   };
   const stateLabel = (item: CalendarItem) => {
-    if (item.live) return t`Now`;
+    if (item.live) return t({ message: "Now", context: "scheduled events" });
     switch (item.state) {
       case "going":
-        return t`Going`;
+        return t({ message: "Going", context: "event answer" });
       case "maybe":
-        return t`Maybe`;
+        return t({ message: "Maybe", context: "event answer" });
       case "registered":
-        return t`Registered`;
+        return t({ message: "Registered", context: "tournament entry" });
       case "checked-in":
-        return t`Checked in`;
+        return t({ message: "Checked in", context: "tournament entry" });
       case "added":
         return t`In your calendar`;
     }
