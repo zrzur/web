@@ -20,11 +20,12 @@ import {
   type Team,
   type TeamDraftBody,
   TEAM_BADGES,
+  TEAM_CREST_ARENA,
   TEAM_CREST_BEASTS,
   TEAM_CREST_COLOURS,
-  TEAM_CREST_MYTHIC,
+  TEAM_CREST_LEVANT,
   TEAM_CREST_SHAPES,
-  TEAM_CREST_WARRIORS,
+  TEAM_CREST_SKY,
   TEAM_LANGUAGES,
   TEAM_LIMITS,
   TOP_TEAM_LIMITS,
@@ -100,7 +101,7 @@ const EMPTY: Draft = {
   games: [],
   region: "All",
   languages: [],
-  crest: { shape: "blade", symbol: "wolf", colour: "raspberry" },
+  crest: { shape: "blade", symbol: "crossed-swords", colour: "raspberry" },
   server: "",
   tagColour: "",
   tagBadge: "",
@@ -212,9 +213,10 @@ export function TeamForm(props: { teamId?: string }) {
   );
   const setSymbols = (): readonly string[] =>
     ({
+      arena: TEAM_CREST_ARENA,
+      sky: TEAM_CREST_SKY,
+      levant: TEAM_CREST_LEVANT,
       beasts: TEAM_CREST_BEASTS,
-      warriors: TEAM_CREST_WARRIORS,
-      mythic: TEAM_CREST_MYTHIC,
       classic: TEAM_BADGES,
     })[crestSet()];
 
@@ -430,23 +432,30 @@ export function TeamForm(props: { teamId?: string }) {
                           onChange={setCrestSet}
                           options={[
                             {
+                              value: "arena",
+                              label: t({
+                                message: "Arena",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
+                              value: "sky",
+                              label: t({
+                                message: "Sky",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
+                              value: "levant",
+                              label: t({
+                                message: "Levant",
+                                context: "crest collection",
+                              }),
+                            },
+                            {
                               value: "beasts",
                               label: t({
                                 message: "Beasts",
-                                context: "crest collection",
-                              }),
-                            },
-                            {
-                              value: "warriors",
-                              label: t({
-                                message: "Warriors",
-                                context: "crest collection",
-                              }),
-                            },
-                            {
-                              value: "mythic",
-                              label: t({
-                                message: "Mythic",
                                 context: "crest collection",
                               }),
                             },
@@ -1135,16 +1144,18 @@ const BadgePicker = styled("div", {
   },
 });
 
-type CrestSet = "beasts" | "warriors" | "mythic" | "classic";
+type CrestSet = "arena" | "sky" | "levant" | "beasts" | "classic";
 
 /** The collection a symbol belongs to */
 function setOf(symbol: string): CrestSet {
-  if ((TEAM_CREST_BEASTS as readonly string[]).includes(symbol))
-    return "beasts";
-  if ((TEAM_CREST_WARRIORS as readonly string[]).includes(symbol))
-    return "warriors";
-  if ((TEAM_CREST_MYTHIC as readonly string[]).includes(symbol))
-    return "mythic";
+  const sets = {
+    arena: TEAM_CREST_ARENA,
+    sky: TEAM_CREST_SKY,
+    levant: TEAM_CREST_LEVANT,
+    beasts: TEAM_CREST_BEASTS,
+  } as const;
+  for (const [set, list] of Object.entries(sets))
+    if ((list as readonly string[]).includes(symbol)) return set as CrestSet;
   return "classic";
 }
 

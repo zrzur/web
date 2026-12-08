@@ -45735,146 +45735,6 @@ msgctxt "crest colour"
 msgid "Automatic"
 msgstr "自动"
 
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Wolf"
-msgstr "狼"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Eagle"
-msgstr "鹰"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Lion"
-msgstr "狮子"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Dragon"
-msgstr "龙"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Tiger"
-msgstr "虎"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Shark"
-msgstr "鲨鱼"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Bull"
-msgstr "公牛"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Panther"
-msgstr "黑豹"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Fox"
-msgstr "狐狸"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Bear"
-msgstr "熊"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Viper"
-msgstr "毒蛇"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Raven"
-msgstr "渡鸦"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Phoenix"
-msgstr "凤凰"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Spartan"
-msgstr "斯巴达战士"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Knight"
-msgstr "骑士"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Viking"
-msgstr "维京人"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Samurai"
-msgstr "武士"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Ninja"
-msgstr "忍者"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Reaper"
-msgstr "死神"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Cyborg"
-msgstr "赛博格"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Astronaut"
-msgstr "宇航员"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Oni"
-msgstr "鬼"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Demon"
-msgstr "恶魔"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Golem"
-msgstr "魔像"
-
-#: components/app/interface/teams/labels.tsx
-msgctxt "crest figure"
-msgid "Cyclops"
-msgstr "独眼巨人"
-
-#: components/app/interface/teams/TeamForm.tsx
-msgctxt "crest collection"
-msgid "Beasts"
-msgstr "猛兽"
-
-#: components/app/interface/teams/TeamForm.tsx
-msgctxt "crest collection"
-msgid "Warriors"
-msgstr "战士"
-
-#: components/app/interface/teams/TeamForm.tsx
-msgctxt "crest collection"
-msgid "Mythic"
-msgstr "神话"
-
 #: components/app/interface/teams/TeamForm.tsx
 msgctxt "crest collection"
 msgid "Classic"
@@ -46661,3 +46521,188 @@ msgstr "{0}：请求被撤回，并从对方的应用中消失。"
 #: src/interface/admin/reportsView.tsx
 msgid "{0}: who handles it from now on"
 msgstr "{0}：从现在起由谁处理"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Arena"
+msgstr "竞技场"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Sky"
+msgstr "天空"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Levant"
+msgstr "黎凡特"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgctxt "crest collection"
+msgid "Beasts"
+msgstr "猛兽"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Controller"
+msgstr "手柄"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Headset"
+msgstr "耳机"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Crossed swords"
+msgstr "交叉双剑"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bow and arrow"
+msgstr "弓箭"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Crown"
+msgstr "王冠"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Trophy"
+msgstr "奖杯"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lightning bolt"
+msgstr "闪电"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Flame"
+msgstr "火焰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Target"
+msgstr "靶心"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Sword and shield"
+msgstr "剑与盾"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Rocket"
+msgstr "火箭"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Dice"
+msgstr "骰子"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Starling"
+msgstr "椋鸟"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Feather"
+msgstr "羽毛"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Wings"
+msgstr "双翼"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Crescent moon"
+msgstr "新月"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Comet"
+msgstr "彗星"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "North star"
+msgstr "北极星"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Storm"
+msgstr "风暴"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Damascene jasmine"
+msgstr "大马士革茉莉"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Eight-pointed star"
+msgstr "八角星"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lantern"
+msgstr "灯笼"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Khanjar"
+msgstr "弯匕首"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Hooded falcon"
+msgstr "戴头罩的猎鹰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Arabian horse"
+msgstr "阿拉伯马"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Olive branch"
+msgstr "橄榄枝"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Date palm"
+msgstr "椰枣树"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Wolf"
+msgstr "狼"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Lion"
+msgstr "狮子"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Eagle"
+msgstr "鹰"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Dragon"
+msgstr "龙"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Viper"
+msgstr "毒蛇"
+
+#: components/app/interface/teams/labels.tsx
+msgctxt "crest figure"
+msgid "Bear"
+msgstr "熊"

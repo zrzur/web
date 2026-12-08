@@ -575,38 +575,55 @@ export const TEAM_CREST_COLOURS = [
 ] as const;
 export type TeamCrestColour = (typeof TEAM_CREST_COLOURS)[number];
 
-/** Drawn mascots of a crest, by collection: the server's list
- * (`v0::TEAM_CREST_FIGURES`); a crest's symbol is one of these or a badge */
+/** Drawn emblems of a crest, by collection: the server's list
+ * (`v0::TEAM_CREST_FIGURES`); a crest's symbol is one of these or a badge,
+ * so no emblem shares an id with a badge */
+export const TEAM_CREST_ARENA = [
+  "gamepad",
+  "headset",
+  "crossed-swords",
+  "bow",
+  "royal-crown",
+  "cup",
+  "lightning",
+  "fire",
+  "bullseye",
+  "sword-shield",
+  "rocket-ship",
+  "dice",
+] as const;
+export const TEAM_CREST_SKY = [
+  "starling",
+  "feather",
+  "wings",
+  "crescent",
+  "comet",
+  "north-star",
+  "storm",
+] as const;
+export const TEAM_CREST_LEVANT = [
+  "jasmine",
+  "khatam",
+  "lantern",
+  "khanjar",
+  "saker",
+  "horse",
+  "olive",
+  "palm",
+] as const;
 export const TEAM_CREST_BEASTS = [
-  "wolf",
-  "eagle",
-  "lion",
-  "dragon",
-  "tiger",
-  "shark",
-  "bull",
-  "panther",
-  "fox",
-  "bear",
-  "viper",
-  "raven",
-  "phoenix",
+  "wolf-head",
+  "lion-head",
+  "eagle-head",
+  "dragon-head",
+  "viper-head",
+  "bear-head",
 ] as const;
-export const TEAM_CREST_WARRIORS = [
-  "spartan",
-  "knight",
-  "viking",
-  "samurai",
-  "ninja",
-  "reaper",
-  "cyborg",
-  "astronaut",
-] as const;
-export const TEAM_CREST_MYTHIC = ["oni", "demon", "golem", "cyclops"] as const;
 export const TEAM_CREST_FIGURES = [
+  ...TEAM_CREST_ARENA,
+  ...TEAM_CREST_SKY,
+  ...TEAM_CREST_LEVANT,
   ...TEAM_CREST_BEASTS,
-  ...TEAM_CREST_WARRIORS,
-  ...TEAM_CREST_MYTHIC,
 ] as const;
 export type TeamCrestFigure = (typeof TEAM_CREST_FIGURES)[number];
 

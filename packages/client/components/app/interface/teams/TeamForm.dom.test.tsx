@@ -165,8 +165,8 @@ describe("a team's crest and home", () => {
       document
         .querySelector("[data-testid=team-crest-maker] [data-team-crest]")!
         .getAttribute("data-team-crest");
-    // a new team starts with a drawn wolf
-    expect(crest()).toBe("blade:wolf:raspberry");
+    // a new team starts with drawn crossed swords
+    expect(crest()).toBe("blade:crossed-swords:raspberry");
     byTest("team-crest-shape-hexagon")!.click();
     byTest("set-classic")!.click();
     await settle();
@@ -174,17 +174,17 @@ describe("a team's crest and home", () => {
     byTest("team-crest-colour-gold")!.click();
     await settle();
     expect(crest()).toBe("hexagon:falcon:gold");
-    // a figure of another collection, with a second colour
-    byTest("set-warriors")!.click();
+    // an emblem of another collection, with a second colour
+    byTest("set-levant")!.click();
     await settle();
     expect(byTest("team-crest-symbol-falcon")).toBeNull();
-    byTest("team-crest-symbol-samurai")!.click();
+    byTest("team-crest-symbol-khatam")!.click();
     byTest("team-crest-accent-crimson")!.click();
     await settle();
-    expect(crest()).toBe("hexagon:samurai:gold:crimson");
+    expect(crest()).toBe("hexagon:khatam:gold:crimson");
     byTest("team-crest-accent-auto")!.click();
     await settle();
-    expect(crest()).toBe("hexagon:samurai:gold");
+    expect(crest()).toBe("hexagon:khatam:gold");
     expect(byTest("team-crest-colour-gold")!.getAttribute("aria-checked")).toBe(
       "true",
     );
@@ -229,7 +229,7 @@ describe("a team's crest and home", () => {
     await settle();
     const patch = raw.mock.calls.find(([method]) => method === "patch");
     expect(patch?.[2]).toMatchObject({
-      crest: { shape: "blade", symbol: "wolf", colour: "raspberry" },
+      crest: { shape: "blade", symbol: "crossed-swords", colour: "raspberry" },
       remove: ["Logo"],
     });
     expect((patch?.[2] as { server?: string }).server).toBeUndefined();

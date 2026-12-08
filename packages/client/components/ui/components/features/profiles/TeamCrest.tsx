@@ -8,15 +8,15 @@ import {
 } from "@revolt/client/teams";
 
 import { BADGE_CUTS, BADGE_PATHS, BADGE_STROKES } from "./TeamBadge";
-import { type ArtTone, CREST_FIGURES, figurePaths } from "./crestArt";
+import { type EmblemPart, type EmblemTone, CREST_EMBLEMS } from "./crestArt";
 
 /**
  * A team's ready-made crest (no upload), drawn as an esports emblem on a
  * 64 grid: a frame (shield, blade, royal, winged, roundel…) in a two-tone
- * or metal fill with a rim and a light, and on it either a drawn figure (a
- * mascot head or a warrior's helmet, outlined in ink like a team logo) or
- * one of the badge symbols. A second colour paints eyes, bands and rings.
- * The same crest looks the same everywhere.
+ * or metal fill with a rim and a light, and on it either a drawn emblem (in
+ * the recipe of the profile badges: ink outline, silver rim, a body in the
+ * second colour, flat details in the main colour, glass) or one of the
+ * badge symbols. The same crest looks the same everywhere.
  */
 
 /** A star of `points` tips between two radii, centred on the grid */
@@ -103,30 +103,49 @@ const accentFor = (colour: TeamCrestColour): TeamCrestColour =>
     ? "night"
     : "gold";
 
-/** The ink a figure is drawn in */
+/** The ink of the frame's edge */
 const INK = "#0b0c14";
 
-/** The paint of each tone of a figure, light or dark */
-function paintOf(tone: ArtTone, dark: boolean, accent: Tone): string {
+/** An emblem's body for colours too dark to carry details: lifted a little */
+const BODY_LIFT: Partial<Record<TeamCrestColour, Tone>> = {
+  night: { light: "#6e76a3", deep: "#1c1f3a", ink: "#ffd766" },
+  obsidian: { light: "#666b86", deep: "#101219", ink: "#ffd766", metal: true },
+  slate: { light: "#b3bfd1", deep: "#46536a", ink: "#ffffff" },
+};
+
+/** The flat paint of each tone of an emblem's details */
+function paintOf(tone: EmblemTone, id: string, body: Tone): string {
   switch (tone) {
     case "base":
-      return dark ? "#2b2f45" : "#f4f5fb";
-    case "shade":
-      return dark ? "#181a29" : "#bfc5d6";
-    case "light":
-      return dark ? "#555b7c" : "#ffffff";
-    case "dark":
-      return dark ? "#07080d" : "#171a2b";
-    case "eye":
-      return accent.light;
-    case "accent":
-      return accent.deep;
+      return `url(#${id}-body)`;
+    case "deep":
+      return body.deep;
+    case "ink":
+      return "#10111a";
+    case "shine":
+    case "sheen":
+      return "#ffffff";
+    case "glow":
+      return "#fff3c4";
+    case "crest":
+      return `url(#${id}-crest)`;
+    case "steel":
+      return `url(#${id}-steel)`;
+    case "steelDeep":
+      return "#7a8397";
     case "gold":
-      return "#ffcb47";
-    case "goldDeep":
-      return "#c4850c";
+      return `url(#${id}-gold)`;
+    case "pearl":
+      return `url(#${id}-pearl)`;
   }
 }
+
+/** How strongly a tone is laid on, unless the part says */
+const opacityOf = (part: EmblemPart) =>
+  part.opacity ?? (part.tone === "sheen" ? 0.16 : 1);
+
+/** Below this size an emblem shows its silhouette and main parts only */
+const FINE_FROM = 28;
 
 export function TeamCrest(props: {
   crest: Crest;
@@ -142,18 +161,25 @@ export function TeamCrest(props: {
     CREST_COLOURS[crest().accent ?? accentFor(crest().colour)];
   const outline = () => CREST_SHAPES[crest().shape];
   const place = () => PLACE[crest().shape];
-  const figure = () =>
-    crest().figure ? CREST_FIGURES[crest().figure!] : undefined;
-  // a figure is drawn on the 64 grid, a badge on the 24 grid
-  const figureAt = () => {
-    const scale = 0.74 * place().scale;
-    return `translate(${32 - 32 * scale} ${place().y - 32 * scale}) scale(${scale})`;
+  const emblem = () =>
+    crest().figure ? CREST_EMBLEMS[crest().figure!] : undefined;
+  /** The emblem's body colour: the second colour, lifted when too dark */
+  const body = () => {
+    const key = crest().accent ?? accentFor(crest().colour);
+    return BODY_LIFT[key] ?? CREST_COLOURS[key];
+  };
+  const fine = () => props.size >= FINE_FROM;
+  const parts = () =>
+    (emblem()?.parts ?? []).filter((part) => fine() || !part.fine);
+  // an emblem is drawn on the 48 grid, a badge on the 24 grid
+  const emblemAt = () => {
+    const scale = 0.96 * place().scale;
+    return `translate(${32 - 24 * scale} ${place().y - 24 * scale}) scale(${scale})`;
   };
   const symbolAt = () => {
     const scale = 1.18 * place().scale;
     return `translate(${32 - 12 * scale} ${place().y - 12 * scale}) scale(${scale})`;
   };
-  const paths = () => (figure() ? figurePaths(figure()!) : []);
 
   return (
     <svg
@@ -303,7 +329,7 @@ export function TeamCrest(props: {
         vector-effect="non-scaling-stroke"
       />
       <Show
-        when={figure()}
+        when={emblem()}
         fallback={
           <g
             transform={symbolAt()}
@@ -341,35 +367,172 @@ export function TeamCrest(props: {
           </g>
         }
       >
-        <g transform={figureAt()} filter={`url(#${id}-shadow)`}>
-          {/* a dark figure gets a rim of light, so it reads on dark frames */}
-          <Show when={figure()!.dark}>
-            <g
-              fill="none"
-              stroke={accent().light}
-              stroke-opacity="0.75"
-              stroke-width="6.4"
-              stroke-linejoin="round"
-            >
-              <For each={paths()}>{(part) => <path d={part.d} />}</For>
-            </g>
+        <defs>
+          <Show
+            when={body().metal}
+            fallback={
+              <linearGradient
+                id={`${id}-body`}
+                x1="0.15"
+                y1="0"
+                x2="0.85"
+                y2="1"
+              >
+                <stop offset="0" stop-color={body().light} />
+                <stop offset="1" stop-color={body().deep} />
+              </linearGradient>
+            }
+          >
+            <linearGradient id={`${id}-body`} x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stop-color={body().light} />
+              <stop offset="0.45" stop-color={body().deep} />
+              <stop offset="0.62" stop-color={body().light} />
+              <stop offset="1" stop-color={body().deep} />
+            </linearGradient>
           </Show>
-          {/* the ink line around the whole figure, as team logos have */}
-          <g fill={INK} stroke={INK} stroke-width="3.6" stroke-linejoin="round">
-            <For each={paths()}>{(part) => <path d={part.d} />}</For>
-          </g>
-          <For each={paths()}>
+          <linearGradient id={`${id}-crest`} x1="0.15" y1="0" x2="0.85" y2="1">
+            <stop offset="0" stop-color={tone().light} />
+            <stop offset="1" stop-color={tone().deep} />
+          </linearGradient>
+          <linearGradient id={`${id}-rim2`} x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.42" stop-color="#dde2ea" />
+            <stop offset="0.62" stop-color="#9aa3b5" />
+            <stop offset="1" stop-color="#5e6678" />
+          </linearGradient>
+          <linearGradient id={`${id}-steel`} x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.5" stop-color="#d4d9e3" />
+            <stop offset="1" stop-color="#99a2b4" />
+          </linearGradient>
+          <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0" stop-color="#fff0b8" />
+            <stop offset="0.45" stop-color="#f2c255" />
+            <stop offset="1" stop-color="#b87a12" />
+          </linearGradient>
+          <radialGradient id={`${id}-pearl`} cx="0.5" cy="0.42" r="0.6">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.7" stop-color="#eef1f8" />
+            <stop offset="1" stop-color="#bfc7d8" />
+          </radialGradient>
+          <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.34" />
+            <stop offset="0.48" stop-color="#fff" stop-opacity="0.07" />
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          {/* the inner light edge: the body less itself moved down, so
+              only edges that face up catch it, inner seams never */}
+          <mask
+            id={`${id}-edge`}
+            maskUnits="userSpaceOnUse"
+            x="-4"
+            y="-4"
+            width="56"
+            height="56"
+          >
+            <rect x="-4" y="-4" width="56" height="56" fill="#fff" />
+            <path d={emblem()!.body} fill="#000" transform="translate(0 1.1)" />
+          </mask>
+          <clipPath id={`${id}-body-clip`}>
+            <path d={emblem()!.body} />
+          </clipPath>
+          <filter
+            id={`${id}-lift`}
+            x="-25%"
+            y="-25%"
+            width="150%"
+            height="150%"
+          >
+            <feDropShadow
+              dx="0"
+              dy="1.1"
+              stdDeviation="0.9"
+              flood-color="#000"
+              flood-opacity="0.45"
+            />
+          </filter>
+        </defs>
+        <g transform={emblemAt()}>
+          {/* thin pieces behind (a bowstring): a line with an ink edge */}
+          <For each={emblem()!.behind ?? []}>
             {(part) => (
-              <path
-                d={part.d}
-                fill={paintOf(part.tone, !!figure()!.dark, accent())}
-                stroke={INK}
-                stroke-opacity="0.22"
-                stroke-width="0.35"
-                stroke-linejoin="round"
-              />
+              <>
+                <path
+                  d={part.d}
+                  fill="none"
+                  stroke="#000"
+                  stroke-opacity="0.45"
+                  stroke-width={(part.line ?? 1) + 1.4}
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d={part.d}
+                  fill="none"
+                  stroke={paintOf(part.tone, id, body())}
+                  stroke-opacity={opacityOf(part)}
+                  stroke-width={part.line ?? 1}
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </>
             )}
           </For>
+          {/* the badge recipe: ink outline, silver rim, the body */}
+          <g filter={`url(#${id}-lift)`}>
+            <path
+              d={emblem()!.body}
+              fill="none"
+              stroke="#000"
+              stroke-opacity="0.38"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <path
+              d={emblem()!.body}
+              fill="none"
+              stroke={`url(#${id}-rim2)`}
+              stroke-width="3.1"
+              stroke-linejoin="round"
+            />
+            <path d={emblem()!.body} fill={`url(#${id}-body)`} />
+          </g>
+          {/* flat details, the glass and the inner light edge */}
+          <g clip-path={`url(#${id}-body-clip)`}>
+            <For each={parts()}>
+              {(part) =>
+                part.line ? (
+                  <path
+                    d={part.d}
+                    fill="none"
+                    stroke={paintOf(part.tone, id, body())}
+                    stroke-opacity={opacityOf(part)}
+                    stroke-width={part.line}
+                    stroke-dasharray={part.dash}
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                ) : (
+                  <path
+                    d={part.d}
+                    fill={paintOf(part.tone, id, body())}
+                    fill-opacity={opacityOf(part)}
+                    stroke={part.edge ? "#000" : undefined}
+                    stroke-opacity={part.edge ? 0.4 : undefined}
+                    stroke-width={part.edge ? 0.6 : undefined}
+                    stroke-linejoin="round"
+                  />
+                )
+              }
+            </For>
+            <rect width="48" height="48" fill={`url(#${id}-glass)`} />
+            <path
+              d={emblem()!.body}
+              fill="#fff"
+              fill-opacity="0.32"
+              mask={`url(#${id}-edge)`}
+            />
+          </g>
         </g>
       </Show>
     </svg>
