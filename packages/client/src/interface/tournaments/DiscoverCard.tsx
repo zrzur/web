@@ -6,7 +6,6 @@ import { styled } from "styled-system/jsx";
 
 import { useNavigate } from "@revolt/routing";
 import { Icon } from "@revolt/ui/icons/Icon";
-import { ZRZUR_WINGS } from "@revolt/ui/themes/zrzurTheme";
 
 import { CommentaryBadge } from "./Commentary";
 import { GameArt, gameBanner, gameName } from "./GameArt";
@@ -128,7 +127,7 @@ export function DiscoverCard(props: {
           </span>
           <Show when={props.tournament.prize}>
             {(prize) => (
-              <span data-prize style={{ "--z-icon-color": ZRZUR_WINGS.solid }}>
+              <span data-prize>
                 <Icon name="medal" size={14} />
                 <bdi>{prize()}</bdi>
               </span>
@@ -301,11 +300,13 @@ const Facts = styled("div", {
       marginInline: "6px",
       color: "var(--z-fg-muted)",
     },
-    // the prize: the reason to play, in the text colour, the medal gold
+    // the prize: in the text colour, the medal in the red it had (owner,
+    // 2026-12-08: "keep it red as it was")
     "& > [data-prize]": {
       marginTop: "2px",
       color: "var(--z-fg-primary)",
       fontWeight: 600,
+      "--z-icon-color": "var(--z-premium, var(--z-fg-secondary))",
     },
   },
 });
