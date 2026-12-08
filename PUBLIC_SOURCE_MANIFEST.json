@@ -40270,8 +40270,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "2b16f8f2ac5dc4663f267a2e61bde51370d685a55ff88ffede2b8ba8a48fc5d1",
-      "bytes": 37991,
+      "sha256": "09fd6bed4e4ce4f9cb3dba990e081eae7a79836416825b6c4c7af307f228e13c",
+      "bytes": 38739,
       "category": "product-source-or-build-manifest"
     },
     {
