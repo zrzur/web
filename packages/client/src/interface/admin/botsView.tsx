@@ -3,6 +3,8 @@ import { For, Match, Show, Switch, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
   ActionButton,
@@ -37,14 +39,12 @@ import {
   type BotDetail,
   type BotEdit,
   type BotRow,
-  PRIVILEGED_INTENTS,
   type SafetyCategory,
   type Verification,
   type VerificationEntry,
+  PRIVILEGED_INTENTS,
 } from "./staffApi";
 import { CategoryField } from "./usersView";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 export function BotMarks(props: { bot: BotRow }) {
   return (
@@ -91,8 +91,11 @@ export function useIntentNames() {
   };
 }
 
-const botName = (b: { display_name?: string | null; username: string | null; id: string }) =>
-  b.display_name || b.username || b.id;
+const botName = (b: {
+  display_name?: string | null;
+  username: string | null;
+  id: string;
+}) => b.display_name || b.username || b.id;
 
 /**
  * Bots: verification requests and every bot. A bot opens as its own page
@@ -189,7 +192,9 @@ function Requests(props: SectionProps) {
                     {(entry) => (
                       <tr
                         data-testid="admin-bot-request"
-                        data-unread={entry.status === "Pending" ? "" : undefined}
+                        data-unread={
+                          entry.status === "Pending" ? "" : undefined
+                        }
                         onClick={() => props.go?.(`bots/requests/${entry.id}`)}
                       >
                         <td>
@@ -198,7 +203,9 @@ function Requests(props: SectionProps) {
                           </div>
                         </td>
                         <td>
-                          <bdi>{who(entry.bot?.owner_username, entry.owner_id)}</bdi>
+                          <bdi>
+                            {who(entry.bot?.owner_username, entry.owner_id)}
+                          </bdi>
                         </td>
                         <td>{num(entry.servers)}</td>
                         <td>
@@ -271,15 +278,27 @@ function RequestPage(props: SectionProps & { requestId: string }) {
   );
 
   const CHECKS = () => [
-    { id: "privacy", label: t`The privacy policy opens and says what the bot keeps and for how long` },
+    {
+      id: "privacy",
+      label: t`The privacy policy opens and says what the bot keeps and for how long`,
+    },
     { id: "terms", label: t`The terms open and are the bot's own` },
-    { id: "description", label: t`The description says clearly what the bot does` },
-    { id: "intents", label: t`Every privileged intent it asks for is needed for what it does` },
+    {
+      id: "description",
+      label: t`The description says clearly what the bot does`,
+    },
+    {
+      id: "intents",
+      label: t`Every privileged intent it asks for is needed for what it does`,
+    },
     { id: "owner", label: t`The owner's account is in good standing` },
   ];
   const allChecked = () => CHECKS().every((c) => checks()[c.id]);
 
-  function decide(item: VerificationEntry, choice: "approve" | "changes" | "refuse") {
+  function decide(
+    item: VerificationEntry,
+    choice: "approve" | "changes" | "refuse",
+  ) {
     setNote("");
     const name = item.bot?.username ?? item.bot_id;
     actions.ask({
@@ -313,7 +332,9 @@ function RequestPage(props: SectionProps & { requestId: string }) {
       ),
       fieldsReady: () => {
         const n = note().trim();
-        return choice === "approve" ? n.length === 0 || n.length >= 3 : n.length >= 3;
+        return choice === "approve"
+          ? n.length === 0 || n.length >= 3
+          : n.length >= 3;
       },
       run: () =>
         staff.decideVerification(
@@ -337,17 +358,24 @@ function RequestPage(props: SectionProps & { requestId: string }) {
               size={56}
               square
               name={item.bot?.username}
-              src={bot.latest?.avatar ? `${props.files}/avatars/${bot.latest.avatar}` : undefined}
+              src={
+                bot.latest?.avatar
+                  ? `${props.files}/avatars/${bot.latest.avatar}`
+                  : undefined
+              }
             />
           }
           title={
             <>
-              <Trans>Verification request</Trans>: <bdi>{item.bot?.username ?? item.bot_id}</bdi>
+              <Trans>Verification request</Trans>:{" "}
+              <bdi>{item.bot?.username ?? item.bot_id}</bdi>
             </>
           }
           subtitle={
             <>
-              <Status tone={toneOf(item.status)}>{L.review(item.status)}</Status>
+              <Status tone={toneOf(item.status)}>
+                {L.review(item.status)}
+              </Status>
               <span>
                 <Trans>Sent</Trans> <Ago ms={item.created_at} />
               </span>
@@ -369,14 +397,23 @@ function RequestPage(props: SectionProps & { requestId: string }) {
               <Box title={t`Links the owner gave`}>
                 <Facts
                   rows={[
-                    [t`Privacy policy`, <OutLink href={item.privacy_policy_url} />],
-                    [t`Terms of service`, <OutLink href={item.terms_of_service_url} />],
+                    [
+                      t`Privacy policy`,
+                      <OutLink href={item.privacy_policy_url} />,
+                    ],
+                    [
+                      t`Terms of service`,
+                      <OutLink href={item.terms_of_service_url} />,
+                    ],
                     [t`Website`, <OutLink href={item.website} />],
                     [t`Support`, <OutLink href={item.support} />],
                   ]}
                 />
                 <Muted>
-                  <Trans>Links open in a new tab, without telling the site where you came from.</Trans>
+                  <Trans>
+                    Links open in a new tab, without telling the site where you
+                    came from.
+                  </Trans>
                 </Muted>
               </Box>
               <Box title={t`Privileged intents asked for`}>
@@ -385,8 +422,17 @@ function RequestPage(props: SectionProps & { requestId: string }) {
               <Show when={bot.latest}>
                 {(b) => <BotProfile bot={b()} files={props.files} />}
               </Show>
-              <Show when={item.status === "Pending" && can(props, "platform.reviews.bots")}>
-                <Box title={t`Before you decide`} tone={allChecked() ? "good" : "warn"} testid="admin-bot-checks">
+              <Show
+                when={
+                  item.status === "Pending" &&
+                  can(props, "platform.reviews.bots")
+                }
+              >
+                <Box
+                  title={t`Before you decide`}
+                  tone={allChecked() ? "good" : "warn"}
+                  testid="admin-bot-checks"
+                >
                   <CheckList>
                     <For each={CHECKS()}>
                       {(c) => (
@@ -396,7 +442,10 @@ function RequestPage(props: SectionProps & { requestId: string }) {
                             data-testid={`admin-bot-check-${c.id}`}
                             checked={!!checks()[c.id]}
                             onChange={(e) =>
-                              setChecks({ ...checks(), [c.id]: e.currentTarget.checked })
+                              setChecks({
+                                ...checks(),
+                                [c.id]: e.currentTarget.checked,
+                              })
                             }
                           />
                           <span>{c.label}</span>
@@ -422,7 +471,10 @@ function RequestPage(props: SectionProps & { requestId: string }) {
                   </Buttons>
                   <Show when={!allChecked()}>
                     <Muted>
-                      <Trans>Tick every check to verify. Asking for changes or refusing needs no ticks.</Trans>
+                      <Trans>
+                        Tick every check to verify. Asking for changes or
+                        refusing needs no ticks.
+                      </Trans>
                     </Muted>
                   </Show>
                 </Box>
@@ -441,18 +493,35 @@ function RequestPage(props: SectionProps & { requestId: string }) {
                 <Facts
                   rows={[
                     [t`Bot id`, <CopyId id={item.bot_id} />],
-                    [t`Owner`, <bdi>{who(item.bot?.owner_username, item.owner_id)}</bdi>],
+                    [
+                      t`Owner`,
+                      <bdi>{who(item.bot?.owner_username, item.owner_id)}</bdi>,
+                    ],
                     [t`In servers`, num(item.servers)],
-                    [t`Made`, bot.latest?.created_at ? <Ago ms={bot.latest.created_at} /> : null],
-                    [t`Reports about it`, bot.latest?.reports_about !== undefined ? num(bot.latest.reports_about) : null],
+                    [
+                      t`Made`,
+                      bot.latest?.created_at ? (
+                        <Ago ms={bot.latest.created_at} />
+                      ) : null,
+                    ],
+                    [
+                      t`Reports about it`,
+                      bot.latest?.reports_about !== undefined
+                        ? num(bot.latest.reports_about)
+                        : null,
+                    ],
                   ]}
                 />
                 <Buttons>
-                  <ActionButton onClick={() => props.go?.(`bots/${item.bot_id}`)}>
+                  <ActionButton
+                    onClick={() => props.go?.(`bots/${item.bot_id}`)}
+                  >
                     <Trans>Open the bot</Trans>
                   </ActionButton>
                   <Show when={can(props, "platform.users.read")}>
-                    <ActionButton onClick={() => props.go?.(`users/${item.owner_id}`)}>
+                    <ActionButton
+                      onClick={() => props.go?.(`users/${item.owner_id}`)}
+                    >
                       <Trans>Open the owner</Trans>
                     </ActionButton>
                   </Show>
@@ -460,7 +529,11 @@ function RequestPage(props: SectionProps & { requestId: string }) {
               </Box>
               <Show when={(bot.latest?.verifications.length ?? 0) > 1}>
                 <Box title={t`Earlier requests`}>
-                  <History list={bot.latest!.verifications.filter((v) => v.id !== item.id)} />
+                  <History
+                    list={bot.latest!.verifications.filter(
+                      (v) => v.id !== item.id,
+                    )}
+                  />
                 </Box>
               </Show>
             </div>
@@ -501,7 +574,9 @@ export function BotProfile(props: { bot: BotDetail; files?: string }) {
           class="banner"
           style={
             props.bot.banner && props.files
-              ? { "background-image": `url("${props.files}/backgrounds/${encodeURIComponent(props.bot.banner)}")` }
+              ? {
+                  "background-image": `url("${props.files}/backgrounds/${encodeURIComponent(props.bot.banner)}")`,
+                }
               : undefined
           }
         />
@@ -509,7 +584,11 @@ export function BotProfile(props: { bot: BotDetail; files?: string }) {
           <Avatar
             size={64}
             name={botName(props.bot)}
-            src={props.bot.avatar && props.files ? `${props.files}/avatars/${encodeURIComponent(props.bot.avatar)}` : undefined}
+            src={
+              props.bot.avatar && props.files
+                ? `${props.files}/avatars/${encodeURIComponent(props.bot.avatar)}`
+                : undefined
+            }
           />
           <div>
             <strong>
@@ -572,7 +651,9 @@ function AllBots(props: SectionProps) {
         <SearchBox
           onSubmit={(event) => {
             event.preventDefault();
-            const input = event.currentTarget.elements.namedItem("q") as HTMLInputElement;
+            const input = event.currentTarget.elements.namedItem(
+              "q",
+            ) as HTMLInputElement;
             setBotSearch(input.value.trim());
           }}
         >
@@ -609,7 +690,10 @@ function AllBots(props: SectionProps) {
                 <tbody>
                   <For each={rows}>
                     {(row) => (
-                      <tr data-testid="admin-bot-row" onClick={() => props.go?.(`bots/${row.id}`)}>
+                      <tr
+                        data-testid="admin-bot-row"
+                        onClick={() => props.go?.(`bots/${row.id}`)}
+                      >
                         <td>
                           <div class="main">
                             <bdi>{row.username ?? row.id}</bdi>
@@ -646,7 +730,11 @@ function BotPage(props: SectionProps & { botId: string }) {
   const staff = useStaff(props);
   const intents = useIntentNames();
   const actions = useActions(props);
-  const [bot, reload] = useLoad(props, () => props.botId, (botId) => staff.bot(botId));
+  const [bot, reload] = useLoad(
+    props,
+    () => props.botId,
+    (botId) => staff.bot(botId),
+  );
   const [category, setCategory] = createSignal<SafetyCategory>("BotAbuse");
   const [publicReason, setPublicReason] = createSignal("");
 
@@ -680,11 +768,14 @@ function BotPage(props: SectionProps & { botId: string }) {
 
   function simple(b: BotDetail, kind: "unverify" | "delete") {
     actions.ask({
-      title: kind === "unverify" ? t`Take the Verified mark` : t`Delete the bot`,
+      title:
+        kind === "unverify" ? t`Take the Verified mark` : t`Delete the bot`,
       summary: `${kind === "unverify" ? t`Take the Verified mark` : t`Delete the bot`}: ${b.username ?? b.id}`,
       reason: true,
       run: (reason) =>
-        kind === "unverify" ? staff.unverifyBot(b.id, reason) : staff.deleteBot(b.id, reason),
+        kind === "unverify"
+          ? staff.unverifyBot(b.id, reason)
+          : staff.deleteBot(b.id, reason),
       done: () => (kind === "delete" ? props.go?.("bots") : reload()),
     });
   }
@@ -702,7 +793,11 @@ function BotPage(props: SectionProps & { botId: string }) {
             <Avatar
               size={56}
               name={botName(b)}
-              src={b.avatar && props.files ? `${props.files}/avatars/${encodeURIComponent(b.avatar)}` : undefined}
+              src={
+                b.avatar && props.files
+                  ? `${props.files}/avatars/${encodeURIComponent(b.avatar)}`
+                  : undefined
+              }
             />
           }
           title={<bdi>{botName(b)}</bdi>}
@@ -715,17 +810,29 @@ function BotPage(props: SectionProps & { botId: string }) {
           actions={
             <>
               <Show when={props.owner}>
-                <ActionButton primary testid="admin-bot-edit" onClick={() => props.go?.(`bots/${b.id}/edit`)}>
+                <ActionButton
+                  primary
+                  testid="admin-bot-edit"
+                  onClick={() => props.go?.(`bots/${b.id}/edit`)}
+                >
                   <Trans>Change the bot</Trans>
                 </ActionButton>
               </Show>
-              <Show when={can(props, "platform.servers.restrict") && b.verified}>
+              <Show
+                when={can(props, "platform.servers.restrict") && b.verified}
+              >
                 <ActionButton onClick={() => simple(b, "unverify")}>
                   <Trans>Take the Verified mark</Trans>
                 </ActionButton>
               </Show>
-              <Show when={can(props, "platform.reports.resolve") && !b.suspended}>
-                <ActionButton testid="admin-bot-disable" danger onClick={() => disable(b)}>
+              <Show
+                when={can(props, "platform.reports.resolve") && !b.suspended}
+              >
+                <ActionButton
+                  testid="admin-bot-disable"
+                  danger
+                  onClick={() => disable(b)}
+                >
                   <Trans>Disable</Trans>
                 </ActionButton>
               </Show>
@@ -746,9 +853,20 @@ function BotPage(props: SectionProps & { botId: string }) {
                   rows={[
                     [t`Website`, <OutLink href={b.website_url} />],
                     [t`Support`, <OutLink href={b.support_url} />],
-                    [t`Privacy policy`, <OutLink href={b.privacy_policy_url} />],
-                    [t`Terms of service`, <OutLink href={b.terms_of_service_url} />],
-                    [t`Interactions address`, <OutLink href={b.interactions_endpoint ?? b.interactions_url} />],
+                    [
+                      t`Privacy policy`,
+                      <OutLink href={b.privacy_policy_url} />,
+                    ],
+                    [
+                      t`Terms of service`,
+                      <OutLink href={b.terms_of_service_url} />,
+                    ],
+                    [
+                      t`Interactions address`,
+                      <OutLink
+                        href={b.interactions_endpoint ?? b.interactions_url}
+                      />,
+                    ],
                   ]}
                 />
               </Box>
@@ -779,12 +897,19 @@ function BotPage(props: SectionProps & { botId: string }) {
                     [t`Permissions it asks for`, perms(b.default_permissions)],
                     [t`Intents turned on`, intents(b.privileged_intents)],
                     [t`Intents approved`, intents(b.approved_intents)],
-                    [t`Reports about it`, b.reports_about !== undefined ? num(b.reports_about) : null],
+                    [
+                      t`Reports about it`,
+                      b.reports_about !== undefined
+                        ? num(b.reports_about)
+                        : null,
+                    ],
                   ]}
                 />
                 <Show when={can(props, "platform.users.read")}>
                   <Buttons>
-                    <ActionButton onClick={() => props.go?.(`users/${b.owner_id}`)}>
+                    <ActionButton
+                      onClick={() => props.go?.(`users/${b.owner_id}`)}
+                    >
                       <Trans>Open the owner</Trans>
                     </ActionButton>
                   </Buttons>
@@ -805,13 +930,18 @@ function BotEditPage(props: SectionProps & { botId: string }) {
   const { t } = useLingui();
   const staff = useStaff(props);
   const actions = useActions(props);
-  const [bot] = useLoad(props, () => props.botId, (botId) => staff.bot(botId));
+  const [bot] = useLoad(
+    props,
+    () => props.botId,
+    (botId) => staff.bot(botId),
+  );
   const [draft, setDraft] = createSignal<BotEdit>({});
 
   const field = (key: keyof BotEdit, original: string | null | undefined) => ({
     value: (draft()[key] as string | undefined) ?? original ?? "",
-    onInput: (e: InputEvent & { currentTarget: HTMLInputElement | HTMLTextAreaElement }) =>
-      setDraft({ ...draft(), [key]: e.currentTarget.value }),
+    onInput: (
+      e: InputEvent & { currentTarget: HTMLInputElement | HTMLTextAreaElement },
+    ) => setDraft({ ...draft(), [key]: e.currentTarget.value }),
   });
 
   /** Only what differs from the bot as it is */
@@ -820,7 +950,8 @@ function BotEditPage(props: SectionProps & { botId: string }) {
     const out: BotEdit = {};
     const text = (key: keyof BotEdit, now: string | null | undefined) => {
       const next = d[key] as string | undefined;
-      if (next !== undefined && next.trim() !== (now ?? "")) (out as Record<string, unknown>)[key] = next.trim();
+      if (next !== undefined && next.trim() !== (now ?? ""))
+        (out as Record<string, unknown>)[key] = next.trim();
     };
     text("display_name", b.display_name);
     text("description", b.description);
@@ -829,14 +960,23 @@ function BotEditPage(props: SectionProps & { botId: string }) {
     text("privacy_policy_url", b.privacy_policy_url);
     text("terms_of_service_url", b.terms_of_service_url);
     if (d.public !== undefined && d.public !== b.public) out.public = d.public;
-    if (d.discoverable !== undefined && d.discoverable !== b.discoverable) out.discoverable = d.discoverable;
-    if (d.approved_intents !== undefined && d.approved_intents !== (b.approved_intents ?? 0))
+    if (d.discoverable !== undefined && d.discoverable !== b.discoverable)
+      out.discoverable = d.discoverable;
+    if (
+      d.approved_intents !== undefined &&
+      d.approved_intents !== (b.approved_intents ?? 0)
+    )
       out.approved_intents = d.approved_intents;
-    if (d.analytics !== undefined && d.analytics !== !!b.analytics) out.analytics = d.analytics;
+    if (d.analytics !== undefined && d.analytics !== !!b.analytics)
+      out.analytics = d.analytics;
     if (d.show_creator !== undefined && d.show_creator !== !!b.show_creator)
       out.show_creator = d.show_creator;
     const bits = permBits();
-    if (bits !== undefined && bits !== null && bits !== (b.default_permissions ?? null))
+    if (
+      bits !== undefined &&
+      bits !== null &&
+      bits !== (b.default_permissions ?? null)
+    )
       out.default_permissions = bits;
     if (d.clear_interactions_endpoint && b.interactions_endpoint)
       out.clear_interactions_endpoint = true;
@@ -858,7 +998,10 @@ function BotEditPage(props: SectionProps & { botId: string }) {
     return Number.isSafeInteger(value) ? value : null;
   };
 
-  const urlOk = (v: string | undefined) => v === undefined || v.trim() === "" || /^https:\/\/\S{1,248}$/.test(v.trim());
+  const urlOk = (v: string | undefined) =>
+    v === undefined ||
+    v.trim() === "" ||
+    /^https:\/\/\S{1,248}$/.test(v.trim());
   const valid = () => {
     const d = draft();
     return (
@@ -898,7 +1041,9 @@ function BotEditPage(props: SectionProps & { botId: string }) {
           onChange={(e) =>
             setDraft({
               ...draft(),
-              approved_intents: e.currentTarget.checked ? now() | bit : now() & ~bit,
+              approved_intents: e.currentTarget.checked
+                ? now() | bit
+                : now() & ~bit,
             })
           }
         />
@@ -920,7 +1065,10 @@ function BotEditPage(props: SectionProps & { botId: string }) {
         {(b) => (
           <Page
             testid="admin-bot-edit-page"
-            back={{ label: botName(b), onClick: () => props.go?.(`bots/${b.id}`) }}
+            back={{
+              label: botName(b),
+              onClick: () => props.go?.(`bots/${b.id}`),
+            }}
             title={
               <>
                 <Trans>Change the bot</Trans>: <bdi>{botName(b)}</bdi>
@@ -928,8 +1076,8 @@ function BotEditPage(props: SectionProps & { botId: string }) {
             }
             subtitle={
               <Trans>
-                Every change is written to the audit log with your reason. The bot's owner sees the new
-                values at once.
+                Every change is written to the audit log with your reason. The
+                bot's owner sees the new values at once.
               </Trans>
             }
             actions={
@@ -940,7 +1088,11 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                 <ActionButton
                   primary
                   testid="admin-bot-save"
-                  disabled={!Object.keys(changes(b)).length || !valid() || actions.busy()}
+                  disabled={
+                    !Object.keys(changes(b)).length ||
+                    !valid() ||
+                    actions.busy()
+                  }
                   onClick={() => save(b)}
                 >
                   <Trans>Save the changes</Trans>
@@ -953,9 +1105,15 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                 <Box title={t`Profile`}>
                   <Field>
                     <span>
-                      <Trans>Display name (up to 32; empty uses the username)</Trans>
+                      <Trans>
+                        Display name (up to 32; empty uses the username)
+                      </Trans>
                     </span>
-                    <input data-testid="admin-bot-edit-name" maxLength={32} {...field("display_name", b.display_name)} />
+                    <input
+                      data-testid="admin-bot-edit-name"
+                      maxLength={32}
+                      {...field("display_name", b.display_name)}
+                    />
                   </Field>
                   <Field>
                     <span>
@@ -973,23 +1131,41 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                 <Box title={t`Links (https only; empty removes it)`}>
                   <Field>
                     <span>{t`Website`}</span>
-                    <input dir="ltr" maxLength={256} {...field("website_url", b.website_url)} />
+                    <input
+                      dir="ltr"
+                      maxLength={256}
+                      {...field("website_url", b.website_url)}
+                    />
                   </Field>
                   <Field>
                     <span>{t`Support`}</span>
-                    <input dir="ltr" maxLength={256} {...field("support_url", b.support_url)} />
+                    <input
+                      dir="ltr"
+                      maxLength={256}
+                      {...field("support_url", b.support_url)}
+                    />
                   </Field>
                   <Field>
                     <span>{t`Privacy policy`}</span>
-                    <input dir="ltr" maxLength={256} {...field("privacy_policy_url", b.privacy_policy_url)} />
+                    <input
+                      dir="ltr"
+                      maxLength={256}
+                      {...field("privacy_policy_url", b.privacy_policy_url)}
+                    />
                   </Field>
                   <Field>
                     <span>{t`Terms of service`}</span>
-                    <input dir="ltr" maxLength={256} {...field("terms_of_service_url", b.terms_of_service_url)} />
+                    <input
+                      dir="ltr"
+                      maxLength={256}
+                      {...field("terms_of_service_url", b.terms_of_service_url)}
+                    />
                   </Field>
                   <Show when={!valid()}>
                     <Muted>
-                      <Trans>A link must start with https:// and have no spaces.</Trans>
+                      <Trans>
+                        A link must start with https:// and have no spaces.
+                      </Trans>
                     </Muted>
                   </Show>
                 </Box>
@@ -1001,7 +1177,12 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                       <input
                         type="checkbox"
                         checked={draft().public ?? b.public}
-                        onChange={(e) => setDraft({ ...draft(), public: e.currentTarget.checked })}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft(),
+                            public: e.currentTarget.checked,
+                          })
+                        }
                       />
                       <span>{t`Anyone may add it to a server`}</span>
                     </label>
@@ -1009,7 +1190,12 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                       <input
                         type="checkbox"
                         checked={draft().discoverable ?? b.discoverable}
-                        onChange={(e) => setDraft({ ...draft(), discoverable: e.currentTarget.checked })}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft(),
+                            discoverable: e.currentTarget.checked,
+                          })
+                        }
                       />
                       <span>{t`Listed on Discover`}</span>
                     </label>
@@ -1018,7 +1204,12 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                         type="checkbox"
                         data-testid="admin-bot-show-creator"
                         checked={draft().show_creator ?? !!b.show_creator}
-                        onChange={(e) => setDraft({ ...draft(), show_creator: e.currentTarget.checked })}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft(),
+                            show_creator: e.currentTarget.checked,
+                          })
+                        }
                       />
                       <span>{t`Its page names who made it`}</span>
                     </label>
@@ -1026,7 +1217,12 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                       <input
                         type="checkbox"
                         checked={draft().analytics ?? !!b.analytics}
-                        onChange={(e) => setDraft({ ...draft(), analytics: e.currentTarget.checked })}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft(),
+                            analytics: e.currentTarget.checked,
+                          })
+                        }
                       />
                       <span>{t`Analytics on`}</span>
                     </label>
@@ -1039,7 +1235,8 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                       maxLength={24}
                       value={
                         permText() ??
-                        (b.default_permissions === null || b.default_permissions === undefined
+                        (b.default_permissions === null ||
+                        b.default_permissions === undefined
                           ? ""
                           : `0x${b.default_permissions.toString(16)}`)
                       }
@@ -1060,11 +1257,16 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                           type="checkbox"
                           checked={!!draft().clear_interactions_endpoint}
                           onChange={(e) =>
-                            setDraft({ ...draft(), clear_interactions_endpoint: e.currentTarget.checked })
+                            setDraft({
+                              ...draft(),
+                              clear_interactions_endpoint:
+                                e.currentTarget.checked,
+                            })
                           }
                         />
                         <span>
-                          {t`Stop sending its interactions to`} <bdi dir="ltr">{b.interactions_endpoint}</bdi>
+                          {t`Stop sending its interactions to`}{" "}
+                          <bdi dir="ltr">{b.interactions_endpoint}</bdi>
                         </span>
                       </label>
                     </Show>
@@ -1073,23 +1275,42 @@ function BotEditPage(props: SectionProps & { botId: string }) {
                         type="checkbox"
                         data-testid="admin-bot-reset-token"
                         checked={!!draft().reset_token}
-                        onChange={(e) => setDraft({ ...draft(), reset_token: e.currentTarget.checked })}
+                        onChange={(e) =>
+                          setDraft({
+                            ...draft(),
+                            reset_token: e.currentTarget.checked,
+                          })
+                        }
                       />
                       <span>{t`Make a new token (the old one stops working at once)`}</span>
                     </label>
                   </CheckList>
                   <Muted>
-                    <Trans>For a leaked token: the owner sees the new one in their bot settings.</Trans>
+                    <Trans>
+                      For a leaked token: the owner sees the new one in their
+                      bot settings.
+                    </Trans>
                   </Muted>
                 </Box>
                 <Box title={t`Approved privileged intents`}>
                   <CheckList>
-                    {intentBox(b, PRIVILEGED_INTENTS.message_content, t`Message content`)}
-                    {intentBox(b, PRIVILEGED_INTENTS.members, t`Server members`)}
+                    {intentBox(
+                      b,
+                      PRIVILEGED_INTENTS.message_content,
+                      t`Message content`,
+                    )}
+                    {intentBox(
+                      b,
+                      PRIVILEGED_INTENTS.members,
+                      t`Server members`,
+                    )}
                     {intentBox(b, PRIVILEGED_INTENTS.presence, t`Presence`)}
                   </CheckList>
                   <Muted>
-                    <Trans>Past the limit of servers for unverified bots, only approved intents stay on.</Trans>
+                    <Trans>
+                      Past the limit of servers for unverified bots, only
+                      approved intents stay on.
+                    </Trans>
                   </Muted>
                 </Box>
               </div>
@@ -1136,7 +1357,12 @@ export const CheckList = styled("div", {
       cursor: "pointer",
       lineHeight: 1.45,
     },
-    "& input": { marginTop: "3px", width: "16px", height: "16px", accentColor: "#10B981" },
+    "& input": {
+      marginTop: "3px",
+      width: "16px",
+      height: "16px",
+      accentColor: "var(--z-status-success)",
+    },
   },
 });
 
@@ -1178,7 +1404,11 @@ export const Profile = styled("div", {
       padding: "0 16px",
       marginTop: "-32px",
       "& > span": { border: "4px solid var(--z-bg-raised)" },
-      "& div": { display: "flex", flexDirection: "column", paddingBottom: "4px" },
+      "& div": {
+        display: "flex",
+        flexDirection: "column",
+        paddingBottom: "4px",
+      },
       "& small": { color: "var(--z-fg-muted)" },
     },
     "& .desc": {

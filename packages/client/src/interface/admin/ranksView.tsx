@@ -6,13 +6,15 @@ import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import type { LadderRank, PanelAccess, RankSection } from "./adminApi";
 import {
+  type SectionProps,
   ActionButton,
   Buttons,
   Loaded,
   Muted,
-  type SectionProps,
   Tabs,
   fileUrl,
   useActions,
@@ -22,11 +24,14 @@ import {
 import { Avatar, Box } from "./page";
 import { Field, RankPill, useRankName } from "./parts";
 import { useSectionName } from "./sectionNames";
-import { GROUP_ORDER, SECTIONS, type SectionId, visibleSections } from "./sections";
+import {
+  type SectionId,
+  GROUP_ORDER,
+  SECTIONS,
+  visibleSections,
+} from "./sections";
 import { PersonPicker } from "./serverParts";
 import type { UserRow } from "./staffApi";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 /*
  * Team and ranks (owner, 2026-12-03): how ranks are given, the rules of
@@ -49,7 +54,11 @@ const SECTION_ORDER: RankSection[] = [
 export function RanksSection(props: SectionProps & { access: PanelAccess }) {
   const { t } = useLingui();
   const [tab, setTab] = createSignal<Tab>("ranks");
-  const [feed, reload] = useLoad(props, () => true, () => props.api.ranks());
+  const [feed, reload] = useLoad(
+    props,
+    () => true,
+    () => props.api.ranks(),
+  );
   const leads = () => props.access.owner || props.access.founder;
   const mine = () => props.access.ranks.map((r) => r.key);
 
@@ -70,12 +79,21 @@ export function RanksSection(props: SectionProps & { access: PanelAccess }) {
         tabs={[
           { id: "ranks", label: t`Ranks and rules` },
           { id: "compare", label: t`What each rank sees` },
-          { id: "members", label: t`Team members`, count: feed.latest?.members.length },
-          ...(canChange() ? [{ id: "change" as const, label: t`Give or take` }] : []),
+          {
+            id: "members",
+            label: t`Team members`,
+            count: feed.latest?.members.length,
+          },
+          ...(canChange()
+            ? [{ id: "change" as const, label: t`Give or take` }]
+            : []),
         ]}
       />
       {/* not keyed: a reload after a change keeps the page and its "Done" line */}
-      <Show when={feed.latest} fallback={<Loaded data={feed}>{() => <></>}</Loaded>}>
+      <Show
+        when={feed.latest}
+        fallback={<Loaded data={feed}>{() => <></>}</Loaded>}
+      >
         <Show when={tab() === "ranks"}>
           <Ladder ladder={feed.latest!.ladder} members={feed.latest!.members} />
         </Show>
@@ -112,7 +130,9 @@ function useSectionTitle() {
 }
 
 function sectionOf(rank: LadderRank): RankSection {
-  return rank.section ?? (rank.key === "leadership" ? "leadership" : "leadership");
+  return (
+    rank.section ?? (rank.key === "leadership" ? "leadership" : "leadership")
+  );
 }
 
 /** The ladder, grouped, with the rules of each rank */
@@ -162,14 +182,14 @@ function Ladder(props: {
           </li>
           <li>
             <Trans>
-              Appointed ranks need an adult whose identity was checked, and every
-              rank needs two-step sign-in.
+              Appointed ranks need an adult whose identity was checked, and
+              every rank needs two-step sign-in.
             </Trans>
           </li>
           <li>
             <Trans>
-              No one can give a rank to themselves or above their own. The server
-              checks every rule again on each change.
+              No one can give a rank to themselves or above their own. The
+              server checks every rule again on each change.
             </Trans>
           </li>
         </Rules>
@@ -186,7 +206,9 @@ function Ladder(props: {
                       class="row"
                       data-testid="admin-rank-row"
                       aria-expanded={open() === rank.key}
-                      onClick={() => setOpen(open() === rank.key ? undefined : rank.key)}
+                      onClick={() =>
+                        setOpen(open() === rank.key ? undefined : rank.key)
+                      }
                     >
                       <RankPill rank={rank} />
                       <span class="tags">
@@ -222,7 +244,9 @@ function Ladder(props: {
                         <dd>
                           <Show
                             when={(rank.who_grants ?? []).length}
-                            fallback={<Trans>No one: this rank is not given now.</Trans>}
+                            fallback={
+                              <Trans>No one: this rank is not given now.</Trans>
+                            }
                           >
                             <For each={rank.who_grants}>
                               {(key, i) => (
@@ -258,7 +282,11 @@ function Ladder(props: {
                           </dt>
                           <dd class="codes">
                             <For each={rank.permissions}>
-                              {(p) => <code dir="ltr">{p.replace(/^platform\./, "")}</code>}
+                              {(p) => (
+                                <code dir="ltr">
+                                  {p.replace(/^platform\./, "")}
+                                </code>
+                              )}
                             </For>
                           </dd>
                         </Show>
@@ -329,7 +357,9 @@ function Compare(props: { ladder: LadderRank[] }) {
                 <th>
                   <Trans>Owner</Trans>
                 </th>
-                <For each={columns()}>{(rank) => <th>{rankName(rank)}</th>}</For>
+                <For each={columns()}>
+                  {(rank) => <th>{rankName(rank)}</th>}
+                </For>
               </tr>
             </thead>
             <tbody>
@@ -346,7 +376,10 @@ function Compare(props: { ladder: LadderRank[] }) {
                     <For each={columns()}>
                       {(rank) => (
                         <td data-yes={sees(rank, row.id) ? "" : undefined}>
-                          <Show when={sees(rank, row.id)} fallback={<span aria-label={t`No`}>–</span>}>
+                          <Show
+                            when={sees(rank, row.id)}
+                            fallback={<span aria-label={t`No`}>–</span>}
+                          >
                             <Icon name="check" size={16} />
                           </Show>
                         </td>
@@ -388,7 +421,9 @@ function Compare(props: { ladder: LadderRank[] }) {
             {(s) => (
               <optgroup label={title(s)}>
                 <For each={props.ladder.filter((r) => sectionOf(r) === s)}>
-                  {(rank) => <MenuItem value={rank.key}>{rankName(rank)}</MenuItem>}
+                  {(rank) => (
+                    <MenuItem value={rank.key}>{rankName(rank)}</MenuItem>
+                  )}
                 </For>
               </optgroup>
             )}
@@ -424,7 +459,11 @@ function Compare(props: { ladder: LadderRank[] }) {
 /** Who holds which ranks, with their names and pictures */
 function Members(
   props: SectionProps & {
-    feed: { ladder: LadderRank[]; members: { user: string; ranks: string[]; active: boolean }[]; owners: string[] };
+    feed: {
+      ladder: LadderRank[];
+      members: { user: string; ranks: string[]; active: boolean }[];
+      owners: string[];
+    };
   },
 ) {
   const rankOf = (key: string) => props.feed.ladder.find((r) => r.key === key);
@@ -472,7 +511,11 @@ function Person(
   },
 ) {
   const staff = useStaff(props);
-  const [user] = useLoad(props, () => props.member.user, (id) => staff.user(id));
+  const [user] = useLoad(
+    props,
+    () => props.member.user,
+    (id) => staff.user(id),
+  );
   const name = () =>
     user.latest?.display_name ?? user.latest?.username ?? props.member.user;
   return (
@@ -482,7 +525,11 @@ function Person(
         data-testid="admin-team-member"
         onClick={() => props.go?.(`users/${props.member.user}`)}
       >
-        <Avatar src={fileUrl(props, "avatars", user.latest?.avatar)} name={name()} size={36} />
+        <Avatar
+          src={fileUrl(props, "avatars", user.latest?.avatar)}
+          name={name()}
+          size={36}
+        />
         <span class="who">
           <strong>
             <bdi>{name()}</bdi>
@@ -506,7 +553,9 @@ function Person(
           </Show>
           <For each={props.member.ranks}>
             {(key) => (
-              <Show when={props.rankOf(key)}>{(rank) => <RankPill rank={rank()} />}</Show>
+              <Show when={props.rankOf(key)}>
+                {(rank) => <RankPill rank={rank()} />}
+              </Show>
             )}
           </For>
           <Show when={!props.member.active}>
@@ -538,7 +587,8 @@ function Change(
   const [idPerson, setIdPerson] = createSignal<UserRow>();
   const [idChecked, setIdChecked] = createSignal(true);
   const rank = () => props.ladder.find((r) => r.key === rankKey());
-  const label = (u: UserRow) => `${u.display_name ?? u.username} (@${u.username})`;
+  const label = (u: UserRow) =>
+    `${u.display_name ?? u.username} (@${u.username})`;
 
   function changeRank() {
     const p = person();
@@ -622,11 +672,19 @@ function Change(
         </Show>
         <Choice role="radiogroup">
           <label>
-            <input type="radio" checked={give()} onChange={() => setGive(true)} />
+            <input
+              type="radio"
+              checked={give()}
+              onChange={() => setGive(true)}
+            />
             <Trans>Give</Trans>
           </label>
           <label>
-            <input type="radio" checked={!give()} onChange={() => setGive(false)} />
+            <input
+              type="radio"
+              checked={!give()}
+              onChange={() => setGive(false)}
+            />
             <Trans>Take</Trans>
           </label>
         </Choice>
@@ -664,11 +722,19 @@ function Change(
           </Field>
           <Choice role="radiogroup">
             <label>
-              <input type="radio" checked={idChecked()} onChange={() => setIdChecked(true)} />
+              <input
+                type="radio"
+                checked={idChecked()}
+                onChange={() => setIdChecked(true)}
+              />
               <Trans>Checked</Trans>
             </label>
             <label>
-              <input type="radio" checked={!idChecked()} onChange={() => setIdChecked(false)} />
+              <input
+                type="radio"
+                checked={!idChecked()}
+                onChange={() => setIdChecked(false)}
+              />
               <Trans>Remove the check</Trans>
             </label>
           </Choice>
@@ -741,7 +807,11 @@ const RankList = styled("ul", {
         border: "1px solid var(--z-border-subtle)",
       },
     },
-    "& .count": { fontSize: "13px", color: "var(--z-fg-muted)", whiteSpace: "nowrap" },
+    "& .count": {
+      fontSize: "13px",
+      color: "var(--z-fg-muted)",
+      whiteSpace: "nowrap",
+    },
     "& .detail": {
       display: "grid",
       gridTemplateColumns: "max-content 1fr",
@@ -760,7 +830,11 @@ const RankList = styled("ul", {
         gap: "5px",
         "--z-icon-color": "var(--z-fg-muted)",
       },
-      "& .chips span + span::before": { content: '"·"', color: "var(--z-fg-muted)", marginInlineEnd: "6px" },
+      "& .chips span + span::before": {
+        content: '"·"',
+        color: "var(--z-fg-muted)",
+        marginInlineEnd: "6px",
+      },
       "& code": {
         fontSize: "12px",
         padding: "1px 6px",
@@ -782,17 +856,28 @@ const Matrix = styled("div", {
       textAlign: "center",
       whiteSpace: "nowrap",
     },
-    "& thead th": { color: "var(--z-fg-muted)", fontWeight: 600, fontSize: "12px" },
+    "& thead th": {
+      color: "var(--z-fg-muted)",
+      fontWeight: 600,
+      fontSize: "12px",
+    },
     "& tbody th": {
       textAlign: "start",
       fontWeight: 500,
       "--z-icon-color": "var(--z-fg-muted)",
-      "& .z-icon": { display: "inline-flex", marginInlineEnd: "8px", verticalAlign: "-3px" },
+      "& .z-icon": {
+        display: "inline-flex",
+        marginInlineEnd: "8px",
+        verticalAlign: "-3px",
+      },
     },
     "& td": { color: "var(--z-fg-muted)" },
-    "& td[data-yes]": { "--z-icon-color": "#22C55E" },
+    "& td[data-yes]": { "--z-icon-color": "var(--z-status-success)" },
     "& td .z-icon": { display: "inline-flex" },
-    "& tr.owner td:last-child": { color: "var(--z-fg-secondary)", textAlign: "start" },
+    "& tr.owner td:last-child": {
+      color: "var(--z-fg-secondary)",
+      textAlign: "start",
+    },
   },
 });
 
@@ -803,9 +888,21 @@ const ViewAs = styled("div", {
     borderRadius: "12px",
     background: "var(--z-bg-raised)",
     maxWidth: "320px",
-    "& header": { display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" },
+    "& header": {
+      display: "flex",
+      alignItems: "center",
+      gap: "10px",
+      marginBottom: "8px",
+    },
     "& small": { color: "var(--z-fg-muted)" },
-    "& ul": { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "2px" },
+    "& ul": {
+      listStyle: "none",
+      margin: 0,
+      padding: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
     "& li": {
       display: "flex",
       alignItems: "center",
@@ -843,9 +940,19 @@ const PeopleList = styled("ul", {
       cursor: "pointer",
       _hover: { background: "var(--z-hover)" },
     },
-    "& .who": { display: "flex", flexDirection: "column", minWidth: 0, flex: 1 },
+    "& .who": {
+      display: "flex",
+      flexDirection: "column",
+      minWidth: 0,
+      flex: 1,
+    },
     "& .who small": { color: "var(--z-fg-muted)", fontSize: "12px" },
-    "& .ranks": { display: "flex", flexWrap: "wrap", gap: "6px", justifyContent: "flex-end" },
+    "& .ranks": {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "6px",
+      justifyContent: "flex-end",
+    },
     "& .owner": {
       display: "inline-flex",
       alignItems: "center",
@@ -864,6 +971,11 @@ const Choice = styled("div", {
     display: "flex",
     gap: "16px",
     margin: "4px 0 8px",
-    "& label": { display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer" },
+    "& label": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "6px",
+      cursor: "pointer",
+    },
   },
 });

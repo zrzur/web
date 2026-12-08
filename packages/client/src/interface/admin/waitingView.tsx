@@ -1,4 +1,12 @@
-import { For, Resource, Show, createEffect, createResource, on, onCleanup } from "solid-js";
+import {
+  For,
+  Resource,
+  Show,
+  createEffect,
+  createResource,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -156,8 +164,10 @@ const Box = styled("section", {
       gap: "4px",
       padding: "14px 16px",
       borderRadius: "14px",
-      border: "1px solid color-mix(in srgb, #F59E0B 45%, transparent)",
-      background: "color-mix(in srgb, #F59E0B 10%, var(--z-box-solid))",
+      border:
+        "1px solid color-mix(in srgb, var(--z-status-warning) 45%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-status-warning) 10%, var(--z-box-solid))",
       color: "var(--z-fg-primary)",
       cursor: "pointer",
       textAlign: "start",
