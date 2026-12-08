@@ -3460,8 +3460,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamsDiscover.tsx",
-      "sha256": "68ad5c9a41d33dc3bab4fb18eea8ac08ab031d3c95383f1ed33b7dd13a716159",
-      "bytes": 18855,
+      "sha256": "9528512c50f3b1a26d56fb177481cf14b33149d377bae1998bec21aa8e9a484a",
+      "bytes": 24206,
       "category": "product-source-or-build-manifest"
     },
     {
