@@ -230,6 +230,10 @@ export type Participant = {
   tournament: string;
   server?: string;
   name: string;
+  /** The Zrzur team this entry plays for; its tag and logo as copied in */
+  team?: string | null;
+  team_tag?: string | null;
+  team_logo?: FileLike | null;
   captain: string;
   members: string[];
   invited: string[];

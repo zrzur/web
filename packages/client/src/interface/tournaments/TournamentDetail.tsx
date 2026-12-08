@@ -27,6 +27,7 @@ import { currentMatchOf, roadOf } from "./bracketLayout";
 import { ChampionTile, finalOf } from "./ChampionTile";
 import { CommentaryBadge } from "./Commentary";
 import { EntryAction, EntryPanel } from "./EntryPanel";
+import { entryPictureUrl } from "./EntryPicture";
 import { EntryStamp } from "./EntryStamp";
 import { FormatGlyph } from "./FormatGlyph";
 import { GameArt, GameCover, gameName } from "./GameArt";
@@ -214,20 +215,21 @@ export function TournamentDetail(props: {
     const id = tournament()?.champion;
     return id ? name(id) : undefined;
   };
-  /** The champion's own picture: a solo player's avatar (teams have none) */
-  const championAvatar = () => {
-    const id = tournament()?.champion;
-    const entry = participants().find((p) => p._id === id);
-    if (!entry || tournament()!.team_size > 1) return undefined;
-    return client().users.get(entry.captain)?.avatar?.createFileURL();
-  };
-  const final = () => finalOf(tournament(), matches(), name);
-  /** A solo entry's picture (a team shows its initials) */
+  /**
+   * An entry's own picture: a player's avatar (or default face), a team's
+   * logo; the same as everywhere else in the tournament
+   */
   const avatarOf = (id: string) => {
     const entry = participants().find((p) => p._id === id);
-    if (!entry || (tournament()?.team_size ?? 1) > 1) return undefined;
-    return client().users.get(entry.captain)?.avatar?.createFileURL();
+    return entry
+      ? entryPictureUrl(client(), entry, tournament()?.team_size ?? 1)
+      : undefined;
   };
+  const championAvatar = () => {
+    const id = tournament()?.champion;
+    return id ? avatarOf(id) : undefined;
+  };
+  const final = () => finalOf(tournament(), matches(), name);
   const [details, setDetails] = createSignal(false);
   // once play has started the server's count leaves out the entries that
   // are out, so the places would read "1 of 4" at the end: count them here
@@ -770,6 +772,7 @@ export function TournamentDetail(props: {
                       <RoadToFinal
                         tournament={value()}
                         matches={matches()}
+                        entries={participants()}
                         name={name}
                         mine={entry()?._id}
                         hrefOf={(match) => `${base()}/matches/${match._id}`}

@@ -1,23 +1,52 @@
-import { For, Show, createMemo } from "solid-js";
+import {
+  type JSX,
+  For,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+  onMount,
+} from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { Icon } from "@revolt/ui/icons/Icon";
+
+import { EntryPicture } from "./EntryPicture";
+import { GameArt } from "./GameArt";
 import { type Road, roadOf, roundName } from "./bracketLayout";
 import { useTournamentLabels } from "./labels";
 import { LiveBadge } from "./parts";
-import type { Match, Tournament } from "./tournamentApi";
+import type { Match, Participant, Tournament } from "./tournamentApi";
+
+/** Narrowest a match card gets before the board is drawn smaller */
+const CARD_MIN = 156;
+/** Narrowest the middle (the final) gets */
+const MIDDLE_MIN = 190;
+/** Space between rounds */
+const GAP = 18;
+/** Smallest the board is drawn; past this it scrolls */
+const MIN_ZOOM = 0.55;
+/** The medallion's size */
+const MEDAL = 92;
 
 /**
  * The road to the final: a knockout drawn from both sides towards the
- * middle, where the final stands under the trophy and, once it is played,
- * the champion's name. Who played whom, who won and by how much, round by
- * round. Each card opens its match. The first side holds the top half of
- * the draw; in Arabic the page mirrors, as reading does.
+ * middle, where the final stands under the game's medallion and, once it is
+ * played, the champion's own picture and name. Who played whom, who won and
+ * by how much, round by round, each side with its own avatar or team crest.
+ * Each card opens its match. The first side holds the top half of the draw;
+ * in Arabic the page mirrors, as reading does. The whole road fits the
+ * screen: it is drawn smaller rather than cut off.
  */
 export function RoadToFinal(props: {
   tournament: Tournament;
   matches: Match[];
+  /** The entries, for their pictures */
+  entries?: Participant[];
   name: (participant?: string | null) => string;
   mine?: string;
   hrefOf?: (match: Match) => string;
@@ -33,13 +62,54 @@ export function RoadToFinal(props: {
       ? final.result.winner
       : props.tournament.champion;
   };
+  const entryOf = (id?: string | null) =>
+    id ? props.entries?.find((entry) => entry._id === id) : undefined;
+  const picture = (id: string | null | undefined, size: number) => (
+    <EntryPicture
+      entry={entryOf(id)}
+      teamSize={props.tournament.team_size}
+      size={size}
+    />
+  );
+
+  // the whole road on the screen: the columns give way first, then the
+  // board is drawn smaller (never below 55 %); only past that it scrolls
+  let scroller!: HTMLDivElement;
+  const [fit, setFit] = createSignal<{ zoom: number; width?: number }>({
+    zoom: 1,
+  });
+  const measure = () => {
+    const rounds = road()?.left.length ?? 0;
+    if (!scroller || !rounds) return;
+    const style = getComputedStyle(scroller);
+    const room =
+      scroller.clientWidth -
+      parseFloat(style.paddingInlineStart) -
+      parseFloat(style.paddingInlineEnd);
+    const least = rounds * 2 * CARD_MIN + MIDDLE_MIN + rounds * 2 * GAP;
+    if (room >= least) return setFit({ zoom: 1 });
+    const zoom = Math.max(MIN_ZOOM, room / least);
+    setFit({ zoom, width: zoom > MIN_ZOOM ? room / zoom : least });
+  };
+  onMount(() => {
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    onCleanup(() => observer.disconnect());
+  });
+  createEffect(on(() => road()?.left.length, measure));
 
   return (
     <Show when={road()}>
       {(value) => (
         <Stage data-testid="road-to-final">
-          <Scroll>
-            <Board style={{ "--rounds": String(value().left.length) }}>
+          <Scroll ref={scroller}>
+            <Board
+              style={{
+                "--rounds": String(value().left.length),
+                zoom: fit().zoom === 1 ? undefined : String(fit().zoom),
+                width: fit().width ? `${fit().width}px` : undefined,
+              }}
+            >
               <Half
                 road={value()}
                 side="left"
@@ -48,6 +118,7 @@ export function RoadToFinal(props: {
                   <Duel
                     match={match}
                     name={props.name}
+                    picture={picture}
                     mine={props.mine}
                     href={props.hrefOf?.(match)}
                     onOpen={props.onOpen}
@@ -56,7 +127,23 @@ export function RoadToFinal(props: {
                 heading={(column) => labels.round(roundName(column, columns()))}
               />
               <Middle>
-                <Trophy />
+                <Medallion data-crowned={champion() ? "" : undefined}>
+                  <Show
+                    when={champion()}
+                    fallback={
+                      <GameArt
+                        tournament={props.tournament}
+                        size={MEDAL - 12}
+                        radius="50%"
+                      />
+                    }
+                  >
+                    {(id) => picture(id(), MEDAL - 12)}
+                  </Show>
+                  <Badge aria-hidden="true">
+                    <Icon name="trophy" size={14} />
+                  </Badge>
+                </Medallion>
                 <Show
                   when={champion()}
                   fallback={
@@ -79,6 +166,7 @@ export function RoadToFinal(props: {
                   <Duel
                     match={value().final}
                     name={props.name}
+                    picture={picture}
                     mine={props.mine}
                     href={props.hrefOf?.(value().final)}
                     onOpen={props.onOpen}
@@ -94,6 +182,7 @@ export function RoadToFinal(props: {
                   <Duel
                     match={match}
                     name={props.name}
+                    picture={picture}
                     mine={props.mine}
                     href={props.hrefOf?.(match)}
                     onOpen={props.onOpen}
@@ -170,6 +259,7 @@ function Half(props: {
 function Duel(props: {
   match: Match;
   name: (participant?: string | null) => string;
+  picture: (id: string | null | undefined, size: number) => JSX.Element;
   mine?: string;
   href?: string;
   onOpen?: (match: Match) => void;
@@ -227,12 +317,16 @@ function Duel(props: {
             data-mine={side(slot).mine ? "" : undefined}
             data-empty={side(slot).id ? undefined : ""}
           >
-            <Mark aria-hidden="true" style={{ "--hue": hueOf(side(slot).id) }}>
-              {initialOf(side(slot).id ? side(slot).name : "")}
-            </Mark>
-            <span>
-              <bdi>{side(slot).name}</bdi>
-            </span>
+            <Pic aria-hidden="true">
+              <Show
+                when={side(slot).id}
+                fallback={<i data-final={props.final ? "" : undefined} />}
+              >
+                {(id) => props.picture(id(), props.final ? 26 : 22)}
+              </Show>
+            </Pic>
+            {/* its own direction, so a long name loses its end, not its start */}
+            <span dir="auto">{side(slot).name}</span>
             <b>{side(slot).score ?? "–"}</b>
           </Row>
         )}
@@ -241,138 +335,47 @@ function Duel(props: {
   );
 }
 
-/** A steady hue for an entry, from its id */
-function hueOf(id?: string | null) {
-  if (!id) return "230";
-  let h = 0;
-  for (const char of id) h = (h * 31 + char.charCodeAt(0)) % 360;
-  return String(h);
-}
-
-/** The first letter of a name (whole graphemes) */
-function initialOf(name: string) {
-  const first = [...name.trim()][0];
-  return first ? first.toLocaleUpperCase() : "";
-}
-
-/** The cup in the middle: drawn, gold, with a shine on its bowl */
-function Trophy() {
-  return (
-    <svg
-      width="112"
-      height="132"
-      viewBox="0 0 112 132"
-      aria-hidden="true"
-      data-testid="road-trophy"
-    >
-      <defs>
-        <linearGradient id="road-gold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#a8650a" />
-          <stop offset="0.3" stop-color="#ffe08a" />
-          <stop offset="0.5" stop-color="#fff6d1" />
-          <stop offset="0.7" stop-color="#f2b632" />
-          <stop offset="1" stop-color="#8f5206" />
-        </linearGradient>
-        <linearGradient id="road-gold-deep" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f2b632" />
-          <stop offset="1" stop-color="#7a4405" />
-        </linearGradient>
-        <linearGradient id="road-plinth" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3a3f5c" />
-          <stop offset="1" stop-color="#151827" />
-        </linearGradient>
-        <radialGradient id="road-glow" cx="0.5" cy="0.45" r="0.5">
-          <stop offset="0" stop-color="#ffd766" stop-opacity="0.45" />
-          <stop offset="1" stop-color="#ffd766" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="56" cy="56" rx="56" ry="52" fill="url(#road-glow)" />
-      {/* handles */}
-      <path
-        d="M30 22H16a4 4 0 0 0-4 4c0 15 9 27 24 30l1-7C26 46 20 38 19.5 29H30z"
-        fill="url(#road-gold-deep)"
-      />
-      <path
-        d="M82 22h14a4 4 0 0 1 4 4c0 15-9 27-24 30l-1-7c11-3 17-11 17.5-20H82z"
-        fill="url(#road-gold-deep)"
-      />
-      {/* the bowl */}
-      <path
-        d="M27 12h58v18c0 20-12.5 35-29 37C39.5 65 27 50 27 30z"
-        fill="url(#road-gold)"
-      />
-      <path d="M27 12h58v5H27z" fill="#fff6d1" opacity="0.55" />
-      <path
-        d="M37 19c0 17 5 30 13 37-12-3-19-16-19-37z"
-        fill="#fff"
-        opacity="0.35"
-      />
-      {/* a star on the bowl */}
-      <path
-        d="m56 26 3.2 6.5 7.2 1-5.2 5 1.2 7.1L56 42.3l-6.4 3.3 1.2-7.1-5.2-5 7.2-1z"
-        fill="#fff6d1"
-        stroke="#a8650a"
-        stroke-width="1"
-        stroke-linejoin="round"
-      />
-      {/* stem and foot */}
-      <path d="M50 66h12l3 18H47z" fill="url(#road-gold-deep)" />
-      <path
-        d="M42 84h28a3 3 0 0 1 3 3v5H39v-5a3 3 0 0 1 3-3z"
-        fill="url(#road-gold)"
-      />
-      {/* the plinth */}
-      <path d="M30 92h52l4 26H26z" fill="url(#road-plinth)" />
-      <path
-        d="M33 99h46"
-        stroke="#ffd766"
-        stroke-opacity="0.6"
-        stroke-width="1.5"
-      />
-      <path
-        d="M22 118h68a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3z"
-        fill="#0d0f1a"
-      />
-    </svg>
-  );
-}
-
-/** The whole stage: a dark field lit from the middle */
+/**
+ * The whole stage, in the app's own colours (light and dark): the box's
+ * ground, lit softly from the middle where the final stands, under the fine
+ * dot grid the game banners use
+ */
 const Stage = styled("section", {
   base: {
     position: "relative",
     // in the page's column it keeps its own height
     flexShrink: 0,
     borderRadius: "var(--z-box-radius, 16px)",
-    border: "1px solid var(--z-box-border, var(--z-border))",
+    border: "1px solid var(--z-box-border, var(--z-border-subtle))",
     overflow: "hidden",
+    color: "var(--z-fg-primary)",
     background:
-      "radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--z-accent) 26%, transparent), transparent 70%), radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, #ffd766 10%, transparent), transparent 60%), linear-gradient(180deg, #151729, #0b0c16)",
-    color: "#f0f1f8",
-    // fine lines of the field, as a stage has
+      "radial-gradient(46% 70% at 50% 42%, color-mix(in srgb, var(--z-accent) 16%, transparent), transparent 72%), var(--z-box-bg, var(--z-bg-raised))",
     "&::before": {
       content: '""',
       position: "absolute",
       inset: 0,
       pointerEvents: "none",
       backgroundImage:
-        "repeating-linear-gradient(115deg, rgb(255 255 255 / 3%) 0 1px, transparent 1px 22px)",
+        "radial-gradient(color-mix(in srgb, var(--z-fg-primary) 9%, transparent) 1px, transparent 1.4px)",
+      backgroundSize: "14px 14px",
+      // the dots fade out towards the edges
+      maskImage:
+        "radial-gradient(60% 80% at 50% 45%, #000 20%, transparent 85%)",
     },
   },
 });
 
 const Scroll = styled("div", {
-  base: { position: "relative", overflowX: "auto", padding: "20px 16px 24px" },
+  base: { position: "relative", overflowX: "auto", padding: "20px 12px 24px" },
 });
 
 const Board = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns:
-      "repeat(var(--rounds), minmax(176px, 1fr)) minmax(232px, 1.2fr) repeat(var(--rounds), minmax(176px, 1fr))",
+    gridTemplateColumns: `repeat(var(--rounds), minmax(${CARD_MIN}px, 1fr)) minmax(${MIDDLE_MIN}px, 1.15fr) repeat(var(--rounds), minmax(${CARD_MIN}px, 1fr))`,
     alignItems: "stretch",
-    minWidth: "fit-content",
-    "--gap": "22px",
+    "--gap": `${GAP}px`,
     columnGap: "var(--gap)",
   },
 });
@@ -390,7 +393,7 @@ const RoundHead = styled("span", {
     lineHeight: "16px",
     fontWeight: 800,
     textTransform: "uppercase",
-    color: "rgb(240 241 248 / 62%)",
+    color: "var(--z-fg-muted)",
     // spaced letters read well in Latin script, not in Arabic
     _ltr: { letterSpacing: "0.08em" },
   },
@@ -410,15 +413,16 @@ const Pair = styled("div", {
     display: "flex",
     flexDirection: "column",
     flex: 1,
-    "--line": "color-mix(in srgb, var(--z-accent) 70%, #ffffff)",
+    "--line":
+      "color-mix(in srgb, var(--z-accent) 55%, var(--z-border-strong, #888))",
     // the upright joining the two
     "&::before": {
       content: '""',
       position: "absolute",
       insetBlock: "25%",
       width: "2px",
+      borderRadius: "2px",
       background: "var(--line)",
-      opacity: 0.7,
     },
     // on towards the next round
     "&::after": {
@@ -428,7 +432,6 @@ const Pair = styled("div", {
       height: "2px",
       width: "calc(var(--gap) / 2)",
       background: "var(--line)",
-      opacity: 0.7,
     },
     "&[data-side=left]::before": {
       insetInlineEnd: "calc(var(--gap) / -2)",
@@ -463,7 +466,6 @@ const Slot = styled("div", {
       height: "2px",
       width: "calc(var(--gap) / 2)",
       background: "var(--line)",
-      opacity: 0.7,
     },
     "&[data-side=left]::after": {
       insetInlineEnd: "calc(var(--gap) / -2)",
@@ -483,7 +485,52 @@ const Middle = styled("div", {
     justifyContent: "center",
     gap: "10px",
     paddingBlock: "8px",
-    "& > svg": { filter: "drop-shadow(0 10px 18px rgb(0 0 0 / 45%))" },
+    minWidth: 0,
+  },
+});
+
+/**
+ * The middle's medallion: the game's art in a ring of the accent, or, once
+ * the final is played, the champion's own picture in a gold one
+ */
+const Medallion = styled("div", {
+  base: {
+    position: "relative",
+    display: "grid",
+    placeItems: "center",
+    width: `${MEDAL}px`,
+    height: `${MEDAL}px`,
+    borderRadius: "50%",
+    "--ring": "var(--z-accent)",
+    background:
+      "conic-gradient(from 210deg, var(--ring), color-mix(in srgb, var(--ring) 45%, #ffffff), var(--ring), color-mix(in srgb, var(--ring) 60%, #000000), var(--ring))",
+    boxShadow:
+      "0 0 0 6px color-mix(in srgb, var(--ring) 14%, transparent), 0 14px 34px color-mix(in srgb, var(--ring) 32%, transparent)",
+    // the art sits on the box's ground, inside the ring
+    "& > :first-child": {
+      borderRadius: "50%",
+      overflow: "hidden",
+      boxShadow: "0 0 0 3px var(--z-box-bg, var(--z-bg-raised))",
+    },
+    "&[data-crowned]": { "--ring": "var(--z-gold, #f5b83d)" },
+  },
+});
+
+/** The cup on the medallion's rim */
+const Badge = styled("span", {
+  base: {
+    position: "absolute",
+    insetBlockEnd: "-6px",
+    insetInlineEnd: "-2px",
+    display: "grid",
+    placeItems: "center",
+    width: "28px",
+    height: "28px",
+    borderRadius: "50%",
+    color: "#3a2400",
+    background:
+      "linear-gradient(160deg, color-mix(in srgb, var(--z-gold, #f5b83d) 60%, #ffffff), var(--z-gold, #f5b83d))",
+    boxShadow: "0 0 0 3px var(--z-box-bg, var(--z-bg-raised))",
   },
 });
 
@@ -494,19 +541,20 @@ const Crowned = styled("div", {
     alignItems: "center",
     textAlign: "center",
     gap: "2px",
+    maxWidth: "100%",
     "& small": {
       fontSize: "12px",
       lineHeight: "16px",
       fontWeight: 800,
       textTransform: "uppercase",
-      color: "#ffd766",
+      color: "var(--z-gold, #f5b83d)",
       _ltr: { letterSpacing: "0.08em" },
     },
     "& strong": {
       fontSize: "22px",
       lineHeight: "28px",
       fontWeight: 800,
-      maxWidth: "240px",
+      maxWidth: "100%",
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
@@ -514,7 +562,7 @@ const Crowned = styled("div", {
     "&[data-waiting] strong": {
       fontSize: "16px",
       lineHeight: "22px",
-      color: "rgb(240 241 248 / 70%)",
+      color: "var(--z-fg-secondary)",
     },
   },
 });
@@ -529,14 +577,14 @@ const Card = styled("a", {
     display: "flex",
     flexDirection: "column",
     width: "100%",
+    minWidth: 0,
     borderRadius: "10px",
     overflow: "hidden",
-    background: "rgb(12 13 24 / 82%)",
-    border: "1px solid rgb(255 255 255 / 10%)",
-    boxShadow: "0 6px 16px rgb(0 0 0 / 35%)",
+    background: "var(--z-card-bg, var(--z-bg-raised))",
+    border: "1px solid var(--z-card-border, var(--z-border-subtle))",
+    boxShadow: "var(--z-card-lift, 0 4px 12px rgb(0 0 0 / 18%))",
     color: "inherit",
     textDecoration: "none",
-    backdropFilter: "blur(6px)",
     transition: "transform .12s, border-color .12s",
     _hover: {
       transform: "translateY(-1px)",
@@ -548,12 +596,13 @@ const Card = styled("a", {
     },
     "&[data-status=Running]": {
       borderColor:
-        "color-mix(in srgb, var(--z-status-danger, #ef4444) 70%, transparent)",
+        "color-mix(in srgb, var(--z-danger, #ef4444) 70%, transparent)",
     },
     "&[data-final]": {
-      borderColor: "rgb(255 215 102 / 55%)",
+      borderColor:
+        "color-mix(in srgb, var(--z-gold, #f5b83d) 60%, transparent)",
       boxShadow:
-        "0 0 0 1px rgb(255 215 102 / 20%), 0 10px 26px rgb(0 0 0 / 45%), 0 0 30px rgb(255 215 102 / 18%)",
+        "0 0 0 1px color-mix(in srgb, var(--z-gold, #f5b83d) 22%, transparent), 0 10px 26px color-mix(in srgb, var(--z-gold, #f5b83d) 16%, transparent)",
     },
   },
 });
@@ -570,19 +619,21 @@ const Live = styled("div", {
 const Row = styled("span", {
   base: {
     display: "grid",
-    gridTemplateColumns: "22px 1fr 30px",
+    gridTemplateColumns: "auto minmax(0, 1fr) 28px",
     alignItems: "center",
     gap: "8px",
-    minHeight: "30px",
+    minHeight: "32px",
     paddingInlineStart: "6px",
     fontSize: "13px",
     lineHeight: "18px",
     fontWeight: 600,
-    "& + &": { borderTop: "1px solid rgb(255 255 255 / 7%)" },
+    "& + &": { borderTop: "1px solid var(--z-border-subtle)" },
     "& > span": {
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
+      // a Latin name on an Arabic page still sits by its picture
+      _rtl: { textAlign: "right" },
     },
     // the score, in its own block at the end
     "& > b": {
@@ -592,42 +643,38 @@ const Row = styled("span", {
       fontSize: "14px",
       fontWeight: 800,
       fontVariantNumeric: "tabular-nums",
-      background: "rgb(255 255 255 / 6%)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 6%, transparent)",
     },
     "&[data-won]": {
-      background: "color-mix(in srgb, var(--z-accent) 34%, transparent)",
-      borderInlineStart: "3px solid var(--z-accent)",
-      paddingInlineStart: "3px",
+      background: "color-mix(in srgb, var(--z-accent) 18%, transparent)",
+      boxShadow: "inset 3px 0 0 var(--z-accent)",
       fontWeight: 800,
       "& > b": { background: "var(--z-accent)", color: "#fff" },
     },
-    "&[data-lost]": { color: "rgb(240 241 248 / 55%)" },
-    "&[data-empty]": { color: "rgb(240 241 248 / 45%)", fontStyle: "italic" },
+    "&[data-won]:dir(rtl)": { boxShadow: "inset -3px 0 0 var(--z-accent)" },
+    "&[data-lost]": { color: "var(--z-fg-muted)" },
+    "&[data-empty]": { color: "var(--z-fg-muted)" },
     "&[data-mine] > span": {
       textDecoration: "underline",
-      textDecorationColor: "#ffd766",
+      textDecorationColor: "var(--z-gold, #f5b83d)",
       textDecorationThickness: "2px",
       textUnderlineOffset: "3px",
     },
-    "[data-final] &": { minHeight: "38px", fontSize: "15px" },
+    "[data-final] &": { minHeight: "40px", fontSize: "14px" },
   },
 });
 
-/** An entry's mark: its initial on a steady colour */
-const Mark = styled("i", {
+/** An entry's picture; an empty seat shows a dashed ring */
+const Pic = styled("span", {
   base: {
     display: "grid",
     placeItems: "center",
-    width: "22px",
-    height: "22px",
-    borderRadius: "6px",
-    fontStyle: "normal",
-    fontSize: "11px",
-    fontWeight: 800,
-    color: "#fff",
-    background:
-      "linear-gradient(160deg, hsl(var(--hue) 70% 58%), hsl(var(--hue) 70% 34%))",
-    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 18%)",
-    "[data-empty] &": { background: "rgb(255 255 255 / 8%)" },
+    "& > i": {
+      width: "22px",
+      height: "22px",
+      borderRadius: "50%",
+      border: "1.5px dashed var(--z-border-strong, var(--z-border-subtle))",
+      "&[data-final]": { width: "26px", height: "26px" },
+    },
   },
 });

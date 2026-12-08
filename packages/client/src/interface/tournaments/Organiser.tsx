@@ -25,6 +25,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { MemberPicker } from "../events/MemberPicker";
 
 import { initialsOf } from "./ChampionTile";
+import { entryPictureUrl } from "./EntryPicture";
 import { useTournamentLabels } from "./labels";
 import {
   Actions,
@@ -657,11 +658,9 @@ export function Participants(props: {
       ),
   );
 
-  /** A solo entry's picture; a team's logo once it has one */
+  /** An entry's picture: the player's avatar, the team's logo */
   const pictureOf = (entry: Participant) =>
-    props.tournament.team_size > 1
-      ? undefined
-      : client().users.get(entry.captain)?.avatar?.createFileURL();
+    entryPictureUrl(client(), entry, props.tournament.team_size);
 
   async function disqualify(entry: Participant) {
     if (!reason().trim() || pending()) return;

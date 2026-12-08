@@ -907,6 +907,10 @@ function People(props: {
       );
       if (mine !== request) return;
       setNeedsReason(false);
+      // the answer carries each person: keep them, so their own picture
+      // shows at once instead of their initials
+      for (const attendee of page.attendees)
+        client().users.getOrCreate(attendee.user._id, attendee.user as never);
       const list = more ? [...people(), ...page.attendees] : page.attendees;
       // the waiting list reads in the order people joined it
       setPeople(

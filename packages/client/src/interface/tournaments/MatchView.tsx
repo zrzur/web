@@ -24,7 +24,13 @@ import {
   Segmented,
   TextField,
 } from "@revolt/ui";
+import {
+  defaultAvatarFor,
+  withDefaultAvatar,
+} from "@revolt/ui/components/features/profiles/sampleAvatars";
 import { Icon } from "@revolt/ui/icons/Icon";
+
+import { entryPictureUrl } from "./EntryPicture";
 
 import { bracketOf } from "./bracketLayout";
 import { CommentaryBadge } from "./Commentary";
@@ -260,11 +266,17 @@ export function MatchView(props: {
       ? `/server/${props.server.id}/channel/${id}`
       : undefined;
 
-  /** A person's own picture; none gives their initials */
+  /** A person's own picture, or their default face: never initials */
   const pictureOf = (id: string) => {
     props.userName(id); // asks the server for people not known yet
-    return client().users.get(id)?.avatar?.createFileURL();
+    return (
+      withDefaultAvatar(client().users.get(id)?.avatarURL) ??
+      defaultAvatarFor(id)
+    );
   };
+  /** A side's picture: the player's avatar, or the team's logo */
+  const entryPicture = (entry: Participant) =>
+    entryPictureUrl(client(), entry, props.tournament.team_size);
 
   /** "Quarter-final · Match 3": the round, and which of its matches */
   const title = () => {
@@ -331,7 +343,7 @@ export function MatchView(props: {
         <Portrait>
           <Avatar
             size={64}
-            src={p ? pictureOf(p.captain) : undefined}
+            src={p ? entryPicture(p) : undefined}
             fallback={p ? p.name : "?"}
           />
           <Show when={won(slot)}>
