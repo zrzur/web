@@ -7,6 +7,7 @@ import {
   createEffect,
   createSignal,
   on,
+  onCleanup,
   onMount,
 } from "solid-js";
 
@@ -32,7 +33,7 @@ import {
   teamLimits,
 } from "@revolt/client/teams";
 import { useNavigate } from "@revolt/routing";
-import { Button, FloatingSelect, MenuItem } from "@revolt/ui";
+import { Button } from "@revolt/ui";
 import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
 import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
@@ -264,36 +265,14 @@ export function TeamsDiscover(props: {
             />
           </label>
         </Show>
-        <SelectHeight>
-          <FloatingSelect
-            aria-label={t`Region`}
-            value={region()}
-            onChange={(event) => setRegion(event.currentTarget.value)}
-            data-testid="discover-team-region"
-          >
-            <MenuItem value="">{t`Any region`}</MenuItem>
-            <For each={TEAM_REGIONS.filter((value) => value !== "All")}>
-              {(value) => (
-                <MenuItem value={value}>{labels.region(value)}</MenuItem>
-              )}
-            </For>
-          </FloatingSelect>
-        </SelectHeight>
-        <SelectHeight>
-          <FloatingSelect
-            aria-label={t`Language`}
-            value={language()}
-            onChange={(event) => setLanguage(event.currentTarget.value)}
-            data-testid="discover-team-language"
-          >
-            <MenuItem value="">{t`Any language`}</MenuItem>
-            <For each={TEAM_LANGUAGES}>
-              {(code) => (
-                <MenuItem value={code}>{labels.language(code)}</MenuItem>
-              )}
-            </For>
-          </FloatingSelect>
-        </SelectHeight>
+        {/* one filter for region and language (owner, 2026-12-08: the
+            two selects "as one filter"), in the box of "My teams" */}
+        <TeamFilter
+          region={region()}
+          language={language()}
+          onRegion={setRegion}
+          onLanguage={setLanguage}
+        />
         <Button
           size="xl"
           variant="tonal"
@@ -544,6 +523,226 @@ export function TeamCard(props: {
   );
 }
 
+/**
+ * Region and language behind one button: the button says what is chosen,
+ * the menu has the two lists side by side, each with its "any" first
+ */
+function TeamFilter(props: {
+  region: string;
+  language: string;
+  onRegion: (value: string) => void;
+  onLanguage: (value: string) => void;
+}) {
+  const { t } = useLingui();
+  const labels = useTeamLabels();
+  const [open, setOpen] = createSignal(false);
+  let root!: HTMLDivElement;
+
+  const away = (event: PointerEvent) => {
+    if (!root.contains(event.target as Node)) setOpen(false);
+  };
+  const escape = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && open()) {
+      setOpen(false);
+      root.querySelector<HTMLButtonElement>("button")?.focus();
+    }
+  };
+  document.addEventListener("pointerdown", away);
+  document.addEventListener("keydown", escape);
+  onCleanup(() => {
+    document.removeEventListener("pointerdown", away);
+    document.removeEventListener("keydown", escape);
+  });
+
+  const summary = () => {
+    const parts = [
+      props.region ? labels.region(props.region) : t`Any region`,
+      props.language ? labels.language(props.language) : t`Any language`,
+    ];
+    return parts.join(" · ");
+  };
+  const chosen = () => !!(props.region || props.language);
+
+  return (
+    <FilterRoot ref={root}>
+      <Button
+        size="xl"
+        variant="tonal"
+        data-testid="discover-team-filters"
+        data-chosen={chosen() ? "" : undefined}
+        aria-haspopup="dialog"
+        aria-expanded={open()}
+        aria-label={`${t`Filters`}: ${summary()}`}
+        onPress={() => setOpen(!open())}
+      >
+        <Icon name="funnel" size={16} />
+        <span data-summary dir="auto">
+          {summary()}
+        </span>
+        <Icon name="caret-down" size={16} />
+      </Button>
+      <Show when={open()}>
+        <FilterSheet role="dialog" aria-label={t`Filters`}>
+          <div>
+            <h4>{t`Region`}</h4>
+            <For each={["", ...TEAM_REGIONS.filter((v) => v !== "All")]}>
+              {(value) => (
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={props.region === value}
+                  data-testid={`team-filter-region-${value || "any"}`}
+                  onClick={() => props.onRegion(value)}
+                >
+                  <span>{value ? labels.region(value) : t`Any region`}</span>
+                  <Show when={props.region === value}>
+                    <Icon name="check" size={16} />
+                  </Show>
+                </button>
+              )}
+            </For>
+          </div>
+          <div>
+            <h4>{t`Language`}</h4>
+            <For each={["", ...TEAM_LANGUAGES]}>
+              {(code) => (
+                <button
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={props.language === code}
+                  data-testid={`team-filter-language-${code || "any"}`}
+                  onClick={() => props.onLanguage(code)}
+                >
+                  <span>{code ? labels.language(code) : t`Any language`}</span>
+                  <Show when={props.language === code}>
+                    <Icon name="check" size={16} />
+                  </Show>
+                </button>
+              )}
+            </For>
+          </div>
+          <Show when={chosen()}>
+            <footer>
+              <button
+                type="button"
+                data-testid="team-filter-clear"
+                onClick={() => {
+                  props.onRegion("");
+                  props.onLanguage("");
+                }}
+              >
+                {t`Clear filters`}
+              </button>
+            </footer>
+          </Show>
+        </FilterSheet>
+      </Show>
+    </FilterRoot>
+  );
+}
+
+const FilterRoot = styled("div", {
+  base: {
+    position: "relative",
+    minWidth: 0,
+    "& > button": {
+      width: "100%",
+      justifyContent: "flex-start",
+      gap: "8px",
+      paddingInline: "14px 12px",
+    },
+    "& [data-summary]": {
+      flex: 1,
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      textAlign: "start",
+      fontWeight: 500,
+      color: "var(--z-fg-secondary)",
+    },
+    "& > button[data-chosen] [data-summary]": { color: "var(--z-fg-primary)" },
+  },
+});
+
+/** The menu: two lists side by side on the popover sheet */
+const FilterSheet = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: 20,
+    insetBlockStart: "calc(100% + 6px)",
+    insetInlineStart: 0,
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(180px, 1fr))",
+    gap: "4px 12px",
+    padding: "8px",
+    borderRadius: "var(--z-shape-menu, 12px)",
+    border: "1px solid var(--z-popover-border)",
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
+    boxShadow: "var(--z-popover-lift)",
+    "& > div": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      maxHeight: "320px",
+      overflowY: "auto",
+    },
+    "& h4": {
+      margin: 0,
+      padding: "6px 10px 4px",
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-float-label, var(--z-fg-muted))",
+    },
+    "& div > button": {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "8px",
+      minHeight: "34px",
+      paddingInline: "10px",
+      border: "none",
+      borderRadius: "var(--z-shape-row, 8px)",
+      background: "transparent",
+      color: "var(--z-fg-primary)",
+      font: "inherit",
+      fontSize: "14px",
+      textAlign: "start",
+      cursor: "pointer",
+      "--z-icon-color": "var(--z-icon-active)",
+      _hover: { background: "var(--z-float-hover)" },
+      "&[aria-checked=true]": { fontWeight: 600 },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "-2px",
+      },
+    },
+    "& footer": {
+      gridColumn: "1 / -1",
+      display: "flex",
+      justifyContent: "flex-end",
+      paddingTop: "6px",
+      borderTop: "1px solid var(--z-float-divider)",
+    },
+    "& footer button": {
+      border: "none",
+      background: "none",
+      padding: "6px 10px",
+      borderRadius: "var(--z-shape-row, 8px)",
+      color: "var(--z-accent-text)",
+      font: "inherit",
+      fontSize: "13px",
+      fontWeight: 600,
+      cursor: "pointer",
+      _hover: { background: "var(--z-float-hover)" },
+    },
+    _phone: {
+      insetInlineEnd: 0,
+      gridTemplateColumns: "minmax(0, 1fr)",
+    },
+  },
+});
+
 /** Cards as tall as their content (the tallest in a row sets the row) */
 const WALL = { "--card-h": "0px" } as JSX.CSSProperties;
 
@@ -551,12 +750,12 @@ const WALL = { "--card-h": "0px" } as JSX.CSSProperties;
 const Filters = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto",
+    gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr) auto",
     // the game is searched at the top of Discover: two selects and the
     // button at the end
     "&[data-no-game]": {
-      gridTemplateColumns: "repeat(2, minmax(0, 220px)) 1fr auto",
-      "& > :last-child": { gridColumn: "4" },
+      gridTemplateColumns: "minmax(0, 320px) 1fr auto",
+      "& > :last-child": { gridColumn: "3" },
     },
     gap: "8px",
     alignItems: "end",
@@ -590,18 +789,6 @@ const Filters = styled("div", {
       fontSize: "14px",
     },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
-  },
-});
-
-/** A select as tall as a text field, with the field's corners */
-const SelectHeight = styled("div", {
-  base: {
-    display: "contents",
-    "& button[aria-haspopup]": {
-      minHeight: "var(--z-control-xl, 44px)",
-      borderRadius: "var(--z-shape-field, var(--z-radius))",
-      paddingInline: "14px 12px",
-    },
   },
 });
 
