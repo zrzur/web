@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { initialsText } from "../common/lib/initials";
+
 import {
   FREE_LOGO_SIZE,
   FREE_TEAM_LIMITS,
@@ -21,6 +23,7 @@ import {
   teamColour,
   teamDraftProblems,
   teamLimits,
+  teamLook,
   teamMonogram,
   teamOf,
   unlockLevel,
@@ -257,11 +260,38 @@ describe("team looks", () => {
     expect(teamColour({ _id: "T" })).toBe(teamColour({ _id: "T" }));
   });
 
-  it("draws a monogram from the name", () => {
+  it("draws a monogram from the name, by the app's initials rule", () => {
     expect(teamMonogram("night owls")).toBe("NO");
     expect(teamMonogram("Zrzur")).toBe("Z");
-    expect(teamMonogram("صقور الشام")).toBe("صا");
+    // the article is skipped and the letters stay apart, as the team's chat
+    // draws them: «ص‌ش», never «صا»
+    expect(teamMonogram("صقور الشمال R4")).toBe("ص‌ش");
+    expect(teamMonogram("صقور الشمال R4")).toBe(
+      initialsText("صقور الشمال R4", 2),
+    );
     expect(teamMonogram("  ")).toBe("?");
+  });
+
+  it("looks the same wherever the team is drawn", () => {
+    const page = {
+      _id: "T",
+      name: "صقور الشمال R4",
+      tag_colour: "#C0392B",
+      level: 2,
+    };
+    // an invite carries the team as the server sends it, without the perks
+    // the team page loads: the colour and the letters must still agree
+    const invite = { ...page };
+    expect(teamLook(invite)).toEqual(teamLook(page, true));
+    expect(teamLook(page).colour).toBe("#C0392B");
+    // a level that does not allow a colour: the same tone everywhere
+    expect(teamLook({ ...page, level: 0 }).colour).toBe(
+      teamColour({ _id: "T" }, false),
+    );
+    // no level known: the server only sends a colour while it may show
+    expect(
+      teamLook({ _id: "T", name: "x", tag_colour: "#112233" }).colour,
+    ).toBe("#112233");
   });
 
   it("knows its badges", () => {

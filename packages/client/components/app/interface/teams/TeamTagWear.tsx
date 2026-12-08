@@ -188,9 +188,14 @@ export function WearRow(props: {
   );
 }
 
+/**
+ * A row of its own, so it starts on the reading side: inline, it followed
+ * the direction of the name in it and slipped to the left in Arabic
+ */
 const Preview = styled("span", {
   base: {
-    display: "inline-flex",
+    display: "flex",
+    justifyContent: "flex-start",
     alignItems: "center",
     gap: "6px",
     "--team-tag-space": "0px",

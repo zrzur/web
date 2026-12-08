@@ -3,9 +3,9 @@ import { Show, createSignal } from "solid-js";
 import { styled } from "styled-system/jsx";
 
 import {
+  type Team,
   type TeamCrest as Crest,
-  teamColour,
-  teamMonogram,
+  teamLook,
 } from "@revolt/client/teams";
 
 import { TeamCrest } from "./TeamCrest";
@@ -22,16 +22,20 @@ export function TeamAvatar(props: {
     tag_colour?: string | null;
     /** Its ready-made crest, drawn when there is no logo */
     crest?: Crest | null;
-  };
+  } & Partial<Pick<Team, "limits" | "plus" | "perks" | "level">>;
   /** The logo's address, when it has one */
   url?: string;
   size: number;
-  /** Whether the team's level allows its own colour */
+  /**
+   * Whether the team's own colour shows; by default its level decides
+   * (teamLook), so every screen draws a team the same
+   */
   colourAllowed?: boolean;
 }) {
   const [failed, setFailed] = createSignal<string>();
-  const colour = () => teamColour(props.team, props.colourAllowed ?? true);
-  const letters = () => teamMonogram(props.team.name);
+  const look = () => teamLook(props.team, props.colourAllowed);
+  const colour = () => look().colour;
+  const letters = () => look().letters;
   const logo = () => !!props.url && failed() !== props.url;
   const crest = () => (!logo() ? props.team.crest : undefined);
 

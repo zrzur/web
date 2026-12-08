@@ -2,7 +2,7 @@ import { Show, createSignal } from "solid-js";
 
 import { styled } from "styled-system/jsx";
 
-import { teamColour } from "@revolt/client/teams";
+import { type Team, teamLook } from "@revolt/client/teams";
 
 /**
  * A team's banner: the picture its captain uploaded or, without one (or if
@@ -17,16 +17,16 @@ export function TeamArt(props: {
     tag?: string;
     tag_colour?: string | null;
     tag_badge?: string | null;
-  };
+  } & Partial<Pick<Team, "limits" | "plus" | "perks" | "level">>;
   /** Address of the uploaded banner (only while its level allows one) */
   banner?: string;
-  /** Whether the team's level allows its own colour */
+  /** Whether the team's own colour shows; by default its level decides */
   colourAllowed?: boolean;
   /** Load at once (the page's own banner) */
   eager?: boolean;
 }) {
   const [failed, setFailed] = createSignal(false);
-  const colour = () => teamColour(props.team, props.colourAllowed ?? true);
+  const colour = () => teamLook(props.team, props.colourAllowed).colour;
 
   return (
     <Frame

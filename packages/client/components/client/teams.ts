@@ -1,5 +1,7 @@
 import type { Client } from "@zrzur/sdk/solid";
 
+import { initialsText } from "../common/lib/initials";
+
 /**
  * Zrzur Teams: the types and routes of proposal 0008 (workspace
  * `docs/proposals/0008-teams.md`). The SDK does not know them yet, so the
@@ -380,6 +382,14 @@ export function sizeLabel(bytes: number, locale?: string) {
 }
 
 /**
+ * A size inside a sentence: left-to-right in its own isolate, so Arabic
+ * reads «2.5 MB», never «MB 2.5»
+ */
+export function sizeText(bytes: number, locale?: string) {
+  return `⁦${sizeLabel(bytes, locale)}⁩`;
+}
+
+/**
  * `TeamLogoTooLarge {max, level_max?}`: the server refused the logo;
  * `higherMax` is set when a higher team level would allow a larger one
  * (0 = no limit), `level` the level that would
@@ -696,14 +706,32 @@ export function teamColour(
   return TEAM_TONES[hash(team._id || team.name || "") % TEAM_TONES.length];
 }
 
-/** One or two letters for a team without a logo */
+/**
+ * One or two letters for a team without a logo, by the app's rule for
+ * anything without a picture (Initials): «صقور الشمال» is «ص‌ش», as the
+ * team's chat shows it, "Desert Falcons" is "DF"
+ */
 export function teamMonogram(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  const first = (word: string) => [...word][0] ?? "";
-  if (!words.length) return "?";
-  const letters =
-    words.length > 1 ? first(words[0]) + first(words[1]) : first(words[0]);
-  return letters.toLocaleUpperCase();
+  return initialsText(name.trim(), 2).toLocaleUpperCase() || "?";
+}
+
+/**
+ * How a team without a logo looks, the same on every screen: its own
+ * colour while its level allows one, else a tone from its id, and its
+ * monogram. Screens pass the team as they have it; the level decides.
+ */
+export function teamLook(
+  team: {
+    _id?: string;
+    name: string;
+    tag_colour?: string | null;
+  } & Partial<PerksSource>,
+  colourAllowed = teamLimits(team).tag_colour,
+) {
+  return {
+    colour: teamColour(team, colourAllowed),
+    letters: teamMonogram(team.name),
+  };
 }
 
 /** One level as `GET /teams/<t>/perks` lists it */
