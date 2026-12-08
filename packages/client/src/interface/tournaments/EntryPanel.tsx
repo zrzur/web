@@ -1058,6 +1058,16 @@ const Action = styled("div", {
       color: "var(--z-fg-secondary)",
       textAlign: "end",
     },
+    // Withdraw sits on the game's picture: glass, like the buttons above it
+    // (a pressed-once Withdraw turns red to confirm, as everywhere)
+    "& [data-testid=withdraw]:not([data-armed])": {
+      background: "rgb(10 11 18 / 0.55) !important",
+      backdropFilter: "blur(10px) saturate(1.2)",
+      border: "1px solid rgb(255 255 255 / 0.14) !important",
+      color: "#FFFFFF !important",
+      "--z-icon-color": "#FFFFFF",
+      _hover: { background: "rgb(10 11 18 / 0.72) !important" },
+    },
     _phone: {
       alignItems: "stretch",
       maxWidth: "none",
