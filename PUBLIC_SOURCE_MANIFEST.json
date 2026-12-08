@@ -3460,8 +3460,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamsDiscover.tsx",
-      "sha256": "94d9fbb00a29e94cc5d3ccc4a4becd0e89602201aee6e2e23c846ebaab80e711",
-      "bytes": 18293,
+      "sha256": "68ad5c9a41d33dc3bab4fb18eea8ac08ab031d3c95383f1ed33b7dd13a716159",
+      "bytes": 18855,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9718,8 +9718,8 @@
     },
     {
       "path": "packages/client/components/ui/components/navigation/SectionNav.tsx",
-      "sha256": "7c0b63f98c6584458339842120c4e9afcf6cf86767a3390d182cee44c631c017",
-      "bytes": 3585,
+      "sha256": "5f81d6a92acd69911055a5daec1b4c2975441f4ae85657cc82faab7a091d50f3",
+      "bytes": 3582,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11554,8 +11554,8 @@
     },
     {
       "path": "packages/client/components/ui/themes/nightPackage.test.ts",
-      "sha256": "a0ee4798b1433fe9a703130db4280445d036a20c7796c2198d80221570ebc018",
-      "bytes": 3160,
+      "sha256": "6488e9ef8dfcefda2f0d05a3bc92f69c022160bfd9848d122fbbea8607d3c31c",
+      "bytes": 3175,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -11608,14 +11608,14 @@
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.test.ts",
-      "sha256": "829e30e64e09f1630190573dc8b527d8e496306e98f3d4722ca9942fd0e5601e",
-      "bytes": 15103,
+      "sha256": "c99b433a5d6db0f32c26b125de0a147b6d69c625d5dfe2df492cf5b61152df65",
+      "bytes": 15181,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/themes/zrzurTheme.ts",
-      "sha256": "158cc3ec83e6dedbe1bd2c894a157803a0a1cadcf68911fbe23f54f07bc35663",
-      "bytes": 47134,
+      "sha256": "e55da1c5cdf9dd6a2001393aaabaeae5dd758a6fd5b3a444b8e9b794296ccf52",
+      "bytes": 47224,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38194,8 +38194,8 @@
     },
     {
       "path": "packages/client/src/interface/Discover.tsx",
-      "sha256": "c8a6b0c16e74df828b48f53afcbabe1954dc810314bca7acff2bd8dd2e3aa78d",
-      "bytes": 66991,
+      "sha256": "b452e70774264d983aaed2d49451cb6d0527d97e85b2c3d331cf375250fa72f0",
+      "bytes": 67660,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38236,8 +38236,8 @@
     },
     {
       "path": "packages/client/src/interface/Sidebar.tsx",
-      "sha256": "691dbd933c4b6be1c740342b02b73a08e6234f288360f0eaee2fbadd8d68eac1",
-      "bytes": 10758,
+      "sha256": "f42c9f7e90f454db26cbdf0e38f0880b074355a387de2f643c7e7a0a60d495be",
+      "bytes": 10755,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40270,8 +40270,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "2cf718ea70cbfa60a21cd32645b5bb860b1b7c644f100494f054d6154bcb9fb2",
-      "bytes": 37851,
+      "sha256": "2b16f8f2ac5dc4663f267a2e61bde51370d685a55ff88ffede2b8ba8a48fc5d1",
+      "bytes": 37991,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40540,8 +40540,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "89def658e88cbc95b6fa9484ae7f4b20aff71e3009050d96279c1a8c3b4ce9af",
-      "bytes": 13843,
+      "sha256": "19b4491d9325ee5685ba8e8d1c9a984553eecbc4f056e7470bc344a2f796e0a9",
+      "bytes": 14547,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40600,8 +40600,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentDetail.tsx",
-      "sha256": "dc760e510c3b1ed71ddd9aa5553d96841bf040ab7f2dfac42a2e506d65081a24",
-      "bytes": 42426,
+      "sha256": "e6fd545aa0708aa256c7b8dbadcc75b8fcf5e84c4b8703ae53f30bdb1a143b92",
+      "bytes": 42692,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40636,8 +40636,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/TournamentsLink.tsx",
-      "sha256": "29dc4102127ee770164c567b9dc05211985433d682e28fe1f7a173a649e78507",
-      "bytes": 2951,
+      "sha256": "28241062463cf894d326845b9129b4de647751d218658a095da97e25b3819448",
+      "bytes": 4135,
       "category": "product-source-or-build-manifest"
     },
     {
