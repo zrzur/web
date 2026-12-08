@@ -1926,7 +1926,7 @@ const PromoteSlotButton = styled("button", {
     fontSize: "14px",
     fontWeight: 500,
     color: "var(--z-on-premium)",
-    background: "var(--z-premium)",
+    background: "var(--z-premium-fill)",
     boxShadow: "var(--z-btn-lift)",
     cursor: "pointer",
     maxWidth: "100%",
@@ -2018,11 +2018,8 @@ const Empty = styled("div", {
     gap: "8px",
     padding: "40px 16px",
     textAlign: "center",
-    // the box of every page, not a dashed outline (owner, 2026-12-08)
-    borderRadius: "var(--z-box-radius, var(--z-shape-card))",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
-    boxShadow: "var(--z-box-shadow)",
+    // no box: the icon and the words alone on the page (owner, 2026-12-08,
+    // later: "put it without a box")
     "& > [data-empty-icon]": {
       display: "grid",
       placeItems: "center",
