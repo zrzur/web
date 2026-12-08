@@ -948,8 +948,9 @@ export function TournamentForm(props: { server: Server; editing?: string }) {
                   <Note>
                     <Icon name="info" size={14} />{" "}
                     <Trans>
-                      Prizes are text only. Zrzur has no entry fees, bets or
-                      money prizes in tournaments.
+                      The prize is your server's own: players see what you write
+                      here. Zrzur takes no part in it and handles no entry fees,
+                      bets or payments.
                     </Trans>
                   </Note>
                 </Box>

@@ -27229,8 +27229,8 @@ msgid "Prize (optional)"
 msgstr "奖品（可选）"
 
 #: src/interface/tournaments/TournamentForm.tsx
-msgid "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments."
-msgstr "奖品仅为文字。Zrzur 锦标赛不收报名费，没有投注，也没有现金奖励。"
+msgid "The prize is your server's own: players see what you write here. Zrzur takes no part in it and handles no entry fees, bets or payments."
+msgstr "奖品由你的服务器提供：玩家看到的就是你在这里写的内容。Zrzur 不参与其中，也不处理报名费、投注或付款。"
 
 #: src/interface/admin/overviewView.tsx
 msgid "Processor"
