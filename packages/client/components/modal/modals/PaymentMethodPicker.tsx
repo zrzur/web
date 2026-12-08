@@ -35,6 +35,11 @@ export function usePaymentMethod() {
 export function PaymentMethodPicker(props: {
   choice: ReturnType<typeof usePaymentMethod>;
   disabled?: boolean;
+  /**
+   * The purchase waits in line and starts when a place frees up: the box
+   * then asks for that start, not for one "right away"
+   */
+  startsLater?: boolean;
 }) {
   const { t } = useLingui();
   return (
@@ -72,7 +77,12 @@ export function PaymentMethodPicker(props: {
               props.choice.setConsent(event.currentTarget.checked)
             }
           >
-            {t`Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
+            <Show
+              when={props.startsLater}
+              fallback={t`Start right away. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
+            >
+              {t`Start as soon as a place frees up, even within 14 days. I know that I can still withdraw within 14 days, and that I then pay only for the time already used.`}
+            </Show>
           </Checkbox>
         </Consent>
       </Show>

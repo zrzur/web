@@ -20,8 +20,9 @@ export function AdWord() {
 }
 
 /**
- * Explains a paid placement in plain words: for whom, bought by whom, and
- * how it is placed (the same for everyone, never from personal data)
+ * Explains a paid placement in plain words: for whom, who paid, and how it
+ * is placed. Not the same spot for everyone: the top row takes turns every
+ * hour and boosted places move with the search. Never from personal data.
  */
 export function WhyNote(props: { kind?: "servers" | "bots"; name?: string }) {
   const name = () => props.name ?? "";
@@ -30,16 +31,18 @@ export function WhyNote(props: { kind?: "servers" | "bots"; name?: string }) {
       when={props.kind === "bots"}
       fallback={
         <Trans>
-          Paid placement for <bdi>{name()}</bdi>, bought by a manager of this
-          server. Everyone who can see this server on Discover sees it in the
-          same place. It is not chosen using your data or messages.
+          Paid placement for <bdi>{name()}</bdi>. A manager of this server paid
+          for it. Paid listings take turns in the top row every hour, and
+          boosted ones move with what you search for. It is not chosen using
+          your data or messages.
         </Trans>
       }
     >
       <Trans>
-        Paid placement for <bdi>{name()}</bdi>, bought by the owner of this bot.
-        Everyone browsing bots on Discover sees it in the same place. It is not
-        chosen using your data or messages.
+        Paid placement for <bdi>{name()}</bdi>. The bot's owner paid for it.
+        Paid listings take turns in the top row every hour, and boosted ones
+        move with what you search for. It is not chosen using your data or
+        messages.
       </Trans>
     </Show>
   );
