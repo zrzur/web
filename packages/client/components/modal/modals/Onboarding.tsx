@@ -2,6 +2,7 @@ import { createFormControl, createFormGroup } from "solid-forms";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import { usernameProblem } from "@revolt/common/usernameRule";
 import { Column, Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { useModals } from "..";
@@ -22,7 +23,22 @@ export function OnboardingModal(
     username: createFormControl("", { required: true }),
   });
 
+  const problem = () => {
+    const value = group.controls.username.value.trim();
+    if (!value) return undefined;
+    switch (usernameProblem(value)) {
+      case "characters":
+        return t`Use Latin letters (a-z), numbers, underscores (_) or dots (.).`;
+      case "dots":
+        return t`No two dots in a row.`;
+      case "short":
+        return t`Use at least 2 characters.`;
+    }
+    return undefined;
+  };
+
   async function onSubmit() {
+    if (problem()) return;
     try {
       await props.callback(group.controls.username.value);
       props.onClose();
@@ -48,7 +64,7 @@ export function OnboardingModal(
             onSubmit();
             return false;
           },
-          isDisabled: !Form2.canSubmit(group),
+          isDisabled: !Form2.canSubmit(group) || !!problem(),
         },
       ]}
       isDisabled={group.isPending}
@@ -56,12 +72,16 @@ export function OnboardingModal(
       <form onSubmit={submit}>
         <Column>
           <Form2.TextField
-            minlength={1}
+            minlength={2}
             maxlength={32}
             counter
             name="username"
+            autocapitalize="none"
+            spellcheck={false}
             control={group.controls.username}
             label={t`Username`}
+            error={problem()}
+            helper={t`Latin letters, numbers, _ and . (2 to 32).`}
           />
         </Column>
       </form>

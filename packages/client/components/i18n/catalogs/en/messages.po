@@ -48510,3 +48510,19 @@ msgstr "There is no application form yet. Make one, and members can apply."
 msgid "Their profile shows to people who share a server or a chat with them."
 msgstr "Their profile shows to people who share a server or a chat with them."
 
+#: components/modal/modals/EditUsername.tsx
+msgid "Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+
+#: components/modal/modals/EditUsername.tsx
+msgid "No two dots in a row."
+msgstr "No two dots in a row."
+
+#: components/modal/modals/Onboarding.tsx
+msgid "Latin letters, numbers, _ and . (2 to 32)."
+msgstr "Latin letters, numbers, _ and . (2 to 32)."
+
+#: components/i18n/errors.tsx
+msgid "This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+

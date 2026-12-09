@@ -46831,3 +46831,19 @@ msgstr "Il n'y a pas encore de formulaire de candidature. Crées-en un, et les m
 msgid "Their profile shows to people who share a server or a chat with them."
 msgstr "Son profil n'est visible que par les personnes qui partagent un serveur ou une discussion avec cette personne."
 
+#: components/modal/modals/EditUsername.tsx
+msgid "Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "Utilise des lettres latines (a-z), des chiffres, des tirets bas (_) ou des points (.)."
+
+#: components/modal/modals/EditUsername.tsx
+msgid "No two dots in a row."
+msgstr "Pas deux points à la suite."
+
+#: components/modal/modals/Onboarding.tsx
+msgid "Latin letters, numbers, _ and . (2 to 32)."
+msgstr "Lettres latines, chiffres, _ et . (2 à 32)."
+
+#: components/i18n/errors.tsx
+msgid "This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.)."
+msgstr "Ce nom d'utilisateur n'est pas autorisé. Utilise des lettres latines (a-z), des chiffres, des tirets bas (_) ou des points (.)."
+

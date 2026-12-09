@@ -4,16 +4,12 @@ import { Show, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 
 import { hasOldTag, userHandle } from "@revolt/common/lib/userTag";
+import { usernameProblem } from "@revolt/common/usernameRule";
 import { useError } from "@revolt/i18n";
 import { useState } from "@revolt/state";
 import { Column, Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { Modals } from "../types";
-
-/**
- * Mirrors the backend rule (`RE_USERNAME`, length 2..=32)
- */
-const RE_USERNAME = /^(\p{L}|[\d_.-])+$/u;
 
 /**
  * Change account username. Usernames are unique: the name picked here belongs
@@ -48,9 +44,14 @@ export function EditUsernameModal(
   const usernameError = () => {
     const value = username();
     if (!group.controls.username.isDirty || !value) return undefined;
-    if (value.length < 2) return t`Use at least 2 characters.`;
-    if (!RE_USERNAME.test(value))
-      return t`Use letters, numbers, underscores (_), dots (.) or dashes (-).`;
+    switch (usernameProblem(value)) {
+      case "characters":
+        return t`Use Latin letters (a-z), numbers, underscores (_) or dots (.).`;
+      case "dots":
+        return t`No two dots in a row.`;
+      case "short":
+        return t`Use at least 2 characters.`;
+    }
     return undefined;
   };
 

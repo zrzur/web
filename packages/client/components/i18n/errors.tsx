@@ -1007,7 +1007,7 @@ export function useError() {
         case "InvalidSession":
           return t`Please log in again.`;
         case "InvalidUsername":
-          return t`This username is not allowed.`;
+          return t`This username is not allowed. Use Latin letters (a-z), numbers, underscores (_) or dots (.).`;
         case "MissingPermission":
           if (err.permission === "CreateThreads")
             return t`You can't start threads in this channel.`;
