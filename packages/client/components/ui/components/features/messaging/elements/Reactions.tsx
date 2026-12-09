@@ -1,4 +1,4 @@
-import { For, Show, createMemo } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { API } from "@zrzur/sdk/solid";
@@ -32,7 +32,7 @@ interface Props {
    * Add a reaction
    * @param reaction ID
    */
-  addReaction(reaction: string): void;
+  addReaction(reaction: string): void | Promise<void>;
 
   /**
    * Nothing new can be added here; a person's own reaction can still go
@@ -43,7 +43,7 @@ interface Props {
    * Remove a reaction
    * @param reaction ID
    */
-  removeReaction(reaction: string): void;
+  removeReaction(reaction: string): void | Promise<void>;
 }
 
 /**
@@ -102,7 +102,7 @@ export function Reactions(props: Props) {
           {(entry) => (
             <Reaction
               reaction={entry}
-              active={props.reactions?.get(entry)?.has(props.userId!)}
+              userId={props.userId}
               users={props.reactions?.get(entry)}
               readOnly={props.readOnly}
               addReaction={props.addReaction}
@@ -117,7 +117,7 @@ export function Reactions(props: Props) {
           {(entry) => (
             <Reaction
               reaction={entry}
-              active={props.reactions?.get(entry)?.has(props.userId!)}
+              userId={props.userId}
               users={props.reactions?.get(entry)}
               readOnly={props.readOnly}
               addReaction={props.addReaction}
@@ -149,14 +149,68 @@ export function Reactions(props: Props) {
  */
 function Reaction(props: {
   reaction: string;
-  active?: boolean;
+  userId?: string;
   users?: Set<string>;
   readOnly?: boolean;
-  addReaction(id: string): void;
-  removeReaction(id: string): void;
+  addReaction(id: string): void | Promise<void>;
+  removeReaction(id: string): void | Promise<void>;
 }) {
   const { t } = useLingui();
-  const users = useUsers(() => [...(props.users?.values() ?? [])], false, true);
+
+  /** whether the server has this person's reaction */
+  const serverActive = () => !!props.userId && !!props.users?.has(props.userId);
+
+  // what the person last asked for; shown at once, before the server's
+  // event comes back (a click used to change nothing for a round trip,
+  // so it looked broken and was clicked again and again)
+  const [wanted, setWanted] = createSignal<boolean>();
+  let busy = false;
+
+  /** the asked-for state, once the server agrees, is no longer pending */
+  createEffect(() => {
+    if (wanted() !== undefined && wanted() === serverActive() && !busy) {
+      setWanted(undefined);
+    }
+  });
+
+  const active = () => wanted() ?? serverActive();
+
+  /** ids shown: the server's, with this person's pending change applied */
+  const ids = () => {
+    const set = new Set(props.users ?? []);
+    if (props.userId) {
+      if (active()) set.add(props.userId);
+      else set.delete(props.userId);
+    }
+    return [...set];
+  };
+
+  const users = useUsers(ids, false, true);
+
+  /**
+   * Send what was asked for; quick clicks while a request is out are
+   * folded into one more request at most, never one per click
+   */
+  async function sync() {
+    if (busy) return;
+    busy = true;
+    try {
+      let sent = serverActive();
+      while (wanted() !== undefined && wanted() !== sent) {
+        const want = wanted()!;
+        await (want
+          ? props.addReaction(props.reaction)
+          : props.removeReaction(props.reaction));
+        sent = want;
+      }
+    } catch {
+      // refused (rate limit, permission, deleted): back to the server's state
+      setWanted(undefined);
+    } finally {
+      busy = false;
+      if (wanted() === serverActive()) setWanted(undefined);
+    }
+  }
 
   /**
    * Handle toggling reaction
@@ -164,13 +218,11 @@ function Reaction(props: {
   let emoji: HTMLSpanElement | undefined;
 
   function onClick() {
-    if (props.active) {
-      props.removeReaction(props.reaction);
-    } else {
-      props.addReaction(props.reaction);
-      // your own reaction: the emoji gives a small pop
-      bounceEmoji(emoji);
-    }
+    const next = !active();
+    setWanted(next);
+    // your own reaction: the emoji gives a small pop
+    if (next) bounceEmoji(emoji);
+    void sync();
   }
 
   /**
@@ -201,32 +253,34 @@ function Reaction(props: {
   };
 
   return (
-    <Tooltip
-      placement="top"
-      content={() => (
-        <TooltipBody>
-          <TooltipEmoji>
-            <Emoji emoji={props.reaction} />
-          </TooltipEmoji>
-          <PeopleList>{peopleList()}</PeopleList>
-        </TooltipBody>
-      )}
-      aria={peopleList()}
-    >
-      <Chip
-        type="button"
-        aria-pressed={!!props.active}
-        aria-label={peopleList()}
-        data-active={props.active || undefined}
-        disabled={props.readOnly && !props.active}
-        onClick={onClick}
+    <Show when={ids().length}>
+      <Tooltip
+        placement="top"
+        content={() => (
+          <TooltipBody>
+            <TooltipEmoji>
+              <Emoji emoji={props.reaction} />
+            </TooltipEmoji>
+            <PeopleList>{peopleList()}</PeopleList>
+          </TooltipBody>
+        )}
+        aria={peopleList()}
       >
-        <EmojiBox ref={emoji} aria-hidden="true">
-          <Emoji emoji={props.reaction} />
-        </EmojiBox>
-        <RollingCount value={props.users?.size || 0} />
-      </Chip>
-    </Tooltip>
+        <Chip
+          type="button"
+          aria-pressed={active()}
+          aria-label={peopleList()}
+          data-active={active() || undefined}
+          disabled={props.readOnly && !active()}
+          onClick={onClick}
+        >
+          <EmojiBox ref={emoji} aria-hidden="true">
+            <Emoji emoji={props.reaction} />
+          </EmojiBox>
+          <RollingCount value={ids().length} />
+        </Chip>
+      </Tooltip>
+    </Show>
   );
 }
 
