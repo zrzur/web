@@ -12,9 +12,10 @@ const ART: Record<DrawnFeatherTone, string> = {
 // the badge art is one shared, lazily loaded file
 let artFile: Promise<Readonly<Record<string, string>>> | undefined;
 const loadArt = () =>
-  (artFile ??= import(
-    "@revolt/ui/components/features/profiles/badges/badgeArt"
-  ).then((module) => module.BADGE_ART));
+  (artFile ??=
+    import("@revolt/ui/components/features/profiles/badges/badgeArt").then(
+      (module) => module.BADGE_ART,
+    ));
 
 /**
  * Zrzur's own illustrated feather, the one drawn for the Plus badges, at
@@ -25,6 +26,8 @@ export function DrawnFeather(props: {
   /** a Plus badge drawing by name instead (plus, plus_3m … plus_36m) */
   art?: string;
   size: number;
+  /** Fit the feather itself to the box (the badge art leaves room around it) */
+  crop?: boolean;
 }) {
   const id = `zf${createUniqueId().replace(/[^A-Za-z0-9_-]/g, "")}`;
   const [art] = createResource(loadArt);
@@ -33,7 +36,7 @@ export function DrawnFeather(props: {
     <svg
       width={props.size}
       height={props.size}
-      viewBox="0 0 48 48"
+      viewBox={props.crop ? "7 5 35 35" : "0 0 48 48"}
       aria-hidden="true"
       data-drawn-feather={props.tone ?? "white"}
       style={{ overflow: "visible", "flex-shrink": 0 }}
