@@ -144,7 +144,7 @@ describe("applications page, opened directly", () => {
 
     forms.resolve({ forms: [], manager: true, reviews: [] });
     await vi.waitFor(() =>
-      expect(root.querySelector('[data-testid="applications-empty"]')).not.toBe(
+      expect(root.querySelector('[data-testid="applications-no-forms"]')).not.toBe(
         null,
       ),
     );
@@ -188,7 +188,7 @@ describe("applications page, opened directly", () => {
       reviews: [],
     });
     await vi.waitFor(() =>
-      expect(root.querySelector('[data-testid="applications-empty"]')).not.toBe(
+      expect(root.querySelector('[data-testid="applications-no-forms"]')).not.toBe(
         null,
       ),
     );
