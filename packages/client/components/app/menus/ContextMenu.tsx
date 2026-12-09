@@ -376,7 +376,10 @@ export function ContextMenuSubMenu(
         selected={isShowing()}
         aria-haspopup="menu"
         aria-expanded={isShowing()}
-        actionIcon={<Icon name="caret-right" size={16} />}
+        // points where the submenu opens: left in Arabic
+        actionIcon={
+          <Icon name={rtl() ? "caret-left" : "caret-right"} size={16} />
+        }
         onpointerdown={(e) => {
           e.stopImmediatePropagation();
         }}
@@ -405,7 +408,10 @@ export function ContextMenuSubMenu(
                 left: `${position.x ?? 0}px`,
                 "z-index": 1000,
               }}
-              initial={still() ? { opacity: 0 } : { opacity: 0, x: -4 }}
+              // with motion still, no start state at all: a 0-second fade
+              // from 0 never finished and the submenu stayed invisible
+              // (every row with an arrow seemed to do nothing)
+              initial={still() ? false : { opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: still() ? 0 : 0.12, easing: "ease-out" }}

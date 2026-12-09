@@ -82,6 +82,9 @@ import {
   markServerRead,
   serverHasNews,
 } from "../../channels/forum/unread";
+import { EventsLink } from "../../events/EventsLink";
+import { LobbyLink } from "../../lobby/LobbyLink";
+import { TournamentsLink } from "../../tournaments/TournamentsLink";
 import { sidebarBase } from "./common";
 
 import { textMatches } from "@revolt/common/lib/arabicFold";
@@ -93,7 +96,6 @@ import {
   moveChannel,
   orderedCategories,
 } from "./ordering";
-import { ServerFeatures } from "./ServerFeatures";
 import { ServerPhoneTools } from "./ServerPhoneTools";
 import { ServerStats } from "./ServerStats";
 import {
@@ -527,9 +529,9 @@ export const ServerSidebar = (props: Props) => {
           use:floating={props.menuGenerator(props.server)}
           onKeyDown={moveByKey}
         >
-          {/* Events, Tournaments, the Lobby, Applications and Tickets in a
-              section of their own above the channels (owner, 2026-12-09) */}
-          <ServerFeatures server={props.server} />
+          <EventsLink server={props.server} />
+          <TournamentsLink server={props.server} />
+          <LobbyLink server={props.server} />
           {/* no Rules row here: the rules channel is already in the list below
               (owner, 2026-11-17: nothing shown twice) */}
           <ServerStats server={props.server} />

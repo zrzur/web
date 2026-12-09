@@ -60,7 +60,7 @@ export function SettingsModal(
             <Motion.div
               ref={rootRef}
               class={settingsOverlay}
-              initial={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
+              initial={still() ? false : { opacity: 0, scale: 1.1 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={still() ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
               transition={{
