@@ -3556,8 +3556,8 @@
     },
     {
       "path": "packages/client/components/app/menus/ContextMenu.tsx",
-      "sha256": "e246b30698cc172329469be4abb7613b502a79909d5da1c842d31875e1f6b8cc",
-      "bytes": 14625,
+      "sha256": "dbffc5e808ac4c0f232f67bad3ab246369d22ca11e294e9fce422532664d9977",
+      "bytes": 14930,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3574,8 +3574,8 @@
     },
     {
       "path": "packages/client/components/app/menus/ServerContextMenu.tsx",
-      "sha256": "1b4780baecb9d0865a5cf69ae3ed18b6b69525a4d215ba31b856a9f9193feb28",
-      "bytes": 17761,
+      "sha256": "9224f3d30ec9a324a260f39a0267b1d0edff33c755db6add7defde4713b2678a",
+      "bytes": 18635,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6166,8 +6166,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ImageViewer.tsx",
-      "sha256": "ca26fd80a159eeebc9300dbaf66967884e230b1e9fa91596596902402fbd1862",
-      "bytes": 9424,
+      "sha256": "96cb449078940bb07ad8db396d97dad96d3878c724e0144647d0de08cd1a1515",
+      "bytes": 9415,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6424,8 +6424,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/Settings.tsx",
-      "sha256": "a087b1819b1c515d194be3fdda9cc91e9c3ac3c0b970d1a4e901e4a169f7d0f1",
-      "bytes": 4431,
+      "sha256": "016fc17e44f1f600ccc2b72eb53b3dc5e8efeaa92db81ef2b908c35319065be3",
+      "bytes": 4422,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10234,8 +10234,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/drawings.ts",
-      "sha256": "c15222942d54c6404ebb7ac0cb306dd57fa061235ac202efcbc69293f36a9c1b",
-      "bytes": 96299,
+      "sha256": "6ff1f54239c9e967fb892a4303925e62d775c984ae3f2f11c98a0fc44a26ab5d",
+      "bytes": 96696,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11398,8 +11398,8 @@
     },
     {
       "path": "packages/client/components/ui/icons/hugeicons/trophy.svg",
-      "sha256": "3bb8899cb6b4557210d171954c5ea8d53cc9e90604b52de16ac4f0dec6bb66f0",
-      "bytes": 539,
+      "sha256": "d61efa37808e9fd628b8133a858fe5c37a82738a68e246c6f34ea85b70e1f56f",
+      "bytes": 1092,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40581,18 +40581,6 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "packages/client/src/interface/navigation/channels/ServerFeatures.dom.test.tsx",
-      "sha256": "b0271aac8cfe5bf7a84f6f7351556990b67305e48104c1b99b2163b0f911194f",
-      "bytes": 4439,
-      "category": "synthetic-test-source-or-fixture"
-    },
-    {
-      "path": "packages/client/src/interface/navigation/channels/ServerFeatures.tsx",
-      "sha256": "4f84527cc57f970d0f959bd0a7e10b430c9ff39627650f4a0fff169e1c8aa7f6",
-      "bytes": 6772,
-      "category": "product-source-or-build-manifest"
-    },
-    {
       "path": "packages/client/src/interface/navigation/channels/ServerPhoneTools.tsx",
       "sha256": "db24355843fd49e95a4fc4da6f19d67f6d552b96c768f42e8bcca6d9d8ba9a92",
       "bytes": 3653,
@@ -40600,8 +40588,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "6359a4fbd9fd987efe728aafe33a4679efb759b405846f7c713bd7a667e17f11",
-      "bytes": 47464,
+      "sha256": "a69f3ee3850900c1ca3d994cc718db1f6b3e36a4d07f291bdad9f6513ef47bf9",
+      "bytes": 47527,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40770,12 +40758,6 @@
       "path": "packages/client/src/interface/tickets/transcript.ts",
       "sha256": "2029c07dbc811e5ff700e27f00e9a441929b412752d62cc8bbcc1ec2254e8ea2",
       "bytes": 2147,
-      "category": "product-source-or-build-manifest"
-    },
-    {
-      "path": "packages/client/src/interface/tickets/useOpenTicket.ts",
-      "sha256": "47a32468c4d5590c54b61670ab5b67412b2661911beeb58268b590927a8798f8",
-      "bytes": 1525,
       "category": "product-source-or-build-manifest"
     },
     {
