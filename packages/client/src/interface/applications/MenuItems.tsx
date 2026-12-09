@@ -64,8 +64,14 @@ export function ApplicationMenuItems(props: { server: Server }) {
     </Show>
   );
 
+  // only with something to do in it: a form open to apply to, or
+  // applications to review. A member of a server with no open form saw a
+  // row with nothing in it but their own list (owner, 2026-12-09: what is
+  // not in use does not show)
+  const useful = () => on() && (reviewer() || openForms(forms()).length > 0);
+
   return (
-    <Show when={on()}>
+    <Show when={useful()}>
       {/* one row that opens the three, like Notifications: it keeps the
           menu short and carries the number waiting (owner, 2026-12-08) */}
       <ContextMenuSubMenu
