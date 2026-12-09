@@ -48507,3 +48507,8 @@ msgstr "Ausschalten blendet die Zeile aus und behält, was du gemacht hast: gepl
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Es gibt noch kein Bewerbungsformular. Erstelle eins, dann können sich Mitglieder bewerben."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Das Profil sehen nur Leute, die einen Server oder einen Chat mit dieser Person teilen."
+

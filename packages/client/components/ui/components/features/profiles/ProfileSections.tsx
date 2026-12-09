@@ -27,6 +27,7 @@ import { ProfileInterests } from "./ProfileInterests";
 import { ProfileJoined } from "./ProfileJoined";
 import { ProfileLinks } from "./ProfileLinks";
 import { ProfileRoles } from "./ProfileRoles";
+import type { FullProfile } from "./linkedGames";
 import { profileGames } from "./linkedGames";
 import { profileConnections } from "./linkedServices";
 import { profileLocked } from "./privateProfile";
@@ -83,6 +84,9 @@ export function ProfileBody(props: {
   // a private account (or a profile kept to fewer people): the server sent
   // nothing of it, and the card says so instead of showing empty parts
   const locked = () => profileLocked(props.user, props.profile);
+  // the server keeps the profile to people who share a server or a chat
+  const closed = () =>
+    !props.user.self && !!(props.profile as FullProfile | undefined)?.closed;
 
   // how wide the content is: a framed profile on a phone is narrower, and
   // the tiles in a row follow it (profileSize.ts)
@@ -107,6 +111,19 @@ export function ProfileBody(props: {
                 </LoadError>
               </section>
             </Show>
+            <Show when={!locked() && closed()}>
+              <section data-testid="profile-closed">
+                <PrivateNotice>
+                  <Icon name="lock-simple" size={20} />
+                  <span>
+                    <Trans>
+                      Their profile shows to people who share a server or a chat
+                      with them.
+                    </Trans>
+                  </span>
+                </PrivateNotice>
+              </section>
+            </Show>
             <Show when={locked()}>
               <section>
                 <PrivateNotice>
@@ -120,7 +137,7 @@ export function ProfileBody(props: {
                 </PrivateNotice>
               </section>
             </Show>
-            <Show when={!locked()}>
+            <Show when={!locked() && !closed()}>
               {/* what they are doing right now, above everything else */}
               <ProfileActivity user={props.user} />
               <ProfileSections

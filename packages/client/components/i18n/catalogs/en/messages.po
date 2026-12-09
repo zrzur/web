@@ -48505,3 +48505,8 @@ msgstr "Turning one off hides its row and keeps what you made: planned events, t
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "There is no application form yet. Make one, and members can apply."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Their profile shows to people who share a server or a chat with them."
+

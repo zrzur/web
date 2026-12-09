@@ -46826,3 +46826,8 @@ msgstr "Desactivar una oculta su fila y conserva lo que creaste: los eventos pla
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Todavía no hay ningún formulario de solicitud. Crea uno y los miembros podrán solicitar."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Su perfil solo lo ven quienes comparten un servidor o un chat con esta persona."
+

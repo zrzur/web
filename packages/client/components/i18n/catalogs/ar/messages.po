@@ -48668,3 +48668,8 @@ msgstr "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: ال
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "لا يوجد نموذج طلب بعد. أنشئ نموذجًا، وسيتمكن الأعضاء من التقديم."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "يظهر ملفه الشخصي لمن يشاركه سيرفرًا أو محادثة."
+

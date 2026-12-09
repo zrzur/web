@@ -46826,3 +46826,8 @@ msgstr "En désactiver un masque sa ligne et garde ce que vous avez créé : les
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Il n'y a pas encore de formulaire de candidature. Crées-en un, et les membres pourront postuler."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Son profil n'est visible que par les personnes qui partagent un serveur ou une discussion avec cette personne."
+

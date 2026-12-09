@@ -46826,3 +46826,8 @@ msgstr "Выключение скрывает строку и сохраняет
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Формы заявки пока нет. Создайте её, и участники смогут подавать заявки."
+
+#: components/ui/components/features/profiles/ProfileSections.tsx
+msgid "Their profile shows to people who share a server or a chat with them."
+msgstr "Профиль видят только те, у кого с этим человеком есть общий сервер или чат."
+
