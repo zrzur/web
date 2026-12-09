@@ -89,8 +89,25 @@ export const APPEARANCE_PRESETS: AppearancePreset[] = [
   },
 ];
 
-/** Library themes with a place on the Appearance page, after the four packs */
-const LISTED_LIBRARY_THEMES = ["high-contrast", "paper", "desert-dawn"];
+/**
+ * Library themes with a place on the Appearance page, after the four packs:
+ * the accessible and light ones, then the dark collection (Maher,
+ * 2026-12-06: people love rich dark colours; these were built and contrast
+ * checked but could not be chosen anywhere)
+ */
+const LISTED_LIBRARY_THEMES = [
+  "high-contrast",
+  "paper",
+  "desert-dawn",
+  "obsidian-rose",
+  "midnight-purple",
+  "nebula",
+  "royal-navy",
+  "deep-ocean",
+  "emerald-night",
+  "crimson-eclipse",
+  "amber-noir",
+];
 
 export const LISTED_THEME_PRESETS: AppearancePreset[] =
   LISTED_LIBRARY_THEMES.map((id) => {

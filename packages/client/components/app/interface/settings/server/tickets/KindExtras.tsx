@@ -99,6 +99,7 @@ export function KindExtras(props: {
             <FormBox>
               <FormBuilder
                 value={form()}
+                draggable
                 onChange={props.onForm}
                 disabled={props.disabled}
                 channelId={props.channelId}

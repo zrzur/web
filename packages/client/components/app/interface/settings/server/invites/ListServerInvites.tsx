@@ -1,16 +1,25 @@
-import { For, Match, Show, Switch, createEffect, createSignal, on } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createSignal,
+  on,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { useQuery, useQueryClient } from "@tanstack/solid-query";
 import { Channel, Server, ServerInvite } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
+import { channelLabel } from "../channels/channelLabel";
 
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { useState } from "@revolt/state";
-import { HIDDEN } from "@revolt/state/streamer";
 import { getInviteLink } from "@revolt/modal/modals/CreateInvite";
 import { timeLeft } from "@revolt/modal/modals/inviteOptions";
+import { useState } from "@revolt/state";
+import { HIDDEN } from "@revolt/state/streamer";
 import {
   Avatar,
   Button,
@@ -163,8 +172,11 @@ export function ListServerInvites(props: { server: Server }) {
                 }
                 description={
                   <>
-                    #{item.channel?.name} ·{" "}
-                    {item.creator?.displayName ?? t`Unknown user`} ·{" "}
+                    {channelLabel(
+                      item.channel?.name ?? "",
+                      item.channel?.isVoice,
+                    )}{" "}
+                    · {item.creator?.displayName ?? t`Unknown user`} ·{" "}
                     {usesLabel(item)} · {leftLabel(item)}
                   </>
                 }

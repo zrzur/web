@@ -14,6 +14,7 @@ import { styled } from "styled-system/jsx";
 
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { useClient } from "@revolt/client";
+import { showThread } from "@revolt/client/threadPanel";
 import { useDevice } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -139,7 +140,14 @@ export function ThreadsPanel(props: { channel: Channel }) {
                 <Row
                   type="button"
                   onClick={() =>
-                    navigate(`/server/${thread.serverId}/channel/${thread.id}`)
+                    showThread(
+                      thread,
+                      {
+                        desktop: device.layout() === "desktop",
+                        channelId: props.channel.id,
+                      },
+                      navigate,
+                    )
                   }
                 >
                   <RowName>

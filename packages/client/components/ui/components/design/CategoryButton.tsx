@@ -202,7 +202,7 @@ const Base = styled("a", {
         boxShadow: "none",
         borderRadius: "6px",
         minHeight: "40px",
-        background: "var(--z-nav-selected)",
+        background: "var(--z-box-selected, var(--z-nav-selected))",
         "--z-icon-color": "var(--z-icon-active)",
       },
     },
@@ -210,7 +210,7 @@ const Base = styled("a", {
       true: {
         cursor: "pointer",
         _hover: {
-          background: "var(--z-nav-selected)",
+          background: "var(--z-box-selected, var(--z-nav-selected))",
         },
       },
       false: {
@@ -598,7 +598,7 @@ const innerColumn = cva({
       minHeight: "44px",
     },
     "& > .z-cat-row:has(input:checked)": {
-      background: "var(--z-nav-selected)",
+      background: "var(--z-box-selected, var(--z-nav-selected))",
     },
 
     scrollbarWidth: "none",

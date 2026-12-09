@@ -73,7 +73,7 @@ export function MoveSuperchargeModal(
       error={error()}
       isDisabled={pending()}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Give</Trans>,
           isLoading: pending(),

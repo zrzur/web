@@ -11,6 +11,7 @@ import {
   communityStillUrl,
   isCommunityRef,
 } from "../userStyle";
+import { watchSize } from "../watchSize";
 
 import { frameBorderImage } from "./communityFrame";
 import { frameRoomOf } from "./frameRoom";
@@ -58,18 +59,13 @@ export function ProfileFrame(props: {
     }
   });
 
-  onMount(() => {
-    const measure = () => {
-      const w = layer.clientWidth;
-      const h = layer.clientHeight;
-      if (w && h) setSize({ w, h });
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(layer);
-    onCleanup(() => observer.disconnect());
-  });
+  onMount(() =>
+    onCleanup(
+      watchSize(layer, ({ width: w, height: h }) => {
+        if (w && h) setSize({ w, h });
+      }),
+    ),
+  );
 
   // a creator's frame may move: anyone who sees no motion (reduced motion,
   // Save data, effects off) gets the media server's still of it, and the
@@ -121,14 +117,7 @@ export function FramedCard(props: {
 
   onMount(() => {
     if (!props.fit) return;
-    const measure = () => setWidth(host.clientWidth);
-    measure();
-    window.addEventListener("resize", measure);
-    onCleanup(() => window.removeEventListener("resize", measure));
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(host);
-    onCleanup(() => observer.disconnect());
+    onCleanup(watchSize(host, (size) => setWidth(size.width)));
   });
 
   // only a creator's frame is drawn; any other value is no frame at all

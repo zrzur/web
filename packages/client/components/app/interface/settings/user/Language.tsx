@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { Language, Languages } from "@revolt/i18n";
-import type { LanguageEntry } from "@revolt/i18n/Languages";
+import { type LanguageEntry, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { LANGUAGE_COVERAGE } from "@revolt/i18n/coverage";
 import { timeLocale, useTime } from "@revolt/i18n/dayjs";
 import { useState } from "@revolt/state";
@@ -17,6 +17,8 @@ import {
   TextField,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+
+import { LanguageFlag } from "./LanguageFlag";
 
 /**
  * Language
@@ -43,8 +45,8 @@ export function LanguageSettings() {
 }
 
 /**
- * Short code shown before each language (AR, EN, DE …). No flags: a
- * language is not a country, and the interface shows no flags.
+ * Short code for a language (AR, EN, DE …): shown where a language has no
+ * flag in the picker (LanguageFlag)
  * @param id Language id, e.g. "en_GB"
  */
 export function languageCode(id: string) {
@@ -82,8 +84,16 @@ function PickLanguage() {
 
   const openList = () => {
     setOpen(true);
-    // land in the search field so typing filters straight away
-    queueMicrotask(() => searchRow?.querySelector("input")?.focus());
+    // land in the search field so typing filters straight away; without
+    // one, on the language in use
+    queueMicrotask(() =>
+      (
+        searchRow?.querySelector("input") ??
+        document.querySelector<HTMLElement>(
+          `#${CSS.escape(listId)} [aria-checked="true"]`,
+        )
+      )?.focus(),
+    );
   };
 
   const current = () => i18n().locale as Language;
@@ -99,7 +109,9 @@ function PickLanguage() {
     }
     const collator = new Intl.Collator(i18n().locale);
 
+    // the seven Zrzur offers, and the one in use if it is another
     return (Object.keys(Languages) as Language[])
+      .filter((id) => OFFERED_LANGUAGES.includes(id) || id === current())
       .map((id): Item => {
         const entry = Languages[id];
         let localName: string | undefined;
@@ -182,10 +194,11 @@ function PickLanguage() {
   };
 
   const marker = (item: Item) => (
-    <Marker aria-hidden="true" lang="en">
-      {languageCode(item.id)}
-    </Marker>
+    <LanguageFlag id={item.id} fallback={languageCode(item.id)} />
   );
+
+  // a short list needs no search field
+  const searchable = () => items().length > 10;
 
   const currentItem = () => items().find((item) => item.id === current());
 
@@ -274,17 +287,19 @@ function PickLanguage() {
             </Chevron>
           </Trigger>
           <Show when={open()}>
-            <SearchRow ref={searchRow}>
-              <TextField
-                type="search"
-                aria-label={t`Search languages`}
-                placeholder={t`Search languages`}
-                value={query()}
-                onInput={(e) => setQuery(e.currentTarget.value)}
-                autocomplete="off"
-                spellcheck={false}
-              />
-            </SearchRow>
+            <Show when={searchable()}>
+              <SearchRow ref={searchRow}>
+                <TextField
+                  type="search"
+                  aria-label={t`Search languages`}
+                  placeholder={t`Search languages`}
+                  value={query()}
+                  onInput={(e) => setQuery(e.currentTarget.value)}
+                  autocomplete="off"
+                  spellcheck={false}
+                />
+              </SearchRow>
+            </Show>
             <div
               id={listId}
               role="radiogroup"
@@ -305,24 +320,28 @@ function PickLanguage() {
                       </GroupLabel>
                       <For each={partial()}>{option}</For>
                     </Show>
-                    <Show
-                      when={moreOpen()}
-                      fallback={
-                        <MoreButton
-                          type="button"
-                          onClick={() => setShowMore(true)}
-                        >
-                          <Icon name="caret-down" size={16} />
-                          <Trans>
-                            Show {more().length} more languages in progress
-                          </Trans>
-                        </MoreButton>
-                      }
-                    >
-                      <GroupLabel>
-                        <Trans>In progress</Trans>
-                      </GroupLabel>
-                      <For each={more()}>{option}</For>
+                    {/* languages in progress: none while only the seven
+                        offered ones are listed */}
+                    <Show when={more().length}>
+                      <Show
+                        when={moreOpen()}
+                        fallback={
+                          <MoreButton
+                            type="button"
+                            onClick={() => setShowMore(true)}
+                          >
+                            <Icon name="caret-down" size={16} />
+                            <Trans>
+                              Show {more().length} more languages in progress
+                            </Trans>
+                          </MoreButton>
+                        }
+                      >
+                        <GroupLabel>
+                          <Trans>In progress</Trans>
+                        </GroupLabel>
+                        <For each={more()}>{option}</For>
+                      </Show>
                     </Show>
                   </>
                 }
@@ -528,24 +547,6 @@ const Option = styled("button", {
     "&:last-child": {
       marginBottom: "6px",
     },
-  },
-});
-
-const Marker = styled("span", {
-  base: {
-    display: "grid",
-    placeItems: "center",
-    minWidth: "32px",
-    height: "22px",
-    paddingInline: "4px",
-    flexShrink: 0,
-    borderRadius: "var(--z-shape-chip)",
-    background: "var(--z-bg-raised)",
-    color: "var(--z-fg-secondary)",
-    fontSize: "11px",
-    fontWeight: 600,
-    letterSpacing: "0.02em",
-    lineHeight: 1,
   },
 });
 

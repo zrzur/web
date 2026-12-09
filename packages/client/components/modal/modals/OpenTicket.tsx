@@ -90,7 +90,7 @@ export function OpenTicketModal(
         </Trans>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Open ticket</Trans>,
           isLoading: pending(),

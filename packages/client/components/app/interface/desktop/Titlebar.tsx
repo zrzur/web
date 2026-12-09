@@ -13,7 +13,8 @@ import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useClientLifecycle } from "@revolt/client";
-import { State, TransitionType } from "@revolt/client/Controller";
+import { State } from "@revolt/client/Controller";
+import { lazy } from "@revolt/common/lib/lazyPart";
 import { useLocation, useSmartParams } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
 import { Icon, IconName } from "@revolt/ui/icons/Icon";
@@ -50,6 +51,14 @@ const ownsFrame = (): boolean => {
  *
  * @param props.bare Window controls only, no location title (sign-in pages)
  */
+// loaded on first use: the bar is drawn before the rest of the app, and a
+// direct import of the team helpers from here leaves the page empty
+const GroupPicture = lazy(() =>
+  import("@revolt/ui/components/features/profiles/GroupPicture").then(
+    (module) => ({ default: module.GroupPicture }),
+  ),
+);
+
 export function Titlebar(props: { bare?: boolean }) {
   const [isMaximised, setIsMaximised] = createSignal(
     isNative ? window.desktopConfig.get().windowState.isMaximised : false,
@@ -107,7 +116,12 @@ export function Titlebar(props: { bare?: boolean }) {
 
   /** What the centre of the bar shows for the current route */
   const context = createMemo(
-    (): { name: string; image?: string; icon?: IconName } => {
+    (): {
+      name: string;
+      image?: string;
+      icon?: IconName;
+      group?: { id: string; type: string; name?: string; iconURL?: string };
+    } => {
       const c = client();
       const { serverId, channelId } = params();
       const server = serverId ? c?.servers.get(serverId) : undefined;
@@ -121,6 +135,8 @@ export function Titlebar(props: { bare?: boolean }) {
               // a direct message goes by the person's name, as in the sidebar
               name: conversationName(channel) ?? "",
               image: channel.animatedIconURL,
+              // a group (a team chat too) is drawn as in the sidebar
+              group: channel.type === "Group" ? channel : undefined,
             };
       }
 
@@ -128,8 +144,17 @@ export function Titlebar(props: { bare?: boolean }) {
         return { name: t`Friends`, icon: "users" };
       if (location.pathname.startsWith("/discover"))
         return { name: t`Discover`, icon: "compass" };
+      if (location.pathname.startsWith("/events"))
+        return { name: t`My events`, icon: "calendar" };
+      if (location.pathname.startsWith("/admin"))
+        return { name: t`Admin panel`, icon: "shield-check" };
+      if (location.pathname.startsWith("/designs/studio"))
+        return { name: t`Creator Studio`, icon: "upload-simple" };
       if (location.pathname.startsWith("/designs"))
         return { name: t`Designs`, icon: "palette" };
+      // the Teams pages said "Home" (owner test, 2026-12-08)
+      if (/^\/teams?(\/|$)/.test(location.pathname))
+        return { name: t`Teams`, icon: "users-three" };
       if (location.pathname.startsWith("/you"))
         return { name: t`You`, icon: "user-circle" };
       return { name: t`Home`, icon: "house" };
@@ -170,57 +195,40 @@ export function Titlebar(props: { bare?: boolean }) {
             fallback={
               <Context>
                 <Show
-                  when={context().image !== undefined || !context().icon}
-                  fallback={<Icon name={context().icon!} size={16} />}
+                  when={!context().group}
+                  fallback={
+                    <GroupPicture channel={context().group!} size={18} />
+                  }
                 >
-                  <Avatar
-                    size={18}
-                    src={context().image}
-                    fallback={context().name}
-                    shape="rounded-square"
-                  />
+                  <Show
+                    when={context().image !== undefined || !context().icon}
+                    fallback={<Icon name={context().icon!} size={16} />}
+                  >
+                    <Avatar
+                      size={18}
+                      src={context().image}
+                      fallback={context().name}
+                      shape="rounded-square"
+                    />
+                  </Show>
                 </Show>
                 <span>{context().name}</span>
               </Context>
             }
           >
-            <Match when={!online()}>
-              <Status>
-                {t`Device is offline`}
-                <a
-                  style={{ "-webkit-app-region": "no-drag" }}
-                  onClick={() =>
-                    lifecycle.transition({ type: TransitionType.Retry })
-                  }
-                >
-                  {t`Reconnect now`}
-                </a>
+            {/* the connection dropped: only that Zrzur is on its way back,
+                with a turning ring (owner, 2026-12-06). It retries by itself,
+                at once when the network returns, so there is nothing to press */}
+            <Match when={lifecycle.state() === State.Connecting && online()}>
+              <Status role="status">
+                <Turning aria-hidden="true" />
+                {t`Connecting…`}
               </Status>
             </Match>
-            <Match when={lifecycle.state() === State.Connecting}>
-              <Status>{t`Connecting…`}</Status>
-            </Match>
-            <Match when={lifecycle.state() === State.Reconnecting}>
-              <Status>{t`Reconnecting…`}</Status>
-            </Match>
-            <Match
-              when={
-                lifecycle.state() === State.Disconnected ||
-                lifecycle.state() === State.Offline
-              }
-            >
-              <Status>
-                {lifecycle.state() === State.Offline
-                  ? t`Device is offline`
-                  : t`Disconnected`}
-                <a
-                  style={{ "-webkit-app-region": "no-drag" }}
-                  onClick={() =>
-                    lifecycle.transition({ type: TransitionType.Retry })
-                  }
-                >
-                  {t`Reconnect now`}
-                </a>
+            <Match when={isDisconnected()}>
+              <Status role="status">
+                <Turning aria-hidden="true" />
+                {t`Zrzur is reconnecting…`}
               </Status>
             </Match>
           </Switch>
@@ -247,7 +255,7 @@ export function Titlebar(props: { bare?: boolean }) {
             <Icon name="minus" size={16} />
           </Action>
           <Action
-            aria-label={isMaximised() ? "Restore" : "Maximise"}
+            aria-label={isMaximised() ? t`Restore down` : t`Maximise`}
             style={{ "-webkit-app-region": "no-drag" }}
             onClick={maximise}
           >
@@ -378,6 +386,23 @@ const Context = styled("div", {
       overflow: "hidden",
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
+    },
+  },
+});
+
+/** A small ring that turns while Zrzur reconnects */
+const Turning = styled("span", {
+  base: {
+    flexShrink: 0,
+    width: "12px",
+    height: "12px",
+    borderRadius: "50%",
+    border:
+      "2px solid color-mix(in srgb, var(--z-fg-primary) 22%, transparent)",
+    borderTopColor: "var(--z-fg-primary)",
+    animation: "zSpin 0.9s linear infinite",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "zSpin 2.4s linear infinite",
     },
   },
 });

@@ -6,6 +6,7 @@ import {
   createEffect,
   createSignal,
   on,
+  onCleanup,
 } from "solid-js";
 
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
@@ -35,7 +36,13 @@ import { EventAnswer, SeatBar, seatState } from "./EventAnswer";
 import { JoinButton, eventPath } from "./EventCard";
 import { EventCover } from "./eventCovers";
 import { eventLink, eventPhase, eventWhen, startsIn } from "./eventFormat";
-import { eventIcs, icsFileName, linkBase, shareLink } from "./eventLinks";
+import {
+  eventAppOrigin,
+  eventIcs,
+  icsFileName,
+  linkBase,
+  shareLink,
+} from "./eventLinks";
 import { EventShare } from "./EventShare";
 import { EventStats } from "./EventStats";
 
@@ -66,6 +73,9 @@ export function EventDetail(props: Props) {
   const [error, setError] = createSignal<unknown>();
   const [busy, setBusy] = createSignal(false);
   const [copied, setCopied] = createSignal<"yes" | "failed">();
+  // one "Copied" at a time; a second press starts its own few seconds
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(copiedTimer));
   const [confirm, setConfirm] = createSignal<
     "cancel" | "series" | "delete" | "delete-series"
   >();
@@ -154,7 +164,7 @@ export function EventDetail(props: Props) {
   /** The link that opens this event: its share link when it has one */
   function linkOfEvent() {
     // the app address of this Zrzur, not the page the app happens to run on
-    const origin = client().configuration?.app || location.origin;
+    const origin = eventAppOrigin(client().configuration?.app, location.origin);
     return props.event.link
       ? shareLink(linkBase(origin), props.event.link)
       : eventLink(origin.replace(/\/$/, ""), props.server.id, props.event._id);
@@ -175,11 +185,29 @@ export function EventDetail(props: Props) {
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 
-  function share() {
+  async function share() {
+    // an organiser shares the short link (zrzur.cc/e/…): the event gets
+    // one the first time it is shared; anyone else, or if that fails, the
+    // app's address of the event, which the chat shows as the event's card
+    if (!props.event.link && organiser() && props.event.status !== "Draft") {
+      try {
+        await client().serverEvents.setLink(
+          props.server.id,
+          props.event._id,
+          {},
+        );
+      } catch {
+        /* the long address still works */
+      }
+    }
     const url = linkOfEvent();
     const done = (state: "yes" | "failed") => {
       setCopied(state);
-      setTimeout(() => setCopied(undefined), state === "yes" ? 2000 : 6000);
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(
+        () => setCopied(undefined),
+        state === "yes" ? 2000 : 6000,
+      );
     };
     if (!navigator.clipboard) return done("failed");
     navigator.clipboard.writeText(url).then(
@@ -201,7 +229,7 @@ export function EventDetail(props: Props) {
       data-event={props.event._id}
       data-phase={phase()}
     >
-      <Main>
+      <Top>
         <Show when={props.event.cover}>
           <CoverBox>
             <EventCover event={props.event} />
@@ -238,9 +266,11 @@ export function EventDetail(props: Props) {
             </div>
           </Show>
         </Heading>
+      </Top>
 
+      <Main>
         <div data-testid="event-ticket">
-          <SettingsSection>
+          <SettingsSection title={<Trans>When and where</Trans>}>
             <SettingsRow
               icon={<Icon name="calendar" size={20} />}
               title={<time datetime={props.event.starts_at}>{when()}</time>}
@@ -379,7 +409,7 @@ export function EventDetail(props: Props) {
                 ) : undefined
               }
               navigational
-              onClick={share}
+              onClick={() => void share()}
             />
             <Show when={upcoming()}>
               <SettingsRow
@@ -857,7 +887,11 @@ function People(props: {
     return list;
   };
 
+  // only the newest request fills the list: an older answer (another
+  // filter, another event) that comes late is dropped
+  let request = 0;
   async function load(more = false) {
+    const mine = ++request;
     setLoading(true);
     setError(undefined);
     try {
@@ -871,7 +905,12 @@ function People(props: {
           reason: reason().trim() || undefined,
         },
       );
+      if (mine !== request) return;
       setNeedsReason(false);
+      // the answer carries each person: keep them, so their own picture
+      // shows at once instead of their initials
+      for (const attendee of page.attendees)
+        client().users.getOrCreate(attendee.user._id, attendee.user as never);
       const list = more ? [...people(), ...page.attendees] : page.attendees;
       // the waiting list reads in the order people joined it
       setPeople(
@@ -883,6 +922,7 @@ function People(props: {
       );
       setNext(page.next ?? undefined);
     } catch (failure) {
+      if (mine !== request) return;
       if (errorType(failure) === "ServerEventReasonRequired") {
         setNeedsReason(true);
         setPeople([]);
@@ -890,7 +930,7 @@ function People(props: {
         setError(failure);
       }
     } finally {
-      setLoading(false);
+      if (mine === request) setLoading(false);
     }
   }
 
@@ -940,16 +980,17 @@ function People(props: {
         <Answers role="tablist" aria-label={t`Answers`}>
           <For each={filters()}>
             {(entry) => (
-              <Button
-                size="sm"
-                variant={filter() === entry.value ? "filled" : "tonal"}
+              <AnswerTab
+                type="button"
                 role="tab"
                 aria-selected={filter() === entry.value}
-                onPress={() => setFilter(entry.value)}
+                data-active={filter() === entry.value || undefined}
+                onClick={() => setFilter(entry.value)}
                 data-testid={`event-people-${entry.value}`}
               >
-                {entry.label} ({entry.count})
-              </Button>
+                <span>{entry.label}</span>
+                <b>{entry.count}</b>
+              </AnswerTab>
             )}
           </For>
         </Answers>
@@ -1034,72 +1075,72 @@ function People(props: {
         </Show>
       </SettingsFormPanel>
 
-      <For each={people()}>
-        {(attendee, index) => (
-          <SettingsRow
-            icon={
-              <Avatar
-                size={28}
-                src={client().users.get(attendee.user._id)?.avatarURL}
-                fallback={name(attendee)}
-              />
-            }
-            title={name(attendee)}
-            description={
-              filter() === "Waiting" ? (
-                <Trans>Number {index() + 1} in line</Trans>
-              ) : undefined
-            }
-            control={
-              props.organiser
-                ? () => (
-                    <RowActions>
-                      <Show when={filter() === "Waiting"}>
-                        <Button
-                          size="sm"
-                          variant="tonal"
-                          aria-label={t`Give ${name(attendee)} a seat`}
-                          isDisabled={acting() === attendee.user._id}
-                          onPress={() =>
-                            void change(attendee, () =>
-                              client().serverEvents.seatAttendee(
-                                props.server.id,
-                                props.event._id,
-                                attendee.user._id,
-                              ),
-                            )
-                          }
-                          data-testid="event-person-seat"
-                        >
-                          <Icon name="check" size={16} />
-                        </Button>
-                      </Show>
-                      <Button
-                        size="sm"
-                        variant="text"
-                        aria-label={t`Remove ${name(attendee)}`}
-                        isDisabled={acting() === attendee.user._id}
-                        onPress={() =>
+      <Show when={people().length}>
+        <PersonList>
+          <For each={people()}>
+            {(attendee, index) => (
+              <Person data-testid="event-person">
+                <Avatar
+                  size={36}
+                  src={client().users.get(attendee.user._id)?.avatarURL}
+                  fallback={name(attendee)}
+                />
+                <PersonText>
+                  <strong dir="auto">{name(attendee)}</strong>
+                  <Show when={filter() === "Waiting"}>
+                    <small>
+                      <Trans>Number {index() + 1} in line</Trans>
+                    </small>
+                  </Show>
+                </PersonText>
+                <Show when={props.organiser}>
+                  <RowActions>
+                    <Show when={filter() === "Waiting"}>
+                      <RoundAction
+                        type="button"
+                        title={t`Give ${name(attendee)} a seat`}
+                        aria-label={t`Give ${name(attendee)} a seat`}
+                        disabled={acting() === attendee.user._id}
+                        onClick={() =>
                           void change(attendee, () =>
-                            client().serverEvents.removeAttendee(
+                            client().serverEvents.seatAttendee(
                               props.server.id,
                               props.event._id,
                               attendee.user._id,
                             ),
                           )
                         }
-                        data-testid="event-person-remove"
+                        data-testid="event-person-seat"
                       >
-                        <Icon name="x" size={16} />
-                      </Button>
-                    </RowActions>
-                  )
-                : undefined
-            }
-            data-testid="event-person"
-          />
-        )}
-      </For>
+                        <Icon name="ticket" size={16} />
+                      </RoundAction>
+                    </Show>
+                    <RoundAction
+                      type="button"
+                      data-tone="danger"
+                      title={t`Remove ${name(attendee)}`}
+                      aria-label={t`Remove ${name(attendee)}`}
+                      disabled={acting() === attendee.user._id}
+                      onClick={() =>
+                        void change(attendee, () =>
+                          client().serverEvents.removeAttendee(
+                            props.server.id,
+                            props.event._id,
+                            attendee.user._id,
+                          ),
+                        )
+                      }
+                      data-testid="event-person-remove"
+                    >
+                      <Icon name="user-minus" size={16} />
+                    </RoundAction>
+                  </RowActions>
+                </Show>
+              </Person>
+            )}
+          </For>
+        </PersonList>
+      </Show>
       <Show when={next()}>
         <SettingsRow
           icon={<Icon name="caret-down" size={20} />}
@@ -1128,6 +1169,17 @@ const Layout = styled("div", {
     gap: "24px",
     alignItems: "start",
     "@media (max-width: 900px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+  },
+});
+
+/** The picture, state and name above both columns, so their boxes line up */
+const Top = styled("div", {
+  base: {
+    gridColumn: "1 / -1",
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
+    minWidth: 0,
   },
 });
 
@@ -1235,19 +1287,156 @@ const Confirm = styled("div", {
   },
 });
 
+/** The answers as one row of tabs: the word, and the count beside it */
 const Answers = styled("div", {
   base: {
+    display: "grid",
+    gridAutoFlow: "column",
+    gridAutoColumns: "minmax(0, 1fr)",
+    gap: "4px",
+    padding: "4px",
+    borderRadius: "var(--z-shape-control, 12px)",
+    background: "var(--z-field-bg)",
+  },
+});
+
+const AnswerTab = styled("button", {
+  base: {
+    all: "unset",
+    position: "relative",
+    boxSizing: "border-box",
     display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "6px",
+    minWidth: 0,
+    minHeight: "32px",
+    paddingInline: "8px",
+    borderRadius: "calc(var(--z-shape-control, 12px) - 4px)",
+    cursor: "pointer",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-fg-secondary)",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    "& span": {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    "& b": {
+      flex: "none",
+      minWidth: "18px",
+      paddingInline: "5px",
+      borderRadius: "999px",
+      background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+      fontSize: "11px",
+      lineHeight: "18px",
+      textAlign: "center",
+      fontVariantNumeric: "tabular-nums",
+    },
+    _hover: { color: "var(--z-fg-primary)" },
+    "&[data-active]": {
+      background: "var(--z-accent)",
+      color: "var(--z-accent-on, #fff)",
+      "& b": { background: "rgb(255 255 255 / 0.22)" },
+    },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "2px",
+    },
+    _phone: { minHeight: "40px" },
+  },
+});
+
+/** The people of the chosen answer: one line each */
+const PersonList = styled("ul", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "4px",
+    margin: 0,
+    padding: "8px",
+    listStyle: "none",
+    borderRadius: "var(--z-shape-card, 14px)",
+    background: "var(--z-card-bg, var(--z-box-bg))",
+    border: "var(--z-box-border)",
+  },
+});
+
+const Person = styled("li", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    minHeight: "52px",
+    paddingInline: "10px 8px",
+    borderRadius: "10px",
+    _hover: {
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    },
+  },
+});
+
+const PersonText = styled("div", {
+  base: {
+    flex: "1 1 auto",
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    "& strong": {
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "14px",
+      fontWeight: 600,
+    },
+    "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
   },
 });
 
 const RowActions = styled("div", {
   base: {
+    flex: "none",
     display: "flex",
     gap: "4px",
-    justifyContent: "flex-end",
+  },
+});
+
+/** A small round action at the end of a person's line */
+const RoundAction = styled("button", {
+  base: {
+    all: "unset",
+    position: "relative",
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: "50%",
+    cursor: "pointer",
+    color: "var(--z-fg-secondary)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+    "--z-icon-color": "currentColor",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
+    },
+    "&[data-tone=danger]": {
+      _hover: {
+        color: "var(--z-danger)",
+        background: "color-mix(in srgb, var(--z-danger) 14%, transparent)",
+      },
+    },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-focus, var(--z-accent))",
+      outlineOffset: "2px",
+    },
+    "&:disabled": { opacity: 0.5, cursor: "default" },
+    _phone: { width: "40px", height: "40px" },
   },
 });
 

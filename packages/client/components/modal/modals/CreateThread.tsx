@@ -5,9 +5,11 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { validTagEmoji } from "@revolt/app/interface/settings/channel/tagEmoji";
+import { showThread } from "@revolt/client/threadPanel";
+import { useDevice } from "@revolt/common";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { Emoji } from "@revolt/markdown/emoji";
-import { useNavigate } from "@revolt/routing";
+import { useNavigate, useSmartParams } from "@revolt/routing";
 import { Dialog, DialogProps, Form2 } from "@revolt/ui";
 
 import { Modals } from "../types";
@@ -22,6 +24,8 @@ export function CreateThreadModal(
 ) {
   const { t } = useLingui();
   const navigate = useNavigate();
+  const params = useSmartParams();
+  const { layout } = useDevice();
   // shown in this dialog, under the fields, so nothing typed is lost
   const [error, setError] = createSignal<unknown>();
 
@@ -56,7 +60,19 @@ export function CreateThreadModal(
         tags: forum ? group.controls.tags.value : undefined,
       });
       props.onClose();
-      navigate(`/server/${thread.serverId}/channel/${thread.id}`);
+      // a thread opens beside its channel on desktop; a forum post is a page
+      showThread(
+        {
+          id: thread.id,
+          parentId: props.channel.id,
+          serverId: thread.serverId,
+        },
+        {
+          desktop: layout() === "desktop" && !forum,
+          channelId: params().channelId,
+        },
+        navigate,
+      );
     } catch (error) {
       setError(error);
     }

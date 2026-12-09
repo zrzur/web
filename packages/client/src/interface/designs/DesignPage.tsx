@@ -35,6 +35,7 @@ import { useClient, useClientLifecycle } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
+import { ReportButton } from "@revolt/ui/components/design/ReportButton";
 import {
   type UserStyle,
   userStyleOf,
@@ -554,14 +555,10 @@ export function DesignPage(props: {
                       item().community && !mine(item()) && !unpublished(item())
                     }
                   >
-                    <Ghost
-                      type="button"
+                    <ReportButton
                       data-design-report
                       onClick={() => report(item())}
-                    >
-                      <Icon name="flag" size={18} />
-                      <Trans>Report</Trans>
-                    </Ghost>
+                    />
                   </Show>
                   <Show when={mayErase() && item().community}>
                     {(found) => (

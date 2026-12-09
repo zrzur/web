@@ -98,7 +98,7 @@ const Group = styled("div", {
     border: "1px solid var(--z-border-strong)",
 
     "&[aria-disabled='true']": {
-      opacity: 0.5,
+      opacity: "var(--z-disabled-opacity, 0.5)",
     },
   },
 });

@@ -122,7 +122,7 @@ vi.mock("@revolt/ui", () => {
     ),
     FloatingSelect: (props: any) => <div>{props.children}</div>,
     MenuItem: (props: any) => <span>{props.children}</span>,
-    Segmented: (props: any) => (
+    ChoiceCards: (props: any) => (
       <For each={props.options}>
         {(option: any) => (
           <button type="button" onClick={() => props.onChange(option.value)}>
@@ -154,7 +154,8 @@ vi.mock("@revolt/ui", () => {
   };
 });
 
-const { ServerEventEditorModal } = await import("./ServerEventEditor");
+const { ServerEventEditorModal, eventTimeProblem, locationIsSafe } =
+  await import("./ServerEventEditor");
 
 const server: any = {
   id: "server",
@@ -171,6 +172,8 @@ const server: any = {
   channels: [
     { id: "voice", name: "Voice", isVoice: true, havePermission: () => true },
   ],
+  orderedRoles: [],
+  havePermission: () => true,
 };
 
 let dispose: (() => void) | undefined;
@@ -359,5 +362,96 @@ describe("ServerEventEditor", () => {
     await flush(50);
     expect(fake.uploadFile).toHaveBeenCalledWith("banners", picture, "");
     expect(create.mock.calls[0][1].cover).toBe("cover-id");
+  });
+  const hour = 60 * 60_000;
+  const draft = (changes: Record<string, unknown> = {}): any => ({
+    _id: "e1",
+    server: "server",
+    creator: "owner",
+    title: "Old",
+    starts_at: new Date(Date.now() + 5 * hour).toISOString(),
+    ends_at: new Date(Date.now() + 6 * hour).toISOString(),
+    place: { type: "Voice", channel: "voice" },
+    status: "Draft",
+    visibility: "Place",
+    co_organisers: ["sara"],
+    reminders: [],
+    ...changes,
+  });
+  const open = (props: Record<string, unknown>) => {
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <ServerEventEditorModal
+            type="server_event"
+            server={server}
+            show
+            onClose={() => undefined}
+            {...props}
+          />
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+  };
+  const pressButton = (text: string) =>
+    [...document.querySelectorAll("button")]
+      .find((button) => button.textContent === text)!
+      .click();
+  const problemText = () =>
+    document.querySelector("[data-testid=server-event-problem]")?.textContent;
+
+  it("asks for a title when only spaces were typed", async () => {
+    open({});
+    const title = document.querySelector<HTMLInputElement>(
+      "input[aria-label=Title]",
+    )!;
+    title.value = "   ";
+    title.dispatchEvent(new InputEvent("input", { bubbles: true }));
+    pressButton("Publish");
+    await flush(50);
+    expect(create).not.toHaveBeenCalled();
+    expect(problemText()).toContain("Write a title.");
+  });
+
+  it("a helper saves without the helpers list, which only managers change", async () => {
+    fake.serverEvents.edit.mockReset();
+    fake.serverEvents.edit.mockResolvedValue({});
+    open({
+      server: { ...server, havePermission: () => false },
+      event: draft(),
+    });
+    expect(document.body.textContent).not.toContain("Helpers");
+    pressButton("Save");
+    await flush(50);
+    expect(fake.serverEvents.edit).toHaveBeenCalledTimes(1);
+    expect(fake.serverEvents.edit.mock.calls[0][2]).not.toHaveProperty(
+      "co_organisers",
+    );
+  });
+
+  it("an event whose channel is gone asks where, instead of moving it", async () => {
+    fake.serverEvents.edit.mockReset();
+    open({ event: draft({ place: { type: "Voice", channel: "gone" } }) });
+    pressButton("Save");
+    await flush(50);
+    expect(fake.serverEvents.edit).not.toHaveBeenCalled();
+    expect(problemText()).toContain("Choose where it takes place.");
+  });
+
+  it("checks the times and the address as the server does", () => {
+    const now = new Date("2026-12-06T12:00:00Z");
+    const later = (hours: number) => new Date(now.getTime() + hours * hour);
+    expect(eventTimeProblem(later(1), later(2), now, true)).toBeUndefined();
+    expect(eventTimeProblem(later(24 * 400), undefined, now, true)).toBe(
+      "start-far",
+    );
+    // an unchanged start of a running event is not checked again
+    expect(eventTimeProblem(later(-2), later(-1), now, false)).toBe("end-past");
+    expect(locationIsSafe("Room 5: second floor")).toBe(true);
+    expect(locationIsSafe("https://example.com")).toBe(true);
+    expect(locationIsSafe("javascript:alert(1)")).toBe(false);
+    expect(locationIsSafe("mailto:someone")).toBe(false);
+    expect(locationIsSafe("Park")).toBe(true);
   });
 });

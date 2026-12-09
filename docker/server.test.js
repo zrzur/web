@@ -8,6 +8,18 @@ const { mkdtempSync, writeFileSync } = require("node:fs");
 const { createServer } = require("node:net");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
+const http = require("node:http");
+
+function rawGet(port, path) {
+  return new Promise((done, fail) => {
+    http
+      .get({ host: "127.0.0.1", port, path }, (res) => {
+        res.resume();
+        res.on("end", () => done(res));
+      })
+      .on("error", fail);
+  });
+}
 
 function freePort() {
   return new Promise((done, fail) => {
@@ -59,6 +71,41 @@ test("build.json is served to any origin; other files are not", async () => {
     const other = await fetch(`http://127.0.0.1:${port}/manifest.json`);
     assert.equal(other.status, 200);
     assert.equal(other.headers.get("access-control-allow-origin"), null);
+  } finally {
+    server.kill();
+  }
+});
+
+test("an encoded slash dot-dot path does not borrow a long cache from /assets/", async () => {
+  const root = mkdtempSync(join(tmpdir(), "zrzur-web-"));
+  writeFileSync(join(root, "index.html"), "<!doctype html><title>x</title>");
+  const port = await freePort();
+  const server = spawn(process.execPath, [join(__dirname, "server.js"), root], {
+    env: {
+      ...process.env,
+      PORT: String(port),
+      HOST: "127.0.0.1",
+      VITE_API_URL: "http://127.0.0.1:9/",
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  try {
+    await new Promise((done, fail) => {
+      server.stdout.on(
+        "data",
+        (chunk) => String(chunk).includes("Serving") && done(),
+      );
+      server.once("exit", (code) => fail(new Error(`server exited ${code}`)));
+    });
+    for (const p of [
+      "/assets/..%2findex.html",
+      "/assets/0123456789ab/..%2f..%2findex.html",
+    ]) {
+      // a raw request: fetch() would tidy the dots away before sending
+      const res = await rawGet(port, p);
+      assert.equal(res.statusCode, 200, p);
+      assert.equal(res.headers["cache-control"], "no-cache", p);
+    }
   } finally {
     server.kill();
   }

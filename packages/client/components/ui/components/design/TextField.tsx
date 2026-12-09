@@ -19,6 +19,8 @@ type Props = JSX.HTMLAttributes<HTMLInputElement> & {
   required?: boolean;
   name?: string;
   label?: string;
+  /** Something small on the label's row, at its far end (a "Forgot password?" link) */
+  labelAside?: JSX.Element;
   autosize?: boolean;
   disabled?: boolean;
   rows?: number;
@@ -99,6 +101,7 @@ export function TextField(rawProps: Props) {
   const props = mergeProps({ variant: "outlined" as const }, rawProps);
   const [local, rest] = splitProps(props, [
     "label",
+    "labelAside",
     "helper",
     "error",
     "helper-on-focus",
@@ -148,6 +151,7 @@ export function TextField(rawProps: Props) {
       <Show when={local.label || (local.counter && rest.maxlength)}>
         <LabelRow>
           <Label for={fieldId()}>{local.label}</Label>
+          {local.labelAside}
           <Show when={local.counter && rest.maxlength}>
             <Counter
               aria-hidden="true"
@@ -158,7 +162,13 @@ export function TextField(rawProps: Props) {
           </Show>
         </LabelRow>
       </Show>
-      <ControlWrap data-invalid={!!local.error} data-disabled={!!rest.disabled}>
+      <ControlWrap
+        data-invalid={!!local.error}
+        data-disabled={!!rest.disabled}
+        // a prefix is the start of an address (zrzur.cc/…), which reads
+        // left to right in every language
+        dir={local.prefix ? "ltr" : undefined}
+      >
         <Show when={local.prefix}>
           <Affix>{local.prefix}</Affix>
         </Show>
@@ -272,7 +282,7 @@ const ControlWrap = styled("div", {
     gap: "10px",
     minHeight: "44px",
     padding: "0 14px",
-    borderRadius: "calc(var(--z-radius, 10px))",
+    borderRadius: "var(--z-shape-field, var(--z-radius, 10px))",
     background: "var(--z-field-bg)",
     // the theme can strengthen the edge (library themes reach 3:1)
     border:
@@ -310,7 +320,7 @@ const ControlWrap = styled("div", {
       boxShadow: "0 0 0 1px var(--z-danger)",
     },
     "&[data-disabled='true']": {
-      opacity: 0.55,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       boxShadow: "none",
     },
   },

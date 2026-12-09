@@ -1,7 +1,5 @@
 import { createEffect, createMemo } from "solid-js";
 
-import { useClientLifecycle } from "@revolt/client";
-import { State } from "@revolt/client/Controller";
 import { useState } from "@revolt/state";
 
 import {
@@ -30,16 +28,6 @@ const ACCESSIBILITY_STYLE = "zrzur-theme-accessibility";
  */
 export function LoadTheme() {
   const state = useState();
-  const { lifecycle } = useClientLifecycle();
-
-  const bannerShown = createMemo(() =>
-    [
-      State.Connecting,
-      State.Disconnected,
-      State.Reconnecting,
-      State.Offline,
-    ].includes(lifecycle.state()),
-  );
 
   const getCssProps = createMemo(() => {
     const activeTheme = state.theme.activeTheme;
@@ -72,6 +60,15 @@ export function LoadTheme() {
       document.body.style.setProperty(key, value);
   });
 
+  // Reduce motion chosen in the app (not only in the system): the same
+  // instant finish for every CSS animation and transition (zrzur-controls.css)
+  createEffect(() => {
+    document.documentElement.toggleAttribute(
+      "data-reduce-motion",
+      state.motion.reduced,
+    );
+  });
+
   // the reading aids of a theme such as High Contrast
   createEffect(() => {
     const css = themeAccessibilityCss(state.theme.activeTheme);
@@ -88,7 +85,8 @@ export function LoadTheme() {
   // PWA theme colour: the frame colour of the active theme, the one around
   // #root in the status bar strip (see pwaThemeColour)
   createEffect(() => {
-    const color = pwaThemeColour(getCssProps(), bannerShown());
+    const color = // a dropped connection no longer colours anything (owner, 2026-12-06)
+      pwaThemeColour(getCssProps(), false);
 
     for (const meta of document.head.querySelectorAll("meta[name=theme-color]"))
       (meta as HTMLMetaElement).content = color;

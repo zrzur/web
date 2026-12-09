@@ -67,7 +67,7 @@ const Root = styled("label", {
     position: "relative",
     color: "var(--z-fg-primary)",
     "&:has(input:focus-visible)": {
-      outline: "2px solid var(--z-accent)",
+      outline: "2px solid var(--z-focus)",
       outlineOffset: "4px",
       borderRadius: "4px",
     },
@@ -77,7 +77,7 @@ const Root = styled("label", {
     },
 
     "&[data-disabled='true']": {
-      opacity: 0.45,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
   },
@@ -106,8 +106,8 @@ export const CheckboxTrack = styled("span", {
     borderRadius: "999px",
     flexShrink: 0,
     border:
-      "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    background: "var(--z-field-bg, var(--z-bg-input, #2A2C3C))",
+      "1px solid var(--z-field-border-hover, color-mix(in srgb, var(--z-fg-primary) 12%, transparent))",
+    background: "var(--z-field-bg, var(--z-bg-input, #0D0E17))",
     boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
     transition:
       "background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease",

@@ -1,4 +1,13 @@
-import { Index, Show, createEffect, createSignal, on } from "solid-js";
+import {
+  For,
+  Index,
+  Show,
+  createEffect,
+  createMemo,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { User, UserProfile } from "@zrzur/sdk/solid";
@@ -27,13 +36,14 @@ import {
   siteAddress,
 } from "@revolt/ui/components/features/profiles/sections";
 import {
-  Draggable,
-  createDragHandle,
-} from "@revolt/ui/components/utils/Draggable";
+  createSortList,
+  sortListStyles,
+} from "@revolt/ui/components/utils/sortList";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Which sections show on your profile and in what order. Drag a row, use its
+ * Which sections show on your profile and in what order. Move a row by hand
+ * (the shared sort list, as roles and the channel list), use its
  * buttons, or press Alt with the up or down arrow. What you hide is not sent
  * to anyone.
  */
@@ -49,6 +59,14 @@ export function ProfileSectionsEditor(props: {
   const offered = (row: SectionRow) =>
     !!props.profile?.creator || !CREATOR_SECTIONS.includes(row.id);
   const listed = () => rows().filter(offered);
+  const listedIds = createMemo(
+    () => listed().map((row) => row.id as string),
+    undefined,
+    {
+      equals: (a, b) =>
+        a.length === b.length && a.every((id, i) => id === b[i]),
+    },
+  );
   const box = useBoxSave(
     () =>
       props.user.edit({
@@ -83,6 +101,19 @@ export function ProfileSectionsEditor(props: {
     setAnnounce(t`${label(next[index + by].id)}: position ${index + by + 1}`);
   }
 
+  // the hand moves rows like the channel list; the moved place is kept
+  const sort = createSortList({
+    onMove: (from, to) => {
+      const list = listed();
+      const next = [...list];
+      const [row] = next.splice(from, 1);
+      next.splice(to, 0, row);
+      change(next);
+      setAnnounce(t`${label(row.id)}: position ${to + 1}`);
+    },
+  });
+  onCleanup(() => sort.dispose());
+
   function reset() {
     setRows(
       sectionRows(props.profile?.sections, props.profile?.hiddenSections),
@@ -98,25 +129,22 @@ export function ProfileSectionsEditor(props: {
         description={<Trans>Hidden sections are not sent to anyone.</Trans>}
       >
         <SettingsFormPanel>
-          <div>
-            <Draggable
-              dragHandles
-              items={listed()}
-              onChange={(ids) => {
-                const byId = new Map(
-                  rows().map((row) => [row.id as string, row]),
-                );
-                change(ids.map((id) => byId.get(id)!));
-              }}
-            >
-              {(entry) => {
-                const index = () =>
-                  listed().findIndex((r) => r.id === entry.item.id);
+          <SectionList
+            ref={(el) => onCleanup(sort.listen(el))}
+            class={sortListStyles}
+            data-testid="section-order"
+          >
+            <For each={listedIds()}>
+              {(id, index) => {
+                // by id: a change makes new row objects, and a row must
+                // outlive them (a move may be under way)
+                const item = () => listed().find((row) => row.id === id)!;
                 return (
                   <Row
-                    data-testid={`section-row-${entry.item.id}`}
+                    data-sort-item
+                    data-testid={`section-row-${id}`}
                     tabIndex={0}
-                    aria-label={label(entry.item.id)}
+                    aria-label={label(id)}
                     onKeyDown={(e) => {
                       if (!e.altKey) return;
                       if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -126,33 +154,27 @@ export function ProfileSectionsEditor(props: {
                       }
                     }}
                   >
-                    <Handle
-                      {...createDragHandle(
-                        entry.dragDisabled,
-                        entry.setDragDisabled,
-                      )}
-                      aria-label={t`Drag to reorder ${label(entry.item.id)}`}
-                    >
+                    <Grip aria-hidden="true">
                       <Icon name="dots-six-vertical" size={16} />
-                    </Handle>
+                    </Grip>
                     <Checkbox
-                      checked={entry.item.shown}
+                      checked={item().shown}
                       onChange={(e) =>
                         change(
                           listed().map((row) =>
-                            row.id === entry.item.id
+                            row.id === id
                               ? { ...row, shown: e.currentTarget.checked }
                               : row,
                           ),
                         )
                       }
                     >
-                      {label(entry.item.id)}
+                      {label(id)}
                     </Checkbox>
                     <Moves>
                       <MoveButton
                         type="button"
-                        aria-label={t`Move ${label(entry.item.id)} up`}
+                        aria-label={t`Move ${label(id)} up`}
                         disabled={index() === 0}
                         onClick={() => move(index(), -1)}
                       >
@@ -160,7 +182,7 @@ export function ProfileSectionsEditor(props: {
                       </MoveButton>
                       <MoveButton
                         type="button"
-                        aria-label={t`Move ${label(entry.item.id)} down`}
+                        aria-label={t`Move ${label(id)} down`}
                         disabled={index() === listed().length - 1}
                         onClick={() => move(index(), 1)}
                       >
@@ -170,8 +192,8 @@ export function ProfileSectionsEditor(props: {
                   </Row>
                 );
               }}
-            </Draggable>
-          </div>
+            </For>
+          </SectionList>
           <Announce aria-live="polite">{announce()}</Announce>
         </SettingsFormPanel>
       </SettingsSection>
@@ -346,6 +368,10 @@ export function ProfileLinksEditor(props: {
   );
 }
 
+const SectionList = styled("div", {
+  base: { display: "flex", flexDirection: "column", gap: "8px" },
+});
+
 const Row = styled("div", {
   base: {
     display: "flex",
@@ -355,7 +381,7 @@ const Row = styled("div", {
     paddingInline: "8px",
     borderRadius: "var(--z-radius, 10px)",
     background: "var(--z-bg-input)",
-    marginBottom: "8px",
+    cursor: "grab",
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "1px",
@@ -365,23 +391,15 @@ const Row = styled("div", {
   },
 });
 
-const Handle = styled("button", {
+const Grip = styled("span", {
   base: {
     display: "grid",
     placeItems: "center",
     width: "24px",
     height: "24px",
-    padding: 0,
-    border: "none",
-    background: "none",
+    flex: "none",
     color: "var(--z-icon-muted)",
-    cursor: "grab",
     "--z-icon-color": "currentColor",
-    _focusVisible: {
-      outline: "2px solid var(--z-focus)",
-      borderRadius: "6px",
-    },
-    "@media (max-width: 600px)": { width: "44px", height: "44px" },
   },
 });
 

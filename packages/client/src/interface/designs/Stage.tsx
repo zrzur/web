@@ -477,16 +477,23 @@ const Find = styled("label", {
     paddingInline: "12px",
     boxSizing: "border-box",
     borderRadius: "var(--z-shape-field, 10px)",
-    // sits on the sky: a veil of the text colour, so the page shows through
+    // sits on the sky: a solid field of the page's colour with a touch of
+    // the text colour, so the birds pass behind it, not through the words
+    position: "relative",
+    zIndex: 1,
     border:
       "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    // see-through as before, so the birds still show behind it, only a
+    // little darker (owner, 2026-12-06: "the old one was nicer, darken it")
+    background:
+      "color-mix(in srgb, var(--z-designs-page, var(--z-bg-frame)) 45%, transparent)",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
     transition: "border-color 120ms cubic-bezier(0.2, 0, 0, 1)",
     _hover: {
       borderColor: "color-mix(in srgb, var(--z-fg-primary) 20%, transparent)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-designs-page, var(--z-bg-frame)) 60%, transparent)",
     },
     _focusWithin: {
       borderColor: "var(--z-focus)",

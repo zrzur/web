@@ -33,6 +33,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { AvatarDecoration } from "@revolt/ui/components/features/profiles/AvatarDecoration";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import {
   NAME_FONTS,
   nameStyle,
@@ -96,9 +97,10 @@ export function UserProfileEditor(props: Props) {
   const editGroup = createFormGroup({
     displayName: createFormControl(props.user.displayName),
     // username: createFormControl(props.user.username),
-    avatar: createFormControl<string | File[] | null>(
-      props.user.animatedAvatarURL,
-    ),
+    // only a picture of their own: without one the field offers an upload,
+    // not "remove" for the server's stand-in (which is the old pre-Zrzur
+    // picture; the app shows the pack's face instead)
+    avatar: createFormControl<string | File[] | null>(ownAvatar(props.user)),
     pronouns: createFormControl<string>(props.user.pronouns),
     banner: createFormControl<string | File[] | null>(null),
     bio: createFormControl(""),
@@ -143,7 +145,7 @@ export function UserProfileEditor(props: Props) {
 
   function onReset() {
     editGroup.controls.displayName.setValue(props.user.displayName);
-    editGroup.controls.avatar.setValue(props.user.animatedAvatarURL);
+    editGroup.controls.avatar.setValue(ownAvatar(props.user));
     editGroup.controls.pronouns.setValue(props.user.pronouns || "");
     editGroup.controls.style.setValue({ ...userStyleOf(props.user) });
 
@@ -309,7 +311,10 @@ export function UserProfileEditor(props: Props) {
     return url;
   }
 
-  const avatarUrl = previewUrl(() => editGroup.controls.avatar.value);
+  const chosenAvatar = previewUrl(() => editGroup.controls.avatar.value);
+  // the previews show what others will see: the picture, or the default face
+  const avatarUrl = () =>
+    chosenAvatar() ?? withDefaultAvatar(props.user.defaultAvatarURL);
   const style = () => editGroup.controls.style.value;
   function setStyle(patch: Partial<UserStyle>) {
     editGroup.controls.style.setValue({ ...style(), ...patch });
@@ -368,6 +373,79 @@ export function UserProfileEditor(props: Props) {
     instance.limits().file_upload_size_limits["avatars"];
   const bannerLimit = () =>
     instance.limits().file_upload_size_limits["backgrounds"];
+  const avatarCrop = cropProcess({
+    ratio: 1,
+    ratioLabel: t`Square`,
+    openModal,
+    allowModeToggle: false,
+    dialogTitle: t`Crop avatar`,
+    circularMask: true,
+  });
+  const bannerCrop = cropProcess({
+    ratio: 680 / 240,
+    ratioLabel: t`Banner`,
+    openModal,
+    allowModeToggle: false,
+    dialogTitle: t`Crop banner`,
+  });
+
+  /*
+   * Edit in place (owner, 2026-12-08, "as Discord"): the profile card is
+   * where you change the name, pronouns, bio, picture and banner; a click
+   * turns the text into a field, leaving it keeps the change for the save bar
+   */
+  type Field = "name" | "pronouns" | "bio";
+  const [editing, setEditing] = createSignal<Field>();
+  function write(
+    control: { setValue(v: string): void; markDirty(d: boolean): void },
+    value: string,
+  ) {
+    control.setValue(value);
+    control.markDirty(true);
+  }
+  /** Enter or Space opens a field from the keyboard */
+  function openKeys(field: Field) {
+    return (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setEditing(field);
+      }
+    };
+  }
+  /** Enter (not in the bio) and Escape close the field, the modal stays */
+  function fieldKeys(event: KeyboardEvent) {
+    const multiline = event.currentTarget instanceof HTMLTextAreaElement;
+    if (event.key === "Escape" || (event.key === "Enter" && !multiline)) {
+      event.preventDefault();
+      event.stopPropagation();
+      (event.currentTarget as HTMLElement).blur();
+    }
+  }
+  const focusNow = (element: HTMLElement) =>
+    queueMicrotask(() => element.focus({ preventScroll: true }));
+  let avatarPick!: HTMLInputElement;
+  let bannerPick!: HTMLInputElement;
+  function pickImage(kind: "avatar" | "banner", input: HTMLInputElement) {
+    const files = input.files ? [...input.files] : [];
+    input.value = "";
+    if (!files.length) return;
+    const control = editGroup.controls[kind];
+    const max = kind === "avatar" ? avatarLimit() : bannerLimit();
+    (kind === "avatar" ? avatarCrop : bannerCrop)(
+      files,
+      (out) => {
+        if (!out?.length) return;
+        if (max && out[0].size > max) {
+          setError(t`File must be smaller than ${humanFileSize(max)}`);
+          return;
+        }
+        setError(undefined);
+        control.setValue(out);
+        control.markDirty(true);
+      },
+      max,
+    );
+  }
 
   return (
     <Layout data-preview={!!props.preview}>
@@ -378,6 +456,61 @@ export function UserProfileEditor(props: Props) {
         }}
       >
         <Sections>
+          {/* who you are first: name, pronouns, bio and the username;
+              then pictures and looks (owner, 2026-12-06) */}
+          {/* with the card the name, pronouns and bio are edited on it */}
+          <Show when={!props.preview}>
+            <SettingsSection title={<Trans>About</Trans>}>
+              <FormPanel>
+                <Form2.TextField
+                  minlength={2}
+                  maxlength={32}
+                  counter
+                  name="displayName"
+                  control={editGroup.controls.displayName}
+                  label={t`Display name`}
+                  placeholder={props.user.username}
+                />
+                <Form2.TextField
+                  minlength={1}
+                  maxlength={24}
+                  counter
+                  name="pronouns"
+                  control={editGroup.controls.pronouns}
+                  label={t`Pronouns`}
+                  placeholder={t`e.g. she/her, they/them`}
+                />
+                <BioField>
+                  <BioLabel>
+                    <Trans>Bio</Trans>
+                  </BioLabel>
+                  <Form2.TextEditor
+                    ariaLabel={t`Bio`}
+                    initialValue={initialBio()}
+                    control={editGroup.controls.bio}
+                    placeholder={t`Something cool about me...`}
+                  />
+                </BioField>
+              </FormPanel>
+            </SettingsSection>
+          </Show>
+
+          <Show when={!props.user.bot}>
+            <SettingsSection>
+              <SettingsRow
+                icon={<Icon name="at" size={20} />}
+                title={<Trans>Username</Trans>}
+                description={
+                  <Trans>
+                    {userHandle(props.user)}. Change it in My Account.
+                  </Trans>
+                }
+                onClick={() => settingsNavigation?.navigate("account")}
+                navigational
+              />
+            </SettingsSection>
+          </Show>
+
           <SettingsSection title={<Trans>Images</Trans>}>
             <MediaRow>
               <MediaSlot>
@@ -390,14 +523,7 @@ export function UserProfileEditor(props: Props) {
                   imageHeight={72}
                   hideMaxSize
                   maxSize={avatarLimit()}
-                  process={cropProcess({
-                    ratio: 1,
-                    ratioLabel: t`Square`,
-                    openModal,
-                    allowModeToggle: false,
-                    dialogTitle: t`Crop avatar`,
-                    circularMask: true,
-                  })}
+                  process={avatarCrop}
                 />
               </MediaSlot>
               <MediaText>
@@ -424,13 +550,7 @@ export function UserProfileEditor(props: Props) {
                   imageHeight={56}
                   hideMaxSize
                   maxSize={bannerLimit()}
-                  process={cropProcess({
-                    ratio: 680 / 240,
-                    ratioLabel: t`Banner`,
-                    openModal,
-                    allowModeToggle: false,
-                    dialogTitle: t`Crop banner`,
-                  })}
+                  process={bannerCrop}
                 />
               </MediaSlot>
               <MediaText>
@@ -581,57 +701,7 @@ export function UserProfileEditor(props: Props) {
             </SettingsSection>
           </Show>
 
-          <SettingsSection title={<Trans>About</Trans>}>
-            <FormPanel>
-              <Form2.TextField
-                minlength={2}
-                maxlength={32}
-                counter
-                name="displayName"
-                control={editGroup.controls.displayName}
-                label={t`Display name`}
-                placeholder={props.user.username}
-              />
-              <Form2.TextField
-                minlength={1}
-                maxlength={24}
-                counter
-                name="pronouns"
-                control={editGroup.controls.pronouns}
-                label={t`Pronouns`}
-                placeholder={t`e.g. she/her, they/them`}
-              />
-              <BioField>
-                <BioLabel>
-                  <Trans>Bio</Trans>
-                </BioLabel>
-                <Form2.TextEditor
-                  ariaLabel={t`Bio`}
-                  initialValue={initialBio()}
-                  control={editGroup.controls.bio}
-                  placeholder={t`Something cool about me...`}
-                />
-              </BioField>
-            </FormPanel>
-          </SettingsSection>
-
           {props.children?.(editGroup)}
-
-          <Show when={!props.user.bot}>
-            <SettingsSection>
-              <SettingsRow
-                icon={<Icon name="at" size={20} />}
-                title={<Trans>Username</Trans>}
-                description={
-                  <Trans>
-                    {userHandle(props.user)}. Change it in My Account.
-                  </Trans>
-                }
-                onClick={() => settingsNavigation?.navigate("account")}
-                navigational
-              />
-            </SettingsSection>
-          </Show>
 
           <Show when={editGroup.isDirty || saving() || error()}>
             <SaveBar role="region" aria-label={t`Unsaved changes`}>
@@ -679,11 +749,12 @@ export function UserProfileEditor(props: Props) {
 
       <Show when={props.preview}>
         <PreviewColumn aria-label={t`Profile preview`}>
-          <PreviewCaption>
-            <Trans>Preview</Trans>
-          </PreviewCaption>
           <PreviewCard style={previewTheme()}>
             <PreviewBanner
+              type="button"
+              aria-label={t`Change banner`}
+              data-testid="profile-card-banner"
+              onClick={() => bannerPick.click()}
               style={
                 bannerUrl()
                   ? { "background-image": `url("${bannerUrl()}")` }
@@ -691,13 +762,29 @@ export function UserProfileEditor(props: Props) {
                     ? { background: "rgb(255 255 255 / 6%)" }
                     : undefined
               }
+            >
+              <EditHint data-edit-hint aria-hidden="true">
+                <Icon name="pencil-simple" size={16} />
+              </EditHint>
+            </PreviewBanner>
+            <input
+              ref={bannerPick}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(event) => pickImage("banner", event.currentTarget)}
             />
             <PreviewBody>
-              <PreviewAvatar>
+              <PreviewAvatar
+                type="button"
+                aria-label={t`Change avatar`}
+                data-testid="profile-card-avatar"
+                onClick={() => avatarPick.click()}
+              >
                 <AvatarDecoration
                   decoration={style().decoration}
                   file={style().decoration_file}
-                  size={72}
+                  size={80}
                 >
                   <Avatar
                     src={avatarUrl()}
@@ -705,54 +792,157 @@ export function UserProfileEditor(props: Props) {
                       editGroup.controls.displayName.value ||
                       props.user.username
                     }
-                    size={72}
+                    size={80}
                   />
                 </AvatarDecoration>
+                <EditHint data-edit-hint data-small aria-hidden="true">
+                  <Icon name="pencil-simple" size={14} />
+                </EditHint>
               </PreviewAvatar>
-              <PreviewName
-                style={
-                  previewTheme()
-                    ? {
-                        // the themed preview is deep, whatever the app's theme
-                        ...nameStyle(style(), {
-                          colour: false,
-                          always: true,
-                          surface: "dark",
-                        }),
-                        color: "#fff",
+              <input
+                ref={avatarPick}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={(event) => pickImage("avatar", event.currentTarget)}
+              />
+              <Show
+                when={editing() === "name"}
+                fallback={
+                  <Inline
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${t`Display name`}: ${shownName()}`}
+                    data-testid="profile-card-name"
+                    onClick={() => setEditing("name")}
+                    onKeyDown={openKeys("name")}
+                  >
+                    <PreviewName
+                      style={
+                        previewTheme()
+                          ? {
+                              // the themed card is deep, whatever the theme
+                              ...nameStyle(style(), {
+                                colour: false,
+                                always: true,
+                                surface: "dark",
+                              }),
+                              color: "#fff",
+                            }
+                          : // your own card draws even with name styles off
+                            nameStyle(style(), { always: true })
                       }
-                    : // your own preview draws even with name styles off
-                      nameStyle(style(), { always: true })
+                    >
+                      {shownName()}
+                    </PreviewName>
+                  </Inline>
                 }
               >
-                {editGroup.controls.displayName.value?.trim() ||
-                  props.user.username}
-              </PreviewName>
+                <InlineField
+                  ref={focusNow}
+                  data-size="name"
+                  dir="auto"
+                  maxlength={32}
+                  aria-label={t`Display name`}
+                  placeholder={props.user.username}
+                  value={editGroup.controls.displayName.value ?? ""}
+                  onInput={(event) =>
+                    write(
+                      editGroup.controls.displayName,
+                      event.currentTarget.value,
+                    )
+                  }
+                  on:keydown={fieldKeys}
+                  onBlur={() => setEditing()}
+                />
+              </Show>
               <PreviewHandle>
                 {props.user.username}
                 <span>{userTag(props.user)}</span>
-                <Show when={editGroup.controls.pronouns.value?.trim()}>
-                  <i aria-hidden="true">·</i>
-                  {editGroup.controls.pronouns.value.trim()}
+                <i aria-hidden="true">·</i>
+                <Show
+                  when={editing() === "pronouns"}
+                  fallback={
+                    <Inline
+                      role="button"
+                      tabIndex={0}
+                      data-inline
+                      data-empty={!editGroup.controls.pronouns.value?.trim()}
+                      aria-label={t`Pronouns`}
+                      data-testid="profile-card-pronouns"
+                      onClick={() => setEditing("pronouns")}
+                      onKeyDown={openKeys("pronouns")}
+                    >
+                      {editGroup.controls.pronouns.value?.trim() ||
+                        t`e.g. she/her, they/them`}
+                    </Inline>
+                  }
+                >
+                  <InlineField
+                    ref={focusNow}
+                    data-size="small"
+                    dir="auto"
+                    maxlength={24}
+                    aria-label={t`Pronouns`}
+                    placeholder={t`e.g. she/her, they/them`}
+                    value={editGroup.controls.pronouns.value ?? ""}
+                    onInput={(event) =>
+                      write(
+                        editGroup.controls.pronouns,
+                        event.currentTarget.value,
+                      )
+                    }
+                    on:keydown={fieldKeys}
+                    onBlur={() => setEditing()}
+                  />
                 </Show>
               </PreviewHandle>
               <PreviewDivider />
               <PreviewLabel>
                 <Trans>About me</Trans>
               </PreviewLabel>
-              <PreviewBio
-                data-empty={!editGroup.controls.bio.value?.trim()}
-                dir="auto"
+              <Show
+                when={editing() === "bio"}
+                fallback={
+                  <Inline
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t`Bio`}
+                    data-testid="profile-card-bio"
+                    onClick={() => setEditing("bio")}
+                    onKeyDown={openKeys("bio")}
+                  >
+                    <PreviewBio
+                      data-empty={!editGroup.controls.bio.value?.trim()}
+                      dir="auto"
+                    >
+                      {/* drawn as the profile draws it: formatting and
+                          mentions, never the ** and <@…> that make them */}
+                      <Show
+                        when={editGroup.controls.bio.value?.trim()}
+                        fallback={<Trans>Something cool about me...</Trans>}
+                      >
+                        {(bio) => <Markdown content={bio()} />}
+                      </Show>
+                    </PreviewBio>
+                  </Inline>
+                }
               >
-                {/* drawn as the profile draws it: formatting and mentions,
-                    never the ** and <@…> that make them */}
-                <Show
-                  when={editGroup.controls.bio.value?.trim()}
-                  fallback={<Trans>Nothing here yet.</Trans>}
-                >
-                  {(bio) => <Markdown content={bio()} />}
-                </Show>
-              </PreviewBio>
+                <InlineArea
+                  ref={focusNow}
+                  dir="auto"
+                  rows={5}
+                  maxlength={2000}
+                  aria-label={t`Bio`}
+                  placeholder={t`Something cool about me...`}
+                  value={editGroup.controls.bio.value ?? ""}
+                  onInput={(event) =>
+                    write(editGroup.controls.bio, event.currentTarget.value)
+                  }
+                  on:keydown={fieldKeys}
+                  onBlur={() => setEditing()}
+                />
+              </Show>
             </PreviewBody>
           </PreviewCard>
         </PreviewColumn>
@@ -801,9 +991,11 @@ const MediaRow = styled("div", {
   },
 });
 
-/** The same image column in every row, so the texts line up */
+/** The same image column in every row, so the texts line up: wide enough
+ *  for the banner preview (56 px high, 680:240) and its remove button */
 const MediaSlot = styled("div", {
-  base: { width: "168px", flexShrink: 0 },
+  // 176 px: the column beside the profile card still fits the text
+  base: { width: "176px", flexShrink: 0 },
 });
 
 const MediaText = styled("div", {
@@ -896,22 +1088,15 @@ const SaveText = styled("div", {
 
 const PreviewColumn = styled("aside", {
   base: {
-    flex: "0 1 280px",
-    minWidth: "240px",
+    // the card you edit comes first (Discord's profile editor)
+    order: -1,
+    flex: "0 1 340px",
+    minWidth: "260px",
     position: "sticky",
     top: "0",
     display: "flex",
     flexDirection: "column",
     gap: "8px",
-  },
-});
-
-const PreviewCaption = styled("div", {
-  base: {
-    paddingInline: "2px",
-    fontSize: "12px",
-    fontWeight: 600,
-    color: "var(--z-fg-muted)",
   },
 });
 
@@ -925,8 +1110,21 @@ const PreviewCard = styled("div", {
   },
 });
 
-const PreviewBanner = styled("div", {
+const PreviewBanner = styled("button", {
   base: {
+    position: "relative",
+    display: "block",
+    width: "100%",
+    padding: 0,
+    border: "none",
+    cursor: "pointer",
+    "&:hover [data-edit-hint], &:focus-visible [data-edit-hint]": {
+      opacity: 1,
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "-2px",
+    },
     aspectRatio: "680 / 240",
     backgroundColor: "var(--z-bg-raised)",
     backgroundImage:
@@ -944,8 +1142,15 @@ const PreviewBody = styled("div", {
   },
 });
 
-const PreviewAvatar = styled("div", {
+const PreviewAvatar = styled("button", {
   base: {
+    position: "relative",
+    border: "none",
+    cursor: "pointer",
+    "&:hover [data-edit-hint], &:focus-visible [data-edit-hint]": {
+      opacity: 1,
+    },
+    _focusVisible: { outline: "2px solid var(--z-focus)", outlineOffset: "0" },
     width: "fit-content",
     marginTop: "-40px",
     marginBottom: "8px",
@@ -956,13 +1161,107 @@ const PreviewAvatar = styled("div", {
   },
 });
 
-const PreviewName = styled("div", {
+const PreviewName = styled("span", {
   base: {
     fontSize: "18px",
     fontWeight: 650,
     lineHeight: "24px",
     color: "var(--z-fg-primary)",
     overflowWrap: "anywhere",
+    display: "block",
+  },
+});
+
+/** A pencil on the banner and the picture, shown on hover and focus */
+const EditHint = styled("span", {
+  base: {
+    position: "absolute",
+    insetBlockStart: "8px",
+    insetInlineEnd: "8px",
+    display: "grid",
+    placeItems: "center",
+    width: "28px",
+    height: "28px",
+    borderRadius: "50%",
+    background: "rgb(0 0 0 / 0.55)",
+    color: "#fff",
+    "--z-icon-color": "#fff",
+    opacity: 0,
+    transition: "opacity var(--z-motion-fast, 120ms) ease",
+    pointerEvents: "none",
+    "&[data-small]": {
+      insetBlockStart: "auto",
+      insetBlockEnd: "4px",
+      insetInlineEnd: "4px",
+      width: "24px",
+      height: "24px",
+    },
+  },
+});
+
+/** Text on the card that turns into a field when clicked */
+const Inline = styled("div", {
+  base: {
+    marginInline: "-6px",
+    paddingInline: "6px",
+    paddingBlock: "2px",
+    borderRadius: "6px",
+    cursor: "text",
+    _hover: { boxShadow: "inset 0 0 0 1px var(--z-border-strong)" },
+    _focusVisible: { outline: "none", boxShadow: "0 0 0 2px var(--z-focus)" },
+    "&[data-inline]": {
+      display: "inline-block",
+      marginInline: "-4px",
+      paddingInline: "4px",
+      paddingBlock: 0,
+    },
+    "&[data-empty='true']": { fontStyle: "italic", color: "var(--z-fg-muted)" },
+  },
+});
+
+const fieldBase = {
+  boxSizing: "border-box",
+  border: "none",
+  outline: "none",
+  borderRadius: "6px",
+  background: "var(--z-bg-input)",
+  boxShadow: "0 0 0 2px var(--z-accent)",
+  color: "var(--z-fg-primary)",
+  font: "inherit",
+} as const;
+
+const InlineField = styled("input", {
+  base: {
+    ...fieldBase,
+    "&[data-size='name']": {
+      width: "calc(100% + 12px)",
+      marginInline: "-6px",
+      paddingInline: "6px",
+      paddingBlock: "2px",
+      fontSize: "18px",
+      fontWeight: 650,
+      lineHeight: "24px",
+    },
+    "&[data-size='small']": {
+      width: "18ch",
+      maxWidth: "100%",
+      marginInline: "-4px",
+      paddingInline: "4px",
+      fontSize: "13px",
+      lineHeight: "18px",
+    },
+  },
+});
+
+const InlineArea = styled("textarea", {
+  base: {
+    ...fieldBase,
+    width: "calc(100% + 12px)",
+    marginInline: "-6px",
+    padding: "4px 6px",
+    resize: "vertical",
+    fontSize: "13px",
+    lineHeight: "19px",
   },
 });
 
@@ -1028,3 +1327,8 @@ const ThemeBlock = styled("div", {
     padding: "16px",
   },
 });
+
+/** The account's own picture, or nothing when it uses the default one */
+function ownAvatar(user: User): string | null {
+  return user.avatar ? user.animatedAvatarURL : null;
+}

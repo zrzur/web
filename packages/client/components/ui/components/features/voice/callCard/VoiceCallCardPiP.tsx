@@ -15,6 +15,7 @@ import { useNavigate } from "@solidjs/router";
 import { Track } from "livekit-client";
 import { styled } from "styled-system/jsx";
 
+import { callVideoHeld, saveData } from "@revolt/common/lib/saveData";
 import { useUser } from "@revolt/markdown/users";
 import { useVoice } from "@revolt/rtc";
 import { useState } from "@revolt/state";
@@ -50,6 +51,17 @@ export function VoiceCallCardPiP() {
   const hasFocusVideo = () => {
     const track = voice.focusTrack();
     if (!track) return false;
+    // Save data: a camera or screen nobody tapped is not received, so the
+    // small card shows the faces instead of subscribing to it
+    if (
+      callVideoHeld(
+        saveData(),
+        track.participant.isLocal,
+        track.participant.identity,
+        track.source,
+      )
+    )
+      return false;
 
     return (
       track.source === Track.Source.ScreenShare ||
@@ -82,7 +94,10 @@ export function VoiceCallCardPiP() {
         title={t`Return to voice channel`}
         onClick={backToCall}
       >
-        <Show when={pill() || !hasFocusVideo()} fallback={<MiniVideoTile />}>
+        <Show
+          when={pill() || !hasFocusVideo() || voice.voiceOnly()}
+          fallback={<MiniVideoTile />}
+        >
           <Row align justify grow wrap>
             <TrackLoop tracks={audTracks}>{() => <ConnectedUser />}</TrackLoop>
           </Row>

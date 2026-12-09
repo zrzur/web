@@ -9,9 +9,12 @@ export function useSectionName() {
     ({
       overview: t`Overview`,
       tickets: t`Tickets and support`,
+      bugs: t`Bug reports`,
       users: t`Users`,
       servers: t`Servers`,
+      teams: t`Player teams`,
       bots: t`Bots`,
+      plugins: t`Plugins`,
       reports: t`Reports and safety`,
       discover: t`Discover`,
       designs: t`Designs`,

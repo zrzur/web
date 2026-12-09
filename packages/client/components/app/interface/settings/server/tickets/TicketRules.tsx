@@ -4,6 +4,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
+import { useClient } from "@revolt/client";
 import {
   FloatingSelect,
   MenuItem,
@@ -13,9 +14,10 @@ import {
   Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
-import { useClient } from "@revolt/client";
 
-import { fetchAllMembers } from "../members/fetchMemberPage";
+import { perkLocked } from "../../../../../../src/interface/tournaments/serverSettings";
+import { fetchServerBots } from "../members/fetchMemberPage";
+import { PerkNote, useServerPerks } from "./perks";
 
 type RulesDraft = {
   name_format: string;
@@ -60,6 +62,8 @@ export function TicketRules<D extends RulesDraft>(props: {
 }) {
   const { t } = useLingui();
   const canManage = () => props.server.havePermission("ManageServer");
+  // what the server's level includes (proposal 0007)
+  const perks = useServerPerks(() => props.server);
   const set = (change: Partial<RulesDraft>) =>
     props.setDraft((now) => ({ ...now, ...change }));
 
@@ -80,18 +84,14 @@ export function TicketRules<D extends RulesDraft>(props: {
   const [bots] = createResource(
     () => props.server.id,
     async () =>
-      (await fetchAllMembers(client(), props.server))
-        .filter((member) => member.user?.bot)
-        .map((member) => ({
-          id: member.id.user,
-          name: member.displayName ?? member.user?.displayName ?? member.id.user,
-        })),
+      (await fetchServerBots(client(), props.server)).bots.map((member) => ({
+        id: member.id.user,
+        name: member.displayName ?? member.user?.displayName ?? member.id.user,
+      })),
   );
 
   const textChannels = () =>
-    props.server.channels.filter(
-      (c) => c.type === "TextChannel" && !c.ticket,
-    );
+    props.server.channels.filter((c) => c.type === "TextChannel" && !c.ticket);
 
   const number = (
     value: number,
@@ -197,8 +197,8 @@ export function TicketRules<D extends RulesDraft>(props: {
         title={<Trans>Who can open a ticket</Trans>}
         description={
           <Trans>
-            No role chosen: every member. With roles: only members who have
-            one of them.
+            No role chosen: every member. With roles: only members who have one
+            of them.
           </Trans>
         }
       >
@@ -235,6 +235,12 @@ export function TicketRules<D extends RulesDraft>(props: {
       </SettingsSection>
 
       <SettingsSection title={<Trans>Closing</Trans>}>
+        <PerkNote
+          server={props.server}
+          perks={perks()}
+          perk="ticket_archive"
+          inUse={!!props.draft.closed_category}
+        />
         <SettingsRow
           icon={<Icon name="archive" size={20} />}
           title={t`Closed tickets go to`}
@@ -244,7 +250,11 @@ export function TicketRules<D extends RulesDraft>(props: {
               <FloatingSelect
                 aria-labelledby={ids.labelId}
                 value={props.draft.closed_category || "stay"}
-                disabled={!canManage()}
+                disabled={
+                  !canManage() ||
+                  (perkLocked(perks(), "ticket_archive") &&
+                    !props.draft.closed_category)
+                }
                 onChange={(e) => {
                   const value = e.currentTarget.value;
                   set({ closed_category: value === "stay" ? "" : value });
@@ -267,7 +277,9 @@ export function TicketRules<D extends RulesDraft>(props: {
           title={t`Only the team closes tickets`}
           description={t`The member who opened it can't close it.`}
           disabled={!canManage()}
-          onClick={() => set({ staff_close_only: !props.draft.staff_close_only })}
+          onClick={() =>
+            set({ staff_close_only: !props.draft.staff_close_only })
+          }
           control={(ids) => (
             <Toggle
               checked={props.draft.staff_close_only}
@@ -341,6 +353,12 @@ export function TicketRules<D extends RulesDraft>(props: {
           </Trans>
         }
       >
+        <PerkNote
+          server={props.server}
+          perks={perks()}
+          perk="ticket_bot"
+          inUse={!!props.draft.bot}
+        />
         <SettingsRow
           icon={<Icon name="robot" size={20} />}
           title={t`Connected bot`}
@@ -354,7 +372,10 @@ export function TicketRules<D extends RulesDraft>(props: {
               <FloatingSelect
                 aria-labelledby={ids.labelId}
                 value={props.draft.bot || "none"}
-                disabled={!canManage()}
+                disabled={
+                  !canManage() ||
+                  (perkLocked(perks(), "ticket_bot") && !props.draft.bot)
+                }
                 data-testid="ticket-bot"
                 onChange={(e) => {
                   const value = e.currentTarget.value;

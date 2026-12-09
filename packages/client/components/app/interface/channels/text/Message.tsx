@@ -17,11 +17,22 @@ import { useLingui } from "@lingui/solid/macro";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 
-import { Message as MessageInterface } from "@zrzur/sdk/solid";
+import {
+  type TextSystemMessage,
+  Message as MessageInterface,
+} from "@zrzur/sdk/solid";
 import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
+
+import { Icon } from "@revolt/ui/icons/Icon";
+import { ZRZUR_WINGS } from "@revolt/ui/themes/zrzurTheme";
 import { decodeTime } from "ulid";
+import {
+  tournamentKindOf,
+  TournamentSystemMessage,
+} from "../../../../../src/interface/tournaments/TournamentSystemMessage";
 
 import { useClient } from "@revolt/client";
 import { isOnlyGifLink, isOnlyMediaLink } from "@revolt/common/lib/gifs";
@@ -53,6 +64,7 @@ import {
   floatingUserMenusFromMessage,
 } from "../../../menus/UserContextMenu";
 
+import { findThread } from "@revolt/client/threads";
 import { createIsTimedOut } from "@revolt/common/lib/createIsTimedOut";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { EditMessage } from "./EditMessage";
@@ -142,6 +154,14 @@ export function Message(props: Props) {
   const state = useState();
   const { t } = useLingui();
   const client = useClient();
+
+  // tournament kinds the SDK does not know yet (it turns them into text)
+  const tournamentKind = () => {
+    const system = props.message.systemMessage;
+    return system?.type === "text"
+      ? tournamentKindOf((system as TextSystemMessage).content)
+      : undefined;
+  };
 
   const [isHovering, setIsHovering] = createSignal(false);
   const [reactPicker, setReactPicker] = createSignal<MediaPickerProps>();
@@ -240,6 +260,11 @@ export function Message(props: Props) {
                   : props.message.author?.style
               }
             />
+            {/* the tag of the team they wear, after the name (as Discord's
+                server tags); never on a masquerade or a webhook */}
+            <Show when={!props.message.masquerade && !props.message.webhook}>
+              <TeamTag userId={props.message.authorId} spaced />
+            </Show>
           </div>
         }
         avatar={
@@ -293,6 +318,14 @@ export function Message(props: Props) {
         highlight={props.highlight}
         editing={props.editing}
         isLink={props.isLink}
+        threadSpine={
+          props.isLink !== "hide" &&
+          !!findThread(
+            client().channels,
+            props.message.channelId,
+            props.message.id,
+          )
+        }
         tail={props.tail || state.settings.getValue("appearance:compact_mode")}
         header={
           <>
@@ -466,15 +499,36 @@ export function Message(props: Props) {
         }
         infoMatch={
           <Match when={props.message.systemMessage}>
-            <SystemMessageIcon
-              systemMessage={props.message.systemMessage!}
-              createdAt={props.message.createdAt}
-              isServer={!!props.message.server}
-            />
+            <Show
+              when={!tournamentKind()}
+              fallback={
+                <TournamentIcon style={{ "--gold": ZRZUR_WINGS.solid }}>
+                  <span>
+                    <Icon name="trophy" size={15} />
+                  </span>
+                </TournamentIcon>
+              }
+            >
+              <SystemMessageIcon
+                systemMessage={props.message.systemMessage!}
+                createdAt={props.message.createdAt}
+                isServer={!!props.message.server}
+              />
+            </Show>
           </Match>
         }
       >
-        <Show when={props.message.systemMessage}>
+        <Show when={tournamentKind()}>
+          {(kind) => (
+            <TournamentSystemMessage
+              kind={kind()}
+              channelId={props.message.channelId}
+              messageId={props.message.id}
+              serverId={props.message.server?.id}
+            />
+          )}
+        </Show>
+        <Show when={props.message.systemMessage && !tournamentKind()}>
           <SystemMessage
             systemMessage={props.message.systemMessage!}
             menuGenerator={(user) =>
@@ -547,17 +601,20 @@ export function Message(props: Props) {
           attachments={props.message.attachments}
           message={props.message}
         />
-        <Reactions
-          reactions={props.message.reactions}
-          interactions={props.message.interactions}
-          userId={client().user!.id}
-          readOnly={
-            !!props.message.channel && threadIsReadOnly(props.message.channel)
-          }
-          addReaction={react}
-          removeReaction={unreact}
-        />
-        <ThreadChip message={props.message} />
+        {/* a preview (the delete window) shows the message alone */}
+        <Show when={props.isLink !== "hide"}>
+          <Reactions
+            reactions={props.message.reactions}
+            interactions={props.message.interactions}
+            userId={client().user!.id}
+            readOnly={
+              !!props.message.channel && threadIsReadOnly(props.message.channel)
+            }
+            addReaction={react}
+            removeReaction={unreact}
+          />
+          <ThreadChip message={props.message} />
+        </Show>
       </MessageContainer>
     </MessageContext>
   );
@@ -566,6 +623,32 @@ export function Message(props: Props) {
 /**
  * New user indicator
  */
+/**
+ * A tournament's news: the trophy in a small gold tile, as on the
+ * champion card, centred on the first line of the text beside it (owner,
+ * 2026-12-08: the thin grey trophy did not sit with the text)
+ */
+const TournamentIcon = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "24px",
+    "& > span": {
+      display: "grid",
+      placeItems: "center",
+      width: "24px",
+      height: "24px",
+      borderRadius: "7px",
+      background: "color-mix(in srgb, var(--gold) 16%, transparent)",
+      boxShadow:
+        "inset 0 0 0 1px color-mix(in srgb, var(--gold) 24%, transparent)",
+      color: "var(--gold)",
+      "--z-icon-color": "currentColor",
+    },
+  },
+});
+
 const NewUser = styled("div", {
   base: {
     fill: "var(--md-sys-color-primary)",

@@ -15,6 +15,16 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { lazyRetry } from "../../../utils/lazyRetry";
 import { controlsRoom } from "../rooms/roomControlsOpen";
 
+// a commentator's share quality in a tournament's commentary room
+// (proposal 0007); only loaded when the join answer set a cap
+const CommentaryShareQuality = lazyRetry(
+  () =>
+    import("../../../../../../src/interface/tournaments/CommentaryRoom").then(
+      (m) => ({ default: m.CommentaryShareQuality }),
+    ),
+  () => null,
+);
+
 // the soundboard button and its state are not in the app's first download
 const SoundboardButton = lazyRetry(
   () => import("../soundboard/SoundboardButton"),
@@ -140,6 +150,14 @@ export function VoiceCallCardActions(props: { size: "xs" | "sm" }) {
           >
             <Icon name="monitor-arrow-up" size={iconSize()} />
           </ControlButton>
+          <Show when={voice.videoPermission && voice.shareCap()}>
+            {(cap) => (
+              <CommentaryShareQuality
+                cap={cap()}
+                serverId={voice.channel()?.serverId}
+              />
+            )}
+          </Show>
         </Show>
         {/* server calls only; the button loads with the first one */}
         <Show when={voice.channel()?.server}>
@@ -264,7 +282,8 @@ const control = cva({
   variants: {
     size: {
       xs: { width: "34px", height: "34px" },
-      sm: { width: "48px", height: "48px" },
+      // rounded squares in the call's bar, circles in the small card
+      sm: { width: "48px", height: "48px", borderRadius: "14px" },
     },
     tone: {
       neutral: {
@@ -321,25 +340,25 @@ const Actions = styled("div", {
 
     display: "flex",
     alignItems: "center",
-    gap: "10px",
-    padding: "8px",
+    gap: "8px",
     width: "fit-content",
     maxWidth: "100%",
     alignSelf: "center",
     justifyContent: "center",
     flexWrap: "wrap",
 
-    borderRadius: "var(--borderRadius-full)",
-    border: "1px solid var(--z-border-subtle)",
-    background: "var(--z-bg-raised)",
-    boxShadow: "var(--z-shadow-md)",
+    // the call's own bar: the buttons stand on their own over the call,
+    // no capsule around them
+    padding: 0,
   },
   variants: {
     compact: {
       true: {
         gap: "6px",
         padding: "4px",
-        boxShadow: "none",
+        borderRadius: "var(--borderRadius-full)",
+        border: "1px solid var(--z-border-subtle)",
+        background: "var(--z-bg-raised)",
       },
     },
   },

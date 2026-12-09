@@ -91,6 +91,10 @@ describe("sessionDevice", () => {
       browser: "Chrome",
       os: "Windows 10",
     });
+    // the desktop app names itself, not the web view it runs in
+    expect(
+      sessionDevice("Zrzur for Web (zrzur-desktop on Windows 10)"),
+    ).toEqual({ browser: "Zrzur Desktop", os: "Windows 10" });
     expect(sessionDevice("Zrzur für Web (safari auf iOS)")).toEqual({
       browser: "Safari",
       os: "iOS",

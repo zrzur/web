@@ -16,7 +16,11 @@ import type {
  */
 
 /** Size and frame rate of a share */
-export type ScreenShareQualityName = "720p30" | "1080p30" | "1080p60";
+export type ScreenShareQualityName =
+  | "720p30"
+  | "1080p30"
+  | "1080p60"
+  | "1080p120";
 
 /**
  * What is shared, chosen by the person. It sets the track's content hint:
@@ -36,18 +40,7 @@ export type ScreenShareQuality = {
   contentHint: "detail" | "motion";
   /** What the encoder gives up first when bandwidth or CPU run short */
   degradationPreference: RTCDegradationPreference;
-  encoding: VideoEncoding;
-  /**
-   * Lower simulcast layers, so a viewer on a weak connection or a small
-   * tile gets a smaller picture instead of a frozen one
-   */
-  layers: ScreenShareLayer[];
-};
-
-/** A simulcast layer, shaped like LiveKit's VideoPreset (no runtime import) */
-export type ScreenShareLayer = {
-  width: number;
-  height: number;
+  /** The one layer sent: everyone watching gets this size and rate */
   encoding: VideoEncoding;
 };
 
@@ -56,6 +49,8 @@ export type ScreenShareLimits = {
   resolution: [number, number];
   /** highest frame rate the user's plan or the server level allows */
   framerate: number;
+  /** most bits per second a share may send (the commentary room's cap) */
+  maxBitrate?: number;
 };
 
 /** Every quality, smallest first */
@@ -63,24 +58,14 @@ export const SCREEN_SHARE_QUALITY_NAMES: ScreenShareQualityName[] = [
   "720p30",
   "1080p30",
   "1080p60",
+  "1080p120",
 ];
-
-/**
- * 360p at 30 FPS: the layer every share offers to weak connections. Viewers
- * also get it for a small tile (adaptive stream picks the layer by the size
- * shown), so at 15 FPS most of a call watched shares at half speed.
- */
-const LAYER_360: ScreenShareLayer = {
-  width: 640,
-  height: 360,
-  encoding: { maxBitrate: 600_000, maxFramerate: 30 },
-};
 
 /**
  * Qualities the plan allows. 720p 30 FPS always; 1080p when the plan's
  * resolution reaches it; 60 FPS only when Feather or the server's Wings
- * level allow 60 (ScreenShareLimits.framerate, see Voice.screenShareLimits).
- * Bitrate caps are the ones the client used before.
+ * level allow 60, 120 FPS when they allow 120 (level 3;
+ * ScreenShareLimits.framerate, see Voice.screenShareLimits).
  */
 const STEADY = "maintain-framerate-and-resolution" as RTCDegradationPreference;
 let steadyPreference: RTCDegradationPreference = "maintain-framerate";
@@ -117,12 +102,90 @@ export function probeSteadyShare(): Promise<void> {
   return steadyProbe;
 }
 
+/**
+ * The most a commentator may publish in a tournament's commentary room
+ * (proposal 0007, "Server cost"): 720 = 1280×720 at 30 FPS (free servers),
+ * 1080 = 1920×1080 at 60 FPS (Level 3). The join answer carries it as
+ * `screen_quality`; any other call has none.
+ */
+export type ShareCap = 720 | 1080;
+
+/** `screen_quality` of a join answer; undefined when missing or unknown */
+export function shareCapOf(answer: unknown): ShareCap | undefined {
+  const value = (answer as { screen_quality?: unknown } | null | undefined)
+    ?.screen_quality;
+  return value === 720 || value === 1080 ? value : undefined;
+}
+
+/**
+ * `screen_max_bitrate` of a commentator's join answer (bits per second): the
+ * most the commentary room's share may send. Undefined when missing.
+ */
+export function shareBitrateOf(answer: unknown): number | undefined {
+  const value = (answer as { screen_max_bitrate?: unknown } | null | undefined)
+    ?.screen_max_bitrate;
+  return typeof value === "number" && Number.isFinite(value) && value > 0
+    ? value
+    : undefined;
+}
+
+/**
+ * `video` of a join answer: false when Zrzur sends a commentary listener
+ * the voice only (too many people watching). Any other answer: video.
+ */
+export function voiceOnlyOf(answer: unknown): boolean {
+  return (answer as { video?: unknown } | null | undefined)?.video === false;
+}
+
+/**
+ * `video` of a join answer as a flag, or undefined when the answer does not
+ * say it (a move to another node keeps what the room had)
+ */
+export function videoFlagOf(answer: unknown): boolean | undefined {
+  const video = (answer as { video?: unknown } | null | undefined)?.video;
+  return typeof video === "boolean" ? video : undefined;
+}
+
+/** Size and frame rate of a cap */
+export function shareCapSize(cap: ShareCap) {
+  return cap === 720
+    ? { width: 1280, height: 720, frameRate: 30 }
+    : { width: 1920, height: 1080, frameRate: 60 };
+}
+
+/**
+ * The plan's limits, lowered to a commentary cap: never above it, never
+ * above what the plan already allowed. Without a cap they stay as they are.
+ */
+export function capShareLimits(
+  limits: ScreenShareLimits,
+  cap: ShareCap | undefined,
+  maxBitrate?: number,
+): ScreenShareLimits {
+  const withBitrate = maxBitrate
+    ? {
+        ...limits,
+        maxBitrate: Math.min(limits.maxBitrate ?? maxBitrate, maxBitrate),
+      }
+    : limits;
+  if (!cap) return withBitrate;
+  const size = shareCapSize(cap);
+  const [w, h] = limits.resolution;
+  const fits = w !== 0 && h !== 0 && w * h <= size.width * size.height;
+  return {
+    ...withBitrate,
+    resolution: fits ? [w, h] : [size.width, size.height],
+    framerate: Math.min(limits.framerate, size.frameRate),
+  };
+}
+
 export function screenShareQualities(
   limits: ScreenShareLimits,
   content: ScreenShareContent = "motion",
 ): Partial<Record<ScreenShareQualityName, ScreenShareQuality>> {
   const [maxW, maxH] = limits.resolution;
   const fps60 = limits.framerate >= 60;
+  const fps120 = limits.framerate >= 120;
   const allows1080 =
     (maxW === 0 || maxW >= 1920) && (maxH === 0 || maxH >= 1080);
   const base = {
@@ -147,16 +210,10 @@ export function screenShareQualities(
         // 720p at 30 FPS for everyone, held steady: room for motion
         // without the encoder having to drop frames
         encoding: { maxBitrate: 2_500_000, maxFramerate: 30 },
-        layers: [LAYER_360],
       },
     };
 
   if (allows1080) {
-    const layer720 = (fps: number, bitrate: number): ScreenShareLayer => ({
-      width: 1280,
-      height: 720,
-      encoding: { maxBitrate: bitrate, maxFramerate: fps },
-    });
     qualities["1080p30"] = {
       ...base,
       name: "1080p30",
@@ -165,7 +222,6 @@ export function screenShareQualities(
       height: 1080,
       frameRate: 30,
       encoding: { maxBitrate: 5_000_000, maxFramerate: 30 },
-      layers: [LAYER_360, layer720(30, 2_000_000)],
     };
     if (fps60) {
       qualities["1080p60"] = {
@@ -176,10 +232,30 @@ export function screenShareQualities(
         height: 1080,
         frameRate: 60,
         encoding: { maxBitrate: 8_000_000, maxFramerate: 60 },
-        layers: [LAYER_360, layer720(30, 2_000_000)],
+      };
+    }
+    // level 3 servers (and any plan that allows 120)
+    if (fps120) {
+      qualities["1080p120"] = {
+        ...base,
+        name: "1080p120",
+        fullName: "1080p · 120 FPS",
+        width: 1920,
+        height: 1080,
+        frameRate: 120,
+        encoding: { maxBitrate: 12_000_000, maxFramerate: 120 },
       };
     }
   }
+
+  // the commentary room's bitrate cap: no quality sends more
+  const cap = limits.maxBitrate;
+  if (cap)
+    for (const quality of Object.values(qualities))
+      quality!.encoding = {
+        ...quality!.encoding,
+        maxBitrate: Math.min(quality!.encoding.maxBitrate, cap),
+      };
 
   return qualities;
 }
@@ -194,7 +270,8 @@ export function resolveQuality(
 ): ScreenShareQuality {
   if (name && qualities[name]) return qualities[name]!;
   const wanted = SCREEN_SHARE_QUALITY_NAMES.indexOf(name ?? "720p30");
-  for (let i = Math.min(wanted, 1); i >= 0; i--) {
+  // the nearest one below: 120 FPS chosen on a 60 FPS server gives 60
+  for (let i = wanted - 1; i >= 0; i--) {
     const quality = qualities[SCREEN_SHARE_QUALITY_NAMES[i]];
     if (quality) return quality;
   }
@@ -242,9 +319,11 @@ export function publishOptions(
 ): TrackPublishOptions {
   return {
     screenShareEncoding: quality.encoding,
-    simulcast: true,
-    screenShareSimulcastLayers:
-      quality.layers as TrackPublishOptions["screenShareSimulcastLayers"],
+    // one layer, the chosen one: with smaller copies the voice server moved
+    // viewers down to 720p or 360p whenever their connection dipped, and
+    // the share "always lost its quality" (owner, 2026-12-06). Everyone
+    // watching gets the size and frame rate the sharer chose.
+    simulcast: false,
     degradationPreference: quality.degradationPreference,
     ...(videoCodec ? { videoCodec } : {}),
   };

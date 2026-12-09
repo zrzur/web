@@ -400,6 +400,7 @@ export function UserContextMenu(props: {
           <Slider
             min={0}
             max={3}
+            mark={1}
             step={0.1}
             value={state.voice.getUserVolume(props.user.id)}
             onInput={(event) =>
@@ -451,6 +452,7 @@ export function UserContextMenu(props: {
           <Slider
             min={0}
             max={3}
+            mark={1}
             step={0.1}
             value={state.voice.getScreenShareVolume(props.user.id)}
             onInput={(event) =>
@@ -710,7 +712,7 @@ export function UserContextMenu(props: {
           <ContextMenuButton
             symbol={
               <IconSlot>
-                <Symbol size={16}>timer</Symbol>
+                <Symbol size={16}>schedule</Symbol>
               </IconSlot>
             }
             onClick={timeoutMember}

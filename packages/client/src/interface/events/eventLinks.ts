@@ -10,6 +10,38 @@ type ServerEvent = API.ServerEvent;
  * app's own address, where the same paths are routes.
  */
 
+/** Where Zrzur's web app lives when this app runs elsewhere (desktop, phone) */
+export const ZRZUR_APP_ORIGIN = "https://app.zrzur.com";
+
+/**
+ * The web address a shared event link opens: the instance's app address,
+ * else the page's own, but only an http(s) one (never `tauri://` or
+ * `capacitor://`, which nobody else can open) and never Stoat's or
+ * Revolt's servers
+ * @param configured The instance's app address, if it names one
+ * @param current The address of the page the app runs on
+ */
+export function eventAppOrigin(
+  configured: string | undefined,
+  current: string,
+): string {
+  for (const candidate of [configured, current]) {
+    if (!candidate) continue;
+    try {
+      const url = new URL(candidate);
+      const host = url.hostname.toLowerCase();
+      const upstream = ["stoat.chat", "revolt.chat"].some(
+        (domain) => host === domain || host.endsWith(`.${domain}`),
+      );
+      if ((url.protocol === "https:" || url.protocol === "http:") && !upstream)
+        return url.origin;
+    } catch {
+      /* not an address: try the next */
+    }
+  }
+  return ZRZUR_APP_ORIGIN;
+}
+
 /** The base the short links are built on: the invite origin, else the app */
 export function linkBase(
   appOrigin: string,
@@ -93,11 +125,15 @@ export function reminderSpan(minutes: number, locale: string): string {
 
 /** Escape a text value of a calendar file (RFC 5545, 3.3.11) */
 function icsText(text: string) {
-  return text
-    .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\\;")
-    .replace(/,/g, "\\,")
-    .replace(/\r?\n/g, "\\n");
+  return (
+    text
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      // any line break, a lone carriage return too: a raw one would end the
+      // property and let the text add lines of its own to the file
+      .replace(/\r\n|\r|\n|\u2028|\u2029/g, "\\n")
+  );
 }
 
 /** Lines of a calendar file are at most 75 bytes; longer ones are folded */

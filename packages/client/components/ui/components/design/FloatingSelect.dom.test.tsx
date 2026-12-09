@@ -214,9 +214,15 @@ describe("closed Dialog", () => {
   it("leaves no layer that takes pointer events", () => {
     // the real generated CSS, so the variant rules are what is tested
     const out = join(mkdtempSync(join(tmpdir(), "panda-")), "styles.css");
+    // panda's own binary: `pnpm exec` first checks the whole install and
+    // refuses in a worktree whose node_modules is linked from another clone
     execFileSync(
-      process.platform === "win32" ? "pnpm.cmd" : "pnpm",
-      ["exec", "panda", "cssgen", "--outfile", out],
+      join(
+        "node_modules",
+        ".bin",
+        process.platform === "win32" ? "panda.CMD" : "panda",
+      ),
+      ["cssgen", "--outfile", out],
       { stdio: "ignore", shell: process.platform === "win32" },
     );
     const css = readFileSync(out, "utf8");

@@ -442,6 +442,9 @@ const Option = styled("li", {
       fontWeight: 500,
       flexShrink: 0,
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
     },
     // the explanation is read whole: it wraps instead of ending in "…"
     "& .detail": {
@@ -463,10 +466,12 @@ export const SearchField = styled("label", {
     marginInlineStart: "4px",
     paddingInline: "12px 4px",
     borderRadius: "var(--z-shape-field, var(--z-radius, 10px))",
-    // same recessed field language as TextField / composer
-    border: "1px solid var(--z-field-border)",
-    background: "var(--z-field-bg)",
-    boxShadow: "var(--z-field-shadow)",
+    // the message box's colour, border and sheen, so the two fields of a
+    // channel match (owner, 2026-12-06: the search did not fit)
+    border: "1px solid var(--z-dock-border, var(--z-field-border))",
+    background:
+      "var(--z-float-sheen, none), var(--z-dock-bg, var(--z-field-bg))",
+    boxShadow: "none",
     color: "var(--z-fg-muted)",
     cursor: "text",
     transition:

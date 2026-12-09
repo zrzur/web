@@ -33,6 +33,7 @@ import { Modals } from "../types";
 import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
 import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
+import { VatNote } from "./VatNote";
 
 const BOOST_KINDS: readonly BoostKind[] = ["Boost", "SuperBoost", "MegaBoost"];
 
@@ -98,7 +99,8 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     props.target.kind === "bot"
       ? billingApi.botPromotion(client(), props.target.id)
       : billingApi.promotion(client(), props.target.id);
-  const [status, { mutate }] = createResource<DiscoverPromotionStatus>(load);
+  const [status, { mutate, refetch }] =
+    createResource<DiscoverPromotionStatus>(load);
   const [pending, setPending] = createSignal<Pending>();
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal<string>();
@@ -128,8 +130,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     iso && dayjs(iso).isAfter(dayjs().add(1, "minute")) ? iso : undefined;
   /** can't be bought: no places on sale, or the line is longer than buyers may wait */
   const closedTier = (tier: DiscoverBoostOffer) =>
-    s().boost?.kind !== tier.kind &&
-    (tier.capacity === 0 || !!tier.too_long);
+    s().boost?.kind !== tier.kind && (tier.capacity === 0 || !!tier.too_long);
   const closedTopRow = () =>
     !inTopRow() && (s().promoted_slots === 0 || !!s().promoted_too_long);
   const maxWait = () => s().max_wait_days ?? 14;
@@ -140,7 +141,9 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
         promoted_durations?: { days: number; price: number }[];
       }
     ).promoted_durations;
-    return list?.length ? list : [{ days: s().days, price: s().promoted_price }];
+    return list?.length
+      ? list
+      : [{ days: s().days, price: s().promoted_price }];
   };
   const [pickedDays, setPickedDays] = createSignal<number>();
   const topRow = () =>
@@ -160,11 +163,20 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
             ? ({ type: "BotPromoted", bot: id, days: next.days } as const)
             : ({ type: "BotBoost", bot: id, kind: next.kind } as const)
           : next.kind === "Promoted"
-            ? ({ type: "DiscoverPromoted", server: id, days: next.days } as const)
+            ? ({
+                type: "DiscoverPromoted",
+                server: id,
+                days: next.days,
+              } as const)
             : ({ type: "DiscoverBoost", server: id, kind: next.kind } as const);
       if (
-        (await startPurchase(client(), product, next.key, pay.method(), pay.consent())) ===
-        "checkout"
+        (await startPurchase(
+          client(),
+          product,
+          next.key,
+          pay.method(),
+          pay.consent(),
+        )) === "checkout"
       ) {
         props.onClose();
         return;
@@ -173,7 +185,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
       setDone({ name: tierName(next.kind), queued: next.queued });
       setPending(undefined);
     } catch (err) {
-      setError(describe(err));
+      setError(describe(err, { target: props.target.kind }));
     } finally {
       setBusy(false);
     }
@@ -185,7 +197,9 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
     queued: boolean,
     days?: number,
     startsAt?: string,
-  ) =>
+  ) => {
+    // the box is ticked for one purchase at a time: a new choice asks again
+    pay.setConsent(false);
     setPending({
       kind,
       price: amount,
@@ -194,6 +208,7 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
       days: days ?? s().days,
       startsAt: later(startsAt),
     });
+  };
 
   return (
     <Dialog
@@ -233,7 +248,16 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
         fallback={
           <Loading>
             <Show when={status.error} fallback={<Trans>Loading…</Trans>}>
-              {describe(status.error)}
+              <p role="alert">
+                {describe(status.error, { target: props.target.kind })}
+              </p>
+              <RetryButton
+                type="button"
+                disabled={status.loading}
+                onClick={() => void refetch()}
+              >
+                <Trans>Try again</Trans>
+              </RetryButton>
             </Show>
           </Loading>
         }
@@ -417,14 +441,22 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                               <Trans>You're #{tier.position} in line</Trans>
                             </Match>
                             <Match when={closedTier(tier)}>
-                              <Trans>Full · the line is too long right now</Trans>
+                              <Trans>
+                                Full · the line is too long right now
+                              </Trans>
                             </Match>
                             <Match when={fullTier(tier)}>
                               <Trans>Full · {tier.waiting} waiting</Trans>
                             </Match>
                           </Switch>
                         </small>
-                        <Show when={!closedTier(tier) && !active() && later(tier.starts_at)}>
+                        <Show
+                          when={
+                            !closedTier(tier) &&
+                            !active() &&
+                            later(tier.starts_at)
+                          }
+                        >
                           <small>
                             <Trans>
                               Starts about {date(later(tier.starts_at)!)}
@@ -433,12 +465,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                         </Show>
                       </Places>
                       <TierFoot>
-                        <TierPrice>
-                          {price(tier.price)}
-                          <small>
-                            <Trans>/ {s().days} days</Trans>
-                          </small>
-                        </TierPrice>
+                        <div>
+                          <TierPrice>
+                            {price(tier.price)}
+                            <small>
+                              <Trans>/ {s().days} days</Trans>
+                            </small>
+                          </TierPrice>
+                          <VatNote />
+                        </div>
                         <BuyButton
                           type="button"
                           data-kind={tier.kind}
@@ -512,17 +547,17 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
             </PromotedTop>
 
             <Show when={s().weekly_browsers >= 10}>
-            <Bullets>
-              <Show when>
-                <li>
-                  <Icon name="users" size={14} />
-                  <Trans>
-                    ~{number(s().weekly_browsers)} people browsed Discover this
-                    week
-                  </Trans>
-                </li>
-              </Show>
-            </Bullets>
+              <Bullets>
+                <Show when>
+                  <li>
+                    <Icon name="users" size={14} />
+                    <Trans>
+                      ~{number(s().weekly_browsers)} people browsed Discover
+                      this week
+                    </Trans>
+                  </li>
+                </Show>
+              </Bullets>
             </Show>
 
             <Show when={s().promoted}>
@@ -616,12 +651,15 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                   </For>
                 </Lengths>
               </Show>
-              <PromotedPrice>
-                {price(topRow().price)}
-                <small>
-                  <Trans>/ {topRow().days} days</Trans>
-                </small>
-              </PromotedPrice>
+              <div>
+                <PromotedPrice>
+                  {price(topRow().price)}
+                  <small>
+                    <Trans>/ {topRow().days} days</Trans>
+                  </small>
+                </PromotedPrice>
+                <VatNote />
+              </div>
               <PromoteButton
                 type="button"
                 disabled={!canBuy() || busy() || closedTopRow()}
@@ -685,8 +723,14 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                     your money back automatically.
                   </Trans>
                 </Show>
+                <VatNote />
               </p>
-              <PaymentMethodPicker choice={pay} disabled={busy()} />
+              {/* in line: the box asks for the start when a place frees up */}
+              <PaymentMethodPicker
+                choice={pay}
+                disabled={busy()}
+                startsLater={pending()!.queued}
+              />
               <div>
                 <LinkButton
                   type="button"
@@ -795,6 +839,30 @@ const Loading = styled("div", {
     textAlign: "center",
     color: "var(--z-fg-muted)",
     background: "var(--z-bg-raised)",
+    "& p": { margin: 0 },
+  },
+});
+
+const RetryButton = styled("button", {
+  base: {
+    all: "unset",
+    position: "relative",
+    display: "inline-block",
+    marginBlockStart: "12px",
+    padding: "6px 14px",
+    borderRadius: "8px",
+    fontSize: "13px",
+    fontWeight: 600,
+    cursor: "pointer",
+    color: "var(--z-fg-primary)",
+    background: "var(--z-box-bg)",
+    border: "var(--z-box-border)",
+    "&:hover:not(:disabled)": { filter: "brightness(1.1)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-accent)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": { opacity: 0.6, cursor: "default" },
   },
 });
 
@@ -1184,7 +1252,7 @@ const Lengths = styled("div", {
       cursor: "pointer",
     },
     "& button[data-active=true]": {
-      background: "var(--z-premium, var(--z-accent))",
+      background: "var(--z-premium-fill, var(--z-accent))",
       borderColor: "transparent",
       color: "var(--z-on-premium, #fff)",
       fontWeight: 600,

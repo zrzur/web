@@ -15,11 +15,13 @@ import { useLingui } from "@lingui/solid/macro";
 
 import { BirthMonthField, Checkbox, TextField } from "@revolt/ui";
 import { styled } from "styled-system/jsx";
+import { visuallyHidden } from "styled-system/patterns";
 
 import { TranslatedError } from "@revolt/i18n/errors";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { AuthButton } from "./Flow";
+import { type Strength, passwordStrength } from "./passwordStrength";
 
 const FormStack = styled("div", {
   base: {
@@ -33,23 +35,30 @@ const FormStack = styled("div", {
 /** The captcha loads only on forms that use it (sign-up, reset, resend) */
 const Turnstile = lazy(() => import("./Turnstile"));
 
-/** Error from the server, shown above the actions and read out at once */
+/**
+ * Error from the server, inside the card above the actions and read out at
+ * once: a quiet danger wash with a hairline, the icon in the danger colour,
+ * the words in the normal text colour (readable on both themes)
+ */
 const ErrorContainer = styled("div", {
   base: {
     display: "flex",
     alignItems: "flex-start",
-    gap: "8px",
-    padding: "12px",
+    gap: "10px",
+    padding: "12px 16px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-box-bg)",
-    border: "var(--z-box-border)",
-    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-danger-muted, var(--z-box-bg))",
+    border: "1px solid color-mix(in srgb, var(--z-danger) 45%, transparent)",
+    borderRadius: "12px",
     fontSize: "14px",
     lineHeight: "20px",
+    "&:lang(ar)": { lineHeight: "22px" },
     "--z-icon-color": "var(--z-danger)",
+    animation: "authHintIn 160ms var(--z-ease-standard, ease)",
+    _motionReduce: { animation: "none" },
 
     "& > .z-icon": { flexShrink: 0, marginTop: "2px" },
-    "& a": { color: "var(--z-link, var(--md-sys-color-primary))" },
+    "& a": { color: "var(--z-auth-link, var(--z-link))" },
   },
 });
 
@@ -73,10 +82,13 @@ const useFieldConfiguration = () => {
   const { t } = useLingui();
 
   return {
+    // placeholders are a short example or hint, never a sentence with a
+    // full stop (the label above says what the field is)
     email: {
       type: "email" as const,
       name: () => t`Email`,
-      placeholder: () => t`Please enter your email.`,
+      // an address looks the same in every language
+      placeholder: () => "you@example.com",
       autocomplete: "email",
       autocapitalize: "none" as const,
       spellcheck: false,
@@ -89,7 +101,7 @@ const useFieldConfiguration = () => {
       "toggle-password": true,
       autocomplete: "current-password",
       name: () => t`Password`,
-      placeholder: () => t`Enter your current password.`,
+      placeholder: () => t`Your password`,
     },
     // same minimum as the server (MIN_PASSWORD_LENGTH)
     "new-password": {
@@ -98,7 +110,7 @@ const useFieldConfiguration = () => {
       autocomplete: "new-password",
       "toggle-password": true,
       name: () => t`New password`,
-      placeholder: () => t`Enter a new password.`,
+      placeholder: () => t`At least 10 characters`,
     },
     "log-out": {
       name: () => t`Log out of all other sessions`,
@@ -110,14 +122,16 @@ const useFieldConfiguration = () => {
       autocapitalize: "none" as const,
       spellcheck: false,
       name: () => t`Username`,
-      placeholder: () => t`Enter your preferred username.`,
+      placeholder: () => t`Your username`,
     },
     invite: {
       minLength: 1,
       type: "text" as const,
       autocomplete: "off",
+      autocapitalize: "none" as const,
+      spellcheck: false,
       name: () => t`Invite code`,
-      placeholder: () => t`Enter your invite code.`,
+      placeholder: () => t`Your invite code`,
     },
     // same limits as the server (2 to 32 characters)
     "display-name": {
@@ -148,11 +162,12 @@ interface FieldPreset {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value?: any;
   disabled?: boolean;
-  /**
-   * Shown as a note under the field while it has focus; on wide windows it
-   * sits beside the card instead, clear of password manager suggestions
-   */
+  /** Replaces the field's autocomplete token (e.g. "username" to log in) */
+  autocomplete?: string;
+  /** Shown as a note under the field while it has focus */
   hint?: JSX.Element;
+  /** On the label's row, at its far end (the "Forgot password?" link) */
+  labelAside?: JSX.Element;
 }
 
 const HintAnchor = styled("div", {
@@ -163,8 +178,8 @@ const HintAnchor = styled("div", {
 });
 
 /*
- * The hint never covers the form: it is a quiet note under its field, and on
- * wide windows it moves out to the free space beside the card.
+ * The hint never covers the form: it is a quiet note under its field (the
+ * space beside the form belongs to the showcase).
  */
 const HintCard = styled("div", {
   base: {
@@ -180,19 +195,6 @@ const HintCard = styled("div", {
     fontSize: "13px",
     lineHeight: "20px",
     animation: "authHintIn 160ms cubic-bezier(0.2, 0, 0, 1)",
-
-    "@media (min-width: 1180px)": {
-      position: "absolute",
-      zIndex: 5,
-      top: 0,
-      // past the card's own padding, then a gap
-      insetInlineStart: "calc(100% + 24px + 16px)",
-      width: "300px",
-      marginBlockStart: 0,
-      background: "var(--z-popover-bg, var(--z-bg-raised))",
-      borderColor: "var(--z-popover-border, var(--z-border-subtle))",
-      boxShadow: "var(--z-popover-lift)",
-    },
 
     "& strong": {
       display: "block",
@@ -212,7 +214,7 @@ const HintCard = styled("div", {
       minHeight: "24px",
       marginTop: "4px",
       fontWeight: 600,
-      color: "var(--z-link)",
+      color: "var(--z-auth-link, var(--z-link))",
     },
 
     "@media (prefers-reduced-motion: reduce)": {
@@ -247,6 +249,125 @@ function FieldWithHint(props: { hint: JSX.Element; children: JSX.Element }) {
         </Show>
       </div>
     </HintAnchor>
+  );
+}
+
+const PasswordNotes = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    width: "100%",
+  },
+});
+
+/** Caps Lock warning: a quiet line in the warning colour */
+const CapsNote = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    fontSize: "13px",
+    fontWeight: 600,
+    color: "var(--z-warning-text, var(--z-warning, #e0a100))",
+    "--z-icon-color": "currentColor",
+    animation: "authHintIn 160ms var(--z-ease-standard, ease)",
+    _motionReduce: { animation: "none" },
+  },
+});
+
+/** Four short segments that fill and colour as the password gets stronger */
+const Meter = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    fontSize: "12px",
+    color: "var(--z-fg-secondary)",
+
+    "& [data-bars]": {
+      display: "grid",
+      gridTemplateColumns: "repeat(4, 1fr)",
+      gap: "4px",
+      flex: 1,
+    },
+    "& [data-bar]": {
+      height: "4px",
+      borderRadius: "999px",
+      background: "var(--z-border-subtle, rgba(127,127,127,0.25))",
+      transition: "background 200ms ease",
+    },
+    "&[data-level='1'] [data-on]": { background: "var(--z-danger)" },
+    "&[data-level='2'] [data-on]": {
+      background: "var(--z-warning, #e0a100)",
+    },
+    "&[data-level='3'] [data-on], &[data-level='4'] [data-on]": {
+      background: "var(--z-success, #2fb171)",
+    },
+    "& [data-word]": {
+      minWidth: "56px",
+      textAlign: "end",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+  },
+});
+
+/**
+ * Notes under a password field: Caps Lock is on (both password fields) and,
+ * for a new password, how strong it looks. Listens on a wrapper, so the
+ * field itself stays the shared TextField
+ */
+function PasswordField(props: { meter: boolean; children: JSX.Element }) {
+  const { t } = useLingui();
+  const [caps, setCaps] = createSignal(false);
+  const [strength, setStrength] = createSignal<Strength>(0);
+
+  const words = () => ["", t`Weak`, t`Fair`, t`Good`, t`Strong`];
+
+  function readCaps(event: KeyboardEvent | MouseEvent) {
+    if (typeof event.getModifierState === "function") {
+      setCaps(event.getModifierState("CapsLock"));
+    }
+  }
+
+  return (
+    <PasswordNotes
+      onKeyDown={readCaps}
+      onKeyUp={readCaps}
+      onFocusOut={() => setCaps(false)}
+      onInput={(event) => {
+        const target = event.target as HTMLInputElement;
+        if (props.meter && target.type !== "checkbox") {
+          setStrength(passwordStrength(target.value));
+        }
+      }}
+    >
+      {props.children}
+      <div aria-live="polite">
+        <Show when={caps()}>
+          <CapsNote>
+            <Icon name="warning" size={14} />
+            {t`Caps Lock is on`}
+          </CapsNote>
+        </Show>
+      </div>
+      <Show when={props.meter && strength() > 0}>
+        <Meter data-level={strength()} data-testid="password-strength">
+          <div data-bars aria-hidden="true">
+            <For each={[1, 2, 3, 4]}>
+              {(bar) => (
+                <span data-bar data-on={bar <= strength() || undefined} />
+              )}
+            </For>
+          </div>
+          <span data-word aria-live="polite">
+            <span class={visuallyHidden()}>{t`Password strength`}: </span>
+            {words()[strength()]}
+          </span>
+        </Meter>
+      </Show>
+    </PasswordNotes>
   );
 }
 
@@ -304,8 +425,10 @@ export function Fields(props: FieldProps) {
           <TextField
             required
             {...config}
+            autocomplete={preset.autocomplete ?? config.autocomplete}
             name={preset.field}
             label={name()}
+            labelAside={preset.labelAside}
             placeholder={placeholder()}
             disabled={preset.disabled}
             value={preset.value}
@@ -314,10 +437,19 @@ export function Fields(props: FieldProps) {
           />
         );
 
+        const wrapped =
+          preset.field === "password" || preset.field === "new-password" ? (
+            <PasswordField meter={preset.field === "new-password"}>
+              {input}
+            </PasswordField>
+          ) : (
+            input
+          );
+
         return preset.hint ? (
-          <FieldWithHint hint={preset.hint}>{input}</FieldWithHint>
+          <FieldWithHint hint={preset.hint}>{wrapped}</FieldWithHint>
         ) : (
-          input
+          wrapped
         );
       }}
     </For>
@@ -527,7 +659,7 @@ export function Form(props: Props) {
               setFieldErrors(({ [name]: _, ...rest }) => rest),
           }}
         >
-          <FormStack>
+          <FormStack class="z-auth-form">
             {props.children}
             {/* role="alert" reads it out as soon as it appears */}
             <Show when={error()}>

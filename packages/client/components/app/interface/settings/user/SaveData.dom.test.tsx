@@ -85,8 +85,17 @@ describe("the Save data page", () => {
       "Avatars, server icons and banners load as previews, never as the animated original.",
       "Animated decorations, nameplates and profile effects stay still.",
       "Nothing is downloaded ahead for screens you have not opened.",
+      "Your own camera is sent smaller.",
       "In calls your voice is sent at a lower bitrate, and other people's cameras and screens wait for a tap.",
     ]);
+  });
+
+  it("promises the camera, which the call sends at 360p while saving", () => {
+    mount();
+    const lines = [
+      ...document.querySelectorAll("[data-save-data-changes] [data-row-title]"),
+    ].map((line) => line.textContent);
+    expect(lines).toContain("Your own camera is sent smaller.");
   });
 
   it("shows the list whether the switch is on or off", () => {
@@ -94,9 +103,9 @@ describe("the Save data page", () => {
     const count = () =>
       document.querySelectorAll("[data-save-data-changes] [data-row-title]")
         .length;
-    expect(count()).toBe(7);
+    expect(count()).toBe(8);
     toggle().click();
-    expect(count()).toBe(7);
+    expect(count()).toBe(8);
   });
 });
 
@@ -120,6 +129,6 @@ describe("on a media server that makes small previews", () => {
     expect(lines()).not.toContain(
       "Large pictures wait for a tap. Small ones load as usual.",
     );
-    expect(lines().length).toBe(8);
+    expect(lines().length).toBe(9);
   });
 });

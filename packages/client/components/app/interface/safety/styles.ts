@@ -276,7 +276,7 @@ export const Empty = styled("div", {
       fontWeight: 600,
       cursor: "pointer",
       transition: "background 0.12s ease",
-      _hover: { background: "var(--z-btn-surface-hover)" },
+      _hover: { background: "var(--z-card-bg-hover)" },
       "&:active": { boxShadow: "var(--z-btn-pressed)" },
     },
   },

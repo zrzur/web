@@ -9,6 +9,8 @@ export type PageId =
   | "overview"
   | "features"
   | "tickets"
+  | "applications"
+  | "tournaments"
   | "channels"
   | "emoji"
   | "soundboard"
@@ -169,6 +171,24 @@ export const SECTIONS: SectionInfo[] = [
       en: "tickets support private channel staff help desk",
       ar: "التذاكر الدعم قناة خاصة الفريق المساعدة",
       de: "tickets support privater kanal team hilfe",
+    },
+  },
+  {
+    id: "applications",
+    page: "applications",
+    words: {
+      en: "applications apply forms questions staff reviewers accept refuse",
+      ar: "التقديمات تقديم النماذج الأسئلة تقديم إداري المراجعون قبول رفض",
+      de: "bewerbungen bewerben formulare fragen team prüfer annehmen ablehnen",
+    },
+  },
+  {
+    id: "tournaments",
+    page: "tournaments",
+    words: {
+      en: "tournaments bracket league champion referees organise switch on off",
+      ar: "البطولات الدوري الشجرة البطل الحكام تنظيم تشغيل إيقاف",
+      de: "turniere turnierbaum liga champion schiedsrichter organisieren einschalten ausschalten",
     },
   },
   {
@@ -387,6 +407,9 @@ const PAGE_WORDS: Record<PageId, string> = {
   features: "features functions الميزات funktionen",
   tickets:
     "tickets support panels rooms التذاكر الدعم اللوحات غرف التذاكر tickets support panels räume",
+  applications:
+    "applications forms apply التقديمات النماذج bewerbungen formulare",
+  tournaments: "tournaments البطولات turniere",
   channels: "channels القنوات kanäle",
   emoji: "emoji الإيموجي emojis",
   soundboard: "soundboard sounds لوحة الأصوات الأصوات soundboard sounds",

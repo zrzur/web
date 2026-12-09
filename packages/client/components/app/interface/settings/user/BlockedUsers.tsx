@@ -5,6 +5,7 @@ import { Trans } from "@lingui/solid/macro";
 import { useClient } from "@revolt/client";
 import { useModals } from "@revolt/modal";
 import { Avatar, Button, SettingsRow, SettingsSection } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
  * The people you block, each with Unblock: the same list as Friends →
@@ -30,6 +31,7 @@ export function BlockedUsers() {
         when={blocked().length}
         fallback={
           <SettingsRow
+            icon={<Icon name="prohibit" size={20} />}
             title={<Trans>You haven't blocked anyone</Trans>}
             data-testid="blocked-empty"
           />

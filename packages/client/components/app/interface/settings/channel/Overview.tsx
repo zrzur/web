@@ -1,5 +1,5 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { Match, Show, Switch } from "solid-js";
+import { For, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
@@ -27,6 +27,11 @@ import { styled } from "styled-system/jsx";
 
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
 import { parseUserLimit, userLimitChange } from "@revolt/rtc/moderation";
+import {
+  chatChoices,
+  hasChatSetting,
+  linkedChatId,
+} from "@revolt/ui/components/features/voice/rooms/roomChat";
 import { ChannelSettingsProps } from "../ChannelSettings";
 import { UserLimitSlider } from "./UserLimitSlider";
 
@@ -42,6 +47,42 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
   const { openModal } = useModals();
   const instance = useInstance();
   const duration = useDurationFormat();
+
+  // the voice room's chat as saved (proposal 0004); "" is the room's own
+  // messages. Read from the server once as well: an SDK that does not know
+  // `voice.chat` yet drops it from the channel it keeps.
+  /* eslint-disable solid/reactivity */
+  const [savedChat, setSavedChat] = createSignal(
+    linkedChatId(props.channel) ?? "",
+  );
+  if (hasChatSetting(props.channel)) {
+    void client()
+      .api.get(`/channels/${props.channel.id as ""}`)
+      .then((raw) => {
+        const chat = (raw as { voice?: { chat?: string | null } }).voice?.chat;
+        if (typeof chat !== "string") return;
+        setSavedChat(chat);
+        if (!editGroup.controls.chat.isDirty) {
+          editGroup.controls.chat.setValue(chat);
+        }
+      })
+      .catch(() => {});
+  }
+  /* eslint-enable solid/reactivity */
+
+  /** The server's text channels the room can use as its chat */
+  const chatChannels = () =>
+    chatChoices(
+      props.channel,
+      props.channel.server?.orderedChannels.flatMap(
+        (category) => category.channels,
+      ) ?? [],
+    );
+  /** A saved chat this editor cannot see: kept, and named as such */
+  const hiddenChat = () => {
+    const id = editGroup.controls.chat.value;
+    return !!id && !chatChannels().some((channel) => channel.id === id);
+  };
 
   /* eslint-disable solid/reactivity */
   // we want to take the initial value only
@@ -59,6 +100,7 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
     ),
     announcement: createFormControl(props.channel.announcement),
     roomName: createFormControl(props.channel.voice?.roomName ?? ""),
+    chat: createFormControl(savedChat()),
   });
   /* eslint-enable solid/reactivity */
 
@@ -74,6 +116,7 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
     );
     editGroup.controls.announcement.setValue(props.channel.announcement);
     editGroup.controls.roomName.setValue(props.channel.voice?.roomName ?? "");
+    editGroup.controls.chat.setValue(savedChat());
   }
 
   async function onSubmit() {
@@ -126,7 +169,18 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
       };
     }
 
+    // the room's chat: a channel id links it, an empty text clears it
+    const chat = editGroup.controls.chat.value;
+    const chatChanged =
+      hasChatSetting(props.channel) &&
+      editGroup.controls.chat.isDirty &&
+      chat !== savedChat();
+    if (chatChanged) {
+      changes.voice = { ...changes.voice, chat } as typeof changes.voice;
+    }
+
     await props.channel.edit(changes);
+    if (chatChanged) setSavedChat(chat);
   }
 
   const toggleAnnouncement = () => {
@@ -173,12 +227,13 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
                 />
               }
               caption={
-                <Trans>
-                  Square, up to{" "}
-                  {humanFileSize(
+                // the same line as the server picture's; in the narrow picture column each part
+                // is a line of its own, so "· up to" never starts a line
+                <PictureCaption
+                  text={t`512 × 512 px · up to ${humanFileSize(
                     instance.limits().file_upload_size_limits["icons"],
-                  )}
-                </Trans>
+                  )}`}
+                />
               }
             >
               <Form2.TextField
@@ -264,10 +319,49 @@ export default function ChannelOverview(props: ChannelSettingsProps) {
                     </SettingsFormPanel>
                   </Show>
                 </Show>
+                {/* temporary rooms follow the chat of their room maker */}
+                <Show when={hasChatSetting(props.channel)}>
+                  <SettingsFormPanel>
+                    <Form2.Select
+                      label={t`Chat in Zrzur Voice`}
+                      control={editGroup.controls.chat}
+                      data-testid="voice-room-chat"
+                    >
+                      <MenuItem value="">
+                        <Trans>This room's messages</Trans>
+                      </MenuItem>
+                      <For each={chatChannels()}>
+                        {(channel) => (
+                          <MenuItem value={channel.id} dir="auto">
+                            #{channel.name}
+                          </MenuItem>
+                        )}
+                      </For>
+                      <Show when={hiddenChat()}>
+                        <MenuItem value={editGroup.controls.chat.value}>
+                          <Trans>A channel you can't see</Trans>
+                        </MenuItem>
+                      </Show>
+                    </Form2.Select>
+                    <Hint>
+                      <Trans>
+                        The chat everyone in the call sees: in Zrzur Voice and
+                        beside the room here. Pick a text channel to share one
+                        chat between several rooms.
+                      </Trans>
+                    </Hint>
+                    <Show when={props.channel.isRoomMaker}>
+                      <Hint>
+                        <Trans>Rooms made here use the same chat.</Trans>
+                      </Hint>
+                    </Show>
+                  </SettingsFormPanel>
+                </Show>
               </SettingsSection>
             </Show>
-            {/* voice rooms have no chat: slowmode and announcement don't apply
-                (the server refuses announcement on a voice room) */}
+            {/* slowmode and announcement are for text channels: not for a
+                voice room's own messages (the server refuses announcement on
+                a voice room) */}
             <Show when={!props.channel.isVoice}>
               <SettingsSection title={<Trans>Chat</Trans>}>
                 <SettingsFormPanel>
@@ -386,3 +480,12 @@ const MatureRow = styled("div", {
     padding: "14px 16px",
   },
 });
+
+/** A picture's size line, its parts (split at " · ") one per line */
+function PictureCaption(props: { text: string }) {
+  return (
+    <For each={props.text.split(" · ")}>
+      {(part) => <span style={{ display: "block" }}>{part}</span>}
+    </For>
+  );
+}

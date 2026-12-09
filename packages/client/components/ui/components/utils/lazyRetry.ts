@@ -57,5 +57,8 @@ export function lazyRetry<T extends Component<any>>( // eslint-disable-line @typ
         });
       },
     });
-  return Contained as unknown as T;
+  // fetch the part ahead of use, so opening it does not wait
+  return Object.assign(Contained, { preload: Part.preload }) as unknown as T & {
+    preload: () => Promise<unknown>;
+  };
 }

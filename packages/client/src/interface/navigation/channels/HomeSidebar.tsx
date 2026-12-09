@@ -42,6 +42,9 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { eventsEnabled } from "../../events/EventsLink";
 
 import { isIgnored } from "@revolt/client/ignored";
+import { teamOfChat } from "@revolt/client/teamTags";
+import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
+import { ConversationSlot } from "./ConversationSlot";
 import { HomeSidebarPhone } from "./HomeSidebarPhone";
 import { SidebarBase } from "./common";
 
@@ -332,22 +335,18 @@ const HomeSidebarWide = (props: Props) => {
               itemSize={{ height: 48 }}
             >
               {(item) => (
-                <div
-                  style={{
-                    ...item.style,
-                    width: "100%",
-                    "padding-block": "3px",
-                  }}
-                >
-                  <Entry
-                    // @ts-expect-error missing type on Entry
-                    role="listitem"
-                    tabIndex={item.tabIndex}
-                    channel={item.item}
-                    active={item.item.id === props.channelId}
-                    isMobile={isMobile}
-                  />
-                </div>
+                <ConversationSlot item={item}>
+                  {(channel) => (
+                    <Entry
+                      // @ts-expect-error missing type on Entry
+                      role="listitem"
+                      tabIndex={item.tabIndex}
+                      channel={channel()}
+                      active={channel().id === props.channelId}
+                      isMobile={isMobile}
+                    />
+                  )}
+                </ConversationSlot>
               )}
             </VirtualContainer>
           </Deferred>
@@ -394,13 +393,21 @@ const ButtonTitle = styled("div", {
   },
 });
 
+// the same red count as on the server rail and the Pending tab: one
+// meaning, one look (it was pink here, red there)
 const PendingBadge = styled("div", {
   base: {
-    ...typography.raw({ class: "label", size: "small" }),
-    padding: "2px 6px",
-    color: "var(--z-on-mention-badge, #FFFFFF)",
-    background: "var(--z-mention-badge, #C2337A)",
-    borderRadius: "var(--z-shape-chip, 6px)",
+    minWidth: "18px",
+    height: "16px",
+    paddingInline: "5px",
+    borderRadius: "8px",
+    display: "grid",
+    placeItems: "center",
+    fontSize: "11px",
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+    color: "var(--z-on-danger, #FFFFFF)",
+    background: "var(--z-danger-strong, var(--z-badge))",
   },
 });
 
@@ -444,6 +451,7 @@ function Entry(
   const [local, remote] = splitProps(props, ["channel", "active", "isMobile"]);
 
   const { t } = useLingui();
+  const client = useClient();
 
   /**
    * Determine user status if present
@@ -471,6 +479,9 @@ function Entry(
       {...remote}
       href={`/channel/${local.channel.id}`}
       size="normal"
+      // a name over a second line needs more than a plain row's 34 px; the
+      // list gives each conversation 48 px
+      style={{ "--z-row-height": "44px" }}
       alert={
         !local.active &&
         local.channel.unread &&
@@ -488,13 +499,7 @@ function Entry(
       icon={
         <Switch>
           <Match when={local.channel.type === "Group"}>
-            <Avatar
-              size={32}
-              shape="rounded-square"
-              fallback={local.channel.name}
-              src={local.channel.iconURL}
-              primaryContrast
-            />
+            <GroupPicture channel={local.channel} size={32} />
           </Match>
           <Match when={local.channel.type === "DirectMessage"}>
             <AvatarDecoration
@@ -541,6 +546,10 @@ function Entry(
               <TextWithEmoji content={local.channel.name!} />
             </OverflowingText>
             <span class={typography({ class: "_status" })}>
+              <Show when={teamOfChat(client(), local.channel.id)}>
+                {t`Team chat`}
+                {" · "}
+              </Show>
               <Plural
                 value={local.channel.recipientIds.size}
                 one="# member"

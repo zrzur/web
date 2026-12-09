@@ -15,6 +15,7 @@ import { styled } from "styled-system/jsx";
 
 import { iconSize, symbolSize, Text } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { useStillMotion } from "@revolt/ui/motion";
 
 import Breakpoint from "../../common/Breakpoint";
 
@@ -27,13 +28,13 @@ const Base = styled("div", {
     minWidth: "220px",
     maxWidth: "280px",
     overflow: "hidden",
-    borderRadius: "12px",
+    borderRadius: "var(--z-shape-menu, 12px)",
     // the same layered surface as dialogs and buttons: a soft two-shade
     // fill, a light top edge, a fine border and a deep, soft shadow
     border:
       "1px solid var(--z-popover-border, color-mix(in srgb, var(--z-fg-primary) 11%, transparent))",
     background:
-      "var(--z-popover-bg, var(--z-bg-raised, var(--md-sys-color-surface-container)))",
+      "var(--z-float-sheen, none), var(--z-popover-bg, var(--z-bg-raised, var(--md-sys-color-surface-container)))",
     boxShadow:
       "inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25)",
     color: "var(--z-fg-primary, var(--md-sys-color-on-surface))",
@@ -51,7 +52,7 @@ function onMenuKeyDown(e: KeyboardEvent) {
   const menu = e.currentTarget as HTMLElement;
   const items = [
     ...menu.querySelectorAll<HTMLElement>(
-      "[role='menuitem']:not([aria-disabled='true']), input, select",
+      "[role='menuitem']:not([aria-disabled='true']), [role='menuitemradio']:not([aria-disabled='true']), input, select",
     ),
   ];
   if (!items.length) return;
@@ -149,7 +150,7 @@ export const ContextMenuItem = styled("a", {
     padding: "0 10px",
     // the same row in every menu (owner, 2026-11-29, design "calm"): words
     // that read clearly, one icon size, a softly rounded row
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-row, 8px)",
     fontSize: "15px",
     fontWeight: 500,
     lineHeight: "20px",
@@ -229,7 +230,7 @@ export const ContextMenuItem = styled("a", {
         "&:hover, &:focus-visible": {
           color: "var(--z-danger, var(--md-sys-color-error))",
           "--z-icon-color": "var(--z-icon-danger)",
-          background: "color-mix(in srgb, var(--z-danger) 16%, transparent)",
+          background: "color-mix(in srgb, var(--z-danger) 11%, transparent)",
         },
       },
     },
@@ -301,6 +302,7 @@ export function ContextMenuSubMenu(
   },
 ) {
   const [anchor, setAnchor] = createSignal<HTMLDivElement>();
+  const still = useStillMotion();
   const [ref, setRef] = createSignal<HTMLDivElement>();
 
   const [show, setShow] = createSignal<"hide" | "show" | boolean>(false);
@@ -403,10 +405,10 @@ export function ContextMenuSubMenu(
                 left: `${position.x ?? 0}px`,
                 "z-index": 1000,
               }}
-              initial={{ opacity: 0, x: -4 }}
+              initial={still() ? { opacity: 0 } : { opacity: 0, x: -4 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.12, easing: "ease-out" }}
+              transition={{ duration: still() ? 0 : 0.12, easing: "ease-out" }}
               onMouseLeave={() =>
                 setShow((show) => (show === true ? false : show))
               }

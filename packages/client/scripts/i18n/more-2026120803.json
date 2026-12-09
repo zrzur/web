@@ -1,0 +1,24 @@
+{
+  "team fact\u0004Games": ["Jeux", "Juegos", "Игры", "游戏"],
+  "team fact\u0004Region": ["Région", "Región", "Регион", "地区"],
+  "team fact\u0004Languages": ["Langues", "Idiomas", "Языки", "语言"],
+  "team fact\u0004Founded": ["Fondée", "Fundado", "Основана", "成立于"],
+  "Teams looking for <0>players</0>": [
+    "Des équipes cherchent des <0>joueurs</0>",
+    "Equipos que buscan <0>jugadores</0>",
+    "Команды ищут <0>игроков</0>",
+    "正在招募<0>玩家</0>的队伍"
+  ],
+  "Open a team to apply, or start your own.": [
+    "Ouvre une équipe pour postuler, ou crée la tienne.",
+    "Abre un equipo para postularte, o crea el tuyo.",
+    "Откройте команду, чтобы подать заявку, или создайте свою.",
+    "打开队伍即可申请，或创建你自己的队伍。"
+  ],
+  "Give the free Wing that comes with Plus, or move one of yours here.": [
+    "Donne la Plume gratuite incluse avec Plus, ou déplace ici l'une des tiennes.",
+    "Da la Pluma gratis incluida con Plus, o mueve aquí una de las tuyas.",
+    "Подарите бесплатное Перо из Plus или перенесите сюда одно из своих.",
+    "赠送 Plus 附带的免费羽毛，或把你的一个羽毛移到这里。"
+  ]
+}

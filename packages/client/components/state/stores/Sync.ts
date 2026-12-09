@@ -46,6 +46,7 @@ export class Sync extends AbstractStore<"sync", TypeSynchronisation> {
   default(): TypeSynchronisation {
     return {
       revision: {
+        calendar: 0,
         collectibles: 0,
         keybinds: 0,
         "lobby-steps": 0,

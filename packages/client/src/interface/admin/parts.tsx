@@ -499,6 +499,9 @@ const Summary = styled("p", {
     background: "var(--z-bg-raised)",
     whiteSpace: "pre-wrap",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     overflowWrap: "anywhere",
   },
 });

@@ -1,6 +1,6 @@
-import { For, type JSX, Show, createSignal, onCleanup } from "solid-js";
+import { type JSX, For, Show, createSignal, onCleanup } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -49,7 +49,11 @@ export function MessageText(props: { text: string }) {
           typeof part === "string" ? (
             part
           ) : (
-            <a href={part.href} target="_blank" rel="noopener noreferrer nofollow">
+            <a
+              href={part.href}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+            >
               {part.href}
             </a>
           )
@@ -63,7 +67,9 @@ const isPicture = (a: TicketAttachment) =>
   /^image\/(png|jpe?g|gif|webp)$/i.test(a.content_type);
 
 /** The files of one message: pictures as pictures, the rest as downloads */
-export function MessageFiles(props: SectionProps & { attachments: TicketAttachment[] }) {
+export function MessageFiles(
+  props: SectionProps & { attachments: TicketAttachment[] },
+) {
   const { t } = useLingui();
   const [big, setBig] = createSignal<string>();
   const url = (a: TicketAttachment) => fileUrl(props, "attachments", a.id);
@@ -88,7 +94,11 @@ export function MessageFiles(props: SectionProps & { attachments: TicketAttachme
             <a
               class="file"
               data-testid="admin-ticket-file"
-              href={url(a) ? `${url(a)}/${encodeURIComponent(a.filename)}` : undefined}
+              href={
+                url(a)
+                  ? `${url(a)}/${encodeURIComponent(a.filename)}`
+                  : undefined
+              }
               download={a.filename}
               target="_blank"
               rel="noopener noreferrer"
@@ -211,7 +221,12 @@ export function useFilePick() {
       <Show when={files().length || problem()}>
         <Pending>
           <For each={files()}>
-            {(file, i) => <Chip file={file} onRemove={() => setFiles(files().filter((_, j) => j !== i()))} />}
+            {(file, i) => (
+              <Chip
+                file={file}
+                onRemove={() => setFiles(files().filter((_, j) => j !== i()))}
+              />
+            )}
           </For>
           <Show when={problem()}>
             <small class="bad" role="alert">
@@ -238,7 +253,11 @@ function Chip(props: { file: File; onRemove: () => void }) {
       </Show>
       <bdi>{props.file.name}</bdi>
       <small>{fileSize(props.file.size)}</small>
-      <button type="button" aria-label={t`Remove`} onClick={() => props.onRemove()}>
+      <button
+        type="button"
+        aria-label={t`Remove`}
+        onClick={() => props.onRemove()}
+      >
         <Icon name="x" size={14} />
       </button>
     </span>
@@ -260,7 +279,12 @@ const Files = styled("div", {
       background: "var(--z-bg-raised)",
       maxWidth: "260px",
       maxHeight: "200px",
-      "& img": { display: "block", maxWidth: "260px", maxHeight: "200px", objectFit: "cover" },
+      "& img": {
+        display: "block",
+        maxWidth: "260px",
+        maxHeight: "200px",
+        objectFit: "cover",
+      },
     },
     "& .file": {
       display: "flex",
@@ -273,8 +297,17 @@ const Files = styled("div", {
       color: "var(--z-fg-primary)",
       textDecoration: "none",
       maxWidth: "320px",
-      "& span": { display: "flex", flexDirection: "column", minWidth: 0, flex: 1 },
-      "& bdi": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+      "& span": {
+        display: "flex",
+        flexDirection: "column",
+        minWidth: 0,
+        flex: 1,
+      },
+      "& bdi": {
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      },
       "& small": { color: "var(--z-fg-muted)", fontSize: "12px" },
       _hover: { borderColor: "var(--z-fg-muted)" },
     },
@@ -325,9 +358,22 @@ const Pending = styled("div", {
       background: "var(--z-bg-raised)",
       border: "1px solid var(--z-border-subtle)",
       fontSize: "13px",
-      "& img": { width: "24px", height: "24px", borderRadius: "4px", objectFit: "cover" },
-      "& bdi": { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-      "& small": { color: "var(--z-fg-muted)", fontSize: "11px", flexShrink: 0 },
+      "& img": {
+        width: "24px",
+        height: "24px",
+        borderRadius: "4px",
+        objectFit: "cover",
+      },
+      "& bdi": {
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      },
+      "& small": {
+        color: "var(--z-fg-muted)",
+        fontSize: "11px",
+        flexShrink: 0,
+      },
       "& button": {
         border: "none",
         background: "transparent",
@@ -337,6 +383,6 @@ const Pending = styled("div", {
         placeItems: "center",
       },
     },
-    "& .bad": { color: "var(--z-danger, #EF4444)", fontSize: "12px" },
+    "& .bad": { color: "var(--z-danger)", fontSize: "12px" },
   },
 });

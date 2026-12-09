@@ -4,6 +4,7 @@ import {
   PERMISSION_GROUPS,
   askedGroups,
   askedPermissions,
+  canAddBotToGroup,
   hasBit,
   inviteQuery,
   toggleBit,
@@ -79,5 +80,31 @@ describe("listing what a bot asks for", () => {
     ]) {
       expect(named).toContain(2 ** bit);
     }
+  });
+});
+
+describe("groups a bot can be added to", () => {
+  const group = (ownerId: string, members: string[] = []) => ({
+    type: "Group",
+    ownerId,
+    recipientIds: new Set(members),
+  });
+
+  it("lists only groups you own", () => {
+    expect(canAddBotToGroup(group("me"), "me", "bot")).toBe(true);
+    // the server answers NotOwner for anyone else's group
+    expect(canAddBotToGroup(group("someone"), "me", "bot")).toBe(false);
+  });
+
+  it("leaves out groups the bot is already in, and other channels", () => {
+    expect(canAddBotToGroup(group("me", ["bot"]), "me", "bot")).toBe(false);
+    expect(
+      canAddBotToGroup(
+        { type: "TextChannel", ownerId: "me", recipientIds: new Set() },
+        "me",
+        "bot",
+      ),
+    ).toBe(false);
+    expect(canAddBotToGroup(group("me"), undefined, "bot")).toBe(false);
   });
 });

@@ -25104,3 +25104,510 @@ msgstr ""
 #: src/interface/VoiceSignIn.tsx
 msgid "This request comes from another network. Open it on the computer where Zrzur Voice is running."
 msgstr ""
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Maximise"
+msgstr "Maximize"
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Restore down"
+msgstr "Restore down"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Obsidian Rose"
+msgstr "Obsidian Rose"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Near-black stone with soft rose actions and warm gold highlights."
+msgstr "Near-black stone with soft rose actions and warm gold highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Midnight Purple"
+msgstr "Midnight Purple"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep violet panels with lavender actions and pink highlights."
+msgstr "Deep violet panels with lavender actions and pink highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Nebula"
+msgstr "Nebula"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep space indigo with orchid actions and icy blue highlights."
+msgstr "Deep space indigo with orchid actions and icy blue highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Royal Navy"
+msgstr "Royal Navy"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark navy panels with bright blue actions and gold highlights."
+msgstr "Dark navy panels with bright blue actions and gold highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Deep Ocean"
+msgstr "Deep Ocean"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark sea teal with turquoise actions and coral highlights."
+msgstr "Dark sea teal with turquoise actions and coral highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Emerald Night"
+msgstr "Emerald Night"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Night green panels with emerald actions and gold highlights."
+msgstr "Night green panels with emerald actions and gold highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Crimson Eclipse"
+msgstr "Crimson Eclipse"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Dark wine panels with crimson actions and amber highlights."
+msgstr "Dark wine panels with crimson actions and amber highlights."
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Amber Noir"
+msgstr "Amber Noir"
+
+#: components/app/interface/settings/user/appearance/AppearanceMenu.tsx
+msgid "Warm black with amber actions and coral highlights."
+msgstr "Warm black with amber actions and coral highlights."
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Look & language"
+msgstr "Look & language"
+
+#: components/app/interface/settings/UserSettings.tsx
+msgid "Calls & notifications"
+msgstr "Calls & notifications"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Game overlay"
+msgstr "Game overlay"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
+msgstr "Who is in your call, in a corner over your game. It shows while someone else is in the call with you."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Show the overlay over games"
+msgstr "Show the overlay over games"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Names and pictures of the people in your call, with a ring around whoever speaks."
+msgstr "Names and pictures of the people in your call, with a ring around whoever speaks."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Also over other apps"
+msgstr "Also over other apps"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows over every app in front, not only games."
+msgstr "Shows over every app in front, not only games."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Only who is speaking"
+msgstr "Only who is speaking"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Lists a person only while they talk."
+msgstr "Lists a person only while they talk."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Corner"
+msgstr "Corner"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top left"
+msgstr "Top left"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Top right"
+msgstr "Top right"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom left"
+msgstr "Bottom left"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Bottom right"
+msgstr "Bottom right"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Try it"
+msgstr "Try it"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Shows sample people in that corner for ten seconds."
+msgstr "Shows sample people in that corner for ten seconds."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "More for the desktop app"
+msgstr "More for the desktop app"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "These live with the settings they belong to."
+msgstr "These live with the settings they belong to."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Mute, deafen and push to talk while a game is in front."
+msgstr "Mute, deafen and push to talk while a game is in front."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Games and apps on this computer"
+msgstr "Games and apps on this computer"
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Which games and apps Zrzur recognises and shares as your activity."
+msgstr "Which games and apps Zrzur recognises and shares as your activity."
+
+#: components/app/interface/settings/user/Native.tsx
+msgid "Notifications while Zrzur is open or in the tray."
+msgstr "Notifications while Zrzur is open or in the tray."
+
+#: components/app/interface/desktop/Titlebar.tsx
+msgid "Zrzur is reconnecting…"
+msgstr "Zrzur is reconnecting…"
+
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Others hear you while you hold it."
+msgstr "Others hear you while you hold it."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "One press turns the call's sound off, the next on."
+msgstr "One press turns the call's sound off, the next on."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
+msgstr "Zrzur hears only the keys you choose here, also while a game is in front. Nothing is recorded or sent."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "For a game run as administrator, run Zrzur as administrator too."
+msgstr "For a game run as administrator, run Zrzur as administrator too."
+
+#: components/app/interface/settings/user/voice/GameKeysOptions.tsx
+msgid "Checks your keys while another window is in front."
+msgstr "Checks your keys while another window is in front."
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "No notifications or sounds"
+msgstr "No notifications or sounds"
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Only mentions notify you"
+msgstr "Only mentions notify you"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles and their colours."
+msgstr "Categories, channels, roles and their colours."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots, emoji and files."
+msgstr "Messages, members, bots, emoji and files."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Zrzur never asks for your Discord password and is not affiliated with Discord."
+msgstr "Zrzur never asks for your Discord password and is not affiliated with Discord."
+
+#: components/app/interface/settings/user/Sessions.tsx
+msgid "Zrzur Desktop on {os}"
+msgstr "Zrzur Desktop on {os}"
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "An event can start up to a year from now."
+msgstr "An event can start up to a year from now."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "The end time has passed. Choose a later time."
+msgstr "The end time has passed. Choose a later time."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "Write a title."
+msgstr "Write a title."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "A link here starts with http:// or https://."
+msgstr "A link here starts with http:// or https://."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+msgstr "This file is not a picture. Choose a PNG, JPEG, GIF or WebP file."
+
+#: components/modal/modals/ServerEventEditor.tsx
+msgid "It has started, so the start stays as it is."
+msgstr "It has started, so the start stays as it is."
+
+#: src/interface/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "View event"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Create polls"
+msgstr "Create polls"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Start a poll for others to vote on"
+msgstr "Start a poll for others to vote on"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Manage events"
+msgstr "Manage events"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Plan events and change or cancel every event of the server"
+msgstr "Plan events and change or cancel every event of the server"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't start polls in this channel."
+msgstr "You can't start polls in this channel."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "An answer with an emoji needs words too."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Two answers say the same thing."
+msgstr "Two answers say the same thing."
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "Most votes"
+msgstr "Most votes"
+
+#: components/app/interface/channels/text/poll/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "You can't vote in this channel"
+
+#: src/interface/channels/ChannelHeader.tsx
+#: src/interface/channels/voice/VoiceChannel.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Room chat"
+msgstr "Room chat"
+
+#: components/app/interface/settings/channel/Overview.tsx
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "This room's messages"
+msgstr "This room's messages"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Open the channel"
+msgstr "Open the channel"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "Close room chat"
+msgstr "Close room chat"
+
+#: src/interface/channels/voice/VoiceRoomChat.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "The chat linked to this room can't be shown to you. These are the room's own messages."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Chat in Zrzur Voice"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "A channel you can't see"
+msgstr "A channel you can't see"
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+
+#: components/app/interface/settings/channel/Overview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Rooms made here use the same chat."
+
+#: components/modal/modals/ScreenSharePicker.tsx
+msgid "Optimise for"
+msgstr "Optimize for"
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Open the thread as a page"
+msgstr ""
+
+#: src/interface/channels/text/ThreadBeside.tsx
+msgid "Close thread"
+msgstr ""
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "Open thread {0}"
+msgstr ""
+
+#: components/app/interface/channels/text/ThreadChip.tsx
+msgid "There are no recent messages in this thread."
+msgstr ""
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Started by <0>{0}</0>"
+msgstr ""
+
+#: src/interface/navigation/servers/UserMenu.tsx
+msgid "Manage accounts"
+msgstr "Manage accounts"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Microphone settings"
+msgstr "Microphone settings"
+
+#: src/interface/navigation/channels/AccountBar.tsx
+msgid "Sound settings"
+msgstr "Sound settings"
+
+#: components/app/interface/settings/user/SaveData.tsx
+msgid "Your own camera is sent smaller."
+#: src/interface/admin/serverMore.tsx
+msgid "This server has no invites."
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "No reports about this server."
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers they own"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Other servers they are in"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Bots they own"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Servers and bots"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Listed"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Not listed"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "An ordinary server"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Thread"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Reported by"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} permissions"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "{count} members"
+msgstr ""
+
+#: src/interface/admin/serverMore.tsx
+msgid "Counted among the first {0} members only."
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your password"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "At least 10 characters"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your username"
+msgstr ""
+
+#: components/auth/src/flows/Form.tsx
+msgid "Your invite code"
+msgstr ""
+
+#. placeholder {0}: live().length - 3
+#: src/interface/tournaments/MatchList.tsx
+msgid "{0, plural, one {# more} other {# more}}"
+msgstr "{0, plural, one {# more} other {# more}}"
+
+#. placeholder {0}: labels.when(at())
+#: src/interface/tournaments/Organiser.tsx
+msgid "Accepted the rules {0}"
+msgstr "Accepted the rules {0}"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "All"
+msgstr "All"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Mine"
+msgstr "Mine"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No match is being played right now"
+msgstr "No match is being played right now"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "No matches here"
+msgstr "No matches here"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "Played"
+msgstr "Played"
+
+#: src/interface/tournaments/Organiser.tsx
+msgctxt "tournament step"
+msgid "Playing"
+msgstr "Playing"
+
+#: src/interface/tournaments/MatchList.tsx
+msgid "Show matches"
+msgstr "Show matches"
+
+#: src/interface/tournaments/labels.tsx
+msgctxt "tournament entry"
+msgid "Still in"
+msgstr "Still in"
+
+#: src/interface/tournaments/MatchList.tsx
+msgctxt "tournament matches"
+msgid "To play"
+msgstr "To play"
+
+#. placeholder {0}: labels.number(state().played)
+#. placeholder {1}: labels.number(state().total)
+#: src/interface/tournaments/TournamentList.tsx
+msgid "{0} of {1} matches played"
+msgstr "{0} of {1} matches played"
+
+#: src/interface/tournaments/parts.tsx
+msgctxt "tournament status"
+msgid "In progress"
+msgstr "In progress"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "Match {number}"
+msgstr "Match {number}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "says <0>{winnerName}</0> won {high}–{low}"
+msgstr "says <0>{winnerName}</0> won {high}–{low}"
+
+#. placeholder {0}: props.userName(item().actor)
+#. placeholder {1}: labels.when(item().at)
+#: src/interface/tournaments/MatchView.tsx
+msgid "Settled by <0>{0}</0>, {1}"
+msgstr "Settled by <0>{0}</0>, {1}"
+
+#: src/interface/tournaments/MatchView.tsx
+msgid "The reports differed"
+msgstr "The reports differed"

@@ -25,15 +25,15 @@ import { Modals } from "../types";
 import { cropProcess } from "./CropProcess";
 
 /**
- * Per-server identity: avatar on the start side, nickname and pronouns on
- * the end side.
+ * Per-server identity: the picture in one box on top, the names under it.
  *
- * [ (avatar) ] [ Nickname          ]
- * [  change  ] [ Pronouns          ]
- * [  remove  ]
+ * [ (avatar)  Server avatar          [Change] [Remove] ]
+ * [           Up to 4 MB                               ]
+ * Nickname              Pronouns
+ * [                   ] [                   ]
  *
- * Moderators changing someone else's nickname get the same layout with a
- * read-only avatar and only the nickname field.
+ * Moderators changing someone else's nickname get the box with a
+ * read-only picture and only the nickname field.
  */
 export function ServerIdentityModal(
   props: DialogProps & Modals & { type: "server_identity" },
@@ -111,6 +111,11 @@ export function ServerIdentityModal(
 
   const submit = Form2.useSubmitHandler(group, onSubmit);
 
+  let picker: HTMLDivElement | undefined;
+  /** the Change button opens the same file chooser as the picture */
+  const choose = () =>
+    picker?.querySelector<HTMLElement>("[role='button']")?.click();
+
   function removeAvatar() {
     group.controls.avatar.setValue(null);
     group.controls.avatar.markDirty(true);
@@ -122,7 +127,7 @@ export function ServerIdentityModal(
       iconName="identification-card"
       show={props.show}
       onClose={props.onClose}
-      size="lg"
+      size="md"
       title={
         <Show
           when={self}
@@ -165,18 +170,19 @@ export function ServerIdentityModal(
     >
       <form onSubmit={submit}>
         <Layout>
-          <Side>
+          <PictureBox>
             <Show
               when={self}
               fallback={
                 <Avatar
                   src={props.member.animatedAvatarURL}
                   fallback={props.member.user?.displayName}
-                  size={112}
+                  size={72}
                 />
               }
             >
               <AvatarPicker
+                ref={picker}
                 style={{
                   "--main-avatar": props.member.user?.animatedAvatarURL
                     ? `url('${props.member.user.animatedAvatarURL}')`
@@ -188,7 +194,7 @@ export function ServerIdentityModal(
                   accept="image/*"
                   label={t`Change server avatar`}
                   imageJustify={false}
-                  imageHeight={112}
+                  imageHeight={72}
                   allowRemoval={false}
                   hideMaxSize
                   maxSize={avatarLimit()}
@@ -202,32 +208,48 @@ export function ServerIdentityModal(
                   })}
                 />
               </AvatarPicker>
-              <Hint>
-                <Show
-                  when={group.controls.avatar.value}
-                  fallback={<Trans>Using your main avatar</Trans>}
-                >
-                  <Trans>Server avatar</Trans>
-                </Show>
+            </Show>
+
+            <Hint>
+              <Show
+                when={self}
+                fallback={
+                  <strong dir="auto">
+                    {props.member.user?.displayName ??
+                      props.member.user?.username}
+                  </strong>
+                }
+              >
+                <strong>
+                  <Show
+                    when={group.controls.avatar.value}
+                    fallback={<Trans>Using your main avatar</Trans>}
+                  >
+                    <Trans>Server avatar</Trans>
+                  </Show>
+                </strong>
                 <span>
                   <Trans>Up to {humanFileSize(avatarLimit())}</Trans>
                 </span>
-              </Hint>
-              <Show when={group.controls.avatar.value}>
-                <Button
-                  size="sm"
-                  shape="square"
-                  variant="text"
-                  onPress={removeAvatar}
-                >
-                  <Icon name="trash" size={16} />
-                  <Trans>Remove</Trans>
-                </Button>
               </Show>
-            </Show>
-          </Side>
+            </Hint>
 
-          <Fields>
+            <Show when={self}>
+              <PictureActions>
+                <Button size="sm" variant="tonal" onPress={choose}>
+                  <Trans>Change</Trans>
+                </Button>
+                <Show when={group.controls.avatar.value}>
+                  <Button size="sm" variant="text" onPress={removeAvatar}>
+                    <Icon name="trash" size={16} />
+                    <Trans>Remove</Trans>
+                  </Button>
+                </Show>
+              </PictureActions>
+            </Show>
+          </PictureBox>
+
+          <Fields data-single={!self || undefined}>
             <Form2.TextField
               minlength={1}
               maxlength={32}
@@ -259,69 +281,90 @@ export function ServerIdentityModal(
 
 const Layout = styled("div", {
   base: {
-    display: "grid",
-    gridTemplateColumns: "148px minmax(0, 1fr)",
-    alignItems: "start",
-    gap: "24px",
-
-    "@media (max-width: 520px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      gap: "16px",
-    },
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    minWidth: 0,
   },
 });
 
-const Side = styled("div", {
+/** the picture and what it is, in the box colour of a Settings group */
+const PictureBox = styled("div", {
   base: {
     display: "flex",
-    flexDirection: "column",
     alignItems: "center",
-    gap: "8px",
-    paddingTop: "4px",
-    textAlign: "center",
+    flexWrap: "wrap",
+    gap: "14px 16px",
+    padding: "14px 16px",
+    borderRadius: "var(--z-box-radius)",
+    border: "var(--z-box-border)",
+    background: "var(--z-box-bg)",
   },
 });
 
 /**
- * Circular preview with the shared hover/upload overlay. With no server
- * avatar it shows the main avatar, faded, so it is clear what is in use.
+ * The round picture. With no server avatar it shows the main one as it is
+ * (it is the one in use); the upload mark only on hover and focus.
  */
 const AvatarPicker = styled("div", {
   base: {
+    flexShrink: 0,
     "& [role='button']": {
       borderRadius: "50%",
+      borderStyle: "solid",
+      borderColor: "var(--z-border-subtle)",
     },
     "& [role='button'][data-empty='true']": {
-      backgroundImage:
-        "linear-gradient(rgba(10, 12, 16, 0.55), rgba(10, 12, 16, 0.55)), var(--main-avatar, none)",
+      borderStyle: "solid",
+      backgroundImage: "var(--main-avatar, none)",
       backgroundSize: "cover",
       backgroundPosition: "center",
     },
+    // the upload mark only when asked for, not over the picture in use
+    "& [role='button'][data-empty='true']:not(:hover):not(:focus-visible) > :last-child":
+      { opacity: 0 },
   },
 });
 
 const Hint = styled("div", {
   base: {
+    flex: "1 1 140px",
+    minWidth: 0,
     display: "flex",
     flexDirection: "column",
     gap: "2px",
-    fontSize: "12px",
-    lineHeight: "16px",
-    fontWeight: 600,
-    color: "var(--z-fg-secondary)",
+    fontSize: "13px",
+    lineHeight: "18px",
 
-    "& span": {
-      fontWeight: 400,
-      color: "var(--z-fg-muted)",
+    "& strong": {
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
     },
+    "& span": { color: "var(--z-fg-muted)", fontSize: "12px" },
   },
 });
 
-const Fields = styled("div", {
+const PictureActions = styled("div", {
   base: {
     display: "flex",
-    flexDirection: "column",
+    alignItems: "center",
+    gap: "4px",
+    flexShrink: 0,
+    marginInlineStart: "auto",
+  },
+});
+
+/** the names side by side; one column on narrow windows */
+const Fields = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     gap: "16px",
     minWidth: 0,
+    "&[data-single]": { gridTemplateColumns: "minmax(0, 1fr)" },
+    "@media (max-width: 520px)": { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });

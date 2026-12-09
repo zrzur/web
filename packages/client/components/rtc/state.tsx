@@ -1,7 +1,11 @@
 import { t } from "@lingui/core/macro";
 
 import { lazy } from "@revolt/common/lib/lazyPart";
-import { saveData, voiceBitrateWhenSaving } from "@revolt/common/lib/saveData";
+import {
+  cameraSendWhenSaving,
+  saveData,
+  voiceBitrateWhenSaving,
+} from "@revolt/common/lib/saveData";
 import {
   Accessor,
   batch,
@@ -27,6 +31,7 @@ import { Channel } from "@zrzur/sdk/solid";
 import type {
   LocalAudioTrack,
   LocalTrackPublication,
+  LocalVideoTrack,
   Room,
 } from "livekit-client";
 
@@ -97,7 +102,9 @@ import {
   startOutgoingRing,
 } from "./ringing";
 import {
+  type ShareCap,
   applyQuality,
+  capShareLimits,
   captureOptions,
   isCaptureBlocked,
   isShareCancelled,
@@ -110,6 +117,9 @@ import {
   screenShareQualities,
   ScreenShareQuality,
   setDisplayMediaCap,
+  shareBitrateOf,
+  shareCapOf,
+  videoFlagOf,
   watchRetiredCodecs,
 } from "./screenShare";
 import { createTalkGate } from "./talkGate";
@@ -293,6 +303,28 @@ class Voice {
   screenshare: Accessor<boolean>;
   #setScreenshare: Setter<boolean>;
 
+  /**
+   * The most a commentator publishes in a tournament's commentary room
+   * (`screen_quality` of the join answer, 720 or 1080); undefined in any
+   * other call
+   */
+  shareCap: Accessor<ShareCap | undefined>;
+  #setShareCap: Setter<ShareCap | undefined>;
+
+  /**
+   * The most a commentator's share sends in the commentary room (bits per
+   * second, `screen_max_bitrate` of the join answer); undefined elsewhere
+   */
+  shareBitrate: Accessor<number | undefined>;
+  #setShareBitrate: Setter<number | undefined>;
+
+  /**
+   * Zrzur sends this commentary listener the voice only (`video: false`:
+   * too many people are watching); no camera or screen is received
+   */
+  voiceOnly: Accessor<boolean>;
+  #setVoiceOnly: Setter<boolean>;
+
   layout: Accessor<VoiceLayout>;
   #setLayout: Setter<VoiceLayout>;
 
@@ -422,6 +454,16 @@ class Voice {
     this.screenshare = screenshare;
     this.#setScreenshare = setScreenshare;
 
+    const [shareCap, setShareCap] = createSignal<ShareCap | undefined>();
+    this.shareCap = shareCap;
+    this.#setShareCap = setShareCap;
+    const [shareBitrate, setShareBitrate] = createSignal<number>();
+    this.shareBitrate = shareBitrate;
+    this.#setShareBitrate = setShareBitrate;
+    const [voiceOnly, setVoiceOnly] = createSignal(false);
+    this.voiceOnly = voiceOnly;
+    this.#setVoiceOnly = setVoiceOnly;
+
     const [layout, setLayout] = createSignal<VoiceLayout>();
     this.layout = layout;
     this.#setLayout = setLayout;
@@ -465,6 +507,16 @@ class Voice {
       this.#setBitrate(bitrate);
       if (this.state() !== "CONNECTED" || !room) return;
       void this.applyVoiceBitrate(room, bitrate);
+    });
+
+    // Save data turned on or off while the camera runs: the running camera
+    // changes size too (a camera turned on later is sent at the right size
+    // from the start, see toggleCamera)
+    createEffect(() => {
+      const room = this.room();
+      const saving = saveData();
+      if (this.state() !== "CONNECTED" || !room) return;
+      untrack(() => void this.applyCameraSize(room, saving));
     });
 
     // The voice server does not report a mute or a deafen: tell the server,
@@ -629,6 +681,12 @@ class Voice {
       ? (takeShare(this.room()) ?? this.#takeCarried())
       : undefined;
     const cameraWasOn = !!previousSession && this.video();
+    // a move to another node or a rejoin keeps the room's share cap when
+    // the new answer does not say it again
+    const sameRoom = this.channel()?.id === channel.id;
+    const keptCap = sameRoom ? this.shareCap() : undefined;
+    const keptBitrate = sameRoom ? this.shareBitrate() : undefined;
+    const keptVoiceOnly = sameRoom ? this.voiceOnly() : false;
 
     const ringing = previousSession ? ringState().outgoing : undefined;
     // a rejoin after a network drop is the same call: it keeps its start
@@ -902,6 +960,12 @@ class Voice {
       if (attempt !== this.#connectionAttempt) return;
       if (!auth.token || !auth.url)
         throw new Error("Missing voice connection token");
+      this.#setShareCap(shareCapOf(auth) ?? keptCap);
+      this.#setShareBitrate(shareBitrateOf(auth) ?? keptBitrate);
+      // each answer says it again: a listener let back to video gets it;
+      // an answer that is silent about it (a node move) keeps the room's
+      const flag = videoFlagOf(auth);
+      this.#setVoiceOnly(flag === undefined ? keptVoiceOnly : !flag);
       assertAllowedServiceUrl(auth.url, "livekit joinCall url");
       joinedUrl = auth.url;
       // the microphone opens while the connection is made, so it can be
@@ -1061,6 +1125,9 @@ class Voice {
     // notices belong to the call that ends here
     clearTimeout(this.#noticeTimer);
     this.#setNotice();
+    this.#setShareCap(undefined);
+    this.#setShareBitrate(undefined);
+    this.#setVoiceOnly(false);
     ++this.#connectionAttempt;
     this.device.releaseWakeLock();
     try {
@@ -1297,9 +1364,19 @@ class Voice {
       if (room.state !== RoomState.Connected) return;
       if (!this.videoPermission && !room.localParticipant.isCameraEnabled)
         return;
-      await room.localParticipant.setCameraEnabled(
-        !room.localParticipant.isCameraEnabled,
+      const turningOn = !room.localParticipant.isCameraEnabled;
+      // Save data: the camera is captured and sent at 360p (about a third of
+      // the 720p default's bitrate); takes effect each time it is turned on
+      const small = cameraSendWhenSaving(
+        turningOn && saveData(),
+        this.#lk?.VideoPresets.h360,
       );
+      await room.localParticipant.setCameraEnabled(
+        turningOn,
+        small?.capture,
+        small?.publish,
+      );
+      if (turningOn) this.#cameraSmall = !!small;
 
       this.#setVideo(room.localParticipant.isCameraEnabled);
     } catch (e) {
@@ -1334,7 +1411,12 @@ class Voice {
       perks?.video_framerate ?? 30,
     );
 
-    return { resolution: [limit[0], limit[1]], framerate: fps };
+    // the commentary room's cap comes last: never above it
+    return capShareLimits(
+      { resolution: [limit[0], limit[1]], framerate: fps },
+      this.shareCap(),
+      this.shareBitrate(),
+    );
   }
 
   /** Set by VoiceContext: the settings streamer mode follows a share with */
@@ -1705,6 +1787,59 @@ class Voice {
   }
   get videoPermission() {
     return !!this.channel()?.havePermission("Video");
+  }
+
+  /** Whether the running camera was last set to the saving size */
+  #cameraSmall = false;
+  /** The camera's bitrate caps before Save data lowered them */
+  #cameraCaps?: (number | undefined)[];
+
+  /**
+   * Make the camera that is already sending match Save data: 360p while it
+   * is on, the call's usual 720p when it is off. The capture is restarted at
+   * the new size (the same published track, no new publication) and the
+   * encoder's cap follows.
+   */
+  private async applyCameraSize(room: Room, saving: boolean) {
+    const track = room.localParticipant.getTrackPublication(
+      TrackSource.Camera,
+    )?.track;
+    const lk = this.#lk;
+    if (!track || !lk || !("restartTrack" in track)) {
+      // no camera running: the next one starts at the right size
+      this.#cameraSmall = saving;
+      return;
+    }
+    if (this.#cameraSmall === saving) return;
+    this.#cameraSmall = saving;
+    const preset = saving ? lk.VideoPresets.h360 : lk.VideoPresets.h720;
+    try {
+      await (track as LocalVideoTrack).restartTrack({
+        resolution: preset.resolution,
+      });
+      const sender = track.sender;
+      if (!sender) return;
+      const parameters = sender.getParameters();
+      const encodings = parameters.encodings ?? [];
+      if (saving) {
+        this.#cameraCaps = encodings.map((e) => e.maxBitrate);
+        for (const e of encodings)
+          e.maxBitrate = Math.min(
+            e.maxBitrate ?? Infinity,
+            lk.VideoPresets.h360.encoding.maxBitrate,
+          );
+      } else {
+        encodings.forEach((e, i) => {
+          const before = this.#cameraCaps?.[i];
+          if (before !== undefined) e.maxBitrate = before;
+        });
+        this.#cameraCaps = undefined;
+      }
+      await sender.setParameters(parameters);
+    } catch (error) {
+      this.#cameraSmall = !saving;
+      console.warn("[rtc] camera size not changed", error);
+    }
   }
 
   /**

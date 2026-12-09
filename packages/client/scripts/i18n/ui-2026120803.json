@@ -1,0 +1,18 @@
+{
+  "team fact::Games": ["الألعاب", "Spiele"],
+  "team fact::Region": ["المنطقة", "Region"],
+  "team fact::Languages": ["اللغات", "Sprachen"],
+  "team fact::Founded": ["تاريخ التأسيس", "Gegründet"],
+  "Teams looking for <0>players</0>": [
+    "فرق تبحث عن <0>لاعبين</0>",
+    "Teams suchen <0>Spieler</0>"
+  ],
+  "Open a team to apply, or start your own.": [
+    "افتح فريقًا لتقدّم طلبًا، أو أنشئ فريقك.",
+    "Öffne ein Team, um dich zu bewerben, oder gründe dein eigenes."
+  ],
+  "Give the free Wing that comes with Plus, or move one of yours here.": [
+    "أهدِ الريشة المجانية التي تأتي مع بلس، أو انقل إلى هنا ريشة من ريشك.",
+    "Schenke die kostenlose Feder aus Plus oder verschiebe eine deiner Federn hierher."
+  ]
+}

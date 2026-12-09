@@ -27,7 +27,7 @@ export function RemoveTimeoutModal(
       onClose={props.onClose}
       title={<Trans>Remove timeout</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Remove timeout</Trans>,
           variant: "destructive",

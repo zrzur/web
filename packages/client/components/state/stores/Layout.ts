@@ -11,6 +11,8 @@ export enum LAYOUT_SECTIONS {
   PRIMARY_SIDEBAR = "PRIMARY_SIDEBAR",
   MEMBER_SIDEBAR = "MEMBER_SIDEBAR",
   MENTION_REPLY = "MENTION_REPLY",
+  /** A voice room's chat beside the call (wide layouts; open by default) */
+  VOICE_ROOM_CHAT = "VOICE_ROOM_CHAT",
   MATURE = "nsfw",
 }
 

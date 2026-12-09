@@ -106,17 +106,35 @@ const iconButton2 = cva({
   },
   variants: {
     variant: {
+      // the same fills and steps as <Button>, so an icon button beside a
+      // text button belongs with it
       filled: {
-        background: "var(--md-sys-color-primary)",
-        "--colour": "var(--md-sys-color-on-primary)",
+        background: "var(--z-accent-fill, var(--z-accent))",
+        "--colour": "var(--z-on-accent)",
+        "&:hover:not(:disabled)": { background: "var(--z-accent-hover)" },
+        "&:active:not(:disabled)": { background: "var(--z-accent-pressed)" },
       },
       tonal: {
-        background: "var(--md-sys-color-secondary-container)",
-        "--colour": "var(--md-sys-color-on-secondary-container)",
+        background: "var(--z-btn-tonal-bg, var(--z-btn-surface-bg))",
+        border:
+          "1px solid var(--z-btn-tonal-border, var(--z-btn-surface-border))",
+        "--colour": "var(--z-fg-primary)",
+        "&:hover:not(:disabled)": {
+          background: "var(--z-btn-tonal-hover, var(--z-btn-surface-hover))",
+        },
+        "&:active:not(:disabled)": {
+          background: "var(--z-btn-tonal-pressed, var(--z-slate-3))",
+        },
       },
       outlined: {
-        border: "1px solid var(--md-sys-color-outline-variant)",
-        "--colour": "var(--md-sys-color-on-surface-variant)",
+        background: "transparent",
+        border: "1px solid var(--z-btn-outline-border)",
+        "--colour": "var(--z-fg-secondary)",
+        "&:hover:not(:disabled)": {
+          background: "var(--z-nav-hover)",
+          "--colour": "var(--z-fg-primary)",
+        },
+        "&:active:not(:disabled)": { background: "var(--z-nav-selected)" },
       },
       standard: {
         "--colour": "var(--z-fg-muted)",
@@ -141,7 +159,7 @@ const iconButton2 = cva({
       toolbar: {
         height: "32px !important",
         paddingInline: "0 !important",
-        borderRadius: "6px !important",
+        borderRadius: "var(--z-radius-sm, 6px) !important",
         background: "transparent",
         "--colour": "var(--z-fg-muted)",
         "--z-icon-color": "var(--z-icon-muted)",
@@ -219,11 +237,8 @@ const iconButton2 = cva({
       variant: ["filled", "tonal", "outlined"],
       disabled: true,
       css: {
-        // todo: check these are correct
-        "--color":
-          "color-mix(in srgb, 38% var(--md-sys-color-on-surface), transparent)",
-        background:
-          "color-mix(in srgb, 10% var(--md-sys-color-on-surface), transparent)",
+        // the one disabled look (was --color, which nothing read)
+        opacity: "var(--z-disabled-opacity, 0.5)",
       },
     },
     {
@@ -339,21 +354,21 @@ const iconButton2 = cva({
       size: ["xs", "sm"],
       shape: "square",
       css: {
-        borderRadius: "var(--borderRadius-md)",
+        borderRadius: "var(--z-shape-button, var(--z-radius))",
       },
     },
     {
       size: "md",
       shape: "square",
       css: {
-        borderRadius: "var(--borderRadius-lg)",
+        borderRadius: "var(--z-shape-card)",
       },
     },
     {
       size: ["lg", "xl"],
       shape: "square",
       css: {
-        borderRadius: "var(--borderRadius-xl)",
+        borderRadius: "var(--z-shape-dialog)",
       },
     },
   ],

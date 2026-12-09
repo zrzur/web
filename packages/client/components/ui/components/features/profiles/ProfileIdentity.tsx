@@ -11,6 +11,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 
 import { BotLabel } from "./BotLabel";
 import { ProfileBadges, profileBadgeIds } from "./ProfileBadges";
+import { TeamTag } from "./TeamTag";
 import { nameRoom } from "./nameRoom";
 import { profileNameStyle } from "./profileNameStyle";
 import { userStyleOf } from "./userStyle";
@@ -26,15 +27,19 @@ export function ProfileIdentity(props: {
   user: User;
   member?: ServerMember;
   size: "card" | "full";
+  /** A private profile: the plain name, no style, badges or pronouns */
+  locked?: boolean;
 }) {
   const { t } = useLingui();
   const [copied, setCopied] = createSignal(false);
 
   const name = () => props.member?.displayName ?? props.user.displayName;
-  const pronouns = () => props.member?.pronouns ?? props.user.pronouns;
-  const badges = () => profileBadgeIds(props.user);
+  const pronouns = () =>
+    props.locked ? undefined : (props.member?.pronouns ?? props.user.pronouns);
+  const badges = () => (props.locked ? [] : profileBadgeIds(props.user));
 
-  const style = () => profileNameStyle(userStyleOf(props.user));
+  const style = () =>
+    props.locked ? undefined : profileNameStyle(userStyleOf(props.user));
 
   // "Copied!" only when the browser took it; a refusal is no page error
   async function copy() {
@@ -57,6 +62,10 @@ export function ProfileIdentity(props: {
           >
             {name()}
           </Name>
+          {/* the tag of the team they wear, after the name */}
+          <Show when={!props.locked}>
+            <TeamTag userId={props.user.id} />
+          </Show>
           <Show when={props.user.official}>
             <span
               class={mark()}
@@ -139,6 +148,7 @@ const DisplayNameGroup = styled("div", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     // only as wide as the name: the badges follow right after it
     flex: "0 1 auto",

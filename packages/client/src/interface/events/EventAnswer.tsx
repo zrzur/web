@@ -10,7 +10,7 @@ import { isTypingTarget } from "@revolt/keybinds/shortcuts";
 import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { eventKey, eventsShortcutAllowed } from "./eventFormat";
+import { eventKey, eventLetterAllowed } from "./eventFormat";
 
 type Answer = API.ServerEventAnswer;
 
@@ -73,8 +73,9 @@ export function EventAnswer(props: {
   const seats = () => seatState(props.event);
   const seated = () => mine()?.answer === "Going" && !mine()?.waiting;
   const waiting = () => mine()?.answer === "Going" && !!mine()?.waiting;
-  /** Going would not get a seat now */
-  const noSeat = () => seats().full && !seated() && !props.event.over_capacity;
+  /** Going would not get a seat now (also when an organiser seated more
+   * people than the limit: the extra seats were theirs to give) */
+  const noSeat = () => seats().full && !seated();
   const canWait = () => props.event.waitlist !== false;
 
   async function answer(next: Answer) {
@@ -105,8 +106,7 @@ export function EventAnswer(props: {
     const dialogOpen = !!document.querySelector(
       "[role=dialog][aria-modal=true]",
     );
-    if (!eventsShortcutAllowed(isTypingTarget(event.target), dialogOpen))
-      return;
+    if (!eventLetterAllowed(isTypingTarget(event.target), dialogOpen)) return;
     if (key === "Going" && noSeat() && !waiting() && !canWait()) return;
     event.preventDefault();
     void answer(key);
@@ -146,7 +146,7 @@ export function EventAnswer(props: {
           data-testid="event-answer-going"
         >
           <Show when={seated()}>
-            <Icon name="check" size={16} />
+            <Icon name="ticket" size={16} />
           </Show>
           <Switch fallback={<Trans context="event answer">Going</Trans>}>
             <Match when={waiting()}>

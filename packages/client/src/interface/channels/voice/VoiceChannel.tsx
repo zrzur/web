@@ -6,6 +6,7 @@ import {
   Show,
   Switch,
   createEffect,
+  createSignal,
   on,
   onCleanup,
 } from "solid-js";
@@ -20,20 +21,38 @@ import { useNavigate } from "@revolt/routing";
 import { useVoice } from "@revolt/rtc";
 import { voiceOccupancy } from "@revolt/rtc/moderation";
 import { useState } from "@revolt/state";
+import { LAYOUT_SECTIONS } from "@revolt/state/stores/Layout";
 import { Avatar, Header } from "@revolt/ui";
 import { VoiceChannelCallCardMount } from "@revolt/ui/components/features/voice/callCard/VoiceCallCard";
+import { lazyRetry } from "@revolt/ui/components/utils/lazyRetry";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ChannelHeader } from "../ChannelHeader";
 import { ChannelPageProps } from "../ChannelPage";
 import { pullCallDown } from "./callPull";
 import "./phoneCall.css";
+import { VoiceRoomChat } from "./VoiceRoomChat";
+
+// a tournament's commentary room: on air, time left, the close (proposal
+// 0007); loaded with the first server voice room, not with the app
+const CommentaryStrip = lazyRetry(
+  () =>
+    import("../../tournaments/CommentaryRoom").then((m) => ({
+      default: m.CommentaryStrip,
+    })),
+  () => null,
+);
 
 /**
- * Server voice channel: the call alone, no chat panel on this page (owner,
- * 2026-11-09). Viewing a channel never changes the active call. Joining
- * requires an explicit action; leaving the call from here returns to the
- * server.
+ * Server voice channel: the call, and the room's chat beside it (proposal
+ * 0004, owner 2026-12-06: "with every voice room, a chat room beside it";
+ * before that the page was the call alone, owner 2026-11-09). The chat is
+ * the room's own messages or the text channel the server linked to the room,
+ * the same one Zrzur Voice shows. Wide layouts keep it open beside the call
+ * (remembered); narrow ones open it in place of the call, which goes on in
+ * the floating card. Viewing a channel never changes the active call.
+ * Joining requires an explicit action; leaving the call from here returns to
+ * the server.
  */
 export function VoiceChannel(props: ChannelPageProps) {
   const voice = useVoice();
@@ -53,7 +72,34 @@ export function VoiceChannel(props: ChannelPageProps) {
 
   const device = useDevice();
   const state = useState();
-  const phoneCall = () => device.layout() === "phone" && inThisCall();
+
+  // the room's chat: beside the call on desktop (open unless closed, and
+  // remembered), in place of it on narrower layouts (opened on demand)
+  const wide = () => device.layout() === "desktop";
+  const [chatOnNarrow, setChatOnNarrow] = createSignal(false);
+  createEffect(
+    on(
+      () => props.channel.id,
+      () => setChatOnNarrow(false),
+    ),
+  );
+  const chatOpen = () =>
+    wide()
+      ? state.layout.getSectionState(LAYOUT_SECTIONS.VOICE_ROOM_CHAT, true)
+      : chatOnNarrow();
+  const setChatOpen = (open: boolean) =>
+    wide()
+      ? state.layout.setSectionState(
+          LAYOUT_SECTIONS.VOICE_ROOM_CHAT,
+          open,
+          true,
+        )
+      : setChatOnNarrow(open);
+  const chatFull = () => !wide() && chatOpen();
+  const roomChat = { open: chatOpen, toggle: () => setChatOpen(!chatOpen()) };
+
+  const phoneCall = () =>
+    device.layout() === "phone" && inThisCall() && !chatFull();
   // the call card is drawn over the stage from outside it: the phone look of
   // its tiles and controls hangs on <html> (phoneCall.css)
   createEffect(() => {
@@ -71,44 +117,130 @@ export function VoiceChannel(props: ChannelPageProps) {
     );
   });
 
+  // desktop: the chat is a card of its own beside the call, from the top
+  const chatBeside = () => wide() && chatOpen();
+
   return (
-    <>
-      <Show
-        when={phoneCall()}
-        fallback={
-          <Header placement="primary">
-            <ChannelHeader channel={props.channel} />
-          </Header>
-        }
-      >
-        <CallTop {...props} />
-      </Show>
-      <Row>
-        <Stage data-voice-stage={props.channel.id}>
-          <Show when={inThisCall()} fallback={<Unavailable {...props} />}>
-            <VoiceChannelCallCardMount channel={props.channel} stage />
+    <Split
+      beside={chatBeside()}
+      data-split-beside={chatBeside() ? "" : undefined}
+    >
+      <Column beside={chatBeside()}>
+        <Show
+          when={phoneCall()}
+          fallback={
+            <Header
+              placement="primary"
+              data-voice-header=""
+              // on the element itself: the rule on Column below did not win
+              // in the production build, and the line came back (owner,
+              // 2026-12-06: "remove the line above the call")
+              style={{
+                "border-bottom": "none",
+                "background-color": "transparent",
+              }}
+            >
+              <ChannelHeader channel={props.channel} roomChat={roomChat} />
+            </Header>
+          }
+        >
+          <CallTop {...props} onChat={() => setChatOpen(true)} />
+        </Show>
+        <Show when={props.channel.serverId}>
+          <CommentaryStrip channel={props.channel} />
+        </Show>
+        <Row>
+          <Show when={!chatFull()}>
+            <Stage data-voice-stage={props.channel.id}>
+              <Show when={inThisCall()} fallback={<Unavailable {...props} />}>
+                <VoiceChannelCallCardMount channel={props.channel} stage />
+              </Show>
+            </Stage>
           </Show>
-        </Stage>
-      </Row>
-    </>
+          <Show when={chatFull()}>
+            <VoiceRoomChat
+              channel={props.channel}
+              full
+              onClose={() => setChatOpen(false)}
+            />
+          </Show>
+        </Row>
+      </Column>
+      <Show when={chatBeside()}>
+        <VoiceRoomChat
+          channel={props.channel}
+          full={false}
+          onClose={() => setChatOpen(false)}
+        />
+      </Show>
+    </Split>
   );
 }
 
+/** The room and, on desktop, its chat beside it */
+const Split = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "row",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+  },
+  variants: {
+    // two cards, the gap between them in the app's darkest colour
+    beside: {
+      true: { gap: "8px", background: "var(--z-bg-rail, var(--z-bg-app))" },
+    },
+  },
+});
+
+/**
+ * The call's own colour: our dark chat surface sunk most of the way to the
+ * rail (the app's darkest), a shade above it so the gap around the cards
+ * still shows
+ */
+const CALL_BG =
+  "color-mix(in srgb, var(--z-bg-shell, var(--z-bg-chat)) 30%, var(--z-bg-rail, var(--z-bg-app)))";
+
+/** The room: its header over the call, one surface (no header box) */
+const Column = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    flexGrow: 1,
+    minWidth: 0,
+    minHeight: 0,
+    background: CALL_BG,
+    // the header sits on the call itself: no band of its own, no line
+    "& > [data-voice-header]": {
+      backgroundColor: "transparent !important",
+      borderBottom: "none !important",
+      boxShadow: "none",
+    },
+  },
+  variants: {
+    beside: {
+      true: {
+        // rounded only where it meets the chat, its own surface
+        borderStartEndRadius: "var(--z-radius-lg, 12px)",
+        borderEndEndRadius: "var(--z-radius-lg, 12px)",
+        overflow: "hidden",
+      },
+    },
+  },
+});
+
 /**
  * Phones, in the call: back to the channel list, the room's name, then the
- * speaker (hear or not), an invite and the way to the server's chat.
+ * speaker (hear or not), an invite and the room's chat.
  *
  * [v] [speaker Lounge]            [speaker] [invite] [chat]
  */
-function CallTop(props: ChannelPageProps) {
+function CallTop(props: ChannelPageProps & { onChat: () => void }) {
   const { t } = useLingui();
   const voice = useVoice();
   const state = useState();
-  const navigate = useNavigate();
   const { openModal } = useModals();
-
-  const chat = () =>
-    props.channel.server?.channels.find((channel) => !channel.isVoice);
 
   return (
     <Top data-call-top>
@@ -148,17 +280,14 @@ function CallTop(props: ChannelPageProps) {
           <Icon name="user-plus" size={22} />
         </TopButton>
       </Show>
-      <Show when={chat()}>
-        <TopButton
-          type="button"
-          aria-label={t`Text channels`}
-          onClick={() =>
-            navigate(`/server/${props.channel.serverId}/channel/${chat()!.id}`)
-          }
-        >
-          <Icon name="chat-circle" size={22} />
-        </TopButton>
-      </Show>
+      <TopButton
+        type="button"
+        aria-label={t`Room chat`}
+        data-room-chat-open
+        onClick={() => props.onChat()}
+      >
+        <Icon name="chat-circle" size={22} />
+      </TopButton>
     </Top>
   );
 }
@@ -454,7 +583,7 @@ const Stage = styled("div", {
     minHeight: 0,
     minWidth: 0,
     display: "flex",
-    background: "var(--z-bg-app)",
+    background: CALL_BG,
   },
 });
 

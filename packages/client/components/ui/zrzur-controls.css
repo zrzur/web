@@ -25,10 +25,10 @@ mdui-navigation-rail-item,
 mdui-fab {
   --mdui-color-primary: var(--z-accent-fill, #e0195f) !important;
   --mdui-color-on-primary: var(--z-on-accent, #ffffff) !important;
-  --mdui-color-surface: var(--z-bg-chat, #1d1f2d) !important;
+  --mdui-color-surface: var(--z-bg-chat, #11121c) !important;
   --mdui-color-on-surface: var(--z-fg-primary, #e6e1ee) !important;
-  --mdui-color-surface-container: var(--z-bg-raised, #242638) !important;
-  --mdui-color-surface-container-high: var(--z-bg-raised, #242638) !important;
+  --mdui-color-surface-container: var(--z-bg-raised, #191b2a) !important;
+  --mdui-color-surface-container-high: var(--z-bg-raised, #191b2a) !important;
   --mdui-color-outline: color-mix(
     in srgb,
     var(--z-fg-muted, #968da6) 45%,
@@ -44,7 +44,7 @@ mdui-menu-item {
 
 mdui-snackbar {
   border-radius: 12px !important;
-  background: var(--z-bg-raised, #242638) !important;
+  background: var(--z-bg-raised, #191b2a) !important;
   color: var(--z-fg-primary, #e6e1ee) !important;
 }
 
@@ -119,6 +119,17 @@ mdui-circular-progress {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ... and the same when Reduce motion is on in the app's own settings
+   (LoadTheme.tsx sets the attribute) */
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Dialog surface consistency when CSS vars lag */
@@ -242,5 +253,43 @@ mdui-circular-progress {
     input[type="radio"]::before {
       transition: none;
     }
+  }
+}
+
+/*
+ * The app's touch (owner, 2026-12-07: "everything people press needs the
+ * touch of a real app"): every button, tab and choice answers the pointer
+ * with a soft fade and the finger with a small press. Zero specificity
+ * (:where), so a component that sets its own transition or transform keeps
+ * it; menus keep their instant rows (owner, 2026-11-29). Off when the
+ * system asks for less motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    button,
+    [role="button"],
+    [role="tab"],
+    [role="radio"],
+    [role="switch"],
+    [role="checkbox"]
+  ):where(:not(:disabled):not([aria-disabled="true"])) {
+    transition-property:
+      background-color, border-color, color, box-shadow, transform, opacity;
+    transition-duration: 140ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :where(button, [role="button"], [role="tab"], [role="radio"]):where(
+      :not(:disabled):not([aria-disabled="true"])
+    ):active {
+    transform: scale(0.97);
+    transition-duration: 60ms;
+  }
+
+  /* wide things (cards, rows) press less, or they seem to jump */
+  :where([role="radio"], [role="button"][data-card], button[data-card]):where(
+      :not(:disabled):not([aria-disabled="true"])
+    ):active {
+    transform: scale(0.985);
   }
 }

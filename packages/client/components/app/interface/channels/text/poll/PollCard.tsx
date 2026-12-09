@@ -19,7 +19,7 @@ import { Emoji } from "@revolt/markdown/emoji";
 import { useModals } from "@revolt/modal";
 import { Icon } from "@revolt/ui/icons/Icon";
 
-import { pollPercents, pollTotal, voteAction } from "./pollModel";
+import { pollPercents, pollTotal, pollWinners, voteAction } from "./pollModel";
 
 /**
  * A poll in the message list: each answer is a large row people press to
@@ -45,6 +45,8 @@ export function PollCard(props: { message: Message }) {
   const closed = () => pollClosed(poll(), now());
   const total = createMemo(() => pollTotal(poll()));
   const percents = createMemo(() => pollPercents(poll()));
+  // a closed poll marks what won (ties too)
+  const winners = createMemo(() => (closed() ? pollWinners(poll()) : []));
   const canVote = () =>
     !closed() &&
     !!props.message.channel?.havePermission("React") &&
@@ -110,7 +112,9 @@ export function PollCard(props: { message: Message }) {
 
   return (
     <Card data-testid="poll-card" aria-labelledby={`poll-${props.message.id}`}>
-      <Question id={`poll-${props.message.id}`}>{poll().question}</Question>
+      <Question id={`poll-${props.message.id}`} dir="auto">
+        {poll().question}
+      </Question>
       <Hint>
         <Show
           when={poll().allow_multiselect}
@@ -137,6 +141,7 @@ export function PollCard(props: { message: Message }) {
                 aria-busy={busy() === id}
                 tabIndex={tabStop() === id ? 0 : -1}
                 data-mine={mine()}
+                data-winner={winners().includes(id) || undefined}
                 data-testid="poll-answer"
                 onFocus={() => setActive(id)}
                 onClick={() => void press(id)}
@@ -161,7 +166,12 @@ export function PollCard(props: { message: Message }) {
                     <Emoji emoji={answer().emoji!} />
                   </AnswerEmoji>
                 </Show>
-                <AnswerText>{answer().text}</AnswerText>
+                <AnswerText dir="auto">{answer().text}</AnswerText>
+                <Show when={winners().includes(id)}>
+                  <Winner aria-label={t`Most votes`}>
+                    <Icon name="medal" size={16} />
+                  </Winner>
+                </Show>
                 <Share>
                   <span>{shareOf(id)}%</span>
                   <Count>
@@ -184,6 +194,11 @@ export function PollCard(props: { message: Message }) {
             }
           >
             {votes()} · <Trans>Final results</Trans>
+          </Show>
+          {/* why the answers don't press, while the poll is open */}
+          <Show when={!closed() && !canVote()}>
+            {" · "}
+            <Trans>You can't vote in this channel</Trans>
           </Show>
         </Status>
         <Show when={total() > 0}>
@@ -282,6 +297,15 @@ const Row = styled("button", {
     "&[aria-disabled='true']": { cursor: "default" },
     "&[aria-busy='true']": { opacity: 0.7 },
     "&[data-mine='true']": { borderColor: "var(--z-accent)" },
+    "&[data-winner] span[dir]": { fontWeight: 600 },
+  },
+});
+
+const Winner = styled("span", {
+  base: {
+    flexShrink: 0,
+    display: "inline-flex",
+    "--z-icon-color": "var(--z-status-warning, var(--z-accent))",
   },
 });
 

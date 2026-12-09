@@ -100,7 +100,7 @@ export function BulkDeleteMessagesModal(
       }
       size="sm"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: (
             <Plural
@@ -110,6 +110,7 @@ export function BulkDeleteMessagesModal(
             />
           ),
           variant: "destructive",
+          icon: "trash",
           onClick: remove,
           isDisabled: !plan().ids.length || recent.loading,
           isLoading: pending(),

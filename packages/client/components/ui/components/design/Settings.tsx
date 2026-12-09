@@ -216,13 +216,16 @@ const Choice = styled("label", {
     cursor: "pointer",
     transition: "background-color 120ms ease, border-color 120ms ease",
     _motionReduce: { transition: "none" },
-    _hover: { background: "var(--z-nav-hover)" },
+    _hover: { background: "var(--z-card-bg-hover)" },
 
-    // the current choice is raised, never tinted (brand.md §6); the radio's
-    // own colour says which
+    // the current choice has the accent rim and a breath of it inside, as
+    // ChoiceCards: the lighter raised box stood out of the dark page
+    // (owner, 2026-12-06: one design for every choice)
     "&[data-checked='true']": {
-      borderColor: "var(--z-border-strong)",
-      background: "var(--z-nav-selected)",
+      borderColor: "var(--z-accent)",
+      // set 3 (2026-12-08): the chosen card wears the field colour and
+      // the raspberry line, no pink inside
+      background: "var(--z-field-bg)",
     },
     "&:has(input:focus-visible)": {
       outline: "2px solid var(--z-focus)",
@@ -314,6 +317,25 @@ const SectionHead = styled("div", {
   },
 });
 
+/**
+ * A short note under a group of settings: plain muted text, the same voice
+ * as a section's description (owner, 2026-12-06: the notes were small bold
+ * white lines that looked like nothing else on the page)
+ */
+export const SettingsNote = styled("p", {
+  base: {
+    margin: "0 2px",
+    fontSize: "13px",
+    lineHeight: "20px",
+    fontWeight: 400,
+    color: "var(--z-fg-muted)",
+    unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
+  },
+});
+
 const SectionTitle = styled("h3", {
   base: {
     margin: 0,
@@ -331,6 +353,9 @@ const SectionDescription = styled("p", {
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
   },
 });
 
@@ -389,7 +414,7 @@ const Row = styled("div", {
       background: "var(--z-nav-hover)",
     },
     "&[data-clickable='true']:active": {
-      background: "var(--z-nav-selected)",
+      background: "var(--z-box-selected, var(--z-nav-selected))",
     },
     "&:focus-visible": {
       outline: "none",
@@ -456,6 +481,9 @@ const RowDescription = styled("div", {
     // each line takes its own direction, so an English fallback inside an
     // RTL page keeps its punctuation where it belongs
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
   },
 });
 
@@ -485,6 +513,22 @@ const RowControl = styled("div", {
     marginInlineStart: "auto",
     display: "flex",
     alignItems: "center",
+    gap: "8px",
+    // one size for a row's action, whatever its word (Edit, Change, Set
+    // up): 36 px high, at least 96 px wide, so the buttons stand in one
+    // column down the box (owner, 2026-12-07: every detail in its place).
+    // Text buttons (Reveal), switches and menus keep their own size;
+    // phones keep theirs.
+    "@media (min-width: 601px)": {
+      // (not the last choice of a Segmented: "On", "System" and "Spacious"
+      // stood 6 px taller and wider than their neighbours, owner 2026-12-08)
+      "& > button:not([role=switch]):not([aria-haspopup]), & > div:not([role=radiogroup]) > button:last-child":
+        {
+          minWidth: "96px",
+          height: "36px",
+          justifyContent: "center",
+        },
+    },
     // Phones: a select or a slider drops under its title anyway; there it
     // takes the row's whole width, not the 40 % of the screen a wide window
     // gives it (a 120 px slider and a half-width select under a full-width

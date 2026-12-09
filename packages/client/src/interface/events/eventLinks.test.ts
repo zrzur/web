@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  eventAppOrigin,
   eventIcs,
   icsFileName,
   invitationLink,
@@ -86,6 +87,19 @@ describe("the calendar file of an event", () => {
     expect(ics).not.toContain("RRULE");
   });
 
+  it("never lets a text add lines of its own", () => {
+    const ics = eventIcs(
+      { ...event, title: "Quiz\rATTENDEE:mailto:x@example.com" },
+      undefined,
+      "u",
+      NOW,
+    );
+    expect(ics.split("\r\n").some((line) => line.startsWith("ATTENDEE"))).toBe(
+      false,
+    );
+    expect(ics).not.toMatch(/[^\r]\n|\r[^\n]/);
+  });
+
   it("gives an event without an end one hour", () => {
     const ics = eventIcs({ ...event, ends_at: undefined }, undefined, "u", NOW);
     expect(ics).toContain("DTEND:20261120T190000Z");
@@ -94,7 +108,11 @@ describe("the calendar file of an event", () => {
 
   it("keeps a repeating event at its local time", () => {
     const ics = eventIcs(
-      { ...event, repeat: "EveryTwoWeeks" as const, time_zone: "Europe/Vienna" },
+      {
+        ...event,
+        repeat: "EveryTwoWeeks" as const,
+        time_zone: "Europe/Vienna",
+      },
       undefined,
       "u",
       NOW,
@@ -130,5 +148,28 @@ describe("the calendar file of an event", () => {
     expect(icsFileName('Quiz: "night" / one')).toBe("Quiz-night-one.ics");
     expect(icsFileName("ليلة الألعاب")).toBe("ليلة-الألعاب.ics");
     expect(icsFileName("///")).toBe("event.ics");
+  });
+});
+
+describe("eventAppOrigin", () => {
+  it("keeps an http(s) address of this Zrzur", () => {
+    expect(
+      eventAppOrigin("https://chat.example.org/", "tauri://localhost"),
+    ).toBe("https://chat.example.org");
+    expect(eventAppOrigin(undefined, "https://app.zrzur.com")).toBe(
+      "https://app.zrzur.com",
+    );
+  });
+
+  it("never gives an address only this device opens, or Stoat's", () => {
+    expect(eventAppOrigin(undefined, "tauri://localhost")).toBe(
+      "https://app.zrzur.com",
+    );
+    expect(
+      eventAppOrigin("https://app.stoat.chat", "capacitor://localhost"),
+    ).toBe("https://app.zrzur.com");
+    expect(eventAppOrigin("not an address", "https://revolt.chat")).toBe(
+      "https://app.zrzur.com",
+    );
   });
 });

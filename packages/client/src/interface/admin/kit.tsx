@@ -483,7 +483,11 @@ export const Muted = styled("p", {
 });
 
 const DoneLine = styled("p", {
-  base: { color: "var(--z-success) !important", fontWeight: 600, margin: 0 },
+  base: {
+    color: "var(--z-status-success) !important",
+    fontWeight: 600,
+    margin: 0,
+  },
 });
 
 /** A list of rows: each a button that opens the thing */
@@ -583,16 +587,18 @@ const StatusPill = styled("span", {
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-secondary)",
     "&[data-tone=good]": {
-      background: "color-mix(in srgb, #22C55E 16%, transparent)",
-      color: "#16A34A",
+      background:
+        "color-mix(in srgb, var(--z-status-success) 16%, transparent)",
+      color: "var(--z-status-success)",
     },
     "&[data-tone=warn]": {
-      background: "color-mix(in srgb, #F59E0B 18%, transparent)",
-      color: "#D97706",
+      background:
+        "color-mix(in srgb, var(--z-status-warning) 18%, transparent)",
+      color: "var(--z-status-warning)",
     },
     "&[data-tone=bad]": {
-      background: "color-mix(in srgb, #EF4444 16%, transparent)",
-      color: "#DC2626",
+      background: "color-mix(in srgb, var(--z-danger) 16%, transparent)",
+      color: "var(--z-danger)",
     },
     "&[data-tone=info]": {
       background: "color-mix(in srgb, #3B82F6 16%, transparent)",
@@ -709,14 +715,16 @@ export const Thread = styled("ol", {
       background: "var(--z-bg-raised)",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
     },
     "& li[data-staff]": {
-      background:
-        "color-mix(in srgb, var(--z-accent, #3B82F6) 12%, transparent)",
+      background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
     },
     "& li[data-internal]": {
-      border: "1px dashed var(--z-status-warning, #D97706)",
+      border: "1px dashed var(--z-status-warning)",
     },
     "& header": {
       display: "flex",

@@ -5,6 +5,7 @@ import { RESERVED_KEYS } from "../../../../plugin-sdk/src/manifest";
 import {
   EVENTS_PLUGIN_KEYS,
   eventKey,
+  eventLetterAllowed,
   eventLink,
   eventPhase,
   eventWhen,
@@ -147,9 +148,15 @@ describe("event times", () => {
     expect(eventKey({ ...plain, code: "KeyG", repeat: true })).toBeUndefined();
   });
 
-  it("stays out of text fields and open dialogs", () => {
-    expect(eventsShortcutAllowed(true, false)).toBe(false);
+  it("works from the message box but stays out of open dialogs", () => {
+    expect(eventsShortcutAllowed(true, false)).toBe(true);
     expect(eventsShortcutAllowed(false, true)).toBe(false);
     expect(eventsShortcutAllowed(false, false)).toBe(true);
+  });
+
+  it("types the plain letters in a text field instead of acting on them", () => {
+    expect(eventLetterAllowed(true, false)).toBe(false);
+    expect(eventLetterAllowed(false, true)).toBe(false);
+    expect(eventLetterAllowed(false, false)).toBe(true);
   });
 });

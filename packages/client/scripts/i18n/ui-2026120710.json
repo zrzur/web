@@ -1,0 +1,9 @@
+{
+  "{value, plural, =0 {Less than a day} one {# day} other {# days}}": [
+    "{value, plural, =0 {أقل من يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+    "{value, plural, =0 {Weniger als ein Tag} one {# Tag} other {# Tage}}"
+  ],
+  "application sent::Sent": ["أُرسل", "Gesendet"],
+  "application facts::Account age": ["عمر الحساب", "Alter des Kontos"],
+  "application facts::In this server": ["في هذا السيرفر", "Auf diesem Server"]
+}

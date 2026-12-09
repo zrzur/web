@@ -87,8 +87,9 @@ export function SignOutSessionsModal(
         </Switch>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "sign-out",
           text: <Trans>Log out</Trans>,
           variant: "destructive",
           isLoading: signOutSessions.isPending,

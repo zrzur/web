@@ -118,7 +118,7 @@
   border-radius: var(--z-dock-radius, 12px);
   border: 1px solid var(--z-dock-border);
   box-shadow: var(--z-dock-lift);
-  background: var(--z-dock-bg);
+  background: var(--z-float-sheen, none), var(--z-dock-bg);
   gap: 12px;
   animation: z-recorder-in 0.14s ease-out;
 }

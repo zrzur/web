@@ -67,6 +67,8 @@ type InteractionState = {
     applicationId?: string;
     /** A form of the app's own (a ticket's form): answers go here, not to a bot */
     onSubmit?: (fields: ModalFieldValue[]) => Promise<void>;
+    /** A try of a form being made: picked files are not uploaded */
+    trial?: boolean;
   };
   commands: Record<string, ServerCommands>;
   /** What started each interaction, e.g. `/hello`, for the answer's header */
@@ -579,8 +581,15 @@ export function openLocalForm(
   channelId: string,
   modal: Modal,
   onSubmit: (fields: ModalFieldValue[]) => Promise<void>,
+  options?: { trial?: boolean },
 ) {
-  setState("modal", { id: `local:${Date.now()}`, channelId, modal, onSubmit });
+  setState("modal", {
+    id: `local:${Date.now()}`,
+    channelId,
+    modal,
+    onSubmit,
+    trial: options?.trial,
+  });
 }
 
 export function closeModal() {

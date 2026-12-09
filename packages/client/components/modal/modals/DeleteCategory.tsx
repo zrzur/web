@@ -32,8 +32,9 @@ export function DeleteCategoryModal(
       onClose={props.onClose}
       title={<Trans>Delete category</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "trash",
           text: <Trans>Delete</Trans>,
           variant: "destructive",
           onClick: deleteCategory.mutateAsync,

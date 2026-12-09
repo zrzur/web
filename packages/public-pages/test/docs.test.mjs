@@ -71,6 +71,18 @@ test("addresses copied from inside the app lose /developers/docs", () => {
   });
 });
 
+test("a moved address is always a path of this site, never another host", () => {
+  for (const path of [
+    "/developers/docs//example.invalid",
+    "/developers/docs///example.invalid/x",
+    "/developers/docs/%5Cexample.invalid",
+  ]) {
+    const route = docsRoute(index, path);
+    assert.equal(route.kind, "moved", path);
+    assert.match(route.to, /^\/(?![/\\])/, path);
+  }
+});
+
 test("an address with no page is missing, never the front page", () => {
   for (const path of [
     "/nothing",
@@ -164,7 +176,7 @@ test("page text is escaped in the list of pages", () => {
   const odd = structuredClone(index);
   odd.text.en.gateway.title = '<script>alert("x")</script>';
   const block = docsBlock({ index: odd, route: docsRoute(odd, "/"), body: "" });
-  assert.doesNotMatch(block, /<script>/);
+  assert.doesNotMatch(block, /<script/i);
 });
 
 test("the sitemap lists every page once, with its three languages", () => {

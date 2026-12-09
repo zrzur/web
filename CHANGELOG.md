@@ -4,6 +4,145 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.4.0] - 2026-12-09
+
+A design pass over the whole app and the Night colours, with tournaments, teams, server applications, a calendar on Home and new sign-in pages: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
+
+### Added
+
+- Teams (proposal 0008): create a team with a crest, name, tag, description, games, region and languages; its page shows the members with their roles, the record, the trophies and Join or Apply. Captains and co-captains invite players, answer applications and manage roles; the captain edits, hands over or disbands the team. The team's tag shows beside a person's name in chats, member lists and the profile (left to right inside Arabic), chosen under Profile → Team tag. Profiles list a person's teams, Discover has a Teams tab with "Recruiting now" and filters for game, region and language, and invites and answers arrive as notifications. A banner, a tag colour, more members, co-captains and questions come with the captain's Feather; without it the page shows the usual Feather hint.
+- Teams are hidden when the server turns them off (`features.teams` in the root config): the Discover tab, the Teams section of profiles, the tag setting, the tags beside names and invite notices; `/teams` and `/team/<t>` show that Teams aren't available. Trophies show the tournament's name.
+- Applications: a server can let members apply, for example to join the staff. In Server settings → Applications, managers switch them on, choose reviewer roles and a log channel, and make forms: the questions (the same field kinds as ticket forms, dragged into order), the roles given on acceptance, the form's own reviewers, who may apply (account age, days as a member, roles) and how long to wait after a refusal. A panel message with an Apply button opens the form; the server menu has Apply, Review applications with the number waiting, and My applications (withdraw a waiting one). Reviewers see each application with its answers, the applicant's account and member age and roles, vote and keep private notes (Level 3), and accept or refuse with a reason. Limits follow the server's level and show a lock where Level 3 gives more.
+- The ticket form editor can also reorder fields by dragging their handle.
+- Tournaments in servers (turned on in Server settings → Tournaments, with the server's default announcement channel, roles, referees and Discover listing): single and double elimination, league, and groups then knockout; solo or teams with a captain; registration with a waitlist, approval and check-in; a live bracket that mirrors in right-to-left; a match page with ready, score reports with screenshots, disputes and the referee's decision; organiser tools for the steps, seeding, referees, approvals and disqualifications, and a log of every decision. A new permission, Manage tournaments.
+- Tournament messages in the announcement channel (registration open, started, results, the champion, your match is ready) link to the tournament and the match.
+- Discover → Tournaments: search by game, region and status, a featured row, and how many start today, are open for sign-up and are live. Profiles show tournaments and trophies.
+- A commentary room for a tournament: one or two commentators talk and can share their screen, everyone else listens and reacts in the room's chat.
+- Registration questions (up to five, such as an in-game name or rank) and "I accept the rules"; organisers and referees see the answers.
+- A map veto before each match: the captains ban and pick in turn on the match page, and the last map left decides.
+- League times: captains propose and agree a time for each league or group match inside its round's days; organisers and referees can set it. Times show in your own time zone.
+- Run a tournament again with the same settings, or every week (Level 3).
+- A public, read-only page for every public tournament at /t/<id>, signed in or not, with a Copy link button on the tournament.
+- Add to calendar: the tournament and your own scheduled matches as an .ics file.
+- An MVP vote after the final; the most valuable player gets a star on their profile.
+- Substitutes: up to two per team, swapped in by the captain between matches.
+- Server levels (Wings): tournament and ticket limits come from the server's level, with a Level 3 lock beside what needs it.
+- Team levels from Feathers (proposal 0008, 2026-12-07): any member gives the team Feathers (message ids still say Wings); level 1 (2) brings the tag and its badge, level 2 (7) the banner, tag colour, animated logo, 50 members and 5 co-captains, level 3 (14) a highlight in Recruiting now. The team page has a Feathers tab like a server's boost page and a "Your tag" box; the edit form has a badge picker (12 drawn badges) and colour, with a lock naming the level and a way to give Feathers. The tag pill now sits after the name with its badge and opens a small team card (View team, Join or Apply). Settings > Profile > Team tag shows a live preview and a "Show this tag" switch per team, locked below the team's tag level. Discover team cards match the server cards, with a drawn banner and monogram when a team has none, featured teams on top, skeletons and empty states.
+- The "View invite" notice goes away once the invite is accepted, declined or withdrawn.
+- Commentary room limits by server level: a commentator's screen share is sent at 720p 30 FPS on free servers and up to 1080p 60 FPS on Level 3; the room shows how long it has been on air and, on a free server (a set number of broadcast hours per server per day, UTC), the time left today, a calm notice ten minutes before the close, and "The broadcast ended" with a reopen button for organisers, referees and commentators. When Zrzur's own live rooms are full or busy, the message says so, without a Level 3 hint. Finished free tournaments past their history days keep the summary, final standings, champion and trophies.
+- Teams get a crest instead of an uploaded logo (a banner can still be uploaded): a shape, a symbol from four collections (Arena, Sky, Levant, Beasts, plus the classic badges) and a colour, drawn flat and plain like a tag badge. An old logo shows until the captain picks a crest. Every team belongs to a home server, chosen when it is made. A team's chat shows its crest in the conversation list, the header and the title bar, with "Team chat" before the member count.
+- Tournaments: a "Road to the final" tab for knockouts, the draw from both sides towards the final in the middle, which shows the game's art and then the champion's picture; it fits the screen and mirrors in right-to-left.
+- Tournaments: more notices in the announcement channel, each with a link: check-in open and closing soon, called off, a new start time, moved up from or back onto the waitlist, a match that needs a referee and a result waiting for the other side to confirm.
+- Tournaments: every player and team shows its own picture everywhere (the road, the match list, the match page, the entries and the champion): a person's avatar or Zrzur's default face, a team's logo or crest, never initials.
+- Applications: a question builder with one open card at a time, a picker for every question kind and a meter of the questions used, shared with the ticket forms. A new "Pictures and files" question lets applicants send up to ten files, which reviewers open in the picture viewer. The server menu has one Applications row with the number waiting.
+- Home opens with "Your calendar": the events you are going to, the tournaments you joined or added and your own entries, for this week or this month, with a link to the full calendar. Anyone can add private entries of their own (a title, a start, an optional end and a note); nobody else sees them.
+- New sign-in and sign-up pages: the form on its own pane with the language and theme on top, and beside it on wide windows a preview of a voice room, an event and a tournament final. Password fields say when Caps Lock is on, and a new password shows a strength guide.
+- Admin panel: pages for player teams, plugins, bug reports, beta features, billing and users, and safety cases that can be edited.
+- Settings → Profile: the profile card is the editor; click the name, the pronouns, the bio, the banner or the picture to change it.
+- On a stage, those who may change the topic click the topic itself; "On air" shows while someone speaks.
+- Admin panel: a server's page now shows its invites, its bots, its reports, its categories and private channels, how many members each role has, and whether it is on Discover; an account's page lists the servers and bots it owns and the servers it is in. Owners, creators and reported things are links that open their own page.
+- A private profile shows others only the plain picture, the name and the username: no banner, decoration, colours, badges, pronouns, online dot or status.
+- Desktop settings: the game overlay (on, over every app, only who is speaking, corner, a "Try it" preview) and links to the other desktop-related settings.
+- Appearance: eight dark themes to choose from.
+- Enter in a confirmation window presses its main button, for example "Delete" when deleting a message.
+- Threads open beside their channel on the computer, so you read and answer the thread without leaving the conversation (on phones and tablets they still open as a page; the button at the top of the panel opens one as a page too). Under the message it started from, a thread shows a card with its name, how many messages it has and its newest message, joined to the message by a line. A thread starts with its name in big, who started it and the message it came from.
+- Every voice room has its chat beside the call (on phones in place of the call, which goes on in the small card): the room's own messages, or a text channel the server links to the room in its settings ("Chat in Zrzur Voice"), the same chat Zrzur Voice shows. A linked channel you can't see falls back to the room's own messages, with a note.
+- Your name at the bottom of the channel list: the menu now has Edit profile and a Switch accounts list (the open account marked, one click to switch, Add an account, Manage accounts), and Copy user ID is always there.
+- A small arrow beside the microphone and the headphones (or a right-click on them) opens a menu to pick the microphone or speaker, set the volume and open the voice settings; a running call changes over at once. The tooltips show the shortcut keys.
+
+### Changed
+
+- Colours: the Night package ("Night Raspberry") is the default look, a deep navy family with one raspberry for mentions and badges and a mint for voice. Themes saved with the earlier default colours move to it.
+- Pinned messages, the thread list and search results open as a panel beside the conversation on the computer, like a thread or a voice room's chat.
+- A profile without a banner takes the colour of the person's picture. Buttons, tabs and choices answer a hover and a press softly (not with reduced motion).
+- Discover: a running tournament says LIVE only while one of its matches is being played. Filters read as words on every tab, and the empty states share one cheerful face.
+- Gift and subscription prices say they include VAT; Wings and Feathers ask for consent before buying, and while the store is closed their windows say so instead of offering a purchase.
+- Regions and languages to choose from cover the whole world.
+- Every small box (menus, context menus, tooltips, dropdowns, dialogs, the voice and account panels and the message box) wears one colour with the settings cards' second tone, a light top fading into the base. The voice and account panels are a step darker.
+- The page behind a dialog dims, also when animations are turned off.
+- Settings are in clear groups, the profile starts with who you are, the settings menu has one icon style, and settings open below the title bar.
+- The language page lists seven languages (English, Arabic, German, French, Spanish, Russian, Simplified Chinese), each with its flag; Arabic has the flag of the Arab League. The other translations stay in the app for later.
+- French, Spanish, Russian and Simplified Chinese are now complete: every one of the 7,550 strings is translated, and CI fails if any offered language misses a string.
+- Zrzur Plus: a comparison of Free and Plus in two plain columns. Billing history: each payment in one ordered row with its amount, a status, the invoice and the receipt.
+- Keys in games: one short line per setting, the privacy note at the top, an hourglass for the release delay.
+- Your room (temporary voice rooms): the limit, Locked and Hidden in one box, each row with its icon in the same place.
+- Offline: only "Zrzur is reconnecting…" with a turning ring in the title bar; no panel.
+- Screen sharing keeps the quality you picked: a weak connection no longer lowers or pauses a screen share, sent or watched, and viewers get the one picture the sharer sends. Servers at level 3 can share at 1080p and 120 FPS. A weak connection may make a share stutter instead of shrinking it.
+- Connection details: three signal bars beside the title instead of a coloured "Good" pill.
+- Show others / Hide others is a button beside Full screen (in a direct message call, in the stage's corner), shown only while one tile is large. The round button in the middle of the picture's bottom edge is gone.
+- Icons: one style across the settings; message icons no longer look like an eye; a new keyboard drawing.
+- Segmented choices fill their frame; key chips have no box inside a box.
+- Channel mentions are a quiet tint; friend requests have one red count; accept and decline are coloured on hover.
+- Reduce motion is honoured everywhere.
+- The small box that opens on a badge is the profile's dark glass, the same as the status bubble beside it. The rest of the profile keeps its two tones.
+- Menus, tooltips, dialogs and the message toolbar are a step darker: their light top is half as strong, and the toolbar wears the menu's colour (measured: the toolbar stood 1.26:1 off the page, now 1.06:1 like the menus).
+- Windows that delete or remove show an icon beside their main button: the trash beside Delete, a ban mark beside Ban, a person leaving beside Kick and Remove, a door beside Leave and Log out. The delete window shows the message alone (no reactions) in a box that fades out when the message is long.
+- The boxes inside windows (delete, reminders, interests, add a bot) are the same box as in the invite window. Cancel in the reminder window is a plain button.
+- The status menu says what a status does: Do not disturb, no notifications or sounds; Focus, only mentions notify you.
+- A hovered message and its toolbar share one colour; the search field wears the message box's colour.
+- One Report button everywhere (Discover, a server's page, a bot's page, designs, the gallery): a flag and a word without a frame, red on hover.
+- The Ad label on Discover is one small pill; it opens "Why am I seeing this?" itself, without a ? beside it.
+- The desktop app's sign-ins are listed as "Zrzur Desktop on Windows" under Sessions, not as a web browser.
+- A chosen card (Access, Overview) has the accent rim on the box colour instead of a lavender fill.
+- Insights: an Arabic channel name keeps its # in front.
+- A server's lobby: an unread channel shows a white dot as in the channel list instead of a pink frame; "Jump back in" sits in the reading column and no longer repeats a main channel; one or two tiles keep a tile's width. New members are faces on the card without a box each (six by default), questions have no box around their rows, and the managers' note at the foot is a quiet line. The header no longer repeats the server's name, the greeting is a quiet line, the progress ring is smaller, and a server picture has no light hairline around it. In Arabic, "#rules" and "#general" keep the # in front.
+- The gift window: the search and the friend list share one box of the window's colour, friends are separated by space and a hairline, and the chosen friend has the accent rim and a filled check.
+- Make your server: fewer words; the choices are the app's boxes; "copy a Discord server" is one quiet row with its own picture. The Discord copy window says what comes over and what stays behind in one line each.
+- The Designs page loads about three times faster and scrolls without stutter: tiles measure themselves together with the page's layout instead of one by one, and the large profile cards in the gallery are drawn as they come near the screen or while the page is idle.
+- Pictures and videos in the viewer have rounded corners and lift off the dimmed page.
+- The + in the emoji picker opens the server's Emoji page, ready to upload, instead of the server overview.
+- Server settings: the short notes under a group (Features, Tickets, Access) are plain muted text like every other note, not small bold white lines. The Channels page has New category and New channel as one pair of buttons, without the wrong "Text channels" title over counts that include voice rooms. A webhook row has small icon buttons with tooltips (copy, edit, send a test, new address, delete), as the emoji and invite rows do. A bot's date reads like the webhook dates ("Dec 5, 2026"). The server picture's size line has the same form as the banner's. A voice room is listed without a # in Insights and on invites.
+- Zrzur Plus: the gift button is the same size and shape as the pink button beside it, in a soft pink. The gift window's note field looks like its search field; the start-now consent is in the size and colour of the notes around it.
+- The login, sign-up and password pages are one window like the app's dialogs, with a centred title. Resend verification and Forgot password? sit in one quiet row under the fields; "New to Zrzur? Create account" is at the foot of the window instead of the top corner.
+- Switch accounts: each account in a box of its own with space between them, the one in use framed and marked with a filled check, a small log-out button, and "Add an account" as the last, dashed box. It is reached from the account menu only; My account no longer repeats it.
+- A gift's length (with its price) and an event's place are chosen from cards, each the app's box with an icon or price and a round mark, instead of a segmented bar.
+- The banner on My account keeps its shape but is never taller than 176 px.
+- A private channel or voice room shows the lock in the sidebar, not only a private category.
+- Channels outside a category sit at the top of the list without a "Text channels" heading, in the sidebar and in server settings.
+- Windows: Cancel and the other side buttons are plain text buttons; segmented choices (gift length, filters) sit in the box colour with a quiet raised choice.
+- A role without a colour shows a plain grey dot. The custom invite link lists what is still missing as rows with a mark each, without a paragraph. A webhook's picture is as big as a bot's. Upload hints under pictures read "512 × 512 px · up to 2.5 MB" and wrap evenly.
+- The GIF window without GIFs is a small note, without a search field.
+- A voice room's limit goes up to 99 people, the most a voice room holds (the server refuses the 100th person).
+- A member's roles window has the invite window's search field and its roles in one box; the server identity window shows the picture in a box with Change and Remove, and the names side by side.
+
+### Security
+
+- Several security fixes in the app, its links, the developer documentation, the server pages, the "Sign in with Zrzur" consent page and plugins. Details are shared privately with server operators.
+- Container images are published only from the main branch.
+- Safer links and message buttons: more links show the leaving warning before they open, and buttons in messages act only where they should.
+
+### Fixed
+
+- Save data now also covers the GIF picker (still pictures only, no moving previews), small icons and avatars shown in role lists, invites and bans, display-name fonts (not downloaded), your own camera in calls (sent smaller) and the small floating call card (it no longer receives a camera or screen you did not tap).
+- Save data also changes a camera that is already running (and restores it when switched off), skips the screen-share still upload, and shows custom emoji small in the message box.
+- Leaving a call lets go of the soundboard's decoded sounds and the audio device it held.
+- Ctrl+Shift+9 (events) works while typing in the message box.
+- The account banner shows whole; the banner's remove button no longer covers its text.
+- Arabic: names and statuses read in their own direction.
+- Arabic: a Latin name in a dropdown (a microphone, say) is shortened at its end, not its start.
+- Language flags fill their frame; no gap above them.
+- A private category's lock stands upright; only the arrow beside it turns when the category opens.
+- Gift Plus: Send stays off until the start-now box is ticked (pressing it before only showed an error), the same in the Plus checkout. Pressing Send again after a lost answer finds the first order instead of starting a second payment. The friend you chose stays in the list while you search.
+- Notifications: a conversation read here or on another device takes its notifications away, also from the Windows notification centre and from the phone (web push).
+- The macOS desktop app no longer relies only on its web view's focus answer when it marks what you read: a visible window that has not lost focus counts as looking (to be confirmed on a Mac).
+- Plus and Feathers have their names again in German, Arabic, French, Spanish, Russian and Chinese; the title bar names My events, Admin panel and Creator Studio.
+- The server owner no longer sees Report server.
+- Scrolling quickly through old messages no longer jumps: when the list let go of the newest messages, the view moved by up to two screens (measured 1831 px); it now stays on the message you were reading.
+- Events: G, M, X and N are typed in a search or a reason instead of answering or opening a new event. When an organiser seated more people than the seat limit, the others are offered the waiting list instead of a Going the server turns down.
+- Events, editing: moving a draft's start is saved; a running event's start can't be changed and says so; a helper's save no longer fails over the helpers list, which only managers see; an event whose channel was deleted asks where instead of moving to another channel; a blank title, a start more than a year ahead, an end in the past and a link that isn't http(s) are named before saving; choosing another ready start keeps what you wrote; a file that isn't a picture says so; the clash check waits until you stop typing the address.
+- Events, lists: after a reconnect the lists load again; a failed load of the Events row tries again; new events show in the calendar and in My events without reloading; My events holds what you answered however far ahead; switching from one event to another starts the page fresh; an event deleted by someone else says it is gone; the attendee list never shows another filter's people; the organiser actions stay after the list reloads.
+- Events, sharing: links from the desktop and phone apps open on the web (never `tauri://`); the share page names the day and time zone; a refused link name stays in the field; Join is hidden for a channel that is gone; event notification switches show an error with Try again instead of breaking, and quick presses are saved in order.
+- Event links: an event link sent alone in a message shows the event (day, title, status, server and place, View event) instead of a website preview; short `/e/` links and app links both count, and a gone event says so.
+- Polls: starting a poll needs the new Create polls permission (on for everyone by default, so nothing changes until a server turns it off; needs the server update that brings the permission). The permission editor lists Create polls and Manage events. A poll names its winning answers, keeps Arabic text right-to-left, says when you can't vote in the channel, and refuses an answer that is only an emoji or two answers that are the same.
+- Desktop overlay: off until you turn it on in settings, and then shows only who is speaking.
+- Desktop overlay: it empties when the call's connection is lost, and a page that starts tells the app there is no call, so the overlay no longer keeps people after a reload.
+- The admin panel at `/admin` is closed to anyone who isn't staff: typing the address leads back to the app. When the panel can't reach the server it offers Try again, and its two-factor notice opens your account settings.
+- Dragging a channel no longer shows the built-in Text channels and Voice channels headings.
+- Volume sliders that go up to 300% mark where 100% is.
+- Friends: the search box matches the chat's search; on a narrow window it is a button beside the tabs, and the tabs always show whole.
+- Collection cards in Designs no longer show faces; the dock under them is darker.
+- Dates and times follow the chosen language even when the languages are switched quickly.
+
 ## [26.3.6] - 2026-12-04
 
 Tickets in seven languages, Ignore, official servers for verified bots, the staff admin panel, voice that rejoins after a network drop, private calls that end after three minutes alone, and settings grouped like Discord.
@@ -1625,7 +1764,8 @@ The entries below come from the upstream Stoat project (formerly Revolt) before 
 * sliders in appearance not rendering ([#518](https://github.com/stoatchat/for-web/issues/518)) ([f6a0377](https://github.com/stoatchat/for-web/commit/f6a0377227519428ef560e82a45e3d69265d4db1))
 * truncate UserMenu status text ([#517](https://github.com/stoatchat/for-web/issues/517)) ([1332562](https://github.com/stoatchat/for-web/commit/133256223ccf6c8826ef63b6b234a1d7319a4fa3))
 
-[Unreleased]: https://github.com/zrzur/web/compare/v26.3.6...HEAD
+[Unreleased]: https://github.com/zrzur/web/compare/v26.4.0...HEAD
+[26.4.0]: https://github.com/zrzur/web/releases/tag/v26.4.0
 [26.3.6]: https://github.com/zrzur/web/releases/tag/v26.3.6
 [26.3.5]: https://github.com/zrzur/web/releases/tag/v26.3.5
 [26.3.4]: https://github.com/zrzur/web/releases/tag/v26.3.4

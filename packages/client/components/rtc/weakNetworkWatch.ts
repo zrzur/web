@@ -33,6 +33,8 @@ export const SAMPLE_EVERY_MS = 2000;
 /** livekit-client's VideoQuality (livekitConstants.test.ts checks them) */
 export const VIDEO_QUALITY_LOW = 0;
 export const VIDEO_QUALITY_HIGH = 2;
+/** livekit-client's Track.Source.ScreenShare */
+const SCREEN_SHARE = "screen_share";
 
 type StatsSource = {
   getRTCStatsReport?: () => Promise<RTCStatsReport | undefined>;
@@ -209,6 +211,9 @@ function applyRemote(
   remoteVideo: NetworkPlan["remoteVideo"],
 ) {
   if (publication.kind !== "video" || !publication.isSubscribed) return;
+  // a screen share is watched at the quality its sharer chose, always
+  // (owner, 2026-12-06): only cameras are lowered for a weak connection
+  if (publication.source === SCREEN_SHARE) return;
   try {
     if (remoteVideo === "auto") {
       if (!changedByUs.has(publication)) return;
@@ -243,6 +248,8 @@ async function applyOwn(
   ownVideo: NetworkPlan["ownVideo"],
 ) {
   if (publication.kind !== "video" || !publication.track) return;
+  // an own screen share keeps the chosen size and frame rate (see above)
+  if (publication.source === SCREEN_SHARE) return;
   const track = publication.track as unknown as OwnVideo;
   if (ownVideo === "full" && !ownChangedByUs.has(publication)) return;
   if (ownVideo === "full") ownChangedByUs.delete(publication);

@@ -172,7 +172,11 @@ const tonalButton = {
   "&:hover:not(:disabled)": {
     background: "var(--z-btn-tonal-hover, var(--z-btn-surface-hover))",
   },
-  "&:active:not(:disabled)": { background: "var(--z-border-strong)" },
+  // one step past hover, so the press reads (hover and border-strong were
+  // the same slate)
+  "&:active:not(:disabled)": {
+    background: "var(--z-btn-tonal-pressed, var(--z-slate-3))",
+  },
 };
 
 const outlinedButton = {
@@ -253,7 +257,7 @@ const button = cva({
 
     cursor: "pointer",
     border: "1px solid transparent",
-    borderRadius: "var(--z-radius, 10px)",
+    borderRadius: "var(--z-shape-button, var(--z-radius, 10px))",
     transition:
       "background-color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease), border-color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease), color var(--z-motion-fast, 120ms) var(--z-ease-standard, ease), transform 80ms var(--z-ease-standard, ease)",
 
@@ -337,14 +341,14 @@ const button = cva({
      */
     group: {
       "connected-start": {
-        borderStartEndRadius: "2px",
-        borderEndEndRadius: "2px",
+        borderStartEndRadius: "var(--z-radius-xs, 4px)",
+        borderEndEndRadius: "var(--z-radius-xs, 4px)",
       },
       "connected-end": {
-        borderStartStartRadius: "2px",
-        borderEndStartRadius: "2px",
+        borderStartStartRadius: "var(--z-radius-xs, 4px)",
+        borderEndStartRadius: "var(--z-radius-xs, 4px)",
       },
-      connected: { borderRadius: "2px" },
+      connected: { borderRadius: "var(--z-radius-xs, 4px)" },
       standard: {},
     },
     /**
@@ -356,24 +360,24 @@ const button = cva({
     },
     size: {
       xs: {
-        height: "28px",
+        height: "var(--z-control-xs, 28px)",
         fontSize: "13px",
         "--padding-inline": "10px",
       },
       sm: {
-        height: "32px",
+        height: "var(--z-control-sm, 32px)",
         "--padding-inline": "12px",
       },
       md: {
-        height: "36px",
+        height: "var(--z-control-md, 36px)",
         "--padding-inline": "16px",
       },
       lg: {
-        height: "40px",
+        height: "var(--z-control-lg, 40px)",
         "--padding-inline": "18px",
       },
       xl: {
-        height: "44px",
+        height: "var(--z-control-xl, 44px)",
         "--padding-inline": "22px",
       },
 
@@ -428,7 +432,7 @@ const button = cva({
     disabled: {
       true: {
         cursor: "not-allowed",
-        opacity: 0.5,
+        opacity: "var(--z-disabled-opacity, 0.5)",
       },
       false: {},
     },

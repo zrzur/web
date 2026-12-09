@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/solid/macro";
 import { createEffect, createMemo, For, on, onMount, Show } from "solid-js";
 import { TrackLoop } from "solid-livekit-components";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -138,7 +139,11 @@ export function VoiceCallCardActiveRoom() {
         <IosShareNote />
       </Show>
       <VoiceCallControls phone={layout() === "phone"}>
-        <VoiceCallControlHolder left collapsed={collapsed()}>
+        <VoiceCallControlHolder
+          left
+          collapsed={collapsed()}
+          class={voice.layout() === "fullscreen" ? statusChip : undefined}
+        >
           {/* the voice card already says "Connected" on desktop: here only
               the notices (reconnected, a device unplugged, rejoin) */}
           <VoiceCallCardStatus noticesOnly={!ownControls()} />
@@ -147,12 +152,31 @@ export function VoiceCallCardActiveRoom() {
           <VoiceCallCardActions size="sm" />
         </Show>
         <VoiceCallControlHolder right collapsed={collapsed()}>
+          <OthersToggle />
           <LayoutButtons />
         </VoiceCallControlHolder>
       </VoiceCallControls>
     </View>
   );
 }
+
+/**
+ * Full screen: the signal bars (and "Connected" while it shows) sit in a
+ * round chip like the buttons, not loose in the corner
+ */
+const statusChip = css({
+  "& > [data-voice-state]": {
+    display: "inline-flex",
+    alignItems: "center",
+    minWidth: "40px",
+    height: "40px",
+    paddingInline: "11px",
+    borderRadius: "999px",
+    background:
+      "color-mix(in srgb, var(--z-fg-primary) 10%, var(--z-bg-raised))",
+    color: "var(--z-fg-secondary)",
+  },
+});
 
 const RoomPill = styled("button", {
   base: {
@@ -239,7 +263,6 @@ function Participants() {
     <Call ref={callRef} class={voice.focusId() ? "" : scrollableStyles()}>
       <InRoom>
         <FocusedParticipant />
-        <OthersToggle />
         <Grid
           focus={!!voice.focusId()}
           show={voice.showBar()}

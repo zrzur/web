@@ -64,10 +64,12 @@ export function UserSummary(props: {
           </Show>
         </Names>
         <Show when={props.onEdit}>
-          <Button size="sm" variant="tonal" onPress={props.onEdit}>
-            <Icon name="pencil-simple" size={16} />
-            <Trans>Edit profile</Trans>
-          </Button>
+          <EditSlot>
+            <Button size="sm" variant="tonal" onPress={props.onEdit}>
+              <Icon name="pencil-simple" size={16} />
+              <Trans>Edit profile</Trans>
+            </Button>
+          </EditSlot>
         </Show>
       </Body>
     </Card>
@@ -105,6 +107,17 @@ const Banner = styled("div", {
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
+
+    // the banner in its own 680:240 shape (owner, 2026-12-06: a 96 px
+    // strip showed only a cut of it), but never taller than 176 px: across
+    // the whole page it stood 277 px high (owner, later the same day: "far
+    // too big"); beyond that it is cut evenly at top and bottom
+    "&[data-has-image=true]": {
+      height: "auto",
+      aspectRatio: "680 / 240",
+      width: "100%",
+      maxHeight: "176px",
+    },
   },
 });
 
@@ -178,5 +191,18 @@ const Meta = styled("div", {
     fontSize: "12px",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "var(--z-icon-muted)",
+  },
+});
+
+/**
+ * Edit profile is a Settings button, not a part of the profile card: it
+ * wears the app's button, not the card's chip colour (owner, 2026-12-08)
+ */
+const EditSlot = styled("div", {
+  base: {
+    display: "contents",
+    "--z-btn-tonal-bg": "var(--z-btn-surface-bg)",
+    "--z-btn-tonal-hover": "var(--z-btn-surface-hover)",
+    "--z-btn-tonal-border": "var(--z-btn-surface-border)",
   },
 });

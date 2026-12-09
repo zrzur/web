@@ -15,6 +15,8 @@ import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { isolate } from "@revolt/common/lib/isolate";
 import { styled } from "styled-system/jsx";
 
+import { EmptyState } from "@revolt/ui";
+
 import {
   botDmsOn,
   waitForStart,
@@ -40,6 +42,7 @@ import {
 } from "@revolt/app/interface/discover";
 import { useClient, useClientLifecycle } from "@revolt/client";
 import { billingAvailable } from "@revolt/client/billing";
+import { teamsAvailable } from "@revolt/client/teams";
 import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import type { PromoteTarget } from "@revolt/modal/modals/PromoteServer";
@@ -55,8 +58,12 @@ import {
   developersUrl,
   publicReportUrl,
 } from "@revolt/app/interface/discover/sites";
+import { Words } from "@revolt/app/interface/discover/Words";
+import { TeamsDiscover } from "@revolt/app/interface/teams/TeamsDiscover";
 import { discoverBase, isDiscoverSite } from "../siteHost";
 import { OfficialServerLink } from "./OfficialServerLink";
+import { DiscoverTournaments } from "./tournaments/DiscoverTournaments";
+import { tournamentsAvailable } from "./tournaments/serverSettings";
 
 /**
  * Discover is served by the Zrzur API itself (`/discover/*`); it never
@@ -117,7 +124,15 @@ export function Discover() {
     return rest.split("/").filter(Boolean);
   };
   const first = () => segments()[0];
+  /** Teams recruiting players (proposal 0008): in the app, for people
+   * signed in, when this Zrzur turns Teams on */
+  const teamsHere = () => !site && isLoggedIn() && teamsAvailable(client());
+  const teamsTab = () => teamsHere() && first() === "teams";
   const kind = (): DiscoverKind => (first() === "bots" ? "bots" : "servers");
+  /** Public tournaments: signed in, in the app, on a node that has them */
+  const showTournaments = () =>
+    !site && isLoggedIn() && tournamentsAvailable(client());
+  const tournamentsTab = () => first() === "tournaments" && showTournaments();
   const topicPage = () =>
     CATEGORIES.servers.find((item) => item.id === first())?.id;
   const languagePage = () =>
@@ -125,7 +140,15 @@ export function Discover() {
   const serverSlug = () => {
     const [a, b] = segments();
     if (a === "servers") return b;
-    if (a && a !== "bots" && !topicPage() && !languagePage()) return a;
+    if (
+      a &&
+      a !== "bots" &&
+      a !== "teams" &&
+      a !== "tournaments" &&
+      !topicPage() &&
+      !languagePage()
+    )
+      return a;
     return undefined;
   };
   const detailId = () => (first() === "bots" ? segments()[1] : undefined);
@@ -850,10 +873,59 @@ export function Discover() {
   /** One lit bird per community on the page */
   const listed = () => popular().length + featured().length;
 
-  const tabs = (): { id: DiscoverKind; icon: IconName; label: string }[] => [
+  const tabs = (): {
+    id: DiscoverKind | "teams" | "tournaments";
+    icon: IconName;
+    label: string;
+  }[] => [
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
+    // teams need an account: the standalone site lists servers and bots
+    ...(teamsHere()
+      ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }]
+      : []),
+    ...(showTournaments()
+      ? [
+          {
+            id: "tournaments" as const,
+            icon: "trophy" as const,
+            label: t`Tournaments`,
+          },
+        ]
+      : []),
   ];
+  const tabHref = (id: DiscoverKind | "teams" | "tournaments") =>
+    id === "teams"
+      ? `${base}/teams`
+      : id === "tournaments"
+        ? `${base}/tournaments`
+        : href(id);
+  const tabSelected = (id: DiscoverKind | "teams" | "tournaments") =>
+    id === "teams"
+      ? teamsTab()
+      : id === "tournaments"
+        ? tournamentsTab()
+        : !teamsTab() && !tournamentsTab() && kind() === id;
+
+  // phones: the tabs scroll sideways; the open one is brought into view
+  // (Tournaments, last, was cut off at the edge)
+  let tabsEl: HTMLElement | undefined;
+  createEffect(
+    on([teamsTab, tournamentsTab, kind], () =>
+      queueMicrotask(() => {
+        const open = tabsEl?.querySelector<HTMLElement>(
+          "[aria-selected='true']",
+        );
+        if (!tabsEl || !open || tabsEl.scrollWidth <= tabsEl.clientWidth)
+          return;
+        const box = tabsEl.getBoundingClientRect();
+        const tab = open.getBoundingClientRect();
+        if (tab.left < box.left) tabsEl.scrollLeft += tab.left - box.left - 8;
+        else if (tab.right > box.right)
+          tabsEl.scrollLeft += tab.right - box.right + 8;
+      }),
+    ),
+  );
 
   const resultsTitle = () =>
     typed().trim() || q()
@@ -867,14 +939,26 @@ export function Discover() {
             : t`All servers`;
 
   const searchLabel = () =>
-    kind() === "bots" ? t`Search bots` : t`Search servers`;
+    teamsTab() || tournamentsTab()
+      ? t`Search by game`
+      : kind() === "bots"
+        ? t`Search bots`
+        : t`Search servers`;
+
+  // Teams and Tournaments search by game, in the same field at the top as
+  // Servers and Bots (owner, 2026-12-08: one Discover, one search)
+  const [gameTyped, setGameTyped] = createSignal("");
+  const byGame = () => teamsTab() || tournamentsTab();
+  const fieldValue = () => (byGame() ? gameTyped() : typed());
+  const onField = (value: string) =>
+    byGame() ? setGameTyped(value) : onType(value);
 
   const onSearchKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter") searchNow();
+    if (e.key === "Enter" && !byGame()) searchNow();
     if (e.key !== "Escape") return;
-    if (typed()) {
+    if (fieldValue()) {
       e.preventDefault();
-      onType("");
+      onField("");
     } else if (searchOpen()) {
       e.preventDefault();
       setSearchOpen(false);
@@ -885,23 +969,23 @@ export function Discover() {
   /** The one bar: Servers and Bots, and the search at its end */
   const discoverBar = () => (
     <Bar data-stuck={stuck()} data-open={searchOpen()}>
-      <Tabs role="tablist" aria-label={t`Discover`}>
+      <Tabs ref={tabsEl} role="tablist" aria-label={t`Discover`}>
         <For each={tabs()}>
           {(item) => (
             <a
               role="tab"
-              href={href(item.id)}
-              aria-selected={kind() === item.id}
+              href={tabHref(item.id)}
+              aria-selected={tabSelected(item.id)}
               onClick={(event) => {
                 event.preventDefault();
-                navigate(href(item.id));
+                navigate(tabHref(item.id));
               }}
               onKeyDown={(event) => {
                 // links only take Enter; a tab takes Space too
                 if (event.key !== " ") return;
                 event.preventDefault();
                 forgetOrigin();
-                navigate(href(item.id));
+                navigate(tabHref(item.id));
               }}
             >
               <Icon name={item.icon} size={20} />
@@ -912,46 +996,48 @@ export function Discover() {
       </Tabs>
 
       {/* phones: an icon first, the field when tapped */}
-      <SearchToggle
-        ref={searchToggle}
-        type="button"
-        aria-label={searchLabel()}
-        aria-expanded={searchOpen()}
-        onClick={() => {
-          setSearchOpen(!searchOpen());
-          if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
-        }}
-      >
-        <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
-      </SearchToggle>
-
-      <Find role="search">
-        <Icon name="magnifying-glass" size={16} />
-        <input
-          ref={searchInput}
-          type="search"
-          value={typed()}
-          placeholder={searchLabel()}
+      <>
+        <SearchToggle
+          ref={searchToggle}
+          type="button"
           aria-label={searchLabel()}
-          maxLength={64}
-          enterkeyhint="search"
-          onInput={(e) => onType(e.currentTarget.value)}
-          onKeyDown={onSearchKey}
-        />
-        <Show when={typed()} fallback={<kbd aria-hidden="true">/</kbd>}>
-          <button
-            type="button"
-            aria-label={t`Clear search`}
-            onClick={(event) => {
-              event.preventDefault();
-              onType("");
-              searchInput?.focus();
-            }}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </Show>
-      </Find>
+          aria-expanded={searchOpen()}
+          onClick={() => {
+            setSearchOpen(!searchOpen());
+            if (searchOpen()) requestAnimationFrame(() => searchInput?.focus());
+          }}
+        >
+          <Icon name={searchOpen() ? "x" : "magnifying-glass"} size={24} />
+        </SearchToggle>
+
+        <Find role="search">
+          <Icon name="magnifying-glass" size={16} />
+          <input
+            ref={searchInput}
+            type="search"
+            value={fieldValue()}
+            placeholder={searchLabel()}
+            aria-label={searchLabel()}
+            maxLength={64}
+            enterkeyhint="search"
+            onInput={(e) => onField(e.currentTarget.value)}
+            onKeyDown={onSearchKey}
+          />
+          <Show when={fieldValue()} fallback={<kbd aria-hidden="true">/</kbd>}>
+            <button
+              type="button"
+              aria-label={t`Clear search`}
+              onClick={(event) => {
+                event.preventDefault();
+                onField("");
+                searchInput?.focus();
+              }}
+            >
+              <Icon name="x" size={16} />
+            </button>
+          </Show>
+        </Find>
+      </>
     </Bar>
   );
 
@@ -1071,280 +1157,318 @@ export function Discover() {
           {/* one bar for every view: the field keeps its focus between them */}
           {discoverBar()}
           <Show
-            when={!pageId()}
+            when={!teamsTab() && !tournamentsTab()}
             fallback={
-              <Show when={serverSlug()} fallback={botPage()}>
-                <ServerPage
-                  slug={serverSlug()!}
-                  site={site}
-                  base={base}
-                  takeFocus={(returnTo?.nth ?? -1) >= 0}
-                />
+              <Show
+                when={teamsTab()}
+                fallback={
+                  <DiscoverTournaments
+                    query={gameTyped}
+                    onClearQuery={() => setGameTyped("")}
+                  />
+                }
+              >
+                <MainList>
+                  <TeamsDiscover
+                    query={gameTyped}
+                    Grid={Rows}
+                    Head={ResultsHead}
+                    Skeletons={Skeletons}
+                    EmptyBox={(box) => <Empty data-empty>{box.children}</Empty>}
+                    Section={Section}
+                    Hero={Hero}
+                  />
+                </MainList>
               </Show>
             }
           >
-            {/* with a search or a filter the sky steps aside */}
-            <Show when={!showResults()}>
-              <Hero lit={listed()}>
-                <h1 tabIndex={-1} data-view-heading>
-                  <Show
-                    when={kind() === "servers"}
-                    fallback={
-                      <Trans>
-                        Find the right <em>bot</em>
-                      </Trans>
-                    }
-                  >
-                    <Trans>
-                      Find your <em>community</em>
-                    </Trans>
-                  </Show>
-                </h1>
-                <p>
-                  <Show
-                    when={kind() === "servers"}
-                    fallback={
-                      <Trans>
-                        See what each bot does and which permissions it asks
-                        for.
-                      </Trans>
-                    }
-                  >
-                    <Trans>Communities reviewed by the Zrzur team.</Trans>
-                  </Show>
-                </p>
-              </Hero>
-            </Show>
-
-            <MainList>
-              {/* the topics as big words: the current one lit */}
-              <Words
-                data-words
-                aria-label={t`Categories`}
-                // a word half out of the row comes in with the keyboard
-                onFocusIn={(event) =>
-                  (event.target as HTMLElement).scrollIntoView({
-                    block: "nearest",
-                    inline: "nearest",
-                  })
-                }
-              >
-                <a
-                  href={href(kind())}
-                  aria-current={
-                    !category() && !tag() && !typing() ? "true" : undefined
-                  }
-                  onClick={(event) => {
-                    event.preventDefault();
-                    clearAll();
-                  }}
-                >
-                  <Trans>All</Trans>
-                </a>
-                <For each={CATEGORIES[kind()]}>
-                  {(item) => (
-                    <a
-                      href={href(kind(), { category: item.id })}
-                      aria-current={category() === item.id ? "true" : undefined}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        pickCategory(item.id);
-                      }}
-                    >
-                      {labels.category(item.id)}
-                    </a>
-                  )}
-                </For>
-                <Show when={tag()}>
-                  <button
-                    type="button"
-                    dir="auto"
-                    aria-current="true"
-                    aria-label={t`Remove filter`}
-                    onClick={() => filter({ tag: undefined })}
-                  >
-                    #{tag()}
-                    <Icon name="x" size={16} />
-                  </button>
+            <Show
+              when={!pageId()}
+              fallback={
+                <Show when={serverSlug()} fallback={botPage()}>
+                  <ServerPage
+                    slug={serverSlug()!}
+                    site={site}
+                    base={base}
+                    takeFocus={(returnTo?.nth ?? -1) >= 0}
+                  />
                 </Show>
-              </Words>
+              }
+            >
+              {/* with a search or a filter the sky steps aside */}
+              <Show when={!showResults()}>
+                <Hero lit={listed()}>
+                  <h1 tabIndex={-1} data-view-heading>
+                    <Show
+                      when={kind() === "servers"}
+                      fallback={
+                        <Trans>
+                          Find the right <em>bot</em>
+                        </Trans>
+                      }
+                    >
+                      <Trans>
+                        Find your <em>community</em>
+                      </Trans>
+                    </Show>
+                  </h1>
+                  <p>
+                    <Show
+                      when={kind() === "servers"}
+                      fallback={
+                        <Trans>
+                          See what each bot does and which permissions it asks
+                          for.
+                        </Trans>
+                      }
+                    >
+                      <Trans>Communities reviewed by the Zrzur team.</Trans>
+                    </Show>
+                  </p>
+                </Hero>
+              </Show>
 
-              <Show
-                when={!showResults()}
-                fallback={
-                  <>
-                    <ResultsHead>
-                      <div>
-                        <h2 dir="auto" tabIndex={-1} data-view-heading>
-                          {resultsTitle()}
-                        </h2>
-                        <ResultCount aria-live="polite">
-                          <Show when={shown().length}>
-                            <Plural
-                              value={shown().length}
-                              one="# result"
-                              other="# results"
-                            />
-                          </Show>
-                        </ResultCount>
-                      </div>
-                      <SortChoice
-                        aria-label={t`Sort`}
-                        value={sort()}
-                        onChange={(value) => filter({ sort: value }, true)}
-                        options={[
-                          { value: "popular", label: t`Popular` },
-                          { value: "new", label: t`New` },
-                        ]}
-                      />
-                    </ResultsHead>
+              <MainList>
+                {/* the topics as big words: the current one lit */}
+                <Words
+                  data-words
+                  aria-label={t`Categories`}
+                  // a word half out of the row comes in with the keyboard
+                  onFocusIn={(event) =>
+                    (event.target as HTMLElement).scrollIntoView({
+                      block: "nearest",
+                      inline: "nearest",
+                    })
+                  }
+                >
+                  <a
+                    href={href(kind())}
+                    aria-current={
+                      !category() && !tag() && !typing() ? "true" : undefined
+                    }
+                    onClick={(event) => {
+                      event.preventDefault();
+                      clearAll();
+                    }}
+                  >
+                    <Trans>All</Trans>
+                  </a>
+                  <For each={CATEGORIES[kind()]}>
+                    {(item) => (
+                      <a
+                        href={href(kind(), { category: item.id })}
+                        aria-current={
+                          category() === item.id ? "true" : undefined
+                        }
+                        onClick={(event) => {
+                          event.preventDefault();
+                          pickCategory(item.id);
+                        }}
+                      >
+                        {labels.category(item.id)}
+                      </a>
+                    )}
+                  </For>
+                  <Show when={tag()}>
+                    <button
+                      type="button"
+                      dir="auto"
+                      aria-current="true"
+                      aria-label={t`Remove filter`}
+                      onClick={() => filter({ tag: undefined })}
+                    >
+                      #{tag()}
+                      <Icon name="x" size={16} />
+                    </button>
+                  </Show>
+                </Words>
 
-                    <Rows aria-busy={waiting()}>
-                      {cards(shown)}
-                      <Show when={waiting() && !shown().length}>
-                        <Skeletons count={6} />
-                      </Show>
-                    </Rows>
+                <Show
+                  when={!showResults()}
+                  fallback={
+                    <>
+                      <ResultsHead>
+                        <div>
+                          <h2 dir="auto" tabIndex={-1} data-view-heading>
+                            {resultsTitle()}
+                          </h2>
+                          <ResultCount aria-live="polite">
+                            <Show when={shown().length}>
+                              <Plural
+                                value={shown().length}
+                                one="# result"
+                                other="# results"
+                              />
+                            </Show>
+                          </ResultCount>
+                        </div>
+                        <SortChoice
+                          aria-label={t`Sort`}
+                          value={sort()}
+                          onChange={(value) => filter({ sort: value }, true)}
+                          options={[
+                            { value: "popular", label: t`Popular` },
+                            { value: "new", label: t`New` },
+                          ]}
+                        />
+                      </ResultsHead>
 
-                    <Show when={!waiting() && !failed() && !shown().length}>
-                      <Empty data-empty>
-                        <strong>
-                          <Trans>Nothing matches your search.</Trans>
-                        </strong>
-                        <span>
-                          <Trans>Try another word, tag or category.</Trans>
-                        </span>
-                        <PrimaryButton
-                          type="button"
-                          data-variant="secondary"
-                          onClick={clearAll}
-                        >
-                          <Trans>Clear filters</Trans>
-                        </PrimaryButton>
-                      </Empty>
-                      <Show when={popular().length}>
-                        <Section
-                          icon="lightning"
-                          title={
-                            kind() === "servers" ? (
-                              <Trans>Popular communities</Trans>
-                            ) : (
-                              <Trans>Popular bots</Trans>
-                            )
+                      <Rows aria-busy={waiting()}>
+                        {cards(shown)}
+                        <Show when={waiting() && !shown().length}>
+                          <Skeletons count={6} />
+                        </Show>
+                      </Rows>
+
+                      <Show when={!waiting() && !failed() && !shown().length}>
+                        {/* the empty state of the whole app, as in Friends
+                            (owner, 2026-12-08: the small compass alone was
+                            too small for the page) */}
+                        <EmptyState
+                          art="search"
+                          title={<Trans>Nothing matches your search.</Trans>}
+                          description={
+                            <Trans>Try another word, tag or category.</Trans>
                           }
-                        >
-                          <Rows>{cards(() => popular().slice(0, 4))}</Rows>
-                        </Section>
-                      </Show>
-                    </Show>
-
-                    <Show when={hasMore()}>
-                      <More>
-                        <PrimaryButton
-                          type="button"
-                          data-variant="secondary"
-                          data-size="large"
-                          disabled={loading()}
-                          onClick={(e) => loadMore(e.currentTarget)}
-                        >
-                          <Show
-                            when={loading()}
-                            fallback={<Trans>Load more</Trans>}
+                          action={
+                            <PrimaryButton
+                              type="button"
+                              data-variant="secondary"
+                              onClick={clearAll}
+                            >
+                              <Trans>Clear filters</Trans>
+                            </PrimaryButton>
+                          }
+                        />
+                        <Show when={popular().length}>
+                          <Section
+                            icon="lightning"
+                            title={
+                              kind() === "servers" ? (
+                                <Trans>Popular communities</Trans>
+                              ) : (
+                                <Trans>Popular bots</Trans>
+                              )
+                            }
                           >
-                            <Trans>Loading…</Trans>
-                          </Show>
-                        </PrimaryButton>
-                      </More>
-                    </Show>
-                  </>
-                }
-              >
-                {/* Paid places, and a free one offered to owners; only a
+                            <Rows>{cards(() => popular().slice(0, 4))}</Rows>
+                          </Section>
+                        </Show>
+                      </Show>
+
+                      <Show when={hasMore()}>
+                        <More>
+                          <PrimaryButton
+                            type="button"
+                            data-variant="secondary"
+                            data-size="large"
+                            disabled={loading()}
+                            onClick={(e) => loadMore(e.currentTarget)}
+                          >
+                            <Show
+                              when={loading()}
+                              fallback={<Trans>Load more</Trans>}
+                            >
+                              <Trans>Loading…</Trans>
+                            </Show>
+                          </PrimaryButton>
+                        </More>
+                      </Show>
+                    </>
+                  }
+                >
+                  {/* Paid places, and a free one offered to owners; only a
                       row that is on sale has the heading */}
-                <Show when={paidPlaces().length || freeSlot()}>
-                  <Show when={promotedRow()} fallback={paidRow()}>
-                    <Section icon="megaphone" title={<Trans>Top row</Trans>}>
-                      {paidRow()}
+                  <Show when={paidPlaces().length || freeSlot()}>
+                    <Show when={promotedRow()} fallback={paidRow()}>
+                      <Section icon="megaphone" title={<Trans>Top row</Trans>}>
+                        {paidRow()}
+                      </Section>
+                    </Show>
+                  </Show>
+
+                  {/* Featured, then everything */}
+                  <Show when={page().picked.length}>
+                    <Section
+                      icon="seal-check"
+                      title={<Trans>Hand-picked</Trans>}
+                    >
+                      <Rows>{cards(() => page().picked)}</Rows>
                     </Section>
                   </Show>
-                </Show>
 
-                {/* Featured, then everything */}
-                <Show when={page().picked.length}>
-                  <Section icon="seal-check" title={<Trans>Hand-picked</Trans>}>
-                    <Rows>{cards(() => page().picked)}</Rows>
-                  </Section>
-                </Show>
+                  <Show when={page().list.length}>
+                    <Section
+                      icon="squares-four"
+                      title={
+                        kind() === "servers" ? (
+                          <Trans>All servers</Trans>
+                        ) : (
+                          <Trans>All bots</Trans>
+                        )
+                      }
+                      // only when the first page may not be everything
+                      more={
+                        popular().length >= PAGE_SIZE
+                          ? () => navigate(href(kind(), { all: true }))
+                          : undefined
+                      }
+                    >
+                      <Rows>{cards(() => page().list)}</Rows>
+                    </Section>
+                  </Show>
 
-                <Show when={page().list.length}>
-                  <Section
-                    icon="squares-four"
-                    title={
-                      kind() === "servers" ? (
-                        <Trans>All servers</Trans>
-                      ) : (
-                        <Trans>All bots</Trans>
-                      )
-                    }
-                    // only when the first page may not be everything
-                    more={
-                      popular().length >= PAGE_SIZE
-                        ? () => navigate(href(kind(), { all: true }))
-                        : undefined
+                  <Show
+                    when={
+                      loading() && !page().list.length && !page().picked.length
                     }
                   >
-                    <Rows>{cards(() => page().list)}</Rows>
-                  </Section>
-                </Show>
+                    <Rows>
+                      <Skeletons count={8} />
+                    </Rows>
+                  </Show>
 
-                <Show
-                  when={
-                    loading() && !page().list.length && !page().picked.length
-                  }
-                >
-                  <Rows>
-                    <Skeletons count={8} />
-                  </Rows>
+                  <Show
+                    when={
+                      !loading() &&
+                      !failed() &&
+                      !popular().length &&
+                      !featured().length
+                    }
+                  >
+                    <EmptyState
+                      art="communities"
+                      title={
+                        <Show
+                          when={kind() === "servers"}
+                          fallback={<Trans>No bots are listed yet.</Trans>}
+                        >
+                          <Trans>No servers are listed yet.</Trans>
+                        </Show>
+                      }
+                    />
+                  </Show>
+                  {ownersCard()}
                 </Show>
+              </MainList>
 
-                <Show
-                  when={
-                    !loading() &&
-                    !failed() &&
-                    !popular().length &&
-                    !featured().length
+              <Show when={failed()}>
+                <EmptyState
+                  art="offline"
+                  title={<Trans>Discover couldn't be loaded right now.</Trans>}
+                  action={
+                    <PrimaryButton
+                      type="button"
+                      data-variant="secondary"
+                      onClick={() => load(true)}
+                    >
+                      <Trans>Try again</Trans>
+                    </PrimaryButton>
                   }
-                >
-                  <Empty data-empty>
-                    <strong>
-                      <Show
-                        when={kind() === "servers"}
-                        fallback={<Trans>No bots are listed yet.</Trans>}
-                      >
-                        <Trans>No servers are listed yet.</Trans>
-                      </Show>
-                    </strong>
-                  </Empty>
-                </Show>
-                {ownersCard()}
+                />
               </Show>
-            </MainList>
-
-            <Show when={failed()}>
-              <Empty data-empty>
-                <strong>
-                  <Trans>Discover couldn't be loaded right now.</Trans>
-                </strong>
-                <PrimaryButton
-                  type="button"
-                  data-variant="secondary"
-                  onClick={() => load(true)}
-                >
-                  <Trans>Try again</Trans>
-                </PrimaryButton>
-              </Empty>
+              <OfficialServerLink server="discover" />
             </Show>
-            <OfficialServerLink server="discover" />
           </Show>
         </Content>
       </Scroll>
@@ -1399,6 +1523,20 @@ const Base = styled("main", {
     minHeight: 0,
     color: "var(--z-fg-primary)",
     background: "var(--dz-page)",
+    // Discover's own steps on its near-black page (owner, 2026-12-08: the
+    // box and button colours were too light here): cards, filters and
+    // buttons one quiet step above the page, a hairline round them
+    "--z-card-bg": "linear-gradient(180deg, #151623, #12131E)",
+    "--z-card-bg-hover": "linear-gradient(180deg, #191A29, #151623)",
+    "--z-card-border": "rgb(160 170 255 / 0.08)",
+    "--z-btn-tonal-bg": "#141522",
+    "--z-btn-tonal-hover": "#1A1B2B",
+    "--z-btn-tonal-border": "rgb(160 170 255 / 0.10)",
+    // a button on a card stays one step above the card
+    "& article": {
+      "--z-btn-tonal-bg": "#1D1F31",
+      "--z-btn-tonal-hover": "#24263A",
+    },
     "& ::selection": {
       background: "color-mix(in srgb, var(--z-accent) 35%, transparent)",
     },
@@ -1481,7 +1619,14 @@ const Tabs = styled("nav", {
       color: "var(--z-fg-primary)",
       "&::after": { background: "var(--z-accent-fill)" },
     },
-    "@media (max-width: 899px)": { order: 1 },
+    "@media (max-width: 899px)": {
+      order: 1,
+      flex: "1 1 auto",
+      overflowX: "auto",
+      scrollbarWidth: "none",
+      "&::-webkit-scrollbar": { display: "none" },
+      "& a": { paddingInline: "10px" },
+    },
   },
 });
 
@@ -1521,20 +1666,27 @@ const Find = styled("label", {
     paddingInline: "12px",
     boxSizing: "border-box",
     borderRadius: "var(--z-shape-field, 10px)",
-    // sits on the sky: a veil of the text colour, so the page shows through
+    // sits on the sky: a solid field of the page's colour with a touch of
+    // the text colour, so the birds pass behind it, not through the words
+    position: "relative",
+    zIndex: 1,
     border:
       "1px solid color-mix(in srgb, var(--z-fg-primary) 12%, transparent)",
-    background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
+    // the Designs search (owner, 2026-12-08: "make it like Designs"):
+    // see-through over the page, so the birds pass behind it
+    background:
+      "color-mix(in srgb, var(--dz-page, var(--z-bg-frame)) 45%, transparent)",
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
     transition: "border-color 120ms cubic-bezier(0.2, 0, 0, 1)",
     _hover: {
       borderColor: "color-mix(in srgb, var(--z-fg-primary) 20%, transparent)",
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      background:
+        "color-mix(in srgb, var(--dz-page, var(--z-bg-frame)) 60%, transparent)",
     },
     _focusWithin: {
       borderColor: "var(--z-focus)",
-      boxShadow: "0 0 0 2px var(--z-focus)",
+      boxShadow: "var(--z-field-focus-shadow)",
     },
     "& input::placeholder": { color: "var(--dz-placeholder)", opacity: 1 },
     "& input::-webkit-search-cancel-button": { display: "none" },
@@ -1656,71 +1808,6 @@ const MainList = styled("div", {
 });
 
 /** The topics as big words, the kinds of Designs: the current one lit */
-const Words = styled("nav", {
-  base: {
-    position: "sticky",
-    top: "64px",
-    zIndex: 3,
-    display: "flex",
-    gap: "4px 24px",
-    minWidth: 0,
-    marginBlock: "8px 0",
-    paddingBlock: "4px",
-    overflowX: "auto",
-    scrollPaddingInline: "16px",
-    scrollbarWidth: "none",
-    background: "var(--dz-page)",
-    "&::-webkit-scrollbar": { display: "none" },
-    "& > a, & > button": {
-      flexShrink: 0,
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "8px",
-      minHeight: "44px",
-      padding: 0,
-      border: "none",
-      background: "none",
-      color: "var(--z-fg-muted)",
-      font: "inherit",
-      fontSize: "22px",
-      lineHeight: "30px",
-      fontWeight: 700,
-      textDecoration: "none",
-      whiteSpace: "nowrap",
-      cursor: "pointer",
-      "--z-icon-color": "currentColor",
-      transition: "color 120ms cubic-bezier(0.2, 0, 0, 1)",
-      _hover: { color: "var(--z-fg-primary)" },
-      _focusVisible: {
-        outline: "2px solid var(--z-focus)",
-        outlineOffset: "-2px",
-        borderRadius: "var(--z-shape-chip)",
-      },
-      // a short word ("All") still gets a 44 px target
-      _phone: {
-        fontSize: "18px",
-        lineHeight: "26px",
-        minWidth: "44px",
-        justifyContent: "center",
-      },
-    },
-    "& > [aria-current]": { color: "var(--z-fg-primary)" },
-    // a mouse has no sideways scroll: every word on the page, in as many rows
-    // as it takes, which scroll away with it
-    "@media (min-width: 601px)": {
-      position: "static",
-      flexWrap: "wrap",
-      overflowX: "visible",
-    },
-    _phone: {
-      top: 0,
-      marginInline: "-16px",
-      paddingInline: "16px",
-      gap: "16px",
-    },
-  },
-});
-
 const SectionBase = styled("section", {
   base: {
     display: "flex",
@@ -1809,7 +1896,7 @@ const PromoteSlotButton = styled("button", {
     fontSize: "14px",
     fontWeight: 500,
     color: "var(--z-on-premium)",
-    background: "var(--z-premium)",
+    background: "var(--z-premium-fill)",
     boxShadow: "var(--z-btn-lift)",
     cursor: "pointer",
     maxWidth: "100%",
@@ -1899,18 +1986,32 @@ const Empty = styled("div", {
     flexDirection: "column",
     alignItems: "center",
     gap: "8px",
-    padding: "48px 16px",
+    padding: "40px 16px",
     textAlign: "center",
-    borderRadius: "var(--z-shape-card)",
-    border: "1px dashed var(--z-border-strong, var(--dz-edge))",
-    background: "transparent",
+    // no box: the icon and the words alone on the page (owner, 2026-12-08,
+    // later: "put it without a box")
+    "& > [data-empty-icon]": {
+      display: "grid",
+      placeItems: "center",
+      // the icon alone too, no tile behind it (owner, 2026-12-08), at the
+      // size of the app's empty-state face
+      width: "64px",
+      height: "64px",
+      marginBottom: "8px",
+      color: "var(--z-fg-secondary)",
+      "& > .z-icon": { width: "48px !important", height: "48px !important" },
+      "--z-icon-color": "currentColor",
+    },
 
+    // the words of the app's empty state (EmptyState): 15 px, 13 px
     "& strong": {
-      fontSize: "16px",
+      fontSize: "15px",
+      lineHeight: "24px",
+      fontWeight: 600,
       color: "var(--z-fg-primary)",
     },
-    "& span": {
-      fontSize: "14px",
+    "& > span:not([data-empty-icon])": {
+      fontSize: "13px",
       lineHeight: "20px",
       maxWidth: "420px",
       color: "var(--z-fg-secondary)",

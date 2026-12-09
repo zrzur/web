@@ -520,7 +520,11 @@ const Scrim = styled("div", {
     inset: 0,
     bottom: "var(--z-screen-bottom, 0px)",
     zIndex: 998,
-    background: "rgb(6 8 12 / 0.35)",
+    // the computer: opened from a button like a menu, so the page keeps its
+    // colours (owner, 2026-12-07: the page changed colour when it opened);
+    // the layer only catches the click that closes it. Phones dim, as every
+    // sheet does there.
+    background: "transparent",
     _phone: { background: "var(--z-scrim, rgb(6 8 12 / 0.6))" },
   },
 });
@@ -558,11 +562,14 @@ export const Panel = styled("div", {
     width: "min(480px, calc(100vw - 24px))",
     maxHeight: "min(560px, calc(100dvh - 120px))",
     padding: "16px 12px 12px",
-    borderRadius: "16px",
-    border: "1px solid var(--z-border-strong)",
-    background: "var(--z-bg-modal, var(--z-bg-raised))",
-    boxShadow:
-      "0 24px 60px -18px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.25)",
+    // the same window as every dialog and menu: its ground, sheen, border
+    // and lift, so its boxes are the same colour as theirs
+    borderRadius: "var(--z-shape-dialog, 16px)",
+    border: "1px solid var(--z-popover-border, var(--z-border-strong))",
+    // flat (no sheen): the day headings stick to the top over the list and
+    // must be the panel's own colour, or they show as a strip
+    background: "var(--z-dialog-bg, var(--z-bg-modal, var(--z-bg-raised)))",
+    boxShadow: "var(--z-popover-lift)",
     color: "var(--z-fg-primary)",
     // with the tabs the box keeps one height, so it does not jump in the
     // middle of the window when a shorter list is chosen

@@ -82,3 +82,27 @@ export function seenByRoleOutside(
   });
   return !inCategory && inChannel;
 }
+
+/**
+ * Whether people with no role are kept out of a channel: its category's
+ * rule while it follows the category, else its own (as the API decides)
+ */
+export function isPrivateChannel(
+  serverDefault: bigint | number,
+  channel: {
+    syncedCategory?: unknown;
+    defaultPermissions?: Pair | { a: number; d: number };
+  },
+): boolean {
+  const synced = channel.syncedCategory as
+    | { default_permissions?: { a: number; d: number } | null }
+    | undefined;
+  return !sees(
+    BigInt(serverDefault),
+    pair(
+      synced
+        ? (synced.default_permissions ?? undefined)
+        : channel.defaultPermissions,
+    ),
+  );
+}

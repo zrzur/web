@@ -23,6 +23,7 @@ import {
   themeColours,
 } from "./userStyle";
 import { effectStillUrl } from "./userStyleExtras";
+import { watchSize } from "./watchSize";
 
 /*
  * Each design someone wears, drawn as it really looks on them: the plate
@@ -39,13 +40,9 @@ export type Wearer = { name: string; avatar?: string };
 function useWidth() {
   const [width, setWidth] = createSignal(0);
   const ref = (el: HTMLElement) => {
-    onMount(() => {
-      setWidth(el.clientWidth);
-      if (typeof ResizeObserver === "undefined") return;
-      const observer = new ResizeObserver(() => setWidth(el.clientWidth));
-      observer.observe(el);
-      onCleanup(() => observer.disconnect());
-    });
+    // measured with the page's first layout, never on mount: a wall of
+    // tiles each reading its width laid the page out once per tile
+    onMount(() => onCleanup(watchSize(el, (size) => setWidth(size.width))));
   };
   return [width, ref] as const;
 }
@@ -280,9 +277,9 @@ export function WornFrame(props: {
   };
 
   let card!: HTMLDivElement;
-  onMount(() => {
-    setTall(card.offsetHeight);
-  });
+  onMount(() =>
+    onCleanup(watchSize(card, (size) => setTall(size.outerHeight))),
+  );
 
   return (
     <Stage ref={ref} data-worn="frame" aria-hidden="true">

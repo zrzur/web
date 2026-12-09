@@ -347,6 +347,9 @@ export function EmojiPicker() {
                   type: "settings",
                   config: "server",
                   context: server(),
+                  // straight to the emoji page, not the server overview
+                  // (owner, 2026-12-06)
+                  initialPage: "emoji",
                 })
               }
             >

@@ -233,7 +233,7 @@ export function ApplicationsSection(props: {
                 >
                   <Button
                     size="sm"
-                    variant="text"
+                    variant="tonal"
                     isDisabled={busy()}
                     aria-label={t`Withdraw the application`}
                     onPress={() =>

@@ -114,7 +114,7 @@ const OptionRoot = styled("label", {
     color: "var(--z-fg-primary)",
     position: "relative",
     "&:has(input:focus-visible)": {
-      outline: "2px solid var(--z-accent)",
+      outline: "2px solid var(--z-focus)",
       outlineOffset: "4px",
       borderRadius: "4px",
     },
@@ -143,9 +143,9 @@ const Dot = styled("span", {
     flexShrink: 0,
 
     "&[data-checked='true']": {
-      borderColor: "var(--z-accent, #E0195F)",
+      borderColor: "var(--z-accent-fill, var(--z-accent))",
       background:
-        "radial-gradient(circle at center, var(--z-accent, #E0195F) 0 40%, transparent 42%)",
+        "radial-gradient(circle at center, var(--z-accent-fill, var(--z-accent)) 0 40%, transparent 42%)",
     },
   },
 });

@@ -307,10 +307,9 @@ export type DataCollection = {
   filters: string[];
 };
 /** A raw document (MongoDB relaxed JSON; secrets are "•••") */
-export type DataDocument = { _id: string | { server: string; user: string } } & Record<
-  string,
-  unknown
->;
+export type DataDocument = {
+  _id: string | { server: string; user: string };
+} & Record<string, unknown>;
 export type TicketPriority = "Low" | "Normal" | "High" | "Urgent";
 export const TICKET_PRIORITIES: TicketPriority[] = [
   "Urgent",
@@ -327,7 +326,13 @@ export const TICKET_CATEGORIES = [
   "other",
 ] as const;
 export type TicketEvent = {
-  kind: "assigned" | "unassigned" | "priority" | "category" | "closed" | "reopened";
+  kind:
+    | "assigned"
+    | "unassigned"
+    | "priority"
+    | "category"
+    | "closed"
+    | "reopened";
   by: string;
   by_name: string | null;
   value: string | null;
@@ -430,10 +435,69 @@ export type ServerDetail = ServerRow & {
     name: string;
     kind: string;
     nsfw?: boolean;
+    /** Hidden from everyone by default */
+    private?: boolean;
     description?: string | null;
   }[];
+  /** The server's categories, in order (older servers: none) */
+  categories?: { id: string; title: string; channels: string[] }[];
   channels_by_type: { kind: string; count: number }[];
   reports_about: number;
+};
+/** One invite of a server (`GET /staff/servers/<id>/invites`) */
+export type ServerInvite = {
+  code: string;
+  channel_id: string;
+  creator_id: string;
+  creator_username: string | null;
+  uses: number;
+  max_uses: number | null;
+  expires_at: number | null;
+  vanity: boolean;
+  created_at: number | null;
+};
+/** Bots and role member counts (`GET /staff/servers/<id>/census`) */
+export type ServerCensus = {
+  scanned: number;
+  /** All members were read: the counts are exact */
+  complete: boolean;
+  role_members: Record<string, number>;
+  bots: {
+    id: string;
+    username: string;
+    discriminator: string;
+    owner_id: string | null;
+    joined_at: number;
+  }[];
+};
+/** A report in a short list (`GET /staff/servers/<id>/reports`) */
+export type CaseRow = {
+  id: string;
+  reference: string;
+  category: string;
+  status: string;
+  priority: string;
+  created_at: number;
+};
+/** Servers and bots of an account (`GET /staff/users/<id>/overview`) */
+export type UserServer = {
+  id: string;
+  name: string;
+  icon: string | null;
+  owner: boolean;
+  flags: number;
+};
+export type UserOverview = {
+  owned: UserServer[];
+  member_of: UserServer[];
+  member_of_total: number;
+  bots: {
+    id: string;
+    username: string;
+    discriminator: string;
+    public: boolean;
+    discoverable: boolean;
+  }[];
 };
 /** One member of a server (`GET /staff/servers/<id>/members`) */
 export type ServerMember = {
@@ -849,6 +913,32 @@ export type CreatorRecord = {
 };
 
 // ---- bugs ----
+export type BugStatus =
+  | "Open"
+  | "Triaged"
+  | "NeedsInfo"
+  | "Confirmed"
+  | "Fixed"
+  | "Duplicate"
+  | "NotABug";
+export const BUG_STATUSES: BugStatus[] = [
+  "Open",
+  "Triaged",
+  "NeedsInfo",
+  "Confirmed",
+  "Fixed",
+  "Duplicate",
+  "NotABug",
+];
+/** What a reviewer may do with a report (`POST /staff/bugs/<id>/review`) */
+export type BugAction =
+  | "triage"
+  | "need_info"
+  | "confirm"
+  | "fix"
+  | "duplicate"
+  | "not_a_bug"
+  | "reopen";
 export type BugReport = {
   _id: string;
   author_id: string;
@@ -859,23 +949,211 @@ export type BugReport = {
   expected: string | null;
   actual: string | null;
   platform: string;
+  device?: string | null;
   app_version: string | null;
-  status:
-    | "Open"
-    | "Triaged"
-    | "NeedsInfo"
-    | "Confirmed"
-    | "Fixed"
-    | "Duplicate"
-    | "NotABug";
+  feature?: string | null;
+  attachments?: { _id: string; filename?: string }[];
+  status: BugStatus;
   severity: string | null;
+  duplicate_of?: string | null;
+  reviewer_note?: string | null;
+  verified?: boolean;
+  history?: {
+    actor_id: string;
+    status: string;
+    note?: string | null;
+    created_at: number;
+  }[];
   created_at: number;
   updated_at: number;
 };
 export type BugReview = {
   report: BugReport;
-  author: { username: string; discriminator: string } | null;
+  author: {
+    _id?: string;
+    username: string;
+    discriminator: string;
+    display_name?: string;
+  } | null;
   possible_duplicates: string[];
+};
+
+// ---- player teams ----
+export type TeamRole = "Captain" | "CoCaptain" | "Member";
+/** A team as staff see it (`GET /staff/teams`, the server's `Team`) */
+export type StaffTeam = {
+  _id: string;
+  name: string;
+  tag: string;
+  tag_badge?: string;
+  tag_colour?: string;
+  logo?: { _id: string } | null;
+  crest?: { shape: string; symbol: string; colour: string } | null;
+  server?: string;
+  home?: { _id: string; name: string } | null;
+  description?: string;
+  games?: string[];
+  region?: string;
+  languages?: string[];
+  captain: string;
+  record?: {
+    tournaments: number;
+    wins: number;
+    matches_won: number;
+    matches_lost: number;
+  };
+  member_count: number;
+  featured?: boolean;
+  created_at: string;
+  updated_at: string;
+};
+export type StaffTeamMember = {
+  team: string;
+  user: string;
+  role: TeamRole;
+  joined_at: string;
+};
+export type TeamAction = "rename" | "clear_logo" | "disband";
+
+// ---- plugins ----
+/** `GET /staff/plugins`: one plugin of the catalogue */
+export type PluginRow = {
+  id: string;
+  name: string;
+  summary: string;
+  category: string;
+  publisher_id: string;
+  publisher: string | null;
+  status: string;
+  official: boolean;
+  latest_version: string | null;
+  install_count: number;
+  reports: number;
+  created_at: number;
+  updated_at: number;
+};
+/** `GET /staff/plugins/review`: one release waiting for review */
+export type PluginReviewItem = {
+  plugin: {
+    _id: string;
+    name: string;
+    summary: string;
+    category: string;
+    status: string;
+    official: boolean;
+    publisher_id: string;
+    latest_version?: string;
+    install_count: number;
+    reports?: number;
+  };
+  publisher?: {
+    _id: string;
+    username: string;
+    discriminator: string;
+    display_name?: string;
+    verified: boolean;
+    suspended: boolean;
+  };
+  release: {
+    _id: string;
+    plugin_id: string;
+    version: string;
+    code?: string;
+    code_sha256?: string;
+    package_sha256: string;
+    size: number;
+    permissions: string[];
+    risk: "Low" | "Medium" | "High" | string;
+    entrypoint: string;
+    platforms: string[];
+    min_app_version: string;
+    status: string;
+    changelog?: string;
+    scan: { rule: string; block: boolean; message: string }[];
+    submitted_at: number;
+  };
+  current?: { _id: string; version: string; permissions: string[] };
+  new_permissions: string[];
+};
+export type PluginDecision =
+  | "approve"
+  | "reject"
+  | "revoke"
+  | "suspend"
+  | "reinstate"
+  | "remove"
+  | "verify"
+  | "suspend_publisher"
+  | "reinstate_publisher";
+
+// ---- beta program ----
+export type BetaFeature = {
+  _id: string;
+  name: string;
+  description: string | null;
+  enabled: boolean;
+  all_testers: boolean;
+  updated_at: number;
+};
+export type BetaStatus =
+  | "Requested"
+  | "Invited"
+  | "Active"
+  | "Removed"
+  | "Completed";
+export type BetaMember = {
+  user: {
+    _id: string;
+    username: string;
+    discriminator: string;
+    display_name?: string;
+  };
+  status: BetaStatus;
+  features: string[];
+  created_at: number;
+  joined_at: number | null;
+  ended_at: number | null;
+  contributions: number;
+  note: string | null;
+};
+export type BetaMemberAction =
+  | "invite"
+  | "approve"
+  | "remove"
+  | "complete"
+  | "features";
+
+// ---- change requests ----
+/** Fields a change request may clear */
+export const CLEARABLE_FIELDS = [
+  "Avatar",
+  "ProfileBackground",
+  "DisplayName",
+  "Pronouns",
+  "StatusText",
+  "ProfileContent",
+] as const;
+export type ClearableField = (typeof CLEARABLE_FIELDS)[number];
+/** `GET /staff/users/<id>/change-requests` */
+export type ChangeRequest = {
+  _id: string;
+  reason: string;
+  changes: {
+    display_name?: string;
+    pronouns?: string;
+    status_text?: string;
+    bio?: string;
+    remove?: string[];
+  };
+  /** Pending, Accepted, Declined, Cancelled or Expired */
+  status: string;
+  created_at: number;
+  expires_at: number;
+  /** "•••" without `users.pii.read` */
+  email?: string;
+  reset_totp: boolean;
+  requested_by: string;
+  decided_at: number | null;
 };
 
 // ---- audit and security ----
@@ -922,20 +1200,50 @@ export type OrderStatus =
 export type AdminOrder = {
   order: {
     _id: string;
-    product: { type: string };
+    product: { type: string } & Record<string, unknown>;
     kind: string;
     amount: number;
     currency: string;
     status: OrderStatus;
     provider: string;
     created_at: string;
+    paid_at?: string;
+    failure?: string;
     test: boolean;
+    quantity?: number;
     amount_refunded: number;
     fulfilled: boolean;
+    invoice_url?: string;
+    receipt_url?: string;
+    withdraw_until?: string;
   };
   user_id: string;
+  provider_checkout_id?: string;
+  provider_payment_id?: string;
+  provider_subscription_id?: string;
+  provider_invoice_id?: string;
   fulfilment: string;
   fulfilment_error?: string;
+  dispute_status?: string;
+};
+/** `GET /staff/billing/audit`: one step of the billing record */
+export type BillingAuditEntry = {
+  _id: string;
+  actor_id: string;
+  action: string;
+  order_id?: string;
+  user_id?: string;
+  detail?: string;
+  created_at: string;
+};
+/** What a grant answers: the person's Plus and feathers now */
+export type BillingOverview = {
+  plus?: {
+    _id: string;
+    current_period_end: string;
+    source: string;
+  } | null;
+  supercharges: { _id: string; source: string; server_id?: string }[];
 };
 export type BillingSummary = {
   mode: string;
@@ -990,7 +1298,11 @@ export type ServiceCheck = {
 /** `GET /staff/health/services`: every service, checked when asked */
 export type ServicesHealth = {
   generated_at: number;
-  api: { version: string; started_at?: number | null; uptime_s?: number | null };
+  api: {
+    version: string;
+    started_at?: number | null;
+    uptime_s?: number | null;
+  };
   host?: {
     cpu_percent: number;
     cpu_count: number;
@@ -1081,11 +1393,15 @@ export function staffApi(api: AdminApi) {
         { reason },
       ),
     createOfficial: (reason: string, username: string, displayName: string) =>
-      call<OfficialAccount | OfficialRequest>("post", "/staff/official/create", {
-        reason,
-        username,
-        display_name: displayName,
-      }),
+      call<OfficialAccount | OfficialRequest>(
+        "post",
+        "/staff/official/create",
+        {
+          reason,
+          username,
+          display_name: displayName,
+        },
+      ),
     sendOfficial: (
       accountId: string,
       reason: string,
@@ -1099,7 +1415,8 @@ export function staffApi(api: AdminApi) {
       }),
 
     // the owner's data browser: raw documents, secrets shown as "•••"
-    dataCollections: () => call<DataCollection[]>("get", "/staff/data/collections"),
+    dataCollections: () =>
+      call<DataCollection[]>("get", "/staff/data/collections"),
     dataList: (
       collection: string,
       after?: string,
@@ -1119,11 +1436,15 @@ export function staffApi(api: AdminApi) {
       set: Record<string, unknown>,
       unset: string[],
     ) =>
-      call<DataDocument>("post", `/staff/data/${id(collection)}/${id(docId)}/edit`, {
-        reason,
-        set,
-        unset,
-      }),
+      call<DataDocument>(
+        "post",
+        `/staff/data/${id(collection)}/${id(docId)}/edit`,
+        {
+          reason,
+          set,
+          unset,
+        },
+      ),
 
     // account help (owner, or `platform.users.recover`)
     removeTwoFactor: (userId: string, reason: string, identityNote: string) =>
@@ -1184,11 +1505,11 @@ export function staffApi(api: AdminApi) {
         { reason },
       ),
     deleteOwned: (userId: string, reason: string) =>
-      call<{ deleted_server_count: number; deleted_bot_count: number }>(
-        "post",
-        `/staff/users/${id(userId)}/delete-owned`,
-        { reason },
-      ),
+      call<{
+        deleted_server_count: number;
+        deleted_bot_count: number;
+        skipped?: unknown[];
+      }>("post", `/staff/users/${id(userId)}/delete-owned`, { reason }),
     deletions: () =>
       call<{ user_id: string; username: string | null; after: number }[]>(
         "get",
@@ -1209,15 +1530,44 @@ export function staffApi(api: AdminApi) {
         `/staff/users/${id(userId)}/badges/${give ? "grant" : "revoke"}`,
         { badge, reason },
       ),
+    changeRequests: (userId: string) =>
+      call<ChangeRequest[]>(
+        "get",
+        `/staff/users/${id(userId)}/change-requests`,
+      ),
     changeRequest: (
       userId: string,
-      changes: { display_name?: string; bio?: string; remove?: string[] },
+      changes: {
+        display_name?: string;
+        pronouns?: string;
+        status_text?: string;
+        bio?: string;
+        remove?: string[];
+      },
       reason: string,
     ) =>
-      call<unknown>("post", `/staff/users/${id(userId)}/change-requests`, {
-        changes,
-        reason,
-      }),
+      call<ChangeRequest>(
+        "post",
+        `/staff/users/${id(userId)}/change-requests`,
+        { changes, reason },
+      ),
+    cancelChangeRequest: (requestId: string) =>
+      call<ChangeRequest>(
+        "post",
+        `/staff/change-requests/${id(requestId)}/cancel`,
+      ),
+    /** An emailed link the person confirms: a new email, or two-factor off */
+    securityRequest: (
+      userId: string,
+      kind: "email" | "two_factor",
+      reason: string,
+      newEmail?: string,
+    ) =>
+      call<ChangeRequest>(
+        "post",
+        `/staff/users/${id(userId)}/security-requests`,
+        { kind, reason, new_email: newEmail ?? null },
+      ),
 
     // safety
     cases: (filter: {
@@ -1365,18 +1715,92 @@ export function staffApi(api: AdminApi) {
       }),
     bugs: (security: boolean, status?: string) =>
       call<BugReview[]>("get", `/staff/bugs${q({ security, status })}`),
+    bug: (bugId: string) => call<BugReview>("get", `/staff/bugs/${id(bugId)}`),
     reviewBug: (
       bugId: string,
-      action: string,
+      action: BugAction,
       updatedAt: number,
       note?: string,
       severity?: string,
+      duplicateOf?: string,
     ) =>
       call<BugReview>("post", `/staff/bugs/${id(bugId)}/review`, {
         action,
         updated_at: updatedAt,
         note: note || null,
         severity: severity || null,
+        duplicate_of: duplicateOf || null,
+      }),
+
+    // player teams
+    teams: (search?: string, after?: string) =>
+      call<{ teams: StaffTeam[]; next: string | null }>(
+        "get",
+        `/staff/teams${q({ q: search, after })}`,
+      ),
+    team: (teamId: string) =>
+      call<{ team: StaffTeam; members: StaffTeamMember[] }>(
+        "get",
+        `/staff/teams/${id(teamId)}`,
+      ),
+    teamAction: (
+      teamId: string,
+      action: TeamAction,
+      reason: string,
+      rename?: { name: string; tag?: string },
+    ) =>
+      call<{ id: string; deleted: boolean; team?: StaffTeam }>(
+        "post",
+        `/staff/teams/${id(teamId)}/actions`,
+        { action, reason, ...(rename ?? {}) },
+      ),
+
+    // plugins
+    plugins: (filter: { status?: string; q?: string; reported?: boolean }) =>
+      call<PluginRow[]>("get", `/staff/plugins${q(filter)}`),
+    pluginQueue: () => call<PluginReviewItem[]>("get", "/staff/plugins/review"),
+    decidePlugin: (
+      targetId: string,
+      action: PluginDecision,
+      options: {
+        reason?: string;
+        verify_publisher?: boolean;
+        acknowledge_high_risk?: boolean;
+      } = {},
+    ) =>
+      call<unknown>("post", `/staff/plugins/review/${id(targetId)}`, {
+        action,
+        reason: options.reason || null,
+        verify_publisher: !!options.verify_publisher,
+        acknowledge_high_risk: !!options.acknowledge_high_risk,
+      }),
+
+    // beta program
+    betaFeatures: () => call<BetaFeature[]>("get", "/staff/beta/features"),
+    saveBetaFeature: (feature: {
+      id: string;
+      name: string;
+      description?: string | null;
+      enabled: boolean;
+      all_testers: boolean;
+    }) =>
+      call<BetaFeature>("post", "/staff/beta/features", {
+        ...feature,
+        description: feature.description || null,
+      }),
+    betaMembers: (status?: BetaStatus) =>
+      call<BetaMember[]>("get", `/staff/beta/members${q({ status })}`),
+    betaMember: (
+      user: string,
+      action: BetaMemberAction,
+      features?: string[],
+      note?: string,
+    ) =>
+      call<BetaMember>("post", "/staff/beta/members", {
+        user,
+        action,
+        features: features ?? null,
+        note: note || null,
       }),
 
     // servers
@@ -1384,14 +1808,31 @@ export function staffApi(api: AdminApi) {
       call<ServerRow[]>("get", `/staff/servers${q({ q: search, before })}`),
     server: (serverId: string) =>
       call<ServerDetail>("get", `/staff/servers/${id(serverId)}`),
+    serverInvites: (serverId: string) =>
+      call<ServerInvite[]>("get", `/staff/servers/${id(serverId)}/invites`),
+    serverCensus: (serverId: string) =>
+      call<ServerCensus>("get", `/staff/servers/${id(serverId)}/census`),
+    serverReports: (serverId: string) =>
+      call<CaseRow[]>("get", `/staff/servers/${id(serverId)}/reports`),
+    userOverview: (userId: string) =>
+      call<UserOverview>("get", `/staff/users/${id(userId)}/overview`),
     /** Owner only: a new server for `owner` */
-    createServer: (name: string, owner: string, reason: string, description?: string) =>
-      call<{ id: string; name: string; owner: string }>("post", "/staff/servers/create", {
-        name,
-        owner,
-        reason,
-        ...(description ? { description } : {}),
-      }),
+    createServer: (
+      name: string,
+      owner: string,
+      reason: string,
+      description?: string,
+    ) =>
+      call<{ id: string; name: string; owner: string }>(
+        "post",
+        "/staff/servers/create",
+        {
+          name,
+          owner,
+          reason,
+          ...(description ? { description } : {}),
+        },
+      ),
     editServer: (
       serverId: string,
       reason: string,
@@ -1530,7 +1971,8 @@ export function staffApi(api: AdminApi) {
       ),
 
     // emails (owner and founder)
-    emailTemplates: () => call<EmailTemplate[]>("get", "/staff/emails/templates"),
+    emailTemplates: () =>
+      call<EmailTemplate[]>("get", "/staff/emails/templates"),
     emailLog: (filter: { kind?: EmailKind; before?: number; limit?: number }) =>
       call<EmailLogEntry[]>("get", `/staff/emails/log${q(filter)}`),
     emailStatus: () => call<EmailStatus>("get", "/staff/emails/status"),
@@ -1664,6 +2106,40 @@ export function staffApi(api: AdminApi) {
       ),
     reconcile: () =>
       call<ReconciliationIssue[]>("post", "/staff/billing/reconcile"),
+    order: (orderId: string) =>
+      call<AdminOrder>("get", `/staff/billing/orders/${id(orderId)}`),
+    billingAudit: (filter: {
+      order?: string;
+      member?: string;
+      limit?: number;
+    }) => call<BillingAuditEntry[]>("get", `/staff/billing/audit${q(filter)}`),
+    grantPlus: (user: string, days: number, reason: string) =>
+      call<BillingOverview>("post", "/staff/billing/grants", {
+        user,
+        days,
+        reason,
+      }),
+    grantFeathers: (grant: {
+      user?: string;
+      server?: string;
+      count: number;
+      days: number;
+      reason: string;
+    }) =>
+      call<BillingOverview>("post", "/staff/billing/grants/feathers", {
+        user: grant.user || null,
+        server: grant.server || null,
+        count: grant.count,
+        days: grant.days,
+        reason: grant.reason,
+      }),
+    /** `grant` left out: the given Plus ends */
+    endGrant: (user: string, reason: string, grant?: string) =>
+      call<BillingOverview>("post", "/staff/billing/grants/end", {
+        user,
+        grant: grant || null,
+        reason,
+      }),
   };
 }
 

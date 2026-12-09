@@ -1,5 +1,5 @@
 /** Default dark frame (brand "Midnight Pulse"), also in index.html and the manifest */
-const DEFAULT_FRAME = "#0D0E16";
+const DEFAULT_FRAME = "#0A0B12";
 
 /** A plain colour the browser can use for its own bar (no var() references) */
 function plain(value: string | undefined) {

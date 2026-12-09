@@ -8,47 +8,129 @@ import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Card that holds every logged-out flow, so login, sign-up, reset and
- * verify share one width, padding, type scale and action layout. On
- * phones the page itself is the surface, so the card drops its frame.
+ * Card that holds every logged-out flow, so login, sign-up, reset, verify
+ * and the code step share one width, padding, type scale and action layout
+ * (owner reference, 2026-12-07: the form in a box; then 480 px wide with
+ * 52 px controls, so it belongs with the app's own 44 px fields).
+ *
+ * The card's surface is one step lighter than the page, with the shared
+ * box hairline and a soft light along its top edge. Inside it the fields
+ * and the primary button are 52 px. Phones keep the card at full width
+ * with less padding; very narrow screens drop the frame, so the page itself
+ * is the surface and every pixel goes to the form.
  */
 export const FlowBase = styled("div", {
   base: {
+    position: "relative",
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
-    gap: "24px",
+    gap: "28px",
     width: "100%",
-    padding: "24px",
     color: "var(--z-fg-primary)",
-    background: "var(--z-bg-sidebar)",
-    border: "1px solid var(--z-border-soft)",
-    borderRadius: "14px",
+    // no frame: the page around the form is the surface (owner,
+    // 2026-12-08: a modern sign-in page, not a card on a page)
+    animation: "authCardIn 360ms var(--z-ease-standard, ease) both",
+    _motionReduce: { animation: "none" },
 
-    "@media (max-width: 480px)": {
-      padding: 0,
-      background: "transparent",
-      border: "none",
-      boxShadow: "none",
+    // fields: 48 px, radius 12, label above, filled surface, a soft
+    // raspberry ring on focus
+    "& .z-auth-form": { gap: "20px" },
+    "& .z-text-field": { gap: "8px" },
+    "& .z-text-field label": {
+      fontSize: "13px",
+      lineHeight: "20px",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
+    },
+    "& .z-text-field [data-invalid]": {
+      minHeight: "48px",
+      paddingInline: "14px",
+      borderRadius: "12px",
+      transition:
+        "box-shadow var(--z-motion-fast, 120ms) ease, border-color var(--z-motion-fast, 120ms) ease",
+      _motionReduce: { transition: "none" },
+    },
+    "& .z-text-field [data-invalid]:focus-within": {
+      borderColor: "var(--z-accent)",
+      boxShadow:
+        "0 0 0 4px color-mix(in srgb, var(--z-accent) 22%, transparent)",
+    },
+    "& .z-text-field input": {
+      fontSize: "15px",
+      lineHeight: "22px",
+      paddingBlock: "13px",
+      // an address typed in Arabic keeps its order: the text takes its
+      // direction from its own first letter, and still sits at the right
+      _rtl: {
+        unicodeBidi: "plaintext",
+        textAlign: "right",
+      },
+    },
+    // the eye: a 40 px target inside the field
+    "& .z-text-field [data-invalid] > button": {
+      width: "40px",
+      height: "40px",
+      marginInlineEnd: "-8px",
+      marginBlock: 0,
+      borderRadius: "10px",
+    },
+    "& .z-text-field [role='alert']": {
+      fontSize: "13px",
+      lineHeight: "18px",
+    },
+
+    // the primary action: as tall as the fields, a light on its top edge
+    "& .z-auth-button > button": {
+      height: "48px",
+      borderRadius: "12px",
+      fontSize: "15px",
+      fontWeight: 700,
+      boxShadow:
+        "inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 24px -12px color-mix(in srgb, var(--z-accent) 80%, transparent)",
+    },
+    "& [data-back]": { minHeight: "48px", borderRadius: "12px" },
+
+    // phones: 52 px controls for thumbs
+    "@media (max-width: 640px)": {
+      gap: "24px",
+      "& .z-text-field [data-invalid]": { minHeight: "52px" },
+      "& .z-text-field input": { paddingBlock: "15px" },
+      "& .z-auth-button > button": { height: "52px" },
+      "& [data-back]": { minHeight: "52px" },
     },
   },
 });
 
 const Heading = styled("div", {
   base: {
+    textAlign: "start",
+    textWrap: "balance",
+
     "& h1": {
       margin: 0,
       color: "var(--z-header-primary, var(--z-fg-primary))",
-      fontSize: "22px",
-      fontWeight: 700,
-      lineHeight: "30px",
+      // the largest size on the type scale; the next one down on phones
+      fontSize: "28px",
+      fontWeight: 800,
+      lineHeight: "36px",
+      letterSpacing: "-0.01em",
+      textWrap: "balance",
+      "@media (max-width: 640px)": { fontSize: "24px", lineHeight: "32px" },
+      // Arabic letters need more room above and below
+      "&:lang(ar)": {
+        lineHeight: "44px",
+        "@media (max-width: 640px)": { lineHeight: "38px" },
+      },
     },
 
     "& p": {
-      margin: "4px 0 0",
+      margin: "8px 0 0",
       color: "var(--z-fg-secondary)",
       fontSize: "15px",
       lineHeight: "24px",
+      textWrap: "pretty",
+      "&:lang(ar)": { lineHeight: "28px" },
     },
   },
 });
@@ -66,6 +148,8 @@ const Actions = styled("div", {
     marginTop: "8px",
 
     "& > :not([data-back])": { flex: "1 1 auto", minWidth: 0 },
+    // a long label (German) wraps instead of pushing the card wider
+    "@media (max-width: 360px)": { flexWrap: "wrap-reverse" },
   },
 });
 
@@ -146,17 +230,19 @@ export const FlowLinks = styled("nav", {
     display: "flex",
     flexWrap: "wrap",
     justifyContent: "center",
-    gap: "4px 16px",
+    gap: "4px 24px",
     width: "100%",
+    // the card's gap is for blocks; these links belong to the form above
+    marginTop: "-8px",
 
     "& a": {
       display: "inline-flex",
       alignItems: "center",
-      minHeight: "32px",
+      minHeight: "36px",
       paddingInline: "4px",
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-link)",
-      fontSize: "14px",
+      color: "var(--z-auth-link, var(--z-link))",
+      fontSize: "15px",
       fontWeight: 500,
       textDecoration: "none",
       _phone: { minHeight: "44px" },
@@ -171,14 +257,14 @@ export const FlowLinks = styled("nav", {
     "& button": {
       display: "inline-flex",
       alignItems: "center",
-      minHeight: "32px",
+      minHeight: "36px",
       paddingInline: "4px",
       border: "none",
       background: "transparent",
       borderRadius: "var(--z-radius-xs, 4px)",
-      color: "var(--z-link)",
+      color: "var(--z-auth-link, var(--z-link))",
       font: "inherit",
-      fontSize: "14px",
+      fontSize: "15px",
       fontWeight: 500,
       cursor: "pointer",
       _phone: { minHeight: "44px" },
@@ -191,13 +277,70 @@ export const FlowLinks = styled("nav", {
   },
 });
 
+/** One style for every small help link of the flows (13 px, link colour) */
+const helpLink = {
+  color: "var(--z-auth-link, var(--z-link))",
+  fontSize: "13px",
+  lineHeight: "20px",
+  fontWeight: 500,
+  textDecoration: "none",
+  _phone: { minHeight: "44px" },
+  _hover: { textDecoration: "underline" },
+  _focusVisible: {
+    outline: "2px solid var(--z-focus)",
+    outlineOffset: "2px",
+  },
+} as const;
+
+/**
+ * Two small links on one row right under a form's fields, at its two ends
+ * (resend the email, forgot password): help that is there without a list
+ * of links under the button
+ */
+export const FlowHelpRow = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: "4px 16px",
+    marginBlockStart: "-8px",
+
+    "& a": {
+      display: "inline-flex",
+      alignItems: "center",
+      minHeight: "24px",
+      borderRadius: "var(--z-radius-xs, 4px)",
+      ...helpLink,
+    },
+  },
+});
+
+/**
+ * A small link on a field's label row ("Forgot password?"), in the same
+ * style as the help row's links
+ */
+export const FlowLabelLink = styled(A, {
+  base: {
+    ...helpLink,
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: "24px",
+    borderRadius: "var(--z-radius-xs, 4px)",
+    flexShrink: 0,
+    // phones: still a 44 px target, without making the label's row taller
+    // than the other fields' rows
+    _phone: { minHeight: "44px", marginBlock: "-12px" },
+  },
+});
+
 /** Flow text that isn't a heading (notices, explanations) */
 export const FlowText = styled("p", {
   base: {
     margin: 0,
     color: "var(--z-fg-secondary)",
     fontSize: "15px",
-    lineHeight: "22px",
+    lineHeight: "24px",
+    "&:lang(ar)": { lineHeight: "26px" },
   },
 });
 
@@ -251,7 +394,7 @@ export function AuthButton(props: {
     props.status === "submitting" || props.status === "success";
 
   return (
-    <ButtonSlot>
+    <ButtonSlot class="z-auth-button">
       <Button
         type={props.type ?? "button"}
         size="xl"

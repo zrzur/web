@@ -1,0 +1,107 @@
+{
+  "By <0>{0}</0>, {1}": [
+    "Par <0>{0}</0>, {1}",
+    "Por <0>{0}</0>, {1}",
+    "<0>{0}</0>, {1}",
+    "由 <0>{0}</0>，{1}"
+  ],
+  "Cancelled before the bracket was drawn.": [
+    "Annulé avant le tirage de l’arbre.",
+    "Cancelado antes del sorteo del cuadro.",
+    "Отменён до жеребьёвки сетки.",
+    "在抽签生成对阵图前已取消。"
+  ],
+  "Cancelling ends the tournament for everyone. It can't be undone.": [
+    "L’annulation met fin au tournoi pour tout le monde. C’est irréversible.",
+    "Cancelarlo termina el torneo para todos. No se puede deshacer.",
+    "Отмена завершает турнир для всех. Это нельзя отменить.",
+    "取消会为所有人结束这场锦标赛，且无法撤销。"
+  ],
+  "Entries show here as players register.": [
+    "Les inscriptions apparaissent ici au fur et à mesure.",
+    "Las inscripciones aparecen aquí a medida que se apuntan.",
+    "Участники появятся здесь по мере регистрации.",
+    "玩家报名后会显示在这里。"
+  ],
+  "Fewer details": [
+    "Moins de détails",
+    "Menos detalles",
+    "Меньше подробностей",
+    "收起详情"
+  ],
+  "Final <0>{0}</0> against <1>{1}</1>": [
+    "Finale <0>{0}</0> contre <1>{1}</1>",
+    "Final <0>{0}</0> contra <1>{1}</1>",
+    "Финал <0>{0}</0> против <1>{1}</1>",
+    "决赛 <0>{0}</0> 对阵 <1>{1}</1>"
+  ],
+  "Find your next <0>tournament</0>": [
+    "Trouve ton prochain <0>tournoi</0>",
+    "Encuentra tu próximo <0>torneo</0>",
+    "Найди свой следующий <0>турнир</0>",
+    "寻找你的下一场<0>锦标赛</0>"
+  ],
+  "standings: recent results\u0004Form": [
+    "Forme",
+    "Racha",
+    "Форма",
+    "近期战绩"
+  ],
+  "standings\u0004Lost": ["Défaites", "Derrotas", "Поражения", "负"],
+  "standings\u0004Played": ["Joués", "Jugados", "Сыграно", "场次"],
+  "standings\u0004Won": ["Victoires", "Victorias", "Победы", "胜"],
+  "Name your team to register.": [
+    "Nomme ton équipe pour t’inscrire.",
+    "Ponle nombre a tu equipo para inscribirte.",
+    "Назови команду, чтобы зарегистрироваться.",
+    "为队伍命名后即可报名。"
+  ],
+  "No bracket yet": [
+    "Pas encore d’arbre",
+    "Aún no hay cuadro",
+    "Сетки пока нет",
+    "暂无对阵图"
+  ],
+  "No matches yet": [
+    "Pas encore de matchs",
+    "Aún no hay partidas",
+    "Матчей пока нет",
+    "暂无比赛"
+  ],
+  "No table yet": [
+    "Pas encore de classement",
+    "Aún no hay tabla",
+    "Таблицы пока нет",
+    "暂无积分榜"
+  ],
+  "Public tournaments of every server on Zrzur.": [
+    "Les tournois publics de tous les serveurs de Zrzur.",
+    "Los torneos públicos de todos los servidores de Zrzur.",
+    "Открытые турниры всех серверов Zrzur.",
+    "Zrzur 上所有服务器的公开锦标赛。"
+  ],
+  "Public tournaments of every server show here.": [
+    "Les tournois publics de tous les serveurs apparaissent ici.",
+    "Aquí aparecen los torneos públicos de todos los servidores.",
+    "Здесь появляются открытые турниры всех серверов.",
+    "所有服务器的公开锦标赛会显示在这里。"
+  ],
+  "Steps, rulings and disqualifications are written here.": [
+    "Les étapes, décisions et disqualifications sont notées ici.",
+    "Aquí se anotan los pasos, las decisiones y las descalificaciones.",
+    "Здесь записываются этапы, решения и дисквалификации.",
+    "各阶段、裁决和取消资格都会记录在这里。"
+  ],
+  "Tournaments couldn't be loaded": [
+    "Impossible de charger les tournois",
+    "No se pudieron cargar los torneos",
+    "Не удалось загрузить турниры",
+    "无法加载锦标赛"
+  ],
+  "tournament entry\u0004Withdraw": [
+    "Se retirer",
+    "Retirarse",
+    "Сняться",
+    "退出"
+  ]
+}

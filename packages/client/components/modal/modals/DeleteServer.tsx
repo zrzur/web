@@ -37,8 +37,9 @@ export function DeleteServerModal(
       title={<Trans>Delete {props.server.name}?</Trans>}
       size="sm"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "trash",
           text: <Trans>Delete</Trans>,
           variant: "destructive",
           onClick: () => deleteServer.mutateAsync(),

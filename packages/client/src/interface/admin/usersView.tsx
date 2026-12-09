@@ -2,6 +2,10 @@ import { For, Show, createSignal } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { useBadgeText } from "@revolt/ui/components/features/profiles/badges/useBadgeText";
+import { styled } from "styled-system/jsx";
 import {
   type SectionProps,
   ActionButton,
@@ -13,6 +17,7 @@ import {
   Search,
   Stack,
   Status,
+  Tabs,
   can,
   fileUrl,
   num,
@@ -25,6 +30,7 @@ import {
 import { toneOf, useLabels } from "./labels";
 import { Ago, Avatar, Box, Columns, CopyId, Page, PicturePick } from "./page";
 import { Card, Field } from "./parts";
+import { UserEntities } from "./serverMore";
 import {
   type SafetyAction,
   type SafetyCategory,
@@ -33,10 +39,12 @@ import {
   type UserSession,
   SAFETY_CATEGORIES,
 } from "./staffApi";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
-import { useBadgeText } from "@revolt/ui/components/features/profiles/badges/useBadgeText";
-import { styled } from "styled-system/jsx";
+import {
+  DeleteOwned,
+  Deletions,
+  UserChangeRequests,
+  UserLinks,
+} from "./userMore";
 
 /** A badge in the give menu: its name, and why it is not given the plain way */
 const BadgeChoice = styled("span", {
@@ -146,8 +154,7 @@ export function UsersSection(props: SectionProps) {
   );
   // account help: the owner, or a rank with `platform.users.recover`
   const helper = () => !!props.owner || can(props, "platform.users.recover");
-  const seesSessions = () =>
-    helper() || can(props, "platform.users.pii.read");
+  const seesSessions = () => helper() || can(props, "platform.users.pii.read");
   const [sessions, reloadSessions] = useLoad(
     props,
     () => seesSessions() && openId(),
@@ -338,9 +345,8 @@ export function UsersSection(props: SectionProps) {
           <Show when={chosenDirect()}>
             <Muted>
               <Trans>
-                The record does not back this badge yet. The Owner or
-                Leadership gives it directly; it goes to the audit log with
-                your reason.
+                The record does not back this badge yet. The Owner or Leadership
+                gives it directly; it goes to the audit log with your reason.
               </Trans>
             </Muted>
           </Show>
@@ -491,9 +497,27 @@ export function UsersSection(props: SectionProps) {
     });
   }
 
+  // the accounts waiting for deletion: personal data, `users.pii.read`
+  const [listTab, setListTab] = createSignal<"find" | "deletions">("find");
+  const seesDeletions = () => can(props, "platform.users.pii.read");
+  const finding = () => listTab() === "find" || !seesDeletions();
+
   return (
     <Stack data-testid="admin-users">
-      <Show when={!openId()}>
+      <Show when={!openId() && seesDeletions()}>
+        <Tabs
+          value={listTab()}
+          onChange={(value) => setListTab(() => value)}
+          tabs={[
+            { id: "find", label: t`Find an account` },
+            { id: "deletions", label: t`Waiting for deletion` },
+          ]}
+        />
+      </Show>
+      <Show when={!openId() && !finding()}>
+        <Deletions {...props} />
+      </Show>
+      <Show when={!openId() && finding()}>
         <Search
           placeholder={t`Name, @username or account id`}
           initial={search()}
@@ -501,7 +525,7 @@ export function UsersSection(props: SectionProps) {
         />
       </Show>
       <actions.Done />
-      <Show when={!openId()}>
+      <Show when={!openId() && finding()}>
         <Loaded data={list}>
           {(rows) => (
             <Show
@@ -544,202 +568,150 @@ export function UsersSection(props: SectionProps) {
           )}
         </Loaded>
       </Show>
-        <Show when={openId()}>
-          <Loaded data={person}>
-            {(user) => (
-              <Page
-                back={{ label: t`Users`, onClick: () => setOpenId(undefined) }}
-                picture={
-                  <Avatar size={56} name={user.display_name ?? user.username} />
-                }
-                title={<bdi>{user.display_name ?? user.username}</bdi>}
-                subtitle={
-                  <>
-                    <bdi>
-                      @{user.username}#{user.discriminator}
-                    </bdi>
-                    <CopyId id={user.id} />
-                    <AccountMarks user={user} />
-                  </>
-                }
-              >
+      <Show when={openId()}>
+        <Loaded data={person}>
+          {(user) => (
+            <Page
+              back={{ label: t`Users`, onClick: () => setOpenId(undefined) }}
+              picture={
+                <Avatar size={56} name={user.display_name ?? user.username} />
+              }
+              title={<bdi>{user.display_name ?? user.username}</bdi>}
+              subtitle={
+                <>
+                  <bdi>
+                    @{user.username}#{user.discriminator}
+                  </bdi>
+                  <CopyId id={user.id} />
+                  <AccountMarks user={user} />
+                </>
+              }
+            >
               <Columns>
                 <div>
-
-                <Show when={can(props, "platform.reports.read")}>
-                  <Card data-testid="admin-user-reports">
+                  <Card data-testid="admin-user-servers">
                     <h3>
-                      <Trans>Reports about this account</Trans>{" "}
-                      <Status tone={user.reports_about ? "bad" : "good"}>
-                        {num(user.reports_about)}
-                      </Status>
+                      <Trans>Servers and bots</Trans>
                     </h3>
-                    <Loaded data={history}>
-                      {(h) => (
-                        <Show
-                          when={h.reported.length}
-                          fallback={
-                            <Muted>
-                              <Trans>None.</Trans>
-                            </Muted>
-                          }
-                        >
-                          <Rows>
-                            <For each={h.reported}>
-                              {(report) => (
-                                <li>
-                                  <div>
-                                    <span class="grow">
-                                      <strong>{L.category(report.category)}</strong>{" "}
-                                      · {L.caseStatus(report.status)}
-                                      <br />
-                                      <small>
-                                        {report.reference} · {when(report.created_at)}
-                                        <Show when={report.description}>
-                                          {" · "}
-                                          <bdi>{report.description}</bdi>
-                                        </Show>
-                                      </small>
-                                    </span>
-                                    <ActionButton
-                                      onClick={() => props.go?.(`reports/${report._id}`)}
-                                    >
-                                      <Trans>Open</Trans>
-                                    </ActionButton>
-                                  </div>
-                                </li>
-                              )}
-                            </For>
-                          </Rows>
-                        </Show>
-                      )}
-                    </Loaded>
+                    <UserEntities {...props} userId={user.id} />
                   </Card>
-                </Show>
 
-                <Show when={can(props, "platform.reports.read")}>
-                  <Card>
-                    <h3>
-                      <Trans>Decisions about this account</Trans>
-                    </h3>
-                    <Loaded data={history}>
-                      {(h) => (
-                        <Show
-                          when={h.actions.length}
-                          fallback={
-                            <Muted>
-                              <Trans>None.</Trans>
-                            </Muted>
-                          }
-                        >
-                          <Rows>
-                            <For each={h.actions}>
-                              {(action) => (
-                                <li>
-                                  <div>
-                                    <span class="grow">
-                                      <strong>
-                                        {L.actionKind(action.kind)}
-                                      </strong>{" "}
-                                      · {L.category(action.category)}
-                                      <br />
-                                      <small>
-                                        {when(action.created_at)}
-                                        <Show when={action.expires_at}>
-                                          {" "}
-                                          → {when(action.expires_at)}
-                                        </Show>
-                                        {" · "}
-                                        {action.public_reason}
-                                      </small>
-                                    </span>
-                                    <Show
-                                      when={!action.revoked}
-                                      fallback={
-                                        <Status>
-                                          <Trans>Undone</Trans>
-                                        </Status>
-                                      }
-                                    >
-                                      <Show
-                                        when={can(
-                                          props,
-                                          "platform.reports.resolve",
-                                        )}
-                                      >
-                                        <Buttons>
-                                          <ActionButton
-                                            onClick={() => revokeAction(action)}
-                                          >
-                                            <Trans>Undo</Trans>
-                                          </ActionButton>
-                                        </Buttons>
-                                      </Show>
-                                    </Show>
-                                  </div>
-                                </li>
-                              )}
-                            </For>
-                          </Rows>
-                        </Show>
-                      )}
-                    </Loaded>
-                  </Card>
-                </Show>
-
-                <Show when={!user.bot}>
-                  <Card>
-                    <h3>
-                      <Trans>Badges</Trans>
-                    </h3>
-                    <Loaded data={badges}>
-                      {(b) => (
-                        <>
+                  <Show when={can(props, "platform.reports.read")}>
+                    <Card data-testid="admin-user-reports">
+                      <h3>
+                        <Trans>Reports about this account</Trans>{" "}
+                        <Status tone={user.reports_about ? "bad" : "good"}>
+                          {num(user.reports_about)}
+                        </Status>
+                      </h3>
+                      <Loaded data={history}>
+                        {(h) => (
                           <Show
-                            when={b.grants.filter((g) => !g.revoked_at).length}
+                            when={h.reported.length}
                             fallback={
                               <Muted>
-                                <Trans>No badges given by the team.</Trans>
+                                <Trans>None.</Trans>
                               </Muted>
                             }
                           >
                             <Rows>
-                              <For each={b.grants.filter((g) => !g.revoked_at)}>
-                                {(grant) => (
+                              <For each={h.reported}>
+                                {(report) => (
                                   <li>
                                     <div>
                                       <span class="grow">
-                                        <strong>{grant.badge}</strong>
+                                        <strong>
+                                          {L.category(report.category)}
+                                        </strong>{" "}
+                                        · {L.caseStatus(report.status)}
                                         <br />
                                         <small>
-                                          {when(grant.granted_at)}
-                                          <Show when={grant.reason}>
-                                            {" "}
-                                            · {grant.reason}
+                                          {report.reference} ·{" "}
+                                          {when(report.created_at)}
+                                          <Show when={report.description}>
+                                            {" · "}
+                                            <bdi>{report.description}</bdi>
                                           </Show>
                                         </small>
                                       </span>
-                                      <Show
-                                        when={
-                                          can(
-                                            props,
-                                            "platform.badges.manage",
-                                          ) && b.revocable.includes(grant.badge)
+                                      <ActionButton
+                                        onClick={() =>
+                                          props.go?.(`reports/${report._id}`)
                                         }
                                       >
-                                        <Buttons>
-                                          <ActionButton
-                                            onClick={() =>
-                                              changeBadge(
-                                                user,
-                                                false,
-                                                grant.badge,
-                                              )
-                                            }
-                                          >
-                                            <Trans>Take</Trans>
-                                          </ActionButton>
-                                        </Buttons>
+                                        <Trans>Open</Trans>
+                                      </ActionButton>
+                                    </div>
+                                  </li>
+                                )}
+                              </For>
+                            </Rows>
+                          </Show>
+                        )}
+                      </Loaded>
+                    </Card>
+                  </Show>
+
+                  <Show when={can(props, "platform.reports.read")}>
+                    <Card>
+                      <h3>
+                        <Trans>Decisions about this account</Trans>
+                      </h3>
+                      <Loaded data={history}>
+                        {(h) => (
+                          <Show
+                            when={h.actions.length}
+                            fallback={
+                              <Muted>
+                                <Trans>None.</Trans>
+                              </Muted>
+                            }
+                          >
+                            <Rows>
+                              <For each={h.actions}>
+                                {(action) => (
+                                  <li>
+                                    <div>
+                                      <span class="grow">
+                                        <strong>
+                                          {L.actionKind(action.kind)}
+                                        </strong>{" "}
+                                        · {L.category(action.category)}
+                                        <br />
+                                        <small>
+                                          {when(action.created_at)}
+                                          <Show when={action.expires_at}>
+                                            {" "}
+                                            → {when(action.expires_at)}
+                                          </Show>
+                                          {" · "}
+                                          {action.public_reason}
+                                        </small>
+                                      </span>
+                                      <Show
+                                        when={!action.revoked}
+                                        fallback={
+                                          <Status>
+                                            <Trans>Undone</Trans>
+                                          </Status>
+                                        }
+                                      >
+                                        <Show
+                                          when={can(
+                                            props,
+                                            "platform.reports.resolve",
+                                          )}
+                                        >
+                                          <Buttons>
+                                            <ActionButton
+                                              onClick={() =>
+                                                revokeAction(action)
+                                              }
+                                            >
+                                              <Trans>Undo</Trans>
+                                            </ActionButton>
+                                          </Buttons>
+                                        </Show>
                                       </Show>
                                     </div>
                                   </li>
@@ -747,424 +719,533 @@ export function UsersSection(props: SectionProps) {
                               </For>
                             </Rows>
                           </Show>
+                        )}
+                      </Loaded>
+                    </Card>
+                  </Show>
+
+                  <Show when={!user.bot}>
+                    <Card>
+                      <h3>
+                        <Trans>Badges</Trans>
+                      </h3>
+                      <Loaded data={badges}>
+                        {(b) => (
+                          <>
+                            <Show
+                              when={
+                                b.grants.filter((g) => !g.revoked_at).length
+                              }
+                              fallback={
+                                <Muted>
+                                  <Trans>No badges given by the team.</Trans>
+                                </Muted>
+                              }
+                            >
+                              <Rows>
+                                <For
+                                  each={b.grants.filter((g) => !g.revoked_at)}
+                                >
+                                  {(grant) => (
+                                    <li>
+                                      <div>
+                                        <span class="grow">
+                                          <strong>{grant.badge}</strong>
+                                          <br />
+                                          <small>
+                                            {when(grant.granted_at)}
+                                            <Show when={grant.reason}>
+                                              {" "}
+                                              · {grant.reason}
+                                            </Show>
+                                          </small>
+                                        </span>
+                                        <Show
+                                          when={
+                                            can(
+                                              props,
+                                              "platform.badges.manage",
+                                            ) &&
+                                            b.revocable.includes(grant.badge)
+                                          }
+                                        >
+                                          <Buttons>
+                                            <ActionButton
+                                              onClick={() =>
+                                                changeBadge(
+                                                  user,
+                                                  false,
+                                                  grant.badge,
+                                                )
+                                              }
+                                            >
+                                              <Trans>Take</Trans>
+                                            </ActionButton>
+                                          </Buttons>
+                                        </Show>
+                                      </div>
+                                    </li>
+                                  )}
+                                </For>
+                              </Rows>
+                            </Show>
+                            <Show
+                              when={
+                                can(props, "platform.badges.manage") ||
+                                props.owner
+                              }
+                            >
+                              <Buttons>
+                                <ActionButton
+                                  testid="admin-badge-give"
+                                  onClick={() => changeBadge(user, true)}
+                                >
+                                  <Trans>Give a badge</Trans>
+                                </ActionButton>
+                              </Buttons>
+                            </Show>
+                          </>
+                        )}
+                      </Loaded>
+                    </Card>
+                  </Show>
+
+                  <Show when={can(props, "platform.support.read")}>
+                    <Box title={t`Their tickets`}>
+                      <Loaded data={tickets}>
+                        {(rows) => (
                           <Show
-                            when={
-                              can(props, "platform.badges.manage") ||
-                              props.owner
+                            when={rows.length}
+                            fallback={
+                              <Muted>
+                                <Trans>No tickets.</Trans>
+                              </Muted>
                             }
                           >
-                            <Buttons>
-                              <ActionButton
-                                testid="admin-badge-give"
-                                onClick={() => changeBadge(user, true)}
-                              >
-                                <Trans>Give a badge</Trans>
-                              </ActionButton>
-                            </Buttons>
+                            <Rows>
+                              <For each={rows}>
+                                {(ticket) => (
+                                  <li>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        props.go?.(`tickets/${ticket.id}`)
+                                      }
+                                    >
+                                      <span class="grow">
+                                        <strong>
+                                          <bdi>{ticket.subject}</bdi>
+                                        </strong>
+                                        <br />
+                                        <small>
+                                          <Ago ms={ticket.updated_at} />
+                                        </small>
+                                      </span>
+                                      <Status tone={toneOf(ticket.status)}>
+                                        {L.ticketStatus(ticket.status)}
+                                      </Status>
+                                    </button>
+                                  </li>
+                                )}
+                              </For>
+                            </Rows>
                           </Show>
-                        </>
-                      )}
-                    </Loaded>
-                  </Card>
-                </Show>
+                        )}
+                      </Loaded>
+                    </Box>
+                  </Show>
 
-                <Show when={can(props, "platform.support.read")}>
-                  <Box title={t`Their tickets`}>
-                    <Loaded data={tickets}>
-                      {(rows) => (
-                        <Show
-                          when={rows.length}
-                          fallback={
-                            <Muted>
-                              <Trans>No tickets.</Trans>
-                            </Muted>
+                  <Show when={!user.bot}>
+                    <UserChangeRequests
+                      {...props}
+                      user={user}
+                      ask={actions.ask}
+                    />
+                  </Show>
+
+                  <Show when={can(props, "platform.reports.read")}>
+                    <UserLinks
+                      {...props}
+                      user={user}
+                      linked={history()?.linked_accounts}
+                      ask={actions.ask}
+                      done={refresh}
+                    />
+                  </Show>
+
+                  <Show when={props.owner && !user.bot}>
+                    <Box
+                      title={t`Owner: change the profile`}
+                      tone="warn"
+                      testid="admin-user-owner-edit"
+                    >
+                      <Muted>
+                        <Trans>
+                          For profiles that break the rules. Every change needs
+                          a reason and is written to the audit log.
+                        </Trans>
+                      </Muted>
+                      <Field>
+                        <span>
+                          <Trans>Display name (empty removes it)</Trans>
+                        </span>
+                        <input
+                          data-testid="admin-user-edit-name"
+                          maxLength={32}
+                          value={ownerName() ?? user.display_name ?? ""}
+                          onInput={(e) => setOwnerName(e.currentTarget.value)}
+                        />
+                      </Field>
+                      <PicturePick
+                        label={t`Profile picture`}
+                        current={fileUrl(props, "avatars", user.avatar)}
+                        file={newAvatar()}
+                        onPick={setNewAvatar}
+                        testid="admin-user-pick-avatar"
+                      />
+                      <PicturePick
+                        label={t`Profile banner`}
+                        shape="wide"
+                        current={fileUrl(props, "backgrounds", user.banner)}
+                        file={newBanner()}
+                        onPick={setNewBanner}
+                        testid="admin-user-pick-banner"
+                      />
+                      <Buttons>
+                        <ActionButton
+                          testid="admin-user-edit-pictures"
+                          disabled={!newAvatar() && !newBanner()}
+                          onClick={() =>
+                            ownerEdit(user, {}, t`new pictures`, {
+                              avatar: newAvatar(),
+                              banner: newBanner(),
+                            })
                           }
                         >
-                          <Rows>
-                            <For each={rows}>
-                              {(ticket) => (
-                                <li>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      props.go?.(`tickets/${ticket.id}`)
-                                    }
-                                  >
-                                    <span class="grow">
-                                      <strong>
-                                        <bdi>{ticket.subject}</bdi>
-                                      </strong>
-                                      <br />
-                                      <small>
-                                        <Ago ms={ticket.updated_at} />
-                                      </small>
-                                    </span>
-                                    <Status tone={toneOf(ticket.status)}>
-                                      {L.ticketStatus(ticket.status)}
-                                    </Status>
-                                  </button>
-                                </li>
-                              )}
-                            </For>
-                          </Rows>
-                        </Show>
-                      )}
-                    </Loaded>
-                  </Box>
-                </Show>
+                          <Trans>Save the pictures</Trans>
+                        </ActionButton>
+                      </Buttons>
+                      <Buttons>
+                        <ActionButton
+                          testid="admin-user-edit-save"
+                          disabled={
+                            ownerName() === undefined ||
+                            ownerName()!.trim() === (user.display_name ?? "")
+                          }
+                          onClick={() =>
+                            ownerEdit(
+                              user,
+                              { display_name: ownerName()!.trim() },
+                              ownerName()!.trim()
+                                ? t`display name to "${ownerName()!.trim()}"`
+                                : t`remove the display name`,
+                            )
+                          }
+                        >
+                          <Trans>Save the name</Trans>
+                        </ActionButton>
+                        <ActionButton
+                          danger
+                          onClick={() =>
+                            ownerEdit(
+                              user,
+                              { clear_avatar: true },
+                              t`remove the profile picture`,
+                            )
+                          }
+                        >
+                          <Trans>Remove the picture</Trans>
+                        </ActionButton>
+                        <ActionButton
+                          danger
+                          onClick={() =>
+                            ownerEdit(
+                              user,
+                              { clear_banner: true },
+                              t`remove the banner`,
+                            )
+                          }
+                        >
+                          <Trans>Remove the banner</Trans>
+                        </ActionButton>
+                        <ActionButton
+                          danger
+                          onClick={() =>
+                            ownerEdit(
+                              user,
+                              { clear_profile_text: true },
+                              t`remove the "about me" text`,
+                            )
+                          }
+                        >
+                          <Trans>Remove the about text</Trans>
+                        </ActionButton>
+                      </Buttons>
+                    </Box>
+                  </Show>
 
-                <Show when={props.owner && !user.bot}>
-                  <Box
-                    title={t`Owner: change the profile`}
-                    tone="warn"
-                    testid="admin-user-owner-edit"
-                  >
-                    <Muted>
-                      <Trans>
-                        For profiles that break the rules. Every change needs a
-                        reason and is written to the audit log.
-                      </Trans>
-                    </Muted>
-                    <Field>
-                      <span>
-                        <Trans>Display name (empty removes it)</Trans>
-                      </span>
-                      <input
-                        data-testid="admin-user-edit-name"
-                        maxLength={32}
-                        value={ownerName() ?? user.display_name ?? ""}
-                        onInput={(e) => setOwnerName(e.currentTarget.value)}
-                      />
-                    </Field>
-                    <PicturePick
-                      label={t`Profile picture`}
-                      current={fileUrl(props, "avatars", user.avatar)}
-                      file={newAvatar()}
-                      onPick={setNewAvatar}
-                      testid="admin-user-pick-avatar"
+                  <Show when={props.owner && !user.bot}>
+                    <DeleteOwned
+                      {...props}
+                      user={user}
+                      ask={actions.ask}
+                      done={refresh}
                     />
-                    <PicturePick
-                      label={t`Profile banner`}
-                      shape="wide"
-                      current={fileUrl(props, "backgrounds", user.banner)}
-                      file={newBanner()}
-                      onPick={setNewBanner}
-                      testid="admin-user-pick-banner"
-                    />
-                    <Buttons>
-                      <ActionButton
-                        testid="admin-user-edit-pictures"
-                        disabled={!newAvatar() && !newBanner()}
-                        onClick={() =>
-                          ownerEdit(
-                            user,
-                            {},
-                            t`new pictures`,
-                            { avatar: newAvatar(), banner: newBanner() },
-                          )
-                        }
-                      >
-                        <Trans>Save the pictures</Trans>
-                      </ActionButton>
-                    </Buttons>
-                    <Buttons>
-                      <ActionButton
-                        testid="admin-user-edit-save"
-                        disabled={
-                          ownerName() === undefined ||
-                          ownerName()!.trim() === (user.display_name ?? "")
-                        }
-                        onClick={() =>
-                          ownerEdit(
-                            user,
-                            { display_name: ownerName()!.trim() },
-                            ownerName()!.trim()
-                              ? t`display name to "${ownerName()!.trim()}"`
-                              : t`remove the display name`,
-                          )
-                        }
-                      >
-                        <Trans>Save the name</Trans>
-                      </ActionButton>
-                      <ActionButton
-                        danger
-                        onClick={() =>
-                          ownerEdit(
-                            user,
-                            { clear_avatar: true },
-                            t`remove the profile picture`,
-                          )
-                        }
-                      >
-                        <Trans>Remove the picture</Trans>
-                      </ActionButton>
-                      <ActionButton
-                        danger
-                        onClick={() =>
-                          ownerEdit(
-                            user,
-                            { clear_banner: true },
-                            t`remove the banner`,
-                          )
-                        }
-                      >
-                        <Trans>Remove the banner</Trans>
-                      </ActionButton>
-                      <ActionButton
-                        danger
-                        onClick={() =>
-                          ownerEdit(
-                            user,
-                            { clear_profile_text: true },
-                            t`remove the "about me" text`,
-                          )
-                        }
-                      >
-                        <Trans>Remove the about text</Trans>
-                      </ActionButton>
-                    </Buttons>
-                  </Box>
-                </Show>
+                  </Show>
                 </div>
                 <div>
-                <Card data-testid="admin-user">
-                  <h3>
-                    <Trans>The account</Trans>
-                  </h3>
-                  <Facts>
-                    <dt>
-                      <Trans>Username</Trans>
-                    </dt>
-                    <dd>
-                      <bdi>
-                        @{user.username}#{user.discriminator}
-                      </bdi>
-                    </dd>
-                    <Show when={user.email}>
+                  <Card data-testid="admin-user">
+                    <h3>
+                      <Trans>The account</Trans>
+                    </h3>
+                    <Facts>
                       <dt>
-                        <Trans>Email</Trans>
+                        <Trans>Username</Trans>
                       </dt>
                       <dd>
-                        <bdi>{user.email}</bdi>
+                        <bdi>
+                          @{user.username}#{user.discriminator}
+                        </bdi>
                       </dd>
-                    </Show>
-                    <dt>
-                      <Trans>Joined</Trans>
-                    </dt>
-                    <dd>{when(user.created_at ?? ulidTime(user.id))}</dd>
-                    <dt>
-                      <Trans>Online</Trans>
-                    </dt>
-                    <dd>{user.online ? t`Yes` : t`No`}</dd>
-                    <dt>
-                      <Trans>Servers</Trans>
-                    </dt>
-                    <dd>{user.servers}</dd>
-                    <dt>
-                      <Trans>Open sessions</Trans>
-                    </dt>
-                    <dd>{user.sessions}</dd>
-                    <Show when={user.account}>
-                      {(acc) => (
-                        <>
-                          <dt>
-                            <Trans>Two-factor</Trans>
-                          </dt>
-                          <dd>{acc().mfa_enabled ? t`On` : t`Off`}</dd>
-                          <dt>
-                            <Trans>Email confirmed</Trans>
-                          </dt>
-                          <dd>{acc().verified ? t`Yes` : t`No`}</dd>
-                          <Show when={acc().deletion_pending}>
-                            <dt>
-                              <Trans>Deletion</Trans>
-                            </dt>
-                            <dd>
-                              <Status tone="bad">
-                                <Trans>Scheduled</Trans>
-                              </Status>
-                            </dd>
-                          </Show>
-                        </>
-                      )}
-                    </Show>
-                    <dt>
-                      <Trans>Reports about them</Trans>
-                    </dt>
-                    <dd>{user.reports_about}</dd>
-                    <Show when={user.suspended_until}>
+                      <Show when={user.email}>
+                        <dt>
+                          <Trans>Email</Trans>
+                        </dt>
+                        <dd>
+                          <bdi>{user.email}</bdi>
+                        </dd>
+                      </Show>
                       <dt>
-                        <Trans>Suspended until</Trans>
+                        <Trans>Joined</Trans>
                       </dt>
-                      <dd>{when(user.suspended_until)}</dd>
+                      <dd>{when(user.created_at ?? ulidTime(user.id))}</dd>
+                      <dt>
+                        <Trans>Online</Trans>
+                      </dt>
+                      <dd>{user.online ? t`Yes` : t`No`}</dd>
+                      <dt>
+                        <Trans>Servers</Trans>
+                      </dt>
+                      <dd>{user.servers}</dd>
+                      <dt>
+                        <Trans>Open sessions</Trans>
+                      </dt>
+                      <dd>{user.sessions}</dd>
+                      <Show when={user.account}>
+                        {(acc) => (
+                          <>
+                            <dt>
+                              <Trans>Two-factor</Trans>
+                            </dt>
+                            <dd>{acc().mfa_enabled ? t`On` : t`Off`}</dd>
+                            <dt>
+                              <Trans>Email confirmed</Trans>
+                            </dt>
+                            <dd>{acc().verified ? t`Yes` : t`No`}</dd>
+                            <Show when={acc().deletion_pending}>
+                              <dt>
+                                <Trans>Deletion</Trans>
+                              </dt>
+                              <dd>
+                                <Status tone="bad">
+                                  <Trans>Scheduled</Trans>
+                                </Status>
+                              </dd>
+                            </Show>
+                          </>
+                        )}
+                      </Show>
+                      <dt>
+                        <Trans>Reports about them</Trans>
+                      </dt>
+                      <dd>{user.reports_about}</dd>
+                      <Show when={user.suspended_until}>
+                        <dt>
+                          <Trans>Suspended until</Trans>
+                        </dt>
+                        <dd>{when(user.suspended_until)}</dd>
+                      </Show>
+                    </Facts>
+                    <Show when={!user.bot && (user.privileged || user.staff)}>
+                      <Muted data-testid="admin-user-protected">
+                        <Trans>
+                          A staff or protected account: no warning, suspension
+                          or ban can be given here. A rank is taken away in Team
+                          and ranks.
+                        </Trans>
+                      </Muted>
                     </Show>
-                  </Facts>
-                  <Show when={!user.bot && (user.privileged || user.staff)}>
-                    <Muted data-testid="admin-user-protected">
-                      <Trans>
-                        A staff or protected account: no warning, suspension
-                        or ban can be given here. A rank is taken away in Team
-                        and ranks.
-                      </Trans>
-                    </Muted>
-                  </Show>
-                  <Show when={!user.bot}>
-                    <Buttons>
-                      <Show
-                        when={
-                          can(props, "platform.reports.resolve") &&
-                          !user.privileged &&
-                          !user.staff
-                        }
-                      >
-                        <ActionButton
-                          testid="admin-user-warn"
-                          onClick={() => decide(user, "Warning")}
-                        >
-                          <Trans>Warn</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show
-                        when={
-                          can(props, "platform.users.suspend") &&
-                          !user.privileged &&
-                          !user.staff
-                        }
-                      >
-                        <ActionButton
-                          testid="admin-user-suspend"
-                          danger
-                          onClick={() => decide(user, "SuspendAccount")}
-                        >
-                          <Trans>Suspend for a time</Trans>
-                        </ActionButton>
-                        <ActionButton
-                          danger
-                          onClick={() => decide(user, "BanAccount")}
-                        >
-                          <Trans>Ban for good</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show when={can(props, "platform.users.sessions.revoke")}>
-                        <ActionButton onClick={() => revokeSessions(user)}>
-                          <Trans>Sign out everywhere</Trans>
-                        </ActionButton>
-                      </Show>
-                      <Show when={props.owner}>
+                    <Show when={!user.bot}>
+                      <Buttons>
                         <Show
-                          when={user.account?.deletion_pending}
-                          fallback={
-                            <ActionButton
-                              danger
-                              onClick={() => deleteRequest(user)}
-                            >
-                              <Trans>Delete the account</Trans>
-                            </ActionButton>
+                          when={
+                            can(props, "platform.reports.resolve") &&
+                            !user.privileged &&
+                            !user.staff
                           }
                         >
-                          <ActionButton onClick={() => cancelDelete(user)}>
-                            <Trans>Stop the deletion</Trans>
+                          <ActionButton
+                            testid="admin-user-warn"
+                            onClick={() => decide(user, "Warning")}
+                          >
+                            <Trans>Warn</Trans>
                           </ActionButton>
                         </Show>
-                      </Show>
-                    </Buttons>
-                  </Show>
-                </Card>
-                <Show when={helper() && !user.bot}>
-                  <Box title={t`Account help`} testid="admin-user-help">
-                    {/* opened from a ticket's "Account help": bring it into view */}
-                    <Show when={props.path?.[1] === "help"}>
-                      <span
-                        ref={(el) =>
-                          queueMicrotask(() => el.parentElement?.scrollIntoView?.({ block: "center" }))
-                        }
-                      />
-                    </Show>
-                    <Muted>
-                      <Trans>
-                        For someone who lost access. Check who they are first:
-                        the change asks how they proved it.
-                      </Trans>
-                    </Muted>
-                    <Buttons>
-                      <Show when={user.account?.mfa_enabled}>
-                        <ActionButton
-                          testid="admin-user-remove-2fa"
-                          onClick={() => removeTwoFactor(user)}
-                        >
-                          <Trans>Remove two-step sign-in</Trans>
-                        </ActionButton>
-                      </Show>
-                      <ActionButton
-                        testid="admin-user-change-email"
-                        onClick={() => changeEmail(user)}
-                      >
-                        <Trans>Change the email</Trans>
-                      </ActionButton>
-                    </Buttons>
-                  </Box>
-                </Show>
-                <Show when={seesSessions() && !user.bot}>
-                  <Box title={t`Signed-in devices`} testid="admin-user-sessions">
-                    <Loaded data={sessions}>
-                      {(list) => (
                         <Show
-                          when={list.length}
-                          fallback={
-                            <Muted>
-                              <Trans>Not signed in anywhere.</Trans>
-                            </Muted>
+                          when={
+                            can(props, "platform.users.suspend") &&
+                            !user.privileged &&
+                            !user.staff
                           }
                         >
-                          <Rows>
-                            <For each={list}>
-                              {(session) => (
-                                <li>
-                                  <div>
-                                    <span class="grow">
-                                      <strong>
-                                        <bdi>{session.name}</bdi>
-                                      </strong>
-                                      <br />
-                                      <small>
-                                        <Show
-                                          when={session.last_seen}
-                                          fallback={<Trans>Never seen</Trans>}
-                                        >
-                                          <Trans>
-                                            Last seen <Ago ms={session.last_seen} />
-                                          </Trans>
-                                        </Show>
-                                      </small>
-                                    </span>
-                                    <Show
-                                      when={can(
-                                        props,
-                                        "platform.users.sessions.revoke",
-                                      ) || helper()}
-                                    >
-                                      <ActionButton
-                                        onClick={() => endSession(user, session)}
-                                      >
-                                        <Trans>Sign out</Trans>
-                                      </ActionButton>
-                                    </Show>
-                                  </div>
-                                </li>
-                              )}
-                            </For>
-                          </Rows>
+                          <ActionButton
+                            testid="admin-user-suspend"
+                            danger
+                            onClick={() => decide(user, "SuspendAccount")}
+                          >
+                            <Trans>Suspend for a time</Trans>
+                          </ActionButton>
+                          <ActionButton
+                            danger
+                            onClick={() => decide(user, "BanAccount")}
+                          >
+                            <Trans>Ban for good</Trans>
+                          </ActionButton>
                         </Show>
-                      )}
-                    </Loaded>
-                  </Box>
-                </Show>
+                        <Show
+                          when={can(props, "platform.users.sessions.revoke")}
+                        >
+                          <ActionButton onClick={() => revokeSessions(user)}>
+                            <Trans>Sign out everywhere</Trans>
+                          </ActionButton>
+                        </Show>
+                        <Show when={props.owner}>
+                          <Show
+                            when={user.account?.deletion_pending}
+                            fallback={
+                              <ActionButton
+                                danger
+                                onClick={() => deleteRequest(user)}
+                              >
+                                <Trans>Delete the account</Trans>
+                              </ActionButton>
+                            }
+                          >
+                            <ActionButton onClick={() => cancelDelete(user)}>
+                              <Trans>Stop the deletion</Trans>
+                            </ActionButton>
+                          </Show>
+                        </Show>
+                      </Buttons>
+                    </Show>
+                  </Card>
+                  <Show when={helper() && !user.bot}>
+                    <Box title={t`Account help`} testid="admin-user-help">
+                      {/* opened from a ticket's "Account help": bring it into view */}
+                      <Show when={props.path?.[1] === "help"}>
+                        <span
+                          ref={(el) =>
+                            queueMicrotask(() =>
+                              el.parentElement?.scrollIntoView?.({
+                                block: "center",
+                              }),
+                            )
+                          }
+                        />
+                      </Show>
+                      <Muted>
+                        <Trans>
+                          For someone who lost access. Check who they are first:
+                          the change asks how they proved it.
+                        </Trans>
+                      </Muted>
+                      <Buttons>
+                        <Show when={user.account?.mfa_enabled}>
+                          <ActionButton
+                            testid="admin-user-remove-2fa"
+                            onClick={() => removeTwoFactor(user)}
+                          >
+                            <Trans>Remove two-step sign-in</Trans>
+                          </ActionButton>
+                        </Show>
+                        <ActionButton
+                          testid="admin-user-change-email"
+                          onClick={() => changeEmail(user)}
+                        >
+                          <Trans>Change the email</Trans>
+                        </ActionButton>
+                      </Buttons>
+                    </Box>
+                  </Show>
+                  <Show when={seesSessions() && !user.bot}>
+                    <Box
+                      title={t`Signed-in devices`}
+                      testid="admin-user-sessions"
+                    >
+                      <Loaded data={sessions}>
+                        {(list) => (
+                          <Show
+                            when={list.length}
+                            fallback={
+                              <Muted>
+                                <Trans>Not signed in anywhere.</Trans>
+                              </Muted>
+                            }
+                          >
+                            <Rows>
+                              <For each={list}>
+                                {(session) => (
+                                  <li>
+                                    <div>
+                                      <span class="grow">
+                                        <strong>
+                                          <bdi>{session.name}</bdi>
+                                        </strong>
+                                        <br />
+                                        <small>
+                                          <Show
+                                            when={session.last_seen}
+                                            fallback={<Trans>Never seen</Trans>}
+                                          >
+                                            <Trans>
+                                              Last seen{" "}
+                                              <Ago ms={session.last_seen} />
+                                            </Trans>
+                                          </Show>
+                                        </small>
+                                      </span>
+                                      <Show
+                                        when={
+                                          can(
+                                            props,
+                                            "platform.users.sessions.revoke",
+                                          ) || helper()
+                                        }
+                                      >
+                                        <ActionButton
+                                          onClick={() =>
+                                            endSession(user, session)
+                                          }
+                                        >
+                                          <Trans>Sign out</Trans>
+                                        </ActionButton>
+                                      </Show>
+                                    </div>
+                                  </li>
+                                )}
+                              </For>
+                            </Rows>
+                          </Show>
+                        )}
+                      </Loaded>
+                    </Box>
+                  </Show>
                 </div>
               </Columns>
-              </Page>
-            )}
-          </Loaded>
-        </Show>
+            </Page>
+          )}
+        </Loaded>
+      </Show>
       <actions.Dialog />
     </Stack>
   );

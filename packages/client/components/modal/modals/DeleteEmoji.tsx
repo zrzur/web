@@ -26,8 +26,9 @@ export function DeleteEmojiModal(
       onClose={props.onClose}
       title={<Trans>Delete :{props.emoji.name}:?</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "trash",
           text: <Trans>Delete</Trans>,
           variant: "destructive",
           onClick: () => deleteEmoji.mutateAsync(),

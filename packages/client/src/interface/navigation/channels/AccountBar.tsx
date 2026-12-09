@@ -15,6 +15,9 @@ import { Portal } from "solid-js/web";
 import { openMentions } from "../MentionsPanel";
 import { UserMenu } from "../servers/UserMenu";
 import { pendingPresence } from "../servers/presenceUpdate";
+import { DeviceMenu } from "./DeviceMenu";
+import { withShortcut } from "./deviceChoices";
+import { shortcutText } from "./shortcutText";
 
 import { useLingui } from "@lingui/solid/macro";
 import { useNavigate } from "@solidjs/router";
@@ -126,7 +129,7 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
       <Show when={inCall() && !phoneCall()}>
         <VoiceSection />
       </Show>
-      <AccountRow>
+      <AccountRow data-account-row>
         <button
           class={identity()}
           // with a name on show that name is the label, the tooltip describes
@@ -142,10 +145,14 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
           <AvatarDecoration
             decoration={user()?.style?.decoration}
             file={user()?.style?.decoration_file}
-            size={props.compact ? 44 : 40}
+            size={props.compact || inCall() ? 44 : 56}
           >
             <Avatar
-              size={props.compact ? 44 : 40}
+              // the picture fills the card's height, from the top of the
+              // name to the foot of the status (owner, 2026-12-08: the
+              // picture larger, the card as tall as the composer); larger
+              // than the card, half outside its start (owner, 2026-12-08)
+              size={props.compact || inCall() ? 44 : 56}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
               holepunch="bottom-right"
@@ -196,83 +203,135 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
                 </MentionCount>
               </Show>
             </button>
-            <button
-              class={cx(controlButton(), touchHitArea)}
-              // off a call the two controls still need different names
-              aria-label={voice.unmuted() || offCall() ? t`Mute` : t`Unmute`}
-              aria-description={
-                offCall() ? t`Not connected to voice` : undefined
-              }
-              aria-pressed={offCall() ? undefined : !voice.unmuted()}
-              data-active={voice.unmuted() ? "true" : "false"}
-              data-danger={offCall() || voice.unmuted() ? "false" : "true"}
-              disabled={!voice.speakingPermission}
-              onClick={() => voice.toggleMute()}
+            <div
+              class={controlGroup()}
               use:floating={{
-                tooltip: {
-                  placement: "top",
-                  content: offCall()
-                    ? t`Not connected to voice`
-                    : voice.speakingPermission
-                      ? voice.unmuted()
-                        ? t`Mute`
-                        : t`Unmute`
-                      : t`Missing permission`,
-                },
+                contextMenu: () => <DeviceMenu kind="audioinput" />,
               }}
             >
-              <Show
-                when={offCall() || voice.unmuted()}
-                fallback={<Icon name="microphone-slash" size={20} />}
+              <button
+                class={cx(controlButton(), touchHitArea)}
+                // off a call the two controls still need different names
+                aria-label={voice.unmuted() || offCall() ? t`Mute` : t`Unmute`}
+                aria-description={
+                  offCall() ? t`Not connected to voice` : undefined
+                }
+                aria-pressed={offCall() ? undefined : !voice.unmuted()}
+                data-active={voice.unmuted() ? "true" : "false"}
+                data-danger={offCall() || voice.unmuted() ? "false" : "true"}
+                disabled={!voice.speakingPermission}
+                onClick={() => voice.toggleMute()}
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: offCall()
+                      ? t`Not connected to voice`
+                      : voice.speakingPermission
+                        ? voice.unmuted()
+                          ? withShortcut(t`Mute`, shortcutText("toggle_mute"))
+                          : withShortcut(t`Unmute`, shortcutText("toggle_mute"))
+                        : t`Missing permission`,
+                  },
+                }}
               >
-                <Icon name="microphone" size={20} />
-              </Show>
-            </button>
+                <Show
+                  when={offCall() || voice.unmuted()}
+                  fallback={<Icon name="microphone-slash" size={20} />}
+                >
+                  <Icon name="microphone" size={20} />
+                </Show>
+              </button>
 
-            <button
-              class={cx(controlButton(), touchHitArea)}
-              aria-label={
-                voice.deafen() && !offCall() ? t`Undeafen` : t`Deafen`
-              }
-              aria-description={
-                offCall() ? t`Not connected to voice` : undefined
-              }
-              aria-pressed={
-                offCall()
-                  ? undefined
-                  : voice.deafen() || !voice.listenPermission
-              }
-              data-active={
-                voice.deafen() || !voice.listenPermission ? "false" : "true"
-              }
-              data-danger={
-                !offCall() && (voice.deafen() || !voice.listenPermission)
-                  ? "true"
-                  : "false"
-              }
-              disabled={!voice.listenPermission}
-              onClick={() => voice.toggleDeafen()}
+              <button
+                class={cx(chevronButton(), touchHitArea)}
+                aria-label={t`Microphone settings`}
+                aria-haspopup="menu"
+                data-device-chevron="audioinput"
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: t`Microphone settings`,
+                  },
+                  contextMenu: () => <DeviceMenu kind="audioinput" />,
+                  contextMenuHandler: "click",
+                }}
+              >
+                <Icon name="caret-up" size={12} />
+              </button>
+            </div>
+
+            <div
+              class={controlGroup()}
               use:floating={{
-                tooltip: {
-                  placement: "top",
-                  content: offCall()
-                    ? t`Not connected to voice`
-                    : voice.listenPermission
-                      ? voice.deafen()
-                        ? t`Undeafen`
-                        : t`Deafen`
-                      : t`Missing permission`,
-                },
+                contextMenu: () => <DeviceMenu kind="audiooutput" />,
               }}
             >
-              <Show
-                when={!offCall() && (voice.deafen() || !voice.listenPermission)}
-                fallback={<Icon name="headphones" size={20} />}
+              <button
+                class={cx(controlButton(), touchHitArea)}
+                aria-label={
+                  voice.deafen() && !offCall() ? t`Undeafen` : t`Deafen`
+                }
+                aria-description={
+                  offCall() ? t`Not connected to voice` : undefined
+                }
+                aria-pressed={
+                  offCall()
+                    ? undefined
+                    : voice.deafen() || !voice.listenPermission
+                }
+                data-active={
+                  voice.deafen() || !voice.listenPermission ? "false" : "true"
+                }
+                data-danger={
+                  !offCall() && (voice.deafen() || !voice.listenPermission)
+                    ? "true"
+                    : "false"
+                }
+                disabled={!voice.listenPermission}
+                onClick={() => voice.toggleDeafen()}
+                use:floating={{
+                  tooltip: {
+                    placement: "top",
+                    content: offCall()
+                      ? t`Not connected to voice`
+                      : voice.listenPermission
+                        ? voice.deafen()
+                          ? withShortcut(
+                              t`Undeafen`,
+                              shortcutText("toggle_deafen"),
+                            )
+                          : withShortcut(
+                              t`Deafen`,
+                              shortcutText("toggle_deafen"),
+                            )
+                        : t`Missing permission`,
+                  },
+                }}
               >
-                <Icon name="headphones-slash" size={20} />
-              </Show>
-            </button>
+                <Show
+                  when={
+                    !offCall() && (voice.deafen() || !voice.listenPermission)
+                  }
+                  fallback={<Icon name="headphones" size={20} />}
+                >
+                  <Icon name="headphones-slash" size={20} />
+                </Show>
+              </button>
 
+              <button
+                class={cx(chevronButton(), touchHitArea)}
+                aria-label={t`Sound settings`}
+                aria-haspopup="menu"
+                data-device-chevron="audiooutput"
+                use:floating={{
+                  tooltip: { placement: "top", content: t`Sound settings` },
+                  contextMenu: () => <DeviceMenu kind="audiooutput" />,
+                  contextMenuHandler: "click",
+                }}
+              >
+                <Icon name="caret-up" size={12} />
+              </button>
+            </div>
             <button
               class={cx(controlButton(), touchHitArea)}
               aria-label={t`User settings`}
@@ -699,7 +758,7 @@ const voiceAction = cva({
     justifyContent: "center",
     gap: "6px",
     border: "none",
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-row, 8px)",
     fontFamily: "inherit",
     fontSize: "12px",
     fontWeight: 600,
@@ -722,7 +781,7 @@ const voiceAction = cva({
       background: "var(--z-accent-fill, var(--z-accent))",
     },
     "&[aria-disabled='true']": {
-      opacity: 0.4,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
   },
@@ -749,7 +808,7 @@ const voiceTarget = cva({
     padding: "4px 6px",
     marginInlineStart: "-6px",
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     background: "transparent",
     color: "inherit",
     cursor: "pointer",
@@ -927,10 +986,12 @@ const Bar = styled("div", {
     overflow: "visible",
     borderRadius: "var(--z-dock-radius, 12px)",
     // same chrome as the message composer (--z-dock-*)
-    background: "var(--z-dock-bg)",
+    background: "var(--z-float-sheen, none), var(--z-dock-bg)",
     border: "1px solid var(--z-dock-border)",
     boxShadow: "var(--z-dock-lift)",
     boxSizing: "border-box",
+    // the status dot's cut-out matches the dock, not the channel list
+    "--avatar-status-ring": "var(--z-dock-bg)",
 
     // full pages (Discover, Designs) put their own menu where the channel
     // list is: the card spans the rail and that menu, as on every page
@@ -940,6 +1001,31 @@ const Bar = styled("div", {
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px))",
     },
 
+    // out of a call the card starts behind the picture, at its middle, and
+    // the picture (larger than the card) sits half outside it (owner,
+    // 2026-12-08, design 6 of six; corners as everywhere else). In a call
+    // the card keeps its place under the channel list and the picture its
+    // 44 px inside the row (owner, 2026-12-08: "back in its place")
+    "&[data-in-call='false']:not([data-compact='true'])": {
+      marginInlineStart: "28px",
+    },
+    "&[data-in-call='false'][data-over-page]:not([data-compact='true'])": {
+      width:
+        "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px) - 28px)",
+    },
+    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row]": {
+      paddingInlineEnd: "6px",
+    },
+    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row] > button:first-child":
+      {
+        marginInlineStart: "-36px",
+        paddingBlock: 0,
+        paddingInlineStart: 0,
+        paddingInlineEnd: "4px",
+        gap: "8px",
+        // no hover shape around the picture and name (owner, 2026-12-08)
+        _hover: { background: "transparent" },
+      },
     // channel list hidden: no card squeezed into the rail, just the avatar,
     // centred like the server icons above it
     "&[data-compact='true']": {
@@ -976,7 +1062,7 @@ const identity = cva({
     background: "transparent",
     color: "inherit",
     cursor: "pointer",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     textAlign: "start",
 
     _hover: {
@@ -1002,17 +1088,17 @@ const Meta = styled("div", {
 
 const Name = styled("div", {
   base: {
-    fontSize: "14px",
+    fontSize: "15px",
     fontWeight: 600,
-    lineHeight: "16px",
+    lineHeight: "20px",
     color: "var(--z-fg-primary, var(--md-sys-color-on-surface))",
   },
 });
 
 const StatusLine = styled("div", {
   base: {
-    fontSize: "12px",
-    lineHeight: "14px",
+    fontSize: "13px",
+    lineHeight: "16px",
     // the bar is lifted above the sidebar; secondary keeps 4.5:1 there
     color: "var(--z-fg-secondary, var(--md-sys-color-on-surface-variant))",
   },
@@ -1049,6 +1135,36 @@ const Controls = styled("div", {
   },
 });
 
+/** A button with the small arrow beside it that opens its menu */
+const controlGroup = cva({
+  base: { display: "flex", alignItems: "center" },
+});
+
+/** The small arrow beside the microphone and headphones */
+const chevronButton = cva({
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "16px",
+    height: "32px",
+    marginInlineStart: "-4px",
+    padding: 0,
+    border: "none",
+    borderRadius: "var(--z-radius-sm, 6px)",
+    background: "transparent",
+    color: "var(--z-fg-muted)",
+    "--z-icon-color": "currentColor",
+    cursor: "pointer",
+    transition: "background-color 0.12s ease, color 0.12s ease",
+    _hover: {
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    },
+    _focusVisible: { outline: "none", boxShadow: "var(--z-focus-ring)" },
+  },
+});
+
 const controlButton = cva({
   base: {
     position: "relative",
@@ -1059,7 +1175,7 @@ const controlButton = cva({
     height: "32px",
     padding: 0,
     border: "none",
-    borderRadius: "6px",
+    borderRadius: "var(--z-radius-sm, 6px)",
     background: "transparent",
     color: "var(--z-fg-secondary)",
     "--z-icon-color": "var(--z-icon-neutral)",
@@ -1085,12 +1201,12 @@ const controlButton = cva({
     },
 
     _disabled: {
-      opacity: 0.4,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
 
     "&[data-danger='true']": {
-      color: "var(--z-danger, var(--md-sys-color-error, #F87171))",
+      color: "var(--z-danger)",
       "--z-icon-color": "var(--z-icon-danger)",
     },
     // Leaving the call sits with the call's other buttons (camera, screen,
@@ -1101,7 +1217,7 @@ const controlButton = cva({
       _phone: {
         width: "48px",
         height: "36px",
-        borderRadius: "8px",
+        borderRadius: "var(--z-shape-row, 8px)",
         background: "var(--z-danger-muted)",
       },
     },

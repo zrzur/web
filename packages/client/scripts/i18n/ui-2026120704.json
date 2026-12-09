@@ -1,0 +1,63 @@
+{
+  "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns.": [
+    "{0, plural, zero {# خريطة} one {خريطة واحدة} two {خريطتان} few {# خرائط} many {# خريطة} other {# خريطة}}. يبدأ بالحظر الطرف المذكور أولًا في كل مباراة، ثم يتناوب الطرفان.",
+    "{0, plural, one {# Map} other {# Maps}}. Die zuerst genannte Seite jedes Matches bannt zuerst, dann abwechselnd."
+  ],
+  "Against <0>{0}</0>": ["ضد <0>{0}</0>", "Gegen <0>{0}</0>"],
+  "closed the commentary room: today's commentary time is used up": [
+    "أغلق غرفة التعليق: نفد وقت التعليق لهذا اليوم",
+    "hat den Kommentarraum geschlossen: Die Kommentarzeit für heute ist aufgebraucht"
+  ],
+  "tournament entry::Finished": ["أنهى البطولة", "Abgeschlossen"],
+  "tournament entry::Substitute": ["احتياطي", "Ersatz"],
+  "tournament entry::Team not complete": [
+    "الفريق غير مكتمل",
+    "Team unvollständig"
+  ],
+  "From the game catalogue: its art shows on the tournament.": [
+    "من دليل الألعاب: تظهر صورها على البطولة.",
+    "Aus dem Spielekatalog: Seine Bilder erscheinen beim Turnier."
+  ],
+  "I'm ready": ["أنا جاهز", "Ich bin bereit"],
+  "Less": ["أقل", "Weniger"],
+  "Level 3 has no commentary time limit.": [
+    "لا حدّ لوقت التعليق في المستوى 3.",
+    "Level 3 hat kein Limit für die Kommentarzeit."
+  ],
+  "Looking for the game…": ["جارٍ البحث عن اللعبة…", "Spiel wird gesucht…"],
+  "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit.": [
+    "في السيرفرات المجانية يستمر التعليق حتى {0, plural, zero {# ساعة} one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}} في اليوم، ولا حدّ في المستوى 3.",
+    "Auf kostenlosen Servern läuft der Kommentar bis zu {0, plural, one {# Stunde} other {# Stunden}} am Tag; Level 3 hat kein Limit."
+  ],
+  "Reopen the commentary": ["أعد فتح التعليق", "Kommentar wieder öffnen"],
+  "Seed {0}": ["التصنيف {0}", "Setzplatz {0}"],
+  "The commentary closes in {0, plural, one {# minute} other {# minutes}}.": [
+    "يُغلق التعليق خلال {0, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
+    "Der Kommentar schließt in {0, plural, one {# Minute} other {# Minuten}}."
+  ],
+  "The commentary has closed": [
+    "أُغلق التعليق",
+    "Der Kommentar ist geschlossen"
+  ],
+  "The tournament has finished, so the commentary closed.": [
+    "انتهت البطولة، فأُغلق التعليق.",
+    "Das Turnier ist beendet, daher wurde der Kommentar geschlossen."
+  ],
+  "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit.": [
+    "نفد وقت التعليق لهذا اليوم، ويُفتح مجددًا غدًا. ولا حدّ في المستوى 3.",
+    "Die Kommentarzeit für heute ist aufgebraucht; morgen geht es wieder. Level 3 hat kein Limit."
+  ],
+  "Use the name only": ["استخدم الاسم فقط", "Nur den Namen verwenden"],
+  "You're a substitute for <0>{0}</0>. The captain can swap you in between matches.": [
+    "أنت احتياطي في <0>{0}</0>. يستطيع القائد إدخالك بين المباريات.",
+    "Du bist Ersatz bei <0>{0}</0>. Der Kapitän kann dich zwischen den Matches einwechseln."
+  ],
+  "Your match is ready. Say so when you're there.": [
+    "مباراتك جاهزة. أعلِم بذلك حين تحضر.",
+    "Dein Match ist bereit. Sag Bescheid, wenn du da bist."
+  ],
+  "Your match is ready. Say so when your team is there.": [
+    "مباراتك جاهزة. أعلِم بذلك حين يحضر فريقك.",
+    "Dein Match ist bereit. Sag Bescheid, wenn dein Team da ist."
+  ]
+}

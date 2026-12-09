@@ -829,6 +829,9 @@ const Statement = styled("p", {
     background: "var(--z-bg-raised)",
     whiteSpace: "pre-wrap",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     overflowWrap: "anywhere",
     lineHeight: 1.55,
   },
@@ -884,6 +887,9 @@ const Card2 = styled("div", {
       padding: "10px 14px 14px",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       color: "var(--z-fg-secondary)",
     },
   },

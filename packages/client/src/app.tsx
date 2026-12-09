@@ -37,6 +37,16 @@ const Friends = lazy(() =>
 const You = lazy(() =>
   import("./interface/You").then((m) => ({ default: m.You })),
 );
+const TeamsHome = lazy(() =>
+  import("@revolt/app/interface/teams/TeamsRoutes").then((m) => ({
+    default: m.TeamsHome,
+  })),
+);
+const TeamRoute = lazy(() =>
+  import("@revolt/app/interface/teams/TeamsRoutes").then((m) => ({
+    default: m.TeamRoute,
+  })),
+);
 const MyEventsPage = lazy(() =>
   import("./interface/events/MyEventsPage").then((m) => ({
     default: m.MyEventsPage,
@@ -45,6 +55,21 @@ const MyEventsPage = lazy(() =>
 const EventsPage = lazy(() =>
   import("./interface/events/EventsPage").then((m) => ({
     default: m.EventsPage,
+  })),
+);
+const ApplicationsPage = lazy(() =>
+  import("./interface/applications/ApplicationsPage").then((m) => ({
+    default: m.ApplicationsPage,
+  })),
+);
+const TournamentsPage = lazy(() =>
+  import("./interface/tournaments/TournamentsPage").then((m) => ({
+    default: m.TournamentsPage,
+  })),
+);
+const PublicTournamentPage = lazy(() =>
+  import("./interface/tournaments/PublicTournament").then((m) => ({
+    default: m.PublicTournamentPage,
   })),
 );
 const EventLinkPage = lazy(() =>
@@ -113,6 +138,8 @@ const appRoutes = () => (
     <Route path="/badges" component={BadgeGuide} />
     {/* an event's share link opens for people who are not signed in too */}
     <Route path="/e/:path" component={EventLinkPage} />
+    {/* a public tournament's bracket, read-only, signed in or not */}
+    <Route path="/t/:id" component={PublicTournamentPage} />
     {/* the docs never wait for the gateway, signed in or not */}
     <Route path="/developers/docs/*" component={DevelopersDocs} />
     <Route path="/" component={Interface}>
@@ -125,10 +152,7 @@ const appRoutes = () => (
       <Route path="/oauth2/*" component={OAuthPages} />
       <Route path="/voice-sign-in" component={VoiceSignIn} />
       <Route path="/connections/steam/return" component={SteamReturn} />
-      <Route
-        path="/connections/:service/return"
-        component={ServiceReturn}
-      />
+      <Route path="/connections/:service/return" component={ServiceReturn} />
       <Route path="/designs/*" component={Designs} />
       <Route path="/settings" component={SettingsRedirect} />
       <Route path="/settings/:page" component={SettingsRedirect} />
@@ -138,11 +162,18 @@ const appRoutes = () => (
       <Route path="/b/:code" component={BotRedirect} />
       <Route path="/friends" component={Friends} />
       <Route path="/events" component={MyEventsPage} />
+      <Route path="/teams/:page?" component={TeamsHome} />
+      <Route path="/team/:team/:tab?" component={TeamRoute} />
       <Route path="/you" component={You} />
       <Route path="/server/:server/*">
         <Route path="/channel/:channel/*" component={ChannelPage} />
         <Route path="/lobby" component={LobbyPage} />
         <Route path="/events/:event?" component={EventsPage} />
+        <Route
+          path="/applications/:application?"
+          component={ApplicationsPage}
+        />
+        <Route path="/tournaments/:a?/:b?/:c?" component={TournamentsPage} />
         <Route path="/*" component={ServerHome} />
       </Route>
       <Route path="/channel/:channel/*" component={ChannelPage} />

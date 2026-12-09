@@ -16,6 +16,7 @@ import { useModals } from "@revolt/modal";
 
 // import { typography } from "../../design";
 import { Icon } from "@revolt/ui/icons/Icon";
+import { useStillMotion } from "@revolt/ui/motion";
 import { PreviewStack } from "../PreviewStack";
 
 interface Props {
@@ -79,6 +80,7 @@ const DropText = styled("div", {
  */
 export function FileDropAnywhereCollector(props: Props) {
   const { isOpen } = useModals();
+  const still = useStillMotion();
   const [showIndicator, setShowIndicator] = createSignal(false, {
     name: "showIndicator",
   });
@@ -185,7 +187,7 @@ export function FileDropAnywhereCollector(props: Props) {
                 <Motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: still() ? 0 : 0.2 }}
                 >
                   <Plural
                     value={items().length}

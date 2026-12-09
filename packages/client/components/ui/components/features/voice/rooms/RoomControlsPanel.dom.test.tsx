@@ -134,8 +134,9 @@ describe("the room's controls", () => {
     show(room);
     const lock = q("[data-testid=room-lock]")!;
     expect(lock.getAttribute("aria-checked")).toBe("false");
+    // the row keeps its icon either way: the switch says the state
     expect(lock.querySelector("[data-icon]")?.getAttribute("data-icon")).toBe(
-      "lock-simple-open",
+      "lock-simple",
     );
     lock.click();
     await vi.runAllTimersAsync();

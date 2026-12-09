@@ -28,6 +28,7 @@ import {
 } from "@revolt/client/ActivityWorker";
 import { State } from "@revolt/client/Controller";
 import { NotificationsWorker } from "@revolt/client/NotificationsWorker";
+import { OverlayWorker } from "@revolt/client/OverlayWorker";
 import { useDevice } from "@revolt/common";
 import { notePlace } from "@revolt/keybinds/recentPlaces";
 import { useModals } from "@revolt/modal";
@@ -332,6 +333,7 @@ const Interface = (props: { children?: JSX.Element }) => {
 
         <NotificationsWorker />
         <ActivityWorker />
+        <OverlayWorker />
         {/* the small "Streamer mode" sign at the top, loaded the first time
             the mode is on */}
         <Show when={state.settings.streamerMode}>
@@ -387,11 +389,11 @@ const Layout = styled("div", {
     _phone: { position: "relative" },
   },
   variants: {
+    // a dropped connection no longer paints the frame (owner, 2026-12-06:
+    // only the turning "reconnecting" line in the title bar)
     disconnected: {
       true: {
-        color: "var(--md-sys-color-on-primary-container)",
-        background: "var(--md-sys-color-primary-container)",
-        backgroundImage: "none",
+        color: "var(--z-fg-muted, var(--md-sys-color-outline))",
       },
       false: {
         color: "var(--z-fg-muted, var(--md-sys-color-outline))",
@@ -408,12 +410,15 @@ const Content = styled("div", {
     // chat + member list: same surface as channel header / members (no wash)
     background: "var(--z-bg-shell, var(--z-bg-chat))",
     borderTop: "1px solid var(--z-border-subtle)",
+    // a thread or a room's chat beside its channel: two rounded cards, no
+    // line running over them
+    "&:has([data-split-beside])": { borderTopWidth: 0 },
     display: "flex",
     width: "100%",
     minWidth: 0,
     minHeight: 0,
     _phone: {
-      background: "var(--z-bg-shell, #1d1f2d)",
+      background: "var(--z-bg-shell, #11121C)",
       // a tab's page: the floating tab bar lies over its bottom edge, the
       // page ends above it, and the bar steps aside while the keyboard is up
       "&[data-tab-page]": {

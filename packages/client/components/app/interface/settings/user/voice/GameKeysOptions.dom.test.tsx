@@ -129,8 +129,8 @@ describe("keys that work in games (voice settings)", () => {
     expect(text()).toContain(
       "Ready. Zrzur listens only while you are in a call.",
     );
-    expect(text()).toContain("It records nothing and sends nothing.");
-    expect(text()).toContain("started as administrator");
+    expect(text()).toContain("Nothing is recorded or sent.");
+    expect(text()).toContain("run as administrator");
     // push to talk shows the push-to-talk key until a game bind is chosen
     expect(
       document.querySelector('[data-testid="game-key-talk"] kbd')?.textContent,

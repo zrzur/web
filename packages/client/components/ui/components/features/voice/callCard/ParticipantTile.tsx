@@ -15,10 +15,10 @@ import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import {
-  holdsRemoteVideo,
+  callVideoHeld,
+  callVideoKey,
   markLoadedByTap,
   saveData,
-  wasLoadedByTap,
 } from "@revolt/common/lib/saveData";
 import { useUser } from "@revolt/markdown/users";
 import {
@@ -157,12 +157,15 @@ export function ParticipantTile(props: TileProps) {
   // Save data: someone else's camera or screen is received only after a
   // tap on its tile (nothing of it is subscribed before). Your own picture
   // costs no download and shows as always.
-  const watchKey = () => `call:${participant.identity}:${track.source}`;
+  const watchKey = () => callVideoKey(participant.identity, track.source);
   const heldVideo = () =>
-    !participant.isLocal &&
     (isVideo() || isScreenShare()) &&
-    holdsRemoteVideo(saveData()) &&
-    !wasLoadedByTap(watchKey());
+    callVideoHeld(
+      saveData(),
+      participant.isLocal,
+      participant.identity,
+      track.source,
+    );
 
   const getHeight = () => {
     if (!props.focus || videoDims().height == 0) return {};
@@ -226,7 +229,11 @@ export function ParticipantTile(props: TileProps) {
         }}
       >
         <Show
-          when={(isVideo() || isScreenShare()) && !heldVideo()}
+          when={
+            (isVideo() || isScreenShare()) &&
+            !heldVideo() &&
+            (participant.isLocal || !voice.voiceOnly())
+          }
           fallback={
             <Show
               when={heldVideo()}

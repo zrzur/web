@@ -48,8 +48,12 @@ import Instance from "../instance/Instance";
 import { forgetRecentPlaces } from "../keybinds/recentPlaces";
 import { attachIgnored, forgetIgnored, isIgnoredConversation } from "./ignored";
 import { type MfaLoginOutcome, MfaLoginStep } from "./mfaLogin";
-import { killServiceWorkerSubscription } from "./NotificationsController";
+import {
+  isDesktopApp,
+  killServiceWorkerSubscription,
+} from "./NotificationsController";
 import { reconnectDelay } from "./reconnectDelay";
+import { DESKTOP_DEVICE } from "./sessionName";
 
 // Switching accounts loads only when used (scripts/precacheShell.mjs)
 const accountSwitch = () => import("./accountSwitch");
@@ -771,6 +775,9 @@ export default class ClientController {
       } else if (os === "Mac OS" && navigator.maxTouchPoints > 0) {
         os = "iPadOS";
       }
+      // the desktop app runs in the system's web view (Edge on Windows):
+      // its sessions are named for the app, not for a browser
+      if (isDesktopApp()) name = DESKTOP_DEVICE;
 
       friendly_name = t`Zrzur for Web (${name} on ${os})`;
     } else {

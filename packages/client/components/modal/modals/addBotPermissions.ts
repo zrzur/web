@@ -76,3 +76,20 @@ export function askedGroups(asked: number) {
   groups.push({ id: "other", bits: other });
   return groups.filter((group) => group.bits.length);
 }
+
+/**
+ * A group the bot can be added to: one you own (the server refuses anyone
+ * else with NotOwner) that the bot is not in yet
+ */
+export function canAddBotToGroup(
+  channel: { type: string; ownerId?: string; recipientIds: Set<string> },
+  userId: string | undefined,
+  botId: string,
+) {
+  return (
+    channel.type === "Group" &&
+    !!userId &&
+    channel.ownerId === userId &&
+    !channel.recipientIds.has(botId)
+  );
+}

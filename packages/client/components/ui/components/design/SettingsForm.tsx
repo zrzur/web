@@ -217,10 +217,13 @@ const IdentityMedia = styled("div", {
     width: "128px",
     paddingTop: "4px",
 
+    // the size line in two even lines ("512 × 512 px ·" / "up to 2.5 MB"),
+    // never a lone "MB" (owner, 2026-12-06)
     "& > span": {
-      fontSize: "11px",
-      lineHeight: "15px",
+      fontSize: "12px",
+      lineHeight: "16px",
       textAlign: "center",
+      textWrap: "balance",
       color: "var(--z-fg-muted)",
     },
 

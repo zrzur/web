@@ -42,7 +42,6 @@ import {
   localIcon,
   proxied,
 } from "@revolt/ui/components/features/activity/activityText";
-import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { detectedNow, detectionStatus } from "./detectionStatus";
@@ -300,7 +299,7 @@ export function ActivitySettings() {
         />
         <Show when={steamFeature()}>
           <SettingsRow
-            icon={<Symbol size={20}>cloud</Symbol>}
+            icon={<Icon name="game-controller" size={20} />}
             title={<Trans>Show what you play on Steam</Trans>}
             description={
               <Trans>
@@ -417,7 +416,7 @@ export function ActivitySettings() {
       <Show when={bridge}>
         <SettingsSection title={<Trans>Games and apps on this computer</Trans>}>
           <SettingsRow
-            icon={<Symbol size={20}>desktop_windows</Symbol>}
+            icon={<Icon name="desktop" size={20} />}
             title={<Trans>Detect games and apps</Trans>}
             description={
               <Trans>
@@ -643,7 +642,7 @@ export function ActivitySettings() {
                       icon={
                         <Show
                           when={id !== "zrzur-browser-extension"}
-                          fallback={<Symbol size={20}>public</Symbol>}
+                          fallback={<Icon name="globe" size={20} />}
                         >
                           <ActivityArt
                             size="row"
@@ -723,7 +722,7 @@ export function ActivitySettings() {
             </For>
           </Show>
           <SettingsRow
-            icon={<Symbol size={20}>public</Symbol>}
+            icon={<Icon name="globe" size={20} />}
             title={<Trans>Browser extension</Trans>}
             description={
               <Show
@@ -775,7 +774,7 @@ export function ActivitySettings() {
             )}
           />
           <SettingsRow
-            icon={<Symbol size={20}>sync</Symbol>}
+            icon={<Icon name="arrow-clockwise" size={20} />}
             title={<Trans>Games made for other chat apps</Trans>}
             description={
               <Lines>
@@ -815,7 +814,7 @@ export function ActivitySettings() {
 
       <SettingsSection title={<Trans>Your privacy</Trans>}>
         <SettingsRow
-          icon={<Symbol size={20}>info</Symbol>}
+          icon={<Icon name="info" size={20} />}
           title={<Trans>No history is kept</Trans>}
           description={
             <Trans>

@@ -1,6 +1,6 @@
 import { For, Match, Show, Switch, createResource } from "solid-js";
 
-import { Trans } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerMember } from "@zrzur/sdk/solid";
 
 import { useClient } from "@revolt/client";
@@ -12,7 +12,7 @@ import { Icon } from "@revolt/ui/icons/Icon";
 import { useSettingsNavigation } from "../Settings";
 
 import { serverAppsApi } from "./apps/api";
-import { fetchAllMembers } from "./members/fetchMemberPage";
+import { fetchServerBots } from "./members/fetchMemberPage";
 
 /**
  * Bots in this server. With Manage Server each one opens its own page (who
@@ -23,20 +23,44 @@ export function ServerBots(props: { server: Server }) {
   const { openModal } = useModals();
   const { navigate } = useSettingsNavigation();
   const client = useClient();
+  const { i18n } = useLingui();
   const manage = () => props.server.havePermission("ManageServer");
+  // the same date as on the webhook rows below ("Dec 5, 2026"), not the
+  // system's short form ("30.11.2026")
+  const date = (value: string) =>
+    new Intl.DateTimeFormat(i18n().locale, { dateStyle: "medium" }).format(
+      new Date(value),
+    );
 
   const [bots] = createResource(
     () => props.server.id,
     async () => {
-      const members = await fetchAllMembers(client(), props.server);
-      const bots = members.filter((member) => member.user?.bot);
-      // who added each one, when the server kept a record
-      const installs = manage()
-        ? await serverAppsApi
-            .installed(client(), props.server.id)
-            .catch(() => [])
-        : [];
-      return bots.map((member) => ({
+      // never every member into the store: a big server froze the tab
+      const [scan, installs] = await Promise.all([
+        fetchServerBots(client(), props.server),
+        // who added each one, when the server kept a record
+        manage()
+          ? serverAppsApi.installed(client(), props.server.id).catch(() => [])
+          : Promise.resolve([]),
+      ]);
+      const found = new Set(scan.bots.map((member) => member.id.user));
+      // a bot past the members that were read is still listed if installed
+      const missing = scan.complete
+        ? []
+        : await Promise.all(
+            installs
+              .filter((entry) => !found.has(entry.application._id))
+              .map((entry) =>
+                props.server
+                  .fetchMember(entry.application._id)
+                  .catch(() => undefined),
+              ),
+          );
+      const members = [
+        ...scan.bots,
+        ...missing.filter((member): member is ServerMember => !!member),
+      ];
+      return members.map((member) => ({
         member,
         install: installs.find(
           (entry) => entry.application._id === member.id.user,
@@ -90,10 +114,7 @@ export function ServerBots(props: { server: Server }) {
                     fallback={`@${member.user?.username ?? ""}`}
                   >
                     {`@${member.user?.username ?? ""} · `}
-                    <Trans>
-                      Added{" "}
-                      {new Date(install!.installed_at).toLocaleDateString()}
-                    </Trans>
+                    <Trans>Added {date(install!.installed_at)}</Trans>
                   </Show>
                 }
                 navigational={manage()}

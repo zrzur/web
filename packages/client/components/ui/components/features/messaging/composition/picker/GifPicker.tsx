@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { loaded, useDevice } from "@revolt/common";
+import { saveData } from "@revolt/common/lib/saveData";
 import { useState } from "@revolt/state";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { useInfiniteQuery, useQuery } from "@tanstack/solid-query";
@@ -18,6 +19,7 @@ import {
 } from "solid-js";
 
 import { CompositionMediaPickerContext } from "./CompositionMediaPicker";
+import { gifTileMedia } from "./gifTile";
 import {
   type KlipyGif,
   klipyCategories,
@@ -84,7 +86,9 @@ export function GifPicker() {
 
   const coverUrl = () => {
     const first = loaded(trendingCover)?.data?.[0];
-    return first ? mediaSrc(previewOf(first)) : undefined;
+    if (!first) return undefined;
+    // saving data: the still frame, never the animated preview
+    return saveData() ? mediaSrc(stillOf(first)) : mediaSrc(previewOf(first));
   };
 
   const results = useInfiniteQuery(() => ({
@@ -149,47 +153,50 @@ export function GifPicker() {
       data-unavailable={!klipyEnabled()}
       aria-label={t`GIF picker`}
     >
-      <div class="z-picker-search">
-        <Show
-          when={!browsing()}
-          fallback={<Icon name="magnifying-glass" size={18} />}
-        >
-          <button
-            type="button"
-            class="z-picker-icon-button"
-            aria-label={t`Back to categories`}
-            onClick={reset}
+      {/* no search over nothing: without GIFs only the note shows */}
+      <Show when={klipyEnabled()}>
+        <div class="z-picker-search">
+          <Show
+            when={!browsing()}
+            fallback={<Icon name="magnifying-glass" size={18} />}
           >
-            <Icon name="arrow-left" size={18} />
-          </button>
-        </Show>
-        {/* KLIPY requires this exact placeholder */}
-        <input
-          ref={input}
-          type="search"
-          aria-label={t`Search KLIPY`}
-          placeholder={t`Search KLIPY`}
-          autocomplete="off"
-          spellcheck={false}
-          autofocus={!isMobile}
-          disabled={!klipyEnabled()}
-          value={filter()}
-          onInput={(e) => {
-            setTrending(false);
-            setFilter(e.currentTarget.value);
-          }}
-        />
-        <Show when={filter()}>
-          <button
-            type="button"
-            class="z-picker-icon-button"
-            aria-label={t`Clear search`}
-            onClick={reset}
-          >
-            <Icon name="x" size={16} />
-          </button>
-        </Show>
-      </div>
+            <button
+              type="button"
+              class="z-picker-icon-button"
+              aria-label={t`Back to categories`}
+              onClick={reset}
+            >
+              <Icon name="arrow-left" size={18} />
+            </button>
+          </Show>
+          {/* KLIPY requires this exact placeholder */}
+          <input
+            ref={input}
+            type="search"
+            aria-label={t`Search KLIPY`}
+            placeholder={t`Search KLIPY`}
+            autocomplete="off"
+            spellcheck={false}
+            autofocus={!isMobile}
+            disabled={!klipyEnabled()}
+            value={filter()}
+            onInput={(e) => {
+              setTrending(false);
+              setFilter(e.currentTarget.value);
+            }}
+          />
+          <Show when={filter()}>
+            <button
+              type="button"
+              class="z-picker-icon-button"
+              aria-label={t`Clear search`}
+              onClick={reset}
+            >
+              <Icon name="x" size={16} />
+            </button>
+          </Show>
+        </div>
+      </Show>
 
       <div
         class="z-picker-scroll"
@@ -242,7 +249,12 @@ export function GifPicker() {
                 {(category) => (
                   <CategoryTile
                     label={category.category}
-                    image={mediaSrc({ src: category.preview_src })}
+                    // category pictures may be animated: text only while saving data
+                    image={
+                      saveData()
+                        ? undefined
+                        : mediaSrc({ src: category.preview_src })
+                    }
                     onClick={() => {
                       setFilter(category.query);
                       setQuery(category.query);
@@ -375,12 +387,17 @@ function GifTile(props: { gif: KlipyGif; onSelect: () => void }) {
   const video = () => videoOf(props.gif);
   const still = () => stillOf(props.gif);
   // only signed links on our GIF service; a missing preview shows the fallback
-  const imageSrc = () => mediaSrc(still() ?? media());
+  const reduceMotion = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    .matches;
+  const shown = () =>
+    gifTileMedia(saveData(), reduceMotion, {
+      still: mediaSrc(still()),
+      video: mediaSrc(video()),
+      animated: mediaSrc(media()),
+    });
+  const imageSrc = () => shown().src;
   const videoSrc = () => mediaSrc(video());
   const stillSrc = () => mediaSrc(still());
-  const reduceMotion = window.matchMedia?.(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   let tile: HTMLButtonElement | undefined;
   onMount(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -404,7 +421,7 @@ function GifTile(props: { gif: KlipyGif; onSelect: () => void }) {
       }}
     >
       <Show
-        when={!failed() && imageSrc()}
+        when={!failed() && shown().mode !== "none"}
         fallback={
           <span class="z-gif-preview-failed">
             <Icon name="gif" size={28} />
@@ -412,7 +429,7 @@ function GifTile(props: { gif: KlipyGif; onSelect: () => void }) {
         }
       >
         <Show
-          when={videoSrc() && stillSrc() && !reduceMotion}
+          when={shown().mode === "video"}
           fallback={
             <img
               src={imageSrc()}

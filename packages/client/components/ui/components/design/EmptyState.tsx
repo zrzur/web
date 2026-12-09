@@ -13,7 +13,9 @@ const moods: Record<EmptyArt, string> = {
   pending: "look-up",
   blocked: "focused",
   chats: "cheerful",
-  communities: "excited",
+  // smiling eyes: "nothing yet, welcome" (owner, 2026-12-08: the excited
+  // face's round eyes looked broken)
+  communities: "cheerful",
   search: "look-down",
   // a part of the app could not be downloaded (no connection for a moment):
   // the delivered "Alert" expression (15-alert), unchanged

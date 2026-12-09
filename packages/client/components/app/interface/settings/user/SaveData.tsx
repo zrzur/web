@@ -93,6 +93,10 @@ export function SaveDataSettings() {
       ),
     },
     {
+      icon: "video-camera",
+      text: () => <Trans>Your own camera is sent smaller.</Trans>,
+    },
+    {
       icon: "microphone",
       text: () => (
         <Trans>

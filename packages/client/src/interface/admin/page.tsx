@@ -1,4 +1,12 @@
-import { For, JSX, Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import {
+  For,
+  JSX,
+  Show,
+  createEffect,
+  createSignal,
+  on,
+  onCleanup,
+} from "solid-js";
 
 import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -164,7 +172,13 @@ export function PicturePick(props: {
   onCleanup(() => show(undefined));
   // the parent clears the file after a save or for another account: drop
   // the old preview with it
-  createEffect(on(() => props.file, (file) => !file && preview() && show(undefined), { defer: true }));
+  createEffect(
+    on(
+      () => props.file,
+      (file) => !file && preview() && show(undefined),
+      { defer: true },
+    ),
+  );
   return (
     <PickBox data-shape={props.shape ?? "round"} data-testid={props.testid}>
       <div class="pic">
@@ -247,7 +261,11 @@ const PickBox = styled("div", {
       "--z-icon-color": "var(--z-fg-muted)",
     },
     "&[data-shape=square] .pic": { borderRadius: "14px" },
-    "&[data-shape=wide] .pic": { width: "128px", height: "64px", borderRadius: "10px" },
+    "&[data-shape=wide] .pic": {
+      width: "128px",
+      height: "64px",
+      borderRadius: "10px",
+    },
     "& img": { width: "100%", height: "100%", objectFit: "cover" },
     "& .side": {
       display: "flex",
@@ -257,7 +275,7 @@ const PickBox = styled("div", {
     },
     "& strong": { fontSize: "14px" },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
-    "& small.bad": { color: "var(--z-danger, #EF4444)" },
+    "& small.bad": { color: "var(--z-danger)" },
     "& .row": { display: "flex", gap: "8px", flexWrap: "wrap" },
     "& button": {
       display: "inline-flex",
@@ -303,7 +321,10 @@ export function Box(props: {
 
 /** Facts as a grid of label and value; an empty value shows "—" */
 export function Facts(props: {
-  rows: [label: string, value: JSX.Element | string | number | null | undefined][];
+  rows: [
+    label: string,
+    value: JSX.Element | string | number | null | undefined,
+  ][];
 }) {
   return (
     <FactGrid>
@@ -334,12 +355,18 @@ export function Avatar(props: {
   const size = () => `${props.size ?? 40}px`;
   return (
     <AvatarBase
-      style={{ width: size(), height: size(), "font-size": `calc(${size()} * 0.42)` }}
+      style={{
+        width: size(),
+        height: size(),
+        "font-size": `calc(${size()} * 0.42)`,
+      }}
       data-square={props.square ? "" : undefined}
     >
       <Show
         when={props.src && !broken()}
-        fallback={<span>{(props.name ?? "?").trim().charAt(0).toUpperCase()}</span>}
+        fallback={
+          <span>{(props.name ?? "?").trim().charAt(0).toUpperCase()}</span>
+        }
       >
         <img
           src={props.src}
@@ -460,7 +487,7 @@ export const Table = styled("table", {
     "& tbody[data-static] tr": { cursor: "default" },
     "& tbody[data-static] tr:hover td": { background: "transparent" },
     "& tbody tr[data-unread] td:first-child": {
-      borderInlineStart: "3px solid #F59E0B",
+      borderInlineStart: "3px solid var(--z-status-warning)",
     },
     "& td .main": { fontWeight: 600, color: "var(--z-fg-primary)" },
     "& td .sub": { fontSize: "12px", color: "var(--z-fg-muted)" },
@@ -561,13 +588,15 @@ const BoxBase = styled("section", {
     },
     "& p": { margin: 0, lineHeight: 1.55 },
     "&[data-tone=warn]": {
-      borderColor: "color-mix(in srgb, #F59E0B 50%, transparent)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-warning) 50%, transparent)",
     },
     "&[data-tone=bad]": {
       borderColor: "color-mix(in srgb, var(--z-danger) 50%, transparent)",
     },
     "&[data-tone=good]": {
-      borderColor: "color-mix(in srgb, #10B981 50%, transparent)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success) 50%, transparent)",
     },
   },
 });
@@ -626,7 +655,7 @@ const OutBase = styled("a", {
     display: "inline-flex",
     alignItems: "center",
     gap: "6px",
-    color: "var(--z-link, #60A5FA)",
+    color: "var(--z-link)",
     textDecoration: "none",
     overflowWrap: "anywhere",
     _hover: { textDecoration: "underline" },

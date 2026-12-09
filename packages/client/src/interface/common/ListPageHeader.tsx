@@ -73,9 +73,10 @@ export const ListTab = styled("button", {
     whiteSpace: "nowrap",
     flexShrink: 0,
 
+    // a hover you can see, a step under the current tab's fill
     "&:hover": {
       color: "var(--z-fg-primary)",
-      background: "var(--z-nav-hover)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
     },
     // the current tab is raised like a button
     "&[aria-selected='true']": {
@@ -103,19 +104,28 @@ export const ListTab = styled("button", {
   },
 });
 
-/** A count on a tab that needs attention (pending requests) */
+/**
+ * A count that needs attention (requests, applications waiting): a round
+ * raspberry badge with clear digits, centred on their own line box (owner,
+ * 2026-12-08: the small red one read badly)
+ */
 export const ListCount = styled("span", {
   base: {
-    minWidth: "18px",
-    height: "16px",
-    paddingInline: "5px",
-    borderRadius: "8px",
-    display: "grid",
+    flex: "none",
+    boxSizing: "border-box",
+    minWidth: "20px",
+    height: "20px",
+    paddingInline: "6px",
+    borderRadius: "10px",
+    display: "inline-grid",
     placeItems: "center",
-    fontSize: "11px",
+    fontSize: "12px",
+    lineHeight: "20px",
     fontWeight: 700,
-    color: "var(--z-on-danger, #FFFFFF)",
-    background: "var(--z-danger-strong, var(--z-badge))",
+    fontVariantNumeric: "tabular-nums",
+    letterSpacing: 0,
+    color: "#FFFFFF",
+    background: "var(--z-accent)",
   },
 });
 

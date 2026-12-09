@@ -15,6 +15,8 @@ const fake: any = {
   api: {},
 };
 const navigate = vi.fn();
+const openModal = vi.fn();
+let ownEntries: any[] = [];
 
 vi.mock("@revolt/client", () => ({ useClient: () => () => fake }));
 vi.mock("@revolt/i18n", () => ({
@@ -24,6 +26,10 @@ vi.mock("@revolt/i18n/errors", () => ({
   TranslatedError: (props: { error: unknown }) => (
     <span>{String(props.error)}</span>
   ),
+}));
+vi.mock("@revolt/modal", () => ({ useModals: () => ({ openModal }) }));
+vi.mock("@revolt/state", () => ({
+  useState: () => ({ calendar: { entries: () => ownEntries } }),
 }));
 vi.mock("@revolt/routing", () => ({ useNavigate: () => navigate }));
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
@@ -270,5 +276,63 @@ describe("the calendar of events", () => {
       ).toBeGreaterThan(0),
     );
     expect(document.querySelector("[data-testid=app-loading]")).toBeNull();
+  });
+
+  it("puts tournaments among the events of their day by time", async () => {
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <EventCalendar
+            load={(from, to) => fake.serverEvents.fetchRange(SV, from, to)}
+            extras={() => [
+              {
+                id: "T1",
+                starts_at: on(today, 12),
+                title: "Cup",
+                href: "/t/T1",
+              },
+            ]}
+            day={() => <ul />}
+          />
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    await vi.waitFor(() =>
+      expect(
+        cell(today).querySelectorAll("[data-testid=calendar-event]").length,
+      ).toBe(2),
+    );
+    const order = [
+      ...cell(today).querySelectorAll(
+        "[data-testid=calendar-event] > span, [data-testid=calendar-extra] > span",
+      ),
+    ].map((node) => node.textContent);
+    expect(order).toEqual(["Event B", "Cup", "Event A"]);
+  });
+  it("shows what you added yourself on its day and opens it to be changed", async () => {
+    const today = new Date().getDate();
+    ownEntries = [{ id: "pabc123", title: "Dentist", starts_at: on(today, 9) }];
+    dispose = render(
+      () => (
+        <I18nProvider i18n={i18n}>
+          <EventCalendar load={async () => []} day={() => <ul />} />
+        </I18nProvider>
+      ),
+      document.getElementById("root")!,
+    );
+    const own = await vi.waitFor(() => {
+      const node = cell(today).querySelector(
+        "[data-testid=calendar-extra][data-kind=personal]",
+      ) as HTMLElement | null;
+      expect(node?.textContent).toContain("Dentist");
+      return node!;
+    });
+    own.click();
+    expect(openModal).toHaveBeenCalledWith({
+      type: "calendar_entry",
+      id: "pabc123",
+    });
+    ownEntries = [];
   });
 });

@@ -105,27 +105,30 @@ const AvatarFrame = styled("div", {
 const Frame = styled("div", {
   base: {
     background:
-      "linear-gradient(90deg, var(--md-sys-color-surface-container-highest) 25%, var(--md-sys-color-surface-container-high) 50%, var(--md-sys-color-surface-container-highest) 75%)",
+      // the theme's own slate steps, so the placeholder is the colour of
+      // the boxes it stands in for
+      "linear-gradient(90deg, var(--z-slate-1) 25%, var(--z-slate-2) 50%, var(--z-slate-1) 75%)",
     backgroundSize: "200% 100%",
     backgroundAttachment: "fixed",
     animation: "skeletonShimmer 1.5s infinite",
     animationPlayState: "var(--skeleton-shimmer, running)",
+    _motionReduce: { animation: "none" },
   },
   variants: {
     shape: {
       avatar: {
         width: "36px",
         height: "36px",
-        borderRadius: "var(--borderRadius-full)",
+        borderRadius: "var(--z-radius-pill)",
       },
       username: {
         height: "0.8em",
-        borderRadius: "var(--borderRadius-sm)",
+        borderRadius: "var(--z-radius-sm)",
       },
       content: {
         height: "var(--message-size)",
         marginTop: "var(--gap-sm)",
-        borderRadius: "var(--borderRadius-sm)",
+        borderRadius: "var(--z-radius-sm)",
       },
     },
   },

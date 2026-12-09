@@ -23,6 +23,7 @@ function* sources(dir: string): Generator<string> {
  */
 const NOT_DIRECTION_ICONS: Record<string, string> = {
   "src/interface/channels/ChannelHeader.tsx": "the › text separator",
+  "src/interface/tournaments/Bracket.tsx": "the bracket's connector lines",
   "components/app/interface/discover/Hero.tsx": "the flock drawing",
   "components/ui/components/design/Sky.tsx": "the flock drawing",
   "components/app/interface/safety/styles.ts": "a bare svg, not an Icon",

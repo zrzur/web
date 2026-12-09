@@ -7,6 +7,7 @@ import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useUser } from "@revolt/client";
+import { groupIconURL } from "@revolt/client/teamTags";
 import { CONFIGURATION } from "@revolt/common";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
@@ -21,6 +22,7 @@ import { Icon, IconName } from "@revolt/ui/icons/Icon";
 
 import { compareNames } from "@revolt/common/lib/arabicFold";
 import { HeaderIcon } from "./common/CommonHeader";
+import { HomeCalendar } from "./home/HomeCalendar";
 import { useGreeting } from "./home/greeting";
 
 // the designs strip brings the Designs page code; it loads after the home page shows
@@ -135,6 +137,10 @@ export function HomePage() {
             </Who>
           </Hero>
 
+          <Show when={!firstRun()}>
+            <HomeCalendar />
+          </Show>
+
           <Show when={firstRun()}>
             <Start>
               <Button
@@ -191,7 +197,7 @@ export function HomePage() {
                         size={32}
                         src={
                           channel.animatedIconURL ??
-                          channel.iconURL ??
+                          groupIconURL(client(), channel) ??
                           channel.recipient?.animatedAvatarURL
                         }
                         fallback={conversationName(channel)}
@@ -416,6 +422,8 @@ const Hero = styled("section", {
     padding: "24px",
     borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
     border: "1px solid var(--z-card-border)",
+    // a box like every other box; a profile theme paints over it (inline)
+    background: "var(--z-box-bg)",
     // the theme's text colour; a profile theme sets it to its own ink. A
     // fixed white vanished on the light theme without a profile colour.
     color: "var(--z-fg-primary)",
@@ -480,13 +488,12 @@ const Start = styled("section", {
 const Ways = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "12px",
+    // as many as fit at a readable width, by the space the page really has
+    // (the window's width counted the side lists too: three squeezed
+    // columns with words broken over four lines, owner 2026-12-06)
+    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+    gap: "10px",
     width: "100%",
-    "@media (max-width: 900px)": {
-      gridTemplateColumns: "minmax(0, 1fr)",
-      gap: "8px",
-    },
   },
 });
 
@@ -498,9 +505,9 @@ const WayButton = styled("button", {
     minHeight: "64px",
     padding: "12px",
     boxSizing: "border-box",
-    border: "1px solid var(--z-border-soft)",
-    borderRadius: "14px",
-    background: "transparent",
+    border: "var(--z-box-border)",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     font: "inherit",
     textAlign: "start",
@@ -508,11 +515,12 @@ const WayButton = styled("button", {
     "--z-icon-color": "var(--z-icon-neutral)",
     transition: "background-color 120ms ease, border-color 120ms ease",
     _motionReduce: { transition: "none" },
+    // one step above the box (the raised colour is the box's own now)
     _hover: {
-      background: "var(--z-bg-raised)",
+      background: "var(--z-card-bg-hover)",
       borderColor: "var(--z-border-strong)",
     },
-    "&:active": { background: "var(--z-nav-selected)" },
+    "&:active": { background: "var(--z-slate-2, var(--z-nav-selected))" },
     "& > span": {
       flexGrow: 1,
       minWidth: 0,
@@ -532,9 +540,7 @@ const WayButton = styled("button", {
       width: "24px",
       justifyContent: "center",
     },
-    "& > :last-child": {
-      "@media (min-width: 901px)": { display: "none" },
-    },
+    "& > :last-child": { flexShrink: 0, color: "var(--z-fg-muted)" },
   },
 });
 

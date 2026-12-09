@@ -2,9 +2,9 @@
 .z-media-picker {
   box-sizing: border-box;
   /* the panel's own fill, so pinned section titles never show as a darker band */
-  --picker-bg: var(--z-popover-bg, var(--z-bg-sidebar, #171925));
-  --picker-raised: var(--z-bg-raised, #242638);
-  --picker-input: var(--z-bg-input, #0d0e16);
+  --picker-bg: var(--z-popover-bg, var(--z-bg-sidebar, #11121c));
+  --picker-raised: var(--z-bg-raised, #191b2a);
+  --picker-input: var(--z-bg-input, #0a0b12);
   --picker-border: var(--z-border-subtle, #342c40);
   --picker-text: var(--z-fg-primary, #e6e1ee);
   --picker-muted: var(--z-fg-muted, #968da6);
@@ -32,6 +32,13 @@
   z-index: 1000;
   font-size: 14px;
   isolation: isolate;
+}
+/* GIFs not available: a small note, not a tall empty box (owner, 2026-12-06) */
+.z-media-picker:has(.z-gif-picker[data-unavailable="true"]) {
+  height: auto;
+}
+.z-gif-picker[data-unavailable="true"] .z-picker-scroll {
+  padding-block: 32px;
 }
 .z-media-picker *,
 .z-media-picker *::before,
@@ -233,8 +240,8 @@
 .z-gif-trending {
   background: linear-gradient(
     130deg,
-    color-mix(in srgb, var(--picker-accent) 75%, var(--z-bg-sidebar, #171925)),
-    color-mix(in srgb, var(--picker-accent) 28%, var(--z-bg-sidebar, #171925))
+    color-mix(in srgb, var(--picker-accent) 75%, var(--z-bg-sidebar, #11121c)),
+    color-mix(in srgb, var(--picker-accent) 28%, var(--z-bg-sidebar, #11121c))
   );
 }
 .z-gif-trending::after {

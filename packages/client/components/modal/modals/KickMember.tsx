@@ -40,8 +40,9 @@ export function KickMemberModal(
       title={<Trans>Kick member</Trans>}
       size="sm"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "user-minus",
           text: <Trans>Kick</Trans>,
           variant: "destructive",
           onClick: kick.mutateAsync,

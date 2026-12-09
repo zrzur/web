@@ -329,6 +329,50 @@ describe("small previews", () => {
   });
 });
 
+describe("someone else's camera or screen in a call", () => {
+  it("is held only while saving, until tapped, and never for yourself", async () => {
+    const { lib } = await load();
+    expect(lib.callVideoHeld(false, false, "u1", "camera")).toBe(false);
+    expect(lib.callVideoHeld(true, false, "u1", "camera")).toBe(true);
+    expect(lib.callVideoHeld(true, true, "u1", "camera")).toBe(false);
+    lib.markLoadedByTap(lib.callVideoKey("u1", "camera"));
+    expect(lib.callVideoHeld(true, false, "u1", "camera")).toBe(false);
+    // a tap on the camera does not open the same person's screen share
+    expect(lib.callVideoHeld(true, false, "u1", "screen_share")).toBe(true);
+  });
+});
+
+describe("custom emoji addresses", () => {
+  it("are small while saving where the server makes small previews", async () => {
+    const { lib } = await load();
+    const url = "https://files.test";
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+    await lib.learnSmallPreviews(url, async () => ({ small_previews: true }));
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+    lib.setSaveData(true);
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1?size=small`);
+    lib.setSaveData(false);
+    expect(lib.customEmojiUrl(url, "E1")).toBe(`${url}/emojis/E1`);
+  });
+});
+
+describe("your own camera while saving", () => {
+  const h360 = {
+    resolution: { width: 640, height: 360 },
+    encoding: { maxBitrate: 500_000 },
+  };
+
+  it("is sent at 360p only while the mode is on", async () => {
+    const { lib } = await load();
+    expect(lib.cameraSendWhenSaving(false, h360)).toBeUndefined();
+    expect(lib.cameraSendWhenSaving(true, undefined)).toBeUndefined();
+    expect(lib.cameraSendWhenSaving(true, h360)).toEqual({
+      capture: { resolution: h360.resolution },
+      publish: { videoEncoding: h360.encoding },
+    });
+  });
+});
+
 describe("how an uploaded picture is shown", () => {
   const big = { size: 8_500_000, contentType: "image/jpeg" };
   const tiny = { size: 60_000, contentType: "image/jpeg" };
@@ -380,6 +424,37 @@ describe("avatars, icons and banners where small previews are made", () => {
       );
     }
     undo();
+  });
+
+  it("come small by their preview address too (role icons, invites, bans)", async () => {
+    class WithPreview {
+      constructor(readonly tag: string) {}
+      get previewUrl() {
+        return `https://files.test/${this.tag}/1`;
+      }
+      createFileURL() {
+        return this.previewUrl;
+      }
+    }
+    const { lib } = await load();
+    await lib.learnSmallPreviews("https://files.test", async () => ({
+      small_previews: true,
+    }));
+    const undo = lib.stillFileUrlsWhenSaving(WithPreview.prototype);
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1",
+    );
+    lib.setSaveData(true);
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1?size=small",
+    );
+    expect(new WithPreview("attachments").previewUrl).toBe(
+      "https://files.test/attachments/1",
+    );
+    undo();
+    expect(new WithPreview("icons").previewUrl).toBe(
+      "https://files.test/icons/1",
+    );
   });
 
   it("leave attachments to the message that shows them", async () => {

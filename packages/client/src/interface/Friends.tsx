@@ -11,11 +11,13 @@ import {
   createMemo,
   createSignal,
   on,
+  onCleanup,
+  onMount,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { User } from "@zrzur/sdk/solid";
-import { cva } from "styled-system/css";
+import { css, cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { UserContextMenu } from "@revolt/app";
@@ -38,12 +40,12 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { anyTextMatches, compareNames } from "@revolt/common/lib/arabicFold";
+import { SearchField as Search } from "./channels/text/SearchBox";
 import { HeaderIcon } from "./common/CommonHeader";
 import {
   ListCount as Count,
   ListDivider as Divider,
   ListPhoneFilters as PhoneFilters,
-  ListSearch as Search,
   ListSpacer as Spacer,
   ListTab as Tab,
   ListTabs as Tabs,
@@ -153,7 +155,8 @@ export function Friends() {
   const phone = () => layout() !== "desktop";
 
   const tabsEl = () => (
-    <Tabs role="tablist" aria-label={t`Friends filter`}>
+    // the four filters keep their words; the search gives way instead
+    <Tabs role="tablist" aria-label={t`Friends filter`} class={wholeTabs}>
       <For each={tabs}>
         {(tab) => (
           <Tab
@@ -172,21 +175,77 @@ export function Friends() {
     </Tabs>
   );
 
-  const searchEl = () => (
-    <Search>
+  // The header reads its own width: beside the server list and the
+  // conversations the page is narrow even on a wide screen. Narrow, the
+  // search is a button that opens the field in the header in place of the
+  // filters; the filters are never cut (owner, 2026-12-06).
+  const [width, setWidth] = createSignal(Infinity);
+  let base: HTMLDivElement | undefined;
+  onMount(() => {
+    if (!base || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    observer.observe(base);
+    onCleanup(() => observer.disconnect());
+  });
+  const narrow = () => width() < 720;
+  const [searchOpen, setSearchOpen] = createSignal(false);
+  // a search with words in it stays open
+  const showField = () => !narrow() || searchOpen() || !!query();
+  let searchInput: HTMLInputElement | undefined;
+  const openSearch = () => {
+    setSearchOpen(true);
+    requestAnimationFrame(() => searchInput?.focus());
+  };
+  const closeSearch = () => {
+    setQuery("");
+    setSearchOpen(false);
+  };
+
+  const searchEl = (header?: boolean) => (
+    <Search
+      style={
+        header && narrow()
+          ? { flex: "1 1 auto", width: "auto", "min-width": 0 }
+          : { "flex-shrink": 1, "min-width": "120px" }
+      }
+    >
       <Icon name="magnifying-glass" size={16} />
       <input
+        ref={(el) => {
+          if (header) searchInput = el;
+        }}
+        onBlur={() => {
+          if (!query()) setSearchOpen(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && header && narrow()) {
+            e.preventDefault();
+            closeSearch();
+          }
+        }}
         type="search"
         placeholder={t`Search`}
         aria-label={t`Search friends`}
         value={query()}
         onInput={(e) => setQuery(e.currentTarget.value)}
       />
+      <Show when={query()}>
+        <button
+          type="button"
+          aria-label={t`Clear search`}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => (header && narrow() ? closeSearch() : setQuery(""))}
+        >
+          <Icon name="x" size={14} />
+        </button>
+      </Show>
     </Search>
   );
 
   return (
-    <Base>
+    <Base ref={base}>
       <Header placement="primary">
         <HeaderIcon>
           <Icon name="users" size={22} />
@@ -196,15 +255,43 @@ export function Friends() {
         </Title>
         <Show when={!phone()} fallback={<Spacer />}>
           <Divider />
-          {tabsEl()}
-          <Spacer />
-          {searchEl()}
+          <Show
+            when={narrow() && showField()}
+            fallback={
+              <>
+                {tabsEl()}
+                <Spacer />
+                <Show
+                  when={showField()}
+                  fallback={
+                    <IconButton
+                      variant="toolbar"
+                      size="sm"
+                      aria-label={t`Search friends`}
+                      use:floating={{
+                        tooltip: { placement: "bottom", content: t`Search` },
+                      }}
+                      onPress={openSearch}
+                    >
+                      <Icon name="magnifying-glass" size={18} />
+                    </IconButton>
+                  }
+                >
+                  {searchEl(true)}
+                </Show>
+              </>
+            }
+          >
+            {searchEl(true)}
+          </Show>
         </Show>
         <Button size="sm" onPress={addFriend} aria-label={t`Add friend`}>
           <Icon name="user-plus" size={16} />
-          <WideOnly>
-            <Trans>Add friend</Trans>
-          </WideOnly>
+          <Show when={width() >= 900}>
+            <WideOnly>
+              <Trans>Add friend</Trans>
+            </WideOnly>
+          </Show>
         </Button>
       </Header>
       {/* phones: the filters and the search get their own rows under the title */}
@@ -480,7 +567,9 @@ function Person(props: {
               }}
               onPress={() => props.user.addFriend()}
             >
-              <Icon name="check" size={18} />
+              <span data-tone="accept">
+                <Icon name="check" size={18} />
+              </span>
             </IconButton>
             <IconButton
               variant="toolbar"
@@ -491,7 +580,9 @@ function Person(props: {
               }}
               onPress={() => props.user.removeFriend()}
             >
-              <Icon name="x" size={18} />
+              <span data-tone="decline">
+                <Icon name="x" size={18} />
+              </span>
             </IconButton>
           </Match>
           <Match when={props.kind === "outgoing"}>
@@ -504,7 +595,9 @@ function Person(props: {
               }}
               onPress={() => props.user.removeFriend()}
             >
-              <Icon name="x" size={18} />
+              <span data-tone="decline">
+                <Icon name="x" size={18} />
+              </span>
             </IconButton>
           </Match>
           <Match when={props.kind === "blocked"}>
@@ -534,6 +627,9 @@ function Person(props: {
   );
 }
 
+/** the four filters keep their words; the search gives way instead */
+const wholeTabs = css({ flexShrink: 0 });
+
 const Base = styled("div", {
   base: {
     width: "100%",
@@ -547,6 +643,8 @@ const Base = styled("div", {
 
 /** the button keeps its icon on a phone; the words return on wider screens */
 const WideOnly = styled("span", {
+  // beside a narrow window's filters and the search the words cut the
+  // filters off; the icon (and its label) stay
   base: { "@media (max-width: 599px)": { display: "none" } },
 });
 
@@ -714,6 +812,14 @@ const Actions = styled("div", {
     "& button:hover": {
       background: "var(--z-btn-surface-hover) !important",
       "--z-icon-color": "var(--z-accent)",
+    },
+    // accept and decline say what they do before the click
+    "& [data-tone]": { display: "contents" },
+    "& button:hover [data-tone=accept]": {
+      "--z-icon-color": "var(--z-status-success)",
+    },
+    "& button:hover [data-tone=decline]": {
+      "--z-icon-color": "var(--z-danger)",
     },
     "& button:active": { boxShadow: "var(--z-btn-pressed)" },
     // phones: bare icons, no ring round them (design pack, 2026-11-17);

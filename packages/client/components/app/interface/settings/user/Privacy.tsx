@@ -274,7 +274,7 @@ export function PrivacySettings() {
 
       <SettingsSection title={<Trans>Who can see you</Trans>}>
         <SettingsRow
-          icon={<Icon name="identification-card" size={20} />}
+          icon={<Icon name="user-circle" size={20} />}
           title={<Trans>Profile</Trans>}
           description={
             locked() ? (
@@ -339,7 +339,7 @@ export function PrivacySettings() {
           />
         </Show>
         <SettingsRow
-          icon={<Icon name="circle" size={20} />}
+          icon={<Icon name="radio-button" size={20} />}
           title={<Trans>Online status</Trans>}
           description={
             locked() ? (

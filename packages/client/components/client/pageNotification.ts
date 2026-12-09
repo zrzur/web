@@ -16,6 +16,7 @@ export type NotificationHost = {
       options?: NotificationOptions,
     ): {
       addEventListener(name: "click", listener: () => void): void;
+      close?(): void;
     };
   };
   serviceWorker?: {
@@ -25,6 +26,9 @@ export type NotificationHost = {
             title: string,
             options?: NotificationOptions,
           ): Promise<void>;
+          getNotifications?(filter?: {
+            tag?: string;
+          }): Promise<ReadonlyArray<{ close(): void }>>;
         }
       | undefined
     >;
@@ -66,6 +70,7 @@ export async function showPageNotification(
     try {
       const notification = new host.Notification(input.title, input.options);
       notification.addEventListener("click", input.onClick);
+      remember(input.options.tag, notification);
       return "page";
     } catch {
       // refused in the page: the service worker may still show it
@@ -83,6 +88,55 @@ export async function showPageNotification(
   } catch {
     return "none";
   }
+}
+
+/** Notifications built in this page, by tag (the conversation's id) */
+const shown = new Map<string, { close?(): void }[]>();
+
+function remember(tag: string | undefined, notification: { close?(): void }) {
+  if (!tag) return;
+  const list = shown.get(tag) ?? [];
+  list.push(notification);
+  // a busy conversation keeps only its newest few
+  shown.set(tag, list.slice(-20));
+}
+
+/**
+ * The conversation was read, here or on another device: its notifications
+ * leave the screen and the system's notification centre (owner,
+ * 2026-12-06: read on the Mac, the notification stayed on Windows). Covers
+ * the ones this page built (the desktop app removes them from Windows'
+ * notification centre) and the service worker's (web push on phones).
+ *
+ * @returns How many were closed
+ */
+export async function closeNotificationsFor(
+  host: NotificationHost,
+  tag: string,
+): Promise<number> {
+  let closed = 0;
+  for (const notification of shown.get(tag) ?? []) {
+    try {
+      notification.close?.();
+      closed++;
+    } catch {
+      // already gone
+    }
+  }
+  shown.delete(tag);
+
+  try {
+    const registration = await host.serviceWorker?.getRegistration(host.scope);
+    for (const notification of (await registration?.getNotifications?.({
+      tag,
+    })) ?? []) {
+      notification.close();
+      closed++;
+    }
+  } catch {
+    // no worker, or it refused: nothing more to close
+  }
+  return closed;
 }
 
 /**

@@ -15,6 +15,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { API, Server } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
+import { channelLabel } from "../channels/channelLabel";
 
 import { useClient } from "@revolt/client";
 import { TranslatedError } from "@revolt/i18n/errors";
@@ -118,8 +119,13 @@ export default function InsightsPage(props: { server: Server }) {
     ];
   });
 
-  const channelName = (id: string) =>
-    client().channels.get(id)?.name ?? t`Unknown channel`;
+  // "#name" for a text channel, the bare name for a voice room
+  const channelName = (id: string) => {
+    const channel = client().channels.get(id);
+    return channel
+      ? channelLabel(channel.name, channel.isVoice)
+      : t`Unknown channel`;
+  };
 
   // the first time numbers show, for the e2e timing (Performance API)
   let marked = false;
@@ -290,8 +296,12 @@ export default function InsightsPage(props: { server: Server }) {
                         <li data-channel={row.channel}>
                           <Line>
                             <span>
-                              {number().format(index() + 1)}. #
-                              {channelName(row.channel)}
+                              {number().format(index() + 1)}.{" "}
+                              {/* isolated in the page's direction: an
+                                  Arabic name keeps its # in front */}
+                              <span style={{ "unicode-bidi": "isolate" }}>
+                                {channelName(row.channel)}
+                              </span>
                             </span>
                             <strong>{maybe(row.messages)}</strong>
                           </Line>

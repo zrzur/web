@@ -14,8 +14,12 @@ import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { translatedError } from "@revolt/i18n/errors";
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
+  type Tone,
   ActionButton,
   Buttons,
   Filters,
@@ -23,7 +27,6 @@ import {
   Muted,
   Status,
   Tabs,
-  type Tone,
   can,
   num,
   useActions,
@@ -38,29 +41,26 @@ import {
   Box,
   Columns,
   CopyId,
-  clockTime,
-  dayName,
   Facts,
   Page,
   Table,
   TableBox,
+  clockTime,
+  dayName,
   waited,
 } from "./page";
 import { Field } from "./parts";
-import { MessageFiles, MessageText, useFilePick } from "./ticketFiles";
 import {
   type SavedReply,
-  TICKET_CATEGORIES,
-  TICKET_PRIORITIES,
   type Ticket,
   type TicketEvent,
   type TicketMessage,
   type TicketPriority,
   type TicketStatus,
+  TICKET_CATEGORIES,
+  TICKET_PRIORITIES,
 } from "./staffApi";
-import { translatedError } from "@revolt/i18n/errors";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
+import { MessageFiles, MessageText, useFilePick } from "./ticketFiles";
 
 type TicketTab =
   | "waiting"
@@ -91,7 +91,13 @@ export function usePriorityName() {
 }
 
 const priorityTone = (p: TicketPriority | undefined): Tone =>
-  p === "Urgent" ? "bad" : p === "High" ? "warn" : p === "Low" ? "neutral" : "info";
+  p === "Urgent"
+    ? "bad"
+    : p === "High"
+      ? "warn"
+      : p === "Low"
+        ? "neutral"
+        : "info";
 
 /**
  * Tickets: the support desk. The queue is a table; a ticket opens as its
@@ -119,8 +125,10 @@ function TicketQueue(props: SectionProps) {
   const L = useLabels();
   const priorityName = usePriorityName();
 
-  const [counts, reloadCounts] = useLoad(props, () => true, () =>
-    staff.ticketCounts().catch(() => undefined),
+  const [counts, reloadCounts] = useLoad(
+    props,
+    () => true,
+    () => staff.ticketCounts().catch(() => undefined),
   );
 
   const filter = () => ({
@@ -161,7 +169,10 @@ function TicketQueue(props: SectionProps) {
     if (!last) return;
     const next = await staff.tickets(query(filter(), last.updated_at));
     setMore(next.length >= 50);
-    setExtra([...extra(), ...next.filter((r) => filter().tab !== "waiting" || r.waiting)]);
+    setExtra([
+      ...extra(),
+      ...next.filter((r) => filter().tab !== "waiting" || r.waiting),
+    ]);
   }
 
   // new tickets show without reloading the page
@@ -181,11 +192,23 @@ function TicketQueue(props: SectionProps) {
           value={tab()}
           onChange={(value) => setTab(() => value)}
           tabs={[
-            { id: "waiting", label: t`Waiting for an answer`, count: c()?.waiting },
+            {
+              id: "waiting",
+              label: t`Waiting for an answer`,
+              count: c()?.waiting,
+            },
             { id: "mine", label: t`Mine`, count: c()?.mine },
-            { id: "unassigned", label: t`Nobody on it`, count: c()?.unassigned },
+            {
+              id: "unassigned",
+              label: t`Nobody on it`,
+              count: c()?.unassigned,
+            },
             { id: "Open", label: t`Open`, count: c()?.open },
-            { id: "Answered", label: t`Waiting for the person`, count: c()?.answered },
+            {
+              id: "Answered",
+              label: t`Waiting for the person`,
+              count: c()?.answered,
+            },
             { id: "Closed", label: t`Closed`, count: c()?.closed },
             { id: "all", label: t`All` },
           ]}
@@ -316,7 +339,10 @@ function TicketQueue(props: SectionProps) {
                           </Show>
                         </td>
                         <td>
-                          <Show when={row.waiting} fallback={<span class="sub">—</span>}>
+                          <Show
+                            when={row.waiting}
+                            fallback={<span class="sub">—</span>}
+                          >
                             <Status tone="warn">
                               {waited(row.waiting_since ?? row.updated_at)}
                             </Status>
@@ -417,7 +443,8 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
         // behind when the change is cancelled.
         const ids: string[] = [];
         for (const file of files) {
-          if (!props.upload) throw translatedError(t`Files cannot be sent here.`);
+          if (!props.upload)
+            throw translatedError(t`Files cannot be sent here.`);
           ids.push(await props.upload("attachments", file));
         }
         return staff.replyTicket(item.id, text, note, close && !note, ids);
@@ -432,7 +459,13 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
 
   function change(
     item: Ticket,
-    action: "assign" | "unassign" | "close" | "reopen" | "priority" | "category",
+    action:
+      | "assign"
+      | "unassign"
+      | "close"
+      | "reopen"
+      | "priority"
+      | "category",
     to?: string,
     label?: string,
   ) {
@@ -460,7 +493,8 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
     if (!item) return [];
     const all: Line[] = [
       ...(item.messages ?? []).map(
-        (message) => ({ kind: "message", at: message.created_at, message }) as Line,
+        (message) =>
+          ({ kind: "message", at: message.created_at, message }) as Line,
       ),
       ...(item.events ?? []).map(
         (event) => ({ kind: "event", at: event.at, event }) as Line,
@@ -485,7 +519,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
     const count = lines().length;
     if (scroller && count !== seen) {
       seen = count;
-      queueMicrotask(() => scroller && (scroller.scrollTop = scroller.scrollHeight));
+      queueMicrotask(
+        () => scroller && (scroller.scrollTop = scroller.scrollHeight),
+      );
     }
   };
 
@@ -510,7 +546,10 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
   return (
     // not keyed: the 15 s refresh must not rebuild the page (typing, an
     // open confirm step and the scroll position stay as they are)
-    <Show when={ticket.latest} fallback={<Loaded data={ticket}>{() => <></>}</Loaded>}>
+    <Show
+      when={ticket.latest}
+      fallback={<Loaded data={ticket}>{() => <></>}</Loaded>}
+    >
       {(item) => (
         <Page
           testid="admin-ticket"
@@ -519,7 +558,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
           subtitle={
             <>
               <CopyId id={item().id} />
-              <Status tone={toneOf(item().status)}>{L.ticketStatus(item().status)}</Status>
+              <Status tone={toneOf(item().status)}>
+                {L.ticketStatus(item().status)}
+              </Status>
               <Status tone={priorityTone(item().priority)}>
                 {priorityName(item().priority)}
               </Status>
@@ -589,16 +630,20 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         <Switch>
                           <Match when={line.kind === "day"}>
                             <div class="day">
-                              <span>
-                                {dayName(line.at)}
-                              </span>
+                              <span>{dayName(line.at)}</span>
                             </div>
                           </Match>
                           <Match when={line.kind === "event" && line}>
                             {(l) => (
-                              <div class="event" data-testid="admin-ticket-event">
+                              <div
+                                class="event"
+                                data-testid="admin-ticket-event"
+                              >
                                 <span>
-                                  {eventText((l() as Extract<Line, { kind: "event" }>).event)}
+                                  {eventText(
+                                    (l() as Extract<Line, { kind: "event" }>)
+                                      .event,
+                                  )}
                                 </span>
                                 <time title={when(l().at)}>
                                   {clockTime(l().at)}
@@ -608,7 +653,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                           </Match>
                           <Match when={line.kind === "message" && line}>
                             {(l) => {
-                              const m = (l() as Extract<Line, { kind: "message" }>).message;
+                              const m = (
+                                l() as Extract<Line, { kind: "message" }>
+                              ).message;
                               return (
                                 <div
                                   class="bubble"
@@ -627,7 +674,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                                     </Show>
                                     <Show when={m.internal}>
                                       <small class="tag note">
-                                        <Trans>Staff note: the person does not see it</Trans>
+                                        <Trans>
+                                          Staff note: the person does not see it
+                                        </Trans>
                                       </small>
                                     </Show>
                                     <time title={when(m.created_at)}>
@@ -637,7 +686,10 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                                   <Show when={m.body}>
                                     <MessageText text={m.body} />
                                   </Show>
-                                  <MessageFiles {...props} attachments={m.attachments ?? []} />
+                                  <MessageFiles
+                                    {...props}
+                                    attachments={m.attachments ?? []}
+                                  />
                                 </div>
                               );
                             }}
@@ -651,7 +703,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                   when={manage()}
                   fallback={
                     <Muted>
-                      <Trans>Your rank may read tickets but not answer them.</Trans>
+                      <Trans>
+                        Your rank may read tickets but not answer them.
+                      </Trans>
                     </Muted>
                   }
                 >
@@ -741,7 +795,11 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                         </Show>
                         <ActionButton
                           primary
-                          testid={internal() ? "admin-ticket-note" : "admin-ticket-answer"}
+                          testid={
+                            internal()
+                              ? "admin-ticket-note"
+                              : "admin-ticket-answer"
+                          }
                           disabled={!canSend()}
                           onClick={() => send(item(), false)}
                         >
@@ -762,13 +820,23 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                 <Show
                   when={person.latest}
                   fallback={
-                    <Facts rows={[[t`Account`, <bdi>{who(item().user, item().user_id)}</bdi>]]} />
+                    <Facts
+                      rows={[
+                        [
+                          t`Account`,
+                          <bdi>{who(item().user, item().user_id)}</bdi>,
+                        ],
+                      ]}
+                    />
                   }
                 >
                   {(u) => (
                     <>
                       <PersonHead>
-                        <Avatar name={u().display_name ?? u().username} size={44} />
+                        <Avatar
+                          name={u().display_name ?? u().username}
+                          size={44}
+                        />
                         <div>
                           <strong>
                             <bdi>{u().display_name ?? u().username}</bdi>
@@ -799,12 +867,18 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       />
                       <Buttons>
                         <Show when={can(props, "platform.users.read")}>
-                          <ActionButton onClick={() => props.go?.(`users/${u().id}`)}>
+                          <ActionButton
+                            onClick={() => props.go?.(`users/${u().id}`)}
+                          >
                             <Trans>Open their page</Trans>
                           </ActionButton>
                         </Show>
                         {/* lost two-step sign-in, a new email, signed-in devices */}
-                        <Show when={props.owner || can(props, "platform.users.recover")}>
+                        <Show
+                          when={
+                            props.owner || can(props, "platform.users.recover")
+                          }
+                        >
                           <ActionButton
                             testid="admin-ticket-account-help"
                             onClick={() => props.go?.(`users/${u().id}/help`)}
@@ -824,8 +898,14 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                     [t`Handled by`, item().assignee ?? t`Nobody yet`],
                     [t`Opened`, when(item().created_at)],
                     [t`Last change`, when(item().updated_at)],
-                    [t`Closed`, item().closed_at ? when(item().closed_at) : null],
-                    [t`About`, item().related ? <CopyId id={item().related!} /> : null],
+                    [
+                      t`Closed`,
+                      item().closed_at ? when(item().closed_at) : null,
+                    ],
+                    [
+                      t`About`,
+                      item().related ? <CopyId id={item().related!} /> : null,
+                    ],
                   ]}
                 />
                 <Show when={manage()}>
@@ -843,7 +923,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       }}
                     >
                       <For each={TICKET_PRIORITIES}>
-                        {(p) => <MenuItem value={p}>{priorityName(p)}</MenuItem>}
+                        {(p) => (
+                          <MenuItem value={p}>{priorityName(p)}</MenuItem>
+                        )}
                       </For>
                     </FloatingSelect>
                   </Field>
@@ -857,11 +939,18 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
                       onChange={(e) => {
                         const next = e.currentTarget.value;
                         e.currentTarget.value = item().category;
-                        change(item(), "category", next, L.ticketCategory(next));
+                        change(
+                          item(),
+                          "category",
+                          next,
+                          L.ticketCategory(next),
+                        );
                       }}
                     >
                       <For each={TICKET_CATEGORIES}>
-                        {(k) => <MenuItem value={k}>{L.ticketCategory(k)}</MenuItem>}
+                        {(k) => (
+                          <MenuItem value={k}>{L.ticketCategory(k)}</MenuItem>
+                        )}
                       </For>
                     </FloatingSelect>
                   </Field>
@@ -870,7 +959,9 @@ function TicketPage(props: SectionProps & { ticketId: string }) {
               <Show when={(theirs.latest?.length ?? 0) > 1}>
                 <Box title={t`Their other tickets`}>
                   <OtherTickets>
-                    <For each={theirs.latest?.filter((x) => x.id !== item().id)}>
+                    <For
+                      each={theirs.latest?.filter((x) => x.id !== item().id)}
+                    >
                       {(other) => (
                         <li>
                           <button
@@ -907,7 +998,11 @@ function SavedReplies(props: SectionProps) {
   const staff = useStaff(props);
   const actions = useActions(props);
   const manage = () => can(props, "platform.support.manage");
-  const [list, reload] = useLoad(props, () => true, () => staff.savedReplies());
+  const [list, reload] = useLoad(
+    props,
+    () => true,
+    () => staff.savedReplies(),
+  );
 
   const [editing, setEditing] = createSignal<SavedReply | "new">();
   const [title, setTitle] = createSignal("");
@@ -968,7 +1063,11 @@ function SavedReplies(props: SectionProps) {
     >
       <actions.Done />
       <Show when={editing()}>
-        <Box title={editing() === "new" ? t`New saved reply` : t`Change the saved reply`}>
+        <Box
+          title={
+            editing() === "new" ? t`New saved reply` : t`Change the saved reply`
+          }
+        >
           <Field>
             <span>
               <Trans>Title (only the team sees it)</Trans>
@@ -1134,8 +1233,18 @@ const Chat = styled("section", {
       color: "var(--z-fg-muted)",
       fontSize: "12px",
       fontWeight: 600,
-      _before: { content: '""', flex: 1, height: "1px", background: "var(--z-border-subtle)" },
-      _after: { content: '""', flex: 1, height: "1px", background: "var(--z-border-subtle)" },
+      _before: {
+        content: '""',
+        flex: 1,
+        height: "1px",
+        background: "var(--z-border-subtle)",
+      },
+      _after: {
+        content: '""',
+        flex: 1,
+        height: "1px",
+        background: "var(--z-border-subtle)",
+      },
     },
     "& .event": {
       alignSelf: "center",
@@ -1173,13 +1282,17 @@ const Chat = styled("section", {
         fontWeight: 600,
       },
       "& .tag.note": {
-        background: "color-mix(in srgb, #F59E0B 20%, transparent)",
+        background:
+          "color-mix(in srgb, var(--z-status-warning) 20%, transparent)",
         color: "#FCD34D",
       },
       "& p": {
         margin: 0,
         whiteSpace: "pre-wrap",
         unicodeBidi: "plaintext",
+        // a value in another script stays on the page's side
+        textAlign: "left",
+        "&:dir(rtl)": { textAlign: "right" },
         overflowWrap: "anywhere",
         lineHeight: 1.55,
         color: "var(--z-fg-primary)",
@@ -1189,17 +1302,22 @@ const Chat = styled("section", {
       alignSelf: "flex-end",
       borderStartStartRadius: "14px",
       borderStartEndRadius: "4px",
-      background: "color-mix(in srgb, #3B82F6 24%, var(--z-card-bg))",
+      background: "color-mix(in srgb, #3B82F6 24%, var(--z-box-solid))",
       border: "1px solid color-mix(in srgb, #3B82F6 35%, transparent)",
     },
     "& .bubble[data-internal]": {
       alignSelf: "stretch",
       maxWidth: "none",
       borderRadius: "10px",
-      background: "color-mix(in srgb, #F59E0B 10%, var(--z-card-bg))",
-      border: "1px dashed color-mix(in srgb, #F59E0B 60%, transparent)",
+      background:
+        "color-mix(in srgb, var(--z-status-warning) 10%, var(--z-box-solid))",
+      border:
+        "1px dashed color-mix(in srgb, var(--z-status-warning) 60%, transparent)",
     },
-    "& > p": { padding: "12px 20px", borderTop: "1px solid var(--z-border-subtle)" },
+    "& > p": {
+      padding: "12px 20px",
+      borderTop: "1px solid var(--z-border-subtle)",
+    },
   },
 });
 
@@ -1212,7 +1330,8 @@ const Composer = styled("div", {
     gap: "8px",
     background: "var(--z-card-bg)",
     "&[data-note]": {
-      background: "color-mix(in srgb, #F59E0B 7%, var(--z-card-bg))",
+      background:
+        "color-mix(in srgb, var(--z-status-warning) 7%, var(--z-box-solid))",
     },
     "& .modes": {
       display: "flex",
@@ -1319,6 +1438,9 @@ const ReplyText = styled("p", {
   base: {
     whiteSpace: "pre-wrap",
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     overflowWrap: "anywhere",
     color: "var(--z-fg-secondary)",
   },

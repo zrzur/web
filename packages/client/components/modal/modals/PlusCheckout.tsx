@@ -21,6 +21,7 @@ import { Modals } from "../types";
 import { useStartPurchase } from "./billingCheckout";
 import { useBillingError } from "./billingErrors";
 import { PaymentMethodPicker, usePaymentMethod } from "./PaymentMethodPicker";
+import { VatNote } from "./VatNote";
 
 /**
  * Confirm starting Zrzur Plus
@@ -86,7 +87,7 @@ export function PlusCheckoutModal(
       error={error()}
       isDisabled={pending()}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: checkoutAvailable() ? (
             plans()?.provider && plans()?.provider !== "test" ? (
@@ -98,7 +99,8 @@ export function PlusCheckoutModal(
             <Trans>Not open yet</Trans>
           ),
           isLoading: pending(),
-          isDisabled: !checkoutAvailable(),
+          // the start-now box first, as in the gift window
+          isDisabled: !checkoutAvailable() || !pay.consent(),
           onClick: () => {
             void confirm();
             return false;
@@ -124,7 +126,7 @@ export function PlusCheckoutModal(
             <Radio2.Option value="year">
               <strong>
                 {t`${yearPrice()} a year`}
-                <Saving>−{plusYear()!.saving}%</Saving>
+                <Saving>âˆ’{plusYear()!.saving}%</Saving>
               </strong>
               <small>
                 <Trans>Paid once for a year, nothing renews</Trans>
@@ -142,7 +144,10 @@ export function PlusCheckoutModal(
                 <span>
                   <Trans>Zrzur Feather, monthly</Trans>
                 </span>
-                <bdi>{t`${price()}/month`}</bdi>
+                <PriceCell>
+                  <bdi>{t`${price()}/month`}</bdi>
+                  <VatNote />
+                </PriceCell>
               </Line>
               <Line data-muted>
                 <span>
@@ -157,7 +162,10 @@ export function PlusCheckoutModal(
             <span>
               <Trans>Zrzur Plus, one year</Trans>
             </span>
-            <bdi>{yearPrice()}</bdi>
+            <PriceCell>
+              <bdi>{yearPrice()}</bdi>
+              <VatNote />
+            </PriceCell>
           </Line>
           <Line data-muted>
             <span>
@@ -227,6 +235,16 @@ export const Summary = styled("div", {
     background: "var(--z-box-bg)",
     fontSize: "14px",
     border: "var(--z-box-border)",
+  },
+});
+
+/** a price with its "incl. VAT" under it, at the line's end */
+export const PriceCell = styled("span", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    textAlign: "end",
   },
 });
 

@@ -108,7 +108,8 @@ export function LobbyAppearanceEditor(props: {
         label: t`New members shown`,
         min: 1,
         max: 24,
-        fallback: 12,
+        // the lobby's own default (Lobby.tsx): two rows of three
+        fallback: 6,
         format: (n: number) => String(n),
       },
     ] as const;
@@ -445,7 +446,7 @@ const ThemeSwatch = styled("span", {
     boxShadow: "inset 0 0 0 1px color-mix(in srgb, white 10%, transparent)",
     "&[data-app]": {
       background:
-        "linear-gradient(135deg, var(--z-bg-rail, #0D0E16), var(--z-bg-chat, #1D1F2D) 60%, var(--z-accent, #E0195F))",
+        "linear-gradient(135deg, var(--z-bg-rail, #0A0B12), var(--z-bg-chat, #11121C) 60%, var(--z-accent, #E0195F))",
     },
   },
 });

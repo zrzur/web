@@ -14,8 +14,10 @@ const inlineCodeStyles: SystemStyleObject = {
   padding: "1px 4px",
   borderRadius: "var(--borderRadius-md)",
 
-  color: "#c9d1d9",
-  background: "#0d1117",
+  // a quiet tint of the text colour, so it sits right on light themes too
+  // (a fixed near-black pill stood out on every light theme)
+  color: "var(--z-fg-primary)",
+  background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
 };
 
 export const paragraph = styled(

@@ -30,7 +30,7 @@ export function RemoveLinkPreviewsModal(
       title={<Trans>Remove link previews?</Trans>}
       size="sm"
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: <Trans>Remove previews</Trans>,
           variant: "destructive",

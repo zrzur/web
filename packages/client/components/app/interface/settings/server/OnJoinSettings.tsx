@@ -11,9 +11,9 @@ import {
   Button,
   FloatingSelect,
   MenuItem,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
-  Text,
   TextField,
   Toggle,
 } from "@revolt/ui";
@@ -153,11 +153,11 @@ export function OnJoinSettings(props: { server: Server }) {
           <Show
             when={roles().length}
             fallback={
-              <Text class="label" size="small">
+              <SettingsNote>
                 <Trans>
                   This server has no roles yet. Make one in Roles first.
                 </Trans>
-              </Text>
+              </SettingsNote>
             }
           >
             <Chips role="group" aria-label={t`Roles for everyone who joins`}>
@@ -219,11 +219,11 @@ export function OnJoinSettings(props: { server: Server }) {
             </Warning>
           </Show>
           <Show when={!canRoles()}>
-            <Text class="label" size="small">
+            <SettingsNote>
               <Trans>
                 Choosing these roles needs the Manage Roles permission.
               </Trans>
-            </Text>
+            </SettingsNote>
           </Show>
         </Inside>
       </SettingsSection>
@@ -367,9 +367,9 @@ export function OnJoinSettings(props: { server: Server }) {
               </Preview>
             </Show>
             <Show when={problem() === "channel"}>
-              <Text class="label" size="small">
+              <SettingsNote>
                 <Trans>Choose a channel for the message.</Trans>
-              </Text>
+              </SettingsNote>
             </Show>
           </Inside>
         </Show>

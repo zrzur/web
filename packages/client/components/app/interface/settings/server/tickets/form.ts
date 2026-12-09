@@ -3,6 +3,8 @@
  * (`validate_modal` in components.rs): kept apart from the builder so they
  * can be tested on their own.
  */
+import type { IconName } from "@revolt/ui/icons/Icon";
+
 import type { TicketForm } from "./api";
 import type { Component, ComponentBlock } from "./design";
 
@@ -22,7 +24,14 @@ export const maxOptions = (c: Component) =>
 export const minOptions = (c: Component) => (c.type === "RadioGroup" ? 2 : 1);
 
 export type Field = Extract<ComponentBlock, { type: "Field" }>;
-export type Input = Exclude<Component, { type: "Button" | "FileUpload" }>;
+export type Input = Exclude<Component, { type: "Button" }>;
+/** A file question: pictures, videos, sound or named file types */
+export type FileInput = Extract<Component, { type: "FileUpload" }>;
+
+/** The most files one file question takes (the server's limit) */
+export const MAX_FILES = 10;
+/** The kinds of file a file question can ask for, as the server names them */
+export const FILE_KINDS = ["image", "video", "audio", ".pdf"] as const;
 export type Option = {
   label: string;
   value: string;
@@ -40,7 +49,22 @@ export type FieldKind =
   | "Checkbox"
   | "UserSelect"
   | "RoleSelect"
-  | "ChannelSelect";
+  | "ChannelSelect"
+  | "FileUpload";
+
+/** The icon of each kind of field, the same wherever a field is shown */
+export const KIND_ICONS: Record<FieldKind, IconName> = {
+  Short: "text-t",
+  Paragraph: "chat-centered-text",
+  StringSelect: "list-bullets",
+  RadioGroup: "radio-button",
+  CheckboxGroup: "list-checks",
+  Checkbox: "check-square",
+  UserSelect: "user",
+  RoleSelect: "shield",
+  ChannelSelect: "hash",
+  FileUpload: "image",
+};
 
 export function kindOf(component: Component): FieldKind {
   if (component.type === "TextInput")
@@ -106,6 +130,15 @@ export function fieldOf(
       } as Input;
     case "Checkbox":
       return { type: "Checkbox", custom_id } as Input;
+    case "FileUpload":
+      return {
+        type: "FileUpload",
+        custom_id,
+        required: true,
+        min_values: 1,
+        max_values: 1,
+        file_types: ["image"],
+      } as Input;
     default:
       return { type: kind, custom_id, min_values: 1, max_values: 1 } as Input;
   }
@@ -117,6 +150,7 @@ export function isRequired(c: Component): boolean {
     case "TextInput":
     case "RadioGroup":
     case "CheckboxGroup":
+    case "FileUpload":
       return c.required ?? true;
     case "Checkbox":
       return false;
@@ -133,6 +167,12 @@ export function withRequired(c: Input, required: boolean): Input {
       return { ...c, required } as Input;
     case "Checkbox":
       return c;
+    case "FileUpload":
+      return {
+        ...c,
+        required,
+        min_values: required ? Math.max(1, c.min_values ?? 1) : 0,
+      } as Input;
     default:
       return {
         ...c,
@@ -186,6 +226,16 @@ function inRange(c: Component): boolean {
     const max = n(r.max_length) ?? 4000;
     const min = n(r.min_length) ?? 0;
     return max >= 1 && max <= 4000 && min <= max;
+  }
+  if (c.type === "FileUpload") {
+    const max = c.max_values ?? 1;
+    const min = c.min_values ?? (c.required === false ? 0 : 1);
+    return (
+      max >= 1 &&
+      max <= MAX_FILES &&
+      min <= max &&
+      !(c.required !== false && min === 0)
+    );
   }
   if (c.type === "CheckboxGroup") {
     const offered = options(c).length;

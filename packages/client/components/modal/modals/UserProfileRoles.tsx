@@ -12,6 +12,8 @@ import {
 } from "@revolt/ui/components/features/profiles/roleAccess";
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { textMatches } from "@revolt/common/lib/arabicFold";
+
 import { Modals } from "../types";
 
 /**
@@ -37,10 +39,8 @@ export function UserProfileRolesModal(
     const all = editMode()
       ? (props.member.server?.orderedRoles ?? [])
       : props.member.orderedRoles.toReversed();
-    const q = query().trim().toLocaleLowerCase();
-    return q
-      ? all.filter((role) => role.name.toLocaleLowerCase().includes(q))
-      : all;
+    const q = query().trim();
+    return q ? all.filter((role) => textMatches(role.name, q)) : all;
   });
 
   const has = (id: string) => props.member.roles.includes(id);

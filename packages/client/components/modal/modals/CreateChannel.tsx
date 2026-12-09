@@ -12,7 +12,6 @@ import {
   Form2,
   Radio2,
   SettingsRow,
-  SettingsSection,
   Toggle,
 } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -200,7 +199,7 @@ export function CreateChannelModal(
             placeholder={t`What this channel is for`}
           />
           {/* one boxed row, on the same edges as the fields above it */}
-          <SettingsSection>
+          <PrivateWell>
             <SettingsRow
               icon={<Icon name="lock-simple" size={20} />}
               title={<Trans>Private channel</Trans>}
@@ -217,7 +216,7 @@ export function CreateChannelModal(
                 />
               )}
             />
-          </SettingsSection>
+          </PrivateWell>
         </Column>
       </form>
     </Dialog>
@@ -256,17 +255,18 @@ const TypePicker = styled("fieldset", {
       height: "48px",
       paddingInline: "14px",
       gap: "10px",
-      borderRadius: "var(--z-radius, 10px)",
-      border:
-        "1px solid color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
-      // flat: the border separates the options, the chosen one is raised
-      background: "var(--z-bg-input)",
+      borderRadius: "var(--z-shape-inner, 12px)",
+      // the field colours, as every choice card in the app (owner,
+      // 2026-12-08: the options, the field and the private row each had
+      // their own colour)
+      border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+      background: "var(--z-field-bg, var(--z-bg-input))",
       color: "var(--z-fg-secondary)",
       "--z-icon-color": "var(--z-icon-muted)",
       transition:
         "border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease",
       _hover: {
-        borderColor: "color-mix(in srgb, var(--z-fg-primary) 20%, transparent)",
+        borderColor: "var(--z-field-border-hover, var(--z-border-strong))",
         color: "var(--z-fg-primary)",
       },
       _motionReduce: { transition: "none" },
@@ -301,8 +301,9 @@ const TypePicker = styled("fieldset", {
       // the choice is the raised neutral step with the accent border and a
       // check; the fill stays neutral (pink is for actions, not for choices)
       borderColor: "var(--z-accent)",
-      background: "var(--z-tab-active-bg, var(--z-bg-raised))",
-      "--z-icon-color": "var(--z-fg-primary)",
+      background:
+        "color-mix(in srgb, var(--z-accent) 6%, var(--z-field-bg, var(--z-bg-input)))",
+      "--z-icon-color": "var(--z-accent-text, var(--z-accent))",
     },
     "& label:has(input:disabled)": { opacity: 0.5, cursor: "not-allowed" },
   },
@@ -314,5 +315,15 @@ const TypeHint = styled("p", {
     fontSize: "13px",
     lineHeight: "18px",
     color: "var(--z-fg-muted)",
+  },
+});
+
+/** The private switch on the field colours, like the fields above it */
+const PrivateWell = styled("div", {
+  base: {
+    borderRadius: "var(--z-shape-inner, 12px)",
+    border: "1px solid var(--z-field-border, var(--z-border-subtle))",
+    background: "var(--z-field-bg, var(--z-bg-input))",
+    "& > *": { background: "transparent !important" },
   },
 });

@@ -29,8 +29,9 @@ export function RemoveMemberModal(
       onClose={props.onClose}
       title={<Trans>Remove member</Trans>}
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
+          icon: "user-minus",
           text: <Trans>Remove</Trans>,
           variant: "destructive",
           onClick: () => removeMember.mutateAsync(props.user.id),

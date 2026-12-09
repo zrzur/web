@@ -6,6 +6,7 @@ import { useClient } from "@revolt/client";
 import { ignoredUsers, unignoreUser } from "@revolt/client/ignored";
 import { useModals } from "@revolt/modal";
 import { Avatar, Button, SettingsRow, SettingsSection } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
  * The people you ignore (client/ignored.ts), each with Stop ignoring. They
@@ -40,6 +41,7 @@ export function IgnoredUsers() {
         when={ignoredUsers().length}
         fallback={
           <SettingsRow
+            icon={<Icon name="eye-slash" size={20} />}
             title={<Trans>You are not ignoring anyone.</Trans>}
             data-testid="ignored-empty"
           />

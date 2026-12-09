@@ -1,0 +1,124 @@
+{
+  "{0, plural, one {# map} other {# maps}}. The side listed first in each match bans first, then the sides take turns.": [
+    "{0, plural, one {# carte} other {# cartes}}. Le camp cité en premier dans chaque match bannit en premier, puis chacun son tour.",
+    "{0, plural, one {# mapa} other {# mapas}}. El lado que aparece primero en cada partida veta primero y luego se turnan.",
+    "{0, plural, one {# карта} few {# карты} many {# карт} other {# карты}}. Первой банит сторона, указанная в матче первой, дальше по очереди.",
+    "{0, plural, other {# 张地图}}。每场对局中列在前面的一方先禁，之后双方轮流进行。"
+  ],
+  "Against <0>{0}</0>": [
+    "Contre <0>{0}</0>",
+    "Contra <0>{0}</0>",
+    "Против <0>{0}</0>",
+    "对手：<0>{0}</0>"
+  ],
+  "closed the commentary room: today's commentary time is used up": [
+    "a fermé le salon de commentaire : le temps de commentaire du jour est épuisé",
+    "cerró la sala de comentarios: se agotó el tiempo de comentario de hoy",
+    "закрыл комнату комментаторов: время комментариев на сегодня исчерпано",
+    "关闭了解说房间：今天的解说时间已用完"
+  ],
+  "tournament entry\u0004Finished": [
+    "Terminé",
+    "Terminado",
+    "Завершил",
+    "已完赛"
+  ],
+  "tournament entry\u0004Substitute": [
+    "Remplaçant",
+    "Suplente",
+    "Запасной",
+    "替补"
+  ],
+  "tournament entry\u0004Team not complete": [
+    "Équipe incomplète",
+    "Equipo incompleto",
+    "Команда не собрана",
+    "队伍未满员"
+  ],
+  "From the game catalogue: its art shows on the tournament.": [
+    "Du catalogue de jeux : ses visuels s'affichent sur le tournoi.",
+    "Del catálogo de juegos: su arte aparece en el torneo.",
+    "Из каталога игр: её оформление появится у турнира.",
+    "来自游戏目录：其图片会显示在锦标赛上。"
+  ],
+  "I'm ready": ["Je suis prêt", "Estoy listo", "Я готов", "我准备好了"],
+  "Less": ["Moins", "Menos", "Меньше", "减少"],
+  "Level 3 has no commentary time limit.": [
+    "Le niveau 3 n'a pas de limite de temps de commentaire.",
+    "El nivel 3 no tiene límite de tiempo de comentario.",
+    "На уровне 3 время комментариев не ограничено.",
+    "等级 3 没有解说时长限制。"
+  ],
+  "Looking for the game…": [
+    "Recherche du jeu…",
+    "Buscando el juego…",
+    "Ищем игру…",
+    "正在查找游戏…"
+  ],
+  "On free servers the commentary runs up to {0, plural, one {# hour} other {# hours}} a day; Level 3 has no limit.": [
+    "Sur les serveurs gratuits, le commentaire dure jusqu'à {0, plural, one {# heure} other {# heures}} par jour ; le niveau 3 n'a pas de limite.",
+    "En los servidores gratuitos, el comentario dura hasta {0, plural, one {# hora} other {# horas}} al día; el nivel 3 no tiene límite.",
+    "На бесплатных серверах комментарий идёт до {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}} в день; на уровне 3 ограничений нет.",
+    "免费服务器上解说每天最多 {0, plural, other {# 小时}}；等级 3 不限时长。"
+  ],
+  "Reopen the commentary": [
+    "Rouvrir le commentaire",
+    "Reabrir el comentario",
+    "Снова открыть комментарий",
+    "重新开启解说"
+  ],
+  "Seed {0}": [
+    "Tête de série {0}",
+    "Cabeza de serie {0}",
+    "Посев {0}",
+    "种子 {0}"
+  ],
+  "The commentary closes in {0, plural, one {# minute} other {# minutes}}.": [
+    "Le commentaire se ferme dans {0, plural, one {# minute} other {# minutes}}.",
+    "El comentario se cierra en {0, plural, one {# minuto} other {# minutos}}.",
+    "Комментарий закроется через {0, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}}.",
+    "解说将在 {0, plural, other {# 分钟}}后关闭。"
+  ],
+  "The commentary has closed": [
+    "Le commentaire est fermé",
+    "El comentario se cerró",
+    "Комментарий закрыт",
+    "解说已关闭"
+  ],
+  "The tournament has finished, so the commentary closed.": [
+    "Le tournoi est terminé, le commentaire est donc fermé.",
+    "El torneo terminó, así que el comentario se cerró.",
+    "Турнир завершён, поэтому комментарий закрыт.",
+    "锦标赛已结束，解说随之关闭。"
+  ],
+  "Today's commentary time is used up; it opens again tomorrow. Level 3 has no limit.": [
+    "Le temps de commentaire du jour est épuisé ; il rouvre demain. Le niveau 3 n'a pas de limite.",
+    "Se agotó el tiempo de comentario de hoy; se abre de nuevo mañana. El nivel 3 no tiene límite.",
+    "Время комментариев на сегодня исчерпано; завтра комментарий снова откроется. На уровне 3 ограничений нет.",
+    "今天的解说时间已用完，明天会再次开放。等级 3 不限时长。"
+  ],
+  "Use the name only": [
+    "Utiliser seulement le nom",
+    "Usar solo el nombre",
+    "Только название",
+    "仅使用名称"
+  ],
+  "You're a substitute for <0>{0}</0>. The captain can swap you in between matches.": [
+    "Tu es remplaçant chez <0>{0}</0>. Le capitaine peut te faire entrer entre deux matchs.",
+    "Eres suplente de <0>{0}</0>. El capitán puede meterte entre partidas.",
+    "Вы запасной в <0>{0}</0>. Капитан может ввести вас между матчами.",
+    "你是 <0>{0}</0> 的替补。队长可以在两场对局之间换你上场。"
+  ],
+  "Your match is ready. Say so when you're there.": [
+    "Ton match est prêt. Signale-le quand tu es là.",
+    "Tu partida está lista. Avisa cuando estés.",
+    "Ваш матч готов. Отметьтесь, когда будете на месте.",
+    "你的对局已就绪。到场后请确认。"
+  ],
+  "Your match is ready. Say so when your team is there.": [
+    "Ton match est prêt. Signale-le quand ton équipe est là.",
+    "Tu partida está lista. Avisa cuando tu equipo esté.",
+    "Ваш матч готов. Отметьтесь, когда команда будет на месте.",
+    "你的对局已就绪。队伍到场后请确认。"
+  ]
+}

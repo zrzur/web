@@ -1,0 +1,14 @@
+{
+  "{members, plural, one {# member} other {# members}}": [
+    "{members, plural, one {# membre} other {# membres}}",
+    "{members, plural, one {# miembro} other {# miembros}}",
+    "{members, plural, one {# участник} few {# участника} many {# участников} other {# участника}}",
+    "{members, plural, other {# 名成员}}"
+  ],
+  "{cocaptains, plural, one {# co-captain} other {# co-captains}}": [
+    "{cocaptains, plural, one {# co-capitaine} other {# co-capitaines}}",
+    "{cocaptains, plural, one {# cocapitán} other {# cocapitanes}}",
+    "{cocaptains, plural, one {# вице-капитан} few {# вице-капитана} many {# вице-капитанов} other {# вице-капитана}}",
+    "{cocaptains, plural, other {# 名副队长}}"
+  ]
+}

@@ -11,6 +11,7 @@ import {
   FloatingSelect,
   MenuItem,
   Segmented,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
   Text,
@@ -28,6 +29,7 @@ import {
 } from "./api";
 import { type Design, type Kind, clean, problems } from "./design";
 import { MessageStudio } from "./MessageStudio";
+import { TicketCounter, ticketLimit, useServerPerks } from "./perks";
 import { templates } from "./templates";
 
 const MAX_PANELS = 10;
@@ -53,10 +55,16 @@ export function TicketPanels(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
+  // panels the server's level allows (proposal 0007)
+  const perks = useServerPerks(() => props.server);
+  const panelLimit = () => ticketLimit(perks(), "ticket_panels", MAX_PANELS);
   const [editing, setEditing] = createSignal<Panel | "new">();
   const [name, setName] = createSignal("");
   const [channel, setChannel] = createSignal("");
-  const [design, setDesign] = createSignal<Design>({ content: "", components: [] });
+  const [design, setDesign] = createSignal<Design>({
+    content: "",
+    components: [],
+  });
   const [pending, setPending] = createSignal(false);
   const [error, setError] = createSignal<unknown>();
   const [confirm, setConfirm] = createSignal<string>();
@@ -64,21 +72,21 @@ export function TicketPanels(props: {
   const [where, setWhere] = createSignal<"room" | "any">("room");
 
   const allChannels = () =>
-    props.server.channels.filter(
-      (c) => c.type === "TextChannel" && !c.ticket,
-    );
+    props.server.channels.filter((c) => c.type === "TextChannel" && !c.ticket);
   const roomChannels = () =>
     allChannels().filter((c) => props.rooms.includes(c.id));
-  const channels = () =>
-    where() === "room" ? roomChannels() : allChannels();
+  const channels = () => (where() === "room" ? roomChannels() : allChannels());
   /** Where a panel starts: its room, else the first room, else any channel */
   function placeIn(id: string) {
     const inRoom = props.rooms.includes(id) || (!id && roomChannels().length);
     setWhere(inRoom ? "room" : "any");
-    setChannel(id || (inRoom ? roomChannels()[0].id : allChannels()[0]?.id) || "");
+    setChannel(
+      id || (inRoom ? roomChannels()[0].id : allChannels()[0]?.id) || "",
+    );
   }
   const channelName = (id: string) =>
-    props.server.channels.find((c) => c.id === id)?.name ?? t`(deleted channel)`;
+    props.server.channels.find((c) => c.id === id)?.name ??
+    t`(deleted channel)`;
 
   const words = () => ({
     panelTitle: t`Need help?`,
@@ -126,19 +134,25 @@ export function TicketPanels(props: {
   }
 
   const issues = () =>
-    problems(design(), "panel", props.kinds, {
-      empty: "empty",
-      tooMany: "x",
-      tooLong: "x",
-      noLabel: "x",
-      badLink: "x",
-      emptyText: "x",
-      noOptions: "x",
-      noImage: "x",
-      oneMenu: "x",
-      noOpen: "x",
-      needsBot: "x",
-    }, props.bot);
+    problems(
+      design(),
+      "panel",
+      props.kinds,
+      {
+        empty: "empty",
+        tooMany: "x",
+        tooLong: "x",
+        noLabel: "x",
+        badLink: "x",
+        emptyText: "x",
+        noOptions: "x",
+        noImage: "x",
+        oneMenu: "x",
+        noOpen: "x",
+        needsBot: "x",
+      },
+      props.bot,
+    );
   const ready = () =>
     !!name().trim() && !!channel() && !issues().length && !props.kindsUnsaved;
 
@@ -255,11 +269,18 @@ export function TicketPanels(props: {
           </For>
           <Inside>
             <Show when={!props.panels.length}>
-              <Text class="label" size="small">
+              <SettingsNote>
                 <Trans>No panels yet.</Trans>
-              </Text>
+              </SettingsNote>
             </Show>
-            <Show when={props.panels.length < MAX_PANELS}>
+            <TicketCounter
+              server={props.server}
+              used={props.panels.length}
+              max={panelLimit().max}
+              raised={panelLimit().raised}
+              testId="tickets-panels-count"
+            />
+            <Show when={props.panels.length < panelLimit().max}>
               <div>
                 <Button
                   size="sm"
@@ -322,21 +343,20 @@ export function TicketPanels(props: {
                 fallback={
                   <Hint>
                     <Trans>
-                      No ticket room yet: make one above, or choose Any
-                      channel.
+                      No ticket room yet: make one above, or choose Any channel.
                     </Trans>
                   </Hint>
                 }
               >
-              <FloatingSelect
-                aria-label={t`Channel to post it in`}
-                value={channel()}
-                onChange={(e) => setChannel(e.currentTarget.value)}
-              >
-                <For each={channels()}>
-                  {(c) => <MenuItem value={c.id}>#{c.name}</MenuItem>}
-                </For>
-              </FloatingSelect>
+                <FloatingSelect
+                  aria-label={t`Channel to post it in`}
+                  value={channel()}
+                  onChange={(e) => setChannel(e.currentTarget.value)}
+                >
+                  <For each={channels()}>
+                    {(c) => <MenuItem value={c.id}>#{c.name}</MenuItem>}
+                  </For>
+                </FloatingSelect>
               </Show>
             </div>
           </Pair>

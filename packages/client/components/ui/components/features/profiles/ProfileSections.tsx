@@ -27,14 +27,16 @@ import { ProfileInterests } from "./ProfileInterests";
 import { ProfileJoined } from "./ProfileJoined";
 import { ProfileLinks } from "./ProfileLinks";
 import { ProfileRoles } from "./ProfileRoles";
-import { type FullProfile, profileGames } from "./linkedGames";
+import { profileGames } from "./linkedGames";
 import { profileConnections } from "./linkedServices";
+import { profileLocked } from "./privateProfile";
 import {
   type ProfileSize,
   ProfileSizeContext,
   ProfileWidthContext,
 } from "./profileSize";
 import { showsJoined, visibleSections } from "./sections";
+import { watchSize } from "./watchSize";
 
 // a bot's About, maker and commands: loaded when a bot's card first opens
 const ProfileBotAbout = lazy(() => import("./ProfileBotAbout"));
@@ -51,6 +53,12 @@ const ProfileWearing = lazy(
 );
 // lazy: asks the server only when a profile opens, never on first load
 const ProfileMutuals = lazy(() => import("./ProfileMutuals"));
+// the teams they are in (proposal 0008): asked for when a profile opens
+const ProfileTeams = lazy(() => import("./ProfileTeams"));
+// lazy: app code; asks the server only when a profile opens
+const ProfileTournaments = lazy(
+  () => import("../../../../../src/interface/tournaments/ProfileTournaments"),
+);
 
 /**
  * Everything below the name, the same on the card and the full profile: the
@@ -74,22 +82,17 @@ export function ProfileBody(props: {
   const size = (): ProfileSize => (props.full ? "full" : "card");
   // a private account (or a profile kept to fewer people): the server sent
   // nothing of it, and the card says so instead of showing empty parts
-  const locked = () =>
-    !props.user.self && !!(props.profile as FullProfile | undefined)?.private;
+  const locked = () => profileLocked(props.user, props.profile);
 
   // how wide the content is: a framed profile on a phone is narrower, and
   // the tiles in a row follow it (profileSize.ts)
   const [width, setWidth] = createSignal<number>();
-  let observer: ResizeObserver | undefined;
-  onCleanup(() => observer?.disconnect());
+  let unwatch: (() => void) | undefined;
+  onCleanup(() => unwatch?.());
+  // with the page's layout: never read on its own, out of step
   const measure = (card: HTMLDivElement) => {
-    queueMicrotask(() => setWidth(card.clientWidth || undefined));
-    if (typeof ResizeObserver === "undefined") return;
-    observer?.disconnect();
-    observer = new ResizeObserver(() =>
-      setWidth(card.clientWidth || undefined),
-    );
-    observer.observe(card);
+    unwatch?.();
+    unwatch = watchSize(card, (size) => setWidth(size.width || undefined));
   };
 
   return (
@@ -137,6 +140,9 @@ export function ProfileBody(props: {
                 </Suspense>
               </Show>
               <ProfileRoles member={props.member} full={props.full} />
+              {/* no teams and no tournaments on a profile (owner, 2026-12-07:
+                  a profile is the person; teams live on the team page and
+                  tournaments on their server) */}
               <Show when={!props.user.self}>
                 {/* each part that downloads on its own waits in its own place:
                   without a Suspense here the wait went up to the page, and

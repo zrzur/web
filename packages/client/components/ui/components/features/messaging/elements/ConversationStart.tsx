@@ -5,8 +5,11 @@ import { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
+import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import { useNavigate } from "@revolt/routing";
+import { Avatar } from "@revolt/ui/components/design";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { OfficialLabel } from "../../profiles/OfficialLabel";
 
@@ -25,42 +28,79 @@ export function ConversationStart(props: Props) {
 
   // a conversation with a bot starts like any other (no card at its top)
   return (
-    <Base>
-      <Show when={props.channel.type !== "SavedMessages"}>
-        <ChannelName>
-          {props.channel.name ??
-            props.channel.recipient?.displayName ??
-            props.channel.recipient?.username}
-          <Show when={official()}>
-            <OfficialLabel />
-          </Show>
-        </ChannelName>
-      </Show>
-      <Description>
-        <Switch
-          fallback={<Trans>This is the start of your conversation.</Trans>}
-        >
-          <Match when={props.channel.type === "SavedMessages"}>
-            <Trans>This is the start of your notes.</Trans>
-          </Match>
-          <Match when={official()}>
+    <Show
+      when={!props.channel.thread?.starterMessageId}
+      fallback={<ThreadStart channel={props.channel} />}
+    >
+      <Base>
+        <Show when={props.channel.type !== "SavedMessages"}>
+          <ChannelName>
+            {props.channel.name ??
+              props.channel.recipient?.displayName ??
+              props.channel.recipient?.username}
+            <Show when={official()}>
+              <OfficialLabel />
+            </Show>
+          </ChannelName>
+        </Show>
+        <Description>
+          <Switch
+            fallback={<Trans>This is the start of your conversation.</Trans>}
+          >
+            <Match when={props.channel.type === "SavedMessages"}>
+              <Trans>This is the start of your notes.</Trans>
+            </Match>
+            <Match when={official()}>
+              <Trans>
+                Official messages from the Zrzur team: answers from support and
+                decisions about your account.
+              </Trans>
+            </Match>
+          </Switch>
+        </Description>
+      </Base>
+    </Show>
+  );
+}
+
+/**
+ * The top of a thread: its sign, its name in big, who started it, and the
+ * message it was started from
+ */
+function ThreadStart(props: Props) {
+  const client = useClient();
+  const owner = () => {
+    const id = props.channel.thread?.ownerId;
+    return id ? client().users.get(id) : undefined;
+  };
+
+  return (
+    <Base data-thread-start>
+      <ThreadSign aria-hidden="true">
+        <Icon name="chat-circle" size={32} />
+      </ThreadSign>
+      <ThreadName dir="auto">{props.channel.name}</ThreadName>
+      <Show when={owner()}>
+        {(user) => (
+          <StartedBy>
             <Trans>
-              Official messages from the Zrzur team: answers from support and
-              decisions about your account.
+              Started by{" "}
+              <strong>{user().displayName ?? user().username}</strong>
             </Trans>
-          </Match>
-        </Switch>
-      </Description>
-      <Show when={props.channel.thread?.starterMessageId}>
-        {(id) => <StarterMessage channel={props.channel} messageId={id()} />}
+          </StartedBy>
+        )}
       </Show>
+      <StarterMessage
+        channel={props.channel}
+        messageId={props.channel.thread!.starterMessageId!}
+      />
     </Base>
   );
 }
 
 /**
- * The message a thread was started from, at the top of the thread, with a
- * link back to it in the channel
+ * The message a thread was started from, at the top of the thread as a
+ * message of its own, with a way back to it in the channel
  */
 function StarterMessage(props: { channel: Channel; messageId: string }) {
   const navigate = useNavigate();
@@ -73,28 +113,44 @@ function StarterMessage(props: { channel: Channel; messageId: string }) {
     <Show when={message()}>
       {(starter) => (
         <Starter>
-          <StarterAuthor>
-            {starter().username ?? starter().author?.displayName}
-          </StarterAuthor>
-          <StarterBody>
-            <Markdown content={starter().content} />
-          </StarterBody>
-          <StarterLink
-            type="button"
-            onClick={() =>
-              navigate(
-                `/server/${props.channel.serverId}/channel/${props.channel.parentId}/${props.messageId}`,
-              )
-            }
-          >
-            <Trans>Go to the message</Trans>
-          </StarterLink>
+          <Avatar src={starter().avatarURL} size={40} />
+          <StarterText>
+            <StarterHead>
+              <StarterAuthor
+                style={
+                  starter().roleColour
+                    ? { color: starter().roleColour! }
+                    : undefined
+                }
+              >
+                {starter().username ?? starter().author?.displayName}
+              </StarterAuthor>
+              <StarterTime datetime={starter().createdAt.toISOString()}>
+                {starter().createdAt.toLocaleString(undefined, {
+                  dateStyle: "short",
+                  timeStyle: "short",
+                })}
+              </StarterTime>
+            </StarterHead>
+            <StarterBody>
+              <Markdown content={starter().content} />
+            </StarterBody>
+            <StarterLink
+              type="button"
+              onClick={() =>
+                navigate(
+                  `/server/${props.channel.serverId}/channel/${props.channel.parentId}/${props.messageId}`,
+                )
+              }
+            >
+              <Trans>Go to the message</Trans>
+            </StarterLink>
+          </StarterText>
         </Starter>
       )}
     </Show>
   );
 }
-
 /**
  * Base styles
  */
@@ -131,33 +187,91 @@ const Description = styled("p", {
   },
 });
 
-const Starter = styled("div", {
+const ThreadSign = styled("div", {
   base: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "4px",
-    marginTop: "8px",
-    paddingBlock: "12px",
-    paddingInline: "16px",
-    borderRadius: "var(--z-box-radius)",
-    border: "var(--z-box-border)",
+    width: "64px",
+    height: "64px",
+    display: "grid",
+    placeItems: "center",
+    marginBottom: "8px",
+    borderRadius: "50%",
     background: "var(--z-box-bg)",
-    userSelect: "text",
+    border: "var(--z-box-border)",
+    "--z-icon-color": "var(--z-fg-secondary)",
   },
 });
 
+const ThreadName = styled("h2", {
+  base: {
+    margin: 0,
+    fontSize: "28px",
+    lineHeight: "34px",
+    fontWeight: 800,
+    overflowWrap: "anywhere",
+    textAlign: "start",
+    _phone: { fontSize: "24px", lineHeight: "30px" },
+  },
+});
+
+const StartedBy = styled("p", {
+  base: {
+    margin: 0,
+    fontSize: "14px",
+    lineHeight: "20px",
+    color: "var(--z-fg-secondary)",
+    "& strong": { fontWeight: 600, color: "var(--z-link)" },
+  },
+});
+
+const Starter = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+    marginTop: "16px",
+    paddingTop: "16px",
+    borderTop: "1px solid var(--z-border-subtle)",
+    userSelect: "text",
+    "& > :first-child": { flexShrink: 0 },
+  },
+});
+
+const StarterText = styled("div", {
+  base: {
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: "2px",
+  },
+});
+
+const StarterHead = styled("div", {
+  base: { display: "flex", alignItems: "baseline", gap: "8px", minWidth: 0 },
+});
+
 const StarterAuthor = styled("span", {
-  base: { fontSize: "13px", fontWeight: 600, color: "var(--z-fg-primary)" },
+  base: {
+    fontSize: "15px",
+    fontWeight: 600,
+    color: "var(--z-fg-primary)",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+});
+
+const StarterTime = styled("time", {
+  base: { flexShrink: 0, fontSize: "12px", color: "var(--z-fg-muted)" },
 });
 
 const StarterBody = styled("div", {
   base: {
     fontSize: "15px",
+    lineHeight: "1.5",
     color: "var(--z-fg-primary)",
     overflowWrap: "anywhere",
   },
 });
-
 const StarterLink = styled("button", {
   base: {
     alignSelf: "flex-start",

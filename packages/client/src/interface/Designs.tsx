@@ -42,7 +42,7 @@ import { STAFF_TOOLS_ENABLED } from "@revolt/common/lib/staffTools";
 import { useError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
-import { Dialog } from "@revolt/ui";
+import { Dialog, ReportButton } from "@revolt/ui";
 import { userStyleOf } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -776,10 +776,7 @@ function DesignDialog(props: {
         >
           <Footer>
             <Show when={item().creator_id !== client().user?.id}>
-              <button type="button" data-design-report onClick={report}>
-                <Icon name="flag" size={14} />
-                <Trans>Report</Trans>
-              </button>
+              <ReportButton data-design-report onClick={report} />
             </Show>
             <Show when={props.mayErase && !isDesignsSite()}>
               <button

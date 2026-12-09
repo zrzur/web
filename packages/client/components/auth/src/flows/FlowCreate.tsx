@@ -68,7 +68,8 @@ export default function FlowCreate() {
         onSubmit={create}
         captcha={config.features.captcha.key}
         actions={
-          <FlowActions back="/login/auth">
+          // one full-width button like sign-in; "Log in" sits under it
+          <FlowActions>
             <SubmitButton>
               <Trans>Create account</Trans>
             </SubmitButton>

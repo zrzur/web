@@ -123,6 +123,13 @@ export type Modals =
       client: Client;
     }
   | {
+      /** Add (or, with its id, change) an entry of your own in your calendar */
+      type: "calendar_entry";
+      id?: string;
+      /** The day a new one goes on */
+      day?: Date;
+    }
+  | {
       /** Put the app on the phone's home screen (components/pwa) */
       type: "install_app";
     }
@@ -143,6 +150,15 @@ export type Modals =
   | {
       type: "close_ticket";
       channel: Channel;
+    }
+  | {
+      type: "apply_application";
+      server: Server;
+      /** The channel the form's pickers belong to (a panel's) */
+      channelId?: string;
+    }
+  | {
+      type: "my_applications";
     }
   | {
       type: "open_ticket";
@@ -279,6 +295,13 @@ export type Modals =
   | {
       type: "supercharge_server";
       server: Server;
+    }
+  | {
+      /** Wings for a team (proposal 0008) */
+      type: "supercharge_team";
+      team: import("@revolt/client/teams").Team;
+      /** Called after Wings were given or taken back */
+      onChanged?: () => void;
     }
   | {
       type: "move_supercharge";

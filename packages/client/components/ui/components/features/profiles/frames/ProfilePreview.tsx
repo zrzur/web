@@ -1,4 +1,11 @@
-import { Show, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import {
+  Show,
+  createMemo,
+  createSignal,
+  onCleanup,
+  onMount,
+  untrack,
+} from "solid-js";
 
 import { useQuery } from "@tanstack/solid-query";
 import type { User } from "@zrzur/sdk/solid";
@@ -12,6 +19,7 @@ import { ProfileEffect } from "../effects/ProfileEffect";
 import { fetchFullProfile } from "../linkedGames";
 import { createProfileTheme } from "../profileTheme";
 import { type UserStyle, themeColours } from "../userStyle";
+import { watchSize } from "../watchSize";
 
 import { FrameGuides } from "./FrameGuides";
 import { FramedCard } from "./ProfileFrame";
@@ -28,6 +36,35 @@ const CARD_HEIGHT = 560;
  * given with the frame whole round it. A picture: nothing in it can be
  * clicked or reached with the keyboard.
  */
+/** the height of the last card drawn: the room a card not drawn yet keeps */
+let typicalTall = 0;
+
+/** cards waiting to be drawn, one per idle moment */
+const idleQueue: (() => void)[] = [];
+let idleWaiting = false;
+
+function whenIdle(draw: () => void) {
+  idleQueue.push(draw);
+  nextIdle();
+  return () => {
+    const at = idleQueue.indexOf(draw);
+    if (at >= 0) idleQueue.splice(at, 1);
+  };
+}
+
+function nextIdle() {
+  if (idleWaiting || !idleQueue.length) return;
+  idleWaiting = true;
+  const run = () => {
+    idleWaiting = false;
+    idleQueue.shift()?.();
+    nextIdle();
+  };
+  if (typeof requestIdleCallback === "function")
+    requestIdleCallback(run, { timeout: 3000 });
+  else setTimeout(run, 200);
+}
+
 export function ProfilePreview(props: {
   user: User;
   style: UserStyle;
@@ -54,6 +91,12 @@ export function ProfilePreview(props: {
   effectPlay?: number;
   /** the effect's file when it isn't public yet: a local address */
   effectUrl?: string;
+  /**
+   * Draw the card only once it comes near the screen, its room kept until
+   * then: a wall of these built every card at once, most of the Designs
+   * page's work, for cards far below or on a tab not shown
+   */
+  lazy?: boolean;
 }) {
   const client = useClient();
   const query = useQuery(() => ({
@@ -88,75 +131,105 @@ export function ProfilePreview(props: {
   const scale = () =>
     Math.max(props.minScale ?? 0, Math.min(1, space() / natural()));
 
+  // decided once, when the card is made
+  const [near, setNear] = createSignal(!untrack(() => props.lazy));
+  // until it is drawn: as tall as the last card that was
+  const height = () => tall() || (props.lazy ? typicalTall : 0);
+
   let outer!: HTMLDivElement;
-  let inner!: HTMLDivElement;
   onMount(() => {
     outer.inert = true;
-    const measure = () => {
-      setSpace(outer.clientWidth);
-      setTall(inner.offsetHeight);
+    // measured with the page's layout, never on mount (a page of previews
+    // was laid out once per preview)
+    onCleanup(watchSize(outer, (size) => setSpace(size.width)));
+    if (near() || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const draw = () => {
+      seen.disconnect();
+      unqueue();
+      setNear(true);
     };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(outer);
-    observer.observe(inner);
-    onCleanup(() => observer.disconnect());
+    // a screen ahead, so it is drawn before it scrolls into view
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) draw();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    seen.observe(outer);
+    // and the rest one by one while the page is idle: drawn while scrolling,
+    // each card held the scroll for a moment
+    const unqueue = whenIdle(draw);
+    onCleanup(() => {
+      seen.disconnect();
+      unqueue();
+    });
   });
+  const measureInner = (inner: HTMLDivElement) =>
+    onCleanup(
+      watchSize(inner, (size) => {
+        setTall(size.outerHeight);
+        if (size.outerHeight) typicalTall = size.outerHeight;
+      }),
+    );
 
   return (
     <Outer
       ref={outer}
       aria-hidden="true"
       data-profile-preview
-      style={{ height: `${Math.ceil(tall() * scale())}px` }}
+      style={{ height: `${Math.ceil(height() * scale())}px` }}
     >
-      <Inner
-        ref={inner}
-        style={{
-          width: `${natural()}px`,
-          padding: `${room().top}px ${room().x}px ${room().bottom}px`,
-          transform: `translateX(-50%) scale(${scale()})`,
-        }}
-      >
-        <FramedCard
-          frame={props.style.profile_frame}
-          file={props.style.profile_frame_file}
-          url={props.frameUrl}
-          phone={false}
+      <Show when={near()}>
+        <Inner
+          ref={measureInner}
+          style={{
+            width: `${natural()}px`,
+            padding: `${room().top}px ${room().x}px ${room().bottom}px`,
+            transform: `translateX(-50%) scale(${scale()})`,
+          }}
         >
-          <Card style={theme()}>
-            <Show when={props.effectPlay !== undefined}>
-              <ProfileEffect
-                effect={props.style.effect}
-                file={props.style.effect_file}
-                url={props.effectUrl}
-                play={props.effectPlay}
-              />
-            </Show>
-            <Profile.Banner
-              size="card"
-              user={wearer()}
-              bannerUrl={profile()?.animatedBannerURL}
-              corner={
-                <Profile.CornerActions user={wearer()} onClose={() => {}} />
-              }
-            />
-            <Body>
-              <Profile.Identity user={wearer()} size="card" />
-              <Profile.Body
+          <FramedCard
+            frame={props.style.profile_frame}
+            file={props.style.profile_frame_file}
+            url={props.frameUrl}
+            phone={false}
+          >
+            <Card style={theme()}>
+              <Show when={props.effectPlay !== undefined}>
+                <ProfileEffect
+                  effect={props.style.effect}
+                  file={props.style.effect_file}
+                  url={props.effectUrl}
+                  play={props.effectPlay}
+                />
+              </Show>
+              <Profile.Banner
+                size="card"
                 user={wearer()}
-                profile={profile()}
-                loading={query.isLoading}
-                failed={query.isError}
+                bannerUrl={profile()?.animatedBannerURL}
+                corner={
+                  <Profile.CornerActions user={wearer()} onClose={() => {}} />
+                }
               />
-            </Body>
-          </Card>
-          <Show when={props.guides}>
-            <FrameGuides width={CARD_WIDTH} />
-          </Show>
-        </FramedCard>
-      </Inner>
+              <Body>
+                <Profile.Identity user={wearer()} size="card" />
+                <Profile.Body
+                  user={wearer()}
+                  profile={profile()}
+                  loading={query.isLoading}
+                  failed={query.isError}
+                />
+              </Body>
+            </Card>
+            <Show when={props.guides}>
+              <FrameGuides width={CARD_WIDTH} />
+            </Show>
+          </FramedCard>
+        </Inner>
+      </Show>
     </Outer>
   );
 }

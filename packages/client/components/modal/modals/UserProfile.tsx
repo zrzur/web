@@ -6,18 +6,20 @@ import { cva } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
+import { loaded } from "@revolt/common/lib/loaded";
 import { Dialog, DialogProps, Profile } from "@revolt/ui";
 import { ProfileId } from "@revolt/ui/components/features/profiles/ProfileId";
+import { withDefaultAvatar } from "@revolt/ui/components/features/profiles/sampleAvatars";
 import { ProfileEffect } from "@revolt/ui/components/features/profiles/effects/ProfileEffect";
 import { FramedCard } from "@revolt/ui/components/features/profiles/frames/ProfileFrame";
-import { loaded } from "@revolt/common/lib/loaded";
 import { fetchFullProfile } from "@revolt/ui/components/features/profiles/linkedGames";
-import { PROFILE_FRESH_MS } from "@revolt/ui/components/features/profiles/warmProfile";
+import { profileLocked } from "@revolt/ui/components/features/profiles/privateProfile";
 import { createProfileTheme } from "@revolt/ui/components/features/profiles/profileTheme";
 import {
   themeColours,
   userStyleOf,
 } from "@revolt/ui/components/features/profiles/userStyle";
+import { PROFILE_FRESH_MS } from "@revolt/ui/components/features/profiles/warmProfile";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useModals } from "..";
@@ -48,14 +50,18 @@ export function UserProfileModal(
   // read through `loaded`: a pending read suspends the whole dialog
   const profile = () => loaded(query);
 
+  // a private profile seen from outside: plain, without the person's looks
+  const locked = () => profileLocked(props.user, profile());
+
   // the person's chosen colours colour the whole dialog
   const theme = createProfileTheme(
-    () => profile()?.bannerURL,
+    () => (locked() ? undefined : profile()?.bannerURL),
     () => props.user.id,
-    () => themeColours(userStyleOf(props.user)),
+    () => (locked() ? undefined : themeColours(userStyleOf(props.user))),
+    () => (locked() ? undefined : withDefaultAvatar(props.user.avatarURL)),
   );
 
-  const style = () => userStyleOf(props.user);
+  const style = () => (locked() ? undefined : userStyleOf(props.user));
   const framed = () => !!style()?.profile_frame;
 
   return (
@@ -77,15 +83,13 @@ export function UserProfileModal(
           style={theme()}
           data-framed={framed() || undefined}
         >
-          <ProfileEffect
-            effect={userStyleOf(props.user)?.effect}
-            file={userStyleOf(props.user)?.effect_file}
-          />
+          <ProfileEffect effect={style()?.effect} file={style()?.effect_file} />
           <div class={main()} use:scrollable>
             <Profile.Banner
               size="full"
               user={props.user}
               member={props.member}
+              locked={locked()}
               bannerUrl={profile()?.animatedBannerURL}
               onClick={
                 profile()?.banner
@@ -116,6 +120,7 @@ export function UserProfileModal(
                 user={props.user}
                 member={props.member}
                 size="full"
+                locked={locked()}
               />
               <Profile.Body
                 user={props.user}

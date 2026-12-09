@@ -7,13 +7,19 @@ import { MessageContextMenu, useMessage } from "@revolt/app";
 import { useClient } from "@revolt/client";
 import { DefaultHost, useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
-import { inAppPath, isOwnDomain, parseOwnLink } from "@revolt/modal/modals/ownLink";
+import {
+  inAppPath,
+  isOwnDomain,
+  parseOwnLink,
+} from "@revolt/modal/modals/ownLink";
 import { paramsFromPathname } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { Avatar, iconSize } from "@revolt/ui";
 import { BotInvite } from "@revolt/ui/components/features/messaging/elements/BotInvite";
 import { Invite } from "@revolt/ui/components/features/messaging/elements/Invite";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
+
+import { EventLinkCard } from "../../../src/interface/events/EventLinkCard";
 
 import {
   chat as MdChat,
@@ -30,6 +36,9 @@ const link = cva({
     // Arabic end used to jump in front of "https"), an Arabic label stays
     // right to left inside English
     unicodeBidi: "plaintext",
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
   },
 });
 
@@ -48,9 +57,18 @@ const internalLink = cva({
     cursor: "pointer",
     fontWeight: 600,
     borderRadius: "var(--borderRadius-lg)",
-    fill: "var(--z-on-accent, var(--md-sys-color-on-primary))",
-    color: "var(--z-on-accent, var(--md-sys-color-on-primary))",
-    background: "var(--z-accent-fill, var(--md-sys-color-primary))",
+    // a quiet tint like a person's mention, filled only under the pointer:
+    // a sentence with three channels in it was three loud pink blocks
+    fill: "var(--z-mention-text, var(--z-accent-text))",
+    color: "var(--z-mention-text, var(--z-accent-text))",
+    background: "var(--z-mention-pill, var(--z-accent-muted))",
+    transition: "background-color 120ms ease, color 120ms ease",
+    _motionReduce: { transition: "none" },
+    _hover: {
+      fill: "var(--z-on-accent, var(--md-sys-color-on-primary))",
+      color: "var(--z-on-accent, var(--md-sys-color-on-primary))",
+      background: "var(--z-accent-fill, var(--md-sys-color-primary))",
+    },
   },
 });
 
@@ -101,7 +119,7 @@ export function RenderAnchor(
       return <span>{remoteProps.children}</span>;
     }
 
-    // Our own invite and bot links, in every form (zrzur.cc/{code},
+    // Our own invite, bot and event links, in every form (zrzur.cc/{code},
     // zrzur.cc/b/{id}, …/invite/{code}, …/bot/{id}): the server or bot card
     // only for a chat message that is nothing but the link; anywhere else
     // (a sentence, a list, a description or bio) a link that opens it in
@@ -120,6 +138,16 @@ export function RenderAnchor(
       if (plain && own.kind === "invite") return <Invite code={own.code} />;
       if (plain && own.kind === "bot") {
         return <BotInvite id={own.id} permissions={own.permissions} />;
+      }
+      if (plain && own.kind === "event") {
+        return (
+          <EventLinkCard
+            server={own.server}
+            id={own.id}
+            share={own.share}
+            path={own.path}
+          />
+        );
       }
       return (
         <LinkComponent
@@ -276,7 +304,9 @@ export function RenderAnchor(
     }
 
     // any other page of the app opens here
-    const appPath = inAppPath(url, { appOrigins: [instance.origin, window.location.origin] });
+    const appPath = inAppPath(url, {
+      appOrigins: [instance.origin, window.location.origin],
+    });
     if (appPath)
       return (
         <LinkComponent

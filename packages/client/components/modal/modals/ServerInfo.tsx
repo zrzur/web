@@ -81,20 +81,15 @@ export function ServerInfoModal(
           </IdentityBody>
         </Identity>
 
-        <SettingsSection title={<Trans>About</Trans>}>
-          <Description>
-            <Show
-              when={props.server.description?.trim()}
-              fallback={
-                <Muted>
-                  <Trans>No description provided.</Trans>
-                </Muted>
-              }
-            >
+        {/* no About box when the server has no description (owner,
+            2026-12-08: an empty box says nothing) */}
+        <Show when={props.server.description?.trim()}>
+          <SettingsSection title={<Trans>About</Trans>}>
+            <Description>
               <Markdown content={props.server.description!} />
-            </Show>
-          </Description>
-        </SettingsSection>
+            </Description>
+          </SettingsSection>
+        </Show>
 
         <SettingsSection title={<Trans>Server details</Trans>}>
           <SettingsRow
@@ -296,6 +291,9 @@ const CopyId = styled("button", {
     _hover: { background: "var(--z-nav-hover)", color: "var(--z-fg-primary)" },
     _focusVisible: { outline: "2px solid var(--z-focus)" },
     "& code": { unicodeBidi: "plaintext", fontVariantNumeric: "tabular-nums" },
+    // a value in another script stays on the page's side
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
     _phone: { minHeight: "44px" },
   },
 });

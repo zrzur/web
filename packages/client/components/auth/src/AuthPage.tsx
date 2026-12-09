@@ -1,6 +1,7 @@
-import { JSX, Show, createEffect, on } from "solid-js";
+import { For, JSX, Show, createEffect, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { Titlebar } from "@revolt/app/interface/desktop/Titlebar";
@@ -8,9 +9,11 @@ import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { brandMarkSrc } from "@revolt/common/lib/brandMark";
 import { SOURCE_CODE_URL } from "@revolt/common/lib/buildInfo";
+import { Language, Languages, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
-import { IconButton, iconSize } from "@revolt/ui";
+import { FloatingSelect, IconButton, MenuItem, iconSize } from "@revolt/ui";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
 
@@ -19,6 +22,15 @@ import { Sky } from "@revolt/ui/components/design/Sky";
 import { FlowBase } from "./flows/Flow";
 
 import GitHub from "./flows/github.svg?component-solid";
+
+/*
+ * The signed-out page (owner, 2026-12-08: "build me a modern one, a page
+ * that looks like a real sign-in page"). Wide screens: the form on the
+ * start side of the window, and a showcase panel on the end side drawn
+ * from the app's own pieces (a voice room, an event, a live match) over
+ * the brand's night gradient with the flock. Narrow screens and phones:
+ * the form alone, the mark above it. No floating card.
+ */
 
 const Root = styled("div", {
   base: {
@@ -30,6 +42,10 @@ const Root = styled("div", {
     color: "var(--z-fg-primary)",
     background: "var(--z-bg-frame)",
     overflow: "hidden",
+    "--z-field-border":
+      "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
+    // links on these pages wear the brand, not the chat's link blue
+    "--z-auth-link": "var(--z-accent-text, var(--z-accent))",
   },
 });
 
@@ -40,48 +56,47 @@ const PageViewport = styled("div", {
     minHeight: 0,
     overflowX: "hidden",
     overflowY: "auto",
+    scrollPaddingBlock: "24px",
   },
 });
 
-/** One calm column under the flock; the sky runs behind the top of it */
-const Page = styled("main", {
+/** The two halves: the form, then the showcase (wide windows only) */
+const Shell = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    minHeight: "100%",
+    "@media (min-width: 1024px)": {
+      gridTemplateColumns: "minmax(460px, 5fr) minmax(0, 6fr)",
+    },
+  },
+});
+
+const FormPane = styled("main", {
   base: {
     position: "relative",
-    isolation: "isolate",
     boxSizing: "border-box",
     display: "grid",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
-    // one column exactly as wide as the page: without this the column took
-    // the width of its longest row (the footer links in German), and at
-    // 320 px the whole form ran past the right edge of the screen
     gridTemplateColumns: "minmax(0, 1fr)",
-    width: "100%",
     minHeight: "100%",
-    padding: "16px 24px",
-    _phone: { padding: "8px 16px 16px" },
+    padding: "20px 32px",
+    _phone: { padding: "8px 16px 12px" },
   },
 });
 
-const SkyBand = styled("div", {
+/** A soft brand glow behind the form on narrow screens (no showcase) */
+const NarrowGlow = styled("div", {
   base: {
     position: "absolute",
     zIndex: -1,
     insetInline: 0,
     top: 0,
-    height: "320px",
-    overflow: "hidden",
-    _phone: { height: "176px" },
-  },
-});
-
-/** The lockup: the mark, unchanged, and the name as text */
-const Brand = styled("div", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    minWidth: 0,
-    "& img": { display: "block", objectFit: "contain" },
+    height: "280px",
+    pointerEvents: "none",
+    background:
+      "radial-gradient(60% 80% at 50% 0%, rgb(224 25 95 / 0.16), transparent 70%)",
+    "@media (min-width: 1024px)": { display: "none" },
   },
 });
 
@@ -95,76 +110,130 @@ const Topbar = styled("header", {
   },
 });
 
+/** The lockup: the mark, unchanged, and the name as text */
+const Brand = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    minWidth: 0,
+    "& img": { display: "block", objectFit: "contain" },
+  },
+});
+
 const TopbarActions = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "12px",
-    "@media (max-width: 460px)": { gap: "8px" },
+    gap: "8px",
   },
 });
 
-const AccountSwitch = styled("div", {
+/**
+ * The language: a quiet pill with the globe, opening the app's own select
+ * menu (every name written in its own language)
+ */
+const LanguagePick = styled("div", {
   base: {
-    display: "flex",
-    "&[hidden]": { display: "none" },
-    alignItems: "center",
-    gap: "12px",
-    fontSize: "13px",
-    lineHeight: "20px",
-    whiteSpace: "nowrap",
-
-    "& span": {
+    position: "relative",
+    width: "fit-content",
+    minWidth: "148px",
+    "--z-icon-color": "currentColor",
+    "& > svg, & > .z-icon": {
+      position: "absolute",
+      insetInlineStart: "12px",
+      top: "50%",
+      transform: "translateY(-50%)",
+      pointerEvents: "none",
+      zIndex: 1,
       color: "var(--z-fg-secondary)",
     },
-
-    "& a": {
-      display: "inline-flex",
-      alignItems: "center",
-      // 44 px tap target on phones (phone rules)
-      _phone: { minHeight: "44px" },
-      minHeight: "36px",
-      boxSizing: "border-box",
-      paddingInline: "12px",
-      // sits on the sky: a solid fill keeps the words clear of the birds
-      background: "var(--z-bg-frame)",
-      color: "var(--z-fg-primary)",
-      border: "1px solid var(--z-btn-outline-border)",
-      borderRadius: "10px",
-      fontWeight: 600,
-      textDecoration: "none",
-      transition: "background-color 120ms ease",
-      _motionReduce: { transition: "none" },
-    },
-
-    "& a:hover": { background: "var(--z-nav-hover)" },
-    "& a:active": { background: "var(--z-nav-selected)" },
-
-    "@media (max-width: 600px)": {
-      "& span": { display: "none" },
-    },
   },
 });
 
-const FlowWrap = styled("div", {
+const languageTrigger = css({
+  height: "36px",
+  minHeight: "36px !important",
+  paddingInline: "36px 10px !important",
+  borderRadius: "999px !important",
+  background: "transparent !important",
+  boxShadow: "none !important",
+  color: "var(--z-fg-secondary) !important",
+  fontSize: "13px !important",
+  fontWeight: 600,
+  _hover: {
+    color: "var(--z-fg-primary) !important",
+    background: "var(--z-nav-hover) !important",
+  },
+  _phone: { height: "44px", minHeight: "44px !important" },
+});
+
+const FormArea = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     minHeight: 0,
-    paddingBlock: "40px 32px",
-    _phone: { alignItems: "flex-start", paddingBlock: "32px 16px" },
+    paddingBlock: "40px",
+    _phone: { alignItems: "flex-start", paddingBlock: "20px 16px" },
   },
 });
 
-const FlowStack = styled("div", {
+/** The form's column: 400 px, the whole width on phones */
+const FormColumn = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    alignItems: "flex-start",
     width: "100%",
     maxWidth: "400px",
-    margin: "auto 0",
+  },
+});
+
+/** Narrow screens: the mark above the form (no showcase there) */
+const ColumnMark = styled("div", {
+  base: {
+    display: "flex",
+    marginBlockEnd: "24px",
+    "& img": { display: "block" },
+    _phone: { justifyContent: "center", marginBlockEnd: "20px" },
+    "@media (min-width: 1024px)": { display: "none" },
+  },
+});
+
+/**
+ * The other way in, under the form: "New to Zrzur? Create account"
+ */
+const AccountSwitch = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "4px 8px",
+    paddingBlockStart: "20px",
+    borderBlockStart:
+      "1px solid color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+    color: "var(--z-fg-secondary)",
+    fontSize: "14px",
+    lineHeight: "20px",
+
+    "& a": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "4px",
+      minHeight: "24px",
+      _phone: { minHeight: "44px" },
+      borderRadius: "var(--z-radius-xs, 4px)",
+      color: "var(--z-auth-link)",
+      fontWeight: 600,
+      textDecoration: "none",
+      "--z-icon-color": "currentColor",
+      _hover: { textDecoration: "underline" },
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
+    },
   },
 });
 
@@ -172,19 +241,18 @@ const Footer = styled("footer", {
   base: {
     display: "flex",
     alignItems: "center",
-    justifyContent: "center",
-    // long link names (German) take a second row instead of the page's width
+    justifyContent: "space-between",
     flexWrap: "wrap",
-    gap: "0 16px",
+    gap: "8px 16px",
     minHeight: "44px",
-    color: "var(--z-fg-secondary)",
+    color: "var(--z-fg-muted, var(--z-fg-secondary))",
     fontSize: "13px",
     lineHeight: "20px",
+    _phone: { justifyContent: "center" },
 
     "& nav": {
       display: "flex",
       alignItems: "center",
-      justifyContent: "center",
       flexWrap: "wrap",
       gap: "0 16px",
     },
@@ -192,32 +260,504 @@ const Footer = styled("footer", {
     "& a": {
       display: "inline-flex",
       alignItems: "center",
-      // 24 px target (WCAG 2.5.8), 44 px on phones
       minHeight: "24px",
       _phone: { minHeight: "44px", minWidth: "44px", justifyContent: "center" },
+      borderRadius: "var(--z-radius-xs, 4px)",
       color: "inherit",
       textDecoration: "none",
+      _focusVisible: {
+        outline: "2px solid var(--z-focus)",
+        outlineOffset: "2px",
+      },
     },
 
     "& a:hover": { color: "var(--z-fg-primary)" },
+    "& svg": { color: "inherit" },
   },
 });
 
-const Socials = styled("nav", {
+/* ── The showcase ─────────────────────────────────────────────────────── */
+
+const Showcase = styled("aside", {
   base: {
-    "& a": {
-      display: "grid",
-      height: "28px",
-      minWidth: "28px",
-      placeItems: "center",
-      _phone: { height: "44px", minWidth: "44px" },
-    },
-
-    "& svg": {
-      color: "inherit",
+    display: "none",
+    "@media (min-width: 1024px)": {
+      position: "relative",
+      isolation: "isolate",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      margin: "12px",
+      marginInlineStart: 0,
+      padding: "56px clamp(40px, 5vw, 80px)",
+      overflow: "hidden",
+      borderRadius: "28px",
+      color: "#F4F4FB",
+      // the night of the app with raspberry rising from one corner and
+      // indigo from the other; the same in the light theme (a picture)
+      background:
+        "radial-gradient(70% 60% at 85% 0%, rgb(224 25 95 / 0.55), transparent 70%), radial-gradient(70% 70% at 0% 100%, rgb(92 84 230 / 0.45), transparent 70%), radial-gradient(50% 40% at 30% 30%, rgb(255 122 168 / 0.10), transparent 70%), linear-gradient(160deg, #191A2C, #0D0E18)",
+      boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
     },
   },
 });
+
+/** The flock across the top of the showcase */
+const ShowcaseSky = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: -1,
+    insetInline: 0,
+    top: 0,
+    height: "45%",
+    opacity: 0.75,
+    pointerEvents: "none",
+    maskImage: "linear-gradient(to bottom, black 40%, transparent)",
+  },
+});
+
+/** A fine grid of dots fading out, for depth */
+const ShowcaseDots = styled("div", {
+  base: {
+    position: "absolute",
+    zIndex: -1,
+    inset: 0,
+    pointerEvents: "none",
+    backgroundImage:
+      "radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px)",
+    backgroundSize: "22px 22px",
+    maskImage: "radial-gradient(70% 60% at 50% 60%, black, transparent 80%)",
+  },
+});
+
+const ShowcaseText = styled("div", {
+  base: {
+    maxWidth: "580px",
+    "& h2": {
+      margin: 0,
+      fontSize: "clamp(28px, 2.4vw, 36px)",
+      lineHeight: 1.15,
+      fontWeight: 800,
+      letterSpacing: "-0.01em",
+      textWrap: "balance",
+      "&:lang(ar)": { lineHeight: 1.45, letterSpacing: 0 },
+    },
+    "& p": {
+      margin: "14px 0 0",
+      maxWidth: "440px",
+      color: "rgb(236 236 248 / 0.74)",
+      fontSize: "16px",
+      lineHeight: "26px",
+      textWrap: "pretty",
+      "&:lang(ar)": { lineHeight: "30px" },
+    },
+  },
+});
+
+/** The three pieces of the app, overlapping a little, tilted by nothing */
+const Preview = styled("div", {
+  base: {
+    position: "relative",
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+    gap: "16px",
+    maxWidth: "560px",
+    marginBlock: "40px 36px",
+  },
+});
+
+const Glass = styled("div", {
+  base: {
+    boxSizing: "border-box",
+    padding: "16px",
+    borderRadius: "18px",
+    background: "rgb(20 21 34 / 0.72)",
+    backdropFilter: "blur(14px)",
+    boxShadow:
+      "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 48px -24px rgb(0 0 0 / 0.8)",
+    "--z-icon-color": "rgb(236 236 248 / 0.72)",
+    animation: "authFloatIn 640ms cubic-bezier(0.05, 0.7, 0.1, 1) both",
+    _motionReduce: { animation: "none" },
+  },
+});
+
+const CardHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    fontSize: "13px",
+    fontWeight: 700,
+    "& small": {
+      marginInlineStart: "auto",
+      color: "rgb(236 236 248 / 0.55)",
+      fontSize: "12px",
+      fontWeight: 500,
+    },
+  },
+});
+
+/** Voice room: people in a row (the app's own pictures), the one talking
+ * ringed in green, a muted one with the crossed microphone */
+const People = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "12px",
+    marginBlockStart: "14px",
+    "& figure": {
+      position: "relative",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "6px",
+      margin: 0,
+      minWidth: 0,
+    },
+    "& img": {
+      display: "block",
+      width: "40px",
+      height: "40px",
+      borderRadius: "50%",
+    },
+    "& figure[data-talking] img": {
+      boxShadow: "0 0 0 2px #141522, 0 0 0 4px #3BD67F",
+    },
+    "& em": {
+      position: "absolute",
+      top: "26px",
+      insetInlineEnd: "-4px",
+      display: "grid",
+      placeItems: "center",
+      width: "18px",
+      height: "18px",
+      borderRadius: "50%",
+      background: "#E5484D",
+      boxShadow: "0 0 0 2px #141522",
+      "--z-icon-color": "#fff",
+    },
+    "& figcaption": {
+      maxWidth: "52px",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "11px",
+      fontWeight: 600,
+      color: "rgb(236 236 248 / 0.7)",
+    },
+  },
+});
+
+/** Someone shares a screen in the room */
+const ScreenTag = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    marginInlineStart: "auto",
+    padding: "2px 7px",
+    borderRadius: "6px",
+    background: "rgb(229 72 77 / 0.16)",
+    color: "#FF8E92",
+    fontSize: "11px",
+    fontWeight: 700,
+    "--z-icon-color": "currentColor",
+  },
+});
+
+/** A voice level: bars that move gently */
+const Level = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-end",
+    gap: "3px",
+    height: "22px",
+    marginBlockStart: "14px",
+    "& span": {
+      flex: "1 1 0",
+      borderRadius: "2px",
+      background:
+        "linear-gradient(to top, rgb(59 214 127 / 0.9), rgb(59 214 127 / 0.35))",
+      transformOrigin: "bottom",
+      animation: "authLevel 1.4s ease-in-out infinite alternate",
+      _motionReduce: { animation: "none" },
+    },
+  },
+});
+
+const EventRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    marginBlockStart: "14px",
+  },
+});
+
+const DateTile = styled("div", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flex: "none",
+    width: "48px",
+    height: "52px",
+    borderRadius: "12px",
+    background: "rgb(224 25 95 / 0.18)",
+    boxShadow: "inset 0 0 0 1px rgb(224 25 95 / 0.35)",
+    lineHeight: 1,
+    "& b": { fontSize: "20px", fontWeight: 800 },
+    "& span": {
+      fontSize: "11px",
+      fontWeight: 700,
+      color: "#FF8AB3",
+      textTransform: "uppercase",
+    },
+  },
+});
+
+const EventText = styled("div", {
+  base: {
+    minWidth: 0,
+    "& strong": { display: "block", fontSize: "15px", fontWeight: 700 },
+    "& span": {
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      marginBlockStart: "4px",
+      color: "rgb(236 236 248 / 0.6)",
+      fontSize: "12px",
+    },
+  },
+});
+
+/** The match: two sides and their scores, LIVE */
+const MatchCard = styled(Glass, {
+  base: {
+    alignSelf: "start",
+    animationDelay: "180ms",
+  },
+});
+
+const Side = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    marginBlockStart: "10px",
+    fontSize: "14px",
+    fontWeight: 600,
+    "& img": {
+      width: "26px",
+      height: "26px",
+      borderRadius: "8px",
+    },
+    "& b": {
+      marginInlineStart: "auto",
+      fontSize: "16px",
+      fontWeight: 800,
+      fontVariantNumeric: "tabular-nums",
+    },
+    "&[data-lead] b": { color: "#3BD67F" },
+  },
+});
+
+/** Under the event: who comes, and your answer stamped like a ticket */
+const StampLine = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
+    marginBlockStart: "14px",
+  },
+});
+
+const Faces = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    "& img": {
+      width: "22px",
+      height: "22px",
+      borderRadius: "50%",
+      boxShadow: "0 0 0 2px #171827",
+      marginInlineEnd: "-6px",
+    },
+    "& b": {
+      marginInlineStart: "12px",
+      fontSize: "11px",
+      fontWeight: 700,
+      color: "rgb(236 236 248 / 0.6)",
+    },
+  },
+});
+
+/** The event page's own stamp: outlined, a little tilted */
+const ShowStamp = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    minHeight: "24px",
+    paddingInline: "9px",
+    borderRadius: "6px",
+    border: "2px solid currentColor",
+    color: "#55DCC8",
+    fontSize: "12px",
+    fontWeight: 700,
+    whiteSpace: "nowrap",
+    transform: "rotate(-4deg)",
+    "--z-icon-color": "currentColor",
+  },
+});
+
+/** Two messages from the server's chat */
+const ChatCard = styled(Glass, {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+  },
+});
+
+const Msg = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: "10px",
+    "& > img": {
+      flex: "none",
+      width: "30px",
+      height: "30px",
+      borderRadius: "50%",
+    },
+    "& b": { fontSize: "13px", fontWeight: 700 },
+    "& p": {
+      margin: "2px 0 0",
+      fontSize: "13px",
+      lineHeight: "18px",
+      color: "rgb(236 236 248 / 0.78)",
+    },
+  },
+});
+
+const Reactions = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    marginBlockStart: "8px",
+    "& span": {
+      padding: "1px 7px",
+      borderRadius: "999px",
+      background: "rgb(224 25 95 / 0.16)",
+      boxShadow: "inset 0 0 0 1px rgb(224 25 95 / 0.4)",
+      fontSize: "11px",
+      fontWeight: 700,
+    },
+    "& img": { width: "24px", height: "24px" },
+  },
+});
+
+const LivePill = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    marginInlineStart: "auto",
+    padding: "2px 8px",
+    borderRadius: "999px",
+    background: "#E0195F",
+    color: "#fff",
+    fontSize: "11px",
+    fontWeight: 800,
+    letterSpacing: "0.04em",
+    "&::before": {
+      content: '""',
+      width: "6px",
+      height: "6px",
+      borderRadius: "50%",
+      background: "#fff",
+      animation: "authPulse 1.6s ease-in-out infinite",
+      _motionReduce: { animation: "none" },
+    },
+  },
+});
+
+const Features = styled("ul", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "10px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    "& li": {
+      display: "inline-flex",
+      alignItems: "center",
+      gap: "8px",
+      padding: "8px 14px 8px 10px",
+      borderRadius: "999px",
+      background: "rgb(255 255 255 / 0.06)",
+      boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.09)",
+      fontSize: "13px",
+      fontWeight: 600,
+      color: "rgb(244 244 251 / 0.9)",
+      "--z-icon-color": "var(--tone)",
+    },
+  },
+});
+
+/** Every language the app speaks, in its own name */
+function LanguagePicker() {
+  const { t, i18n } = useLingui();
+  const { locale } = useState();
+  const current = () => i18n().locale as Language;
+  const name = (id: string) =>
+    Languages[id as Language]?.display ?? id.toUpperCase();
+  return (
+    <LanguagePick data-testid="auth-language">
+      <Icon name="globe" size={16} />
+      <FloatingSelect
+        aria-label={t`Language`}
+        value={current()}
+        class={languageTrigger}
+        onChange={(event) =>
+          locale.switch(event.currentTarget.value as Language)
+        }
+      >
+        <For each={OFFERED_LANGUAGES as string[]}>
+          {(id) => (
+            <MenuItem value={id}>
+              <span lang={id}>{name(id)}</span>
+            </MenuItem>
+          )}
+        </For>
+      </FloatingSelect>
+    </LanguagePick>
+  );
+}
+
+/** The people of the showcase, with the app's own default pictures */
+const VOICE_PEOPLE: {
+  name: "sami" | "lina" | "rami" | "nour";
+  picture: string;
+  talking?: boolean;
+  muted?: boolean;
+}[] = [
+  { name: "sami", picture: "/avatars/avatar-02-cherry.svg", talking: true },
+  { name: "lina", picture: "/avatars/avatar-15-violet.svg" },
+  { name: "rami", picture: "/avatars/avatar-10-teal.svg" },
+  { name: "nour", picture: "/avatars/avatar-05-amber.svg", muted: true },
+];
+
+/** The showcase's game night: the coming Friday, 21:00 */
+const SHOWCASE_DAY = (() => {
+  const day = new Date();
+  day.setDate(day.getDate() + ((5 - day.getDay() + 7) % 7 || 7));
+  day.setHours(21, 0, 0, 0);
+  return day;
+})();
 
 let hasMountedAuthFlow = false;
 
@@ -225,11 +765,23 @@ let hasMountedAuthFlow = false;
  * Shared layout for every logged-out account flow.
  */
 export function AuthPage(props: { children?: JSX.Element }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
+  // first names as people write them in each language
+  const names = () => ({
+    sami: t`Sami`,
+    lina: t`Lina`,
+    rami: t`Rami`,
+    nour: t`Nour`,
+  });
   const state = useState();
   const location = useLocation();
   const { lifecycle } = useClientLifecycle();
   const isCreate = () => location.pathname.includes("/login/create");
+  const showSwitch = () =>
+    (isCreate() || /\/login(\/auth)?\/?$/.test(location.pathname)) &&
+    ![State.Onboarding, State.AgeRequired, State.LoggingIn].includes(
+      lifecycle.state(),
+    );
 
   const reduceMotion =
     typeof window !== "undefined" &&
@@ -247,26 +799,29 @@ export function AuthPage(props: { children?: JSX.Element }) {
         if (shouldAnimate && !reduceMotion) {
           requestAnimationFrame(() => {
             activeFlowAnimation?.cancel();
+            // the next step comes in from the end of the line: the right in
+            // left-to-right text, the left in Arabic
+            const fromX = document.documentElement.dir === "rtl" ? -20 : 20;
             activeFlowAnimation = flowElement?.animate(
               [
-                {
-                  opacity: 0,
-                  transform: "translate3d(20px, 6px, 0)",
-                },
-                {
-                  opacity: 1,
-                  transform: "translate3d(0, 0, 0)",
-                },
+                { opacity: 0, transform: `translate3d(${fromX}px, 6px, 0)` },
+                { opacity: 1, transform: "translate3d(0, 0, 0)" },
               ],
-              {
-                duration: 280,
-                easing: "cubic-bezier(0.05, 0.7, 0.1, 1)",
-              },
+              { duration: 280, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)" },
             );
           });
         }
       },
     ),
+  );
+
+  const mark = (size: number, onDark = false) => (
+    <img
+      src={brandMarkSrc(onDark || state.theme.activeTheme.darkMode)}
+      alt=""
+      width={size}
+      height={size}
+    />
   );
 
   return (
@@ -276,55 +831,23 @@ export function AuthPage(props: { children?: JSX.Element }) {
         <Titlebar bare />
       </Show>
       <PageViewport data-auth-scroll>
-        <Page>
-          <SkyBand>
-            <Sky />
-          </SkyBand>
+        <Shell>
+          <FormPane>
+            <NarrowGlow />
             <Topbar>
-              {/* the desktop app's title bar already carries the logo: one
-                  logo, not two (owner, 2026-11-13); the spacer keeps the
-                  buttons at the end of the row */}
-              <Show when={!window.native} fallback={<span aria-hidden="true" />}>
+              {/* the desktop app's title bar already carries the logo */}
+              <Show
+                when={!window.native}
+                fallback={<span aria-hidden="true" />}
+              >
                 <Brand data-auth-brand>
-                  <img
-                    src={brandMarkSrc(state.theme.activeTheme.darkMode)}
-                    alt=""
-                    width={32}
-                    height={32}
-                  />
+                  {mark(30)}
                   <BrandName />
                 </Brand>
               </Show>
 
               <TopbarActions>
-                {/* signed in already (username or age step): no switching */}
-                <AccountSwitch
-                  hidden={[State.Onboarding, State.AgeRequired].includes(
-                    lifecycle.state(),
-                  )}
-                >
-                  <Show
-                    when={isCreate()}
-                    fallback={
-                      <>
-                        <span>
-                          <Trans>New to Zrzur?</Trans>
-                        </span>
-                        <A href="/login/create">
-                          <Trans>Create account</Trans>
-                        </A>
-                      </>
-                    }
-                  >
-                    <span>
-                      <Trans>Already have an account?</Trans>
-                    </span>
-                    <A href="/login/auth">
-                      <Trans>Log in</Trans>
-                    </A>
-                  </Show>
-                </AccountSwitch>
-
+                <LanguagePicker />
                 <IconButton
                   aria-label={t`Toggle colour theme`}
                   onPress={() =>
@@ -338,13 +861,44 @@ export function AuthPage(props: { children?: JSX.Element }) {
               </TopbarActions>
             </Topbar>
 
-            <FlowWrap>
-              <FlowStack>
-                <div ref={flowElement} style={{ width: "100%" }}>
-                  <FlowBase>{props.children}</FlowBase>
-                </div>
-              </FlowStack>
-            </FlowWrap>
+            <FormArea>
+              <FormColumn ref={flowElement}>
+                <Show when={!window.native}>
+                  <ColumnMark aria-hidden="true">{mark(52)}</ColumnMark>
+                </Show>
+                <FlowBase class="z-auth-card">
+                  {props.children}
+                  {/* only where an account is chosen: logging in and
+                      creating one */}
+                  <Show when={showSwitch()}>
+                    <AccountSwitch>
+                      <Show
+                        when={isCreate()}
+                        fallback={
+                          <>
+                            <span>
+                              <Trans>New to Zrzur?</Trans>
+                            </span>
+                            <A href="/login/create">
+                              <Trans>Create account</Trans>
+                              <Icon name="arrow-right" size={16} />
+                            </A>
+                          </>
+                        }
+                      >
+                        <span>
+                          <Trans>Already have an account?</Trans>
+                        </span>
+                        <A href="/login/auth">
+                          <Trans>Log in</Trans>
+                          <Icon name="arrow-right" size={16} />
+                        </A>
+                      </Show>
+                    </AccountSwitch>
+                  </Show>
+                </FlowBase>
+              </FormColumn>
+            </FormArea>
 
             <Footer>
               <nav aria-label={t`Legal`}>
@@ -371,17 +925,187 @@ export function AuthPage(props: { children?: JSX.Element }) {
                   <Trans>Help</Trans>
                 </a>
               </nav>
-              <Socials aria-label={t`Social links`}>
+              <nav aria-label={t`Social links`}>
                 <a
                   href={SOURCE_CODE_URL}
                   target="_blank"
+                  rel="noopener"
                   aria-label="GitHub"
                 >
-                  <GitHub width={20} height={20} />
+                  <GitHub width={18} height={18} />
                 </a>
-              </Socials>
+              </nav>
             </Footer>
-        </Page>
+          </FormPane>
+
+          <Showcase data-auth-aside>
+            <ShowcaseSky>
+              <Sky />
+            </ShowcaseSky>
+            <ShowcaseDots />
+            <ShowcaseText>
+              <h2>
+                <Trans>Talk, play and meet up, all in one place</Trans>
+              </h2>
+              <p>
+                <Trans>
+                  Text and voice channels, events and tournaments for your
+                  friends and communities, in your own language.
+                </Trans>
+              </p>
+            </ShowcaseText>
+
+            {/* a picture of the app made of its own parts and pictures;
+                words in it are read from the headline and the list below */}
+            <Preview aria-hidden="true">
+              <Glass>
+                <CardHead>
+                  <Icon name="speaker-high" size={16} />
+                  <span>{t`Lobby`}</span>
+                  <ScreenTag>
+                    <Icon name="monitor" size={12} />
+                    {t`Screen share`}
+                  </ScreenTag>
+                </CardHead>
+                <People>
+                  <For each={VOICE_PEOPLE}>
+                    {(person) => (
+                      <figure
+                        data-talking={person.talking || undefined}
+                        data-muted={person.muted || undefined}
+                      >
+                        <img src={person.picture} alt="" draggable={false} />
+                        <Show when={person.muted}>
+                          <em>
+                            <Icon name="microphone-slash" size={11} />
+                          </em>
+                        </Show>
+                        <figcaption>{names()[person.name]}</figcaption>
+                      </figure>
+                    )}
+                  </For>
+                </People>
+                <Level>
+                  <For
+                    each={[0.4, 0.8, 0.55, 1, 0.65, 0.9, 0.35, 0.7, 0.5, 0.85]}
+                  >
+                    {(height, index) => (
+                      <span
+                        style={{
+                          height: `${height * 100}%`,
+                          "animation-delay": `${index() * -0.13}s`,
+                        }}
+                      />
+                    )}
+                  </For>
+                </Level>
+              </Glass>
+
+              <Glass style={{ "animation-delay": "60ms" }}>
+                <CardHead>
+                  <Icon name="calendar" size={16} />
+                  <span>{t`Events`}</span>
+                </CardHead>
+                <EventRow>
+                  <DateTile>
+                    <span>
+                      {new Intl.DateTimeFormat(i18n().locale, {
+                        weekday: "short",
+                      }).format(SHOWCASE_DAY)}
+                    </span>
+                    <b>
+                      {new Intl.DateTimeFormat(i18n().locale, {
+                        day: "numeric",
+                      }).format(SHOWCASE_DAY)}
+                    </b>
+                  </DateTile>
+                  <EventText>
+                    <strong>{t`Game night`}</strong>
+                    <span>
+                      <Icon name="clock" size={13} />
+                      {new Intl.DateTimeFormat(i18n().locale, {
+                        hour: "numeric",
+                        minute: "2-digit",
+                      }).format(SHOWCASE_DAY)}
+                      {" · "}
+                      {t`Lobby`}
+                    </span>
+                  </EventText>
+                </EventRow>
+                <StampLine>
+                  <Faces>
+                    <For each={VOICE_PEOPLE}>
+                      {(person) => <img src={person.picture} alt="" />}
+                    </For>
+                    <b>+8</b>
+                  </Faces>
+                  <ShowStamp>
+                    <Icon name="hand-waving" size={14} />
+                    {t`You are going`}
+                  </ShowStamp>
+                </StampLine>
+              </Glass>
+
+              <ChatCard style={{ "animation-delay": "120ms" }}>
+                <Msg>
+                  <img src={VOICE_PEOPLE[1].picture} alt="" />
+                  <div>
+                    <b>{names().lina}</b>
+                    <p dir="auto">{t`Who is in for the final tonight?`}</p>
+                  </div>
+                </Msg>
+                <Msg>
+                  <img src={VOICE_PEOPLE[2].picture} alt="" />
+                  <div>
+                    <b>{names().rami}</b>
+                    <p dir="auto">{t`Me! I am saving you a seat.`}</p>
+                    <Reactions>
+                      <span>🔥 4</span>
+                      <span>🎮 3</span>
+                    </Reactions>
+                  </div>
+                </Msg>
+              </ChatCard>
+
+              <MatchCard>
+                <CardHead>
+                  <Icon name="trophy" size={16} />
+                  <span>
+                    {t({ message: "Final", context: "tournament round" })}
+                  </span>
+                  <LivePill>
+                    {t({ message: "Live", context: "tournament status" })}
+                  </LivePill>
+                </CardHead>
+                <Side data-lead>
+                  <img src="/avatars/avatar-01-raspberry.svg" alt="" />
+                  <span>{t`Damascus`}</span>
+                  <b>2</b>
+                </Side>
+                <Side>
+                  <img src="/avatars/avatar-14-indigo.svg" alt="" />
+                  <span>{t`Aleppo`}</span>
+                  <b>1</b>
+                </Side>
+              </MatchCard>
+            </Preview>
+
+            <Features>
+              <li style={{ "--tone": "#FF8AB3" }}>
+                <Icon name="users-three" size={18} />
+                <Trans>Servers for friends and communities</Trans>
+              </li>
+              <li style={{ "--tone": "#B3A8FF" }}>
+                <Icon name="speaker-high" size={18} />
+                <Trans>Clear voice and screen sharing</Trans>
+              </li>
+              <li style={{ "--tone": "#F5C04A" }}>
+                <Icon name="trophy" size={18} />
+                <Trans>Tournaments, events and levels</Trans>
+              </li>
+            </Features>
+          </Showcase>
+        </Shell>
       </PageViewport>
     </Root>
   );

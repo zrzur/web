@@ -177,6 +177,17 @@ export class SoundboardPlayer {
     }
   }
 
+  /**
+   * The call is over: stop what plays, drop the decoded sounds (up to 16 MB
+   * of PCM that nothing would use until the next call) and let the audio
+   * device go. The next `play` resumes the context and decodes again.
+   */
+  release() {
+    this.stopAll();
+    for (const id of [...this.#buffers.keys()]) this.forget(id);
+    void this.#context?.suspend?.().catch(() => undefined);
+  }
+
   /** Stop whatever plays (leaving a call, deafen, muting the soundboard) */
   stopAll() {
     for (const source of this.#playing) this.#stop(source);

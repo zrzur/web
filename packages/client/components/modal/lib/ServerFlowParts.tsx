@@ -45,11 +45,13 @@ export const Choice = styled("button", {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    minHeight: "48px",
+    minHeight: "52px",
     padding: "8px 12px",
-    border: "1px solid var(--z-border-subtle)",
-    borderRadius: "10px",
-    background: "var(--z-bg-sidebar)",
+    // the app's one box, as in every other window (owner, 2026-12-06: the
+    // rows wore the sidebar's colour and did not fit)
+    border: "var(--z-box-border)",
+    borderRadius: "var(--z-box-radius)",
+    background: "var(--z-box-bg)",
     color: "var(--z-fg-primary)",
     fontFamily: "inherit",
     fontSize: "15px",
@@ -62,10 +64,13 @@ export const Choice = styled("button", {
     // direction icons turn by themselves in right-to-left (styles.css)
     "& > .z-icon": { flexShrink: 0 },
     _hover: {
-      background: "var(--z-nav-hover)",
-      borderColor: "var(--z-accent)",
+      background: "var(--z-card-bg-hover)",
+      borderColor: "color-mix(in srgb, var(--z-accent) 45%, transparent)",
+      "--z-icon-color": "var(--z-fg-secondary)",
     },
-    "&:active": { background: "var(--z-nav-selected)" },
+    "&:active": {
+      background: "color-mix(in srgb, var(--z-accent) 7%, var(--z-box-solid))",
+    },
     _focusVisible: {
       outline: "2px solid var(--z-focus)",
       outlineOffset: "2px",

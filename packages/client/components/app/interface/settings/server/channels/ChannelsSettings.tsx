@@ -50,7 +50,12 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
           props.voice ? channel.isVoice : true,
         ),
       }))
-      .filter((category) => category.channels.length || !props.voice);
+      // an empty group of channels without a category is left out
+      .filter(
+        (category) =>
+          category.channels.length ||
+          (!props.voice && category.id !== "default"),
+      );
 
   const duration = useDurationFormat();
   /** 600 → "10 minutes", 7200 → "2 hours"; the largest whole unit */
@@ -94,9 +99,8 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
       parts.push(inside ? t`${inside} in the room now` : t`Nobody in the room`);
     } else if (channel.description) {
       parts.push(channel.description.split("\n")[0]);
-    } else {
-      parts.push(t`Text channel`);
     }
+    // nothing for a plain text channel: the # already says what it is
     if (channel.mature) parts.push(t`Age-restricted`);
     return parts.join(" · ");
   };
@@ -111,13 +115,9 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
   return (
     <Column gap="xl">
       <SettingsSection
-        title={
-          props.voice ? (
-            <Trans>Voice channels</Trans>
-          ) : (
-            <Trans>Text channels</Trans>
-          )
-        }
+        // no title: the counts below cover text, voice and categories, so
+        // "Text channels" over them was wrong
+        title={props.voice ? <Trans>Voice channels</Trans> : undefined}
         description={
           props.voice ? (
             <Trans>
@@ -129,10 +129,11 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
           <Show when={canManage()}>
             <Actions>
               <Show when={!props.voice}>
+                {/* the same button as New channel beside it (owner,
+                    2026-12-06: "why two buttons, each its own colour?") */}
                 <Button
                   size="sm"
                   shape="square"
-                  variant="tonal"
                   onPress={() =>
                     openModal({ type: "create_category", server: props.server })
                   }
@@ -207,7 +208,8 @@ export function ChannelsSettings(props: { server: Server; voice?: boolean }) {
             props.server.categories?.find((c) => c.id === category.id);
           return (
             <SettingsSection
-              title={real() ? category.title : <Trans>Without category</Trans>}
+              // channels without a category: at the top, with no title
+              title={real() ? category.title : undefined}
               aside={
                 <Show when={canManage()}>
                   <Tools>

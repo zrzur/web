@@ -1,0 +1,3686 @@
+{
+  "{0} of {1} members": [
+    "{0} membres sur {1}",
+    "{0} de {1} miembros",
+    "{0} из {1} участников",
+    "{0}/{1} 名成员"
+  ],
+  "{by} invited you to the team {name}.": [
+    "{by} t'a invité dans l'équipe {name}.",
+    "{by} te invitó al equipo {name}.",
+    "{by} приглашает вас в команду {name}.",
+    "{by} 邀请你加入队伍 {name}。"
+  ],
+  "{name} said no to your application: {0}": [
+    "{name} a refusé ta candidature : {0}",
+    "{name} rechazó tu solicitud: {0}",
+    "{name} отклонила вашу заявку: {0}",
+    "{name} 拒绝了你的申请：{0}"
+  ],
+  "{name} said no to your application.": [
+    "{name} a refusé ta candidature.",
+    "{name} rechazó tu solicitud.",
+    "{name} отклонила вашу заявку.",
+    "{name} 拒绝了你的申请。"
+  ],
+  "A person can be in up to {0} teams.": [
+    "Une personne peut être dans {0} équipes au maximum.",
+    "Una persona puede estar en hasta {0} equipos.",
+    "Человек может состоять не более чем в {0} командах.",
+    "每人最多可加入 {0} 个队伍。"
+  ],
+  "A question has at most 100 characters.": [
+    "Une question fait au maximum 100 caractères.",
+    "Una pregunta tiene como máximo 100 caracteres.",
+    "Вопрос — не более 100 символов.",
+    "每个问题最多 100 个字符。"
+  ],
+  "A still or animated picture.": [
+    "Une image fixe ou animée.",
+    "Una imagen fija o animada.",
+    "Статичное или анимированное изображение.",
+    "静态或动态图片。"
+  ],
+  "A still picture.": [
+    "Une image fixe.",
+    "Una imagen fija.",
+    "Статичное изображение.",
+    "静态图片。"
+  ],
+  "A tag has 2 to 4 letters (A–Z or Arabic) or digits.": [
+    "Un tag compte 2 à 4 lettres (A–Z ou arabes) ou chiffres.",
+    "Una etiqueta tiene de 2 a 4 letras (A–Z o árabes) o dígitos.",
+    "Тег — от 2 до 4 букв (A–Z или арабских) или цифр.",
+    "标签由 2 到 4 个字母（A–Z 或阿拉伯字母）或数字组成。"
+  ],
+  "a team": [
+    "une équipe",
+    "un equipo",
+    "команда",
+    "一个队伍"
+  ],
+  "A team": [
+    "Une équipe",
+    "Un equipo",
+    "Команда",
+    "一个队伍"
+  ],
+  "A team lists at most 5 games.": [
+    "Une équipe indique au maximum 5 jeux.",
+    "Un equipo indica como máximo 5 juegos.",
+    "Команда указывает не более 5 игр.",
+    "每个队伍最多列出 5 款游戏。"
+  ],
+  "A team name has 2 to 32 characters.": [
+    "Un nom d'équipe compte 2 à 32 caractères.",
+    "El nombre de un equipo tiene de 2 a 32 caracteres.",
+    "Название команды — от 2 до 32 символов.",
+    "队伍名称为 2 到 32 个字符。"
+  ],
+  "About the team": [
+    "À propos de l'équipe",
+    "Sobre el equipo",
+    "О команде",
+    "关于队伍"
+  ],
+  "team request\u0004Accepted": [
+    "Acceptée",
+    "Aceptada",
+    "Принята",
+    "已接受"
+  ],
+  "Add a game": [
+    "Ajouter un jeu",
+    "Añadir un juego",
+    "Добавить игру",
+    "添加游戏"
+  ],
+  "team region\u0004All regions": [
+    "Toutes les régions",
+    "Todas las regiones",
+    "Все регионы",
+    "所有地区"
+  ],
+  "Another team already has this name or tag.": [
+    "Une autre équipe a déjà ce nom ou ce tag.",
+    "Otro equipo ya tiene este nombre o esta etiqueta.",
+    "Это название или тег уже заняты другой командой.",
+    "已有其他队伍使用此名称或标签。"
+  ],
+  "Any language": [
+    "Toutes les langues",
+    "Cualquier idioma",
+    "Любой язык",
+    "任何语言"
+  ],
+  "Any region": [
+    "Toutes les régions",
+    "Cualquier región",
+    "Любой регион",
+    "任何地区"
+  ],
+  "Application sent": [
+    "Candidature envoyée",
+    "Solicitud enviada",
+    "Заявка отправлена",
+    "申请已发送"
+  ],
+  "Applications sent": [
+    "Candidatures envoyées",
+    "Solicitudes enviadas",
+    "Отправленные заявки",
+    "已发送的申请"
+  ],
+  "Apply to {0}": [
+    "Postuler chez {0}",
+    "Solicitar unirse a {0}",
+    "Подать заявку в {0}",
+    "申请加入 {0}"
+  ],
+  "Apply to join": [
+    "Postuler",
+    "Solicitar unirse",
+    "Подать заявку",
+    "申请加入"
+  ],
+  "Banner and tag colour with Feather": [
+    "Bannière et couleur du tag avec Feather",
+    "Banner y color de etiqueta con Feather",
+    "Баннер и цвет тега с Feather",
+    "使用 Feather 可设置横幅和标签颜色"
+  ],
+  "Beside your name:": [
+    "À côté de ton nom :",
+    "Junto a tu nombre:",
+    "Рядом с вашим именем:",
+    "显示在你的名字旁："
+  ],
+  "team role\u0004Captain": [
+    "Capitaine",
+    "Capitán",
+    "Капитан",
+    "队长"
+  ],
+  "Champion": [
+    "Champion",
+    "Campeón",
+    "Чемпион",
+    "冠军"
+  ],
+  "team role\u0004Co-captain": [
+    "Co-capitaine",
+    "Cocapitán",
+    "Сокапитан",
+    "副队长"
+  ],
+  "Co-captains: {0} of {1}.": [
+    "Co-capitaines : {0} sur {1}.",
+    "Cocapitanes: {0} de {1}.",
+    "Сокапитаны: {0} из {1}.",
+    "副队长：{0}/{1}。"
+  ],
+  "Create a team": [
+    "Créer une équipe",
+    "Crear un equipo",
+    "Создать команду",
+    "创建队伍"
+  ],
+  "Create team": [
+    "Créer l'équipe",
+    "Crear equipo",
+    "Создать команду",
+    "创建队伍"
+  ],
+  "Default colour": [
+    "Couleur par défaut",
+    "Color predeterminado",
+    "Цвет по умолчанию",
+    "默认颜色"
+  ],
+  "Disband": [
+    "Dissoudre",
+    "Disolver",
+    "Распустить",
+    "解散"
+  ],
+  "Disband the team": [
+    "Dissoudre l'équipe",
+    "Disolver el equipo",
+    "Распустить команду",
+    "解散队伍"
+  ],
+  "Don't show a tag": [
+    "Ne pas afficher de tag",
+    "No mostrar etiqueta",
+    "Не показывать тег",
+    "不显示标签"
+  ],
+  "e.g. EA SPORTS FC, Valorant, Chess": [
+    "ex. EA SPORTS FC, Valorant, Échecs",
+    "p. ej. EA SPORTS FC, Valorant, Ajedrez",
+    "например, EA SPORTS FC, Valorant, шахматы",
+    "例如：EA SPORTS FC、Valorant、国际象棋"
+  ],
+  "e.g. We play weekday evenings and need a goalkeeper.": [
+    "ex. On joue en soirée en semaine et on cherche un gardien.",
+    "p. ej. Jugamos entre semana por la tarde y necesitamos un portero.",
+    "например, играем по будним вечерам, нужен вратарь.",
+    "例如：我们工作日晚上打比赛，需要一名守门员。"
+  ],
+  "Edit team": [
+    "Modifier l'équipe",
+    "Editar equipo",
+    "Изменить команду",
+    "编辑队伍"
+  ],
+  "team region\u0004Egypt": [
+    "Égypte",
+    "Egipto",
+    "Египет",
+    "埃及"
+  ],
+  "Filter teams": [
+    "Filtrer les équipes",
+    "Filtrar equipos",
+    "Фильтр команд",
+    "筛选队伍"
+  ],
+  "Find a team": [
+    "Trouver une équipe",
+    "Buscar un equipo",
+    "Найти команду",
+    "寻找队伍"
+  ],
+  "Founded": [
+    "Créée le",
+    "Fundado",
+    "Основана",
+    "成立于"
+  ],
+  "team region\u0004Gulf": [
+    "Golfe",
+    "Golfo",
+    "Залив",
+    "海湾地区"
+  ],
+  "Invite players": [
+    "Inviter des joueurs",
+    "Invitar jugadores",
+    "Пригласить игроков",
+    "邀请玩家"
+  ],
+  "Invited by <0>{0}</0>": [
+    "Invité par <0>{0}</0>",
+    "Invitación de <0>{0}</0>",
+    "Приглашение от <0>{0}</0>",
+    "由 <0>{0}</0> 邀请"
+  ],
+  "Invites sent": [
+    "Invitations envoyées",
+    "Invitaciones enviadas",
+    "Отправленные приглашения",
+    "已发送的邀请"
+  ],
+  "Invites, applications, and creating a team.": [
+    "Invitations, candidatures et création d'équipe.",
+    "Invitaciones, solicitudes y crear un equipo.",
+    "Приглашения, заявки и создание команды.",
+    "邀请、申请与创建队伍。"
+  ],
+  "Join or create a team to show its tag.": [
+    "Rejoins ou crée une équipe pour afficher son tag.",
+    "Únete a un equipo o crea uno para mostrar su etiqueta.",
+    "Вступите в команду или создайте её, чтобы показывать тег.",
+    "加入或创建队伍即可显示其标签。"
+  ],
+  "Leave team": [
+    "Quitter l'équipe",
+    "Salir del equipo",
+    "Покинуть команду",
+    "退出队伍"
+  ],
+  "team region\u0004Levant": [
+    "Levant",
+    "Levante",
+    "Левант",
+    "黎凡特"
+  ],
+  "team region\u0004Maghreb": [
+    "Maghreb",
+    "Magreb",
+    "Магриб",
+    "马格里布"
+  ],
+  "Make captain": [
+    "Nommer capitaine",
+    "Hacer capitán",
+    "Сделать капитаном",
+    "设为队长"
+  ],
+  "Make someone else captain before you leave.": [
+    "Nomme quelqu'un d'autre capitaine avant de partir.",
+    "Haz capitán a otra persona antes de salir.",
+    "Перед уходом назначьте другого капитана.",
+    "离开前请先将队长移交给他人。"
+  ],
+  "Matches lost": [
+    "Matchs perdus",
+    "Partidas perdidas",
+    "Проиграно матчей",
+    "败场"
+  ],
+  "Matches won": [
+    "Matchs gagnés",
+    "Partidas ganadas",
+    "Выиграно матчей",
+    "胜场"
+  ],
+  "team role\u0004Member": [
+    "Membre",
+    "Miembro",
+    "Участник",
+    "成员"
+  ],
+  "Message (optional)": [
+    "Message (facultatif)",
+    "Mensaje (opcional)",
+    "Сообщение (необязательно)",
+    "留言（可选）"
+  ],
+  "My teams": [
+    "Mes équipes",
+    "Mis equipos",
+    "Мои команды",
+    "我的队伍"
+  ],
+  "Name and tag": [
+    "Nom et tag",
+    "Nombre y etiqueta",
+    "Название и тег",
+    "名称和标签"
+  ],
+  "No applications are waiting.": [
+    "Aucune candidature en attente.",
+    "No hay solicitudes pendientes.",
+    "Нет ожидающих заявок.",
+    "没有待处理的申请。"
+  ],
+  "No members yet.": [
+    "Pas encore de membres.",
+    "Aún no hay miembros.",
+    "Пока нет участников.",
+    "暂无成员。"
+  ],
+  "No one found. Only people you share a server or a chat with can be found here.": [
+    "Personne trouvé. Seules les personnes avec qui tu partages un serveur ou une discussion apparaissent ici.",
+    "No se encontró a nadie. Aquí solo aparecen personas con las que compartes un servidor o un chat.",
+    "Никого не найдено. Здесь можно найти только тех, с кем у вас общий сервер или чат.",
+    "未找到任何人。这里只能找到与你有共同服务器或聊天的人。"
+  ],
+  "No tag beside your name.": [
+    "Aucun tag à côté de ton nom.",
+    "Sin etiqueta junto a tu nombre.",
+    "Без тега рядом с именем.",
+    "你的名字旁不显示标签。"
+  ],
+  "No team is recruiting right now.": [
+    "Aucune équipe ne recrute pour le moment.",
+    "Ningún equipo está reclutando ahora mismo.",
+    "Сейчас ни одна команда не набирает игроков.",
+    "目前没有队伍在招募。"
+  ],
+  "No team matches these filters.": [
+    "Aucune équipe ne correspond à ces filtres.",
+    "Ningún equipo coincide con estos filtros.",
+    "Нет команд, подходящих под эти фильтры.",
+    "没有符合这些筛选条件的队伍。"
+  ],
+  "No trophies yet.": [
+    "Pas encore de trophées.",
+    "Aún no hay trofeos.",
+    "Пока нет трофеев.",
+    "暂无奖杯。"
+  ],
+  "Note for players (optional)": [
+    "Note pour les joueurs (facultatif)",
+    "Nota para los jugadores (opcional)",
+    "Заметка для игроков (необязательно)",
+    "给玩家的说明（可选）"
+  ],
+  "Only the captain can do this.": [
+    "Seul le capitaine peut faire ça.",
+    "Solo el capitán puede hacer esto.",
+    "Это может только капитан.",
+    "只有队长可以执行此操作。"
+  ],
+  "Only the captain or a co-captain can do this.": [
+    "Seuls le capitaine ou un co-capitaine peuvent faire ça.",
+    "Solo el capitán o un cocapitán pueden hacer esto.",
+    "Это может только капитан или сокапитан.",
+    "只有队长或副队长可以执行此操作。"
+  ],
+  "Open for applications": [
+    "Ouvert aux candidatures",
+    "Abierto a solicitudes",
+    "Приём заявок открыт",
+    "开放申请"
+  ],
+  "Open team": [
+    "Ouvrir l'équipe",
+    "Abrir equipo",
+    "Открыть команду",
+    "打开队伍"
+  ],
+  "Place {value}": [
+    "{value}e place",
+    "Puesto {value}",
+    "{value}-е место",
+    "第 {value} 名"
+  ],
+  "Press again to confirm": [
+    "Appuie à nouveau pour confirmer",
+    "Pulsa de nuevo para confirmar",
+    "Нажмите ещё раз для подтверждения",
+    "再按一次以确认"
+  ],
+  "Press again: {0} becomes captain": [
+    "Appuie à nouveau : {0} devient capitaine",
+    "Pulsa de nuevo: {0} será capitán",
+    "Нажмите ещё раз: {0} станет капитаном",
+    "再按一次：{0} 将成为队长"
+  ],
+  "Recruiting": [
+    "Recrute",
+    "Reclutando",
+    "Набирает игроков",
+    "招募中"
+  ],
+  "Recruiting now": [
+    "Recrutent en ce moment",
+    "Reclutando ahora",
+    "Набирают сейчас",
+    "正在招募"
+  ],
+  "team request\u0004Refused": [
+    "Refusée",
+    "Rechazada",
+    "Отклонена",
+    "已拒绝"
+  ],
+  "Region": [
+    "Région",
+    "Región",
+    "Регион",
+    "地区"
+  ],
+  "Remove {name}": [
+    "Retirer {name}",
+    "Quitar a {name}",
+    "Удалить {name}",
+    "移除 {name}"
+  ],
+  "Remove question {0}": [
+    "Retirer la question {0}",
+    "Quitar la pregunta {0}",
+    "Удалить вопрос {0}",
+    "移除问题 {0}"
+  ],
+  "Report team": [
+    "Signaler l'équipe",
+    "Denunciar equipo",
+    "Пожаловаться на команду",
+    "举报队伍"
+  ],
+  "Role of {0}": [
+    "Rôle de {0}",
+    "Rol de {0}",
+    "Роль: {0}",
+    "{0} 的角色"
+  ],
+  "Runner-up": [
+    "Finaliste",
+    "Subcampeón",
+    "Второе место",
+    "亚军"
+  ],
+  "Say who you are and what you play.": [
+    "Dis qui tu es et à quoi tu joues.",
+    "Cuenta quién eres y a qué juegas.",
+    "Расскажите, кто вы и во что играете.",
+    "介绍一下你自己和你玩的游戏。"
+  ],
+  "Search your friends and people you know": [
+    "Rechercher parmi tes amis et les personnes que tu connais",
+    "Busca entre tus amigos y personas que conoces",
+    "Поиск среди друзей и знакомых",
+    "搜索你的好友和认识的人"
+  ],
+  "Show tag": [
+    "Afficher le tag",
+    "Mostrar etiqueta",
+    "Показывать тег",
+    "显示标签"
+  ],
+  "Tag": [
+    "Tag",
+    "Etiqueta",
+    "Тег",
+    "标签"
+  ],
+  "Tag colour": [
+    "Couleur du tag",
+    "Color de la etiqueta",
+    "Цвет тега",
+    "标签颜色"
+  ],
+  "Team {0}": [
+    "Équipe {0}",
+    "Equipo {0}",
+    "Команда {0}",
+    "队伍 {0}"
+  ],
+  "Team banner": [
+    "Bannière de l'équipe",
+    "Banner del equipo",
+    "Баннер команды",
+    "队伍横幅"
+  ],
+  "Team chat": [
+    "Discussion d'équipe",
+    "Chat del equipo",
+    "Чат команды",
+    "队伍聊天"
+  ],
+  "Team invite": [
+    "Invitation d'équipe",
+    "Invitación de equipo",
+    "Приглашение в команду",
+    "队伍邀请"
+  ],
+  "Team name": [
+    "Nom de l'équipe",
+    "Nombre del equipo",
+    "Название команды",
+    "队伍名称"
+  ],
+  "Team tag": [
+    "Tag d'équipe",
+    "Etiqueta del equipo",
+    "Тег команды",
+    "队伍标签"
+  ],
+  "Team tag {0}": [
+    "Tag d'équipe {0}",
+    "Etiqueta del equipo {0}",
+    "Тег команды {0}",
+    "队伍标签 {0}"
+  ],
+  "Teams": [
+    "Équipes",
+    "Equipos",
+    "Команды",
+    "队伍"
+  ],
+  "Teams are off at the moment.": [
+    "Les équipes sont désactivées pour le moment.",
+    "Los equipos están desactivados por ahora.",
+    "Команды сейчас отключены.",
+    "队伍功能暂时关闭。"
+  ],
+  "Teams looking for players. Open one to apply.": [
+    "Des équipes qui cherchent des joueurs. Ouvres-en une pour postuler.",
+    "Equipos que buscan jugadores. Abre uno para solicitar unirte.",
+    "Команды, которые ищут игроков. Откройте любую, чтобы подать заявку.",
+    "正在寻找玩家的队伍。打开一个即可申请。"
+  ],
+  "The description is too long.": [
+    "La description est trop longue.",
+    "La descripción es demasiado larga.",
+    "Описание слишком длинное.",
+    "描述太长。"
+  ],
+  "The tag of one of your teams beside your name, in chats, member lists and your profile.": [
+    "Le tag d'une de tes équipes à côté de ton nom, dans les discussions, les listes de membres et ton profil.",
+    "La etiqueta de uno de tus equipos junto a tu nombre, en chats, listas de miembros y tu perfil.",
+    "Тег одной из ваших команд рядом с именем — в чатах, списках участников и профиле.",
+    "在聊天、成员列表和个人资料中，你的名字旁显示你某个队伍的标签。"
+  ],
+  "The team chat couldn't be changed.": [
+    "La discussion d'équipe n'a pas pu être modifiée.",
+    "No se pudo cambiar el chat del equipo.",
+    "Не удалось изменить чат команды.",
+    "无法更改队伍聊天。"
+  ],
+  "The team is full.": [
+    "L'équipe est complète.",
+    "El equipo está completo.",
+    "Команда заполнена.",
+    "队伍已满。"
+  ],
+  "The team shows in \"Recruiting now\" on Discover, and players can apply from its page.": [
+    "L'équipe apparaît dans « Recrutent en ce moment » sur Découvrir, et les joueurs peuvent postuler depuis sa page.",
+    "El equipo aparece en «Reclutando ahora» en Descubrir y los jugadores pueden solicitar unirse desde su página.",
+    "Команда появится в разделе «Набирают сейчас» в «Обзоре», и игроки смогут подать заявку на её странице.",
+    "队伍会出现在“发现”的“正在招募”中，玩家可以在其页面申请。"
+  ],
+  "The team, its tag and its record are gone for everyone. This can't be undone.": [
+    "L'équipe, son tag et son palmarès disparaissent pour tout le monde. C'est irréversible.",
+    "El equipo, su etiqueta y su historial desaparecen para todos. No se puede deshacer.",
+    "Команда, её тег и статистика исчезнут для всех. Это нельзя отменить.",
+    "队伍、其标签和战绩将对所有人消失，且无法撤销。"
+  ],
+  "There are too many of these.": [
+    "Il y en a trop.",
+    "Hay demasiados.",
+    "Их слишком много.",
+    "数量过多。"
+  ],
+  "There's already a request waiting.": [
+    "Une demande est déjà en attente.",
+    "Ya hay una solicitud pendiente.",
+    "Уже есть ожидающий запрос.",
+    "已有一个待处理的请求。"
+  ],
+  "This can't be done right now.": [
+    "Impossible pour le moment.",
+    "No se puede hacer ahora mismo.",
+    "Сейчас это невозможно.",
+    "目前无法执行此操作。"
+  ],
+  "This has characters a team can't use.": [
+    "Contient des caractères qu'une équipe ne peut pas utiliser.",
+    "Contiene caracteres que un equipo no puede usar.",
+    "Содержит символы, недоступные для команды.",
+    "包含队伍无法使用的字符。"
+  ],
+  "This is too long or too short.": [
+    "C'est trop long ou trop court.",
+    "Es demasiado largo o demasiado corto.",
+    "Слишком длинно или слишком коротко.",
+    "太长或太短。"
+  ],
+  "This name or tag can't be used. Choose another one.": [
+    "Ce nom ou ce tag ne peut pas être utilisé. Choisis-en un autre.",
+    "Este nombre o etiqueta no se puede usar. Elige otro.",
+    "Это название или тег нельзя использовать. Выберите другое.",
+    "此名称或标签无法使用，请换一个。"
+  ],
+  "This needs the captain's Feather.": [
+    "Il faut que le capitaine ait Feather.",
+    "Esto requiere que el capitán tenga Feather.",
+    "Для этого капитану нужен Feather.",
+    "这需要队长拥有 Feather。"
+  ],
+  "This person isn't in the team.": [
+    "Cette personne n'est pas dans l'équipe.",
+    "Esta persona no está en el equipo.",
+    "Этот человек не состоит в команде.",
+    "此人不在队伍中。"
+  ],
+  "This request has expired.": [
+    "Cette demande a expiré.",
+    "Esta solicitud ha caducado.",
+    "Срок действия запроса истёк.",
+    "此请求已过期。"
+  ],
+  "This request was already answered.": [
+    "Cette demande a déjà reçu une réponse.",
+    "Esta solicitud ya fue respondida.",
+    "На этот запрос уже ответили.",
+    "此请求已被处理。"
+  ],
+  "This team is full: it has {0} members.": [
+    "Cette équipe est complète : elle compte {0} membres.",
+    "Este equipo está completo: tiene {0} miembros.",
+    "Команда заполнена: в ней {0} участников.",
+    "此队伍已满：共有 {0} 名成员。"
+  ],
+  "This team is full.": [
+    "Cette équipe est complète.",
+    "Este equipo está completo.",
+    "Команда заполнена.",
+    "此队伍已满。"
+  ],
+  "This team isn't looking for players right now.": [
+    "Cette équipe ne recrute pas pour le moment.",
+    "Este equipo no busca jugadores ahora mismo.",
+    "Сейчас эта команда не набирает игроков.",
+    "此队伍目前不招募玩家。"
+  ],
+  "This team said no recently. Try again later.": [
+    "Cette équipe a refusé récemment. Réessaie plus tard.",
+    "Este equipo dijo que no hace poco. Inténtalo más tarde.",
+    "Эта команда недавно отказала. Попробуйте позже.",
+    "该队伍最近拒绝过你，请稍后再试。"
+  ],
+  "Tournament wins": [
+    "Tournois gagnés",
+    "Torneos ganados",
+    "Победы в турнирах",
+    "锦标赛冠军"
+  ],
+  "Tournaments": [
+    "Tournois",
+    "Torneos",
+    "Турниры",
+    "锦标赛"
+  ],
+  "Type the team's name to confirm": [
+    "Saisis le nom de l'équipe pour confirmer",
+    "Escribe el nombre del equipo para confirmar",
+    "Введите название команды для подтверждения",
+    "输入队伍名称以确认"
+  ],
+  "Type the team's name to confirm.": [
+    "Saisis le nom de l'équipe pour confirmer.",
+    "Escribe el nombre del equipo para confirmar.",
+    "Введите название команды для подтверждения.",
+    "输入队伍名称以确认。"
+  ],
+  "Up to {0} games.": [
+    "Jusqu'à {0} jeux.",
+    "Hasta {0} juegos.",
+    "До {0} игр.",
+    "最多 {0} 款游戏。"
+  ],
+  "Up to {0} members and {1} co-captains with Feather": [
+    "Jusqu'à {0} membres et {1} co-capitaines avec Feather",
+    "Hasta {0} miembros y {1} cocapitanes con Feather",
+    "До {0} участников и {1} сокапитанов с Feather",
+    "使用 Feather 最多 {0} 名成员和 {1} 名副队长"
+  ],
+  "Up to {0} questions with Feather": [
+    "Jusqu'à {0} questions avec Feather",
+    "Hasta {0} preguntas con Feather",
+    "До {0} вопросов с Feather",
+    "使用 Feather 最多 {0} 个问题"
+  ],
+  "Upload banner": [
+    "Importer une bannière",
+    "Subir banner",
+    "Загрузить баннер",
+    "上传横幅"
+  ],
+  "Upload logo": [
+    "Importer un logo",
+    "Subir logo",
+    "Загрузить логотип",
+    "上传标志"
+  ],
+  "View invite": [
+    "Voir l'invitation",
+    "Ver invitación",
+    "Посмотреть приглашение",
+    "查看邀请"
+  ],
+  "View invites": [
+    "Voir les invitations",
+    "Ver invitaciones",
+    "Посмотреть приглашения",
+    "查看邀请"
+  ],
+  "team request\u0004Waiting": [
+    "En attente",
+    "Pendiente",
+    "Ожидает",
+    "等待中"
+  ],
+  "What you play, when you play and what you are looking for.": [
+    "À quoi vous jouez, quand vous jouez et ce que vous cherchez.",
+    "A qué jugáis, cuándo jugáis y qué buscáis.",
+    "Во что вы играете, когда и кого ищете.",
+    "你们玩什么、什么时候玩，以及在寻找什么样的队友。"
+  ],
+  "team request\u0004Withdrawn": [
+    "Retirée",
+    "Retirada",
+    "Отозвана",
+    "已撤回"
+  ],
+  "You become the captain. A person can be in up to {0} teams.": [
+    "Tu deviens capitaine. Une personne peut être dans {0} équipes au maximum.",
+    "Serás el capitán. Una persona puede estar en hasta {0} equipos.",
+    "Вы станете капитаном. Человек может состоять не более чем в {0} командах.",
+    "你将成为队长。每人最多可加入 {0} 个队伍。"
+  ],
+  "You can be in up to {0} teams.": [
+    "Tu peux être dans {0} équipes au maximum.",
+    "Puedes estar en hasta {0} equipos.",
+    "Вы можете состоять не более чем в {0} командах.",
+    "你最多可加入 {0} 个队伍。"
+  ],
+  "You have {0} team invites.": [
+    "Tu as {0} invitations d'équipe.",
+    "Tienes {0} invitaciones de equipo.",
+    "У вас приглашений в команды: {0}.",
+    "你有 {0} 个队伍邀请。"
+  ],
+  "You're already in this team.": [
+    "Tu es déjà dans cette équipe.",
+    "Ya estás en este equipo.",
+    "Вы уже в этой команде.",
+    "你已在此队伍中。"
+  ],
+  "You're in as many teams as you can be.": [
+    "Tu es déjà dans le nombre maximal d'équipes.",
+    "Ya estás en el máximo de equipos posible.",
+    "Вы уже состоите в максимальном числе команд.",
+    "你加入的队伍已达上限。"
+  ],
+  "You're not in a team yet. Create one, or find one that is recruiting.": [
+    "Tu n'es pas encore dans une équipe. Crées-en une ou trouve une équipe qui recrute.",
+    "Aún no estás en un equipo. Crea uno o busca uno que esté reclutando.",
+    "Вы пока не в команде. Создайте свою или найдите ту, что набирает игроков.",
+    "你还没有加入队伍。创建一个，或寻找正在招募的队伍。"
+  ],
+  "You're now in the team {name}.": [
+    "Tu fais maintenant partie de l'équipe {name}.",
+    "Ahora estás en el equipo {name}.",
+    "Теперь вы в команде {name}.",
+    "你已加入队伍 {name}。"
+  ],
+  "Your teams": [
+    "Tes équipes",
+    "Tus equipos",
+    "Ваши команды",
+    "你的队伍"
+  ],
+  "{0, plural, one {# application waiting} other {# applications waiting}}": [
+    "{0, plural, one {# candidature en attente} other {# candidatures en attente}}",
+    "{0, plural, one {# solicitud en espera} other {# solicitudes en espera}}",
+    "{0, plural, one {# заявка ждёт} few {# заявки ждут} many {# заявок ждут} other {# заявки ждут}}",
+    "{0, plural, other {# 份申请待审核}}"
+  ],
+  "{0, plural, one {# question} other {# questions}}": [
+    "{0, plural, one {# question} other {# questions}}",
+    "{0, plural, one {# pregunta} other {# preguntas}}",
+    "{0, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}}",
+    "{0, plural, other {# 个问题}}"
+  ],
+  "{0} of {1} fields": [
+    "{0} champs sur {1}",
+    "{0} de {1} campos",
+    "{0} из {1} полей",
+    "{0} / {1} 个字段"
+  ],
+  "A message with the form's title, description and an Apply button. Posting it again moves it to the channel chosen.": [
+    "Un message avec le titre du formulaire, sa description et un bouton Postuler. Le publier à nouveau le déplace dans le salon choisi.",
+    "Un mensaje con el título del formulario, su descripción y un botón Solicitar. Publicarlo de nuevo lo mueve al canal elegido.",
+    "Сообщение с названием формы, описанием и кнопкой «Подать заявку». Повторная публикация переносит его в выбранный канал.",
+    "一条包含表单标题、说明和“申请”按钮的消息。再次发布会将其移到所选频道。"
+  ],
+  "Accept this application?": [
+    "Accepter cette candidature ?",
+    "¿Aceptar esta solicitud?",
+    "Принять эту заявку?",
+    "接受此申请？"
+  ],
+  "application status\u0004Accepted": [
+    "Acceptée",
+    "Aceptada",
+    "Принята",
+    "已接受"
+  ],
+  "Accepting gives: {0}": [
+    "Accepter donne : {0}",
+    "Aceptar otorga: {0}",
+    "При принятии выдаются: {0}",
+    "接受后授予：{0}"
+  ],
+  "Account age in days (at least)": [
+    "Âge du compte en jours (au moins)",
+    "Antigüedad de la cuenta en días (mínimo)",
+    "Возраст аккаунта в днях (не меньше)",
+    "账号注册天数（至少）"
+  ],
+  "Account: {0} days old": [
+    "Compte : créé il y a {0} jours",
+    "Cuenta: {0} días de antigüedad",
+    "Аккаунт: {0} дн.",
+    "账号：已注册 {0} 天"
+  ],
+  "Add at least one question.": [
+    "Ajoutez au moins une question.",
+    "Añade al menos una pregunta.",
+    "Добавьте хотя бы один вопрос.",
+    "请至少添加一个问题。"
+  ],
+  "After a refusal, you can apply again after {0} days.": [
+    "Après un refus, vous pouvez postuler à nouveau après {0} jours.",
+    "Tras un rechazo, puedes volver a solicitar después de {0} días.",
+    "После отказа подать заявку снова можно через {0} дн.",
+    "被拒绝后，{0} 天后可再次申请。"
+  ],
+  "All forms": [
+    "Tous les formulaires",
+    "Todos los formularios",
+    "Все формы",
+    "全部表单"
+  ],
+  "An application form can't ask for files.": [
+    "Un formulaire de candidature ne peut pas demander de fichiers.",
+    "Un formulario de solicitud no puede pedir archivos.",
+    "Форма заявки не может запрашивать файлы.",
+    "申请表单不能要求上传文件。"
+  ],
+  "server applications\u0004Application": [
+    "Candidature",
+    "Solicitud",
+    "Заявка",
+    "申请"
+  ],
+  "server applications\u0004Applications": [
+    "Candidatures",
+    "Solicitudes",
+    "Заявки",
+    "申请"
+  ],
+  "Applications are not available on this Zrzur server.": [
+    "Les candidatures ne sont pas disponibles sur ce serveur Zrzur.",
+    "Las solicitudes no están disponibles en este servidor de Zrzur.",
+    "Заявки недоступны на этом сервере Zrzur.",
+    "此 Zrzur 服务器不支持申请功能。"
+  ],
+  "Applications are off in this server.": [
+    "Les candidatures sont désactivées sur ce serveur.",
+    "Las solicitudes están desactivadas en este servidor.",
+    "Заявки на этом сервере выключены.",
+    "此服务器已关闭申请功能。"
+  ],
+  "Applications in this server": [
+    "Candidatures sur ce serveur",
+    "Solicitudes en este servidor",
+    "Заявки на этом сервере",
+    "此服务器的申请"
+  ],
+  "Applications you sent to servers, and what was decided.": [
+    "Les candidatures que vous avez envoyées aux serveurs, et ce qui a été décidé.",
+    "Las solicitudes que enviaste a servidores y lo que se decidió.",
+    "Заявки, которые вы отправили на серверы, и принятые решения.",
+    "你向服务器提交的申请及其结果。"
+  ],
+  "server applications\u0004Apply": [
+    "Postuler",
+    "Solicitar",
+    "Подать заявку",
+    "申请"
+  ],
+  "Besides the server's reviewers, members with these roles decide applications to this form.": [
+    "En plus des évaluateurs du serveur, les membres ayant ces rôles décident des candidatures à ce formulaire.",
+    "Además de los revisores del servidor, los miembros con estos roles deciden las solicitudes de este formulario.",
+    "Помимо проверяющих сервера, заявки по этой форме решают участники с этими ролями.",
+    "除服务器审核员外，拥有这些身份组的成员也可审核此表单的申请。"
+  ],
+  "Bots can't apply.": [
+    "Les bots ne peuvent pas postuler.",
+    "Los bots no pueden presentar solicitudes.",
+    "Боты не могут подавать заявки.",
+    "机器人无法申请。"
+  ],
+  "Button label": [
+    "Texte du bouton",
+    "Texto del botón",
+    "Текст кнопки",
+    "按钮文字"
+  ],
+  "By {0}": [
+    "Par {0}",
+    "Por {0}",
+    "Решение: {0}",
+    "由 {0}"
+  ],
+  "Days as a member (at least)": [
+    "Jours en tant que membre (au moins)",
+    "Días como miembro (mínimo)",
+    "Дней в сервере (не меньше)",
+    "成为成员的天数（至少）"
+  ],
+  "Days before applying again after a refusal": [
+    "Jours avant de postuler à nouveau après un refus",
+    "Días antes de volver a solicitar tras un rechazo",
+    "Дней до повторной заявки после отказа",
+    "被拒绝后再次申请需等待的天数"
+  ],
+  "Delete form": [
+    "Supprimer le formulaire",
+    "Eliminar formulario",
+    "Удалить форму",
+    "删除表单"
+  ],
+  "Delete this form": [
+    "Supprimer ce formulaire",
+    "Eliminar este formulario",
+    "Удалить эту форму",
+    "删除此表单"
+  ],
+  "Delete this form?": [
+    "Supprimer ce formulaire ?",
+    "¿Eliminar este formulario?",
+    "Удалить эту форму?",
+    "删除此表单？"
+  ],
+  "Each form has its questions, the roles it gives and who may apply. Post its panel in a channel so members find the Apply button.": [
+    "Chaque formulaire a ses questions, les rôles qu'il donne et qui peut postuler. Publiez son panneau dans un salon pour que les membres trouvent le bouton Postuler.",
+    "Cada formulario tiene sus preguntas, los roles que otorga y quién puede solicitar. Publica su panel en un canal para que los miembros encuentren el botón Solicitar.",
+    "У каждой формы свои вопросы, выдаваемые роли и условия подачи. Опубликуйте её панель в канале, чтобы участники нашли кнопку «Подать заявку».",
+    "每个表单都有自己的问题、授予的身份组和申请条件。在频道中发布其面板，成员即可找到“申请”按钮。"
+  ],
+  "Filter applications": [
+    "Filtrer les candidatures",
+    "Filtrar solicitudes",
+    "Фильтр заявок",
+    "筛选申请"
+  ],
+  "Forms": [
+    "Formulaires",
+    "Formularios",
+    "Формы",
+    "表单"
+  ],
+  "Forms members fill in to apply, who reviews them, and the roles given on acceptance.": [
+    "Les formulaires que les membres remplissent pour postuler, qui les examine et les rôles donnés à l'acceptation.",
+    "Formularios que los miembros rellenan para solicitar, quién los revisa y los roles que se otorgan al aceptar.",
+    "Формы для заявок участников, кто их проверяет и какие роли выдаются при принятии.",
+    "成员填写以提交申请的表单、审核者，以及通过后授予的身份组。"
+  ],
+  "Its panel message and every application sent with it are deleted.": [
+    "Son message de panneau et toutes les candidatures envoyées avec lui sont supprimés.",
+    "Se eliminan su mensaje de panel y todas las solicitudes enviadas con él.",
+    "Сообщение-панель и все заявки, отправленные через форму, будут удалены.",
+    "其面板消息及通过它提交的所有申请都将被删除。"
+  ],
+  "Its panel message and every application sent with it are deleted. This can't be undone.": [
+    "Son message de panneau et toutes les candidatures envoyées avec lui sont supprimés. Cette action est irréversible.",
+    "Se eliminan su mensaje de panel y todas las solicitudes enviadas con él. No se puede deshacer.",
+    "Сообщение-панель и все заявки, отправленные через форму, будут удалены. Это нельзя отменить.",
+    "其面板消息及通过它提交的所有申请都将被删除。此操作无法撤销。"
+  ],
+  "Make a form for what people can apply for: staff, a team, a partnership.": [
+    "Créez un formulaire pour ce à quoi on peut postuler : l'équipe de modération, une équipe, un partenariat.",
+    "Crea un formulario para lo que se puede solicitar: el staff, un equipo, una alianza.",
+    "Создайте форму для того, куда можно подать заявку: в команду модераторов, в команду, на партнёрство.",
+    "为可申请的内容创建表单：管理团队、队伍、合作伙伴。"
+  ],
+  "Member for {0} days": [
+    "Membre depuis {0} jours",
+    "Miembro desde hace {0} días",
+    "В сервере {0} дн.",
+    "已成为成员 {0} 天"
+  ],
+  "Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles.": [
+    "Les membres remplissent vos formulaires pour postuler, par exemple pour rejoindre la modération. Les évaluateurs acceptent ou refusent, et l'acceptation donne des rôles.",
+    "Los miembros rellenan tus formularios para solicitar, por ejemplo, unirse al staff. Los revisores aceptan o rechazan, y aceptar otorga roles.",
+    "Участники заполняют ваши формы, чтобы подать заявку, например в команду модераторов. Проверяющие принимают или отклоняют, а принятие выдаёт роли.",
+    "成员填写你的表单来提交申请，例如加入管理团队。审核员可接受或拒绝，接受后将授予身份组。"
+  ],
+  "Members with these roles read and decide applications. People who can manage the server always can. A form can add its own reviewers.": [
+    "Les membres ayant ces rôles lisent les candidatures et en décident. Les personnes qui peuvent gérer le serveur le peuvent toujours. Un formulaire peut ajouter ses propres évaluateurs.",
+    "Los miembros con estos roles leen y deciden las solicitudes. Quienes pueden gestionar el servidor siempre pueden. Un formulario puede añadir sus propios revisores.",
+    "Участники с этими ролями читают заявки и принимают решения. Те, кто может управлять сервером, могут всегда. Форма может добавить своих проверяющих.",
+    "拥有这些身份组的成员可查看并审核申请。能管理服务器的人始终可以。表单还可以添加自己的审核员。"
+  ],
+  "More roles are given than the server's level allows.": [
+    "Plus de rôles sont donnés que le niveau du serveur ne le permet.",
+    "Se otorgan más roles de los que permite el nivel del servidor.",
+    "Выдаётся больше ролей, чем позволяет уровень сервера.",
+    "授予的身份组超出了服务器等级的上限。"
+  ],
+  "server applications\u0004My applications": [
+    "Mes candidatures",
+    "Mis solicitudes",
+    "Мои заявки",
+    "我的申请"
+  ],
+  "Needs a server at level {0}. Open Wings": [
+    "Nécessite un serveur de niveau {0}. Ouvrir Plumes",
+    "Requiere un servidor de nivel {0}. Abrir Plumas",
+    "Нужен сервер уровня {0}. Открыть Перья",
+    "需要服务器达到 {0} 级。打开羽毛"
+  ],
+  "New applications and every decision are written here.": [
+    "Les nouvelles candidatures et chaque décision sont écrites ici.",
+    "Aquí se registran las nuevas solicitudes y cada decisión.",
+    "Сюда пишутся новые заявки и все решения.",
+    "新申请和每个审核结果都会记录在这里。"
+  ],
+  "New form": [
+    "Nouveau formulaire",
+    "Nuevo formulario",
+    "Новая форма",
+    "新建表单"
+  ],
+  "No · {0}": [
+    "Non · {0}",
+    "No · {0}",
+    "Нет · {0}",
+    "否 · {0}"
+  ],
+  "No answer": [
+    "Pas de réponse",
+    "Sin respuesta",
+    "Нет ответа",
+    "未作答"
+  ],
+  "No applications are waiting": [
+    "Aucune candidature en attente",
+    "No hay solicitudes en espera",
+    "Нет ожидающих заявок",
+    "没有待审核的申请"
+  ],
+  "No applications here": [
+    "Aucune candidature ici",
+    "No hay solicitudes aquí",
+    "Здесь нет заявок",
+    "这里没有申请"
+  ],
+  "No forms yet": [
+    "Aucun formulaire pour l'instant",
+    "Aún no hay formularios",
+    "Форм пока нет",
+    "还没有表单"
+  ],
+  "No log channel": [
+    "Aucun salon de journal",
+    "Sin canal de registro",
+    "Без канала журнала",
+    "无日志频道"
+  ],
+  "Not a member of this server any more": [
+    "N'est plus membre de ce serveur",
+    "Ya no es miembro de este servidor",
+    "Больше не участник этого сервера",
+    "已不再是此服务器的成员"
+  ],
+  "One of the roles can't be used here.": [
+    "L'un des rôles ne peut pas être utilisé ici.",
+    "Uno de los roles no se puede usar aquí.",
+    "Одну из ролей здесь использовать нельзя.",
+    "其中一个身份组无法在此使用。"
+  ],
+  "Only members with one of these roles (optional)": [
+    "Seulement les membres ayant l'un de ces rôles (facultatif)",
+    "Solo miembros con uno de estos roles (opcional)",
+    "Только участники с одной из этих ролей (необязательно)",
+    "仅限拥有以下任一身份组的成员（可选）"
+  ],
+  "Only people who can manage the server change forms.": [
+    "Seules les personnes qui peuvent gérer le serveur modifient les formulaires.",
+    "Solo quienes pueden gestionar el servidor cambian los formularios.",
+    "Менять формы могут только те, кто управляет сервером.",
+    "只有能管理服务器的人可以修改表单。"
+  ],
+  "Only reviewers see these. The applicant never does.": [
+    "Seuls les évaluateurs les voient. Jamais le candidat.",
+    "Solo los revisores ven esto. Quien solicita, nunca.",
+    "Это видят только проверяющие. Заявитель — никогда.",
+    "仅审核员可见，申请人永远看不到。"
+  ],
+  "Only the reviewers of this form do this.": [
+    "Seuls les évaluateurs de ce formulaire peuvent le faire.",
+    "Solo los revisores de este formulario pueden hacerlo.",
+    "Это могут делать только проверяющие этой формы.",
+    "只有此表单的审核员可以执行此操作。"
+  ],
+  "Only this server's reviewers see its applications.": [
+    "Seuls les évaluateurs de ce serveur voient ses candidatures.",
+    "Solo los revisores de este servidor ven sus solicitudes.",
+    "Заявки этого сервера видят только его проверяющие.",
+    "只有此服务器的审核员能查看其申请。"
+  ],
+  "Panel in #{0}": [
+    "Panneau dans #{0}",
+    "Panel en #{0}",
+    "Панель в #{0}",
+    "面板位于 #{0}"
+  ],
+  "Panel message": [
+    "Message de panneau",
+    "Mensaje de panel",
+    "Сообщение-панель",
+    "面板消息"
+  ],
+  "People who don't meet these see why before they start.": [
+    "Les personnes qui ne remplissent pas ces conditions voient pourquoi avant de commencer.",
+    "Quien no cumpla esto verá el motivo antes de empezar.",
+    "Те, кто не подходит, увидят причину до начала.",
+    "不符合条件的人会在开始前看到原因。"
+  ],
+  "Post again": [
+    "Publier à nouveau",
+    "Publicar de nuevo",
+    "Опубликовать снова",
+    "重新发布"
+  ],
+  "Post panel": [
+    "Publier le panneau",
+    "Publicar panel",
+    "Опубликовать панель",
+    "发布面板"
+  ],
+  "Private notes": [
+    "Notes privées",
+    "Notas privadas",
+    "Личные заметки",
+    "私密备注"
+  ],
+  "server applications\u0004Questions": [
+    "Questions",
+    "Preguntas",
+    "Вопросы",
+    "问题"
+  ],
+  "Refuse this application?": [
+    "Refuser cette candidature ?",
+    "¿Rechazar esta solicitud?",
+    "Отклонить эту заявку?",
+    "拒绝此申请？"
+  ],
+  "application status\u0004Refused": [
+    "Refusée",
+    "Rechazada",
+    "Отклонена",
+    "已拒绝"
+  ],
+  "Review applications": [
+    "Examiner les candidatures",
+    "Revisar solicitudes",
+    "Проверка заявок",
+    "审核申请"
+  ],
+  "Reviewers": [
+    "Évaluateurs",
+    "Revisores",
+    "Проверяющие",
+    "审核员"
+  ],
+  "Reviewers of this form": [
+    "Évaluateurs de ce formulaire",
+    "Revisores de este formulario",
+    "Проверяющие этой формы",
+    "此表单的审核员"
+  ],
+  "Reviewers' votes and private notes come with Level 3.": [
+    "Les votes et notes privées des évaluateurs arrivent au niveau 3.",
+    "Los votos y notas privadas de los revisores llegan con el nivel 3.",
+    "Голоса и личные заметки проверяющих доступны с уровня 3.",
+    "审核员投票和私密备注需要 3 级。"
+  ],
+  "Some text is too long.": [
+    "Un texte est trop long.",
+    "Algún texto es demasiado largo.",
+    "Какой-то текст слишком длинный.",
+    "某些文字过长。"
+  ],
+  "Something in the form isn't right. Check it and try again.": [
+    "Quelque chose ne va pas dans le formulaire. Vérifiez-le et réessayez.",
+    "Algo del formulario no está bien. Revísalo e inténtalo de nuevo.",
+    "В форме что-то не так. Проверьте и попробуйте снова.",
+    "表单有问题，请检查后重试。"
+  ],
+  "Staff application": [
+    "Candidature à la modération",
+    "Solicitud para el staff",
+    "Заявка в команду",
+    "管理团队申请"
+  ],
+  "Text, choices, a checkbox, members, roles or channels. Drag to reorder.": [
+    "Texte, choix, case à cocher, membres, rôles ou salons. Glissez pour réorganiser.",
+    "Texto, opciones, una casilla, miembros, roles o canales. Arrastra para reordenar.",
+    "Текст, варианты, флажок, участники, роли или каналы. Перетащите, чтобы изменить порядок.",
+    "文字、选项、复选框、成员、身份组或频道。拖动以重新排序。"
+  ],
+  "That channel is not in this server.": [
+    "Ce salon n'est pas sur ce serveur.",
+    "Ese canal no está en este servidor.",
+    "Этого канала нет на этом сервере.",
+    "该频道不在此服务器中。"
+  ],
+  "That's more than a form allows.": [
+    "C'est plus que ce qu'un formulaire permet.",
+    "Eso es más de lo que permite un formulario.",
+    "Это больше, чем допускает форма.",
+    "超出了表单允许的上限。"
+  ],
+  "The applicant gets a message with your reason, and must wait before applying again.": [
+    "Le candidat reçoit un message avec votre motif et doit attendre avant de postuler à nouveau.",
+    "Quien solicitó recibe un mensaje con tu motivo y debe esperar antes de volver a solicitar.",
+    "Заявитель получит сообщение с вашей причиной и должен будет подождать перед новой заявкой.",
+    "申请人会收到附有你理由的消息，并需等待一段时间才能再次申请。"
+  ],
+  "The applicant is not in the server any more.": [
+    "Le candidat n'est plus sur le serveur.",
+    "Quien solicitó ya no está en el servidor.",
+    "Заявителя больше нет на сервере.",
+    "申请人已不在此服务器中。"
+  ],
+  "The applications could not be loaded.": [
+    "Les candidatures n'ont pas pu être chargées.",
+    "No se pudieron cargar las solicitudes.",
+    "Не удалось загрузить заявки.",
+    "无法加载申请。"
+  ],
+  "The description is at most 1000 characters.": [
+    "La description fait au plus 1000 caractères.",
+    "La descripción tiene como máximo 1000 caracteres.",
+    "Описание — не больше 1000 символов.",
+    "说明最多 1000 个字符。"
+  ],
+  "The panel was posted.": [
+    "Le panneau a été publié.",
+    "Se publicó el panel.",
+    "Панель опубликована.",
+    "面板已发布。"
+  ],
+  "The questions you add show here.": [
+    "Les questions que vous ajoutez s'affichent ici.",
+    "Las preguntas que añadas aparecen aquí.",
+    "Здесь появятся добавленные вами вопросы.",
+    "你添加的问题会显示在这里。"
+  ],
+  "The roles of the form are given and the applicant gets a message.": [
+    "Les rôles du formulaire sont donnés et le candidat reçoit un message.",
+    "Se otorgan los roles del formulario y quien solicitó recibe un mensaje.",
+    "Выдаются роли формы, и заявитель получает сообщение.",
+    "将授予表单的身份组，申请人会收到消息。"
+  ],
+  "The title is at most 64 characters.": [
+    "Le titre fait au plus 64 caractères.",
+    "El título tiene como máximo 64 caracteres.",
+    "Название — не больше 64 символов.",
+    "标题最多 64 个字符。"
+  ],
+  "These roles are given at once, and the applicant gets a message.": [
+    "Ces rôles sont donnés immédiatement et le candidat reçoit un message.",
+    "Estos roles se otorgan al instante y quien solicitó recibe un mensaje.",
+    "Эти роли выдаются сразу, и заявитель получает сообщение.",
+    "这些身份组会立即授予，申请人会收到消息。"
+  ],
+  "This application changed meanwhile. Reload and try again.": [
+    "Cette candidature a changé entre-temps. Rechargez et réessayez.",
+    "Esta solicitud cambió mientras tanto. Recarga e inténtalo de nuevo.",
+    "Заявка тем временем изменилась. Обновите и попробуйте снова.",
+    "此申请已发生变化。请刷新后重试。"
+  ],
+  "This application could not be loaded.": [
+    "Cette candidature n'a pas pu être chargée.",
+    "No se pudo cargar esta solicitud.",
+    "Не удалось загрузить эту заявку.",
+    "无法加载此申请。"
+  ],
+  "This application was already decided or withdrawn.": [
+    "Cette candidature a déjà été décidée ou retirée.",
+    "Esta solicitud ya se decidió o se retiró.",
+    "По этой заявке уже есть решение, или её отозвали.",
+    "此申请已被审核或撤回。"
+  ],
+  "This form has more questions than the server's level allows.": [
+    "Ce formulaire a plus de questions que le niveau du serveur ne le permet.",
+    "Este formulario tiene más preguntas de las que permite el nivel del servidor.",
+    "В этой форме больше вопросов, чем позволяет уровень сервера.",
+    "此表单的问题数超出了服务器等级的上限。"
+  ],
+  "This form has too many applications waiting. Try again later.": [
+    "Ce formulaire a trop de candidatures en attente. Réessayez plus tard.",
+    "Este formulario tiene demasiadas solicitudes en espera. Inténtalo más tarde.",
+    "По этой форме ждёт слишком много заявок. Попробуйте позже.",
+    "此表单待审核的申请过多。请稍后再试。"
+  ],
+  "This form is closed for now.": [
+    "Ce formulaire est fermé pour le moment.",
+    "Este formulario está cerrado por ahora.",
+    "Эта форма сейчас закрыта.",
+    "此表单暂时关闭。"
+  ],
+  "This form is not there any more.": [
+    "Ce formulaire n'existe plus.",
+    "Este formulario ya no existe.",
+    "Этой формы больше нет.",
+    "此表单已不存在。"
+  ],
+  "This form is only for members with certain roles.": [
+    "Ce formulaire est réservé aux membres ayant certains rôles.",
+    "Este formulario es solo para miembros con ciertos roles.",
+    "Эта форма только для участников с определёнными ролями.",
+    "此表单仅限拥有特定身份组的成员。"
+  ],
+  "This needs Wings Level {0} on this server.": [
+    "Cela nécessite le niveau de Plumes {0} sur ce serveur.",
+    "Esto requiere el nivel de Plumas {0} en este servidor.",
+    "Для этого серверу нужен уровень Перьев {0}.",
+    "此服务器需要达到羽毛等级 {0} 才能使用此功能。"
+  ],
+  "This server has no open forms right now.": [
+    "Ce serveur n'a aucun formulaire ouvert pour le moment.",
+    "Este servidor no tiene formularios abiertos ahora.",
+    "Сейчас на этом сервере нет открытых форм.",
+    "此服务器目前没有开放的表单。"
+  ],
+  "This server has no roles yet.": [
+    "Ce serveur n'a pas encore de rôles.",
+    "Este servidor aún no tiene roles.",
+    "На этом сервере пока нет ролей.",
+    "此服务器还没有身份组。"
+  ],
+  "Untitled form": [
+    "Formulaire sans titre",
+    "Formulario sin título",
+    "Форма без названия",
+    "未命名表单"
+  ],
+  "Untitled question": [
+    "Question sans titre",
+    "Pregunta sin título",
+    "Вопрос без названия",
+    "未命名问题"
+  ],
+  "application status\u0004Waiting": [
+    "En attente",
+    "En espera",
+    "Ждёт",
+    "待审核"
+  ],
+  "Waiting applications at most": [
+    "Candidatures en attente au maximum",
+    "Máximo de solicitudes en espera",
+    "Максимум ожидающих заявок",
+    "最多待审核申请数"
+  ],
+  "What do you want to apply for?": [
+    "À quoi voulez-vous postuler ?",
+    "¿Qué quieres solicitar?",
+    "Куда вы хотите подать заявку?",
+    "你想申请什么？"
+  ],
+  "What this is for and what you expect.": [
+    "À quoi cela sert et ce que vous attendez.",
+    "Para qué es y qué esperas.",
+    "Для чего это и чего вы ожидаете.",
+    "用途以及你的期望。"
+  ],
+  "When accepted": [
+    "En cas d'acceptation",
+    "Al aceptar",
+    "При принятии",
+    "通过后"
+  ],
+  "When closed, nobody can apply with this form.": [
+    "Fermé, personne ne peut postuler avec ce formulaire.",
+    "Si está cerrado, nadie puede solicitar con este formulario.",
+    "Когда форма закрыта, никто не может подать по ней заявку.",
+    "关闭后，任何人都无法通过此表单申请。"
+  ],
+  "When members apply with one of the server's forms, their applications show up here.": [
+    "Quand des membres postulent avec l'un des formulaires du serveur, leurs candidatures s'affichent ici.",
+    "Cuando los miembros solicitan con uno de los formularios del servidor, sus solicitudes aparecen aquí.",
+    "Когда участники подают заявки по формам сервера, они появляются здесь.",
+    "成员通过服务器表单提交申请后，申请会显示在这里。"
+  ],
+  "Who can apply": [
+    "Qui peut postuler",
+    "Quién puede solicitar",
+    "Кто может подать заявку",
+    "谁可以申请"
+  ],
+  "application status\u0004Withdrawn": [
+    "Retirée",
+    "Retirada",
+    "Отозвана",
+    "已撤回"
+  ],
+  "Write a private note": [
+    "Écrire une note privée",
+    "Escribe una nota privada",
+    "Напишите личную заметку",
+    "写一条私密备注"
+  ],
+  "Yes · {0}": [
+    "Oui · {0}",
+    "Sí · {0}",
+    "Да · {0}",
+    "是 · {0}"
+  ],
+  "Yes {0} · No {1}": [
+    "Oui {0} · Non {1}",
+    "Sí {0} · No {1}",
+    "Да {0} · Нет {1}",
+    "是 {0} · 否 {1}"
+  ],
+  "You already have an application waiting with this form.": [
+    "Vous avez déjà une candidature en attente avec ce formulaire.",
+    "Ya tienes una solicitud en espera con este formulario.",
+    "У вас уже есть ожидающая заявка по этой форме.",
+    "你已有一份通过此表单提交的待审核申请。"
+  ],
+  "You can apply with this form again on {date}.": [
+    "Vous pourrez postuler à nouveau avec ce formulaire le {date}.",
+    "Podrás volver a solicitar con este formulario el {date}.",
+    "Подать заявку по этой форме снова можно {date}.",
+    "你可以在 {date} 再次通过此表单申请。"
+  ],
+  "You can't apply while you are timed out.": [
+    "Vous ne pouvez pas postuler pendant une exclusion temporaire.",
+    "No puedes solicitar mientras estás aislado temporalmente.",
+    "Нельзя подать заявку, пока вы в тайм-ауте.",
+    "禁言期间无法申请。"
+  ],
+  "You can't apply with this form again yet.": [
+    "Vous ne pouvez pas encore postuler à nouveau avec ce formulaire.",
+    "Aún no puedes volver a solicitar con este formulario.",
+    "Пока нельзя снова подать заявку по этой форме.",
+    "你暂时还不能再次通过此表单申请。"
+  ],
+  "You can't apply with this form.": [
+    "Vous ne pouvez pas postuler avec ce formulaire.",
+    "No puedes solicitar con este formulario.",
+    "Вы не можете подать заявку по этой форме.",
+    "你无法通过此表单申请。"
+  ],
+  "You can't decide your own application.": [
+    "Vous ne pouvez pas décider de votre propre candidature.",
+    "No puedes decidir tu propia solicitud.",
+    "Нельзя решать по своей собственной заявке.",
+    "你不能审核自己的申请。"
+  ],
+  "You have been a member for at least {0} days.": [
+    "Vous êtes membre depuis au moins {0} jours.",
+    "Eres miembro desde hace al menos {0} días.",
+    "Вы в сервере не меньше {0} дн.",
+    "你已成为成员至少 {0} 天。"
+  ],
+  "You have one of these roles: {roles}": [
+    "Vous avez l'un de ces rôles : {roles}",
+    "Tienes uno de estos roles: {roles}",
+    "У вас есть одна из ролей: {roles}",
+    "你拥有以下任一身份组：{roles}"
+  ],
+  "You haven't been in this server long enough to apply.": [
+    "Vous n'êtes pas sur ce serveur depuis assez longtemps pour postuler.",
+    "Aún no llevas suficiente tiempo en este servidor para solicitar.",
+    "Вы недостаточно долго на этом сервере, чтобы подать заявку.",
+    "你加入此服务器的时间还不够，无法申请。"
+  ],
+  "You haven't sent any applications yet.": [
+    "Vous n'avez encore envoyé aucune candidature.",
+    "Aún no has enviado ninguna solicitud.",
+    "Вы ещё не отправляли заявок.",
+    "你还没有提交任何申请。"
+  ],
+  "Your account is at least {0} days old.": [
+    "Votre compte a au moins {0} jours.",
+    "Tu cuenta tiene al menos {0} días.",
+    "Вашему аккаунту не меньше {0} дн.",
+    "你的账号已注册至少 {0} 天。"
+  ],
+  "Your account is too new to apply with this form.": [
+    "Votre compte est trop récent pour postuler avec ce formulaire.",
+    "Tu cuenta es demasiado nueva para solicitar con este formulario.",
+    "Ваш аккаунт слишком новый, чтобы подать заявку по этой форме.",
+    "你的账号注册时间太短，无法通过此表单申请。"
+  ],
+  "Your application was sent. You'll get a message when it's decided.": [
+    "Votre candidature a été envoyée. Vous recevrez un message quand elle sera décidée.",
+    "Tu solicitud se envió. Recibirás un mensaje cuando se decida.",
+    "Заявка отправлена. Вы получите сообщение, когда по ней примут решение.",
+    "你的申请已提交。审核结果出来后你会收到消息。"
+  ],
+  "Your application was withdrawn.": [
+    "Votre candidature a été retirée.",
+    "Tu solicitud se retiró.",
+    "Ваша заявка отозвана.",
+    "你的申请已撤回。"
+  ],
+  "{0, plural, one {# live now} other {# live now}}": [
+    "{0, plural, one {# en direct} other {# en direct}}",
+    "{0, plural, one {# en directo} other {# en directo}}",
+    "{0, plural, one {# идёт сейчас} few {# идут сейчас} many {# идут сейчас} other {# идут сейчас}}",
+    "{0, plural, other {# 场正在进行}}"
+  ],
+  "{0, plural, one {# open for sign-up} other {# open for sign-up}}": [
+    "{0, plural, one {# inscription ouverte} other {# inscriptions ouvertes}}",
+    "{0, plural, one {# con inscripción abierta} other {# con inscripción abierta}}",
+    "{0, plural, one {# открыт для записи} few {# открыты для записи} many {# открыты для записи} other {# открыты для записи}}",
+    "{0, plural, other {# 场正在报名}}"
+  ],
+  "{0, plural, one {# starts today} other {# start today}}": [
+    "{0, plural, one {# commence aujourd'hui} other {# commencent aujourd'hui}}",
+    "{0, plural, one {# empieza hoy} other {# empiezan hoy}}",
+    "{0, plural, one {# начинается сегодня} few {# начинаются сегодня} many {# начинаются сегодня} other {# начинаются сегодня}}",
+    "{0, plural, other {今天开始 # 场}}"
+  ],
+  "{0, plural, one {# tournament coming up or live} other {# tournaments coming up or live}}": [
+    "{0, plural, one {# tournoi à venir ou en cours} other {# tournois à venir ou en cours}}",
+    "{0, plural, one {# torneo próximo o en curso} other {# torneos próximos o en curso}}",
+    "{0, plural, one {# турнир скоро или идёт} few {# турнира скоро или идут} many {# турниров скоро или идут} other {# турнира скоро или идут}}",
+    "{0, plural, other {# 场锦标赛即将开始或正在进行}}"
+  ],
+  "{0, plural, one {# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.} other {# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone.}}": [
+    "{0, plural, one {# tournoi est encore en cours sur ce serveur. Il sera annulé et ses joueurs prévenus. C'est irréversible.} other {# tournois sont encore en cours sur ce serveur. Ils seront annulés et leurs joueurs prévenus. C'est irréversible.}}",
+    "{0, plural, one {# torneo sigue en curso en este servidor. Se cancelará y se avisará a sus jugadores. No se puede deshacer.} other {# torneos siguen en curso en este servidor. Se cancelarán y se avisará a sus jugadores. No se puede deshacer.}}",
+    "{0, plural, one {# турнир ещё идёт на этом сервере. Он будет отменён, игроки получат уведомление. Это нельзя отменить.} few {# турнира ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.} many {# турниров ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.} other {# турнира ещё идут на этом сервере. Они будут отменены, игроки получат уведомление. Это нельзя отменить.}}",
+    "{0, plural, other {此服务器中还有 # 场锦标赛在进行。它们将被取消，并通知其选手。此操作无法撤销。}}"
+  ],
+  "{0} against {1}: {2}": [
+    "{0} contre {1} : {2}",
+    "{0} contra {1}: {2}",
+    "{0} против {1}: {2}",
+    "{0} 对阵 {1}：{2}"
+  ],
+  "{0} disputed": [
+    "{0} en litige",
+    "{0} en disputa",
+    "Спорных: {0}",
+    "{0} 场有争议"
+  ],
+  "{0} has started. Good luck to everyone!": [
+    "{0} a commencé. Bonne chance à tous !",
+    "{0} ha empezado. ¡Suerte a todos!",
+    "{0} начался. Всем удачи!",
+    "{0} 已开始。祝大家好运！"
+  ],
+  "{0} minutes before the start": [
+    "{0} minutes avant le début",
+    "{0} minutos antes del inicio",
+    "За {0} мин до начала",
+    "开始前 {0} 分钟"
+  ],
+  "{0} of {1} matches played": [
+    "{0} matchs joués sur {1}",
+    "{0} de {1} partidas jugadas",
+    "Сыграно матчей: {0} из {1}",
+    "已进行 {0}/{1} 场对局"
+  ],
+  "{0} of {1} places": [
+    "{0} places sur {1}",
+    "{0} de {1} plazas",
+    "Мест: {0} из {1}",
+    "{0}/{1} 个名额"
+  ],
+  "{0} of {1} players": [
+    "{0} joueurs sur {1}",
+    "{0} de {1} jugadores",
+    "Игроков: {0} из {1}",
+    "{0}/{1} 名选手"
+  ],
+  "{0} places": [
+    "{0} places",
+    "{0} plazas",
+    "Мест: {0}",
+    "{0} 个名额"
+  ],
+  "{0} waiting": [
+    "{0} en attente",
+    "{0} en espera",
+    "Ожидают: {0}",
+    "{0} 个待处理"
+  ],
+  "{0} with Level 3.": [
+    "{0} avec le niveau 3.",
+    "{0} con el nivel 3.",
+    "{0} на уровне 3.",
+    "等级 3 可达 {0}。"
+  ],
+  "{0} won {1}–{2}.": [
+    "{0} a gagné {1}–{2}.",
+    "{0} ganó {1}–{2}.",
+    "{0} победил со счётом {1}–{2}.",
+    "{0} 以 {1}–{2} 获胜。"
+  ],
+  "{n} minutes": [
+    "{n} minutes",
+    "{n} minutos",
+    "{n} мин",
+    "{n} 分钟"
+  ],
+  "standings: difference\u0004+/−": [
+    "+/−",
+    "+/−",
+    "+/−",
+    "+/−"
+  ],
+  "<0>{0}</0> beat <1>{1}</1> <2><3>{2}–{3}</3></2> in {4}.": [
+    "<0>{0}</0> a battu <1>{1}</1> <2><3>{2}–{3}</3></2> dans {4}.",
+    "<0>{0}</0> venció a <1>{1}</1> <2><3>{2}–{3}</3></2> en {4}.",
+    "<0>{0}</0> победил <1>{1}</1> <2><3>{2}–{3}</3></2> в турнире {4}.",
+    "<0>{0}</0> 在 {4} 中以 <2><3>{2}–{3}</3></2> 战胜 <1>{1}</1>。"
+  ],
+  "<0>{0}</0> invited you to their team.": [
+    "<0>{0}</0> vous a invité dans son équipe.",
+    "<0>{0}</0> te invitó a su equipo.",
+    "<0>{0}</0> приглашает вас в свою команду.",
+    "<0>{0}</0> 邀请你加入队伍。"
+  ],
+  "<0>{0}</0> won {1}. Congratulations!": [
+    "<0>{0}</0> a remporté {1}. Félicitations !",
+    "<0>{0}</0> ganó {1}. ¡Enhorabuena!",
+    "<0>{0}</0> выиграл {1}. Поздравляем!",
+    "<0>{0}</0> 赢得了 {1}。恭喜！"
+  ],
+  "0 lets every account in. Keeps out new throwaway accounts.": [
+    "0 accepte tous les comptes. Écarte les comptes jetables récents.",
+    "0 admite cualquier cuenta. Deja fuera las cuentas nuevas desechables.",
+    "0 — пускать все аккаунты. Отсекает новые одноразовые аккаунты.",
+    "0 表示所有账号都可参加。可挡住新建的小号。"
+  ],
+  "0 to 3650 days.": [
+    "De 0 à 3650 jours.",
+    "De 0 a 3650 días.",
+    "От 0 до 3650 дней.",
+    "0 到 3650 天。"
+  ],
+  "1 means solo: everyone plays for themselves.": [
+    "1 signifie en solo : chacun joue pour soi.",
+    "1 significa individual: cada uno juega por sí mismo.",
+    "1 — одиночный: каждый играет сам за себя.",
+    "1 表示个人赛：每人各自参赛。"
+  ],
+  "1 to 4 go on from each group.": [
+    "De 1 à 4 se qualifient par groupe.",
+    "Pasan de 1 a 4 de cada grupo.",
+    "Из каждой группы выходят от 1 до 4.",
+    "每组晋级 1 到 4 名。"
+  ],
+  "2 to 32 groups.": [
+    "De 2 à 32 groupes.",
+    "De 2 a 32 grupos.",
+    "От 2 до 32 групп.",
+    "2 到 32 个小组。"
+  ],
+  "5 to 60 minutes.": [
+    "De 5 à 60 minutes.",
+    "De 5 a 60 minutos.",
+    "От 5 до 60 минут.",
+    "5 到 60 分钟。"
+  ],
+  "A draft: only organisers see it until registration opens.": [
+    "Un brouillon : seuls les organisateurs le voient jusqu'à l'ouverture des inscriptions.",
+    "Un borrador: solo los organizadores lo ven hasta que se abran las inscripciones.",
+    "Черновик: его видят только организаторы, пока не откроется регистрация.",
+    "草稿：报名开放前只有组织者可见。"
+  ],
+  "A label for Discover; nobody is kept out by it.": [
+    "Une indication pour Découvrir ; personne n'est exclu pour autant.",
+    "Una etiqueta para Discover; no deja fuera a nadie.",
+    "Метка для «Обзора»; никого не ограничивает.",
+    "仅用于“发现”的标签，不会拒绝任何人。"
+  ],
+  "a match": [
+    "un match",
+    "una partida",
+    "матч",
+    "一场对局"
+  ],
+  "A match has a winner: the scores can't be level.": [
+    "Un match a un vainqueur : les scores ne peuvent pas être à égalité.",
+    "Una partida tiene un ganador: los marcadores no pueden ser iguales.",
+    "У матча есть победитель: счёт не может быть равным.",
+    "对局必须分出胜负：比分不能相同。"
+  ],
+  "A side not ready in {0} loses by no-show.": [
+    "Un camp pas prêt dans {0} perd par forfait.",
+    "Un lado que no esté listo en {0} pierde por incomparecencia.",
+    "Сторона, не готовая через {0}, проигрывает из-за неявки.",
+    "{0} 内未准备的一方判负（缺席）。"
+  ],
+  "A side not ready this long after its match is ready loses the match.": [
+    "Un camp qui n'est pas prêt dans ce délai après que son match est prêt le perd.",
+    "Un lado que no esté listo tanto tiempo después de que su partida esté lista la pierde.",
+    "Сторона, не готовая спустя это время после готовности матча, проигрывает его.",
+    "对局就绪后超过这段时间仍未准备的一方判负。"
+  ],
+  "A stream address starts with https://": [
+    "Une adresse de stream commence par https://",
+    "Una dirección de stream empieza por https://",
+    "Адрес трансляции начинается с https://",
+    "直播地址以 https:// 开头"
+  ],
+  "A team has 1 to 10 players.": [
+    "Une équipe compte de 1 à 10 joueurs.",
+    "Un equipo tiene de 1 a 10 jugadores.",
+    "В команде от 1 до 10 игроков.",
+    "每支队伍 1 到 10 名选手。"
+  ],
+  "A tournament has its champion.": [
+    "Un tournoi a son champion.",
+    "Un torneo tiene campeón.",
+    "У турнира есть чемпион.",
+    "一场锦标赛决出了冠军。"
+  ],
+  "A tournament has news.": [
+    "Du nouveau dans un tournoi.",
+    "Hay novedades de un torneo.",
+    "Новости турнира.",
+    "锦标赛有新动态。"
+  ],
+  "A tournament has started.": [
+    "Un tournoi a commencé.",
+    "Ha empezado un torneo.",
+    "Турнир начался.",
+    "一场锦标赛已开始。"
+  ],
+  "A voice room where commentators talk over the matches. Everyone else listens without a microphone and reacts in the room's chat.": [
+    "Un salon vocal où des commentateurs commentent les matchs. Les autres écoutent sans micro et réagissent dans le chat du salon.",
+    "Una sala de voz donde los comentaristas narran las partidas. Los demás escuchan sin micrófono y reaccionan en el chat de la sala.",
+    "Голосовая комната, где комментаторы ведут матчи. Остальные слушают без микрофона и реагируют в чате комнаты.",
+    "解说员在语音房间里解说对局。其他人不开麦收听，并在房间聊天中互动。"
+  ],
+  "Account at least this many days old": [
+    "Compte âgé d'au moins ce nombre de jours",
+    "Cuenta con al menos esta antigüedad en días",
+    "Аккаунту не меньше стольких дней",
+    "账号注册至少天数"
+  ],
+  "Add screenshots": [
+    "Ajouter des captures d'écran",
+    "Añadir capturas",
+    "Добавить скриншоты",
+    "添加截图"
+  ],
+  "tournament region\u0004All regions": [
+    "Toutes les régions",
+    "Todas las regiones",
+    "Все регионы",
+    "所有地区"
+  ],
+  "All tournaments": [
+    "Tous les tournois",
+    "Todos los torneos",
+    "Все турниры",
+    "所有锦标赛"
+  ],
+  "An organiser approves each entry.": [
+    "Un organisateur approuve chaque inscription.",
+    "Un organizador aprueba cada inscripción.",
+    "Организатор одобряет каждую заявку.",
+    "每个报名都需组织者批准。"
+  ],
+  "Any tournament still going in this server is cancelled. This can't be undone.": [
+    "Tout tournoi encore en cours sur ce serveur sera annulé. C'est irréversible.",
+    "Se cancelará cualquier torneo que siga en curso en este servidor. No se puede deshacer.",
+    "Все идущие на этом сервере турниры будут отменены. Это нельзя отменить.",
+    "此服务器中仍在进行的锦标赛都将被取消。此操作无法撤销。"
+  ],
+  "Anyone on Zrzur can find it in Discover → Tournaments.": [
+    "Tout le monde sur Zrzur peut le trouver dans Découvrir → Tournois.",
+    "Cualquiera en Zrzur puede encontrarlo en Discover → Torneos.",
+    "Любой на Zrzur найдёт его в «Обзоре» → «Турниры».",
+    "Zrzur 上的任何人都能在“发现 → 锦标赛”中找到它。"
+  ],
+  "Approve each entry": [
+    "Approuver chaque inscription",
+    "Aprobar cada inscripción",
+    "Одобрять каждую заявку",
+    "逐个批准报名"
+  ],
+  "approved an entry": [
+    "a approuvé une inscription",
+    "aprobó una inscripción",
+    "одобрил заявку",
+    "批准了一个报名"
+  ],
+  "Automatic match rooms (a private text and voice channel for every match) come with level 3.": [
+    "Les salons de match automatiques (un salon textuel et vocal privé par match) arrivent avec le niveau 3.",
+    "Las salas de partida automáticas (un canal de texto y voz privado por partida) llegan con el nivel 3.",
+    "Автоматические комнаты матчей (личный текстовый и голосовой канал для каждого матча) доступны с уровня 3.",
+    "自动对局房间（每场对局一个私密文字和语音频道）需等级 3。"
+  ],
+  "Best of {0}": [
+    "Au meilleur des {0}",
+    "Al mejor de {0}",
+    "Bo{0}",
+    "BO{0}"
+  ],
+  "Best of {n}": [
+    "Au meilleur des {n}",
+    "Al mejor de {n}",
+    "Bo{n}",
+    "BO{n}"
+  ],
+  "Between 2 and 1024 places.": [
+    "Entre 2 et 1024 places.",
+    "Entre 2 y 1024 plazas.",
+    "От 2 до 1024 мест.",
+    "2 到 1024 个名额。"
+  ],
+  "Both sides agreed": [
+    "Les deux camps sont d'accord",
+    "Ambos lados de acuerdo",
+    "Обе стороны согласны",
+    "双方一致"
+  ],
+  "Bots can't take part in tournaments.": [
+    "Les bots ne peuvent pas participer aux tournois.",
+    "Los bots no pueden participar en torneos.",
+    "Боты не могут участвовать в турнирах.",
+    "机器人无法参加锦标赛。"
+  ],
+  "Bracket": [
+    "Tableau",
+    "Cuadro",
+    "Сетка",
+    "对阵图"
+  ],
+  "tournament match\u0004Bye": [
+    "Exempt",
+    "Pase directo",
+    "Без соперника",
+    "轮空"
+  ],
+  "Cancel the tournament": [
+    "Annuler le tournoi",
+    "Cancelar el torneo",
+    "Отменить турнир",
+    "取消锦标赛"
+  ],
+  "tournament status\u0004Cancelled": [
+    "Annulé",
+    "Cancelado",
+    "Отменён",
+    "已取消"
+  ],
+  "cancelled the tournament": [
+    "a annulé le tournoi",
+    "canceló el torneo",
+    "отменил турнир",
+    "取消了锦标赛"
+  ],
+  "Captain": [
+    "Capitaine",
+    "Capitán",
+    "Капитан",
+    "队长"
+  ],
+  "Champion: <0>{0}</0>": [
+    "Champion : <0>{0}</0>",
+    "Campeón: <0>{0}</0>",
+    "Чемпион: <0>{0}</0>",
+    "冠军：<0>{0}</0>"
+  ],
+  "Change the result as referee": [
+    "Modifier le résultat en tant qu'arbitre",
+    "Cambiar el resultado como árbitro",
+    "Изменить результат как судья",
+    "以裁判身份更改结果"
+  ],
+  "Change your report": [
+    "Modifier votre déclaration",
+    "Cambiar tu reporte",
+    "Изменить свой отчёт",
+    "修改你的上报"
+  ],
+  "changed the referees": [
+    "a modifié les arbitres",
+    "cambió los árbitros",
+    "изменил судей",
+    "更改了裁判"
+  ],
+  "changed the seeding": [
+    "a modifié les têtes de série",
+    "cambió la siembra",
+    "изменил посев",
+    "更改了种子排位"
+  ],
+  "Check in": [
+    "S'enregistrer",
+    "Confirmar asistencia",
+    "Подтвердить участие",
+    "签到"
+  ],
+  "Check-in": [
+    "Check-in",
+    "Check-in",
+    "Подтверждение участия",
+    "签到"
+  ],
+  "Check-in is off, or 5 to 180 minutes.": [
+    "Check-in désactivé, ou de 5 à 180 minutes.",
+    "Check-in desactivado, o de 5 a 180 minutos.",
+    "Подтверждение выключено или от 5 до 180 минут.",
+    "签到关闭，或 5 到 180 分钟。"
+  ],
+  "Check-in opens in {0}.": [
+    "Le check-in ouvre dans {0}.",
+    "El check-in se abre en {0}.",
+    "Подтверждение откроется через {0}.",
+    "签到将在 {0} 后开放。"
+  ],
+  "tournament entry\u0004Checked in": [
+    "Enregistré",
+    "Asistencia confirmada",
+    "Участие подтверждено",
+    "已签到"
+  ],
+  "Choose a game picture": [
+    "Choisir une image du jeu",
+    "Elegir una imagen del juego",
+    "Выбрать картинку игры",
+    "选择游戏图片"
+  ],
+  "Closes in {0}": [
+    "Ferme dans {0}",
+    "Cierra en {0}",
+    "Закроется через {0}",
+    "{0} 后关闭"
+  ],
+  "Comment on this match": [
+    "Commenter ce match",
+    "Comentar esta partida",
+    "Комментировать этот матч",
+    "解说这场对局"
+  ],
+  "Commentary room": [
+    "Salon de commentaire",
+    "Sala de comentarios",
+    "Комната комментаторов",
+    "解说房间"
+  ],
+  "Commentators": [
+    "Commentateurs",
+    "Comentaristas",
+    "Комментаторы",
+    "解说员"
+  ],
+  "Commentators at this server's level: up to {maxVoices}.": [
+    "Commentateurs au niveau de ce serveur : jusqu'à {maxVoices}.",
+    "Comentaristas en el nivel de este servidor: hasta {maxVoices}.",
+    "Комментаторов на уровне этого сервера: до {maxVoices}.",
+    "此服务器等级的解说员上限：{maxVoices}。"
+  ],
+  "Commentators can share their screen to show the game.": [
+    "Les commentateurs peuvent partager leur écran pour montrer le jeu.",
+    "Los comentaristas pueden compartir pantalla para mostrar el juego.",
+    "Комментаторы могут показывать игру через демонстрацию экрана.",
+    "解说员可以共享屏幕展示游戏画面。"
+  ],
+  "Create as draft": [
+    "Créer en brouillon",
+    "Crear como borrador",
+    "Создать черновик",
+    "创建为草稿"
+  ],
+  "Create team and register": [
+    "Créer l'équipe et s'inscrire",
+    "Crear equipo e inscribirse",
+    "Создать команду и записаться",
+    "创建队伍并报名"
+  ],
+  "Create, edit, seed and run tournaments, and approve or turn away players": [
+    "Créer, modifier, classer et gérer des tournois, et accepter ou refuser des joueurs",
+    "Crear, editar, sembrar y dirigir torneos, y aceptar o rechazar jugadores",
+    "Создавать, изменять, сеять и проводить турниры, одобрять и отклонять игроков",
+    "创建、编辑、排种子和运行锦标赛，并批准或拒绝选手"
+  ],
+  "created the tournament": [
+    "a créé le tournoi",
+    "creó el torneo",
+    "создал турнир",
+    "创建了锦标赛"
+  ],
+  "Dates": [
+    "Dates",
+    "Fechas",
+    "Даты",
+    "日期"
+  ],
+  "Decide as referee": [
+    "Décider en tant qu'arbitre",
+    "Decidir como árbitro",
+    "Решить как судья",
+    "以裁判身份裁定"
+  ],
+  "decided a no-show": [
+    "a déclaré un forfait",
+    "declaró una incomparecencia",
+    "зафиксировал неявку",
+    "判定了缺席"
+  ],
+  "Default referees": [
+    "Arbitres par défaut",
+    "Árbitros predeterminados",
+    "Судьи по умолчанию",
+    "默认裁判"
+  ],
+  "Defaults for new tournaments": [
+    "Réglages par défaut des nouveaux tournois",
+    "Valores predeterminados de los torneos nuevos",
+    "Настройки новых турниров по умолчанию",
+    "新锦标赛的默认设置"
+  ],
+  "tournament match\u0004Disputed": [
+    "En litige",
+    "En disputa",
+    "Спор",
+    "有争议"
+  ],
+  "tournament match\u0004Disqualification": [
+    "Disqualification",
+    "Descalificación",
+    "Дисквалификация",
+    "取消资格"
+  ],
+  "Disqualified": [
+    "Disqualifié",
+    "Descalificado",
+    "Дисквалифицирован",
+    "已取消资格"
+  ],
+  "tournament entry\u0004Disqualified": [
+    "Disqualifié",
+    "Descalificado",
+    "Дисквалифицирован",
+    "已取消资格"
+  ],
+  "disqualified an entry": [
+    "a disqualifié une inscription",
+    "descalificó una inscripción",
+    "дисквалифицировал участника",
+    "取消了一个报名的资格"
+  ],
+  "Disqualify": [
+    "Disqualifier",
+    "Descalificar",
+    "Дисквалифицировать",
+    "取消资格"
+  ],
+  "Disqualify {0}": [
+    "Disqualifier {0}",
+    "Descalificar a {0}",
+    "Дисквалифицировать {0}",
+    "取消 {0} 的资格"
+  ],
+  "tournament match\u0004Done": [
+    "Terminé",
+    "Terminada",
+    "Завершён",
+    "已结束"
+  ],
+  "Double elimination": [
+    "Double élimination",
+    "Doble eliminación",
+    "Двойное выбывание",
+    "双败淘汰"
+  ],
+  "tournament status\u0004Draft": [
+    "Brouillon",
+    "Borrador",
+    "Черновик",
+    "草稿"
+  ],
+  "e.g. a champion role and a shout-out": [
+    "par ex. un rôle de champion et une mention",
+    "p. ej., un rol de campeón y una mención",
+    "например, роль чемпиона и упоминание",
+    "例如：冠军身份组和公开表扬"
+  ],
+  "Each step also happens by itself at its time. Take it now by hand if you need to.": [
+    "Chaque étape se fait aussi d'elle-même au bon moment. Lancez-la à la main si besoin.",
+    "Cada paso también ocurre solo a su hora. Hazlo ahora a mano si lo necesitas.",
+    "Каждый шаг выполняется и сам в своё время. При необходимости сделайте его вручную сейчас.",
+    "每一步都会按时自动进行。需要时也可以现在手动执行。"
+  ],
+  "Edit tournament": [
+    "Modifier le tournoi",
+    "Editar torneo",
+    "Изменить турнир",
+    "编辑锦标赛"
+  ],
+  "edited the tournament": [
+    "a modifié le tournoi",
+    "editó el torneo",
+    "изменил турнир",
+    "编辑了锦标赛"
+  ],
+  "tournament region\u0004Egypt": [
+    "Égypte",
+    "Egipto",
+    "Египет",
+    "埃及"
+  ],
+  "tournament entry\u0004Eliminated": [
+    "Éliminé",
+    "Eliminado",
+    "Выбыл",
+    "已淘汰"
+  ],
+  "Entries": [
+    "Inscriptions",
+    "Inscripciones",
+    "Заявки",
+    "报名"
+  ],
+  "Entries wait until an organiser approves them.": [
+    "Les inscriptions attendent l'approbation d'un organisateur.",
+    "Las inscripciones esperan a que un organizador las apruebe.",
+    "Заявки ждут одобрения организатора.",
+    "报名需等待组织者批准。"
+  ],
+  "Every group needs at least two places.": [
+    "Chaque groupe a besoin d'au moins deux places.",
+    "Cada grupo necesita al menos dos plazas.",
+    "В каждой группе нужно хотя бы два места.",
+    "每个小组至少需要两个名额。"
+  ],
+  "Every new tournament starts with these; organisers can change them for each tournament.": [
+    "Chaque nouveau tournoi part de ces réglages ; les organisateurs peuvent les changer pour chacun.",
+    "Cada torneo nuevo empieza con estos valores; los organizadores pueden cambiarlos en cada uno.",
+    "Каждый новый турнир начинается с этих настроек; организаторы могут менять их для каждого турнира.",
+    "每个新锦标赛都从这些设置开始；组织者可以为每个锦标赛单独修改。"
+  ],
+  "Every region": [
+    "Toutes les régions",
+    "Todas las regiones",
+    "Любой регион",
+    "所有地区"
+  ],
+  "Everyone plays everyone; the table decides.": [
+    "Tout le monde affronte tout le monde ; le classement décide.",
+    "Todos contra todos; decide la clasificación.",
+    "Все играют со всеми; решает таблица.",
+    "所有人互相对战；以积分榜决定名次。"
+  ],
+  "Everyone registered gets it.": [
+    "Tous les inscrits le reçoivent.",
+    "Todos los inscritos lo reciben.",
+    "Её получают все записавшиеся.",
+    "所有报名者都会获得。"
+  ],
+  "tournament round\u0004Final": [
+    "Finale",
+    "Final",
+    "Финал",
+    "决赛"
+  ],
+  "Final: best of {0}": [
+    "Finale : au meilleur des {0}",
+    "Final: al mejor de {0}",
+    "Финал: Bo{0}",
+    "决赛：BO{0}"
+  ],
+  "Finish the tournament": [
+    "Terminer le tournoi",
+    "Terminar el torneo",
+    "Завершить турнир",
+    "结束锦标赛"
+  ],
+  "tournament list\u0004Finished": [
+    "Terminés",
+    "Terminados",
+    "Завершённые",
+    "已结束"
+  ],
+  "tournament status\u0004Finished": [
+    "Terminé",
+    "Terminado",
+    "Завершён",
+    "已结束"
+  ],
+  "finished the tournament": [
+    "a terminé le tournoi",
+    "terminó el torneo",
+    "завершил турнир",
+    "结束了锦标赛"
+  ],
+  "Game picture": [
+    "Image du jeu",
+    "Imagen del juego",
+    "Картинка игры",
+    "游戏图片"
+  ],
+  "Give a role Manage tournaments": [
+    "Donner « Gérer les tournois » à un rôle",
+    "Dar «Gestionar torneos» a un rol",
+    "Выдать роли «Управление турнирами»",
+    "给身份组授予“管理锦标赛”"
+  ],
+  "Give the tournament a name.": [
+    "Donnez un nom au tournoi.",
+    "Ponle nombre al torneo.",
+    "Дайте турниру название.",
+    "给锦标赛起个名字。"
+  ],
+  "Go on from each group": [
+    "Qualifiés par groupe",
+    "Pasan de cada grupo",
+    "Выходят из группы",
+    "每组晋级"
+  ],
+  "Grand final": [
+    "Grande finale",
+    "Gran final",
+    "Гранд-финал",
+    "总决赛"
+  ],
+  "Group {letter}": [
+    "Groupe {letter}",
+    "Grupo {letter}",
+    "Группа {letter}",
+    "{letter} 组"
+  ],
+  "Groups": [
+    "Groupes",
+    "Grupos",
+    "Группы",
+    "小组"
+  ],
+  "Groups play a league; the best of each go on to a knockout.": [
+    "Les groupes jouent un championnat ; les meilleurs de chacun passent en élimination directe.",
+    "Los grupos juegan una liga; los mejores de cada uno pasan a eliminatorias.",
+    "Группы играют круговой турнир; лучшие из каждой выходят в плей-офф.",
+    "小组进行循环赛；各组成绩最好的进入淘汰赛。"
+  ],
+  "Groups, then knockout": [
+    "Groupes puis élimination",
+    "Grupos y luego eliminatorias",
+    "Группы, затем плей-офф",
+    "小组赛 + 淘汰赛"
+  ],
+  "tournament region\u0004Gulf": [
+    "Golfe",
+    "Golfo",
+    "Залив",
+    "海湾地区"
+  ],
+  "In this server": [
+    "Sur ce serveur",
+    "En este servidor",
+    "На этом сервере",
+    "在此服务器中"
+  ],
+  "Invite a player": [
+    "Inviter un joueur",
+    "Invitar a un jugador",
+    "Пригласить игрока",
+    "邀请选手"
+  ],
+  "It stays a draft, seen by organisers only, until you open registration or its opening time comes.": [
+    "Il reste un brouillon, visible des seuls organisateurs, jusqu'à ce que vous ouvriez les inscriptions ou que leur heure arrive.",
+    "Sigue siendo un borrador, visible solo para organizadores, hasta que abras las inscripciones o llegue su hora.",
+    "Он остаётся черновиком, видимым только организаторам, пока вы не откроете регистрацию или не наступит её время.",
+    "在你开放报名或到达报名开始时间之前，它都是仅组织者可见的草稿。"
+  ],
+  "Join the team": [
+    "Rejoindre l'équipe",
+    "Unirse al equipo",
+    "Вступить в команду",
+    "加入队伍"
+  ],
+  "standings: lost\u0004L": [
+    "D",
+    "P",
+    "П",
+    "负"
+  ],
+  "League": [
+    "Championnat",
+    "Liga",
+    "Лига",
+    "联赛"
+  ],
+  "League (round robin)": [
+    "Championnat (toutes rondes)",
+    "Liga (todos contra todos)",
+    "Лига (круговая система)",
+    "联赛（循环赛）"
+  ],
+  "Leave the team": [
+    "Quitter l'équipe",
+    "Salir del equipo",
+    "Покинуть команду",
+    "退出队伍"
+  ],
+  "tournament region\u0004Levant": [
+    "Levant",
+    "Levante",
+    "Левант",
+    "黎凡特"
+  ],
+  "Like the other matches": [
+    "Comme les autres matchs",
+    "Como las demás partidas",
+    "Как остальные матчи",
+    "与其他对局相同"
+  ],
+  "List new tournaments on Discover": [
+    "Afficher les nouveaux tournois dans Découvrir",
+    "Mostrar los torneos nuevos en Discover",
+    "Показывать новые турниры в «Обзоре»",
+    "在“发现”中展示新锦标赛"
+  ],
+  "List on Discover": [
+    "Afficher dans Découvrir",
+    "Mostrar en Discover",
+    "Показывать в «Обзоре»",
+    "在“发现”中展示"
+  ],
+  "Listed on Discover. A place in Discover's featured row comes with level 3.": [
+    "Visible dans Découvrir. Une place dans la rangée à la une arrive avec le niveau 3.",
+    "Aparece en Discover. Un lugar en la fila destacada llega con el nivel 3.",
+    "Показывается в «Обзоре». Место в избранном ряду — с уровня 3.",
+    "已在“发现”中展示。进入精选栏需等级 3。"
+  ],
+  "Listening": [
+    "À l'écoute",
+    "Escuchando",
+    "Слушаете",
+    "收听中"
+  ],
+  "tournament status\u0004Live": [
+    "En direct",
+    "En directo",
+    "Идёт",
+    "进行中"
+  ],
+  "Live commentary": [
+    "Commentaire en direct",
+    "Comentario en directo",
+    "Прямой комментарий",
+    "直播解说"
+  ],
+  "Lose once and you are out. Top seeds meet late.": [
+    "Une défaite et c'est fini. Les têtes de série se croisent tard.",
+    "Pierdes una vez y quedas fuera. Los mejores cabezas de serie se cruzan tarde.",
+    "Одно поражение — и вы выбываете. Сильнейшие сеяные встречаются поздно.",
+    "输一场即淘汰。头号种子较晚相遇。"
+  ],
+  "Losers' bracket": [
+    "Tableau des perdants",
+    "Cuadro de perdedores",
+    "Нижняя сетка",
+    "败者组"
+  ],
+  "Lost": [
+    "Perdu",
+    "Perdido",
+    "Проиграл",
+    "负"
+  ],
+  "tournament region\u0004Maghreb": [
+    "Maghreb",
+    "Magreb",
+    "Магриб",
+    "马格里布"
+  ],
+  "Manage tournaments": [
+    "Gérer les tournois",
+    "Gestionar torneos",
+    "Управление турнирами",
+    "管理锦标赛"
+  ],
+  "Match": [
+    "Match",
+    "Partida",
+    "Матч",
+    "对局"
+  ],
+  "Match chat": [
+    "Chat du match",
+    "Chat de la partida",
+    "Чат матча",
+    "对局聊天"
+  ],
+  "Match voice": [
+    "Vocal du match",
+    "Voz de la partida",
+    "Голос матча",
+    "对局语音"
+  ],
+  "Matches": [
+    "Matchs",
+    "Partidas",
+    "Матчи",
+    "对局"
+  ],
+  "Members only": [
+    "Membres uniquement",
+    "Solo miembros",
+    "Только участники сервера",
+    "仅限成员"
+  ],
+  "More games than a best of {0} has.": [
+    "Plus de manches qu'un match au meilleur des {0}.",
+    "Más juegos de los que tiene un al mejor de {0}.",
+    "Игр больше, чем в серии Bo{0}.",
+    "局数超过了 BO{0} 的上限。"
+  ],
+  "moved an entry up from the waitlist": [
+    "a fait monter une inscription de la liste d'attente",
+    "subió una inscripción de la lista de espera",
+    "перевёл заявку из листа ожидания",
+    "将一个报名从候补名单中递补"
+  ],
+  "Name one or two commentators.": [
+    "Désignez un ou deux commentateurs.",
+    "Indica uno o dos comentaristas.",
+    "Укажите одного или двух комментаторов.",
+    "指定一到两名解说员。"
+  ],
+  "Neither side showed up in time.": [
+    "Aucun camp ne s'est présenté à temps.",
+    "Ninguno de los lados se presentó a tiempo.",
+    "Ни одна сторона не явилась вовремя.",
+    "双方均未按时到场。"
+  ],
+  "New tournament": [
+    "Nouveau tournoi",
+    "Nuevo torneo",
+    "Новый турнир",
+    "新建锦标赛"
+  ],
+  "No announcements": [
+    "Pas d'annonces",
+    "Sin anuncios",
+    "Без объявлений",
+    "不发布公告"
+  ],
+  "No check-in": [
+    "Pas de check-in",
+    "Sin check-in",
+    "Без подтверждения",
+    "无需签到"
+  ],
+  "No finished tournaments yet.": [
+    "Aucun tournoi terminé pour l'instant.",
+    "Aún no hay torneos terminados.",
+    "Завершённых турниров пока нет.",
+    "还没有已结束的锦标赛。"
+  ],
+  "No public tournaments right now.": [
+    "Aucun tournoi public pour le moment.",
+    "No hay torneos públicos ahora mismo.",
+    "Сейчас нет публичных турниров.",
+    "目前没有公开锦标赛。"
+  ],
+  "No role": [
+    "Aucun rôle",
+    "Sin rol",
+    "Без роли",
+    "无身份组"
+  ],
+  "No tournament is being played right now.": [
+    "Aucun tournoi en cours.",
+    "No se está jugando ningún torneo ahora.",
+    "Сейчас не идёт ни одного турнира.",
+    "目前没有正在进行的锦标赛。"
+  ],
+  "No tournament matches these filters.": [
+    "Aucun tournoi ne correspond à ces filtres.",
+    "Ningún torneo coincide con estos filtros.",
+    "Нет турниров по этим фильтрам.",
+    "没有符合这些筛选条件的锦标赛。"
+  ],
+  "No tournaments coming up.": [
+    "Aucun tournoi à venir.",
+    "No hay torneos próximos.",
+    "Предстоящих турниров нет.",
+    "没有即将开始的锦标赛。"
+  ],
+  "No-show": [
+    "Forfait",
+    "Incomparecencia",
+    "Неявка",
+    "缺席"
+  ],
+  "No-show after": [
+    "Forfait après",
+    "Incomparecencia tras",
+    "Неявка через",
+    "超时判缺席"
+  ],
+  "Not over yet": [
+    "Pas encore terminés",
+    "Aún sin terminar",
+    "Ещё не завершены",
+    "尚未结束"
+  ],
+  "Not ready yet": [
+    "Pas encore prêt",
+    "Aún no listo",
+    "Ещё не готов",
+    "尚未准备"
+  ],
+  "Nothing has been decided yet.": [
+    "Rien n'est encore décidé.",
+    "Aún no se ha decidido nada.",
+    "Пока ничего не решено.",
+    "尚未有任何结果。"
+  ],
+  "tournament entry\u0004On the waitlist": [
+    "En liste d'attente",
+    "En lista de espera",
+    "В листе ожидания",
+    "候补中"
+  ],
+  "Only members of this server can register.": [
+    "Seuls les membres de ce serveur peuvent s'inscrire.",
+    "Solo los miembros de este servidor pueden inscribirse.",
+    "Записаться могут только участники этого сервера.",
+    "只有此服务器的成员可以报名。"
+  ],
+  "Only members of this server can take part.": [
+    "Seuls les membres de ce serveur peuvent participer.",
+    "Solo los miembros de este servidor pueden participar.",
+    "Участвовать могут только участники этого сервера.",
+    "只有此服务器的成员可以参加。"
+  ],
+  "Only the team's captain can do this.": [
+    "Seul le capitaine de l'équipe peut le faire.",
+    "Solo el capitán del equipo puede hacerlo.",
+    "Это может только капитан команды.",
+    "只有队长可以这样做。"
+  ],
+  "Open check-in": [
+    "Ouvrir le check-in",
+    "Abrir el check-in",
+    "Открыть подтверждение участия",
+    "开放签到"
+  ],
+  "Open registration": [
+    "Ouvrir les inscriptions",
+    "Abrir inscripciones",
+    "Открыть регистрацию",
+    "开放报名"
+  ],
+  "opened check-in": [
+    "a ouvert le check-in",
+    "abrió el check-in",
+    "открыл подтверждение участия",
+    "开放了签到"
+  ],
+  "opened registration": [
+    "a ouvert les inscriptions",
+    "abrió las inscripciones",
+    "открыл регистрацию",
+    "开放了报名"
+  ],
+  "Opens {n} minutes before the start": [
+    "Ouvre {n} minutes avant le début",
+    "Se abre {n} minutos antes del inicio",
+    "Открывается за {n} мин до начала",
+    "开始前 {n} 分钟开放"
+  ],
+  "Opens the roles; turn on Manage tournaments for a role.": [
+    "Ouvre les rôles ; activez « Gérer les tournois » pour un rôle.",
+    "Abre los roles; activa «Gestionar torneos» en un rol.",
+    "Откроет роли; включите для роли «Управление турнирами».",
+    "打开身份组；为某个身份组开启“管理锦标赛”。"
+  ],
+  "standings: played\u0004P": [
+    "J",
+    "PJ",
+    "И",
+    "场"
+  ],
+  "Participant": [
+    "Participant",
+    "Participante",
+    "Участник",
+    "参赛者"
+  ],
+  "Paused until Level 3: what you saved here is kept and works again once the server is at Level 3.": [
+    "En pause jusqu'au niveau 3 : ce que vous avez enregistré ici est conservé et refonctionne dès que le serveur atteint le niveau 3.",
+    "En pausa hasta el nivel 3: lo que guardaste aquí se conserva y vuelve a funcionar cuando el servidor llegue al nivel 3.",
+    "Приостановлено до уровня 3: сохранённое здесь остаётся и снова заработает, когда сервер достигнет уровня 3.",
+    "暂停至等级 3：此处保存的内容会保留，服务器达到等级 3 后恢复生效。"
+  ],
+  "Places": [
+    "Places",
+    "Plazas",
+    "Места",
+    "名额"
+  ],
+  "Play starts": [
+    "Début du jeu",
+    "Comienzo del juego",
+    "Начало игры",
+    "比赛开始"
+  ],
+  "Play starts in {0}.": [
+    "Le jeu commence dans {0}.",
+    "El juego empieza en {0}.",
+    "Игра начнётся через {0}.",
+    "比赛将在 {0} 后开始。"
+  ],
+  "Played": [
+    "Joués",
+    "Jugadas",
+    "Сыграно",
+    "已赛"
+  ],
+  "Players per entry": [
+    "Joueurs par inscription",
+    "Jugadores por inscripción",
+    "Игроков в заявке",
+    "每个报名的选手数"
+  ],
+  "tournament match\u0004Playing": [
+    "En cours",
+    "En juego",
+    "Идёт",
+    "进行中"
+  ],
+  "pointed the commentary at a match": [
+    "a orienté le commentaire vers un match",
+    "dirigió el comentario a una partida",
+    "переключил комментарий на матч",
+    "将解说切换到一场对局"
+  ],
+  "Prize": [
+    "Prix",
+    "Premio",
+    "Приз",
+    "奖品"
+  ],
+  "Prize (optional)": [
+    "Prix (facultatif)",
+    "Premio (opcional)",
+    "Приз (необязательно)",
+    "奖品（可选）"
+  ],
+  "Prizes are text only. Zrzur has no entry fees, bets or money prizes in tournaments.": [
+    "Les prix sont du texte uniquement. Zrzur n'a ni frais d'inscription, ni paris, ni prix en argent dans les tournois.",
+    "Los premios son solo texto. Zrzur no tiene cuotas de inscripción, apuestas ni premios en dinero en los torneos.",
+    "Призы — только текст. В турнирах Zrzur нет взносов, ставок и денежных призов.",
+    "奖品仅为文字。Zrzur 锦标赛不收报名费，没有投注，也没有现金奖励。"
+  ],
+  "Public tournaments show in Discover → Tournaments for everyone on Zrzur, with this server's name. Others are seen only by its members.": [
+    "Les tournois publics apparaissent dans Découvrir → Tournois pour tout Zrzur, avec le nom de ce serveur. Les autres ne sont vus que par ses membres.",
+    "Los torneos públicos aparecen en Discover → Torneos para todo Zrzur, con el nombre de este servidor. Los demás solo los ven sus miembros.",
+    "Публичные турниры видны всем на Zrzur в «Обзоре» → «Турниры» с названием этого сервера. Остальные видят только его участники.",
+    "公开锦标赛会带着此服务器名称显示在“发现 → 锦标赛”中，供 Zrzur 所有人查看。其他的仅本服务器成员可见。"
+  ],
+  "Quarter-finals": [
+    "Quarts de finale",
+    "Cuartos de final",
+    "Четвертьфинал",
+    "四分之一决赛"
+  ],
+  "tournament match\u0004Ready": [
+    "Prêt",
+    "Lista",
+    "Готов",
+    "已就绪"
+  ],
+  "Reason (shown to them and in the log)": [
+    "Raison (visible par eux et dans le journal)",
+    "Motivo (lo ven ellos y queda en el registro)",
+    "Причина (видна им и в журнале)",
+    "原因（对方可见，并记入日志）"
+  ],
+  "Referees": [
+    "Arbitres",
+    "Árbitros",
+    "Судьи",
+    "裁判"
+  ],
+  "Referees saved.": [
+    "Arbitres enregistrés.",
+    "Árbitros guardados.",
+    "Судьи сохранены.",
+    "裁判已保存。"
+  ],
+  "Referees settle disputes, set results and can disqualify, always with a reason that is logged.": [
+    "Les arbitres tranchent les litiges, fixent les résultats et peuvent disqualifier, toujours avec une raison consignée.",
+    "Los árbitros resuelven disputas, fijan resultados y pueden descalificar, siempre con un motivo registrado.",
+    "Судьи решают споры, ставят результаты и могут дисквалифицировать — всегда с причиной в журнале.",
+    "裁判处理争议、设定结果，并可取消资格，且都需填写会记入日志的原因。"
+  ],
+  "Referees settle disputes, set results and can disqualify, always with a reason. Organisers can always do the same.": [
+    "Les arbitres tranchent les litiges, fixent les résultats et peuvent disqualifier, toujours avec une raison. Les organisateurs le peuvent toujours aussi.",
+    "Los árbitros resuelven disputas, fijan resultados y pueden descalificar, siempre con un motivo. Los organizadores también pueden siempre.",
+    "Судьи решают споры, ставят результаты и могут дисквалифицировать — всегда с причиной. Организаторы всегда могут то же самое.",
+    "裁判处理争议、设定结果，并可取消资格，且都需填写原因。组织者也始终可以这样做。"
+  ],
+  "Register": [
+    "S'inscrire",
+    "Inscribirse",
+    "Записаться",
+    "报名"
+  ],
+  "tournament entry\u0004Registered": [
+    "Inscrit",
+    "Inscrito",
+    "Записан",
+    "已报名"
+  ],
+  "Registration": [
+    "Inscriptions",
+    "Inscripción",
+    "Регистрация",
+    "报名"
+  ],
+  "Registration closes": [
+    "Fin des inscriptions",
+    "Cierre de inscripciones",
+    "Регистрация закрывается",
+    "报名截止"
+  ],
+  "Registration closes {0}.": [
+    "Fin des inscriptions : {0}.",
+    "Las inscripciones cierran el {0}.",
+    "Регистрация закроется {0}.",
+    "报名截止：{0}。"
+  ],
+  "Registration for a tournament is open.": [
+    "Les inscriptions d'un tournoi sont ouvertes.",
+    "Están abiertas las inscripciones de un torneo.",
+    "Открыта регистрация на турнир.",
+    "一场锦标赛已开放报名。"
+  ],
+  "Registration has to close after it opens.": [
+    "Les inscriptions doivent fermer après leur ouverture.",
+    "Las inscripciones deben cerrar después de abrirse.",
+    "Регистрация должна закрываться позже, чем открывается.",
+    "报名截止时间必须晚于开始时间。"
+  ],
+  "Registration is closed.": [
+    "Les inscriptions sont closes.",
+    "Las inscripciones están cerradas.",
+    "Регистрация закрыта.",
+    "报名已截止。"
+  ],
+  "Registration is open for {0}. Sign up now!": [
+    "Les inscriptions à {0} sont ouvertes. Inscrivez-vous !",
+    "Están abiertas las inscripciones de {0}. ¡Apúntate ya!",
+    "Открыта регистрация на {0}. Записывайтесь!",
+    "{0} 已开放报名。快来报名吧！"
+  ],
+  "Registration open": [
+    "Inscriptions ouvertes",
+    "Inscripción abierta",
+    "Регистрация открыта",
+    "报名中"
+  ],
+  "Registration opening, the start, results and the champion are posted here.": [
+    "L'ouverture des inscriptions, le début, les résultats et le champion sont publiés ici.",
+    "Aquí se publican la apertura de inscripciones, el inicio, los resultados y el campeón.",
+    "Сюда публикуются открытие регистрации, старт, результаты и чемпион.",
+    "报名开放、开赛、结果和冠军都会发布在这里。"
+  ],
+  "Registration opens": [
+    "Ouverture des inscriptions",
+    "Apertura de inscripciones",
+    "Регистрация открывается",
+    "报名开始"
+  ],
+  "Registration opens {0}.": [
+    "Ouverture des inscriptions : {0}.",
+    "Las inscripciones abren el {0}.",
+    "Регистрация откроется {0}.",
+    "报名开始：{0}。"
+  ],
+  "rejected an entry": [
+    "a refusé une inscription",
+    "rechazó una inscripción",
+    "отклонил заявку",
+    "拒绝了一个报名"
+  ],
+  "Remove stream": [
+    "Retirer le stream",
+    "Quitar el stream",
+    "Убрать трансляцию",
+    "移除直播"
+  ],
+  "Report the score": [
+    "Déclarer le score",
+    "Reportar el resultado",
+    "Сообщить счёт",
+    "上报比分"
+  ],
+  "reported {0}–{1}": [
+    "a déclaré {0}–{1}",
+    "reportó {0}–{1}",
+    "сообщил {0}–{1}",
+    "上报了 {0}–{1}"
+  ],
+  "Role for participants": [
+    "Rôle des participants",
+    "Rol para participantes",
+    "Роль для участников",
+    "参赛者身份组"
+  ],
+  "Role for the champion": [
+    "Rôle du champion",
+    "Rol para el campeón",
+    "Роль для чемпиона",
+    "冠军身份组"
+  ],
+  "Roles with Manage tournaments create, edit, seed and run tournaments. Admins have it already.": [
+    "Les rôles avec « Gérer les tournois » créent, modifient, classent et gèrent les tournois. Les administrateurs l'ont déjà.",
+    "Los roles con «Gestionar torneos» crean, editan, siembran y dirigen torneos. Los administradores ya lo tienen.",
+    "Роли с «Управлением турнирами» создают, меняют, сеют и проводят турниры. У администраторов это право уже есть.",
+    "拥有“管理锦标赛”的身份组可以创建、编辑、排种子和运行锦标赛。管理员已拥有此权限。"
+  ],
+  "Room full": [
+    "Salon plein",
+    "Sala llena",
+    "Комната заполнена",
+    "房间已满"
+  ],
+  "Round {0}": [
+    "Tour {0}",
+    "Ronda {0}",
+    "Раунд {0}",
+    "第 {0} 轮"
+  ],
+  "Round {number}": [
+    "Tour {number}",
+    "Ronda {number}",
+    "Раунд {number}",
+    "第 {number} 轮"
+  ],
+  "Rules and prize": [
+    "Règles et prix",
+    "Reglas y premio",
+    "Правила и приз",
+    "规则与奖品"
+  ],
+  "Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone.": [
+    "Organisez des tableaux et des championnats avec inscriptions, check-in, résultats et champion. Une ligne Tournois apparaît pour tous.",
+    "Organiza cuadros y ligas con inscripción, check-in, resultados y campeón. Aparece una fila Torneos para todos.",
+    "Проводите сетки и лиги с регистрацией, подтверждением участия, результатами и чемпионом. Строка «Турниры» появится у всех.",
+    "举办带报名、签到、结果和冠军的淘汰赛与联赛。所有人都会看到“锦标赛”一栏。"
+  ],
+  "Run the tournament": [
+    "Gérer le tournoi",
+    "Dirigir el torneo",
+    "Провести турнир",
+    "运行锦标赛"
+  ],
+  "Save referees": [
+    "Enregistrer les arbitres",
+    "Guardar árbitros",
+    "Сохранить судей",
+    "保存裁判"
+  ],
+  "Save seeding": [
+    "Enregistrer les têtes de série",
+    "Guardar siembra",
+    "Сохранить посев",
+    "保存种子排位"
+  ],
+  "Save stream": [
+    "Enregistrer le stream",
+    "Guardar stream",
+    "Сохранить трансляцию",
+    "保存直播"
+  ],
+  "Say which game is played.": [
+    "Indiquez le jeu joué.",
+    "Indica a qué juego se juega.",
+    "Укажите, в какую игру играют.",
+    "说明比赛项目是哪款游戏。"
+  ],
+  "Say why, for the log.": [
+    "Indiquez pourquoi, pour le journal.",
+    "Di por qué, para el registro.",
+    "Укажите причину для журнала.",
+    "填写原因，记入日志。"
+  ],
+  "Score difference": [
+    "Différence de score",
+    "Diferencia de puntos",
+    "Разница счёта",
+    "净胜分"
+  ],
+  "Scores are whole numbers, 0 or more.": [
+    "Les scores sont des nombres entiers, 0 ou plus.",
+    "Los marcadores son números enteros, 0 o más.",
+    "Счёт — целые числа от 0.",
+    "比分须为 0 或以上的整数。"
+  ],
+  "Scores go up to {MAX_SCORE}.": [
+    "Les scores vont jusqu'à {MAX_SCORE}.",
+    "Los marcadores llegan hasta {MAX_SCORE}.",
+    "Счёт — не больше {MAX_SCORE}.",
+    "比分最多为 {MAX_SCORE}。"
+  ],
+  "Screenshot {0}": [
+    "Capture {0}",
+    "Captura {0}",
+    "Скриншот {0}",
+    "截图 {0}"
+  ],
+  "Screenshots (optional)": [
+    "Captures d'écran (facultatif)",
+    "Capturas (opcional)",
+    "Скриншоты (необязательно)",
+    "截图（可选）"
+  ],
+  "Search by game": [
+    "Rechercher par jeu",
+    "Buscar por juego",
+    "Поиск по игре",
+    "按游戏搜索"
+  ],
+  "Seed": [
+    "Tête de série",
+    "Siembra",
+    "Посев",
+    "种子"
+  ],
+  "Seeding": [
+    "Têtes de série",
+    "Siembra",
+    "Посев",
+    "种子排位"
+  ],
+  "Seeding order": [
+    "Ordre des têtes de série",
+    "Orden de siembra",
+    "Порядок посева",
+    "种子顺序"
+  ],
+  "Seeding saved.": [
+    "Têtes de série enregistrées.",
+    "Siembra guardada.",
+    "Посев сохранён.",
+    "种子排位已保存。"
+  ],
+  "Seeds are drawn at random when it starts, unless you save an order here. The strongest go first: top seeds meet late.": [
+    "Les têtes de série sont tirées au sort au début, sauf si vous enregistrez un ordre ici. Les plus forts d'abord : les meilleurs se croisent tard.",
+    "La siembra se sortea al empezar, salvo que guardes un orden aquí. Los más fuertes primero: los mejores se cruzan tarde.",
+    "Посев разыгрывается случайно при старте, если вы не сохраните порядок здесь. Сильнейшие — первыми: топ-сеяные встречаются поздно.",
+    "除非你在此保存顺序，否则开赛时随机抽取种子。最强的排在前面：头号种子较晚相遇。"
+  ],
+  "Semi-finals": [
+    "Demi-finales",
+    "Semifinales",
+    "Полуфинал",
+    "半决赛"
+  ],
+  "set a match result": [
+    "a fixé le résultat d'un match",
+    "fijó el resultado de una partida",
+    "установил результат матча",
+    "设定了对局结果"
+  ],
+  "set a match stream": [
+    "a défini le stream d'un match",
+    "fijó el stream de una partida",
+    "задал трансляцию матча",
+    "设置了对局直播"
+  ],
+  "Set by a referee": [
+    "Fixé par un arbitre",
+    "Fijado por un árbitro",
+    "Установлено судьёй",
+    "由裁判设定"
+  ],
+  "Set one up: registration, check-in, the bracket and the match rooms all run here.": [
+    "Créez-en un : inscriptions, check-in, tableau et salons de match, tout se passe ici.",
+    "Crea uno: inscripción, check-in, cuadro y salas de partida funcionan aquí.",
+    "Создайте турнир: регистрация, подтверждение, сетка и комнаты матчей — всё здесь.",
+    "创建一个吧：报名、签到、对阵图和对局房间都在这里完成。"
+  ],
+  "Set the result": [
+    "Fixer le résultat",
+    "Fijar el resultado",
+    "Установить результат",
+    "设定结果"
+  ],
+  "Settings, maps, how to report a score, what counts as a no-show…": [
+    "Réglages, cartes, comment déclarer un score, ce qui compte comme forfait…",
+    "Ajustes, mapas, cómo reportar un resultado, qué cuenta como incomparecencia…",
+    "Настройки, карты, как сообщать счёт, что считается неявкой…",
+    "设置、地图、如何上报比分、什么算缺席……"
+  ],
+  "Show more ({0} left)": [
+    "Afficher plus ({0} restants)",
+    "Mostrar más (quedan {0})",
+    "Показать ещё (осталось {0})",
+    "显示更多（还有 {0} 个）"
+  ],
+  "Single elimination": [
+    "Élimination directe",
+    "Eliminación directa",
+    "Олимпийская система",
+    "单败淘汰"
+  ],
+  "Solo": [
+    "Solo",
+    "Individual",
+    "Одиночный",
+    "个人"
+  ],
+  "Some fields need a look before it can be saved.": [
+    "Certains champs sont à revoir avant d'enregistrer.",
+    "Algunos campos necesitan revisión antes de guardar.",
+    "Проверьте некоторые поля перед сохранением.",
+    "部分字段需要检查后才能保存。"
+  ],
+  "Some matches are not decided yet.": [
+    "Certains matchs ne sont pas encore décidés.",
+    "Algunas partidas aún no están decididas.",
+    "Некоторые матчи ещё не решены.",
+    "部分对局尚未决出结果。"
+  ],
+  "Start the tournament": [
+    "Lancer le tournoi",
+    "Empezar el torneo",
+    "Начать турнир",
+    "开始锦标赛"
+  ],
+  "started the tournament": [
+    "a lancé le tournoi",
+    "empezó el torneo",
+    "начал турнир",
+    "开始了锦标赛"
+  ],
+  "Starting drops entries that didn't check in, fills free places from the waitlist and draws the bracket.": [
+    "Le lancement retire les inscriptions sans check-in, comble les places libres depuis la liste d'attente et tire le tableau.",
+    "Empezar quita las inscripciones sin check-in, llena las plazas libres desde la lista de espera y sortea el cuadro.",
+    "Старт убирает не подтвердивших участие, заполняет свободные места из листа ожидания и строит сетку.",
+    "开赛时会移除未签到的报名，从候补名单补位，并抽签生成对阵图。"
+  ],
+  "Stream": [
+    "Stream",
+    "Stream",
+    "Трансляция",
+    "直播"
+  ],
+  "Stream address": [
+    "Adresse du stream",
+    "Dirección del stream",
+    "Адрес трансляции",
+    "直播地址"
+  ],
+  "Switching tournaments on, and what new ones start with.": [
+    "Activer les tournois et le point de départ des nouveaux.",
+    "Activar los torneos y con qué empiezan los nuevos.",
+    "Включение турниров и настройки новых.",
+    "开启锦标赛，以及新锦标赛的默认设置。"
+  ],
+  "Teams of {0}": [
+    "Équipes de {0}",
+    "Equipos de {0}",
+    "Команды по {0}",
+    "{0} 人队伍"
+  ],
+  "Teams of {0}: a captain registers and invites the others.": [
+    "Équipes de {0} : un capitaine inscrit l'équipe et invite les autres.",
+    "Equipos de {0}: un capitán inscribe e invita a los demás.",
+    "Команды по {0}: капитан записывает команду и приглашает остальных.",
+    "{0} 人队伍：由队长报名并邀请其他人。"
+  ],
+  "The bracket is drawn when the tournament starts.": [
+    "Le tableau est tiré au début du tournoi.",
+    "El cuadro se sortea al empezar el torneo.",
+    "Сетка строится при старте турнира.",
+    "对阵图将在开赛时生成。"
+  ],
+  "The final": [
+    "La finale",
+    "La final",
+    "Финал",
+    "决赛"
+  ],
+  "The game's name can be 48 characters at most.": [
+    "Le nom du jeu fait 48 caractères au maximum.",
+    "El nombre del juego puede tener 48 caracteres como máximo.",
+    "Название игры — не больше 48 символов.",
+    "游戏名称最多 48 个字符。"
+  ],
+  "The grand final decided the champion.": [
+    "La grande finale a désigné le champion.",
+    "La gran final decidió el campeón.",
+    "Гранд-финал определил чемпиона.",
+    "总决赛决出了冠军。"
+  ],
+  "The groups are drawn when the tournament starts.": [
+    "Les groupes sont tirés au début du tournoi.",
+    "Los grupos se sortean al empezar el torneo.",
+    "Группы формируются при старте турнира.",
+    "小组将在开赛时抽签。"
+  ],
+  "The matches are drawn when the tournament starts.": [
+    "Les matchs sont tirés au début du tournoi.",
+    "Las partidas se sortean al empezar el torneo.",
+    "Матчи формируются при старте турнира.",
+    "对局将在开赛时生成。"
+  ],
+  "The name can be 64 characters at most.": [
+    "Le nom fait 64 caractères au maximum.",
+    "El nombre puede tener 64 caracteres como máximo.",
+    "Название — не больше 64 символов.",
+    "名称最多 64 个字符。"
+  ],
+  "The prize can be 200 characters at most.": [
+    "Le prix fait 200 caractères au maximum.",
+    "El premio puede tener 200 caracteres como máximo.",
+    "Приз — не больше 200 символов.",
+    "奖品最多 200 个字符。"
+  ],
+  "The reports don't match. A referee looks at both and decides.": [
+    "Les déclarations ne correspondent pas. Un arbitre examine les deux et tranche.",
+    "Los reportes no coinciden. Un árbitro revisa ambos y decide.",
+    "Отчёты не совпадают. Судья посмотрит оба и решит.",
+    "双方上报的比分不一致。裁判会查看并裁定。"
+  ],
+  "The room holds {0} listeners.": [
+    "Le salon accueille {0} auditeurs.",
+    "La sala admite {0} oyentes.",
+    "Комната вмещает слушателей: {0}.",
+    "房间可容纳 {0} 名听众。"
+  ],
+  "The rules can be 4000 characters at most.": [
+    "Les règles font 4000 caractères au maximum.",
+    "Las reglas pueden tener 4000 caracteres como máximo.",
+    "Правила — не больше 4000 символов.",
+    "规则最多 4000 个字符。"
+  ],
+  "The team doesn't have all its players yet.": [
+    "L'équipe n'a pas encore tous ses joueurs.",
+    "El equipo aún no tiene a todos sus jugadores.",
+    "В команде ещё не все игроки.",
+    "队伍人数尚未凑齐。"
+  ],
+  "The team gets its place once it is complete.": [
+    "L'équipe obtient sa place une fois complète.",
+    "El equipo obtiene su plaza cuando esté completo.",
+    "Команда получит место, когда соберётся полностью.",
+    "队伍凑齐后即可获得名额。"
+  ],
+  "The top {0} of each group go on to the knockout.": [
+    "Les {0} premiers de chaque groupe passent en élimination directe.",
+    "Los {0} primeros de cada grupo pasan a eliminatorias.",
+    "Первые {0} из каждой группы выходят в плей-офф.",
+    "每组前 {0} 名晋级淘汰赛。"
+  ],
+  "The tournament": [
+    "Le tournoi",
+    "El torneo",
+    "Турнир",
+    "锦标赛"
+  ],
+  "The tournament can't start before registration closes.": [
+    "Le tournoi ne peut pas commencer avant la fin des inscriptions.",
+    "El torneo no puede empezar antes de que cierren las inscripciones.",
+    "Турнир не может начаться до закрытия регистрации.",
+    "锦标赛不能在报名截止前开始。"
+  ],
+  "The tournament is under way: its dates, size and format stay as they are.": [
+    "Le tournoi est en cours : ses dates, sa taille et son format restent inchangés.",
+    "El torneo está en marcha: sus fechas, tamaño y formato se quedan como están.",
+    "Турнир идёт: даты, размер и формат не меняются.",
+    "锦标赛已在进行：日期、规模和赛制保持不变。"
+  ],
+  "The winner gets it when the tournament ends.": [
+    "Le vainqueur le reçoit à la fin du tournoi.",
+    "El ganador lo recibe al terminar el torneo.",
+    "Победитель получит её после окончания турнира.",
+    "锦标赛结束时冠军获得此身份组。"
+  ],
+  "The winner needs {0} wins in a best of {1}.": [
+    "Le vainqueur doit gagner {0} manches au meilleur des {1}.",
+    "El ganador necesita {0} victorias en un al mejor de {1}.",
+    "Победителю нужно {0} побед в серии Bo{1}.",
+    "BO{1} 中胜者需要赢 {0} 局。"
+  ],
+  "The winner's score is lower than the other side's.": [
+    "Le score du vainqueur est inférieur à celui de l'autre camp.",
+    "El marcador del ganador es menor que el del otro lado.",
+    "Счёт победителя меньше, чем у соперника.",
+    "胜者比分低于对方。"
+  ],
+  "There aren't enough participants to start.": [
+    "Il n'y a pas assez de participants pour commencer.",
+    "No hay suficientes participantes para empezar.",
+    "Недостаточно участников для старта.",
+    "参赛者不足，无法开始。"
+  ],
+  "This can't be done at this stage of the tournament.": [
+    "Impossible à ce stade du tournoi.",
+    "No se puede hacer en esta fase del torneo.",
+    "На этом этапе турнира это невозможно.",
+    "锦标赛的当前阶段无法执行此操作。"
+  ],
+  "This format needs a server at level 3.": [
+    "Ce format nécessite un serveur de niveau 3.",
+    "Este formato requiere un servidor de nivel 3.",
+    "Этот формат требует сервер уровня 3.",
+    "此赛制需要等级 3 的服务器。"
+  ],
+  "This invitation is no longer open.": [
+    "Cette invitation n'est plus valable.",
+    "Esta invitación ya no está abierta.",
+    "Это приглашение больше не действует.",
+    "此邀请已失效。"
+  ],
+  "This match is not part of the tournament.": [
+    "Ce match ne fait pas partie du tournoi.",
+    "Esta partida no forma parte del torneo.",
+    "Этот матч не входит в турнир.",
+    "此对局不属于该锦标赛。"
+  ],
+  "This needs a server at level {level}. Supercharge the server with Wings to unlock it.": [
+    "Il faut un serveur de niveau {level}. Boostez le serveur avec des Plumes pour le débloquer.",
+    "Requiere un servidor de nivel {level}. Impulsa el servidor con Plumas para desbloquearlo.",
+    "Нужен сервер уровня {level}. Усильте сервер «Перьями», чтобы открыть это.",
+    "需要等级 {level} 的服务器。用羽毛为服务器助力即可解锁。"
+  ],
+  "This needs a server at Level 3.": [
+    "Il faut un serveur de niveau 3.",
+    "Requiere un servidor de nivel 3.",
+    "Нужен сервер уровня 3.",
+    "需要等级 3 的服务器。"
+  ],
+  "This server already has {0} tournaments that are not over. Finish or cancel one first.": [
+    "Ce serveur a déjà {0} tournois non terminés. Terminez-en ou annulez-en un d'abord.",
+    "Este servidor ya tiene {0} torneos sin terminar. Termina o cancela uno primero.",
+    "На этом сервере уже {0} незавершённых турниров. Сначала завершите или отмените один.",
+    "此服务器已有 {0} 场未结束的锦标赛。请先结束或取消一场。"
+  ],
+  "This server has as many tournaments as it can run at once. Finish or cancel one first.": [
+    "Ce serveur a déjà autant de tournois qu'il peut en gérer en même temps. Terminez-en ou annulez-en un d'abord.",
+    "Este servidor tiene tantos torneos como puede llevar a la vez. Termina o cancela uno primero.",
+    "На сервере столько турниров, сколько он может проводить одновременно. Сначала завершите или отмените один.",
+    "此服务器的同时进行的锦标赛已达上限。请先结束或取消一场。"
+  ],
+  "This server is running as many tournaments as its level allows ({0}). Finish or cancel one to start another.": [
+    "Ce serveur gère autant de tournois que son niveau le permet ({0}). Terminez-en ou annulez-en un pour en lancer un autre.",
+    "Este servidor lleva tantos torneos como permite su nivel ({0}). Termina o cancela uno para empezar otro.",
+    "На сервере столько турниров, сколько позволяет его уровень ({0}). Завершите или отмените один, чтобы начать новый.",
+    "此服务器的锦标赛数量已达其等级上限（{0}）。请结束或取消一场后再新建。"
+  ],
+  "This server's level allows teams of up to {maxTeam}.": [
+    "Le niveau de ce serveur autorise des équipes de {maxTeam} au maximum.",
+    "El nivel de este servidor permite equipos de hasta {maxTeam}.",
+    "Уровень этого сервера позволяет команды до {maxTeam}.",
+    "此服务器等级允许每队最多 {maxTeam} 人。"
+  ],
+  "This server's level allows up to {maxPlaces} places.": [
+    "Le niveau de ce serveur autorise jusqu'à {maxPlaces} places.",
+    "El nivel de este servidor permite hasta {maxPlaces} plazas.",
+    "Уровень этого сервера позволяет до {maxPlaces} мест.",
+    "此服务器等级最多允许 {maxPlaces} 个名额。"
+  ],
+  "This tournament was cancelled.": [
+    "Ce tournoi a été annulé.",
+    "Este torneo se canceló.",
+    "Этот турнир отменён.",
+    "此锦标赛已取消。"
+  ],
+  "This tournament was deleted.": [
+    "Ce tournoi a été supprimé.",
+    "Este torneo se eliminó.",
+    "Этот турнир удалён.",
+    "此锦标赛已删除。"
+  ],
+  "To be decided": [
+    "À déterminer",
+    "Por decidir",
+    "Определится позже",
+    "待定"
+  ],
+  "Tournaments and trophies": [
+    "Tournois et trophées",
+    "Torneos y trofeos",
+    "Турниры и трофеи",
+    "锦标赛与奖杯"
+  ],
+  "Tournaments are switched off on this Zrzur server for everyone.": [
+    "Les tournois sont désactivés pour tous sur ce serveur Zrzur.",
+    "Los torneos están desactivados para todos en este servidor de Zrzur.",
+    "Турниры отключены для всех на этом сервере Zrzur.",
+    "此 Zrzur 服务端已为所有人关闭锦标赛功能。"
+  ],
+  "Tournaments are turned off in this server.": [
+    "Les tournois sont désactivés sur ce serveur.",
+    "Los torneos están desactivados en este servidor.",
+    "Турниры на этом сервере выключены.",
+    "此服务器已关闭锦标赛。"
+  ],
+  "Tournaments are turned off in this server. Someone who can manage the server can turn them on in Server settings → Tournaments.": [
+    "Les tournois sont désactivés sur ce serveur. Une personne qui gère le serveur peut les activer dans Paramètres du serveur → Tournois.",
+    "Los torneos están desactivados en este servidor. Quien pueda gestionar el servidor puede activarlos en Ajustes del servidor → Torneos.",
+    "Турниры на этом сервере выключены. Тот, кто управляет сервером, может включить их в «Настройки сервера» → «Турниры».",
+    "此服务器已关闭锦标赛。可管理服务器的人可在“服务器设置 → 锦标赛”中开启。"
+  ],
+  "Tournaments in this server": [
+    "Tournois sur ce serveur",
+    "Torneos en este servidor",
+    "Турниры на этом сервере",
+    "此服务器的锦标赛"
+  ],
+  "Turn off and cancel": [
+    "Désactiver et annuler",
+    "Desactivar y cancelar",
+    "Выключить и отменить",
+    "关闭并取消"
+  ],
+  "Turn off tournaments?": [
+    "Désactiver les tournois ?",
+    "¿Desactivar los torneos?",
+    "Выключить турниры?",
+    "关闭锦标赛？"
+  ],
+  "Turning tournaments off hides the Tournaments row and cancels tournaments still going; finished ones and trophies stay.": [
+    "Désactiver les tournois masque la ligne Tournois et annule ceux en cours ; les tournois terminés et les trophées restent.",
+    "Desactivar los torneos oculta la fila Torneos y cancela los que siguen en curso; los terminados y los trofeos se quedan.",
+    "Выключение скрывает строку «Турниры» и отменяет идущие турниры; завершённые и трофеи остаются.",
+    "关闭锦标赛会隐藏“锦标赛”一栏并取消进行中的锦标赛；已结束的锦标赛和奖杯会保留。"
+  ],
+  "Two losses to go out: winners' and losers' brackets, then a grand final.": [
+    "Deux défaites pour sortir : tableaux des gagnants et des perdants, puis grande finale.",
+    "Dos derrotas para quedar fuera: cuadro de ganadores y de perdedores, luego gran final.",
+    "Выбывание после двух поражений: верхняя и нижняя сетки, затем гранд-финал.",
+    "输两场才淘汰：胜者组和败者组，最后总决赛。"
+  ],
+  "Unknown entry": [
+    "Inscription inconnue",
+    "Inscripción desconocida",
+    "Неизвестный участник",
+    "未知报名"
+  ],
+  "Up to {0}; {1} with Level 3": [
+    "Jusqu'à {0} ; {1} avec le niveau 3",
+    "Hasta {0}; {1} con el nivel 3",
+    "До {0}; {1} на уровне 3",
+    "最多 {0}；等级 3 可达 {1}"
+  ],
+  "Up to {MAX_EVIDENCE}. They help a referee if the reports differ.": [
+    "Jusqu'à {MAX_EVIDENCE}. Elles aident un arbitre si les déclarations diffèrent.",
+    "Hasta {MAX_EVIDENCE}. Ayudan a un árbitro si los reportes no coinciden.",
+    "До {MAX_EVIDENCE}. Помогут судье, если отчёты расходятся.",
+    "最多 {MAX_EVIDENCE} 张。若双方上报不一致，可帮助裁判判断。"
+  ],
+  "tournament match\u0004vs": [
+    "vs",
+    "vs",
+    "vs",
+    "对阵"
+  ],
+  "standings: won\u0004W": [
+    "V",
+    "G",
+    "В",
+    "胜"
+  ],
+  "tournament match\u0004Waiting": [
+    "En attente",
+    "En espera",
+    "Ожидание",
+    "等待中"
+  ],
+  "tournament entry\u0004Waiting for approval": [
+    "En attente d'approbation",
+    "Pendiente de aprobación",
+    "Ждёт одобрения",
+    "待批准"
+  ],
+  "Waiting for approval ({0})": [
+    "En attente d'approbation ({0})",
+    "Pendientes de aprobación ({0})",
+    "Ждут одобрения ({0})",
+    "待批准（{0}）"
+  ],
+  "Waiting for the other side's report. The same score from both decides the match.": [
+    "En attente de la déclaration de l'autre camp. Le même score des deux côtés décide du match.",
+    "Esperando el reporte del otro lado. El mismo resultado de ambos decide la partida.",
+    "Ждём отчёт соперника. Одинаковый счёт от обеих сторон решает матч.",
+    "等待对方上报。双方比分一致即确定结果。"
+  ],
+  "Watch the stream": [
+    "Regarder le stream",
+    "Ver el stream",
+    "Смотреть трансляцию",
+    "观看直播"
+  ],
+  "We're ready": [
+    "Nous sommes prêts",
+    "Estamos listos",
+    "Мы готовы",
+    "我们准备好了"
+  ],
+  "When it is full, new entries join the waitlist.": [
+    "Une fois complet, les nouvelles inscriptions vont en liste d'attente.",
+    "Cuando esté lleno, las nuevas inscripciones pasan a la lista de espera.",
+    "Когда мест нет, новые заявки попадают в лист ожидания.",
+    "名额满后，新报名将进入候补名单。"
+  ],
+  "Which entries": [
+    "Quelles inscriptions",
+    "Qué inscripciones",
+    "Какие заявки",
+    "哪些报名"
+  ],
+  "Which tournaments": [
+    "Quels tournois",
+    "Qué torneos",
+    "Какие турниры",
+    "哪些锦标赛"
+  ],
+  "Who can take part": [
+    "Qui peut participer",
+    "Quién puede participar",
+    "Кто может участвовать",
+    "参赛资格"
+  ],
+  "Who hasn't checked in when play starts loses their place to the waitlist.": [
+    "Qui ne s'est pas enregistré au début du jeu cède sa place à la liste d'attente.",
+    "Quien no haya confirmado asistencia al empezar pierde su plaza a favor de la lista de espera.",
+    "Не подтвердившие участие к началу игры уступают место листу ожидания.",
+    "开赛时未签到者，名额将让给候补。"
+  ],
+  "Who organises": [
+    "Qui organise",
+    "Quién organiza",
+    "Кто организует",
+    "组织者"
+  ],
+  "Winner": [
+    "Vainqueur",
+    "Ganador",
+    "Победитель",
+    "胜者"
+  ],
+  "Winners' bracket": [
+    "Tableau des gagnants",
+    "Cuadro de ganadores",
+    "Верхняя сетка",
+    "胜者组"
+  ],
+  "Withdraw the team": [
+    "Retirer l'équipe",
+    "Retirar el equipo",
+    "Снять команду",
+    "撤回队伍"
+  ],
+  "tournament entry\u0004Withdrawn": [
+    "Retiré",
+    "Retirado",
+    "Снят",
+    "已退出"
+  ],
+  "Won": [
+    "Gagné",
+    "Ganado",
+    "Победил",
+    "胜"
+  ],
+  "You can't take part in this tournament.": [
+    "Vous ne pouvez pas participer à ce tournoi.",
+    "No puedes participar en este torneo.",
+    "Вы не можете участвовать в этом турнире.",
+    "你无法参加此锦标赛。"
+  ],
+  "You need the Manage tournaments permission to create or edit tournaments.": [
+    "Il vous faut la permission « Gérer les tournois » pour créer ou modifier des tournois.",
+    "Necesitas el permiso «Gestionar torneos» para crear o editar torneos.",
+    "Чтобы создавать или менять турниры, нужно право «Управление турнирами».",
+    "创建或编辑锦标赛需要“管理锦标赛”权限。"
+  ],
+  "You said you're ready. The match starts when both sides are.": [
+    "Vous êtes prêt. Le match commence quand les deux camps le sont.",
+    "Dijiste que estás listo. La partida empieza cuando ambos lados lo estén.",
+    "Вы отметили готовность. Матч начнётся, когда готовы обе стороны.",
+    "你已表示准备就绪。双方都准备好后对局开始。"
+  ],
+  "You're already in this tournament.": [
+    "Vous participez déjà à ce tournoi.",
+    "Ya estás en este torneo.",
+    "Вы уже участвуете в этом турнире.",
+    "你已在此锦标赛中。"
+  ],
+  "You're checked in. Be ready when play starts.": [
+    "Vous êtes enregistré. Soyez prêt au début du jeu.",
+    "Asistencia confirmada. Estate listo cuando empiece el juego.",
+    "Участие подтверждено. Будьте готовы к началу игры.",
+    "你已签到。开赛时请做好准备。"
+  ],
+  "You're not in this tournament.": [
+    "Vous ne participez pas à ce tournoi.",
+    "No estás en este torneo.",
+    "Вы не участвуете в этом турнире.",
+    "你不在此锦标赛中。"
+  ],
+  "You're not taking part in this tournament.": [
+    "Vous ne participez pas à ce tournoi.",
+    "No participas en este torneo.",
+    "Вы не участвуете в этом турнире.",
+    "你没有参加此锦标赛。"
+  ],
+  "You're number {0} on the waitlist. If a place frees up, you move up by yourself.": [
+    "Vous êtes n° {0} sur la liste d'attente. Si une place se libère, vous montez automatiquement.",
+    "Eres el número {0} en la lista de espera. Si se libera una plaza, subes solo.",
+    "Вы {0}-й в листе ожидания. Если место освободится, вы продвинетесь сами.",
+    "你在候补名单中排第 {0} 位。有名额空出时会自动递补。"
+  ],
+  "Your account is too new to take part in this tournament.": [
+    "Votre compte est trop récent pour participer à ce tournoi.",
+    "Tu cuenta es demasiado nueva para participar en este torneo.",
+    "Ваш аккаунт слишком новый для участия в этом турнире.",
+    "你的账号太新，无法参加此锦标赛。"
+  ],
+  "Your captain checks the team in.": [
+    "Votre capitaine enregistre l'équipe.",
+    "Tu capitán confirma la asistencia del equipo.",
+    "Участие команды подтверждает капитан.",
+    "由队长为队伍签到。"
+  ],
+  "Your decision ends any dispute and is written in the tournament's log.": [
+    "Votre décision met fin à tout litige et est inscrite au journal du tournoi.",
+    "Tu decisión pone fin a cualquier disputa y queda en el registro del torneo.",
+    "Ваше решение закрывает спор и записывается в журнал турнира.",
+    "你的裁定会结束争议，并记入锦标赛日志。"
+  ],
+  "Your entry": [
+    "Votre inscription",
+    "Tu inscripción",
+    "Ваша заявка",
+    "你的报名"
+  ],
+  "Your entry waits for an organiser's approval.": [
+    "Votre inscription attend l'approbation d'un organisateur.",
+    "Tu inscripción espera la aprobación de un organizador.",
+    "Ваша заявка ждёт одобрения организатора.",
+    "你的报名正在等待组织者批准。"
+  ],
+  "Your match in {0} is ready. <0>Open the match</0> and mark yourselves ready.": [
+    "Votre match dans {0} est prêt. <0>Ouvrez le match</0> et indiquez que vous êtes prêts.",
+    "Tu partida en {0} está lista. <0>Abre la partida</0> y marcad que estáis listos.",
+    "Ваш матч в {0} готов. <0>Откройте матч</0> и отметьте готовность.",
+    "你在 {0} 的对局已就绪。<0>打开对局</0>并标记准备就绪。"
+  ],
+  "Your match is disputed: a referee decides.": [
+    "Votre match est en litige : un arbitre tranche.",
+    "Tu partida está en disputa: decide un árbitro.",
+    "По вашему матчу спор: решит судья.",
+    "你的对局存在争议：由裁判裁定。"
+  ],
+  "Your match is ready. Open it to play and report the score.": [
+    "Votre match est prêt. Ouvrez-le pour jouer et déclarer le score.",
+    "Tu partida está lista. Ábrela para jugar y reportar el resultado.",
+    "Ваш матч готов. Откройте его, чтобы играть и сообщить счёт.",
+    "你的对局已就绪。打开即可比赛并上报比分。"
+  ],
+  "Your match is ready. Say so when your side is there.": [
+    "Votre match est prêt. Signalez-le quand votre camp est là.",
+    "Tu partida está lista. Avisa cuando tu lado esté presente.",
+    "Ваш матч готов. Отметьтесь, когда ваша сторона на месте.",
+    "你的对局已就绪。你方到齐后请确认。"
+  ],
+  "Your next match waits for its other side.": [
+    "Votre prochain match attend son adversaire.",
+    "Tu próxima partida espera a su rival.",
+    "Ваш следующий матч ждёт соперника.",
+    "你的下一场对局正在等待对手。"
+  ],
+  "Your order is used. The strongest go first.": [
+    "Votre ordre est utilisé. Les plus forts d'abord.",
+    "Se usa tu orden. Los más fuertes primero.",
+    "Используется ваш порядок. Сильнейшие — первыми.",
+    "已采用你的顺序。最强的排在前面。"
+  ],
+  "Zrzur (on schedule)": [
+    "Zrzur (selon le planning)",
+    "Zrzur (según lo previsto)",
+    "Zrzur (по расписанию)",
+    "Zrzur（按计划）"
+  ],
+  "Log": [
+    "Journal",
+    "Registro",
+    "Журнал",
+    "日志"
+  ]
+}

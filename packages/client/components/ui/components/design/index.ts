@@ -31,10 +31,12 @@ export { BirthMonthField } from "./BirthMonthField";
 export { Button } from "./Button";
 export { type CategorySelectOption, CategoryButton } from "./CategoryButton";
 export { Checkbox } from "./Checkbox";
+export { ChoiceCards } from "./ChoiceCards";
 export { COLOUR_PALETTE, ColourPicker } from "./ColourPicker";
 export { ColourWell } from "./ColourWell";
 export { DataTable } from "./DataTable";
 export { DateTimeField } from "./DateTimeField";
+export { NumberStepper } from "./NumberStepper";
 export {
   type DialogProps,
   type DialogTone,
@@ -52,18 +54,20 @@ export {
   CropSizeError,
   ImageCropper,
 } from "./ImageCropper";
+export { LineTabs } from "./LineTabs";
 export { List } from "./List";
 export { CircularProgress } from "./LoadingProgress";
 export { LoadingScreen } from "./LoadingScreen";
-export { LineTabs } from "./LineTabs";
 export { MenuItem } from "./Menu";
 export { MenuButton } from "./MenuButton";
 export { Radio2 } from "./Radio";
 export { ReleaseBadge } from "./ReleaseBadge";
+export { ReportButton } from "./ReportButton";
 export { Ripple } from "./Ripple";
 export { Segmented } from "./Segmented";
 export {
   SettingsChoices,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
   SettingsStatus,

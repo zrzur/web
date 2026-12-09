@@ -45,6 +45,16 @@ vi.mock("@revolt/ui/components/features/messaging/elements/BotInvite", () => ({
     />
   ),
 }));
+vi.mock("../../../src/interface/events/EventLinkCard", () => ({
+  EventLinkCard: (props: { server?: string; id?: string; share?: string }) => (
+    <div
+      data-card="event"
+      data-server={props.server ?? ""}
+      data-id={props.id ?? ""}
+      data-share={props.share ?? ""}
+    />
+  ),
+}));
 
 import { RenderAnchor } from "./anchors";
 
@@ -108,6 +118,16 @@ describe("RenderAnchor with our own links", () => {
     const card = root.querySelector('[data-card="bot"]');
     expect(card?.getAttribute("data-id")).toBe(BOT);
     expect(card?.getAttribute("data-permissions")).toBe(permissions);
+  });
+
+  it("an event link alone shows the event card", () => {
+    const S = "01M8MVRMH9RT1VYRA90QW8C773";
+    const E = "01M8MVRMH9RT1VYRA90QW8C774";
+    const card = setup(
+      `https://app.zrzur.com/server/${S}/events/${E}`,
+    ).querySelector('[data-card="event"]');
+    expect(card?.getAttribute("data-server")).toBe(S);
+    expect(card?.getAttribute("data-id")).toBe(E);
   });
 
   it("inside text, the link opens the invite in the app, without a warning", () => {

@@ -7,6 +7,7 @@ import {
   createMemo,
   createResource,
   createSignal,
+  onCleanup,
 } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -16,7 +17,9 @@ import { styled } from "styled-system/jsx";
 import { useClient } from "@revolt/client";
 import { timeLocale } from "@revolt/i18n";
 import { TranslatedError } from "@revolt/i18n/errors";
+import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import { Button, Segmented } from "@revolt/ui";
 import { hour12From } from "@revolt/ui/components/design/dateTime";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -51,13 +54,23 @@ export function EventCalendar(props: {
   day: (events: Event[]) => JSX.Element;
   /** Leave events out (search, place) */
   filter?: (event: Event) => boolean;
+  /** Events known without asking (made or changed since the load) */
+  known?: () => Event[];
+  /** Other things in your calendar on their day (tournaments you added) */
+  extras?: () => CalendarExtra[];
 }) {
   const { t, i18n } = useLingui();
   const client = useClient();
   const navigate = useNavigate();
+  const state = useState();
+  const { openModal } = useModals();
   const locale = () => i18n().locale ?? "en";
   const weekStart = () => weekStartsOn(locale());
-  const today = () => dayKey(new Date());
+  // today moves on at midnight while the calendar stays open
+  const [clock, setClock] = createSignal(Date.now());
+  const ticker = setInterval(() => setClock(Date.now()), 60_000);
+  onCleanup(() => clearInterval(ticker));
+  const today = () => dayKey(new Date(clock()));
 
   const [view, setView] = createSignal<CalendarView>("month");
   const [anchor, setAnchor] = createSignal(new Date());
@@ -69,18 +82,45 @@ export function EventCalendar(props: {
     async ([from, to]) =>
       (await props.load(from, to)).map((event) => event._id),
   );
-  // read from the collection, so an answer or a change shows at once
-  const events = createMemo(() =>
-    (settled(loaded) ?? [])
+  // read from the collection, so an answer or a change shows at once; an
+  // event made after the load (it arrived over the gateway) shows too
+  const events = createMemo(() => {
+    const { from, to } = range();
+    const ids = new Set(settled(loaded) ?? []);
+    for (const event of props.known?.() ?? []) {
+      const starts = Date.parse(event.starts_at);
+      if (starts >= from.getTime() && starts < to.getTime()) ids.add(event._id);
+    }
+    return [...ids]
       .map((id) => client().serverEvents.get(id))
       .filter(
         (event): event is Event =>
           !!event &&
           event.status !== "Draft" &&
           (props.filter?.(event) ?? true),
-      ),
-  );
+      );
+  });
   const byDay = createMemo(() => eventsByDay(events()));
+  const extrasByDay = createMemo(() => {
+    const days = new Map<string, CalendarExtra[]>();
+    // what you put in yourself, beside the tournaments you added
+    const own: CalendarExtra[] = state.calendar.entries().map((entry) => ({
+      id: entry.id,
+      starts_at: entry.starts_at,
+      title: entry.title,
+      detail: entry.note,
+      href: "",
+      kind: "personal",
+    }));
+    for (const extra of [...(props.extras?.() ?? []), ...own]) {
+      const at = Date.parse(extra.starts_at);
+      if (Number.isNaN(at)) continue;
+      const key = dayKey(new Date(at));
+      days.set(key, [...(days.get(key) ?? []), extra]);
+    }
+    return days;
+  });
+  const extrasOn = (key: string) => extrasByDay().get(key) ?? [];
   const weeks = createMemo(() => {
     const days = range().days;
     return Array.from({ length: days.length / 7 }, (_, index) =>
@@ -89,13 +129,43 @@ export function EventCalendar(props: {
   });
   const chosenEvents = () => byDay().get(chosen()) ?? [];
 
-  const time = (event: Event) =>
+  const time = (event: Pick<Event, "starts_at">) =>
     new Intl.DateTimeFormat(locale(), {
       numberingSystem: "latn",
       hour: "numeric",
       minute: "2-digit",
       hour12: hour12From(timeLocale()[1].formats?.LT),
     }).format(new Date(event.starts_at));
+  const open = (click: MouseEvent, href: string) => {
+    // a modified click opens a new tab, as links do
+    if (
+      click.button !== 0 ||
+      click.metaKey ||
+      click.ctrlKey ||
+      click.shiftKey ||
+      click.altKey
+    )
+      return;
+    click.preventDefault();
+    navigate(href);
+  };
+  /** An extra opens its page; one of your own opens to be changed */
+  const openExtra = (click: MouseEvent, extra: CalendarExtra) => {
+    if (extra.kind === "personal") {
+      click.preventDefault();
+      openModal({ type: "calendar_entry", id: extra.id });
+      return;
+    }
+    open(click, extra.href);
+  };
+  /** A new entry of your own on the chosen day */
+  const addOn = (key: string) => {
+    const [year, month, day] = key.split("-").map(Number);
+    openModal({
+      type: "calendar_entry",
+      day: new Date(year, month - 1, day),
+    });
+  };
   const weekday = (date: Date, long = false) =>
     new Intl.DateTimeFormat(locale(), {
       weekday: long ? "long" : "short",
@@ -171,6 +241,15 @@ export function EventCalendar(props: {
         <Tools>
           <Button
             size="sm"
+            variant="tonal"
+            data-testid="calendar-add"
+            onPress={() => addOn(chosen())}
+          >
+            <Icon name="plus" size={16} />
+            <Trans>Add to this day</Trans>
+          </Button>
+          <Button
+            size="sm"
             variant="text"
             onPress={goToday}
             data-testid="calendar-today"
@@ -225,6 +304,19 @@ export function EventCalendar(props: {
                 {(day) => {
                   const key = dayKey(day);
                   const list = () => byDay().get(key) ?? [];
+                  const cellItems = () =>
+                    [
+                      ...list().map((event) => ({
+                        at: Date.parse(event.starts_at),
+                        event,
+                        extra: undefined,
+                      })),
+                      ...extrasOn(key).map((extra) => ({
+                        at: Date.parse(extra.starts_at),
+                        event: undefined,
+                        extra,
+                      })),
+                    ].sort((x, y) => x.at - y.at);
                   const outside = () =>
                     view() === "month" &&
                     day.getMonth() !== anchor().getMonth();
@@ -241,8 +333,8 @@ export function EventCalendar(props: {
                         data-today={today() === key || undefined}
                         aria-current={today() === key ? "date" : undefined}
                         aria-label={
-                          list().length
-                            ? t`${longDay(key)}, ${list().length} events`
+                          list().length + extrasOn(key).length
+                            ? t`${longDay(key)}, ${list().length + extrasOn(key).length} events`
                             : longDay(key)
                         }
                         aria-pressed={chosen() === key}
@@ -261,56 +353,103 @@ export function EventCalendar(props: {
                               />
                             )}
                           </For>
+                          <For each={extrasOn(key).slice(0, CELL_EVENTS)}>
+                            {(extra) => (
+                              <i
+                                data-mine
+                                data-kind={extra.kind ?? "tournament"}
+                              />
+                            )}
+                          </For>
                         </Marks>
                       </DayButton>
                       <Chips>
+                        {/* events and tournaments together, by time */}
                         <For
                           each={
                             view() === "week"
-                              ? list()
-                              : list().slice(0, CELL_EVENTS)
+                              ? cellItems()
+                              : cellItems().slice(0, CELL_EVENTS)
                           }
                         >
-                          {(event) => (
-                            <Chip
-                              href={eventPath(event.server, event._id)}
-                              onClick={(click) => {
-                                // a modified click opens a new tab, as links do
-                                if (
-                                  click.button !== 0 ||
-                                  click.metaKey ||
-                                  click.ctrlKey ||
-                                  click.shiftKey ||
-                                  click.altKey
-                                )
-                                  return;
-                                click.preventDefault();
-                                navigate(eventPath(event.server, event._id));
-                              }}
-                              data-live={event.status === "Active" || undefined}
-                              data-mine={mine(event) || undefined}
-                              data-off={
-                                event.status === "Cancelled" || undefined
-                              }
-                              data-testid="calendar-event"
+                          {(item) => (
+                            <Show
+                              when={item.event}
+                              fallback={(() => {
+                                const extra = item.extra!;
+                                return (
+                                  <Chip
+                                    href={extra.href || "#"}
+                                    onClick={(click) => openExtra(click, extra)}
+                                    data-mine
+                                    data-kind={extra.kind ?? "tournament"}
+                                    data-testid="calendar-extra"
+                                  >
+                                    <time datetime={extra.starts_at}>
+                                      <Icon
+                                        name={
+                                          extra.kind === "personal"
+                                            ? "note-pencil"
+                                            : "trophy"
+                                        }
+                                        size={11}
+                                      />
+                                      {time(extra)}
+                                    </time>
+                                    <span dir="auto">{extra.title}</span>
+                                  </Chip>
+                                );
+                              })()}
                             >
-                              <time datetime={event.starts_at}>
-                                <Show when={event.status === "Active"}>
-                                  <LiveMark aria-hidden="true" />
-                                </Show>
-                                {time(event)}
-                              </time>
-                              <span dir="auto">{event.title}</span>
-                            </Chip>
+                              {(event) => (
+                                <Chip
+                                  href={eventPath(event().server, event()._id)}
+                                  onClick={(click) => {
+                                    // a modified click opens a new tab, as links do
+                                    if (
+                                      click.button !== 0 ||
+                                      click.metaKey ||
+                                      click.ctrlKey ||
+                                      click.shiftKey ||
+                                      click.altKey
+                                    )
+                                      return;
+                                    click.preventDefault();
+                                    navigate(
+                                      eventPath(event().server, event()._id),
+                                    );
+                                  }}
+                                  data-live={
+                                    event().status === "Active" || undefined
+                                  }
+                                  data-mine={mine(event()) || undefined}
+                                  data-off={
+                                    event().status === "Cancelled" || undefined
+                                  }
+                                  data-testid="calendar-event"
+                                >
+                                  <time datetime={event().starts_at}>
+                                    <Show when={event().status === "Active"}>
+                                      <LiveMark aria-hidden="true" />
+                                    </Show>
+                                    {time(event())}
+                                  </time>
+                                  <span dir="auto">{event().title}</span>
+                                </Chip>
+                              )}
+                            </Show>
                           )}
                         </For>
                         <Show
                           when={
-                            view() === "month" && list().length > CELL_EVENTS
+                            view() === "month" &&
+                            cellItems().length > CELL_EVENTS
                           }
                         >
                           <More type="button" onClick={() => setChosen(key)}>
-                            <Trans>{list().length - CELL_EVENTS} more</Trans>
+                            <Trans>
+                              {cellItems().length - CELL_EVENTS} more
+                            </Trans>
                           </More>
                         </Show>
                       </Chips>
@@ -324,7 +463,40 @@ export function EventCalendar(props: {
       </Grid>
 
       <DaySection data-testid="calendar-day-list">
-        <h3>{longDay(chosen())}</h3>
+        <DayHead>
+          <h3>{longDay(chosen())}</h3>
+        </DayHead>
+        <Show when={extrasOn(chosen()).length}>
+          <ExtraList>
+            <For each={extrasOn(chosen())}>
+              {(extra) => (
+                <a
+                  href={extra.href || "#"}
+                  onClick={(click) => openExtra(click, extra)}
+                  data-kind={extra.kind ?? "tournament"}
+                  data-testid="calendar-extra-row"
+                >
+                  <span data-icon>
+                    <Icon
+                      name={
+                        extra.kind === "personal" ? "note-pencil" : "trophy"
+                      }
+                      size={18}
+                    />
+                  </span>
+                  <span data-text>
+                    <strong dir="auto">{extra.title}</strong>
+                    <small dir="auto">
+                      {time(extra)}
+                      <Show when={extra.detail}> · {extra.detail}</Show>
+                    </small>
+                  </span>
+                  <Icon name="caret-right" size={16} />
+                </a>
+              )}
+            </For>
+          </ExtraList>
+        </Show>
         <Switch>
           <Match when={chosenEvents().length}>
             {props.day(chosenEvents())}
@@ -334,7 +506,7 @@ export function EventCalendar(props: {
               <Trans>Loading events</Trans>
             </Quiet>
           </Match>
-          <Match when={true}>
+          <Match when={!extrasOn(chosen()).length}>
             <Quiet>
               <Trans>Nothing on this day.</Trans>
             </Quiet>
@@ -344,6 +516,68 @@ export function EventCalendar(props: {
     </Box>
   );
 }
+
+/** Something else in your calendar: a tournament you added, or your own */
+export type CalendarExtra = {
+  id: string;
+  /** A tournament (the default) or something you put in yourself */
+  kind?: "tournament" | "personal";
+  starts_at: string;
+  title: string;
+  /** A second line (the game) */
+  detail?: string;
+  href: string;
+};
+
+/** Tournaments of the chosen day, above its events: one row each */
+const ExtraList = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    "& > a": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      minHeight: "56px",
+      padding: "10px 12px",
+      borderRadius: "var(--z-shape-card, 14px)",
+      border: "1px solid var(--z-card-border)",
+      background: "var(--z-box-bg)",
+      boxShadow: "var(--z-card-lift)",
+      color: "var(--z-fg-primary)",
+      textDecoration: "none",
+      "--z-icon-color": "var(--z-fg-muted)",
+      _hover: { background: "var(--z-card-bg-hover)" },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+    },
+    "& [data-icon]": {
+      flex: "none",
+      display: "grid",
+      placeItems: "center",
+      width: "36px",
+      height: "36px",
+      borderRadius: "10px",
+      background:
+        "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
+      "--z-icon-color": "var(--z-premium, var(--z-accent))",
+    },
+    "& [data-kind=personal] [data-icon], &[data-kind=personal] [data-icon]": {
+      background:
+        "color-mix(in srgb, var(--z-status-success, #2fbf9b) 16%, transparent)",
+      "--z-icon-color": "var(--z-status-success, #2fbf9b)",
+    },
+    "& [data-text]": {
+      flex: 1,
+      minWidth: 0,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+      "& strong": { fontSize: "14px", fontWeight: 600 },
+      "& small": { fontSize: "12px", color: "var(--z-fg-secondary)" },
+    },
+  },
+});
 
 const Box = styled("div", {
   base: {
@@ -551,6 +785,12 @@ const Marks = styled("span", {
     },
     "& i[data-mine]": { background: "var(--z-fg-primary)" },
     "& i[data-live]": { background: "var(--z-live)" },
+    "& i[data-kind=tournament]": {
+      background: "var(--z-premium, var(--z-accent))",
+    },
+    "& i[data-kind=personal]": {
+      background: "var(--z-status-success, #2fbf9b)",
+    },
     _phone: { display: "flex" },
   },
 });
@@ -597,6 +837,26 @@ const Chip = styled("a", {
       fontWeight: 500,
     },
     "&[data-mine] span": { fontWeight: 650 },
+    // a tournament you added: the gold of trophies, so it stands apart
+    "&[data-kind=tournament]": {
+      background:
+        "color-mix(in srgb, var(--z-premium, var(--z-accent)) 16%, transparent)",
+      "--z-icon-color": "var(--z-premium, var(--z-accent))",
+      "&:hover": {
+        background:
+          "color-mix(in srgb, var(--z-premium, var(--z-accent)) 24%, transparent)",
+      },
+    },
+    // something of your own: its own calm green
+    "&[data-kind=personal]": {
+      background:
+        "color-mix(in srgb, var(--z-status-success, #2fbf9b) 16%, transparent)",
+      "--z-icon-color": "var(--z-status-success, #2fbf9b)",
+      "&:hover": {
+        background:
+          "color-mix(in srgb, var(--z-status-success, #2fbf9b) 24%, transparent)",
+      },
+    },
     "&[data-off] span": {
       textDecoration: "line-through",
       color: "var(--z-fg-muted)",
@@ -686,5 +946,17 @@ const Problem = styled("div", {
     gap: "8px",
     fontSize: "13px",
     color: "var(--z-danger)",
+  },
+});
+
+/** The chosen day's name and the way to add something to it */
+const DayHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "8px 12px",
+    "& h3": { margin: 0 },
   },
 });

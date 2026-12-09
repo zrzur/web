@@ -5,10 +5,11 @@ import { styled } from "styled-system/jsx";
 
 import { Icon } from "@revolt/ui/icons/Icon";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
   ActionButton,
-  Buttons,
   Loaded,
   Muted,
   Status,
@@ -20,11 +21,18 @@ import {
   when,
 } from "./kit";
 import { Policies } from "./manageViews";
-import { Ago, Box, Columns, CopyId, Facts, Page, Table, TableBox } from "./page";
+import {
+  Ago,
+  Box,
+  Columns,
+  CopyId,
+  Facts,
+  Page,
+  Table,
+  TableBox,
+} from "./page";
 import { Field } from "./parts";
 import type { Langs, Notice } from "./staffApi";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const LANGS = ["ar", "en", "de"] as const;
 type Lang = (typeof LANGS)[number];
@@ -47,23 +55,35 @@ const [tab, setTab] = createSignal<"notices" | "policies">("notices");
  */
 export function AnnouncementsSection(props: SectionProps) {
   const { t } = useLingui();
+  // the server shows policy changes to settings.read only, and takes new
+  // ones from settings.manage: without either the tab is not offered
+  const policies = () =>
+    can(props, "platform.settings.read", "platform.settings.manage");
+  const shown = () =>
+    tab() === "policies" && policies() ? "policies" : "notices";
   return (
     <Switch
       fallback={
         <Wrap data-testid="admin-announcements">
           <Head>
-            <Tabs
-              value={tab()}
-              onChange={(value) => setTab(() => value)}
-              tabs={[
-                { id: "notices", label: t`Notices` },
-                { id: "policies", label: t`Policy changes` },
-              ]}
-            />
+            <Show when={policies()}>
+              <Tabs
+                value={shown()}
+                onChange={(value) => setTab(() => value)}
+                tabs={[
+                  { id: "notices", label: t`Notices` },
+                  { id: "policies", label: t`Policy changes` },
+                ]}
+              />
+            </Show>
             <Show
               when={
-                tab() === "notices" &&
-                can(props, "platform.support.manage", "platform.settings.manage")
+                shown() === "notices" &&
+                can(
+                  props,
+                  "platform.support.manage",
+                  "platform.settings.manage",
+                )
               }
             >
               <ActionButton
@@ -76,7 +96,7 @@ export function AnnouncementsSection(props: SectionProps) {
               </ActionButton>
             </Show>
           </Head>
-          <Show when={tab() === "notices"} fallback={<Policies {...props} />}>
+          <Show when={shown() === "notices"} fallback={<Policies {...props} />}>
             <NoticeList {...props} />
           </Show>
         </Wrap>
@@ -95,7 +115,11 @@ export function AnnouncementsSection(props: SectionProps) {
 function useToneName() {
   const { t } = useLingui();
   return (tone: Notice["tone"]) =>
-    tone === "warning" ? t`Warning` : tone === "important" ? t`Important` : t`Information`;
+    tone === "warning"
+      ? t`Warning`
+      : tone === "important"
+        ? t`Important`
+        : t`Information`;
 }
 
 function noticeState(n: Notice): "withdrawn" | "live" | "ended" {
@@ -106,9 +130,15 @@ function NoticeList(props: SectionProps) {
   const { t } = useLingui();
   const staff = useStaff(props);
   const toneName = useToneName();
-  const [list] = useLoad(props, () => true, () => staff.notices());
+  const [list] = useLoad(
+    props,
+    () => true,
+    () => staff.notices(),
+  );
   const stateName = (n: Notice) =>
-    ({ withdrawn: t`Withdrawn`, live: t`Shown now`, ended: t`Ended` })[noticeState(n)];
+    ({ withdrawn: t`Withdrawn`, live: t`Shown now`, ended: t`Ended` })[
+      noticeState(n)
+    ];
   return (
     <Loaded data={list}>
       {(rows) => (
@@ -135,7 +165,10 @@ function NoticeList(props: SectionProps) {
               <tbody>
                 <For each={rows}>
                   {(n) => (
-                    <tr data-testid="admin-notice-row" onClick={() => props.go?.(`announcements/${n._id}`)}>
+                    <tr
+                      data-testid="admin-notice-row"
+                      onClick={() => props.go?.(`announcements/${n._id}`)}
+                    >
                       <td>
                         <div class="main">
                           <bdi>{n.title.ar || n.title.en}</bdi>
@@ -145,7 +178,10 @@ function NoticeList(props: SectionProps) {
                         </div>
                       </td>
                       <td>
-                        <Show when={n.user_id} fallback={<Status tone="info">{t`Everyone`}</Status>}>
+                        <Show
+                          when={n.user_id}
+                          fallback={<Status tone="info">{t`Everyone`}</Status>}
+                        >
                           <bdi>{n.user ?? n.user_id}</bdi>
                           <Show when={n.emailed}>
                             {" "}
@@ -154,17 +190,31 @@ function NoticeList(props: SectionProps) {
                         </Show>
                       </td>
                       <td>
-                        <Status tone={n.tone === "important" ? "bad" : n.tone === "warning" ? "warn" : "info"}>
+                        <Status
+                          tone={
+                            n.tone === "important"
+                              ? "bad"
+                              : n.tone === "warning"
+                                ? "warn"
+                                : "info"
+                          }
+                        >
                           {toneName(n.tone)}
                         </Status>
                       </td>
                       <td>
-                        <Status tone={noticeState(n) === "live" ? "good" : "neutral"}>{stateName(n)}</Status>
+                        <Status
+                          tone={noticeState(n) === "live" ? "good" : "neutral"}
+                        >
+                          {stateName(n)}
+                        </Status>
                       </td>
                       <td class="sub">
                         <Ago ms={n.created_at} />
                       </td>
-                      <td class="sub">{n.expires_at ? when(n.expires_at) : "—"}</td>
+                      <td class="sub">
+                        {n.expires_at ? when(n.expires_at) : "—"}
+                      </td>
                     </tr>
                   )}
                 </For>
@@ -178,17 +228,38 @@ function NoticeList(props: SectionProps) {
 }
 
 /** How a notice shows in the app: the banner people see until they close it */
-function InApp(props: { title: string; body: string; link?: string; tone: Notice["tone"]; lang: Lang }) {
+function InApp(props: {
+  title: string;
+  body: string;
+  link?: string;
+  tone: Notice["tone"];
+  lang: Lang;
+}) {
   const { t } = useLingui();
   return (
-    <AppNotice data-tone={props.tone} dir={props.lang === "ar" ? "rtl" : "ltr"} data-testid="admin-notice-preview-app">
-      <Icon name={props.tone === "info" ? "info" : "warning-circle"} size={20} />
+    <AppNotice
+      data-tone={props.tone}
+      dir={props.lang === "ar" ? "rtl" : "ltr"}
+      data-testid="admin-notice-preview-app"
+    >
+      <Icon
+        name={props.tone === "info" ? "info" : "warning-circle"}
+        size={20}
+      />
       <div>
         <strong>{props.title || t`(no title yet)`}</strong>
         <p>{props.body || t`(no text yet)`}</p>
         <Show when={props.link}>
-          <a href={props.link} target="_blank" rel="noopener noreferrer nofollow">
-            {props.lang === "ar" ? "اعرف المزيد" : props.lang === "de" ? "Mehr erfahren" : "Learn more"}
+          <a
+            href={props.link}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+          >
+            {props.lang === "ar"
+              ? "اعرف المزيد"
+              : props.lang === "de"
+                ? "Mehr erfahren"
+                : "Learn more"}
           </a>
         </Show>
       </div>
@@ -247,7 +318,10 @@ function Composer(props: SectionProps) {
   // the person, looked up as the id is typed: their name shows before sending
   const [person] = useLoad(
     props,
-    () => !toEveryone() && /^[0-9A-HJKMNP-TV-Z]{26}$/.test(user().trim()) && user().trim(),
+    () =>
+      !toEveryone() &&
+      /^[0-9A-HJKMNP-TV-Z]{26}$/.test(user().trim()) &&
+      user().trim(),
     (id) => staff.user(id as string).catch(() => null),
   );
 
@@ -269,7 +343,9 @@ function Composer(props: SectionProps) {
       ? t`everyone, in the app`
       : `${person.latest?.username ?? user().trim()}${email() ? t`, in the app and by email` : t`, in the app`}`;
     actions.ask({
-      title: toEveryone() ? t`Send a notice to everyone` : t`Send a notice to one person`,
+      title: toEveryone()
+        ? t`Send a notice to everyone`
+        : t`Send a notice to one person`,
       summary: t`"${title().ar || title().en}" to ${audience}, shown for ${days()} days`,
       run: () =>
         staff.sendNotice({
@@ -288,16 +364,32 @@ function Composer(props: SectionProps) {
   return (
     <Page
       testid="admin-notice-composer"
-      back={{ label: t`Announcements`, onClick: () => props.go?.("announcements") }}
+      back={{
+        label: t`Announcements`,
+        onClick: () => props.go?.("announcements"),
+      }}
       title={<Trans>New announcement</Trans>}
-      subtitle={<Trans>Written in all three languages; each person sees it in the language of their app.</Trans>}
+      subtitle={
+        <Trans>
+          Written in all three languages; each person sees it in the language of
+          their app.
+        </Trans>
+      }
       actions={
-        <ActionButton primary testid="admin-notice-send" disabled={!ready() || actions.busy()} onClick={send}>
+        <ActionButton
+          primary
+          testid="admin-notice-send"
+          disabled={!ready() || actions.busy()}
+          onClick={send}
+        >
           <Trans>Send</Trans>
         </ActionButton>
       }
     >
-      <Columns stickySide style={{ "grid-template-columns": "minmax(0, 1fr) minmax(0, 1fr)" }}>
+      <Columns
+        stickySide
+        style={{ "grid-template-columns": "minmax(0, 1fr) minmax(0, 1fr)" }}
+      >
         <div>
           <Box title={t`Who gets it`}>
             <Segments>
@@ -351,7 +443,8 @@ function Composer(props: SectionProps) {
                       <span class="good">
                         <Trans>Goes to</Trans>{" "}
                         <bdi>
-                          {p().display_name ?? p().username} ({p().username}#{p().discriminator})
+                          {p().display_name ?? p().username} ({p().username}#
+                          {p().discriminator})
                         </bdi>
                       </span>
                     )}
@@ -359,7 +452,11 @@ function Composer(props: SectionProps) {
                 </small>
               </Field>
               <label class="check">
-                <input type="checkbox" checked={email()} onChange={(e) => setEmail(e.currentTarget.checked)} />
+                <input
+                  type="checkbox"
+                  checked={email()}
+                  onChange={(e) => setEmail(e.currentTarget.checked)}
+                />
                 <span>
                   <Trans>Also send it by email</Trans>
                 </span>
@@ -367,7 +464,10 @@ function Composer(props: SectionProps) {
             </Show>
             <Show when={toEveryone()}>
               <Muted>
-                <Trans>To everyone it is shown in the app only: no mass email, no push.</Trans>
+                <Trans>
+                  To everyone it is shown in the app only: no mass email, no
+                  push.
+                </Trans>
               </Muted>
             </Show>
           </Box>
@@ -382,7 +482,10 @@ function Composer(props: SectionProps) {
                     data-testid={`admin-notice-lang-${l}`}
                     onClick={() => setLang(l)}
                   >
-                    <span class="dot" data-done={langDone(l) ? "" : undefined} />
+                    <span
+                      class="dot"
+                      data-done={langDone(l) ? "" : undefined}
+                    />
                     {LANG_NAME[l]}
                   </button>
                 )}
@@ -397,7 +500,9 @@ function Composer(props: SectionProps) {
                 dir={lang() === "ar" ? "rtl" : "ltr"}
                 maxLength={TITLE_MAX}
                 value={title()[lang()]}
-                onInput={(e) => setTitle({ ...title(), [lang()]: e.currentTarget.value })}
+                onInput={(e) =>
+                  setTitle({ ...title(), [lang()]: e.currentTarget.value })
+                }
               />
               <small>
                 {title()[lang()].length} / {TITLE_MAX}
@@ -413,7 +518,9 @@ function Composer(props: SectionProps) {
                 rows={6}
                 maxLength={BODY_MAX}
                 value={body()[lang()]}
-                onInput={(e) => setBody({ ...body(), [lang()]: e.currentTarget.value })}
+                onInput={(e) =>
+                  setBody({ ...body(), [lang()]: e.currentTarget.value })
+                }
               />
               <small>
                 {body()[lang()].length} / {BODY_MAX}
@@ -421,7 +528,10 @@ function Composer(props: SectionProps) {
             </Field>
             <Show when={!LANGS.every(langDone)}>
               <Muted>
-                <Trans>Fill in the title and text in every language (the dot turns green).</Trans>
+                <Trans>
+                  Fill in the title and text in every language (the dot turns
+                  green).
+                </Trans>
               </Muted>
             </Show>
           </Box>
@@ -430,7 +540,12 @@ function Composer(props: SectionProps) {
               <span>
                 <Trans>Kind</Trans>
               </span>
-              <FloatingSelect value={tone()} onChange={(e) => setTone(e.currentTarget.value as Notice["tone"])}>
+              <FloatingSelect
+                value={tone()}
+                onChange={(e) =>
+                  setTone(e.currentTarget.value as Notice["tone"])
+                }
+              >
                 <MenuItem value="info">{t`Information`}</MenuItem>
                 <MenuItem value="warning">{t`Warning`}</MenuItem>
                 <MenuItem value="important">{t`Important`}</MenuItem>
@@ -452,7 +567,12 @@ function Composer(props: SectionProps) {
               <span>
                 <Trans>Link (optional, https)</Trans>
               </span>
-              <input dir="ltr" maxLength={300} value={link()} onInput={(e) => setLink(e.currentTarget.value)} />
+              <input
+                dir="ltr"
+                maxLength={300}
+                value={link()}
+                onInput={(e) => setLink(e.currentTarget.value)}
+              />
               <Show when={!linkOk()}>
                 <small class="bad">{t`A link must start with https://`}</small>
               </Show>
@@ -471,7 +591,11 @@ function Composer(props: SectionProps) {
           </Box>
           <Show when={!toEveryone() && email()}>
             <Box title={t`By email`}>
-              <AsEmail title={title()} body={body()} link={link().trim() || undefined} />
+              <AsEmail
+                title={title()}
+                body={body()}
+                link={link().trim() || undefined}
+              />
             </Box>
           </Show>
         </div>
@@ -486,7 +610,11 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
   const staff = useStaff(props);
   const toneName = useToneName();
   const actions = useActions(props);
-  const [list, reload] = useLoad(props, () => true, () => staff.notices());
+  const [list, reload] = useLoad(
+    props,
+    () => true,
+    () => staff.notices(),
+  );
   const [lang, setLang] = createSignal<Lang>("ar");
 
   function withdraw(n: Notice) {
@@ -513,14 +641,23 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
           {(n) => (
             <Page
               testid="admin-notice-page"
-              back={{ label: t`Announcements`, onClick: () => props.go?.("announcements") }}
+              back={{
+                label: t`Announcements`,
+                onClick: () => props.go?.("announcements"),
+              }}
               title={<bdi>{n().title.ar || n().title.en}</bdi>}
               subtitle={
                 <>
                   <CopyId id={n()._id} />
-                  <Status tone={noticeState(n()) === "live" ? "good" : "neutral"}>
+                  <Status
+                    tone={noticeState(n()) === "live" ? "good" : "neutral"}
+                  >
                     {
-                      ({ withdrawn: t`Withdrawn`, live: t`Shown now`, ended: t`Ended` })[noticeState(n())]
+                      {
+                        withdrawn: t`Withdrawn`,
+                        live: t`Shown now`,
+                        ended: t`Ended`,
+                      }[noticeState(n())]
                     }
                   </Status>
                   <span>
@@ -532,10 +669,19 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
                 <Show
                   when={
                     n().live &&
-                    can(props, n().user_id ? "platform.support.manage" : "platform.settings.manage")
+                    can(
+                      props,
+                      n().user_id
+                        ? "platform.support.manage"
+                        : "platform.settings.manage",
+                    )
                   }
                 >
-                  <ActionButton danger testid="admin-notice-withdraw" onClick={() => withdraw(n())}>
+                  <ActionButton
+                    danger
+                    testid="admin-notice-withdraw"
+                    onClick={() => withdraw(n())}
+                  >
                     <Trans>Withdraw</Trans>
                   </ActionButton>
                 </Show>
@@ -548,7 +694,12 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
                     <LangTabs role="tablist">
                       <For each={LANGS}>
                         {(l) => (
-                          <button type="button" role="tab" aria-selected={lang() === l} onClick={() => setLang(l)}>
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={lang() === l}
+                            onClick={() => setLang(l)}
+                          >
                             {LANG_NAME[l]}
                           </button>
                         )}
@@ -564,7 +715,11 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
                   </Box>
                   <Show when={n().emailed}>
                     <Box title={t`The email it sent`}>
-                      <AsEmail title={n().title} body={n().body} link={n().link} />
+                      <AsEmail
+                        title={n().title}
+                        body={n().body}
+                        link={n().link}
+                      />
                     </Box>
                   </Show>
                 </div>
@@ -572,12 +727,25 @@ function NoticePage(props: SectionProps & { noticeId: string }) {
                   <Box title={t`Details`}>
                     <Facts
                       rows={[
-                        [t`To`, n().user_id ? <bdi>{n().user ?? n().user_id}</bdi> : t`Everyone`],
+                        [
+                          t`To`,
+                          n().user_id ? (
+                            <bdi>{n().user ?? n().user_id}</bdi>
+                          ) : (
+                            t`Everyone`
+                          ),
+                        ],
                         [t`Kind`, toneName(n().tone)],
                         [t`By email`, n().emailed ? t`Yes` : t`No`],
                         [t`Sent`, when(n().created_at)],
-                        [t`Shown until`, n().expires_at ? when(n().expires_at) : null],
-                        [t`Withdrawn`, n().withdrawn_at ? when(n().withdrawn_at) : null],
+                        [
+                          t`Shown until`,
+                          n().expires_at ? when(n().expires_at) : null,
+                        ],
+                        [
+                          t`Withdrawn`,
+                          n().withdrawn_at ? when(n().withdrawn_at) : null,
+                        ],
                         [t`Sent by`, <bdi>{n().created_by}</bdi>],
                         [t`Link`, n().link ? <bdi>{n().link}</bdi> : null],
                       ]}
@@ -671,7 +839,7 @@ const LangTabs = styled("div", {
       borderRadius: "50%",
       background: "var(--z-border-subtle)",
     },
-    "& .dot[data-done]": { background: "#10B981" },
+    "& .dot[data-done]": { background: "var(--z-status-success)" },
   },
 });
 
@@ -686,16 +854,25 @@ const AppNotice = styled("div", {
     position: "relative",
     "--tone": "#3B82F6",
     borderColor: "color-mix(in srgb, var(--tone) 45%, transparent)",
-    background: "color-mix(in srgb, var(--tone) 12%, var(--z-card-bg))",
+    background: "color-mix(in srgb, var(--tone) 12%, var(--z-box-solid))",
     "--z-icon-color": "var(--tone)",
-    "&[data-tone=warning]": { "--tone": "#F59E0B" },
-    "&[data-tone=important]": { "--tone": "#EF4444" },
-    "& div": { flex: 1, display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 },
+    "&[data-tone=warning]": { "--tone": "var(--z-status-warning)" },
+    "&[data-tone=important]": { "--tone": "var(--z-danger)" },
+    "& div": {
+      flex: 1,
+      display: "flex",
+      flexDirection: "column",
+      gap: "4px",
+      minWidth: 0,
+    },
     "& strong": { fontSize: "15px", overflowWrap: "anywhere" },
     "& p": {
       margin: 0,
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       color: "var(--z-fg-secondary)",
       lineHeight: 1.5,
@@ -726,7 +903,15 @@ const MailBox = styled("div", {
       borderTop: "1px solid #e5e7eb",
       fontFamily: "ui-monospace, monospace",
       fontSize: "13px",
-      "& p": { margin: "6px 0 0", whiteSpace: "pre-wrap", unicodeBidi: "plaintext", overflowWrap: "anywhere" },
+      "& p": {
+        margin: "6px 0 0",
+        whiteSpace: "pre-wrap",
+        unicodeBidi: "plaintext",
+        overflowWrap: "anywhere",
+      },
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       "& .link": { color: "#2563eb" },
     },
   },

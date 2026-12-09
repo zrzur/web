@@ -20,6 +20,7 @@ import { diskGet, diskSet } from "./disk";
 import { pageStorage, stashPending, takePending } from "./pendingWrites";
 import { AbstractStore, Store } from "./stores";
 import { Auth } from "./stores/Auth";
+import { Calendar } from "./stores/Calendar";
 import { Collectibles } from "./stores/Collectibles";
 import { Draft } from "./stores/Draft";
 import { Experiments } from "./stores/Experiments";
@@ -83,6 +84,7 @@ export class State {
 
   // define all stores
   auth = new Auth(this);
+  calendar = new Calendar(this);
   draft = new Draft(this);
   experiments = new Experiments(this);
   keybinds = new Keybinds(this);

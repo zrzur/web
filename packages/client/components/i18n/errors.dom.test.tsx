@@ -147,7 +147,9 @@ describe("useError rate limits", () => {
       { type: "RateLimited", retry_after: 1_200_000, global: false },
       1_200_000,
     );
-    expect(translate(error)).toBe("Too many attempts. Try again in 20 minutes.");
+    expect(translate(error)).toBe(
+      "Too many attempts. Try again in 20 minutes.",
+    );
     expect(
       translate({ type: "RateLimited", retry_after: 45_000, global: false }),
     ).toBe("Too many attempts. Try again in 1 minute.");
@@ -162,7 +164,9 @@ describe("useError rate limits", () => {
 
 describe("admin actions", () => {
   it("asks for an authenticator app", () => {
-    const error = new ApiError(403, "POST", "/admin/x", { type: "MfaRequired" });
+    const error = new ApiError(403, "POST", "/admin/x", {
+      type: "MfaRequired",
+    });
     expect(translate(error)).toBe(
       "This admin action needs an authenticator app. Turn one on in Settings > My account, then try again.",
     );
@@ -242,5 +246,75 @@ describe("a translated message with its cause", () => {
     const raw = new Error("technical");
     raw.name = "TypeError";
     expect(errorTitle(raw)).toBeUndefined();
+  });
+});
+
+describe("commentary room", () => {
+  it("says why a closed broadcast cannot be reopened", () => {
+    const error = new ApiError(
+      409,
+      "POST",
+      "/servers/1/tournaments/2/commentary/open",
+      { type: "TournamentConflict", reason: "no_room" },
+    );
+    expect(translate(error)).toBe(
+      "The commentary room isn't there any more, so the broadcast can't be reopened.",
+    );
+    expect(
+      translate(
+        new ApiError(409, "POST", "/servers/1/tournaments/2/commentary/open", {
+          type: "TournamentConflict",
+          reason: "commentary_off",
+        }),
+      ),
+    ).toBe("The commentary room is turned off for this tournament.");
+  });
+});
+
+describe("commentary daily limit and Zrzur's capacity", () => {
+  const open = (reason: string) =>
+    new ApiError(409, "POST", "/servers/1/tournaments/2/commentary/open", {
+      type: "TournamentConflict",
+      reason,
+    });
+
+  it("says the day's broadcast time is used up", () => {
+    expect(translate(open("daily_limit"))).toBe(
+      "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.",
+    );
+  });
+
+  it("says Zrzur is busy", () => {
+    expect(translate(open("instance_busy"))).toBe(
+      "Zrzur is busy right now. Try again later.",
+    );
+  });
+
+  it("tells Zrzur's full live rooms from a full room", () => {
+    const join = (body: object) =>
+      new ApiError(409, "POST", "/channels/1/join_call", {
+        type: "CommentaryRoomFull",
+        max: 25,
+        ...body,
+      });
+    expect(translate(join({ instance: true }))).toBe(
+      "Zrzur's live rooms are full right now. Try again later.",
+    );
+    expect(translate(join({}))).toBe(
+      "The commentary room is full. Try again in a moment.",
+    );
+  });
+});
+
+describe("tournament edits at the same time", () => {
+  it("says someone else changed the tournament", () => {
+    expect(
+      translate(
+        new ApiError(409, "POST", "/servers/1/tournaments/2/state", {
+          type: "TournamentConflict",
+          reason: "busy",
+        }),
+      ),
+    ).toBe("Someone else changed this tournament just now. Try again.");
   });
 });

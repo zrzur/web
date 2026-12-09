@@ -124,6 +124,35 @@ export interface LanguageEntry {
   incomplete?: boolean;
 }
 
+/**
+ * The languages Zrzur offers for now: the seven of the desktop app, fully
+ * translated and checked (owner, 2026-12-06). The other catalogs stay in
+ * the code for later; they are not listed and a device in one of them
+ * starts in English. English (US) is not listed either, but a device set
+ * to it still gets it.
+ */
+export const OFFERED_LANGUAGES: readonly string[] = [
+  "en",
+  "ar",
+  "de",
+  "fr",
+  "es",
+  "ru",
+  "zh-Hans",
+];
+
+/** Languages a device's own setting may pick on the first start */
+const DETECTED_LANGUAGES: readonly string[] = [...OFFERED_LANGUAGES, "en-US"];
+
+/**
+ * Whether a language may be picked from the device's own setting
+ * @param id Language id
+ * @returns true for the offered ones and English (US)
+ */
+export function detectableLanguage(id: string) {
+  return DETECTED_LANGUAGES.includes(id);
+}
+
 export const Languages: { [key in Language]: LanguageEntry } = {
   // English and "English"
   en: {

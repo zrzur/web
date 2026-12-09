@@ -18,6 +18,7 @@ import { Avatar, Column, Text, Time } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { styled } from "styled-system/jsx";
 
+import { ApplicationMenuItems } from "../../../src/interface/applications/MenuItems";
 import {
   markServerRead,
   serverHasNews,
@@ -529,6 +530,7 @@ export function ServerContextMenu(props: {
         </ContextMenuButton>
         <ContextMenuDivider />
       </Show>
+      <ApplicationMenuItems server={props.server} />
       <Show when={permissionInviteOthers() && !sheet}>
         <ContextMenuButton icon={MdPersonAdd} onClick={createInvite}>
           <Trans>Create invite</Trans>
@@ -544,20 +546,22 @@ export function ServerContextMenu(props: {
           <Trans>Open server settings</Trans>
         </ContextMenuButton>
       </Show>
-      <Show
-        when={
-          permissionInviteOthers() ||
-          permissionEditIdentity() ||
-          permissionServerSettings()
-        }
-      >
-        <ContextMenuDivider />
-      </Show>
-
-      <ContextMenuButton icon={MdReport} onClick={report} destructive>
-        <Trans>Report server</Trans>
-      </ContextMenuButton>
+      {/* the owner neither reports nor leaves their own server (it used to
+          offer "Report server" to the owner) */}
       <Show when={!props.server.owner?.self}>
+        <Show
+          when={
+            permissionInviteOthers() ||
+            permissionEditIdentity() ||
+            permissionServerSettings()
+          }
+        >
+          <ContextMenuDivider />
+        </Show>
+
+        <ContextMenuButton icon={MdReport} onClick={report} destructive>
+          <Trans>Report server</Trans>
+        </ContextMenuButton>
         <ContextMenuButton icon={MdLogout} onClick={leave} destructive>
           <Trans>Leave server</Trans>
         </ContextMenuButton>

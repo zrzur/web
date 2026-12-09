@@ -32,22 +32,13 @@ vi.mock("@revolt/ui", () => ({
       </button>
     </div>
   ),
-  FloatingSelect: (props: { children?: unknown }) => (
-    <div data-testid="quality-select">{props.children as never}</div>
+  Toggle: (props: { checked: boolean; onChange?: (on: boolean) => void }) => (
+    <button
+      role="switch"
+      aria-checked={props.checked}
+      onClick={() => props.onChange?.(!props.checked)}
+    />
   ),
-  MenuItem: (props: { children?: unknown }) => (
-    <span>{props.children as never}</span>
-  ),
-  Form2: {
-    Checkbox: (props: { children?: unknown }) => (
-      <label>{props.children as never}</label>
-    ),
-    ButtonGroup: () => <div />,
-  },
-}));
-// solid-forms does not load under the test runner; the picker only reads .value
-vi.mock("solid-forms", () => ({
-  createFormControl: (value: unknown) => ({ value }),
 }));
 vi.mock("@revolt/ui/icons/Icon", () => ({
   Icon: (props: { name: string }) => <i data-icon={props.name} />,
@@ -251,13 +242,48 @@ describe("screen share picker", () => {
     ).toBe(true);
   });
 
-  it("several qualities are a menu", () => {
+  it("several qualities are choices side by side; the one picked is sent", () => {
     mount(sources, [
       { name: "720p30", fullName: "720p · 30 FPS" },
       { name: "1080p60", fullName: "1080p · 60 FPS" },
     ]);
-    expect(
-      document.querySelector('[data-testid="quality-select"]')?.textContent,
-    ).toContain("1080p · 60 FPS");
+    const choices = [
+      ...document.querySelectorAll(
+        '[data-testid="quality-select"] [role="radio"]',
+      ),
+    ] as HTMLElement[];
+    expect(choices.map((c) => c.getAttribute("aria-label"))).toEqual([
+      "720p · 30 FPS",
+      "1080p · 60 FPS",
+    ]);
+    expect(choices[0].getAttribute("aria-checked")).toBe("true");
+    choices[1].click();
+    expect(choices[1].getAttribute("aria-checked")).toBe("true");
+    expect(choices[0].getAttribute("aria-checked")).toBe("false");
+    (document.querySelector('[data-testid="start"]') as HTMLElement).click();
+    expect(callback).toHaveBeenCalledWith(0, "1080p60", true, "motion");
+  });
+
+  it("what the picture is tuned for, and sound, are sent as chosen", () => {
+    mount();
+    const content = [
+      ...document.querySelectorAll(
+        '[data-testid="content-choice"] [role="radio"]',
+      ),
+    ] as HTMLElement[];
+    expect(content.map((c) => c.textContent)).toEqual([
+      "Text and slides",
+      "Video and games",
+    ]);
+    expect(content[1].getAttribute("aria-checked")).toBe("true");
+    content[0].click();
+    (document.querySelector('[role="switch"]') as HTMLElement).click();
+    (document.querySelector('[data-testid="start"]') as HTMLElement).click();
+    expect(callback).toHaveBeenCalledWith(0, "720p30", false, "detail");
+  });
+
+  it("no browser tooltip on the previews", () => {
+    mount();
+    expect(cards()[0].hasAttribute("title")).toBe(false);
   });
 });

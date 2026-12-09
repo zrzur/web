@@ -1,20 +1,14 @@
 import { createFormControl, createFormGroup } from "solid-forms";
-import { createEffect, createSignal, on } from "solid-js";
+import { For, createEffect, createSignal, on } from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server } from "@zrzur/sdk/solid";
+import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
-import {
-  Column,
-  Form2,
-  SettingsIdentityPanel,
-  SettingsMediaRow,
-  SettingsSection,
-  humanFileSize,
-} from "@revolt/ui";
+import { Column, Form2, SettingsSection, humanFileSize } from "@revolt/ui";
 
 import { useModals } from "@revolt/modal";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
@@ -191,8 +185,10 @@ export default function ServerOverview(
     >
       <Column gap="xl">
         <SettingsSection>
-          <SettingsIdentityPanel
-            picker={
+          {/* two rows: the picture beside the name, the banner beside the
+              description, each centred on its field (owner, 2026-12-08) */}
+          <ProfileGrid>
+            <MediaCell data-testid="server-icon-cell">
               <Form2.FileInput
                 control={editGroup.controls.icon}
                 accept="image/*"
@@ -212,38 +208,25 @@ export default function ServerOverview(
                   dialogTitle: t`Crop server icon`,
                 })}
               />
-            }
-            caption={
-              <Trans>
-                Square, 512 × 512 px, up to{" "}
-                {humanFileSize(
-                  instance.limits().file_upload_size_limits["icons"],
-                )}
-                .
-              </Trans>
-            }
-          >
-            <Form2.TextField
-              minlength={1}
-              maxlength={32}
-              counter
-              name="name"
-              control={editGroup.controls.name}
-              label={t`Server name`}
-            />
-            <Form2.TextField
-              autosize
-              min-rows={3}
-              maxlength={1024}
-              counter
-              name="description"
-              control={editGroup.controls.description}
-              label={t`Description`}
-              placeholder={t`This server is about...`}
-            />
-          </SettingsIdentityPanel>
-          <SettingsMediaRow
-            picker={
+              <Caption>
+                <PictureCaption
+                  text={t`512 × 512 px · up to ${humanFileSize(
+                    instance.limits().file_upload_size_limits["icons"],
+                  )}`}
+                />
+              </Caption>
+            </MediaCell>
+            <FieldCell>
+              <Form2.TextField
+                minlength={1}
+                maxlength={32}
+                counter
+                name="name"
+                control={editGroup.controls.name}
+                label={t`Server name`}
+              />
+            </FieldCell>
+            <MediaCell data-testid="server-banner-cell">
               <Form2.FileInput
                 control={editGroup.controls.banner}
                 accept="image/*"
@@ -268,17 +251,30 @@ export default function ServerOverview(
                   outputQuality: 0.92,
                 })}
               />
-            }
-            title={<Trans>Server banner</Trans>}
-            description={
-              <Trans>
-                1920 × 1080 px · up to{" "}
-                {humanFileSize(
-                  instance.limits().file_upload_size_limits["banners"],
-                )}
-              </Trans>
-            }
-          />
+              <Caption>
+                <strong>
+                  <Trans>Server banner</Trans>
+                </strong>
+                <PictureCaption
+                  text={t`1920 × 1080 px · up to ${humanFileSize(
+                    instance.limits().file_upload_size_limits["banners"],
+                  )}`}
+                />
+              </Caption>
+            </MediaCell>
+            <FieldCell>
+              <Form2.TextField
+                autosize
+                min-rows={3}
+                maxlength={1024}
+                counter
+                name="description"
+                control={editGroup.controls.description}
+                label={t`Description`}
+                placeholder={t`This server is about...`}
+              />
+            </FieldCell>
+          </ProfileGrid>
         </SettingsSection>
 
         <SaveSlot
@@ -291,3 +287,60 @@ export default function ServerOverview(
     </form>
   );
 }
+
+/** A picture's size line, its parts (split at " · ") one per line */
+function PictureCaption(props: { text: string }) {
+  return (
+    <For each={props.text.split(" · ")}>
+      {(part) => <span style={{ display: "block" }}>{part}</span>}
+    </For>
+  );
+}
+
+/**
+ * The profile box: a column of pictures and a column of fields, one row
+ * each (picture and name, banner and description), each picture centred
+ * on its field. One column on narrow screens.
+ */
+const ProfileGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "136px minmax(0, 1fr)",
+    alignItems: "center",
+    columnGap: "24px",
+    rowGap: "20px",
+    padding: "16px",
+    "@media (max-width: 600px)": {
+      gridTemplateColumns: "minmax(0, 1fr)",
+      rowGap: "16px",
+    },
+  },
+});
+
+const MediaCell = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "8px",
+    minWidth: 0,
+  },
+});
+
+const FieldCell = styled("div", { base: { minWidth: 0 } });
+
+const Caption = styled("div", {
+  base: {
+    textAlign: "center",
+    fontSize: "12px",
+    lineHeight: "16px",
+    color: "var(--z-fg-muted)",
+    "& strong": {
+      display: "block",
+      fontSize: "13px",
+      lineHeight: "18px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+  },
+});

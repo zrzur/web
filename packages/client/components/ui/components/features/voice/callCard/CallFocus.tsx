@@ -6,14 +6,15 @@ import { styled } from "styled-system/jsx";
 
 import { useVoice } from "@revolt/rtc";
 import { IconButton } from "@revolt/ui/components/design";
-import { Symbol } from "@revolt/ui/components/utils/Symbol";
+import { Icon } from "@revolt/ui/icons/Icon";
 
 import { ParticipantTile } from "./ParticipantTile";
 
 /**
  * The focus of a call, the same in every call view (a server voice room, a
  * stage, a direct message or group call): a click on a tile shows it large,
- * the others move to a strip under it, and one button hides or shows them.
+ * the others move to a strip under it, and one button among the call's
+ * own buttons hides or shows them.
  * The focus itself is kept by the call (rtc/state.tsx: focusId).
  */
 
@@ -48,49 +49,33 @@ export function FocusedParticipant() {
   );
 }
 
-/** Hide or show the strip of the others under the focused tile */
+/**
+ * Hide or show the strip of the others under the focused tile: a plain
+ * button among the call's own buttons, shown only while a tile is large.
+ * Owner, 2026-12-06: the round button that sat for good in the middle of
+ * the picture's bottom edge covered the shared screen.
+ */
 export function OthersToggle() {
   const voice = useVoice();
   const { t } = useLingui();
+  const label = () => (voice.showBar() ? t`Hide others` : t`Show others`);
 
   return (
     <Show when={voice.focusId()}>
-      <ShowBarButtonHolder>
-        <div style={{ "margin-bottom": "10px" }}>
-          <IconButton
-            size="xs"
-            variant={"tonal"}
-            aria-label={voice.showBar() ? t`Hide others` : t`Show others`}
-            onPress={() => voice.toggleShowBar()}
-            use:floating={{
-              tooltip: {
-                placement: "top",
-                content: voice.showBar() ? t`Hide others` : t`Show others`,
-              },
-            }}
-          >
-            <Show
-              when={voice.showBar()}
-              fallback={<Symbol>keyboard_arrow_up</Symbol>}
-            >
-              <Symbol>keyboard_arrow_down</Symbol>
-            </Show>
-          </IconButton>
-        </div>
-      </ShowBarButtonHolder>
+      <IconButton
+        size="sm"
+        variant="toolbar"
+        aria-label={label()}
+        aria-pressed={voice.showBar()}
+        data-call-others-toggle
+        onPress={() => voice.toggleShowBar()}
+        use:floating={{ tooltip: { placement: "top", content: label() } }}
+      >
+        <Icon name="users" size={20} />
+      </IconButton>
     </Show>
   );
 }
-
-const ShowBarButtonHolder = styled("div", {
-  base: {
-    height: 0,
-    alignSelf: "center",
-    overflow: "visible",
-    display: "flex",
-    flexDirection: "column-reverse",
-  },
-});
 
 const FocusBox = styled("div", {
   base: {

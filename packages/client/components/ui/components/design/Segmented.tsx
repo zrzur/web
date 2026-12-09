@@ -67,17 +67,12 @@ export function Segmented<T extends string>(props: {
   );
 }
 
+/** The same look as the tabs at the top of a page: no box around them */
 const Group = styled("div", {
   base: {
     display: "inline-flex",
-    gap: "2px",
-    padding: "3px",
-    borderRadius: "10px",
-    // soft track, same family as text fields
-    background: "var(--z-field-bg, var(--z-bg-input, var(--z-bg-app)))",
-    border:
-      "1px solid var(--z-field-border, color-mix(in srgb, var(--z-fg-primary) 9%, transparent))",
-    boxShadow: "var(--z-field-shadow, inset 0 1px 1px rgb(0 0 0 / 0.16))",
+    flexWrap: "wrap",
+    gap: "4px",
   },
 });
 
@@ -87,15 +82,15 @@ const Item = styled("button", {
     alignItems: "center",
     justifyContent: "center",
     gap: "6px",
-    height: "28px",
+    height: "30px",
     paddingInline: "12px",
     // short labels ("All") still make a full-size target on phones
     _phone: { minWidth: "44px" },
     border: "none",
-    borderRadius: "7px",
+    borderRadius: "8px",
     background: "transparent",
     color: "var(--z-fg-secondary)",
-    fontSize: "13px",
+    fontSize: "14px",
     fontWeight: 500,
     fontFamily: "inherit",
     cursor: "pointer",
@@ -105,8 +100,9 @@ const Item = styled("button", {
 
     "&:hover": {
       color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 5%, transparent)",
     },
-    // the choice is raised out of the track like a button
+    // the choice: a stronger tint of the same colour, no lift or shadow
     "&[aria-checked='true']": {
       color: "var(--z-fg-primary)",
       background: "var(--z-tab-active-bg)",

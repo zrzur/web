@@ -204,16 +204,24 @@ export default function ConnectionDetailsPanel(props: {
       <Head>
         <HeadTitle>
           <Trans>Connection details</Trans>
+          {/* the connection's state is three bars, as on a phone: a word
+              in a coloured pill read as a template (owner, 2026-12-06) */}
+          <Bars
+            role="img"
+            aria-label={levelText()}
+            title={levelText()}
+            data-level={details()?.level ?? "unknown"}
+            data-testid="level"
+          >
+            <i />
+            <i />
+            <i />
+          </Bars>
         </HeadTitle>
         <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
           <Icon name="x" size={16} />
         </Close>
       </Head>
-
-      <Verdict data-level={details()?.level ?? "unknown"} data-testid="level">
-        <Dot />
-        <span>{levelText()}</span>
-      </Verdict>
 
       <Rows>
         <Row label={t`Voice server`}>
@@ -392,30 +400,30 @@ const Close = styled("button", {
   },
 });
 
-const Verdict = styled("div", {
+/** three bars that fill with the connection's quality */
+const Bars = styled("span", {
   base: {
     "--level": "var(--z-fg-muted)",
     display: "inline-flex",
-    alignSelf: "flex-start",
-    alignItems: "center",
-    gap: "6px",
-    padding: "3px 10px",
-    borderRadius: "999px",
-    fontWeight: 700,
-    color: "var(--level)",
-    background: "color-mix(in srgb, var(--level) 14%, transparent)",
-    "&[data-level='good']": { "--level": "var(--z-presence-online)" },
+    alignItems: "flex-end",
+    gap: "2px",
+    height: "12px",
+    marginInlineStart: "8px",
+    verticalAlign: "middle",
+    "& i": {
+      width: "3px",
+      borderRadius: "1px",
+      background: "color-mix(in srgb, var(--z-fg-muted) 35%, transparent)",
+      transition: "background 0.2s",
+    },
+    "& i:nth-child(1)": { height: "5px" },
+    "& i:nth-child(2)": { height: "8px" },
+    "& i:nth-child(3)": { height: "12px" },
+    "&[data-level='good'] i": { background: "var(--z-presence-online)" },
     "&[data-level='weak']": { "--level": "var(--z-status-warning)" },
+    "&[data-level='weak'] i:nth-child(-n+2)": { background: "var(--level)" },
     "&[data-level='bad']": { "--level": "var(--z-status-error)" },
-  },
-});
-
-const Dot = styled("span", {
-  base: {
-    width: "8px",
-    height: "8px",
-    borderRadius: "999px",
-    background: "var(--level)",
+    "&[data-level='bad'] i:nth-child(1)": { background: "var(--level)" },
   },
 });
 

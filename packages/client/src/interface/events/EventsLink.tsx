@@ -1,4 +1,4 @@
-import { Show, createEffect, on, onCleanup } from "solid-js";
+import { Show, createEffect, createSignal, on, onCleanup } from "solid-js";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -42,8 +42,8 @@ export function serverEventsOn(
  * "Events" row at the top of a server's channel list, with the number of
  * events coming up, and the "Happening now" banner under it while one
  * runs; only in a server whose managers turned events on. Ctrl+Shift+9
- * opens the events while the server is open (not while typing or with a
- * dialog open).
+ * opens the events while the server is open, also from the message box
+ * (not with a dialog open).
  */
 export function EventsLink(props: { server: Server }) {
   const { t } = useLingui();
@@ -57,15 +57,29 @@ export function EventsLink(props: { server: Server }) {
   const href = () => `/server/${props.server.id}/events`;
   const shown = () => serverEventsOn(client(), props.server);
 
-  // load once per server; the gateway keeps the list current afterwards
+  // load once per server; the gateway keeps the list current afterwards. A
+  // reconnect marks the lists stale (loaded again here), and a failed load
+  // tries again after a while
+  const [attempt, setAttempt] = createSignal(0);
+  let retry: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(retry));
   createEffect(
     on(
-      () => [props.server.id, shown()] as const,
-      ([id, enabled]) => {
-        if (enabled && !client().serverEvents.isLoaded(id))
-          void client()
-            .serverEvents.fetchForServer(id)
-            .catch(() => undefined);
+      () =>
+        [
+          props.server.id,
+          shown(),
+          client().serverEvents.isLoaded(props.server.id),
+          attempt(),
+        ] as const,
+      ([id, enabled, loaded]) => {
+        clearTimeout(retry);
+        if (!enabled || loaded) return;
+        void client()
+          .serverEvents.fetchForServer(id)
+          .catch(() => {
+            retry = setTimeout(() => setAttempt((n) => n + 1), 30_000);
+          });
       },
     ),
   );

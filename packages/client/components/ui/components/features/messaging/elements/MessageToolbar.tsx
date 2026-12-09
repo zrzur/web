@@ -178,7 +178,10 @@ const Base = styled("div", {
     borderRadius: "var(--z-radius-sm, 6px)",
     boxShadow: "var(--z-popover-lift)",
     border: "1px solid var(--z-popover-border)",
-    background: "var(--z-popover-bg)",
+    // the menu's colour and sheen: the toolbar and the menu its "more"
+    // button opens are one box (owner, 2026-12-06: the toolbar read lighter
+    // than everything, 1.26:1 off the page in the colour test)
+    background: "var(--z-float-sheen, none), var(--z-popover-bg)",
   },
 });
 

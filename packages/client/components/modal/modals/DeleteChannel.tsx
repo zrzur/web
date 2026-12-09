@@ -73,7 +73,7 @@ export function DeleteChannelModal(
         </Switch>
       }
       actions={[
-        { text: <Trans>Cancel</Trans>, variant: "text" },
+        { text: <Trans>Cancel</Trans> },
         {
           text: (
             <Switch fallback={<Trans>Delete</Trans>}>
@@ -86,6 +86,7 @@ export function DeleteChannelModal(
             </Switch>
           ),
           variant: "destructive",
+          icon: group() ? "sign-out" : dm() ? undefined : "trash",
           isLoading: deleteChannel.isPending,
           onClick: () => deleteChannel.mutateAsync(),
         },

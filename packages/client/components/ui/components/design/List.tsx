@@ -77,18 +77,18 @@ const Item = styled("button", {
     minHeight: "40px",
     padding: "8px 12px",
     border: "none",
-    borderRadius: "8px",
+    borderRadius: "var(--z-shape-row, 8px)",
     background: "transparent",
     color: "var(--z-fg-primary)",
     textAlign: "start",
     cursor: "pointer",
 
     _hover: {
-      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      background: "var(--z-nav-hover)",
     },
 
     _disabled: {
-      opacity: 0.45,
+      opacity: "var(--z-disabled-opacity, 0.5)",
       cursor: "not-allowed",
     },
 

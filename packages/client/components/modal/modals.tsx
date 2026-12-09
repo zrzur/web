@@ -105,6 +105,11 @@ const CreateServerModal = windowPart(() =>
 const CropModal = windowPart(() =>
   import("./modals/CropProcess").then((m) => ({ default: m.CropModal })),
 );
+const CalendarEntryModal = windowPart(() =>
+  import("./modals/CalendarEntry").then((m) => ({
+    default: m.CalendarEntryModal,
+  })),
+);
 const CustomStatusModal = windowPart(() =>
   import("./modals/CustomStatus").then((m) => ({
     default: m.CustomStatusModal,
@@ -127,6 +132,16 @@ const DeleteCategoryModal = windowPart(() =>
 const CloseTicketModal = windowPart(() =>
   import("./modals/CloseTicket").then((m) => ({
     default: m.CloseTicketModal,
+  })),
+);
+const ApplyApplicationModal = windowPart(() =>
+  import("./modals/ApplyApplication").then((m) => ({
+    default: m.ApplyApplicationModal,
+  })),
+);
+const MyApplicationsModal = windowPart(() =>
+  import("./modals/MyApplications").then((m) => ({
+    default: m.MyApplicationsModal,
   })),
 );
 const OpenTicketModal = windowPart(() =>
@@ -393,6 +408,11 @@ const ScreenShareSettingsModal = windowPart(() =>
 const SettingsModal = windowPart(() =>
   import("./modals/Settings").then((m) => ({ default: m.SettingsModal })),
 );
+const SuperchargeTeamModal = windowPart(() =>
+  import("./modals/SuperchargeTeam").then((m) => ({
+    default: m.SuperchargeTeamModal,
+  })),
+);
 const SuperchargeServerModal = windowPart(() =>
   import("./modals/SuperchargeServer").then((m) => ({
     default: m.SuperchargeServerModal,
@@ -450,6 +470,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CreateServerModal {...modalProps} />;
     case "custom_status":
       return <CustomStatusModal {...modalProps} />;
+    case "calendar_entry":
+      return <CalendarEntryModal {...modalProps} />;
     case "install_app":
       return <InstallAppModal {...modalProps} />;
     case "voice_room":
@@ -460,6 +482,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CloseTicketModal {...modalProps} />;
     case "open_ticket":
       return <OpenTicketModal {...modalProps} />;
+    case "apply_application":
+      return <ApplyApplicationModal {...modalProps} />;
+    case "my_applications":
+      return <MyApplicationsModal {...modalProps} />;
     case "room_controls":
       return <RoomControlsModal {...modalProps} />;
     case "delete_channel":
@@ -506,6 +532,8 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <GiftPlusModal {...modalProps} />;
     case "supercharge_server":
       return <SuperchargeServerModal {...modalProps} />;
+    case "supercharge_team":
+      return <SuperchargeTeamModal {...modalProps} />;
     case "move_supercharge":
       return <MoveSuperchargeModal {...modalProps} />;
     case "promote_server":

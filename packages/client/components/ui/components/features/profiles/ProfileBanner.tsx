@@ -1,4 +1,4 @@
-import { JSX, Show } from "solid-js";
+import { JSX, Show, createEffect, createSignal, on } from "solid-js";
 
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { TextWithEmoji } from "@revolt/markdown/emoji/TextWithEmoji";
@@ -8,6 +8,8 @@ import { styled } from "styled-system/jsx";
 import { Avatar, UserStatus } from "../../design";
 
 import { AvatarDecoration } from "./AvatarDecoration";
+import { avatarTone, toneBanner } from "./avatarTone";
+import { withDefaultAvatar } from "./sampleAvatars";
 import { userStyleOf } from "./userStyle";
 
 /**
@@ -28,23 +30,55 @@ export function ProfileBanner(props: {
   corner?: JSX.Element;
   /** Controls on the banner's bottom edge, beside the avatar */
   edge?: JSX.Element;
+  /** A private profile: plain picture, no banner, decoration or status */
+  locked?: boolean;
 }) {
   const avatar = () =>
     props.member?.animatedAvatarURL ?? props.user.animatedAvatarURL;
   // official accounts are the system, not people: no online dot
   const official = () => props.user.official;
+  // a private profile shows no online dot (like an official account)
+  const noDot = () => official() || props.locked;
   const status = () =>
-    statusLine(props.user.statusEmoji, props.user.status?.text);
+    props.locked
+      ? undefined
+      : statusLine(props.user.statusEmoji, props.user.status?.text);
+
+  // no banner: the banner takes the colour of the picture (a themed profile
+  // still shows its own colours, it sets --profile-banner-fallback)
+  const [tone, setTone] = createSignal<string>();
+  createEffect(
+    on(
+      // the picture people see: ours in place of the server's default
+      () =>
+        props.bannerUrl || props.locked
+          ? undefined
+          : withDefaultAvatar(props.user.avatarURL),
+      (url) => {
+        setTone(undefined);
+        if (!url) return;
+        void avatarTone(url).then((value) => {
+          if (withDefaultAvatar(props.user.avatarURL) === url) setTone(value);
+        });
+      },
+    ),
+  );
 
   return (
-    <Header data-size={props.size}>
+    <Header
+      data-size={props.size}
+      style={{
+        "--profile-avatar-banner": tone() ? toneBanner(tone()!) : undefined,
+      }}
+    >
       <Banner
         data-link={typeof props.onClick !== "undefined" || undefined}
         onClick={props.onClick}
         style={{
-          "background-image": props.bannerUrl
-            ? `url('${props.bannerUrl}')`
-            : undefined,
+          "background-image":
+            props.bannerUrl && !props.locked
+              ? `url('${props.bannerUrl}')`
+              : undefined,
         }}
       />
       <Show when={props.corner}>
@@ -52,8 +86,12 @@ export function ProfileBanner(props: {
       </Show>
       <AvatarRing>
         <AvatarDecoration
-          decoration={userStyleOf(props.user)?.decoration}
-          file={userStyleOf(props.user)?.decoration_file}
+          decoration={
+            props.locked ? undefined : userStyleOf(props.user)?.decoration
+          }
+          file={
+            props.locked ? undefined : userStyleOf(props.user)?.decoration_file
+          }
           size={props.size === "full" ? 84 : 80}
           live
         >
@@ -61,14 +99,14 @@ export function ProfileBanner(props: {
             src={avatar()}
             fallback={props.user.displayName}
             size={props.size === "full" ? 84 : 80}
-            holepunch={official() ? undefined : "bottom-right"}
+            holepunch={noDot() ? undefined : "bottom-right"}
             onClick={props.onClickAvatar}
             interactive={
               !!props.onClickAvatar &&
               (props.size === "card" || !!props.user.avatar)
             }
             overlay={
-              official() ? undefined : (
+              noDot() ? undefined : (
                 <UserStatus.Graphic status={props.user.presence} />
               )
             }
@@ -128,7 +166,7 @@ const Banner = styled("div", {
     // no banner: a quiet wash of the accent (or, on a themed profile, the
     // profile's own colours show through)
     backgroundImage:
-      "var(--profile-banner-fallback, linear-gradient(135deg, color-mix(in srgb, var(--z-accent) 55%, var(--z-bg-raised)), color-mix(in srgb, var(--z-accent) 18%, var(--z-bg-app))))",
+      "var(--profile-banner-fallback, var(--profile-avatar-banner, linear-gradient(135deg, var(--z-box-solid, var(--z-bg-raised)), var(--z-bg-app))))",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

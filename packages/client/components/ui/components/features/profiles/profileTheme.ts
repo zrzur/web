@@ -209,11 +209,18 @@ export function createProfileTheme(
   _seed?: () => string | undefined,
   /** colours the user picked themselves */
   chosen?: () => ProfileTheme | undefined,
+  /**
+   * their picture: with no banner, the card takes the picture's colour, as
+   * a bot's does (owner, 2026-12-07: "the profile's colour comes by itself
+   * from the banner or the picture")
+   */
+  picture?: () => string | undefined,
 ) {
+  const source = () => banner() ?? picture?.();
   // a colour read before is there for the first paint
-  const [colour, setColour] = createSignal(knownBannerColour(untrack(banner)));
+  const [colour, setColour] = createSignal(knownBannerColour(untrack(source)));
   createEffect(
-    on(banner, (url) => {
+    on(source, (url) => {
       // a banner read before paints at once, without a flash of the default
       const saved = knownBannerColour(url);
       setColour(saved);
@@ -226,8 +233,12 @@ export function createProfileTheme(
 
   return (): JSX.CSSProperties => {
     const read = colour();
-    const picked = chosen?.() ?? (read ? bannerTheme(read) : undefined);
+    const own = chosen?.();
+    const picked = own ?? (read ? bannerTheme(read) : undefined);
     if (!picked) return {};
+    // coloured by the picture alone: the banner keeps a deeper band of the
+    // same colour (ProfileBanner), so the card still has a banner
+    const fromPicture = !own && !banner();
     const theme = readableTheme(picked);
     const ink = (amount: number) => overlay(theme.ink, amount);
     const away = (amount: number) => overlay(theme.away, amount);
@@ -248,7 +259,7 @@ export function createProfileTheme(
       // the panel of a linked service: the same tint, so its text reads as chips do
       "--profile-panel": away(theme.chipAmount),
       "--profile-banner-bg": ink(0.04),
-      "--profile-banner-fallback": "none",
+      ...(fromPicture ? {} : { "--profile-banner-fallback": "none" }),
       // shared controls inside the card read the same colours
       "--z-fg-primary": theme.ink,
       "--z-fg-secondary": ink(theme.secondaryAmount),

@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@zrzur/sdk/solid";
 import { createMemo, Match, Show, Switch } from "solid-js";
+import { sizeText } from "../client/teams";
 
 const RE_BREAK = /\s*\n\s*/g;
 
@@ -384,6 +385,82 @@ export function useError() {
       if ((err.type as string) === "AgeChangeNotAllowed") {
         return t`Your age can't be changed this way. If it is wrong, write to privacy@zrzur.com.`;
       }
+      // server applications (proposal 0011)
+      {
+        const app = err as unknown as {
+          type: string;
+          reason?: string;
+          field?: string;
+          until?: string;
+          level?: number;
+          feature?: string;
+        };
+        if (app.type === "ApplicationsDisabled")
+          return t`Applications are off in this server.`;
+        if (app.type === "ApplicationConflict") {
+          switch (app.reason) {
+            case "form_closed":
+              return t`This form is closed for now.`;
+            case "already_pending":
+              return t`You already have an application waiting with this form.`;
+            case "form_full":
+              return t`This form has too many applications waiting. Try again later.`;
+            case "not_pending":
+              return t`This application was already decided or withdrawn.`;
+            case "not_a_member":
+              return t`The applicant is not in the server any more.`;
+            case "own_application":
+              return t`You can't decide your own application.`;
+          }
+          return t`This application changed meanwhile. Reload and try again.`;
+        }
+        if (app.type === "ApplicationIneligible") {
+          switch (app.reason) {
+            case "account_age":
+              return t`Your account is too new to apply with this form.`;
+            case "member_age":
+              return t`You haven't been in this server long enough to apply.`;
+            case "roles":
+              return t`This form is only for members with certain roles.`;
+            case "cooldown": {
+              const at = app.until ? new Date(app.until) : undefined;
+              if (at && !Number.isNaN(at.getTime())) {
+                const date = at.toLocaleDateString(i18n().locale, {
+                  dateStyle: "long",
+                });
+                return t`You can apply with this form again on ${date}.`;
+              }
+              return t`You can't apply with this form again yet.`;
+            }
+            case "bot":
+              return t`Bots can't apply.`;
+            case "timed_out":
+              return t`You can't apply while you are timed out.`;
+          }
+          return t`You can't apply with this form.`;
+        }
+        if (app.type === "ApplicationInvalid") {
+          if (app.reason === "too_many")
+            return t`That's more than a form allows.`;
+          if (app.reason === "unknown_role" || app.reason === "managed_role")
+            return t`One of the roles can't be used here.`;
+          if (app.reason === "unknown_channel")
+            return t`That channel is not in this server.`;
+          if (app.reason === "too_long") return t`Some text is too long.`;
+          return t`Something in the form isn't right. Check it and try again.`;
+        }
+        if (
+          app.type === "LevelRequired" &&
+          app.feature?.startsWith("application_")
+        )
+          return t`This needs Wings Level ${app.level ?? 3} on this server.`;
+        if (
+          app.type === "MissingPermission" &&
+          (err as unknown as { permission?: string }).permission ===
+            "ApplicationReviewer"
+        )
+          return t`Only the reviewers of this form do this.`;
+      }
       // "Copy a server setup": the dialog words these itself; these lines
       // are for anywhere else the errors may surface
       if ((err.type as string) === "ImportInvalid") {
@@ -629,6 +706,232 @@ export function useError() {
         if (voice.type === "VoiceNotAgreed")
           return t`Someone in it did not agree to be recorded. Nothing was saved.`;
       }
+
+      // teams (proposal 0008): not in the SDK's error list yet
+      {
+        const team = err as unknown as {
+          type: string;
+          max?: number;
+          reason?: string;
+          field?: string;
+          role?: string;
+        };
+        switch (team.type) {
+          case "PlusRequired":
+            return t`This needs the captain's Feather.`;
+          // a server's or a team's Wings level (proposal 0007, 0008)
+          case "LevelRequired": {
+            const level = (err as unknown as { level?: number }).level;
+            return typeof level === "number"
+              ? t`This needs Wings level ${level}.`
+              : t`This needs a higher Wings level.`;
+          }
+          case "TeamLogoTooLarge":
+            return typeof team.max === "number"
+              ? t`This picture is too large. A team logo can be at most ${sizeText(team.max, i18n().locale)}.`
+              : t`This picture is too large for a team logo.`;
+          case "TeamsDisabled":
+            return t`Teams are off at the moment.`;
+          case "TeamNameTaken":
+            return t`Another team already has this name or tag.`;
+          case "TooManyTeams":
+            return team.max
+              ? t`You can be in up to ${team.max} teams.`
+              : t`You're in as many teams as you can be.`;
+          case "TeamFull":
+            return team.max
+              ? t`This team is full: it has ${team.max} members.`
+              : t`This team is full.`;
+          case "TeamRoleRequired":
+            return team.role === "Captain"
+              ? t`Only the captain can do this.`
+              : t`Only the captain or a co-captain can do this.`;
+          case "TeamInvalid":
+            switch (team.reason) {
+              case "filtered":
+              case "reserved":
+                return t`This name or tag can't be used. Choose another one.`;
+              case "characters":
+                return t`This has characters a team can't use.`;
+              case "too_many":
+              case "count":
+                return t`There are too many of these.`;
+              case "length":
+                return t`This is too long or too short.`;
+              default:
+                return t`Something you entered isn't valid. Check it and try again.`;
+            }
+          case "TeamConflict":
+            switch (team.reason) {
+              case "already_member":
+                return t`You're already in this team.`;
+              case "not_member":
+                return t`This person isn't in the team.`;
+              case "pending":
+                return t`There's already a request waiting.`;
+              case "refused_recently":
+                return t`This team said no recently. Try again later.`;
+              case "expired":
+                return t`This request has expired.`;
+              case "not_pending":
+                return t`This request was already answered.`;
+              case "captain_must_hand_over":
+                return t`Make someone else captain before you leave.`;
+              case "not_recruiting":
+                return t`This team isn't looking for players right now.`;
+              case "confirm_name":
+                return t`Type the team's name to confirm.`;
+              case "team_chat":
+                return t`The team chat couldn't be changed.`;
+              default:
+                return t`This can't be done right now.`;
+            }
+        }
+      }
+
+      // server levels (proposal 0007) and tournaments (proposal 0006): not
+      // in the SDK's error list yet
+      {
+        const extra = err as unknown as {
+          type: string;
+          level?: number;
+          max?: number;
+          reason?: string;
+          field?: string;
+          instance?: boolean;
+        };
+        if (extra.type === "LevelRequired") {
+          const level = extra.level ?? 3;
+          return t`This needs a server at level ${level}. Supercharge the server with Wings to unlock it.`;
+        }
+        if (extra.type === "CommentaryRoomFull")
+          // Zrzur's own capacity, not the server's level: no level helps
+          return extra.instance === true
+            ? t`Zrzur's live rooms are full right now. Try again later.`
+            : t`The commentary room is full. Try again in a moment.`;
+        if (extra.type === "TournamentsDisabled")
+          return t`Tournaments are turned off in this server.`;
+        if (extra.type === "TooManyTournaments")
+          return extra.max
+            ? t`This server already has ${plural(extra.max, { one: "# tournament", other: "# tournaments" })} that are not over. Finish or cancel one first.`
+            : t`This server has as many tournaments as it can run at once. Finish or cancel one first.`;
+        if (extra.type === "TournamentIneligible")
+          switch (extra.reason) {
+            case "members_only":
+              return t`Only members of this server can take part.`;
+            case "account_age":
+              return t`Your account is too new to take part in this tournament.`;
+            case "bot":
+              return t`Bots can't take part in tournaments.`;
+            case "closed":
+              return t`Registration is closed.`;
+            default:
+              return t`You can't take part in this tournament.`;
+          }
+        if (extra.type === "TournamentConflict")
+          switch (extra.reason) {
+            case "already_registered":
+              return t`You're already in this tournament.`;
+            case "not_registered":
+              return t`You're not in this tournament.`;
+            case "team_full":
+              return t`The team is full.`;
+            case "team_incomplete":
+              return t`The team doesn't have all its players yet.`;
+            case "not_invited":
+              return t`This invitation is no longer open.`;
+            case "not_enough_participants":
+              return t`There aren't enough participants to start.`;
+            case "matches_open":
+              return t`Some matches are not decided yet.`;
+            case "not_captain":
+              return t`Only the team's captain can do this.`;
+            case "not_your_turn":
+              return t`It's the other side's turn in the veto.`;
+            case "veto_over":
+              return t`The veto is already over.`;
+            case "no_veto":
+              return t`This tournament has no map veto.`;
+            case "busy":
+              return t`Someone else changed this tournament just now. Try again.`;
+            case "match_in_play":
+              return t`Swap players between matches, not while one is being played.`;
+            case "no_room":
+              return t`The commentary room isn't there any more, so the broadcast can't be reopened.`;
+            case "commentary_off":
+              return t`The commentary room is turned off for this tournament.`;
+            case "daily_limit":
+              return t`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`;
+            case "instance_busy":
+              return t`Zrzur is busy right now. Try again later.`;
+            case "decided":
+              return t`This match already has a result.`;
+            case "already_voted":
+              return t`You already voted. A vote can't be changed.`;
+            case "has_entries":
+              return t`The team size can't change once people have registered.`;
+            case "captain":
+              return t`The captain can't leave the team. Withdraw the entry instead.`;
+            case "no_checkin":
+              return t`This tournament has no check-in.`;
+            case "full":
+              return t`The waitlist is full.`;
+            case "own_match":
+              return t`You play in this match, so another referee or organiser has to decide it.`;
+            case "too_many_invites":
+              return t`The team has as many open invitations as it can have. Withdraw one first.`;
+            default:
+              return t`This can't be done at this stage of the tournament.`;
+          }
+        if (extra.type === "TournamentInvalid")
+          switch (`${extra.field}:${extra.reason}`) {
+            case "accept_rules:required":
+              return t`Accept the rules to register.`;
+            case "answers:required":
+              return t`Answer the required questions to register.`;
+            case "answers:too_long":
+              return t`An answer can be 100 characters at most.`;
+            case "at:past":
+              return t`Pick a time that hasn't passed yet.`;
+            case "at:out_of_round":
+              return t`Pick a time inside this round's days.`;
+            case "user:yourself":
+              return t`You can't vote for yourself.`;
+            case "user:not_a_player":
+            case "out:not_a_player":
+              return t`They didn't play in this tournament.`;
+            case "user:not_a_member":
+              return t`They're not a member of this server.`;
+            case "in:not_a_substitute":
+              return t`They're not one of the team's substitutes.`;
+            case "map:unknown":
+              return t`That map is already gone from the veto.`;
+            case "starts_at:out_of_range":
+              return t`Pick a start time that hasn't passed and isn't too far ahead.`;
+            case "registration_closes_at:order":
+              return t`Registration has to close after it opens and before the start.`;
+            case "team_name:empty":
+              return t`Give the team a name.`;
+            case "url:not_https":
+              return t`Use a link that starts with https://.`;
+            case "commentators:out_of_range":
+              return t`Choose one or two commentators.`;
+            case "commentators:too_many":
+              return t`This server's level allows fewer commentators.`;
+            case "commentators:not_a_member":
+              return t`Commentators have to be members of this server.`;
+            case "max_participants:channel_budget":
+              return t`The match rooms for this many places wouldn't fit in the server's channel limit. Choose fewer places or turn the match rooms off.`;
+            case "winner:not_a_side":
+              return t`The winner has to be one of the two sides.`;
+            case "score:score":
+              return t`The winner needs the higher score, within the series.`;
+            case "reason:empty":
+              return t`Write a reason.`;
+            default:
+              return t`Something you entered isn't valid. Check it and try again.`;
+          }
+      }
       switch (err.type) {
         case "AlreadyFriends":
           return t`Already friends with this user.`;
@@ -712,6 +1015,8 @@ export function useError() {
             return t`You can't start posts in this forum.`;
           if (err.permission === "SendMessageInThreads")
             return t`You can't write in this thread.`;
+          if (err.permission === "CreatePolls")
+            return t`You can't start polls in this channel.`;
           return t`You do not have permission to do this.`;
         case "MissingUserPermission":
           return t`You do not have permission to do this.`;

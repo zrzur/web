@@ -622,6 +622,9 @@ const AccountCard = styled("button", {
       color: "var(--z-fg-secondary)",
       lineClamp: 2,
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
     },
     "& .tags": { display: "flex", gap: "6px", marginTop: "6px" },
   },
@@ -674,6 +677,9 @@ const Preview = styled("div", {
       margin: "4px 0 0",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       fontSize: "14px",
     },

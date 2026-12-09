@@ -3,6 +3,8 @@ import { For, Match, Show, Switch, createSignal } from "solid-js";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
+import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
+import { MenuItem } from "@revolt/ui/components/design/Menu";
 import {
   type SectionProps,
   ActionButton,
@@ -19,8 +21,6 @@ import {
 } from "./kit";
 import { Ago, Box, Facts, Page, Table, TableBox } from "./page";
 import type { EmailKind, EmailLogEntry, EmailTemplate } from "./staffApi";
-import { FloatingSelect } from "@revolt/ui/components/design/FloatingSelect";
-import { MenuItem } from "@revolt/ui/components/design/Menu";
 
 const KINDS: EmailKind[] = [
   "verify",
@@ -105,14 +105,20 @@ function Status_(props: SectionProps) {
   const { t } = useLingui();
   const staff = useStaff(props);
   const K = useEmailKind();
-  const [status] = useLoad(props, () => true, () => staff.emailStatus());
+  const [status] = useLoad(
+    props,
+    () => true,
+    () => staff.emailStatus(),
+  );
   return (
     <Loaded data={status}>
       {(s) => (
         <Cards data-testid="admin-email-status">
           <div data-tone={s.configured ? "good" : "bad"}>
             <small>{t`Email sending`}</small>
-            <strong>{s.configured ? t`Ready to send` : t`Not set up yet`}</strong>
+            <strong>
+              {s.configured ? t`Ready to send` : t`Not set up yet`}
+            </strong>
             <span>
               <bdi>{s.from ?? "—"}</bdi>
             </span>
@@ -153,7 +159,11 @@ function Status_(props: SectionProps) {
 function Templates(props: SectionProps) {
   const staff = useStaff(props);
   const K = useEmailKind();
-  const [templates] = useLoad(props, () => true, () => staff.emailTemplates());
+  const [templates] = useLoad(
+    props,
+    () => true,
+    () => staff.emailTemplates(),
+  );
   return (
     <Loaded data={templates}>
       {(list) => (
@@ -183,7 +193,11 @@ function TemplatePage(props: SectionProps & { kind: EmailKind }) {
   const { t } = useLingui();
   const staff = useStaff(props);
   const K = useEmailKind();
-  const [templates] = useLoad(props, () => true, () => staff.emailTemplates());
+  const [templates] = useLoad(
+    props,
+    () => true,
+    () => staff.emailTemplates(),
+  );
   const [view, setView] = createSignal<"html" | "text">("html");
   return (
     <Loaded data={templates}>
@@ -218,8 +232,8 @@ function TemplatePage(props: SectionProps & { kind: EmailKind }) {
                 />
                 <Muted>
                   <Trans>
-                    Shown with sample details; a real email carries the
-                    person's own link.
+                    Shown with sample details; a real email carries the person's
+                    own link.
                   </Trans>
                 </Muted>
               </Box>
@@ -302,7 +316,10 @@ function SentLog(props: SectionProps) {
     () => ({ kind: kind() }),
     async (f) => {
       setExtra([]);
-      const rows = await staff.emailLog({ kind: f.kind || undefined, limit: 50 });
+      const rows = await staff.emailLog({
+        kind: f.kind || undefined,
+        limit: 50,
+      });
       setMore(rows.length >= 50);
       return rows;
     },
@@ -329,12 +346,14 @@ function SentLog(props: SectionProps) {
           onChange={(e) => setKind(e.currentTarget.value as EmailKind | "")}
         >
           <MenuItem value="">{t`Every kind`}</MenuItem>
-          <For each={KINDS}>{(k) => <MenuItem value={k}>{K.name(k)}</MenuItem>}</For>
+          <For each={KINDS}>
+            {(k) => <MenuItem value={k}>{K.name(k)}</MenuItem>}
+          </For>
         </FloatingSelect>
         <Muted>
           <Trans>
-            Kept for 90 days. Addresses are partly hidden; what the email
-            said and its links are never kept.
+            Kept for 90 days. Addresses are partly hidden; what the email said
+            and its links are never kept.
           </Trans>
         </Muted>
       </Filters>
@@ -444,13 +463,15 @@ const Cards = styled("div", {
       },
     },
     "& > div[data-tone=good]": {
-      borderColor: "color-mix(in srgb, #10B981 50%, transparent)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success) 50%, transparent)",
     },
     "& > div[data-tone=bad]": {
       borderColor: "color-mix(in srgb, var(--z-danger) 55%, transparent)",
     },
     "& > div[data-tone=warn]": {
-      borderColor: "color-mix(in srgb, #F59E0B 55%, transparent)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-warning) 55%, transparent)",
     },
   },
 });
@@ -529,6 +550,9 @@ const Mail = styled("section", {
       padding: "16px",
       whiteSpace: "pre-wrap",
       unicodeBidi: "plaintext",
+      // a value in another script stays on the page's side
+      textAlign: "left",
+      "&:dir(rtl)": { textAlign: "right" },
       overflowWrap: "anywhere",
       font: "14px/1.6 var(--z-font-mono, monospace)",
       color: "var(--z-fg-primary)",

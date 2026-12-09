@@ -25,14 +25,11 @@ import { ColouredText, Column, Text, iconSize } from "@revolt/ui";
 import { ReleaseBadge } from "@revolt/ui/components/design/ReleaseBadge";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
-import { BotIcon } from "@revolt/ui/icons/BotIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
-  account_circle as MdAccountCircle,
   campaign as MdCampaign,
   keyboard as MdKeybinds,
-  language as MdLanguage,
   logout as MdLogout,
   mic as MdMic,
   notifications as MdNotifications,
@@ -396,9 +393,14 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                   opacity: "0.5",
                 })}
               >
-                {window.native.versions.electron()},{" "}
-                {window.native.versions.node()},{" "}
-                {window.native.versions.chrome()}
+                {/* the Tauri app has no Node: leave out what is empty */}
+                {[
+                  window.native.versions.electron(),
+                  window.native.versions.node(),
+                  window.native.versions.chrome(),
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
               </span>
             </Text>
           </Show>
@@ -479,13 +481,14 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             {
               id: "account",
               pages: ["sessions"],
-              icon: <Icon name="user" size={20} />,
+              // the account and the profile had two look-alike people
+              icon: <Icon name="user-gear" size={20} />,
               title: <Trans>My account</Trans>,
             },
             {
               id: "profile",
               pages: ["server-profiles", "badges"],
-              icon: <MdAccountCircle {...iconSize(20)} />,
+              icon: <Icon name="user-edit" size={20} />,
               title: <Trans>Profile</Trans>,
             },
             {
@@ -544,15 +547,27 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             },
           ],
         },
+        // The app's own settings, in three small groups instead of one long
+        // list (owner, 2026-12-06): how it looks and speaks, calls and
+        // notifications, and this device.
         {
-          // how the app looks, sounds and behaves on this device
-          title: <Trans>App settings</Trans>,
+          title: <Trans>Look & language</Trans>,
           entries: [
             {
               id: "appearance",
               icon: <MdPalette {...iconSize(20)} />,
               title: <Trans>Appearance</Trans>,
             },
+            {
+              id: "language",
+              icon: <Icon name="translate" size={20} />,
+              title: <Trans>Language</Trans>,
+            },
+          ],
+        },
+        {
+          title: <Trans>Calls & notifications</Trans>,
+          entries: [
             {
               id: "voice",
               icon: <MdMic {...iconSize(20)} />,
@@ -567,6 +582,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               icon: <MdNotifications {...iconSize(20)} />,
               title: <Trans>Notifications</Trans>,
             },
+          ],
+        },
+        {
+          // what is set for this computer or phone only
+          title: <Trans>This device</Trans>,
+          entries: [
             {
               id: "keybinds",
               // a phone has no keyboard to press them on: the page would
@@ -576,11 +597,6 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               ).matches,
               icon: <MdKeybinds {...iconSize(20)} />,
               title: <Trans>Keyboard shortcuts</Trans>,
-            },
-            {
-              id: "language",
-              icon: <MdLanguage {...iconSize(20)} />,
-              title: <Trans>Language</Trans>,
             },
             {
               id: "data",
@@ -654,7 +670,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           entries: [
             {
               // bots are managed in one place: the Developer Portal
-              icon: <BotIcon size={20} />,
+              // a line icon like the rest (the filled logo stood out)
+              icon: <Icon name="code" size={20} />,
               title: <Trans>Developer Portal</Trans>,
               onClick() {
                 pop();
@@ -682,7 +699,10 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             {
               id: "logout",
               icon: (
-                <MdLogout {...iconSize(20)} fill="var(--md-sys-color-error)" />
+                // red like its text (fill did nothing on a line icon)
+                <span style={{ "--z-icon-color": "var(--z-icon-danger)" }}>
+                  <MdLogout {...iconSize(20)} />
+                </span>
               ),
               title: (
                 <ColouredText colour="var(--md-sys-color-error)">

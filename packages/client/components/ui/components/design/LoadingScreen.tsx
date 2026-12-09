@@ -11,7 +11,6 @@ import { Button, Symbol, Text } from "@revolt/ui";
  * Empty disables probing upstream Stoat status infrastructure.
  */
 const STATUS_PAGE_URL = "";
-const TROUBLESHOOTING_URL = "";
 const STATUS_API_URL = "";
 
 /**
@@ -22,7 +21,7 @@ const STATUS_PROBE_DELAY = 5_000;
 /**
  * How long to wait before showing troubleshooting advice if an incident has not been reported by the status API yet
  */
-const TROUBLESHOOTING_DELAY = 10_000;
+const TROUBLESHOOTING_DELAY = 6_000;
 
 /**
  * Partial API response we care about
@@ -45,9 +44,8 @@ type StatusResponse = {
  * are on an eligible origin, the status API is queried and any ongoing incident
  * is shown so the user knows the outage isn't on their end.
  *
- * Additionally if the connection does not succeed within {@link TROUBLESHOOTING_DELAY},
- * a troubleshooting notice is shown to help the user diagnose their connection issues.
- * We also link to the support page there.
+ * If it still has not connected after {@link TROUBLESHOOTING_DELAY}, one quiet
+ * line says Zrzur is reconnecting; it keeps trying by itself.
  */
 export function LoadingScreen(props: { isOfficial?: boolean }) {
   const instance = useInstance() as Instance | undefined;
@@ -146,13 +144,9 @@ export function LoadingScreen(props: { isOfficial?: boolean }) {
               action={<Trans>View status page</Trans>}
             />
           ) : (
-            <NoticeContent
-              symbol="wifi_off"
-              label={t`This is taking longer than usual.`}
-              title={t`You may be experiencing connection issues.`}
-              url={TROUBLESHOOTING_URL}
-              action={<Trans>Troubleshooting</Trans>}
-            />
+            // a slow or missing connection: one quiet line under the moving
+            // logo, no panel (owner, 2026-12-06). Zrzur keeps trying.
+            <Quiet role="status">{t`Zrzur is reconnecting…`}</Quiet>
           )
         }
       </Show>
@@ -224,6 +218,20 @@ const Spinner = styled("div", {
     width: "72px",
     height: "72px",
     "& > img": { width: "100%", height: "100%", display: "block" },
+  },
+});
+
+/** The line under the logo while Zrzur keeps trying */
+const Quiet = styled("p", {
+  base: {
+    position: "absolute",
+    top: "calc(50% + 52px)",
+    insetInline: 0,
+    margin: 0,
+    textAlign: "center",
+    fontSize: "14px",
+    fontWeight: 500,
+    color: "var(--z-fg-muted, var(--md-sys-color-on-surface-variant))",
   },
 });
 

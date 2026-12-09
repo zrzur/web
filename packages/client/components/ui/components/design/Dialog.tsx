@@ -40,6 +40,12 @@ export interface DialogAction {
   /** Shows a spinner and blocks the action while true */
   isLoading?: boolean;
   /**
+   * An icon beside the words, for an action that destroys or removes:
+   * the trash beside Delete (owner, 2026-12-06: the icon goes beside the
+   * Delete button, never in a tile by the title)
+   */
+  icon?: IconName;
+  /**
    * Visual weight. When omitted the last action is primary (destructive in
    * a danger dialog) and the others are neutral secondary buttons.
    */
@@ -258,6 +264,31 @@ export function Dialog(props: Props) {
         e.preventDefault();
         e.stopPropagation();
         props.onClose();
+      } else if (
+        e.key === "Enter" &&
+        !e.repeat &&
+        !e.shiftKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        document.activeElement === dialogElement
+      ) {
+        // a question with nothing to type ("Delete message?"): Enter
+        // answers with the main button, the last one (owner, 2026-12-06:
+        // the keys must work everywhere). A focused field or button keeps
+        // its own Enter.
+        const main = Array.from(
+          dialogElement?.querySelectorAll<HTMLButtonElement>(
+            "[data-dialog-actions] button",
+          ) ?? [],
+        )
+          .filter((b) => !b.disabled && b.getClientRects().length > 0)
+          .pop();
+        if (main) {
+          e.preventDefault();
+          e.stopPropagation();
+          main.click();
+        }
       } else if (e.key === "Tab") {
         const elements = focusable();
         const first = elements[0];
@@ -295,6 +326,10 @@ export function Dialog(props: Props) {
     const list = actions();
     if (index === list.length - 1)
       return props.tone === "danger" ? "destructive" : "primary";
+    // every other button is the quiet grey fill, so each window has one
+    // coloured button and Cancel looks the same everywhere (owner,
+    // 2026-12-07, after the 2026-12-06 plain Cancel: Cancel and the main
+    // action side by side, the same size, as in a real app's dialogs)
     return "secondary";
   };
 
@@ -306,9 +341,10 @@ export function Dialog(props: Props) {
     return "text" as const;
   };
 
-  // The buttons carry words only, as a system dialog's do: the tone still
-  // makes a danger dialog's main action red (owner, 2026-11-27: icons in
-  // the buttons looked machine-made)
+  // The buttons carry words, as a system dialog's do; only an action that
+  // destroys or removes shows its icon beside the words (owner, 2026-12-06:
+  // the trash beside Delete). The tone still makes a danger dialog's main
+  // action red.
 
   /** The buttons of the actions, in the order given */
   const actionButtons = () => (
@@ -335,6 +371,9 @@ export function Dialog(props: Props) {
         >
           <Show when={action.isLoading}>
             <Spinner aria-hidden="true" />
+          </Show>
+          <Show when={!action.isLoading && action.icon}>
+            {(name) => <Icon name={name()} size={16} />}
           </Show>
           <Show when={action.variant === "warning"} fallback={action.text}>
             <WarningLabel>{action.text}</WarningLabel>
@@ -449,7 +488,17 @@ export function Dialog(props: Props) {
               </Show>
 
               <Show when={actions().length && !props.actionsAtEnd}>
-                <Actions data-dialog-actions>{actionButtons()}</Actions>
+                <Actions
+                  data-dialog-actions
+                  data-pair={
+                    actions().length === 2 &&
+                    !actions().some((a) => a.placement === "start")
+                      ? ""
+                      : undefined
+                  }
+                >
+                  {actionButtons()}
+                </Actions>
               </Show>
             </Container>
           </div>
@@ -493,6 +542,9 @@ const Scrim = styled("div", {
     maxHeight: "100%",
     paddingBottom: "env(keyboard-inset-height)",
 
+    // the dim itself, not only the fade's end: with reduced motion the
+    // animation is off and the page behind a dialog stayed undimmed
+    background: "var(--background)",
     animationName: "scrimFadeIn",
     animationDuration: "0.12s",
     animationFillMode: "forwards",
@@ -514,7 +566,7 @@ const Scrim = styled("div", {
         "--background": "rgba(0, 0, 0, 0.88)",
       },
       false: {
-        "--background": "rgba(6, 8, 12, 0.7)",
+        "--background": "var(--z-scrim, rgba(6, 8, 12, 0.7))",
       },
     },
   },
@@ -574,7 +626,7 @@ const Container = styled("div", {
     // footer actions stay reachable on short windows
     // never the full window height: tall content scrolls inside (owner review)
     maxHeight: "min(calc(100dvh - 96px), 640px)",
-    borderRadius: "14px",
+    borderRadius: "var(--z-shape-dialog, 16px)",
     border: "1px solid var(--z-popover-border, var(--z-border-strong))",
     // floating surface language shared with menus and popovers
     boxShadow: "var(--z-popover-lift)",
@@ -596,7 +648,12 @@ const Container = styled("div", {
 
     color: "var(--z-fg-primary)",
     background:
-      "var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
+      "var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-popover-bg, var(--z-bg-modal, var(--z-bg-raised))))",
+    // on a computer: the box colour of Settings (zrzurTheme --z-dialog-surface)
+    "@media (min-width: 601px)": {
+      background:
+        "var(--z-dialog-surface, var(--z-float-sheen, none), var(--z-dialog-bg, var(--z-bg-raised)))",
+    },
     // inside a dialog everything is as on the Settings page: its boxes,
     // dividers, labels, icons and buttons (owner, 2026-11-20); the window
     // keeps only its own border and shadow, as it floats
@@ -605,7 +662,7 @@ const Container = styled("div", {
       boxSizing: "border-box",
       width: "min(100%, var(--z-dialog-width, 440px))",
       padding: "20px",
-      borderRadius: "14px",
+      borderRadius: "var(--z-shape-dialog, 16px)",
       // a creation form shows whole where the window allows it, so its last
       // row is not cut in half at the fold
       maxHeight: "min(calc(100dvh - 96px), 720px)",
@@ -920,6 +977,14 @@ const Actions = styled("div", {
     "& > button": { flexShrink: 0, whiteSpace: "nowrap" },
     // an action that stands apart (Report) keeps to the row's start
     "& > button[data-start]": { marginInlineEnd: "auto" },
+    // two answers (Cancel and the main action): the whole row, half each,
+    // 40 px, the main one at the end of the line
+    "&[data-pair]": {
+      gap: "12px",
+      "& > button": { flex: "1 1 0", minWidth: 0, minHeight: "40px" },
+      // phones keep their stacked full-width buttons (phone rule)
+      _phone: { "& > button": { flex: "none", minHeight: "44px" } },
+    },
     // phones: full-width buttons, the primary on top of the others
     _phone: {
       flexDirection: "column-reverse",

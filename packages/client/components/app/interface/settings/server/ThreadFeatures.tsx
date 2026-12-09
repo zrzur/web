@@ -6,9 +6,9 @@ import type { Server } from "@zrzur/sdk/solid";
 import { TranslatedError } from "@revolt/i18n/errors";
 import {
   Column,
+  SettingsNote,
   SettingsRow,
   SettingsSection,
-  Text,
   Toggle,
 } from "@revolt/ui";
 
@@ -83,12 +83,12 @@ export function ThreadFeatures(props: { server: Server }) {
           () => !props.server.forumsDisabled,
         )}
       </SettingsSection>
-      <Text class="label" size="small">
+      <SettingsNote>
         <Trans>
           When one is off, nobody can add to it, the owner included. Nothing is
           deleted: everything already there can still be read.
         </Trans>
-      </Text>
+      </SettingsNote>
       <Show when={error()}>
         <div role="alert">
           <TranslatedError error={error()} />

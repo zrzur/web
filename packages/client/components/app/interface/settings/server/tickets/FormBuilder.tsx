@@ -1,5 +1,17 @@
-import { For, Index, Match, Show, Switch } from "solid-js";
+import {
+  type Accessor,
+  type JSX,
+  For,
+  Index,
+  Match,
+  Show,
+  Switch,
+  createSignal,
+  onCleanup,
+  untrack,
+} from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
@@ -10,6 +22,10 @@ import {
   TextField,
   Toggle,
 } from "@revolt/ui";
+import {
+  createSortList,
+  sortListStyles,
+} from "@revolt/ui/components/utils/sortList";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { openLocalForm } from "../../../channels/text/interactions/store";
@@ -18,10 +34,13 @@ import type { Component, ComponentBlock } from "./design";
 import {
   type Field,
   type FieldKind,
+  type FileInput,
   type Input,
   type Option,
+  KIND_ICONS,
   MAX_BLOCKS,
   MAX_FIELDS,
+  MAX_FILES,
   MAX_OPTIONS,
   cleanForm,
   fieldOf,
@@ -56,37 +75,166 @@ export function FormBuilder(props: {
   disabled?: boolean;
   /** A channel the preview form can be shown over */
   channelId?: string;
+  /** Fields allowed (tickets: MAX_FIELDS) */
+  maxFields?: number;
+  /** Fields and words allowed together (tickets: MAX_BLOCKS) */
+  maxBlocks?: number;
+  /** Blocks are dragged to reorder (by a handle), besides the arrows */
+  draggable?: boolean;
+  /** The title is set elsewhere (it is the title of what owns the form) */
+  hideTitle?: boolean;
+  /** Questions answered with pictures or files (applications) */
+  allowFiles?: boolean;
 }) {
   const { t } = useLingui();
 
-  const kinds = (): [FieldKind, string, IconName][] => [
-    ["Short", t`Short answer`, "text-t"],
-    ["Paragraph", t`Long answer`, "file-text"],
-    ["StringSelect", t`Menu`, "list-bullets"],
-    ["RadioGroup", t`One choice`, "radio-button"],
-    ["CheckboxGroup", t`Several choices`, "check-square"],
-    ["Checkbox", t`A checkbox`, "check-square"],
-    ["UserSelect", t`Members`, "user"],
-    ["RoleSelect", t`Roles`, "shield"],
-    ["ChannelSelect", t`Channels`, "hash"],
+  const allKinds = (): Kind[] => [
+    {
+      kind: "Short",
+      label: t`Short answer`,
+      hint: t`One line, such as a name`,
+      icon: KIND_ICONS.Short,
+    },
+    {
+      kind: "Paragraph",
+      label: t`Long answer`,
+      hint: t`Several lines of text`,
+      icon: KIND_ICONS.Paragraph,
+    },
+    {
+      kind: "StringSelect",
+      label: t`Menu`,
+      hint: t`Pick from a list`,
+      icon: KIND_ICONS.StringSelect,
+    },
+    {
+      kind: "RadioGroup",
+      label: t`One choice`,
+      hint: t`One of a few choices`,
+      icon: KIND_ICONS.RadioGroup,
+    },
+    {
+      kind: "CheckboxGroup",
+      label: t`Several choices`,
+      hint: t`Any of a few choices`,
+      icon: KIND_ICONS.CheckboxGroup,
+    },
+    {
+      kind: "Checkbox",
+      label: t`A checkbox`,
+      hint: t`Yes or no`,
+      icon: KIND_ICONS.Checkbox,
+    },
+    {
+      kind: "UserSelect",
+      label: t`Members`,
+      hint: t`Pick members of the server`,
+      icon: KIND_ICONS.UserSelect,
+    },
+    {
+      kind: "RoleSelect",
+      label: t`Roles`,
+      hint: t`Pick roles of the server`,
+      icon: KIND_ICONS.RoleSelect,
+    },
+    {
+      kind: "ChannelSelect",
+      label: t`Channels`,
+      hint: t`Pick channels of the server`,
+      icon: KIND_ICONS.ChannelSelect,
+    },
+    {
+      kind: "FileUpload",
+      label: t`Pictures and files`,
+      hint: t`Pictures, videos or documents`,
+      icon: KIND_ICONS.FileUpload,
+    },
   ];
+  const kinds = () =>
+    allKinds().filter((k) => props.allowFiles || k.kind !== "FileUpload");
+  const kindInfo = (component: Component) =>
+    allKinds().find((k) => k.kind === kindOf(component)) ?? allKinds()[0];
   const choiceWords = () => ({
     first: t`First choice`,
     second: t`Second choice`,
   });
 
+  const maxFields = () => props.maxFields ?? MAX_FIELDS;
+  const maxBlocks = () => props.maxBlocks ?? MAX_BLOCKS;
   const blocks = () => props.value.components;
   const fields = () => blocks().filter((b) => b.type === "Field").length;
+  const canAddField = () =>
+    fields() < maxFields() && blocks().length < maxBlocks();
+  const canAddBlock = () => blocks().length < maxBlocks();
   const setBlocks = (components: ComponentBlock[]) =>
     props.onChange({ ...props.value, components });
   const setBlock = (index: number, block: ComponentBlock) =>
     setBlocks(blocks().map((b, i) => (i === index ? block : b)));
-  const move = (index: number, by: number) => {
+
+  // one card open at a time, the others say in a line what they ask; a
+  // form opens its first unnamed question
+  const firstUnnamed = () =>
+    blocks().findIndex((b) => b.type === "Field" && !b.label.trim());
+  const [opened, setOpened] = createSignal<number | undefined>(
+    untrack(() => (firstUnnamed() >= 0 ? firstUnnamed() : undefined)),
+  );
+  const [adding, setAdding] = createSignal(false);
+
+  const moveTo = (from: number, to: number) => {
     const list = [...blocks()];
-    const [item] = list.splice(index, 1);
-    list.splice(index + by, 0, item);
+    const [item] = list.splice(from, 1);
+    list.splice(to, 0, item);
     setBlocks(list);
+    // the open card stays open where it went
+    const at = opened();
+    if (at === undefined) return;
+    if (at === from) setOpened(to);
+    else if (from < at && to >= at) setOpened(at - 1);
+    else if (from > at && to <= at) setOpened(at + 1);
   };
+  const move = (index: number, by: number) => moveTo(index, index + by);
+
+  function add(block: ComponentBlock) {
+    setBlocks([...blocks(), block]);
+    setOpened(blocks().length - 1);
+    setAdding(false);
+  }
+  function addKind(kind: FieldKind) {
+    add({
+      type: "Field",
+      label: "",
+      component: fieldOf(kind, undefined, choiceWords()),
+    } as ComponentBlock);
+  }
+  function duplicate(index: number) {
+    const block = blocks()[index];
+    const copy =
+      block.type === "Field"
+        ? ({
+            ...block,
+            component: { ...block.component, custom_id: `field-${uid()}` },
+          } as ComponentBlock)
+        : { ...block };
+    const list = [...blocks()];
+    list.splice(index + 1, 0, copy);
+    setBlocks(list);
+    setOpened(index + 1);
+  }
+  function remove(index: number) {
+    setBlocks(blocks().filter((_, i) => i !== index));
+    const at = opened();
+    if (at === index) setOpened(undefined);
+    else if (at !== undefined && at > index) setOpened(at - 1);
+  }
+
+  // the same hand as the channel list and the roles: a card is held by its
+  // head (the rest of it is fields), the others glide aside
+  const sort = createSortList({
+    onMove: moveTo,
+    enabled: () => !props.disabled,
+    handle: "[data-sort-handle]",
+  });
+  onCleanup(() => sort.dispose());
 
   const issues = () =>
     formProblems(props.value, {
@@ -97,81 +245,132 @@ export function FormBuilder(props: {
       range: t`A field asks for more than it offers, or its least is above its most.`,
     });
 
-  function tryIt() {
-    if (!props.channelId) return;
-    openLocalForm(props.channelId, cleanForm(props.value), async () => {
-      // a try: nothing is sent anywhere
-    });
-  }
+  /** What a closed card says under its question */
+  const summary = (block: ComponentBlock) => {
+    if (block.type !== "Field") return "";
+    const c = block.component;
+    const parts = [kindInfo(c).label];
+    const count = options(c).length;
+    if (count)
+      parts.push(t`${plural(count, { one: "# choice", other: "# choices" })}`);
+    if (c.type === "TextInput" && c.max_length)
+      parts.push(t`up to ${c.max_length} characters`);
+    if (c.type === "FileUpload")
+      parts.push(
+        t`${plural(c.max_values ?? 1, { one: "up to # file", other: "up to # files" })}`,
+      );
+    if (c.type !== "Checkbox")
+      parts.push(isRequired(c) ? t`Required` : t`Optional`);
+    return parts.join(" · ");
+  };
 
-  return (
-    <Builder>
-      <TextField
-        label={t`Title of the form`}
-        maxlength={45}
-        disabled={props.disabled}
-        value={props.value.title}
-        placeholder={t`Tell us more`}
-        onInput={(e) =>
-          props.onChange({ ...props.value, title: e.currentTarget.value })
-        }
-      />
+  /** The place of a field among the fields (words are not counted) */
+  const questionNumber = (index: number) =>
+    blocks()
+      .slice(0, index + 1)
+      .filter((b) => b.type === "Field").length;
 
-      <Index each={blocks()}>
-        {(block, index) => (
-          <Card>
-            <Head>
-              <Icon
-                name={
-                  block().type === "Field"
-                    ? (kinds().find(
-                        ([k]) => k === kindOf((block() as Field).component),
-                      )?.[2] ?? "text-t")
-                    : "text-aa"
-                }
-                size={16}
-              />
+  const renderCard = (
+    block: Accessor<ComponentBlock>,
+    index: number,
+    handle?: JSX.Element,
+  ) => {
+    const isOpen = () => opened() === index;
+    const isField = () => block().type === "Field";
+    const field = () => block() as Field;
+    const icon = (): IconName =>
+      isField() ? kindInfo(field().component).icon : "text-aa";
+    const title = () =>
+      isField()
+        ? field().label.trim()
+        : ((block() as Extract<ComponentBlock, { type: "Text" }>).content
+            .trim()
+            .split("\n")[0] ?? "");
+    return (
+      <Card
+        data-sort-item={handle ? "" : undefined}
+        data-open={isOpen() ? "" : undefined}
+        data-testid="form-card"
+      >
+        <Head data-sort-handle={handle ? "" : undefined}>
+          {handle}
+          <KindTile data-text={isField() ? undefined : ""}>
+            <Icon name={icon()} size={18} />
+          </KindTile>
+          <HeadText
+            type="button"
+            aria-expanded={isOpen()}
+            data-testid="form-card-toggle"
+            onClick={() => setOpened(isOpen() ? undefined : index)}
+          >
+            <Show
+              when={isOpen()}
+              fallback={
+                <>
+                  <strong dir="auto" data-empty={title() ? undefined : ""}>
+                    {title() ||
+                      (isField() ? t`Untitled question` : t`Empty words`)}
+                  </strong>
+                  <small>
+                    {isField() ? summary(block()) : t`Words above the fields`}
+                  </small>
+                </>
+              }
+            >
               <strong>
                 <Show
-                  when={block().type === "Field"}
+                  when={isField()}
                   fallback={<Trans>Words above the fields</Trans>}
                 >
-                  <Trans>Field {index + 1}</Trans>
+                  {t`Question ${questionNumber(index)}`}
                 </Show>
               </strong>
-              <Tools>
-                <Tool
-                  type="button"
-                  aria-label={t`Move up`}
-                  title={t`Move up`}
-                  disabled={props.disabled || index === 0}
-                  onClick={() => move(index, -1)}
-                >
-                  <Icon name="caret-up" size={16} />
-                </Tool>
-                <Tool
-                  type="button"
-                  aria-label={t`Move down`}
-                  title={t`Move down`}
-                  disabled={props.disabled || index === blocks().length - 1}
-                  onClick={() => move(index, 1)}
-                >
-                  <Icon name="caret-down" size={16} />
-                </Tool>
-                <Tool
-                  type="button"
-                  data-danger=""
-                  aria-label={t`Remove`}
-                  title={t`Remove`}
-                  disabled={props.disabled}
-                  onClick={() =>
-                    setBlocks(blocks().filter((_, i) => i !== index))
-                  }
-                >
-                  <Icon name="trash" size={16} />
-                </Tool>
-              </Tools>
-            </Head>
+            </Show>
+          </HeadText>
+          <Tools>
+            <Tool
+              type="button"
+              aria-label={t`Move up`}
+              title={t`Move up`}
+              disabled={props.disabled || index === 0}
+              onClick={() => move(index, -1)}
+            >
+              <Icon name="caret-up" size={16} />
+            </Tool>
+            <Tool
+              type="button"
+              aria-label={t`Move down`}
+              title={t`Move down`}
+              disabled={props.disabled || index === blocks().length - 1}
+              onClick={() => move(index, 1)}
+            >
+              <Icon name="caret-down" size={16} />
+            </Tool>
+            <Tool
+              type="button"
+              aria-label={t`Duplicate`}
+              title={t`Duplicate`}
+              disabled={
+                props.disabled || (isField() ? !canAddField() : !canAddBlock())
+              }
+              onClick={() => duplicate(index)}
+            >
+              <Icon name="copy" size={16} />
+            </Tool>
+            <Tool
+              type="button"
+              data-danger=""
+              aria-label={t`Remove`}
+              title={t`Remove`}
+              disabled={props.disabled}
+              onClick={() => remove(index)}
+            >
+              <Icon name="trash" size={16} />
+            </Tool>
+          </Tools>
+        </Head>
+        <Show when={isOpen()}>
+          <Body>
             <Switch>
               <Match
                 when={
@@ -187,6 +386,7 @@ export function FormBuilder(props: {
                     maxlength={1000}
                     disabled={props.disabled}
                     value={text().content}
+                    dir="auto"
                     onInput={(e) =>
                       setBlock(index, {
                         type: "Text",
@@ -196,10 +396,10 @@ export function FormBuilder(props: {
                   />
                 )}
               </Match>
-              <Match when={block().type === "Field" && (block() as Field)}>
-                {(field) => (
+              <Match when={isField() && field()}>
+                {(f) => (
                   <FieldEditor
-                    field={field()}
+                    field={f()}
                     kinds={kinds()}
                     disabled={props.disabled}
                     choiceWords={choiceWords()}
@@ -208,47 +408,176 @@ export function FormBuilder(props: {
                 )}
               </Match>
             </Switch>
-          </Card>
-        )}
-      </Index>
+          </Body>
+          <Show
+            when={isField() && field().component.type !== "Checkbox" && field()}
+          >
+            {(f) => (
+              <Foot>
+                <Line>
+                  <span>
+                    <Trans>Must be answered</Trans>
+                  </span>
+                  <Toggle
+                    checked={isRequired(f().component)}
+                    disabled={props.disabled}
+                    onChange={() =>
+                      setBlock(index, {
+                        ...f(),
+                        component: withRequired(
+                          f().component as Input,
+                          !isRequired(f().component),
+                        ),
+                      } as ComponentBlock)
+                    }
+                    aria-label={t`Must be answered`}
+                  />
+                </Line>
+              </Foot>
+            )}
+          </Show>
+        </Show>
+      </Card>
+    );
+  };
 
-      <AddRow>
-        <Show when={fields() < MAX_FIELDS && blocks().length < MAX_BLOCKS}>
-          <FloatingSelect
-            aria-label={t`Add a field`}
-            value=""
-            disabled={props.disabled}
-            onChange={(e) => {
-              const kind = e.currentTarget.value as FieldKind;
-              if (!kind) return;
-              setBlocks([
-                ...blocks(),
-                {
-                  type: "Field",
-                  label: "",
-                  component: fieldOf(kind, undefined, choiceWords()),
-                } as ComponentBlock,
-              ]);
+  /** A card in a list that never moves */
+  const renderStill = (block: Accessor<ComponentBlock>, index: number) =>
+    renderCard(block, index);
+
+  /** A card that can be moved: held by its head, a grip at its start */
+  const renderMovable = (block: Accessor<ComponentBlock>, index: number) =>
+    renderCard(
+      block,
+      index,
+      <Handle title={t`Drag to reorder`} aria-hidden="true">
+        <Icon name="dots-six-vertical" size={16} />
+      </Handle>,
+    );
+
+  function tryIt() {
+    if (!props.channelId) return;
+    openLocalForm(
+      props.channelId,
+      cleanForm(props.value),
+      async () => {
+        // a try: nothing is sent anywhere
+      },
+      { trial: true },
+    );
+  }
+
+  return (
+    <Builder>
+      <Show when={!props.hideTitle}>
+        <TextField
+          label={t`Title of the form`}
+          maxlength={45}
+          disabled={props.disabled}
+          value={props.value.title}
+          placeholder={t`Tell us more`}
+          onInput={(e) =>
+            props.onChange({ ...props.value, title: e.currentTarget.value })
+          }
+        />
+      </Show>
+
+      <Show
+        when={props.draggable}
+        fallback={
+          <Cards data-testid="form-blocks">
+            <Index each={blocks()}>{renderStill}</Index>
+          </Cards>
+        }
+      >
+        <Cards
+          ref={(el) => onCleanup(sort.listen(el))}
+          class={sortListStyles}
+          data-testid="form-blocks"
+        >
+          <Index each={blocks()}>{renderMovable}</Index>
+        </Cards>
+      </Show>
+
+      <Show when={canAddBlock() && !props.disabled}>
+        <Show
+          when={adding()}
+          fallback={
+            <AddButton
+              type="button"
+              data-testid="add-question"
+              onClick={() => setAdding(true)}
+            >
+              <Icon name="plus" size={18} />
+              <Trans>Add a question</Trans>
+            </AddButton>
+          }
+        >
+          <AddPanel role="group" aria-label={t`Add a question`}>
+            <AddHead>
+              <strong>
+                <Trans>Add a question</Trans>
+              </strong>
+              <Tool
+                type="button"
+                aria-label={t`Close`}
+                title={t`Close`}
+                onClick={() => setAdding(false)}
+              >
+                <Icon name="x" size={16} />
+              </Tool>
+            </AddHead>
+            <KindGrid>
+              <For each={kinds()}>
+                {(k) => (
+                  <KindChoice
+                    type="button"
+                    disabled={!canAddField()}
+                    data-kind={k.kind}
+                    onClick={() => addKind(k.kind)}
+                  >
+                    <KindTile>
+                      <Icon name={k.icon} size={18} />
+                    </KindTile>
+                    <span>
+                      <strong>{k.label}</strong>
+                      <small>{k.hint}</small>
+                    </span>
+                  </KindChoice>
+                )}
+              </For>
+              <KindChoice
+                type="button"
+                data-kind="Text"
+                onClick={() => add({ type: "Text", content: "" })}
+              >
+                <KindTile data-text="">
+                  <Icon name="text-aa" size={18} />
+                </KindTile>
+                <span>
+                  <strong>
+                    <Trans>Words</Trans>
+                  </strong>
+                  <small>
+                    <Trans>Text between the questions</Trans>
+                  </small>
+                </span>
+              </KindChoice>
+            </KindGrid>
+          </AddPanel>
+        </Show>
+      </Show>
+
+      <MeterRow>
+        <Meter data-testid="form-meter">
+          <span>{t`${fields()} of ${maxFields()} questions`}</span>
+          <Bar
+            style={{
+              "--fill": `${Math.min(100, (fields() / maxFields()) * 100)}%`,
             }}
-          >
-            <MenuItem value="">{t`Add a field…`}</MenuItem>
-            <For each={kinds()}>
-              {([kind, label]) => <MenuItem value={kind}>{label}</MenuItem>}
-            </For>
-          </FloatingSelect>
-        </Show>
-        <Show when={blocks().length < MAX_BLOCKS}>
-          <Button
-            size="sm"
-            variant="text"
-            isDisabled={props.disabled}
-            onPress={() =>
-              setBlocks([...blocks(), { type: "Text", content: "" }])
-            }
-          >
-            <Trans>Add words</Trans>
-          </Button>
-        </Show>
+            data-full={fields() >= maxFields() ? "" : undefined}
+          />
+        </Meter>
         <Show when={props.channelId}>
           <Button
             size="sm"
@@ -260,8 +589,7 @@ export function FormBuilder(props: {
             <Trans>Try the form</Trans>
           </Button>
         </Show>
-      </AddRow>
-      <Meter>{t`${fields()} of ${MAX_FIELDS} fields`}</Meter>
+      </MeterRow>
 
       <Show when={issues().length}>
         <Issues role="status">
@@ -279,9 +607,11 @@ export function FormBuilder(props: {
   );
 }
 
+type Kind = { kind: FieldKind; label: string; hint: string; icon: IconName };
+
 function FieldEditor(props: {
   field: Field;
-  kinds: [FieldKind, string, IconName][];
+  kinds: Kind[];
   disabled?: boolean;
   choiceWords: { first: string; second: string };
   onChange: (field: Field) => void;
@@ -328,6 +658,7 @@ function FieldEditor(props: {
           </Label>
           <FloatingSelect
             aria-label={t`Kind of answer`}
+            data-testid="field-kind"
             value={kindOf(c())}
             disabled={props.disabled}
             onChange={(e) =>
@@ -341,7 +672,7 @@ function FieldEditor(props: {
             }
           >
             <For each={props.kinds}>
-              {([kind, label]) => <MenuItem value={kind}>{label}</MenuItem>}
+              {(k) => <MenuItem value={k.kind}>{k.label}</MenuItem>}
             </For>
           </FloatingSelect>
         </div>
@@ -563,40 +894,104 @@ function FieldEditor(props: {
         </Pair>
       </Show>
 
-      <Show
-        when={c().type !== "Checkbox"}
-        fallback={
-          <Line>
-            <Toggle
-              checked={!!(c() as { default?: boolean }).default}
-              disabled={props.disabled}
-              onChange={() =>
-                setC({
-                  ...c(),
-                  default: !(c() as { default?: boolean }).default,
-                } as Input)
-              }
-              aria-label={t`Ticked at first`}
-            />
-            <span>
-              <Trans>Ticked at first</Trans>
-            </span>
-          </Line>
-        }
-      >
-        <Show when={!hasCounts()}>
-          <Line>
-            <Toggle
-              checked={isRequired(c())}
-              disabled={props.disabled}
-              onChange={() => setC(withRequired(c(), !isRequired(c())))}
-              aria-label={t`Must be answered`}
-            />
-            <span>
-              <Trans>Must be answered</Trans>
-            </span>
-          </Line>
-        </Show>
+      <Show when={c().type === "Checkbox"}>
+        <Line>
+          <span>
+            <Trans>Ticked at first</Trans>
+          </span>
+          <Toggle
+            checked={!!(c() as { default?: boolean }).default}
+            disabled={props.disabled}
+            onChange={() =>
+              setC({
+                ...c(),
+                default: !(c() as { default?: boolean }).default,
+              } as Input)
+            }
+            aria-label={t`Ticked at first`}
+          />
+        </Line>
+      </Show>
+
+      <Show when={c().type === "FileUpload" && (c() as FileInput)}>
+        {(file) => {
+          const types = () => file().file_types ?? [];
+          const toggle = (kind: string) => {
+            const next = types().includes(kind)
+              ? types().filter((k) => k !== kind)
+              : [...types(), kind];
+            setC({ ...file(), file_types: next } as Input);
+          };
+          const fileKinds: [string, string, IconName][] = [
+            ["image", t`Pictures`, "image"],
+            ["video", t`Videos`, "video-camera"],
+            [
+              "audio",
+              t({ message: "Sound", context: "file kind" }),
+              "music-note",
+            ],
+            [".pdf", "PDF", "file-text"],
+          ];
+          return (
+            <>
+              <div>
+                <Label>
+                  <Trans>Accepted files</Trans>
+                </Label>
+                <Chips role="group" aria-label={t`Accepted files`}>
+                  <For each={fileKinds}>
+                    {([kind, label, icon]) => (
+                      <Chip
+                        type="button"
+                        aria-pressed={types().includes(kind)}
+                        disabled={props.disabled}
+                        onClick={() => toggle(kind)}
+                      >
+                        <Icon name={icon} size={16} />
+                        {label}
+                      </Chip>
+                    )}
+                  </For>
+                  <Chip
+                    type="button"
+                    aria-pressed={!types().length}
+                    disabled={props.disabled}
+                    onClick={() => setC({ ...file(), file_types: [] } as Input)}
+                  >
+                    <Icon name="file" size={16} />
+                    <Trans>Any file</Trans>
+                  </Chip>
+                </Chips>
+              </div>
+              <Pair>
+                <div>
+                  <Label>
+                    <Trans>Files at most</Trans>
+                  </Label>
+                  <FloatingSelect
+                    aria-label={t`Files at most`}
+                    value={String(file().max_values ?? 1)}
+                    disabled={props.disabled}
+                    onChange={(e) => {
+                      const most = Number(e.currentTarget.value);
+                      setC({
+                        ...file(),
+                        max_values: most,
+                        min_values: Math.min(file().min_values ?? 1, most),
+                      } as Input);
+                    }}
+                  >
+                    <For each={counts(1, MAX_FILES)}>
+                      {(n) => (
+                        <MenuItem value={String(n)}>{String(n)}</MenuItem>
+                      )}
+                    </For>
+                  </FloatingSelect>
+                </div>
+              </Pair>
+            </>
+          );
+        }}
       </Show>
     </Stack>
   );
@@ -606,15 +1001,43 @@ const Builder = styled("div", {
   base: { display: "flex", flexDirection: "column", gap: "12px" },
 });
 
+/** The cards when they can be moved: the same gap as the builder's */
+const Cards = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    // the head holds the card: the grip, the icon and the name
+    "& [data-sort-handle]": { cursor: "grab", touchAction: "pan-y" },
+    "& [data-sort-handle] button": { cursor: "pointer" },
+  },
+});
+
+const Handle = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    width: "24px",
+    height: "24px",
+    color: "var(--z-icon-muted)",
+    "--z-icon-color": "currentColor",
+  },
+});
+
 const Card = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: "10px",
-    padding: "12px",
-    borderRadius: "10px",
+    padding: "10px 12px",
+    borderRadius: "12px",
     border: "1px solid var(--z-border-subtle)",
     background: "color-mix(in srgb, var(--z-fg-primary) 3%, transparent)",
+    transition: "border-color 120ms ease, background-color 120ms ease",
+    _motionReduce: { transition: "none" },
+    "&[data-open]": {
+      borderColor: "color-mix(in srgb, var(--z-accent) 45%, transparent)",
+      background: "color-mix(in srgb, var(--z-fg-primary) 4%, transparent)",
+    },
   },
 });
 
@@ -622,10 +1045,224 @@ const Head = styled("div", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "8px",
-    fontSize: "13px",
+    gap: "10px",
+    minHeight: "40px",
     color: "var(--z-fg-primary)",
-    "--z-icon-color": "var(--z-fg-secondary)",
+  },
+});
+
+/** The kind of a question, as a small tile: the same in the card and the list */
+const KindTile = styled("span", {
+  base: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: "32px",
+    height: "32px",
+    borderRadius: "8px",
+    background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+    color: "var(--z-accent)",
+    "--z-icon-color": "currentColor",
+    "&[data-text]": {
+      background: "color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+/** The question and what it asks for: opens and closes the card */
+const HeadText = styled("button", {
+  base: {
+    flex: 1,
+    minWidth: 0,
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: "2px",
+    padding: "2px 0",
+    border: "none",
+    background: "none",
+    color: "inherit",
+    font: "inherit",
+    textAlign: "start",
+    cursor: "pointer",
+    borderRadius: "6px",
+    "& > strong": {
+      maxWidth: "100%",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "14px",
+      fontWeight: 600,
+      lineHeight: "20px",
+    },
+    "& > strong[data-empty]": { color: "var(--z-fg-muted)", fontWeight: 500 },
+    "& > small": {
+      maxWidth: "100%",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      fontSize: "12px",
+      lineHeight: "16px",
+      color: "var(--z-fg-secondary)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
+const Body = styled("div", {
+  base: {
+    marginTop: "10px",
+    paddingTop: "14px",
+    borderTop: "1px solid var(--z-border-subtle)",
+  },
+});
+
+const Foot = styled("div", {
+  base: {
+    display: "flex",
+    justifyContent: "flex-end",
+    marginTop: "14px",
+    paddingTop: "10px",
+    borderTop: "1px solid var(--z-border-subtle)",
+  },
+});
+
+const AddButton = styled("button", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    minHeight: "48px",
+    border:
+      "1.5px dashed color-mix(in srgb, var(--z-fg-primary) 18%, transparent)",
+    borderRadius: "12px",
+    background: "none",
+    color: "var(--z-fg-secondary)",
+    font: "inherit",
+    fontSize: "14px",
+    fontWeight: 600,
+    cursor: "pointer",
+    "--z-icon-color": "currentColor",
+    transition:
+      "border-color 120ms ease, color 120ms ease, background-color 120ms ease",
+    _hover: {
+      borderColor: "color-mix(in srgb, var(--z-accent) 60%, transparent)",
+      color: "var(--z-fg-primary)",
+      background: "color-mix(in srgb, var(--z-accent) 6%, transparent)",
+    },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    _motionReduce: { transition: "none" },
+  },
+});
+
+const AddPanel = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    padding: "12px",
+    borderRadius: "12px",
+    border: "1px solid color-mix(in srgb, var(--z-accent) 45%, transparent)",
+    background: "color-mix(in srgb, var(--z-fg-primary) 3%, transparent)",
+  },
+});
+
+const AddHead = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    fontSize: "14px",
+    color: "var(--z-fg-primary)",
+  },
+});
+
+const KindGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+    gap: "8px",
+  },
+});
+
+const KindChoice = styled("button", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    minWidth: 0,
+    padding: "10px",
+    borderRadius: "10px",
+    border: "1px solid var(--z-border-subtle)",
+    background: "none",
+    color: "var(--z-fg-primary)",
+    font: "inherit",
+    textAlign: "start",
+    cursor: "pointer",
+    "& > span": {
+      display: "flex",
+      flexDirection: "column",
+      gap: "1px",
+      minWidth: 0,
+    },
+    "& strong": { fontSize: "13px", fontWeight: 600, lineHeight: "18px" },
+    "& small": {
+      fontSize: "12px",
+      lineHeight: "16px",
+      color: "var(--z-fg-secondary)",
+    },
+    _hover: {
+      background: "var(--z-nav-hover)",
+      borderColor: "color-mix(in srgb, var(--z-accent) 40%, transparent)",
+    },
+    _disabled: { opacity: 0.45, cursor: "default", pointerEvents: "none" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "1px",
+    },
+  },
+});
+
+const Chips = styled("div", {
+  base: { display: "flex", flexWrap: "wrap", gap: "6px" },
+});
+
+const Chip = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    minHeight: "32px",
+    paddingInline: "12px",
+    borderRadius: "999px",
+    border: "1px solid var(--z-border-subtle)",
+    background: "none",
+    color: "var(--z-fg-secondary)",
+    font: "inherit",
+    fontSize: "13px",
+    fontWeight: 500,
+    cursor: "pointer",
+    "--z-icon-color": "currentColor",
+    _hover: { color: "var(--z-fg-primary)", background: "var(--z-nav-hover)" },
+    "&[aria-pressed=true]": {
+      color: "var(--z-fg-primary)",
+      borderColor: "color-mix(in srgb, var(--z-accent) 55%, transparent)",
+      background: "color-mix(in srgb, var(--z-accent) 14%, transparent)",
+    },
+    _disabled: { opacity: 0.5, cursor: "default" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "1px",
+    },
+    _phone: { minHeight: "40px" },
   },
 });
 
@@ -663,6 +1300,8 @@ const Pair = styled("div", {
     gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
     gap: "10px",
     alignItems: "end",
+    // a menu as tall as the text box beside it
+    "& [aria-haspopup=menu]": { minHeight: "44px" },
     _phone: { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
@@ -692,18 +1331,54 @@ const Line = styled("label", {
   base: {
     display: "flex",
     alignItems: "center",
-    gap: "10px",
+    gap: "12px",
     fontSize: "14px",
     color: "var(--z-fg-primary)",
   },
 });
 
-const AddRow = styled("div", {
-  base: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" },
+const MeterRow = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: "12px",
+  },
 });
 
-const Meter = styled("span", {
-  base: { fontSize: "12px", color: "var(--z-fg-secondary)" },
+const Meter = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    minWidth: "160px",
+    fontSize: "12px",
+    color: "var(--z-fg-secondary)",
+  },
+});
+
+/** How full the form is */
+const Bar = styled("span", {
+  base: {
+    position: "relative",
+    display: "block",
+    height: "4px",
+    borderRadius: "2px",
+    overflow: "hidden",
+    background: "color-mix(in srgb, var(--z-fg-primary) 9%, transparent)",
+    "&::after": {
+      content: "''",
+      position: "absolute",
+      insetBlock: 0,
+      insetInlineStart: 0,
+      width: "var(--fill)",
+      borderRadius: "inherit",
+      background: "var(--z-accent)",
+      transition: "width 200ms ease",
+    },
+    "&[data-full]::after": { background: "var(--z-warning, #F0B232)" },
+  },
 });
 
 const Issues = styled("ul", {

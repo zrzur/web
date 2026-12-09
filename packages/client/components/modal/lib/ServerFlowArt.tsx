@@ -5,12 +5,14 @@ export type ServerFlowArtName =
   | "gaming"
   | "friends"
   | "community"
-  | "people";
+  | "people"
+  | "copy";
 
 /** Soft solid shapes, as in the logo, in the two brand colours and on a tile */
 const LIGHT = "var(--z-fg-primary, #F0F1F8)";
 const ACCENT = "var(--z-accent-fill, #E0195F)";
-const TILE = "color-mix(in srgb, var(--z-accent-fill, #E0195F) 22%, transparent)";
+const TILE =
+  "color-mix(in srgb, var(--z-accent-fill, #E0195F) 22%, transparent)";
 
 /**
  * Small pictures for the create server rows, drawn for Zrzur inline like the
@@ -65,6 +67,16 @@ const ART: Record<ServerFlowArtName, () => JSX.Element> = {
         d="M9.2 23.5c.5-4.1 3.2-6.7 6.8-6.7s6.3 2.6 6.8 6.7c.1.8-.5 1.5-1.3 1.5H10.5c-.8 0-1.4-.7-1.3-1.5Z"
         fill={LIGHT}
       />
+    </>
+  ),
+  // two sheets, one over the other: a setup copied from elsewhere (it wore
+  // the community's people before, beside the friends' people)
+  copy: () => (
+    <>
+      <rect x="12.5" y="7" width="12.5" height="14.5" rx="3" fill={ACCENT} />
+      <rect x="7" y="11" width="12.5" height="14.5" rx="3" fill={LIGHT} />
+      <rect x="9.8" y="15" width="7" height="2" rx="1" fill={ACCENT} />
+      <rect x="9.8" y="19" width="4.6" height="2" rx="1" fill={ACCENT} />
     </>
   ),
   // a speech bubble with a heart: just friends

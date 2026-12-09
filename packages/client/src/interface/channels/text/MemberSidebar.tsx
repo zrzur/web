@@ -37,6 +37,7 @@ import {
 } from "@revolt/ui";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
+import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 
@@ -467,6 +468,7 @@ function Member(props: {
                   "align-items": "center",
                   gap: "5px",
                   "min-width": "0",
+                  "--team-tag-space": "0px",
                 }}
               >
                 <Username
@@ -474,6 +476,7 @@ function Member(props: {
                   colour={user().colour!}
                   userStyle={(props.user ?? props.member?.user)?.style}
                 />
+                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
                 <Show when={(props.user ?? props.member?.user)?.bot}>
                   <BotLabel
                     official={(props.user ?? props.member?.user)?.officialBot}
@@ -522,7 +525,10 @@ function Member(props: {
               placement="top-start"
               aria={status()!}
             >
-              <OverflowingText class={typography({ class: "_status" })}>
+              <OverflowingText
+                class={typography({ class: "_status" })}
+                dir="auto"
+              >
                 <TextWithEmoji content={status()!} />
               </OverflowingText>
             </Tooltip>

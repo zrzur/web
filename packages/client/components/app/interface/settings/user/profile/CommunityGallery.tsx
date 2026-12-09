@@ -19,6 +19,7 @@ import { useClient } from "@revolt/client";
 import { useError } from "@revolt/i18n";
 import { useInstance } from "@revolt/instance";
 import { useModals } from "@revolt/modal";
+import { ReportButton } from "@revolt/ui/components/design/ReportButton";
 import { useDesignMotion } from "@revolt/ui/components/features/profiles/NameplateMotion";
 import {
   communityFileUrl,
@@ -358,10 +359,7 @@ export function CommunityGallery(props: {
                     onToggle={() => void toggleFavourite(item())}
                   />
                   <Show when={item().creator_id !== client().user?.id}>
-                    <button type="button" onClick={() => report(item())}>
-                      <Icon name="flag" size={14} />
-                      <Trans>Report</Trans>
-                    </button>
+                    <ReportButton onClick={() => report(item())} />
                   </Show>
                 </Actions>
               </div>

@@ -38,6 +38,7 @@ vi.mock("./tickets/store", async () => {
 vi.mock("@revolt/ui/icons/Icon", () => ({ Icon: () => <span /> }));
 vi.mock("@revolt/ui", () => ({
   Column: (props: any) => <div>{props.children}</div>,
+  SettingsNote: (props: any) => <p>{props.children}</p>,
   SettingsSection: (props: any) => <section>{props.children}</section>,
   Text: (props: any) => <p>{props.children}</p>,
   Button: (props: any) => (

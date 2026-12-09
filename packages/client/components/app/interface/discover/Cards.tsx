@@ -226,6 +226,18 @@ export function ListingCard(props: {
   /** Join / add, bottom end */
   action?: JSX.Element;
   testId?: string;
+  /** Another picture in place of the drawn one (a team's banner) */
+  art?: JSX.Element;
+  /** Another icon in place of the avatar (a team's logo or monogram) */
+  icon?: JSX.Element;
+  /** After the name (a team's tag) */
+  afterName?: JSX.Element;
+  /** Labels under the name, before the description (region, language) */
+  meta?: JSX.Element;
+  /** Labels on the picture, top end (a team's Recruiting and Featured) */
+  marks?: JSX.Element;
+  /** Highlighted, as a featured listing */
+  highlight?: boolean;
 }) {
   const fileUrl = useFileUrl();
   const adWord = useAdWord();
@@ -242,6 +254,7 @@ export function ListingCard(props: {
     <Card
       data-listing={props.listing.id}
       data-interactive={!!props.onOpen}
+      data-highlight={props.highlight ? "" : undefined}
       data-testid={props.testId}
       onClick={() => props.onOpen?.()}
     >
@@ -260,30 +273,45 @@ export function ListingCard(props: {
 
       <Picture data-picture>
         <Banner>
-          <ListingArt
-            kind={props.listing.kind}
-            id={props.listing.id}
-            category={props.listing.category}
-            count={props.listing.count}
-            online={props.listing.online}
-            banner={fileUrl(props.listing.banner)}
-          />
+          <Show
+            when={props.art}
+            fallback={
+              <ListingArt
+                kind={props.listing.kind}
+                id={props.listing.id}
+                category={props.listing.category}
+                count={props.listing.count}
+                online={props.listing.online}
+                banner={fileUrl(props.listing.banner)}
+              />
+            }
+          >
+            {props.art}
+          </Show>
           <MarkSlot>
             <Show when={isPaidListing(props.listing)}>
               <MarkPill listing={props.listing} />
             </Show>
+            {props.marks}
           </MarkSlot>
         </Banner>
 
         <AvatarRing data-avatar data-kind={props.listing.kind}>
-          <Avatar
-            size={52}
-            src={fileUrl(props.listing.icon)}
-            fallback={props.listing.name}
-            shape={
-              props.listing.kind === "servers" ? "rounded-square" : "circle"
+          <Show
+            when={props.icon}
+            fallback={
+              <Avatar
+                size={52}
+                src={fileUrl(props.listing.icon)}
+                fallback={props.listing.name}
+                shape={
+                  props.listing.kind === "servers" ? "rounded-square" : "circle"
+                }
+              />
             }
-          />
+          >
+            {props.icon}
+          </Show>
         </AvatarRing>
       </Picture>
 
@@ -299,7 +327,9 @@ export function ListingCard(props: {
               official={props.listing.official}
             />
           </Show>
+          {props.afterName}
         </Name>
+        {props.meta}
 
         <Description
           data-description
@@ -380,6 +410,13 @@ const Card = styled("article", {
     // the same size whether or not it has tags; the wall sets it
     minHeight: "var(--card-h, 0)",
 
+    // featured: the accent's edge and a faint glow of it, as Hand-picked
+    "&[data-highlight]": {
+      borderColor: "color-mix(in srgb, var(--z-accent) 55%, transparent)",
+      boxShadow:
+        "0 0 0 1px color-mix(in srgb, var(--z-accent) 25%, transparent), var(--z-card-lift)",
+    },
+
     "&[data-interactive='true']": {
       cursor: "pointer",
       "@media (hover: hover)": {
@@ -433,6 +470,9 @@ const MarkSlot = styled("div", {
     top: "8px",
     insetInlineEnd: "8px",
     display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
+    gap: "4px",
   },
 });
 
@@ -502,6 +542,7 @@ const Name = styled("h3", {
     display: "flex",
     alignItems: "center",
     gap: "6px",
+    "--team-tag-space": "0px",
     minWidth: 0,
     fontSize: "15px",
     fontWeight: 600,
@@ -516,7 +557,7 @@ const Name = styled("h3", {
   },
 });
 
-const Meta = styled("div", {
+export const Meta = styled("div", {
   base: {
     display: "flex",
     flexWrap: "wrap",
@@ -546,7 +587,8 @@ const Description = styled("p", {
     lineClamp: 3,
     overflowWrap: "anywhere",
     // Arabic text keeps its own order but lines up with the card
-    textAlign: "match-parent",
+    textAlign: "left",
+    "&:dir(rtl)": { textAlign: "right" },
 
     "&[data-empty='true']": { color: "var(--z-fg-muted)" },
   },
@@ -557,9 +599,13 @@ const Tags = styled("div", {
     display: "flex",
     flexWrap: "wrap",
     gap: "4px",
-    marginTop: "4px",
+    // the tags sit on the footer, the same place on every card of a row,
+    // whatever the length of the words above (owner, 2026-12-08)
+    marginTop: "auto",
+    paddingTop: "4px",
+    "& + [data-footer]": { marginTop: 0 },
     // at most two rows: the rest wait on its page
-    maxHeight: "52px",
+    maxHeight: "56px",
     overflow: "hidden",
   },
 });

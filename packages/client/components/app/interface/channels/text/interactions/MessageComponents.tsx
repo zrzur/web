@@ -11,6 +11,7 @@ import {
   onCleanup,
   useContext,
 } from "solid-js";
+import { ticketHeadOf } from "./ticketHead";
 
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/solid/macro";
@@ -27,15 +28,21 @@ import { useClient } from "@revolt/client";
 import { Markdown } from "@revolt/markdown";
 import { useModals } from "@revolt/modal";
 import { inAppPath, isOwnDomain } from "@revolt/modal/modals/ownLink";
-import { useNavigate } from "@solidjs/router";
 import { useState } from "@revolt/state";
 import { Attachment, SnackbarContext } from "@revolt/ui";
+import { useNavigate } from "@solidjs/router";
 
+import { useApply } from "../../../../../../src/interface/applications/useApply";
+import { applicationFormOf, isApplicationAction } from "./applicationActions";
 import { useInteractionErrorText } from "./errorText";
 import { Gallery, Thumbnail, Veil } from "./MediaBlocks";
 import { type Restriction, restrictionAllows } from "./restriction";
 import { interactionState, useComponent } from "./store";
-import { SYSTEM_AUTHOR, isTicketAction, runTicketAction } from "./ticketActions";
+import {
+  SYSTEM_AUTHOR,
+  isTicketAction,
+  runTicketAction,
+} from "./ticketActions";
 import type {
   ButtonStyle,
   ChannelKind,
@@ -180,6 +187,14 @@ function Blocks(props: { blocks: ComponentBlock[]; context: Context }) {
 }
 
 function BlockView(props: { block: ComponentBlock; context: Context }) {
+  const ticketLine = useTicketLine();
+  const isNative = () =>
+    props.context.message?.authorId === SYSTEM_AUTHOR ||
+    (!!props.context.message?.author?.bot &&
+      !!props.context.message?.authorId &&
+      props.context.message?.authorId ===
+        (props.context.message?.server?.tickets as { bot?: string } | undefined)
+          ?.bot);
   const component = (component: Component) => (
     <ComponentView
       component={component}
@@ -187,13 +202,12 @@ function BlockView(props: { block: ComponentBlock; context: Context }) {
       messageId={props.context.messageId}
       serverId={props.context.serverId}
       preview={props.context.preview}
-      // the server's own message (a ticket panel or welcome), or a bot's
-      // with ticket buttons (`zt:`): those work in the app itself, no bot
-      // is asked; the server checks who may do what
-      native={
-        props.context.message?.authorId === SYSTEM_AUTHOR ||
-        !!props.context.message?.author?.bot
-      }
+      // the server's own message (a ticket panel or welcome), or one of the
+      // server's own ticket bot: their ticket and application buttons work
+      // in the app itself, no bot is asked; the server checks who may do
+      // what. Any other bot's `zt:`/`za:` buttons go to that bot, so no
+      // stranger's button can close or delete a ticket in the app's name
+      native={isNative()}
     />
   );
 
@@ -209,7 +223,19 @@ function BlockView(props: { block: ComponentBlock; context: Context }) {
       <Match when={props.block.type === "Text" && props.block}>
         {(text) => (
           <BlockText>
-            <Markdown content={text().content} />
+            <Markdown
+              content={
+                // the server's ticket lines carry only an emoji and a
+                // mention: the app words them in the reader's language,
+                // drawn as any other message text (no design of their own)
+                (isNative() &&
+                  ticketLine(
+                    text().content,
+                    props.context.message?.channel?.name,
+                  )) ||
+                text().content
+              }
+            />
           </BlockText>
         )}
       </Match>
@@ -304,8 +330,26 @@ function ComponentView(props: {
   const client = useClient();
   const state = useState();
   const modals = useModals();
+  const apply = useApply();
   const { openModal } = modals;
   const { t } = useLingui();
+  /** What a ticket button of the server does, in the reader's language */
+  const ticketWord = (customId?: string) => {
+    switch (customId) {
+      case "zt:close":
+        return t`Close ticket`;
+      case "zt:claim":
+        return t`Take ticket`;
+      case "zt:transcript":
+        return t`Save the conversation`;
+      case "zt:remind":
+        return t`Remind the member`;
+      case "zt:reopen":
+        return t`Reopen ticket`;
+      case "zt:delete":
+        return t`Delete ticket`;
+    }
+  };
   // none outside the app (a preview drawn on its own)
   const snackbar = useContext(SnackbarContext);
   // drawn outside the app's router (a preview), our links open as links
@@ -348,7 +392,13 @@ function ComponentView(props: {
       return;
     }
     const path = inAppPath(url);
-    if (path && navigate && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+    if (
+      path &&
+      navigate &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey
+    ) {
       event.preventDefault();
       navigate(path);
       return;
@@ -362,12 +412,22 @@ function ComponentView(props: {
   const busy = () =>
     nativeBusy() ||
     ("custom_id" in props.component &&
-    !!props.component.custom_id &&
-    !!interactionState.busy[`${props.messageId}:${props.component.custom_id}`]);
+      !!props.component.custom_id &&
+      !!interactionState.busy[
+        `${props.messageId}:${props.component.custom_id}`
+      ]);
 
   const use = (values?: string[]) => {
     const customId = (props.component as { custom_id?: string }).custom_id;
     if (!customId || props.preview) return;
+    if (props.native && props.serverId && isApplicationAction(customId)) {
+      apply(
+        props.serverId,
+        applicationFormOf(customId, values),
+        props.channelId,
+      ).catch((error) => modals.showError(error));
+      return;
+    }
     if (props.native && props.serverId && isTicketAction(customId)) {
       if (nativeBusy()) return;
       setNativeBusy(true);
@@ -414,55 +474,67 @@ function ComponentView(props: {
     <>
       <Switch>
         <Match when={props.component.type === "Button" && props.component}>
-          {(button) => (
-            <Switch>
-              <Match when={button().style === "Link" && button().url}>
-                {(url) => (
-                  <LinkButton
-                    href={safeUrl(url())}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    aria-disabled={button().disabled}
-                    onClick={(event) =>
-                      // an editor's preview goes nowhere
-                      props.preview
-                        ? event.preventDefault()
-                        : warnBeforeLeaving(event, url())
+          {(button) => {
+            const label = () =>
+              // a panel's default word, in the reader's language
+              props.native &&
+              button().label === "Apply" &&
+              isApplicationAction(button().custom_id ?? "")
+                ? t({
+                    message: "Apply",
+                    context: "server applications",
+                  })
+                : (button().label ??
+                  // the server's own ticket cards carry only emoji:
+                  // the app names each action in the reader's language
+                  (props.native ? ticketWord(button().custom_id) : undefined));
+            return (
+              <Switch>
+                <Match when={button().style === "Link" && button().url}>
+                  {(url) => (
+                    <LinkButton
+                      href={safeUrl(url())}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      aria-disabled={button().disabled}
+                      onClick={(event) =>
+                        // an editor's preview goes nowhere
+                        props.preview
+                          ? event.preventDefault()
+                          : warnBeforeLeaving(event, url())
+                      }
+                    >
+                      <ButtonContent
+                        emoji={button().emoji}
+                        label={button().label}
+                      />
+                      <Icon name="arrow-square-out" size={16} />
+                    </LinkButton>
+                  )}
+                </Match>
+                <Match when={button().style !== "Link"}>
+                  <ActionButton
+                    type="button"
+                    tone={button().style as Exclude<ButtonStyle, "Link">}
+                    disabled={button().disabled || busy() || !allowed()}
+                    aria-busy={busy()}
+                    title={notForYou()}
+                    data-restricted={allowed() ? undefined : ""}
+                    // emoji-only buttons are square, so game boards line up
+                    data-square={
+                      !label()?.replace(/[\s\u200b]/g, "") || undefined
                     }
+                    onClick={() => use()}
                   >
-                    <ButtonContent
-                      emoji={button().emoji}
-                      label={button().label}
-                    />
-                    <Icon name="arrow-square-out" size={16} />
-                  </LinkButton>
-                )}
-              </Match>
-              <Match when={button().style !== "Link"}>
-                <ActionButton
-                  type="button"
-                  tone={button().style as Exclude<ButtonStyle, "Link">}
-                  disabled={button().disabled || busy() || !allowed()}
-                  aria-busy={busy()}
-                  title={notForYou()}
-                  data-restricted={allowed() ? undefined : ""}
-                  // emoji-only buttons are square, so game boards line up
-                  data-square={
-                    !button().label?.replace(/[\s\u200b]/g, "") || undefined
-                  }
-                  onClick={() => use()}
-                >
-                  <ButtonContent
-                    emoji={button().emoji}
-                    label={button().label}
-                  />
-                  <Show when={busy()}>
-                    <Spinner aria-hidden="true" data-spinner />
-                  </Show>
-                </ActionButton>
-              </Match>
-            </Switch>
-          )}
+                    <ButtonContent emoji={button().emoji} label={label()} />
+                    <Show when={busy()}>
+                      <Spinner aria-hidden="true" data-spinner />
+                    </Show>
+                  </ActionButton>
+                </Match>
+              </Switch>
+            );
+          }}
         </Match>
         <Match when={isSelect(props.component)}>
           <SelectMenu
@@ -488,6 +560,31 @@ function ComponentView(props: {
       </Show>
     </>
   );
+}
+
+/**
+ * A ticket line of the server ("🎫 <@id>" and the like) as ordinary
+ * message text in the reader's language: "🎫 **New ticket** · @who · #name"
+ */
+function useTicketLine() {
+  const { t } = useLingui();
+  return (content: string, channelName?: string) => {
+    const head = ticketHeadOf(content);
+    if (!head) return undefined;
+    const title = {
+      opened: t`New ticket`,
+      closed: t`Ticket closed`,
+      reopened: t`Ticket reopened`,
+      taken: t`Ticket taken`,
+    }[head.kind];
+    const emoji = { opened: "🎫", closed: "🔒", reopened: "🔓", taken: "🙋" }[
+      head.kind
+    ];
+    const where = channelName
+      ? ` · ${channelName.replace(/([\\*_~`|<>[\]])/g, "\\$1")}`
+      : "";
+    return `${emoji} **${title}** · <@${head.user}>${where}`;
+  };
 }
 
 /** Why the button or menu next to it did not work */
@@ -1153,7 +1250,7 @@ const ActionButton = styled("button", {
       Success: {
         background: "var(--z-status-success)",
         // readable on the theme's green, light or dark
-        color: "var(--z-on-success, #0D0E16)",
+        color: "var(--z-on-success, #0A0B12)",
       },
       // solid red with white words, as Discord (owner, 2026-11-27)
       Danger: {

@@ -268,14 +268,9 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
       isDisabled={working()}
       title={title()}
       description={
-        step() === "start" ? (
-          <Trans>
-            Your server is where you and your friends hang out. Start from
-            scratch or pick a ready-made one.
-          </Trans>
-        ) : step() === "copy" ? (
-          copying.description()
-        ) : undefined
+        // the start needs no words: the rows say it (owner, 2026-12-06:
+        // "too much text")
+        step() === "copy" ? copying.description() : undefined
       }
       actions={actions()}
     >
@@ -304,11 +299,9 @@ export function CreateServerFlow(props: DialogProps & { client: Client }) {
               </For>
             </Rows>
             <Show when={importAvailability(props.client).open}>
-              <SectionTitle>
-                <Trans>Already have a community somewhere else?</Trans>
-              </SectionTitle>
+              <Apart />
               <Row
-                art="community"
+                art="copy"
                 choice="copy"
                 label={t`Copy a server setup`}
                 onPick={() => {
@@ -467,21 +460,34 @@ const FlowBody = styled("div", {
     _phone: { display: "flex", flexDirection: "column", minHeight: "100%" },
   },
 });
+/** room before the copy row, in place of a heading */
+const Apart = styled("div", {
+  base: { height: "16px" },
+});
+/** one line at the foot: the question, then the button beside it */
 const Join = styled("div", {
   base: {
-    // phones: on the bottom edge of the page
-    _phone: { marginBlockStart: "auto", fontSize: "15px", fontWeight: 600 },
-    marginBlockStart: "16px",
+    marginBlockStart: "20px",
     paddingBlockStart: "16px",
-    borderBlockStart: "1px solid var(--z-border-subtle)",
+    borderBlockStart:
+      "1px solid color-mix(in srgb, var(--z-fg-primary) 7%, transparent)",
     display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    textAlign: "center",
-    fontSize: "13px",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    fontSize: "14px",
     lineHeight: "20px",
     color: "var(--z-fg-secondary)",
-    "& > button": { width: "100%" },
+    // phones: on the bottom edge of the page, the button the whole width
+    _phone: {
+      marginBlockStart: "auto",
+      flexDirection: "column",
+      alignItems: "stretch",
+      textAlign: "center",
+      fontSize: "15px",
+      fontWeight: 600,
+      "& > button": { width: "100%" },
+    },
   },
 });
 const Skip = styled("button", {

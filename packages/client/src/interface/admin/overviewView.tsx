@@ -1,6 +1,6 @@
 import {
-  For,
   type JSX,
+  For,
   Show,
   createMemo,
   createSignal,
@@ -11,9 +11,17 @@ import { i18n } from "@lingui/core";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { Icon, type IconName } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
-import { type SectionProps, Status, Tabs, can, num, useLoad, useStaff } from "./kit";
+import {
+  type SectionProps,
+  Status,
+  Tabs,
+  can,
+  num,
+  useLoad,
+  useStaff,
+} from "./kit";
 import { Ago, Box, Table, TableBox } from "./page";
 import { ErrorLine } from "./parts";
 import type { MonthCount, ServiceCheck, ServicesHealth } from "./staffApi";
@@ -57,11 +65,23 @@ export function bytes(value: number | null | undefined): string {
 export function OverviewSection(props: SectionProps) {
   const { t } = useLingui();
   const staff = useStaff(props);
-  const [stats] = useLoad(props, () => true, () => props.api.stats());
+  const [stats] = useLoad(
+    props,
+    () => true,
+    () => props.api.stats(),
+  );
   const analytics = () => can(props, "platform.analytics.read");
   const operations = () => can(props, "platform.operations.read");
-  const [months] = useLoad(props, () => analytics() || false, () => staff.monthly(12));
-  const [health] = useLoad(props, () => operations() || false, () => staff.services());
+  const [months] = useLoad(
+    props,
+    () => analytics() || false,
+    () => staff.monthly(12),
+  );
+  const [health] = useLoad(
+    props,
+    () => operations() || false,
+    () => staff.services(),
+  );
 
   // the last full month against the one before it
   const pair = createMemo(() => {
@@ -183,7 +203,9 @@ export function OverviewSection(props: SectionProps) {
           <Now data-testid="admin-now">
             <div>
               <span class="dot" />
-              <strong>{s().online_users != null ? num(s().online_users!) : "—"}</strong>
+              <strong>
+                {s().online_users != null ? num(s().online_users!) : "—"}
+              </strong>
               <span>
                 <Trans>online now</Trans>
               </span>
@@ -222,7 +244,11 @@ export function OverviewSection(props: SectionProps) {
 /** "↑ 12 % vs October" in green, red when it fell */
 function Delta(props: { value: number | undefined; children: JSX.Element }) {
   return (
-    <DeltaLine data-tone={props.value === undefined ? "flat" : props.value >= 0 ? "up" : "down"}>
+    <DeltaLine
+      data-tone={
+        props.value === undefined ? "flat" : props.value >= 0 ? "up" : "down"
+      }
+    >
       <Show when={props.value !== undefined} fallback="—">
         <Icon name={props.value! >= 0 ? "caret-up" : "caret-down"} size={14} />
         <b dir="ltr">{Math.abs(props.value!)}%</b>
@@ -233,7 +259,10 @@ function Delta(props: { value: number | undefined; children: JSX.Element }) {
 }
 
 /** One line on the overview: all services up, or which are down */
-function ServicesLine(props: { health: ServicesHealth; go?: (to: string) => void }) {
+function ServicesLine(props: {
+  health: ServicesHealth;
+  go?: (to: string) => void;
+}) {
   const down = () => props.health.services.filter((s) => !s.ok);
   return (
     <button
@@ -248,14 +277,19 @@ function ServicesLine(props: { health: ServicesHealth; go?: (to: string) => void
         when={down().length}
         fallback={
           <span>
-            <Trans>All {props.health.services.length} services are running</Trans>
+            <Trans>
+              All {props.health.services.length} services are running
+            </Trans>
           </span>
         }
       >
         <span>
           <Trans>
             {down().length} of {props.health.services.length} services not
-            answering: {down().map((s) => s.name).join(", ")}
+            answering:{" "}
+            {down()
+              .map((s) => s.name)
+              .join(", ")}
           </Trans>
         </span>
       </Show>
@@ -307,7 +341,9 @@ function TrendBox(props: SectionProps & { months: MonthCount[] | undefined }) {
     { id: "users" as const, label: t`New accounts` },
     { id: "servers" as const, label: t`New servers` },
     { id: "messages" as const, label: t`Messages` },
-    ...(range() === "months" ? [{ id: "bots" as const, label: t`New bots` }] : []),
+    ...(range() === "months"
+      ? [{ id: "bots" as const, label: t`New bots` }]
+      : []),
   ];
   return (
     <Box
@@ -353,7 +389,9 @@ function TrendBox(props: SectionProps & { months: MonthCount[] | undefined }) {
                 onMouseEnter={() => setHover(i())}
                 title={`${b.long}: ${num(b.value)}`}
               >
-                <i style={{ height: `${Math.max(2, (b.value / max()) * 100)}%` }} />
+                <i
+                  style={{ height: `${Math.max(2, (b.value / max()) * 100)}%` }}
+                />
                 <span>{b.label}</span>
               </div>
             )}
@@ -379,8 +417,16 @@ const KIND_ICON: Record<ServiceCheck["kind"], IconName> = {
 export function ServicesSection(props: SectionProps) {
   const { t } = useLingui();
   const staff = useStaff(props);
-  const [checks, refreshChecks] = useLoad(props, () => true, () => staff.services());
-  const [metrics, refreshMetrics] = useLoad(props, () => true, () => staff.metrics());
+  const [checks, refreshChecks] = useLoad(
+    props,
+    () => true,
+    () => staff.services(),
+  );
+  const [metrics, refreshMetrics] = useLoad(
+    props,
+    () => true,
+    () => staff.metrics(),
+  );
   const [checking, setChecking] = createSignal(false);
   const check = async () => {
     setChecking(true);
@@ -394,26 +440,41 @@ export function ServicesSection(props: SectionProps) {
   const timer = setInterval(() => refreshChecks(), 30_000);
   onCleanup(() => clearInterval(timer));
 
-  const voice = () => (checks.latest?.services ?? []).filter((s) => s.kind === "voice");
-  const core = () => (checks.latest?.services ?? []).filter((s) => s.kind !== "voice");
-  const down = () => (checks.latest?.services ?? []).filter((s) => !s.ok).length;
+  const voice = () =>
+    (checks.latest?.services ?? []).filter((s) => s.kind === "voice");
+  const core = () =>
+    (checks.latest?.services ?? []).filter((s) => s.kind !== "voice");
+  const down = () =>
+    (checks.latest?.services ?? []).filter((s) => !s.ok).length;
 
-  const [sort, setSort] = createSignal<"requests" | "errors" | "slow">("requests");
+  const [sort, setSort] = createSignal<"requests" | "errors" | "slow">(
+    "requests",
+  );
   const routes = createMemo(() => {
     const list = [...(metrics.latest?.routes ?? [])];
-    if (sort() === "errors") list.sort((a, b) => b.server_errors - a.server_errors || b.client_errors - a.client_errors);
+    if (sort() === "errors")
+      list.sort(
+        (a, b) =>
+          b.server_errors - a.server_errors ||
+          b.client_errors - a.client_errors,
+      );
     if (sort() === "slow") list.sort((a, b) => b.average_ms - a.average_ms);
     return list.slice(0, 50);
   });
 
   return (
     <Overview data-testid="admin-services">
-      <Summary data-tone={checks.latest ? (down() ? "bad" : "good") : undefined}>
+      <Summary
+        data-tone={checks.latest ? (down() ? "bad" : "good") : undefined}
+      >
         <Icon name={down() ? "warning" : "check-circle"} size={22} />
         <div>
           <strong>
             <Show when={checks.latest} fallback={<Trans>Checking…</Trans>}>
-              <Show when={down()} fallback={<Trans>Everything is running</Trans>}>
+              <Show
+                when={down()}
+                fallback={<Trans>Everything is running</Trans>}
+              >
                 <Trans>{down()} not answering</Trans>
               </Show>
             </Show>
@@ -422,7 +483,8 @@ export function ServicesSection(props: SectionProps) {
             {(h) => (
               <small>
                 <Trans>
-                  Checked <Ago ms={h().generated_at} />. Version {h().api.version}
+                  Checked <Ago ms={h().generated_at} />. Version{" "}
+                  {h().api.version}
                 </Trans>
               </small>
             )}
@@ -448,37 +510,38 @@ export function ServicesSection(props: SectionProps) {
       </Show>
 
       <Show when={checks.latest}>
-      <Box title={<Trans>Services</Trans>}>
-        <Cards>
-          <For each={core()}>{(s) => <ServiceCard service={s} />}</For>
-        </Cards>
-      </Box>
+        <Box title={<Trans>Services</Trans>}>
+          <Cards>
+            <For each={core()}>{(s) => <ServiceCard service={s} />}</For>
+          </Cards>
+        </Box>
 
-      <Box
-        title={<Trans>Voice servers</Trans>}
-        aside={
-          <Show when={voice().length}>
-            <span>
-              <Trans>
-                {voice().filter((v) => v.ok).length} of {voice().length} running
-              </Trans>
-            </span>
-          </Show>
-        }
-      >
-        <Show
-          when={voice().length}
-          fallback={
-            <p class="muted">
-              <Trans>No voice servers are set up.</Trans>
-            </p>
+        <Box
+          title={<Trans>Voice servers</Trans>}
+          aside={
+            <Show when={voice().length}>
+              <span>
+                <Trans>
+                  {voice().filter((v) => v.ok).length} of {voice().length}{" "}
+                  running
+                </Trans>
+              </span>
+            </Show>
           }
         >
-          <Cards>
-            <For each={voice()}>{(s) => <ServiceCard service={s} />}</For>
-          </Cards>
-        </Show>
-      </Box>
+          <Show
+            when={voice().length}
+            fallback={
+              <p class="muted">
+                <Trans>No voice servers are set up.</Trans>
+              </p>
+            }
+          >
+            <Cards>
+              <For each={voice()}>{(s) => <ServiceCard service={s} />}</For>
+            </Cards>
+          </Show>
+        </Box>
       </Show>
 
       <Show when={checks.latest?.host}>
@@ -538,7 +601,8 @@ export function ServicesSection(props: SectionProps) {
             aside={
               <span>
                 <Trans>
-                  {bytes(db().storage_bytes)} on disk, indexes {bytes(db().index_bytes)}
+                  {bytes(db().storage_bytes)} on disk, indexes{" "}
+                  {bytes(db().index_bytes)}
                 </Trans>
               </span>
             }
@@ -559,7 +623,11 @@ export function ServicesSection(props: SectionProps) {
                   </tr>
                 </thead>
                 <tbody data-static>
-                  <For each={[...db().collections].sort((a, b) => b.documents - a.documents)}>
+                  <For
+                    each={[...db().collections].sort(
+                      (a, b) => b.documents - a.documents,
+                    )}
+                  >
                     {(c) => (
                       <tr>
                         <td dir="ltr">
@@ -666,7 +734,10 @@ function ServiceCard(props: { service: ServiceCheck }) {
       voice: s().name,
     })[s().kind] ?? s().name;
   return (
-    <Card data-ok={s().ok ? "" : undefined} data-testid={`admin-service-${s().id}`}>
+    <Card
+      data-ok={s().ok ? "" : undefined}
+      data-testid={`admin-service-${s().id}`}
+    >
       <header>
         <span class="icon">
           <Icon name={KIND_ICON[s().kind] ?? "pulse"} size={18} />
@@ -682,7 +753,9 @@ function ServiceCard(props: { service: ServiceCheck }) {
         <dt>
           <Trans>Response</Trans>
         </dt>
-        <dd dir="ltr">{s().latency_ms != null ? `${s().latency_ms} ms` : "—"}</dd>
+        <dd dir="ltr">
+          {s().latency_ms != null ? `${s().latency_ms} ms` : "—"}
+        </dd>
         <Show when={s().kind === "voice"}>
           <dt>
             <Trans>Rooms now</Trans>
@@ -712,7 +785,9 @@ function Gauge(props: {
 }) {
   const part = () => Math.min(1, Math.max(0, props.part || 0));
   return (
-    <GaugeBox data-tone={part() > 0.9 ? "bad" : part() > 0.75 ? "warn" : "good"}>
+    <GaugeBox
+      data-tone={part() > 0.9 ? "bad" : part() > 0.75 ? "warn" : "good"}
+    >
       <header>
         <Icon name={props.icon} size={16} />
         <span>{props.label}</span>
@@ -792,10 +867,12 @@ const DeltaLine = styled("div", {
     fontSize: "12px",
     color: "var(--z-fg-muted)",
     "& b": { fontWeight: 700 },
-    "&[data-tone=up] b, &[data-tone=up]": { "--z-icon-color": "#22C55E" },
-    "&[data-tone=up] b": { color: "#22C55E" },
-    "&[data-tone=down]": { "--z-icon-color": "#EF4444" },
-    "&[data-tone=down] b": { color: "#EF4444" },
+    "&[data-tone=up] b, &[data-tone=up]": {
+      "--z-icon-color": "var(--z-status-success)",
+    },
+    "&[data-tone=up] b": { color: "var(--z-status-success)" },
+    "&[data-tone=down]": { "--z-icon-color": "var(--z-danger)" },
+    "&[data-tone=down] b": { color: "var(--z-danger)" },
   },
 });
 
@@ -816,13 +893,17 @@ const Now = styled("div", {
       color: "var(--z-fg-secondary)",
       fontSize: "14px",
     },
-    "& strong": { color: "var(--z-fg-primary)", fontVariantNumeric: "tabular-nums" },
+    "& strong": {
+      color: "var(--z-fg-primary)",
+      fontVariantNumeric: "tabular-nums",
+    },
     "& .dot": {
       width: "8px",
       height: "8px",
       borderRadius: "50%",
-      background: "#22C55E",
-      boxShadow: "0 0 0 3px color-mix(in srgb, #22C55E 25%, transparent)",
+      background: "var(--z-status-success)",
+      boxShadow:
+        "0 0 0 3px color-mix(in srgb, var(--z-status-success) 25%, transparent)",
     },
     "& .services": {
       marginInlineStart: "auto",
@@ -839,8 +920,13 @@ const Now = styled("div", {
       cursor: "pointer",
       _hover: { background: "var(--z-hover)" },
     },
-    "& .services[data-tone=good]": { "--z-icon-color": "#22C55E" },
-    "& .services[data-tone=bad]": { "--z-icon-color": "#EF4444", color: "#EF4444" },
+    "& .services[data-tone=good]": {
+      "--z-icon-color": "var(--z-status-success)",
+    },
+    "& .services[data-tone=bad]": {
+      "--z-icon-color": "var(--z-danger)",
+      color: "var(--z-danger)",
+    },
   },
 });
 
@@ -897,16 +983,23 @@ const Summary = styled("div", {
     borderRadius: "14px",
     background: "var(--z-card-bg)",
     border: "1px solid var(--z-border-subtle)",
-    "& > div": { flex: 1, display: "flex", flexDirection: "column", gap: "2px" },
+    "& > div": {
+      flex: 1,
+      display: "flex",
+      flexDirection: "column",
+      gap: "2px",
+    },
     "& strong": { fontSize: "16px" },
     "& small": { color: "var(--z-fg-muted)", fontSize: "13px" },
     "&[data-tone=good]": {
-      "--z-icon-color": "#22C55E",
-      borderColor: "color-mix(in srgb, #22C55E 40%, var(--z-border-subtle))",
+      "--z-icon-color": "var(--z-status-success)",
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success) 40%, var(--z-border-subtle))",
     },
     "&[data-tone=bad]": {
-      "--z-icon-color": "#EF4444",
-      borderColor: "color-mix(in srgb, #EF4444 50%, var(--z-border-subtle))",
+      "--z-icon-color": "var(--z-danger)",
+      borderColor:
+        "color-mix(in srgb, var(--z-danger) 50%, var(--z-border-subtle))",
     },
     "& button": {
       display: "inline-flex",
@@ -942,7 +1035,7 @@ const Card = styled("div", {
     padding: "14px",
     borderRadius: "12px",
     background: "var(--z-bg-raised)",
-    border: "1px solid color-mix(in srgb, #EF4444 50%, transparent)",
+    border: "1px solid color-mix(in srgb, var(--z-danger) 50%, transparent)",
     "&[data-ok]": { border: "1px solid var(--z-border-subtle)" },
     "& header": { display: "flex", alignItems: "center", gap: "10px" },
     "& header strong": { flex: 1, minWidth: 0, fontSize: "14px" },
@@ -956,7 +1049,7 @@ const Card = styled("div", {
     },
     "& dt": { color: "var(--z-fg-muted)" },
     "& dd": { margin: 0, textAlign: "end", fontVariantNumeric: "tabular-nums" },
-    "& small": { color: "#EF4444", fontSize: "12px" },
+    "& small": { color: "var(--z-danger)", fontSize: "12px" },
   },
 });
 
@@ -987,9 +1080,14 @@ const GaugeBox = styled("div", {
       background: "var(--z-bg-raised)",
       overflow: "hidden",
     },
-    "& .track i": { display: "block", height: "100%", borderRadius: "4px", background: "#22C55E" },
-    "&[data-tone=warn] .track i": { background: "#F59E0B" },
-    "&[data-tone=bad] .track i": { background: "#EF4444" },
+    "& .track i": {
+      display: "block",
+      height: "100%",
+      borderRadius: "4px",
+      background: "var(--z-status-success)",
+    },
+    "&[data-tone=warn] .track i": { background: "var(--z-status-warning)" },
+    "&[data-tone=bad] .track i": { background: "var(--z-danger)" },
     "& small": { fontSize: "12px", color: "var(--z-fg-muted)" },
   },
 });

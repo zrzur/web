@@ -1,3 +1,5 @@
+import { isSharePath } from "../../../src/interface/events/eventLinks";
+
 import { isInviteCode } from "./inviteLink";
 
 /**
@@ -7,7 +9,15 @@ import { isInviteCode } from "./inviteLink";
  */
 export type OwnLink =
   | { kind: "invite"; code: string; path: string }
-  | { kind: "bot"; id: string; permissions?: number; path: string };
+  | { kind: "bot"; id: string; permissions?: number; path: string }
+  /** An event: by its address in the app, or by its share link (`share`) */
+  | {
+      kind: "event";
+      server?: string;
+      id?: string;
+      share?: string;
+      path: string;
+    };
 
 export type OwnLinkOptions = {
   /** Short invite origin (VITE_INVITE_ORIGIN); zrzur.cc is always known */
@@ -22,7 +32,7 @@ const SHORT_ORIGIN = "https://zrzur.cc";
 /** Zrzur's own web apps, stable and beta */
 const APP_ORIGINS = ["https://app.zrzur.com", "https://beta.zrzur.com"];
 
-/** A bot id: a ULID (Crockford base 32, upper case) */
+/** A bot, server or event id: a ULID (Crockford base 32, upper case) */
 const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
 /**
@@ -98,6 +108,19 @@ function botLink(id: string, query: URLSearchParams): OwnLink | null {
     : { kind: "bot", id, path: `/bot/${id}` };
 }
 
+/** An event's share link: `/e/<name>-<code>` (the name may be Arabic) */
+function eventShareLink(raw: string): OwnLink | null {
+  let share: string;
+  try {
+    share = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  return isSharePath(share)
+    ? { kind: "event", share, path: `/e/${encodeURIComponent(share)}` }
+    : null;
+}
+
 function inviteLink(code: string): OwnLink | null {
   return isInviteCode(code)
     ? { kind: "invite", code, path: `/invite/${code}` }
@@ -158,6 +181,10 @@ export function parseOwnLink(
       const bot = botLink(rest[1], url.searchParams);
       if (bot) return bot;
     }
+    if (rest.length === 2 && rest[0] === "e" && !trailingSlash) {
+      const event = eventShareLink(rest[1]);
+      if (event) return event;
+    }
     if (
       rest.length === 1 &&
       !trailingSlash &&
@@ -177,7 +204,23 @@ export function parseOwnLink(
     if (prefixed !== host && !appHosts.has(prefixed)) return null;
     rest = rest.slice(2);
   }
+  // an event of a server: /server/{id}/events/{id}
+  if (
+    rest.length === 4 &&
+    rest[0] === "server" &&
+    rest[2] === "events" &&
+    RE_BOT_ID.test(rest[1]) &&
+    RE_BOT_ID.test(rest[3])
+  ) {
+    return {
+      kind: "event",
+      server: rest[1],
+      id: rest[3],
+      path: `/server/${rest[1]}/events/${rest[3]}`,
+    };
+  }
   if (rest.length !== 2) return null;
+  if (rest[0] === "e") return eventShareLink(rest[1]);
   if (rest[0] === "invite") return inviteLink(rest[1]);
   if (rest[0] === "bot" || rest[0] === "b") {
     return botLink(rest[1], url.searchParams);
@@ -186,8 +229,23 @@ export function parseOwnLink(
 }
 
 /**
- * One of Zrzur's own domains: zrzur.com and every subdomain (the app, the
- * website, the CDN, the docs), and the short domain zrzur.cc. Only over
+ * Zrzur's own pages, named one by one. Not every subdomain: the CDN and the
+ * media proxy serve what people upload or link, and the API answers with
+ * data, so links there keep the usual warning.
+ */
+const OWN_HOSTS = new Set([
+  "zrzur.com",
+  "www.zrzur.com",
+  "app.zrzur.com",
+  "beta.zrzur.com",
+  "developers.zrzur.com",
+  "discover.zrzur.com",
+  "docs.zrzur.com",
+  "status.zrzur.com",
+]);
+
+/**
+ * One of Zrzur's own pages (the website, the apps, the docs). Only over
  * https, and never with a user name or password in the link.
  */
 export function isOwnDomain(href: string | URL): boolean {
@@ -198,11 +256,26 @@ export function isOwnDomain(href: string | URL): boolean {
     return false;
   }
   if (url.protocol !== "https:" || url.username || url.password) return false;
+  // a page that grants access always shows the warning first
+  if (isSensitivePath(url.pathname)) return false;
   const host = url.hostname.toLowerCase();
   // zrzur.cc is the invite domain: its invite and bot links are known
   // (parseOwnLink) and open in the app; any other path there is not ours to
   // vouch for, and keeps the warning
-  return host === "zrzur.com" || host.endsWith(".zrzur.com");
+  return OWN_HOSTS.has(host);
+}
+
+/**
+ * App pages that hand out access (signing Zrzur Voice in, authorising an
+ * app): a link in a message never opens them directly. They open from the
+ * program that asked, or by typing the address, so nobody is walked into
+ * approving someone else's request by one click in a chat.
+ */
+const SENSITIVE_PATHS = [/^\/voice-sign-in(\/|$)/i, /^\/oauth2?(\/|$)/i];
+
+function isSensitivePath(path: string) {
+  const pathname = path.split(/[?#]/)[0];
+  return SENSITIVE_PATHS.some((pattern) => pattern.test(pathname));
 }
 
 /**
@@ -211,7 +284,10 @@ export function isOwnDomain(href: string | URL): boolean {
  * site). Invite and bot links in every form, and any page of the app's own
  * origins, open here instead of in the browser.
  */
-export function inAppPath(href: string | URL, options: OwnLinkOptions = {}): string | null {
+export function inAppPath(
+  href: string | URL,
+  options: OwnLinkOptions = {},
+): string | null {
   const own = parseOwnLink(href, options);
   if (own) return own.path;
   let url: URL;
@@ -224,8 +300,12 @@ export function inAppPath(href: string | URL, options: OwnLinkOptions = {}): str
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   const origins = [
     ...APP_ORIGINS,
-    ...(options.appOrigins ?? (typeof window !== "undefined" ? [window.location.origin] : [])),
+    ...(options.appOrigins ??
+      (typeof window !== "undefined" ? [window.location.origin] : [])),
   ].filter(Boolean);
   if (!origins.includes(url.origin)) return null;
+  // "//host/…" is a protocol-relative address, not a path of this app
+  if (url.pathname.startsWith("//")) return null;
+  if (isSensitivePath(url.pathname)) return null;
   return `${url.pathname}${url.search}${url.hash}` || "/";
 }

@@ -44,7 +44,7 @@ test("a server preview renders to a 1200×630 PNG with Arabic text", async () =>
 test("the built-in designs match the app's lists", () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
   const style = read(
-    "../../client/components/ui/components/features/profiles/userStyle.ts",
+    "../../client/components/ui/components/features/profiles/userStyleExtras.ts",
   );
   const looks = read("../../client/src/interface/designs/Looks.tsx");
   const block = (source, name) =>
@@ -54,24 +54,9 @@ test("the built-in designs match the app's lists", () => {
     );
   const ids = (text, pattern) => [...text.matchAll(pattern)].map((m) => m[1]);
 
-  assert.deepEqual(
-    ids(block(style, "DECORATIONS"), /"([a-z-]+)"/g),
-    BUILT_IN.decoration,
-  );
-  // NAMEPLATES is built from these four lists, in this order
-  const list = (name) => {
-    const start = style.indexOf(`const ${name} = [`);
-    return ids(style.slice(start, style.indexOf("];", start)), /"([^"]+)"/g);
-  };
-  assert.deepEqual(
-    [
-      ...list("PLATE_ARAB").map((id) => `flag-${id}`),
-      ...list("PLATE_WORLD").map((id) => `flag-${id}`),
-      ...list("PLATE_THEMES"),
-      ...list("PLATE_SIGNS").map((id) => `zodiac-${id}`),
-    ],
-    BUILT_IN.nameplate,
-  );
+  // the app draws only community decorations and nameplates since 2026-11-26
+  assert.deepEqual(BUILT_IN.decoration, []);
+  assert.deepEqual(BUILT_IN.nameplate, []);
   assert.deepEqual(
     ids(block(style, "THEME_PRESETS"), /id: "([^"]+)"/g),
     BUILT_IN.colours,

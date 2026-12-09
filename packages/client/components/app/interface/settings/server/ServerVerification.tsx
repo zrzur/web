@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerVerificationLevel } from "@zrzur/sdk/solid";
 
 import { useError } from "@revolt/i18n";
-import { Column, SettingsChoices, Text } from "@revolt/ui";
+import { Column, SettingsChoices, SettingsNote, Text } from "@revolt/ui";
 
 import { useSaved } from "./savedNotice";
 
@@ -67,9 +67,9 @@ export function ServerVerification(props: { server: Server }) {
           },
         ]}
       />
-      <Text class="label" size="small">
+      <SettingsNote>
         <Trans>Members with any role, bots and the owner are exempt.</Trans>
-      </Text>
+      </SettingsNote>
       <Show when={error()}>
         <span role="alert">
           <Text size="small">{error()}</Text>

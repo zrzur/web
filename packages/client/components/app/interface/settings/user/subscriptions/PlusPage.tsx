@@ -13,7 +13,8 @@ import {
 import { plusYear } from "@revolt/client/billingShown";
 import { useTime } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
-import { Button, SettingsRow, SettingsSection } from "@revolt/ui";
+import { VatNote } from "@revolt/modal/modals/VatNote";
+import { SettingsSection } from "@revolt/ui";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
@@ -208,6 +209,7 @@ export function PlusPage() {
                     <Trans>/month</Trans>
                   </span>
                 </Price>
+                <VatNote />
                 <PriceNote>
                   <Trans>Cancel any time</Trans>
                 </PriceNote>
@@ -224,14 +226,13 @@ export function PlusPage() {
                   >
                     <Trans>Get Feather for {price()}/month</Trans>
                   </PinkButton>
-                  <Button
-                    size="md"
-                    variant="tonal"
-                    onPress={() => openModal({ type: "gift_plus" })}
+                  <GiftButton
+                    type="button"
+                    onClick={() => openModal({ type: "gift_plus" })}
                   >
                     <Icon name="gift" size={16} />
                     <Trans>Gift Feather to a friend</Trans>
-                  </Button>
+                  </GiftButton>
                 </Actions>
               </>
             }
@@ -250,25 +251,34 @@ export function PlusPage() {
               >
                 <Trans>Manage subscription</Trans>
               </PinkButton>
-              <Button
-                size="md"
-                variant="tonal"
-                onPress={() => openModal({ type: "gift_plus" })}
+              <GiftButton
+                type="button"
+                onClick={() => openModal({ type: "gift_plus" })}
               >
                 <Icon name="gift" size={16} />
                 <Trans>Gift Feather to a friend</Trans>
-              </Button>
+              </GiftButton>
             </Actions>
           </Show>
         </HeroBottom>
         <InkStroke />
       </Hero>
 
-      <SettingsSection>
+      {/* what Plus gives next to what everyone has: two plain columns */}
+      <Compare role="table" aria-label={t`Zrzur Feather`}>
+        <CompareRow role="row" data-head>
+          <span role="columnheader" />
+          <span role="columnheader">
+            <Trans>Free</Trans>
+          </span>
+          <span role="columnheader" data-plus>
+            <Trans>Zrzur Feather</Trans>
+          </span>
+        </CompareRow>
         <For each={rows()}>
           {(row) => (
-            <SettingsRow
-              icon={
+            <CompareRow role="row">
+              <span role="rowheader">
                 <PerkIcon>
                   <Show
                     when={row.icon !== "badge"}
@@ -277,24 +287,18 @@ export function PlusPage() {
                     <Icon name={row.icon as IconName} size={20} />
                   </Show>
                 </PerkIcon>
-              }
-              title={row.label}
-              description={
-                row.free && (
-                  <>
-                    {t`Free`}: <bdi>{row.free}</bdi>
-                  </>
-                )
-              }
-              control={() => (
-                <PlusValue>
-                  <bdi>{row.plus}</bdi>
-                </PlusValue>
-              )}
-            />
+                {row.label}
+              </span>
+              <span role="cell">
+                <bdi>{row.free ?? "—"}</bdi>
+              </span>
+              <span role="cell" data-plus>
+                <bdi>{row.plus}</bdi>
+              </span>
+            </CompareRow>
           )}
         </For>
-      </SettingsSection>
+      </Compare>
 
       <SettingsSection title={t`Your feather grows with you`}>
         <Journey>
@@ -606,6 +610,39 @@ const PriceNote = styled("div", {
   base: { fontSize: "13px", color: "var(--z-fg-muted)" },
 });
 
+/**
+ * The gift button beside the pink one: the same height, corners and type,
+ * in a soft pink of the same family instead of a grey of another kind
+ * (owner, 2026-12-06: "why two buttons, each its own look?")
+ */
+const GiftButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    height: "38px",
+    padding: "0 18px",
+    borderRadius: "var(--z-radius)",
+    border: "1px solid color-mix(in srgb, var(--z-premium) 40%, transparent)",
+    background: "color-mix(in srgb, var(--z-premium) 12%, transparent)",
+    color: "var(--z-premium-light, var(--z-premium))",
+    "--z-icon-color": "currentColor",
+    fontSize: "14px",
+    fontWeight: 600,
+    cursor: "pointer",
+    transition: "background-color .15s, transform .15s",
+    "&:hover": {
+      background: "color-mix(in srgb, var(--z-premium) 20%, transparent)",
+    },
+    "&:active": { transform: "translateY(1px)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--z-premium-light)",
+      outlineOffset: "2px",
+    },
+  },
+});
+
 const Actions = styled("div", {
   base: {
     display: "flex",
@@ -780,17 +817,64 @@ const PerkIcon = styled("span", {
   },
 });
 
-/** what Plus gives, at the end of the row */
-const PlusValue = styled("span", {
+/**
+ * Free next to Feather, in the settings card's one colour (owner,
+ * 2026-12-06: the section all one colour, no coloured band, no capitals)
+ */
+const Compare = styled("div", {
   base: {
-    display: "inline-flex",
+    display: "flex",
+    flexDirection: "column",
+    borderRadius: "var(--z-shape-card, calc(var(--z-radius, 10px) + 4px))",
+    border: "1px solid var(--z-card-border, var(--z-border-soft))",
+    background: "var(--z-card-bg)",
+    overflow: "hidden",
+  },
+});
+
+const CompareRow = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr) 120px 140px",
     alignItems: "center",
-    fontSize: "14px",
-    fontWeight: 700,
-    textAlign: "end",
-    color: "var(--z-fg-primary)",
-    "--z-icon-color": "var(--z-premium-text)",
-    fontVariantNumeric: "tabular-nums",
+    minHeight: "52px",
+    paddingInline: "16px 8px",
+    "@media (max-width: 600px)": {
+      gridTemplateColumns: "minmax(0, 1fr) 80px 100px",
+    },
+    "&:not(:last-child)": {
+      borderBottom: "1px solid var(--z-card-border, var(--z-border-soft))",
+    },
+    "& > span": {
+      padding: "8px",
+      fontSize: "13px",
+      textAlign: "center",
+      color: "var(--z-fg-muted)",
+      fontVariantNumeric: "tabular-nums",
+    },
+    "& > span[role=rowheader]": {
+      display: "flex",
+      alignItems: "center",
+      gap: "12px",
+      paddingInlineStart: 0,
+      textAlign: "start",
+      fontSize: "14px",
+      fontWeight: 600,
+      color: "var(--z-fg-primary)",
+    },
+    "& > span[data-plus]": {
+      fontSize: "14px",
+      fontWeight: 700,
+      color: "var(--z-fg-primary)",
+      "--z-icon-color": "var(--z-premium-text)",
+    },
+    "&[data-head]": { minHeight: "40px" },
+    "&[data-head] > span": {
+      fontSize: "12px",
+      fontWeight: 600,
+      color: "var(--z-fg-muted)",
+    },
+    "&[data-head] > span[data-plus]": { color: "var(--z-premium-text)" },
   },
 });
 

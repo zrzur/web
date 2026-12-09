@@ -561,16 +561,36 @@ export function headTags(meta) {
   return tags.join("\n    ");
 }
 
+/**
+ * Replaces the first `open`…`close` span (case-insensitive), found by plain
+ * search rather than a regular expression, so the time stays linear whatever
+ * the input holds.
+ */
+function replaceSpan(html, open, close, by, trailingSpace = false) {
+  const lower = html.toLowerCase();
+  const start = lower.indexOf(open);
+  if (start < 0) return html;
+  const closeAt = lower.indexOf(close, start + open.length);
+  if (closeAt < 0) return html;
+  let end = closeAt + close.length;
+  if (trailingSpace) while (end < html.length && /\s/.test(html[end])) end++;
+  return html.slice(0, start) + by + html.slice(end);
+}
+
 /** The app's index.html with this page's head */
 export function injectHead(html, meta) {
-  return html
-    .replace(/<html[^>]*>/i, `<html lang="${meta.lang}" dir="${meta.dir}">`)
-    .replace(
-      /<title>[\s\S]*?<\/title>/i,
-      `<title>${escape(meta.title)}</title>`,
-    )
-    .replace(/<meta name="description"[^>]*>\s*/i, "")
-    .replace(/<\/head>/i, `    ${headTags(meta)}\n  </head>`);
+  let out = html.replace(
+    /<html[^>]*>/i,
+    `<html lang="${meta.lang}" dir="${meta.dir}">`,
+  );
+  out = replaceSpan(
+    out,
+    "<title>",
+    "</title>",
+    `<title>${escape(meta.title)}</title>`,
+  );
+  out = replaceSpan(out, '<meta name="description"', ">", "", true);
+  return out.replace(/<\/head>/i, `    ${headTags(meta)}\n  </head>`);
 }
 
 const ENTRY_SCRIPT =

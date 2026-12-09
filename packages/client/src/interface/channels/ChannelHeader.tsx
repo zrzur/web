@@ -31,6 +31,7 @@ import {
   Spacer,
   UserStatus,
 } from "@revolt/ui";
+import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPicture";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 import { needsCallConfirm } from "@revolt/ui/components/features/voice/dmCall/dmCallView";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
@@ -87,6 +88,14 @@ interface Props {
    * Set sidebar state
    */
   setSidebarState?: Setter<SidebarState>;
+
+  /**
+   * A voice room's chat (VoiceChannel): whether it is open, and the switch
+   */
+  roomChat?: {
+    open: Accessor<boolean>;
+    toggle: () => void;
+  };
 }
 
 /**
@@ -273,6 +282,11 @@ export function ChannelHeader(props: Props) {
             <HeaderIcon>
               {/* Same type glyphs as the channel list: rules / announce / voice / # */}
               <Switch fallback={<Icon name="hash" size={22} />}>
+                {/* a group is no server channel: its own picture, and a
+                    team chat its team's crest or logo */}
+                <Match when={props.channel.type === "Group"}>
+                  <GroupPicture channel={props.channel} size={24} />
+                </Match>
                 <Match
                   when={
                     props.channel.type === "TextChannel" &&
@@ -363,7 +377,7 @@ export function ChannelHeader(props: Props) {
                   },
                 }}
               >
-                <OverflowingText class={channelTopic}>
+                <OverflowingText class={channelTopic} dir="auto">
                   <TextWithEmoji
                     content={props.channel.description?.split("\n").shift()}
                   />
@@ -451,6 +465,26 @@ export function ChannelHeader(props: Props) {
               </Symbol>
             </IconButton>
           </Show>
+        </Show>
+
+        <Show when={props.roomChat}>
+          <IconButton
+            variant="toolbar"
+            size="xs"
+            onPress={() => props.roomChat!.toggle()}
+            aria-label={t`Room chat`}
+            aria-pressed={props.roomChat!.open()}
+            data-room-chat-toggle
+            use:floating={{
+              tooltip: {
+                placement: "bottom",
+                content: t`Room chat`,
+                aria: t`Room chat`,
+              },
+            }}
+          >
+            <Icon name="chat-circle" size={20} />
+          </IconButton>
         </Show>
 
         <Show when={!phone() && dmPerson()}>
@@ -713,7 +747,12 @@ export function ChannelHeader(props: Props) {
         <Show when={searchValue() !== null}>
           <Show
             when={
-              layout() === "desktop" || props.sidebarState!().state === "search"
+              // desktop: the field, except while pins or threads are open
+              // beside the conversation; then only the icon, so the header
+              // keeps its room (owner, 2026-12-08)
+              (layout() === "desktop" &&
+                !["pins", "threads"].includes(props.sidebarState!().state)) ||
+              props.sidebarState!().state === "search"
             }
             fallback={
               <IconButton

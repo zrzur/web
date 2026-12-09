@@ -22,6 +22,8 @@ import { takePendingInvite } from "../invite/inviteLogic";
 import {
   AuthButton,
   FlowActions,
+  FlowHelpRow,
+  FlowLabelLink,
   FlowLinks,
   FlowText,
   FlowTitle,
@@ -209,16 +211,27 @@ export default function FlowLogin() {
                 </FlowActions>
               }
             >
-              <Fields fields={["email", "password"]} />
+              {/* "username": password managers fill the sign-in name here */}
+              <Fields
+                fields={[
+                  { field: "email", autocomplete: "username" },
+                  {
+                    field: "password",
+                    // where it is looked for: beside the field it is about
+                    labelAside: (
+                      <FlowLabelLink href="/login/reset">
+                        <Trans>Forgot password?</Trans>
+                      </FlowLabelLink>
+                    ),
+                  },
+                ]}
+              />
+              <FlowHelpRow role="navigation" aria-label={t`Account help`}>
+                <A href="/login/resend">
+                  <Trans>Resend verification</Trans>
+                </A>
+              </FlowHelpRow>
             </Form>
-            <FlowLinks aria-label={t`Account help`}>
-              <A href="/login/reset">
-                <Trans>Forgot password?</Trans>
-              </A>
-              <A href="/login/resend">
-                <Trans>Resend verification</Trans>
-              </A>
-            </FlowLinks>
             {/* adding an account: the ones already signed in here stay a
                 tap away */}
             <Show when={state.auth.getAccounts().length}>

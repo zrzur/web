@@ -39,7 +39,7 @@ export function BadgeMark(props: {
 
   const art = () => <BadgeGlyph badge={meta()!} size={BADGE_SIZES[size()]} />;
   const tip = () => (
-    <BadgeTip>
+    <BadgeTip data-badge-tip>
       <strong dir="auto">{words().name}</strong>
       <Show when={words().description}>
         <span dir="auto">{words().description}</span>
@@ -103,7 +103,7 @@ export function BadgeTextTip(props: { id: AnyBadgeId }) {
   const text = useBadgeText();
   const words = createMemo(() => text(props.id));
   return (
-    <BadgeTip>
+    <BadgeTip data-badge-tip>
       <strong dir="auto">{words().name}</strong>
       <Show when={words().description}>
         <span dir="auto">{words().description}</span>
