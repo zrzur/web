@@ -46822,3 +46822,7 @@ msgstr "Системные сообщения, ветки и включение 
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
 msgstr "Выключение скрывает строку и сохраняет то, что вы создали: запланированные события, оформление лобби, формы и настройка тикетов остаются сохранёнными. Идущие турниры отменяются."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "There is no application form yet. Make one, and members can apply."
+msgstr "Формы заявки пока нет. Создайте её, и участники смогут подавать заявки."

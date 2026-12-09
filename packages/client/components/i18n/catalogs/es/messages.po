@@ -46822,3 +46822,7 @@ msgstr "Mensajes del sistema, hilos y activación de las funciones del servidor.
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
 msgstr "Desactivar una oculta su fila y conserva lo que creaste: los eventos planeados, el diseño de la sala de espera, los formularios y la configuración de tickets siguen guardados. Los torneos en curso se cancelan."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "There is no application form yet. Make one, and members can apply."
+msgstr "Todavía no hay ningún formulario de solicitud. Crea uno y los miembros podrán solicitar."

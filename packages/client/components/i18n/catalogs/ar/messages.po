@@ -48664,3 +48664,7 @@ msgstr "رسائل النظام، والخيوط، وتشغيل ميزات ال�
 #: components/app/interface/settings/server/EventsLobbySwitches.tsx
 msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
 msgstr "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: الفعاليات المخططة وتصميم الردهة والنماذج وإعداد التذاكر تبقى محفوظة. أما البطولات الجارية فتُلغى."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "There is no application form yet. Make one, and members can apply."
+msgstr "لا يوجد نموذج طلب بعد. أنشئ نموذجًا، وسيتمكن الأعضاء من التقديم."
