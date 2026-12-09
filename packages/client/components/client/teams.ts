@@ -748,6 +748,11 @@ export type TeamPerks = {
   levels: TeamLevelInfo[];
   /** Wings you gave it, when the answer says */
   mine?: number;
+  /**
+   * The level of its home server's Wings, when it has one: a team has the
+   * higher of this and the level of its own Wings
+   */
+  serverLevel?: number;
 };
 
 /** Read the perks answer leniently (names as the server's perks) */
@@ -775,9 +780,17 @@ export function readTeamPerks(answer: unknown): TeamPerks {
           limits: teamLevelLimits(entry.level),
         })),
     mine: num(raw.mine, raw.my_wings),
+    serverLevel: num(raw.server_level) || undefined,
   };
 }
 
+/**
+ * Whether a team's level comes from its home server (the server's level
+ * reaches the team's level)
+ */
+export function levelFromHome(perks?: Pick<TeamPerks, "level" | "serverLevel">) {
+  return !!perks?.level && (perks.serverLevel ?? 0) >= perks.level;
+}
 /** The next level and the Wings it needs (undefined at the top) */
 export function nextTeamLevel(perks: Pick<TeamPerks, "wings" | "levels">) {
   return perks.levels.find((entry) => entry.wings > perks.wings);
