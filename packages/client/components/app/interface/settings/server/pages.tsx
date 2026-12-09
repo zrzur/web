@@ -99,7 +99,7 @@ export function OverviewPage(props: { server: Server }) {
   );
 }
 
-/** Features: the rules channel and system messages, threads, and the switches of events, the lobby and tickets */
+/** Features: the rules channel and system messages, threads, and the switches of the server's features */
 export function FeaturesPage(props: { server: Server }) {
   return (
     <PageSave>
@@ -119,7 +119,7 @@ export function FeaturesPage(props: { server: Server }) {
         <Anchor
           id="events"
           needs={missing(props.server, "ManageServer")}
-          title={<Trans>Events, lobby and tickets</Trans>}
+          title={<Trans>Server features</Trans>}
         >
           <EventsLobbySwitches server={props.server} />
         </Anchor>

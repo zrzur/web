@@ -46801,3 +46801,24 @@ msgstr "报告 <0>{winnerName}</0> 以 {score} 获胜"
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feathers come with Zrzur Plus, which opens soon."
 msgstr "羽毛随 Zrzur Plus 提供，即将开放。"
+
+#: components/app/interface/settings/server/pages.tsx
+#: src/interface/navigation/channels/ServerFeatures.tsx
+msgid "Server features"
+msgstr "服务器功能"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tournaments"
+msgstr "设置锦标赛"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up applications"
+msgstr "设置申请"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching the server's features on."
+msgstr "系统消息、子区，以及开启服务器功能。"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
+msgstr "关闭某项会隐藏其所在行，但会保留你已创建的内容：计划中的活动、大厅设计、表单和工单设置都会保存。进行中的锦标赛会被取消。"

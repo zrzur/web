@@ -13,10 +13,10 @@ import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { SettingsConfiguration } from ".";
 import {
-  applicationsAvailable,
+  applicationsOn,
   serverForms,
 } from "../../../../src/interface/applications/store";
-import { tournamentsAvailable } from "../../../../src/interface/tournaments/serverSettings";
+import { tournamentsOn } from "../../../../src/interface/tournaments/serverSettings";
 import { JoinRequests } from "./server/JoinRequests";
 import { LobbySettings } from "./server/LobbySettings";
 import { ServerCard } from "./server/ServerCard";
@@ -347,8 +347,8 @@ const Config: SettingsConfiguration<Server> = {
               "sliders-horizontal",
               <Trans>Features</Trans>,
               <Trans>
-                System messages, threads, and switching on events, the lobby and
-                tickets.
+                System messages, threads, and switching the server's features
+                on.
               </Trans>,
             ),
             page(
@@ -368,7 +368,7 @@ const Config: SettingsConfiguration<Server> = {
                 Forms members fill in to apply, who reviews them, and the roles
                 given on acceptance.
               </Trans>,
-              !(manage() && applicationsAvailable(client())),
+              !(manage() && applicationsOn(client(), server.id)),
             ),
             page(
               "tournaments",
@@ -377,7 +377,7 @@ const Config: SettingsConfiguration<Server> = {
               <Trans>
                 Switching tournaments on, and what new ones start with.
               </Trans>,
-              !(manage() && tournamentsAvailable(client())),
+              !(manage() && tournamentsOn(client(), server.id)),
             ),
             page(
               "insights",

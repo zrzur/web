@@ -46801,3 +46801,24 @@ msgstr "сообщает: победа <0>{winnerName}</0>, {score}"
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feathers come with Zrzur Plus, which opens soon."
 msgstr "Перья входят в Zrzur Plus, который скоро откроется."
+
+#: components/app/interface/settings/server/pages.tsx
+#: src/interface/navigation/channels/ServerFeatures.tsx
+msgid "Server features"
+msgstr "Функции сервера"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tournaments"
+msgstr "Настроить турниры"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up applications"
+msgstr "Настроить заявки"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching the server's features on."
+msgstr "Системные сообщения, ветки и включение функций сервера."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
+msgstr "Выключение скрывает строку и сохраняет то, что вы создали: запланированные события, оформление лобби, формы и настройка тикетов остаются сохранёнными. Идущие турниры отменяются."

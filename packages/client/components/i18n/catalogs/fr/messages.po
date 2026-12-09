@@ -46801,3 +46801,24 @@ msgstr "indique que <0>{winnerName}</0> a gagné {score}"
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feathers come with Zrzur Plus, which opens soon."
 msgstr "Les Plumes viennent avec Zrzur Plus, qui ouvre bientôt."
+
+#: components/app/interface/settings/server/pages.tsx
+#: src/interface/navigation/channels/ServerFeatures.tsx
+msgid "Server features"
+msgstr "Fonctionnalités du serveur"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tournaments"
+msgstr "Configurer les tournois"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up applications"
+msgstr "Configurer les candidatures"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching the server's features on."
+msgstr "Messages système, fils, et activation des fonctionnalités du serveur."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
+msgstr "En désactiver un masque sa ligne et garde ce que vous avez créé : les événements prévus, le design du hall, les formulaires et la configuration des tickets restent enregistrés. Les tournois en cours sont annulés."

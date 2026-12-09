@@ -48643,3 +48643,24 @@ msgstr "يفيد بفوز <0>{winnerName}</0> بنتيجة {score}"
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feathers come with Zrzur Plus, which opens soon."
 msgstr "يأتي الريش مع زرزور بلس، وسيُتاح قريبًا."
+
+#: components/app/interface/settings/server/pages.tsx
+#: src/interface/navigation/channels/ServerFeatures.tsx
+msgid "Server features"
+msgstr "ميزات السيرفر"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tournaments"
+msgstr "إعداد البطولات"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up applications"
+msgstr "إعداد الطلبات"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching the server's features on."
+msgstr "رسائل النظام، والخيوط، وتشغيل ميزات السيرفر."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
+msgstr "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: الفعاليات المخططة وتصميم الردهة والنماذج وإعداد التذاكر تبقى محفوظة. أما البطولات الجارية فتُلغى."
