@@ -1,0 +1,42 @@
+{
+  "Server features": {
+    "ar": "ميزات السيرفر",
+    "de": "Server-Funktionen",
+    "fr": "Fonctionnalités du serveur",
+    "es": "Funciones del servidor",
+    "ru": "Функции сервера",
+    "zh-Hans": "服务器功能"
+  },
+  "Set up tournaments": {
+    "ar": "إعداد البطولات",
+    "de": "Turniere einrichten",
+    "fr": "Configurer les tournois",
+    "es": "Configurar torneos",
+    "ru": "Настроить турниры",
+    "zh-Hans": "设置锦标赛"
+  },
+  "Set up applications": {
+    "ar": "إعداد الطلبات",
+    "de": "Bewerbungen einrichten",
+    "fr": "Configurer les candidatures",
+    "es": "Configurar solicitudes",
+    "ru": "Настроить заявки",
+    "zh-Hans": "设置申请"
+  },
+  "System messages, threads, and switching the server's features on.": {
+    "ar": "رسائل النظام، والخيوط، وتشغيل ميزات السيرفر.",
+    "de": "Systemnachrichten, Threads und das Einschalten der Server-Funktionen.",
+    "fr": "Messages système, fils, et activation des fonctionnalités du serveur.",
+    "es": "Mensajes del sistema, hilos y activación de las funciones del servidor.",
+    "ru": "Системные сообщения, ветки и включение функций сервера.",
+    "zh-Hans": "系统消息、子区，以及开启服务器功能。"
+  },
+  "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled.": {
+    "ar": "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: الفعاليات المخططة وتصميم الردهة والنماذج وإعداد التذاكر تبقى محفوظة. أما البطولات الجارية فتُلغى.",
+    "de": "Ausschalten blendet die Zeile aus und behält, was du gemacht hast: geplante Events, das Lobby-Design, Formulare und die Ticket-Einrichtung bleiben gespeichert. Laufende Turniere werden abgesagt.",
+    "fr": "En désactiver un masque sa ligne et garde ce que vous avez créé : les événements prévus, le design du hall, les formulaires et la configuration des tickets restent enregistrés. Les tournois en cours sont annulés.",
+    "es": "Desactivar una oculta su fila y conserva lo que creaste: los eventos planeados, el diseño de la sala de espera, los formularios y la configuración de tickets siguen guardados. Los torneos en curso se cancelan.",
+    "ru": "Выключение скрывает строку и сохраняет то, что вы создали: запланированные события, оформление лобби, формы и настройка тикетов остаются сохранёнными. Идущие турниры отменяются.",
+    "zh-Hans": "关闭某项会隐藏其所在行，但会保留你已创建的内容：计划中的活动、大厅设计、表单和工单设置都会保存。进行中的锦标赛会被取消。"
+  }
+}

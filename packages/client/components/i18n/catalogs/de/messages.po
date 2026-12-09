@@ -48482,3 +48482,28 @@ msgstr "meldet: <0>{winnerName}</0> hat {score} gewonnen"
 #: components/modal/modals/SuperchargeTeam.tsx
 msgid "Feathers come with Zrzur Plus, which opens soon."
 msgstr "Federn gibt es mit Zrzur Plus, das bald startet."
+
+#: components/app/interface/settings/server/pages.tsx
+#: src/interface/navigation/channels/ServerFeatures.tsx
+msgid "Server features"
+msgstr "Server-Funktionen"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up tournaments"
+msgstr "Turniere einrichten"
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Set up applications"
+msgstr "Bewerbungen einrichten"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "System messages, threads, and switching the server's features on."
+msgstr "Systemnachrichten, Threads und das Einschalten der Server-Funktionen."
+
+#: components/app/interface/settings/server/EventsLobbySwitches.tsx
+msgid "Turning one off hides its row and keeps what you made: planned events, the lobby design, forms and the ticket setup stay saved. Tournaments still going are cancelled."
+msgstr "Ausschalten blendet die Zeile aus und behält, was du gemacht hast: geplante Events, das Lobby-Design, Formulare und die Ticket-Einrichtung bleiben gespeichert. Laufende Turniere werden abgesagt."
+
+#: src/interface/applications/ApplicationsPage.tsx
+msgid "There is no application form yet. Make one, and members can apply."
+msgstr "Es gibt noch kein Bewerbungsformular. Erstelle eins, dann können sich Mitglieder bewerben."

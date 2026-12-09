@@ -143,6 +143,7 @@ function Review(props: { server: Server; focus?: string }) {
   const client = useClient();
   const navigate = useNavigate();
   const state = useState();
+  const { openModal } = useModals();
   const { layout } = useDevice();
   const labels = useApplicationLabels();
   const phone = () => layout() !== "desktop";
@@ -390,6 +391,34 @@ function Review(props: { server: Server; focus?: string }) {
                   Only this server's reviewers see its applications.
                 </Trans>
               </p>
+            </Off>
+          </Match>
+          {/* no form yet: the server answers the list with a refusal, so
+              say what to do instead of showing it as an error */}
+          <Match when={!formList().forms.length}>
+            <Off data-testid="applications-no-forms">
+              <p>
+                <Trans>
+                  There is no application form yet. Make one, and members can
+                  apply.
+                </Trans>
+              </p>
+              <Show when={props.server.havePermission("ManageServer")}>
+                <Button
+                  size="sm"
+                  variant="filled"
+                  onPress={() =>
+                    openModal({
+                      type: "settings",
+                      config: "server",
+                      initialPage: "applications",
+                      context: props.server,
+                    })
+                  }
+                >
+                  <Trans>Set up applications</Trans>
+                </Button>
+              </Show>
             </Off>
           </Match>
           <Match when={props.focus}>

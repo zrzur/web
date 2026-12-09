@@ -1,5 +1,6 @@
 import { Show, createSignal } from "solid-js";
 
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { Server, ServerLobby } from "@zrzur/sdk/solid";
 
@@ -16,16 +17,37 @@ import {
 import { Icon } from "@revolt/ui/icons/Icon";
 import { styled } from "styled-system/jsx";
 
+import { applicationApi } from "../../../../../src/interface/applications/applicationApi";
+import {
+  OFF as APPLICATIONS_OFF,
+  applicationsAvailable,
+  keepSettings as keepApplications,
+  serverApplications,
+} from "../../../../../src/interface/applications/store";
+import {
+  OFF as TOURNAMENTS_OFF,
+  saveSettings as saveTournaments,
+  serverTournaments,
+  tournamentsAvailable,
+} from "../../../../../src/interface/tournaments/serverSettings";
+import { tournamentApi } from "../../../../../src/interface/tournaments/tournamentApi";
 import { useSettingsNavigation } from "../Settings";
+import { ConfirmDialog } from "./ConfirmDialog";
 import { useSaved } from "./savedNotice";
 import { loadTickets, saveTickets } from "./tickets/api";
 import { keepTickets, serverTickets } from "./tickets/store";
 
+/** Statuses a tournament is still going in (turning off cancels these) */
+const GOING = new Set(["Registration", "CheckIn", "Running"]);
+
 /**
- * Events and the lobby on or off for this server. Both are off in every new
- * server; turning one on saves at once and its row appears at the top of
- * everyone's channel list. The events switch is there only when this Zrzur
- * node has events.
+ * The server's features on or off: events, tournaments, the lobby,
+ * applications and tickets. All are off in every new server; turning one on
+ * saves at once and its row appears in the "Server features" section of
+ * everyone's channel list, and its own settings page in this sidebar
+ * (owner, 2026-12-09). Events, tournaments and applications are there only
+ * when this Zrzur node has them. Turning tournaments off with some still
+ * going asks first, as their own page does: they are cancelled.
  */
 export function EventsLobbySwitches(props: { server: Server }) {
   const { t } = useLingui();
@@ -43,6 +65,14 @@ export function EventsLobbySwitches(props: { server: Server }) {
   const ticketsOn = () =>
     (serverTickets(client(), props.server)?.enabled ??
       props.server.tickets?.enabled) === true;
+
+  const applications = () =>
+    serverApplications(client(), props.server.id) ?? APPLICATIONS_OFF;
+  const applicationsOn = () => applications().enabled === true;
+  const tournaments = () => serverTournaments(client(), props.server.id);
+  const tournamentsOn = () => tournaments()?.enabled === true;
+  /** Tournaments still going while turning them off is being confirmed */
+  const [going, setGoing] = createSignal<number>();
 
   async function run(change: () => Promise<void>) {
     if (!canManage() || pending()) return;
@@ -84,8 +114,41 @@ export function EventsLobbySwitches(props: { server: Server }) {
       );
     });
 
+  // applications are stored whole too: switch them, keep the reviewers
+  const setApplications = (on: boolean) =>
+    run(async () => {
+      const kept = await applicationApi(client()).saveSettings(
+        props.server.id,
+        { ...applications(), enabled: on },
+      );
+      keepApplications(props.server.id, kept);
+    });
+
+  const turnTournaments = (on: boolean) =>
+    run(async () => {
+      await saveTournaments(client(), props.server.id, {
+        ...(tournaments() ?? TOURNAMENTS_OFF),
+        enabled: on,
+      });
+    });
+
+  /** On at once; off at once unless tournaments are still going */
+  async function setTournaments(on: boolean) {
+    if (on) return turnTournaments(true);
+    if (!canManage() || pending()) return;
+    try {
+      const list = await tournamentApi(client()).list(props.server.id);
+      const count = list.filter((one) => GOING.has(one.status)).length;
+      if (count > 0) return void setGoing(count);
+    } catch {
+      // the list could not be read: still ask, the server cancels what runs
+      return void setGoing(0);
+    }
+    return turnTournaments(false);
+  }
+
   const row = (
-    icon: "calendar" | "house" | "ticket",
+    icon: "calendar" | "house" | "ticket" | "trophy" | "file-user",
     title: string,
     description: string,
     on: () => boolean,
@@ -121,6 +184,15 @@ export function EventsLobbySwitches(props: { server: Server }) {
             setEvents,
           )}
         </Show>
+        <Show when={tournamentsAvailable(client())}>
+          {row(
+            "trophy",
+            t`Tournaments`,
+            t`Run brackets and leagues with registration, check-in, results and a champion. A Tournaments row shows for everyone.`,
+            tournamentsOn,
+            setTournaments,
+          )}
+        </Show>
         {row(
           "house",
           t`Lobby`,
@@ -128,6 +200,15 @@ export function EventsLobbySwitches(props: { server: Server }) {
           lobbyOn,
           setLobby,
         )}
+        <Show when={applicationsAvailable(client())}>
+          {row(
+            "file-user",
+            t({ message: "Applications", context: "server applications" }),
+            t`Members fill in your forms to apply, for example to join the staff. Reviewers accept or refuse, and accepting gives roles.`,
+            applicationsOn,
+            setApplications,
+          )}
+        </Show>
         {row(
           "ticket",
           t`Tickets`,
@@ -135,8 +216,30 @@ export function EventsLobbySwitches(props: { server: Server }) {
           ticketsOn,
           setTickets,
         )}
-        <Show when={ticketsOn() || lobbyOn()}>
+        <Show
+          when={ticketsOn() || lobbyOn() || applicationsOn() || tournamentsOn()}
+        >
           <Shortcuts>
+            <Show when={tournamentsOn()}>
+              <Button
+                size="sm"
+                variant="tonal"
+                data-testid="open-tournament-settings"
+                onPress={() => navigate("tournaments")}
+              >
+                <Trans>Set up tournaments</Trans>
+              </Button>
+            </Show>
+            <Show when={applicationsOn()}>
+              <Button
+                size="sm"
+                variant="tonal"
+                data-testid="open-application-settings"
+                onPress={() => navigate("applications")}
+              >
+                <Trans>Set up applications</Trans>
+              </Button>
+            </Show>
             <Show when={ticketsOn()}>
               <Button
                 size="sm"
@@ -162,13 +265,41 @@ export function EventsLobbySwitches(props: { server: Server }) {
       <SettingsNote>
         <Trans>
           Turning one off hides its row and keeps what you made: planned events,
-          the lobby design and the ticket setup stay saved.
+          the lobby design, forms and the ticket setup stay saved. Tournaments
+          still going are cancelled.
         </Trans>
       </SettingsNote>
       <Show when={error()}>
         <div role="alert">
           <TranslatedError error={error()} />
         </div>
+      </Show>
+      <Show when={going() !== undefined}>
+        <ConfirmDialog
+          title={<Trans>Turn off tournaments?</Trans>}
+          confirm={<Trans>Turn off and cancel</Trans>}
+          onClose={() => setGoing(undefined)}
+          onConfirm={async () => {
+            await turnTournaments(false);
+            setGoing(undefined);
+          }}
+        >
+          <Show
+            when={going()}
+            fallback={
+              <Trans>
+                Any tournament still going in this server is cancelled. This
+                can't be undone.
+              </Trans>
+            }
+          >
+            {(count) => (
+              <span>
+                {t`${plural(count(), { one: "# tournament is still going in this server. It is cancelled and its players are told. This can't be undone.", other: "# tournaments are still going in this server. They are cancelled and their players are told. This can't be undone." })}`}
+              </span>
+            )}
+          </Show>
+        </ConfirmDialog>
       </Show>
     </Column>
   );
