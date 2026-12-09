@@ -176,7 +176,7 @@ test("page text is escaped in the list of pages", () => {
   const odd = structuredClone(index);
   odd.text.en.gateway.title = '<script>alert("x")</script>';
   const block = docsBlock({ index: odd, route: docsRoute(odd, "/"), body: "" });
-  assert.doesNotMatch(block, /<script>/);
+  assert.doesNotMatch(block, /<script/i);
 });
 
 test("the sitemap lists every page once, with its three languages", () => {
