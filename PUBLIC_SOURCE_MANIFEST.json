@@ -38926,8 +38926,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/SearchBox.tsx",
-      "sha256": "323249eb50e7c7ab237fe167d736e40908a0dea0974ecedfb0ab16a44472a3da",
-      "bytes": 16905,
+      "sha256": "2e5af69ab12ad2d29ba74c838de9f0a70e1645b551202a5d85b728f49615f9a0",
+      "bytes": 17167,
       "category": "product-source-or-build-manifest"
     },
     {
