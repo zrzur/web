@@ -361,6 +361,103 @@ export function TeamForm(props: { teamId?: string }) {
                 <h2>
                   <Trans>Name and tag</Trans>
                 </h2>
+                {/* what a team needs first: its name and tag, where it
+                    lives, then how it looks (owner, 2026-12-09) */}
+                <FormGrid>
+                  <TextField
+                    label={t`Team name`}
+                    value={draft().name}
+                    maxlength={TEAM_LIMITS.nameMax}
+                    counter
+                    required
+                    error={shown("name") && labels.problem(shown("name")!)}
+                    onInput={(event) => set("name", event.currentTarget.value)}
+                    data-testid="team-field-name"
+                  />
+                  <TextField
+                    label={t`Tag`}
+                    value={draft().tag}
+                    maxlength={TEAM_LIMITS.tagMax}
+                    counter
+                    required
+                    dir="ltr"
+                    placeholder="ZRZ"
+                    error={
+                      draft().tag && shown("tag")
+                        ? labels.problem(shown("tag")!)
+                        : undefined
+                    }
+                    onInput={(event) =>
+                      set("tag", normaliseTag(event.currentTarget.value))
+                    }
+                    data-testid="team-field-tag"
+                  />
+                </FormGrid>
+                <Show when={draft().tag && !problems().tag}>
+                  <Note data-testid="team-tag-preview">
+                    <Trans>After your name:</Trans>{" "}
+                    <bdi>{client().user?.displayName}</bdi>{" "}
+                    <TeamTag
+                      team={{
+                        _id: original()?._id,
+                        tag: normaliseTag(draft().tag),
+                        name: draft().name,
+                        tag_badge: limits().badge
+                          ? draft().tagBadge || undefined
+                          : undefined,
+                        tag_colour:
+                          limits().tag_colour && draft().tagColour
+                            ? draft().tagColour
+                            : undefined,
+                      }}
+                      inert
+                      plain={!original()}
+                    />
+                  </Note>
+                </Show>
+                <FieldGroup>
+                  <span>
+                    <Trans>Home server</Trans>
+                  </span>
+                  <FloatingSelect
+                    aria-label={t`Home server`}
+                    value={draft().server}
+                    onChange={(event) =>
+                      set("server", event.currentTarget.value)
+                    }
+                    data-testid="team-field-server"
+                  >
+                    {/* the select reads its items as elements: no <Show> here */}
+                    <For
+                      each={[
+                        ...(draft().server
+                          ? []
+                          : [{ id: "", name: t`Choose a server` }]),
+                        ...servers(),
+                      ]}
+                    >
+                      {(server) => (
+                        <MenuItem value={server.id}>{server.name}</MenuItem>
+                      )}
+                    </For>
+                  </FloatingSelect>
+                  <small
+                    data-testid="team-server-note"
+                    data-problem={tried() && homeMissing() ? "" : undefined}
+                  >
+                    <Show
+                      when={tried() && homeMissing()}
+                      fallback={
+                        <Trans>
+                          Where the team lives: its members meet, play and enter
+                          that server's tournaments there.
+                        </Trans>
+                      }
+                    >
+                      <Trans>Choose the server your team belongs to.</Trans>
+                    </Show>
+                  </small>
+                </FieldGroup>
                 <CrestMaker data-testid="team-crest-maker">
                   <CrestStage>
                     <Show
@@ -561,101 +658,6 @@ export function TeamForm(props: { teamId?: string }) {
                     </CrestGroup>
                   </CrestPickers>
                 </CrestMaker>
-                <FieldGroup>
-                  <span>
-                    <Trans>Home server</Trans>
-                  </span>
-                  <FloatingSelect
-                    aria-label={t`Home server`}
-                    value={draft().server}
-                    onChange={(event) =>
-                      set("server", event.currentTarget.value)
-                    }
-                    data-testid="team-field-server"
-                  >
-                    {/* the select reads its items as elements: no <Show> here */}
-                    <For
-                      each={[
-                        ...(draft().server
-                          ? []
-                          : [{ id: "", name: t`Choose a server` }]),
-                        ...servers(),
-                      ]}
-                    >
-                      {(server) => (
-                        <MenuItem value={server.id}>{server.name}</MenuItem>
-                      )}
-                    </For>
-                  </FloatingSelect>
-                  <small
-                    data-testid="team-server-note"
-                    data-problem={tried() && homeMissing() ? "" : undefined}
-                  >
-                    <Show
-                      when={tried() && homeMissing()}
-                      fallback={
-                        <Trans>
-                          Where the team lives: its members meet, play and enter
-                          that server's tournaments there.
-                        </Trans>
-                      }
-                    >
-                      <Trans>Choose the server your team belongs to.</Trans>
-                    </Show>
-                  </small>
-                </FieldGroup>
-                <FormGrid>
-                  <TextField
-                    label={t`Team name`}
-                    value={draft().name}
-                    maxlength={TEAM_LIMITS.nameMax}
-                    counter
-                    required
-                    error={shown("name") && labels.problem(shown("name")!)}
-                    onInput={(event) => set("name", event.currentTarget.value)}
-                    data-testid="team-field-name"
-                  />
-                  <TextField
-                    label={t`Tag`}
-                    value={draft().tag}
-                    maxlength={TEAM_LIMITS.tagMax}
-                    counter
-                    required
-                    dir="ltr"
-                    placeholder="ZRZ"
-                    error={
-                      draft().tag && shown("tag")
-                        ? labels.problem(shown("tag")!)
-                        : undefined
-                    }
-                    onInput={(event) =>
-                      set("tag", normaliseTag(event.currentTarget.value))
-                    }
-                    data-testid="team-field-tag"
-                  />
-                </FormGrid>
-                <Show when={draft().tag && !problems().tag}>
-                  <Note data-testid="team-tag-preview">
-                    <Trans>After your name:</Trans>{" "}
-                    <bdi>{client().user?.displayName}</bdi>{" "}
-                    <TeamTag
-                      team={{
-                        _id: original()?._id,
-                        tag: normaliseTag(draft().tag),
-                        name: draft().name,
-                        tag_badge: limits().badge
-                          ? draft().tagBadge || undefined
-                          : undefined,
-                        tag_colour:
-                          limits().tag_colour && draft().tagColour
-                            ? draft().tagColour
-                            : undefined,
-                      }}
-                      inert
-                      plain={!original()}
-                    />
-                  </Note>
-                </Show>
                 <Show when={original()}>
                   <FieldGroup>
                     <span id="team-badge-label">

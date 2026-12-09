@@ -187,6 +187,29 @@ const HomeSidebarWide = (props: Props) => {
             <div style={{ height: "5px" }} />
           </Show>
 
+          {/* your teams one click away: the team you play in, its
+              invitations, or finding one (owner, 2026-12-09: not only
+              through your profile) */}
+          <MenuButton
+            class={touchHitArea}
+            href="/teams"
+            size="normal"
+            icon={<Symbol>groups</Symbol>}
+            attention={
+              Instance.relPath(location.pathname).startsWith("/teams") ||
+              Instance.relPath(location.pathname).startsWith("/team/")
+                ? "selected"
+                : "normal"
+            }
+            data-testid="home-teams"
+          >
+            <ButtonTitle>
+              <Trans>Teams</Trans>
+            </ButtonTitle>
+          </MenuButton>
+
+          <div style={{ height: "5px" }} />
+
           <MenuButton
             class={touchHitArea}
             href="/designs"
