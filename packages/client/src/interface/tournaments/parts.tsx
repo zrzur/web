@@ -771,10 +771,8 @@ const EmptyBox = styled("div", {
     alignItems: "center",
     textAlign: "center",
     gap: "8px",
-    padding: "32px 16px",
-    borderRadius: "var(--z-shape-card, var(--z-box-radius))",
-    border: "var(--z-box-border)",
-    background: "var(--z-box-bg)",
+    // no box around it: the words sit on the page (owner, 2026-12-09)
+    padding: "48px 16px",
     color: "var(--z-fg-secondary)",
     fontSize: "13px",
     lineHeight: "20px",
@@ -783,10 +781,6 @@ const EmptyBox = styled("div", {
       fontSize: "15px",
       fontWeight: 650,
       color: "var(--z-fg-primary)",
-    },
-    "&[data-dashed]": {
-      background: "transparent",
-      border: "1px dashed var(--z-border-strong)",
     },
   },
 });
