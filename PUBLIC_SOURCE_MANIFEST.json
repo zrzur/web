@@ -682,8 +682,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/Message.tsx",
-      "sha256": "c0448b877ccfb62bcc11480a93e2cd0a86b49e537eba14889d6e31bbe64e1e34",
-      "bytes": 22415,
+      "sha256": "dafa05bd9811a8547009e49fa3cd545c2898479959f038113516be39fda5afb0",
+      "bytes": 22832,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -8416,8 +8416,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.tsx",
-      "sha256": "3eb62c815de2e4cb03e64e2b70a7e8c810f69035b3abfd1794d6ca350b3bcb55",
-      "bytes": 12421,
+      "sha256": "396cc97de83133063e9c59b70697fe6c7680ae471451df91bd05f2cb79166f9c",
+      "bytes": 12928,
       "category": "product-source-or-build-manifest"
     },
     {
