@@ -28,8 +28,7 @@ import {
   storeOverview,
 } from "@revolt/client/billing";
 import { Avatar, Dialog, DialogProps } from "@revolt/ui";
-import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
-import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
+import { FeatherIcon, GoldFeather } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
 import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
 
@@ -255,7 +254,7 @@ export function SuperchargeServerModal(
               >
                 <i data-count={entry.level}>
                   <For each={Array.from({ length: entry.level })}>
-                    {() => <DrawnFeather tone="gold" size={38} />}
+                    {() => <GoldFeather size={38} />}
                   </For>
                 </i>
                 <span>
@@ -380,7 +379,7 @@ export function SuperchargeServerModal(
 
         <Show when={mineHere().length}>
           <Mine>
-            <DrawnFeather tone="gold" size={20} />
+            <GoldFeather size={20} />
             <span>
               <Trans>You gave this server ×{mineHere().length}</Trans>
             </span>
@@ -477,7 +476,7 @@ export function SuperchargeServerModal(
                   <LevelHead>
                     <LevelFan aria-hidden="true" data-count={entry.level}>
                       <For each={Array.from({ length: entry.level })}>
-                        {() => <DrawnFeather tone="gold" size={36} />}
+                        {() => <GoldFeather size={36} />}
                       </For>
                     </LevelFan>
                     <LevelName>
@@ -1186,7 +1185,7 @@ function FeatherFlight() {
             onMount(() => requestAnimationFrame(() => fly(element, flight)));
             return (
               <span ref={element}>
-                <DrawnFeather tone="gold" size={flight.size} />
+                <GoldFeather size={flight.size} />
               </span>
             );
           }}
