@@ -365,6 +365,10 @@ export function UserProfileEditor(props: Props) {
       "--z-fg-secondary": "rgb(255 255 255 / 85%)",
       "--z-fg-muted": "rgb(255 255 255 / 70%)",
       "--z-border-subtle": "rgb(255 255 255 / 14%)",
+      // fields on a coloured card: see-through with a white ring, not the
+      // dark input box with the pink ring (owner, 2026-12-09)
+      "--inline-field-bg": "rgb(0 0 0 / 16%)",
+      "--inline-field-ring": "rgb(255 255 255 / 75%)",
     };
   };
   const bannerUrl = previewUrl(() => editGroup.controls.banner.value);
@@ -1088,8 +1092,8 @@ const SaveText = styled("div", {
 
 const PreviewColumn = styled("aside", {
   base: {
-    // the card you edit comes first (Discord's profile editor)
-    order: -1,
+    // the card sits at the end of the row: on the left in Arabic, on the
+    // right in German and English (owner, 2026-12-09)
     flex: "0 1 340px",
     minWidth: "260px",
     position: "sticky",
@@ -1224,10 +1228,11 @@ const fieldBase = {
   border: "none",
   outline: "none",
   borderRadius: "6px",
-  background: "var(--z-bg-input)",
-  boxShadow: "0 0 0 2px var(--z-accent)",
+  background: "var(--inline-field-bg, var(--z-bg-input))",
+  boxShadow: "0 0 0 2px var(--inline-field-ring, var(--z-accent))",
   color: "var(--z-fg-primary)",
   font: "inherit",
+  "&::placeholder": { color: "var(--z-fg-muted)" },
 } as const;
 
 const InlineField = styled("input", {
