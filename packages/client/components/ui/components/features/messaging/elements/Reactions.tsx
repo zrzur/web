@@ -134,8 +134,14 @@ export function Reactions(props: Props) {
               title={t`Add reaction`}
               onClick={(e) => reactPicker!()?.onClickEmoji(e, reactRef)}
             >
-              <Icon name="smiley" size={18} />
-              <Plus aria-hidden="true">+</Plus>
+              <Face>
+                <Icon name="smiley" size={16} />
+              </Face>
+              {/* a drawn plus in the free corner, in the icons' line weight
+                  (the "+" character sat on the face) */}
+              <Plus aria-hidden="true" viewBox="0 0 10 10">
+                <path d="M5 1.5v7M1.5 5h7" />
+              </Plus>
             </AddReaction>
           </AddAnchor>
         </Show>
@@ -414,14 +420,25 @@ const AddReaction = styled("button", {
   },
 });
 
-const Plus = styled("span", {
+const Face = styled("span", {
+  base: {
+    display: "inline-flex",
+    // the face moves a little to the start, the plus takes the free corner
+    marginInlineEnd: "6px",
+  },
+});
+
+const Plus = styled("svg", {
   base: {
     position: "absolute",
-    top: "1px",
+    top: "3px",
     insetInlineEnd: "5px",
-    fontSize: "11px",
-    lineHeight: "11px",
-    fontWeight: 700,
+    width: "9px",
+    height: "9px",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round",
   },
 });
 
