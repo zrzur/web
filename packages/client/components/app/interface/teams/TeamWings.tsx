@@ -1,9 +1,14 @@
 import { For, Show } from "solid-js";
 
-import { Plural, Trans } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import { type Team, type TeamPerks, nextTeamLevel } from "@revolt/client/teams";
+import {
+  type Team,
+  type TeamPerks,
+  levelFromHome,
+  nextTeamLevel,
+} from "@revolt/client/teams";
 import { useModals } from "@revolt/modal";
 import { Button } from "@revolt/ui";
 import { useTeamPerkLines } from "@revolt/ui/components/features/profiles/teamPerkList";
@@ -21,8 +26,12 @@ export function TeamWings(props: {
   perks?: TeamPerks;
   onChanged: () => void;
 }) {
+  const { t } = useLingui();
   const { openModal } = useModals();
   const lines = useTeamPerkLines();
+  // the level comes from the home server (a team follows its home server)
+  const home = () =>
+    levelFromHome(props.perks) ? props.team.home?.name : undefined;
   const level = () => props.perks?.level ?? props.team.level ?? 0;
   const wings = () => props.perks?.wings ?? props.team.wings ?? 0;
   const next = () => (props.perks ? nextTeamLevel(props.perks) : undefined);
@@ -60,6 +69,12 @@ export function TeamWings(props: {
                 <Trans>Level {level()}</Trans>
               </Show>
             </strong>
+            <Show when={home()}>
+              <span data-testid="team-level-home" title={t`Home server`}>
+                <Icon name="house" size={14} />
+                <bdi>{home()}</bdi>
+              </span>
+            </Show>
             <span>
               <Plural value={wings()} one="# Wing" other="# Wings" />
               <Show
