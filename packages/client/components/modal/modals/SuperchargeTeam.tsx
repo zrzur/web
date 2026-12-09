@@ -24,6 +24,7 @@ import {
 } from "@revolt/client/billing";
 import {
   type TeamPerks,
+  levelFromHome,
   nextTeamLevel,
   readTeamPerks,
   teamApi,
@@ -76,6 +77,9 @@ export function SuperchargeTeamModal(
   const levels = () => perks()?.levels ?? [];
   const count = () => perks()?.wings ?? props.team.wings ?? 0;
   const level = () => perks()?.level ?? props.team.level ?? 0;
+  // the level comes from the home server (a team follows its home server)
+  const home = () =>
+    levelFromHome(perks()) ? props.team.home?.name : undefined;
   const next = () => (perks() ? nextTeamLevel(perks()!) : undefined);
   const progress = () => {
     const goal = next()?.wings;
@@ -196,6 +200,12 @@ export function SuperchargeTeamModal(
             <strong data-testid="team-wings-level">
               <Show when={level()} fallback={<Trans>No level yet</Trans>}>
                 <Trans>Team level {level()}</Trans>
+              </Show>
+              <Show when={home()}>
+                {" · "}
+                <span data-testid="team-wings-home" title={t`Home server`}>
+                  <bdi>{home()}</bdi>
+                </span>
               </Show>
             </strong>
             <span>

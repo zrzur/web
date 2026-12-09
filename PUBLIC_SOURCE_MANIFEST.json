@@ -3484,8 +3484,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/TeamWings.tsx",
-      "sha256": "f5cf0e502a8054375a1e2045288b728de204bfb27734bf18d12e089539b06900",
-      "bytes": 6453,
+      "sha256": "4b4167d29284cfd111ebe736ab2fcaf8bd8c1aa519fd66fe10b756e37bf48cec",
+      "bytes": 6914,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4174,8 +4174,8 @@
     },
     {
       "path": "packages/client/components/client/teams.ts",
-      "sha256": "0e3b7384e937ead4cc58a19f964b9ad4552c8eb359fcafe5ed81dffb1a4849a1",
-      "bytes": 32366,
+      "sha256": "5688f73c6fb8b48c47dafb1161a5a184bbebef8ecad5a97396f566488c516042",
+      "bytes": 32843,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6472,8 +6472,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeTeam.tsx",
-      "sha256": "ccfcbd8f6e27ccd1b68dc8c2884db5507d933babbdecafd0f27ce1121e7993b2",
-      "bytes": 11076,
+      "sha256": "3dd27ba7ab5f00b1161fd99886ef383de3d5a0932640a0a8890720378da96858",
+      "bytes": 11473,
       "category": "product-source-or-build-manifest"
     },
     {
