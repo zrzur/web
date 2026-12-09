@@ -41614,8 +41614,8 @@
     },
     {
       "path": "packages/public-pages/src/catalogue.mjs",
-      "sha256": "fa40a8c0dd65644c99eff89d6c1f12608c914bf751669d33b9371064357dc0f3",
-      "bytes": 4715,
+      "sha256": "875fed55a7615599d7183c56a46e8fe4688832e43fa8e5a60fa422d0f7923f0d",
+      "bytes": 1102,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41686,8 +41686,8 @@
     },
     {
       "path": "packages/public-pages/test/og.test.mjs",
-      "sha256": "bda6367a3ca96bf9f665b5955dd0f0d6596a63d1344d21a69fe7de8a2c57f1fc",
-      "bytes": 2810,
+      "sha256": "c71a8e276d2b42c2e09ab84f68458745b813bd3cb76c2511b4a56a1231988c3b",
+      "bytes": 2391,
       "category": "synthetic-test-source-or-fixture"
     },
     {
