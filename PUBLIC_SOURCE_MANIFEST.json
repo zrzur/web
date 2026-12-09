@@ -40978,8 +40978,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/parts.tsx",
-      "sha256": "613a5c036a6d5dc1a574c33b9a87d6eaf745908926793fc9a0da8407420442da",
-      "bytes": 25965,
+      "sha256": "6d3d587dec1cfdc82cd18ebee2d6f05e87949f8bebbe502f804de98be6bc5d1e",
+      "bytes": 25789,
       "category": "product-source-or-build-manifest"
     },
     {
