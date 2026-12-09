@@ -10,7 +10,7 @@ import { styled } from "styled-system/jsx";
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { ServerFolderContextMenu } from "@revolt/app/menus";
 import { useClient } from "@revolt/client";
-import { groupIconURL } from "@revolt/client/teamTags";
+import { groupIconURL, teamOfChat } from "@revolt/client/teamTags";
 import { CONFIGURATION } from "@revolt/common";
 import { brandMarkSrc } from "@revolt/common/lib/brandMark";
 import { KeybindAction, createKeybind } from "@revolt/keybinds";
@@ -19,6 +19,7 @@ import { ResolvedEntry, useState } from "@revolt/state";
 import { Avatar, Column, Symbol, Text, Time, Unreads } from "@revolt/ui";
 import { ReleaseBadge } from "@revolt/ui/components/design/ReleaseBadge";
 import { VoiceStatus } from "@revolt/ui/components/design/VoiceStatus";
+import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
 import { Tooltip } from "@revolt/ui/components/floating";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -316,7 +317,18 @@ export const ServerList = (props: Props) => {
                       </Show>
                     </>
                   }
-                  fallback={conversationName(conversation)}
+                  // a team chat without a logo shows the team's crest
+                  // (or monogram), as in the conversation list, not the
+                  // group's initials
+                  fallbackBackground={!teamOfChat(client(), conversation.id)}
+                  fallback={
+                    <Show
+                      when={teamOfChat(client(), conversation.id)}
+                      fallback={conversationName(conversation)}
+                    >
+                      {(team) => <TeamAvatar team={team()} size={32} />}
+                    </Show>
+                  }
                   interactive
                 />
               </a>
