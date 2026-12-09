@@ -8409,9 +8409,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.dom.test.tsx",
+      "sha256": "875077ab96e00182e53e5164634f02a1aecf6b1f3899aa71fce181a94e105742",
+      "bytes": 5067,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "packages/client/components/ui/components/features/messaging/elements/Reactions.tsx",
-      "sha256": "fb2b3185d61bff05e7f402612974abc94179911d63cb6cfc4d532131268c5394",
-      "bytes": 10742,
+      "sha256": "3eb62c815de2e4cb03e64e2b70a7e8c810f69035b3abfd1794d6ca350b3bcb55",
+      "bytes": 12421,
       "category": "product-source-or-build-manifest"
     },
     {
