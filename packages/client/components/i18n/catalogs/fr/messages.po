@@ -46878,3 +46878,55 @@ msgstr "Une équipe reste avec son serveur."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Seul le propriétaire du serveur peut être capitaine de l’équipe."
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "The camera background could not start, so your camera stays off."
+msgstr "L'arrière-plan de la caméra n'a pas pu démarrer : ta caméra reste donc éteinte."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Dusk"
+msgstr "Crépuscule"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Blur your room or replace it in calls. Done on this device; your own picture stays in this browser."
+msgstr "Floute ta pièce ou remplace-la pendant les appels. Tout se fait sur cet appareil ; ta propre image reste dans ce navigateur."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This browser cannot change your background (it needs WebGL 2). Try another browser or the desktop app."
+msgstr "Ce navigateur ne peut pas changer ton arrière-plan (il faut WebGL 2). Essaie un autre navigateur ou l'application de bureau."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Camera background"
+msgstr "Arrière-plan de la caméra"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Your picture"
+msgstr "Ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Remove your picture"
+msgstr "Retirer ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace your picture"
+msgstr "Remplacer ton image"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace"
+msgstr "Remplacer"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture is too large to keep in this browser. Try a smaller one."
+msgstr "Cette image est trop lourde pour être gardée dans ce navigateur. Essaie une image plus petite."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture could not be read. Try a PNG or JPEG."
+msgstr "Cette image n'a pas pu être lue. Essaie un PNG ou un JPEG."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The background could not start here, so a call would keep your camera off. Turn the background off to send your camera as it is."
+msgstr "L'arrière-plan n'a pas pu démarrer ici : ta caméra resterait donc éteinte pendant les appels. Désactive l'arrière-plan pour envoyer ta caméra telle quelle."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Preparing the background…"
+msgstr "Préparation de l'arrière-plan…"

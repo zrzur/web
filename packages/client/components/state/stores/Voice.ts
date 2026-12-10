@@ -1,6 +1,13 @@
 import { type VoiceInputMode, pttKeyAllowed } from "../../keybinds/shortcuts";
 
 import {
+  CAMERA_BACKGROUND_MODES,
+  type CameraBackgroundImage,
+  type CameraBackgroundMode,
+  DEFAULT_BACKGROUND_IMAGE,
+  isBackgroundImage,
+} from "../../rtc/cameraBackground";
+import {
   DEFAULT_THRESHOLD_DB,
   clampThreshold,
 } from "../../rtc/voiceGateLimits";
@@ -79,6 +86,15 @@ export interface TypeVoice {
   preferredAudioInputDevice?: string;
   preferredAudioOutputDevice?: string;
   preferredVideoDevice?: string;
+
+  /**
+   * Camera background: off, blurred or a picture (rtc/cameraBackground.ts).
+   * On this device only, like the camera itself; the person's own picture
+   * is kept in local storage, not here.
+   */
+  cameraBackground: CameraBackgroundMode;
+  /** The picture, when cameraBackground is "image" */
+  cameraBackgroundImage: CameraBackgroundImage;
 
   echoCancellation: boolean;
   noiseSupression: NoiseSuppresionState;
@@ -171,6 +187,8 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
    */
   default(): TypeVoice {
     return {
+      cameraBackground: "off",
+      cameraBackgroundImage: DEFAULT_BACKGROUND_IMAGE,
       echoCancellation: true,
       noiseSupression: "enhanced",
       autoGainControl: true,
@@ -216,6 +234,17 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
 
     if (typeof input.preferredVideoDevice === "string") {
       data.preferredVideoDevice = input.preferredVideoDevice;
+    }
+
+    if (
+      input.cameraBackground &&
+      CAMERA_BACKGROUND_MODES.includes(input.cameraBackground)
+    ) {
+      data.cameraBackground = input.cameraBackground;
+    }
+
+    if (isBackgroundImage(input.cameraBackgroundImage)) {
+      data.cameraBackgroundImage = input.cameraBackgroundImage;
     }
 
     if (typeof input.echoCancellation === "boolean") {
@@ -469,6 +498,27 @@ export class Voice extends AbstractStore<"voice", TypeVoice> {
    */
   set preferredVideoDevice(value: string | undefined) {
     this.set("preferredVideoDevice", value);
+  }
+
+  /** Set what is done to the camera's background */
+  set cameraBackground(value: CameraBackgroundMode) {
+    if (CAMERA_BACKGROUND_MODES.includes(value))
+      this.set("cameraBackground", value);
+  }
+
+  /** What is done to the camera's background */
+  get cameraBackground(): CameraBackgroundMode {
+    return this.get().cameraBackground ?? "off";
+  }
+
+  /** Set the camera background picture */
+  set cameraBackgroundImage(value: CameraBackgroundImage) {
+    if (isBackgroundImage(value)) this.set("cameraBackgroundImage", value);
+  }
+
+  /** The camera background picture */
+  get cameraBackgroundImage(): CameraBackgroundImage {
+    return this.get().cameraBackgroundImage ?? DEFAULT_BACKGROUND_IMAGE;
   }
 
   /**

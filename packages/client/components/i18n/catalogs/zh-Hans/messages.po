@@ -46878,3 +46878,55 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "The camera background could not start, so your camera stays off."
+msgstr "摄像头背景无法启动，因此你的摄像头保持关闭。"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Dusk"
+msgstr "黄昏"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Blur your room or replace it in calls. Done on this device; your own picture stays in this browser."
+msgstr "在通话中模糊或替换你的房间。处理在本设备上完成；你自己的图片只保存在此浏览器中。"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This browser cannot change your background (it needs WebGL 2). Try another browser or the desktop app."
+msgstr "此浏览器无法更换你的背景（需要 WebGL 2）。请尝试其他浏览器或桌面应用。"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Camera background"
+msgstr "摄像头背景"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Your picture"
+msgstr "你的图片"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Remove your picture"
+msgstr "移除你的图片"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace your picture"
+msgstr "替换你的图片"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace"
+msgstr "替换"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture is too large to keep in this browser. Try a smaller one."
+msgstr "这张图片太大，无法保存在此浏览器中。请换一张更小的图片。"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture could not be read. Try a PNG or JPEG."
+msgstr "无法读取这张图片。请尝试 PNG 或 JPEG。"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The background could not start here, so a call would keep your camera off. Turn the background off to send your camera as it is."
+msgstr "背景无法在此启动，因此通话中你的摄像头会保持关闭。关闭背景即可按原样发送摄像头画面。"
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Preparing the background…"
+msgstr "正在准备背景…"

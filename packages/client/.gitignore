@@ -18,3 +18,7 @@ assets/rnnoise/
 # and DeepFilterNet, from vendor/deepfilter
 scripts/assets_fallback/deepfilter/
 assets/deepfilter/
+# MediaPipe (camera background): the model from vendor/mediapipe, the
+# WebAssembly from node_modules/@mediapipe/tasks-vision
+scripts/assets_fallback/mediapipe/
+assets/mediapipe/

@@ -278,6 +278,7 @@ Generated from the installed dependency tree, development tools included. Full l
 | @livekit/components-core | 0.12.14 | Apache-2.0 |
 | @livekit/mutex | 1.1.1 | Apache-2.0 |
 | @livekit/protocol | 1.50.4 | Apache-2.0 |
+| @livekit/track-processors | 0.9.0 | Apache-2.0 |
 | @marijn/find-cluster-break | 1.0.2 | MIT |
 | @material-design-icons/svg | 0.14.15 | Apache-2.0 |
 | @material-symbols/svg-400 | 0.35.1 | Apache-2.0 |
@@ -285,6 +286,7 @@ Generated from the installed dependency tree, development tools included. Full l
 | @material/web | 2.3.0 | Apache-2.0 |
 | @mdui/jq | 3.0.2 | MIT |
 | @mdui/shared | 1.0.7 | MIT |
+| @mediapipe/tasks-vision | 0.10.14 | Apache-2.0 |
 | @messageformat/date-skeleton | 1.1.0 | MIT |
 | @messageformat/parser | 5.1.1 | MIT |
 | @minht11/solid-virtual-container | 0.2.1 | MIT |
