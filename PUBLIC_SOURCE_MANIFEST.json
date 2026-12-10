@@ -6172,8 +6172,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/ImageViewer.tsx",
-      "sha256": "96cb449078940bb07ad8db396d97dad96d3878c724e0144647d0de08cd1a1515",
-      "bytes": 9415,
+      "sha256": "cf9c3066911d5979a8b457e7dfc0696f56402d4daa090d2bd216a65e23a4823e",
+      "bytes": 9547,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9760,8 +9760,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/FloatingManager.tsx",
-      "sha256": "a964b51331ce521812ce7c3d43f419071d6b41889ff3d5d67e4739fe0c1ac127",
-      "bytes": 17365,
+      "sha256": "feffb8284fa0228dd2c479af0e52f295f744cc9696c92281df660afdef8f6c50",
+      "bytes": 18440,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9781,6 +9781,12 @@
       "sha256": "4211e1b0c0f97a0e00f56f60b86288beb791173d2970957d98bc8c4c9785abe1",
       "bytes": 301,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/ui/components/floating/openingClick.dom.test.ts",
+      "sha256": "0b4fb1ffcafc6dd11c18bd57848e21650acf71813c997df38a341e0584903968",
+      "bytes": 1028,
+      "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/floating/pressTooltip.dom.test.tsx",

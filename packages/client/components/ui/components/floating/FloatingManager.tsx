@@ -262,11 +262,33 @@ function Floating(props: FloatingElement & { mouseX: number; mouseY: number }) {
   }
 
   /**
+   * When the context menu opened. The press that opened it can still end in
+   * a click: on a Mac a Ctrl+click (and some trackpad secondary clicks) fires
+   * `contextmenu` and then `click`, so the menu shut as it appeared (owner,
+   * 2026-12-10: "the menu shows and disappears" on an opened picture).
+   */
+  let menuOpenedAt = -Infinity;
+  createEffect(() => {
+    if (props.show()?.contextMenu) menuOpenedAt = performance.now();
+  });
+
+  /**
    * Always dismiss context menu on click
    */
   function onClick(event: MouseEvent) {
     const currentlyShown = props.show();
     if (!currentlyShown?.contextMenu) return;
+    // only a primary click elsewhere closes it, not the end of the press
+    // that opened it
+    if (event.button !== 0) return;
+    if (
+      isOpeningClick(
+        performance.now() - menuOpenedAt,
+        props.element,
+        event.target as Node | null,
+      )
+    )
+      return;
     if (
       floating()?.querySelector("[data-persistent-context-menu]") &&
       floating()?.contains(event.target as Node)
@@ -538,3 +560,15 @@ const SheetPanel = styled("div", {
     },
   },
 });
+
+/**
+ * Is this click the end of the press that just opened a context menu on
+ * `element` (the same element, within half a second)?
+ */
+export function isOpeningClick(
+  sinceOpened: number,
+  element: Element | undefined,
+  target: Node | null,
+) {
+  return sinceOpened < 500 && !!element && !!target && element.contains(target);
+}
