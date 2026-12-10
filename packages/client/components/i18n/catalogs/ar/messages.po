@@ -48720,3 +48720,23 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "الحركة"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "الحركات متوقفة الآن، فلا شيء يتحرك."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "كل إعدادات الحركات"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "في المظهر: متى تعمل الحركات وكيف يتحرك كل جزء من التطبيق."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "التباين"

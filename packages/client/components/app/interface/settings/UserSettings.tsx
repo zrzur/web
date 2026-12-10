@@ -44,6 +44,7 @@ import pkg from "../../../../../../package.json";
 import { SettingsConfiguration } from ".";
 import { SettingsTabs } from "./SettingsTabs";
 import { AccountCard, BackCard } from "./user/_AccountCard";
+import { AccessibilitySettings } from "./user/Accessibility";
 import { MyAccount } from "./user/Account";
 import { ActivitySettings } from "./user/activity/ActivitySettings";
 import { adminEntryShown } from "./user/adminEntry";
@@ -139,6 +140,8 @@ const Config: SettingsConfiguration<{ server: Server }> = {
         );
       case "appearance":
         return <AppearanceMenu />;
+      case "accessibility":
+        return <AccessibilitySettings />;
       case "advanced":
         return <AdvancedSettings />;
       case "plugins":
@@ -557,6 +560,11 @@ const Config: SettingsConfiguration<{ server: Server }> = {
               id: "appearance",
               icon: <MdPalette {...iconSize(20)} />,
               title: <Trans>Appearance</Trans>,
+            },
+            {
+              id: "accessibility",
+              icon: <Icon name="person-arms-spread" size={20} />,
+              title: <Trans>Accessibility</Trans>,
             },
             {
               id: "language",

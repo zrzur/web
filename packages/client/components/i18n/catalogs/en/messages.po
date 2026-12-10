@@ -48557,3 +48557,23 @@ msgstr "A team stays with its server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Only the server's owner can be the team's captain."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Motion"
+msgstr "Motion"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Animations are off now, so nothing moves."
+msgstr "Animations are off now, so nothing moves."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "All animation settings"
+msgstr "All animation settings"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Under Appearance: when animations play and how each part of the app moves."
+msgstr "Under Appearance: when animations play and how each part of the app moves."
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Contrast"
+msgstr "Contrast"
