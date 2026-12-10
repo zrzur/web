@@ -14,6 +14,7 @@ import {
 } from "solid-js";
 import { Portal } from "solid-js/web";
 import { Motion } from "solid-motionone";
+import { isOpeningClick } from "./openingClick";
 
 import { autoUpdate, flip, offset, shift } from "@floating-ui/dom";
 import { css } from "styled-system/css";
@@ -560,15 +561,3 @@ const SheetPanel = styled("div", {
     },
   },
 });
-
-/**
- * Is this click the end of the press that just opened a context menu on
- * `element` (the same element, within half a second)?
- */
-export function isOpeningClick(
-  sinceOpened: number,
-  element: Element | undefined,
-  target: Node | null,
-) {
-  return sinceOpened < 500 && !!element && !!target && element.contains(target);
-}
