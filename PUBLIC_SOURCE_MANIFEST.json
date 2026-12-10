@@ -9760,8 +9760,8 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/FloatingManager.tsx",
-      "sha256": "feffb8284fa0228dd2c479af0e52f295f744cc9696c92281df660afdef8f6c50",
-      "bytes": 18440,
+      "sha256": "c863210d600f75e2a446b0d91c1b0a6a7dd402c9130e8b21ba0c91c28b7fb2cc",
+      "bytes": 18155,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9784,9 +9784,15 @@
     },
     {
       "path": "packages/client/components/ui/components/floating/openingClick.dom.test.ts",
-      "sha256": "0b4fb1ffcafc6dd11c18bd57848e21650acf71813c997df38a341e0584903968",
-      "bytes": 1028,
+      "sha256": "8fafc8f70a757c1b7702e76c790457fbf36030735d053fa9398f7ecb6fa4fba1",
+      "bytes": 1054,
       "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/ui/components/floating/openingClick.ts",
+      "sha256": "718f06922dab749eb4ee3d58c24b6af215ef757c55b55a8dc98b577e369ccfcb",
+      "bytes": 333,
+      "category": "product-source-or-build-manifest"
     },
     {
       "path": "packages/client/components/ui/components/floating/pressTooltip.dom.test.tsx",
