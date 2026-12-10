@@ -35,7 +35,7 @@ import { useNavigate } from "@revolt/routing";
 import { Button } from "@revolt/ui";
 import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
 import { TeamAvatar } from "@revolt/ui/components/features/profiles/TeamAvatar";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { TeamShortTag } from "@revolt/ui/components/features/profiles/TeamShortTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { WordMenu, Words } from "../discover/Words";
@@ -454,18 +454,7 @@ export function TeamCard(props: {
           url={teamFileUrl(media(), props.team.logo, "icons")}
         />
       }
-      afterName={
-        <Show when={limits().tag && props.team.tag}>
-          <TeamTag
-            team={{
-              ...props.team,
-              tag_colour: limits().tag_colour ? props.team.tag_colour : null,
-              tag_badge: limits().badge ? props.team.tag_badge : null,
-            }}
-            inert
-          />
-        </Show>
-      }
+      afterName={<TeamShortTag tag={props.team.tag} />}
       meta={
         <Show
           when={

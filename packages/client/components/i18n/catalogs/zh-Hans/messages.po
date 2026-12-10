@@ -4213,8 +4213,8 @@ msgid "After you decide you will go to {0}. You can revoke this at any time unde
 msgstr "你做出选择后将前往 {0}。你可以随时在“已连接的应用”中撤销。"
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "After your name:"
-msgstr "在你的名字后："
+#~ msgid "After your name:"
+#~ msgstr "在你的名字后："
 
 #. placeholder {0}: name()
 #: src/interface/tournaments/EntryPanel.tsx
@@ -11255,8 +11255,8 @@ msgid "Default (inherit)"
 msgstr "默认（继承）"
 
 #: components/app/interface/teams/TeamForm.tsx
-msgid "Default colour"
-msgstr "默认颜色"
+#~ msgid "Default colour"
+#~ msgstr "默认颜色"
 
 #: components/app/interface/settings/user/profile/UserProfileEditor.tsx
 msgid "Default font"
@@ -17448,8 +17448,8 @@ msgid "Invites sent"
 msgstr "已发送的邀请"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Invites, applications, and creating a team."
-msgstr "邀请、申请与创建队伍。"
+#~ msgid "Invites, applications, and creating a team."
+#~ msgstr "邀请、申请与创建队伍。"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Invoice"
@@ -17818,8 +17818,8 @@ msgid "Join muted"
 msgstr "静音加入"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "Join or create a team to show its tag."
-msgstr "加入或创建队伍即可显示其标签。"
+#~ msgid "Join or create a team to show its tag."
+#~ msgstr "加入或创建队伍即可显示其标签。"
 
 #: components/app/interface/settings/server/ServerAccess.tsx
 #: components/app/interface/settings/ServerSettings.tsx
@@ -23098,8 +23098,8 @@ msgid "No team matches these filters."
 msgstr "没有符合这些筛选条件的队伍。"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "No team yet"
-msgstr "还没有队伍"
+#~ msgid "No team yet"
+#~ msgstr "还没有队伍"
 
 #: src/interface/admin/labels.ts
 msgid "No test address of the provider"
@@ -32560,12 +32560,12 @@ msgstr "在游戏上显示叠加层"
 
 #. placeholder {0}: props.team.name
 #: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show the tag of {0}"
-msgstr "显示 {0} 的标签"
+#~ msgid "Show the tag of {0}"
+#~ msgstr "显示 {0} 的标签"
 
 #: components/app/interface/teams/TeamTagWear.tsx
-msgid "Show this tag"
-msgstr "显示此标签"
+#~ msgid "Show this tag"
+#~ msgstr "显示此标签"
 
 #: components/app/interface/settings/server/webhooks/ServerWebhooks.tsx
 msgid "Show webhooks made by"
@@ -34870,8 +34870,8 @@ msgstr "团队"
 
 #. placeholder {0}: look()!.name
 #: components/ui/components/features/profiles/TeamTag.tsx
-msgid "Team {0}"
-msgstr "队伍 {0}"
+#~ msgid "Team {0}"
+#~ msgstr "队伍 {0}"
 
 #. placeholder {0}: entry.team
 #: src/interface/tournaments/ProfileTournaments.tsx
@@ -34928,13 +34928,13 @@ msgstr "队伍未满员"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "Team tag"
-msgstr "队伍标签"
+#~ msgid "Team tag"
+#~ msgstr "队伍标签"
 
 #. placeholder {0}: look()!.tag
 #: components/ui/components/features/profiles/TeamTag.tsx
-msgid "Team tag {0}"
-msgstr "队伍标签 {0}"
+#~ msgid "Team tag {0}"
+#~ msgstr "队伍标签 {0}"
 
 #: components/app/interface/teams/MyTeams.tsx
 #: components/app/interface/teams/TeamsRoutes.tsx
@@ -36586,8 +36586,8 @@ msgid "The strongest swear words; mild cursing is fine."
 msgstr "最粗俗的脏话；轻微的粗口不受影响。"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
-msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
-msgstr "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
+#~ msgid "The tag of one of your teams after your name, in chats, member lists and your profile."
+#~ msgstr "在聊天、成员列表和你的资料中，于你的名字后显示你某个队伍的标签。"
 
 #: components/app/interface/teams/TeamTagSetting.tsx
 #~ msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
@@ -36602,8 +36602,8 @@ msgid "The team chat couldn't be changed."
 msgstr "无法更改队伍聊天。"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "The team colour on the tag"
-msgstr "标签使用队伍颜色"
+#~ msgid "The team colour on the tag"
+#~ msgstr "标签使用队伍颜色"
 
 #: components/app/interface/settings/user/badges/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -38200,8 +38200,8 @@ msgid "this tag"
 msgstr "此标签"
 
 #: components/ui/components/features/profiles/TeamTagCard.tsx
-msgid "This team can't be seen."
-msgstr "无法查看此队伍。"
+#~ msgid "This team can't be seen."
+#~ msgstr "无法查看此队伍。"
 
 #. placeholder {0}: team.max
 #: components/i18n/errors.tsx
@@ -42453,8 +42453,8 @@ msgid "with {0} others"
 msgstr "与另外 {0} 人"
 
 #: components/ui/components/features/profiles/teamPerkList.tsx
-msgid "With a badge, after members' names"
-msgstr "带徽章，显示在成员名字后"
+#~ msgid "With a badge, after members' names"
+#~ msgstr "带徽章，显示在成员名字后"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 #~ msgid "With Feather"
@@ -44570,8 +44570,8 @@ msgid "Your system keeps <0>{keys}</0> for itself. Choose other keys."
 msgstr "系统保留了 <0>{keys}</0>。请选择其他按键。"
 
 #: components/app/interface/teams/TeamPage.tsx
-msgid "Your tag"
-msgstr "你的标签"
+#~ msgid "Your tag"
+#~ msgstr "你的标签"
 
 #: components/app/interface/settings/user/Keybinds.tsx
 msgid "Your talk key holds these keys while talking from other apps is on."
@@ -46878,3 +46878,270 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#. placeholder {0}: price("server_tag")
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "{0, plural, one {Costs # Wing} other {Costs # Wings}}"
+msgstr "{0, plural, other {需要 # 个羽毛}}"
+
+#. placeholder {0}: free()
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "{0, plural, one {The server has # Wing free.} other {The server has # Wings free.}}"
+msgstr "{0, plural, other {服务器有 # 个空闲羽毛。}}"
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "A short tag members can wear after their name."
+msgstr "成员可以显示在名字后面的简短标签。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
+msgstr "最多 4 个字符的简短标签，带有徽章和颜色，成员可以在 Zrzur 各处显示在名字后面。"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ant"
+msgstr "蚂蚁"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Bee"
+msgstr "蜜蜂"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Beetle"
+msgstr "甲虫"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Butterfly"
+msgstr "蝴蝶"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cactus"
+msgstr "仙人掌"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cat"
+msgstr "猫"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Clover"
+msgstr "三叶草"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Coin"
+msgstr "硬币"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Dog"
+msgstr "狗"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Fish"
+msgstr "鱼"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Hamster"
+msgstr "仓鼠"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Key"
+msgstr "钥匙"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Laurel"
+msgstr "月桂"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Medal"
+msgstr "奖牌"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Mushroom"
+msgstr "蘑菇"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Parrot"
+msgstr "鹦鹉"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rabbit"
+msgstr "兔子"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ring"
+msgstr "戒指"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rose"
+msgstr "玫瑰"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Snail"
+msgstr "蜗牛"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Sparkles"
+msgstr "闪光"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Spider"
+msgstr "蜘蛛"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Tree"
+msgstr "树"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Tulip"
+msgstr "郁金香"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Critters"
+msgstr "小虫"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Pets"
+msgstr "宠物"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Plants"
+msgstr "植物"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge pack"
+msgid "Flex"
+msgstr "炫彩"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Choose a colour."
+msgstr "请选择一种颜色。"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-access"
+msgid "Closed"
+msgstr "已关闭"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Every change takes the tag off everyone wearing it; they choose it again to show the new look. After a change, the tag can't be changed again for a while."
+msgstr "每次更改都会从所有佩戴者身上移除标签；他们需要重新选择才能显示新样式。更改后，标签在一段时间内无法再次更改。"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Extra perks are bought with Wings apart from the level. When Wings fall, the perks at the top of the list stay on."
+msgstr "额外特权使用羽毛单独购买，与等级无关。羽毛减少时，列表顶部的特权保持开启。"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Inactive: not enough Wings"
+msgstr "未生效：羽毛不足"
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "No server tags yet"
+msgstr "暂无服务器标签"
+
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Perks"
+msgstr "特权"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Remove tag"
+msgstr "移除标签"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/ServerSettings.tsx
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "Server tag"
+msgstr "服务器标签"
+
+#. placeholder {0}: look()!.tag
+#: components/ui/components/features/profiles/ServerTag.tsx
+msgid "Server tag {0}"
+msgstr "服务器标签 {0}"
+
+#. placeholder {0}: tag.server_name
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "Stop wearing the tag of {0}"
+msgstr "不再佩戴 {0} 的标签"
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
+msgstr "在聊天、成员列表和你的个人资料中，显示在你名字后面的服务器标签。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "This badge isn't unlocked."
+msgstr "此徽章尚未解锁。"
+
+#. placeholder {0}: wings.needed
+#. placeholder {1}: wings.free
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "This needs {0} Wings. The server has {1} free."
+msgstr "需要 {0} 个羽毛。服务器有 {1} 个空闲。"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "This server can't be seen."
+msgstr "无法查看此服务器。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "This tag can't be used. Try other characters."
+msgstr "无法使用此标签。请尝试其他字符。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Turn off the server tag? Everyone wearing it loses it, and its badge packs turn off too."
+msgstr "关闭服务器标签？所有佩戴者都会失去它，徽章包也会一并关闭。"
+
+#. placeholder {0}: labels.perk(perk)
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+msgid "Turn on {0} first."
+msgstr "请先开启{0}。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Turned on, but the server's Wings don't pay for it now. Give Wings to bring it back."
+msgstr "已开启，但服务器的羽毛目前不足以支付。赠送羽毛即可恢复。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Unlock"
+msgstr "解锁"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Use 1 to 4 characters."
+msgstr "请使用 1 到 4 个字符。"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Use letters, digits and ! ? & + - _ . # @ $ * ^ ~ = : only."
+msgstr "只能使用字母、数字和 ! ? & + - _ . # @ $ * ^ ~ = :。"
+
+#: components/app/interface/settings/user/profile/ServerTagSetting.tsx
+msgid "When a server you are in turns on its tag, you can wear it here."
+msgstr "当你所在的服务器开启标签后，你可以在这里佩戴。"
+
+#. placeholder {0}: cooldownMinutes(wait)
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "You changed the tag recently. You can change it again in {0} min."
+msgstr "你最近更改过标签。{0} 分钟后可以再次更改。"

@@ -253,6 +253,12 @@ describe("a team's crest and home", () => {
     const options = select.querySelectorAll<HTMLElement>('[role="option"]');
     expect([...options].map((option) => option.dataset.value)).toEqual(["S1"]);
     expect(byTest("team-server-note")!.textContent).toContain("stays with it");
+    // the short tag stays (tournaments); the worn pill, its badge and its
+    // colour went with server tags (proposal 0025)
+    expect(byTest("team-field-tag")).not.toBeNull();
+    expect(byTest("team-tag-preview")).toBeNull();
+    expect(byTest("team-badge-picker")).toBeNull();
+    expect(document.querySelector("[data-team-tag]")).toBeNull();
   });
 
   it("asks for a new home when the old one is gone, and sends it", async () => {

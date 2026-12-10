@@ -10,6 +10,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - New: Discover, Designs and public pages, Creator Studio, lobby, paid features, developer documentation, plugin SDK, server tournaments.
 - Removed: upstream hosts, donation links, Mutant Remix emoji option, upstream artwork.
 - `packages/solid-livekit-components` is kept unmodified as a copy, no longer a submodule.
+- 2026-12-10: server tags (Discord-style Server Tags, bought with Wings as perks, with badge packs) replace the team tag beside names.
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

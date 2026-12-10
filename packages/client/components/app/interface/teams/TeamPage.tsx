@@ -27,12 +27,12 @@ import {
   teamFileUrl,
   teamLimits,
 } from "@revolt/client/teams";
-import { noteTeam, onTeamEvent, setShownTeamOf } from "@revolt/client/teamTags";
+import { noteTeam, onTeamEvent } from "@revolt/client/teamTags";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@revolt/routing";
 import { Avatar, Button, Header, TextField } from "@revolt/ui";
 import { TeamArt } from "@revolt/ui/components/features/profiles/TeamArt";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { TeamShortTag } from "@revolt/ui/components/features/profiles/TeamShortTag";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import { useTeamLabels } from "./labels";
@@ -58,7 +58,6 @@ import {
 } from "./parts";
 import { nameOf, personOf } from "./people";
 import { TeamManage } from "./TeamManage";
-import { TagPreview, WearRow, useTagWear } from "./TeamTagWear";
 import { TeamWings } from "./TeamWings";
 
 export type TeamTab = "overview" | "wings" | "manage";
@@ -172,7 +171,6 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
       : props.tab === "wings" && myRole()
         ? "wings"
         : "overview";
-  const wear = useTagWear();
 
   // the team card's "Apply to join" opens the application at once
   createEffect(
@@ -226,12 +224,6 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
           "banners",
         )
       : undefined;
-  const shownTeam = () =>
-    team() && {
-      ...team()!,
-      tag_colour: limits().tag_colour ? team()!.tag_colour : undefined,
-      tag_badge: limits().badge ? team()!.tag_badge : undefined,
-    };
   const level = () => perks()?.level ?? team()?.level;
 
   const run = async (action: () => Promise<unknown>) => {
@@ -304,9 +296,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                     <h2 dir="auto" data-testid="team-name">
                       {team()!.name}
                     </h2>
-                    <Show when={limits().tag}>
-                      <TeamTag team={shownTeam()} inert />
-                    </Show>
+                    <TeamShortTag tag={team()!.tag} />
                   </NameLine>
                   <Meta>
                     {/* on a phone: who you are and the level on one line,
@@ -477,11 +467,7 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                     testId="team-leave"
                     disabled={busy()}
                     onConfirm={() =>
-                      run(async () => {
-                        await api().remove(props.teamId, me());
-                        if (client().user)
-                          setShownTeamOf(client().user!.id, null);
-                      })
+                      run(() => api().remove(props.teamId, me()))
                     }
                   >
                     <Trans>Leave team</Trans>
@@ -567,31 +553,6 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
                   </button>
                 </Show>
               </Tabs>
-            </Show>
-
-            <Show when={myRole() && tab() === "overview"}>
-              <Box data-testid="team-wear">
-                <BoxHead>
-                  <h2>
-                    <Trans>Your tag</Trans>
-                  </h2>
-                  <TagPreview
-                    team={
-                      wear.worn() === props.teamId ? withPerks() : undefined
-                    }
-                  />
-                </BoxHead>
-                <WearRow
-                  team={withPerks()!}
-                  worn={wear.worn() === props.teamId}
-                  disabled={wear.saving()}
-                  onChange={(on) => void wear.wear(on ? withPerks()! : null)}
-                  onGiveWings={() => navigate(`${base()}/wings`)}
-                />
-                <Show when={wear.error()}>
-                  <TeamProblem error={wear.error()} />
-                </Show>
-              </Box>
             </Show>
 
             <Switch>

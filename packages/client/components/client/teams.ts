@@ -78,10 +78,6 @@ export type TeamLimits = {
   members: number;
   cocaptains: number;
   questions: number;
-  /** The tag beside its members' names */
-  tag: boolean;
-  /** A badge icon in the tag */
-  badge: boolean;
   banner: boolean;
   tag_colour: boolean;
   animated_logo: boolean;
@@ -232,8 +228,6 @@ export type TeamFeature = Exclude<keyof TeamLimits, "logo_size" | "questions">;
  * level (2 Wings). Config may change them.
  */
 export const TEAM_FEATURE_LEVEL: Record<TeamFeature, number> = {
-  tag: 1,
-  badge: 1,
   banner: 1,
   tag_colour: 1,
   animated_logo: 1,
@@ -249,8 +243,6 @@ export function teamLevelLimits(level: number): TeamLimits {
     members: at("members") ? 50 : 10,
     cocaptains: at("cocaptains") ? 5 : 1,
     questions: at("members") ? 3 : 1,
-    tag: at("tag"),
-    badge: at("badge"),
     banner: at("banner"),
     tag_colour: at("tag_colour"),
     animated_logo: at("animated_logo"),
@@ -270,8 +262,6 @@ const LIMIT_KEYS: Record<string, keyof TeamLimits> = {
   team_members: "members",
   team_cocaptains: "cocaptains",
   team_questions: "questions",
-  team_tag: "tag",
-  team_tag_badge: "badge",
   team_banner: "banner",
   team_tag_colour: "tag_colour",
   team_animated_logo: "animated_logo",
@@ -279,7 +269,11 @@ const LIMIT_KEYS: Record<string, keyof TeamLimits> = {
   team_logo_size: "logo_size",
 };
 
-/** The server's limits (`{team_tag: true, …}`) by our names */
+/**
+ * The server's limits (`{team_banner: true, …}`) by our names. `team_tag`
+ * and `team_tag_badge` are no longer read: server tags replaced the team
+ * tag beside names (proposal 0025).
+ */
 export function readTeamLimits(raw: unknown): Partial<TeamLimits> {
   const source = (raw ?? {}) as Record<string, unknown>;
   const read: Partial<Record<keyof TeamLimits, unknown>> = {};
@@ -291,8 +285,6 @@ export function readTeamLimits(raw: unknown): Partial<TeamLimits> {
   // a server that keeps one switch for both looks
   if (read.tag_colour === undefined && typeof read.banner === "boolean")
     read.tag_colour = read.banner;
-  if (read.badge === undefined && typeof read.tag === "boolean")
-    read.badge = read.tag;
   return read as Partial<TeamLimits>;
 }
 
@@ -318,12 +310,10 @@ export function teamLimits(team?: PerksSource): TeamLimits {
       ? teamLevelLimits(level)
       : legacyPlus
         ? TOP_TEAM_LIMITS
-        : // an older answer: tags were free, and the server sends a
-          // banner or a colour only while the team may show them
+        : // an older answer: the server sends a banner or a colour only
+          // while the team may show them
           {
             ...FREE_TEAM_LIMITS,
-            tag: true,
-            badge: true,
             banner: true,
             tag_colour: true,
           };
@@ -1035,14 +1025,6 @@ export function teamApi(client: Client) {
     withdraw: (request: string) =>
       call("delete", `/team-requests/${enc(request)}`).then(
         answered(request, "Withdrawn"),
-      ),
-
-    /** The tag beside your name: a team you are in, or none */
-    setShownTeam: (team: string | null) =>
-      call(
-        "patch",
-        "/users/@me",
-        team ? { shown_team: team } : { remove: ["ShownTeam"] },
       ),
 
     /** A person's teams (their profile's privacy applies) */

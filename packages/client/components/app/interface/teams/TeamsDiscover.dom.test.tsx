@@ -195,9 +195,9 @@ describe("Discover team cards", () => {
       "NO",
     );
     // the tag after the name, and Recruiting on the picture
-    expect(card("T1").querySelector("h3 [data-team-tag]")?.textContent).toBe(
-      "T1",
-    );
+    expect(
+      card("T1").querySelector("h3 [data-team-short-tag]")?.textContent,
+    ).toBe("T1");
     expect(
       card("T1").querySelector('[data-testid="team-card-recruiting"]'),
     ).not.toBeNull();

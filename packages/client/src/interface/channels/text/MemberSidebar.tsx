@@ -37,7 +37,7 @@ import {
 } from "@revolt/ui";
 import { ActivityLine } from "@revolt/ui/components/features/activity/ActivityLine";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { ServerTag } from "@revolt/ui/components/features/profiles/ServerTag";
 import { BadgeMark } from "@revolt/ui/components/features/profiles/badges/BadgeMark";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 
@@ -476,7 +476,7 @@ function Member(props: {
                   colour={user().colour!}
                   userStyle={(props.user ?? props.member?.user)?.style}
                 />
-                <TeamTag userId={(props.user ?? props.member?.user)?.id} />
+                <ServerTag userId={(props.user ?? props.member?.user)?.id} />
                 <Show when={(props.user ?? props.member?.user)?.bot}>
                   <BotLabel
                     official={(props.user ?? props.member?.user)?.officialBot}

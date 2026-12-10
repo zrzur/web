@@ -2,6 +2,11 @@ import { createSignal } from "solid-js";
 
 import type { Client } from "@zrzur/sdk/solid";
 
+import {
+  type ServerPerkState,
+  readPerkState,
+} from "../../../components/client/serverTags";
+
 /**
  * What a server may do at its Wings level (proposal 0007): the effective
  * limits the server sends from `GET /servers/<id>/perks`, so no number is
@@ -14,7 +19,27 @@ export type ServerPerks = {
   level?: number;
   /** Every limit by key: a switch, a number or a list of names */
   limits: Record<string, boolean | number | string[]>;
+  /**
+   * The perks bought with Wings apart from the level (proposal 0025): the
+   * ones turned on in order (`chosen`), the ones the Wings pay for now
+   * (`active`), their prices (`catalog`) and the Wings they use. Missing
+   * from a server that knows no perks.
+   */
+  chosen?: ServerPerkState["chosen"];
+  active?: ServerPerkState["active"];
+  catalog?: ServerPerkState["catalog"];
+  wings?: ServerPerkState["wings"];
 };
+
+/** Keys of the answer that are not limits */
+const NOT_LIMITS = new Set([
+  "level",
+  "chosen",
+  "active",
+  "catalog",
+  "wings",
+  "supercharge",
+]);
 
 /** The level that unlocks everything (proposal 0007) */
 export const TOP_LEVEL = 3;
@@ -32,16 +57,25 @@ export function perksOf(raw: unknown): ServerPerks {
       : value;
   const limits: ServerPerks["limits"] = {};
   for (const [key, item] of Object.entries(source)) {
-    if (key === "level") continue;
+    if (NOT_LIMITS.has(key)) continue;
     if (typeof item === "number" || typeof item === "boolean")
       limits[key] = item;
     else if (Array.isArray(item))
       limits[key] = item.filter((x): x is string => typeof x === "string");
   }
-  return {
+  const perks: ServerPerks = {
     level: typeof value.level === "number" ? value.level : undefined,
     limits,
   };
+  // the perks part, only from a server that sends it
+  if (Array.isArray(value.chosen) || Array.isArray(value.active)) {
+    const state = readPerkState(value);
+    perks.chosen = state.chosen;
+    perks.active = state.active;
+    perks.catalog = state.catalog;
+    perks.wings = state.wings;
+  }
+  return perks;
 }
 
 /**

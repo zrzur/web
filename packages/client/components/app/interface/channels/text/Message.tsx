@@ -17,7 +17,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { threadIsReadOnly } from "@revolt/app/interface/channels/threadAccess";
 import { BotLabel } from "@revolt/ui/components/features/profiles/BotLabel";
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
-import { TeamTag } from "@revolt/ui/components/features/profiles/TeamTag";
+import { ServerTag } from "@revolt/ui/components/features/profiles/ServerTag";
 
 import {
   type TextSystemMessage,
@@ -260,10 +260,10 @@ export function Message(props: Props) {
                   : props.message.author?.style
               }
             />
-            {/* the tag of the team they wear, after the name (as Discord's
+            {/* the server tag they wear, after the name (as Discord's
                 server tags); never on a masquerade or a webhook */}
             <Show when={!props.message.masquerade && !props.message.webhook}>
-              <TeamTag userId={props.message.authorId} spaced />
+              <ServerTag userId={props.message.authorId} spaced />
             </Show>
           </div>
         }
