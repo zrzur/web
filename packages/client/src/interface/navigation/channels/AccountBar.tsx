@@ -1065,6 +1065,16 @@ const identity = cva({
     borderRadius: "var(--z-radius-sm, 6px)",
     textAlign: "start",
 
+    // A decoration is 1.5x the picture, so it reaches a quarter of the
+    // picture below it; the card sits only the dock gap above the window's
+    // edge, and the rest was cut off (owner, 2026-12-10: "the effects
+    // disappear at the bottom"). Lift the picture with its decoration by
+    // what does not fit, no more.
+    "& > .z-deco": {
+      translate:
+        "0 min(0px, calc(var(--z-dock-gap, 8px) - var(--deco-size) * 0.25))",
+    },
+
     _hover: {
       background:
         "color-mix(in srgb, var(--z-fg-primary, #E6E1EE) 6%, transparent)",
