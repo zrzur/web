@@ -191,7 +191,42 @@ describe("TeamTag, the server's team_tag", () => {
         ?.getAttribute("data-team-badge"),
     ).toBe("crown");
     expect(tag()?.style.getPropertyValue("--team-tag")).toBe("#e0195f");
-    expect(raw).not.toHaveBeenCalled();
+  });
+
+  it("follows the team over an older copy on the person", async () => {
+    // the team changed its tag since the copy was written
+    raw.mockResolvedValue(
+      team("FLCN", { tag_badge: "crown", tag_colour: "#1fb5a3" }),
+    );
+    noteUser("U1", {
+      _id: "U1",
+      username: "maher",
+      team_tag: { team: "T1", tag: "صقر", badge: "crown", colour: "#1fb5a3" },
+    });
+    show("U1", "rtl");
+    // the copy fills the first moment
+    expect(tag()?.textContent).toBe("صقر");
+    await settle();
+    expect(tag()?.textContent).toBe("FLCN");
+    expect(raw).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws the team's own logo or crest, not a ready-made badge", async () => {
+    raw.mockResolvedValue(
+      team("OWL", {
+        tag_badge: "falcon",
+        crest: { shape: "shield", symbol: "moon", colour: "violet" },
+      }),
+    );
+    noteUser("U1", {
+      _id: "U1",
+      username: "maher",
+      team_tag: { team: "T1", tag: "OWL", badge: "falcon" },
+    });
+    show("U1");
+    await settle();
+    expect(tag()?.querySelector("[data-team-picture]")).not.toBeNull();
+    expect(tag()?.querySelector("[data-team-badge]")).toBeNull();
   });
 
   it("shows nothing while the team is below the tag's level", () => {
