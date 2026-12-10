@@ -48537,3 +48537,23 @@ msgstr "{0, plural, one {Members give the team Wings. # Wing unlocks every team 
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Only a server's owner can make a team for it, one team per server."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "A team belongs to its server and stays with it."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "This server already has a team."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "A team stays with its server."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Only the server's owner can be the team's captain."

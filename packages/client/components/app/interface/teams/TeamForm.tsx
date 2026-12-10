@@ -193,12 +193,23 @@ export function TeamForm(props: { teamId?: string }) {
   );
   const shown = (key: keyof ReturnType<typeof problems>) =>
     tried() || key !== "name" ? problems()[key] : undefined;
-  /** The servers the person is in: a team's home is one of them */
-  const servers = () =>
-    client()
+  /** A team belongs to its server: once it has a living home, it stays */
+  const locked = () => !!original()?.home;
+  /**
+   * The servers a team can be made for: the ones the person owns (only a
+   * server's owner makes its team, one per server). A team that has its
+   * home shows just that one.
+   */
+  const servers = () => {
+    const home = original()?.home;
+    if (home) return [{ id: home._id, name: home.name }];
+    const me = client().user?.id;
+    return client()
       .servers.toList()
-      .slice()
+      .filter((server) => server.ownerId === me)
+      .map((server) => ({ id: server.id, name: server.name }))
       .sort((a, b) => a.name.localeCompare(b.name));
+  };
   const homeMissing = () => !draft().server;
   const valid = () => Object.keys(problems()).length === 0 && !homeMissing();
   const setCrest = <K extends keyof Crest>(key: K, value: Crest[K]) =>
@@ -570,6 +581,7 @@ export function TeamForm(props: { teamId?: string }) {
                   <FloatingSelect
                     aria-label={t`Home server`}
                     value={draft().server}
+                    disabled={locked()}
                     onChange={(event) =>
                       set("server", event.currentTarget.value)
                     }
@@ -596,10 +608,19 @@ export function TeamForm(props: { teamId?: string }) {
                     <Show
                       when={tried() && homeMissing()}
                       fallback={
-                        <Trans>
-                          Where the team lives: its members meet, play and enter
-                          that server's tournaments there.
-                        </Trans>
+                        <Show
+                          when={locked()}
+                          fallback={
+                            <Trans>
+                              Only a server's owner can make a team for it, one
+                              team per server.
+                            </Trans>
+                          }
+                        >
+                          <Trans>
+                            A team belongs to its server and stays with it.
+                          </Trans>
+                        </Show>
                       }
                     >
                       <Trans>Choose the server your team belongs to.</Trans>

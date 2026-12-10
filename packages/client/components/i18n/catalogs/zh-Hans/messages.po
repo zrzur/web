@@ -46858,3 +46858,23 @@ msgstr "{0, plural, other {成员向队伍赠送羽毛。# 个羽毛即可一次
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, other {需要 # 个羽毛}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "只有服务器所有者才能为其创建队伍，每个服务器一支队伍。"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "队伍属于其服务器，并始终留在该服务器。"
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "此服务器已有队伍。"
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "队伍始终留在其服务器。"
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "只有服务器所有者才能担任队长。"

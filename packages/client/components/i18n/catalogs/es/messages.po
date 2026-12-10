@@ -46858,3 +46858,23 @@ msgstr "{0, plural, one {Los miembros dan Plumas al equipo. # Pluma desbloquea t
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, one {Necesita # Pluma} other {Necesita # Plumas}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Solo el propietario de un servidor puede crear un equipo para él, un equipo por servidor."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Un equipo pertenece a su servidor y se queda con él."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "Este servidor ya tiene un equipo."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Un equipo se queda con su servidor."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Solo el propietario del servidor puede ser el capitán del equipo."

@@ -46858,3 +46858,23 @@ msgstr "{0, plural, one {Участники дарят команде Перья
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, one {Нужно # перо} few {Нужно # пера} many {Нужно # перьев} other {Нужно # пера}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Только владелец сервера может создать для него команду, одна команда на сервер."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Команда принадлежит своему серверу и остаётся с ним."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "У этого сервера уже есть команда."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Команда остаётся со своим сервером."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Капитаном команды может быть только владелец сервера."

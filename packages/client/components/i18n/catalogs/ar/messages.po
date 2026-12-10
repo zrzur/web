@@ -48700,3 +48700,23 @@ msgstr "{0, plural, zero {يهدي الأعضاء الفريقَ ريشًا، ف
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, zero {لا يحتاج ريشًا} one {يحتاج ريشة واحدة} two {يحتاج ريشتين} few {يحتاج # ريشات} many {يحتاج # ريشة} other {يحتاج # ريشة}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "صاحب السيرفر وحده يستطيع إنشاء فريق له، فريق واحد لكل سيرفر."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "الفريق تابع لسيرفره ويبقى معه."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "لهذا السيرفر فريق بالفعل."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "يبقى الفريق مع سيرفره."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."

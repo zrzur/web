@@ -342,6 +342,28 @@ describe("TeamPage", () => {
     expect(byTest("team-applications-empty")).not.toBeNull();
   });
 
+  it("offers the captaincy only to the home server's owner", async () => {
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+      { _id: { team: "T1", user: "CO" }, role: "Member", joined_at: 2 },
+    ];
+    const get = client.servers.get;
+    try {
+      show("manage");
+      await settle();
+      expect(byTest("team-hand-over")).toBeNull();
+      dispose?.();
+      // the server went to CO: they can take the team over
+      client.servers.get = ((id: string) =>
+        id === "HOME" ? { ownerId: "CO" } : undefined) as typeof get;
+      show("manage");
+      await settle();
+      expect(byTest("team-hand-over")).not.toBeNull();
+    } finally {
+      client.servers.get = get;
+    }
+  });
+
   it("keeps the Overview and Manage tabs their height in the scrolling page", async () => {
     routes["get /teams/T1/members"] = () => [
       { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },

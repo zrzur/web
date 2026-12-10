@@ -48539,3 +48539,23 @@ msgstr "{0, plural, one {Mitglieder schenken dem Team Federn. # Feder schaltet a
 #: components/app/interface/teams/TeamTagWear.tsx
 msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
 msgstr "{0, plural, one {Braucht # Feder} other {Braucht # Federn}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Nur der Besitzer eines Servers kann ein Team dafür erstellen, ein Team pro Server."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Ein Team gehört zu seinem Server und bleibt dort."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "Dieser Server hat bereits ein Team."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Ein Team bleibt bei seinem Server."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."

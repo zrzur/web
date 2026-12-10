@@ -791,6 +791,12 @@ export function useError() {
                 return t`Type the team's name to confirm.`;
               case "team_chat":
                 return t`The team chat couldn't be changed.`;
+              case "server_has_team":
+                return t`This server already has a team.`;
+              case "team_server_fixed":
+                return t`A team stays with its server.`;
+              case "captain_is_server_owner":
+                return t`Only the server's owner can be the team's captain.`;
               case "home_required":
                 return t`This team's home server is gone. Pick a new home server first.`;
               default:

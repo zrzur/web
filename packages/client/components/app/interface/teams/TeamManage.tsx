@@ -74,6 +74,14 @@ export function TeamManage(props: {
 }) {
   const { t } = useLingui();
   const client = useClient();
+  /**
+   * The captain of a server's team is its owner: only the home server's
+   * owner can take over (a team whose home is gone has no such rule)
+   */
+  const canLead = (user: string) =>
+    !props.team.home ||
+    (!!props.team.server &&
+      client().servers.get(props.team.server)?.ownerId === user);
   const navigate = useNavigate();
   const labels = useTeamLabels();
   const api = () => teamApi(client());
@@ -203,18 +211,20 @@ export function TeamManage(props: {
                           {labels.role("Member")}
                         </MenuItem>
                       </FloatingSelect>
-                      <ConfirmButton
-                        testId="team-hand-over"
-                        disabled={!!busy()}
-                        confirm={t`Press again: ${nameOf(user())} becomes captain`}
-                        onConfirm={() =>
-                          run(`captain-${member._id.user}`, () =>
-                            api().handOver(props.team._id, member._id.user),
-                          )
-                        }
-                      >
-                        <Trans>Make captain</Trans>
-                      </ConfirmButton>
+                      <Show when={canLead(member._id.user)}>
+                        <ConfirmButton
+                          testId="team-hand-over"
+                          disabled={!!busy()}
+                          confirm={t`Press again: ${nameOf(user())} becomes captain`}
+                          onConfirm={() =>
+                            run(`captain-${member._id.user}`, () =>
+                              api().handOver(props.team._id, member._id.user),
+                            )
+                          }
+                        >
+                          <Trans>Make captain</Trans>
+                        </ConfirmButton>
+                      </Show>
                     </Show>
                     <Show
                       when={!self() && canRemove(props.myRole, member.role)}
