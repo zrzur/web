@@ -48559,3 +48559,99 @@ msgstr "Ein Team bleibt bei seinem Server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "Pin to top"
+msgstr "Oben anheften"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Du kannst bis zu {PINS_MAX} Chats und Kanäle anheften. Löse zuerst einen."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send silently"
+msgstr "Lautlos senden"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send with notifications"
+msgstr "Mit Benachrichtigung senden"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Schedule message"
+msgstr "Nachricht planen"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "Sent silently: no one is notified"
+msgstr "Wird lautlos gesendet: niemand wird benachrichtigt"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "View scheduled messages"
+msgstr "Geplante Nachrichten ansehen"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, one {# geplante Nachricht} other {# geplante Nachrichten}}"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{0, plural, one {# geplante Nachricht konnte nicht gesendet werden} other {# geplante Nachrichten konnten nicht gesendet werden}}"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "Wähle eine Zeit mindestens eine Minute voraus."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time within the next {0} days."
+msgstr "Wähle eine Zeit innerhalb der nächsten {0} Tage."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Write a message first."
+msgstr "Schreib zuerst eine Nachricht."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Message scheduled for {0}."
+msgstr "Nachricht geplant für {0}."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Edit scheduled message"
+msgstr "Geplante Nachricht bearbeiten"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Send at"
+msgstr "Senden um"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Scheduled messages"
+msgstr "Geplante Nachrichten"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Nothing is scheduled here."
+msgstr "Hier ist nichts geplant."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "You can no longer send messages there."
+msgstr "Du kannst dort keine Nachrichten mehr senden."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "This person can't receive your messages right now."
+msgstr "Diese Person kann deine Nachrichten gerade nicht empfangen."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Slow mode was on at that moment."
+msgstr "In dem Moment war der langsame Modus an."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "It could not be sent."
+msgstr "Sie konnte nicht gesendet werden."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Send now"
+msgstr "Jetzt senden"
+
+#: components/i18n/errors.tsx
+msgid "You have reached the limit of {max} scheduled messages. Cancel one or try again later."
+msgstr "Du hast die Grenze von {max} geplanten Nachrichten erreicht. Lösche eine oder versuche es später erneut."
+
+#: src/interface/navigation/channels/ServerSidebar.tsx
+msgid "Pinned"
+msgstr "Angeheftet"

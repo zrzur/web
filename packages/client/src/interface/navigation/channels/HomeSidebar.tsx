@@ -22,6 +22,7 @@ import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialL
 import { isOfficialChannel } from "@revolt/app/interface/support/official";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
+import { useState } from "@revolt/state";
 import {
   Avatar,
   Deferred,
@@ -452,6 +453,15 @@ function Entry(
 
   const { t } = useLingui();
   const client = useClient();
+  const state = useState();
+  /** a small pin after the name of a pinned conversation (stores/Pins.ts) */
+  const pin = () => (
+    <Show when={state.pins.isPinned(local.channel.id)}>
+      <PinMark aria-label={t`Pinned`} role="img" data-pinned="">
+        <Symbol size={14}>push_pin</Symbol>
+      </PinMark>
+    </Show>
+  );
 
   /**
    * Determine user status if present
@@ -544,6 +554,7 @@ function Entry(
           <Match when={local.channel.type === "Group"}>
             <OverflowingText>
               <TextWithEmoji content={local.channel.name!} />
+              {pin()}
             </OverflowingText>
             <span class={typography({ class: "_status" })}>
               <Show when={teamOfChat(client(), local.channel.id)}>
@@ -566,6 +577,7 @@ function Entry(
                 {" "}
                 <OfficialLabel />
               </Show>
+              {pin()}
             </OverflowingText>
             <Show when={status()}>
               <Tooltip
@@ -599,6 +611,18 @@ const List = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "4px",
+  },
+});
+
+/** The pin after a pinned conversation's name: small and quiet */
+const PinMark = styled("span", {
+  base: {
+    display: "inline-flex",
+    verticalAlign: "middle",
+    marginInlineStart: "4px",
+    color: "var(--z-fg-muted)",
+    // the pin leans the same way in both directions of writing
+    transform: "rotate(45deg)",
   },
 });
 

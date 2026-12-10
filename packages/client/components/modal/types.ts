@@ -214,6 +214,23 @@ export type Modals =
       reminder?: { _id: string; due_at: number };
     }
   | {
+      type: "schedule_message";
+      channel: Channel;
+      /** The composer's text (or the scheduled message's when editing) */
+      content: string;
+      replies?: { id: string; mention: boolean }[];
+      /** "Send silently" was on in the composer */
+      silent?: boolean;
+      /** Edit this scheduled message instead of making one */
+      scheduled?: import("@revolt/app/interface/scheduled/scheduledModel").ScheduledMessage;
+      /** Called once the message is scheduled */
+      onScheduled?: () => void;
+    }
+  | {
+      type: "scheduled_messages";
+      channel: Channel;
+    }
+  | {
       type: "poll_voters";
       message: Message;
     }

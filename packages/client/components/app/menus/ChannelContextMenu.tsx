@@ -32,6 +32,7 @@ import {
 } from "./ContextMenu";
 
 import { NotificationContextMenu } from "./shared/NotificationContextMenu";
+import { PinContextMenuButton } from "./shared/PinContextMenuButton";
 
 /**
  * Context menu for channels
@@ -150,6 +151,7 @@ export function ChannelContextMenu(props: { channel: Channel }) {
 
   return (
     <ContextMenu>
+      <PinContextMenuButton channel={props.channel} />
       <Show when={hasNews() || props.channel.havePermission("InviteOthers")}>
         <Show when={hasNews()}>
           <ContextMenuButton icon={MdMarkChatRead} onClick={markAsRead}>

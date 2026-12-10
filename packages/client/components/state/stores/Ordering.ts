@@ -4,6 +4,7 @@ import { State } from "..";
 
 import { AbstractSyncedStore } from ".";
 import { isIgnoredConversation } from "../../client/ignored";
+import { pinnedFirst } from "./Pins";
 import { ServerFolder } from "./ServerFolders";
 
 /**
@@ -292,6 +293,18 @@ export class Ordering extends AbstractSyncedStore<"ordering", TypeOrdering> {
    * @returns List of Channel objects
    */
   orderedConversations(client: Client) {
+    // pinned conversations first, in pin order (stores/Pins.ts)
+    return pinnedFirst(
+      this.#conversations(client),
+      this.state.pins.list(),
+      (channel) => channel.id,
+    );
+  }
+
+  /**
+   * Active conversations, newest first
+   */
+  #conversations(client: Client) {
     return (
       client.channels
         .toList()

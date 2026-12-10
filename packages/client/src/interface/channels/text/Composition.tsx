@@ -73,6 +73,7 @@ import type { ShortcutId } from "@revolt/keybinds/keymap";
 import { isMac } from "@revolt/keybinds/shortcuts";
 import { flySend } from "@revolt/ui/motion/micro";
 import type { AddChoice } from "./ComposerAddPanel";
+import { ScheduledBar, SilentMark } from "./ComposerScheduling";
 import { RulesGate } from "./RulesGate";
 
 // phones only, fetched on the first tap on the "+": kept out of the files
@@ -266,6 +267,31 @@ export function MessageComposition(props: Props) {
   // buttons. They used to follow !canSend(), so a message over the length
   // limit (it cannot be sent) brought all three back while the text was
   // still there, and the text column was squeezed to a few pixels
+  /** Scheduling and "Send silently": text messages where one may write */
+  const canSchedule = () =>
+    props.channel.havePermission("SendMessage") &&
+    !client()?.user?.bot &&
+    props.channel.type !== "SavedMessages";
+
+  /** "Send silently": for the next message only */
+  function toggleSilent() {
+    state.draft.setDraft(props.channel.id, { silent: !draft().silent });
+  }
+
+  /** "Schedule message": the text goes out later */
+  function openSchedule() {
+    const content = draft()?.content ?? "";
+    if (!content.trim()) return;
+    openModal({
+      type: "schedule_message",
+      channel: props.channel,
+      content,
+      replies: draft()?.replies,
+      silent: draft()?.silent,
+      onScheduled: () => setInitialValue([""]),
+    });
+  }
+
   const draftEmpty = createMemo(
     () =>
       !(draft()?.content ?? "").trim().length && !(draft()?.files ?? []).length,
@@ -788,6 +814,7 @@ export function MessageComposition(props: Props) {
       <Show when={props.channel.server?.mustAcceptRules}>
         <RulesGate server={props.channel.server!} />
       </Show>
+      <ScheduledBar channel={props.channel} />
       <LiveRegion role="status" aria-live="polite" data-composer-too-long-live>
         {tooLongSpoken()}
       </LiveRegion>
@@ -851,7 +878,7 @@ export function MessageComposition(props: Props) {
                   // the GIF picker opened from it are placed against it
                   style={{ display: "flex" }}
                   use:floating={
-                    !phone && (canPoll() || compact())
+                    !phone
                       ? {
                           contextMenu: () => {
                             onMount(() => setMenuOpen(true));
@@ -915,6 +942,40 @@ export function MessageComposition(props: Props) {
                                   >
                                     {t`Create poll`}
                                   </ContextMenuButton>
+                                </Show>
+                                {/* the next message: no notifications, or
+                                    sent later (P7-09) */}
+                                <Show when={canSchedule()}>
+                                  <ContextMenuButton
+                                    icon={
+                                      <Symbol size={20}>
+                                        {draft().silent
+                                          ? "notifications"
+                                          : "notifications_off"}
+                                      </Symbol>
+                                    }
+                                    onClick={toggleSilent}
+                                    data-testid="composer-silent"
+                                  >
+                                    {draft().silent
+                                      ? t`Send with notifications`
+                                      : t`Send silently`}
+                                  </ContextMenuButton>
+                                  <Show
+                                    when={
+                                      !draftEmpty() && !draft().files?.length
+                                    }
+                                  >
+                                    <ContextMenuButton
+                                      icon={
+                                        <Symbol size={20}>schedule_send</Symbol>
+                                      }
+                                      onClick={openSchedule}
+                                      data-testid="composer-schedule"
+                                    >
+                                      {t`Schedule message`}
+                                    </ContextMenuButton>
+                                  </Show>
                                 </Show>
                               </ContextMenu>
                             );
@@ -1002,6 +1063,7 @@ export function MessageComposition(props: Props) {
                 </MessageBox.FloatingAction>
               </Show>
               <MessageBox.ActionContainer>
+                <SilentMark channel={props.channel} />
                 <CompositionMediaPicker
                   onMessage={sendMessage}
                   onTextReplacement={(text) => setNodeReplacement([text])}

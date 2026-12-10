@@ -54,6 +54,7 @@ describe("synced settings when switching accounts", () => {
       "lobby-steps",
       "notifications",
       "ordering",
+      "pins",
       "release-notes",
       "server-folders",
     ]) {

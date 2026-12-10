@@ -14,7 +14,7 @@ import {
   onCleanup,
 } from "solid-js";
 
-import { useLingui } from "@lingui/solid/macro";
+import { Trans, useLingui } from "@lingui/solid/macro";
 import {
   type API,
   type Channel,
@@ -535,6 +535,11 @@ export const ServerSidebar = (props: Props) => {
           {/* no Rules row here: the rules channel is already in the list below
               (owner, 2026-11-17: nothing shown twice) */}
           <ServerStats server={props.server} />
+          <PinnedChannels
+            server={props.server}
+            channelId={props.channelId}
+            menuGenerator={props.menuGenerator}
+          />
           <Show
             when={categories().find((category) => category.id === "default")}
           >
@@ -935,6 +940,70 @@ function Category(
     </CategorySection>
   );
 }
+
+/**
+ * The channels of this server the person pinned (stores/Pins.ts), in pin
+ * order, above the categories. They stay in their own category too; this is
+ * a shortcut, not a move, so nothing about the server's order changes.
+ */
+function PinnedChannels(
+  props: {
+    server: Server;
+    channelId: string | undefined;
+  } & Pick<Props, "menuGenerator">,
+) {
+  const state = useState();
+  const channels = createMemo(() => {
+    const own = new Map(
+      props.server.channels.map((channel) => [channel.id, channel]),
+    );
+    return state.pins
+      .list()
+      .map((id) => own.get(id))
+      .filter(
+        (channel): channel is Channel =>
+          !!channel && channel.havePermission("ViewChannel"),
+      );
+  });
+
+  return (
+    <Show when={channels().length}>
+      <CategorySection data-pinned-channels="">
+        <SectionHeader>
+          <PinnedTitle>
+            <Trans>Pinned</Trans>
+          </PinnedTitle>
+        </SectionHeader>
+        <For each={channels()}>
+          {(channel) => (
+            <Entry
+              channel={channel}
+              active={channel.id === props.channelId}
+              menuGenerator={props.menuGenerator}
+            />
+          )}
+        </For>
+      </CategorySection>
+    </Show>
+  );
+}
+
+/** The title over pinned channels: a category's look, without its tools */
+const PinnedTitle = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    height: "24px",
+    paddingBlock: "0 4px",
+    paddingInlineStart: "16px",
+    paddingInlineEnd: "8px",
+    userSelect: "none",
+    color: "var(--z-fg-muted, var(--md-sys-color-outline))",
+    ...typography.raw({ class: "label", size: "small" }),
+    fontSize: "12px",
+    fontWeight: 600,
+  },
+});
 
 const CategorySection = styled("div", {
   base: {

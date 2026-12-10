@@ -46878,3 +46878,99 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "Pin to top"
+msgstr "置顶"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "最多可置顶 {PINS_MAX} 个聊天和频道。请先取消置顶一个。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send silently"
+msgstr "静默发送"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send with notifications"
+msgstr "发送并通知"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Schedule message"
+msgstr "定时发送"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "Sent silently: no one is notified"
+msgstr "静默发送：不会通知任何人"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "View scheduled messages"
+msgstr "查看定时消息"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, other {# 条定时消息}}"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{0, plural, other {# 条定时消息未能发送}}"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "请选择至少一分钟之后的时间。"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time within the next {0} days."
+msgstr "请选择未来 {0} 天内的时间。"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Write a message first."
+msgstr "请先写一条消息。"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Message scheduled for {0}."
+msgstr "消息已定时于 {0} 发送。"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Edit scheduled message"
+msgstr "编辑定时消息"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Send at"
+msgstr "发送时间"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Scheduled messages"
+msgstr "定时消息"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Nothing is scheduled here."
+msgstr "这里没有定时消息。"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "You can no longer send messages there."
+msgstr "你已无法在那里发送消息。"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "This person can't receive your messages right now."
+msgstr "此人目前无法接收你的消息。"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Slow mode was on at that moment."
+msgstr "当时开启了慢速模式。"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "It could not be sent."
+msgstr "无法发送。"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Send now"
+msgstr "立即发送"
+
+#: components/i18n/errors.tsx
+msgid "You have reached the limit of {max} scheduled messages. Cancel one or try again later."
+msgstr "定时消息已达上限 {max} 条。请取消一条或稍后再试。"
+
+#: src/interface/navigation/channels/ServerSidebar.tsx
+msgid "Pinned"
+msgstr "已置顶"
