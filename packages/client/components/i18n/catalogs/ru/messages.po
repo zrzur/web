@@ -46878,3 +46878,11 @@ msgstr "Команда остаётся со своим сервером."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Капитаном команды может быть только владелец сервера."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Это видите только вы. Заметка хранится в вашем аккаунте, на всех ваших устройствах."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "Не удалось сохранить заметку. Попробуйте ещё раз чуть позже."

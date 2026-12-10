@@ -48720,3 +48720,11 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "لا يراها أحد غيرك، وتُحفظ مع حسابك على كل أجهزتك."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "تعذّر حفظ الملاحظة. حاول مرة أخرى بعد قليل."

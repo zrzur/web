@@ -48557,3 +48557,11 @@ msgstr "A team stays with its server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Only the server's owner can be the team's captain."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Only you can see this. It is kept with your account, on all your devices."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "The note could not be saved. Try again in a moment."
