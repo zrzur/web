@@ -213,6 +213,7 @@ describe("a team's crest and home", () => {
     routes["get /teams/T1"] = () => ({
       ...TEAM,
       server: "S1",
+      home: { _id: "S1", name: "Home" },
       logo: { _id: "L1", tag: "icons" },
     });
     routes["patch /teams/T1"] = (body) => ({ ...TEAM, ...(body as object) });
@@ -236,5 +237,19 @@ describe("a team's crest and home", () => {
       remove: ["Logo"],
     });
     expect((patch?.[2] as { server?: string }).server).toBeUndefined();
+  });
+
+  it("asks for a new home when the old one is gone, and sends it", async () => {
+    // the server was deleted: the team keeps no `server` and no `home`
+    routes["get /teams/T1"] = () => ({ ...TEAM, server: undefined });
+    routes["patch /teams/T1"] = (body) => ({ ...TEAM, ...(body as object) });
+    show("T1");
+    await settle();
+    byTest("team-submit")!.click();
+    await settle();
+    expect(
+      raw.mock.calls.find(([method]) => method === "patch"),
+    ).toBeUndefined();
+    expect(byTest("team-server-note")!.hasAttribute("data-problem")).toBe(true);
   });
 });

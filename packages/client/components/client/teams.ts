@@ -207,32 +207,39 @@ export const TEAM_LIMITS = {
 export type TeamLevel = { level: number; wings: number };
 
 /**
- * The team levels (proposal 0008: the server thresholds, level 1 = 2
- * Wings, 2 = 7, 3 = 14); the server's `levels` win
+ * The team levels: one level, 2 Wings, with every team feature (owner,
+ * 2026-12-10: a team costs 2 Wings in total, not 2 / 7 / 14). The server's
+ * `levels` win.
  */
-export const TEAM_LEVELS: TeamLevel[] = [
-  { level: 1, wings: 2 },
-  { level: 2, wings: 7 },
-  { level: 3, wings: 14 },
-];
+export const TEAM_LEVELS: TeamLevel[] = [{ level: 1, wings: 2 }];
+
+/** The Wings that unlock a team level (by default 2 for every feature) */
+export function teamLevelWings(
+  level: number,
+  levels: TeamLevel[] = TEAM_LEVELS,
+): number {
+  return (
+    levels.find((entry) => entry.level === level)?.wings ??
+    TEAM_LEVELS[TEAM_LEVELS.length - 1].wings
+  );
+}
 
 /** What a level unlocks, by name */
 export type TeamFeature = Exclude<keyof TeamLimits, "logo_size" | "questions">;
 
 /**
- * The level that unlocks each look by default (proposal 0008): the tag and
- * its badge at 1; banner, tag colour, animated logo and the larger roster
- * at 2; the "Recruiting now" highlight at 3. Config may change them.
+ * The level that unlocks each look by default: all of them at the one team
+ * level (2 Wings). Config may change them.
  */
 export const TEAM_FEATURE_LEVEL: Record<TeamFeature, number> = {
   tag: 1,
   badge: 1,
-  banner: 2,
-  tag_colour: 2,
-  animated_logo: 2,
-  members: 2,
-  cocaptains: 2,
-  featured: 3,
+  banner: 1,
+  tag_colour: 1,
+  animated_logo: 1,
+  members: 1,
+  cocaptains: 1,
+  featured: 1,
 };
 
 /** The limits at a level, by the defaults */
@@ -253,8 +260,10 @@ export function teamLevelLimits(level: number): TeamLimits {
 
 /** A team with no Wings */
 export const FREE_TEAM_LIMITS: TeamLimits = teamLevelLimits(0);
-/** A team at the top level */
-export const TOP_TEAM_LIMITS: TeamLimits = teamLevelLimits(3);
+/** A team at the top level (every feature) */
+export const TOP_TEAM_LIMITS: TeamLimits = teamLevelLimits(
+  TEAM_LEVELS[TEAM_LEVELS.length - 1].level,
+);
 
 /** The keys of the server's limits, as `TeamLimits` names them */
 const LIMIT_KEYS: Record<string, keyof TeamLimits> = {
@@ -788,7 +797,9 @@ export function readTeamPerks(answer: unknown): TeamPerks {
  * Whether a team's level comes from its home server (the server's level
  * reaches the team's level)
  */
-export function levelFromHome(perks?: Pick<TeamPerks, "level" | "serverLevel">) {
+export function levelFromHome(
+  perks?: Pick<TeamPerks, "level" | "serverLevel">,
+) {
   return !!perks?.level && (perks.serverLevel ?? 0) >= perks.level;
 }
 /** The next level and the Wings it needs (undefined at the top) */

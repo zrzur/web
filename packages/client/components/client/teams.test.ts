@@ -22,6 +22,7 @@ import {
   teamBadgeOf,
   teamColour,
   teamDraftProblems,
+  teamLevelWings,
   teamLimits,
   teamLook,
   teamMonogram,
@@ -32,26 +33,25 @@ import {
 describe("team limits", () => {
   it("follow the team's Wings level", () => {
     expect(teamLimits({ level: 0 })).toEqual(FREE_TEAM_LIMITS);
+    expect(teamLimits({ level: 1 })).toEqual(TOP_TEAM_LIMITS);
+    // a level from before (2 or 3) is the same: everything
     expect(teamLimits({ level: 3 })).toEqual(TOP_TEAM_LIMITS);
     expect(FREE_TEAM_LIMITS.members).toBe(10);
     expect(TOP_TEAM_LIMITS.members).toBe(50);
-    // the tag and its badge at 1; banner, colour, animated logo at 2
+    // 2 Wings unlock every team feature at once (owner, 2026-12-10)
     const one = teamLimits({ level: 1 });
-    expect([one.tag, one.badge, one.banner, one.tag_colour]).toEqual([
-      true,
-      true,
-      false,
-      false,
-    ]);
-    const two = teamLimits({ level: 2 });
     expect([
-      two.banner,
-      two.tag_colour,
-      two.animated_logo,
-      two.featured,
-    ]).toEqual([true, true, true, false]);
-    expect(teamLimits({ level: 3 }).featured).toBe(true);
-    expect(TEAM_LEVELS.map((entry) => entry.wings)).toEqual([2, 7, 14]);
+      one.tag,
+      one.badge,
+      one.banner,
+      one.tag_colour,
+      one.animated_logo,
+      one.featured,
+    ]).toEqual([true, true, true, true, true, true]);
+    expect([one.members, one.cocaptains, one.questions]).toEqual([50, 5, 3]);
+    expect(TEAM_LEVELS.map((entry) => entry.wings)).toEqual([2]);
+    expect(teamLevelWings(1)).toBe(2);
+    expect(teamLevelWings(3)).toBe(2);
   });
 
   it("read the server's perks, flat or under limits", () => {
@@ -67,8 +67,8 @@ describe("team limits", () => {
 
   it("name the level that unlocks a look", () => {
     expect(unlockLevel("tag")).toBe(1);
-    expect(unlockLevel("banner")).toBe(2);
-    expect(unlockLevel("featured")).toBe(3);
+    expect(unlockLevel("banner")).toBe(1);
+    expect(unlockLevel("featured")).toBe(1);
     expect(
       unlockLevel("banner", [
         { level: 1, limits: { banner: true } },
@@ -246,8 +246,12 @@ describe("team Wings (GET /teams/<t>/perks)", () => {
   it("falls back to the default levels", () => {
     const perks = readTeamPerks({ supercharge: { count: 14, level: 3 } });
     expect(perks.wings).toBe(14);
-    expect(perks.levels.map((entry) => entry.wings)).toEqual([2, 7, 14]);
+    expect(perks.levels.map((entry) => entry.wings)).toEqual([2]);
     expect(nextTeamLevel(perks)).toBeUndefined();
+    const one = readTeamPerks({ level: 0, wings: 1 });
+    expect(nextTeamLevel(one)).toEqual(
+      expect.objectContaining({ level: 1, wings: 2 }),
+    );
   });
 });
 

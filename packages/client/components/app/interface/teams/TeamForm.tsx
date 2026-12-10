@@ -121,7 +121,9 @@ function draftOf(team: Team): Draft {
     logo: teamFileId(team.logo),
     banner: teamFileId(team.banner),
     crest: team.crest ?? { ...EMPTY.crest },
-    server: team.server ?? "",
+    // a home that is gone (the team has `server` but no `home`) is no home:
+    // the captain picks a new one
+    server: team.home ? (team.server ?? "") : "",
     tagColour: team.tag_colour ?? "",
     tagBadge: team.tag_badge ?? "",
     open: team.recruiting.open,

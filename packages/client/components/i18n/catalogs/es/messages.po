@@ -46826,3 +46826,35 @@ msgstr "Desactivar una oculta su fila y conserva lo que creaste: los eventos pla
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Todavía no hay ningún formulario de solicitud. Crea uno y los miembros podrán solicitar."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "Da {wings} Plumas al equipo para desbloquear todas sus funciones."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "El servidor principal de este equipo ya no existe. Elige primero un nuevo servidor principal."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "Elegir servidor principal"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "Este equipo ya no tiene servidor principal. Elige uno nuevo para poder seguir editándolo."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "Este equipo ya no tiene servidor principal. El capitán elegirá uno nuevo."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, one {Los miembros dan Plumas al equipo. # Pluma desbloquea todas las funciones de una vez: la etiqueta con su insignia, el color, el banner, un logo animado, 50 miembros y un lugar en «Reclutando ahora».} other {Los miembros dan Plumas al equipo. # Plumas desbloquean todas las funciones de una vez: la etiqueta con su insignia, el color, el banner, un logo animado, 50 miembros y un lugar en «Reclutando ahora».}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, one {Necesita # Pluma} other {Necesita # Plumas}}"

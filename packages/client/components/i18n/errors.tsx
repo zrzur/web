@@ -2,7 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
 import { API } from "@zrzur/sdk/solid";
 import { createMemo, Match, Show, Switch } from "solid-js";
-import { sizeText } from "../client/teams";
+import { sizeText, teamLevelWings } from "../client/teams";
 
 const RE_BREAK = /\s*\n\s*/g;
 
@@ -721,7 +721,15 @@ export function useError() {
             return t`This needs the captain's Feather.`;
           // a server's or a team's Wings level (proposal 0007, 0008)
           case "LevelRequired": {
-            const level = (err as unknown as { level?: number }).level;
+            const { level, feature } = err as unknown as {
+              level?: number;
+              feature?: string;
+            };
+            // a team: 2 Wings unlock every team feature at once
+            if (feature?.startsWith("team")) {
+              const wings = teamLevelWings(level ?? 1);
+              return t`Give the team ${wings} Wings to unlock every team feature.`;
+            }
             return typeof level === "number"
               ? t`This needs Wings level ${level}.`
               : t`This needs a higher Wings level.`;
@@ -783,6 +791,8 @@ export function useError() {
                 return t`Type the team's name to confirm.`;
               case "team_chat":
                 return t`The team chat couldn't be changed.`;
+              case "home_required":
+                return t`This team's home server is gone. Pick a new home server first.`;
               default:
                 return t`This can't be done right now.`;
             }

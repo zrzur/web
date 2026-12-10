@@ -203,11 +203,11 @@ describe("Discover team cards", () => {
     ).not.toBeNull();
   });
 
-  it("shows the banner and logo it has, and its own tone below the colour's level", async () => {
+  it("shows the logo it has, and its own tone before its 2 Wings", async () => {
     routes["get /discover/teams"] = () => ({
       teams: [
         team("T2", {
-          level: 1,
+          level: 0,
           tag_colour: "#1f6fd1",
           logo: { _id: "L1", tag: "icons" },
           banner: { _id: "B1", tag: "banners" },
@@ -217,7 +217,7 @@ describe("Discover team cards", () => {
     routes["get /users/@me/team-requests"] = () => ({ requests: [] });
     mount();
     await settle();
-    // level 1: no banner yet, and the colour is the team's tone
+    // no level yet: no banner, and the colour is the team's tone
     const art = card("T2").querySelector<HTMLElement>("[data-team-art]")!;
     expect(art.getAttribute("data-team-art")).toBe("drawn");
     expect(art.style.getPropertyValue("--team-colour")).not.toBe("#1f6fd1");

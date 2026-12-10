@@ -36,6 +36,7 @@ const client = {
     toList: () => Object.values(people),
   },
   servers: {
+    get: () => undefined,
     toList: () => [{ id: "S1", queryMembersExperimental: queryMembers }],
   },
 };
@@ -90,6 +91,14 @@ vi.mock("@revolt/ui", () => ({
   FloatingSelect: (props: { children?: JSX.Element }) => (
     <div role="listbox">{props.children}</div>
   ),
+  // the overview's "Show this tag" row
+  SettingsRow: (props: { children?: JSX.Element; action?: JSX.Element }) => (
+    <div>
+      {props.children}
+      {props.action}
+    </div>
+  ),
+  Toggle: () => <span />,
   MenuItem: (props: { children?: JSX.Element; value: string }) => (
     <div role="option" data-value={props.value}>
       {props.children}
@@ -121,6 +130,8 @@ const TEAM = {
   region: "Levant",
   languages: ["ar", "en"],
   captain: "CAP",
+  server: "HOME",
+  home: { _id: "HOME", name: "Falcons HQ" },
   recruiting: {
     open: true,
     games: ["EA SPORTS FC"],
@@ -211,6 +222,46 @@ describe("TeamPage", () => {
     expect(byTest("team-member-count")?.textContent).toBe("2 of 10 members");
   });
 
+  it("asks the captain for a new home when the home server is gone", async () => {
+    routes["get /teams/T1/members"] = () => [
+      { _id: { team: "T1", user: "ME" }, role: "Captain", joined_at: 1 },
+    ];
+    show();
+    await settle();
+    expect(byTest("team-no-home")).toBeNull();
+    expect(byTest("team-home")?.textContent).toContain("Falcons HQ");
+    dispose?.();
+    document.body.replaceChildren(document.createElement("div"));
+
+    // the server was deleted: `server` is gone and so is `home`
+    routes["get /teams/T1"] = () => ({
+      ...TEAM,
+      server: undefined,
+      home: undefined,
+    });
+    show();
+    await settle();
+    expect(byTest("team-no-home")?.textContent).toContain(
+      "no home server any more",
+    );
+    byTest("team-pick-home")!.click();
+    expect(navigate).toHaveBeenCalledWith("/team/T1/edit");
+  });
+
+  it("tells a member the captain picks the new home", async () => {
+    routes["get /teams/T1"] = () => ({ ...TEAM, home: undefined });
+    routes["get /teams/T1/members"] = () => [
+      ...MEMBERS,
+      { _id: { team: "T1", user: "ME" }, role: "Member", joined_at: 3 },
+    ];
+    show();
+    await settle();
+    expect(byTest("team-no-home")?.textContent).toContain(
+      "The captain picks a new one",
+    );
+    expect(byTest("team-pick-home")).toBeNull();
+  });
+
   it("offers Apply to an outsider and sends the answers", async () => {
     routes["post /teams/T1/apply"] = () => ({
       _id: "R1",
@@ -281,8 +332,8 @@ describe("TeamPage", () => {
       "true",
     );
     expect(byTest("team-manage-members")).not.toBeNull();
-    // a larger roster needs team level 2: the lock opens the Wings window
-    expect(byTest("team-level-lock")?.textContent).toContain("Team level 2");
+    // a larger roster needs the team's 2 Wings: the lock opens the Wings window
+    expect(byTest("team-level-lock")?.textContent).toContain("Needs 2 Wings");
     byTest("team-lock-give-wings")!.click();
     expect(openModal).toHaveBeenCalledWith(
       expect.objectContaining({ type: "supercharge_team" }),

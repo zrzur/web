@@ -135,8 +135,10 @@ describe("Show this tag", () => {
     });
   });
 
-  it("keeps the colour off below its level", () => {
-    show(team(1));
+  it("keeps the colour off when the team's limits leave it out", () => {
+    // every look comes with the team's 2 Wings by default; a server may
+    // still send limits without the colour
+    show(team(1, { limits: { tag_colour: false } }));
     document.querySelector<HTMLButtonElement>("[role=switch]")!.click();
     const pill = byTest("team-tag-preview-live")!.querySelector<HTMLElement>(
       "[data-team-tag]",
@@ -148,7 +150,7 @@ describe("Show this tag", () => {
     const give = show(team(0));
     const toggle = document.querySelector<HTMLButtonElement>("[role=switch]")!;
     expect(toggle.disabled).toBe(true);
-    expect(byTest("team-wear-locked")!.textContent).toContain("Team level 1");
+    expect(byTest("team-wear-locked")!.textContent).toContain("Needs 2 Wings");
     byTest("team-wear-give-wings")!.click();
     expect(give).toHaveBeenCalledTimes(1);
     expect(raw).not.toHaveBeenCalled();

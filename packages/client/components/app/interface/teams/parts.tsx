@@ -1,9 +1,9 @@
 import { type JSX, Show, createSignal, onCleanup } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
-import type { Team } from "@revolt/client/teams";
+import { type Team, teamLevelWings } from "@revolt/client/teams";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useModals } from "@revolt/modal";
 import { Button } from "@revolt/ui";
@@ -33,7 +33,11 @@ export function LevelLock(props: {
     <Lock data-testid={props.testId ?? "team-level-lock"}>
       <Icon name="lock-simple" size={14} />
       <span>
-        <Trans>Team level {props.level}</Trans>
+        <Plural
+          value={teamLevelWings(props.level)}
+          one="Needs # Wing"
+          other="Needs # Wings"
+        />
       </span>
       <Show when={props.team}>
         <span aria-hidden="true">·</span>
