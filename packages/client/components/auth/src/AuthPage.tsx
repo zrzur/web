@@ -13,12 +13,11 @@ import { Language, Languages, OFFERED_LANGUAGES } from "@revolt/i18n/Languages";
 import { A, useLocation } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { FloatingSelect, IconButton, MenuItem, iconSize } from "@revolt/ui";
-import { Icon } from "@revolt/ui/icons/Icon";
+import { type IconName, Icon } from "@revolt/ui/icons/Icon";
 
 import { dark_mode as MdDarkMode } from "@revolt/ui/icons/legacy";
 
 import { BrandName } from "@revolt/ui/components/design/BrandName";
-import { Sky } from "@revolt/ui/components/design/Sky";
 import { FlowBase } from "./flows/Flow";
 
 import GitHub from "./flows/github.svg?component-solid";
@@ -293,40 +292,113 @@ const Showcase = styled("aside", {
       overflow: "hidden",
       borderRadius: "28px",
       color: "#F4F4FB",
-      // the night of the app with raspberry rising from one corner and
-      // indigo from the other; the same in the light theme (a picture)
-      background:
-        "radial-gradient(70% 60% at 85% 0%, rgb(224 25 95 / 0.55), transparent 70%), radial-gradient(70% 70% at 0% 100%, rgb(92 84 230 / 0.45), transparent 70%), radial-gradient(50% 40% at 30% 30%, rgb(255 122 168 / 0.10), transparent 70%), linear-gradient(160deg, #191A2C, #0D0E18)",
-      boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
+      alignItems: "center",
+      textAlign: "center",
+      // as the Zrzur Lounge banner (owner, 2026-12-09): the app's own
+      // night, our mark repeated faintly in the accent, the big mark on top
+      background: "var(--z-bg-app, #0E1016)",
+      boxShadow:
+        "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
     },
   },
 });
 
-/** The flock across the top of the showcase */
-const ShowcaseSky = styled("div", {
-  base: {
-    position: "absolute",
-    zIndex: -1,
-    insetInline: 0,
-    top: 0,
-    height: "45%",
-    opacity: 0.75,
-    pointerEvents: "none",
-    maskImage: "linear-gradient(to bottom, black 40%, transparent)",
-  },
-});
+/** The mark's outline (as in brand/mark-white.svg), for the pattern */
+const MARK_PATH =
+  "M84 78L172 78C181 78 187 81 193 88L226 124C237 136 237 148 226 159L210 175C199 186 185 186 175 176L166 167C162 163 157 161 150 161L106 161C99 161 94 163 90 167L81 176C71 186 57 186 46 175L30 159C19 148 19 136 30 124L63 88C69 81 75 78 84 78ZM68 126C70 113 78 104 89 104C102 103 112 112 115 125C117 132 112 135 107 131C101 126 96 122 91 122C85 122 80 126 75 131C70 135 67 132 68 126ZM188 126C186 113 178 104 167 104C154 103 144 112 141 125C139 132 144 135 149 131C155 126 160 122 165 122C171 122 176 126 181 131C186 135 189 132 188 126Z";
 
-/** A fine grid of dots fading out, for depth */
-const ShowcaseDots = styled("div", {
+/**
+ * What people do in Zrzur, drawn with the app's own icons: the pattern
+ * behind the logo (owner, 2026-12-09: one of our own that fits the
+ * project, not the Lounge banner)
+ */
+const PATTERN_ICONS: IconName[] = [
+  "chat-circle",
+  "game-controller",
+  "microphone",
+  "trophy",
+  "headphones",
+  "calendar",
+  "smiley",
+  "music-note",
+  "video-camera",
+  "users-three",
+  "heart",
+  "rocket-launch",
+  "speaker-high",
+  "star",
+  "confetti",
+  "sparkle",
+];
+/** A number between 0 and 1 from the Halton sequence: spread, never in rows */
+function halton(index: number, base: number) {
+  let result = 0;
+  let fraction = 1 / base;
+  for (let i = index; i > 0; i = Math.floor(i / base)) {
+    result += fraction * (i % base);
+    fraction /= base;
+  }
+  return result;
+}
+
+/**
+ * The icons scattered over the panel, each in a place of its own, with its
+ * own size, turn and strength (owner, 2026-12-09: not in columns, top to
+ * bottom; each one somewhere else). Fixed numbers, so the picture is the
+ * same every visit; none in the middle, where the logo and words are.
+ */
+const PATTERN_CELLS = Array.from({ length: 90 }, (_, i) => ({
+  x: 3 + halton(i + 1, 2) * 94,
+  y: 3 + halton(i + 1, 3) * 94,
+  i,
+}))
+  .filter(({ x, y }) => ((x - 50) / 30) ** 2 + ((y - 50) / 30) ** 2 > 1)
+  .map(({ x, y, i }) => {
+    // other bases than the place, so size and strength follow no side
+    const pick = (base: number, list: readonly (number | string)[]) =>
+      list[Math.floor(halton(i + 1, base) * list.length)];
+    return {
+      icon: PATTERN_ICONS[Math.floor(halton(i + 1, 7) * PATTERN_ICONS.length)],
+      x: `${x.toFixed(1)}%`,
+      y: `${y.toFixed(1)}%`,
+      size: pick(5, [20, 24, 26, 30, 34, 38, 44]) as number,
+      turn: `${pick(11, [-24, -16, -8, 0, 8, 16, 24])}deg`,
+      // a few stand out, most stay quiet
+      strength: pick(13, ["16%", "18%", "22%", "26%", "30%", "40%"]) as string,
+    };
+  });
+
+/** The scattered icons, faint in the accent */
+const ShowcasePattern = styled("div", {
   base: {
     position: "absolute",
     zIndex: -1,
     inset: 0,
     pointerEvents: "none",
-    backgroundImage:
-      "radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px)",
-    backgroundSize: "22px 22px",
-    maskImage: "radial-gradient(70% 60% at 50% 60%, black, transparent 80%)",
+    overflow: "hidden",
+    "& > span": {
+      position: "absolute",
+      insetInlineStart: "var(--x)",
+      top: "var(--y)",
+      display: "flex",
+      transform: "translate(-50%, -50%) rotate(var(--turn))",
+      color:
+        "color-mix(in srgb, var(--z-accent, #E0195F) var(--strength), var(--z-bg-app, #0E1016))",
+      "--z-icon-color": "currentColor",
+    },
+  },
+});
+
+/** Our logo, large and white in the middle, lit by the accent */
+const ShowcaseLogo = styled("svg", {
+  base: {
+    width: "clamp(180px, 28%, 300px)",
+    height: "auto",
+    flexShrink: 0,
+    display: "block",
+    marginBlockEnd: "28px",
+    filter:
+      "drop-shadow(0 0 48px color-mix(in srgb, var(--z-accent, #E0195F) 45%, transparent)) drop-shadow(0 18px 32px rgb(0 0 0 / 0.5))",
   },
 });
 
@@ -343,7 +415,7 @@ const ShowcaseText = styled("div", {
       "&:lang(ar)": { lineHeight: 1.45, letterSpacing: 0 },
     },
     "& p": {
-      margin: "14px 0 0",
+      margin: "14px auto 0",
       maxWidth: "440px",
       color: "rgb(236 236 248 / 0.74)",
       fontSize: "16px",
@@ -684,6 +756,11 @@ const LivePill = styled("span", {
   },
 });
 
+/** The three feature pills under the showcase: hidden for now (owner, 2026-12-09) */
+const SHOW_FEATURES = false;
+/** The four app cards (lobby, events, chat, final): hidden for now (owner, 2026-12-09) */
+const SHOW_PREVIEW = false;
+
 const Features = styled("ul", {
   base: {
     display: "flex",
@@ -939,10 +1016,25 @@ export function AuthPage(props: { children?: JSX.Element }) {
           </FormPane>
 
           <Showcase data-auth-aside>
-            <ShowcaseSky>
-              <Sky />
-            </ShowcaseSky>
-            <ShowcaseDots />
+            <ShowcasePattern aria-hidden="true">
+              <For each={PATTERN_CELLS}>
+                {(cell) => (
+                  <span
+                    style={{
+                      "--x": cell.x,
+                      "--y": cell.y,
+                      "--turn": cell.turn,
+                      "--strength": cell.strength,
+                    }}
+                  >
+                    <Icon name={cell.icon} size={cell.size} />
+                  </span>
+                )}
+              </For>
+            </ShowcasePattern>
+            <ShowcaseLogo viewBox="20 76 216 112" aria-hidden="true">
+              <path fill="#FFFFFF" fill-rule="evenodd" d={MARK_PATH} />
+            </ShowcaseLogo>
             <ShowcaseText>
               <h2>
                 <Trans>Talk, play and meet up, all in one place</Trans>
@@ -957,153 +1049,161 @@ export function AuthPage(props: { children?: JSX.Element }) {
 
             {/* a picture of the app made of its own parts and pictures;
                 words in it are read from the headline and the list below */}
-            <Preview aria-hidden="true">
-              <Glass>
-                <CardHead>
-                  <Icon name="speaker-high" size={16} />
-                  <span>{t`Lobby`}</span>
-                  <ScreenTag>
-                    <Icon name="monitor" size={12} />
-                    {t`Screen share`}
-                  </ScreenTag>
-                </CardHead>
-                <People>
-                  <For each={VOICE_PEOPLE}>
-                    {(person) => (
-                      <figure
-                        data-talking={person.talking || undefined}
-                        data-muted={person.muted || undefined}
-                      >
-                        <img src={person.picture} alt="" draggable={false} />
-                        <Show when={person.muted}>
-                          <em>
-                            <Icon name="microphone-slash" size={11} />
-                          </em>
-                        </Show>
-                        <figcaption>{names()[person.name]}</figcaption>
-                      </figure>
-                    )}
-                  </For>
-                </People>
-                <Level>
-                  <For
-                    each={[0.4, 0.8, 0.55, 1, 0.65, 0.9, 0.35, 0.7, 0.5, 0.85]}
-                  >
-                    {(height, index) => (
-                      <span
-                        style={{
-                          height: `${height * 100}%`,
-                          "animation-delay": `${index() * -0.13}s`,
-                        }}
-                      />
-                    )}
-                  </For>
-                </Level>
-              </Glass>
-
-              <Glass style={{ "animation-delay": "60ms" }}>
-                <CardHead>
-                  <Icon name="calendar" size={16} />
-                  <span>{t`Events`}</span>
-                </CardHead>
-                <EventRow>
-                  <DateTile>
-                    <span>
-                      {new Intl.DateTimeFormat(i18n().locale, {
-                        weekday: "short",
-                      }).format(SHOWCASE_DAY)}
-                    </span>
-                    <b>
-                      {new Intl.DateTimeFormat(i18n().locale, {
-                        day: "numeric",
-                      }).format(SHOWCASE_DAY)}
-                    </b>
-                  </DateTile>
-                  <EventText>
-                    <strong>{t`Game night`}</strong>
-                    <span>
-                      <Icon name="clock" size={13} />
-                      {new Intl.DateTimeFormat(i18n().locale, {
-                        hour: "numeric",
-                        minute: "2-digit",
-                      }).format(SHOWCASE_DAY)}
-                      {" · "}
-                      {t`Lobby`}
-                    </span>
-                  </EventText>
-                </EventRow>
-                <StampLine>
-                  <Faces>
+            {/* hidden for now (owner, 2026-12-09); set SHOW_PREVIEW to bring it back */}
+            <Show when={SHOW_PREVIEW}>
+              <Preview aria-hidden="true">
+                <Glass>
+                  <CardHead>
+                    <Icon name="speaker-high" size={16} />
+                    <span>{t`Lobby`}</span>
+                    <ScreenTag>
+                      <Icon name="monitor" size={12} />
+                      {t`Screen share`}
+                    </ScreenTag>
+                  </CardHead>
+                  <People>
                     <For each={VOICE_PEOPLE}>
-                      {(person) => <img src={person.picture} alt="" />}
+                      {(person) => (
+                        <figure
+                          data-talking={person.talking || undefined}
+                          data-muted={person.muted || undefined}
+                        >
+                          <img src={person.picture} alt="" draggable={false} />
+                          <Show when={person.muted}>
+                            <em>
+                              <Icon name="microphone-slash" size={11} />
+                            </em>
+                          </Show>
+                          <figcaption>{names()[person.name]}</figcaption>
+                        </figure>
+                      )}
                     </For>
-                    <b>+8</b>
-                  </Faces>
-                  <ShowStamp>
-                    <Icon name="hand-waving" size={14} />
-                    {t`You are going`}
-                  </ShowStamp>
-                </StampLine>
-              </Glass>
+                  </People>
+                  <Level>
+                    <For
+                      each={[
+                        0.4, 0.8, 0.55, 1, 0.65, 0.9, 0.35, 0.7, 0.5, 0.85,
+                      ]}
+                    >
+                      {(height, index) => (
+                        <span
+                          style={{
+                            height: `${height * 100}%`,
+                            "animation-delay": `${index() * -0.13}s`,
+                          }}
+                        />
+                      )}
+                    </For>
+                  </Level>
+                </Glass>
 
-              <ChatCard style={{ "animation-delay": "120ms" }}>
-                <Msg>
-                  <img src={VOICE_PEOPLE[1].picture} alt="" />
-                  <div>
-                    <b>{names().lina}</b>
-                    <p dir="auto">{t`Who is in for the final tonight?`}</p>
-                  </div>
-                </Msg>
-                <Msg>
-                  <img src={VOICE_PEOPLE[2].picture} alt="" />
-                  <div>
-                    <b>{names().rami}</b>
-                    <p dir="auto">{t`Me! I am saving you a seat.`}</p>
-                    <Reactions>
-                      <span>🔥 4</span>
-                      <span>🎮 3</span>
-                    </Reactions>
-                  </div>
-                </Msg>
-              </ChatCard>
+                <Glass style={{ "animation-delay": "60ms" }}>
+                  <CardHead>
+                    <Icon name="calendar" size={16} />
+                    <span>{t`Events`}</span>
+                  </CardHead>
+                  <EventRow>
+                    <DateTile>
+                      <span>
+                        {new Intl.DateTimeFormat(i18n().locale, {
+                          weekday: "short",
+                        }).format(SHOWCASE_DAY)}
+                      </span>
+                      <b>
+                        {new Intl.DateTimeFormat(i18n().locale, {
+                          day: "numeric",
+                        }).format(SHOWCASE_DAY)}
+                      </b>
+                    </DateTile>
+                    <EventText>
+                      <strong>{t`Game night`}</strong>
+                      <span>
+                        <Icon name="clock" size={13} />
+                        {new Intl.DateTimeFormat(i18n().locale, {
+                          hour: "numeric",
+                          minute: "2-digit",
+                        }).format(SHOWCASE_DAY)}
+                        {" · "}
+                        {t`Lobby`}
+                      </span>
+                    </EventText>
+                  </EventRow>
+                  <StampLine>
+                    <Faces>
+                      <For each={VOICE_PEOPLE}>
+                        {(person) => <img src={person.picture} alt="" />}
+                      </For>
+                      <b>+8</b>
+                    </Faces>
+                    <ShowStamp>
+                      <Icon name="hand-waving" size={14} />
+                      {t`You are going`}
+                    </ShowStamp>
+                  </StampLine>
+                </Glass>
 
-              <MatchCard>
-                <CardHead>
-                  <Icon name="trophy" size={16} />
-                  <span>
-                    {t({ message: "Final", context: "tournament round" })}
-                  </span>
-                  <LivePill>
-                    {t({ message: "Live", context: "tournament status" })}
-                  </LivePill>
-                </CardHead>
-                <Side data-lead>
-                  <img src="/avatars/avatar-01-raspberry.svg" alt="" />
-                  <span>{t`Damascus`}</span>
-                  <b>2</b>
-                </Side>
-                <Side>
-                  <img src="/avatars/avatar-14-indigo.svg" alt="" />
-                  <span>{t`Aleppo`}</span>
-                  <b>1</b>
-                </Side>
-              </MatchCard>
-            </Preview>
+                <ChatCard style={{ "animation-delay": "120ms" }}>
+                  <Msg>
+                    <img src={VOICE_PEOPLE[1].picture} alt="" />
+                    <div>
+                      <b>{names().lina}</b>
+                      <p dir="auto">{t`Who is in for the final tonight?`}</p>
+                    </div>
+                  </Msg>
+                  <Msg>
+                    <img src={VOICE_PEOPLE[2].picture} alt="" />
+                    <div>
+                      <b>{names().rami}</b>
+                      <p dir="auto">{t`Me! I am saving you a seat.`}</p>
+                      <Reactions>
+                        <span>🔥 4</span>
+                        <span>🎮 3</span>
+                      </Reactions>
+                    </div>
+                  </Msg>
+                </ChatCard>
 
-            <Features>
-              <li style={{ "--tone": "#FF8AB3" }}>
-                <Icon name="users-three" size={18} />
-                <Trans>Servers for friends and communities</Trans>
-              </li>
-              <li style={{ "--tone": "#B3A8FF" }}>
-                <Icon name="speaker-high" size={18} />
-                <Trans>Clear voice and screen sharing</Trans>
-              </li>
-              <li style={{ "--tone": "#F5C04A" }}>
-                <Icon name="trophy" size={18} />
-                <Trans>Tournaments, events and levels</Trans>
-              </li>
-            </Features>
+                <MatchCard>
+                  <CardHead>
+                    <Icon name="trophy" size={16} />
+                    <span>
+                      {t({ message: "Final", context: "tournament round" })}
+                    </span>
+                    <LivePill>
+                      {t({ message: "Live", context: "tournament status" })}
+                    </LivePill>
+                  </CardHead>
+                  <Side data-lead>
+                    <img src="/avatars/avatar-01-raspberry.svg" alt="" />
+                    <span>{t`Damascus`}</span>
+                    <b>2</b>
+                  </Side>
+                  <Side>
+                    <img src="/avatars/avatar-14-indigo.svg" alt="" />
+                    <span>{t`Aleppo`}</span>
+                    <b>1</b>
+                  </Side>
+                </MatchCard>
+              </Preview>
+            </Show>
+
+            {/* hidden for now (owner, 2026-12-09); set SHOW_FEATURES to bring them back */}
+            <Show when={SHOW_FEATURES}>
+              <Features>
+                <li style={{ "--tone": "#FF8AB3" }}>
+                  <Icon name="users-three" size={18} />
+                  <Trans>Servers for friends and communities</Trans>
+                </li>
+                <li style={{ "--tone": "#B3A8FF" }}>
+                  <Icon name="speaker-high" size={18} />
+                  <Trans>Clear voice and screen sharing</Trans>
+                </li>
+                <li style={{ "--tone": "#F5C04A" }}>
+                  <Icon name="trophy" size={18} />
+                  <Trans>Tournaments, events and levels</Trans>
+                </li>
+              </Features>
+            </Show>
           </Showcase>
         </Shell>
       </PageViewport>
