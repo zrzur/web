@@ -38722,8 +38722,8 @@
     },
     {
       "path": "packages/client/src/interface/applications/ApplicationsPage.dom.test.tsx",
-      "sha256": "294a11b882e7f52c7696cf32d3252c4b350c1177645551d3463486649921ca3c",
-      "bytes": 5984,
+      "sha256": "5267390ff37dfe3e2d3cebd86b6393ac29f91eaafb09249b8c90591e351f346f",
+      "bytes": 5990,
       "category": "synthetic-test-source-or-fixture"
     },
     {
