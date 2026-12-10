@@ -1,6 +1,7 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 
-import { isOpeningClick } from "./FloatingManager";
+import { isOpeningClick } from "./openingClick";
 
 describe("the click that ends a context menu's opening press", () => {
   const picture = document.createElement("div");
