@@ -269,12 +269,19 @@ export function StyleCard(props: {
   const instance = useInstance();
   const wearer = useWearer();
   const motion = useDesignMotion();
+  // a still on the wall; it plays when pointed at (a wall of cards all
+  // moving downloaded every animated file, megabytes each)
+  const [hover, setHover] = createSignal(false);
   const plate = () =>
-    nameplateBackground(props.style, instance.mediaUrl, { moving: motion() });
+    nameplateBackground(props.style, instance.mediaUrl, {
+      moving: motion() && hover(),
+    });
   const theme = () => props.style.theme ?? ["#2a2c3d", "#1d1f2d"];
 
   const card = () => (
     <Card
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
       data-compact={props.compact ? "" : undefined}
       data-feature={props.feature ? "" : undefined}
       data-bare={props.bare ? "" : undefined}

@@ -1,4 +1,11 @@
-import { JSX, Show, createResource, createSignal, onCleanup } from "solid-js";
+import {
+  JSX,
+  Show,
+  createEffect,
+  createResource,
+  createSignal,
+  onCleanup,
+} from "solid-js";
 
 import { Trans, useLingui } from "@lingui/solid/macro";
 import type { API } from "@zrzur/sdk/solid";
@@ -187,6 +194,12 @@ export function CommunityImage(props: {
   file?: API.File;
   /** the creator is suspended: their published file answers them alone */
   private?: boolean;
+  /**
+   * Play a published decoration or nameplate. Without it the still frame is
+   * shown: the animated file is often megabytes, and a list or Home showing
+   * them all moving downloaded tens of megabytes before anything was opened.
+   */
+  moving?: boolean;
   children: (url: string) => JSX.Element;
 }) {
   const client = useClient();
@@ -196,15 +209,38 @@ export function CommunityImage(props: {
     !props.private &&
     props.item.status === "Published" &&
     file()._id === props.item.file._id;
-  // Save data: the still frame, never the animated file (a design shown on
-  // Home cost a megabyte before anything was opened)
-  const url = () =>
+  // effects play once over their own still (EffectArt); drafts and designs
+  // in review come with the session and stay as they are
+  const stillFirst = () => isPublic() && props.item.kind !== "Effect";
+  const stillUrl = () =>
+    communityShownUrl(instance.mediaUrl, props.item.kind, file()._id, true) ??
+    "";
+  const movingUrl = () =>
     communityShownUrl(
       instance.mediaUrl,
       props.item.kind,
       file()._id,
       saveData(),
     ) ?? "";
+  // the moving file replaces the still only once it has loaded: no blink
+  const [loaded, setLoaded] = createSignal<string>();
+  createEffect(() => {
+    const wanted = stillFirst() && props.moving ? movingUrl() : undefined;
+    if (!wanted || wanted === stillUrl() || loaded() === wanted) return;
+    const image = new Image();
+    image.decoding = "async";
+    image.onload = () => setLoaded(wanted);
+    image.src = wanted;
+    onCleanup(() => {
+      image.onload = null;
+    });
+  });
+  // Save data: the still frame, never the animated file (a design shown on
+  // Home cost a megabyte before anything was opened)
+  const url = () => {
+    if (!stillFirst()) return movingUrl();
+    return props.moving && loaded() === movingUrl() ? movingUrl() : stillUrl();
+  };
 
   const [privateUrl] = createResource(
     () => (isPublic() ? undefined : url()),
@@ -216,8 +252,14 @@ export function CommunityImage(props: {
   });
 
   return (
-    <Show when={isPublic() ? url() : privateUrl()} fallback={<Placeholder />}>
-      {(src) => props.children(src())}
+    // keyed: the still and the moving file are different addresses, and the
+    // picture follows when one replaces the other
+    <Show
+      when={isPublic() ? url() : privateUrl()}
+      keyed
+      fallback={<Placeholder />}
+    >
+      {(src) => props.children(src)}
     </Show>
   );
 }

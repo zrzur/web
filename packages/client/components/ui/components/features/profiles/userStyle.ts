@@ -591,10 +591,82 @@ export type PlateDrawn = {
   box: { minX: number; minY: number; maxX: number; maxY: number };
 };
 
+/**
+ * Measurements kept between visits. A file never changes under its id, so
+ * a plate measured once is never fetched for measuring again, and a member
+ * row shows its plate at once instead of waiting for the measure (the
+ * measuring copy is a second download: the media server varies by origin).
+ */
+const DRAWN_KEY = "zrzur:plate-drawn:v1";
+const DRAWN_KEEP = 400;
+
+type StoredDrawn = [number, number, number, number, number, number];
+
+export function readStoredDrawns(raw: string | null) {
+  const map = new Map<string, PlateDrawn | null>();
+  if (!raw) return map;
+  try {
+    const data = JSON.parse(raw) as Record<string, StoredDrawn>;
+    for (const [file, v] of Object.entries(data)) {
+      if (
+        Array.isArray(v) &&
+        v.length === 6 &&
+        v.every((n) => Number.isFinite(n))
+      ) {
+        const [width, height, minX, minY, maxX, maxY] = v;
+        map.set(file, { width, height, box: { minX, minY, maxX, maxY } });
+      }
+    }
+  } catch {
+    // a damaged entry is measured again
+  }
+  return map;
+}
+
+export function writeStoredDrawns(map: Map<string, PlateDrawn | null>) {
+  const out: Record<string, StoredDrawn> = {};
+  // the newest last: a long list keeps the most recent ones
+  const known = [...map].filter(
+    (entry): entry is [string, PlateDrawn] => !!entry[1],
+  );
+  for (const [file, d] of known.slice(-DRAWN_KEEP)) {
+    out[file] = [
+      d.width,
+      d.height,
+      d.box.minX,
+      d.box.minY,
+      d.box.maxX,
+      d.box.maxY,
+    ];
+  }
+  return JSON.stringify(out);
+}
+
+function loadDrawns() {
+  try {
+    return readStoredDrawns(
+      globalThis.localStorage?.getItem(DRAWN_KEY) ?? null,
+    );
+  } catch {
+    return new Map<string, PlateDrawn | null>();
+  }
+}
+
+let saveTimer: ReturnType<typeof setTimeout> | undefined;
+function saveDrawns(map: Map<string, PlateDrawn | null>) {
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => {
+    saveTimer = undefined;
+    try {
+      globalThis.localStorage?.setItem(DRAWN_KEY, writeStoredDrawns(map));
+    } catch {
+      // storage full or blocked: measured again next time
+    }
+  }, 1000);
+}
+
 /** Images measured so far, by file: null when they can't be read */
-const [plateDrawns, setPlateDrawns] = createSignal(
-  new Map<string, PlateDrawn | null>(),
-);
+const [plateDrawns, setPlateDrawns] = createSignal(loadDrawns());
 const measuring = new Set<string>();
 const loading = new Map<string, HTMLImageElement>();
 
@@ -622,7 +694,9 @@ export function plateDrawn(
     if (answered) return;
     answered = true;
     loading.delete(file);
-    setPlateDrawns((all) => new Map(all).set(file, drawn));
+    const next = new Map(plateDrawns()).set(file, drawn);
+    setPlateDrawns(next);
+    if (drawn) saveDrawns(next);
   };
   // a plate is never held back for long: after 4 s it shows whole
   setTimeout(() => done(null), 4000);

@@ -1,10 +1,11 @@
-import { JSX, Show, createResource, onCleanup } from "solid-js";
+import { JSX, Show, createResource, createSignal, onCleanup } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
 import { useInstance } from "@revolt/instance";
+import { useDesignMotion } from "@revolt/ui/components/features/profiles/NameplateMotion";
 import { effectStillUrl } from "@revolt/ui/components/features/profiles/userStyleExtras";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -107,9 +108,23 @@ export function Thumb(props: {
       : privateStill.loading
         ? undefined
         : privateStill() || undefined;
+  // a still in the list; it plays when pointed at, or large beside its
+  // history (each animated file can be megabytes)
+  const motion = useDesignMotion();
+  const [hover, setHover] = createSignal(false);
   return (
-    <ThumbBox data-kind={props.item.kind} data-large={props.large}>
-      <CommunityImage item={props.item} file={file()} private={props.private}>
+    <ThumbBox
+      data-kind={props.item.kind}
+      data-large={props.large}
+      onPointerEnter={() => setHover(true)}
+      onPointerLeave={() => setHover(false)}
+    >
+      <CommunityImage
+        item={props.item}
+        file={file()}
+        private={props.private}
+        moving={motion() && (hover() || !!props.large)}
+      >
         {(url) =>
           props.item.kind === "Decoration" ? (
             <DecorationArt

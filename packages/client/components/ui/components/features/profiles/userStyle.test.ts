@@ -10,9 +10,11 @@ import {
   nameColourForLight,
   nameStyle,
   nameplateBackground,
+  readStoredDrawns,
   setNameView,
   themeColours,
   userStyleOf,
+  writeStoredDrawns,
 } from "./userStyle";
 import {
   STYLE_FIELDS,
@@ -388,5 +390,44 @@ describe("name fonts and Save data", () => {
       setSaveData(false);
       NAME_FONTS.splice(NAME_FONTS.indexOf(probe), 1);
     }
+  });
+});
+
+describe("stored nameplate measurements", () => {
+  const drawn = {
+    width: 448,
+    height: 84,
+    box: { minX: 2, minY: 3, maxX: 440, maxY: 80 },
+  };
+
+  it("come back as they were saved", () => {
+    const saved = writeStoredDrawns(new Map([["abc", drawn]]));
+    expect(readStoredDrawns(saved).get("abc")).toEqual(drawn);
+  });
+
+  it("leave out files that could not be read", () => {
+    const saved = writeStoredDrawns(
+      new Map([
+        ["abc", drawn],
+        ["bad", null],
+      ]),
+    );
+    expect([...readStoredDrawns(saved).keys()]).toEqual(["abc"]);
+  });
+
+  it("keep the newest 400", () => {
+    const many = new Map(
+      Array.from({ length: 450 }, (_, i) => [`f${i}`, drawn] as const),
+    );
+    const read = readStoredDrawns(writeStoredDrawns(many));
+    expect(read.size).toBe(400);
+    expect(read.has("f449")).toBe(true);
+    expect(read.has("f0")).toBe(false);
+  });
+
+  it("ignore damaged or missing storage", () => {
+    expect(readStoredDrawns(null).size).toBe(0);
+    expect(readStoredDrawns("{not json").size).toBe(0);
+    expect(readStoredDrawns('{"a":[1,2],"b":"x"}').size).toBe(0);
   });
 });
