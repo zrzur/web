@@ -8848,14 +8848,14 @@
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/TeamTag.dom.test.tsx",
-      "sha256": "72232fe3fa8e540f702472807ccca30bec6ff4d4ffc6cd46b6686445f2fa825c",
-      "bytes": 7842,
+      "sha256": "4fa6c4c7002e7732feefd63be6f555ac76de372578391e9a8fc682a96da02192",
+      "bytes": 8967,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/ui/components/features/profiles/TeamTag.tsx",
-      "sha256": "cbe8b0351a8d747cbabc83294644b8143e222e817f0ed5b969246c282c4be9d7",
-      "bytes": 6654,
+      "sha256": "bd24b19e1b0f3daa4ac5e181e87c382465d3397ebc1edc7f2d41f97e3e447e8a",
+      "bytes": 7886,
       "category": "product-source-or-build-manifest"
     },
     {
