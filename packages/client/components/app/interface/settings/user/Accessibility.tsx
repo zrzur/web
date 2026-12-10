@@ -101,7 +101,7 @@ export function AccessibilitySettings() {
         />
       </SettingsSection>
 
-      <SettingsSection title={<Trans>Text</Trans>}>
+      <SettingsSection title={<Trans>Reading</Trans>}>
         <SettingsRow
           icon={<Icon name="text-aa" size={20} />}
           title={<Trans>Message text size</Trans>}

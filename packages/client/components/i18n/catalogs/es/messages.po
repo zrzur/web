@@ -46898,3 +46898,7 @@ msgstr "En Apariencia: cuándo se reproducen las animaciones y cómo se mueve ca
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "Contraste"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Lectura"

@@ -48579,3 +48579,7 @@ msgstr "Unter Erscheinungsbild: wann Animationen laufen und wie sich jeder Teil 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "Kontrast"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Lesen"

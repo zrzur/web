@@ -46898,3 +46898,7 @@ msgstr "在“外观”中：动画何时播放，以及应用各部分如何移
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "对比度"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "阅读"

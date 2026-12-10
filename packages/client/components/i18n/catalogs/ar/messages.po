@@ -48740,3 +48740,7 @@ msgstr "في المظهر: متى تعمل الحركات وكيف يتحرك ك
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "التباين"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "القراءة"

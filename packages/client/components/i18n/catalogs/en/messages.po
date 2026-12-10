@@ -48577,3 +48577,7 @@ msgstr "Under Appearance: when animations play and how each part of the app move
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "Contrast"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Reading"

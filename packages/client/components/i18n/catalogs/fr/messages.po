@@ -46898,3 +46898,7 @@ msgstr "Dans Apparence : quand les animations se jouent et comment bouge chaque 
 #: components/app/interface/settings/user/Accessibility.tsx
 msgid "Contrast"
 msgstr "Contraste"
+
+#: components/app/interface/settings/user/Accessibility.tsx
+msgid "Reading"
+msgstr "Lecture"
