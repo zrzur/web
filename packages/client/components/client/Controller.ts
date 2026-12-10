@@ -799,10 +799,20 @@ export default class ClientController {
       const { captcha: _captcha, ...again } = credentials as API.DataLogin & {
         captcha?: string;
       };
+      // "Keep my account" holds for the code step too: the server decides
+      // after the code
+      const keep =
+        (credentials as { keep_account?: boolean }).keep_account === true
+          ? { keep_account: true }
+          : {};
       const step = new MfaLoginStep(
         session.ticket,
         (answer) =>
-          this.api.post("/auth/session/login", { ...answer, friendly_name }),
+          this.api.post("/auth/session/login", {
+            ...answer,
+            ...keep,
+            friendly_name,
+          } as typeof answer & { friendly_name: string }),
         () =>
           this.api.post("/auth/session/login", {
             ...(again as API.DataLogin),

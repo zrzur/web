@@ -46878,3 +46878,55 @@ msgstr "Une équipe reste avec son serveur."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Seul le propriétaire du serveur peut être capitaine de l’équipe."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Votre compte est en attente de suppression"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Ce compte sera supprimé le {0}. Gardez-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Vous nous avez demandé de supprimer ce compte. Gardez-le, et tout restera comme avant."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "Ce n'est pas vous qui avez changé votre e-mail ?"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "Votre ancienne adresse e-mail revient sur le compte, tous les appareils sont déconnectés, la connexion à deux facteurs est désactivée et nous envoyons à cette adresse un lien pour choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "Ne faites cela que si vous n'avez pas changé l'adresse vous-même."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "Récupérer mon compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "Votre compte vous appartient à nouveau"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "Votre ancienne adresse e-mail est revenue et tous les appareils sont déconnectés. Consultez votre boîte de réception pour le lien permettant de choisir un nouveau mot de passe."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "Nous n'avons pas pu récupérer votre compte"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "Ce lien n'est pas valide, a expiré ou a déjà été utilisé. Si quelqu'un d'autre a changé votre adresse e-mail, écrivez à <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "Un autre compte utilise désormais cette adresse e-mail. Écrivez à <0>{SUPPORT}</0> depuis cette adresse et nous vous aiderons."

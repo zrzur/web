@@ -46878,3 +46878,55 @@ msgstr "Команда остаётся со своим сервером."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Капитаном команды может быть только владелец сервера."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Сохранить аккаунт"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Ваш аккаунт ожидает удаления"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Этот аккаунт будет удалён {0}. Сохраните его, и всё останется как было."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Вы попросили нас удалить этот аккаунт. Сохраните его, и всё останется как было."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "Это не вы изменили адрес электронной почты?"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "Старый адрес почты возвращается в аккаунт, все устройства выходят из системы, двухфакторный вход отключается, и мы отправляем на этот адрес ссылку для выбора нового пароля."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "Делайте это, только если вы не меняли адрес сами."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "Вернуть мой аккаунт"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "Аккаунт снова ваш"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "Старый адрес почты возвращён, все устройства вышли из системы. Проверьте входящие: там ссылка для выбора нового пароля."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "Не удалось вернуть аккаунт"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "Эта ссылка недействительна, устарела или уже использована. Если ваш адрес почты изменил кто-то другой, напишите на <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "Этот адрес почты теперь использует другой аккаунт. Напишите на <0>{SUPPORT}</0> с этого адреса, и мы поможем."

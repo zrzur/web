@@ -48720,3 +48720,55 @@ msgstr "يبقى الفريق مع سيرفره."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "الإبقاء على حسابي"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "حسابك بانتظار الحذف"
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "سيُحذف هذا الحساب في {0}. أبقِ عليه، ويبقى كل شيء كما كان."
+
+#: components/auth/src/flows/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "طلبت منا حذف هذا الحساب. أبقِ عليه، ويبقى كل شيء كما كان."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Wasn't it you who changed your e-mail?"
+msgstr "ألم تكن أنت من غيّر بريدك الإلكتروني؟"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address goes back on the account, every device is signed out, two-factor sign-in is turned off and we send a link to this address to choose a new password."
+msgstr "يعود عنوان بريدك القديم إلى الحساب، ويُسجَّل الخروج من كل الأجهزة، ويُوقَف التحقق بخطوتين، ونرسل إلى هذا العنوان رابطًا لاختيار كلمة مرور جديدة."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Only do this if you didn't change the address yourself."
+msgstr "افعل هذا فقط إن لم تغيّر العنوان بنفسك."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Take my account back"
+msgstr "استعادة حسابي"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your account is yours again"
+msgstr "عاد حسابك إليك"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Your old e-mail address is back and every device is signed out. Check your inbox for the link to choose a new password."
+msgstr "عاد عنوان بريدك القديم، وسُجّل الخروج من كل الأجهزة. تفقّد بريدك الوارد لتجد رابط اختيار كلمة مرور جديدة."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "We couldn't take your account back"
+msgstr "تعذّرت استعادة حسابك"
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "This link is invalid, has run out or was already used. If someone else changed your e-mail address, write to <0>{SUPPORT}</0>."
+msgstr "هذا الرابط غير صالح أو انتهت مدته أو سبق استخدامه. إن غيّر شخص آخر عنوان بريدك، فراسل <0>{SUPPORT}</0>."
+
+#: components/auth/src/flows/FlowRevertEmail.tsx
+msgid "Another account uses this e-mail address now. Write to <0>{SUPPORT}</0> from this address and we'll help you."
+msgstr "يستخدم حساب آخر هذا العنوان الآن. راسل <0>{SUPPORT}</0> من هذا العنوان وسنساعدك."

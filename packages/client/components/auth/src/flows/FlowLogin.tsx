@@ -57,6 +57,8 @@ export default function FlowLogin() {
   const [restricted, setRestricted] = createSignal<
     { restriction?: AccountRestriction } | undefined
   >();
+  // what was typed, for "Keep my account" (kept only in this card)
+  let lastSignIn: { email: string; password: string } | undefined;
   const askCode = (
     methods: MfaAsk["methods"],
     submit: MfaAsk["submit"],
@@ -96,6 +98,7 @@ export default function FlowLogin() {
     const password = data.get("password") as string;
 
     if (!email || !password) return false;
+    lastSignIn = { email, password };
 
     try {
       return await login(
@@ -112,6 +115,31 @@ export default function FlowLogin() {
       }
       if (asksForCaptcha(error) && config.features.captcha.enabled)
         setStepUp(true);
+      throw error;
+    }
+  }
+
+  /**
+   * "Keep my account": the same sign-in again, now cancelling the deletion
+   * the person asked for (the code is asked again if the account has one)
+   */
+  async function keepAccount() {
+    const again = lastSignIn;
+    if (!again) return;
+    try {
+      setRestricted(undefined);
+      await login(
+        loginCredentials(again.email, again.password, undefined, true),
+        modals,
+        askCode,
+      );
+      lastSignIn = undefined;
+    } catch (error) {
+      if (error === "Cancelled") return;
+      if (isRestrictedSignIn(error)) {
+        setRestricted({ restriction: error.restriction });
+        return;
+      }
       throw error;
     }
   }
@@ -268,6 +296,7 @@ export default function FlowLogin() {
           <FlowRestricted
             restriction={shown().restriction}
             onBack={() => setRestricted(undefined)}
+            onKeep={keepAccount}
           />
         )}
       </Match>

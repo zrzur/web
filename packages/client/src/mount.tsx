@@ -50,6 +50,9 @@ const FlowDeleteAccount = lazy(
 const FlowResend = lazy(() => import("@revolt/auth/src/flows/FlowResend"));
 const FlowReset = lazy(() => import("@revolt/auth/src/flows/FlowReset"));
 const FlowVerify = lazy(() => import("@revolt/auth/src/flows/FlowVerify"));
+const FlowRevertEmail = lazy(
+  () => import("@revolt/auth/src/flows/FlowRevertEmail"),
+);
 
 /** A link may ask for a language (?hl=ar), on the sites and in the app */
 function LinkLanguage() {
@@ -109,6 +112,7 @@ export const loginRoutes = () => (
     <Route path="/reset" component={FlowReset} />
     <Route path="/verify/:token" component={FlowVerify} />
     <Route path="/reset/:token" component={FlowConfirmReset} />
+    <Route path="/revert-email/:id/:token" component={FlowRevertEmail} />
     <Route path="/*" component={FlowLogin} />
   </Route>
 );
