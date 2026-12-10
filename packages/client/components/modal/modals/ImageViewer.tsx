@@ -28,12 +28,12 @@ export function ImageViewerModal(
   const still = useStillMotion();
 
   let panzoom: PanzoomObject;
+  const isMac = /Mac/.test(navigator.platform);
 
   function onPointerDown(e: PointerEvent) {
-    if (e.button !== 2) {
-      panzoom.handleDown(e);
-      return;
-    }
+    // a right click, or a Ctrl+click on a Mac, opens the menu: no dragging
+    if (e.button === 2 || (e.ctrlKey && isMac)) return;
+    panzoom.handleDown(e);
   }
 
   function onMouseWheel(event: WheelEvent) {
