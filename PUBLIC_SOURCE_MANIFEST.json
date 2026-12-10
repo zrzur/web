@@ -40552,8 +40552,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/AccountBar.tsx",
-      "sha256": "689376f087bdb09f1ba14499986730706720ea859c5abe4744cf385b9f4501f6",
-      "bytes": 39763,
+      "sha256": "2643d7f248ffa97001fb614ccb5c54bf63d734bc68328bc99425a19e1ebfbb84",
+      "bytes": 38065,
       "category": "product-source-or-build-manifest"
     },
     {
