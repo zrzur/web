@@ -298,8 +298,8 @@
     },
     {
       "path": "MODIFICATIONS.md",
-      "sha256": "727f38192618bba0f28ec3a915889a6971e2f0f6a1865fa493e3fb3a952f69a6",
-      "bytes": 1074,
+      "sha256": "df1b33b8b747ee9f08e09e1a9a53386939b1d72b67b45070e7632b359d401170",
+      "bytes": 1290,
       "category": "public-documentation"
     },
     {
@@ -334,8 +334,8 @@
     },
     {
       "path": "THIRD-PARTY-LICENSES.md",
-      "sha256": "181e29aee9182af15c6652a28edf2c64ebdef6f731262c7c5b09079f572d97f9",
-      "bytes": 51904,
+      "sha256": "bca3ba59118c3e5a1c7f8d68ca1a2392a1e2aeeb34da059201474b58511962ce",
+      "bytes": 52006,
       "category": "license-and-attribution"
     },
     {
@@ -592,8 +592,8 @@
     },
     {
       "path": "packages/client/.gitignore",
-      "sha256": "f7a0b157d3331973d3d3c5d8268412643dcd71d05bd739d28801d9bf9c9d456a",
-      "bytes": 411,
+      "sha256": "407c7eeb82d7498c33e7f4de29d22ac32239db3470f370d957928c6c4c564572",
+      "bytes": 590,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3309,9 +3309,21 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/app/interface/settings/user/voice/CameraBackgroundOptions.dom.test.tsx",
+      "sha256": "8f3eea903a0fcb5e45238fe52552afd2f5792ffb0ccecc769f0426e195b5934f",
+      "bytes": 3920,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx",
+      "sha256": "9074457de5ca20f52ede278cb861cf187f05a0a030971f8b7357d6bf2115dcb8",
+      "bytes": 10128,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/app/interface/settings/user/voice/CameraTestOptions.tsx",
-      "sha256": "538ce266a77a02ca4899090e99e0b5ae1711f549c513802f2855c6975c5e553b",
-      "bytes": 3890,
+      "sha256": "3254cd1100ac9d33b40e19650b37aac0387cf6a1c7bfead51466dc6eb73afe61",
+      "bytes": 7815,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3382,8 +3394,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/voice/VoiceSettings.tsx",
-      "sha256": "212e9e8b2929186f54e61c208e5c4aa24a196a940ec92c21d66d1395a5aadf81",
-      "bytes": 2377,
+      "sha256": "b42119a480d20184e25ed3f25c41d8ceabdeb3807bd634c52fb088b4f65e8730",
+      "bytes": 2578,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4534,8 +4546,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "09fbe1639888aa1448e8f8ef4f5a2a31b9959ea50f845f5bad5bac0fccb8994d",
-      "bytes": 1988594,
+      "sha256": "94424cf84244a2a8c687a04ff1c778b0015d1d99783ba42882d46819037d96e1",
+      "bytes": 1991379,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4678,8 +4690,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "8c94ad6917730478bb5786f50a88b88b761929525d5d4c403fde74a6bfc81dcb",
-      "bytes": 1825167,
+      "sha256": "f5ce1271919c5410eaa86dd96a86875f4f32492fbc0ded6f5b197d46273cccaf",
+      "bytes": 1827776,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4714,8 +4726,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "1062f20138d3b99cda49360fdc7e7be7839dd1c87d3afe7e3b15a8f480dc3f28",
-      "bytes": 1757166,
+      "sha256": "0f61cbd3bda95860f91e11b1b68bd641e6095ed21c6fad312b4b9de4e07f65d3",
+      "bytes": 1759638,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4738,8 +4750,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "65a2763d8011f1ef513e9ccaf48bff927761c9c08baf435dbf929008980cd7ac",
-      "bytes": 1718714,
+      "sha256": "faca01f345f3d8cc1503209fd7f8dca153a82b1491b639052625a1ef5bd915c9",
+      "bytes": 1721291,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4798,8 +4810,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "553e31392a373f3f62e2ae0b9e7d150ec5091ff293690ce77a852e0694482117",
-      "bytes": 1745854,
+      "sha256": "761cd343f178364ac56d79c526b5ee670e242dc1237a498d88fb88410dedc0ea",
+      "bytes": 1748485,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5062,8 +5074,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "2cceeab95d1ba96a0e26cea5af4307b193009b2749c86c6977cf9d1b93ae027b",
-      "bytes": 1988207,
+      "sha256": "e492beae4da07d195c88c58d2f4bdda0dc02b5051b572a6a8377a4ecbe48b024",
+      "bytes": 1991351,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5230,8 +5242,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "ad932797a4dfe35c03302ab89473a6b7598b8b7c0b0de25c1221dc8770ce0cf0",
-      "bytes": 1665714,
+      "sha256": "fb7ec2fd3a4057dd9b845271fdb62f9636240ae752dd0669ca250f78156589b4",
+      "bytes": 1668213,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -6897,6 +6909,24 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/components/rtc/cameraBackground.test.ts",
+      "sha256": "8c4ad70137d6ddf3ce72277c169cb525bd210785a72f0a755ea17f519cc4bfd0",
+      "bytes": 5711,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/rtc/cameraBackground.ts",
+      "sha256": "4cfb254315db53ffa1ad914002edc6bddb8dfdd3ed6cbf994d95bfa5644ebc71",
+      "bytes": 8715,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/rtc/cameraBackgroundEffect.ts",
+      "sha256": "ef99b19bcb6c80f0d1d58fb32dad39ffa131746f6accd3725f444e9804fa816d",
+      "bytes": 3984,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/components/rtc/capture/captureEngine.ts",
       "sha256": "4c40187f21e92081660645338f0de276f7a01c62a4e0c743de32bcbbec65db80",
       "bytes": 8126,
@@ -7216,8 +7246,8 @@
     },
     {
       "path": "packages/client/components/rtc/state.tsx",
-      "sha256": "e90993c33463f4e8e7621396244bc646e14f4dc8f5f1d7126ffb53fda430aff5",
-      "bytes": 80156,
+      "sha256": "5d5633e23041ba988ecb3048564d183f0e6938d129f66dbb56e7ad0d06a8ccd4",
+      "bytes": 84142,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7576,8 +7606,8 @@
     },
     {
       "path": "packages/client/components/state/stores/Voice.ts",
-      "sha256": "c84332ae1c6e7093dcb453c63b686d9be363a321180a98d992ff3ecbd78a6712",
-      "bytes": 19949,
+      "sha256": "d36e746e5a8f4169e9716852cb6b0bb2e257ca999d7c8cc2691b8e042d0690a5",
+      "bytes": 21581,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9478,8 +9508,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx",
-      "sha256": "af9d6de782cb30c591eef3b2799ba6fc64b766a2130615d9036ae9e4b04ff122",
-      "bytes": 4883,
+      "sha256": "cf1abb6e24da193e864c7eeef074ebaf034fc07411b4801b5d5aa04b56b6cd75",
+      "bytes": 5000,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11824,8 +11854,8 @@
     },
     {
       "path": "packages/client/package.json",
-      "sha256": "73ddbc16887d60385fadc014df7e4fb3568dabbe784ade47930868a0fb3dfdd5",
-      "bytes": 6568,
+      "sha256": "452f9353561ed9575cd7adb958fbb02a3ca256f18dba614ca23f99c7efd366fb",
+      "bytes": 6610,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -12048,6 +12078,30 @@
       "path": "packages/client/public/brand/zrzur-mark.svg",
       "sha256": "57b8b7122acaa1d82ebc4b99376d67b1d1febbb1a159b0177419be26006efb2c",
       "bytes": 743,
+      "category": "reviewed-product-asset"
+    },
+    {
+      "path": "packages/client/public/camera-backgrounds/aurora.svg",
+      "sha256": "85ef1c268a4a2cb1d7ba33127d9ccd4f4f164639252571b020439e80f6f12072",
+      "bytes": 2704,
+      "category": "reviewed-product-asset"
+    },
+    {
+      "path": "packages/client/public/camera-backgrounds/dusk.svg",
+      "sha256": "e0e435e7818c88c1044a7714f8d2ac6637efe8f4463f91e2a10e2e40912f114c",
+      "bytes": 2431,
+      "category": "reviewed-product-asset"
+    },
+    {
+      "path": "packages/client/public/camera-backgrounds/raspberry.svg",
+      "sha256": "fd521723db5899ed2a387559da3badb02c93e86e4eec3cdca1034bcd0ca1eccd",
+      "bytes": 1851,
+      "category": "reviewed-product-asset"
+    },
+    {
+      "path": "packages/client/public/camera-backgrounds/studio.svg",
+      "sha256": "2a770492623bb54649af4aae1575eef025437449b010490faa3bcd8ee9b0308c",
+      "bytes": 1021,
       "category": "reviewed-product-asset"
     },
     {
@@ -36034,8 +36088,8 @@
     },
     {
       "path": "packages/client/scripts/copyAssets.mjs",
-      "sha256": "bbba95e62be057a16a6b1b154737757f2376f84b7c60c3d2292d67a5a317afab",
-      "bytes": 1576,
+      "sha256": "99de36294b33b5bce34fda8ab34a96c77adb1d73c2ae6ebe9ca8d5adc7bc4451",
+      "bytes": 1729,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -38218,8 +38272,8 @@
     },
     {
       "path": "packages/client/scripts/rnnoiseAssets.mjs",
-      "sha256": "d5e136c80c8f2fd087f9a89e9ac5dd90e75d4e43f83f1bf2d3b2c55d6a34542b",
-      "bytes": 1391,
+      "sha256": "10d634054b8d355d968dc6dee1b48f3093c82d9993b2e341459719408fe722a9",
+      "bytes": 2802,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41391,6 +41445,30 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "packages/client/vendor/mediapipe.test.ts",
+      "sha256": "5122a09c06e0db55c45ff92dee05dbe7430581cae17c07c6c6865a8d2d675e43",
+      "bytes": 999,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/vendor/mediapipe/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "category": "license-and-attribution"
+    },
+    {
+      "path": "packages/client/vendor/mediapipe/SOURCES.md",
+      "sha256": "8648183a47666fbb4982d48b59f8a267d9d983fbd1a9538b371c1b2d3dfbed12",
+      "bytes": 1602,
+      "category": "public-documentation"
+    },
+    {
+      "path": "packages/client/vendor/mediapipe/selfie_segmenter.tflite",
+      "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+      "bytes": 249537,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "packages/client/vendor/rnnoise.test.ts",
       "sha256": "40fd50567d93638f9daf37978c939f80966d8e095f3274182e2d96e63cad732a",
       "bytes": 1107,
@@ -41422,8 +41500,8 @@
     },
     {
       "path": "packages/client/vite.config.ts",
-      "sha256": "f38bf785ce6e07a1446c0b1ecf493838e8ba51d9a7a98c096d0bd1d6d0590831",
-      "bytes": 9970,
+      "sha256": "1ad92db661ca49cf220f122ecb6a7f49a803aad2b8d8d3a22d4251cd786ea95e",
+      "bytes": 10565,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41968,8 +42046,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "sha256": "1c404adb7b3c24312081ccf3e56f0d68c8fccd77070353a10997b29258583d16",
-      "bytes": 496070,
+      "sha256": "c3209341b2b49ecab39068d67e3af4f3d3600bce264ebe0d1c4fc6c231a3fedb",
+      "bytes": 497756,
       "category": "product-source-or-build-manifest"
     },
     {
