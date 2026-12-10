@@ -145,14 +145,14 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
           <AvatarDecoration
             decoration={user()?.style?.decoration}
             file={user()?.style?.decoration_file}
-            size={props.compact || inCall() ? 44 : 56}
+            size={44}
           >
             <Avatar
-              // the picture fills the card's height, from the top of the
-              // name to the foot of the status (owner, 2026-12-08: the
-              // picture larger, the card as tall as the composer); larger
-              // than the card, half outside its start (owner, 2026-12-08)
-              size={props.compact || inCall() ? 44 : 56}
+              // 44 px inside the card, with its decoration around it inside
+              // the card too (owner, 2026-12-10: the larger picture half
+              // outside the card, with a decoration, looked bad: "smaller
+              // circle, all of it inside")
+              size={44}
               src={user()?.animatedAvatarURL}
               fallback={user()?.username}
               holepunch="bottom-right"
@@ -1001,31 +1001,6 @@ const Bar = styled("div", {
         "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px))",
     },
 
-    // out of a call the card starts behind the picture, at its middle, and
-    // the picture (larger than the card) sits half outside it (owner,
-    // 2026-12-08, design 6 of six; corners as everywhere else). In a call
-    // the card keeps its place under the channel list and the picture its
-    // 44 px inside the row (owner, 2026-12-08: "back in its place")
-    "&[data-in-call='false']:not([data-compact='true'])": {
-      marginInlineStart: "28px",
-    },
-    "&[data-in-call='false'][data-over-page]:not([data-compact='true'])": {
-      width:
-        "calc(100% + var(--z-sidebar-width, 260px) - 2 * var(--z-dock-gap, 8px) - 28px)",
-    },
-    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row]": {
-      paddingInlineEnd: "6px",
-    },
-    "&[data-in-call='false']:not([data-compact='true']) > [data-account-row] > button:first-child":
-      {
-        marginInlineStart: "-36px",
-        paddingBlock: 0,
-        paddingInlineStart: 0,
-        paddingInlineEnd: "4px",
-        gap: "8px",
-        // no hover shape around the picture and name (owner, 2026-12-08)
-        _hover: { background: "transparent" },
-      },
     // channel list hidden: no card squeezed into the rail, just the avatar,
     // centred like the server icons above it
     "&[data-compact='true']": {
@@ -1064,16 +1039,6 @@ const identity = cva({
     cursor: "pointer",
     borderRadius: "var(--z-radius-sm, 6px)",
     textAlign: "start",
-
-    // A decoration is 1.5x the picture, so it reaches a quarter of the
-    // picture below it; the card sits only the dock gap above the window's
-    // edge, and the rest was cut off (owner, 2026-12-10: "the effects
-    // disappear at the bottom"). Lift the picture with its decoration by
-    // what does not fit, no more.
-    "& > .z-deco": {
-      translate:
-        "0 min(0px, calc(var(--z-dock-gap, 8px) - var(--deco-size) * 0.25))",
-    },
 
     _hover: {
       background:
