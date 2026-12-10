@@ -46878,3 +46878,35 @@ msgstr "Команда остаётся со своим сервером."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Капитаном команды может быть только владелец сервера."
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Спам-запросы"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Запросы от аккаунтов, похожих на массовые рассылки. Они не присылают уведомлений. Примите запрос, чтобы перенести его в ваши беседы."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Показать спам-запросы ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Скрыть спам-запросы"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "Вы отправили много запросов за короткое время. Подождите немного и попробуйте снова."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "Вы отправили слишком много запросов на переписку или в друзья за короткое время, поэтому новые запросы приостановлены до {date}. Ваши друзья и беседы работают как прежде. Обжаловать можно в разделе Настройки > Жалобы и статус."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "Вы отправили слишком много запросов на переписку или в друзья за короткое время, поэтому новые запросы на время приостановлены. Ваши друзья и беседы работают как прежде."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "Новые запросы приостановлены"

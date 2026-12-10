@@ -46878,3 +46878,35 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "垃圾请求"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "来自疑似群发账号的请求。它们不会通知你。接受某个请求即可将其移到你的对话中。"
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "显示垃圾请求（{0}）"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "隐藏垃圾请求"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "你在短时间内发送了大量请求。请稍等片刻再试。"
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "你在短时间内发送了过多私信请求或好友请求，因此新请求已暂停至 {date}。你的好友和对话仍可正常使用。你可以在 设置 > 举报与信誉 中申诉。"
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "你在短时间内发送了过多私信请求或好友请求，因此新请求已暂时暂停。你的好友和对话仍可正常使用。"
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "新请求已暂停"

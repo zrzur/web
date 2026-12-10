@@ -48559,3 +48559,35 @@ msgstr "Ein Team bleibt bei seinem Server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Spam-Anfragen"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Anfragen von Konten, die nach Massenversand aussehen. Sie benachrichtigen dich nicht. Nimm eine an, um sie zu deinen Unterhaltungen zu verschieben."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Spam-Anfragen anzeigen ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Spam-Anfragen ausblenden"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "Du hast in kurzer Zeit sehr viele Anfragen gesendet. Warte kurz und versuche es dann noch einmal."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "Du hast in kurzer Zeit zu viele Nachrichten- oder Freundschaftsanfragen gesendet, deshalb sind neue Anfragen bis {date} pausiert. Deine Freunde und Unterhaltungen funktionieren weiter. Du kannst unter Einstellungen > Meldungen & Kontostatus Einspruch einlegen."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "Du hast in kurzer Zeit zu viele Nachrichten- oder Freundschaftsanfragen gesendet, deshalb sind neue Anfragen vorübergehend pausiert. Deine Freunde und Unterhaltungen funktionieren weiter."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "Neue Anfragen pausiert"

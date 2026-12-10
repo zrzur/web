@@ -46878,3 +46878,35 @@ msgstr "Un equipo se queda con su servidor."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Solo el propietario del servidor puede ser el capitán del equipo."
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Solicitudes de spam"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Solicitudes de cuentas que parecen enviar mensajes masivos. No te notifican. Acepta una para moverla a tus conversaciones."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Mostrar solicitudes de spam ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Ocultar solicitudes de spam"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "Has enviado muchas solicitudes en poco tiempo. Espera un poco y vuelve a intentarlo."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "Has enviado demasiadas solicitudes de mensaje o de amistad en poco tiempo, así que las nuevas solicitudes están en pausa hasta el {date}. Tus amigos y conversaciones siguen funcionando. Puedes apelar en Ajustes > Denuncias y situación."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "Has enviado demasiadas solicitudes de mensaje o de amistad en poco tiempo, así que las nuevas solicitudes están en pausa por un tiempo. Tus amigos y conversaciones siguen funcionando."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "Nuevas solicitudes en pausa"
