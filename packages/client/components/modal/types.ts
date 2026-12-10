@@ -351,6 +351,11 @@ export type Modals =
       acknowledge: () => Promise<void>;
     }
   | {
+      /** Unlock end-to-end encryption on this device (0023) */
+      type: "e2ee_unlock";
+      e2ee: import("@revolt/client/e2ee").E2ee;
+    }
+  | {
       type: "rename_session";
       session: Session;
     }

@@ -54,6 +54,7 @@ import { MyBadges } from "./user/badges/MyBadges";
 import { BlockedUsers } from "./user/BlockedUsers";
 import { ConnectedApps } from "./user/ConnectedApps";
 import { Connections } from "./user/connections/Connections";
+import { EncryptionSettings } from "./user/Encryption";
 import { Feedback } from "./user/Feedback";
 import { IgnoredUsers } from "./user/IgnoredUsers";
 import { KeybindsSettings } from "./user/Keybinds";
@@ -118,6 +119,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
     switch (id) {
       case "account":
       case "sessions":
+      case "encryption":
         return (
           <SettingsTabs
             label={t`My account`}
@@ -133,6 +135,12 @@ const Config: SettingsConfiguration<{ server: Server }> = {
                 id: "sessions",
                 label: <Trans>Devices</Trans>,
                 render: () => <Sessions />,
+              },
+              {
+                // end-to-end encryption of direct messages and groups (0023)
+                id: "encryption",
+                label: <Trans>Encryption</Trans>,
+                render: () => <EncryptionSettings />,
               },
             ]}
           />
@@ -480,7 +488,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
           entries: [
             {
               id: "account",
-              pages: ["sessions"],
+              pages: ["sessions", "encryption"],
               // the account and the profile had two look-alike people
               icon: <Icon name="user-gear" size={20} />,
               title: <Trans>My account</Trans>,
@@ -509,6 +517,7 @@ const Config: SettingsConfiguration<{ server: Server }> = {
             ...(
               [
                 ["sessions", <Trans>My account</Trans>],
+                ["encryption", <Trans>My account</Trans>],
                 ["server-profiles", <Trans>Profile</Trans>],
                 ["badges", <Trans>Profile</Trans>],
                 ["ignored", <Trans>Privacy & safety</Trans>],

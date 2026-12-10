@@ -975,6 +975,10 @@ export function useError() {
           return t`The security check didn't work. Please try again.`;
         case "CannotEditMessage":
           return t`Cannot edit this message.`;
+        case "E2eeConflict":
+          return t`Someone changed this encrypted chat at the same moment. Please try again.`;
+        case "E2eeRequired":
+          return t`This chat is end-to-end encrypted. Unlock encryption on this device to send here.`;
         case "CannotGiveMissingPermissions":
           return t`You cannot give yourself missing permissions.`;
         case "CannotJoinCall":

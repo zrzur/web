@@ -6,9 +6,11 @@ import { ulid } from "ulid";
 import { insecureUniqueId } from "@revolt/common";
 import { useInstance } from "@revolt/instance";
 
+import { encryptedChats } from "@revolt/client/e2ee/registry";
 import { AbstractStore } from ".";
 import { State } from "..";
 import { LAYOUT_SECTIONS } from "./Layout";
+
 import { outboxRetryDelay, outcomeOfError, waitsToBeSent } from "./outboxRules";
 
 export interface DraftData {
@@ -153,6 +155,20 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
       drafts: {},
       outbox: {},
     };
+  }
+
+  /**
+   * Drafts and unsent messages of end-to-end encrypted chats (0023) never
+   * reach the device's storage: their text exists only in this page
+   */
+  forDisk(value: TypeDraft): TypeDraft {
+    const drafts = { ...value.drafts };
+    const outbox = { ...value.outbox };
+    for (const channel of encryptedChats) {
+      delete drafts[channel];
+      delete outbox[channel];
+    }
+    return { ...value, drafts, outbox };
   }
 
   /**

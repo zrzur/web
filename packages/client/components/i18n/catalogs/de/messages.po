@@ -48559,3 +48559,175 @@ msgstr "Ein Team bleibt bei seinem Server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."
+
+#: components/client/e2ee
+msgid "A word does not match. Check your list."
+msgstr "Ein Wort stimmt nicht. Prüfe deine Liste."
+
+#: components/client/e2ee
+msgid "Add a passkey"
+msgstr "Passkey hinzufügen"
+
+#: components/client/e2ee
+msgid "Also add a passkey"
+msgstr "Auch einen Passkey hinzufügen"
+
+#: components/client/e2ee
+msgid "Decrypting…"
+msgstr "Wird entschlüsselt …"
+
+#: components/client/e2ee
+msgid "Direct messages and groups can be end-to-end encrypted: only the people in the chat can read them, on devices they unlocked. Zrzur's servers keep only data they cannot read. Who talks to whom, and when, is still visible to the server."
+msgstr "Direktnachrichten und Gruppen können Ende-zu-Ende-verschlüsselt werden: Nur die Personen im Chat können sie lesen, auf Geräten, die sie entsperrt haben. Die Server von Zrzur speichern nur Daten, die sie nicht lesen können. Wer mit wem und wann schreibt, sieht der Server weiterhin."
+
+#: components/client/e2ee
+msgid "Encrypted message. Unlock encryption to read it."
+msgstr "Verschlüsselte Nachricht. Entsperre die Verschlüsselung, um sie zu lesen."
+
+#: components/client/e2ee
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#: components/client/e2ee
+msgid "Encryption is not available on this server."
+msgstr "Verschlüsselung ist auf diesem Server nicht verfügbar."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab of this browser."
+msgstr "Die Verschlüsselung ist in einem anderen Tab dieses Browsers entsperrt."
+
+#: components/client/e2ee
+msgid "Encryption is unlocked in another tab. Use that tab for encrypted chats."
+msgstr "Die Verschlüsselung ist in einem anderen Tab entsperrt. Nutze diesen Tab für verschlüsselte Chats."
+
+#: components/client/e2ee
+msgid "End-to-end encryption"
+msgstr "Ende-zu-Ende-Verschlüsselung"
+
+#: components/client/e2ee
+msgid "I wrote them down"
+msgstr "Ich habe sie aufgeschrieben"
+
+#: components/client/e2ee
+msgid "It locks by itself after 30 minutes without use, when you sign out or close the tab."
+msgstr "Sie sperrt sich nach 30 Minuten ohne Nutzung von selbst, beim Abmelden oder wenn du den Tab schließt."
+
+#: components/client/e2ee
+msgid "Lock now"
+msgstr "Jetzt sperren"
+
+#: components/client/e2ee
+msgid "Locked on this device"
+msgstr "Auf diesem Gerät gesperrt"
+
+#: components/client/e2ee
+msgid "Messages here are end-to-end encrypted."
+msgstr "Nachrichten hier sind Ende-zu-Ende-verschlüsselt."
+
+#: components/client/e2ee
+msgid "New direct messages and groups with people who turned it on too are encrypted. You get 12 recovery words: with them you unlock on a new device. Without them and without a passkey, encrypted messages cannot be recovered, not even by Zrzur."
+msgstr "Neue Direktnachrichten und Gruppen mit Personen, die sie ebenfalls eingeschaltet haben, werden verschlüsselt. Du erhältst 12 Wiederherstellungswörter: Mit ihnen entsperrst du auf einem neuen Gerät. Ohne sie und ohne Passkey lassen sich verschlüsselte Nachrichten nicht wiederherstellen, auch nicht durch Zrzur."
+
+#: components/client/e2ee
+msgid "New recovery words"
+msgstr "Neue Wiederherstellungswörter"
+
+#: components/client/e2ee
+msgid "Or type your 12 recovery words"
+msgstr "Oder gib deine 12 Wiederherstellungswörter ein"
+
+#: components/client/e2ee
+msgid "Passkey {0}"
+msgstr "Passkey {0}"
+
+#: components/client/e2ee
+msgid "Passkey added"
+msgstr "Passkey hinzugefügt"
+
+#: components/client/e2ee
+msgid "Someone changed this encrypted chat at the same moment. Please try again."
+msgstr "Jemand hat diesen verschlüsselten Chat im selben Moment geändert. Bitte versuche es erneut."
+
+#: components/client/e2ee
+msgid "That passkey does not unlock encryption. Try another one or use your recovery words."
+msgstr "Dieser Passkey entsperrt die Verschlüsselung nicht. Versuche einen anderen oder nutze deine Wiederherstellungswörter."
+
+#: components/client/e2ee
+msgid "These words do not unlock encryption. Check each word and try again."
+msgstr "Diese Wörter entsperren die Verschlüsselung nicht. Prüfe jedes Wort und versuche es erneut."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to read and write here."
+msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüsselung auf diesem Gerät, um hier zu lesen und zu schreiben."
+
+#: components/client/e2ee
+msgid "This chat is end-to-end encrypted. Unlock encryption on this device to send here."
+msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Entsperre die Verschlüsselung auf diesem Gerät, um hier zu senden."
+
+#: components/client/e2ee
+msgid "This device cannot read this message."
+msgstr "Dieses Gerät kann diese Nachricht nicht lesen."
+
+#: components/client/e2ee
+msgid "This passkey cannot unlock encryption. Try another one."
+msgstr "Dieser Passkey kann die Verschlüsselung nicht entsperren. Versuche einen anderen."
+
+#: components/client/e2ee
+msgid "Turn on encryption"
+msgstr "Verschlüsselung einschalten"
+
+#: components/client/e2ee
+msgid "Type these words from your list to check them."
+msgstr "Gib diese Wörter aus deiner Liste ein, um sie zu prüfen."
+
+#: components/client/e2ee
+msgid "Unlock"
+msgstr "Entsperren"
+
+#: components/client/e2ee
+msgid "Unlock encryption"
+msgstr "Verschlüsselung entsperren"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey"
+msgstr "Mit Passkey entsperren"
+
+#: components/client/e2ee
+msgid "Unlock with a passkey or your 12 recovery words to read and write encrypted chats here."
+msgstr "Entsperre mit einem Passkey oder deinen 12 Wiederherstellungswörtern, um hier verschlüsselte Chats zu lesen und zu schreiben."
+
+#: components/client/e2ee
+msgid "Unlock with words"
+msgstr "Mit Wörtern entsperren"
+
+#: components/client/e2ee
+msgid "Unlock with your fingerprint, face or security key. Works only with passkeys that support unlocking (PRF)."
+msgstr "Entsperre mit Fingerabdruck, Gesicht oder Sicherheitsschlüssel. Funktioniert nur mit Passkeys, die das Entsperren unterstützen (PRF)."
+
+#: components/client/e2ee
+msgid "Unlocked on this device"
+msgstr "Auf diesem Gerät entsperrt"
+
+#: components/client/e2ee
+msgid "Ways to unlock"
+msgstr "Möglichkeiten zum Entsperren"
+
+#: components/client/e2ee
+msgid "Word {0}"
+msgstr "Wort {0}"
+
+#: components/client/e2ee
+msgid "Write these 12 words down, in order, and keep them somewhere safe. Anyone with them can read your encrypted messages."
+msgstr "Schreib diese 12 Wörter der Reihe nach auf und bewahre sie sicher auf. Wer sie hat, kann deine verschlüsselten Nachrichten lesen."
+
+#: components/client/e2ee
+msgid "Your encrypted chats open only on devices you unlock. The keys stay in this tab's memory until you lock, sign out or close it."
+msgstr "Deine verschlüsselten Chats öffnen sich nur auf Geräten, die du entsperrst. Die Schlüssel bleiben im Speicher dieses Tabs, bis du sperrst, dich abmeldest oder ihn schließt."
+
+#: components/client/e2ee
+msgid "Your old words stop working once the new ones are made."
+msgstr "Deine alten Wörter funktionieren nicht mehr, sobald die neuen erstellt sind."
+
+#: components/client/e2ee
+msgid "Encrypted message"
+msgstr "Verschlüsselte Nachricht"

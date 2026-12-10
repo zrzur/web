@@ -43,6 +43,8 @@
   "DisallowedMFAMethod",
   "DiscriminatorChangeRatelimited",
   "DuplicateNonce",
+  "E2eeConflict",
+  "E2eeRequired",
   "EmailFailed",
   "EmptyMessage",
   "FailedValidation",

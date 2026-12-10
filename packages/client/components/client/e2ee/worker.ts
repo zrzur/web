@@ -1,0 +1,157 @@
+/// <reference lib="webworker" />
+/**
+ * The encryption Worker (proposal 0023): the only place that holds keys.
+ *
+ * The bundle key and the MLS state live in WebAssembly memory here. The page
+ * sends and gets back only locked bytes, ciphertext and the text a person
+ * reads; ending the Worker (lock, sign-out, closing the tab) wipes them.
+ * Nothing is written to IndexedDB, localStorage, caches or disk.
+ */
+import init, {
+  Device,
+  Vault,
+  newRecoveryWords,
+  recoveryWordsValid,
+} from "../../../vendor/zrzur-e2ee/zrzur_e2ee.js";
+import wasmUrl from "../../../vendor/zrzur-e2ee/zrzur_e2ee_bg.wasm?url";
+
+import type { WorkerOps } from "./protocol";
+
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const bytes = (text: string) => encoder.encode(text);
+
+let vault: Vault | undefined;
+let device: Device | undefined;
+let account = "";
+let deviceId = "";
+
+function needVault(): Vault {
+  if (!vault) throw new Error("locked");
+  return vault;
+}
+
+function needDevice(): Device {
+  if (!device) throw new Error("no device");
+  return device;
+}
+
+const ops: WorkerOps = {
+  async start(args) {
+    await init({ module_or_path: wasmUrl });
+    account = args.account;
+    deviceId = args.device;
+    return true;
+  },
+  create() {
+    vault = Vault.generate();
+    const words = newRecoveryWords();
+    return { words, recoveryWrap: vault.wrapForWords(account, words) };
+  },
+  wordsValid: ({ words }) => recoveryWordsValid(words),
+  newRecoveryWrap() {
+    const words = newRecoveryWords();
+    return { words, recoveryWrap: needVault().wrapForWords(account, words) };
+  },
+  unlockWords({ words, wrap }) {
+    vault = Vault.fromWords(account, words, wrap);
+    return true;
+  },
+  unlockPasskey({ credentialId, prf, wrap }) {
+    vault = Vault.fromPasskey(account, credentialId, prf, wrap);
+    return true;
+  },
+  wrapPasskey: ({ credentialId, prf }) =>
+    needVault().wrapForPasskey(account, credentialId, prf),
+  openDevice({ locked }) {
+    device = needVault().openDevice(account, deviceId, locked);
+    return true;
+  },
+  newDevice() {
+    needVault();
+    device = new Device(bytes(`${account}:${deviceId}`));
+    return true;
+  },
+  lockDevice: () => needVault().lockDevice(account, deviceId, needDevice()),
+  keyPackages({ count }) {
+    const out: Uint8Array[] = [];
+    for (let i = 0; i < count; i++) out.push(needDevice().keyPackage());
+    return out;
+  },
+  hasGroup: ({ group }) => !!device?.hasGroup(bytes(group)),
+  epoch: ({ group }) => needDevice().epoch(bytes(group)),
+  members: ({ group }) =>
+    (needDevice().members(bytes(group)) as Uint8Array[]).map((member) =>
+      decoder.decode(member),
+    ),
+  createGroup({ group }) {
+    needDevice().createGroup(bytes(group));
+    return true;
+  },
+  change({ group, keyPackages, remove }) {
+    const [commit, welcome, groupInfo] = needDevice().change(
+      bytes(group),
+      keyPackages,
+      remove.map(bytes),
+    ) as [Uint8Array, Uint8Array | undefined, Uint8Array | undefined];
+    return { commit, welcome, groupInfo };
+  },
+  confirm({ group }) {
+    needDevice().confirm(bytes(group));
+    return true;
+  },
+  discard({ group }) {
+    needDevice().discard(bytes(group));
+    return true;
+  },
+  forget({ group }) {
+    needDevice().forget(bytes(group));
+    return true;
+  },
+  groupInfo: ({ group }) => needDevice().groupInfo(bytes(group)),
+  join: ({ welcome }) => decoder.decode(needDevice().join(welcome)),
+  joinExternal({ groupInfo }) {
+    const [group, commit, info] = needDevice().joinExternal(groupInfo) as [
+      Uint8Array,
+      Uint8Array,
+      Uint8Array | undefined,
+    ];
+    return { group: decoder.decode(group), commit, groupInfo: info };
+  },
+  encrypt: ({ group, text }) => needDevice().encrypt(bytes(group), bytes(text)),
+  read({ group, message }) {
+    const out = needDevice().read(bytes(group), message) as {
+      kind: "text" | "changed" | "removed";
+      sender?: Uint8Array;
+      text?: Uint8Array;
+    };
+    return {
+      kind: out.kind,
+      sender: out.sender && decoder.decode(out.sender),
+      text: out.text && decoder.decode(out.text),
+    };
+  },
+  safetyCode: ({ group }) => needDevice().safetyCode(bytes(group)),
+  archiveLock: ({ message, text }) =>
+    needVault().lockArchive(account, message, bytes(text)),
+  archiveOpen: ({ message, data }) =>
+    decoder.decode(needVault().openArchive(account, message, data)),
+};
+
+self.onmessage = async ({ data }: MessageEvent) => {
+  const { id, op, args } = data as {
+    id: number;
+    op: keyof WorkerOps;
+    args: never;
+  };
+  try {
+    const value = await (ops[op] as (args: unknown) => unknown)(args ?? {});
+    self.postMessage({ id, ok: true, value });
+  } catch (error) {
+    self.postMessage({
+      id,
+      ok: false,
+      error: String((error as Error)?.message ?? error),
+    });
+  }
+};
