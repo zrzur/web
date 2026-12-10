@@ -1,5 +1,7 @@
 import type { UserPrivacy } from "@zrzur/sdk/solid";
 
+import type { MediaFilter } from "@revolt/client/sensitiveMedia";
+
 /** Who may see a part of you, widest first */
 export type PrivacyAudience = "Mutual" | "Friends" | "Nobody";
 
@@ -23,6 +25,12 @@ export type Privacy = UserPrivacy & {
    * saved ones for when it is off again.
    */
   private_account?: boolean;
+  /**
+   * Sensitive-media filter (proposal 0026): what the app does with pictures
+   * this device flags, for each kind of conversation. Sent by servers with
+   * media safety (2026-12); Show is not kept under 18.
+   */
+  media_filter?: MediaFilter;
 };
 
 /**

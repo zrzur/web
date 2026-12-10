@@ -463,6 +463,9 @@ export function useError() {
       }
       // "Copy a server setup": the dialog words these itself; these lines
       // are for anywhere else the errors may surface
+      if ((err.type as string) === "MediaBlocked") {
+        return t`This file was removed earlier for breaking the rules and can't be uploaded again. This was checked automatically; if you think it's a mistake, contact support.`;
+      }
       if ((err.type as string) === "ImportInvalid") {
         return t`This is not a complete server template. Copy the whole text and paste it again.`;
       }

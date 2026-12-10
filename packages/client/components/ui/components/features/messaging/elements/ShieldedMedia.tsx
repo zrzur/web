@@ -1,4 +1,4 @@
-import { JSX, Match, Switch, createSignal } from "solid-js";
+import { JSX, Match, Show, Switch, createSignal } from "solid-js";
 
 import { Trans } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
@@ -19,6 +19,11 @@ import { Icon } from "@revolt/ui/icons/Icon";
 export function ShieldedMedia(props: {
   shield?: "blur" | "block";
   fill?: boolean;
+  /**
+   * Why it is covered: from someone who isn't a friend (Zrzur Shield), or
+   * flagged by the sensitive-media filter on this device
+   */
+  reason?: "stranger" | "sensitive";
   children: JSX.Element;
 }) {
   const [shown, setShown] = createSignal(false);
@@ -29,7 +34,12 @@ export function ShieldedMedia(props: {
         <Hidden data-shield="block" data-fill={props.fill ? "" : undefined}>
           <Icon name="eye-slash" size={20} />
           <span>
-            <Trans>Media hidden by Zrzur Shield</Trans>
+            <Show
+              when={props.reason === "sensitive"}
+              fallback={<Trans>Media hidden by Zrzur Shield</Trans>}
+            >
+              <Trans>Sensitive picture hidden</Trans>
+            </Show>
           </span>
         </Hidden>
       </Match>
@@ -41,10 +51,20 @@ export function ShieldedMedia(props: {
           <Cover>
             <Icon name="shield-check" size={20} />
             <span>
-              <Trans>
-                Zrzur Shield blurred this because it's from someone who isn't
-                your friend.
-              </Trans>
+              <Show
+                when={props.reason === "sensitive"}
+                fallback={
+                  <Trans>
+                    Zrzur Shield blurred this because it's from someone who
+                    isn't your friend.
+                  </Trans>
+                }
+              >
+                <Trans>
+                  This picture may be sensitive. Your device checked it; nothing
+                  was sent anywhere.
+                </Trans>
+              </Show>
             </span>
             <ShowButton
               type="button"
