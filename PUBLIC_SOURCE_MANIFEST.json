@@ -298,8 +298,8 @@
     },
     {
       "path": "MODIFICATIONS.md",
-      "sha256": "727f38192618bba0f28ec3a915889a6971e2f0f6a1865fa493e3fb3a952f69a6",
-      "bytes": 1074,
+      "sha256": "4e4205ab6e888fc35ed27333e65349296ba4907a68d3d34281c5e87ca039e0ba",
+      "bytes": 1306,
       "category": "public-documentation"
     },
     {
@@ -3712,8 +3712,8 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowLogin.tsx",
-      "sha256": "c8d41fc03067cbd6d200977cc4a34515af0f99364c3198410f50c0608849992d",
-      "bytes": 12066,
+      "sha256": "ed84924f58d2b7fb6628c2850dc4283043e8af0efb8379f3b5f897a5b5c28f0b",
+      "bytes": 12942,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3742,14 +3742,26 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowRestricted.dom.test.tsx",
-      "sha256": "29ca3f5e05fce9100ff2a1372f939ae59a71f81d056ad94bea773d6452c771e4",
-      "bytes": 3006,
+      "sha256": "853a3286b28bf6f567aff1bff4e8820701c2871b07e4dba3876c6554a4a5df6c",
+      "bytes": 3700,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/auth/src/flows/FlowRestricted.tsx",
-      "sha256": "c36305ab984284d0b400a632421f0e0a65b0d6fa009997ca25b610e3150bbac6",
-      "bytes": 6013,
+      "sha256": "37734db0f828fda150e014555dfceb426374b56f2e0bd557d618e326f4701c89",
+      "bytes": 7468,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "packages/client/components/auth/src/flows/FlowRevertEmail.dom.test.tsx",
+      "sha256": "76a013b383cf7cdfeb9f5c986e5e41a701bc940312eac5b2fa0ba73c934b0ce9",
+      "bytes": 3260,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "packages/client/components/auth/src/flows/FlowRevertEmail.tsx",
+      "sha256": "cfb2b163526d17196596af84f66dffa46cb3128edaaa0fb2a77f467195c0e9ef",
+      "bytes": 4312,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3814,14 +3826,14 @@
     },
     {
       "path": "packages/client/components/auth/src/flows/loginStepUp.test.ts",
-      "sha256": "4f51dce1ee071aa059421c9e85ff7e823b023513ee20d6fb05d71f2123f9ccbf",
-      "bytes": 1061,
+      "sha256": "675e01b3ac16b7431cba7d878c9c771a5735819ef95bc19345786e39b7b138ac",
+      "bytes": 1412,
       "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "packages/client/components/auth/src/flows/loginStepUp.ts",
-      "sha256": "89262cd9fc465cae57ff90ce015a4b15944b30e21ea3c70a0b3af47963ab6f55",
-      "bytes": 883,
+      "sha256": "1c8f94de038dfce50bf7cf2fd807604e450e71e06f09728696271495981c625a",
+      "bytes": 1069,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3892,8 +3904,8 @@
     },
     {
       "path": "packages/client/components/client/Controller.ts",
-      "sha256": "783e09da11c6dbc5e0f27379bc9646edac4ebe6ebd30e2501ebbb3c01ad74872",
-      "bytes": 30345,
+      "sha256": "4a9acffd939a13bc62bfc7b0a987abee274ac90388cd2fbd98de2706067698dd",
+      "bytes": 30689,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4534,8 +4546,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ar/messages.po",
-      "sha256": "09fbe1639888aa1448e8f8ef4f5a2a31b9959ea50f845f5bad5bac0fccb8994d",
-      "bytes": 1988594,
+      "sha256": "056d60aa023717f8e400bfee2e56ca59e8114d4e3dc2c403466f41f54046e709",
+      "bytes": 1991646,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4678,8 +4690,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/de/messages.po",
-      "sha256": "8c94ad6917730478bb5786f50a88b88b761929525d5d4c403fde74a6bfc81dcb",
-      "bytes": 1825167,
+      "sha256": "fda8dd765ecf2ba2c64df9cbaaf2ad60169906fce55e79444d0888925fc8065d",
+      "bytes": 1827983,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4714,8 +4726,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/en/messages.po",
-      "sha256": "1062f20138d3b99cda49360fdc7e7be7839dd1c87d3afe7e3b15a8f480dc3f28",
-      "bytes": 1757166,
+      "sha256": "3c7b08f3d52d3e2118818d2a06a2491c53e05dc6d6629d5a1b4536953af6fe19",
+      "bytes": 1759869,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4738,8 +4750,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/es/messages.po",
-      "sha256": "65a2763d8011f1ef513e9ccaf48bff927761c9c08baf435dbf929008980cd7ac",
-      "bytes": 1718714,
+      "sha256": "ebe76b09e00d32fa6982fa371471524aa28a9bc3fd31944d63d8ef8f45ab9f7c",
+      "bytes": 1721521,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4798,8 +4810,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/fr/messages.po",
-      "sha256": "553e31392a373f3f62e2ae0b9e7d150ec5091ff293690ce77a852e0694482117",
-      "bytes": 1745854,
+      "sha256": "7a8651ab1bde1bb83d2962b2e4a116af715295d2a352afcfadf8ba1e6247e852",
+      "bytes": 1748764,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5062,8 +5074,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/ru/messages.po",
-      "sha256": "2cceeab95d1ba96a0e26cea5af4307b193009b2749c86c6977cf9d1b93ae027b",
-      "bytes": 1988207,
+      "sha256": "e953faee795eda0c4e1e0a66158189d6c85c2901c39b06496303274a4ff023f5",
+      "bytes": 1991588,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5230,8 +5242,8 @@
     },
     {
       "path": "packages/client/components/i18n/catalogs/zh-Hans/messages.po",
-      "sha256": "ad932797a4dfe35c03302ab89473a6b7598b8b7c0b0de25c1221dc8770ce0cf0",
-      "bytes": 1665714,
+      "sha256": "83dede7451cec79adba32d1164c33a15d50aab76d76148efdf86796201ab4bb9",
+      "bytes": 1668403,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41074,8 +41086,8 @@
     },
     {
       "path": "packages/client/src/mount.tsx",
-      "sha256": "c1a8a1a9713462d3a3e2c71b2713117622227c3a23a29b7680aa288af237b6cc",
-      "bytes": 4889,
+      "sha256": "9314a28623f6063e322b01357c9a69e3ba8939736770a1c7c7482fc6db44d704",
+      "bytes": 5054,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -42000,7 +42012,7 @@
   "submodules": [
     {
       "path": "packages/stoat.js",
-      "commit": "b0cb8dde127cf75174b1affc723c904eb3437042"
+      "commit": "82cf76a9ce01725b4090ab6c734b04662adfa23e"
     }
   ]
 }
