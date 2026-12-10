@@ -25,8 +25,10 @@ const client = {
   users: { get: () => undefined, fetch: vi.fn(async () => undefined) },
   servers: {
     toList: () => [
-      { id: "S2", name: "Zeta" },
-      { id: "S1", name: "Alpha" },
+      { id: "S2", name: "Zeta", ownerId: "CAP" },
+      { id: "S1", name: "Alpha", ownerId: "CAP" },
+      // only a server's owner makes its team: never offered
+      { id: "S3", name: "Beta", ownerId: "SOMEONE" },
     ],
     get: () => undefined,
   },
@@ -190,7 +192,7 @@ describe("a team's crest and home", () => {
     expect(byTest("team-crest-colour-gold")!.getAttribute("aria-checked")).toBe(
       "true",
     );
-    // the servers, by name, after the empty choice
+    // the servers the person owns, by name, after the empty choice
     const select = byTest("team-field-server")!;
     const options = select.querySelectorAll<HTMLElement>('[role="option"]');
     expect([...options].map((option) => option.dataset.value)).toEqual([
@@ -213,6 +215,7 @@ describe("a team's crest and home", () => {
     routes["get /teams/T1"] = () => ({
       ...TEAM,
       server: "S1",
+      home: { _id: "S1", name: "Home" },
       logo: { _id: "L1", tag: "icons" },
     });
     routes["patch /teams/T1"] = (body) => ({ ...TEAM, ...(body as object) });
@@ -236,5 +239,33 @@ describe("a team's crest and home", () => {
       remove: ["Logo"],
     });
     expect((patch?.[2] as { server?: string }).server).toBeUndefined();
+  });
+
+  it("keeps a team on its server", async () => {
+    routes["get /teams/T1"] = () => ({
+      ...TEAM,
+      server: "S1",
+      home: { _id: "S1", name: "Home" },
+    });
+    show("T1");
+    await settle();
+    const select = byTest("team-field-server")!;
+    const options = select.querySelectorAll<HTMLElement>('[role="option"]');
+    expect([...options].map((option) => option.dataset.value)).toEqual(["S1"]);
+    expect(byTest("team-server-note")!.textContent).toContain("stays with it");
+  });
+
+  it("asks for a new home when the old one is gone, and sends it", async () => {
+    // the server was deleted: the team keeps no `server` and no `home`
+    routes["get /teams/T1"] = () => ({ ...TEAM, server: undefined });
+    routes["patch /teams/T1"] = (body) => ({ ...TEAM, ...(body as object) });
+    show("T1");
+    await settle();
+    byTest("team-submit")!.click();
+    await settle();
+    expect(
+      raw.mock.calls.find(([method]) => method === "patch"),
+    ).toBeUndefined();
+    expect(byTest("team-server-note")!.hasAttribute("data-problem")).toBe(true);
   });
 });

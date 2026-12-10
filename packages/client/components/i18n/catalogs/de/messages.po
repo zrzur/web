@@ -48507,3 +48507,55 @@ msgstr "Ausschalten blendet die Zeile aus und behält, was du gemacht hast: gepl
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Es gibt noch kein Bewerbungsformular. Erstelle eins, dann können sich Mitglieder bewerben."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "Schenke dem Team {wings} Federn, um alle Team-Funktionen freizuschalten."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "Der Heimserver dieses Teams existiert nicht mehr. Wähle zuerst einen neuen Heimserver."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "Heimserver wählen"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "Dieses Team hat keinen Heimserver mehr. Wähle einen neuen, um das Team weiter zu bearbeiten."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "Dieses Team hat keinen Heimserver mehr. Der Captain wählt einen neuen."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, one {Mitglieder schenken dem Team Federn. # Feder schaltet alle Team-Funktionen auf einmal frei: das Kürzel mit Abzeichen, die Farbe, das Banner, ein animiertes Logo, 50 Mitglieder und einen Platz unter „Suchen gerade Spieler“.} other {Mitglieder schenken dem Team Federn. # Federn schalten alle Team-Funktionen auf einmal frei: das Kürzel mit Abzeichen, die Farbe, das Banner, ein animiertes Logo, 50 Mitglieder und einen Platz unter „Suchen gerade Spieler“.}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, one {Braucht # Feder} other {Braucht # Federn}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Nur der Besitzer eines Servers kann ein Team dafür erstellen, ein Team pro Server."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Ein Team gehört zu seinem Server und bleibt dort."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "Dieser Server hat bereits ein Team."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Ein Team bleibt bei seinem Server."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."

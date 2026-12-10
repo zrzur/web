@@ -8,6 +8,7 @@ import {
   type TeamPerks,
   levelFromHome,
   nextTeamLevel,
+  teamLevelWings,
 } from "@revolt/client/teams";
 import { useModals } from "@revolt/modal";
 import { Button } from "@revolt/ui";
@@ -55,11 +56,11 @@ export function TeamWings(props: {
           </Button>
         </BoxHead>
         <Note>
-          <Trans>
-            Members give the team Wings. More Wings unlock higher levels and the
-            looks that make a team stand out: the tag, the banner and the
-            colour.
-          </Trans>
+          <Plural
+            value={props.perks?.levels[0]?.wings ?? teamLevelWings(1)}
+            one="Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now."
+            other="Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now."
+          />
         </Note>
         <Progress>
           <Icon name="feather" size={20} />
@@ -107,7 +108,7 @@ export function TeamWings(props: {
       </Box>
 
       <Show when={props.perks}>
-        <Grid>
+        <Grid data-single={props.perks!.levels.length < 2}>
           <For each={props.perks!.levels}>
             {(entry) => (
               <Box
@@ -190,6 +191,8 @@ const Grid = styled("div", {
     gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
     gap: "12px",
     "@media (max-width: 900px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+    // one team level: one card across the page
+    "&[data-single=true]": { gridTemplateColumns: "minmax(0, 1fr)" },
     // an unlocked level in the success colour, never gold
     "& > section[data-unlocked=true]": {
       borderColor:

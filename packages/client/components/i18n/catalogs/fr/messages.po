@@ -46826,3 +46826,55 @@ msgstr "En désactiver un masque sa ligne et garde ce que vous avez créé : les
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Il n'y a pas encore de formulaire de candidature. Crées-en un, et les membres pourront postuler."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "Donne {wings} Plumes à l’équipe pour débloquer toutes ses fonctionnalités."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "Le serveur d’attache de cette équipe n’existe plus. Choisis d’abord un nouveau serveur d’attache."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "Choisir un serveur d’attache"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "Cette équipe n’a plus de serveur d’attache. Choisis-en un nouveau pour pouvoir la modifier."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "Cette équipe n’a plus de serveur d’attache. Le capitaine en choisit un nouveau."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, one {Les membres donnent des Plumes à l’équipe. # Plume débloque toutes les fonctionnalités d’un coup : le tag et son badge, la couleur, la bannière, un logo animé, 50 membres et une place dans « Recrutent en ce moment ».} other {Les membres donnent des Plumes à l’équipe. # Plumes débloquent toutes les fonctionnalités d’un coup : le tag et son badge, la couleur, la bannière, un logo animé, 50 membres et une place dans « Recrutent en ce moment ».}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, one {Nécessite # Plume} other {Nécessite # Plumes}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Seul le propriétaire d’un serveur peut créer son équipe, une équipe par serveur."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Une équipe appartient à son serveur et y reste."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "Ce serveur a déjà une équipe."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Une équipe reste avec son serveur."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Seul le propriétaire du serveur peut être capitaine de l’équipe."

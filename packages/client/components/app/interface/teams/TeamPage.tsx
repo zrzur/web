@@ -211,6 +211,12 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
       joined: !!joined,
     };
   };
+  /**
+   * The team has no home server any more (its server was deleted, or it
+   * was made before homes): a team is always tied to a server, so the
+   * captain picks a new one
+   */
+  const homeless = () => !!team() && !team()!.home && !home()?.joined;
   // the banner is a paid look: it pauses while the captain has no Plus
   const banner = () =>
     limits().banner
@@ -484,6 +490,37 @@ export function TeamPage(props: { teamId: string; tab?: TeamTab }) {
               </Actions>
               <Show when={error()}>
                 <TeamProblem error={error()} />
+              </Show>
+              <Show when={myRole() && homeless()}>
+                <HomeMissing role="status" data-testid="team-no-home">
+                  <Icon name="house" size={16} />
+                  <span>
+                    <Show
+                      when={isCaptain()}
+                      fallback={
+                        <Trans>
+                          This team has no home server any more. The captain
+                          picks a new one.
+                        </Trans>
+                      }
+                    >
+                      <Trans>
+                        This team has no home server any more. Pick a new one to
+                        keep changing the team.
+                      </Trans>
+                    </Show>
+                  </span>
+                  <Show when={isCaptain()}>
+                    <Button
+                      size="sm"
+                      variant="filled"
+                      data-testid="team-pick-home"
+                      onPress={() => navigate(`${base()}/edit`)}
+                    >
+                      <Trans>Pick a home server</Trans>
+                    </Button>
+                  </Show>
+                </HomeMissing>
               </Show>
             </Box>
 
@@ -1015,5 +1052,25 @@ const Meta = styled("div", {
     flexWrap: "wrap",
     gap: "8px",
     marginBlockStart: "6px",
+  },
+});
+
+/** A team without a home server: what it means and, for the captain, the fix */
+const HomeMissing = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: "8px 12px",
+    padding: "10px 12px",
+    borderRadius: "var(--z-box-radius, 12px)",
+    border:
+      "1px solid color-mix(in srgb, var(--z-status-warning, #f0b429) 45%, transparent)",
+    background:
+      "color-mix(in srgb, var(--z-status-warning, #f0b429) 10%, transparent)",
+    fontSize: "14px",
+    color: "var(--z-fg-primary)",
+    "& > span": { flex: "1 1 220px", minWidth: 0 },
+    "& .z-icon": { "--z-icon-color": "var(--z-status-warning, #f0b429)" },
   },
 });

@@ -46826,3 +46826,55 @@ msgstr "关闭某项会隐藏其所在行，但会保留你已创建的内容：
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "还没有申请表。创建一个后，成员就可以申请了。"
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "赠送队伍 {wings} 个羽毛即可解锁队伍的全部功能。"
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "此队伍的所属服务器已不存在。请先选择新的所属服务器。"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "选择所属服务器"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "此队伍已没有所属服务器。请选择一个新的服务器，才能继续修改队伍。"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "此队伍已没有所属服务器。队长会选择一个新的。"
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, other {成员向队伍赠送羽毛。# 个羽毛即可一次解锁队伍的全部功能：带徽章的队伍标签、颜色、横幅、动态标志、50 名成员，以及在“正在招募”中的位置。}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, other {需要 # 个羽毛}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "只有服务器所有者才能为其创建队伍，每个服务器一支队伍。"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "队伍属于其服务器，并始终留在该服务器。"
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "此服务器已有队伍。"
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "队伍始终留在其服务器。"
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "只有服务器所有者才能担任队长。"

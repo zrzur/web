@@ -46826,3 +46826,55 @@ msgstr "Выключение скрывает строку и сохраняет
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "Формы заявки пока нет. Создайте её, и участники смогут подавать заявки."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "Подарите команде {wings} пера, чтобы открыть все возможности команды."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "Домашнего сервера этой команды больше нет. Сначала выберите новый домашний сервер."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "Выбрать домашний сервер"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "У этой команды больше нет домашнего сервера. Выберите новый, чтобы снова изменять команду."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "У этой команды больше нет домашнего сервера. Капитан выберет новый."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, one {Участники дарят команде Перья. # перо сразу открывает все возможности команды: тег со значком, цвет, баннер, анимированный логотип, 50 участников и место в разделе «Набирают сейчас».} few {Участники дарят команде Перья. # пера сразу открывают все возможности команды: тег со значком, цвет, баннер, анимированный логотип, 50 участников и место в разделе «Набирают сейчас».} many {Участники дарят команде Перья. # перьев сразу открывают все возможности команды: тег со значком, цвет, баннер, анимированный логотип, 50 участников и место в разделе «Набирают сейчас».} other {Участники дарят команде Перья. # пера сразу открывают все возможности команды: тег со значком, цвет, баннер, анимированный логотип, 50 участников и место в разделе «Набирают сейчас».}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, one {Нужно # перо} few {Нужно # пера} many {Нужно # перьев} other {Нужно # пера}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Только владелец сервера может создать для него команду, одна команда на сервер."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "Команда принадлежит своему серверу и остаётся с ним."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "У этого сервера уже есть команда."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "Команда остаётся со своим сервером."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Капитаном команды может быть только владелец сервера."

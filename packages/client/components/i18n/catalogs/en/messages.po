@@ -48505,3 +48505,55 @@ msgstr "Turning one off hides its row and keeps what you made: planned events, t
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "There is no application form yet. Make one, and members can apply."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "Give the team {wings} Wings to unlock every team feature."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "This team's home server is gone. Pick a new home server first."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "Pick a home server"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "This team has no home server any more. Pick a new one to keep changing the team."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "This team has no home server any more. The captain picks a new one."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "Only a server's owner can make a team for it, one team per server."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "A team belongs to its server and stays with it."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "This server already has a team."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "A team stays with its server."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "Only the server's owner can be the team's captain."

@@ -1,6 +1,6 @@
 import { Show, createSignal } from "solid-js";
 
-import { Trans, useLingui } from "@lingui/solid/macro";
+import { Plural, Trans, useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient } from "@revolt/client";
@@ -9,6 +9,7 @@ import {
   type Team,
   teamApi,
   teamFileUrl,
+  teamLevelWings,
   teamLimits,
   unlockLevel,
 } from "@revolt/client/teams";
@@ -156,7 +157,11 @@ export function WearRow(props: {
           <Locked data-testid="team-wear-locked">
             <Icon name="lock-simple" size={14} />
             <span>
-              <Trans>Team level {level()}</Trans>
+              <Plural
+                value={teamLevelWings(level())}
+                one="Needs # Wing"
+                other="Needs # Wings"
+              />
             </span>
             <span aria-hidden="true">·</span>
             <button

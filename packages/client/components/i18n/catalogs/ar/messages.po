@@ -48668,3 +48668,55 @@ msgstr "إيقاف أحدها يخفي صفه ويحتفظ بما صنعت: ال
 #: src/interface/applications/ApplicationsPage.tsx
 msgid "There is no application form yet. Make one, and members can apply."
 msgstr "لا يوجد نموذج طلب بعد. أنشئ نموذجًا، وسيتمكن الأعضاء من التقديم."
+
+#: components/i18n/errors.tsx
+msgid "Give the team {wings} Wings to unlock every team feature."
+msgstr "أهدِ الفريق {wings} من الريش لتفتح كل مميزات الفريق."
+
+#: components/i18n/errors.tsx
+msgid "This team's home server is gone. Pick a new home server first."
+msgstr "لم يعد سيرفر الفريق موجودًا. اختر سيرفرًا جديدًا للفريق أولًا."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "Pick a home server"
+msgstr "اختر سيرفر الفريق"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. Pick a new one to keep changing the team."
+msgstr "لم يعد لهذا الفريق سيرفر. اختر سيرفرًا جديدًا لتتمكن من تعديل الفريق."
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "This team has no home server any more. The captain picks a new one."
+msgstr "لم يعد لهذا الفريق سيرفر. سيختار القائد سيرفرًا جديدًا."
+
+#. placeholder {0}: props.perks?.levels[0]?.wings ?? teamLevelWings(1)
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings. # Wing unlocks every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.} other {Members give the team Wings. # Wings unlock every team feature at once: the tag with its badge, the colour, the banner, an animated logo, 50 members and a place under Recruiting now.}}"
+msgstr "{0, plural, zero {يهدي الأعضاء الفريقَ ريشًا، فتُفتح كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».} one {يهدي الأعضاء الفريقَ ريشًا. ريشة واحدة تفتح كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».} two {يهدي الأعضاء الفريقَ ريشًا. ريشتان تفتحان كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».} few {يهدي الأعضاء الفريقَ ريشًا. # ريشات تفتح كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».} many {يهدي الأعضاء الفريقَ ريشًا. # ريشة تفتح كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».} other {يهدي الأعضاء الفريقَ ريشًا. # ريشة تفتح كل مميزات الفريق دفعة واحدة: الوسم وشارته واللون والبانر والشعار المتحرك و50 عضوًا ومكان في «فرق تبحث عن لاعبين».}}"
+
+#. placeholder {0}: teamLevelWings(level())
+#. placeholder {0}: teamLevelWings(props.level)
+#: components/app/interface/teams/parts.tsx
+#: components/app/interface/teams/TeamTagWear.tsx
+msgid "{0, plural, one {Needs # Wing} other {Needs # Wings}}"
+msgstr "{0, plural, zero {لا يحتاج ريشًا} one {يحتاج ريشة واحدة} two {يحتاج ريشتين} few {يحتاج # ريشات} many {يحتاج # ريشة} other {يحتاج # ريشة}}"
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "Only a server's owner can make a team for it, one team per server."
+msgstr "صاحب السيرفر وحده يستطيع إنشاء فريق له، فريق واحد لكل سيرفر."
+
+#: components/app/interface/teams/TeamForm.tsx
+msgid "A team belongs to its server and stays with it."
+msgstr "الفريق تابع لسيرفره ويبقى معه."
+
+#: components/i18n/errors.tsx
+msgid "This server already has a team."
+msgstr "لهذا السيرفر فريق بالفعل."
+
+#: components/i18n/errors.tsx
+msgid "A team stays with its server."
+msgstr "يبقى الفريق مع سيرفره."
+
+#: components/i18n/errors.tsx
+msgid "Only the server's owner can be the team's captain."
+msgstr "صاحب السيرفر وحده يمكن أن يكون قائد الفريق."
