@@ -4,6 +4,27 @@ All notable changes to Zrzur Web are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [26.4.1] - 2026-12-10
+
+Fixes and small additions after 26.4.0: team tags that show what the team chose, a Server features section, and teams that follow their home server's level.
+
+### Added
+
+- Server settings has a Server features section, with switches for Tournaments and Applications.
+- A team shows when its level comes from its home server.
+- With applications switched on and no form yet, the Applications page says so. Managers get a Set up applications button instead of an error.
+
+### Changed
+
+- The team tag beside a name shows the team's current tag and colour. Its picture is the team's own logo, or its crest when it has no logo. The ready-made badge shows only for a team with neither.
+- Server features are back in the channel list as before. Menu rows with an arrow open their submenu, and the trophy icon matches the icon set.
+- The tournaments empty state has no box around it.
+
+### Fixed
+
+- A member could keep showing a team's old tag after the team changed it (for example "صقر" after the team chose "FLCN").
+- An unread conversation of a team in the server rail shows the team's crest.
+
 ## [26.4.0] - 2026-12-09
 
 A design pass over the whole app and the Night colours, with tournaments, teams, server applications, a calendar on Home and new sign-in pages: one colour family for every box, settings in clear groups, a private profile that shows nothing, seven languages with flags, and shortcuts that work everywhere.
