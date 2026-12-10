@@ -48559,3 +48559,51 @@ msgstr "Ein Team bleibt bei seinem Server."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Nur der Besitzer des Servers kann Kapitän des Teams sein."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "Emojis werden hinzugefügt… {0} von {1}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "Bring deine Emojis mit"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "Kategorien, Kanäle, Rollen, ihre Farben und die Berechtigungen, die es auf Zrzur gibt."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "Emoji-Dateien auswählen"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "Konnte nicht hinzugefügt werden: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "Hinzugefügte Emojis: {0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "Nachrichten, Mitglieder, Bots und Dateien. Eine Vorlage enthält keine Emojis: Du fügst deine eigenen hinzu, sobald der Server steht."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "Kein Platz mehr für weitere Emojis: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "Kein Bild, das Zrzur verwenden kann (PNG, GIF, WebP oder JPEG): {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "Füge nur Emojis hinzu, die du selbst gemacht hast oder verwenden darfst."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "Speichere die Emoji-Bilder deines Servers aus Discord auf deinem Computer und wähle sie dann hier aus. Der Dateiname wird zum Namen des Emojis."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "Zu groß für ein Emoji: {names}"

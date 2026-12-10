@@ -46878,3 +46878,51 @@ msgstr "Команда остаётся со своим сервером."
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "Капитаном команды может быть только владелец сервера."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "Добавляем эмодзи… {0} из {1}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "Перенесите свои эмодзи"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "Категории, каналы, роли, их цвета и права, у которых есть аналог в Zrzur."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "Выбрать файлы эмодзи"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "Не удалось добавить: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "Добавлено эмодзи: {0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "Сообщения, участники, боты и файлы. В шаблоне нет эмодзи: свои вы добавите, когда сервер будет создан."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "Нет места для новых эмодзи: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "Zrzur не может использовать это изображение (PNG, GIF, WebP или JPEG): {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "Добавляйте только эмодзи, которые вы сделали сами или имеете право использовать."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "Сохраните изображения эмодзи своего сервера из Discord на компьютер, затем выберите их здесь. Имя файла станет именем эмодзи."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "Слишком большой файл для эмодзи: {names}"
