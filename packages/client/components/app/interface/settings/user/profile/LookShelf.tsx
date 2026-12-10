@@ -123,8 +123,9 @@ export function LookShelf(props: {
               ? "Effect"
               : "Frame",
         art.file,
-        // pictures in a list are stills: the preview beside it moves
-        props.kind === "effects" || props.kind === "frames" || saveData(),
+        // pictures in a list are stills (nameplates too: each animated
+        // file can be megabytes); the preview beside it moves
+        props.kind !== "decorations" || saveData(),
       ) ?? "";
     return (
       <Switch>

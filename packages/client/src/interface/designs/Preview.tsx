@@ -15,6 +15,8 @@ export function Preview(props: {
   item: CommunityItem;
   size: number;
   large?: boolean;
+  /** plays the design; a still otherwise (lists, Home) */
+  moving?: boolean;
   /** shown when nobody is signed in */
   sampleName?: string;
 }) {
@@ -22,7 +24,7 @@ export function Preview(props: {
   const name = () =>
     wearer.real() ? wearer.name() : (props.sampleName ?? wearer.name());
   return (
-    <CommunityImage item={props.item}>
+    <CommunityImage item={props.item} moving={props.moving}>
       {(url) =>
         props.item.kind === "Decoration" ? (
           <DecorationArt

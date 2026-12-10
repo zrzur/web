@@ -43,6 +43,7 @@ import { useError } from "@revolt/i18n";
 import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { Dialog, ReportButton } from "@revolt/ui";
+import { useDesignMotion } from "@revolt/ui/components/features/profiles/NameplateMotion";
 import { userStyleOf } from "@revolt/ui/components/features/profiles/userStyle";
 
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -1052,6 +1053,10 @@ const Footer = styled("div", {
 export function DesignsStrip() {
   const client = useClient();
   const navigate = useNavigate();
+  const motion = useDesignMotion();
+  // stills on Home: only the design pointed at plays (each animated file
+  // can be megabytes, and Home is the first thing that opens)
+  const [playing, setPlaying] = createSignal<string>();
   const [data] = createResource(async () =>
     merge([
       await communityApi
@@ -1077,8 +1082,16 @@ export function DesignsStrip() {
                 type="button"
                 title={item.name}
                 onClick={() => navigate(`${designsBase()}/decorations`)}
+                onPointerEnter={() => setPlaying(item._id)}
+                onPointerLeave={() => setPlaying(undefined)}
+                onFocus={() => setPlaying(item._id)}
+                onBlur={() => setPlaying(undefined)}
               >
-                <Preview item={item} size={48} />
+                <Preview
+                  item={item}
+                  size={48}
+                  moving={motion() && playing() === item._id}
+                />
                 {/* dir=auto: a long name shortens at its own end, in either script */}
                 <span dir="auto">
                   <bdi>{item.name}</bdi>
