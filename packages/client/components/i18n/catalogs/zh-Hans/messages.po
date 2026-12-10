@@ -47050,3 +47050,15 @@ msgstr "新的恢复词生成后，旧的就会失效。"
 #: components/client/e2ee
 msgid "Encrypted message"
 msgstr "加密消息"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "丢失了恢复词和通行密钥？"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "使用新密钥重新开始。之前的加密消息将无人能够读取。你的聊天会保留，新消息会重新加密。"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "重新开始"

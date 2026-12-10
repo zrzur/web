@@ -47050,3 +47050,15 @@ msgstr "Старые слова перестают работать, как то
 #: components/client/e2ee
 msgid "Encrypted message"
 msgstr "Зашифрованное сообщение"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "Потеряли слова и ключи доступа?"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "Начать заново с новыми ключами. Прежние зашифрованные сообщения больше никто не сможет прочитать. Ваши чаты останутся, а новые сообщения снова будут зашифрованы."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "Начать заново"

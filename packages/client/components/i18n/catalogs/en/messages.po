@@ -48729,3 +48729,15 @@ msgstr "Your old words stop working once the new ones are made."
 #: components/client/e2ee
 msgid "Encrypted message"
 msgstr "Encrypted message"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "Lost your words and passkeys?"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "Start again"

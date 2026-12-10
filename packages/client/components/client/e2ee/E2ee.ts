@@ -249,19 +249,31 @@ export class E2ee implements MessageCodec {
       .map((w) => w.credential_id!);
   }
 
-  /** Switching encryption on, last step: the words were written down */
-  async finishSetup(): Promise<void> {
+  /**
+   * Switching encryption on, last step: the words were written down.
+   * `startOver`: the words and passkeys were lost. New keys replace the old
+   * ones (after confirming who you are); messages locked with the old keys
+   * stay unreadable, the chats go on with this session as a new device.
+   */
+  async finishSetup(startOver = false): Promise<void> {
     const setup = this.#setup;
     const worker = this.#worker;
     if (!setup || !worker) throw new E2eeSendError("not_ready");
+    if (startOver && !(await this.#holdTabLock())) {
+      this.#setStatus("elsewhere");
+      throw new E2eeSendError("not_ready");
+    }
     await this.#saveWraps(
       [
         ...setup.passkeys,
         { kind: "recovery", data: toBase64(setup.recoveryWrap) },
       ],
-      false,
+      startOver,
     );
     this.#setup = undefined;
+    // this session's device from before (state, KeyPackages, Welcomes under
+    // the old keys) goes: it becomes a new device
+    if (startOver) await this.#dropDevice();
     await worker.call("newDevice");
     await this.#saveState(0);
     await this.#afterUnlock();
@@ -300,6 +312,12 @@ export class E2ee implements MessageCodec {
         headers,
       } as never,
     );
+  }
+
+  /** Forget this session's device on the server (after a start-over) */
+  async #dropDevice() {
+    await this.#client.api.delete("/e2ee/devices/@me" as never);
+    this.#stateVersion = 0;
   }
 
   /** Asks the person to confirm who they are; returns an MFA ticket token */
@@ -372,10 +390,19 @@ export class E2ee implements MessageCodec {
       const saved = (await this.#client.api.get(
         "/e2ee/devices/@me/state" as never,
       )) as { state?: string; version: number };
+      let opened = false;
       if (saved.state) {
-        await worker.call("openDevice", { locked: fromBase64(saved.state) });
-        this.#stateVersion = saved.version;
-      } else {
+        try {
+          await worker.call("openDevice", { locked: fromBase64(saved.state) });
+          this.#stateVersion = saved.version;
+          opened = true;
+        } catch {
+          // locked with keys from before a start-over: this session becomes
+          // a new device and joins its chats again
+          await this.#dropDevice();
+        }
+      }
+      if (!opened) {
         // this session's first unlock: it becomes a device
         await worker.call("newDevice");
         await this.#saveState(0);
@@ -643,6 +670,8 @@ export class E2ee implements MessageCodec {
       await this.#w().call("confirm", { group: channel });
       await this.#saveState();
       markEncryptedChat(channel);
+      // a leaf of this session from before (its keys lost) goes at the next sync
+      this.#lastSync.delete(channel);
       return true;
     }
     return false;
@@ -714,6 +743,10 @@ export class E2ee implements MessageCodec {
           member !== me &&
           (!current.has(member) || !people.includes(member.split(":")[0])),
       );
+      // this session twice: the other leaf is from before a start-over and
+      // can read nothing; the core removes every leaf with this identity but
+      // its own
+      if (members.filter((member) => member === me).length > 1) remove.push(me);
       const epoch = await worker.call("epoch", { group: id });
       if (!claim.key_packages.length && !remove.length) {
         if (epoch === 0) return; // alone in a new group: nothing to send yet
@@ -916,8 +949,12 @@ export class E2ee implements MessageCodec {
     }
     if (!(await worker.call("hasGroup", { group })))
       await this.#acceptWelcomes();
-    if (!(await worker.call("hasGroup", { group })))
+    if (!(await worker.call("hasGroup", { group }))) {
+      // not in this chat's group yet (a new session, or after starting
+      // again): join now, so the messages after this one can be read
+      await this.#joinFromOutside(group).catch(() => false);
       return message.setDecrypted(undefined);
+    }
     if (e2ee.epoch > (await worker.call("epoch", { group })))
       await this.#catchUp(group);
     const result = await worker.call("read", {
@@ -1036,10 +1073,34 @@ export class E2ee implements MessageCodec {
     return yes;
   }
 
-  /** Check a chat while locked, so its bar can say it is encrypted */
+  /**
+   * A chat is open. Locked: check it, so its bar can say it is encrypted.
+   * Unlocked: be in its group already, so what others write next can be
+   * read without first writing something here (a new session, or one that
+   * started again, joins by itself)
+   */
   checkChat(channel: Channel) {
     if (this.status() === "locked" || this.status() === "elsewhere")
       void this.#chatEncryptable(channel);
+    else if (this.status() === "unlocked")
+      void this.#run(() => this.#joinIfEncrypted(channel.id)).catch(
+        () => undefined,
+      );
+  }
+
+  /** Join a chat's group if it has one and this device is not in it */
+  async #joinIfEncrypted(channel: string) {
+    const worker = this.#w();
+    if (await worker.call("hasGroup", { group: channel })) {
+      await this.#catchUp(channel);
+      return;
+    }
+    await this.#acceptWelcomes();
+    if (await worker.call("hasGroup", { group: channel })) return;
+    const info = (await this.#client.api.get(
+      `/channels/${channel}/e2ee/group_info` as never,
+    )) as { epoch: number };
+    if (info.epoch > 0) await this.#joinFromOutside(channel);
   }
 
   /** Whether a chat is known here to be encrypted */

@@ -31,6 +31,7 @@ export function EncryptionSettings() {
   const e2ee = () => e2eeOf(client());
   const [passkeys, setPasskeys] = createSignal<string[]>([]);
   const [shownWords, setShownWords] = createSignal<string>();
+  const [startingOver, setStartingOver] = createSignal(false);
 
   onMount(() => {
     void e2ee().refresh();
@@ -104,6 +105,35 @@ export function EncryptionSettings() {
                 </Button>
               )}
             />
+            <Show
+              when={startingOver()}
+              fallback={
+                <SettingsRow
+                  icon={<Icon name="key" size={20} />}
+                  title={<Trans>Lost your words and passkeys?</Trans>}
+                  description={
+                    <Trans>
+                      Start again with new keys. Encrypted messages from before
+                      can no longer be read, by anyone. Your chats stay, and new
+                      messages are encrypted again.
+                    </Trans>
+                  }
+                  control={() => (
+                    <Button
+                      size="sm"
+                      variant="tonal"
+                      data-e2ee-start-over
+                      isDisabled={e2ee().status() === "unlocking"}
+                      onPress={() => setStartingOver(true)}
+                    >
+                      <Trans>Start again</Trans>
+                    </Button>
+                  )}
+                />
+              }
+            >
+              <TurnOn startOver onDone={() => setStartingOver(false)} />
+            </Show>
           </Match>
           <Match when={e2ee().status() === "elsewhere"}>
             <SettingsRow
@@ -224,7 +254,7 @@ export function EncryptionSettings() {
 /**
  * Switching encryption on: the words, a check of three of them, a passkey
  */
-function TurnOn() {
+function TurnOn(props: { startOver?: boolean; onDone?: () => void }) {
   const client = useClient();
   const { t } = useLingui();
   const { showError } = useModals();
@@ -262,8 +292,9 @@ function TurnOn() {
     if (!ok) return;
     setBusy(true);
     try {
-      await e2ee().finishSetup();
+      await e2ee().finishSetup(props.startOver);
       setWords([]);
+      props.onDone?.();
     } catch (error) {
       showError(error);
     } finally {
@@ -271,9 +302,14 @@ function TurnOn() {
     }
   }
 
+  // starting again: straight to the new words
+  onMount(() => {
+    if (props.startOver) void begin();
+  });
+
   return (
     <Switch>
-      <Match when={step() === "start"}>
+      <Match when={step() === "start" && !props.startOver}>
         <SettingsRow
           icon={<Icon name="lock-simple" size={20} />}
           title={<Trans>Turn on encryption</Trans>}
@@ -348,6 +384,7 @@ function TurnOn() {
                 e2ee().cancelSetup();
                 setWords([]);
                 setStep("start");
+                props.onDone?.();
               }}
             >
               <Trans>Cancel</Trans>
@@ -399,7 +436,12 @@ function TurnOn() {
               isDisabled={busy()}
               onPress={finish}
             >
-              <Trans>Turn on encryption</Trans>
+              <Show
+                when={props.startOver}
+                fallback={<Trans>Turn on encryption</Trans>}
+              >
+                <Trans>Start again</Trans>
+              </Show>
             </Button>
             <Button variant="text" onPress={() => setStep("words")}>
               <Trans>Back</Trans>

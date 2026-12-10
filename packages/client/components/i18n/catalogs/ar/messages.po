@@ -48892,3 +48892,15 @@ msgstr "تتوقف كلماتك القديمة عن العمل بمجرد إنش
 #: components/client/e2ee
 msgid "Encrypted message"
 msgstr "رسالة مشفّرة"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Lost your words and passkeys?"
+msgstr "فقدت كلماتك ومفاتيح المرور؟"
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again with new keys. Encrypted messages from before can no longer be read, by anyone. Your chats stay, and new messages are encrypted again."
+msgstr "ابدأ من جديد بمفاتيح جديدة. لن يستطيع أحد بعدها قراءة الرسائل المشفّرة السابقة. تبقى محادثاتك، وتُشفَّر الرسائل الجديدة من جديد."
+
+#: components/app/interface/settings/user/Encryption.tsx
+msgid "Start again"
+msgstr "ابدأ من جديد"

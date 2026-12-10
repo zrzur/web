@@ -21,9 +21,11 @@ export function EncryptionBar(props: { channel: Channel }) {
   const isPrivate = () =>
     props.channel.type === "DirectMessage" || props.channel.type === "Group";
   const encrypted = () => encryptedChats.has(props.channel.id);
-  // locked: ask whether this chat is (or would be) encrypted
+  // locked: ask whether this chat is (or would be) encrypted; unlocked:
+  // join its group if this device is not in it yet
   createEffect(() => {
-    if (isPrivate() && e2ee().status() === "locked")
+    const status = e2ee().status();
+    if (isPrivate() && (status === "locked" || status === "unlocked"))
       e2ee().checkChat(props.channel);
   });
 
