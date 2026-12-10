@@ -10,9 +10,16 @@ import {
   shownTeamOf,
   wornTagOf,
 } from "@revolt/client/teamTags";
-import { isHexColour, teamLimits, teamsAvailable } from "@revolt/client/teams";
+import {
+  type Team,
+  isHexColour,
+  teamFileUrl,
+  teamLimits,
+  teamsAvailable,
+} from "@revolt/client/teams";
 import { lazy } from "@revolt/common/lib/lazyPart";
 
+import { TeamAvatar } from "./TeamAvatar";
 import { TeamBadge } from "./TeamBadge";
 
 // the card loads the first time a tag is pressed
@@ -27,6 +34,8 @@ type Look = {
   name?: string;
   badge?: string | null;
   colour?: string | null;
+  /** The team itself, once known: its logo or crest is the pill's picture */
+  team?: Team;
 };
 
 /**
@@ -74,17 +83,13 @@ export function TeamTag(props: {
     // the server's word: the tag as it shows it, or none
     const worn = wornTagOf(props.userId);
     if (worn === null) return undefined;
-    if (worn)
-      return {
-        id: worn.team,
-        tag: worn.tag,
-        badge: worn.badge,
-        colour: worn.colour,
-        name: cachedName(worn.team),
-      };
-    // an older server: the team the person shows, and its level
-    const id = shownTeamOf(props.userId);
+    // the team the person wears (or, from an older server, shows)
+    const id = worn ? worn.team : shownTeamOf(props.userId);
     if (!id) return undefined;
+    // the team itself, once loaded (one request per team, shared by every
+    // name): what it chose now, its tag, colour, logo or crest. The copy on
+    // the person only fills the first moment; it can be older than the
+    // team (a tag changed since), so it never wins over the team.
     const team = cachedTeam(client(), id);
     if (team === null) return undefined;
     if (team) {
@@ -96,16 +101,29 @@ export function TeamTag(props: {
         name: team.name,
         badge: limits.badge ? team.tag_badge : undefined,
         colour: limits.tag_colour ? team.tag_colour : undefined,
+        team,
       };
     }
+    if (worn)
+      return {
+        id: worn.team,
+        tag: worn.tag,
+        badge: worn.badge,
+        colour: worn.colour,
+      };
     const tag = knownTag(id);
     return tag ? { id, tag } : undefined;
   };
 
-  // the name, when the team is already known (no request for it)
-  const cachedName = (id: string) => {
-    const team = cachedTeam(undefined, id);
-    return team ? team.name : undefined;
+  // the team's own picture: its logo, else its ready-made crest
+  const media = () => client()?.configuration?.features.autumn.url;
+  const logoUrl = () => {
+    const team = look()?.team;
+    return team?.logo ? teamFileUrl(media(), team.logo, "icons") : undefined;
+  };
+  const picture = () => {
+    const team = look()?.team;
+    return team && (logoUrl() || team.crest) ? team : undefined;
   };
 
   const label = () =>
@@ -116,7 +134,16 @@ export function TeamTag(props: {
   const inner = () => (
     <>
       <Show when={!props.plain}>
-        <TeamBadge name={look()!.badge} size={13} />
+        <Show
+          when={picture()}
+          fallback={<TeamBadge name={look()!.badge} size={13} />}
+        >
+          {(team) => (
+            <span class={picturePlace} data-team-picture="">
+              <TeamAvatar team={team()} url={logoUrl()} size={14} />
+            </span>
+          )}
+        </Show>
       </Show>
       <bdi dir="ltr">{look()!.tag}</bdi>
     </>
@@ -217,4 +244,14 @@ const pill = css({
       background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     },
   },
+});
+
+/** The team's logo or crest in the pill: the size of the badge it replaces */
+const picturePlace = css({
+  display: "inline-flex",
+  flexShrink: 0,
+  width: "14px",
+  height: "14px",
+  // the crest draws its own colours; the pill's svg colour rule is not for it
+  "& svg": { color: "inherit" },
 });
