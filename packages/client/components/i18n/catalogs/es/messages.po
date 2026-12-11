@@ -43896,13 +43896,13 @@ msgstr "Antigüedad mínima de la cuenta, en días"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Tu cuenta y tus datos (incluidos tus mensajes y tu lista de amigos) se borrarán {0} días después de que lo confirmes por correo. Algunos registros que debemos conservar por ley, como los pagos, se mantienen durante el tiempo que exija la ley. Puedes cancelarlo antes escribiendo a {1}. Descarga primero una copia de tus datos: después de confirmar, ya no podrás iniciar sesión."
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Tu cuenta y tus datos (incluidos tus mensajes y tu lista de amigos) se borrarán {0} días después de que lo confirmes por correo. Algunos registros que debemos conservar por ley, como los pagos, se mantienen durante el tiempo que exija la ley. Puedes cancelarlo antes: inicia sesión y elige «Conservar mi cuenta», o escribe a {1}. Descarga primero una copia de tus datos: después de confirmar, iniciar sesión solo te permite conservar tu cuenta."
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Tu cuenta y tus datos (incluidos tus mensajes y tu lista de amigos) se borrarán después de que lo confirmes por correo y de un periodo de espera. Algunos registros que debemos conservar por ley, como los pagos, se mantienen durante el tiempo que exija la ley. Puedes cancelarlo antes escribiendo a {0}. Descarga primero una copia de tus datos: después de confirmar, ya no podrás iniciar sesión."
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "Tu cuenta y tus datos (incluidos tus mensajes y tu lista de amigos) se borrarán después de que lo confirmes por correo y de un periodo de espera. Algunos registros que debemos conservar por ley, como los pagos, se mantienen durante el tiempo que exija la ley. Puedes cancelarlo antes: inicia sesión y elige «Conservar mi cuenta», o escribe a {0}. Descarga primero una copia de tus datos: después de confirmar, iniciar sesión solo te permite conservar tu cuenta."
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."

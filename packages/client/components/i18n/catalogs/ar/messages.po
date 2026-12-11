@@ -45571,13 +45571,13 @@ msgstr "أقل عمر مسموح للحساب بالأيام"
 #. placeholder {0}: graceDays()
 #. placeholder {1}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد مرور {0} يوماً من تأكيدك عبر البريد الإلكتروني. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بمراسلتنا على {1}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لن تستطيع تسجيل الدخول."
+msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {1}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد مرور {0} يوماً من تأكيدك عبر البريد الإلكتروني. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بتسجيل الدخول واختيار «الإبقاء على حسابي»، أو بمراسلتنا على {1}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لا يتيح لك تسجيل الدخول إلا الإبقاء على حسابك."
 
 #. placeholder {0}: contact()
 #: components/app/interface/settings/user/Account.tsx
-msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد تأكيدك عبر البريد الإلكتروني وانتهاء مهلة الانتظار. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بمراسلتنا على {0}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لن تستطيع تسجيل الدخول."
+msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then: sign in and choose Keep my account, or write to {0}. Download a copy of your data first: after you confirm, signing in only lets you keep your account."
+msgstr "سيُمحى حسابك وبياناتك (بما فيها رسائلك وقائمة أصدقائك) بعد تأكيدك عبر البريد الإلكتروني وانتهاء مهلة الانتظار. تبقى بعض السجلات التي يوجب القانون حفظها، مثل المدفوعات، للمدة التي يحددها القانون. يمكنك الإلغاء قبل ذلك بتسجيل الدخول واختيار «الإبقاء على حسابي»، أو بمراسلتنا على {0}. نزّل نسخة من بياناتك أولاً، فبعد التأكيد لا يتيح لك تسجيل الدخول إلا الإبقاء على حسابك."
 
 #: components/i18n/errors.tsx
 msgid "Your account can't create servers."
