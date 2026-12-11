@@ -158,7 +158,8 @@ export function useSafetyLabels() {
     Escalated: t`Escalated`,
     ActionTaken: t`Action taken`,
     NoViolation: t`No violation found`,
-    Duplicate: t`Duplicate`,
+    // the status, not the verb ("Duplizieren" is copying a field)
+    Duplicate: t({ message: "Duplicate", context: "report status" }),
     Closed: t`Closed`,
     Appealed: t`Appealed`,
     AppealResolved: t`Appeal resolved`,

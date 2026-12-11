@@ -48754,3 +48754,9 @@ msgstr "{count} times"
 #: src/interface/admin/reportsView.tsx
 msgid "Open the case and its decision"
 msgstr "Open the case and its decision"
+
+#: src/interface/admin/labels.ts
+#: components/app/interface/safety/labels.tsx
+msgctxt "report status"
+msgid "Duplicate"
+msgstr "Duplicate"
