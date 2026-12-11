@@ -112,7 +112,11 @@ export function GameInviteCard(props: { message: Message }) {
                 <Trans>You invited people to play</Trans>
               </Show>
             </Caption>
-            <Title dir="auto">{invite().game.name}</Title>
+            <Title>
+              {/* a Latin name in an Arabic sentence keeps its own direction
+                  without leaving the line's start */}
+              <bdi>{invite().game.name}</bdi>
+            </Title>
             <Show when={invite().party}>
               {(party) => (
                 <Fact>{t`${party().size} of ${party().max} in the group`}</Fact>
