@@ -25,7 +25,7 @@ import { Avatar, Dialog, DialogProps } from "@revolt/ui";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
-import { FeatherField, WaveEdge } from "@revolt/ui/icons/PremiumArt";
+import { FeatherField } from "@revolt/ui/icons/PremiumArt";
 
 import { useModals } from "..";
 import { Modals } from "../types";
@@ -220,7 +220,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
       bare
     >
       <Hero>
-        <Glow aria-hidden="true" />
         <FeatherField />
         <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
           <Icon name="x" size={18} />
@@ -241,7 +240,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
             <Trans>Promote your bot</Trans>
           </Show>
         </HeroTitle>
-        <WaveEdge fill="var(--z-bg-raised)" />
       </Hero>
       <Show
         when={status()}
@@ -395,6 +393,19 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                     data-popular={tier.kind === "SuperBoost"}
                   >
                     <TierHead data-kind={tier.kind}>
+                      {/* one, two or three feathers, side by side */}
+                      <Fan
+                        aria-hidden="true"
+                        data-count={FEATHERS[tier.kind] ?? 1}
+                      >
+                        <For
+                          each={Array.from({
+                            length: FEATHERS[tier.kind] ?? 1,
+                          })}
+                        >
+                          {() => <DrawnFeather tone="crimson" size={30} />}
+                        </For>
+                      </Fan>
                       <TierName>
                         {tierName(tier.kind)}
                         <Show when={tier.kind === "SuperBoost"}>
@@ -406,19 +417,6 @@ function PromoteListing(props: DialogProps & { target: PromoteTarget }) {
                       <TierRank>
                         <Trans>Top {tier.guarantee}</Trans>
                       </TierRank>
-                      <Fan
-                        aria-hidden="true"
-                        data-count={FEATHERS[tier.kind] ?? 1}
-                      >
-                        <For
-                          each={Array.from({
-                            length: FEATHERS[tier.kind] ?? 1,
-                          })}
-                        >
-                          {() => <DrawnFeather tone="white" size={30} />}
-                        </For>
-                      </Fan>
-                      <WaveEdge fill="var(--z-bg-input)" height={12} />
                     </TierHead>
                     <TierBody>
                       <Places>
@@ -766,7 +764,6 @@ const FEATHERS: Record<string, number> = {
 const PINK = "var(--z-premium)";
 const PINK_GRADIENT = "var(--z-premium-gradient)";
 
-/** rose on top, ending in a white wave over the plain body */
 const Hero = styled("div", {
   base: {
     flexShrink: 0,
@@ -778,19 +775,12 @@ const Hero = styled("div", {
     alignItems: "center",
     textAlign: "center",
     gap: "6px",
-    padding: "22px 24px 42px",
-    color: "#fff",
-    background: "var(--z-premium-hero)",
-  },
-});
-
-const Glow = styled("div", {
-  base: {
-    position: "absolute",
-    inset: 0,
-    zIndex: -1,
+    padding: "30px 24px 24px",
+    color: "var(--z-fg-primary)",
+    // dark, lit from above by a little of the promotion colour
     background:
-      "radial-gradient(55% 60% at 50% 0%, rgb(255 255 255 / 40%), transparent 70%), radial-gradient(40% 50% at 100% 90%, rgb(255 255 255 / 30%), transparent 70%)",
+      "radial-gradient(45% 90% at 50% 0%, color-mix(in srgb, var(--z-premium) 22%, transparent), transparent 72%), linear-gradient(180deg, var(--z-bg-raised), var(--z-bg-floating))",
+    borderBottom: "1px solid var(--z-border-soft)",
   },
 });
 
@@ -805,31 +795,30 @@ const Close = styled("button", {
     placeItems: "center",
     border: "none",
     borderRadius: "8px",
-    background: "rgb(0 0 0 / 18%)",
-    color: "#fff",
+    background: "transparent",
+    color: "var(--z-fg-secondary)",
     cursor: "pointer",
-    "&:hover": { background: "rgb(0 0 0 / 30%)" },
+    "&:hover": {
+      background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
+      color: "var(--z-fg-primary)",
+    },
   },
 });
 
-/** the server or bot icon in a white ring */
+/** the server or bot icon on its own: no ring or frame */
 const HeroIcon = styled("div", {
   base: {
-    padding: "3px",
-    borderRadius: "16px",
-    background: "#fff",
-    boxShadow: "0 10px 26px rgb(0 0 0 / 45%)",
-    "&[data-shape=bot]": { borderRadius: "50%" },
+    display: "flex",
+    filter: "drop-shadow(0 10px 22px rgb(0 0 0 / 45%))",
   },
 });
 
 const HeroTitle = styled("h2", {
   base: {
-    margin: "6px 0 0",
-    fontSize: "20px",
+    margin: "8px 0 0",
+    fontSize: "22px",
     fontWeight: 800,
-    lineHeight: "24px",
-    textShadow: "0 2px 12px rgb(0 0 0 / 40%)",
+    lineHeight: "28px",
   },
 });
 
@@ -871,8 +860,8 @@ const Body = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "12px",
-    padding: "14px 20px 20px",
-    background: "var(--z-bg-raised)",
+    padding: "18px 20px 22px",
+    background: "var(--z-bg-floating)",
   },
 });
 
@@ -899,8 +888,6 @@ const Notice = styled("div", {
       gap: "6px",
     },
     "&[data-tone=test]": {
-      background: "rgb(240 178 50 / 10%)",
-      border: "1px solid rgb(240 178 50 / 30%)",
       "& > svg": { color: "var(--z-status-warning, #F3B96B)" },
     },
     "&[data-tone=warn]": {
@@ -942,7 +929,7 @@ const Tiers = styled("div", {
   },
 });
 
-/** two tones: a coloured band on top, a plain body, a white hairline */
+/** a calm, dark card; the promotion colour only on its edge when it is recommended or running */
 const Tier = styled("div", {
   base: {
     position: "relative",
@@ -950,8 +937,15 @@ const Tier = styled("div", {
     flexDirection: "column",
     overflow: "hidden",
     borderRadius: "14px",
-    background: "var(--z-bg-input)",
-    border: "1px solid var(--z-border-subtle)",
+    background: "var(--z-box-bg)",
+    border: "1px solid var(--z-border-soft)",
+    transition: "border-color .15s ease",
+    "&:hover": {
+      borderColor: "color-mix(in srgb, var(--z-fg-primary) 16%, transparent)",
+    },
+    "&[data-popular=true]": {
+      borderColor: "color-mix(in srgb, var(--z-premium) 55%, transparent)",
+    },
     "&[data-active=true]": {
       outline: `2px solid ${PINK}`,
       outlineOffset: "2px",
@@ -959,84 +953,59 @@ const Tier = styled("div", {
   },
 });
 
-/** the coloured top of a tier; ends in the same white wave as the hero */
 const TierHead = styled("div", {
   base: {
-    position: "relative",
-    isolation: "isolate",
-    overflow: "hidden",
     display: "flex",
     flexDirection: "column",
+    alignItems: "flex-start",
     gap: "2px",
-    minHeight: "88px",
-    padding: "12px 12px 22px",
-    // room for the feathers, so long names never run under them
-    paddingInlineEnd: "68px",
-    color: "#fff",
-    background:
-      "radial-gradient(80% 110% at 0% 0%, rgb(255 255 255 / 40%), transparent 60%), var(--z-premium-gradient)",
-    "--z-feather-cut":
-      "color-mix(in srgb, var(--z-premium-deep) 55%, transparent)",
-    "&[data-kind=SuperBoost]": {
-      background:
-        "radial-gradient(80% 110% at 0% 0%, rgb(255 255 255 / 40%), transparent 60%), var(--z-premium-gradient)",
-      "--z-feather-cut":
-        "color-mix(in srgb, var(--z-premium-deep) 55%, transparent)",
-    },
-    "&[data-kind=MegaBoost]": {
-      color: "var(--z-on-premium)",
-      background:
-        "radial-gradient(80% 110% at 0% 0%, rgb(255 255 255 / 30%), transparent 60%), var(--z-premium-hero)",
-      "--z-feather-cut":
-        "color-mix(in srgb, var(--z-premium-deep) 80%, transparent)",
-    },
+    padding: "16px 14px 14px",
+    borderBottom: "1px solid var(--z-border-soft)",
+    color: "var(--z-fg-primary)",
   },
 });
 
-/** one, two or three feathers fanned out at the end of the head */
+/** one, two or three feathers, fanned a little */
 const Fan = styled("div", {
   base: {
-    position: "absolute",
-    zIndex: -1,
-    // at the end of the head in either direction, leaning away from the text
-    insetInlineEnd: "14px",
-    _rtl: { scale: "-1 1" },
-    bottom: "22px",
     display: "flex",
-    // drawn left to right in every language; only its side follows the page
+    alignItems: "flex-end",
+    height: "36px",
+    marginBottom: "10px",
     direction: "ltr",
-    "&:dir(rtl)": { right: "auto", left: "14px" },
-    opacity: 0.9,
-    "& svg": { transformOrigin: "15% 85%" },
-    "& svg + svg": { marginInlineStart: "-16px" },
-    "&[data-count='2'] svg:nth-child(1)": { rotate: "-14deg" },
-    "&[data-count='2'] svg:nth-child(2)": { rotate: "10deg" },
-    "&[data-count='3'] svg:nth-child(1)": { rotate: "-22deg" },
-    "&[data-count='3'] svg:nth-child(3)": { rotate: "20deg" },
+    "& svg": {
+      marginInline: "-3px",
+      filter: "drop-shadow(0 3px 6px rgb(0 0 0 / 45%))",
+    },
+    "&[data-count='2'] svg:nth-child(1)": { rotate: "-10deg" },
+    "&[data-count='2'] svg:nth-child(2)": { rotate: "8deg" },
+    "&[data-count='3'] svg:nth-child(1)": { rotate: "-16deg" },
+    "&[data-count='3'] svg:nth-child(2)": { translate: "0 -4px" },
+    "&[data-count='3'] svg:nth-child(3)": { rotate: "14deg" },
   },
 });
 
 const TierName = styled("div", {
   base: {
+    width: "100%",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: "8px",
-    // the badge row runs over the feathers
-    marginInlineEnd: "-54px",
-    fontSize: "14px",
+    fontSize: "13px",
     fontWeight: 700,
+    color: "var(--z-fg-secondary)",
   },
 });
 
 const Popular = styled("span", {
   base: {
-    padding: "1px 8px",
-    borderRadius: "999px",
-    fontSize: "10px",
+    padding: "2px 8px",
+    borderRadius: "6px",
+    fontSize: "11px",
     fontWeight: 800,
-    color: "var(--z-premium-deep)",
-    background: "#fff",
+    color: PINK,
+    background: "color-mix(in srgb, var(--z-premium) 14%, transparent)",
     whiteSpace: "nowrap",
   },
 });
@@ -1051,7 +1020,7 @@ const TierBody = styled("div", {
     display: "flex",
     flexDirection: "column",
     gap: "10px",
-    padding: "12px 14px 14px",
+    padding: "14px",
   },
 });
 
