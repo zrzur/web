@@ -1150,8 +1150,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/Titlebar.tsx",
-      "sha256": "37736052fae10ac0eb44d0ec7ed0f656710f68a3b21262a9f8c2ccaae3f4d6c0",
-      "bytes": 15636,
+      "sha256": "21d112141b9ffc878f505a01332618aedf83bf45212a88c908729e8151879a27",
+      "bytes": 14361,
       "category": "product-source-or-build-manifest"
     },
     {
