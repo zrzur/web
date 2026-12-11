@@ -8770,8 +8770,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/messaging/elements/ConversationStart.tsx",
-      "sha256": "50c3f9f0adc23e3f61f45d780b16ce4fb7184cc3773fb0ca20eba2da9110d3c2",
-      "bytes": 9698,
+      "sha256": "a45db8dc83b6c2a8f14723ab35ba04c12707188239d7d1439c7290111933a99f",
+      "bytes": 9053,
       "category": "product-source-or-build-manifest"
     },
     {
