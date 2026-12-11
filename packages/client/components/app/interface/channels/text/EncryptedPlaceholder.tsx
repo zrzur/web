@@ -30,7 +30,14 @@ export function EncryptedPlaceholder(props: { message: Message }) {
         >
           <Trans>This device cannot read this message.</Trans>
         </Match>
-        <Match when={status() === "unlocked" || status() === "unlocking"}>
+        {/* still finding out (a reload opens by itself): not "locked" yet */}
+        <Match
+          when={
+            status() === "unlocked" ||
+            status() === "unlocking" ||
+            status() === "loading"
+          }
+        >
           <Trans>Decrypting…</Trans>
         </Match>
       </Switch>

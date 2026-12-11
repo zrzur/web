@@ -158,14 +158,19 @@ export class E2ee implements MessageCodec {
     if (this.status() === "unlocked") return;
     if (!E2ee.available(this.#client))
       return void this.#setStatus("unavailable");
+    // a reload of a tab that was unlocked: open at once from its local
+    // wrap, without waiting for the bundle check (owner, 2026-12-11: the
+    // messages showed locked for a moment first)
+    if (hasResume(this.#session)) {
+      this.#client.messageCodec = this;
+      if (await this.#resume()) return;
+    }
     try {
       await this.#client.api.get("/e2ee/bundle" as never);
       this.#setStatus("locked");
       // even locked, the codec stays: it keeps this device from sending
       // readable text into a chat that is (or can be) encrypted
       this.#client.messageCodec = this;
-      // a reload of a tab that was unlocked opens again by itself
-      if (hasResume(this.#session)) await this.#resume();
     } catch (error) {
       this.#setStatus(
         error instanceof ApiError && error.status === 404 ? "off" : "locked",
@@ -448,6 +453,11 @@ export class E2ee implements MessageCodec {
     }
     const before = this.status();
     this.#setStatus("unlocking");
+    // the device's saved state comes while the Worker starts and opens
+    const state = this.#client.api.get(
+      "/e2ee/devices/@me/state" as never,
+    ) as Promise<{ state?: string; version: number }>;
+    state.catch(() => undefined);
     try {
       const worker = await this.#startWorker();
       if (!(await open(worker))) {
@@ -455,9 +465,7 @@ export class E2ee implements MessageCodec {
         this.#setStatus(before === "unlocking" ? "locked" : before);
         return false;
       }
-      const saved = (await this.#client.api.get(
-        "/e2ee/devices/@me/state" as never,
-      )) as { state?: string; version: number };
+      const saved = await state;
       let opened = false;
       if (saved.state) {
         try {
@@ -511,14 +519,19 @@ export class E2ee implements MessageCodec {
     this.#client.messageCodec = this;
     this.#listen();
     this.#touch();
+    // what loaded while locked is read now, before the slower upkeep
+    const readLoaded = () => {
+      for (const message of this.#client.messages.toList()) {
+        if (message.e2ee && message.e2eeState !== "ok") this.decode(message);
+      }
+    };
+    readLoaded();
     await this.#run(async () => {
       await this.#acceptWelcomes();
       await this.#topUpKeyPackages();
     });
-    // what loaded while locked is read now
-    for (const message of this.#client.messages.toList()) {
-      if (message.e2ee && message.e2eeState !== "ok") this.decode(message);
-    }
+    // and what a new chat's welcome opened
+    readLoaded();
   }
 
   /**
