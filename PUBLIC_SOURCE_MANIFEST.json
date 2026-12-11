@@ -41416,8 +41416,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "c316d0353805f69336ba53380db64e331f6313db6d56c73b80f764323eb34069",
-      "bytes": 14097,
+      "sha256": "20f9f94a524341a8b8a1f70701ae0844996fce1c058e63331cd3def181fbc400",
+      "bytes": 12913,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41530,8 +41530,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/Tournaments.dom.test.tsx",
-      "sha256": "36f2614edb9b30b561861b1dc4ffd84fb828ef97ee7a9adac3d690832cd6b705",
-      "bytes": 61059,
+      "sha256": "a82dba974ff658bbe1f4f48ed1d263e54236e08b2956e1f6182f90ed59ff817c",
+      "bytes": 60958,
       "category": "synthetic-test-source-or-fixture"
     },
     {
