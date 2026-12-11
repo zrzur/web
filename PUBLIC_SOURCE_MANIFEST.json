@@ -1162,8 +1162,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "daa876bc4eb4c881b2f9aa48b119d822e42f3781fe398cae0913e00d31c9d36a",
-      "bytes": 33557,
+      "sha256": "0945a2d7ba26d0a2810298d6946f6f38c224e22e7a4e3202462c950dd2c080c3",
+      "bytes": 34788,
       "category": "product-source-or-build-manifest"
     },
     {
