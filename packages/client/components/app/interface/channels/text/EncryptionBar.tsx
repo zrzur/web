@@ -36,7 +36,7 @@ export function EncryptionBar(props: { channel: Channel }) {
       </Match>
       <Match when={e2ee().status() === "unlocked" && encrypted()}>
         <Bar data-e2ee-bar="on">
-          <Icon name="lock-simple" size={16} />
+          <Icon name="lock-simple" size={14} />
           <span>
             <Trans>Messages here are end-to-end encrypted.</Trans>
           </span>
@@ -49,7 +49,7 @@ export function EncryptionBar(props: { channel: Channel }) {
         }
       >
         <Bar data-e2ee-bar="locked">
-          <Icon name="lock-simple" size={16} />
+          <Icon name="lock-simple" size={14} />
           <span>
             <Trans>
               This chat is end-to-end encrypted. Unlock encryption on this
@@ -68,7 +68,7 @@ export function EncryptionBar(props: { channel: Channel }) {
       </Match>
       <Match when={encrypted() && e2ee().status() === "elsewhere"}>
         <Bar data-e2ee-bar="elsewhere">
-          <Icon name="lock-simple" size={16} />
+          <Icon name="lock-simple" size={14} />
           <span>
             <Trans>
               Encryption is unlocked in another tab. Use that tab for encrypted
@@ -92,6 +92,16 @@ const Bar = styled("div", {
     fontSize: "13px",
     color: "var(--md-sys-color-on-surface-variant)",
     background: "var(--md-sys-color-surface-container)",
-    "& > span": { flexGrow: 1 },
+    // the text, not the lock (Icon is a span too): the lock stays its own size
+    "& > span:not(.z-icon)": { flexGrow: 1 },
+    // the lock in the colour of the text, not tinted
+    "& > .z-icon": { flexShrink: 0, "--z-icon-color": "currentColor" },
+    // a notice alone: the lock and its text as one centred group (in RTL the
+    // lock comes first, on the right, as the row follows the direction)
+    "&[data-e2ee-bar=on], &[data-e2ee-bar=elsewhere]": {
+      justifyContent: "center",
+      gap: "6px",
+      "& > span:not(.z-icon)": { flexGrow: 0 },
+    },
   },
 });
