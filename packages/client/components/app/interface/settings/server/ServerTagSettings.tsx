@@ -530,7 +530,12 @@ function BadgeChoice(props: {
       data-badge={props.value}
       onClick={() => props.onPick()}
     >
-      <ServerTagBadge name={props.value} size={18} />
+      <ServerTagBadge name={props.value} size={20} />
+      <Show when={props.disabled}>
+        <span data-lock aria-hidden="true">
+          <Icon name="lock-simple" size={10} />
+        </span>
+      </Show>
     </button>
   );
 }
@@ -621,7 +626,28 @@ const BadgeGrid = styled("div", {
         outline: "2px solid var(--z-focus)",
         outlineOffset: "1px",
       },
-      _disabled: { opacity: 0.45, cursor: "default" },
+      position: "relative",
+      // locked: the badge stays clear enough to see what the pack gives,
+      // with a small lock in the corner (Discord shows locked badges so)
+      _disabled: {
+        cursor: "default",
+        background: "transparent",
+        borderStyle: "dashed",
+        "& > svg": { opacity: 0.6 },
+      },
+      "& [data-lock]": {
+        position: "absolute",
+        insetInlineEnd: "-4px",
+        bottom: "-4px",
+        display: "grid",
+        placeItems: "center",
+        width: "16px",
+        height: "16px",
+        borderRadius: "50%",
+        background: "var(--z-bg-surface, var(--z-bg-popover))",
+        border: "1px solid var(--z-btn-surface-border)",
+        "--z-icon-color": "var(--z-fg-muted)",
+      },
       "&[aria-checked=true]": {
         color: "var(--team-tag, var(--z-accent))",
         borderColor: "var(--team-tag, var(--z-accent))",

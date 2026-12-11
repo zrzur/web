@@ -121,6 +121,7 @@ describe("ServerTag", () => {
   });
 
   it("draws every badge, base and packs, as a filled shape", async () => {
+    const { PACK_DRAWINGS } = await import("./serverTagPacks");
     const { SERVER_TAG_BADGES } = await import("@revolt/client/serverTags");
     const { ServerTagBadge } = await import("./ServerTagBadge");
     const root = document.body.firstElementChild as HTMLElement;
@@ -139,7 +140,11 @@ describe("ServerTag", () => {
     for (const svg of drawn) {
       const path = svg.querySelector("path")!;
       expect(path.getAttribute("d")?.length).toBeGreaterThan(10);
-      expect(svg.getAttribute("viewBox")).toBe("0 0 24 24");
+      // the packs are Fluent Emoji drawings on their own 32 grid
+      const pack = svg.getAttribute("data-server-tag-badge")! in PACK_DRAWINGS;
+      expect(svg.getAttribute("viewBox")).toBe(
+        pack ? "0 0 32 32" : "0 0 24 24",
+      );
       expect(svg.querySelector("linearGradient, radialGradient")).toBeNull();
     }
   });
