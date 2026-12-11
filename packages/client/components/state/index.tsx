@@ -32,6 +32,7 @@ import { Locale } from "./stores/Locale";
 import { Motion } from "./stores/Motion";
 import { NotificationOptions } from "./stores/NotificationOptions";
 import { Ordering } from "./stores/Ordering";
+import { Pins } from "./stores/Pins";
 import { ReleaseNotes } from "./stores/ReleaseNotes";
 import { ServerFolders } from "./stores/ServerFolders";
 import { Settings } from "./stores/Settings";
@@ -96,6 +97,7 @@ export class State {
   motion = new Motion(this);
   notifications = new NotificationOptions(this);
   ordering = new Ordering(this);
+  pins = new Pins(this);
   "server-folders" = new ServerFolders(this);
   "release-notes" = new ReleaseNotes(this);
   settings = new Settings(this);

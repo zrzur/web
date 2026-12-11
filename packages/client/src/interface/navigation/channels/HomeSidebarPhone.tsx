@@ -20,6 +20,7 @@ import { GroupPicture } from "@revolt/ui/components/features/profiles/GroupPictu
 import { OfficialLabel } from "@revolt/ui/components/features/profiles/OfficialLabel";
 import { nameRoom } from "@revolt/ui/components/features/profiles/nameRoom";
 import { nameStyle } from "@revolt/ui/components/features/profiles/userStyle";
+import { Symbol } from "@revolt/ui/components/utils/Symbol";
 import { touchHitAreaSolo } from "@revolt/ui/components/utils/touchHitArea";
 import { Icon } from "@revolt/ui/icons/Icon";
 
@@ -297,6 +298,11 @@ function Entry(props: { channel: Channel; active: boolean }) {
                 <OfficialLabel />
               </Show>
             </Show>
+            <Show when={state.pins.isPinned(props.channel.id)}>
+              <PinMark aria-label={t`Pinned`} role="img" data-pinned="">
+                <Symbol size={14}>push_pin</Symbol>
+              </PinMark>
+            </Show>
           </Name>
           <Show when={when()}>
             <When>{when()}</When>
@@ -562,6 +568,16 @@ const Empty = styled("p", {
     padding: "4px 16px",
     fontSize: "14px",
     lineHeight: 1.7,
+    color: "var(--z-fg-muted)",
+  },
+});
+
+/** The pin after a pinned conversation's name: small and quiet */
+const PinMark = styled("span", {
+  base: {
+    display: "inline-flex",
+    verticalAlign: "middle",
+    marginInlineStart: "4px",
     color: "var(--z-fg-muted)",
   },
 });

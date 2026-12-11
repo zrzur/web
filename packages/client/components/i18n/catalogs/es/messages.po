@@ -47723,3 +47723,99 @@ msgstr "Guarda en tu ordenador las imágenes de los emojis de tu servidor de Dis
 msgid "Too large for an emoji: {names}"
 msgstr "Demasiado grande para un emoji: {names}"
 
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "Pin to top"
+msgstr "Fijar arriba"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Puedes fijar hasta {PINS_MAX} chats y canales. Deja de fijar uno primero."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send silently"
+msgstr "Enviar en silencio"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send with notifications"
+msgstr "Enviar con notificación"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Schedule message"
+msgstr "Programar mensaje"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "Sent silently: no one is notified"
+msgstr "Se envía en silencio: nadie recibe notificación"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "View scheduled messages"
+msgstr "Ver mensajes programados"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, one {# mensaje programado} other {# mensajes programados}}"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{0, plural, one {# mensaje programado no se pudo enviar} other {# mensajes programados no se pudieron enviar}}"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "Elige una hora al menos un minuto más tarde."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time within the next {0} days."
+msgstr "Elige una hora dentro de los próximos {0} días."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Write a message first."
+msgstr "Escribe un mensaje primero."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Message scheduled for {0}."
+msgstr "Mensaje programado para {0}."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Edit scheduled message"
+msgstr "Editar mensaje programado"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Send at"
+msgstr "Enviar el"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Scheduled messages"
+msgstr "Mensajes programados"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Nothing is scheduled here."
+msgstr "No hay nada programado aquí."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "You can no longer send messages there."
+msgstr "Ya no puedes enviar mensajes allí."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "This person can't receive your messages right now."
+msgstr "Esta persona no puede recibir tus mensajes ahora."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Slow mode was on at that moment."
+msgstr "El modo lento estaba activo en ese momento."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "It could not be sent."
+msgstr "No se pudo enviar."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Send now"
+msgstr "Enviar ahora"
+
+#: components/i18n/errors.tsx
+msgid "You have reached the limit of {max} scheduled messages. Cancel one or try again later."
+msgstr "Has alcanzado el límite de {max} mensajes programados. Cancela uno o inténtalo más tarde."
+
+#: src/interface/navigation/channels/ServerSidebar.tsx
+msgid "Pinned"
+msgstr "Fijados"
+

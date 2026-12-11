@@ -16,6 +16,7 @@ import { TypeLocale } from "./Locale";
 import { TypeMotion } from "./Motion";
 import { TypeNotificationOptions } from "./NotificationOptions";
 import { TypeOrdering } from "./Ordering";
+import { TypePins } from "./Pins";
 import { TypeReleaseNotes } from "./ReleaseNotes";
 import { TypeServerFolders } from "./ServerFolders";
 import { TypeSettings } from "./Settings";
@@ -48,6 +49,7 @@ export type SyncedStore = {
   "lobby-steps": TypeLobbySteps;
   notifications: TypeNotificationOptions;
   ordering: TypeOrdering;
+  pins: TypePins;
   "release-notes": TypeReleaseNotes;
   "server-folders": TypeServerFolders;
 };
@@ -63,6 +65,7 @@ export const SYNCED_KEYS: (keyof SyncedStore)[] = [
   "lobby-steps",
   "notifications",
   "ordering",
+  "pins",
   "release-notes",
   "server-folders",
 ];

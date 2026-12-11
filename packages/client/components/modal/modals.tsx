@@ -252,6 +252,16 @@ const PinMessageModal = windowPart(() =>
 const StartCallModal = windowPart(() =>
   import("./modals/StartCall").then((m) => ({ default: m.StartCallModal })),
 );
+const ScheduleMessageModal = windowPart(() =>
+  import("./modals/ScheduleMessage").then((m) => ({
+    default: m.ScheduleMessageModal,
+  })),
+);
+const ScheduledMessagesModal = windowPart(() =>
+  import("./modals/ScheduledMessages").then((m) => ({
+    default: m.ScheduledMessagesModal,
+  })),
+);
 const RemindMessageModal = windowPart(() =>
   import("./modals/RemindMessage").then((m) => ({
     default: m.RemindMessageModal,
@@ -597,6 +607,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <CreatePollModal {...modalProps} />;
     case "remind_message":
       return <RemindMessageModal {...modalProps} />;
+    case "schedule_message":
+      return <ScheduleMessageModal {...modalProps} />;
+    case "scheduled_messages":
+      return <ScheduledMessagesModal {...modalProps} />;
     case "poll_voters":
       return <PollVotersModal {...modalProps} />;
     case "end_poll":

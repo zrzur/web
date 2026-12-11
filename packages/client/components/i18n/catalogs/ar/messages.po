@@ -49565,3 +49565,99 @@ msgstr "احفظ صور إيموجي سيرفرك من Discord على جهازك
 msgid "Too large for an emoji: {names}"
 msgstr "أكبر من أن تكون إيموجي: {names}"
 
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "Pin to top"
+msgstr "تثبيت في الأعلى"
+
+#: components/app/menus/shared/PinContextMenuButton.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "يمكنك تثبيت {PINS_MAX} محادثة وقناة على الأكثر. ألغِ تثبيت واحدة أولًا."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send silently"
+msgstr "إرسال بصمت"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Send with notifications"
+msgstr "إرسال مع إشعار"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Schedule message"
+msgstr "جدولة الرسالة"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "Sent silently: no one is notified"
+msgstr "تُرسَل بصمت: لن يصل إشعار لأحد"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "View scheduled messages"
+msgstr "عرض الرسائل المجدولة"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, zero {لا رسائل مجدولة} one {رسالة مجدولة واحدة} two {رسالتان مجدولتان} few {# رسائل مجدولة} many {# رسالة مجدولة} other {# رسالة مجدولة}}"
+
+#: src/interface/channels/text/ComposerScheduling.tsx
+msgid "{0, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{0, plural, zero {لا رسائل مجدولة متعثرة} one {تعذّر إرسال رسالة مجدولة} two {تعذّر إرسال رسالتين مجدولتين} few {تعذّر إرسال # رسائل مجدولة} many {تعذّر إرسال # رسالة مجدولة} other {تعذّر إرسال # رسالة مجدولة}}"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "اختر وقتًا بعد دقيقة على الأقل."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Pick a time within the next {0} days."
+msgstr "اختر وقتًا خلال الأيام الـ{0} القادمة."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Write a message first."
+msgstr "اكتب رسالة أولًا."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Message scheduled for {0}."
+msgstr "جُدولت الرسالة لـ{0}."
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Edit scheduled message"
+msgstr "تعديل الرسالة المجدولة"
+
+#: components/modal/modals/ScheduleMessage.tsx
+msgid "Send at"
+msgstr "الإرسال في"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Scheduled messages"
+msgstr "الرسائل المجدولة"
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Nothing is scheduled here."
+msgstr "لا شيء مجدول هنا."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "You can no longer send messages there."
+msgstr "لم يعد بإمكانك إرسال رسائل هناك."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "This person can't receive your messages right now."
+msgstr "لا يستطيع هذا الشخص استلام رسائلك الآن."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Slow mode was on at that moment."
+msgstr "كان الوضع البطيء مفعّلًا في تلك اللحظة."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "It could not be sent."
+msgstr "تعذّر إرسالها."
+
+#: components/modal/modals/ScheduledMessages.tsx
+msgid "Send now"
+msgstr "إرسال الآن"
+
+#: components/i18n/errors.tsx
+msgid "You have reached the limit of {max} scheduled messages. Cancel one or try again later."
+msgstr "بلغت الحد الأقصى وهو {max} رسالة مجدولة. ألغِ واحدة أو حاول لاحقًا."
+
+#: src/interface/navigation/channels/ServerSidebar.tsx
+msgid "Pinned"
+msgstr "مثبّتة"
+

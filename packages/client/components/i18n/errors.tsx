@@ -353,6 +353,10 @@ export function useError() {
         const { max } = err as unknown as { max?: number };
         return t`You have ${max} reminders waiting already. Cancel one first.`;
       }
+      if ((err.type as string) === "TooManyScheduledMessages") {
+        const { max } = err as unknown as { max?: number };
+        return t`You have reached the limit of ${max} scheduled messages. Cancel one or try again later.`;
+      }
       if ((err.type as string) === "CommunityDailyLimit") {
         const { max } = err as unknown as { max?: number };
         return t`You can share ${max} new designs a day. Try again tomorrow.`;

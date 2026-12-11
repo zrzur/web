@@ -12,6 +12,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - `packages/solid-livekit-components` is kept unmodified as a copy, no longer a submodule.
 - 2026-12-10: server tags (Discord-style Server Tags, bought with Wings as perks, with badge packs) replace the team tag beside names.
 - Camera background in calls (blur, Zrzur's own pictures or the person's own picture), with `@livekit/track-processors` and MediaPipe's selfie segmenter served by the app itself (`packages/client/vendor/mediapipe`).
+- 2026-12-10: Pinned chats and channels (synced setting `pins`, up to 20), scheduled messages (composer menu, list to edit, send now or cancel) and silent messages (`@silent` prefix or "Send silently").
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

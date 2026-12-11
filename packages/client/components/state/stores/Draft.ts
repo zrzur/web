@@ -8,6 +8,10 @@ import { useInstance } from "@revolt/instance";
 
 import { AbstractStore } from ".";
 import { State } from "..";
+import {
+  flagsFor,
+  takeSilentPrefix,
+} from "../../app/interface/scheduled/silent";
 import { LAYOUT_SECTIONS } from "./Layout";
 import { outboxRetryDelay, outcomeOfError, waitsToBeSent } from "./outboxRules";
 
@@ -26,6 +30,12 @@ export interface DraftData {
    * IDs of cached files
    */
   files?: string[];
+
+  /**
+   * Send without notifying anyone ("Send silently" in the composer's menu;
+   * a leading `@silent` does the same)
+   */
+  silent?: boolean;
 }
 
 export type UnsentMessage = {
@@ -318,8 +328,9 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
   async sendDraft(client: Client, channel: Channel, existingDraft?: DraftData) {
     const draft = existingDraft ?? this.popDraft(channel.id);
 
-    // Check if this is something we can even send
-    if (!draft.content && !draft.files?.length) return;
+    // Check if this is something we can even send (a bare "@silent" is not)
+    if (!takeSilentPrefix(draft.content).content.trim() && !draft.files?.length)
+      return;
 
     // Add message to the outbox. A message keeps its key for life: a retry
     // posts under the same one, so the server never takes it twice.
@@ -342,7 +353,11 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
     if (offline) return;
 
     // Try sending the message
-    const { content, replies, files } = draft;
+    const { replies, files } = draft;
+    // `@silent` at the start, or the composer's choice: no notifications
+    const typed = takeSilentPrefix(draft.content);
+    const content = draft.content === undefined ? undefined : typed.content;
+    const flags = flagsFor(!!draft.silent || typed.silent);
 
     // Construct message object
     const attachments: string[] = [];
@@ -350,6 +365,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
       content,
       replies,
       attachments,
+      ...(flags ? { flags } : {}),
     };
 
     // Add any files if attached
@@ -522,19 +538,22 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
    * @returns Object with all required data
    */
   popDraft(channelId: string) {
-    const { content, replies, files } = this.getDraft(channelId);
+    const { content, replies, files, silent } = this.getDraft(channelId);
     const maxAttachments = this.instance.limits().message_attachments;
 
+    // "Send silently" is for one message: the next one notifies again
     this.setDraft(channelId, {
       content: "",
       replies: [],
       files: files?.splice(maxAttachments),
+      silent: false,
     });
 
     return {
       content,
       replies,
       files: files?.slice(0, maxAttachments),
+      silent,
     };
   }
 
