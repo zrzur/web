@@ -404,7 +404,7 @@ export function SuperchargeServerModal(
                       });
                     }}
                   >
-                    <Icon name="sparkle" size={16} />
+                    <Icon name="gift" size={16} />
                     <Trans>Get Plus with a free Wing</Trans>
                   </PlusButton>
                 </Show>
@@ -836,7 +836,7 @@ export function SuperchargeServerModal(
                   </li>
                   <li>
                     <ReasonIcon>
-                      <Icon name="sparkle" size={26} />
+                      <Icon name="gift" size={26} />
                     </ReasonIcon>
                     <span>
                       <Trans>Zrzur Plus comes with a free Wing.</Trans>
