@@ -936,7 +936,9 @@ function Appeals(props: SectionProps) {
                   <Show when={appeal.decision_note}>
                     <Muted>
                       {/* isolated, so English reads right inside Arabic */}
-                      <Trans>Answer: {`\u2068${appeal.decision_note}\u2069`}</Trans>
+                      <Trans>
+                        Answer: {`\u2068${appeal.decision_note}\u2069`}
+                      </Trans>
                     </Muted>
                   </Show>
                   <Show
