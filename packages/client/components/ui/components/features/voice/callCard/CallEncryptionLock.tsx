@@ -34,12 +34,16 @@ export function CallEncryptionLock(props: { iconOnly?: boolean }) {
         aria-label={props.iconOnly ? text() : undefined}
         title={props.iconOnly ? text() : undefined}
       >
-        <Icon
-          name={
-            voice.callEncryption() === "on" ? "lock-simple" : "lock-simple-open"
-          }
-          size={14}
-        />
+        <LockBox>
+          <Icon
+            name={
+              voice.callEncryption() === "on"
+                ? "lock-simple"
+                : "lock-simple-open"
+            }
+            size={14}
+          />
+        </LockBox>
         <Show when={!props.iconOnly}>
           <span>{text()}</span>
         </Show>
@@ -48,11 +52,22 @@ export function CallEncryptionLock(props: { iconOnly?: boolean }) {
   );
 }
 
+/** The lock, as tall as one line of the text and centred in it */
+const LockBox = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexShrink: 0,
+    height: "1lh",
+  },
+});
+
 /** The call's end-to-end encryption: a lock, or a warning in its colour */
 const CallLock = styled("span", {
   base: {
     display: "inline-flex",
-    alignItems: "center",
+    // the lock stays beside the first line when a warning wraps
+    alignItems: "flex-start",
     gap: "4px",
     minWidth: 0,
     marginInlineStart: "var(--gap-md)",

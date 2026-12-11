@@ -207,10 +207,11 @@ function DesktopStage(props: { channel: Channel }) {
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
-          <Tiles channel={props.channel} />
+          {/* the call's status line, above the tiles: never over them */}
           <div class="z-dmcall-lock">
             <CallEncryptionLock />
           </div>
+          <Tiles channel={props.channel} />
           {/* mic, camera, screen share and hang up are in the voice panel
               of the sidebar: the stage keeps only what it alone does */}
           <StageCorner sharing={sharing()} fullscreen={screenFullscreen} />
