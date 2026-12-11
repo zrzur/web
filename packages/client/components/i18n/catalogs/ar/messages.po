@@ -49096,3 +49096,15 @@ msgstr "{0, plural, zero {لا أحد متصل} one {# متصل} two {# متصل
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "Since {0}"
 msgstr "منذ {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "اشترِ ريشة لهذا الفريق"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "يأتي Zrzur Plus مع ريشة مجانية."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, zero {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} one {يهدي الأعضاء الفريقَ ريشًا؛ ريشة واحدة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} two {يهدي الأعضاء الفريقَ ريشًا؛ ريشتان تفتحان كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} few {يهدي الأعضاء الفريقَ ريشًا؛ # ريشات تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} many {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} other {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.}}"

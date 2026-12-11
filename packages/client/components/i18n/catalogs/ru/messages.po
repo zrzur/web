@@ -47254,3 +47254,15 @@ msgstr "{0, plural, one {# в сети} few {# в сети} many {# в сети}
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "Since {0}"
 msgstr "С {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "Купить Перо для этой команды"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "Zrzur Plus даёт одно бесплатное Перо."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Участники дарят команде Перья; # Перо открывает все функции команды ниже. Домашний сервер с Перьями делает то же самое.} few {Участники дарят команде Перья; # Пера открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.} many {Участники дарят команде Перья; # Перьев открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.} other {Участники дарят команде Перья; # Пера открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.}}"

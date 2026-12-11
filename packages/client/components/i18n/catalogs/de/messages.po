@@ -48935,3 +48935,15 @@ msgstr "{0, plural, one {# online} other {# online}}"
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "Since {0}"
 msgstr "Seit {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "Eine Feder für dieses Team kaufen"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "Zrzur Plus bringt eine kostenlose Feder mit."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Mitglieder schenken dem Team Federn; # Feder schaltet alle Team-Funktionen unten frei. Ein Heimserver mit Federn tut dasselbe.} other {Mitglieder schenken dem Team Federn; # Federn schalten alle Team-Funktionen unten frei. Ein Heimserver mit Federn tut dasselbe.}}"

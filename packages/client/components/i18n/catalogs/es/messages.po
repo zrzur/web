@@ -47254,3 +47254,15 @@ msgstr "{0, plural, one {# en línea} other {# en línea}}"
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "Since {0}"
 msgstr "Desde {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "Comprar una Pluma para este equipo"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "Zrzur Plus incluye una Pluma gratis."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Los miembros regalan Plumas al equipo; # Pluma activa todas las funciones del equipo de abajo. Un servidor de origen con Plumas hace lo mismo.} other {Los miembros regalan Plumas al equipo; # Plumas activan todas las funciones del equipo de abajo. Un servidor de origen con Plumas hace lo mismo.}}"

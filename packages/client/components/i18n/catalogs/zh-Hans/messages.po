@@ -47254,3 +47254,15 @@ msgstr "{0, plural, other {# 人在线}}"
 #: components/ui/components/features/profiles/ServerTagCard.tsx
 msgid "Since {0}"
 msgstr "创建于 {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "为这个战队购买一根羽毛"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "Zrzur Plus 附赠一根免费羽毛。"
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, other {成员为战队赠送羽毛；# 根羽毛即可开启下方所有战队功能。拥有羽毛的主服务器也有同样效果。}}"
