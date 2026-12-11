@@ -48827,3 +48827,7 @@ msgstr "Du hast das Tag gerade erst geändert. In {0} Min. kannst du es wieder �
 msgctxt "server-card-action"
 msgid "Open"
 msgstr "Öffnen"
+
+#: components/i18n/errors.tsx
+msgid "Turn this on in the server's Wings settings first."
+msgstr "Schalte das zuerst in den Federn-Einstellungen des Servers ein."

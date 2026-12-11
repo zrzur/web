@@ -20,11 +20,6 @@ Third-party source kept in this repository:
 - packages/solid-livekit-components: copy of
   https://github.com/revoltchat/solid-livekit-components at
   a67176da7f0580ea9fdad22e58a963668f047fca, unmodified, with its own LICENSE.
-- packages/client/components/ui/components/features/profiles/serverTagPacks.ts:
-  24 drawings from Microsoft's Fluent Emoji, "High Contrast" style
-  (https://github.com/microsoft/fluentui-emoji, through
-  @iconify-json/fluent-emoji-high-contrast 1.2.6), unmodified. Copyright (c)
-  Microsoft Corporation. Licence: MIT, in fluent-emoji-LICENSE.md beside it.
 
 Third-party components in the public Discover/Designs site server
 (packages/public-pages):

@@ -214,10 +214,23 @@ describe("server settings: Server tag", () => {
         .getAttribute("aria-checked"),
     ).toBe("true");
 
+    // a new badge comes in its own colour, first in the colour row
+    const colours = [
+      ...byTest("server-tag-colours")!.querySelectorAll<HTMLButtonElement>(
+        "[data-colour]",
+      ),
+    ];
+    expect(colours[0].dataset.colour).toBe("#ffc531");
+    expect(colours[0].getAttribute("aria-checked")).toBe("true");
+    // another colour repaints it
+    document
+      .querySelector<HTMLButtonElement>('[data-colour="#57c28b"]')!
+      .click();
+
     byTest("server-tag-save")!.click();
     await settle();
     expect(raw).toHaveBeenCalledWith("patch", "/servers/S1", {
-      tag: { tag: "FL", badge: "crown", colour: "#e0195f" },
+      tag: { tag: "FL", badge: "crown", colour: "#57c28b" },
     });
     expect(page()).toContain("Saved.");
   });

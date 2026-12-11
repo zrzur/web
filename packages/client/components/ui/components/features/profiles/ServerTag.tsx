@@ -57,7 +57,7 @@ export function ServerTag(props: {
 
   const inner = () => (
     <>
-      <ServerTagBadge name={look()!.badge} size={13} />
+      <ServerTagBadge name={look()!.badge} colour={look()!.colour} size={16} />
       <bdi dir="ltr">{look()!.tag}</bdi>
     </>
   );
@@ -123,7 +123,7 @@ const pill = css({
   // already spaces its items with a gap sets --team-tag-space to 0
   margin: 0,
   marginInlineStart: "var(--team-tag-space, 6px)",
-  paddingInline: "6px 7px",
+  paddingInline: "4px 7px",
   borderRadius: "6px",
   border: "none",
   verticalAlign: "middle",
@@ -145,8 +145,7 @@ const pill = css({
   background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
   cursor: "pointer",
   transition: "background var(--z-motion-fast, 120ms) ease",
-  "& svg": { flexShrink: 0, color: "var(--z-fg-secondary)" },
-  "&[data-coloured] svg": { color: "var(--team-tag)" },
+  "& svg": { flexShrink: 0 },
   _hover: {
     background: "color-mix(in srgb, var(--z-fg-primary) 13%, transparent)",
   },

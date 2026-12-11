@@ -48988,3 +48988,7 @@ msgstr "غيّرت الوسم مؤخراً. يمكنك تغييره مجدداً
 msgctxt "server-card-action"
 msgid "Open"
 msgstr "فتح"
+
+#: components/i18n/errors.tsx
+msgid "Turn this on in the server's Wings settings first."
+msgstr "فعّل هذا أولًا من إعدادات ريش السيرفر."

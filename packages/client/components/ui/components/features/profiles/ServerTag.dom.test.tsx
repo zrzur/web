@@ -120,15 +120,14 @@ describe("ServerTag", () => {
     ).toBe("shield");
   });
 
-  it("draws every badge, base and packs, as a filled shape", async () => {
-    const { PACK_DRAWINGS } = await import("./serverTagPacks");
+  it("draws every badge, base and packs, as a pixel drawing in its colour", async () => {
     const { SERVER_TAG_BADGES } = await import("@revolt/client/serverTags");
     const { ServerTagBadge } = await import("./ServerTagBadge");
     const root = document.body.firstElementChild as HTMLElement;
     dispose = render(
       () => (
         <For each={[...SERVER_TAG_BADGES]}>
-          {(name) => <ServerTagBadge name={name} />}
+          {(name) => <ServerTagBadge name={name} colour="#57c28b" />}
         </For>
       ),
       root,
@@ -138,14 +137,13 @@ describe("ServerTag", () => {
       drawn.map((svg) => svg.getAttribute("data-server-tag-badge")),
     ).toEqual([...SERVER_TAG_BADGES]);
     for (const svg of drawn) {
-      const path = svg.querySelector("path")!;
-      expect(path.getAttribute("d")?.length).toBeGreaterThan(10);
-      // the packs are Fluent Emoji drawings on their own 32 grid
-      const pack = svg.getAttribute("data-server-tag-badge")! in PACK_DRAWINGS;
-      expect(svg.getAttribute("viewBox")).toBe(
-        pack ? "0 0 32 32" : "0 0 24 24",
+      expect(svg.getAttribute("viewBox")).toBe("0 0 16 16");
+      const fills = [...svg.querySelectorAll("rect")].map((rect) =>
+        rect.getAttribute("fill"),
       );
-      expect(svg.querySelector("linearGradient, radialGradient")).toBeNull();
+      // an outline and the chosen colour, inside the 16 grid
+      expect(fills).toContain("#140f1c");
+      expect(fills).toContain("#57c28b");
     }
   });
 });

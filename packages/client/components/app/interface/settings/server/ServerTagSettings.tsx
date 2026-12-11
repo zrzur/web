@@ -19,6 +19,7 @@ import { billingPlans, refreshBilling } from "@revolt/client/billing";
 import {
   type ServerTag as ServerTagValue,
   SERVER_TAG_BASE_BADGES,
+  SERVER_TAG_COLOURS,
   SERVER_TAG_MAX,
   SERVER_TAG_PACKS,
   cooldownMinutes,
@@ -44,7 +45,10 @@ import {
   TextField,
 } from "@revolt/ui";
 import { ServerTag } from "@revolt/ui/components/features/profiles/ServerTag";
-import { ServerTagBadge } from "@revolt/ui/components/features/profiles/ServerTagBadge";
+import {
+  ServerTagBadge,
+  naturalBadgeColour,
+} from "@revolt/ui/components/features/profiles/ServerTagBadge";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 import {
@@ -55,7 +59,6 @@ import { Anchor, PageStack, missing } from "./layout";
 import { useServerTagLabels } from "./serverTagLabels";
 
 /** The colour a new tag starts with */
-const DEFAULT_COLOUR = "#e0195f";
 
 /**
  * Server tag (proposal 0025, like Discord's Server Tags): turn the tag on
@@ -100,13 +103,24 @@ export function ServerTagSettings(props: { server: Server }) {
   // the draft: from the stored tag, else a new one
   const [text, setText] = createSignal("");
   const [badge, setBadge] = createSignal("shield");
-  const [colour, setColour] = createSignal(DEFAULT_COLOUR);
+  const [colour, setColour] = createSignal(naturalBadgeColour("shield"));
   const fill = (tag: ServerTagValue | null | undefined) => {
     setText(tag?.tag ?? "");
     setBadge(tag?.badge ?? "shield");
-    setColour(isTagColour(tag?.colour) ? tag!.colour : DEFAULT_COLOUR);
+    setColour(
+      isTagColour(tag?.colour)
+        ? tag!.colour
+        : naturalBadgeColour(tag?.badge ?? "shield"),
+    );
   };
   createEffect(on(stored, (tag) => fill(tag)));
+
+  // a new badge comes in its own colour, as on Discord; the colours below
+  // can change it after
+  const pickBadge = (value: string) => {
+    setBadge(value);
+    setColour(naturalBadgeColour(value));
+  };
 
   const draft = () => ({
     tag: normaliseServerTag(text()),
@@ -210,10 +224,7 @@ export function ServerTagSettings(props: { server: Server }) {
 
   return (
     <PageStack>
-      <Anchor
-        id="server-tag"
-        needs={missing(props.server, "ManageServer")}
-      >
+      <Anchor id="server-tag" needs={missing(props.server, "ManageServer")}>
         <Switch>
           <Match when={!tagOn()}>
             <SettingsSection>
@@ -323,7 +334,7 @@ export function ServerTagSettings(props: { server: Server }) {
                         value={value}
                         label={labels.badge(value)}
                         checked={badge() === value}
-                        onPick={() => setBadge(value)}
+                        onPick={() => pickBadge(value)}
                       />
                     )}
                   </For>
@@ -382,7 +393,7 @@ export function ServerTagSettings(props: { server: Server }) {
                             label={labels.badge(value)}
                             checked={badge() === value}
                             disabled={!isActive(pack.id)}
-                            onPick={() => setBadge(value)}
+                            onPick={() => pickBadge(value)}
                           />
                         )}
                       </For>
@@ -395,11 +406,43 @@ export function ServerTagSettings(props: { server: Server }) {
                 <span>
                   <Trans>Tag colour</Trans>
                 </span>
-                <ColourWell
-                  label={t`Tag colour`}
-                  value={colour()}
-                  onInput={setColour}
-                />
+                <BadgeGrid
+                  role="radiogroup"
+                  data-testid="server-tag-colours"
+                  style={{ "--team-tag": colour() }}
+                >
+                  <For
+                    each={[
+                      naturalBadgeColour(badge()),
+                      ...SERVER_TAG_COLOURS.filter(
+                        (value) => value !== naturalBadgeColour(badge()),
+                      ),
+                    ]}
+                  >
+                    {(value) => (
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={colour().toLowerCase() === value}
+                        aria-label={value}
+                        title={value}
+                        data-colour={value}
+                        onClick={() => setColour(value)}
+                      >
+                        <ServerTagBadge
+                          name={badge()}
+                          colour={value}
+                          size={32}
+                        />
+                      </button>
+                    )}
+                  </For>
+                  <ColourWell
+                    label={t`Tag colour`}
+                    value={colour()}
+                    onInput={setColour}
+                  />
+                </BadgeGrid>
               </Field>
 
               <Note>
@@ -530,12 +573,7 @@ function BadgeChoice(props: {
       data-badge={props.value}
       onClick={() => props.onPick()}
     >
-      <ServerTagBadge name={props.value} size={20} />
-      <Show when={props.disabled}>
-        <span data-lock aria-hidden="true">
-          <Icon name="lock-simple" size={10} />
-        </span>
-      </Show>
+      <ServerTagBadge name={props.value} size={32} />
     </button>
   );
 }
@@ -605,7 +643,7 @@ const PackHead = styled("div", {
 const BadgeGrid = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "repeat(12, 36px)",
+    gridTemplateColumns: "repeat(auto-fill, 44px)",
     gap: "6px",
     justifyContent: "start",
     "@media (max-width: 640px)": {
@@ -614,8 +652,8 @@ const BadgeGrid = styled("div", {
     "& button": {
       display: "grid",
       placeItems: "center",
-      width: "36px",
-      height: "36px",
+      width: "44px",
+      height: "44px",
       borderRadius: "10px",
       border: "1px solid var(--z-btn-surface-border)",
       background: "var(--z-btn-surface-bg)",
@@ -626,28 +664,8 @@ const BadgeGrid = styled("div", {
         outline: "2px solid var(--z-focus)",
         outlineOffset: "1px",
       },
-      position: "relative",
-      // locked: the badge stays clear enough to see what the pack gives,
-      // with a small lock in the corner (Discord shows locked badges so)
-      _disabled: {
-        cursor: "default",
-        background: "transparent",
-        borderStyle: "dashed",
-        "& > svg": { opacity: 0.6 },
-      },
-      "& [data-lock]": {
-        position: "absolute",
-        insetInlineEnd: "-4px",
-        bottom: "-4px",
-        display: "grid",
-        placeItems: "center",
-        width: "16px",
-        height: "16px",
-        borderRadius: "50%",
-        background: "var(--z-bg-surface, var(--z-bg-popover))",
-        border: "1px solid var(--z-btn-surface-border)",
-        "--z-icon-color": "var(--z-fg-muted)",
-      },
+      // locked: dimmed, as on Discord, so the pack still shows what it gives
+      _disabled: { cursor: "default", "& > svg": { opacity: 0.35 } },
       "&[aria-checked=true]": {
         color: "var(--team-tag, var(--z-accent))",
         borderColor: "var(--team-tag, var(--z-accent))",
@@ -656,6 +674,7 @@ const BadgeGrid = styled("div", {
       },
       "@media (max-width: 640px)": { width: "100%", height: "44px" },
     },
+    "& > label": { width: "44px", height: "44px" },
   },
 });
 

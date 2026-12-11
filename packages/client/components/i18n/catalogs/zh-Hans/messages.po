@@ -47146,3 +47146,7 @@ msgstr "你最近更改过标签。{0} 分钟后可以再次更改。"
 msgctxt "server-card-action"
 msgid "Open"
 msgstr "打开"
+
+#: components/i18n/errors.tsx
+msgid "Turn this on in the server's Wings settings first."
+msgstr "请先在服务器的羽毛设置中开启此项。"
