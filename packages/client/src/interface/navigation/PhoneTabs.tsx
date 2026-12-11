@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/solid/macro";
 import { styled } from "styled-system/jsx";
 
 import { useClient, useUser } from "@revolt/client";
+import { isSpamConversation } from "@revolt/client/spamRequests";
 import { useModals } from "@revolt/modal";
 import { useNavigate } from "@solidjs/router";
 
@@ -59,7 +60,9 @@ export function PhoneTabs(props: { page?: boolean }) {
 
   const unreadMentions = () =>
     [...client().channels.values()].reduce(
-      (sum, channel) => sum + (channel.mentions?.size ?? 0),
+      (sum, channel) =>
+        // a request in the Spam folder notifies nobody (proposal 0026)
+        isSpamConversation(channel) ? sum : sum + (channel.mentions?.size ?? 0),
       0,
     );
 

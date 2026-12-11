@@ -26,6 +26,7 @@ import { styled } from "styled-system/jsx";
 
 import { conversationName } from "@revolt/app/interface/channels/conversationName";
 import { useClient, useUser } from "@revolt/client";
+import { isSpamConversation } from "@revolt/client/spamRequests";
 import { useDevice } from "@revolt/common";
 import { statusLine } from "@revolt/common/lib/statusWrite";
 import { useInstance } from "@revolt/instance";
@@ -110,7 +111,9 @@ export function AccountBar(props: { compact?: boolean; overPage?: boolean }) {
   const client = useClient();
   const unreadMentions = createMemo(() =>
     [...client().channels.values()].reduce(
-      (sum, channel) => sum + (channel.mentions?.size ?? 0),
+      (sum, channel) =>
+        // a request in the Spam folder notifies nobody (proposal 0026)
+        isSpamConversation(channel) ? sum : sum + (channel.mentions?.size ?? 0),
       0,
     ),
   );
