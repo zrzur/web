@@ -430,10 +430,8 @@ export function SuperchargeServerModal(
                         "inset-inline-start": `${(entry.supercharges / top()) * 100}%`,
                       }}
                     >
-                      <i data-count={entry.level}>
-                        <For each={Array.from({ length: entry.level })}>
-                          {() => <DrawnFeather tone="gold" size={38} />}
-                        </For>
+                      <i>
+                        <DrawnFeather tone="gold" size={30} />
                       </i>
                       <span>
                         <Trans>Level {entry.level}</Trans>
@@ -599,50 +597,47 @@ export function SuperchargeServerModal(
                       return (
                         <LevelCard data-unlocked={unlocked()}>
                           <LevelHead>
-                            <LevelNumber aria-hidden="true">
-                              {entry.level}
-                            </LevelNumber>
-                            <LevelFan
+                            {/* the level's line, as on the page's track: the
+                            feather sits on it, gold as far as it is reached */}
+                            <CardLine
                               aria-hidden="true"
-                              data-count={entry.level}
+                              style={{
+                                "--fill": `${unlocked() ? 100 : Math.min(100, (levelCount() / entry.supercharges) * 100)}%`,
+                              }}
                             >
-                              <For each={Array.from({ length: entry.level })}>
-                                {() => <DrawnFeather tone="gold" size={36} />}
-                              </For>
-                            </LevelFan>
+                              <i />
+                              <DrawnFeather tone="gold" size={30} />
+                            </CardLine>
                             <LevelName>
                               <strong>
                                 <Trans>Level {entry.level}</Trans>
                               </strong>
-                              <Show
-                                when={unlocked()}
-                                fallback={
-                                  <>
-                                    <span>
-                                      <Trans>
-                                        {Math.max(
-                                          0,
-                                          entry.supercharges - levelCount(),
-                                        )}{" "}
-                                        more to unlock
-                                      </Trans>
-                                    </span>
-                                    <MiniBar>
-                                      <i
-                                        style={{
-                                          width: `${Math.min(100, (levelCount() / entry.supercharges) * 100)}%`,
-                                        }}
-                                      />
-                                    </MiniBar>
-                                  </>
-                                }
-                              >
-                                <em>
-                                  <Icon name="check" size={12} />
-                                  <Trans>Unlocked</Trans>
-                                </em>
-                              </Show>
+                              <LevelNeed>
+                                <FeatherIcon size={12} tone="plain" />
+                                {(() => {
+                                  // same message as the page's tally
+                                  const feathers = entry.supercharges;
+                                  return (
+                                    <Plural
+                                      value={feathers}
+                                      one="# Feather"
+                                      other="# Feathers"
+                                    />
+                                  );
+                                })()}
+                              </LevelNeed>
                             </LevelName>
+                            <Show when={!unlocked()}>
+                              <span>
+                                <Trans>
+                                  {Math.max(
+                                    0,
+                                    entry.supercharges - levelCount(),
+                                  )}{" "}
+                                  more to unlock
+                                </Trans>
+                              </span>
+                            </Show>
                           </LevelHead>
                           <ul>
                             <For each={perks()}>
@@ -1280,7 +1275,7 @@ const Track = styled("div", {
     width: "calc(100% - 96px)",
     maxWidth: "720px",
     height: "8px",
-    margin: "52px 48px 38px",
+    margin: "34px 48px 40px",
     borderRadius: "999px",
     background: "color-mix(in srgb, var(--z-fg-primary) 8%, transparent)",
     boxShadow:
@@ -1323,40 +1318,32 @@ const Marker = styled("div", {
     top: "50%",
     width: "0",
     height: "0",
+    // the level's feather, centred exactly on its point of the line
     "& > i": {
       position: "absolute",
-      left: "50%",
-      bottom: "2px",
-      translate: "-50% 0",
+      left: 0,
+      top: 0,
+      translate: "-50% -50%",
       display: "flex",
-      // drawn left to right in every language
-      direction: "ltr",
       filter:
-        "grayscale(1) brightness(.8) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
-      opacity: 0.55,
-      transition: "filter .4s ease, opacity .4s ease, transform .4s ease",
-      "& svg": { transformOrigin: "15% 85%" },
-      "& svg + svg": { marginInlineStart: "-26px" },
-      "&[data-count='2'] svg:nth-child(1)": { rotate: "-16deg" },
-      "&[data-count='2'] svg:nth-child(2)": { rotate: "10deg" },
-      "&[data-count='3'] svg:nth-child(1)": { rotate: "-26deg" },
-      "&[data-count='3'] svg:nth-child(3)": { rotate: "22deg" },
+        "grayscale(1) brightness(.8) drop-shadow(0 2px 4px rgb(0 0 0 / 45%))",
+      opacity: 0.6,
+      transition: "filter .4s ease, opacity .4s ease",
     },
     "&[data-reached=true] > i": {
       opacity: 1,
-      transform: "translateY(-2px)",
       filter:
-        "drop-shadow(0 0 8px color-mix(in srgb, var(--z-wings) 70%, transparent)) drop-shadow(0 3px 6px rgb(0 0 0 / 35%))",
+        "drop-shadow(0 0 8px color-mix(in srgb, var(--z-wings) 60%, transparent)) drop-shadow(0 2px 4px rgb(0 0 0 / 45%))",
     },
     "& > span": {
       position: "absolute",
-      top: "18px",
-      left: "50%",
+      top: "22px",
+      left: 0,
       translate: "-50% 0",
       whiteSpace: "nowrap",
       fontSize: "12px",
       fontWeight: 700,
-      color: "color-mix(in srgb, var(--z-fg-primary) 65%, transparent)",
+      color: "var(--wp-text-3)",
     },
     "&[data-reached=true] > span": { color: "var(--z-fg-primary)" },
   },
@@ -1410,8 +1397,8 @@ const layer = css({
   top: "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
   height: "calc(100dvh - var(--z-titlebar-height, 32px) - var(--z-safe-top))",
   // Zrzur's own colours (they follow the theme); gold is only the accent
-  "--wp-ink": "var(--z-bg-raised)",
-  "--wp-surface": "var(--z-bg-frame, var(--z-bg-base))",
+  "--wp-ink": "var(--z-bg-floating)",
+  "--wp-surface": "var(--z-bg-raised)",
   "--wp-surface-hi": "var(--z-bg-input)",
   "--wp-line": "var(--z-border-soft)",
   "--wp-line-strong": "color-mix(in srgb, var(--z-wings) 55%, transparent)",
@@ -1650,7 +1637,7 @@ const PerkCard = styled("article", {
     textAlign: "center",
     borderRadius: "18px",
     border: "1px solid var(--z-border-soft)",
-    background: "var(--z-bg-frame, var(--z-bg-base))",
+    background: "var(--wp-surface)",
     "& strong": { fontSize: "16px", fontWeight: 750 },
     transition: "transform .25s ease, box-shadow .25s ease, border-color .25s",
     "&:hover": {
@@ -1715,7 +1702,7 @@ const TableWrap = styled("div", {
     overflowX: "auto",
     borderRadius: "18px",
     border: "1px solid var(--z-border-soft)",
-    background: "var(--z-bg-frame, var(--z-bg-base))",
+    background: "var(--wp-surface)",
   },
 });
 
@@ -1807,7 +1794,7 @@ const Reasons = styled("ul", {
       lineHeight: "20px",
       color: "var(--z-fg-secondary)",
       "--z-icon-color": "var(--z-wings)",
-      background: "var(--z-bg-frame, var(--z-bg-base))",
+      background: "var(--wp-surface)",
       transition:
         "transform .25s ease, box-shadow .25s ease, border-color .25s",
       "&:hover": {
@@ -1833,7 +1820,7 @@ const Faq = styled("div", {
     marginInline: "auto",
     "& details": {
       borderRadius: "14px",
-      background: "var(--z-bg-frame, var(--z-bg-base))",
+      background: "var(--wp-surface)",
       border: "1px solid var(--z-border-soft)",
     },
     "& summary": {
@@ -2135,99 +2122,23 @@ const LevelCard = styled("div", {
 const LevelHead = styled("div", {
   base: {
     position: "relative",
-    isolation: "isolate",
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    padding: "70px 20px 18px",
+    gap: "4px",
+    padding: "16px 20px 18px",
     marginBottom: "14px",
-    // a gold hairline under the head
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      insetInline: "20px",
-      bottom: 0,
-      height: "1px",
-      background:
-        "linear-gradient(90deg, color-mix(in srgb, var(--z-fg-primary) 10%, transparent), color-mix(in srgb, var(--z-fg-primary) 3%, transparent))",
-    },
+    borderBottom: "1px solid var(--wp-line)",
     "& strong": {
       fontSize: "20px",
-      fontWeight: 850,
+      fontWeight: 800,
       color: "var(--wp-text)",
     },
-    "& span": {
+    "& > span": {
       fontSize: "13px",
       lineHeight: "16px",
       color: "var(--wp-text-3)",
     },
-    // the unlocked mark: a small filled gold pill
-    "& em": {
-      alignSelf: "flex-start",
-      display: "inline-flex",
-      alignItems: "center",
-      gap: "4px",
-      marginTop: "6px",
-      padding: "3px 10px 3px 8px",
-      borderRadius: "999px",
-      fontStyle: "normal",
-      fontSize: "12px",
-      fontWeight: 800,
-      color: "var(--z-wings-deep)",
-      background: "var(--z-wings-gradient)",
-      "--z-icon-color": "var(--z-wings-deep)",
-    },
-    "[data-unlocked=false] > &": {
-      "& svg": { filter: "grayscale(1) brightness(.75)", opacity: 0.5 },
-    },
-  },
-});
-
-/** the level's number, large and engraved in gold */
-const LevelNumber = styled("i", {
-  base: {
-    position: "absolute",
-    top: "6px",
-    // the feathers are drawn on the left in every language
-    right: "18px",
-    zIndex: -1,
-    // a display numeral, not body text: sized with the window like the headline
-    fontSize: "clamp(64px, 7vw, 84px)",
-    lineHeight: "1",
-    fontWeight: 900,
-    fontStyle: "normal",
-    fontVariantNumeric: "lining-nums",
-    color: "transparent",
-    background:
-      "linear-gradient(180deg, color-mix(in srgb, var(--z-fg-primary) 22%, transparent), color-mix(in srgb, var(--z-fg-primary) 2%, transparent) 85%)",
-    backgroundClip: "text",
-    "[data-unlocked=true] > div > &": {
-      background:
-        "linear-gradient(180deg, var(--z-wings), rgb(255 214 107 / 10%) 85%)",
-      backgroundClip: "text",
-    },
-  },
-});
-
-/** a level wears as many feathers as its number, fanned at the end */
-const LevelFan = styled("div", {
-  base: {
-    position: "absolute",
-    zIndex: -1,
-    // the level's feathers at the top of the card, fanned
-    insetInlineStart: "10px",
-    _rtl: { scale: "-1 1" },
-    top: "10px",
-    display: "flex",
-    // drawn left to right in every language; only its side follows the page
-    direction: "ltr",
-    filter: "drop-shadow(0 3px 6px rgb(0 0 0 / 30%))",
-    "& svg": { transformOrigin: "15% 85%" },
-    "& svg + svg": { marginInlineStart: "-20px" },
-    "&[data-count='2'] svg:nth-child(1)": { rotate: "-16deg" },
-    "&[data-count='2'] svg:nth-child(2)": { rotate: "10deg" },
-    "&[data-count='3'] svg:nth-child(1)": { rotate: "-26deg" },
-    "&[data-count='3'] svg:nth-child(3)": { rotate: "22deg" },
   },
 });
 
@@ -2235,25 +2146,70 @@ const LevelName = styled("div", {
   base: {
     width: "100%",
     display: "flex",
-    flexDirection: "column",
-    gap: "3px",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "8px",
     minWidth: 0,
   },
 });
 
-/** how far a locked level is: a thin white line filling up */
-const MiniBar = styled("div", {
+/** how many Wings a level needs: a quiet chip, as Discord shows Boosts */
+const LevelNeed = styled("span", {
   base: {
-    height: "4px",
-    marginTop: "3px",
-    borderRadius: "999px",
-    background: "color-mix(in srgb, var(--z-fg-primary) 10%, transparent)",
-    overflow: "hidden",
-    "& i": {
-      display: "block",
-      height: "100%",
-      borderRadius: "999px",
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    padding: "4px 10px",
+    borderRadius: "8px",
+    fontSize: "12px",
+    fontWeight: 700,
+    color: "var(--wp-text-2)",
+    background: "var(--wp-surface-hi)",
+    "--z-feather-cut": "rgb(0 0 0 / 30%)",
+    "& svg": { color: "var(--z-wings)" },
+  },
+});
+
+/** a level card's line: gold as far as it is reached, the feather on it */
+const CardLine = styled("div", {
+  base: {
+    position: "relative",
+    alignSelf: "stretch",
+    height: "34px",
+    marginInline: "-20px",
+    marginBottom: "14px",
+    // the whole line, faint
+    "&::before": {
+      content: '""',
+      position: "absolute",
+      insetInline: 0,
+      top: "50%",
+      height: "3px",
+      translate: "0 -50%",
+      background: "var(--wp-surface-hi)",
+    },
+    // the reached part, gold
+    "& > i": {
+      position: "absolute",
+      insetInlineStart: 0,
+      top: "50%",
+      height: "3px",
+      translate: "0 -50%",
+      width: "var(--fill)",
       background: "var(--z-wings-gradient)",
+      boxShadow: "0 0 10px color-mix(in srgb, var(--z-wings) 45%, transparent)",
+    },
+    // the feather, centred on the line
+    "& > svg": {
+      position: "absolute",
+      insetInlineStart: "20px",
+      top: "50%",
+      translate: "0 -50%",
+      filter: "drop-shadow(0 2px 4px rgb(0 0 0 / 45%))",
+    },
+    "[data-unlocked=false] &": {
+      "& > svg": { filter: "grayscale(1) brightness(.8)", opacity: 0.6 },
     },
   },
 });
@@ -2287,7 +2243,7 @@ const Person = styled("div", {
     gap: "6px",
     padding: "4px 12px 4px 4px",
     borderRadius: "999px",
-    background: "var(--z-bg-frame, var(--z-bg-base))",
+    background: "var(--wp-surface)",
     border: "1px solid var(--wp-line)",
     fontSize: "13px",
     color: "var(--z-fg-primary)",
