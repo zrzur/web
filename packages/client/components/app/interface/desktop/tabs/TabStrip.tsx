@@ -1,4 +1,11 @@
-import { For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import {
+  For,
+  Show,
+  createMemo,
+  createSignal,
+  onCleanup,
+  onMount,
+} from "solid-js";
 import { Portal } from "solid-js/web";
 
 import { plural } from "@lingui/core/macro";
@@ -501,6 +508,34 @@ export function TabStrip() {
     </ContextMenu>
   );
 
+  // the first tab starts over the sidebar's edge, wherever the bar starts:
+  // in the browser at the window's edge, in the desktop app after its logo
+  // (owner, 2026-12-11). The gap before it is the rail's width less where
+  // the gap itself begins, measured; it does not move what it measures.
+  let lead: HTMLDivElement | undefined;
+  const [leadWidth, setLeadWidth] = createSignal<number>();
+  const measureLead = () => {
+    if (!lead) return;
+    const rail =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue(
+          "--z-rail-width",
+        ),
+      ) || 72;
+    const box = lead.getBoundingClientRect();
+    const from =
+      getComputedStyle(lead).direction === "rtl"
+        ? window.innerWidth - box.right
+        : box.left;
+    // less the 6 px gap between it and the first tab
+    setLeadWidth(Math.max(0, Math.round(rail - from - 6)));
+  };
+  onMount(() => {
+    measureLead();
+    window.addEventListener("resize", measureLead);
+    onCleanup(() => window.removeEventListener("resize", measureLead));
+  });
+
   return (
     <div
       class={barClass}
@@ -513,7 +548,13 @@ export function TabStrip() {
       {/* no back or forward buttons (owner, 2026-12-11: nobody uses
           them): the first tab stays where it was,
           over the sidebar's edge */}
-      <Nav aria-hidden="true" />
+      <Nav
+        ref={lead}
+        aria-hidden="true"
+        style={
+          leadWidth() === undefined ? undefined : { width: `${leadWidth()}px` }
+        }
+      />
       <Strip
         ref={strip}
         role="tablist"
