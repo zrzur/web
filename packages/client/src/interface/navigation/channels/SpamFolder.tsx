@@ -57,7 +57,9 @@ const Toggle = styled("button", {
     display: "flex",
     alignItems: "center",
     gap: "var(--gap-sm)",
-    width: "100%",
+    // the same inset as the conversations around it
+    width: "calc(100% - 16px)",
+    marginInline: "8px",
     minHeight: "40px",
     marginBlockStart: "var(--gap-md)",
     paddingInline: "var(--gap-md)",
@@ -93,7 +95,8 @@ const Count = styled("span", {
 
 const Note = styled("p", {
   base: {
-    margin: 0,
+    marginBlock: 0,
+    marginInline: "8px",
     paddingInline: "var(--gap-md)",
     paddingBlockEnd: "var(--gap-sm)",
     fontSize: "12px",

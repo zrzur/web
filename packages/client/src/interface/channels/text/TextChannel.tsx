@@ -18,8 +18,10 @@ import { styled } from "styled-system/jsx";
 import { decodeTime, ulid } from "ulid";
 
 import { DraftMessages, Messages } from "@revolt/app";
+import { MessageRequestBar } from "@revolt/app/interface/channels/text/MessageRequestBanner";
 import { useClient } from "@revolt/client";
 import { pageFocused } from "@revolt/client/pageFocus";
+import { isPendingRequest } from "@revolt/client/shield";
 import { closeThreadBeside, threadBesideOf } from "@revolt/client/threadPanel";
 import { useDevice } from "@revolt/common";
 import { Keybind, KeybindAction, createKeybind } from "@revolt/keybinds";
@@ -506,6 +508,11 @@ export function TextChannel(props: ChannelPageProps) {
                   </ThreadNotice>
                 }
               >
+                {/* Zrzur Shield: a message request (spam folder included)
+                  is accepted, blocked, reported or ignored here */}
+                <Show when={isPendingRequest(props.channel)}>
+                  <MessageRequestBar channel={props.channel} />
+                </Show>
                 {/* a bot link opened for a conversation with history: Start
                   sits here, the card with it is far up */}
                 <Show when={startPlace(client(), props.channel) === "bar"}>
