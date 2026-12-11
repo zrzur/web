@@ -49088,3 +49088,11 @@ msgstr "تملك سيرفرًا؟ أنشئ له فريقًا وابحث عن ل�
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "الاسم المختصر من 2 إلى 4 أحرف (لاتينية أو عربية) أو أرقام."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "{0, plural, one {# online} other {# online}}"
+msgstr "{0, plural, zero {لا أحد متصل} one {# متصل} two {# متصلان} few {# متصلين} many {# متصلًا} other {# متصل}}"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "Since {0}"
+msgstr "منذ {0}"

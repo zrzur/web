@@ -48925,3 +48925,11 @@ msgstr "Own a server? Make a team for it and recruit players here."
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "{0, plural, one {# online} other {# online}}"
+msgstr "{0, plural, one {# online} other {# online}}"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "Since {0}"
+msgstr "Since {0}"

@@ -47246,3 +47246,11 @@ msgstr "拥有服务器？为它创建战队，并在这里招募玩家。"
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "简称为 2 到 4 个字母（A–Z 或阿拉伯字母）或数字。"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "{0, plural, one {# online} other {# online}}"
+msgstr "{0, plural, other {# 人在线}}"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "Since {0}"
+msgstr "创建于 {0}"

@@ -47246,3 +47246,11 @@ msgstr "Владеете сервером? Создайте для него ко
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "Короткое название — от 2 до 4 букв (A–Z или арабских) или цифр."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "{0, plural, one {# online} other {# online}}"
+msgstr "{0, plural, one {# в сети} few {# в сети} many {# в сети} other {# в сети}}"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "Since {0}"
+msgstr "С {0}"

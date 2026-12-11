@@ -53,6 +53,12 @@ export type ServerProfile = {
   banner?: ServerFile | null;
   description?: string | null;
   member_count?: number;
+  /** Members online now (cached; missing for very large servers) */
+  online_count?: number;
+  /** Its custom link name (zrzur.cc/<link>) */
+  link?: string;
+  /** Its Discover keywords, while it is listed */
+  tags?: string[];
   access?: ServerAccessMode | string;
   tag?: ServerTag | null;
   member: boolean;
