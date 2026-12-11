@@ -51,7 +51,7 @@ export function FlowRestricted(props: {
             timeStyle: "short",
           })
           // one unit: the time never breaks away from its "AM"/"ص"
-          .replace(/ /g, " ")
+          .replace(/ /g, "\u00a0")
       : undefined;
   };
 
