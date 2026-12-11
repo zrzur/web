@@ -1005,7 +1005,7 @@ msgstr "{0} لا تستجيب"
 #. placeholder {0}: selected()?.displayName
 #: components/modal/modals/GiftPlus.tsx
 msgid "{0} now has Zrzur Feather. They'll see your note in their subscriptions."
-msgstr "صار لدى {0} اشتراك ريشة زرزور الآن. سيرى رسالتك في صفحة الاشتراكات."
+msgstr "صار لدى {0} اشتراك زرزور بلس الآن. سيرى رسالتك في صفحة الاشتراكات."
 
 #. placeholder {0}: done()
 #. placeholder {1}: matches().length
@@ -7030,7 +7030,7 @@ msgstr "لا تستطيع البوتات فعل ذلك."
 
 #: components/modal/modals/billingErrors.ts
 msgid "Bots can't have Feather."
-msgstr "لا يمكن للبوتات الاشتراك في ريشة."
+msgstr "لا يمكن للبوتات الاشتراك في بلس."
 
 #: components/i18n/errors.tsx
 msgid "Bots can't take part in tournaments."
@@ -7703,7 +7703,7 @@ msgstr "ألغِ متى شئت"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Cancel any time in Settings, Subscriptions. You keep Feather until the end of the month you paid for."
-msgstr "ألغِ متى شئت من الإعدادات ← الاشتراكات. يبقى اشتراك ريشة معك حتى نهاية الشهر المدفوع."
+msgstr "ألغِ متى شئت من الإعدادات ← الاشتراكات. يبقى اشتراك بلس معك حتى نهاية الشهر المدفوع."
 
 #: components/app/interface/settings/shared/Discoverable.tsx
 #~ msgid "Cancel discover request"
@@ -7719,7 +7719,7 @@ msgstr "إلغاء الفعالية"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancel Feather"
-msgstr "إلغاء اشتراك ريشة"
+msgstr "إلغاء اشتراك بلس"
 
 #: components/app/menus/UserContextMenu.tsx
 msgid "Cancel friend request"
@@ -7816,7 +7816,7 @@ msgstr "أُلغي، ينتهي في {date}"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "أُلغي الاشتراك. يبقى اشتراك ريشة معك حتى {0}."
+msgstr "أُلغي الاشتراك. يبقى اشتراك بلس معك حتى {0}."
 
 #: src/interface/tournaments/Organiser.tsx
 msgid "Cancelling ends the tournament for everyone. It can't be undone."
@@ -14364,7 +14364,7 @@ msgstr "ريشة"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Feather badge"
-msgstr "شارة ريشة"
+msgstr "شارة بلس"
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Feather comes with a free Wing"
@@ -14373,7 +14373,7 @@ msgstr "بلس يأتي مع ريشة مجانية"
 #. placeholder {0}: product.months
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Feather gift for {name}, {0} months"
-msgstr "هدية ريشة لـ {name}، {0} أشهر"
+msgstr "هدية بلس لـ {name}، {0} أشهر"
 
 #: components/app/interface/settings/user/profile/styleLabels.tsx
 #: components/ui/components/features/profiles/labels.ts
@@ -15783,7 +15783,7 @@ msgstr "احصل على رمز جديد"
 #. placeholder {0}: price()
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Get Feather for {0}/month"
-msgstr "احصل على ريشة بـ {0} شهرياً"
+msgstr "احصل على بلس بـ {0} شهرياً"
 
 #: components/modal/modals/PromoteServer.tsx
 msgid "Get it"
@@ -15817,7 +15817,7 @@ msgstr "احصل على تطبيق سطح المكتب لأنظمة Windows وma
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Get Zrzur Feather"
-msgstr "احصل على ريشة زرزور"
+msgstr "احصل على زرزور بلس"
 
 #: components/auth/src/AppUpsell.tsx
 msgid "Get Zrzur for Android and keep up with your friends wherever you are."
@@ -15875,11 +15875,11 @@ msgstr "صور GIF غير متاحة بعد"
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 #: components/modal/modals/GiftPlus.tsx
 msgid "Gift Feather to a friend"
-msgstr "أهدِ ريشة لصديق"
+msgstr "أهدِ بلس لصديق"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gift Feather to a friend: one payment, straight onto their account, with a note from you. 1 month, 3 months or a year."
-msgstr "أهدِ ريشة لصديق: دفعة واحدة، تصل مباشرة إلى حسابه مع رسالة منك. شهر أو 3 أشهر أو سنة."
+msgstr "أهدِ بلس لصديق: دفعة واحدة، تصل مباشرة إلى حسابه مع رسالة منك. شهر أو 3 أشهر أو سنة."
 
 #. placeholder {0}: giver()?.displayName ?? t`a friend`
 #. placeholder {1}: date(plus()!.current_period_end)
@@ -15897,7 +15897,7 @@ msgstr "أُرسلت الهدية"
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "Gifted Feather, ends on {date}"
-msgstr "ريشة مُهداة، تنتهي في {date}"
+msgstr "اشتراك بلس مُهدى، ينتهي في {date}"
 
 #: components/ui/components/features/profiles/pack/labels.generated.ts
 #~ msgid "Gifts"
@@ -17668,7 +17668,7 @@ msgstr "الريش المشمول"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Included with Feather"
-msgstr "مشمول مع ريشة"
+msgstr "مشمول مع بلس"
 
 #: src/interface/Designs.tsx
 #~ msgid "Included with Zrzur"
@@ -18623,7 +18623,7 @@ msgstr "حفظ نصوص مشفّرة للتذاكر"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Keep Feather"
-msgstr "إبقاء اشتراك ريشة"
+msgstr "إبقاء اشتراك بلس"
 
 #: components/app/interface/settings/user/connections/Connections.tsx
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
@@ -25169,7 +25169,7 @@ msgstr "بلاغ أصلي واحد عن خطأ يمكن تكراره بتفاص�
 
 #: components/modal/modals/GiftPlus.tsx
 msgid "One payment, straight onto their account, with a note from you. If they already have Feather, the time is added on."
-msgstr "دفعة واحدة تصل مباشرة إلى حسابه مع رسالة منك. إذا كان لديه اشتراك ريشة، تُضاف المدة إلى اشتراكه."
+msgstr "دفعة واحدة تصل مباشرة إلى حسابه مع رسالة منك. إذا كان لديه اشتراك بلس، تُضاف المدة إلى اشتراكه."
 
 #: components/app/interface/settings/server/AutoModSettings.tsx
 msgid "One per line, for example zrzur.com"
@@ -32432,7 +32432,7 @@ msgstr "اعرض كل القادم"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "See Feather"
-msgstr "تعرّف على ريشة"
+msgstr "تعرّف على بلس"
 
 #: components/app/interface/settings/server/invites/VanityInvite.tsx
 msgid "See levels"
@@ -33615,7 +33615,7 @@ msgstr "عرض الكود"
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Show Feather badge"
-msgstr "إظهار شارة ريشة"
+msgstr "إظهار شارة بلس"
 
 #: components/app/interface/settings/user/activity/ActivitySettings.tsx
 msgid "Show fewer"
@@ -34865,7 +34865,7 @@ msgstr "تشغيل الكاميرا"
 
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Start Feather"
-msgstr "ابدأ اشتراك ريشة"
+msgstr "ابدأ اشتراك بلس"
 
 #: components/app/interface/settings/server/tickets/MessageStudio.tsx
 #: components/modal/modals/ServerEventEditor.tsx
@@ -35645,7 +35645,7 @@ msgstr "داعم"
 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "يدعم زرزور باشتراك ريشة فعّال."
+msgstr "يدعم زرزور باشتراك بلس فعّال."
 
 #: components/app/menus/shared/SuppressMentionsMenuItems.tsx
 msgid "Suppress @everyone and @here"
@@ -37224,11 +37224,11 @@ msgstr "تعذّر تحميل الفعاليات."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "شارة ريشة بجانب اسمك في ملفك الشخصي."
+msgstr "شارة بلس بجانب اسمك في ملفك الشخصي."
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "The Feather lounge in Zrzur HQ"
-msgstr "صالة ريشة في مقر زرزور"
+msgstr "صالة بلس في مقر زرزور"
 
 #: src/interface/designs/FrameGuide.tsx
 msgid "The file"
@@ -41341,7 +41341,7 @@ msgstr "حتى {0} ميغابايت"
 #. placeholder {0}: answer()!.max_active_plus
 #: src/interface/navigation/RemindersPanel.tsx
 msgid "Up to {0} with Feather"
-msgstr "حتى {0} مع ريشة"
+msgstr "حتى {0} مع بلس"
 
 #. placeholder {0}: number(props.max!)
 #. placeholder {1}: number(props.top!)
@@ -44974,7 +44974,7 @@ msgstr "لا تملك صلاحية القيام بذلك."
 
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "You don't have Feather"
-msgstr "ليس لديك اشتراك ريشة"
+msgstr "ليس لديك اشتراك بلس"
 
 #: components/app/interface/settings/user/safety/SafetyDashboard.tsx
 msgid "You don't have permission for this."
@@ -45100,7 +45100,7 @@ msgstr "لديك ثلاثة طلبات مفتوحة. أكمل أحدها أو ا
 
 #: components/app/interface/settings/user/subscriptions/PlusPage.tsx
 msgid "You have Zrzur Feather"
-msgstr "لديك ريشة زرزور"
+msgstr "لديك زرزور بلس"
 
 #: components/i18n/errors.tsx
 msgid "You haven't been in this server long enough to apply."
@@ -45266,7 +45266,7 @@ msgstr "أعلنتَ أنك جاهز. تبدأ المباراة حين يجهز 
 #: components/i18n/errors.tsx
 #: components/ui/components/features/voice/capture/CapturePanel.tsx
 msgid "You shared all {0} clips of this month. Feather gives you more."
-msgstr "نشرت كل مقاطعك الـ{0} لهذا الشهر. تمنحك ريشة المزيد."
+msgstr "نشرت كل مقاطعك الـ{0} لهذا الشهر. يمنحك بلس المزيد."
 
 #: src/interface/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
@@ -45949,7 +45949,7 @@ msgstr "رمز دعوتك"
 #. placeholder {0}: date(plus()!.current_period_end)
 #: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
 msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "لم تنجح دفعتك الأخيرة. حدّث طريقة الدفع؛ يستمر اشتراك ريشة حتى {0} بينما تُعاد محاولة الدفع."
+msgstr "لم تنجح دفعتك الأخيرة. حدّث طريقة الدفع؛ يستمر اشتراك بلس حتى {0} بينما تُعاد محاولة الدفع."
 
 #: components/app/interface/settings/user/bots/BotVerification.tsx
 #~ msgid "Your last request was not approved."
@@ -46540,16 +46540,16 @@ msgstr "يرسم زرزور شريط عنوانه بدل شريط النظام. 
 #: components/ui/components/features/profiles/badges/useBadgeText.ts
 #: src/interface/You.tsx
 msgid "Zrzur Feather"
-msgstr "ريشة زرزور"
+msgstr "زرزور بلس"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 #: components/modal/modals/PlusCheckout.tsx
 msgid "Zrzur Feather, monthly"
-msgstr "ريشة زرزور، شهرياً"
+msgstr "زرزور بلس، شهرياً"
 
 #: components/app/interface/settings/user/subscriptions/BillingHistory.tsx
 msgid "Zrzur Feather, monthly renewal"
-msgstr "ريشة زرزور، تجديد شهري"
+msgstr "زرزور بلس، تجديد شهري"
 
 #: components/app/interface/settings/user/voice/InputSensitivityOptions.tsx
 #~ msgid "Zrzur finds the right level for your room."
