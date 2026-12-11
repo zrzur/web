@@ -31,6 +31,18 @@ export type DesktopActivity = {
   stopPairing(): Promise<DesktopActivityState>;
   onUpdate(callback: (update: DesktopActivityUpdate) => void): () => void;
   onState(callback: (state: DesktopActivityState) => void): () => void;
+  /**
+   * The join secret your own game set, for Accept and invites; null when
+   * there is none (desktop apps with game invites, P7-08)
+   */
+  joinSecret?(applicationId: string): Promise<string | null>;
+  /** Join someone's game: hand over the secret, or start the game */
+  join?(target: {
+    applicationId?: string;
+    gameId?: string;
+    name?: string;
+    secret?: string;
+  }): Promise<"sent" | "launched" | "unavailable">;
 };
 
 type DataActivity = Parameters<Client["setActivity"]>[1];
@@ -39,6 +51,9 @@ export type DesktopActivityUpdate = {
   rpc: DataActivity;
   desktop: DataActivity;
   rpcApp?: string;
+  /** Zrzur's list id of the game behind `rpc` / `desktop`, for invites */
+  rpcGameId?: string;
+  desktopGameId?: string;
 };
 
 export type DesktopActivityEntry = {

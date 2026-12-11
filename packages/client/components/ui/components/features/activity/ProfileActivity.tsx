@@ -18,6 +18,8 @@ import { Symbol } from "../../utils/Symbol";
 import { ProfileSection, chip, panel } from "../profiles/ProfileCard";
 import { cutLine } from "../profiles/cutLine";
 
+import { askToJoin, canAskToJoin } from "../gameInvites/gameInvites";
+
 import { ActivityArt } from "./ActivityArt";
 import { useActivityKind } from "./ActivityLineBody";
 import {
@@ -79,7 +81,9 @@ export function ProfileActivity(props: { user: User }) {
         <For each={present()}>
           {(source) => (
             <Show when={bySource(source)}>
-              {(activity) => <ActivityPanel activity={activity()} />}
+              {(activity) => (
+                <ActivityPanel activity={activity()} user={props.user} />
+              )}
             </Show>
           )}
         </For>
@@ -88,7 +92,7 @@ export function ProfileActivity(props: { user: User }) {
   );
 }
 
-function ActivityPanel(props: { activity: Activity }) {
+function ActivityPanel(props: { activity: Activity; user: User }) {
   const { t, i18n } = useLingui();
   const kind = useActivityKind();
   const client = useClient();
@@ -131,6 +135,25 @@ function ActivityPanel(props: { activity: Activity }) {
         : t`Reported by the app`;
   const open = (url: URL) =>
     openModal({ type: "link_warning", url, display: url.toString() });
+
+  // Ask to Join (P7-08): only where the game takes people in and the person
+  // allows it for you; the server checks again
+  const askable = () =>
+    canAskToJoin(
+      props.activity.join_requests,
+      props.user.relationship === "Friend",
+      props.user.self,
+    );
+  const [asked, setAsked] = createSignal<"waiting" | "sent" | "failed">();
+  async function ask() {
+    setAsked("waiting");
+    try {
+      await askToJoin(client()!, props.user.id);
+      setAsked("sent");
+    } catch {
+      setAsked("failed");
+    }
+  }
 
   return (
     <div
@@ -186,6 +209,28 @@ function ActivityPanel(props: { activity: Activity }) {
           </span>
         </div>
       </div>
+      <Show when={askable()}>
+        <div class={row()}>
+          <button
+            class={cx(chip({ press: true }), wide())}
+            type="button"
+            data-testid="activity-ask-to-join"
+            disabled={asked() === "waiting" || asked() === "sent"}
+            onClick={() => void ask()}
+          >
+            <Symbol size={14} aria-hidden="true">
+              group_add
+            </Symbol>
+            <span>
+              {asked() === "sent"
+                ? t`Asked. Waiting for an answer…`
+                : asked() === "failed"
+                  ? t`Couldn't ask. Try again`
+                  : t`Ask to join`}
+            </span>
+          </button>
+        </div>
+      </Show>
       <Show when={page() || buttons().length}>
         <div class={row()}>
           <Show when={page()}>

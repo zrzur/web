@@ -34,6 +34,7 @@ import { useSettingsNavigation } from "../Settings";
 
 import {
   type FriendRequestPrivacy,
+  type JoinRequestPrivacy,
   type Privacy,
   type PrivacyAudience,
   narrowToPrivate,
@@ -271,6 +272,53 @@ export function PrivacySettings() {
           )}
         />
       </SettingsSection>
+
+      <Show when={richPresenceEnabled(client())}>
+        <SettingsSection title={<Trans>Games</Trans>}>
+          <SettingsRow
+            icon={<Icon name="game-controller" size={20} />}
+            title={<Trans>Join requests</Trans>}
+            description={
+              current().join_requests === undefined && !disabled() ? (
+                <Trans>Not available on this server yet.</Trans>
+              ) : locked() || young() ? (
+                <Trans>
+                  Friends can ask to join the game you are playing, when the
+                  game allows it.
+                </Trans>
+              ) : (
+                <Trans>
+                  Who can ask to join the game you are playing, when the game
+                  allows it. You say yes or no each time.
+                </Trans>
+              )
+            }
+            disabled={disabled() || current().join_requests === undefined}
+            control={(ids) => (
+              <Choice
+                ids={ids}
+                disabled={disabled() || current().join_requests === undefined}
+                value={current().join_requests ?? "Nobody"}
+                onChange={(value) =>
+                  change({ join_requests: value as JoinRequestPrivacy })
+                }
+              >
+                <MenuItem value="Nobody">
+                  <Trans>Off</Trans>
+                </MenuItem>
+                <MenuItem value="Friends">
+                  <Trans>Friends only</Trans>
+                </MenuItem>
+                <Show when={!young() && !locked()}>
+                  <MenuItem value="Mutual">
+                    <Trans>Friends and server members</Trans>
+                  </MenuItem>
+                </Show>
+              </Choice>
+            )}
+          />
+        </SettingsSection>
+      </Show>
 
       <SettingsSection title={<Trans>Who can see you</Trans>}>
         <SettingsRow

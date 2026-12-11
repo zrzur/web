@@ -27,6 +27,10 @@ export type Activity = {
   large_text?: string | null;
   small_image?: string | null;
   small_text?: string | null;
+  /** The group they play in (P7-08) */
+  party?: { size: number; max: number } | null;
+  /** Who may ask to join, when the game takes people in (P7-08) */
+  join_requests?: "Friends" | "Mutual" | null;
   buttons?: { label: string; url: string }[];
 };
 

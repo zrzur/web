@@ -49762,3 +49762,99 @@ msgstr "With fewer than {LEAGUE_FULL_POINTS_ENTRIES} teams, a tournament gives h
 msgid "Leagues are off at the moment."
 msgstr "Leagues are off at the moment."
 
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends can ask to join the game you are playing, when the game allows it."
+msgstr "Friends can ask to join the game you are playing, when the game allows it."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can ask to join the game you are playing, when the game allows it. You say yes or no each time."
+msgstr "Who can ask to join the game you are playing, when the game allows it. You say yes or no each time."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Invite to play {0}"
+msgstr "Invite to play {0}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} invites you to play"
+msgstr "{0} invites you to play"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "You invited people to play"
+msgstr "You invited people to play"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} of {1} in the group"
+msgstr "{0} of {1} in the group"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "This invite has expired."
+msgstr "This invite has expired."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0, plural, one {Valid for # more minute} other {Valid for # more minutes}}"
+msgstr "{0, plural, one {Valid for # more minute} other {Valid for # more minutes}}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "That didn't work. Try again."
+msgstr "That didn't work. Try again."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Sent to {0}."
+msgstr "Sent to {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Opening {0}…"
+msgstr "Opening {0}…"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Meet in voice, then join through the game's friends list."
+msgstr "Meet in voice, then join through the game's friends list."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Start {0} and join through its friends list."
+msgstr "Start {0} and join through its friends list."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Open Zrzur on your computer to join {0}."
+msgstr "Open Zrzur on your computer to join {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Join puts people straight into your game."
+msgstr "Join puts people straight into your game."
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Asked. Waiting for an answer…"
+msgstr "Asked. Waiting for an answer…"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Couldn't ask. Try again"
+msgstr "Couldn't ask. Try again"
+
+#: components/client/GameJoinNotices.tsx
+msgid "{0} asks to join your game {1}"
+msgstr "{0} asks to join your game {1}"
+
+#: components/client/GameJoinNotices.tsx
+msgid "The request expired before your answer."
+msgstr "The request expired before your answer."
+
+#: components/client/GameJoinNotices.tsx
+msgid "Your request to join was declined."
+msgstr "Your request to join was declined."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: sent to {game}."
+msgstr "You're in: sent to {game}."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: opening {game}…"
+msgstr "You're in: opening {game}…"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in. Start {game} and join through its friends list."
+msgstr "You're in. Start {game} and join through its friends list."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Invite to {0}"
+msgstr "Invite to {0}"
+

@@ -93,8 +93,21 @@ export default function ActivityBridge() {
               : undefined,
           );
         };
-        const privacy = (value: { share_activity?: boolean | null }) =>
+        // who may ask to join is worked out when an activity is sent: a
+        // change sends the game on show again (P7-08)
+        let joinRequests: string | undefined;
+        const privacy = (value: {
+          share_activity?: boolean | null;
+          join_requests?: string;
+        }) => {
           setSharing(value?.share_activity === true);
+          const before = joinRequests;
+          joinRequests = value?.join_requests;
+          if (before !== joinRequests && sharing() === true) {
+            sender.reconnected();
+            void bridge.current().then(apply);
+          }
+        };
         current.on("activityRefused", refused as never);
         current.on("privacyUpdate", privacy as never);
         onCleanup(() => {

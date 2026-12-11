@@ -48083,3 +48083,99 @@ msgstr "Avec moins de {LEAGUE_FULL_POINTS_ENTRIES} équipes, un tournoi rapporte
 msgid "Leagues are off at the moment."
 msgstr "Les ligues sont désactivées pour le moment."
 
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends can ask to join the game you are playing, when the game allows it."
+msgstr "Vos amis peuvent demander à rejoindre le jeu auquel vous jouez, si le jeu le permet."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can ask to join the game you are playing, when the game allows it. You say yes or no each time."
+msgstr "Qui peut demander à rejoindre le jeu auquel vous jouez, si le jeu le permet. Vous acceptez ou refusez à chaque fois."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Invite to play {0}"
+msgstr "Invitation à jouer à {0}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} invites you to play"
+msgstr "{0} vous invite à jouer"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "You invited people to play"
+msgstr "Vous avez invité à jouer"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} of {1} in the group"
+msgstr "{0} sur {1} dans le groupe"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "This invite has expired."
+msgstr "Cette invitation a expiré."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0, plural, one {Valid for # more minute} other {Valid for # more minutes}}"
+msgstr "{0, plural, one {Valable encore # minute} other {Valable encore # minutes}}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "That didn't work. Try again."
+msgstr "Cela n’a pas fonctionné. Réessayez."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Sent to {0}."
+msgstr "Envoyé à {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Opening {0}…"
+msgstr "Ouverture de {0}…"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Meet in voice, then join through the game's friends list."
+msgstr "Retrouvez-vous en vocal, puis rejoignez via la liste d’amis du jeu."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Start {0} and join through its friends list."
+msgstr "Lancez {0} et rejoignez via sa liste d’amis."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Open Zrzur on your computer to join {0}."
+msgstr "Ouvrez Zrzur sur votre ordinateur pour rejoindre {0}."
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Join puts people straight into your game."
+msgstr "Rejoindre fait entrer les autres directement dans votre partie."
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Asked. Waiting for an answer…"
+msgstr "Demande envoyée. En attente de réponse…"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Couldn't ask. Try again"
+msgstr "Demande impossible. Réessayez"
+
+#: components/client/GameJoinNotices.tsx
+msgid "{0} asks to join your game {1}"
+msgstr "{0} demande à rejoindre votre partie de {1}"
+
+#: components/client/GameJoinNotices.tsx
+msgid "The request expired before your answer."
+msgstr "La demande a expiré avant votre réponse."
+
+#: components/client/GameJoinNotices.tsx
+msgid "Your request to join was declined."
+msgstr "Votre demande pour rejoindre a été refusée."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: sent to {game}."
+msgstr "C’est bon : envoyé à {game}."
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: opening {game}…"
+msgstr "C’est bon : ouverture de {game}…"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in. Start {game} and join through its friends list."
+msgstr "C’est bon. Lancez {game} et rejoignez via sa liste d’amis."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Invite to {0}"
+msgstr "Inviter à {0}"
+

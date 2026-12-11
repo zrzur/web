@@ -27,6 +27,7 @@ import {
   richPresenceEnabled,
 } from "@revolt/client/ActivityWorker";
 import { State } from "@revolt/client/Controller";
+import { GameJoinNotices } from "@revolt/client/GameJoinNotices";
 import { NotificationsWorker } from "@revolt/client/NotificationsWorker";
 import { OverlayWorker } from "@revolt/client/OverlayWorker";
 import { useDevice } from "@revolt/common";
@@ -333,6 +334,9 @@ const Interface = (props: { children?: JSX.Element }) => {
 
         <NotificationsWorker />
         <ActivityWorker />
+        <Show when={isLoggedIn()}>
+          <GameJoinNotices />
+        </Show>
         <OverlayWorker />
         {/* the small "Streamer mode" sign at the top, loaded the first time
             the mode is on */}
