@@ -47667,3 +47667,11 @@ msgstr "Фон здесь не запустился, поэтому в звон�
 msgid "Preparing the background…"
 msgstr "Подготовка фона…"
 
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "Показывать страницу сервера в поисковых системах"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "Страница на discover.zrzur.com показывает только название, значок, описание, теги, язык и примерное число участников, с кнопкой «Присоединиться». Никаких сообщений и участников. Если выключено, поисковые системы просят не включать её в выдачу."
+

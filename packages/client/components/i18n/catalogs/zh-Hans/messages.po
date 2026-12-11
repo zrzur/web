@@ -47667,3 +47667,11 @@ msgstr "背景无法在此启动，因此通话中你的摄像头会保持关闭
 msgid "Preparing the background…"
 msgstr "正在准备背景…"
 
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "在搜索引擎中显示服务器页面"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "discover.zrzur.com 上的页面只显示名称、图标、简介、标签、语言和大致成员数，并附有加入按钮。绝不显示消息或成员。关闭时，会要求搜索引擎不要收录该页面。"
+

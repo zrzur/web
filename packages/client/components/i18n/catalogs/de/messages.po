@@ -49348,3 +49348,11 @@ msgstr "Der Hintergrund konnte hier nicht starten, deshalb bliebe deine Kamera i
 msgid "Preparing the background…"
 msgstr "Hintergrund wird vorbereitet …"
 
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "Show the server's page in search engines"
+msgstr "Die Seite des Servers in Suchmaschinen zeigen"
+
+#: components/app/interface/settings/shared/Discoverable.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "Die Seite auf discover.zrzur.com zeigt nur Name, Symbol, Beschreibung, Schlagwörter, Sprache und die ungefähre Mitgliederzahl, mit einem Beitreten-Knopf. Nie Nachrichten oder Mitglieder. Aus: Suchmaschinen werden gebeten, sie nicht aufzunehmen."
+

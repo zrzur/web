@@ -86,6 +86,8 @@ export type DiscoverRequest = {
   category?: string;
   language?: string;
   featured: boolean;
+  /** search engines may index the server's public page (servers only) */
+  public_page?: boolean;
 };
 
 export type DiscoverQueueEntry = {
@@ -101,6 +103,8 @@ export type DiscoverListing = {
   tags?: string[];
   category?: string;
   language?: string;
+  /** servers only: let search engines index the public page */
+  public_page?: boolean;
 };
 
 export type DiscoverQuery = {
