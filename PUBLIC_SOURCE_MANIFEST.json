@@ -670,8 +670,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/EncryptedPlaceholder.tsx",
-      "sha256": "66c802ea351c77de52474501ced58bfaf11c1504e4bffc3d855bfb743232e75a",
-      "bytes": 1384,
+      "sha256": "30cc6bd368af831f1b112ef76add729ba029a6459dcd140edd04ba266c8c4357",
+      "bytes": 1699,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9520,8 +9520,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/callCard/CallEncryptionLock.tsx",
-      "sha256": "e2250e0957e845d3aecceafc0b2b8c0d0662105c8eb0e7677a1ebf12286d2c7a",
-      "bytes": 1993,
+      "sha256": "48188dc8a8081dd31bfcae4cc460ff3ecf3a9a8a424d70bedc7af16a71f249c2",
+      "bytes": 2355,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9712,8 +9712,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/DmCallRoom.tsx",
-      "sha256": "8ec5a407cf58c4eb5416f3149fb3d30d1945cca93068dadc185bb110d5a0d17e",
-      "bytes": 33067,
+      "sha256": "afcd6c428877a9bbda36f27b425fc1276184f8123e5b0ae0b00f662cd2ded780",
+      "bytes": 33142,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -9724,8 +9724,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/dmCall/dmCall.css",
-      "sha256": "e0766332c67298b7df2ece99f1d57c78a42ec5b16e0e43386fb877a5abfbe890",
-      "bytes": 17629,
+      "sha256": "2547f7dc5d57244308dd6756fb0f858722c26ef4e7ab90545f3fe17ed13691ba",
+      "bytes": 17852,
       "category": "product-source-or-build-manifest"
     },
     {
