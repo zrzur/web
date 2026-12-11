@@ -49296,3 +49296,55 @@ msgstr "Kontrast"
 msgid "Reading"
 msgstr "Lesen"
 
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "The camera background could not start, so your camera stays off."
+msgstr "Der Kamerahintergrund konnte nicht starten, deshalb bleibt deine Kamera aus."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Dusk"
+msgstr "Dämmerung"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Blur your room or replace it in calls. Done on this device; your own picture stays in this browser."
+msgstr "Mach deinen Raum in Anrufen unscharf oder ersetze ihn. Das passiert auf diesem Gerät; dein eigenes Bild bleibt in diesem Browser."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This browser cannot change your background (it needs WebGL 2). Try another browser or the desktop app."
+msgstr "Dieser Browser kann deinen Hintergrund nicht ändern (er braucht WebGL 2). Versuch einen anderen Browser oder die Desktop-App."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Camera background"
+msgstr "Kamerahintergrund"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Your picture"
+msgstr "Dein Bild"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Remove your picture"
+msgstr "Dein Bild entfernen"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace your picture"
+msgstr "Dein Bild ersetzen"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture is too large to keep in this browser. Try a smaller one."
+msgstr "Dieses Bild ist zu groß, um es in diesem Browser zu behalten. Versuch ein kleineres."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture could not be read. Try a PNG or JPEG."
+msgstr "Dieses Bild konnte nicht gelesen werden. Versuch ein PNG oder JPEG."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The background could not start here, so a call would keep your camera off. Turn the background off to send your camera as it is."
+msgstr "Der Hintergrund konnte hier nicht starten, deshalb bliebe deine Kamera in Anrufen aus. Schalte den Hintergrund aus, um deine Kamera so zu senden, wie sie ist."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Preparing the background…"
+msgstr "Hintergrund wird vorbereitet …"
+

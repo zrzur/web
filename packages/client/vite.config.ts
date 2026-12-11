@@ -86,6 +86,15 @@ export default defineConfig(({ command }) => {
             files: ["LICENSE-MIT", "LICENSE-APACHE", "SOURCES.md"],
           },
           {
+            // served at /assets/mediapipe/, fetched only when a camera
+            // background is used (the WebAssembly from @mediapipe/tasks-vision)
+            name: "MediaPipe selfie segmenter (camera background model)",
+            dir: resolve(__dirname, "vendor/mediapipe"),
+            license: "Apache-2.0",
+            source: "https://github.com/google-ai-edge/mediapipe",
+            files: ["LICENSE", "SOURCES.md"],
+          },
+          {
             name: "Phosphor Icons",
             dir: resolve(__dirname, "public/third-party/phosphor"),
             license: "MIT",
@@ -154,7 +163,9 @@ export default defineConfig(({ command }) => {
         injectManifest: {
           maximumFileSizeToCacheInBytes: 8000000,
           // Emoji artwork loads on demand; do not precache thousands of SVGs at startup.
-          globIgnores: ["**/emoji/**"],
+          // nor the camera background's segmenter (MediaPipe, ~19 MB), only
+          // fetched when someone uses it
+          globIgnores: ["**/emoji/**", "**/mediapipe/**"],
           // The Material Symbols fonts (~12 MB) are only a fallback for icons
           // not in our own set; they load on demand instead of on first visit.
           globPatterns: ["**/*.{js,css}"],

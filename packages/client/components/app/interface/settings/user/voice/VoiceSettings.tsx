@@ -8,6 +8,7 @@ import { Column } from "@revolt/ui";
 
 import { SettingsTabs } from "../../SettingsTabs";
 
+import { CameraBackgroundOptions } from "./CameraBackgroundOptions";
 import { CameraTestOptions } from "./CameraTestOptions";
 import { GameKeysOptions } from "./GameKeysOptions";
 import { InputSensitivityRows } from "./InputSensitivityOptions";
@@ -40,7 +41,12 @@ export function VoiceSettings() {
           {
             id: "video" as Tab,
             label: <Trans>Camera</Trans>,
-            render: () => <CameraTestOptions />,
+            render: () => (
+              <Column gap="xl">
+                <CameraTestOptions />
+                <CameraBackgroundOptions />
+              </Column>
+            ),
           },
           {
             id: "screen" as Tab,

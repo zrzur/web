@@ -73,6 +73,11 @@ import {
 } from "../keybinds/shortcuts";
 import { ALONE_CALL_MS, endsWhenAlone } from "./aloneCall";
 import {
+  type BackgroundEffect,
+  CAMERA_EFFECT_NAME,
+  chosenBackgroundEffect,
+} from "./cameraBackground";
+import {
   audioCaptureFor,
   audioPublishFor,
   callBitrate,
@@ -172,7 +177,8 @@ export type CallNotice =
   | "inputFallback"
   | "inputRestored"
   | "outputFallback"
-  | "outputRestored";
+  | "outputRestored"
+  | "cameraEffectFailed";
 
 /** How long a call notice stays */
 const NOTICE_MS = 6000;
@@ -518,6 +524,20 @@ class Voice {
       if (this.state() !== "CONNECTED" || !room) return;
       untrack(() => void this.applyCameraSize(room, saving));
     });
+
+    // Camera background chosen, changed or turned off while the camera
+    // runs: the running camera follows (one change at a time, in order)
+    createEffect(
+      on(
+        () => JSON.stringify(this.#cameraEffect() ?? null),
+        () => {
+          const room = this.room();
+          if (this.state() !== "CONNECTED" || !room) return;
+          void this.#applyCameraBackground(room);
+        },
+        { defer: true },
+      ),
+    );
 
     // The voice server does not report a mute or a deafen: tell the server,
     // so people who look at the channel from outside the call see it. This
@@ -1371,9 +1391,15 @@ class Voice {
         turningOn && saveData(),
         this.#lk?.VideoPresets.h360,
       );
+      // the background effect starts with the camera, so not even the
+      // first frame shows the room
+      const processor = turningOn
+        ? await this.#newCameraEffect(room)
+        : undefined;
+      if (processor === null) return;
       await room.localParticipant.setCameraEnabled(
         turningOn,
-        small?.capture,
+        processor ? { ...small?.capture, processor } : small?.capture,
         small?.publish,
       );
       if (turningOn) this.#cameraSmall = !!small;
@@ -1787,6 +1813,94 @@ class Voice {
   }
   get videoPermission() {
     return !!this.channel()?.havePermission("Video");
+  }
+
+  /** The camera background effect's code, loaded when first used */
+  #effects?: Promise<typeof import("./cameraBackgroundEffect")>;
+  /** Changes to the running camera's effect, one after the other */
+  #effectQueue: Promise<void> = Promise.resolve();
+
+  /** The background effect the person chose on this device, if any */
+  #cameraEffect(): BackgroundEffect | undefined {
+    return chosenBackgroundEffect(
+      this.#settings.cameraBackground,
+      this.#settings.cameraBackgroundImage,
+    );
+  }
+
+  #loadEffects() {
+    this.#effects ??= import("./cameraBackgroundEffect").catch((error) => {
+      this.#effects = undefined;
+      throw error;
+    });
+    return this.#effects;
+  }
+
+  /**
+   * A processor for a camera about to start, or undefined when no effect
+   * is chosen. Null: an effect is chosen but cannot run (its code did not
+   * load, or this browser lacks WebGL 2), so the camera stays off rather
+   * than showing the room; the notice and the settings say why.
+   */
+  async #newCameraEffect(room: Room) {
+    const effect = untrack(() => this.#cameraEffect());
+    if (!effect) return undefined;
+    try {
+      const fx = await this.#loadEffects();
+      if (!fx.effectSupported()) throw new Error("not supported here");
+      return new fx.CameraBackgroundEffect(effect, () =>
+        this.#cameraEffectFailed(room),
+      );
+    } catch (error) {
+      console.warn("[rtc] camera background not loaded", error);
+      this.showNotice("cameraEffectFailed");
+      return null;
+    }
+  }
+
+  /**
+   * The effect could not start: the camera has sent black so far; turn it
+   * off and say why, instead of showing the room
+   */
+  #cameraEffectFailed(room: Room) {
+    this.showNotice("cameraEffectFailed");
+    queueMicrotask(() => {
+      if (this.room() !== room) return;
+      void room.localParticipant
+        .setCameraEnabled(false)
+        .catch(() => undefined)
+        .finally(() => this.#setVideo(room.localParticipant.isCameraEnabled));
+    });
+  }
+
+  /** Put the chosen effect on the running camera, change it or take it off */
+  #applyCameraBackground(room: Room) {
+    const run = async () => {
+      const track = room.localParticipant.getTrackPublication(
+        TrackSource.Camera,
+      )?.videoTrack as LocalVideoTrack | undefined;
+      if (!track || this.room() !== room) return;
+      const effect = untrack(() => this.#cameraEffect());
+      const current = track.getProcessor();
+      if (!effect) {
+        if (current?.name === CAMERA_EFFECT_NAME) await track.stopProcessor();
+        return;
+      }
+      const fx = await this.#loadEffects();
+      if (!fx.effectSupported()) return;
+      if (current instanceof fx.CameraBackgroundEffect && !current.failed)
+        await current.switchTo(effect);
+      else
+        await track.setProcessor(
+          new fx.CameraBackgroundEffect(effect, () =>
+            this.#cameraEffectFailed(room),
+          ),
+        );
+    };
+    this.#effectQueue = this.#effectQueue.then(run).catch((error) => {
+      console.warn("[rtc] camera background not changed", error);
+    });
+    return this.#effectQueue;
   }
 
   /** Whether the running camera was last set to the saving size */

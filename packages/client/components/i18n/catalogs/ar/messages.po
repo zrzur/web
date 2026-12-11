@@ -49457,3 +49457,55 @@ msgstr "التباين"
 msgid "Reading"
 msgstr "القراءة"
 
+#: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
+msgid "The camera background could not start, so your camera stays off."
+msgstr "تعذّر تشغيل خلفية الكاميرا، لذا تبقى كاميرتك متوقفة."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Dusk"
+msgstr "غسق"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Blur your room or replace it in calls. Done on this device; your own picture stays in this browser."
+msgstr "موّه غرفتك أو استبدلها بصورة في المكالمات. يجري ذلك على هذا الجهاز، وتبقى صورتك الخاصة في هذا المتصفح."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This browser cannot change your background (it needs WebGL 2). Try another browser or the desktop app."
+msgstr "لا يستطيع هذا المتصفح تغيير خلفيتك (يتطلب WebGL 2). جرّب متصفحاً آخر أو تطبيق سطح المكتب."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Camera background"
+msgstr "خلفية الكاميرا"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Your picture"
+msgstr "صورتك"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Remove your picture"
+msgstr "أزل صورتك"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace your picture"
+msgstr "استبدل صورتك"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "Replace"
+msgstr "استبدال"
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture is too large to keep in this browser. Try a smaller one."
+msgstr "هذه الصورة أكبر من أن تُحفظ في هذا المتصفح. جرّب صورة أصغر."
+
+#: components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx
+msgid "This picture could not be read. Try a PNG or JPEG."
+msgstr "تعذّرت قراءة هذه الصورة. جرّب صورة PNG أو JPEG."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "The background could not start here, so a call would keep your camera off. Turn the background off to send your camera as it is."
+msgstr "تعذّر تشغيل الخلفية هنا، لذا ستبقى كاميرتك متوقفة في المكالمات. أوقف الخلفية لإرسال كاميرتك كما هي."
+
+#: components/app/interface/settings/user/voice/CameraTestOptions.tsx
+msgid "Preparing the background…"
+msgstr "جارٍ تجهيز الخلفية…"
+

@@ -30,6 +30,8 @@ export function VoiceCallCardStatus(props: {
         return t`Speaker unplugged. Using the default speaker.`;
       case "outputRestored":
         return t`Your speaker is back.`;
+      case "cameraEffectFailed":
+        return t`The camera background could not start, so your camera stays off.`;
       default:
         return undefined;
     }
