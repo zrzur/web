@@ -511,7 +511,7 @@ export function TabStrip() {
       use:floating={{ contextMenu: barMenu }}
     >
       {/* no back or forward buttons (owner, 2026-12-11: nobody uses
-          them; the keys still work): the first tab stays where it was,
+          them): the first tab stays where it was,
           over the sidebar's edge */}
       <Nav aria-hidden="true" />
       <Strip
