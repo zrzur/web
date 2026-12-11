@@ -648,11 +648,14 @@ export function TabStrip() {
                       />
                     </Show>
                   </Picture>
-                  {/* a server's channel: # before its name, a speaker in a call */}
+                  {/* a server's channel: # before its name, a speaker for a
+                      voice channel or a call */}
                   <Show when={label().serverName}>
                     <Mark data-kind>
                       <Icon
-                        name={inCall() ? "speaker-high" : "hash"}
+                        name={
+                          inCall() || label().voice ? "speaker-high" : "hash"
+                        }
                         size={14}
                       />
                     </Mark>
