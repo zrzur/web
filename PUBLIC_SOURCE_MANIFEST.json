@@ -38974,8 +38974,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/TextChannel.tsx",
-      "sha256": "340cc9ad7404be26b1dd94a87397e3222d646112b422ae3c68e43e244553b139",
-      "bytes": 28934,
+      "sha256": "1072e23644cf636198a0cae79ff78f969201541ddd70b2829360d483ce124294",
+      "bytes": 29380,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -40636,8 +40636,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/SpamFolder.tsx",
-      "sha256": "807c11ee7a71220134769ff44b540a499c2782a94cab1f9233a6d1aea64a62fe",
-      "bytes": 2962,
+      "sha256": "7efedfbf6eaaf69172bf6d76ec9cfdf1e91f10a79c6af06bbf500d0232e69af6",
+      "bytes": 3083,
       "category": "product-source-or-build-manifest"
     },
     {
