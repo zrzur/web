@@ -1162,8 +1162,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "b55814eddcd41bbf897a464b9ef0e48903577234246165bcea583b3fdef94f86",
-      "bytes": 34331,
+      "sha256": "e2870885b2f4b8ccf516fd544210fec8a817d360d5ec965bb849586c2b6dbed1",
+      "bytes": 33578,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -10228,8 +10228,8 @@
     },
     {
       "path": "packages/client/components/ui/components/features/voice/stage/StagePanel.tsx",
-      "sha256": "b16ed612740705e7594bd0d2260332492b65131b58214cf326e6e11f760657f8",
-      "bytes": 19987,
+      "sha256": "4831e29826ff8950491e4d6ec7d09285304d1f9c70449c0def9c051efd45fff6",
+      "bytes": 19636,
       "category": "product-source-or-build-manifest"
     },
     {
