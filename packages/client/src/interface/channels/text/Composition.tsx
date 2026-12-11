@@ -79,7 +79,7 @@ import {
 } from "@revolt/ui/components/features/gameInvites/gameInvites";
 import { flySend } from "@revolt/ui/motion/micro";
 import type { AddChoice } from "./ComposerAddPanel";
-import { ScheduledBar, SilentMark } from "./ComposerScheduling";
+import { ScheduledMark, SilentMark } from "./ComposerScheduling";
 import { RulesGate } from "./RulesGate";
 
 // phones only, fetched on the first tap on the "+": kept out of the files
@@ -883,7 +883,6 @@ export function MessageComposition(props: Props) {
       <Show when={props.channel.server?.mustAcceptRules}>
         <RulesGate server={props.channel.server!} />
       </Show>
-      <ScheduledBar channel={props.channel} />
       <LiveRegion role="status" aria-live="polite" data-composer-too-long-live>
         {tooLongSpoken()}
       </LiveRegion>
@@ -1117,6 +1116,7 @@ export function MessageComposition(props: Props) {
                 </MessageBox.FloatingAction>
               </Show>
               <MessageBox.ActionContainer>
+                <ScheduledMark channel={props.channel} />
                 <SilentMark channel={props.channel} />
                 <CompositionMediaPicker
                   onMessage={sendMessage}

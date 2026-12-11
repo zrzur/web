@@ -1,6 +1,7 @@
 import { Show, createMemo, onMount } from "solid-js";
 
-import { Plural, useLingui } from "@lingui/solid/macro";
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/solid/macro";
 import { Channel } from "@zrzur/sdk/solid";
 import { styled } from "styled-system/jsx";
 
@@ -16,12 +17,12 @@ import { IconButton, MessageBox } from "@revolt/ui";
 import { Symbol } from "@revolt/ui/components/utils/Symbol";
 
 /**
- * A small pill above the message box when this channel has scheduled
- * messages, at the start of the line (owner, 2026-12-11: the full-width bar
- * was too big for something always there). "View" opens the list (edit,
- * send now, cancel).
+ * A small clock in the message box, beside the other icons, when this
+ * channel has scheduled messages: the count on it, red when one could not be
+ * sent. Pressing it opens the list (edit, send now, cancel). Owner,
+ * 2026-12-11: nothing above the message box for this, not even a pill.
  */
-export function ScheduledBar(props: { channel: Channel }) {
+export function ScheduledMark(props: { channel: Channel }) {
   const client = useClient();
   const { openModal } = useModals();
   const { t } = useLingui();
@@ -31,39 +32,38 @@ export function ScheduledBar(props: { channel: Channel }) {
     forChannel(scheduledMessages(), props.channel.id),
   );
   const failed = () => mine().filter((m) => m.state === "Failed").length;
+  const label = () =>
+    failed()
+      ? t`${plural(failed(), {
+          one: "# scheduled message could not be sent",
+          other: "# scheduled messages could not be sent",
+        })}`
+      : t`${plural(mine().length, {
+          one: "# scheduled message",
+          other: "# scheduled messages",
+        })}`;
 
   return (
     <Show when={mine().length}>
-      <Bar data-composer-scheduled data-failed={failed() ? "" : undefined}>
-        <Symbol size={14}>schedule</Symbol>
-        <BarText>
-          <Show
-            when={failed()}
-            fallback={
-              <Plural
-                value={mine().length}
-                one="# scheduled message"
-                other="# scheduled messages"
-              />
+      <MessageBox.InlineIcon>
+        <Mark
+          data-composer-scheduled
+          data-failed={failed() ? "" : undefined}
+          title={label()}
+        >
+          <IconButton
+            aria-label={`${label()}. ${t`View scheduled messages`}`}
+            onPress={() =>
+              openModal({ type: "scheduled_messages", channel: props.channel })
             }
           >
-            <Plural
-              value={failed()}
-              one="# scheduled message could not be sent"
-              other="# scheduled messages could not be sent"
-            />
-          </Show>
-        </BarText>
-        <BarAction
-          type="button"
-          onClick={() =>
-            openModal({ type: "scheduled_messages", channel: props.channel })
-          }
-          aria-label={t`View scheduled messages`}
-        >
-          {t`View`}
-        </BarAction>
-      </Bar>
+            <Symbol type="outlined" size={20}>
+              schedule
+            </Symbol>
+          </IconButton>
+          <Count aria-hidden="true">{mine().length}</Count>
+        </Mark>
+      </MessageBox.InlineIcon>
     </Show>
   );
 }
@@ -98,57 +98,35 @@ export function SilentMark(props: { channel: Channel }) {
   );
 }
 
-const Bar = styled("div", {
+const Mark = styled("span", {
   base: {
+    position: "relative",
     display: "inline-flex",
-    alignItems: "center",
-    alignSelf: "flex-start",
-    width: "fit-content",
-    maxWidth: "calc(100% - 32px)",
-    gap: "6px",
-    marginInline: "16px",
-    marginBottom: "4px",
-    paddingBlock: "2px",
-    paddingInlineStart: "10px",
-    paddingInlineEnd: "2px",
-    borderRadius: "999px",
-    background: "var(--z-bg-input)",
-    color: "var(--z-fg-secondary)",
-    "--z-icon-color": "var(--z-fg-muted)",
-    "&[data-failed]": {
-      color: "var(--z-danger)",
-      "--z-icon-color": "var(--z-danger)",
-    },
+    "--z-icon-color": "var(--z-fg-secondary)",
+    "&[data-failed]": { "--z-icon-color": "var(--z-danger)" },
   },
 });
 
-const BarText = styled("span", {
+/** The number on the clock, at its top end corner */
+const Count = styled("span", {
   base: {
-    minWidth: 0,
-    fontSize: "12px",
-    lineHeight: "18px",
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-  },
-});
-
-const BarAction = styled("button", {
-  base: {
-    flexShrink: 0,
-    padding: "2px 8px",
+    position: "absolute",
+    top: "-2px",
+    insetInlineEnd: "-4px",
+    minWidth: "16px",
+    height: "16px",
+    paddingInline: "4px",
     borderRadius: "999px",
-    border: "none",
-    background: "transparent",
-    color: "var(--z-accent)",
-    fontSize: "12px",
-    fontWeight: 600,
-    lineHeight: "18px",
-    cursor: "pointer",
-    _hover: { background: "var(--z-bg-raised)" },
-    _focusVisible: {
-      outline: "2px solid var(--z-accent)",
-      outlineOffset: "1px",
+    background: "var(--z-bg-raised)",
+    color: "var(--z-fg-primary)",
+    fontSize: "10px",
+    fontWeight: 700,
+    lineHeight: "16px",
+    textAlign: "center",
+    pointerEvents: "none",
+    "[data-failed] &": {
+      background: "var(--z-danger)",
+      color: "white",
     },
   },
 });
