@@ -14,6 +14,7 @@ import { styled } from "styled-system/jsx";
 import { useClientLifecycle } from "@revolt/client";
 import { State } from "@revolt/client/Controller";
 import { lazy } from "@revolt/common/lib/lazyPart";
+import { useModals } from "@revolt/modal";
 import { useLocation } from "@revolt/routing";
 import { Avatar, Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -122,7 +123,11 @@ export function Titlebar(props: { bare?: boolean }) {
   const placeLabel = usePlaceLabel();
   // in-app tabs (off unless turned on): the bar takes the centre's place
   const tabs = useTabs();
-  const showTabs = () => !props.bare && !!tabs?.barVisible();
+  // no tabs over any settings (user, server, channel, bot…): owner,
+  // 2026-12-11, the bar must not show there at all
+  const modals = useModals();
+  const showTabs = () =>
+    !props.bare && !!tabs?.barVisible() && !modals?.isOpen("settings");
   const context = createMemo(() => placeLabel(location.pathname));
 
   return (
