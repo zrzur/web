@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Voice } from "../state/stores/Voice";
 import type { State } from "../state";
+import { Voice } from "../state/stores/Voice";
 
 import {
   BLUR_RADIUS,
@@ -13,11 +13,13 @@ import {
   isBackgroundImage,
   loadCustomBackground,
   mediapipeAssets,
+  prepareCustomBackground,
   removeCustomBackground,
   saveCustomBackground,
 } from "./cameraBackground";
 
-const url = (id: string) => `https://app.zrzur.com/camera-backgrounds/${id}.svg`;
+const url = (id: string) =>
+  `https://app.zrzur.com/camera-backgrounds/${id}.svg`;
 
 describe("camera background effect", () => {
   it("sends the camera as it is when off", () => {
@@ -106,9 +108,7 @@ describe("the person's own picture", () => {
         throw new DOMException("full", "QuotaExceededError");
       },
     };
-    expect(saveCustomBackground("data:image/jpeg;base64,AA", full)).toBe(
-      false,
-    );
+    expect(saveCustomBackground("data:image/jpeg;base64,AA", full)).toBe(false);
   });
 
   it("is made no larger than 720p, keeping its shape", () => {
@@ -116,6 +116,37 @@ describe("the person's own picture", () => {
     expect(fitWithin(3840, 1080)).toEqual({ width: 1280, height: 360 });
     expect(fitWithin(640, 480)).toEqual({ width: 640, height: 480 });
     expect(fitWithin(0, 10)).toEqual({ width: 0, height: 0 });
+  });
+});
+
+describe("own picture", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("puts a surface under see-through parts before saving as JPEG", async () => {
+    const calls: string[] = [];
+    const context = {
+      fillStyle: "",
+      fillRect: () => calls.push(`fill ${context.fillStyle}`),
+      drawImage: () => calls.push("draw"),
+    };
+    vi.stubGlobal("createImageBitmap", async () => ({
+      width: 400,
+      height: 400,
+      close: () => undefined,
+    }));
+    vi.stubGlobal("document", {
+      createElement: () => ({
+        getContext: () => context,
+        toDataURL: (type: string) => `data:${type};base64,AAAA`,
+      }),
+    });
+    const file = new File([new Uint8Array(8)], "badge.png", {
+      type: "image/png",
+    });
+    expect(await prepareCustomBackground(file)).toBe(
+      "data:image/jpeg;base64,AAAA",
+    );
+    expect(calls).toEqual(["fill #191B2A", "draw"]);
   });
 });
 
@@ -157,8 +188,14 @@ describe("voice store: camera background", () => {
 
   it("keeps valid choices and drops unknown ones", () => {
     expect(
-      store().clean({ cameraBackground: "blur", cameraBackgroundImage: "studio" }),
-    ).toMatchObject({ cameraBackground: "blur", cameraBackgroundImage: "studio" });
+      store().clean({
+        cameraBackground: "blur",
+        cameraBackgroundImage: "studio",
+      }),
+    ).toMatchObject({
+      cameraBackground: "blur",
+      cameraBackgroundImage: "studio",
+    });
     expect(
       store().clean({
         cameraBackground: "sparkles" as never,

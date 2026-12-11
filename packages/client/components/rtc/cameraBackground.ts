@@ -233,6 +233,10 @@ export async function prepareCustomBackground(file: File): Promise<string> {
     canvas.height = size.height;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("no canvas");
+    // JPEG has no transparency: see-through parts would turn black, so they
+    // get the app's raised surface instead (the Blur tile's colour)
+    context.fillStyle = "#191B2A";
+    context.fillRect(0, 0, size.width, size.height);
     context.drawImage(bitmap, 0, 0, size.width, size.height);
     return canvas.toDataURL("image/jpeg", 0.85);
   } finally {
