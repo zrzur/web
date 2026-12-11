@@ -47827,3 +47827,103 @@ msgstr "Solo tú puedes ver esto. Se guarda con tu cuenta, en todos tus disposit
 msgid "The note could not be saved. Try again in a moment."
 msgstr "No se pudo guardar la nota. Inténtalo de nuevo en un momento."
 
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "{0} of {1} stickers left."
+msgstr "Quedan {0} de {1} stickers."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "A PNG, APNG, GIF or WebP picture of up to {0} KB and {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels, then a name of at least 2 characters."
+msgstr "Una imagen PNG, APNG, GIF o WebP de hasta {0} KB y {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} píxeles, y luego un nombre de al menos 2 caracteres."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add a sticker"
+msgstr "Añadir un sticker"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Add and remove the server's stickers"
+msgstr "Añadir y quitar los stickers del servidor"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add sticker"
+msgstr "Añadir sticker"
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "added the sticker {0}"
+msgstr "añadió el sticker {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "All sticker slots are used. Remove a sticker, or add Wings to the server for more."
+msgstr "Todos los huecos de stickers están ocupados. Quita un sticker o regala Plumas al servidor para tener más."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't load stickers"
+msgstr "No se pudieron cargar los stickers"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage stickers"
+msgstr "Gestionar los stickers"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "No stickers found"
+msgstr "No se encontraron stickers"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "No stickers yet."
+msgstr "Todavía no hay stickers."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Open sticker picker"
+msgstr "Abrir el selector de stickers"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "People who manage the server can add them in its settings."
+msgstr "Quienes gestionan el servidor pueden añadirlos en sus ajustes."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pick a PNG, APNG, GIF or WebP picture."
+msgstr "Elige una imagen PNG, APNG, GIF o WebP."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pictures members send on their own, larger than emoji."
+msgstr "Imágenes que los miembros envían solas, más grandes que los emoji."
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Pictures members send on their own."
+msgstr "Imágenes que los miembros envían solas."
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "removed the sticker {0}"
+msgstr "quitó el sticker {0}"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Search stickers"
+msgstr "Buscar stickers"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Sticker: {0}"
+msgstr "Sticker: {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Stickers"
+msgstr "Stickers"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This file can't be read as a picture."
+msgstr "Este archivo no se puede leer como imagen."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This moving picture is larger than {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels. Make it smaller first, so it keeps moving."
+msgstr "Esta imagen animada supera los {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} píxeles. Redúcela primero para que siga animada."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This picture is too big. Stickers can be up to {0} KB."
+msgstr "Esta imagen es demasiado grande. Los stickers pueden ocupar hasta {0} KB."
+
+#: components/i18n/errors.tsx
+msgid "This server has {0} stickers already. Remove one first."
+msgstr "Este servidor ya tiene {0} stickers. Quita uno primero."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "This server has no stickers yet"
+msgstr "Este servidor todavía no tiene stickers"
+

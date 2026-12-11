@@ -15,6 +15,7 @@ export type PageId =
   | "emoji"
   | "soundboard"
   | "server-tag"
+  | "stickers"
   | "insights"
   | "members"
   | "roles"
@@ -70,6 +71,8 @@ export const ALIASES: Record<string, string> = {
   emojis: "emoji",
   sounds: "soundboard",
   "emoji#soundboard": "soundboard",
+  sticker: "stickers",
+  "emoji#stickers": "stickers",
   privacy: "joining",
   join_requests: "joining/requests",
   requests: "joining/requests",
@@ -313,6 +316,15 @@ export const SECTIONS: SectionInfo[] = [
     },
   },
   {
+    id: "stickers",
+    page: "stickers",
+    words: {
+      en: "stickers sticker pictures upload name emoji slots animated",
+      ar: "ملصقات ملصق صور رفع اسم إيموجي متحركة",
+      de: "sticker aufkleber bilder hochladen name emoji plätze animiert",
+    },
+  },
+  {
     id: "emergency",
     page: "safety",
     words: {
@@ -436,6 +448,7 @@ const PAGE_WORDS: Record<PageId, string> = {
   emoji: "emoji الإيموجي emojis",
   soundboard: "soundboard sounds لوحة الأصوات الأصوات soundboard sounds",
   "server-tag": "server tag وسم السيرفر server-tag servertag",
+  stickers: "stickers ملصقات sticker aufkleber",
   insights: "insights statistics الإحصاءات einblicke statistiken",
   members: "members bans الأعضاء الحظر mitglieder banns sperren",
   roles: "roles الأدوار الرتب rollen",

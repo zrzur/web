@@ -1072,6 +1072,8 @@ export function useError() {
           return t`This username is already taken.`;
         case "TooManyEmoji":
           return t`You can't have more than ${err.max} emojis on this server.`;
+        case "TooManyStickers":
+          return t`This server has ${err.max} stickers already. Remove one first.`;
         case "TooManySounds":
           return t`The soundboard has ${err.max} sounds already. Remove one first.`;
         case "SoundAlreadyAdded":

@@ -38,9 +38,13 @@ import { pickerOrigin } from "./pickerOrigin";
 const GifPicker = lazy(() =>
   import("./GifPicker").then((m) => ({ default: m.GifPicker })),
 );
+// the same for the server's stickers
+const StickerPicker = lazy(() =>
+  import("./StickerPicker").then((m) => ({ default: m.StickerPicker })),
+);
 
 /** What the docked panel shows: "add" is the phone's list of things to add */
-type Shown = "gif" | "emoji" | "add";
+type Shown = "gif" | "emoji" | "sticker" | "add";
 
 /** The things-to-add panel: drawn by the message box, given these to act */
 export type MediaPickerAdd = (actions: {
@@ -56,12 +60,16 @@ export type MediaPickerProps = {
    */
   onClickGif: (_: unknown, ref?: HTMLElement, placement?: Placement) => void;
   onClickEmoji: (_: unknown, ref?: HTMLElement) => void;
+  /** Open the server's stickers (a server channel with onSticker only) */
+  onClickSticker: (_: unknown, ref?: HTMLElement) => void;
   onClickAdd: (_: unknown, ref?: HTMLElement) => void;
 };
 interface Props {
   children: (trigProps: MediaPickerProps) => JSX.Element;
   onMessage: (content: string) => void;
   onTextReplacement: (node: string) => void;
+  /** Send a sticker of the channel's server (message boxes only) */
+  onSticker?: (stickerId: string) => void;
   channel?: Channel;
   /** Close after one emoji (a field that holds one emoji, not a message) */
   closeOnPick?: boolean;
@@ -70,10 +78,13 @@ interface Props {
   /** Phones: the content of the "add" panel (see onClickAdd) */
   add?: MediaPickerAdd;
   /** Told what the panel shows now (nothing when it is closed) */
-  onShown?: (shown: "gif" | "emoji" | "add" | undefined) => void;
+  onShown?: (shown: Shown | undefined) => void;
 }
 export const CompositionMediaPickerContext = createContext(
-  null as unknown as Pick<Props, "onMessage" | "onTextReplacement">,
+  null as unknown as Pick<
+    Props,
+    "onMessage" | "onTextReplacement" | "onSticker"
+  >,
 );
 
 export function CompositionMediaPicker(props: Props) {
@@ -99,6 +110,10 @@ export function CompositionMediaPicker(props: Props) {
           props.onMessage(content);
           setShow(undefined);
         },
+        onSticker: (stickerId) => {
+          props.onSticker?.(stickerId);
+          setShow(undefined);
+        },
       }}
     >
       {props.children({
@@ -114,6 +129,12 @@ export function CompositionMediaPicker(props: Props) {
           captureTrigger(event, ref);
           setOpenPlacement(undefined);
           setShow((current) => (current === "emoji" ? undefined : "emoji"));
+        },
+        onClickSticker: (event, ref) => {
+          if (!stickersAllowed(props)) return;
+          captureTrigger(event, ref);
+          setOpenPlacement(undefined);
+          setShow((current) => (current === "sticker" ? undefined : "sticker"));
         },
         onClickAdd: (event, ref) => {
           if (!props.add) return;
@@ -134,6 +155,7 @@ export function CompositionMediaPicker(props: Props) {
                 setShow={setShow}
                 placement={placement}
                 add={props.add}
+                onSticker={props.onSticker}
               />
             )}
           </Show>
@@ -143,8 +165,17 @@ export function CompositionMediaPicker(props: Props) {
   );
 }
 
+/** Stickers can be sent here: a server channel of a message box */
+function stickersAllowed(picker: Pick<Props, "channel" | "onSticker">) {
+  return (
+    !!picker.onSticker &&
+    !!picker.channel?.server &&
+    picker.channel.havePermission("SendMessage")
+  );
+}
+
 function Picker(
-  props: Pick<Props, "channel" | "add"> & {
+  props: Pick<Props, "channel" | "add" | "onSticker"> & {
     anchor: Accessor<HTMLElement | undefined>;
     trigger: Accessor<HTMLElement | undefined>;
     show: Accessor<Shown | undefined>;
@@ -158,8 +189,11 @@ function Picker(
   const [phone, setPhone] = createSignal(device.layout() === "phone");
   const allowGifs = () =>
     !props.channel || props.channel.havePermission("SendEmbeds");
+  const allowStickers = () => stickersAllowed(props);
   createEffect(() => {
     if (props.show() === "gif" && !allowGifs()) props.setShow(undefined);
+    if (props.show() === "sticker" && !allowStickers())
+      props.setShow(undefined);
   });
   const position = useFloating(() => props.anchor(), floating, {
     // eslint-disable-next-line solid/reactivity
@@ -284,9 +318,11 @@ function Picker(
       aria-label={
         props.show() === "gif"
           ? t`GIF picker`
-          : props.show() === "add"
-            ? t`Add`
-            : t`Emoji`
+          : props.show() === "sticker"
+            ? t`Stickers`
+            : props.show() === "add"
+              ? t`Add`
+              : t`Emoji`
       }
       style={
         phone()
@@ -308,7 +344,7 @@ function Picker(
         <div class="z-picker-dock-head">
           <span class="z-picker-grab" aria-hidden="true" />
           {/* a message can take either; a field for one emoji has no GIFs */}
-          <Show when={props.channel && allowGifs()}>
+          <Show when={props.channel && (allowGifs() || allowStickers())}>
             <div class="z-picker-switch" role="tablist">
               <button
                 type="button"
@@ -318,14 +354,26 @@ function Picker(
               >
                 {t`Emoji`}
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={props.show() === "gif"}
-                onClick={() => props.setShow("gif")}
-              >
-                {t`GIF`}
-              </button>
+              <Show when={allowGifs()}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={props.show() === "gif"}
+                  onClick={() => props.setShow("gif")}
+                >
+                  {t`GIF`}
+                </button>
+              </Show>
+              <Show when={allowStickers()}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={props.show() === "sticker"}
+                  onClick={() => props.setShow("sticker")}
+                >
+                  {t`Stickers`}
+                </button>
+              </Show>
             </div>
           </Show>
         </div>
@@ -339,6 +387,11 @@ function Picker(
           </Match>
           <Match when={props.show() === "emoji"}>
             <EmojiPicker />
+          </Match>
+          <Match when={props.show() === "sticker" && allowStickers()}>
+            <Suspense>
+              <StickerPicker server={props.channel!.server!} />
+            </Suspense>
           </Match>
           <Match when={props.show() === "add" && props.add}>
             {props.add!({

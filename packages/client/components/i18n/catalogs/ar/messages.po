@@ -49669,3 +49669,103 @@ msgstr "لا يراها أحد غيرك، وتُحفظ مع حسابك على ك
 msgid "The note could not be saved. Try again in a moment."
 msgstr "تعذّر حفظ الملاحظة. حاول مرة أخرى بعد قليل."
 
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "{0} of {1} stickers left."
+msgstr "بقي {0} من {1} من الملصقات."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "A PNG, APNG, GIF or WebP picture of up to {0} KB and {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels, then a name of at least 2 characters."
+msgstr "صورة PNG أو APNG أو GIF أو WebP لا يتجاوز حجمها {0} كيلوبايت ولا أبعادها {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} بكسل، ثم اسم من حرفين على الأقل."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add a sticker"
+msgstr "إضافة ملصق"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Add and remove the server's stickers"
+msgstr "إضافة ملصقات السيرفر وإزالتها"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Add sticker"
+msgstr "أضف الملصق"
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "added the sticker {0}"
+msgstr "أضاف الملصق {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "All sticker slots are used. Remove a sticker, or add Wings to the server for more."
+msgstr "استُخدمت كل خانات الملصقات. أزِل ملصقًا، أو أهدِ السيرفر ريشًا للمزيد."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Couldn't load stickers"
+msgstr "تعذّر تحميل الملصقات"
+
+#: components/app/interface/settings/channel/permissions/ChannelPermissionsEditor.tsx
+msgid "Manage stickers"
+msgstr "إدارة الملصقات"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "No stickers found"
+msgstr "لم يُعثر على ملصقات"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "No stickers yet."
+msgstr "لا ملصقات بعد."
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Open sticker picker"
+msgstr "فتح منتقي الملصقات"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "People who manage the server can add them in its settings."
+msgstr "يستطيع من يدير السيرفر إضافتها من إعداداته."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pick a PNG, APNG, GIF or WebP picture."
+msgstr "اختر صورة PNG أو APNG أو GIF أو WebP."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Pictures members send on their own, larger than emoji."
+msgstr "صور يرسلها الأعضاء وحدها، أكبر من الإيموجي."
+
+#: components/app/interface/settings/ServerSettings.tsx
+msgid "Pictures members send on their own."
+msgstr "صور يرسلها الأعضاء وحدها."
+
+#: components/app/interface/settings/server/audit/AuditLog.tsx
+msgid "removed the sticker {0}"
+msgstr "أزال الملصق {0}"
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "Search stickers"
+msgstr "ابحث في الملصقات"
+
+#: components/ui/components/features/messaging/stickers/MessageStickerView.tsx
+msgid "Sticker: {0}"
+msgstr "ملصق: {0}"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "Stickers"
+msgstr "الملصقات"
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This file can't be read as a picture."
+msgstr "تعذّرت قراءة هذا الملف كصورة."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This moving picture is larger than {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} pixels. Make it smaller first, so it keeps moving."
+msgstr "هذه الصورة المتحركة أكبر من {STICKER_MAX_SIDE} × {STICKER_MAX_SIDE} بكسل. صغّرها أولًا لتبقى متحركة."
+
+#: components/app/interface/settings/server/stickers/StickerList.tsx
+msgid "This picture is too big. Stickers can be up to {0} KB."
+msgstr "هذه الصورة كبيرة جدًا. يمكن أن يصل حجم الملصق إلى {0} كيلوبايت."
+
+#: components/i18n/errors.tsx
+msgid "This server has {0} stickers already. Remove one first."
+msgstr "في هذا السيرفر {0} ملصقات بالفعل. أزِل واحدًا أولًا."
+
+#: components/ui/components/features/messaging/composition/picker/StickerPicker.tsx
+msgid "This server has no stickers yet"
+msgstr "لا ملصقات في هذا السيرفر بعد"
+

@@ -16,6 +16,7 @@ function ReadOnlyReason(props: { permission: NeededPermission }) {
     ManageRole: t`Manage roles`,
     ManageCustomisation: t`Manage customisation`,
     ManageSoundboard: t`Manage soundboard`,
+    ManageStickers: t`Manage stickers`,
     BanMembers: t`Ban members`,
     ManageWebhooks: t`Manage webhooks`,
     ViewAuditLogs: t`View audit log`,

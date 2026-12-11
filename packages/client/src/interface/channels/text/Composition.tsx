@@ -441,6 +441,24 @@ export function MessageComposition(props: Props) {
     state.draft.sendDraft(client(), props.channel);
   }
 
+  /** A sticker goes out at once, on its own, like a GIF */
+  function sendSticker(stickerId: string) {
+    if (props.channel.userSlowmode()) return;
+    stopTyping();
+    props.onMessageSend?.();
+    const replies = draft()?.replies;
+    void props.channel
+      .sendMessage({
+        sticker: stickerId,
+        ...(replies?.length ? { replies } : {}),
+      })
+      .then(() => {
+        if (replies?.length)
+          state.draft.setDraft(props.channel.id, { ...draft(), replies: [] });
+      })
+      .catch((error) => openModal({ type: "error2", error }));
+  }
+
   /**
    * Shorthand for updating the draft
    */
@@ -1051,6 +1069,7 @@ export function MessageComposition(props: Props) {
                 <SilentMark channel={props.channel} />
                 <CompositionMediaPicker
                   onMessage={sendMessage}
+                  onSticker={sendSticker}
                   onTextReplacement={(text) => setNodeReplacement([text])}
                   channel={props.channel}
                   add={
@@ -1103,6 +1122,21 @@ export function MessageComposition(props: Props) {
                             onPress={triggerProps.onClickGif}
                           >
                             <Icon name="gif" size={22} />
+                          </IconButton>
+                        </MessageBox.InlineIcon>
+                      </Show>
+                      {/* server stickers: on phones they are a tab of the
+                          emoji panel */}
+                      <Show
+                        when={draftEmpty() && !!props.channel.server && !phone}
+                      >
+                        <MessageBox.InlineIcon data-composer-extra>
+                          <IconButton
+                            aria-label={t`Open sticker picker`}
+                            data-testid="composer-stickers"
+                            onPress={triggerProps.onClickSticker}
+                          >
+                            <Icon name="image" size={22} />
                           </IconButton>
                         </MessageBox.InlineIcon>
                       </Show>
