@@ -6148,7 +6148,7 @@
     },
     {
       "path": "packages/client/components/modal/lib/CreateServerFlow.tsx",
-      "sha256": "e1e4ca362839f50740315d65a28249fd0a7e299da781b0ddb5db9bd73114923c",
+      "sha256": "b42596bb41c126aac9adbd07c594c0dde4ed72f5d09316cdb224366e1404cc94",
       "bytes": 15908,
       "category": "product-source-or-build-manifest"
     },
@@ -6166,8 +6166,8 @@
     },
     {
       "path": "packages/client/components/modal/lib/ServerImportFlow.tsx",
-      "sha256": "b1f5c3dc7ae411dfec4478a7d410f4323fa932a6690a2b45c3cb895a4ebf4214",
-      "bytes": 39420,
+      "sha256": "9a5d12ea287150ad93c472a4cbd503129d8205d2dbcd49e7c875c4950b0e2c40",
+      "bytes": 39040,
       "category": "product-source-or-build-manifest"
     },
     {
