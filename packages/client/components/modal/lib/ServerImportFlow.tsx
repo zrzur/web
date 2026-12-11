@@ -415,28 +415,6 @@ export function createServerImport(options: {
   function LinkStep() {
     return (
       <Stack>
-        <Steps>
-          <li>
-            <span>
-              <Trans>
-                In Discord, open <b>Server Settings</b>, then{" "}
-                <b>Server Templates</b>.
-              </Trans>
-            </span>
-          </li>
-          <li>
-            <span>
-              <Trans>
-                Give the template a name and press <b>Generate Template</b>.
-              </Trans>
-            </span>
-          </li>
-          <li>
-            <span>
-              <Trans>Copy the link and paste it here.</Trans>
-            </span>
-          </li>
-        </Steps>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -1068,43 +1046,6 @@ const Fine = styled("p", {
 });
 const FieldLabel = styled("div", {
   base: { ...text13, fontWeight: 600, color: "var(--z-fg-secondary)" },
-});
-const Steps = styled("ol", {
-  base: {
-    margin: 0,
-    padding: 0,
-    listStyle: "none",
-    counterReset: "step",
-    display: "flex",
-    flexDirection: "column",
-    gap: "8px",
-    fontSize: "15px",
-    lineHeight: "22px",
-    color: "var(--z-fg-secondary)",
-    "& b": { fontWeight: 600, color: "var(--z-fg-primary)" },
-    "& li": {
-      counterIncrement: "step",
-      display: "grid",
-      gridTemplateColumns: "24px minmax(0, 1fr)",
-      columnGap: "8px",
-      alignItems: "start",
-    },
-    // the number, in the app's own digits for the language
-    "& li::before": {
-      content: "counter(step)",
-      width: "22px",
-      height: "22px",
-      display: "grid",
-      placeItems: "center",
-      borderRadius: "50%",
-      border: "1px solid var(--z-border-subtle)",
-      fontSize: "12px",
-      lineHeight: 1,
-      fontWeight: 600,
-      color: "var(--z-fg-muted)",
-    },
-    "& li > span": { minWidth: 0 },
-  },
 });
 const TextLink = styled("button", {
   base: {
