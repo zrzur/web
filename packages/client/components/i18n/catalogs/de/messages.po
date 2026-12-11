@@ -49027,3 +49027,55 @@ msgstr "Öffnen"
 msgctxt "quick switcher"
 msgid "Close"
 msgstr "Schließen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Next tab"
+msgstr "Nächster Tab"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Previous tab"
+msgstr "Vorheriger Tab"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Pin or unpin the tab"
+msgstr "Tab anheften oder lösen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open or close split view"
+msgstr "Geteilte Ansicht öffnen oder schließen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Move to the other side of split view"
+msgstr "Zur anderen Seite der geteilten Ansicht wechseln"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Swap the sides of split view"
+msgstr "Seiten der geteilten Ansicht tauschen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "When tabs are on (Settings, Advanced)."
+msgstr "Wenn Tabs an sind (Einstellungen, Erweitert)."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open a link in a new tab"
+msgstr "Link in neuem Tab öffnen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Close a tab"
+msgstr "Einen Tab schließen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Middle click"
+msgstr "Mittelklick"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: new tab, close tab"
+msgstr "Desktop-App: neuer Tab, Tab schließen"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: next and previous tab"
+msgstr "Desktop-App: nächster und vorheriger Tab"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: a tab by its place"
+msgstr "Desktop-App: ein Tab nach seiner Position"

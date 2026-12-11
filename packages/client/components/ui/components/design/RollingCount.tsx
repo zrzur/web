@@ -130,6 +130,9 @@ export function bounceEmoji(element: HTMLElement | undefined) {
 const Count = styled("span", {
   base: {
     display: "inline-flex",
+    // one box per digit in a row: in Arabic the row would run right to
+    // left and 18 would read 81, so a number always runs left to right
+    direction: "ltr",
     minWidth: "1ch",
     // sized by the place it sits in: a reaction chip, or a small badge
     height: "var(--roll-line, 18px)",

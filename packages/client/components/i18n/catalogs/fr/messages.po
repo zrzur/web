@@ -47346,3 +47346,55 @@ msgstr "Ouvrir"
 msgctxt "quick switcher"
 msgid "Close"
 msgstr "Fermer"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Next tab"
+msgstr "Onglet suivant"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Previous tab"
+msgstr "Onglet précédent"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Pin or unpin the tab"
+msgstr "Épingler ou détacher l’onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open or close split view"
+msgstr "Ouvrir ou fermer la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Move to the other side of split view"
+msgstr "Passer à l’autre côté de la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Swap the sides of split view"
+msgstr "Inverser les côtés de la vue partagée"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "When tabs are on (Settings, Advanced)."
+msgstr "Quand les onglets sont activés (Paramètres, Avancé)."
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Open a link in a new tab"
+msgstr "Ouvrir un lien dans un nouvel onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Close a tab"
+msgstr "Fermer un onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Middle click"
+msgstr "Clic du milieu"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: new tab, close tab"
+msgstr "Application de bureau : nouvel onglet, fermer l’onglet"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: next and previous tab"
+msgstr "Application de bureau : onglet suivant et précédent"
+
+#: components/app/interface/settings/user/Keybinds.tsx
+msgid "Desktop app: a tab by its place"
+msgstr "Application de bureau : un onglet par sa position"

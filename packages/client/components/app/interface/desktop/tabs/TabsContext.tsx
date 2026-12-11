@@ -13,7 +13,7 @@ import { useModals } from "@revolt/modal";
 import { useLocation, useNavigate } from "@revolt/routing";
 import { useState } from "@revolt/state";
 import { tabbablePath } from "@revolt/state/stores/tabPlace";
-import { tabKeyFor } from "@revolt/state/stores/tabsKeys";
+import { tabKeyFor, tabShortcut } from "@revolt/state/stores/tabsKeys";
 import {
   MAX_TABS,
   TabsState,
@@ -239,10 +239,14 @@ export function TabsWorker(props: {
   const onKeyDown = (event: KeyboardEvent) => {
     const current = tabs();
     if (!current || event.repeat) return;
-    const key = tabKeyFor(event, devicePlatform(), isNative);
+    // the tab shortcuts of the shortcuts screen (each can be changed)
+    const id = shortcutFor(event);
+    const own = id?.startsWith("tab_") ? tabShortcut(id) : undefined;
+    // else the desktop app's browser-like keys; another shortcut of the
+    // person's own on these keys wins
+    const key =
+      own ?? (id ? undefined : tabKeyFor(event, devicePlatform(), isNative));
     if (!key) return;
-    // the person's own shortcut on these keys wins
-    if (shortcutFor(event)) return;
     if (modals.isOpen()) return;
     event.preventDefault();
     event.stopPropagation();
@@ -263,6 +267,16 @@ export function TabsWorker(props: {
         return update((s) => cycleTab(s, key.step));
       case "position":
         return update((s) => activateTabAt(s, key.index));
+      case "split":
+        // open split view with the next tab, or close it
+        if (current.split) return update((s) => closeSplit(s));
+        return update((s) => openSplit(s));
+      case "split_focus":
+        if (!current.split) return;
+        return update((s) => focusSide(s, !s.sideFocus));
+      case "swap":
+        if (!current.split) return;
+        return update((s) => swapSplit(s));
     }
   };
 

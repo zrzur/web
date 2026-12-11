@@ -1,10 +1,10 @@
 /**
  * In-app tabs (P7-19): which key press is a tab command.
  *
- * Only in the desktop app. In a browser Ctrl+T, Ctrl+W, Ctrl+Tab and
- * Ctrl+1–9 belong to the browser itself, and every other free combination
- * clashes with a system or an input method somewhere, so the web app has
- * the mouse only (clicks, middle click, Ctrl+click, the tab menu, drag).
+ * Two sets. The shortcuts screen's `tab_…` shortcuts work everywhere and
+ * can be changed (keymap.ts: Alt+Shift+T, W, ←, →, P, \, O, X; on a Mac
+ * Command+Control). On top of them the desktop app takes the browser-like
+ * keys below, which a browser keeps for its own tabs.
  *
  * Desktop keys (Ctrl is Command on a Mac, except for Tab):
  * - Ctrl+T new tab (opens the quick switcher), Ctrl+W close the tab
@@ -17,14 +17,42 @@
  * before the page).
  */
 
-import type { Platform } from "../../keybinds/keymap";
+import type { Platform, ShortcutId } from "../../keybinds/keymap";
 
 export type TabKey =
   | { type: "new" }
   | { type: "close" }
   | { type: "pin" }
   | { type: "cycle"; step: 1 | -1 }
-  | { type: "position"; index: number };
+  | { type: "position"; index: number }
+  | { type: "split" }
+  | { type: "split_focus" }
+  | { type: "swap" };
+
+/**
+ * The tab command of a shortcut on the shortcuts screen (`tab_…`, in the
+ * browser and the desktop app alike; each one can be changed there)
+ */
+export function tabShortcut(id: ShortcutId): TabKey | undefined {
+  switch (id) {
+    case "tab_new":
+      return { type: "new" };
+    case "tab_close":
+      return { type: "close" };
+    case "tab_pin":
+      return { type: "pin" };
+    case "tab_next":
+      return { type: "cycle", step: 1 };
+    case "tab_previous":
+      return { type: "cycle", step: -1 };
+    case "tab_split":
+      return { type: "split" };
+    case "tab_split_focus":
+      return { type: "split_focus" };
+    case "tab_swap":
+      return { type: "swap" };
+  }
+}
 
 type KeyLike = Pick<
   KeyboardEvent,

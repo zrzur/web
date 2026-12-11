@@ -68,7 +68,15 @@ export type ShortcutId =
   | "search_channel"
   | "view_mentions"
   | "leave_call"
-  | "open_quick_switcher";
+  | "open_quick_switcher"
+  | "tab_new"
+  | "tab_close"
+  | "tab_next"
+  | "tab_previous"
+  | "tab_pin"
+  | "tab_split"
+  | "tab_split_focus"
+  | "tab_swap";
 
 export type CustomCombos = Partial<Record<ShortcutId, Combo>>;
 
@@ -111,6 +119,21 @@ export const DEFAULTS: Record<ShortcutId, string> = {
   leave_call: "MS:KeyH",
   // the browser's search-bar key, taken while Zrzur is open
   open_quick_switcher: "M:KeyK",
+  // in-app tabs (P7-19), on while tabs are turned on. Not Ctrl+T, W or Tab:
+  // a browser keeps those for its own tabs. Alt+Shift on Windows and
+  // Linux (no browser, system or text field uses it with these keys);
+  // Command+Control on a Mac (Option+Shift types characters there, and
+  // Control+Option is VoiceOver's). The desktop app also takes Ctrl+T,
+  // Ctrl+W, Ctrl+Tab and Ctrl+1–9 (tabsKeys.ts).
+  tab_new: "AS:KeyT|MC:KeyT",
+  tab_close: "AS:KeyW|MC:KeyW",
+  tab_next: "AS:ArrowRight|MC:ArrowRight",
+  tab_previous: "AS:ArrowLeft|MC:ArrowLeft",
+  tab_pin: "AS:KeyP|MC:KeyP",
+  // split view: open or close it (\ like the split key of code editors)
+  tab_split: "AS:Backslash|MC:Backslash",
+  tab_split_focus: "AS:KeyO|MC:KeyO",
+  tab_swap: "AS:KeyX|MC:KeyX",
 };
 
 /** Shortcuts that can be changed, in the order the shortcuts screen shows them */
