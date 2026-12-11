@@ -47819,3 +47819,11 @@ msgstr "Has alcanzado el límite de {max} mensajes programados. Cancela uno o in
 msgid "Pinned"
 msgstr "Fijados"
 
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Solo tú puedes ver esto. Se guarda con tu cuenta, en todos tus dispositivos."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "No se pudo guardar la nota. Inténtalo de nuevo en un momento."
+

@@ -49498,3 +49498,11 @@ msgstr "You have reached the limit of {max} scheduled messages. Cancel one or tr
 msgid "Pinned"
 msgstr "Pinned"
 
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Only you can see this. It is kept with your account, on all your devices."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "The note could not be saved. Try again in a moment."
+

@@ -49661,3 +49661,11 @@ msgstr "بلغت الحد الأقصى وهو {max} رسالة مجدولة. أ�
 msgid "Pinned"
 msgstr "مثبّتة"
 
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "لا يراها أحد غيرك، وتُحفظ مع حسابك على كل أجهزتك."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "تعذّر حفظ الملاحظة. حاول مرة أخرى بعد قليل."
+

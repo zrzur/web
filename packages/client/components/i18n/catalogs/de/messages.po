@@ -49500,3 +49500,11 @@ msgstr "Du hast die Grenze von {max} geplanten Nachrichten erreicht. Lösche ein
 msgid "Pinned"
 msgstr "Angeheftet"
 
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Nur du siehst das. Es wird mit deinem Konto gespeichert, auf all deinen Geräten."
+
+#: components/ui/components/features/profiles/ProfileNote.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "Die Notiz konnte nicht gespeichert werden. Versuch es gleich noch einmal."
+
