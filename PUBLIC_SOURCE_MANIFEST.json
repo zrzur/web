@@ -7462,8 +7462,8 @@
     },
     {
       "path": "packages/client/components/state/stores/Draft.ts",
-      "sha256": "5491008c06fdcc7ba98a76e29edc0178d4d8d197aa2f0ca4326c16a7d8b75c4d",
-      "bytes": 22889,
+      "sha256": "d5f0ba2abc2eb08d3fe8e87be8c195a92ece7c82fa7981f3db03fd48281a09ac",
+      "bytes": 23305,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -7636,8 +7636,8 @@
     },
     {
       "path": "packages/client/components/state/stores/outboxRules.test.ts",
-      "sha256": "6273e5606cc12f8e3689f7f8888073b5b5681d7aa8fc8b7849dcbc9ab17eee2e",
-      "bytes": 1861,
+      "sha256": "6e9d6b91fdced4f05a9e99ac56e6de41df390a7826f335885dc8c25e8de90d83",
+      "bytes": 2050,
       "category": "synthetic-test-source-or-fixture"
     },
     {
