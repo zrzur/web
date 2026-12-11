@@ -3688,8 +3688,8 @@
     },
     {
       "path": "packages/client/components/auth/src/AuthPage.tsx",
-      "sha256": "2233e7f007e3b02a674d44d8a1b249821aad5292c9b6b66e8ad281aa79f72c66",
-      "bytes": 35856,
+      "sha256": "8b0c96fb825312554ddbcd561861f757bb34c80a66d63c5b14c664bcff4a4b8a",
+      "bytes": 36486,
       "category": "product-source-or-build-manifest"
     },
     {

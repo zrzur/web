@@ -67,6 +67,11 @@ const Shell = styled("div", {
     minHeight: "100%",
     "@media (min-width: 1024px)": {
       gridTemplateColumns: "minmax(460px, 5fr) minmax(0, 6fr)",
+      // wide windows: the page is exactly the window, never taller; if a
+      // short window cannot hold the form, only the form scrolls (owner,
+      // 2026-12-11: the desktop app should not scroll the whole page)
+      height: "100%",
+      minHeight: 0,
     },
   },
 });
@@ -81,6 +86,12 @@ const FormPane = styled("main", {
     minHeight: "100%",
     padding: "20px 32px",
     _phone: { padding: "8px 16px 12px" },
+    "@media (min-width: 1024px)": {
+      minHeight: 0,
+      overflowY: "auto",
+      overflowX: "hidden",
+    },
+    "@media (max-height: 820px)": { paddingBlock: "12px" },
   },
 });
 
@@ -174,6 +185,7 @@ const FormArea = styled("div", {
     justifyContent: "center",
     minHeight: 0,
     paddingBlock: "40px",
+    "@media (max-height: 820px)": { paddingBlock: "12px" },
     _phone: { alignItems: "flex-start", paddingBlock: "20px 16px" },
   },
 });
@@ -289,6 +301,7 @@ const Showcase = styled("aside", {
       margin: "12px",
       marginInlineStart: 0,
       padding: "56px clamp(40px, 5vw, 80px)",
+      minHeight: 0,
       overflow: "hidden",
       borderRadius: "28px",
       color: "#F4F4FB",
@@ -397,6 +410,10 @@ const ShowcaseLogo = styled("svg", {
     flexShrink: 0,
     display: "block",
     marginBlockEnd: "28px",
+    "@media (max-height: 820px)": {
+      width: "clamp(140px, 22%, 220px)",
+      marginBlockEnd: "20px",
+    },
     filter:
       "drop-shadow(0 0 48px color-mix(in srgb, var(--z-accent, #E0195F) 45%, transparent)) drop-shadow(0 18px 32px rgb(0 0 0 / 0.5))",
   },
