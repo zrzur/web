@@ -1150,8 +1150,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/Titlebar.tsx",
-      "sha256": "21d112141b9ffc878f505a01332618aedf83bf45212a88c908729e8151879a27",
-      "bytes": 14361,
+      "sha256": "f4e4454047afbce17dac71010bcb229523ba96ff7a189be0f8ab360719efdd59",
+      "bytes": 14678,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1162,8 +1162,8 @@
     },
     {
       "path": "packages/client/components/app/interface/desktop/tabs/TabStrip.tsx",
-      "sha256": "0945a2d7ba26d0a2810298d6946f6f38c224e22e7a4e3202462c950dd2c080c3",
-      "bytes": 34788,
+      "sha256": "f536edebe7c1699e815fe0b7c34a783ff60879c31e4e3183ed1af3ade9b12cd3",
+      "bytes": 34997,
       "category": "product-source-or-build-manifest"
     },
     {
