@@ -212,7 +212,7 @@ export function MyTeams() {
           </Box>
         </Show>
 
-        <Box data-testid="team-mine">
+        <Plain data-testid="team-mine">
           <BoxHead>
             <h2>
               <Trans>Your teams</Trans>
@@ -322,7 +322,7 @@ export function MyTeams() {
               />
             </Note>
           </Show>
-        </Box>
+        </Plain>
 
         <Show when={applications().length}>
           <Box data-testid="team-my-applications">
@@ -367,6 +367,16 @@ export function MyTeams() {
     </Page>
   );
 }
+
+/** Your teams with no box around them: a heading, then the cards */
+const Plain = styled("section", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px",
+    "& h2": { margin: 0, fontSize: "16px", fontWeight: 700 },
+  },
+});
 
 /** Your teams, as cards: two or three across, one on phones */
 const TeamGrid = styled("ul", {
