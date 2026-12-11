@@ -4042,8 +4042,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/E2ee.ts",
-      "sha256": "e7332b1e6cd0e2fdf4775851c94e53b55e56c6513e91116bab5455d6fa90605b",
-      "bytes": 42785,
+      "sha256": "486b56e7932f785367f7eb7c0fa426f1adb969f8a1750303560e84d159a70796",
+      "bytes": 43351,
       "category": "product-source-or-build-manifest"
     },
     {
