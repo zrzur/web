@@ -49517,3 +49517,51 @@ msgstr "إظهار صفحة السيرفر في محركات البحث"
 msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
 msgstr "الصفحة على discover.zrzur.com تعرض فقط الاسم والأيقونة والوصف والوسوم واللغة والعدد التقريبي للأعضاء، مع زر انضمام. لا رسائل ولا أعضاء أبدًا. عند الإيقاف نطلب من محركات البحث ألّا تُدرجها."
 
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "جارٍ إضافة الإيموجي… {0} من {1}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "أحضِر الإيموجي الخاصة بك"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "الفئات والقنوات والأدوار وألوانها، والصلاحيات التي لها مقابل في زرزور."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "اختر ملفات الإيموجي"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "تعذّرت إضافتها: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "الإيموجي المضافة: {0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "الرسائل والأعضاء والبوتات والملفات. القالب لا يحمل إيموجي: تضيف إيموجي الخاصة بك بعد بناء السيرفر."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "لا مكان لمزيد من الإيموجي: {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "ليست صورة يمكن لزرزور استخدامها (PNG أو GIF أو WebP أو JPEG): {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "أضِف فقط إيموجي صنعتها أو يحق لك استخدامها."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "احفظ صور إيموجي سيرفرك من Discord على جهازك، ثم اخترها هنا. اسم كل ملف يصبح اسم الإيموجي."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "أكبر من أن تكون إيموجي: {names}"
+

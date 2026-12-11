@@ -47675,3 +47675,51 @@ msgstr "Afficher la page du serveur dans les moteurs de recherche"
 msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
 msgstr "La page sur discover.zrzur.com ne montre que le nom, l’icône, la description, les étiquettes, la langue et le nombre approximatif de membres, avec un bouton Rejoindre. Jamais de messages ni de membres. Désactivé, les moteurs de recherche sont priés de ne pas la référencer."
 
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "Ajout des emojis… {0} sur {1}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "Apportez vos emojis"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "Catégories, salons, rôles, leurs couleurs et les permissions qui ont un équivalent sur Zrzur."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "Choisir des fichiers d’emoji"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "Impossible d’ajouter : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "Emojis ajoutés : {0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "Messages, membres, bots et fichiers. Un modèle ne contient aucun emoji : vous ajoutez les vôtres une fois le serveur créé."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "Plus de place pour d’autres emojis : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "Image inutilisable par Zrzur (PNG, GIF, WebP ou JPEG) : {names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "N’ajoutez que des emojis que vous avez créés ou que vous avez le droit d’utiliser."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "Enregistrez sur votre ordinateur les images des emojis de votre serveur Discord, puis choisissez-les ici. Le nom de chaque fichier devient le nom de l’emoji."
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "Trop volumineux pour un emoji : {names}"
+

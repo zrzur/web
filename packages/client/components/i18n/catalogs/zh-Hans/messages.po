@@ -47675,3 +47675,51 @@ msgstr "在搜索引擎中显示服务器页面"
 msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
 msgstr "discover.zrzur.com 上的页面只显示名称、图标、简介、标签、语言和大致成员数，并附有加入按钮。绝不显示消息或成员。关闭时，会要求搜索引擎不要收录该页面。"
 
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Adding emoji… {0} of {1}"
+msgstr "正在添加表情… 第 {0} 个，共 {1} 个"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Bring your emoji"
+msgstr "带上你的表情"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Categories, channels, roles, their colours and the permissions Zrzur has a match for."
+msgstr "分类、频道、身份组及其颜色，以及 Zrzur 中有对应项的权限。"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Choose emoji files"
+msgstr "选择表情文件"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Could not be added: {names}"
+msgstr "无法添加：{names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Emoji added: {0}"
+msgstr "已添加表情：{0}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Messages, members, bots and files. A template has no emoji: you add your own once the server is built."
+msgstr "消息、成员、机器人和文件。模板不包含表情：服务器建好后，你可以添加自己的表情。"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "No room left for more emoji: {names}"
+msgstr "没有空位放更多表情：{names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Not an image Zrzur can use (PNG, GIF, WebP or JPEG): {names}"
+msgstr "不是 Zrzur 可用的图片（PNG、GIF、WebP 或 JPEG）：{names}"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Only add emoji you made or have the right to use."
+msgstr "只添加你自己制作或有权使用的表情。"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Save your server's emoji images from Discord to your computer, then choose them here. Each file's name becomes the emoji's name."
+msgstr "先把你服务器在 Discord 上的表情图片保存到电脑，再在这里选择。每个文件名就是表情的名称。"
+
+#: components/modal/lib/ServerImportFlow.tsx
+msgid "Too large for an emoji: {names}"
+msgstr "文件太大，不能作为表情：{names}"
+

@@ -250,3 +250,66 @@ export function hasWarnings(report: ImportReport) {
     report.over_limit_roles > 0
   );
 }
+
+/**
+ * Emoji: a Discord template carries none, so the owner brings the image
+ * files they hold themselves, once the server is built. Nothing is fetched
+ * from Discord.
+ */
+export const EMOJI_TYPES = [
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/jpeg",
+] as const;
+const EMOJI_NAME_LIMIT = 32;
+
+/** An emoji name from a file name: `Party Parrot.gif` → `party_parrot` */
+export function emojiName(fileName: string, taken: ReadonlySet<string>) {
+  const stem = fileName.replace(/\.[A-Za-z0-9]{1,5}$/, "");
+  const base =
+    stem
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[^a-z0-9_]+/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "")
+      .slice(0, EMOJI_NAME_LIMIT)
+      .replace(/_$/, "") || "emoji";
+  if (!taken.has(base)) return base;
+  for (let number = 2; ; number++) {
+    const suffix = `_${number}`;
+    const name = base.slice(0, EMOJI_NAME_LIMIT - suffix.length) + suffix;
+    if (!taken.has(name)) return name;
+  }
+}
+
+/** Why a chosen file is not added */
+export type EmojiSkip = "type" | "size" | "room";
+
+/**
+ * Which of the chosen files are added, under which names, and why the rest
+ * are not: a kind of image the app can't use, too large, or no room left.
+ */
+export function planEmoji<
+  F extends { name: string; size: number; type: string },
+>(
+  files: readonly F[],
+  options: { room: number; maxBytes: number; taken?: Iterable<string> },
+) {
+  const taken = new Set(options.taken ?? []);
+  const add: { file: F; name: string }[] = [];
+  const skipped: { file: F; why: EmojiSkip }[] = [];
+  for (const file of files) {
+    if (!(EMOJI_TYPES as readonly string[]).includes(file.type))
+      skipped.push({ file, why: "type" });
+    else if (file.size > options.maxBytes) skipped.push({ file, why: "size" });
+    else if (add.length >= options.room) skipped.push({ file, why: "room" });
+    else {
+      const name = emojiName(file.name, taken);
+      taken.add(name);
+      add.push({ file, name });
+    }
+  }
+  return { add, skipped };
+}

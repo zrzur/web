@@ -1,4 +1,9 @@
 import { Trans, useLingui } from "@lingui/solid/macro";
+import {
+  billingPlans,
+  levelPerks,
+  perksAvailable,
+} from "@revolt/client/billing";
 import { TranslatedError } from "@revolt/i18n/errors";
 import { useInstance } from "@revolt/instance";
 import { cropProcess } from "@revolt/modal/modals/CropProcess";
@@ -25,20 +30,25 @@ import {
   Show,
   Switch,
   batch,
+  createEffect,
   createSignal,
+  on,
 } from "solid-js";
 import { styled } from "styled-system/jsx";
 import { useModals } from "..";
 import { Failure, IconPicker, PlusBadge, Progress } from "./ServerFlowParts";
 import {
+  type EmojiSkip,
   type ImportFailure,
   type ImportPreview,
   type PreviewRow,
+  EMOJI_TYPES,
   asksForText,
   buildServer,
   importAvailability,
   importFailure,
   openingChannelId,
+  planEmoji,
   previewRows,
   readPreview,
   sourceOf,
@@ -103,6 +113,12 @@ export function createServerImport(options: {
   }>();
   const [message, setMessage] = createSignal("");
   const [copied, setCopied] = createSignal<string>();
+  const [emoji, setEmoji] = createSignal<{
+    busy: boolean;
+    done: number;
+    total: number;
+    left: { name: string; why: EmojiSkip | "failed" }[];
+  }>();
 
   const group = createFormGroup({
     name: createFormControl("", { required: true }),
@@ -116,6 +132,22 @@ export function createServerImport(options: {
     setFailure(kind);
     if (asksForText(kind)) setPasting(true);
   }
+
+  // a failure can land below the fold of a long step: bring it into view
+  createEffect(
+    on(
+      failure,
+      (kind) => {
+        if (!kind) return;
+        requestAnimationFrame(() =>
+          document
+            .querySelector("[data-import-failure]")
+            ?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+        );
+      },
+      { defer: true },
+    ),
+  );
 
   async function read() {
     if (busy()) return;
@@ -213,6 +245,65 @@ export function createServerImport(options: {
       /* the field stays selectable for a manual copy */
     }
   }
+
+  /** Emoji slots of a server, counted as Server settings → Emoji counts them */
+  function emojiSlots(server: Server) {
+    const plans = billingPlans();
+    const level = levelPerks(server.supercharge?.level)?.server_emoji;
+    if (!plans?.available)
+      return Math.max(
+        perksAvailable() ? (level ?? 0) : 0,
+        instance.globalLimits.server_emoji,
+      );
+    return level ?? plans.free_server_emoji;
+  }
+
+  /**
+   * Adds the emoji files the owner chose to the built server, one after
+   * another; a file that fails is named and the rest go on.
+   */
+  async function addEmoji(files: File[]) {
+    const server = options.client.servers.get(built()?.serverId ?? "");
+    if (!server || emoji()?.busy || !files.length) return;
+    const { add, skipped } = planEmoji(files, {
+      room: Math.max(0, emojiSlots(server) - server.emojis.length),
+      maxBytes: instance.limits().file_upload_size_limits["emojis"],
+      taken: server.emojis.map((existing) => existing.name),
+    });
+    const left: { name: string; why: EmojiSkip | "failed" }[] = skipped.map(
+      (entry) => ({ name: entry.file.name, why: entry.why }),
+    );
+    let done = emoji()?.done ?? 0;
+    setEmoji({ busy: true, done, total: done + add.length, left });
+    for (const { file, name } of add) {
+      try {
+        const id = await options.client.uploadFile(
+          "emojis",
+          file,
+          instance.mediaUrl,
+        );
+        await server.createEmoji(id, { name });
+        done++;
+      } catch {
+        left.push({ name: file.name, why: "failed" });
+      }
+      setEmoji((now) => now && { ...now, done, left: [...left] });
+    }
+    setEmoji((now) => now && { ...now, busy: false });
+  }
+
+  const emojiLeftText = (why: EmojiSkip | "failed", names: string) => {
+    switch (why) {
+      case "type":
+        return t`Not an image Zrzur can use (PNG, GIF, WebP or JPEG): ${names}`;
+      case "size":
+        return t`Too large for an emoji: ${names}`;
+      case "room":
+        return t`No room left for more emoji: ${names}`;
+      default:
+        return t`Could not be added: ${names}`;
+    }
+  };
 
   const failureText = (): JSX.Element => {
     switch (failure()) {
@@ -442,14 +533,20 @@ export function createServerImport(options: {
             icon={<Icon name="check-circle" size={20} />}
             title={<Trans>Comes over</Trans>}
             description={
-              <Trans>Categories, channels, roles and their colours.</Trans>
+              <Trans>
+                Categories, channels, roles, their colours and the permissions
+                Zrzur has a match for.
+              </Trans>
             }
           />
           <SettingsRow
             icon={<Icon name="minus-circle" size={20} />}
             title={<Trans>Stays behind</Trans>}
             description={
-              <Trans>Messages, members, bots, emoji and files.</Trans>
+              <Trans>
+                Messages, members, bots and files. A template has no emoji: you
+                add your own once the server is built.
+              </Trans>
             }
           />
         </SettingsSection>
@@ -542,7 +639,10 @@ export function createServerImport(options: {
                           ? () => (
                               <Tags>
                                 <Show when={row.mature}>
-                                  <SettingsStatus>18+</SettingsStatus>
+                                  <SettingsStatus>
+                                    {/* "18+" keeps its order in Arabic too */}
+                                    <bdi dir="ltr">18+</bdi>
+                                  </SettingsStatus>
                                 </Show>
                                 <Show when={row.private}>
                                   <SettingsStatus>
@@ -835,6 +935,7 @@ export function createServerImport(options: {
             </>
           )}
         </Show>
+        <EmojiStep />
         <Fine>
           <Trans>
             Roles are empty until people join: give them out in Server settings.
@@ -842,6 +943,91 @@ export function createServerImport(options: {
           </Trans>
         </Fine>
       </Stack>
+    );
+  }
+
+  /** Bring your emoji: image files from the owner's own computer */
+  function EmojiStep() {
+    let picker: HTMLInputElement | undefined;
+    const reasons = () => {
+      const groups = new Map<EmojiSkip | "failed", string[]>();
+      for (const entry of emoji()?.left ?? [])
+        groups.set(entry.why, [...(groups.get(entry.why) ?? []), entry.name]);
+      return [...groups.entries()];
+    };
+    return (
+      <SettingsSection
+        title={<Trans>Bring your emoji</Trans>}
+        description={
+          <Trans>
+            Save your server's emoji images from Discord to your computer, then
+            choose them here. Each file's name becomes the emoji's name.
+          </Trans>
+        }
+      >
+        <input
+          ref={picker}
+          type="file"
+          multiple
+          hidden
+          data-import-emoji-files
+          accept={EMOJI_TYPES.join(",")}
+          onChange={(event) => {
+            const files = Array.from(event.currentTarget.files ?? []);
+            event.currentTarget.value = "";
+            void addEmoji(files);
+          }}
+        />
+        {/* one Settings row like every other line of the flow: the status
+            as its title, the files left out under it, the button at the end */}
+        <SettingsRow
+          icon={<Icon name="smiley" size={20} />}
+          title={
+            <span role="status" data-import-emoji-status>
+              <Show
+                when={emoji()}
+                fallback={
+                  <Trans>
+                    Only add emoji you made or have the right to use.
+                  </Trans>
+                }
+              >
+                {(state) => (
+                  <Show
+                    when={state().busy}
+                    fallback={t`Emoji added: ${state().done}`}
+                  >
+                    {t`Adding emoji… ${state().done} of ${state().total}`}
+                  </Show>
+                )}
+              </Show>
+            </span>
+          }
+          description={
+            reasons().length ? (
+              <EmojiLeft>
+                <For each={reasons()}>
+                  {([why, names]) => (
+                    <span data-import-emoji-left={why}>
+                      <Bidi>{emojiLeftText(why, listed(names))}</Bidi>
+                    </span>
+                  )}
+                </For>
+              </EmojiLeft>
+            ) : undefined
+          }
+          control={() => (
+            <Button
+              variant="tonal"
+              size="md"
+              isDisabled={!!emoji()?.busy}
+              onPress={() => picker?.click()}
+            >
+              <Trans>Choose emoji files</Trans>
+            </Button>
+          )}
+        />
+      </SettingsSection>
     );
   }
 
@@ -983,6 +1169,10 @@ const Tail = styled("div", {
     gap: "12px",
     "& button": { flexShrink: 0, minHeight: "44px" },
   },
+});
+/** The emoji files left out, one reason a line, under the emoji row */
+const EmojiLeft = styled("span", {
+  base: { display: "flex", flexDirection: "column", gap: "2px" },
 });
 /** The channel groups: Settings sections, 16 px apart like the steps */
 const Groups = styled("div", {
