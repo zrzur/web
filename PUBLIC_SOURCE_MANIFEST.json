@@ -38968,8 +38968,8 @@
     },
     {
       "path": "packages/client/src/interface/channels/text/Composition.tsx",
-      "sha256": "979840594aa38ef55e4d3ecf2cb205e03c566c515ded63394256535b07b70196",
-      "bytes": 44238,
+      "sha256": "5521323d02985a0f1bf7288d776c34e7eb2df7fc230e3a8379315e059b8c829f",
+      "bytes": 43985,
       "category": "product-source-or-build-manifest"
     },
     {
