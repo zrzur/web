@@ -114,7 +114,9 @@ export function TabStrip() {
   const client = useClient();
   const voice = useVoice();
   const placeLabel = usePlaceLabel();
-  const dir = useDirection();
+  // the page's direction (where split view's side goes); the bar itself
+  // keeps its order in every language, as the window's own buttons do
+  const pageDir = useDirection();
   const { t } = useLingui();
 
   /** A tooltip with its keys (desktop keys only in the desktop app) */
@@ -242,7 +244,7 @@ export function TabStrip() {
     const r = page.getBoundingClientRect();
     const half = r.width / 2;
     return new DOMRect(
-      dir() === "rtl" ? r.left : r.left + half,
+      pageDir() === "rtl" ? r.left : r.left + half,
       r.top,
       half,
       r.height,
@@ -286,7 +288,7 @@ export function TabStrip() {
     const r = items[over].getBoundingClientRect();
     const middle = r.left + r.width / 2;
     // (the dragged tab is shifted on screen: its order says where it was)
-    const toRight = dir() === "rtl" ? over < from : over > from;
+    const toRight = over > from;
     if (toRight ? event.clientX > middle : event.clientX < middle)
       moveSmoothly(start.id, over);
   };
@@ -319,8 +321,8 @@ export function TabStrip() {
   const onKeyDown = (event: KeyboardEvent, index: number) => {
     const list = tabs.tabs()?.tabs ?? [];
     let step = 0;
-    if (event.key === "ArrowRight") step = dir() === "rtl" ? -1 : 1;
-    if (event.key === "ArrowLeft") step = dir() === "rtl" ? 1 : -1;
+    if (event.key === "ArrowRight") step = 1;
+    if (event.key === "ArrowLeft") step = -1;
     if (!step) return;
     event.preventDefault();
     const next = list[(index + step + list.length) % list.length];
@@ -344,6 +346,15 @@ export function TabStrip() {
           <Trans>Unpin tab</Trans>
         </Show>
       </ContextMenuButton>
+      <Show when={!tabs.full()}>
+        <ContextMenuButton
+          icon={<Icon name="copy" size={18} />}
+          onClick={() => tabs.duplicate(tab.id)}
+          actionIcon={<MenuKeys keys={keysFor("tab_duplicate")} />}
+        >
+          <Trans>Duplicate tab</Trans>
+        </ContextMenuButton>
+      </Show>
       {/* the only tab: split view opens with Home beside it */}
       <Show when={(tabs.tabs()?.tabs.length ?? 0) === 1}>
         <ContextMenuButton
@@ -401,15 +412,34 @@ export function TabStrip() {
           <Trans>Close other tabs</Trans>
         </ContextMenuButton>
         <ContextMenuButton onClick={() => tabs.closeRight(tab.id)}>
-          <Show
-            when={dir() === "rtl"}
-            fallback={<Trans>Close tabs to the right</Trans>}
-          >
-            <Trans>Close tabs to the left</Trans>
-          </Show>
+          {/* the bar keeps its order in every language: right is right */}
+          <Trans>Close tabs to the right</Trans>
+        </ContextMenuButton>
+      </Show>
+      <Show when={tabs.canReopen()}>
+        <ContextMenuDivider />
+        <ContextMenuButton
+          icon={<Icon name="arrow-counter-clockwise" size={18} />}
+          onClick={() => tabs.reopen()}
+          actionIcon={<MenuKeys keys={keysFor("tab_reopen")} />}
+        >
+          <Trans>Reopen closed tab</Trans>
         </ContextMenuButton>
       </Show>
     </ContextMenu>
+  );
+
+  // the tabs by id, and their ids in order (a new list only when a tab
+  // opens, closes or moves: navigating changes neither)
+  const byId = createMemo(
+    () => new Map((tabs.tabs()?.tabs ?? []).map((tab) => [tab.id, tab])),
+  );
+  const ids = createMemo(
+    () => (tabs.tabs()?.tabs ?? []).map((tab) => tab.id),
+    undefined,
+    {
+      equals: (a, b) => a.length === b.length && a.every((v, k) => v === b[k]),
+    },
   );
 
   /** The bar's menu: a new tab and split view */
@@ -423,6 +453,15 @@ export function TabStrip() {
           actionIcon={<MenuKeys keys={keysFor("tab_new")} />}
         >
           <Trans>New tab</Trans>
+        </ContextMenuButton>
+      </Show>
+      <Show when={tabs.canReopen()}>
+        <ContextMenuButton
+          icon={<Icon name="arrow-counter-clockwise" size={18} />}
+          onClick={() => tabs.reopen()}
+          actionIcon={<MenuKeys keys={keysFor("tab_reopen")} />}
+        >
+          <Trans>Reopen closed tab</Trans>
         </ContextMenuButton>
       </Show>
       <Show
@@ -456,13 +495,13 @@ export function TabStrip() {
   );
 
   // back and forward point the way the page reads
-  const backIcon = () => (dir() === "rtl" ? "arrow-right" : "arrow-left");
-  const forwardIcon = () => (dir() === "rtl" ? "arrow-left" : "arrow-right");
+  const backIcon = () => "arrow-left" as const;
+  const forwardIcon = () => "arrow-right" as const;
 
   return (
     <div
       class={barClass}
-      dir={dir()}
+      dir="ltr"
       style={{ "-webkit-app-region": "no-drag" }}
       // right click on the bar itself (not on a tab): the bar's own menu,
       // never the browser's
@@ -515,23 +554,27 @@ export function TabStrip() {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <For each={tabs.tabs()?.tabs}>
-          {(tab, index) => {
-            const front = () => tabs.tabs()?.active === tab.id;
+        {/* by id: a tab whose place changes keeps its element (no redraw,
+            no entrance again) */}
+        <For each={ids()}>
+          {(id, index) => {
+            let last = byId().get(id)!;
+            const tab = () => (last = byId().get(id) ?? last);
+            const front = () => tabs.tabs()?.active === id;
             // split view: the tab shown beside the front one
-            const side = () => tabs.tabs()?.split === tab.id;
+            const side = () => tabs.tabs()?.split === id;
             const focused = () => {
               const value = tabs.tabs();
               if (!value?.split) return front();
               return value.sideFocus ? side() : front();
             };
-            const label = createMemo(() => placeLabel(tabPath(tab), true));
+            const label = createMemo(() => placeLabel(tabPath(tab()), true));
             // a tab on screen shows no news of its own
             const news = createMemo(() =>
-              front() || side() ? {} : activity(tab),
+              front() || side() ? {} : activity(tab()),
             );
             const inCall = () => news().since !== undefined;
-            const kind = () => tabPlace(tabPath(tab)).kind;
+            const kind = () => tabPlace(tabPath(tab())).kind;
             const title = () =>
               label().serverName
                 ? `${label().name} · ${label().serverName}`
@@ -539,19 +582,19 @@ export function TabStrip() {
             return (
               <div
                 class={itemClass}
-                data-tab-id={tab.id}
+                data-tab-id={id}
                 data-front={front() || side()}
                 data-side={side()}
                 data-focused={!!tabs.tabs()?.split && focused()}
-                data-pinned={tab.pinned}
+                data-pinned={tab().pinned}
                 data-call={inCall()}
-                data-dragged={dragging() === tab.id}
-                use:floating={{ contextMenu: () => menu(tab) }}
+                data-dragged={dragging() === id}
+                use:floating={{ contextMenu: () => menu(tab()) }}
                 onAuxClick={(event: MouseEvent) => {
                   // middle click closes
                   if (event.button === 1) {
                     event.preventDefault();
-                    tabs.close(tab.id);
+                    tabs.close(id);
                   }
                 }}
                 onMouseDown={(event: MouseEvent) => {
@@ -565,10 +608,10 @@ export function TabStrip() {
                   tabIndex={focused() ? 0 : -1}
                   title={title()}
                   onPointerDown={(event: PointerEvent) =>
-                    onPointerDown(event, tab)
+                    onPointerDown(event, tab())
                   }
                   onClick={() => {
-                    if (!dragging()) tabs.activate(tab.id);
+                    if (!dragging()) tabs.activate(id);
                   }}
                   onKeyDown={(event: KeyboardEvent) =>
                     onKeyDown(event, index())
@@ -583,7 +626,7 @@ export function TabStrip() {
                       <Icon name="split-view" size={13} />
                     </Mark>
                   </Show>
-                  <Show when={tab.pinned}>
+                  <Show when={tab().pinned}>
                     <Mark data-pin role="img" aria-label={t`Pinned tab`}>
                       <Icon name="push-pin" size={13} />
                     </Mark>
@@ -594,7 +637,7 @@ export function TabStrip() {
                       fallback={<Icon name={label().icon!} size={16} />}
                     >
                       <Avatar
-                        size={18}
+                        size={20}
                         src={label().image}
                         fallback={label().name}
                         shape={
@@ -614,7 +657,9 @@ export function TabStrip() {
                       />
                     </Mark>
                   </Show>
-                  <Name>{label().name}</Name>
+                  {/* the name in its own direction (Arabic reads right to left
+                      inside a bar that keeps its order) */}
+                  <Name dir="auto">{label().name}</Name>
                   <Show when={inCall()}>
                     <Call>
                       <CallTimer since={news().since!} />
@@ -635,12 +680,14 @@ export function TabStrip() {
                   </Show>
                 </TabButton>
                 {/* a pinned tab has no close button: its menu (right click) has it */}
-                <Show when={!tab.pinned && (tabs.tabs()?.tabs.length ?? 0) > 1}>
+                <Show
+                  when={!tab().pinned && (tabs.tabs()?.tabs.length ?? 0) > 1}
+                >
                   <button
                     class={closeClass}
                     type="button"
                     aria-label={t`Close tab`}
-                    onClick={() => tabs.close(tab.id)}
+                    onClick={() => tabs.close(id)}
                     use:floating={{
                       tooltip: tip(t`Close tab`, keysFor("tab_close")),
                     }}
@@ -741,7 +788,7 @@ const iconButton = {
   },
 } as const;
 
-const navClass = css({ ...iconButton, width: "26px", height: "26px" });
+const navClass = css({ ...iconButton, width: "30px", height: "30px" });
 
 const Strip = styled("div", {
   base: {
@@ -761,10 +808,10 @@ const itemClass = css({
   position: "relative",
   display: "flex",
   alignItems: "center",
-  flex: "0 1 240px",
-  minWidth: "64px",
-  height: "26px",
-  borderRadius: "8px",
+  flex: "0 1 232px",
+  minWidth: "96px",
+  height: "32px",
+  borderRadius: "9px",
   color: "var(--z-fg-muted)",
   transition: "background-color 0.12s ease, color 0.12s ease",
   animation: "zTabIn 0.16s ease-out",
@@ -775,8 +822,8 @@ const itemClass = css({
     content: '""',
     position: "absolute",
     insetInlineStart: 0,
-    top: "6px",
-    bottom: "6px",
+    top: "8px",
+    bottom: "8px",
     width: "1px",
     background: "var(--z-border-subtle, rgb(255 255 255 / 0.08))",
   },
@@ -793,15 +840,17 @@ const itemClass = css({
     boxShadow:
       "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
   },
-  // split view: the side the person works in is underlined
+  // split view: the side the person works in, a quiet line under its tab
+  // (no colour: owner, 2026-12-11)
   "&[data-focused='true']::after": {
     content: '""',
     position: "absolute",
-    insetInline: "10px",
-    bottom: "-3px",
+    insetInline: "12px",
+    bottom: "-4px",
     height: "2px",
     borderRadius: "2px",
-    background: "var(--z-accent)",
+    background: "var(--z-fg-muted)",
+    opacity: 0.6,
   },
   // in a call in this tab: green, with the call's time
   "&[data-call='true']": {
@@ -814,7 +863,7 @@ const itemClass = css({
     cursor: "grabbing",
     background: "var(--z-bg-raised)",
     boxShadow:
-      "0 6px 18px rgb(0 0 0 / 0.4), 0 0 0 1px color-mix(in srgb, var(--z-accent) 45%, transparent)",
+      "0 6px 18px rgb(0 0 0 / 0.4), 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.08))",
   },
   // the close button only on the front tab and under the pointer
   "&:not([data-front='true']):not(:hover):not(:focus-within) button:not([role=tab])":
@@ -828,12 +877,12 @@ const TabButton = styled("button", {
     boxSizing: "border-box",
     display: "flex",
     alignItems: "center",
-    gap: "6px",
+    gap: "8px",
     flex: 1,
     minWidth: 0,
     height: "100%",
-    paddingInlineStart: "10px",
-    paddingInlineEnd: "4px",
+    paddingInlineStart: "12px",
+    paddingInlineEnd: "6px",
     cursor: "default",
     fontSize: "13px",
     fontWeight: 500,
@@ -850,8 +899,8 @@ const Picture = styled("span", {
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    width: "18px",
-    height: "18px",
+    width: "20px",
+    height: "20px",
     "--z-icon-color": "currentColor",
   },
 });
@@ -920,16 +969,16 @@ const Dot = styled("span", {
 
 const closeClass = css({
   ...iconButton,
-  width: "20px",
-  height: "20px",
+  width: "22px",
+  height: "22px",
   marginInlineEnd: "3px",
   color: "var(--z-fg-muted)",
 });
 
 const addClass = css({
   ...iconButton,
-  width: "26px",
-  height: "26px",
+  width: "30px",
+  height: "30px",
   marginInlineStart: "4px",
 });
 

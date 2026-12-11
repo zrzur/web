@@ -50452,3 +50452,22 @@ msgstr "Desktop-App: ein Tab nach seiner Position"
 msgid "Show or hide the channel list"
 msgstr "Kanalliste ein- oder ausblenden"
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "Zuletzt geschlossenen Tab wieder öffnen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "Tab duplizieren"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "Desktop-App: neuer Tab, Tab schließen, wieder öffnen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "Tab duplizieren"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "Geschlossenen Tab wieder öffnen"

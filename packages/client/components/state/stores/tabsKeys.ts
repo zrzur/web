@@ -13,6 +13,7 @@
  *   Zrzur already has Ctrl+Shift+3, 4, 5, 6, 8 and 9, and the desktop app's
  *   talk-from-other-apps key is Ctrl+Shift+<talk key>)
  * - Ctrl+Shift+P pin or unpin the tab
+ * - Ctrl+Shift+T the last closed tab back
  * On a Mac, Command+W stays "close window" (the system's menu takes it
  * before the page).
  */
@@ -27,7 +28,9 @@ export type TabKey =
   | { type: "position"; index: number }
   | { type: "split" }
   | { type: "split_focus" }
-  | { type: "swap" };
+  | { type: "swap" }
+  | { type: "reopen" }
+  | { type: "duplicate" };
 
 /**
  * The tab command of a shortcut on the shortcuts screen (`tab_…`, in the
@@ -51,6 +54,10 @@ export function tabShortcut(id: ShortcutId): TabKey | undefined {
       return { type: "split_focus" };
     case "tab_swap":
       return { type: "swap" };
+    case "tab_reopen":
+      return { type: "reopen" };
+    case "tab_duplicate":
+      return { type: "duplicate" };
   }
 }
 
@@ -87,4 +94,6 @@ export function tabKeyFor(
     return;
   }
   if (event.code === "KeyP") return { type: "pin" };
+  // Ctrl+Shift+T, as in browsers: the last closed tab back
+  if (event.code === "KeyT") return { type: "reopen" };
 }

@@ -48771,3 +48771,22 @@ msgstr "Application de bureau : un onglet par sa position"
 msgid "Show or hide the channel list"
 msgstr "Afficher ou masquer la liste des salons"
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "Rouvrir le dernier onglet fermé"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "Dupliquer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "Application de bureau : nouvel onglet, fermer l’onglet, le rouvrir"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "Dupliquer l’onglet"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "Rouvrir l’onglet fermé"

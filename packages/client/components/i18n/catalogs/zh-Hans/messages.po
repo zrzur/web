@@ -48771,3 +48771,22 @@ msgstr "桌面应用：按位置切换标签页"
 msgid "Show or hide the channel list"
 msgstr "显示或隐藏频道列表"
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "重新打开最近关闭的标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "复制标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "桌面应用：新建、关闭、重新打开标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "复制标签页"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "重新打开关闭的标签页"

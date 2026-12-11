@@ -106,6 +106,8 @@ describe("tabs: shortcuts screen", () => {
     expect(tabShortcut("tab_split")).toEqual({ type: "split" });
     expect(tabShortcut("tab_split_focus")).toEqual({ type: "split_focus" });
     expect(tabShortcut("tab_swap")).toEqual({ type: "swap" });
+    expect(tabShortcut("tab_reopen")).toEqual({ type: "reopen" });
+    expect(tabShortcut("tab_duplicate")).toEqual({ type: "duplicate" });
     expect(tabShortcut("toggle_mute")).toBeUndefined();
   });
 
@@ -121,6 +123,8 @@ describe("tabs: shortcuts screen", () => {
         "tab_split",
         "tab_split_focus",
         "tab_swap",
+        "tab_reopen",
+        "tab_duplicate",
       ] as const) {
         const combo = map.byId[id];
         // never a browser's own tab keys

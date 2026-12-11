@@ -9,6 +9,7 @@ import {
 } from "solid-js";
 
 import { useLingui } from "@lingui/solid/macro";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
 
 import { useClientLifecycle } from "@revolt/client";
@@ -126,8 +127,12 @@ export function Titlebar(props: { bare?: boolean }) {
   // no tabs over any settings (user, server, channel, bot…): owner,
   // 2026-12-11, the bar must not show there at all
   const modals = useModals();
-  const showTabs = () =>
+  const tabsOn = () =>
     !props.bare && !!tabs?.barVisible() && !modals?.isOpen("settings");
+  // one tab open: the place's name as without tabs, and a + to open a
+  // second (the bar only shows from two tabs on)
+  const showTabs = () => tabsOn() && !!tabs?.many();
+  const showNewTab = () => tabsOn() && !tabs?.many();
   const context = createMemo(() => placeLabel(location.pathname));
 
   return (
@@ -139,6 +144,8 @@ export function Titlebar(props: { bare?: boolean }) {
       // phones show a waiting update on top of the tab bar (PhoneUpdateRow)
       data-phone-show={phoneShow()}
       style={{ "-webkit-user-select": "none", "-webkit-app-region": "drag" }}
+      // the window's own buttons keep their places in every language
+      dir="ltr"
     >
       {/* room for the macOS traffic lights */}
       <Side data-macos={isMacOS && isNative}>
@@ -182,7 +189,21 @@ export function Titlebar(props: { bare?: boolean }) {
                     />
                   </Show>
                 </Show>
-                <span>{context().name}</span>
+                <span dir="auto">{context().name}</span>
+                <Show when={showNewTab()}>
+                  <button
+                    class={newTabClass}
+                    type="button"
+                    aria-label={t`New tab`}
+                    style={{ "-webkit-app-region": "no-drag" }}
+                    onClick={() => tabs?.openHome()}
+                    use:floating={{
+                      tooltip: { placement: "bottom", content: t`New tab` },
+                    }}
+                  >
+                    <Icon name="plus" size={15} />
+                  </button>
+                </Show>
               </Context>
             }
           >
@@ -274,6 +295,8 @@ const Base = styled("div", {
 
     // tabs: the bar starts at the logo and fills the width
     "&[data-tabs='true']": {
+      // a taller row, so tabs are easy to hit
+      height: "42px",
       gridTemplateColumns: "auto minmax(0, 1fr) auto",
       "& > :nth-child(2)": { maxWidth: "none", justifyContent: "flex-start" },
     },
@@ -367,6 +390,29 @@ const Context = styled("div", {
       whiteSpace: "nowrap",
     },
   },
+});
+
+/** One tab open: + beside the place's name opens a second */
+const newTabClass = css({
+  all: "unset",
+  position: "relative",
+  flexShrink: 0,
+  display: "grid",
+  placeItems: "center",
+  width: "24px",
+  height: "24px",
+  marginInlineStart: "2px",
+  borderRadius: "6px",
+  cursor: "pointer",
+  color: "var(--z-fg-muted)",
+  "--z-icon-color": "var(--z-fg-muted)",
+  transition: "background 0.12s, color 0.12s",
+  _hover: {
+    background: "var(--z-nav-hover)",
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-fg-primary)",
+  },
+  _focusVisible: { outline: "2px solid var(--z-focus)" },
 });
 
 /** A small ring that turns while Zrzur reconnects */

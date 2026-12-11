@@ -115,6 +115,8 @@ export function KeybindsSettings() {
     tab_split: () => t`Open or close split view`,
     tab_split_focus: () => t`Move to the other side of split view`,
     tab_swap: () => t`Swap the sides of split view`,
+    tab_reopen: () => t`Reopen the last closed tab`,
+    tab_duplicate: () => t`Duplicate the tab`,
   };
   const desktopApp = typeof window !== "undefined" && !!window.native;
 
@@ -470,6 +472,8 @@ export function KeybindsSettings() {
           id: "tab_swap",
           title: <Trans>Swap the sides of split view</Trans>,
         },
+        { id: "tab_reopen", title: <Trans>Reopen the last closed tab</Trans> },
+        { id: "tab_duplicate", title: <Trans>Duplicate the tab</Trans> },
         {
           title: <Trans>Open a link in a new tab</Trans>,
           keys: [["Mod", t`Click`]],
@@ -482,10 +486,13 @@ export function KeybindsSettings() {
         ...(desktopApp
           ? [
               {
-                title: <Trans>Desktop app: new tab, close tab</Trans>,
+                title: (
+                  <Trans>Desktop app: new tab, close tab, reopen it</Trans>
+                ),
                 keys: [
                   ["Mod", "T"],
                   ["Mod", "W"],
+                  ["Mod", "Shift", "T"],
                 ],
               },
               {

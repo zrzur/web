@@ -48771,3 +48771,22 @@ msgstr "Aplicación de escritorio: una pestaña por su posición"
 msgid "Show or hide the channel list"
 msgstr "Mostrar u ocultar la lista de canales"
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "Reabrir la última pestaña cerrada"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "Duplicar la pestaña"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "Aplicación de escritorio: nueva pestaña, cerrarla, reabrirla"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "Duplicar pestaña"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "Reabrir pestaña cerrada"
