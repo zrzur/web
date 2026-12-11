@@ -211,6 +211,28 @@ function CasePage(props: SectionProps & { caseId: string }) {
   const actions = useActions(props);
   const resolve = () => can(props, "platform.reports.resolve");
 
+  /**
+   * The history as shown: every opening of the evidence is recorded, but
+   * one person's views in a row read as one line with a count
+   */
+  const history = (log: SafetyLogEntry[]) => {
+    const rows: { entry: SafetyLogEntry; count: number }[] = [];
+    for (const entry of log) {
+      const last = rows[rows.length - 1];
+      if (
+        last &&
+        entry.event === "EvidenceViewed" &&
+        last.entry.event === "EvidenceViewed" &&
+        last.entry.actor_id === entry.actor_id
+      ) {
+        last.count++;
+      } else {
+        rows.push({ entry, count: 1 });
+      }
+    }
+    return rows;
+  };
+
   /** What changed in one history entry, in words for its kind of event */
   const change = (entry: SafetyLogEntry) => {
     switch (entry.event) {
@@ -606,11 +628,14 @@ function CasePage(props: SectionProps & { caseId: string }) {
 
               <Box title={t`History`}>
                 <Thread>
-                  <For each={d.log}>
-                    {(entry) => (
+                  <For each={history(d.log)}>
+                    {({ entry, count }) => (
                       <li>
                         <header>
-                          <strong>{L.caseEvent(entry.event)}</strong>
+                          <strong>
+                            {L.caseEvent(entry.event)}
+                            <Show when={count > 1}> ({t`${count} times`})</Show>
+                          </strong>
                           <Ago ms={entry.created_at} />
                         </header>
                         <Show when={entry.from || entry.to}>
