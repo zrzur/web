@@ -107,6 +107,25 @@ describe("cardAction", () => {
 });
 
 describe("ServerTagCard", () => {
+  it("shows who is online, the members, the link and the keywords", async () => {
+    await show(
+      profile({
+        online_count: 3,
+        member_count: 1847,
+        link: "zrzur",
+        tags: ["games", "arabic"],
+      }),
+    );
+    expect(byTest("server-card-online")!.textContent).toBe("3 online");
+    expect(byTest("server-card-members")!.textContent).toBe("1,847 members");
+    const chips = byTest("server-card-chips")!.textContent;
+    expect(chips).toContain("zrzur.cc/zrzur");
+    expect(chips).toContain("games");
+    expect(chips).toContain("arabic");
+    // "S1" is not an id with a time in it: no date rather than a wrong one
+    expect(byTest("server-card-since")).toBeNull();
+  });
+
   it("shows the server's card from GET /servers/:id/profile", async () => {
     await show(profile());
     const card = byTest("server-tag-card")!;

@@ -53,6 +53,12 @@ export type ServerProfile = {
   banner?: ServerFile | null;
   description?: string | null;
   member_count?: number;
+  /** Members online now (cached; missing for very large servers) */
+  online_count?: number;
+  /** Its custom link name (zrzur.cc/<link>) */
+  link?: string;
+  /** Its Discover keywords, while it is listed */
+  tags?: string[];
   access?: ServerAccessMode | string;
   tag?: ServerTag | null;
   member: boolean;
@@ -63,44 +69,102 @@ export type ServerProfile = {
 /** The base badges: the same ids as the team badges (`v0::TEAM_BADGES`) */
 export const SERVER_TAG_BASE_BADGES = TEAM_BADGES;
 
-/** The perk ids (`features.billing.perks`) */
-export type PerkId =
-  | "server_tag"
-  | "badges_critters"
-  | "badges_pets"
-  | "badges_plants"
-  | "badges_flex";
+/** The perk ids (`features.billing.perks`): only the tag itself */
+export type PerkId = "server_tag";
 
-/** The badge packs and their badges (`v0::SERVER_TAG_PACKS`) */
-export const SERVER_TAG_PACKS = [
+/**
+ * The badges beyond the base ones, in groups for the picker
+ * (`v0::SERVER_TAG_MORE_BADGES`). Every badge is free once the tag is on:
+ * only what costs Zrzur resources is paid, simple things are not.
+ */
+export const SERVER_TAG_GROUPS = [
   {
-    id: "badges_critters",
-    badges: ["beetle", "spider", "butterfly", "snail", "bee", "ant"],
+    id: "animals",
+    badges: [
+      "cat",
+      "dog",
+      "rabbit",
+      "hamster",
+      "fox",
+      "panda",
+      "owl",
+      "parrot",
+      "duck",
+      "penguin",
+      "frog",
+      "turtle",
+      "fish",
+      "whale",
+      "shark",
+      "octopus",
+      "beetle",
+      "spider",
+      "butterfly",
+      "snail",
+      "bee",
+      "ant",
+    ],
   },
   {
-    id: "badges_pets",
-    badges: ["cat", "dog", "rabbit", "fish", "hamster", "parrot"],
+    id: "food",
+    badges: [
+      "rose",
+      "tulip",
+      "cactus",
+      "mushroom",
+      "clover",
+      "tree",
+      "apple",
+      "cherry",
+      "watermelon",
+      "pizza",
+      "burger",
+      "donut",
+      "cake",
+      "icecream",
+      "coffee",
+    ],
   },
   {
-    id: "badges_plants",
-    badges: ["rose", "cactus", "mushroom", "clover", "tulip", "tree"],
+    id: "things",
+    badges: [
+      "medal",
+      "laurel",
+      "ring",
+      "coin",
+      "key",
+      "sparkles",
+      "dice",
+      "note",
+      "headphones",
+      "guitar",
+      "book",
+      "camera",
+      "palette",
+      "balloon",
+      "bulb",
+      "hourglass",
+      "bell",
+      "feather",
+    ],
   },
   {
-    id: "badges_flex",
-    badges: ["medal", "ring", "sparkles", "key", "coin", "laurel"],
+    id: "sky",
+    badges: ["planet", "comet", "rainbow", "cloud", "umbrella"],
   },
 ] as const;
 
-export type PackId = (typeof SERVER_TAG_PACKS)[number]["id"];
-export type PackBadgeName = (typeof SERVER_TAG_PACKS)[number]["badges"][number];
+export type BadgeGroupId = (typeof SERVER_TAG_GROUPS)[number]["id"];
+export type MoreBadgeName =
+  (typeof SERVER_TAG_GROUPS)[number]["badges"][number];
 export type ServerTagBadgeName =
   | (typeof SERVER_TAG_BASE_BADGES)[number]
-  | PackBadgeName;
+  | MoreBadgeName;
 
-/** Every badge, base first, then the packs in order */
+/** Every badge, base first, then the groups in order */
 export const SERVER_TAG_BADGES: readonly ServerTagBadgeName[] = [
   ...SERVER_TAG_BASE_BADGES,
-  ...SERVER_TAG_PACKS.flatMap((pack) => pack.badges),
+  ...SERVER_TAG_GROUPS.flatMap((group) => group.badges),
 ];
 
 /** A badge the client can draw, else the shield (as the server falls back) */
@@ -109,20 +173,9 @@ export const serverTagBadgeOf = (value?: string | null): ServerTagBadgeName =>
     ? (value as ServerTagBadgeName)
     : "shield";
 
-/** The pack a badge belongs to, or undefined for a base badge */
-export const packOfBadge = (badge: string): PackId | undefined =>
-  SERVER_TAG_PACKS.find((pack) =>
-    (pack.badges as readonly string[]).includes(badge),
-  )?.id;
-
-/** The badges allowed by these active perks (`server_tag_badges`) */
-export function serverTagBadges(active: readonly string[]): string[] {
-  return [
-    ...SERVER_TAG_BASE_BADGES,
-    ...SERVER_TAG_PACKS.filter((pack) => active.includes(pack.id)).flatMap(
-      (pack) => pack.badges,
-    ),
-  ];
+/** The badges allowed by these active perks (`server_tag_badges`): all of them */
+export function serverTagBadges(_active?: readonly string[]): string[] {
+  return [...SERVER_TAG_BADGES];
 }
 
 // ------------------------------------------------------------------ perks
@@ -131,13 +184,10 @@ export function serverTagBadges(active: readonly string[]): string[] {
 export type PerkPrice = { id: string; wings: number; badges?: string[] };
 
 /** The prices when the server sends none (the code default, proposal 0025) */
-export const DEFAULT_PERKS: PerkPrice[] = [
-  { id: "server_tag", wings: 2 },
-  { id: "badges_critters", wings: 2 },
-  { id: "badges_pets", wings: 3 },
-  { id: "badges_plants", wings: 3 },
-  { id: "badges_flex", wings: 5 },
-];
+export const DEFAULT_PERKS: PerkPrice[] = [{ id: "server_tag", wings: 1 }];
+
+/** The perks this app knows; the old badge packs are left out */
+const KNOWN_PERKS: readonly string[] = ["server_tag"];
 
 /** A server's perks as `GET /servers/:id/perks` adds them */
 export type ServerPerkState = {
@@ -161,7 +211,12 @@ export function readPerkState(answer: unknown): ServerPerkState {
   const raw = (answer && typeof answer === "object" ? answer : {}) as Raw;
   const catalog = Array.isArray(raw.catalog)
     ? (raw.catalog as Raw[])
-        .filter((item) => item && typeof item.id === "string")
+        .filter(
+          (item) =>
+            item &&
+            typeof item.id === "string" &&
+            KNOWN_PERKS.includes(item.id),
+        )
         .map((item) => ({
           id: item.id as string,
           wings: num(item.wings),
@@ -178,10 +233,11 @@ export function readPerkState(answer: unknown): ServerPerkState {
   ) as Raw;
   const count = num(wings.count, num(supercharge.count));
   const used = num(wings.used);
+  const known = (ids: string[]) => ids.filter((id) => KNOWN_PERKS.includes(id));
   return {
-    chosen: strings(raw.chosen),
-    active: strings(raw.active),
-    catalog,
+    chosen: known(strings(raw.chosen)),
+    active: known(strings(raw.active)),
+    catalog: catalog.length ? catalog : DEFAULT_PERKS,
     wings: { count, used, free: num(wings.free, Math.max(0, count - used)) },
   };
 }
@@ -355,7 +411,7 @@ export function serverTagApi(client: Client) {
     /** Turn a perk on */
     perkOn: (id: string, perk: string) =>
       call<unknown>("put", `${server(id)}/perks/${enc(perk)}`),
-    /** Turn a perk off (`server_tag` takes the packs with it) */
+    /** Turn a perk off */
     perkOff: (id: string, perk: string) =>
       call<unknown>("delete", `${server(id)}/perks/${enc(perk)}`),
     /** Put the chosen perks in a new order */

@@ -117,13 +117,7 @@ const perksAnswer = (
   limits: {},
   chosen,
   active,
-  catalog: [
-    { id: "server_tag", wings: 2, badges: [] },
-    { id: "badges_critters", wings: 2, badges: [] },
-    { id: "badges_pets", wings: 3, badges: [] },
-    { id: "badges_plants", wings: 3, badges: [] },
-    { id: "badges_flex", wings: 5, badges: [] },
-  ],
+  catalog: [{ id: "server_tag", wings: 1, badges: [] }],
   wings,
 });
 
@@ -177,7 +171,7 @@ describe("server settings: Server tag", () => {
       return {};
     };
     await show();
-    expect(byTest("server-tag-off")!.textContent).toContain("Costs 2 Wings");
+    expect(byTest("server-tag-off")!.textContent).toContain("Costs 1 Wing");
     expect(byTest("server-tag-off")!.textContent).toContain(
       "The server has 3 Wings free.",
     );
@@ -195,7 +189,7 @@ describe("server settings: Server tag", () => {
 
   it("offers Give Wings when the free Wings can't pay", async () => {
     routes["get /servers/S1/perks"] = () =>
-      perksAnswer([], [], { count: 1, used: 0, free: 1 });
+      perksAnswer([], [], { count: 0, used: 0, free: 0 });
     await show();
     expect(byTest("server-tag-turn-on")).toBeNull();
     byTest("server-tag-give")!.click();
@@ -265,44 +259,27 @@ describe("server settings: Server tag", () => {
     );
   });
 
-  it("locks a pack until it is unlocked with Wings", async () => {
+  it("offers every badge, in groups, with nothing to unlock", async () => {
     routes["get /servers/S1/perks"] = () =>
       perksAnswer(["server_tag"], ["server_tag"], {
-        count: 6,
-        used: 2,
-        free: 4,
+        count: 1,
+        used: 1,
+        free: 0,
       });
-    routes["put /servers/S1/perks/badges_pets"] = () => ({});
     await show();
-    const pets = byTest("server-tag-pack-badges_pets")!;
-    expect(pets.textContent).toContain("3 Wings");
+    for (const group of ["animals", "food", "things", "sky"])
+      expect(byTest(`server-tag-group-${group}`)).not.toBeNull();
+    const badges =
+      document.querySelectorAll<HTMLButtonElement>("button[data-badge]");
+    expect(badges.length).toBe(84);
+    for (const badge of badges) expect(badge.disabled).toBe(false);
     expect(
-      pets.querySelector<HTMLButtonElement>('[data-badge="cat"]')!.disabled,
-    ).toBe(true);
-    // the flex pack costs more than the free Wings: Give Wings instead
-    expect(
-      byTest("server-tag-pack-badges_flex")!.querySelector(
-        '[data-testid="server-tag-pack-give"]',
-      ),
+      byTest("server-tag-group-animals")!.querySelector('[data-badge="fox"]'),
     ).not.toBeNull();
-    // the base badges are open
-    expect(
-      document.querySelector<HTMLButtonElement>('[data-badge="crown"]')!
-        .disabled,
-    ).toBe(false);
-
-    pets
-      .querySelector<HTMLElement>('[data-testid="server-tag-pack-unlock"]')!
-      .click();
-    await settle();
-    expect(raw).toHaveBeenCalledWith(
-      "put",
-      "/servers/S1/perks/badges_pets",
-      undefined,
-    );
+    expect(byTest("server-tag-pack-locked")).toBeNull();
   });
 
-  it("opens every pack while Wings are not on sale", async () => {
+  it("opens the tag while Wings are not on sale", async () => {
     storeOpen = false;
     await show();
     expect(byTest("server-tag-text")).not.toBeNull();

@@ -48694,26 +48694,6 @@ msgctxt "server tag badge"
 msgid "Tulip"
 msgstr "Tulpe"
 
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Critters"
-msgstr "Krabbeltiere"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Pets"
-msgstr "Haustiere"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Plants"
-msgstr "Pflanzen"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Flex"
-msgstr "Glanz"
-
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "Choose a colour."
 msgstr "Wähle eine Farbe."
@@ -48845,10 +48825,6 @@ msgid "Up to 4 letters, digits or signs. Members wear it beside their names."
 msgstr "Bis zu 4 Buchstaben, Ziffern oder Zeichen. Mitglieder tragen es neben ihrem Namen."
 
 #: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "Shown before the tag. Badge packs add more."
-msgstr "Steht vor dem Kürzel. Abzeichen-Pakete bringen mehr."
-
-#: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "The badge takes this colour. The first is its own."
 msgstr "Das Abzeichen nimmt diese Farbe an. Die erste ist seine eigene."
 
@@ -48927,3 +48903,349 @@ msgstr "Du besitzt einen Server? Gründe ein Team dafür und suche hier Spieler.
 #: components/app/interface/teams/labels.tsx
 msgid "A short name has 2 to 4 letters (A–Z or Arabic) or digits."
 msgstr "Ein Kurzname hat 2 bis 4 Buchstaben (A–Z oder arabisch) oder Ziffern."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "{0, plural, one {# online} other {# online}}"
+msgstr "{0, plural, one {# online} other {# online}}"
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgid "Since {0}"
+msgstr "Seit {0}"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Buy a Wing for this team"
+msgstr "Eine Feder für dieses Team kaufen"
+
+#: components/modal/modals/SuperchargeTeam.tsx
+msgid "Zrzur Plus comes with a free Wing."
+msgstr "Zrzur Plus bringt eine kostenlose Feder mit."
+
+#: components/app/interface/teams/TeamWings.tsx
+msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
+msgstr "{0, plural, one {Mitglieder schenken dem Team Federn; # Feder schaltet alle Team-Funktionen unten frei. Ein Heimserver mit Federn tut dasselbe.} other {Mitglieder schenken dem Team Federn; # Federn schalten alle Team-Funktionen unten frei. Ein Heimserver mit Federn tut dasselbe.}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A Wing is a monthly gift to a server or a team. The more Wings a server has, the higher its level, and everyone in it gets that level's perks."
+msgstr "Eine Feder ist ein monatliches Geschenk an einen Server oder ein Team. Je mehr Federn ein Server hat, desto höher seine Stufe – und alle darin erhalten deren Vorteile."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A bought Wing stays until the end of the month you paid for, then leaves the server. Cancel any time in Settings, Subscriptions."
+msgstr "Eine gekaufte Feder bleibt bis zum Ende des bezahlten Monats und verlässt dann den Server. Kündige jederzeit unter Einstellungen, Abonnements."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I give more than one?"
+msgstr "Kann ich mehr als eine geben?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I take a Wing back?"
+msgstr "Kann ich eine Feder zurücknehmen?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Compare levels"
+msgstr "Stufen vergleichen"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts. Each level brings more for everyone in the server."
+msgstr "Jede Feder zählt. Jede Stufe bringt allen im Server mehr."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Everyone in the server gets the perks, not only you."
+msgstr "Alle im Server erhalten die Vorteile, nicht nur du."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Get Plus with a free Wing"
+msgstr "Plus holen, mit einer kostenlosen Feder"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give this server Wings, unlock perks for everyone"
+msgstr "Schenk diesem Server Federn – Vorteile für alle"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "How do I give one?"
+msgstr "Wie gebe ich eine?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Levels"
+msgstr "Stufen"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Members wear the server's tag after their name, everywhere on Zrzur."
+msgstr "Mitglieder tragen das Kürzel des Servers hinter ihrem Namen, überall auf Zrzur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
+msgstr "Tippe auf dieser Seite auf „Eine Feder schenken“. Eine kostenlose Feder aus Zrzur Plus landet sofort hier; sonst kaufst du eine für diesen Server."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Questions about Wings"
+msgstr "Fragen zu Federn"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Take a Wing back and give it elsewhere any time."
+msgstr "Nimm eine Feder jederzeit zurück und gib sie woanders hin."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What happens when I cancel?"
+msgstr "Was passiert, wenn ich kündige?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is a Wing?"
+msgstr "Was ist eine Feder?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Why give Wings"
+msgstr "Warum Federn geben"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Wings"
+msgstr "Ohne Federn"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Every Wing you give counts towards the level."
+msgstr "Ja. Jede Feder, die du gibst, zählt zur Stufe."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Take it back on this page, then give it to another server or a team."
+msgstr "Ja. Nimm sie auf dieser Seite zurück und gib sie einem anderen Server oder einem Team."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Your name shows on this page among those who gave."
+msgstr "Dein Name erscheint auf dieser Seite unter denen, die gegeben haben."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0, plural, one {# on server perks} other {# on server perks}}"
+msgstr "{0, plural, one {# für Server-Vorteile} other {# für Server-Vorteile}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Zrzur Wings"
+msgstr "Zrzur-Federn"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Lift this server higher"
+msgstr "Bring diesen Server höher hinaus"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts, and everyone here feels it."
+msgstr "Jede Feder zählt, und alle hier spüren es."
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Fox"
+msgstr "Fuchs"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Owl"
+msgstr "Eule"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Panda"
+msgstr "Panda"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Penguin"
+msgstr "Pinguin"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Turtle"
+msgstr "Schildkröte"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Frog"
+msgstr "Frosch"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Whale"
+msgstr "Wal"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Octopus"
+msgstr "Krake"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Duck"
+msgstr "Ente"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Shark"
+msgstr "Hai"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Apple"
+msgstr "Apfel"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cherry"
+msgstr "Kirsche"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Pizza"
+msgstr "Pizza"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Donut"
+msgstr "Donut"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Coffee"
+msgstr "Kaffee"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ice cream"
+msgstr "Eis"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Watermelon"
+msgstr "Wassermelone"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Burger"
+msgstr "Burger"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cake"
+msgstr "Kuchen"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Dice"
+msgstr "Würfel"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Music note"
+msgstr "Musiknote"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Headphones"
+msgstr "Kopfhörer"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Guitar"
+msgstr "Gitarre"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Book"
+msgstr "Buch"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Camera"
+msgstr "Kamera"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Palette"
+msgstr "Palette"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Balloon"
+msgstr "Ballon"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Planet"
+msgstr "Planet"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Comet"
+msgstr "Komet"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rainbow"
+msgstr "Regenbogen"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cloud"
+msgstr "Wolke"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Umbrella"
+msgstr "Regenschirm"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Light bulb"
+msgstr "Glühbirne"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Hourglass"
+msgstr "Sanduhr"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Bell"
+msgstr "Glocke"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Feather"
+msgstr "Feder"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Animals"
+msgstr "Tiere"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Plants and food"
+msgstr "Pflanzen und Essen"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Things"
+msgstr "Dinge"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Sky and weather"
+msgstr "Himmel und Wetter"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Shown before the tag. Every badge is free."
+msgstr "Steht vor dem Kürzel. Jedes Abzeichen ist kostenlos."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0} badges to choose from, all free."
+msgstr "{0} Abzeichen zur Auswahl, alle kostenlos."
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+#: components/app/interface/settings/server/WingsSettings.tsx
+#: components/i18n/errors.tsx
+msgid "This needs 1 Wing. The server has {0} free."
+msgstr "Dafür braucht es 1 Feder. Der Server hat {0} frei."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is the server tag, and how is it different from levels?"
+msgstr "Was ist das Server-Kürzel, und wie unterscheidet es sich von den Stufen?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "The server's owner turns the tag on in the server's settings. It uses one Wing of its own and every badge comes with it, free; the level counts the other Wings."
+msgstr "Der Besitzer des Servers schaltet das Kürzel in den Servereinstellungen ein. Es braucht eine eigene Feder, und jedes Abzeichen ist kostenlos dabei; die Stufe zählt die übrigen Federn."

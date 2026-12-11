@@ -4,14 +4,13 @@ import {
   DEFAULT_PERKS,
   SERVER_TAG_BADGES,
   SERVER_TAG_BASE_BADGES,
-  SERVER_TAG_PACKS,
+  SERVER_TAG_GROUPS,
   cooldownMinutes,
   installServerTagCapture,
   movePerk,
   normaliseServerTag,
   notEnoughWings,
   noteServerTagUser,
-  packOfBadge,
   perkRequired,
   perkWings,
   readPerkState,
@@ -33,29 +32,26 @@ afterEach(() => resetServerTags());
 describe("server tag badges (proposal 0025)", () => {
   it("keeps the team badge ids as the base badges", () => {
     expect([...SERVER_TAG_BASE_BADGES]).toEqual([...TEAM_BADGES]);
-    expect(SERVER_TAG_BADGES).toHaveLength(48);
-    expect(new Set(SERVER_TAG_BADGES).size).toBe(48);
+    expect(SERVER_TAG_BADGES).toHaveLength(84);
+    expect(new Set(SERVER_TAG_BADGES).size).toBe(84);
   });
 
-  it("names the four packs and their six badges each", () => {
-    expect(SERVER_TAG_PACKS.map((pack) => pack.id)).toEqual([
-      "badges_critters",
-      "badges_pets",
-      "badges_plants",
-      "badges_flex",
+  it("groups the other badges for the picker", () => {
+    expect(SERVER_TAG_GROUPS.map((group) => group.id)).toEqual([
+      "animals",
+      "food",
+      "things",
+      "sky",
     ]);
-    for (const pack of SERVER_TAG_PACKS) expect(pack.badges).toHaveLength(6);
-    expect(packOfBadge("bee")).toBe("badges_critters");
-    expect(packOfBadge("laurel")).toBe("badges_flex");
-    expect(packOfBadge("crown")).toBeUndefined();
+    const grouped = SERVER_TAG_GROUPS.flatMap((group) => group.badges);
+    expect(grouped).toHaveLength(60);
+    for (const badge of grouped)
+      expect(TEAM_BADGES as readonly string[]).not.toContain(badge);
   });
 
-  it("allows the base badges and the active packs only", () => {
-    expect(serverTagBadges([])).toEqual([...TEAM_BADGES]);
-    const pets = serverTagBadges(["server_tag", "badges_pets"]);
-    expect(pets).toContain("cat");
-    expect(pets).not.toContain("bee");
-    expect(pets).toHaveLength(30);
+  it("allows every badge: they come free with the tag", () => {
+    expect(serverTagBadges([])).toEqual([...SERVER_TAG_BADGES]);
+    expect(serverTagBadges(["server_tag"])).toContain("fox");
   });
 
   it("draws the shield for a badge it does not know", () => {
@@ -88,26 +84,37 @@ describe("perks (GET /servers/:id/perks)", () => {
   it("reads the chosen and active perks, the catalog and the Wings", () => {
     const state = readPerkState({
       level: 1,
-      chosen: ["server_tag", "badges_pets"],
+      chosen: ["server_tag"],
       active: ["server_tag"],
+      catalog: [{ id: "server_tag", wings: 1, badges: TEAM_BADGES }],
+      wings: { count: 4, used: 1, free: 3 },
+    });
+    expect(state.chosen).toEqual(["server_tag"]);
+    expect(state.active).toEqual(["server_tag"]);
+    expect(state.wings).toEqual({ count: 4, used: 1, free: 3 });
+    expect(perkWings(state, "server_tag")).toBe(1);
+  });
+
+  it("leaves out the old badge packs an older server still sends", () => {
+    const state = readPerkState({
+      chosen: ["server_tag", "badges_pets"],
+      active: ["server_tag", "badges_pets"],
       catalog: [
-        { id: "server_tag", wings: 2, badges: TEAM_BADGES },
+        { id: "server_tag", wings: 1 },
         { id: "badges_pets", wings: 3, badges: ["cat"] },
       ],
-      wings: { count: 4, used: 2, free: 2 },
     });
-    expect(state.chosen).toEqual(["server_tag", "badges_pets"]);
+    expect(state.chosen).toEqual(["server_tag"]);
     expect(state.active).toEqual(["server_tag"]);
-    expect(state.wings).toEqual({ count: 4, used: 2, free: 2 });
-    expect(perkWings(state, "badges_pets")).toBe(3);
+    expect(state.catalog.map((perk) => perk.id)).toEqual(["server_tag"]);
   });
 
   it("falls back to the default prices from an older server", () => {
     const state = readPerkState({ level: 0 });
     expect(state.chosen).toEqual([]);
     expect(state.catalog).toEqual(DEFAULT_PERKS);
-    expect(perkWings(state, "badges_flex")).toBe(5);
-    expect(perkWings(state, "server_tag")).toBe(2);
+    expect(DEFAULT_PERKS).toEqual([{ id: "server_tag", wings: 1 }]);
+    expect(perkWings(state, "server_tag")).toBe(1);
   });
 
   it("moves a perk one place up or down", () => {
@@ -152,9 +159,9 @@ describe("the routes", () => {
     const api = serverTagApi({ api: { raw } } as never);
     await api.setTag("S1", { tag: "ZRZ", badge: "bee", colour: "#e0195f" });
     await api.removeTag("S1");
-    await api.perkOn("S1", "badges_pets");
+    await api.perkOn("S1", "server_tag");
     await api.perkOff("S1", "server_tag");
-    await api.reorder("S1", ["badges_pets", "server_tag"]);
+    await api.reorder("S1", ["server_tag"]);
     await api.profile("S1");
     await api.wearable();
     await api.wear("S1");
@@ -166,9 +173,9 @@ describe("the routes", () => {
         { tag: { tag: "ZRZ", badge: "bee", colour: "#e0195f" } },
       ],
       ["patch", "/servers/S1", { remove: ["Tag"] }],
-      ["put", "/servers/S1/perks/badges_pets", undefined],
+      ["put", "/servers/S1/perks/server_tag", undefined],
       ["delete", "/servers/S1/perks/server_tag", undefined],
-      ["put", "/servers/S1/perks", { order: ["badges_pets", "server_tag"] }],
+      ["put", "/servers/S1/perks", { order: ["server_tag"] }],
       ["get", "/servers/S1/profile", undefined],
       ["get", "/users/@me/server_tags", undefined],
       ["patch", "/users/@me", { server_tag: "S1" }],

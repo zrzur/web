@@ -87,10 +87,8 @@ const answer = (chosen: string[], active: string[], used: number) => ({
   chosen,
   active,
   catalog: [
-    { id: "server_tag", wings: 2 },
-    { id: "badges_critters", wings: 2 },
-    { id: "badges_pets", wings: 3 },
-    { id: "badges_plants", wings: 3 },
+    { id: "server_tag", wings: 1 },
+    // an old badge pack from an older server: left out
     { id: "badges_flex", wings: 5 },
   ],
   wings: { count: 7, used, free: 7 - used },
@@ -123,85 +121,66 @@ beforeEach(() => {
   nextLevel.mockClear();
   routes = {
     "get /servers/S1/perks": () =>
-      answer(["server_tag", "badges_flex"], ["server_tag"], 2),
+      answer(["server_tag", "badges_flex"], ["server_tag", "badges_flex"], 1),
   };
 });
 afterEach(() => dispose?.());
 
 describe("Wings: Perks", () => {
-  it("lists each perk with its Wings and whether it is active", async () => {
+  it("lists the tag with its Wings and whether it is active", async () => {
     await show();
     const rows = [
       ...byTest("wings-perks")!.querySelectorAll("[data-testid^='perk-']"),
     ].filter((row) => !row.getAttribute("data-testid")!.includes("toggle"));
-    // the chosen ones first, in their order
+    // the badges are free now: the old packs are not listed
     expect(rows.map((row) => row.getAttribute("data-testid"))).toEqual([
       "perk-server_tag",
-      "perk-badges_flex",
-      "perk-badges_critters",
-      "perk-badges_pets",
-      "perk-badges_plants",
     ]);
-    expect(byTest("perk-server_tag")!.textContent).toContain("2 Wings");
+    expect(byTest("perk-server_tag")!.textContent).toContain("1 Wing");
     expect(byTest("perk-server_tag")!.textContent).toContain("Active");
-    expect(byTest("perk-badges_flex")!.textContent).toContain(
-      "Inactive: not enough Wings",
-    );
-    expect(byTest("perk-badges_pets")!.textContent).toContain("Off");
   });
 
   it("counts the level from the Wings the perks do not use", async () => {
     await show();
-    // 7 placed, 2 used by the server tag
-    expect(nextLevel).toHaveBeenCalledWith(5);
+    // 7 placed, 1 used by the server tag
+    expect(nextLevel).toHaveBeenCalledWith(6);
   });
 
-  it("turns a perk on and off", async () => {
-    routes["put /servers/S1/perks/badges_pets"] = () => ({});
-    routes["delete /servers/S1/perks/badges_flex"] = () => ({});
+  it("turns the tag off and on", async () => {
+    routes["delete /servers/S1/perks/server_tag"] = () => ({});
     await show();
-    byTest("perk-toggle-badges_pets")!.click();
-    await settle();
-    expect(raw).toHaveBeenCalledWith(
-      "put",
-      "/servers/S1/perks/badges_pets",
-      undefined,
-    );
-    byTest("perk-toggle-badges_flex")!.click();
+    byTest("perk-toggle-server_tag")!.click();
     await settle();
     expect(raw).toHaveBeenCalledWith(
       "delete",
-      "/servers/S1/perks/badges_flex",
+      "/servers/S1/perks/server_tag",
+      undefined,
+    );
+
+    routes["get /servers/S1/perks"] = () => answer([], [], 0);
+    routes["put /servers/S1/perks/server_tag"] = () => ({});
+    dispose?.();
+    resetPerks();
+    await show();
+    byTest("perk-toggle-server_tag")!.click();
+    await settle();
+    expect(raw).toHaveBeenCalledWith(
+      "put",
+      "/servers/S1/perks/server_tag",
       undefined,
     );
   });
 
-  it("moves a perk up so it stays when Wings fall", async () => {
-    routes["put /servers/S1/perks"] = () => ({});
-    await show();
-    const flex = byTest("perk-badges_flex")!;
-    flex.querySelector<HTMLButtonElement>('[aria-label="Move up"]')!.click();
-    await settle();
-    expect(raw).toHaveBeenCalledWith("put", "/servers/S1/perks", {
-      order: ["badges_flex", "server_tag"],
-    });
-    // the top one cannot go higher
-    expect(
-      byTest("perk-server_tag")!.querySelector<HTMLButtonElement>(
-        '[aria-label="Move up"]',
-      )!.disabled,
-    ).toBe(true);
-  });
-
   it("says why a perk could not be turned on", async () => {
-    routes["put /servers/S1/perks/badges_pets"] = () => {
-      throw { type: "NotEnoughWings", needed: 3, free: 1 };
+    routes["get /servers/S1/perks"] = () => answer([], [], 0);
+    routes["put /servers/S1/perks/server_tag"] = () => {
+      throw { type: "NotEnoughWings", needed: 1, free: 0 };
     };
     await show();
-    byTest("perk-toggle-badges_pets")!.click();
+    byTest("perk-toggle-server_tag")!.click();
     await settle();
     expect(byTest("perks-error")!.textContent).toBe(
-      "This needs 3 Wings. The server has 1 free.",
+      "This needs 1 Wing. The server has 0 free.",
     );
   });
 });

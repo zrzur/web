@@ -490,7 +490,9 @@ export function useError() {
       }
       if ((err.type as string) === "NotEnoughWings") {
         const wings = notEnoughWings(err) ?? { needed: 0, free: 0 };
-        return t`This needs ${wings.needed} Wings. The server has ${wings.free} free.`;
+        return wings.needed === 1
+          ? t`This needs 1 Wing. The server has ${wings.free} free.`
+          : t`This needs ${wings.needed} Wings. The server has ${wings.free} free.`;
       }
       if ((err.type as string) === "PerkRequired") {
         return t`Turn this on in the server's Wings settings first.`;
