@@ -47266,3 +47266,119 @@ msgstr "Zrzur Plus inclut une Plume gratuite."
 #: components/app/interface/teams/TeamWings.tsx
 msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
 msgstr "{0, plural, one {Les membres offrent des Plumes à l'équipe ; # Plume débloque toutes les fonctions d'équipe ci-dessous. Un serveur d'origine avec des Plumes fait de même.} other {Les membres offrent des Plumes à l'équipe ; # Plumes débloquent toutes les fonctions d'équipe ci-dessous. Un serveur d'origine avec des Plumes fait de même.}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A Wing is a monthly gift to a server or a team. The more Wings a server has, the higher its level, and everyone in it gets that level's perks."
+msgstr "Une Plume est un cadeau mensuel à un serveur ou à une équipe. Plus un serveur a de Plumes, plus son niveau est haut, et tout le monde y profite des avantages de ce niveau."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A bought Wing stays until the end of the month you paid for, then leaves the server. Cancel any time in Settings, Subscriptions."
+msgstr "Une Plume achetée reste jusqu'à la fin du mois payé, puis quitte le serveur. Annulez à tout moment dans Paramètres, Abonnements."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Badge pack: {0}"
+msgstr "Pack de badges : {0}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I give more than one?"
+msgstr "Puis-je en offrir plusieurs ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I take a Wing back?"
+msgstr "Puis-je reprendre une Plume ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Compare levels"
+msgstr "Comparer les niveaux"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts. Each level brings more for everyone in the server."
+msgstr "Chaque Plume compte. Chaque niveau apporte plus à tout le serveur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Everyone in the server gets the perks, not only you."
+msgstr "Tout le serveur profite des avantages, pas seulement vous."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Get Plus with a free Wing"
+msgstr "Obtenir Plus avec une Plume offerte"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give this server Wings, unlock perks for everyone"
+msgstr "Offrez des Plumes à ce serveur, des avantages pour tous"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "How do I give one?"
+msgstr "Comment en offrir une ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Levels"
+msgstr "Niveaux"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Members wear the server's tag after their name, everywhere on Zrzur."
+msgstr "Les membres portent le tag du serveur après leur nom, partout sur Zrzur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "More badges to choose for the server tag."
+msgstr "Plus de badges à choisir pour le tag du serveur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
+msgstr "Appuyez sur « Offrir une Plume » sur cette page. Une Plume offerte par Zrzur Plus arrive ici aussitôt ; sinon, vous en achetez une pour ce serveur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Questions about Wings"
+msgstr "Questions sur les Plumes"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks"
+msgstr "Avantages du serveur"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
+msgstr "Les avantages du serveur, comme le tag et ses packs de badges, sont activés un par un par le propriétaire. Chacun utilise ses propres Plumes ; le niveau compte celles qu'ils n'utilisent pas."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Take a Wing back and give it elsewhere any time."
+msgstr "Reprenez une Plume et offrez-la ailleurs à tout moment."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
+msgstr "Activés un par un dans les paramètres du serveur, sous Plumes. Chacun utilise ses propres Plumes ; aucun niveau requis."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What are server perks, and how are they different from levels?"
+msgstr "Que sont les avantages du serveur, et en quoi diffèrent-ils des niveaux ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What happens when I cancel?"
+msgstr "Que se passe-t-il si j'annule ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is a Wing?"
+msgstr "Qu'est-ce qu'une Plume ?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Why give Wings"
+msgstr "Pourquoi offrir des Plumes"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Wings"
+msgstr "Sans Plumes"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Every Wing you give counts towards the level."
+msgstr "Oui. Chaque Plume offerte compte pour le niveau."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Take it back on this page, then give it to another server or a team."
+msgstr "Oui. Reprenez-la sur cette page, puis offrez-la à un autre serveur ou à une équipe."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Your name shows on this page among those who gave."
+msgstr "Votre nom apparaît sur cette page parmi ceux qui ont offert."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0, plural, one {# on server perks} other {# on server perks}}"
+msgstr "{0, plural, one {# pour les avantages du serveur} other {# pour les avantages du serveur}}"

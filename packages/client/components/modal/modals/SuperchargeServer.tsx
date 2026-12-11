@@ -7,12 +7,18 @@ import {
   onMount,
 } from "solid-js";
 
+import { Portal } from "solid-js/web";
+
 import { Plural, Trans, useLingui } from "@lingui/solid/macro";
-import { isolate } from "@revolt/common/lib/isolate";
+import { css } from "styled-system/css";
 import { styled } from "styled-system/jsx";
+
+import { useServerTagLabels } from "@revolt/app/interface/settings/server/serverTagLabels";
+import { backCloses } from "@revolt/common/lib/backCloses";
 
 import { useClient } from "@revolt/client";
 import {
+  BASE_VOICE_BITRATE,
   ServerSuperchargeInfo,
   billingApi,
   billingAvailable,
@@ -27,7 +33,16 @@ import {
   refreshBilling,
   storeOverview,
 } from "@revolt/client/billing";
-import { Avatar, Dialog, DialogProps } from "@revolt/ui";
+import {
+  type PerkPrice,
+  DEFAULT_PERKS,
+  SERVER_TAG_PACKS,
+  serverTagApi,
+  serverTagOfServer,
+} from "@revolt/client/serverTags";
+import { Avatar, DialogProps } from "@revolt/ui";
+import { ServerTag } from "@revolt/ui/components/features/profiles/ServerTag";
+import { ServerTagBadge } from "@revolt/ui/components/features/profiles/ServerTagBadge";
 import { DrawnFeather } from "@revolt/ui/icons/DrawnFeather";
 import { FeatherIcon } from "@revolt/ui/icons/FeatherIcon";
 import { Icon } from "@revolt/ui/icons/Icon";
@@ -104,16 +119,19 @@ export function SuperchargeServerModal(
   const count = () => props.server.supercharge?.count ?? data()?.count ?? 0;
   const level = () => props.server.supercharge?.level ?? data()?.level ?? 0;
   const top = () => levels().at(-1)?.supercharges ?? 1;
-  const next = () => nextLevel(count());
+  // the level counts the Wings the server's perks do not use
+  const perksUsed = () => perkInfo()?.wings.used ?? 0;
+  const levelCount = () => Math.max(0, count() - perksUsed());
+  const next = () => nextLevel(levelCount());
   // how far to the next level, for the ring round the server's icon
   const ring = () => {
     const goal = next()?.supercharges;
     if (!goal) return 100;
     const from =
       levels()
-        .filter((entry) => entry.supercharges <= count())
+        .filter((entry) => entry.supercharges <= levelCount())
         .at(-1)?.supercharges ?? 0;
-    return Math.round(((count() - from) / Math.max(1, goal - from)) * 100);
+    return Math.round(((levelCount() - from) / Math.max(1, goal - from)) * 100);
   };
 
   const mine = () => billingOverview()?.supercharges ?? [];
@@ -199,375 +217,846 @@ export function SuperchargeServerModal(
   const stream = (resolution: number[], fps: number) =>
     `${resolution[1]}p${fps}`;
 
+  // phones: Back closes the page
+  backCloses(
+    () => !!props.show,
+    () => props.onClose(),
+  );
+
+  // buying needs the payment box: the buttons up top and at the bottom
+  // bring it into view and onto the first control
+  let scrollerRef: HTMLDivElement | undefined;
+  let checkoutRef: HTMLDivElement | undefined;
+  const toCheckout = () => {
+    checkoutRef?.scrollIntoView({ behavior: "smooth", block: "center" });
+    checkoutRef
+      ?.querySelector<HTMLElement>("input, button:not(:disabled)")
+      ?.focus({ preventScroll: true });
+  };
+
+  // the server perks (proposal 0025): the catalogue, and which are on
+  const tagLabels = useServerTagLabels();
+  const [perkInfo] = createResource(
+    () => props.server.id,
+    (id) =>
+      serverTagApi(client())
+        .perks(id)
+        .then((answer) => answer.state)
+        .catch(() => undefined),
+  );
+  const perkCatalog = (): PerkPrice[] =>
+    perkInfo()?.catalog.length ? perkInfo()!.catalog : DEFAULT_PERKS;
+  const perkActive = () => perkInfo()?.active ?? [];
+  // the server's own tag when it has one, else a sample
+  const tagPreview = () =>
+    serverTagOfServer(props.server) ?? {
+      tag: "ZRZ",
+      badge: "shield",
+      colour: "#e0195f",
+    };
+
+  // the comparison table: what each level gives, a dash where it doesn't
+  const yes = () => <Icon name="check" size={18} />;
+  const no = () => <span aria-label={t`No`}>–</span>;
+  const kbps = (bitrate: number) => `${Math.round(bitrate / 1000)} kbps`;
+  type LevelEntry = ReturnType<typeof levels>[number];
+  const compareRows = () => [
+    {
+      label: t`Emoji`,
+      free: String(plans()?.free_server_emoji ?? 50),
+      level: (entry: LevelEntry) => String(entry.server_emoji),
+    },
+    {
+      label: t`Sounds`,
+      free: String(freeSounds()),
+      level: (entry: LevelEntry) => String(sounds(entry)),
+    },
+    {
+      label: t`Uploads`,
+      free: plans()?.free
+        ? formatMegabytes(plans()!.free.attachments, locale())
+        : "–",
+      level: (entry: LevelEntry) =>
+        formatMegabytes(entry.attachments, locale()),
+    },
+    {
+      label: t`Screen share`,
+      free: plans()?.free
+        ? stream(plans()!.free.video_resolution, plans()!.free.video_framerate)
+        : "–",
+      level: (entry: LevelEntry) =>
+        stream(entry.video_resolution, entry.video_framerate),
+    },
+    {
+      label: t`Voice quality`,
+      free: kbps(BASE_VOICE_BITRATE),
+      level: (entry: LevelEntry) => kbps(entry.voice_bitrate),
+    },
+    {
+      label: t`Custom invite link`,
+      free: no(),
+      level: (entry: LevelEntry) => (entry.vanity_invite ? yes() : no()),
+    },
+  ];
+
   return (
-    <Dialog
-      tone="premium"
-      iconName="feather"
-      show={props.show}
-      onClose={props.onClose}
-      width={660}
-      bare
-    >
-      <Hero data-level={level()}>
-        <Glow aria-hidden="true" />
-        <FeatherField tone="gold" drift />
-        <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
-          <Icon name="x" size={18} />
-        </Close>
-
-        <IconFrame data-level={level()} style={{ "--ring": `${ring()}%` }}>
-          <Avatar
-            size={60}
-            src={props.server.iconURL}
-            fallback={props.server.name}
-            shape="rounded-square"
-          />
-          <Show when={level()}>
-            <LevelSeal aria-hidden="true">
-              <FeatherIcon size={14} tone="plain" />
-              {level()}
-            </LevelSeal>
-          </Show>
-        </IconFrame>
-
-        <HeroTitle>
-          <Trans>Wings for {isolate(props.server.name)}</Trans>
-        </HeroTitle>
-        <Show when={level()}>
-          <HeroSub>
-            <Trans>Level {level()} unlocked for everyone here</Trans>
-          </HeroSub>
-        </Show>
-
-        <Track>
-          <TrackFill
-            style={{ width: `${Math.min(100, (count() / top()) * 100)}%` }}
-          >
-            <i ref={sheen} aria-hidden="true" />
-          </TrackFill>
-          <For each={levels()}>
-            {(entry) => (
-              <Marker
-                data-reached={count() >= entry.supercharges}
-                style={{
-                  "inset-inline-start": `${(entry.supercharges / top()) * 100}%`,
-                }}
-              >
-                <i data-count={entry.level}>
-                  <For each={Array.from({ length: entry.level })}>
-                    {() => <DrawnFeather tone="gold" size={38} />}
-                  </For>
-                </i>
-                <span>
-                  <Trans>Level {entry.level}</Trans>
-                </span>
-              </Marker>
-            )}
-          </For>
-        </Track>
-
-        <Tally>
-          <strong>
-            {(() => {
-              const feathers = count();
-              return (
-                <Plural value={feathers} one="# Feather" other="# Feathers" />
-              );
-            })()}
-          </strong>
-          <Show
-            when={next()}
-            fallback={
-              <em>
-                <Trans>Highest level!</Trans>
-              </em>
-            }
-          >
-            <span>
-              <Trans>
-                {next()!.supercharges - count()} more for Level {next()!.level}
-              </Trans>
-            </span>
-          </Show>
-        </Tally>
-        <WaveEdge fill="var(--z-bg-raised)" />
-      </Hero>
-
-      <Content>
-        <Show when={error()}>
-          <ErrorLine role="alert">
-            <Icon name="warning-circle" size={16} />
-            {error()}
-          </ErrorLine>
-        </Show>
-        <Show when={loadFailed()}>
-          <ErrorLine role="alert">
-            <Icon name="warning-circle" size={16} />
-            <span>
-              <Trans>Wings for this server couldn't be loaded.</Trans>
-            </span>
-            <TextButton type="button" disabled={info.loading} onClick={retry}>
-              <Trans>Try again</Trans>
-            </TextButton>
-          </ErrorLine>
-        </Show>
-
-        <Show
-          when={unplaced().length || billingAvailable()}
-          fallback={
-            // the store is closed: no dead button, no price, one calm line
-            <Note data-testid="server-wings-soon">
-              <Trans>Feathers come with Zrzur Plus, which opens soon.</Trans>
-            </Note>
-          }
+    <Portal mount={document.getElementById("floating")!}>
+      <Show when={props.show}>
+        <div
+          class={layer}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t`Wings for ${props.server.name}`}
+          data-testid="server-wings-page"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") props.onClose();
+          }}
         >
-          {/* a free Wing needs no payment */}
-          <Show when={!unplaced().length && checkoutAvailable()}>
-            <PaymentMethodPicker choice={pay} disabled={pending()} />
-          </Show>
-          <GiveWrap>
-            <Show when={flight()} keyed>
-              {(_count) => <FeatherFlight />}
-            </Show>
-            <GiveButton
-              type="button"
-              disabled={giveBlocked({
-                pending: pending(),
-                unplaced: unplaced().length,
-                checkoutOpen: checkoutAvailable(),
-                consent: pay.consent(),
-                plansLoaded: !!billingPlans(),
-              })}
-              onClick={() => void give()}
-            >
-              <FeatherIcon size={18} tone="plain" />
-              <Show
-                when={unplaced().length}
-                fallback={
-                  <>
-                    <span>
-                      <Trans>Give a Wing</Trans>
-                    </span>
-                    <Divider aria-hidden="true" />
-                    <small>{t`${price()}/month`}</small>
-                  </>
-                }
+          <Close type="button" aria-label={t`Close`} onClick={props.onClose}>
+            <Icon name="x" size={20} />
+          </Close>
+          <div class={scroller} ref={scrollerRef}>
+            <Hero data-level={level()}>
+              <Glow aria-hidden="true" />
+              <FeatherField tone="gold" drift />
+
+              <IconFrame
+                data-level={level()}
+                style={{ "--ring": `${ring()}%` }}
               >
-                <span>
-                  <Show
-                    when={freeWing()}
-                    fallback={<Trans>Give your Wing</Trans>}
-                  >
-                    <Trans>Give your free Wing</Trans>
-                  </Show>
-                </span>
+                <Avatar
+                  size={60}
+                  src={props.server.iconURL}
+                  fallback={props.server.name}
+                  shape="rounded-square"
+                />
+                <Show when={level()}>
+                  <LevelSeal aria-hidden="true">
+                    <FeatherIcon size={14} tone="plain" />
+                    {level()}
+                  </LevelSeal>
+                </Show>
+              </IconFrame>
+
+              <HeroName>
+                <bdi>{props.server.name}</bdi>
+              </HeroName>
+              <h1 class={headline}>
+                <Trans>Give this server Wings, unlock perks for everyone</Trans>
+              </h1>
+              <Show when={level()}>
+                <HeroSub>
+                  <Trans>Level {level()} unlocked for everyone here</Trans>
+                </HeroSub>
               </Show>
-            </GiveButton>
-          </GiveWrap>
-          <Show when={buying() && billingPlans() && !checkoutAvailable()}>
-            <Note data-closed>{t`Purchases aren't open yet.`}</Note>
-          </Show>
-          <Show when={buying() && billingPlans()}>
-            <Note>
-              <Trans>
-                {price()} a month, renews automatically until you cancel. Cancel
-                any time in Settings, Subscriptions.
-              </Trans>
-              <VatNote />
-            </Note>
-          </Show>
-        </Show>
-
-        <Show when={mineHere().length}>
-          <Mine>
-            <DrawnFeather tone="gold" size={20} />
-            <span>
-              <Trans>You gave this server ×{mineHere().length}</Trans>
-            </span>
-            <TextButton
-              type="button"
-              disabled={pending()}
-              onClick={() => void takeBack()}
-            >
-              <Trans>Take one back</Trans>
-            </TextButton>
-          </Mine>
-        </Show>
-
-        <Show when={!plusActive() && billingAvailable()}>
-          <Upsell
-            type="button"
-            onClick={() => {
-              props.onClose();
-              openModal({
-                type: "settings",
-                config: "user",
-                context: { page: "plus" },
-              });
-            }}
-          >
-            <Icon name="sparkle" size={16} />
-            <span>
-              <Trans>Feather comes with a free Wing</Trans>
-            </span>
-            <Icon name="caret-right" size={14} />
-          </Upsell>
-        </Show>
-
-        <FreeLine>
-          <span>
-            <Trans>Without Feathers</Trans>
-          </span>
-          <bdi>
-            {plans()?.free_server_emoji ?? 50} <Trans>Emoji</Trans>
-          </bdi>
-          <bdi>
-            {freeSounds()} <Trans>Sounds</Trans>
-          </bdi>
-          <Show when={plans()?.free}>
-            <bdi>{formatMegabytes(plans()!.free.attachments, locale())}</bdi>
-            <bdi>
-              {stream(
-                plans()!.free.video_resolution,
-                plans()!.free.video_framerate,
-              )}
-            </bdi>
-          </Show>
-        </FreeLine>
-
-        <Levels>
-          <For each={levels()}>
-            {(entry) => {
-              const unlocked = () => level() >= entry.level;
-              const perks = () => [
-                {
-                  icon: "smiley" as const,
-                  value: String(entry.server_emoji),
-                  label: t`Emoji`,
-                },
-                {
-                  icon: "music-note" as const,
-                  value: String(sounds(entry)),
-                  label: t`Sounds`,
-                },
-                {
-                  icon: "upload-simple" as const,
-                  value: formatMegabytes(entry.attachments, locale()),
-                  label: t`Uploads`,
-                },
-                {
-                  icon: "monitor-arrow-up" as const,
-                  value: stream(entry.video_resolution, entry.video_framerate),
-                  label: t`Screen share`,
-                },
-                {
-                  icon: "speaker-high" as const,
-                  value: `${Math.round(entry.voice_bitrate / 1000)} kbps`,
-                  label: t`Voice quality`,
-                },
-                {
-                  icon: "link" as const,
-                  value: entry.vanity_invite ? "zrzur.cc" : "–",
-                  label: t`Invite link`,
-                  off: !entry.vanity_invite,
-                },
-              ];
-              return (
-                <LevelCard data-unlocked={unlocked()}>
-                  <LevelHead>
-                    <LevelFan aria-hidden="true" data-count={entry.level}>
-                      <For each={Array.from({ length: entry.level })}>
-                        {() => <DrawnFeather tone="gold" size={36} />}
-                      </For>
-                    </LevelFan>
-                    <LevelName>
-                      <strong>
+              <Ctas>
+                <GiveButton
+                  type="button"
+                  data-testid="server-wings-cta"
+                  disabled={
+                    pending() || (!unplaced().length && !billingAvailable())
+                  }
+                  onClick={() =>
+                    unplaced().length ? void give() : toCheckout()
+                  }
+                >
+                  <FeatherIcon size={18} tone="plain" />
+                  <span>
+                    <Show
+                      when={unplaced().length}
+                      fallback={<Trans>Give a Wing</Trans>}
+                    >
+                      <Trans>Give your free Wing</Trans>
+                    </Show>
+                  </span>
+                </GiveButton>
+                <Show when={!plusActive() && billingAvailable()}>
+                  <PlusButton
+                    type="button"
+                    data-testid="server-wings-plus"
+                    onClick={() => {
+                      props.onClose();
+                      openModal({
+                        type: "settings",
+                        config: "user",
+                        context: { page: "plus" },
+                      });
+                    }}
+                  >
+                    <Icon name="sparkle" size={16} />
+                    <Trans>Get Plus with a free Wing</Trans>
+                  </PlusButton>
+                </Show>
+              </Ctas>
+              <Track>
+                <TrackFill
+                  style={{
+                    width: `${Math.min(100, (levelCount() / top()) * 100)}%`,
+                  }}
+                >
+                  <i ref={sheen} aria-hidden="true" />
+                </TrackFill>
+                <For each={levels()}>
+                  {(entry) => (
+                    <Marker
+                      data-reached={levelCount() >= entry.supercharges}
+                      style={{
+                        "inset-inline-start": `${(entry.supercharges / top()) * 100}%`,
+                      }}
+                    >
+                      <i data-count={entry.level}>
+                        <For each={Array.from({ length: entry.level })}>
+                          {() => <DrawnFeather tone="gold" size={38} />}
+                        </For>
+                      </i>
+                      <span>
                         <Trans>Level {entry.level}</Trans>
-                      </strong>
+                      </span>
+                    </Marker>
+                  )}
+                </For>
+              </Track>
+
+              <Tally>
+                <strong>
+                  {(() => {
+                    const feathers = count();
+                    return (
+                      <Plural
+                        value={feathers}
+                        one="# Feather"
+                        other="# Feathers"
+                      />
+                    );
+                  })()}
+                </strong>
+                <Show when={perksUsed()}>
+                  <span data-testid="server-wings-on-perks">
+                    <Plural
+                      value={perksUsed()}
+                      one="# on server perks"
+                      other="# on server perks"
+                    />
+                  </span>
+                </Show>
+                <Show
+                  when={next()}
+                  fallback={
+                    <em>
+                      <Trans>Highest level!</Trans>
+                    </em>
+                  }
+                >
+                  <span>
+                    <Trans>
+                      {next()!.supercharges - levelCount()} more for Level{" "}
+                      {next()!.level}
+                    </Trans>
+                  </span>
+                </Show>
+              </Tally>
+              <WaveEdge fill="var(--z-bg-raised)" />
+            </Hero>
+
+            <Content>
+              <Show when={error()}>
+                <ErrorLine role="alert">
+                  <Icon name="warning-circle" size={16} />
+                  {error()}
+                </ErrorLine>
+              </Show>
+              <Show when={loadFailed()}>
+                <ErrorLine role="alert">
+                  <Icon name="warning-circle" size={16} />
+                  <span>
+                    <Trans>Wings for this server couldn't be loaded.</Trans>
+                  </span>
+                  <TextButton
+                    type="button"
+                    disabled={info.loading}
+                    onClick={retry}
+                  >
+                    <Trans>Try again</Trans>
+                  </TextButton>
+                </ErrorLine>
+              </Show>
+
+              <Checkout ref={checkoutRef} data-testid="server-wings-checkout">
+                <Show
+                  when={unplaced().length || billingAvailable()}
+                  fallback={
+                    // the store is closed: no dead button, no price, one calm line
+                    <Note data-testid="server-wings-soon">
+                      <Trans>
+                        Feathers come with Zrzur Plus, which opens soon.
+                      </Trans>
+                    </Note>
+                  }
+                >
+                  {/* a free Wing needs no payment */}
+                  <Show when={!unplaced().length && checkoutAvailable()}>
+                    <PaymentMethodPicker choice={pay} disabled={pending()} />
+                  </Show>
+                  <GiveWrap>
+                    <Show when={flight()} keyed>
+                      {(_count) => <FeatherFlight />}
+                    </Show>
+                    <GiveButton
+                      type="button"
+                      disabled={giveBlocked({
+                        pending: pending(),
+                        unplaced: unplaced().length,
+                        checkoutOpen: checkoutAvailable(),
+                        consent: pay.consent(),
+                        plansLoaded: !!billingPlans(),
+                      })}
+                      onClick={() => void give()}
+                    >
+                      <FeatherIcon size={18} tone="plain" />
                       <Show
-                        when={unlocked()}
+                        when={unplaced().length}
                         fallback={
                           <>
                             <span>
-                              <Trans>
-                                {Math.max(0, entry.supercharges - count())} more
-                                to unlock
-                              </Trans>
+                              <Trans>Give a Wing</Trans>
                             </span>
-                            <MiniBar>
-                              <i
-                                style={{
-                                  width: `${Math.min(100, (count() / entry.supercharges) * 100)}%`,
-                                }}
-                              />
-                            </MiniBar>
+                            <Divider aria-hidden="true" />
+                            <small>{t`${price()}/month`}</small>
                           </>
                         }
                       >
-                        <em>
-                          <Icon name="check" size={12} />
-                          <Trans>Unlocked</Trans>
-                        </em>
+                        <span>
+                          <Show
+                            when={freeWing()}
+                            fallback={<Trans>Give your Wing</Trans>}
+                          >
+                            <Trans>Give your free Wing</Trans>
+                          </Show>
+                        </span>
                       </Show>
-                    </LevelName>
-                  </LevelHead>
-                  {/* the head is cut along the wave, so the card shows
-                      through below it; only the white line is drawn */}
-                  <WaveLine>
-                    <WaveEdge
-                      fill="transparent"
-                      height={12}
-                      line={unlocked() ? 0.95 : 0.22}
-                    />
-                  </WaveLine>
-                  <ul>
-                    <For each={perks()}>
-                      {(perk) => (
-                        <li data-off={!!perk.off}>
-                          <Icon name={perk.icon} size={18} />
-                          <div>
-                            <bdi>{perk.value}</bdi>
-                            <small>{perk.label}</small>
-                          </div>
-                        </li>
-                      )}
-                    </For>
-                  </ul>
-                </LevelCard>
-              );
-            }}
-          </For>
-        </Levels>
+                    </GiveButton>
+                  </GiveWrap>
+                  <Show
+                    when={buying() && billingPlans() && !checkoutAvailable()}
+                  >
+                    <Note data-closed>{t`Purchases aren't open yet.`}</Note>
+                  </Show>
+                  <Show when={buying() && billingPlans()}>
+                    <Note>
+                      <Trans>
+                        {price()} a month, renews automatically until you
+                        cancel. Cancel any time in Settings, Subscriptions.
+                      </Trans>
+                      <VatNote />
+                    </Note>
+                  </Show>
+                </Show>
 
-        <Show when={data()?.superchargers.length}>
-          <People>
-            <PeopleTitle>
-              <Trans>Gave Wings</Trans>
-            </PeopleTitle>
-            <PeopleList>
-              <For each={data()!.superchargers}>
-                {(entry) => {
-                  const user = () => client().users.get(entry.user_id);
-                  return (
-                    <Person>
-                      <Avatar
-                        src={user()?.animatedAvatarURL}
-                        fallback={user()?.displayName ?? "…"}
-                        size={24}
-                      />
-                      <span>{user()?.displayName ?? "…"}</span>
-                      <Show when={entry.count > 1}>
-                        <small>×{entry.count}</small>
-                      </Show>
-                    </Person>
-                  );
-                }}
-              </For>
-            </PeopleList>
-          </People>
-        </Show>
-      </Content>
-    </Dialog>
+                <Show when={mineHere().length}>
+                  <Mine>
+                    <DrawnFeather tone="gold" size={20} />
+                    <span>
+                      <Trans>You gave this server ×{mineHere().length}</Trans>
+                    </span>
+                    <TextButton
+                      type="button"
+                      disabled={pending()}
+                      onClick={() => void takeBack()}
+                    >
+                      <Trans>Take one back</Trans>
+                    </TextButton>
+                  </Mine>
+                </Show>
+              </Checkout>
+
+              <Section>
+                <SectionHead>
+                  <h2>
+                    <Trans>Levels</Trans>
+                  </h2>
+                  <p>
+                    <Trans>
+                      Every Wing counts. Each level brings more for everyone in
+                      the server.
+                    </Trans>
+                  </p>
+                </SectionHead>
+                <FreeLine>
+                  <span>
+                    <Trans>Without Feathers</Trans>
+                  </span>
+                  <bdi>
+                    {plans()?.free_server_emoji ?? 50} <Trans>Emoji</Trans>
+                  </bdi>
+                  <bdi>
+                    {freeSounds()} <Trans>Sounds</Trans>
+                  </bdi>
+                  <Show when={plans()?.free}>
+                    <bdi>
+                      {formatMegabytes(plans()!.free.attachments, locale())}
+                    </bdi>
+                    <bdi>
+                      {stream(
+                        plans()!.free.video_resolution,
+                        plans()!.free.video_framerate,
+                      )}
+                    </bdi>
+                  </Show>
+                </FreeLine>
+
+                <Levels>
+                  <For each={levels()}>
+                    {(entry) => {
+                      const unlocked = () => level() >= entry.level;
+                      const perks = () => [
+                        {
+                          icon: "smiley" as const,
+                          value: String(entry.server_emoji),
+                          label: t`Emoji`,
+                        },
+                        {
+                          icon: "music-note" as const,
+                          value: String(sounds(entry)),
+                          label: t`Sounds`,
+                        },
+                        {
+                          icon: "upload-simple" as const,
+                          value: formatMegabytes(entry.attachments, locale()),
+                          label: t`Uploads`,
+                        },
+                        {
+                          icon: "monitor-arrow-up" as const,
+                          value: stream(
+                            entry.video_resolution,
+                            entry.video_framerate,
+                          ),
+                          label: t`Screen share`,
+                        },
+                        {
+                          icon: "speaker-high" as const,
+                          value: `${Math.round(entry.voice_bitrate / 1000)} kbps`,
+                          label: t`Voice quality`,
+                        },
+                        {
+                          icon: "link" as const,
+                          value: entry.vanity_invite ? "zrzur.cc" : "–",
+                          label: t`Invite link`,
+                          off: !entry.vanity_invite,
+                        },
+                      ];
+                      return (
+                        <LevelCard data-unlocked={unlocked()}>
+                          <LevelHead>
+                            <LevelFan
+                              aria-hidden="true"
+                              data-count={entry.level}
+                            >
+                              <For each={Array.from({ length: entry.level })}>
+                                {() => <DrawnFeather tone="gold" size={36} />}
+                              </For>
+                            </LevelFan>
+                            <LevelName>
+                              <strong>
+                                <Trans>Level {entry.level}</Trans>
+                              </strong>
+                              <Show
+                                when={unlocked()}
+                                fallback={
+                                  <>
+                                    <span>
+                                      <Trans>
+                                        {Math.max(
+                                          0,
+                                          entry.supercharges - levelCount(),
+                                        )}{" "}
+                                        more to unlock
+                                      </Trans>
+                                    </span>
+                                    <MiniBar>
+                                      <i
+                                        style={{
+                                          width: `${Math.min(100, (levelCount() / entry.supercharges) * 100)}%`,
+                                        }}
+                                      />
+                                    </MiniBar>
+                                  </>
+                                }
+                              >
+                                <em>
+                                  <Icon name="check" size={12} />
+                                  <Trans>Unlocked</Trans>
+                                </em>
+                              </Show>
+                            </LevelName>
+                          </LevelHead>
+                          {/* the head is cut along the wave, so the card shows
+                      through below it; only the white line is drawn */}
+                          <WaveLine>
+                            <WaveEdge
+                              fill="transparent"
+                              height={12}
+                              line={unlocked() ? 0.95 : 0.22}
+                            />
+                          </WaveLine>
+                          <ul>
+                            <For each={perks()}>
+                              {(perk) => (
+                                <li data-off={!!perk.off}>
+                                  <Icon name={perk.icon} size={18} />
+                                  <div>
+                                    <bdi>{perk.value}</bdi>
+                                    <small>{perk.label}</small>
+                                  </div>
+                                </li>
+                              )}
+                            </For>
+                          </ul>
+                        </LevelCard>
+                      );
+                    }}
+                  </For>
+                </Levels>
+              </Section>
+
+              <Section data-testid="server-wings-perks">
+                <SectionHead>
+                  <h2>
+                    <Trans>Server perks</Trans>
+                  </h2>
+                  <p>
+                    <Trans>
+                      Turned on one by one in the server's settings, under
+                      Wings. Each uses Wings of its own; no level needed.
+                    </Trans>
+                  </p>
+                </SectionHead>
+                <PerkGrid>
+                  <For each={perkCatalog()}>
+                    {(perk) => (
+                      <PerkCard data-on={perkActive().includes(perk.id)}>
+                        <PerkArt aria-hidden="true">
+                          <Show
+                            when={perk.id === "server_tag"}
+                            fallback={
+                              <For
+                                each={(
+                                  SERVER_TAG_PACKS.find(
+                                    (pack) => pack.id === perk.id,
+                                  )?.badges ?? []
+                                ).slice(0, 4)}
+                              >
+                                {(badge) => (
+                                  <ServerTagBadge name={badge} size={32} />
+                                )}
+                              </For>
+                            }
+                          >
+                            <ServerTag
+                              look={{
+                                tag: tagPreview().tag,
+                                badge: tagPreview().badge,
+                                colour: tagPreview().colour,
+                              }}
+                              inert
+                            />
+                          </Show>
+                        </PerkArt>
+                        <strong>
+                          <Show
+                            when={perk.id === "server_tag"}
+                            fallback={
+                              <Trans>
+                                Badge pack: {tagLabels.perk(perk.id)}
+                              </Trans>
+                            }
+                          >
+                            {tagLabels.perk(perk.id)}
+                          </Show>
+                        </strong>
+                        <p>
+                          <Show
+                            when={perk.id === "server_tag"}
+                            fallback={
+                              <Trans>
+                                More badges to choose for the server tag.
+                              </Trans>
+                            }
+                          >
+                            <Trans>
+                              Members wear the server's tag after their name,
+                              everywhere on Zrzur.
+                            </Trans>
+                          </Show>
+                        </p>
+                        <WingsChip>
+                          <FeatherIcon size={14} tone="plain" />
+                          <Show
+                            when={perkActive().includes(perk.id)}
+                            fallback={
+                              <Plural
+                                value={perk.wings}
+                                one="# Wing"
+                                other="# Wings"
+                              />
+                            }
+                          >
+                            <Trans>On</Trans>
+                          </Show>
+                        </WingsChip>
+                      </PerkCard>
+                    )}
+                  </For>
+                </PerkGrid>
+              </Section>
+
+              <Section data-testid="server-wings-compare">
+                <SectionHead>
+                  <h2>
+                    <Trans>Compare levels</Trans>
+                  </h2>
+                </SectionHead>
+                <TableWrap>
+                  <Compare>
+                    <thead>
+                      <tr>
+                        <th scope="col">
+                          <Trans>Perks</Trans>
+                        </th>
+                        <th scope="col">
+                          <strong>
+                            <Trans>Without Wings</Trans>
+                          </strong>
+                        </th>
+                        <For each={levels()}>
+                          {(entry) => (
+                            <th
+                              scope="col"
+                              data-next={next()?.level === entry.level}
+                              data-here={level() === entry.level}
+                            >
+                              <Show when={next()?.level === entry.level}>
+                                <Flag>
+                                  <Trans>Next</Trans>
+                                </Flag>
+                              </Show>
+                              <strong>
+                                <Trans>Level {entry.level}</Trans>
+                              </strong>
+                              <small>
+                                <Plural
+                                  value={entry.supercharges}
+                                  one="# Wing"
+                                  other="# Wings"
+                                />
+                              </small>
+                            </th>
+                          )}
+                        </For>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <For each={compareRows()}>
+                        {(row) => (
+                          <tr>
+                            <th scope="row">{row.label}</th>
+                            <td>{row.free}</td>
+                            <For each={levels()}>
+                              {(entry) => (
+                                <td data-next={next()?.level === entry.level}>
+                                  {row.level(entry)}
+                                </td>
+                              )}
+                            </For>
+                          </tr>
+                        )}
+                      </For>
+                    </tbody>
+                  </Compare>
+                </TableWrap>
+              </Section>
+
+              <Section>
+                <SectionHead>
+                  <h2>
+                    <Trans>Why give Wings</Trans>
+                  </h2>
+                </SectionHead>
+                <Reasons>
+                  <li>
+                    <Icon name="users-three" size={26} />
+                    <span>
+                      <Trans>
+                        Everyone in the server gets the perks, not only you.
+                      </Trans>
+                    </span>
+                  </li>
+                  <li>
+                    <FeatherIcon size={26} tone="plain" />
+                    <span>
+                      <Trans>
+                        Your name shows on this page among those who gave.
+                      </Trans>
+                    </span>
+                  </li>
+                  <li>
+                    <Icon name="arrow-counter-clockwise" size={26} />
+                    <span>
+                      <Trans>
+                        Take a Wing back and give it elsewhere any time.
+                      </Trans>
+                    </span>
+                  </li>
+                  <li>
+                    <Icon name="sparkle" size={26} />
+                    <span>
+                      <Trans>Zrzur Plus comes with a free Wing.</Trans>
+                    </span>
+                  </li>
+                </Reasons>
+              </Section>
+
+              <Show when={data()?.superchargers.length}>
+                <People>
+                  <PeopleTitle>
+                    <Trans>Gave Wings</Trans>
+                  </PeopleTitle>
+                  <PeopleList>
+                    <For each={data()!.superchargers}>
+                      {(entry) => {
+                        const user = () => client().users.get(entry.user_id);
+                        return (
+                          <Person>
+                            <Avatar
+                              src={user()?.animatedAvatarURL}
+                              fallback={user()?.displayName ?? "…"}
+                              size={24}
+                            />
+                            <span>{user()?.displayName ?? "…"}</span>
+                            <Show when={entry.count > 1}>
+                              <small>×{entry.count}</small>
+                            </Show>
+                          </Person>
+                        );
+                      }}
+                    </For>
+                  </PeopleList>
+                </People>
+              </Show>
+
+              <Section data-testid="server-wings-faq">
+                <SectionHead>
+                  <h2>
+                    <Trans>Questions about Wings</Trans>
+                  </h2>
+                </SectionHead>
+                <Faq>
+                  <details>
+                    <summary>
+                      <Trans>What is a Wing?</Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        A Wing is a monthly gift to a server or a team. The more
+                        Wings a server has, the higher its level, and everyone
+                        in it gets that level's perks.
+                      </Trans>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <Trans>How do I give one?</Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        Press Give a Wing on this page. A free Wing from Zrzur
+                        Plus goes here at once; otherwise you buy one for this
+                        server.
+                      </Trans>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <Trans>Can I give more than one?</Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        Yes. Every Wing you give counts towards the level.
+                      </Trans>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <Trans>Can I take a Wing back?</Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        Yes. Take it back on this page, then give it to another
+                        server or a team.
+                      </Trans>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <Trans>
+                        What are server perks, and how are they different from
+                        levels?
+                      </Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        Server perks, like the server tag and its badge packs,
+                        are turned on one by one by the server's owner. Each
+                        uses Wings of its own; the level counts the Wings the
+                        perks do not use.
+                      </Trans>
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <Trans>What happens when I cancel?</Trans>
+                    </summary>
+                    <p>
+                      <Trans>
+                        A bought Wing stays until the end of the month you paid
+                        for, then leaves the server. Cancel any time in
+                        Settings, Subscriptions.
+                      </Trans>
+                    </p>
+                  </details>
+                </Faq>
+              </Section>
+            </Content>
+
+            <Sticky>
+              <StickyInner>
+                <Avatar
+                  size={28}
+                  src={props.server.iconURL}
+                  fallback={props.server.name}
+                  shape="rounded-square"
+                />
+                <bdi>{props.server.name}</bdi>
+                <GiveButton
+                  type="button"
+                  data-size="sm"
+                  disabled={
+                    pending() || (!unplaced().length && !billingAvailable())
+                  }
+                  onClick={() =>
+                    unplaced().length ? void give() : toCheckout()
+                  }
+                >
+                  <FeatherIcon size={16} tone="plain" />
+                  <span>
+                    <Trans>Give a Wing</Trans>
+                  </span>
+                </GiveButton>
+              </StickyInner>
+            </Sticky>
+          </div>
+        </div>
+      </Show>
+    </Portal>
   );
 }
 
@@ -585,7 +1074,7 @@ const Hero = styled("div", {
     alignItems: "center",
     textAlign: "center",
     gap: "6px",
-    padding: "24px 24px 48px",
+    padding: "72px 24px 64px",
     color: "#fff",
     background: "var(--z-wings-hero)",
   },
@@ -602,21 +1091,25 @@ const Glow = styled("div", {
   },
 });
 
+/** Always in reach, above the page as it scrolls */
 const Close = styled("button", {
   base: {
     position: "absolute",
-    top: "12px",
-    insetInlineEnd: "12px",
-    width: "32px",
-    height: "32px",
+    top: "16px",
+    insetInlineEnd: "16px",
+    zIndex: 3,
+    width: "40px",
+    height: "40px",
     display: "grid",
     placeItems: "center",
     border: "none",
-    borderRadius: "8px",
-    background: "rgb(0 0 0 / 18%)",
+    borderRadius: "12px",
+    background: "rgb(0 0 0 / 28%)",
     color: "#fff",
     cursor: "pointer",
-    "&:hover": { background: "rgb(0 0 0 / 30%)" },
+    backdropFilter: "blur(6px)",
+    "&:hover": { background: "rgb(0 0 0 / 42%)" },
+    _focusVisible: { outline: "2px solid #fff", outlineOffset: "2px" },
   },
 });
 
@@ -659,16 +1152,6 @@ const LevelSeal = styled("span", {
   },
 });
 
-const HeroTitle = styled("h2", {
-  base: {
-    margin: "6px 0 0",
-    fontSize: "22px",
-    fontWeight: 800,
-    lineHeight: "28px",
-    textShadow: "0 2px 12px rgb(0 0 0 / 40%)",
-  },
-});
-
 const HeroSub = styled("p", {
   base: {
     margin: 0,
@@ -682,7 +1165,9 @@ const HeroSub = styled("p", {
 const Track = styled("div", {
   base: {
     position: "relative",
-    alignSelf: "stretch",
+    alignSelf: "center",
+    width: "calc(100% - 96px)",
+    maxWidth: "720px",
     height: "8px",
     margin: "52px 48px 38px",
     borderRadius: "999px",
@@ -775,6 +1260,12 @@ const Tally = styled("div", {
     fontSize: "14px",
     "& strong": { fontSize: "16px", fontWeight: 800 },
     "& span": { color: "rgb(255 255 255 / 75%)" },
+    // a dot between the parts
+    "& > * + *::before": {
+      content: '"·"',
+      marginInlineEnd: "8px",
+      color: "rgb(255 255 255 / 55%)",
+    },
     "& em": {
       fontStyle: "normal",
       fontWeight: 700,
@@ -787,9 +1278,381 @@ const Content = styled("div", {
   base: {
     display: "flex",
     flexDirection: "column",
+    gap: "56px",
+    width: "100%",
+    maxWidth: "1120px",
+    marginInline: "auto",
+    padding: "8px 24px 120px",
+    _phone: { gap: "40px", padding: "8px 16px 110px" },
+  },
+});
+
+// the page over everything, below the title bar (as the settings)
+const layer = css({
+  zIndex: 100,
+  position: "fixed",
+  insetInlineStart: 0,
+  width: "100%",
+  top: "calc(var(--z-titlebar-height, 32px) + var(--z-safe-top))",
+  height: "calc(100dvh - var(--z-titlebar-height, 32px) - var(--z-safe-top))",
+  color: "var(--z-fg-primary)",
+  background: "var(--z-bg-raised)",
+  _phone: { top: 0, height: "100dvh" },
+});
+
+const scroller = css({
+  position: "relative",
+  height: "100%",
+  overflowY: "auto",
+  overscrollBehavior: "contain",
+  scrollPaddingBlockEnd: "100px",
+});
+
+const headline = css({
+  margin: "10px 0 4px",
+  maxWidth: "20ch",
+  fontSize: "clamp(30px, 5vw, 52px)",
+  fontWeight: 900,
+  lineHeight: 1.08,
+  letterSpacing: "-0.02em",
+  textWrap: "balance",
+  textShadow: "0 4px 24px rgb(0 0 0 / 35%)",
+});
+
+const HeroName = styled("div", {
+  base: {
+    fontSize: "16px",
+    fontWeight: 700,
+    color: "rgb(255 255 255 / 92%)",
+  },
+});
+
+const Ctas = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "10px",
+    marginBlock: "14px 26px",
+    "& > button": { paddingInline: "22px" },
+  },
+});
+
+/** The quiet second choice on the hero */
+const PlusButton = styled("button", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    height: "50px",
+    paddingInline: "20px",
+    border: "1px solid rgb(255 255 255 / 30%)",
+    borderRadius: "14px",
+    background: "rgb(0 0 0 / 22%)",
+    color: "#fff",
+    fontSize: "15px",
+    fontWeight: 700,
+    cursor: "pointer",
+    backdropFilter: "blur(6px)",
+    "--z-icon-color": "#fff",
+    "&:hover": { background: "rgb(0 0 0 / 34%)" },
+    _focusVisible: { outline: "2px solid #fff", outlineOffset: "2px" },
+  },
+});
+
+/** How to pay and the terms, as a card under the hero */
+const Checkout = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
     gap: "12px",
-    padding: "16px 20px 20px",
-    background: "var(--z-bg-raised)",
+    width: "100%",
+    maxWidth: "560px",
+    marginInline: "auto",
+    padding: "18px",
+    borderRadius: "18px",
+    background: "var(--z-bg-frame, var(--z-bg-base))",
+    border: "1px solid var(--z-border-soft)",
+    scrollMarginBlock: "120px",
+  },
+});
+
+const Section = styled("section", {
+  base: { display: "flex", flexDirection: "column", gap: "20px" },
+});
+
+const SectionHead = styled("header", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "6px",
+    textAlign: "center",
+    "& h2": {
+      margin: 0,
+      fontSize: "clamp(22px, 3vw, 30px)",
+      fontWeight: 800,
+      textWrap: "balance",
+    },
+    "& p": {
+      margin: 0,
+      maxWidth: "60ch",
+      fontSize: "15px",
+      lineHeight: "22px",
+      color: "var(--z-fg-secondary)",
+    },
+  },
+});
+
+const PerkGrid = styled("div", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: "14px",
+  },
+});
+
+const PerkCard = styled("article", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "8px",
+    padding: "22px 18px 18px",
+    textAlign: "center",
+    borderRadius: "18px",
+    border: "1px solid var(--z-border-soft)",
+    background:
+      "radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--z-wings) 16%, transparent), transparent 70%), var(--z-bg-frame, var(--z-bg-base))",
+    "& strong": { fontSize: "16px", fontWeight: 750 },
+    "& p": {
+      margin: 0,
+      flex: 1,
+      fontSize: "13px",
+      lineHeight: "19px",
+      color: "var(--z-fg-secondary)",
+    },
+    "&[data-on=true]": {
+      borderColor:
+        "color-mix(in srgb, var(--z-status-success) 50%, transparent)",
+    },
+  },
+});
+
+const PerkArt = styled("div", {
+  base: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "6px",
+    height: "64px",
+    "--team-tag-space": "0px",
+    "& > span, & > button": { transform: "scale(1.5)" },
+  },
+});
+
+const WingsChip = styled("span", {
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    marginBlockStart: "6px",
+    padding: "4px 10px",
+    borderRadius: "999px",
+    fontSize: "12px",
+    fontWeight: 700,
+    color: "var(--z-wings-ink, var(--z-fg-primary))",
+    background: "color-mix(in srgb, var(--z-wings) 18%, transparent)",
+    "[data-on=true] &": {
+      color: "var(--z-status-success)",
+      background:
+        "color-mix(in srgb, var(--z-status-success) 16%, transparent)",
+    },
+  },
+});
+
+const TableWrap = styled("div", {
+  base: {
+    overflowX: "auto",
+    borderRadius: "18px",
+    border: "1px solid var(--z-border-soft)",
+    background: "var(--z-bg-frame, var(--z-bg-base))",
+  },
+});
+
+const Compare = styled("table", {
+  base: {
+    width: "100%",
+    minWidth: "560px",
+    borderCollapse: "collapse",
+    fontSize: "14px",
+    fontVariantNumeric: "tabular-nums",
+    "& th, & td": {
+      padding: "14px 16px",
+      textAlign: "center",
+      borderBlockEnd: "1px solid var(--z-border-soft)",
+    },
+    "& tbody tr:last-child th, & tbody tr:last-child td": {
+      borderBlockEnd: "none",
+    },
+    "& thead th": {
+      position: "relative",
+      verticalAlign: "bottom",
+      paddingBlockStart: "26px",
+    },
+    "& thead th:first-child, & tbody th": {
+      textAlign: "start",
+      fontWeight: 600,
+      color: "var(--z-fg-secondary)",
+    },
+    "& thead strong": { display: "block", fontSize: "15px", fontWeight: 800 },
+    "& thead small": {
+      fontSize: "12px",
+      fontWeight: 500,
+      color: "var(--z-fg-muted)",
+    },
+    // "25 MB", "128 kbps" read left to right in Arabic too
+    "& td": { fontWeight: 700, direction: "ltr", unicodeBidi: "isolate" },
+    "& td:nth-child(2)": { fontWeight: 500, color: "var(--z-fg-muted)" },
+    "& td span[aria-label]": { color: "var(--z-fg-muted)", fontWeight: 500 },
+    // the next level stands out, as a column
+    "& [data-next=true]": {
+      background: "color-mix(in srgb, var(--z-wings) 10%, transparent)",
+    },
+    "& [data-here=true] strong": { color: "var(--z-status-success)" },
+  },
+});
+
+const Flag = styled("span", {
+  base: {
+    position: "absolute",
+    top: "6px",
+    insetInline: 0,
+    marginInline: "auto",
+    width: "fit-content",
+    padding: "1px 8px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 800,
+    color: "var(--z-wings-deep)",
+    background: GIVE_GRADIENT,
+  },
+});
+
+const Reasons = styled("ul", {
+  base: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+    gap: "14px",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+    "& li": {
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "12px",
+      padding: "24px 18px",
+      textAlign: "center",
+      borderRadius: "18px",
+      background: "var(--z-bg-frame, var(--z-bg-base))",
+      border: "1px solid var(--z-border-soft)",
+      fontSize: "14px",
+      lineHeight: "20px",
+      color: "var(--z-fg-secondary)",
+      "--z-icon-color": "var(--z-wings)",
+    },
+  },
+});
+
+const Faq = styled("div", {
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "8px",
+    width: "100%",
+    maxWidth: "860px",
+    marginInline: "auto",
+    "& details": {
+      borderRadius: "14px",
+      background: "var(--z-bg-frame, var(--z-bg-base))",
+      border: "1px solid var(--z-border-soft)",
+    },
+    "& summary": {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "12px",
+      padding: "14px 18px",
+      fontSize: "15px",
+      fontWeight: 650,
+      cursor: "pointer",
+      listStyle: "none",
+      borderRadius: "inherit",
+      "&::-webkit-details-marker": { display: "none" },
+      // a chevron drawn in CSS, turning when open
+      "&::after": {
+        content: '""',
+        flexShrink: 0,
+        width: "8px",
+        height: "8px",
+        // physical sides: the arrow points down in both directions
+        borderRight: "2px solid var(--z-fg-muted)",
+        borderBottom: "2px solid var(--z-fg-muted)",
+        transform: "rotate(45deg)",
+        transition: "transform .2s",
+      },
+      _focusVisible: { outline: "2px solid var(--z-focus)" },
+    },
+    "& details[open] summary::after": { transform: "rotate(-135deg)" },
+    "& p": {
+      margin: 0,
+      padding: "0 18px 16px",
+      fontSize: "14px",
+      lineHeight: "22px",
+      color: "var(--z-fg-secondary)",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      "& summary::after": { transition: "none" },
+    },
+  },
+});
+
+/** The server and the button, always at hand at the bottom */
+const Sticky = styled("div", {
+  base: {
+    position: "sticky",
+    bottom: 0,
+    zIndex: 2,
+    display: "flex",
+    justifyContent: "center",
+    padding: "0 12px calc(16px + var(--z-safe-bottom))",
+    pointerEvents: "none",
+  },
+});
+
+const StickyInner = styled("div", {
+  base: {
+    pointerEvents: "all",
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    maxWidth: "100%",
+    padding: "8px 8px 8px 12px",
+    borderRadius: "16px",
+    background: "color-mix(in srgb, var(--z-bg-frame, #111) 82%, transparent)",
+    border: "1px solid var(--z-border-soft)",
+    backdropFilter: "blur(14px)",
+    boxShadow: "0 12px 40px rgb(0 0 0 / 45%)",
+    "& > bdi": {
+      fontWeight: 700,
+      fontSize: "14px",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+      maxWidth: "36vw",
+    },
+    "& > button": { height: "42px", paddingInline: "18px", fontSize: "15px" },
   },
 });
 
@@ -895,35 +1758,13 @@ const TextButton = styled("button", {
   },
 });
 
-const Upsell = styled("button", {
-  base: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "8px",
-    padding: "10px 14px",
-    border: "1px dashed color-mix(in srgb, var(--z-wings) 40%, transparent)",
-    borderRadius: "12px",
-    background: "transparent",
-    color: "var(--z-fg-secondary)",
-    fontSize: "13px",
-    cursor: "pointer",
-    "& svg": { color: WINGS },
-    "&:hover": {
-      background: "color-mix(in srgb, var(--z-wings) 6%, transparent)",
-      color: "var(--z-fg-primary)",
-    },
-    // direction icons turn by themselves in right-to-left (styles.css)
-  },
-});
-
 const Levels = styled("div", {
   base: {
     display: "grid",
     // the three levels side by side; one under the other only on phones
     gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "8px",
-    "@media (max-width: 520px)": { gridTemplateColumns: "minmax(0, 1fr)" },
+    gap: "14px",
+    "@media (max-width: 760px)": { gridTemplateColumns: "minmax(0, 1fr)" },
   },
 });
 

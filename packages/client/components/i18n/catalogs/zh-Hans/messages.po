@@ -47266,3 +47266,119 @@ msgstr "Zrzur Plus 附赠一根免费羽毛。"
 #: components/app/interface/teams/TeamWings.tsx
 msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
 msgstr "{0, plural, other {成员为战队赠送羽毛；# 根羽毛即可开启下方所有战队功能。拥有羽毛的主服务器也有同样效果。}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A Wing is a monthly gift to a server or a team. The more Wings a server has, the higher its level, and everyone in it gets that level's perks."
+msgstr "羽毛是每月赠送给服务器或战队的礼物。服务器的羽毛越多，等级越高，其中每个人都能享受该等级的福利。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A bought Wing stays until the end of the month you paid for, then leaves the server. Cancel any time in Settings, Subscriptions."
+msgstr "购买的羽毛会保留到已付费月份结束，然后离开服务器。可随时在“设置 - 订阅”中取消。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Badge pack: {0}"
+msgstr "徽章包：{0}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I give more than one?"
+msgstr "我可以赠送多根吗？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I take a Wing back?"
+msgstr "我可以收回羽毛吗？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Compare levels"
+msgstr "比较等级"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts. Each level brings more for everyone in the server."
+msgstr "每根羽毛都有分量。每个等级都会为服务器里的每个人带来更多。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Everyone in the server gets the perks, not only you."
+msgstr "服务器里的每个人都能享受福利，不只是你。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Get Plus with a free Wing"
+msgstr "开通 Plus，附赠一根羽毛"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give this server Wings, unlock perks for everyone"
+msgstr "为这个服务器赠送羽毛，为所有人解锁福利"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "How do I give one?"
+msgstr "如何赠送？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Levels"
+msgstr "等级"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Members wear the server's tag after their name, everywhere on Zrzur."
+msgstr "成员会在名字后佩戴服务器标签，在 Zrzur 各处显示。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "More badges to choose for the server tag."
+msgstr "为服务器标签提供更多徽章选择。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
+msgstr "在本页点击“赠送一枚羽毛”。Zrzur Plus 附赠的羽毛会立即送达；否则你将为这个服务器购买一根。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Questions about Wings"
+msgstr "关于羽毛的问题"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks"
+msgstr "服务器福利"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
+msgstr "服务器福利（如服务器标签及其徽章包）由服务器所有者逐个开启。每项福利使用自己的羽毛；等级只计算未被福利占用的羽毛。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Take a Wing back and give it elsewhere any time."
+msgstr "随时收回羽毛，赠送给别处。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
+msgstr "在服务器设置的“羽毛”中逐个开启。每项使用自己的羽毛，无需等级。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What are server perks, and how are they different from levels?"
+msgstr "什么是服务器福利？它和等级有何不同？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What happens when I cancel?"
+msgstr "取消后会怎样？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is a Wing?"
+msgstr "什么是羽毛？"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Why give Wings"
+msgstr "为什么赠送羽毛"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Wings"
+msgstr "无羽毛"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Every Wing you give counts towards the level."
+msgstr "可以。你赠送的每根羽毛都计入等级。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Take it back on this page, then give it to another server or a team."
+msgstr "可以。在本页收回，然后赠送给其他服务器或战队。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Your name shows on this page among those who gave."
+msgstr "你的名字会出现在本页的赠送者列表中。"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0, plural, one {# on server perks} other {# on server perks}}"
+msgstr "{0, plural, other {# 根用于服务器福利}}"

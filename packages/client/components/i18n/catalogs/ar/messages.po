@@ -49108,3 +49108,119 @@ msgstr "يأتي Zrzur Plus مع ريشة مجانية."
 #: components/app/interface/teams/TeamWings.tsx
 msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
 msgstr "{0, plural, zero {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} one {يهدي الأعضاء الفريقَ ريشًا؛ ريشة واحدة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} two {يهدي الأعضاء الفريقَ ريشًا؛ ريشتان تفتحان كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} few {يهدي الأعضاء الفريقَ ريشًا؛ # ريشات تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} many {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.} other {يهدي الأعضاء الفريقَ ريشًا؛ # ريشة تفتح كل ميزات الفريق أدناه. السيرفر الأصلي الذي فيه ريش يفعل الشيء نفسه.}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A Wing is a monthly gift to a server or a team. The more Wings a server has, the higher its level, and everyone in it gets that level's perks."
+msgstr "الريشة هدية شهرية لسيرفر أو فريق. كلما زاد ريش السيرفر ارتفع مستواه، ونال كل من فيه ميزات ذلك المستوى."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A bought Wing stays until the end of the month you paid for, then leaves the server. Cancel any time in Settings, Subscriptions."
+msgstr "تبقى الريشة المشتراة حتى نهاية الشهر الذي دفعت عنه، ثم تغادر السيرفر. يمكنك الإلغاء متى شئت من الإعدادات ← الاشتراكات."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Badge pack: {0}"
+msgstr "حزمة شارات: {0}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I give more than one?"
+msgstr "هل يمكنني إهداء أكثر من ريشة؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I take a Wing back?"
+msgstr "هل يمكنني استرجاع الريشة؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Compare levels"
+msgstr "قارن المستويات"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts. Each level brings more for everyone in the server."
+msgstr "كل ريشة تُحسب. وكل مستوى يجلب المزيد لكل من في السيرفر."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Everyone in the server gets the perks, not only you."
+msgstr "كل من في السيرفر ينال الميزات، لا أنت وحدك."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Get Plus with a free Wing"
+msgstr "احصل على بلس مع ريشة مجانية"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give this server Wings, unlock perks for everyone"
+msgstr "أهدِ هذا السيرفر ريشًا، وافتح الميزات للجميع"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "How do I give one?"
+msgstr "كيف أُهدي ريشة؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Levels"
+msgstr "المستويات"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Members wear the server's tag after their name, everywhere on Zrzur."
+msgstr "يضع الأعضاء وسم السيرفر بعد أسمائهم، في كل مكان على زرزور."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "More badges to choose for the server tag."
+msgstr "شارات إضافية تختار منها لوسم السيرفر."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
+msgstr "اضغط «أهدِ ريشة» في هذه الصفحة. الريشة المجانية من Zrzur Plus تصل هنا فورًا، وإلا فإنك تشتري ريشة لهذا السيرفر."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Questions about Wings"
+msgstr "أسئلة عن الريش"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks"
+msgstr "ميزات السيرفر"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
+msgstr "ميزات السيرفر، مثل وسم السيرفر وحزم شاراته، يفعّلها مالك السيرفر واحدة تلو الأخرى. لكل ميزة ريشها الخاص، والمستوى يحسب الريش الذي لا تستخدمه الميزات."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Take a Wing back and give it elsewhere any time."
+msgstr "استرجع الريشة وأهدها لمكان آخر متى شئت."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
+msgstr "تُفعَّل واحدة تلو الأخرى من إعدادات السيرفر، ضمن الريش. لكل ميزة ريشها الخاص، ولا تحتاج إلى مستوى."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What are server perks, and how are they different from levels?"
+msgstr "ما ميزات السيرفر، وكيف تختلف عن المستويات؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What happens when I cancel?"
+msgstr "ماذا يحدث عند الإلغاء؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is a Wing?"
+msgstr "ما الريشة؟"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Why give Wings"
+msgstr "لماذا تُهدي ريشًا"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Wings"
+msgstr "بلا ريش"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Every Wing you give counts towards the level."
+msgstr "نعم. كل ريشة تُهديها تُحسب للمستوى."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Take it back on this page, then give it to another server or a team."
+msgstr "نعم. استرجعها من هذه الصفحة، ثم أهدها لسيرفر آخر أو لفريق."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Your name shows on this page among those who gave."
+msgstr "يظهر اسمك في هذه الصفحة بين من أهدوا."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0, plural, one {# on server perks} other {# on server perks}}"
+msgstr "{0, plural, zero {لا شيء على ميزات السيرفر} one {ريشة على ميزات السيرفر} two {ريشتان على ميزات السيرفر} few {# ريشات على ميزات السيرفر} many {# ريشة على ميزات السيرفر} other {# ريشة على ميزات السيرفر}}"

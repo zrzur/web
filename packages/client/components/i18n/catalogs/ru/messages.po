@@ -47266,3 +47266,119 @@ msgstr "Zrzur Plus даёт одно бесплатное Перо."
 #: components/app/interface/teams/TeamWings.tsx
 msgid "{0, plural, one {Members give the team Wings; # Wing turns on all the team features below. A home server with Wings does the same.} other {Members give the team Wings; # Wings turn on all the team features below. A home server with Wings does the same.}}"
 msgstr "{0, plural, one {Участники дарят команде Перья; # Перо открывает все функции команды ниже. Домашний сервер с Перьями делает то же самое.} few {Участники дарят команде Перья; # Пера открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.} many {Участники дарят команде Перья; # Перьев открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.} other {Участники дарят команде Перья; # Пера открывают все функции команды ниже. Домашний сервер с Перьями делает то же самое.}}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A Wing is a monthly gift to a server or a team. The more Wings a server has, the higher its level, and everyone in it gets that level's perks."
+msgstr "Перо — ежемесячный подарок серверу или команде. Чем больше у сервера Перьев, тем выше его уровень, и все участники получают преимущества этого уровня."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "A bought Wing stays until the end of the month you paid for, then leaves the server. Cancel any time in Settings, Subscriptions."
+msgstr "Купленное Перо остаётся до конца оплаченного месяца, затем покидает сервер. Отменить можно в любой момент в Настройках, Подписки."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Badge pack: {0}"
+msgstr "Набор значков: {0}"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I give more than one?"
+msgstr "Можно подарить больше одного?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Can I take a Wing back?"
+msgstr "Можно забрать Перо обратно?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Compare levels"
+msgstr "Сравнить уровни"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Every Wing counts. Each level brings more for everyone in the server."
+msgstr "Каждое Перо на счету. Каждый уровень даёт больше всем на сервере."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Everyone in the server gets the perks, not only you."
+msgstr "Преимущества получают все на сервере, а не только вы."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Get Plus with a free Wing"
+msgstr "Получить Plus с бесплатным Пером"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Give this server Wings, unlock perks for everyone"
+msgstr "Подарите серверу Перья — откройте преимущества для всех"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "How do I give one?"
+msgstr "Как подарить Перо?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Levels"
+msgstr "Уровни"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Members wear the server's tag after their name, everywhere on Zrzur."
+msgstr "Участники носят тег сервера после своего имени — везде в Zrzur."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "More badges to choose for the server tag."
+msgstr "Больше значков на выбор для тега сервера."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
+msgstr "Нажмите «Подарить Перо» на этой странице. Бесплатное Перо из Zrzur Plus сразу попадёт сюда; иначе вы купите Перо для этого сервера."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Questions about Wings"
+msgstr "Вопросы о Перьях"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks"
+msgstr "Преимущества сервера"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Server perks, like the server tag and its badge packs, are turned on one by one by the server's owner. Each uses Wings of its own; the level counts the Wings the perks do not use."
+msgstr "Преимущества сервера, например тег и наборы значков, владелец включает по одному. Каждое использует свои Перья; уровень считает Перья, которые они не используют."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Take a Wing back and give it elsewhere any time."
+msgstr "Заберите Перо и подарите его в другое место в любой момент."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Turned on one by one in the server's settings, under Wings. Each uses Wings of its own; no level needed."
+msgstr "Включаются по одному в настройках сервера, в разделе Перья. Каждое использует свои Перья; уровень не нужен."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What are server perks, and how are they different from levels?"
+msgstr "Что такое преимущества сервера и чем они отличаются от уровней?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What happens when I cancel?"
+msgstr "Что будет, если отменить?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "What is a Wing?"
+msgstr "Что такое Перо?"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Why give Wings"
+msgstr "Зачем дарить Перья"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Without Wings"
+msgstr "Без Перьев"
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Every Wing you give counts towards the level."
+msgstr "Да. Каждое подаренное Перо засчитывается в уровень."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Yes. Take it back on this page, then give it to another server or a team."
+msgstr "Да. Заберите его на этой странице и подарите другому серверу или команде."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "Your name shows on this page among those who gave."
+msgstr "Ваше имя появится на этой странице среди тех, кто подарил."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0, plural, one {# on server perks} other {# on server perks}}"
+msgstr "{0, plural, one {# на преимущества сервера} few {# на преимущества сервера} many {# на преимущества сервера} other {# на преимущества сервера}}"
