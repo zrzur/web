@@ -48599,3 +48599,7 @@ msgstr "Entscheidung aufgehoben"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "Einspruch eingegangen"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count}-mal"

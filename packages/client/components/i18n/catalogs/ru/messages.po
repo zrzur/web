@@ -46918,3 +46918,7 @@ msgstr "Решение отменено"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "Апелляция получена"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} раз"

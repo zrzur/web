@@ -48760,3 +48760,7 @@ msgstr "أُلغي القرار"
 #: src/interface/admin/labels.ts
 msgid "Appeal received"
 msgstr "وصل الاعتراض"
+
+#: src/interface/admin/reportsView.tsx
+msgid "{count} times"
+msgstr "{count} مرات"
