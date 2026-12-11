@@ -634,10 +634,10 @@ export function TabStrip() {
                       <Icon name="split-view" size={13} />
                     </Mark>
                   </Show>
+                  {/* pinned: no pin mark, the place's own icon only (owner,
+                      2026-12-11); screen readers still hear it */}
                   <Show when={tab().pinned}>
-                    <Mark data-pin role="img" aria-label={t`Pinned tab`}>
-                      <Icon name="push-pin" size={13} />
-                    </Mark>
+                    <span class={srOnly}>{t`Pinned tab`}</span>
                   </Show>
                   <Picture>
                     <Show
@@ -815,6 +815,16 @@ const Strip = styled("div", {
   },
 });
 
+/** Read out, not shown */
+const srOnly = css({
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+});
+
 /** Tabs share the width (as Discord's), each at most 240 px */
 const itemClass = css({
   position: "relative",
@@ -912,7 +922,6 @@ const Mark = styled("span", {
     color: "var(--z-fg-muted)",
     "--z-icon-color": "currentColor",
     marginInlineEnd: "-2px",
-    "&[data-pin]": { color: "var(--z-fg-secondary)" },
   },
 });
 
