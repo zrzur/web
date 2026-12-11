@@ -47028,3 +47028,42 @@ msgstr "Este dispositivo ya tiene una llave de acceso para tu cuenta."
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Sign in with a passkey"
 msgstr "Iniciar sesión con una llave de acceso"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Denuncia recibida"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Estado cambiado"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Prioridad cambiada"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Marcado como duplicado"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Retención legal sin copia"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Pruebas consultadas"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Pruebas guardadas"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "Quien denunció añadió información"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Decisión revocada"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Apelación recibida"

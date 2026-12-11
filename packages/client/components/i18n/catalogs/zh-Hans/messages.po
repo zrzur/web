@@ -47028,3 +47028,42 @@ msgstr "此设备已有你账号的通行密钥。"
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Sign in with a passkey"
 msgstr "使用通行密钥登录"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "已收到举报"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "状态已更改"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "优先级已更改"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "已标记为重复"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "法律保全（无副本）"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "已查看证据"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "已保存证据"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "举报人补充了信息"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "决定已撤销"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "已收到申诉"

@@ -31,6 +31,7 @@ import {
   type SafetyAppeal,
   type SafetyCase,
   type SafetyCategory,
+  type SafetyLogEntry,
   type SafetyPriority,
   type SafetyStatus,
   type UserRow,
@@ -209,6 +210,22 @@ function CasePage(props: SectionProps & { caseId: string }) {
   const L = useLabels();
   const actions = useActions(props);
   const resolve = () => can(props, "platform.reports.resolve");
+
+  /** What changed in one history entry, in words for its kind of event */
+  const change = (entry: SafetyLogEntry) => {
+    switch (entry.event) {
+      case "Created":
+      case "Status":
+        return `${L.caseStatus(entry.from)} → ${L.caseStatus(entry.to)}`;
+      case "Priority":
+        return `${L.priority(entry.from)} → ${L.priority(entry.to)}`;
+      case "LegalHold":
+        return entry.to === "true" ? t`On` : t`Off`;
+      default:
+        // an id: who the case went to, the case it repeats
+        return entry.to ?? "";
+    }
+  };
 
   const [details, refresh] = useLoad(
     props,
@@ -591,12 +608,11 @@ function CasePage(props: SectionProps & { caseId: string }) {
                     {(entry) => (
                       <li>
                         <header>
-                          <strong>{entry.event}</strong>
+                          <strong>{L.caseEvent(entry.event)}</strong>
                           <Ago ms={entry.created_at} />
                         </header>
                         <Show when={entry.from || entry.to}>
-                          {L.caseStatus(entry.from)} →{" "}
-                          {L.caseStatus(entry.to)}{" "}
+                          {change(entry)}{" "}
                         </Show>
                         {entry.text}
                       </li>
@@ -747,7 +763,7 @@ function CasePage(props: SectionProps & { caseId: string }) {
                       <ActionButton
                         onClick={() => markDuplicate(d.case, d.related)}
                       >
-                        <Trans>Duplicate</Trans>
+                        <Trans>Mark as a duplicate</Trans>
                       </ActionButton>
                     </Show>
                     <ActionButton

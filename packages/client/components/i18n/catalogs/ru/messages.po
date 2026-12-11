@@ -47028,3 +47028,42 @@ msgstr "На этом устройстве уже есть ключ доступ
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Sign in with a passkey"
 msgstr "Войти с ключом доступа"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Жалоба получена"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Статус изменён"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Приоритет изменён"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Отмечено как дубликат"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Юридическое удержание без копии"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Доказательства просмотрены"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Доказательства сохранены"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "Автор жалобы добавил сведения"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Решение отменено"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Апелляция получена"

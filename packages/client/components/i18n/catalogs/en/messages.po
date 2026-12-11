@@ -48707,3 +48707,42 @@ msgstr "This device already has a passkey for your account."
 #: components/auth/src/flows/FlowLogin.tsx
 msgid "Sign in with a passkey"
 msgstr "Sign in with a passkey"
+#: src/interface/admin/labels.ts
+msgid "Report received"
+msgstr "Report received"
+
+#: src/interface/admin/labels.ts
+msgid "Status changed"
+msgstr "Status changed"
+
+#: src/interface/admin/labels.ts
+msgid "Priority changed"
+msgstr "Priority changed"
+
+#: src/interface/admin/labels.ts
+msgid "Marked as a duplicate"
+msgstr "Marked as a duplicate"
+
+#: src/interface/admin/labels.ts
+msgid "Legal hold without a copy"
+msgstr "Legal hold without a copy"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence viewed"
+msgstr "Evidence viewed"
+
+#: src/interface/admin/labels.ts
+msgid "Evidence saved"
+msgstr "Evidence saved"
+
+#: src/interface/admin/labels.ts
+msgid "Reporter added information"
+msgstr "Reporter added information"
+
+#: src/interface/admin/labels.ts
+msgid "Decision reversed"
+msgstr "Decision reversed"
+
+#: src/interface/admin/labels.ts
+msgid "Appeal received"
+msgstr "Appeal received"

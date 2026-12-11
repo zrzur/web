@@ -44,6 +44,25 @@ export function useLabels() {
     AppealResolved: t`Appeal decided`,
   };
 
+  // what happened on a case, as its history records it
+  const caseEvent: Record<string, string> = {
+    Created: t`Report received`,
+    Status: t`Status changed`,
+    Note: t`Note`,
+    Assign: t`Assigned`,
+    Priority: t`Priority changed`,
+    Duplicate: t`Marked as a duplicate`,
+    LegalHold: t`Legal hold`,
+    LegalHoldWithoutCopy: t`Legal hold without a copy`,
+    EvidenceViewed: t`Evidence viewed`,
+    EvidenceCaptured: t`Evidence saved`,
+    ReporterInfo: t`Reporter added information`,
+    Action: t`Decision`,
+    ActionRevoked: t`Decision reversed`,
+    Appeal: t`Appeal received`,
+    AppealDecision: t`Appeal decided`,
+  };
+
   const priority: Record<string, string> = {
     Low: t`Low`,
     Normal: t`Normal`,
@@ -191,6 +210,7 @@ export function useLabels() {
   return {
     category: pick(category),
     caseStatus: pick(caseStatus),
+    caseEvent: pick(caseEvent),
     priority: pick(priority),
     actionKind: pick(actionKind),
     targetKind: pick(targetKind),
