@@ -3466,8 +3466,8 @@
     },
     {
       "path": "packages/client/components/app/interface/settings/user/voice/CameraBackgroundOptions.tsx",
-      "sha256": "9074457de5ca20f52ede278cb861cf187f05a0a030971f8b7357d6bf2115dcb8",
-      "bytes": 10128,
+      "sha256": "9597fae484b00e445f568ec3fd618454996454c5e520cb7399a3978d0e7cd4bc",
+      "bytes": 10768,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -41266,8 +41266,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/sidebarDrag.ts",
-      "sha256": "ca67829dbd3cb87d5e984fa81cdca99ed57ceb8e36f77bd416fead41aea544ec",
-      "bytes": 30736,
+      "sha256": "1972b8f2fc0a97953efb883687cfbe5c28b33381f3890b873787de33fab566c9",
+      "bytes": 31072,
       "category": "product-source-or-build-manifest"
     },
     {
