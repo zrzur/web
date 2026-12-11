@@ -1,4 +1,5 @@
 import { For, Show, createMemo, createSignal, onCleanup } from "solid-js";
+import { Portal } from "solid-js/web";
 
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/solid/macro";
@@ -124,22 +125,65 @@ export function TabStrip() {
     return {};
   };
 
-  // dragging: the tab moves as the pointer passes the middle of another
+  // dragging: the tab moves as the pointer passes the middle of another;
+  // pulled down into the page, it opens there in split view
   const [dragging, setDragging] = createSignal<string>();
+  /** Where a tab pulled into the page would go (split view), on screen */
+  const [dropArea, setDropArea] = createSignal<DOMRect>();
   let strip!: HTMLDivElement;
-  let start: { id: string; x: number; pointer: number } | undefined;
+  let start:
+    | { id: string; x: number; y: number; pointer: number; front?: string }
+    | undefined;
 
   const onPointerDown = (event: PointerEvent, tab: Tab) => {
     if (event.button !== 0) return;
-    start = { id: tab.id, x: event.clientX, pointer: event.pointerId };
+    const front = tabs.tabs()?.active;
+    start = {
+      id: tab.id,
+      x: event.clientX,
+      y: event.clientY,
+      pointer: event.pointerId,
+      front,
+    };
+    // a tab switches on press, as in a browser: no wait for the release
+    tabs.activate(tab.id);
   };
+
+  /** The half of the page a tab pulled down would take (inline end) */
+  const splitArea = () => {
+    const page = document.querySelector(".app_body");
+    if (!page) return;
+    const r = page.getBoundingClientRect();
+    const half = r.width / 2;
+    return new DOMRect(
+      dir() === "rtl" ? r.left : r.left + half,
+      r.top,
+      half,
+      r.height,
+    );
+  };
+
   const onPointerMove = (event: PointerEvent) => {
     if (!start || event.pointerId !== start.pointer) return;
     if (!dragging()) {
-      if (Math.abs(event.clientX - start.x) < 5) return;
+      if (
+        Math.abs(event.clientX - start.x) < 5 &&
+        Math.abs(event.clientY - start.y) < 5
+      )
+        return;
       setDragging(start.id);
       strip.setPointerCapture(event.pointerId);
     }
+    // below the bar: split view (with two tabs or more)
+    const bar = strip.getBoundingClientRect();
+    if (
+      event.clientY > bar.bottom + 24 &&
+      (tabs.tabs()?.tabs.length ?? 0) > 1
+    ) {
+      if (!dropArea()) setDropArea(splitArea());
+      return;
+    }
+    if (dropArea()) setDropArea(undefined);
     const items = [...strip.querySelectorAll<HTMLElement>("[data-tab-id]")];
     const from = items.findIndex((el) => el.dataset.tabId === start!.id);
     const over = items.findIndex((el) => {
@@ -158,6 +202,13 @@ export function TabStrip() {
   const endDrag = (event: PointerEvent) => {
     if (dragging() && strip.hasPointerCapture(event.pointerId))
       strip.releasePointerCapture(event.pointerId);
+    // let go over the page: the tab opens beside the one that was in front
+    if (dropArea() && start && event.type === "pointerup") {
+      const { id, front } = start;
+      if (front && front !== id) tabs.splitPair(front, id);
+      else tabs.split(id);
+    }
+    setDropArea(undefined);
     // the click that ends a drag does not switch tabs
     if (dragging()) setTimeout(() => setDragging(undefined));
     start = undefined;
@@ -192,6 +243,33 @@ export function TabStrip() {
         </Show>
       </ContextMenuButton>
       <Show when={(tabs.tabs()?.tabs.length ?? 0) > 1}>
+        <Show
+          when={
+            tabs.tabs()?.split &&
+            (tab.id === tabs.tabs()?.active || tab.id === tabs.tabs()?.split)
+          }
+          fallback={
+            <ContextMenuButton
+              icon={<Icon name="split-view" size={18} />}
+              onClick={() => tabs.split(tab.id)}
+            >
+              <Trans>Open in split view</Trans>
+            </ContextMenuButton>
+          }
+        >
+          <ContextMenuButton
+            icon={<Icon name="arrows-left-right" size={18} />}
+            onClick={() => tabs.swap()}
+          >
+            <Trans>Swap sides</Trans>
+          </ContextMenuButton>
+          <ContextMenuButton
+            icon={<Icon name="split-view" size={18} />}
+            onClick={() => tabs.closeSplit()}
+          >
+            <Trans>Close split view</Trans>
+          </ContextMenuButton>
+        </Show>
         <ContextMenuDivider />
         <ContextMenuButton
           icon={<Icon name="x" size={18} />}
@@ -270,8 +348,18 @@ export function TabStrip() {
         <For each={tabs.tabs()?.tabs}>
           {(tab, index) => {
             const front = () => tabs.tabs()?.active === tab.id;
+            // split view: the tab shown beside the front one
+            const side = () => tabs.tabs()?.split === tab.id;
+            const focused = () => {
+              const value = tabs.tabs();
+              if (!value?.split) return front();
+              return value.sideFocus ? side() : front();
+            };
             const label = createMemo(() => placeLabel(tabPath(tab), true));
-            const news = createMemo(() => (front() ? {} : activity(tab)));
+            // a tab on screen shows no news of its own
+            const news = createMemo(() =>
+              front() || side() ? {} : activity(tab),
+            );
             const inCall = () => news().since !== undefined;
             const kind = () => tabPlace(tabPath(tab)).kind;
             const title = () =>
@@ -282,7 +370,9 @@ export function TabStrip() {
               <div
                 class={itemClass}
                 data-tab-id={tab.id}
-                data-front={front()}
+                data-front={front() || side()}
+                data-side={side()}
+                data-focused={!!tabs.tabs()?.split && focused()}
                 data-pinned={tab.pinned}
                 data-call={inCall()}
                 data-dragged={dragging() === tab.id}
@@ -301,8 +391,8 @@ export function TabStrip() {
               >
                 <TabButton
                   role="tab"
-                  aria-selected={front()}
-                  tabIndex={front() ? 0 : -1}
+                  aria-selected={focused()}
+                  tabIndex={focused() ? 0 : -1}
                   title={title()}
                   onPointerDown={(event: PointerEvent) =>
                     onPointerDown(event, tab)
@@ -314,6 +404,15 @@ export function TabStrip() {
                     onKeyDown(event, index())
                   }
                 >
+                  <Show when={side()}>
+                    <Mark
+                      data-split
+                      role="img"
+                      aria-label={t`Shown in split view`}
+                    >
+                      <Icon name="split-view" size={13} />
+                    </Mark>
+                  </Show>
                   <Show when={tab.pinned}>
                     <Mark data-pin role="img" aria-label={t`Pinned tab`}>
                       <Icon name="push-pin" size={13} />
@@ -415,7 +514,49 @@ export function TabStrip() {
         >
           <Icon name="plus" size={16} />
         </button>
+        <button
+          class={`${addClass} ${splitToggleClass}`}
+          data-split-toggle
+          type="button"
+          aria-label={t`Split view`}
+          aria-pressed={!!tabs.tabs()?.split}
+          disabled={
+            !tabs.tabs()?.split &&
+            tabs.full() &&
+            (tabs.tabs()?.tabs.length ?? 0) < 2
+          }
+          onClick={() =>
+            tabs.tabs()?.split ? tabs.closeSplit() : tabs.split()
+          }
+          use:floating={{
+            tooltip: tip(
+              tabs.tabs()?.split ? t`Close split view` : t`Split view`,
+            ),
+          }}
+        >
+          <Icon name="split-view" size={16} />
+        </button>
       </Strip>
+      {/* a tab pulled down into the page: where it will open */}
+      <Show when={dropArea()}>
+        {(area) => (
+          <Portal>
+            <DropHint
+              style={{
+                left: `${area().left}px`,
+                top: `${area().top}px`,
+                width: `${area().width}px`,
+                height: `${area().height}px`,
+              }}
+            >
+              <Icon name="split-view" size={28} />
+              <span>
+                <Trans>Drop to open in split view</Trans>
+              </span>
+            </DropHint>
+          </Portal>
+        )}
+      </Show>
     </Bar>
   );
 }
@@ -520,6 +661,16 @@ const itemClass = css({
     color: "var(--z-fg-primary)",
     boxShadow:
       "inset 0 0 0 1px var(--z-border-subtle, rgb(255 255 255 / 0.06))",
+  },
+  // split view: the side the person works in is underlined
+  "&[data-focused='true']::after": {
+    content: '""',
+    position: "absolute",
+    insetInline: "10px",
+    bottom: "-3px",
+    height: "2px",
+    borderRadius: "2px",
+    background: "var(--z-accent)",
   },
   // in a call in this tab: green, with the call's time
   "&[data-call='true']": {
@@ -644,6 +795,11 @@ const closeClass = css({
   color: "var(--z-fg-muted)",
 });
 
+/** The split view button: gone where two views do not fit (SplitSide) */
+const splitToggleClass = css({
+  "@media (max-width: 999px)": { display: "none" },
+});
+
 const addClass = css({
   ...iconButton,
   width: "26px",
@@ -677,5 +833,27 @@ const TipKeys = styled("span", {
       background: "var(--z-bg-input, rgb(255 255 255 / 0.08))",
       boxShadow: "inset 0 -1px 0 rgb(0 0 0 / 0.35)",
     },
+  },
+});
+
+const DropHint = styled("div", {
+  base: {
+    position: "fixed",
+    zIndex: 100,
+    pointerEvents: "none",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "10px",
+    borderRadius: "12px",
+    border: "2px dashed color-mix(in srgb, var(--z-accent) 70%, transparent)",
+    background: "color-mix(in srgb, var(--z-accent) 12%, transparent)",
+    color: "var(--z-fg-primary)",
+    "--z-icon-color": "var(--z-accent)",
+    fontSize: "14px",
+    fontWeight: 600,
+    animation: "zTabIn 0.14s ease-out",
+    "@media (prefers-reduced-motion: reduce)": { animation: "none" },
   },
 });

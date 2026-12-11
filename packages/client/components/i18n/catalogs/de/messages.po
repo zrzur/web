@@ -50359,3 +50359,27 @@ msgstr "Dieses Spiel ist nicht in der Spieleliste."
 msgid "The game list isn't available right now. Try again later."
 msgstr "Die Spieleliste ist gerade nicht verfügbar. Versuch es später noch einmal."
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "Geteilte Ansicht"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "In geteilter Ansicht öffnen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "Geteilte Ansicht schließen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "Seiten tauschen"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "In geteilter Ansicht"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "Loslassen, um in geteilter Ansicht zu öffnen"
+

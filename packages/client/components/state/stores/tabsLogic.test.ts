@@ -5,19 +5,28 @@ import {
   MAX_HISTORY,
   MAX_TABS,
   TabsState,
+  activateTab,
   activateTabAt,
   activeTab,
   canGo,
   cleanTabs,
   closeOtherTabs,
+  closeSplit,
   closeTab,
   closeTabsToRight,
   createTabs,
   cycleTab,
+  focusSide,
+  focusedTab,
   go,
   moveTab,
   navigated,
+  navigatedSide,
+  openSplit,
   openTab,
+  splitPair,
+  splitTab,
+  swapSplit,
   tabPath,
   togglePin,
 } from "./tabsLogic";
@@ -277,5 +286,87 @@ describe("tabs: places", () => {
     );
     expect(tabbablePath("/settings/account", origin)).toBeUndefined();
     expect(tabbablePath("/invite-dialog/abc", origin)).toBeUndefined();
+  });
+});
+
+describe("tabs: split view", () => {
+  it("shows another tab beside the front one, focus on the side", () => {
+    const state = openSplit(make(3), "c");
+    expect(state.active).toBe("a");
+    expect(state.split).toBe("c");
+    expect(focusedTab(state).id).toBe("c");
+    // the front tab goes beside, its neighbour takes the main view
+    const front = openSplit(make(3), "a");
+    expect([front.active, front.split]).toEqual(["b", "a"]);
+    expect(openSplit(make(1), "a").split).toBeUndefined();
+    // a pair: main and side named (a tab dragged into the page)
+    const pair = splitPair(make(3), "c", "a");
+    expect([pair.active, pair.split]).toEqual(["c", "a"]);
+    expect(splitPair(make(3), "a", "a").split).toBeUndefined();
+  });
+
+  it("without an id takes the next tab, or a new Home tab when alone", () => {
+    expect(openSplit(make(3)).split).toBe("b");
+    const alone = openSplit(make(1), undefined, "n");
+    expect(ids(alone)).toEqual(["a", "n"]);
+    expect(alone.split).toBe("n");
+    expect(tabPath(splitTab(alone)!)).toBe("/app");
+  });
+
+  it("a click on either side moves the focus; another tab fills the focused side", () => {
+    let state = openSplit(make(4), "b");
+    state = activateTab(state, "a");
+    expect(state.sideFocus).toBeUndefined();
+    state = activateTab(state, "c");
+    expect([state.active, state.split]).toEqual(["c", "b"]);
+    state = activateTab(state, "b");
+    expect(state.sideFocus).toBe(true);
+    state = activateTab(state, "d");
+    expect([state.active, state.split]).toEqual(["c", "d"]);
+  });
+
+  it("closing one side leaves the other whole", () => {
+    const state = openSplit(make(3), "b");
+    const sideClosed = closeTab(state, "b");
+    expect([sideClosed.active, sideClosed.split]).toEqual(["a", undefined]);
+    const mainClosed = closeTab(state, "a");
+    expect([mainClosed.active, mainClosed.split]).toEqual(["b", undefined]);
+    expect(closeTab(state, "c").split).toBe("b");
+    expect(closeOtherTabs(state, "a").split).toBeUndefined();
+  });
+
+  it("each side keeps its own history; back acts on the focused side", () => {
+    let state = openSplit(make(2), "b");
+    state = navigatedSide(state, "/b2");
+    state = navigated(state, "/a2");
+    expect(paths(state)).toEqual(["/a2", "/b2"]);
+    expect(canGo(state, -1)).toBe(true);
+    state = go(state, -1);
+    expect(paths(state)).toEqual(["/a2", "/b"]);
+    state = focusSide(state, false);
+    state = go(state, -1);
+    expect(paths(state)).toEqual(["/a", "/b"]);
+  });
+
+  it("a pinned side tab opens the new place beside, in a new tab", () => {
+    let state = togglePin(openSplit(make(2), "b"), "b");
+    state = navigatedSide(state, "/x", "x");
+    expect(ids(state)).toEqual(["a", "b", "x"]);
+    expect(state.split).toBe("x");
+    expect(tabPath(state.tabs[1])).toBe("/b");
+  });
+
+  it("swap and close", () => {
+    const state = openSplit(make(2), "b");
+    const swapped = swapSplit(state);
+    expect([swapped.active, swapped.split]).toEqual(["b", "a"]);
+    expect(closeSplit(state)).toEqual({ tabs: state.tabs, active: "a" });
+  });
+
+  it("restores a split only when it names another open tab", () => {
+    const state = openSplit(make(2), "b");
+    expect(cleanTabs(JSON.parse(JSON.stringify(state)))?.split).toBe("b");
+    expect(cleanTabs({ ...state, split: "zz" })?.split).toBeUndefined();
+    expect(cleanTabs({ ...state, split: "a" })?.split).toBeUndefined();
   });
 });

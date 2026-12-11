@@ -22,14 +22,22 @@ import {
   activeTab,
   canGo,
   closeOtherTabs,
+  closeSplit,
   closeTab,
   closeTabsToRight,
   createTabs,
   cycleTab,
+  focusSide,
+  focusedTab,
   go,
   moveTab,
   navigated,
+  navigatedSide,
+  openSplit,
   openTab,
+  splitPair,
+  splitTab,
+  swapSplit,
   tabPath,
   togglePin,
 } from "@revolt/state/stores/tabsLogic";
@@ -41,6 +49,8 @@ import {
  * A tab is an address and its history. Only the tab in front is drawn: the
  * one router shows its address. Switching tabs is a navigation, so a
  * background tab costs a few hundred bytes, never a drawn page or a WebView.
+ * Split view draws one more tab beside it (its own small router), and only
+ * while the person keeps the view split.
  */
 export type TabsController = {
   /** The user turned tabs on */
@@ -65,6 +75,18 @@ export type TabsController = {
   go(step: 1 | -1): void;
   /** The quick switcher (search) */
   search(): void;
+  /** Split view: this tab (or the next one) beside the tab in front */
+  split(id?: string): void;
+  /** Split view: main and side named (a tab dragged into the page) */
+  splitPair(main: string, side: string): void;
+  /** Split view off */
+  closeSplit(): void;
+  /** Split view: the two sides change places */
+  swap(): void;
+  /** Split view: the focus to the side (true) or main (false) view */
+  focus(side: boolean): void;
+  /** Split view: the side view moved to an address */
+  sideNavigated(path: string): void;
 };
 
 const [current, setCurrent] = createSignal<TabsController>();
@@ -127,7 +149,12 @@ export function TabsWorker() {
       () => location.pathname,
       (path) => {
         const current = untrack(tabs);
-        if (current) setTabs(navigated(current, path));
+        if (!current) return;
+        // the main view moved (a link in it, the quick switcher): the focus
+        // goes with it
+        const next = navigated(current, path);
+        if (next === current) return;
+        setTabs(next.split && next.sideFocus ? focusSide(next, false) : next);
       },
       { defer: true },
     ),
@@ -157,11 +184,26 @@ export function TabsWorker() {
     if (!current || event.button !== 0 || event.altKey || event.shiftKey)
       return;
     const mod = devicePlatform() === "mac" ? event.metaKey : event.ctrlKey;
-    if (!mod) return;
     const link = (event.target as Element | null)?.closest?.("a[href]");
     const path =
       link && tabbablePath(link.getAttribute("href")!, window.location.origin);
     if (!path) return;
+    if (!mod) {
+      // split view, the side has the focus: a place picked outside it (the
+      // server list, the channel list) opens there, not in the main view
+      if (
+        current.split &&
+        current.sideFocus &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.defaultPrevented &&
+        !link!.closest("[data-split-side]")
+      ) {
+        event.preventDefault();
+        setTabs(navigatedSide(current, path));
+      }
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     // all nine open: nothing opens (the + button says so)
@@ -182,14 +224,15 @@ export function TabsWorker() {
       case "new": {
         // a copy of this tab, with the quick switcher to pick the place
         if (current.tabs.length >= MAX_TABS) return;
-        show(openTab(current, location.pathname));
+        const from = focusedTab(current);
+        show(openTab(current, tabPath(from), { from: from.id }));
         modals.openModal({ type: "quick_switcher" });
         return;
       }
       case "close":
-        return update((s) => closeTab(s, s.active));
+        return update((s) => closeTab(s, focusedTab(s).id));
       case "pin":
-        return update((s) => togglePin(s, s.active));
+        return update((s) => togglePin(s, focusedTab(s).id));
       case "cycle":
         return update((s) => cycleTab(s, key.step));
       case "position":
@@ -197,13 +240,27 @@ export function TabsWorker() {
     }
   };
 
+  // split view: the side pressed on gets the focus (tab clicks, keys and
+  // the arrows act on it)
+  const onPointerDown = (event: PointerEvent) => {
+    const current = tabs();
+    if (!current?.split) return;
+    const target = event.target as Element | null;
+    if (target?.closest?.("[data-split-side]"))
+      update((s) => focusSide(s, true));
+    // the main view: the page beside it (the side view lies in the same box)
+    else if (target?.closest?.(".app_body")) update((s) => focusSide(s, false));
+  };
+
   createEffect(() => {
     if (!tabs()) return;
     document.addEventListener("click", onClick, true);
     document.addEventListener("keydown", onKeyDown, true);
+    document.addEventListener("pointerdown", onPointerDown, true);
     onCleanup(() => {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("keydown", onKeyDown, true);
+      document.removeEventListener("pointerdown", onPointerDown, true);
     });
   });
 
@@ -230,6 +287,15 @@ export function TabsWorker() {
     go: (step) => update((s) => go(s, step)),
     search: () => {
       if (!modals.isOpen()) modals.openModal({ type: "quick_switcher" });
+    },
+    split: (id) => update((s) => openSplit(s, id)),
+    splitPair: (main, side) => update((s) => splitPair(s, main, side)),
+    closeSplit: () => update(closeSplit),
+    swap: () => update(swapSplit),
+    focus: (side) => update((s) => focusSide(s, side)),
+    sideNavigated: (path) => {
+      const current = tabs();
+      if (current && splitTab(current)) setTabs(navigatedSide(current, path));
     },
   };
 

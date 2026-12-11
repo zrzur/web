@@ -50520,3 +50520,27 @@ msgstr "هذه اللعبة ليست في قائمة الألعاب."
 msgid "The game list isn't available right now. Try again later."
 msgstr "قائمة الألعاب غير متاحة الآن. حاول لاحقًا."
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "عرض مقسوم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "افتح في العرض المقسوم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "أغلق العرض المقسوم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "بدّل الجانبين"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "معروض في العرض المقسوم"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "أفلته هنا ليُفتح في العرض المقسوم"
+

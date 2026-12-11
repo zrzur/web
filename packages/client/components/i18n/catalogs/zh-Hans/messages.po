@@ -48678,3 +48678,27 @@ msgstr "这款游戏不在游戏列表中。"
 msgid "The game list isn't available right now. Try again later."
 msgstr "游戏列表暂时不可用。请稍后再试。"
 
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Split view"
+msgstr "分屏"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Open in split view"
+msgstr "在分屏中打开"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Close split view"
+msgstr "关闭分屏"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Swap sides"
+msgstr "交换左右"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Shown in split view"
+msgstr "在分屏中显示"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Drop to open in split view"
+msgstr "松开以在分屏中打开"
+
