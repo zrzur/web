@@ -163,7 +163,7 @@ export function ServerTagCard(props: {
                     data-testid="server-card-open"
                     onPress={open}
                   >
-                    <Trans>Open</Trans>
+                    <Trans context="server-card-action">Open</Trans>
                   </Button>
                 </Match>
                 <Match when={cardAction(read(), state()) === "closed"}>

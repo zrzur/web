@@ -111,12 +111,15 @@ export function ServerTagSetting() {
               onClick={() => void wear(tag)}
               navigational
               icon={
-                <Avatar
-                  size={28}
-                  shape="rounded-square"
-                  src={serverFileUrl(media(), tag.server_icon, "icons")}
-                  fallback={tag.server_name}
-                />
+                <IconBox>
+                  <Avatar
+                    size={28}
+                    shape="rounded-square"
+                    src={serverFileUrl(media(), tag.server_icon, "icons")}
+                    fallback={tag.server_name}
+                    fallbackBackground={false}
+                  />
+                </IconBox>
               }
               title={
                 <Named>
@@ -175,6 +178,18 @@ export function ServerTagSetting() {
  * A row of its own, so it starts on the reading side: inline, it followed
  * the direction of the name in it and slipped to the left in Arabic
  */
+/** The server's icon, on a visible tile when it has no picture (the
+ * initials would sit on the card's own colour otherwise) */
+const IconBox = styled("span", {
+  base: {
+    display: "inline-flex",
+    flexShrink: 0,
+    borderRadius: "var(--borderRadius-md)",
+    overflow: "hidden",
+    background: "var(--md-sys-color-surface-container-highest)",
+  },
+});
+
 const Preview = styled("span", {
   base: {
     display: "flex",

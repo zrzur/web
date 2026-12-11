@@ -48572,10 +48572,6 @@ msgstr "{0, plural, one {The server has # Wing free.} other {The server has # Wi
 msgid "A short tag members can wear after their name."
 msgstr "A short tag members can wear after their name."
 
-#: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
-msgstr "A short tag of up to 4 characters, with a badge and a colour, that members can wear after their name everywhere in Zrzur."
-
 #: components/app/interface/settings/server/serverTagLabels.tsx
 msgctxt "server tag badge"
 msgid "Ant"
@@ -48824,3 +48820,8 @@ msgstr "When a server you are in turns on its tag, you can wear it here."
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "You changed the tag recently. You can change it again in {0} min."
 msgstr "You changed the tag recently. You can change it again in {0} min."
+
+#: components/ui/components/features/profiles/ServerTagCard.tsx
+msgctxt "server-card-action"
+msgid "Open"
+msgstr "Open"
