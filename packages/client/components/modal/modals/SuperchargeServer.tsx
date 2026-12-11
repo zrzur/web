@@ -37,7 +37,7 @@ import {
 import {
   type PerkPrice,
   DEFAULT_PERKS,
-  SERVER_TAG_PACKS,
+  SERVER_TAG_BADGES,
   serverTagApi,
   serverTagOfServer,
 } from "@revolt/client/serverTags";
@@ -657,59 +657,33 @@ export function SuperchargeServerModal(
                     {(perk) => (
                       <PerkCard data-on={perkActive().includes(perk.id)}>
                         <PerkArt aria-hidden="true">
-                          <Show
-                            when={perk.id === "server_tag"}
-                            fallback={
-                              <For
-                                each={(
-                                  SERVER_TAG_PACKS.find(
-                                    (pack) => pack.id === perk.id,
-                                  )?.badges ?? []
-                                ).slice(0, 4)}
-                              >
-                                {(badge) => (
-                                  <ServerTagBadge name={badge} size={32} />
-                                )}
-                              </For>
-                            }
-                          >
-                            <ServerTag
-                              look={{
-                                tag: tagPreview().tag,
-                                badge: tagPreview().badge,
-                                colour: tagPreview().colour,
-                              }}
-                              inert
-                            />
-                          </Show>
+                          <ServerTag
+                            look={{
+                              tag: tagPreview().tag,
+                              badge: tagPreview().badge,
+                              colour: tagPreview().colour,
+                            }}
+                            inert
+                          />
                         </PerkArt>
-                        <strong>
-                          <Show
-                            when={perk.id === "server_tag"}
-                            fallback={
-                              <Trans>
-                                Badge pack: {tagLabels.perk(perk.id)}
-                              </Trans>
-                            }
-                          >
-                            {tagLabels.perk(perk.id)}
-                          </Show>
-                        </strong>
+                        <strong>{tagLabels.perk(perk.id)}</strong>
                         <p>
-                          <Show
-                            when={perk.id === "server_tag"}
-                            fallback={
-                              <Trans>
-                                More badges to choose for the server tag.
-                              </Trans>
-                            }
-                          >
-                            <Trans>
-                              Members wear the server's tag after their name,
-                              everywhere on Zrzur.
-                            </Trans>
-                          </Show>
+                          <Trans>
+                            Members wear the server's tag after their name,
+                            everywhere on Zrzur.
+                          </Trans>{" "}
+                          <Trans>
+                            {SERVER_TAG_BADGES.length} badges to choose from,
+                            all free.
+                          </Trans>
                         </p>
+                        <PerkBadges aria-hidden="true">
+                          <For each={PERK_SAMPLE_BADGES}>
+                            {(badge) => (
+                              <ServerTagBadge name={badge} size={32} />
+                            )}
+                          </For>
+                        </PerkBadges>
                         <WingsChip>
                           <FeatherIcon size={14} tone="plain" />
                           <Show
@@ -1637,6 +1611,26 @@ const PerkArt = styled("div", {
     "& > span, & > button": { transform: "scale(1.5)" },
   },
 });
+
+/** A row of badges that come free with the tag */
+const PerkBadges = styled("div", {
+  base: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "6px",
+  },
+});
+
+/** The badges shown on the tag card: a few of each kind */
+const PERK_SAMPLE_BADGES = [
+  "crown",
+  "fox",
+  "panda",
+  "pizza",
+  "guitar",
+  "planet",
+] as const;
 
 const WingsChip = styled("span", {
   base: {

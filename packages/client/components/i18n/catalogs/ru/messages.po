@@ -47013,26 +47013,6 @@ msgctxt "server tag badge"
 msgid "Tulip"
 msgstr "Тюльпан"
 
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Critters"
-msgstr "Букашки"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Pets"
-msgstr "Питомцы"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Plants"
-msgstr "Растения"
-
-#: components/app/interface/settings/server/serverTagLabels.tsx
-msgctxt "badge pack"
-msgid "Flex"
-msgstr "Шик"
-
 #: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "Choose a colour."
 msgstr "Выберите цвет."
@@ -47164,10 +47144,6 @@ msgid "Up to 4 letters, digits or signs. Members wear it beside their names."
 msgstr "До 4 букв, цифр или знаков. Участники носят его рядом с именем."
 
 #: components/app/interface/settings/server/ServerTagSettings.tsx
-msgid "Shown before the tag. Badge packs add more."
-msgstr "Показывается перед тегом. Наборы значков добавляют новые."
-
-#: components/app/interface/settings/server/ServerTagSettings.tsx
 msgid "The badge takes this colour. The first is its own."
 msgstr "Значок принимает этот цвет. Первый — его собственный."
 
@@ -47276,10 +47252,6 @@ msgid "A bought Wing stays until the end of the month you paid for, then leaves 
 msgstr "Купленное Перо остаётся до конца оплаченного месяца, затем покидает сервер. Отменить можно в любой момент в Настройках, Подписки."
 
 #: components/modal/modals/SuperchargeServer.tsx
-msgid "Badge pack: {0}"
-msgstr "Набор значков: {0}"
-
-#: components/modal/modals/SuperchargeServer.tsx
 msgid "Can I give more than one?"
 msgstr "Можно подарить больше одного?"
 
@@ -47318,10 +47290,6 @@ msgstr "Уровни"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Members wear the server's tag after their name, everywhere on Zrzur."
 msgstr "Участники носят тег сервера после своего имени — везде в Zrzur."
-
-#: components/modal/modals/SuperchargeServer.tsx
-msgid "More badges to choose for the server tag."
-msgstr "Больше значков на выбор для тега сервера."
 
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Press Give a Wing on this page. A free Wing from Zrzur Plus goes here at once; otherwise you buy one for this server."
@@ -47394,3 +47362,211 @@ msgstr "Поднимите этот сервер выше"
 #: components/modal/modals/SuperchargeServer.tsx
 msgid "Every Wing counts, and everyone here feels it."
 msgstr "Каждое Перо на счету, и это чувствуют все."
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Fox"
+msgstr "Лиса"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Owl"
+msgstr "Сова"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Panda"
+msgstr "Панда"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Penguin"
+msgstr "Пингвин"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Turtle"
+msgstr "Черепаха"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Frog"
+msgstr "Лягушка"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Whale"
+msgstr "Кит"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Octopus"
+msgstr "Осьминог"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Duck"
+msgstr "Утка"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Shark"
+msgstr "Акула"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Apple"
+msgstr "Яблоко"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cherry"
+msgstr "Вишня"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Pizza"
+msgstr "Пицца"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Donut"
+msgstr "Пончик"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Coffee"
+msgstr "Кофе"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Ice cream"
+msgstr "Мороженое"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Watermelon"
+msgstr "Арбуз"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Burger"
+msgstr "Бургер"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cake"
+msgstr "Торт"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Dice"
+msgstr "Кубик"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Music note"
+msgstr "Нота"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Headphones"
+msgstr "Наушники"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Guitar"
+msgstr "Гитара"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Book"
+msgstr "Книга"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Camera"
+msgstr "Камера"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Palette"
+msgstr "Палитра"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Balloon"
+msgstr "Воздушный шар"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Planet"
+msgstr "Планета"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Comet"
+msgstr "Комета"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Rainbow"
+msgstr "Радуга"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Cloud"
+msgstr "Облако"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Umbrella"
+msgstr "Зонт"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Light bulb"
+msgstr "Лампочка"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Hourglass"
+msgstr "Песочные часы"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Bell"
+msgstr "Колокольчик"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "server tag badge"
+msgid "Feather"
+msgstr "Перо"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Animals"
+msgstr "Животные"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Plants and food"
+msgstr "Растения и еда"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Things"
+msgstr "Предметы"
+
+#: components/app/interface/settings/server/serverTagLabels.tsx
+msgctxt "badge group"
+msgid "Sky and weather"
+msgstr "Небо и погода"
+
+#: components/app/interface/settings/server/ServerTagSettings.tsx
+msgid "Shown before the tag. Every badge is free."
+msgstr "Показывается перед тегом. Все значки бесплатны."
+
+#: components/modal/modals/SuperchargeServer.tsx
+msgid "{0} badges to choose from, all free."
+msgstr "{0} значков на выбор, все бесплатно."

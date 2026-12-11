@@ -3,9 +3,9 @@ import { useLingui } from "@lingui/solid/macro";
 import { useTeamLabels } from "@revolt/app/interface/teams/labels";
 
 /**
- * The words of server tags and perks (proposal 0025): perk names and the
- * names of the badges, read out by screen readers and shown on hover. The
- * base badges keep the names they had as team badges.
+ * The words of server tags and perks (proposal 0025): perk names, badge
+ * group names and the names of the badges, read out by screen readers and
+ * shown on hover. The base badges keep the names they had as team badges.
  */
 export function useServerTagLabels() {
   const { t } = useLingui();
@@ -15,10 +15,16 @@ export function useServerTagLabels() {
     (
       ({
         server_tag: t`Server tag`,
-        badges_critters: t({ message: "Critters", context: "badge pack" }),
-        badges_pets: t({ message: "Pets", context: "badge pack" }),
-        badges_plants: t({ message: "Plants", context: "badge pack" }),
-        badges_flex: t({ message: "Flex", context: "badge pack" }),
+      }) as Record<string, string>
+    )[id] ?? id;
+
+  const group = (id: string) =>
+    (
+      ({
+        animals: t({ message: "Animals", context: "badge group" }),
+        food: t({ message: "Plants and food", context: "badge group" }),
+        things: t({ message: "Things", context: "badge group" }),
+        sky: t({ message: "Sky and weather", context: "badge group" }),
       }) as Record<string, string>
     )[id] ?? id;
 
@@ -49,8 +55,44 @@ export function useServerTagLabels() {
         key: t({ message: "Key", context: "server tag badge" }),
         coin: t({ message: "Coin", context: "server tag badge" }),
         laurel: t({ message: "Laurel", context: "server tag badge" }),
+        fox: t({ message: "Fox", context: "server tag badge" }),
+        owl: t({ message: "Owl", context: "server tag badge" }),
+        panda: t({ message: "Panda", context: "server tag badge" }),
+        penguin: t({ message: "Penguin", context: "server tag badge" }),
+        turtle: t({ message: "Turtle", context: "server tag badge" }),
+        frog: t({ message: "Frog", context: "server tag badge" }),
+        whale: t({ message: "Whale", context: "server tag badge" }),
+        octopus: t({ message: "Octopus", context: "server tag badge" }),
+        duck: t({ message: "Duck", context: "server tag badge" }),
+        shark: t({ message: "Shark", context: "server tag badge" }),
+        apple: t({ message: "Apple", context: "server tag badge" }),
+        cherry: t({ message: "Cherry", context: "server tag badge" }),
+        pizza: t({ message: "Pizza", context: "server tag badge" }),
+        donut: t({ message: "Donut", context: "server tag badge" }),
+        coffee: t({ message: "Coffee", context: "server tag badge" }),
+        icecream: t({ message: "Ice cream", context: "server tag badge" }),
+        watermelon: t({ message: "Watermelon", context: "server tag badge" }),
+        burger: t({ message: "Burger", context: "server tag badge" }),
+        cake: t({ message: "Cake", context: "server tag badge" }),
+        dice: t({ message: "Dice", context: "server tag badge" }),
+        note: t({ message: "Music note", context: "server tag badge" }),
+        headphones: t({ message: "Headphones", context: "server tag badge" }),
+        guitar: t({ message: "Guitar", context: "server tag badge" }),
+        book: t({ message: "Book", context: "server tag badge" }),
+        camera: t({ message: "Camera", context: "server tag badge" }),
+        palette: t({ message: "Palette", context: "server tag badge" }),
+        balloon: t({ message: "Balloon", context: "server tag badge" }),
+        planet: t({ message: "Planet", context: "server tag badge" }),
+        comet: t({ message: "Comet", context: "server tag badge" }),
+        rainbow: t({ message: "Rainbow", context: "server tag badge" }),
+        cloud: t({ message: "Cloud", context: "server tag badge" }),
+        umbrella: t({ message: "Umbrella", context: "server tag badge" }),
+        bulb: t({ message: "Light bulb", context: "server tag badge" }),
+        hourglass: t({ message: "Hourglass", context: "server tag badge" }),
+        bell: t({ message: "Bell", context: "server tag badge" }),
+        feather: t({ message: "Feather", context: "server tag badge" }),
       }) as Record<string, string>
     )[value] ?? team.badge(value);
 
-  return { perk, badge };
+  return { perk, group, badge };
 }

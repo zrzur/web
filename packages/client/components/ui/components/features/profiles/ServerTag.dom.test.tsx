@@ -120,7 +120,7 @@ describe("ServerTag", () => {
     ).toBe("shield");
   });
 
-  it("draws every badge, base and packs, as a pixel drawing in its colour", async () => {
+  it("draws every badge as a pixel drawing in its colour", async () => {
     const { SERVER_TAG_BADGES } = await import("@revolt/client/serverTags");
     const { ServerTagBadge } = await import("./ServerTagBadge");
     const root = document.body.firstElementChild as HTMLElement;
@@ -144,6 +144,23 @@ describe("ServerTag", () => {
       // an outline and the chosen colour, inside the 16 grid
       expect(fills).toContain("#140f1c");
       expect(fills).toContain("#57c28b");
+    }
+  });
+
+  it("gives every badge its own colour and only known paints", async () => {
+    const { SERVER_TAG_BADGES } = await import("@revolt/client/serverTags");
+    const { BADGE_NATURAL_COLOURS, PIXEL_BADGES } =
+      await import("./serverTagPixels");
+    for (const name of SERVER_TAG_BADGES) {
+      expect(BADGE_NATURAL_COLOURS[name], name).toMatch(/^#[0-9a-f]{6}$/i);
+      for (const run of PIXEL_BADGES[name].split(";")) {
+        const [y, x, width, paint] = run.split(",");
+        expect(Number(y) + 0, `${name} ${run}`).toBeLessThan(16);
+        expect(Number(x) + Number(width), `${name} ${run}`).toBeLessThanOrEqual(
+          16,
+        );
+        expect(paint, `${name} ${run}`).toMatch(/^(m[012]|o|#[0-9a-f]{6})$/i);
+      }
     }
   });
 });
