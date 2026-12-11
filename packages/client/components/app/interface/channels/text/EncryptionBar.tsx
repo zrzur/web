@@ -11,8 +11,9 @@ import { Button } from "@revolt/ui";
 import { Icon } from "@revolt/ui/icons/Icon";
 
 /**
- * Above the message box of a direct message or group (0023): whether what
- * is written here is end-to-end encrypted, and the way to unlock
+ * Above the message box of a direct message or group (0023), only while
+ * this device cannot read or write it: the way to unlock. That a chat is
+ * encrypted is said at its start (ConversationStart).
  */
 export function EncryptionBar(props: { channel: Channel }) {
   const client = useClient();
@@ -34,14 +35,8 @@ export function EncryptionBar(props: { channel: Channel }) {
       <Match when={!isPrivate() || e2ee().status() === "unavailable"}>
         {null}
       </Match>
-      <Match when={e2ee().status() === "unlocked" && encrypted()}>
-        <Bar data-e2ee-bar="on">
-          <Icon name="lock-simple" size={14} />
-          <span>
-            <Trans>Messages here are end-to-end encrypted.</Trans>
-          </span>
-        </Bar>
-      </Match>
+      {/* unlocked and encrypted: said once at the start of the chat
+          (ConversationStart), no bar */}
       <Match
         when={
           encrypted() &&

@@ -47086,3 +47086,11 @@ msgstr "No todos en esta llamada están cifrados"
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Can't decrypt someone in this call. They may need to update the app."
 msgstr "No se puede descifrar a alguien en esta llamada. Puede que tenga que actualizar la aplicación."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Los mensajes de esta conversación están cifrados de extremo a extremo. Solo tú y {name} pueden leerlos."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Los mensajes de este grupo están cifrados de extremo a extremo. Solo sus miembros pueden leerlos."

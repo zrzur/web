@@ -48767,3 +48767,11 @@ msgstr "Nicht alle in diesem Anruf sind verschlüsselt"
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Can't decrypt someone in this call. They may need to update the app."
 msgstr "Jemand in diesem Anruf kann nicht entschlüsselt werden. Möglicherweise muss die App aktualisiert werden."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Nachrichten in dieser Unterhaltung sind Ende-zu-Ende-verschlüsselt. Nur du und {name} könnt sie lesen."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Nachrichten in dieser Gruppe sind Ende-zu-Ende-verschlüsselt. Nur ihre Mitglieder können sie lesen."

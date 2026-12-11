@@ -22,6 +22,12 @@ vi.mock("@revolt/client", () => ({
     },
   }),
 }));
+// the call's encryption line (0029), its own test is in callCard
+vi.mock("../callCard/CallEncryptionLock", () => ({
+  CallEncryptionLock: (props: { footer?: boolean }) => (
+    <p data-encryption-line data-footer={props.footer ? "" : undefined} />
+  ),
+}));
 vi.mock("@revolt/ui/icons/Icon", () => ({
   Icon: (props: { name: string }) => <i data-icon={props.name} />,
 }));
@@ -133,6 +139,15 @@ describe("the call's connection details", () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(document.body.textContent).toContain("64 kbps · Opus");
     expect(text("since")).toBe("1:06");
+  });
+
+  it("ends with the call's encryption, as Discord does", () => {
+    show(room(), Date.now());
+    const line = document.querySelector("[data-encryption-line]");
+    expect(line?.hasAttribute("data-footer")).toBe(true);
+    expect(
+      document.querySelector("[data-connection-details]")?.lastElementChild,
+    ).toBe(line);
   });
 
   it("reads only while open", async () => {

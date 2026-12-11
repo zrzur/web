@@ -47086,3 +47086,11 @@ msgstr "Не все в этом звонке используют шифрова
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Can't decrypt someone in this call. They may need to update the app."
 msgstr "Не удаётся расшифровать одного из участников звонка. Возможно, ему нужно обновить приложение."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "Сообщения в этой беседе защищены сквозным шифрованием. Прочитать их можете только вы с {name}."
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "Сообщения в этой группе защищены сквозным шифрованием. Прочитать их могут только её участники."

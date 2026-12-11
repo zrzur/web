@@ -207,9 +207,10 @@ function DesktopStage(props: { channel: Channel }) {
           aria-label={t`Call`}
           style={{ height: `${height()}px` }}
         >
-          {/* the call's status line, above the tiles: never over them */}
+          {/* a warning about the call's encryption, above the tiles; that
+              it is encrypted is told in the connection details */}
           <div class="z-dmcall-lock">
-            <CallEncryptionLock />
+            <CallEncryptionLock warningsOnly />
           </div>
           <Tiles channel={props.channel} />
           {/* mic, camera, screen share and hang up are in the voice panel
@@ -272,7 +273,7 @@ function FoldedBar(props: { channel: Channel }) {
           <bdi>{conversationName(props.channel)}</bdi>
         </strong>
         <span class="z-dmcall-time">{status()}</span>
-        <CallEncryptionLock />
+        <CallEncryptionLock warningsOnly />
       </div>
       <div class="z-dmcall-bar-actions">
         <MicButton size="xs" />
@@ -398,7 +399,7 @@ function PhoneCall(props: { channel: Channel }) {
             <bdi>{conversationName(props.channel)}</bdi>
           </strong>
           <span class="z-dmcall-time">{status()}</span>
-          <CallEncryptionLock iconOnly />
+          <CallEncryptionLock iconOnly warningsOnly />
         </button>
         <span
           style={{ display: "contents" }}

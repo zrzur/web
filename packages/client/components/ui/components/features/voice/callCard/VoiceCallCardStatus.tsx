@@ -67,7 +67,7 @@ export function VoiceCallCardStatus(props: {
         <FadeOut fade={voice.state() === "CONNECTED"}>{text()}</FadeOut>
       </Show>
       <Notice role="status">{notice()}</Notice>
-      <CallEncryptionLock />
+      <CallEncryptionLock warningsOnly />
       {/* talking was turned on with the global toggle (desktop app) */}
       <Show when={voice.pttLatched()}>
         <Notice data-talk-latched>

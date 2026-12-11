@@ -8,15 +8,21 @@ import { Icon } from "@revolt/ui/icons/Icon";
 /**
  * An end-to-end encrypted call (0029): a lock while everyone encrypts, a
  * warning while someone does not or cannot be decrypted; nothing in a plain
- * call. `iconOnly` where a line has no room: the text is its label.
+ * call. Like Discord, "encrypted" itself is told in the connection details
+ * (`footer`); elsewhere in the call (`warningsOnly`) only a warning shows,
+ * as it must not wait for a click. `iconOnly` where a line has no room.
  */
-export function CallEncryptionLock(props: { iconOnly?: boolean }) {
+export function CallEncryptionLock(props: {
+  iconOnly?: boolean;
+  warningsOnly?: boolean;
+  footer?: boolean;
+}) {
   const voice = useVoice();
   const { t } = useLingui();
   const text = () => {
     switch (voice.callEncryption()) {
       case "on":
-        return t`End-to-end encrypted`;
+        return props.warningsOnly ? undefined : t`End-to-end encrypted`;
       case "partial":
         return t`Not everyone in this call is encrypted`;
       case "failing":
@@ -30,6 +36,7 @@ export function CallEncryptionLock(props: { iconOnly?: boolean }) {
       <CallLock
         data-call-e2ee={voice.callEncryption()}
         warn={voice.callEncryption() !== "on"}
+        footer={props.footer}
         role={props.iconOnly ? "img" : undefined}
         aria-label={props.iconOnly ? text() : undefined}
         title={props.iconOnly ? text() : undefined}
@@ -81,5 +88,29 @@ const CallLock = styled("span", {
     warn: {
       true: { color: "var(--z-status-warning)" },
     },
+    // the last line of the connection details, in green as Discord does
+    footer: {
+      true: {
+        display: "flex",
+        marginInlineStart: 0,
+        padding: "6px 10px",
+        borderRadius: "6px",
+        color: "var(--z-status-success)",
+        background:
+          "color-mix(in srgb, var(--z-status-success) 12%, transparent)",
+        "--z-icon-color": "currentColor",
+      },
+    },
   },
+  compoundVariants: [
+    {
+      warn: true,
+      footer: true,
+      css: {
+        color: "var(--z-status-warning)",
+        background:
+          "color-mix(in srgb, var(--z-status-warning) 12%, transparent)",
+      },
+    },
+  ],
 });

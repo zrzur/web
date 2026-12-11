@@ -47086,3 +47086,11 @@ msgstr "此通话中并非所有人都已加密"
 #: components/ui/components/features/voice/callCard/VoiceCallCardStatus.tsx
 msgid "Can't decrypt someone in this call. They may need to update the app."
 msgstr "无法解密此通话中的某位成员。对方可能需要更新应用。"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this conversation are end-to-end encrypted. Only you and {name} can read them."
+msgstr "此对话中的消息已端到端加密。只有你和 {name} 能阅读。"
+
+#: components/ui/components/features/messaging/elements/ConversationStart.tsx
+msgid "Messages in this group are end-to-end encrypted. Only its members can read them."
+msgstr "此群组中的消息已端到端加密。只有群组成员能阅读。"

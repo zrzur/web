@@ -66,10 +66,9 @@ describe("call encryption (0029)", () => {
     expect(lock()).toBeNull();
   });
 
-  it("shows the lock while everyone encrypts", () => {
+  it('leaves "encrypted" to the connection details (as Discord does)', () => {
     setEncryption("on");
-    expect(lock()?.getAttribute("data-call-e2ee")).toBe("on");
-    expect(lock()?.textContent).toBe("End-to-end encrypted");
+    expect(lock()).toBeNull();
   });
 
   it("warns when someone is not encrypted or cannot be decrypted", () => {
