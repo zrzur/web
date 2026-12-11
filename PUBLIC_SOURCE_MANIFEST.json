@@ -670,8 +670,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/EncryptedPlaceholder.tsx",
-      "sha256": "30cc6bd368af831f1b112ef76add729ba029a6459dcd140edd04ba266c8c4357",
-      "bytes": 1699,
+      "sha256": "075d4f0e96809c9a97821f0b1262ffe69d3984a211bdc367c3528f8017eed1a2",
+      "bytes": 1871,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4180,8 +4180,8 @@
     },
     {
       "path": "packages/client/components/client/e2ee/E2ee.ts",
-      "sha256": "d528e9053991b46ec22f0d502474d9b4ce52e2203575ab999a31adca657ae2ed",
-      "bytes": 45249,
+      "sha256": "820d4ce0ea7c6e3fc1a12b024a0946a3f4ba3a14a2e49a3ab628347240a7ba50",
+      "bytes": 45726,
       "category": "product-source-or-build-manifest"
     },
     {
