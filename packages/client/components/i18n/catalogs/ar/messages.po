@@ -49244,3 +49244,23 @@ msgstr "تطبيق سطح المكتب: علامة تبويب حسب مكانه�
 #: src/interface/common/CommonHeader.tsx
 msgid "Show or hide the channel list"
 msgstr "إظهار قائمة القنوات أو إخفاؤها"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "إعادة فتح آخر علامة تبويب مغلقة"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "تكرار علامة التبويب"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "تطبيق سطح المكتب: علامة تبويب جديدة، إغلاقها، إعادة فتحها"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "تكرار علامة التبويب"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "إعادة فتح علامة التبويب المغلقة"

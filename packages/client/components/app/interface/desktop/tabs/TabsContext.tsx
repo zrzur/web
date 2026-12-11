@@ -17,6 +17,7 @@ import { useState } from "@revolt/state";
 import { tabbablePath } from "@revolt/state/stores/tabPlace";
 import { tabKeyFor, tabShortcut } from "@revolt/state/stores/tabsKeys";
 import {
+  type Tab,
   MAX_TABS,
   TabsState,
   activateTab,
@@ -29,6 +30,7 @@ import {
   closeTabsToRight,
   createTabs,
   cycleTab,
+  duplicateTab,
   focusSide,
   focusedTab,
   go,
@@ -37,6 +39,7 @@ import {
   navigatedSide,
   openSplit,
   openTab,
+  reopenTab,
   splitPair,
   splitTab,
   swapSplit,
@@ -61,6 +64,8 @@ export type TabsController = {
   tabs: Accessor<TabsState | null>;
   /** The bar shows (whenever tabs are on) */
   barVisible: Accessor<boolean>;
+  /** More than one tab is open: only then the bar shows (else a + alone) */
+  many: Accessor<boolean>;
   /** All nine tabs are open */
   full: Accessor<boolean>;
   activate(id: string): void;
@@ -71,6 +76,12 @@ export type TabsController = {
   move(id: string, to: number): void;
   /** A new tab on Home (the + button) */
   openHome(): void;
+  /** A tab was closed in this run, and there is room to bring it back */
+  canReopen: Accessor<boolean>;
+  /** The last closed tab back, with its history, where it was */
+  reopen(): void;
+  /** A copy of a tab right after it */
+  duplicate(id: string): void;
   /** The tab in front can go back (-1) / forward (+1) in its own history */
   canGo(step: 1 | -1): boolean;
   /** Back (-1) or forward (+1) in the history of the tab in front */
@@ -92,6 +103,9 @@ export type TabsController = {
 };
 
 const [current, setCurrent] = createSignal<TabsController>();
+
+/** How many closed tabs can be brought back */
+const MAX_CLOSED = 10;
 
 /**
  * Split view: the place in the sidebar where the side view puts its own
@@ -210,9 +224,28 @@ export function TabsWorker(props: {
     ),
   );
 
+  /**
+   * Tabs closed in this run of the app, newest last (reopen closed tab, as
+   * in Discord and browsers): each with the place it had in the row
+   */
+  const [closed, setClosed] = createSignal<{ tab: Tab; at: number }[]>([]);
   const update = (change: (current: TabsState) => TabsState) => {
     const current = tabs();
-    if (current) show(change(current));
+    if (!current) return;
+    const next = change(current);
+    const kept = new Set(next.tabs.map((tab) => tab.id));
+    const gone = current.tabs
+      .map((tab, at) => ({ tab, at }))
+      .filter(({ tab }) => !kept.has(tab.id));
+    if (gone.length) setClosed((list) => [...list, ...gone].slice(-MAX_CLOSED));
+    show(next);
+  };
+  const reopen = () => {
+    const last = closed().at(-1);
+    const current = tabs();
+    if (!last || !current || current.tabs.length >= MAX_TABS) return;
+    setClosed((list) => list.slice(0, -1));
+    show(reopenTab(current, last.tab, last.at));
   };
 
   // Ctrl+click (Command+click) on a place opens it in a background tab.
@@ -276,6 +309,10 @@ export function TabsWorker(props: {
         return update((s) => closeTab(s, focusedTab(s).id));
       case "pin":
         return update((s) => togglePin(s, focusedTab(s).id));
+      case "reopen":
+        return reopen();
+      case "duplicate":
+        return update((s) => duplicateTab(s, focusedTab(s).id));
       case "cycle":
         return update((s) => cycleTab(s, key.step));
       case "position":
@@ -319,6 +356,7 @@ export function TabsWorker(props: {
     });
   });
 
+  const many = createMemo(() => (tabs()?.tabs.length ?? 0) > 1);
   const full = createMemo(() => (tabs()?.tabs.length ?? 0) >= MAX_TABS);
   // on: the bar shows, as Discord's, with one tab too (arrows, search, +)
   const barVisible = createMemo(() => !!tabs() && props.ready());
@@ -327,6 +365,7 @@ export function TabsWorker(props: {
     enabled,
     tabs,
     barVisible,
+    many,
     full,
     activate: (id) => update((s) => activateTab(s, id)),
     close: (id) => update((s) => closeTab(s, id)),
@@ -335,6 +374,9 @@ export function TabsWorker(props: {
     pin: (id) => update((s) => togglePin(s, id)),
     move: (id, to) => update((s) => moveTab(s, id, to)),
     openHome: () => update((s) => openTab(s, "/app")),
+    canReopen: () => closed().length > 0 && !full(),
+    reopen,
+    duplicate: (id) => update((s) => duplicateTab(s, id)),
     canGo: (step) => {
       const value = tabs();
       return !!value && canGo(value, step);

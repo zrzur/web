@@ -76,7 +76,9 @@ export type ShortcutId =
   | "tab_pin"
   | "tab_split"
   | "tab_split_focus"
-  | "tab_swap";
+  | "tab_swap"
+  | "tab_reopen"
+  | "tab_duplicate";
 
 export type CustomCombos = Partial<Record<ShortcutId, Combo>>;
 
@@ -134,6 +136,9 @@ export const DEFAULTS: Record<ShortcutId, string> = {
   tab_split: "AS:Backslash|MC:Backslash",
   tab_split_focus: "AS:KeyO|MC:KeyO",
   tab_swap: "AS:KeyX|MC:KeyX",
+  // Z as undo: the last closed tab back
+  tab_reopen: "AS:KeyZ|MC:KeyZ",
+  tab_duplicate: "AS:KeyD|MC:KeyD",
 };
 
 /** Shortcuts that can be changed, in the order the shortcuts screen shows them */

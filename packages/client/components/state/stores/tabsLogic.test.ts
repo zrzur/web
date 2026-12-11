@@ -16,6 +16,7 @@ import {
   closeTabsToRight,
   createTabs,
   cycleTab,
+  duplicateTab,
   focusSide,
   focusedTab,
   go,
@@ -24,6 +25,7 @@ import {
   navigatedSide,
   openSplit,
   openTab,
+  reopenTab,
   splitPair,
   splitTab,
   swapSplit,
@@ -368,5 +370,31 @@ describe("tabs: split view", () => {
     expect(cleanTabs(JSON.parse(JSON.stringify(state)))?.split).toBe("b");
     expect(cleanTabs({ ...state, split: "zz" })?.split).toBeUndefined();
     expect(cleanTabs({ ...state, split: "a" })?.split).toBeUndefined();
+  });
+});
+
+describe("tabs: reopen and duplicate", () => {
+  it("brings a closed tab back where it was, with its history", () => {
+    let s = createTabs("/a", "a");
+    s = openTab(s, "/b", { id: "b" });
+    s = openTab(s, "/c", { id: "c" });
+    const b = s.tabs[1];
+    s = closeTab(s, "b");
+    s = reopenTab(s, b, 1);
+    expect(s.tabs.map((tab) => tab.id)).toEqual(["a", "b", "c"]);
+    expect(s.active).toBe("b");
+    expect(tabPath(s.tabs[1])).toBe("/b");
+    // already open: nothing changes
+    expect(reopenTab(s, b, 0)).toBe(s);
+  });
+
+  it("copies a tab right after it, in front", () => {
+    let s = createTabs("/a", "a");
+    s = openTab(s, "/b", { id: "b" });
+    s = duplicateTab(s, "a");
+    expect(s.tabs.length).toBe(3);
+    expect(tabPath(s.tabs[1])).toBe("/a");
+    expect(s.active).toBe(s.tabs[1].id);
+    expect(s.tabs[1].id).not.toBe("a");
   });
 });

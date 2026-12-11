@@ -170,12 +170,6 @@ function Side(props: { id: string }) {
     watch.observe(page);
     onCleanup(() => watch.disconnect());
   });
-  // the main view's frame ends where this view starts (Interface.tsx)
-  createEffect(() => {
-    const page = box.parentElement;
-    page?.style.setProperty("--z-split-side", `${share() * 100}%`);
-    onCleanup(() => page?.style.removeProperty("--z-split-side"));
-  });
   const focused = () => !!tabs.tabs()?.sideFocus;
 
   // dragging the line between the two views
@@ -335,16 +329,6 @@ const SideBox = styled("div", {
     background: "var(--z-bg-shell, var(--z-bg-chat))",
     // the view opens out of the page's edge
     animation: "zSplitIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)",
-    // the view the person works in: a soft accent frame over it
-    "&[data-focused='true']::after": {
-      content: '""',
-      position: "absolute",
-      inset: 0,
-      border: "2px solid color-mix(in srgb, var(--z-accent) 50%, transparent)",
-      borderRadius: "2px",
-      pointerEvents: "none",
-      zIndex: 20,
-    },
     "@media (prefers-reduced-motion: reduce)": { animation: "none" },
     overflow: "hidden",
     // too narrow for two views: the main one fills the page until the

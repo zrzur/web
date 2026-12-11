@@ -442,6 +442,13 @@ div[class*="virtual-container-"] > div {
   scale: -1 1;
 }
 
+/* ...except inside a part that keeps left-to-right on purpose (the tab
+   bar and the window's title bar keep their order in Arabic: back points
+   left there, as the button sits on the left) */
+[dir="rtl"] [dir="ltr"] .z-icon {
+  scale: none;
+}
+
 /* A name or title written in the other script (an English form title in
    the Arabic app, an Arabic name in the English one) keeps its own
    direction with dir="auto", but lines up with its row like the words

@@ -47402,3 +47402,23 @@ msgstr "Приложение для компьютера: вкладка по е
 #: src/interface/common/CommonHeader.tsx
 msgid "Show or hide the channel list"
 msgstr "Показать или скрыть список каналов"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen the last closed tab"
+msgstr "Снова открыть последнюю закрытую вкладку"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate the tab"
+msgstr "Дублировать вкладку"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Desktop app: new tab, close tab, reopen it"
+msgstr "Приложение для компьютера: новая вкладка, закрыть, открыть снова"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Duplicate tab"
+msgstr "Дублировать вкладку"
+
+#: components/app/interface/desktop/tabs/TabStrip.tsx
+msgid "Reopen closed tab"
+msgstr "Снова открыть закрытую вкладку"

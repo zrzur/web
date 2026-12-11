@@ -422,3 +422,29 @@ export function cleanTabs(input: unknown): TabsState | undefined {
     sideFocus: raw.sideFocus === true || undefined,
   });
 }
+
+/**
+ * A closed tab brought back (Discord, browsers: reopen closed tab), with
+ * its history, in the place it had, in front
+ */
+export function reopenTab(state: TabsState, tab: Tab, at: number): TabsState {
+  if (
+    state.tabs.length >= MAX_TABS ||
+    state.tabs.some((other) => other.id === tab.id)
+  )
+    return state;
+  const tabs = [...state.tabs];
+  tabs.splice(Math.max(0, Math.min(at, tabs.length)), 0, tab);
+  return settle({ ...state, tabs, active: tab.id });
+}
+
+/** A copy of a tab (same place and history) right after it, in front */
+export function duplicateTab(state: TabsState, id: string): TabsState {
+  if (state.tabs.length >= MAX_TABS) return state;
+  const at = state.tabs.findIndex((tab) => tab.id === id);
+  if (at < 0) return state;
+  const copy: Tab = { ...state.tabs[at], id: newTabId(), pinned: false };
+  const tabs = [...state.tabs];
+  tabs.splice(at + 1, 0, copy);
+  return settle({ ...state, tabs, active: copy.id });
+}
