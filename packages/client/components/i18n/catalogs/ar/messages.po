@@ -48815,3 +48815,34 @@ msgstr "لمن هم دون 18 عامًا، تُموَّه الصور المُع�
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "يفحص جهازك الصور ويغطي ما قد يكون جنسيًا منها. لا يُرسَل أي شيء إلى أي مكان."
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "طلبات مزعجة"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "طلبات من حسابات تبدو كأنها ترسل بالجملة. لا تصلك منها إشعارات. اقبل أحدها لنقله إلى محادثاتك."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "إظهار الطلبات المزعجة ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "إخفاء الطلبات المزعجة"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "أرسلت عددًا كبيرًا من الطلبات في وقت قصير. انتظر قليلًا ثم حاول مجددًا."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا حتى {date}. يعمل أصدقاؤك ومحادثاتك كالمعتاد. يمكنك الطعن من الإعدادات > البلاغات ووضع الحساب."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائل أو الصداقة في وقت قصير، لذلك أُوقفت الطلبات الجديدة مؤقتًا. يعمل أصدقاؤك ومحادثاتك كالمعتاد."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "إيقاف الطلبات الجديدة مؤقتًا"

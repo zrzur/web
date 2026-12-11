@@ -192,6 +192,7 @@ export function useSafetyLabels() {
     ClearActivity: t`Activity removed`,
     BlockActivityApp: t`App blocked from activities`,
     BlockActivityPicture: t`Picture blocked from activities`,
+    LimitContact: t`New requests paused`,
   };
 
   const appeal: Record<SafetyAppealStatus, string> = {

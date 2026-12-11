@@ -54,6 +54,11 @@ import {
 } from "./NotificationsController";
 import { reconnectDelay } from "./reconnectDelay";
 import { DESKTOP_DEVICE } from "./sessionName";
+import {
+  attachSpamRequests,
+  forgetSpamRequests,
+  isSpamConversation,
+} from "./spamRequests";
 
 // Switching accounts loads only when used (scripts/precacheShell.mjs)
 const accountSwitch = () => import("./accountSwitch");
@@ -210,13 +215,18 @@ class Lifecycle {
     // (ignored.ts): no unread mark, no count
     forgetIgnored();
     attachIgnored(this.client);
+    // and so is a request in the Spam folder (spamRequests.ts)
+    forgetSpamRequests();
+    attachSpamRequests(this.client);
     this.client.options.channelIsMuted = (ch) =>
       this.#controller.state.notifications.isMuted(ch) ||
-      isIgnoredConversation(ch);
+      isIgnoredConversation(ch) ||
+      isSpamConversation(ch);
 
     this.client.options.channelExclusiveMuted = (ch) =>
       this.#controller.state.notifications.isChannelMuted(ch) ||
-      isIgnoredConversation(ch);
+      isIgnoredConversation(ch) ||
+      isSpamConversation(ch);
 
     this.client.events.on("state", this.onState);
     this.client.on("ready", this.onReady);

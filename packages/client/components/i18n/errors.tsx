@@ -534,6 +534,8 @@ export function useError() {
           wait_seconds?: number;
         };
         const minutes = Math.max(1, Math.ceil((wait_seconds ?? 60) / 60));
+        if (requirement === "captcha")
+          return t`You've sent a lot of requests in a short time. Wait a little, then try again.`;
         if (requirement === "email")
           return t`This server asks you to verify your email address before you talk here.`;
         if (requirement === "account_age")
@@ -556,6 +558,17 @@ export function useError() {
       }
       if ((err.type as string) === "InvitesPaused") {
         return t`This server paused new members for now. Try again later.`;
+      }
+      if ((err.type as string) === "ContactLimited") {
+        const { until } = err as unknown as { until?: number };
+        if (typeof until === "number") {
+          const date = new Date(until).toLocaleString(i18n().locale, {
+            dateStyle: "medium",
+            timeStyle: "short",
+          });
+          return t`You sent too many message or friend requests in a short time, so new requests are paused until ${date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing.`;
+        }
+        return t`You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work.`;
       }
       if ((err.type as string) === "DirectMessagesPaused") {
         return t`A server you share paused direct messages between members for now.`;

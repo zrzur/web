@@ -48652,3 +48652,34 @@ msgstr "Under 18, flagged pictures are always blurred or hidden."
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Spam requests"
+msgstr "Spam requests"
+
+#: src/interface/navigation/channels/SpamFolder.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+
+#: src/interface/Friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Show spam requests ({0})"
+
+#: src/interface/Friends.tsx
+msgid "Hide spam requests"
+msgstr "Hide spam requests"
+
+#: components/i18n/errors.tsx
+msgid "You've sent a lot of requests in a short time. Wait a little, then try again."
+msgstr "You've sent a lot of requests in a short time. Wait a little, then try again."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+msgstr "You sent too many message or friend requests in a short time, so new requests are paused until {date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing."
+
+#: components/i18n/errors.tsx
+msgid "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+msgstr "You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work."
+
+#: components/app/interface/safety/labels.tsx
+msgid "New requests paused"
+msgstr "New requests paused"

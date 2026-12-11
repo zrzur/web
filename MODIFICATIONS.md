@@ -10,6 +10,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - New: Discover, Designs and public pages, Creator Studio, lobby, paid features, developer documentation, plugin SDK, server tournaments.
 - Account security (2026-12, proposal 0026): "Keep my account" at sign-in for an account its owner asked to delete, and the "This wasn't me" page (`/login/revert-email/:id/:token`) that undoes an e-mail change from the old address.
 - Sensitive pictures (2026-12, proposal 0026): an on-device classifier (open_nsfw weights through onnxruntime-web, off until the server turns it on) blurs or hides flagged pictures per the person's and the server's choice; nothing is sent anywhere.
+- Spam folders (2026-12, proposal 0026): message and friend requests the server marks as likely spam wait in their own folder, without notifications; limited-access and soft-limit messages.
 - Removed: upstream hosts, donation links, Mutant Remix emoji option, upstream artwork.
 - `packages/solid-livekit-components` is kept unmodified as a copy, no longer a submodule.
 
