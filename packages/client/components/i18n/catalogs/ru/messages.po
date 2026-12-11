@@ -46922,3 +46922,8 @@ msgstr "До 18 лет отмеченные изображения всегда 
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Ваше устройство проверяет изображения и скрывает те, что могут быть сексуальными. Ничего никуда не отправляется."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Размыть"

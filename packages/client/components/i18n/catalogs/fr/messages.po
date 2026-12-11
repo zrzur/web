@@ -46922,3 +46922,8 @@ msgstr "Avant 18 ans, les images signalées sont toujours floutées ou masquées
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Votre appareil vérifie les images et masque celles qui peuvent être à caractère sexuel. Rien n'est envoyé."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Flouter"

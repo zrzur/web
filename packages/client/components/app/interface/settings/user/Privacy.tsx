@@ -483,6 +483,7 @@ function MediaFilterRow(props: {
   disabled: boolean;
   onChange: (filter: MediaFilter) => void;
 }) {
+  const { t } = useLingui();
   const value = () =>
     (props.filter ?? DEFAULT_MEDIA_FILTER)[props.context] ?? "Blur";
   return (
@@ -509,7 +510,7 @@ function MediaFilterRow(props: {
             </MenuItem>
           </Show>
           <MenuItem value="Blur">
-            <Trans>Blur</Trans>
+            {t({ message: "Blur", context: "sensitive media" })}
           </MenuItem>
           <MenuItem value="Hide">
             <Trans>Hide</Trans>

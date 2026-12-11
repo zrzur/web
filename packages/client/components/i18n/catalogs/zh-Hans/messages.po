@@ -46922,3 +46922,8 @@ msgstr "未满 18 岁时，被标记的图片始终会被模糊或隐藏。"
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "你的设备会检查图片，并遮盖可能含有色情内容的图片。不会发送到任何地方。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "模糊"

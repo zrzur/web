@@ -46922,3 +46922,8 @@ msgstr "Con menos de 18 años, las imágenes marcadas siempre se difuminan u ocu
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Tu dispositivo revisa las imágenes y cubre las que pueden ser sexuales. No se envía nada a ningún sitio."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Difuminar"

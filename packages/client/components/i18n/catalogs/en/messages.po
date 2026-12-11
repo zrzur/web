@@ -48601,3 +48601,8 @@ msgstr "Under 18, flagged pictures are always blurred or hidden."
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Blur"

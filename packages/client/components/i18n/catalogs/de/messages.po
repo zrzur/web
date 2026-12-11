@@ -48603,3 +48603,8 @@ msgstr "Unter 18 werden markierte Bilder immer weichgezeichnet oder ausgeblendet
 #: components/app/interface/settings/user/Privacy.tsx
 msgid "Your device checks pictures and covers the ones that may be sexual. Nothing is sent anywhere."
 msgstr "Dein Gerät prüft Bilder und verdeckt solche, die sexuell sein könnten. Nichts wird irgendwohin gesendet."
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgctxt "sensitive media"
+msgid "Blur"
+msgstr "Weichzeichnen"
