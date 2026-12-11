@@ -46878,3 +46878,99 @@ msgstr "队伍始终留在其服务器。"
 #: components/i18n/errors.tsx
 msgid "Only the server's owner can be the team's captain."
 msgstr "只有服务器所有者才能担任队长。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Friends can ask to join the game you are playing, when the game allows it."
+msgstr "好友可以请求加入你正在玩的游戏（需游戏支持）。"
+
+#: components/app/interface/settings/user/Privacy.tsx
+msgid "Who can ask to join the game you are playing, when the game allows it. You say yes or no each time."
+msgstr "谁可以请求加入你正在玩的游戏（需游戏支持）。每次都由你决定是否同意。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Invite to play {0}"
+msgstr "邀请一起玩 {0}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} invites you to play"
+msgstr "{0} 邀请你一起玩"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "You invited people to play"
+msgstr "你邀请了大家一起玩"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0} of {1} in the group"
+msgstr "队伍中 {0}/{1} 人"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "This invite has expired."
+msgstr "此邀请已过期。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "{0, plural, one {Valid for # more minute} other {Valid for # more minutes}}"
+msgstr "{0, plural, other {还剩 # 分钟有效}}"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "That didn't work. Try again."
+msgstr "操作失败，请重试。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Sent to {0}."
+msgstr "已发送到 {0}。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Opening {0}…"
+msgstr "正在打开 {0}…"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Meet in voice, then join through the game's friends list."
+msgstr "先在语音中会合，再通过游戏内的好友列表加入。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Start {0} and join through its friends list."
+msgstr "启动 {0}，再通过其好友列表加入。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Open Zrzur on your computer to join {0}."
+msgstr "在电脑上打开 Zrzur 以加入 {0}。"
+
+#: components/app/interface/channels/text/gameInvite/GameInviteCard.tsx
+msgid "Join puts people straight into your game."
+msgstr "点击加入即可直接进入你的游戏。"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Asked. Waiting for an answer…"
+msgstr "已请求，等待回复…"
+
+#: components/ui/components/features/activity/ProfileActivity.tsx
+msgid "Couldn't ask. Try again"
+msgstr "请求失败，请重试"
+
+#: components/client/GameJoinNotices.tsx
+msgid "{0} asks to join your game {1}"
+msgstr "{0} 请求加入你的游戏 {1}"
+
+#: components/client/GameJoinNotices.tsx
+msgid "The request expired before your answer."
+msgstr "该请求在你回复前已过期。"
+
+#: components/client/GameJoinNotices.tsx
+msgid "Your request to join was declined."
+msgstr "你的加入请求被拒绝了。"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: sent to {game}."
+msgstr "你已加入：已发送到 {game}。"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in: opening {game}…"
+msgstr "你已加入：正在打开 {game}…"
+
+#: components/client/GameJoinNotices.tsx
+msgid "You're in. Start {game} and join through its friends list."
+msgstr "你已加入。启动 {game}，再通过其好友列表加入。"
+
+#: src/interface/channels/text/Composition.tsx
+msgid "Invite to {0}"
+msgstr "邀请加入 {0}"

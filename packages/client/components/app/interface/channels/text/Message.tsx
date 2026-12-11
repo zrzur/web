@@ -87,6 +87,12 @@ const MessageSelectOverlay = lazy(() =>
 const PollCard = lazy(() =>
   import("./poll/PollCard").then((m) => ({ default: m.PollCard })),
 );
+// Invites to play are rare too: their card loads with the first one
+const GameInviteCard = lazy(() =>
+  import("./gameInvite/GameInviteCard").then((m) => ({
+    default: m.GameInviteCard,
+  })),
+);
 
 interface Props {
   /**
@@ -592,6 +598,9 @@ export function Message(props: Props) {
         </ForwardedFrame>
         <Show when={props.message.poll}>
           <PollCard message={props.message} />
+        </Show>
+        <Show when={props.message.gameInvite}>
+          <GameInviteCard message={props.message} />
         </Show>
         <MessageComponents
           blocks={props.message.components}

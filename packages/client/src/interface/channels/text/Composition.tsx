@@ -66,11 +66,17 @@ import {
 } from "@revolt/app/interface/channels/text/poll/pollShortcut";
 import { startAccess } from "@revolt/app/interface/channels/threadAccess";
 import { ContextMenu, ContextMenuButton } from "@revolt/app/menus/ContextMenu";
+import { desktopDetected } from "@revolt/client/ActivityWorker";
 import Breakpoint from "@revolt/common/Breakpoint";
 import { deviceMac, shortcutFor } from "@revolt/keybinds/active";
 import { ariaKeys } from "@revolt/keybinds/keyLabels";
 import type { ShortcutId } from "@revolt/keybinds/keymap";
 import { isMac } from "@revolt/keybinds/shortcuts";
+import { useVoice } from "@revolt/rtc";
+import {
+  ownGame,
+  ownJoinSecret,
+} from "@revolt/ui/components/features/gameInvites/gameInvites";
 import { flySend } from "@revolt/ui/motion/micro";
 import type { AddChoice } from "./ComposerAddPanel";
 import { RulesGate } from "./RulesGate";
@@ -129,7 +135,7 @@ export function MessageComposition(props: Props) {
   const client = useClient();
   const botDms = useBotDms();
   const { limits } = useInstance();
-  const { openModal, isOpen } = useModals();
+  const { openModal, isOpen, showError } = useModals();
 
   const isTimedOut = createIsTimedOut(
     () => props.channel.server?.member?.timeout,
@@ -512,6 +518,51 @@ export function MessageComposition(props: Props) {
   function createPoll() {
     if (!canPoll()) return;
     openModal({ type: "create_poll", channel: props.channel });
+  }
+
+  // Invite to play (P7-08): the game the desktop app sees you playing, in a
+  // chat where you may write; the join secret (when the game gave one) goes
+  // to the server, never into the message
+  const voice = useVoice();
+  const inviteGame = createMemo(() =>
+    props.channel.type === "SavedMessages" ||
+    !props.channel.havePermission("SendMessage") ||
+    isTimedOut() ||
+    announcementOnly()
+      ? undefined
+      : ownGame(desktopDetected()),
+  );
+  const [inviting, setInviting] = createSignal(false);
+  async function inviteToGame() {
+    const own = inviteGame();
+    if (!own || inviting()) return;
+    setInviting(true);
+    try {
+      const secret = own.joinable
+        ? await ownJoinSecret(own.game.application_id)
+        : undefined;
+      // where to meet: the call you are in, when it is this chat or a
+      // voice channel of this server
+      const call = voice?.channel();
+      const meet =
+        call &&
+        (call.id === props.channel.id ||
+          (props.channel.serverId && call.serverId === props.channel.serverId))
+          ? call.id
+          : undefined;
+      await props.channel.sendMessage({
+        game_invite: {
+          game: own.game,
+          ...(own.party ? { party: own.party } : {}),
+          ...(secret ? { secret } : {}),
+          ...(meet ? { voice_channel: meet } : {}),
+        },
+      });
+    } catch (error) {
+      showError(error);
+    } finally {
+      setInviting(false);
+    }
   }
 
   // Ctrl+Shift+8 (Command on a Mac) opens "Create poll" for the message box
@@ -1024,6 +1075,24 @@ export function MessageComposition(props: Props) {
                       {void (pickerTriggers = triggerProps)}
                       {/* polls: their own button where they can be posted
                           (phones have it in the "+" sheet) */}
+                      <Show when={inviteGame() && draftEmpty() && !phone}>
+                        <MessageBox.InlineIcon data-composer-extra>
+                          <IconButton
+                            aria-label={t`Invite to ${inviteGame()!.game.name}`}
+                            data-testid="composer-game-invite"
+                            isDisabled={inviting()}
+                            use:floating={{
+                              tooltip: {
+                                placement: "top",
+                                content: t`Invite to ${inviteGame()!.game.name}`,
+                              },
+                            }}
+                            onPress={() => void inviteToGame()}
+                          >
+                            <Icon name="game-controller" size={22} />
+                          </IconButton>
+                        </MessageBox.InlineIcon>
+                      </Show>
                       <Show when={canPoll() && draftEmpty() && !phone}>
                         <MessageBox.InlineIcon data-composer-extra>
                           <IconButton

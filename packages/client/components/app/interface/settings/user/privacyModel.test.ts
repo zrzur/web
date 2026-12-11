@@ -11,9 +11,11 @@ describe("narrowToPrivate", () => {
       friend_requests: "Everyone",
       profile: "Mutual",
       mutuals: "Mutual",
+      join_requests: "Mutual",
       private_account: true,
     };
     expect(narrowToPrivate(wide)).toMatchObject({
+      join_requests: "Friends",
       direct_messages: "Friends",
       group_invites: "Friends",
       message_requests_off: false,
@@ -30,9 +32,11 @@ describe("narrowToPrivate", () => {
       friend_requests: "Nobody",
       profile: "Nobody",
       mutuals: "Friends",
+      join_requests: "Nobody",
       private_account: true,
     };
     expect(narrowToPrivate(narrow)).toMatchObject({
+      join_requests: "Nobody",
       group_invites: "Nobody",
       friend_requests: "Nobody",
       profile: "Nobody",

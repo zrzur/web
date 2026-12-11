@@ -6,6 +6,9 @@ export type PrivacyAudience = "Mutual" | "Friends" | "Nobody";
 /** Who may send you a friend request, widest first */
 export type FriendRequestPrivacy = "Everyone" | "Mutual" | "Nobody";
 
+/** Who may ask to join the game you are playing; off (`Nobody`) until chosen */
+export type JoinRequestPrivacy = "Mutual" | "Friends" | "Nobody";
+
 /**
  * Every privacy setting the server knows. Servers from before 2026-11-30
  * don't send `friend_requests`, `profile` or `mutuals`: those rows wait.
@@ -23,6 +26,11 @@ export type Privacy = UserPrivacy & {
    * saved ones for when it is off again.
    */
   private_account?: boolean;
+  /**
+   * Who may ask to join the game you are playing (P7-08). Servers from
+   * before game invites don't send it: the row waits.
+   */
+  join_requests?: JoinRequestPrivacy;
 };
 
 /**
@@ -44,5 +52,6 @@ export function narrowToPrivate(privacy: Privacy): Privacy {
   }
   if (privacy.profile === "Mutual") narrowed.profile = "Friends";
   if (privacy.mutuals === "Mutual") narrowed.mutuals = "Friends";
+  if (privacy.join_requests === "Mutual") narrowed.join_requests = "Friends";
   return narrowed;
 }
