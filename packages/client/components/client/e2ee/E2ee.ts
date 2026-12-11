@@ -724,7 +724,10 @@ export class E2ee implements MessageCodec {
       )) as { epoch: number; group_info?: string };
       if (info.epoch > 0) {
         markEncryptedChat(id);
-        if (!(await this.#joinFromOutside(id)))
+        if (
+          !(await this.#welcomedSince(id)) &&
+          !(await this.#joinFromOutside(id))
+        )
           throw new E2eeSendError("not_ready");
       } else {
         // a new group only when everyone in the chat can read it
@@ -1126,7 +1129,19 @@ export class E2ee implements MessageCodec {
     const info = (await this.#client.api.get(
       `/channels/${channel}/e2ee/group_info` as never,
     )) as { epoch: number };
-    if (info.epoch > 0) await this.#joinFromOutside(channel);
+    if (info.epoch > 0 && !(await this.#welcomedSince(channel)))
+      await this.#joinFromOutside(channel);
+  }
+
+  /**
+   * The group moved on between looking for Welcomes and reading its epoch:
+   * this device may have been welcomed meanwhile (the server stores a
+   * commit's Welcomes before the commit). Joining from outside instead would
+   * leave it unable to read what was sent in that epoch.
+   */
+  async #welcomedSince(channel: string): Promise<boolean> {
+    await this.#acceptWelcomes();
+    return this.#w().call("hasGroup", { group: channel });
   }
 
   // ------------------------------------------------------------ calls (0029)
