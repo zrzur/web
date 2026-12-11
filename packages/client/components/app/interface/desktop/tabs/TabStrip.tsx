@@ -527,8 +527,9 @@ export function TabStrip() {
       getComputedStyle(lead).direction === "rtl"
         ? window.innerWidth - box.right
         : box.left;
-    // less the 6 px gap between it and the first tab
-    setLeadWidth(Math.max(0, Math.round(rail - from - 6)));
+    // less the 6 px gap between it and the first tab; past the rail
+    // already (the logo fills it), it pulls the tabs back instead
+    setLeadWidth(Math.round(rail - from - 6));
   };
   onMount(() => {
     measureLead();
@@ -552,7 +553,12 @@ export function TabStrip() {
         ref={lead}
         aria-hidden="true"
         style={
-          leadWidth() === undefined ? undefined : { width: `${leadWidth()}px` }
+          leadWidth() === undefined
+            ? undefined
+            : {
+                width: `${Math.max(0, leadWidth()!)}px`,
+                "margin-inline-end": `${Math.min(0, leadWidth()!)}px`,
+              }
         }
       />
       <Strip

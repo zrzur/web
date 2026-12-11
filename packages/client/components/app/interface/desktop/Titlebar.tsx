@@ -286,6 +286,13 @@ const Base = styled("div", {
       height: "42px",
       gridTemplateColumns: "auto minmax(0, 1fr) auto",
       "& > :nth-child(2)": { maxWidth: "none", justifyContent: "flex-start" },
+      // the logo stands in a column as wide as the server rail, centred
+      // over the rail's icons (owner, 2026-12-11)
+      "& > :first-child:not([data-macos='true'])": {
+        width: "var(--z-rail-width, 72px)",
+        justifyContent: "center",
+        "& > img": { marginInline: "0 !important" },
+      },
     },
 
     "&[data-disconnected='true']": {
