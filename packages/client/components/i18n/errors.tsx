@@ -562,10 +562,13 @@ export function useError() {
       if ((err.type as string) === "ContactLimited") {
         const { until } = err as unknown as { until?: number };
         if (typeof until === "number") {
-          const date = new Date(until).toLocaleString(i18n().locale, {
-            dateStyle: "medium",
-            timeStyle: "short",
-          });
+          const date = new Date(until)
+            .toLocaleString(i18n().locale, {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })
+            // one unit: the time never breaks away from its "AM"/"ص"
+            .replace(/ /g, " ");
           return t`You sent too many message or friend requests in a short time, so new requests are paused until ${date}. Your friends and conversations still work. You can appeal in Settings > Reports & standing.`;
         }
         return t`You sent too many message or friend requests in a short time, so new requests are paused for a while. Your friends and conversations still work.`;
