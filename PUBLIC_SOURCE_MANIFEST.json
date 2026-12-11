@@ -41188,8 +41188,8 @@
     },
     {
       "path": "packages/client/src/interface/navigation/channels/ServerSidebar.tsx",
-      "sha256": "05b8b8d23cc071c6194181c6949a2c2f628ade707b0670aa3c9704be70c036da",
-      "bytes": 49732,
+      "sha256": "16b0b190de3ac9ee71107b217b2190cde83d0fd54d66ef087a9ba16abfc24e18",
+      "bytes": 49941,
       "category": "product-source-or-build-manifest"
     },
     {
