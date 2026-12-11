@@ -47004,3 +47004,27 @@ msgstr "你在短时间内发送了过多私信请求或好友请求，因此新
 #: components/app/interface/safety/labels.tsx
 msgid "New requests paused"
 msgstr "新请求已暂停"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "通行密钥"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "已添加通行密钥。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "使用设备的指纹、面容或 PIN 码代替密码登录。"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "此设备已有你账号的通行密钥。"
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "使用通行密钥登录"

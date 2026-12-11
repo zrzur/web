@@ -48685,3 +48685,27 @@ msgstr "Du hast in kurzer Zeit zu viele Nachrichten- oder Freundschaftsanfragen 
 #: components/app/interface/safety/labels.tsx
 msgid "New requests paused"
 msgstr "Neue Anfragen pausiert"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Passkey"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Passkeys"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Passkey hinzugefügt."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Melde dich mit dem Fingerabdruck, dem Gesicht oder der PIN deines Geräts statt mit deinem Passwort an."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Dieses Gerät hat schon einen Passkey für dein Konto."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Mit einem Passkey anmelden"

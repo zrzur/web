@@ -48846,3 +48846,27 @@ msgstr "أرسلت عددًا كبيرًا جدًا من طلبات الرسائ
 #: components/app/interface/safety/labels.tsx
 msgid "New requests paused"
 msgstr "إيقاف الطلبات الجديدة مؤقتًا"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "مفتاح مرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "مفاتيح المرور"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "أُضيف مفتاح المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "سجّل الدخول ببصمة جهازك أو وجهك أو رمزه بدلاً من كلمة المرور."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "لهذا الجهاز مفتاح مرور لحسابك بالفعل."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "تسجيل الدخول بمفتاح مرور"

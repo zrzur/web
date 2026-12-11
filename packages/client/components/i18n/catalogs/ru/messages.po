@@ -47004,3 +47004,27 @@ msgstr "Вы отправили слишком много запросов на 
 #: components/app/interface/safety/labels.tsx
 msgid "New requests paused"
 msgstr "Новые запросы приостановлены"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Ключ доступа"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Ключи доступа"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Ключ доступа добавлен."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Входите с помощью отпечатка пальца, лица или PIN-кода устройства вместо пароля."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "На этом устройстве уже есть ключ доступа для вашего аккаунта."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Войти с ключом доступа"

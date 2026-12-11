@@ -47004,3 +47004,27 @@ msgstr "Vous avez envoyé trop de demandes de message ou d'ami en peu de temps :
 #: components/app/interface/safety/labels.tsx
 msgid "New requests paused"
 msgstr "Nouvelles demandes suspendues"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey"
+msgstr "Clé d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkeys"
+msgstr "Clés d'accès"
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Passkey added."
+msgstr "Clé d'accès ajoutée."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "Sign in with your device's fingerprint, face or PIN instead of your password."
+msgstr "Connectez-vous avec l'empreinte digitale, le visage ou le code PIN de votre appareil au lieu de votre mot de passe."
+
+#: components/app/interface/settings/user/Account.tsx
+msgid "This device already has a passkey for your account."
+msgstr "Cet appareil a déjà une clé d'accès pour votre compte."
+
+#: components/auth/src/flows/FlowLogin.tsx
+msgid "Sign in with a passkey"
+msgstr "Se connecter avec une clé d'accès"
