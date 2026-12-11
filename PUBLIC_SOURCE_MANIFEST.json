@@ -6508,8 +6508,8 @@
     },
     {
       "path": "packages/client/components/modal/modals/SuperchargeServer.tsx",
-      "sha256": "9cf3e03a51e3774a9d5a081d75a0441388a2359488b5f202fce727576d4f27bc",
-      "bytes": 76949,
+      "sha256": "00e4f35031a3438ba5511cfbb0f879c4dab526795ed16eee4cfc8e936052a89c",
+      "bytes": 78954,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -11890,8 +11890,8 @@
     },
     {
       "path": "packages/client/panda.config.ts",
-      "sha256": "a663a048a00ac46dba105403cab0baca3ac22589384a46f58e1cf15f666308f7",
-      "bytes": 7355,
+      "sha256": "2cc03a70231dd74c12b06cffff73ef70431de4138f9a4344af1748af8fd4eade",
+      "bytes": 7136,
       "category": "product-source-or-build-manifest"
     },
     {
