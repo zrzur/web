@@ -176,8 +176,27 @@ export function StickerList(props: { server: Server }) {
           }}
         >
           <Upload>
-            <PickedTile aria-hidden="true">
-              <Show when={preview()} fallback={<Icon name="image" size={28} />}>
+            {/* the picture square picks the file itself (owner, 2026-12-11:
+                no separate button) */}
+            <PickedTile
+              type="button"
+              disabled={isFull() || busy()}
+              data-picked={!!preview()}
+              aria-label={file() ? t`Choose another` : t`Choose a picture`}
+              title={file() ? t`Choose another` : t`Choose a picture`}
+              onClick={() => input?.click()}
+            >
+              <Show
+                when={preview()}
+                fallback={
+                  <>
+                    <Icon name="upload-simple" size={24} />
+                    <span>
+                      <Trans>Choose a picture</Trans>
+                    </span>
+                  </>
+                }
+              >
                 <img src={preview()} alt="" />
               </Show>
             </PickedTile>
@@ -189,17 +208,6 @@ export function StickerList(props: { server: Server }) {
               data-sticker-file
               onChange={(event) => void pick(event.currentTarget.files?.[0])}
             />
-            <Button
-              size="md"
-              variant="tonal"
-              isDisabled={isFull() || busy()}
-              onPress={() => input?.click()}
-            >
-              <Icon name="upload-simple" size={18} />
-              <Show when={file()} fallback={<Trans>Choose a picture</Trans>}>
-                <Trans>Choose another</Trans>
-              </Show>
-            </Button>
             <NameField>
               <TextField
                 label={t`Name`}
@@ -345,51 +353,63 @@ export function StickerList(props: { server: Server }) {
 }
 
 /**
- * [tile] [Choose a picture]
- * [tile] [Name ...........] [Emoji]
- * [Description ..........] [Add sticker]
- * hint or error
- * Phones: one column.
+ * [tile] [Name ..............] [Emoji]
+ * [tile] [Description ...............]
+ * [hint ...................] [Add sticker]
+ * The tile is the picker. Phones: one column.
  */
 const Upload = styled("div", {
   base: {
     display: "grid",
-    gridTemplateColumns: "96px minmax(0, 1fr) 120px auto",
-    gridTemplateAreas:
-      '"tile file file file" "tile name emoji emoji" "desc desc desc add" "hint hint hint hint"',
+    gridTemplateColumns: "136px minmax(0, 1fr) 160px",
+    gridTemplateAreas: '"tile name emoji" "tile desc desc" "hint hint add"',
     alignItems: "end",
-    columnGap: "12px",
+    columnGap: "16px",
     rowGap: "12px",
     padding: "16px 20px",
-    "& > button": { gap: "8px" },
-    "& > button:not([type=submit])": {
-      gridArea: "file",
-      justifySelf: "start",
-      maxWidth: "100%",
-    },
-    "& > button[type=submit]": { gridArea: "add" },
+    "& > button[type=submit]": { gridArea: "add", alignSelf: "center" },
     _phone: {
       gridTemplateColumns: "minmax(0, 1fr)",
-      gridTemplateAreas: '"tile" "file" "name" "emoji" "desc" "add" "hint"',
+      gridTemplateAreas: '"tile" "name" "emoji" "desc" "add" "hint"',
       padding: "16px",
-      "& > button": { width: "100%", minHeight: "44px" },
+      "& > button[type=submit]": { width: "100%", minHeight: "44px" },
     },
   },
 });
 
-const PickedTile = styled("div", {
+const PickedTile = styled("button", {
   base: {
+    all: "unset",
+    boxSizing: "border-box",
     gridArea: "tile",
-    alignSelf: "start",
-    display: "grid",
-    placeItems: "center",
-    width: "96px",
-    height: "96px",
-    borderRadius: "12px",
+    alignSelf: "stretch",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    minHeight: "120px",
+    padding: "8px",
+    borderRadius: "10px",
+    border: "1px dashed var(--z-border-strong, var(--z-border-subtle))",
     background: "var(--z-bg-raised)",
     color: "var(--z-fg-muted)",
+    fontSize: "12px",
+    lineHeight: "16px",
+    fontWeight: 600,
+    textAlign: "center",
+    cursor: "pointer",
     overflow: "hidden",
+    transition: "border-color 0.12s, color 0.12s",
+    _hover: { borderColor: "var(--z-accent)", color: "var(--z-fg-primary)" },
+    _focusVisible: {
+      outline: "2px solid var(--z-focus)",
+      outlineOffset: "2px",
+    },
+    _disabled: { cursor: "not-allowed", opacity: 0.5 },
+    "&[data-picked='true']": { padding: 0, borderStyle: "solid" },
     "& img": { width: "100%", height: "100%", objectFit: "contain" },
+    _phone: { minHeight: "140px" },
   },
 });
 
@@ -402,6 +422,7 @@ const DescriptionField = styled("div", {
 const Hint = styled("p", {
   base: {
     gridArea: "hint",
+    alignSelf: "center",
     margin: 0,
     fontSize: "13px",
     lineHeight: "18px",
