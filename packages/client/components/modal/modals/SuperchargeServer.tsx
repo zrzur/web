@@ -2191,7 +2191,8 @@ const LevelNumber = styled("i", {
     // the feathers are drawn on the left in every language
     right: "18px",
     zIndex: -1,
-    fontSize: "84px",
+    // a display numeral, not body text: sized with the window like the headline
+    fontSize: "clamp(64px, 7vw, 84px)",
     lineHeight: "1",
     fontWeight: 900,
     fontStyle: "normal",
