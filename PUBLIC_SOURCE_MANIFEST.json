@@ -6166,8 +6166,8 @@
     },
     {
       "path": "packages/client/components/modal/lib/ServerImportFlow.tsx",
-      "sha256": "9a5d12ea287150ad93c472a4cbd503129d8205d2dbcd49e7c875c4950b0e2c40",
-      "bytes": 39040,
+      "sha256": "ed0c692b6948b1c23ffb618d7ca13aa7d7e1768fff026291432562e02af2c650",
+      "bytes": 37515,
       "category": "product-source-or-build-manifest"
     },
     {
