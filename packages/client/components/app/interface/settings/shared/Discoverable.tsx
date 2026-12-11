@@ -341,7 +341,8 @@ export function Discoverable(props: {
                     <For each={tags()}>
                       {(tag) => (
                         <TagChip>
-                          #{tag}
+                          {/* "#fps" stays "#fps" on a right-to-left page */}
+                          <bdi>#{tag}</bdi>
                           <button
                             type="button"
                             aria-label={t`Remove tag ${tag}`}

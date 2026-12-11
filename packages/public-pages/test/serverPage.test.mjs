@@ -73,7 +73,7 @@ globalThis.fetch = async (url) => {
 
 const { handle } = await import("../src/server.mjs");
 const { pageMeta, headTags } = await import("../src/head.mjs");
-const { SERVER_WORDS, serverBlock, languageName, reportLink } =
+const { SERVER_WORDS, membersLine, serverBlock, languageName, reportLink } =
   await import("../src/serverPage.mjs");
 
 async function get(path) {
@@ -108,7 +108,7 @@ test("an opted-in server is indexable, with its plain page in front", async () =
   assert.match(page.body, /application\/ld\+json/);
   // the plain page: name, Arabic words, rough count, language, join, report
   assert.match(page.body, /<div id="server-static">/);
-  assert.match(page.body, /<h1 dir="auto">Falcon Arena \| ساحة الصقور<\/h1>/);
+  assert.match(page.body, /<h1><bdi>Falcon Arena \| ساحة الصقور<\/bdi><\/h1>/);
   assert.match(page.body, /نحو 1000 عضو/);
   assert.doesNotMatch(page.body, /1234/);
   assert.match(page.body, /العربية/);
@@ -131,7 +131,7 @@ test("a server whose owner did not switch it on says noindex", async () => {
   assert.equal(page.headers["X-Robots-Tag"], "noindex");
   assert.match(page.body, /<meta name="robots" content="noindex">/);
   // still a plain page for a visitor who was sent the link
-  assert.match(page.body, /<h1 dir="auto">Quiet Study<\/h1>/);
+  assert.match(page.body, /<h1><bdi>Quiet Study<\/bdi><\/h1>/);
 });
 
 test("the sitemap lists only opted-in servers", async () => {
@@ -218,4 +218,43 @@ test("the page's words exist in all seven languages", () => {
 test("only the API was asked, never another host", () => {
   assert.ok(calls.length > 0);
   for (const url of calls) assert.match(url, /^http:\/\/api\.example\.test\//);
+});
+
+test("the member count takes the language's plural form", () => {
+  const line = (lang, n) => membersLine(SERVER_WORDS[lang], lang, n);
+  assert.equal(line("en", 1), "About 1 member");
+  assert.equal(line("en", 40), "About 40 members");
+  assert.equal(line("ar", 1), "نحو عضو واحد");
+  assert.equal(line("ar", 2), "نحو عضوين");
+  assert.equal(line("ar", 3), "نحو 3 أعضاء");
+  assert.equal(line("ar", 20), "نحو 20 عضوًا");
+  assert.equal(line("ar", 100), "نحو 100 عضو");
+  assert.equal(line("de", 1), "Etwa 1 Mitglied");
+  assert.equal(line("fr", 1), "Environ 1 membre");
+  assert.equal(line("ru", 21), "Около 21 участника");
+  assert.equal(line("ru", 5), "Около 5 участников");
+  assert.equal(line("zh-Hans", 3), "约 3 名成员");
+});
+
+test("the icon is a tile: the picture as its background, a plain tile without one", () => {
+  const block = (data) =>
+    serverBlock({
+      data,
+      lang: "en",
+      canonical: "https://d.test/x",
+      app: "https://a.test",
+      media: "https://m.test",
+      website: "https://w.test",
+    });
+  const withIcon = block({
+    ...CARDS.falcons,
+    icon: { _id: "ic0n", tag: "icons" },
+  });
+  assert.match(
+    withIcon,
+    /<span class="icon" aria-hidden="true" style="background-image:url\(&quot;https:\/\/m\.test\/icons\/ic0n&quot;\)"><\/span>/,
+  );
+  const without = block({ ...CARDS.falcons, icon: undefined });
+  assert.match(without, /<span class="icon" aria-hidden="true"><\/span>/);
+  assert.doesNotMatch(without, /<img/);
 });
