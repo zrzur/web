@@ -25,6 +25,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn.
 - 2026-12-11: in-app tabs in the title bar (off by default, Settings → Advanced): a tab is an address and its own history, only the front tab is drawn. Split view shows two tabs side by side (a second, in-memory router for the side view).
 - 2026-12-11: gift links (P7-14): buy Feather or Wings as a gift link in Settings → Subscriptions, send it to a friend in a DM, a gift card in chat with Redeem, and `/gift/<code>`.
+- 2026-12-11: more connections and linked roles (P7-15): Spotify, Xbox and PlayStation cards and a Bluesky card (handle proof with a code) in Settings → Connections, their profile panels, a Linked role setting on each role, and Linked roles members take in their server identity.
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

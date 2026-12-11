@@ -49,6 +49,12 @@ export type LinkedAccounts = {
   twitch?: ServiceConnection;
   github?: ServiceConnection;
   battlenet?: ServiceConnection;
+  /** P7-15 */
+  spotify?: ServiceConnection;
+  xbox?: ServiceConnection;
+  playstation?: ServiceConnection;
+  /** Proven with a DNS record or a file, not a sign-in page */
+  bluesky?: ServiceConnection;
 };
 
 /** Where Steam sends people back to, in this app */

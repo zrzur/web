@@ -34,6 +34,7 @@ import {
   SignInStuck,
   UsTransfer,
 } from "./ServiceCards";
+import { BlueskyCard } from "./BlueskyCard";
 import {
   type LinkedAccount,
   type LinkedAccounts,
@@ -106,6 +107,9 @@ export function Connections() {
               twitch: list().twitch,
               github: list().github,
               battlenet: list().battlenet,
+              spotify: list().spotify,
+              xbox: list().xbox,
+              playstation: list().playstation,
             }}
             onChange={(service, account) =>
               setData((current) =>
@@ -114,6 +118,26 @@ export function Connections() {
                       ...current,
                       [service]: {
                         available: current[service]?.available ?? true,
+                        account,
+                      },
+                    }
+                  : current,
+              )
+            }
+          />
+        )}
+      </Show>
+      <Show when={data()}>
+        {(list) => (
+          <BlueskyCard
+            connection={list().bluesky}
+            onChange={(account) =>
+              setData((current) =>
+                current
+                  ? {
+                      ...current,
+                      bluesky: {
+                        available: current.bluesky?.available ?? true,
                         account,
                       },
                     }
