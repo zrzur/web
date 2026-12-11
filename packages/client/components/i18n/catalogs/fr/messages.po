@@ -48790,3 +48790,135 @@ msgstr "Dupliquer l’onglet"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Reopen closed tab"
 msgstr "Rouvrir l’onglet fermé"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A DNS TXT record named"
+msgstr "Un enregistrement DNS TXT nommé"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A text file at"
+msgstr "Un fichier texte à l’adresse"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "N’importe où dans la description de ton profil Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "Bluesky ne peut pas encore être lié sur ce serveur."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky handle"
+msgstr "Identifiant Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Connect Bluesky"
+msgstr "Lier Bluesky"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Drop"
+msgstr "Retirer"
+
+#: components/ui/components/features/profiles/ProfileConnections.tsx
+msgid "From {0}"
+msgstr "Depuis {0}"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Gamertag"
+msgstr "Gamertag"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Get code"
+msgstr "Obtenir le code"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "J’accepte que Zrzur copie ceci et l’affiche sur mon profil, y compris ce que cela peut révéler sur moi."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Link your {0} account first in Settings, Connections."
+msgstr "Lie d’abord ton compte {0} dans Paramètres, Connexions."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role"
+msgstr "Rôle lié"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role service"
+msgstr "Service du rôle lié"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked roles"
+msgstr "Rôles liés"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Les membres prennent ce rôle eux-mêmes une fois qu’ils ont lié un compte sur ce service, et le perdent quand ils le délient. Seulement pour les rôles sans droits de modération."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Needs a linked {0} account"
+msgstr "Nécessite un compte {0} lié"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "PSN online ID"
+msgstr "ID en ligne PSN"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "Place ce code à l’un de ces endroits, puis appuie sur Vérifier :"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "Lu une fois lors de la liaison. Déconnecter le supprime aussitôt et retire les rôles de serveur qu’il t’a donnés."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Spotify profile"
+msgstr "Profil Spotify"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "Nous n’avons pas encore trouvé le code pour cet identifiant. Les changements DNS peuvent prendre quelques minutes."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "nous le lisons une fois, lors de la liaison. Lie à nouveau pour le mettre à jour. Nous ne gardons aucune connexion."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "Tu peux retirer le code une fois la liaison faite."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "Tu prouves que l’identifiant est à toi en plaçant un code là où toi seul le peux. Bluesky ne te demande jamais de te connecter pour cela."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Your Bluesky handle."
+msgstr "Ton identifiant Bluesky."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "ton gamertag, et rien d’autre, et le gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "Ton gamertag, pour que tes amis puissent t’ajouter."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "ton identifiant, son ID de compte, ton nom d’affichage et ta photo, et les gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "ton ID en ligne PSN, et rien d’autre, et le gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "Ton ID en ligne PSN, pour que tes amis puissent t’ajouter."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "ton nom d’affichage Spotify, ta photo et le lien de ton profil, rien sur ce que tu écoutes, et les gardons dans l’UE."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your Spotify profile."
+msgstr "Ton profil Spotify."

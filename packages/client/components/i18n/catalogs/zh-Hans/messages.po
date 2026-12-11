@@ -48790,3 +48790,135 @@ msgstr "复制标签页"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Reopen closed tab"
 msgstr "重新打开关闭的标签页"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A DNS TXT record named"
+msgstr "名为以下名称的 DNS TXT 记录"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A text file at"
+msgstr "位于以下地址的文本文件"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "Bluesky 个人简介中的任意位置"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "此服务器暂不能关联 Bluesky。"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky handle"
+msgstr "Bluesky 用户名"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Connect Bluesky"
+msgstr "关联 Bluesky"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Drop"
+msgstr "放弃"
+
+#: components/ui/components/features/profiles/ProfileConnections.tsx
+msgid "From {0}"
+msgstr "来自 {0}"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Gamertag"
+msgstr "玩家代号"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Get code"
+msgstr "获取代码"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "我同意 Zrzur 复制这些内容并在我的个人资料中显示，包括它可能透露的关于我的任何信息。"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Link your {0} account first in Settings, Connections."
+msgstr "请先在“设置 > 关联账号”中关联你的 {0} 账号。"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role"
+msgstr "关联角色"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role service"
+msgstr "关联角色的服务"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked roles"
+msgstr "关联角色"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "成员关联此服务的账号后可自行领取此角色，解除关联后即失去。仅限没有管理权限的角色。"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Needs a linked {0} account"
+msgstr "需要已关联的 {0} 账号"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "PSN online ID"
+msgstr "PSN 在线 ID"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "把这段代码放在以下任一位置，然后点击“检查”："
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "仅在关联时读取一次。断开关联会立即删除，并收回由此获得的服务器角色。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Spotify profile"
+msgstr "Spotify 个人资料"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "暂未找到此用户名的代码。DNS 更改可能需要几分钟。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "我们只在关联时读取一次。重新关联即可更新。我们不保留任何登录信息。"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "关联完成后即可移除这段代码。"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "你只需把代码放在只有你能修改的地方，即可证明该用户名属于你。此过程不需要登录 Bluesky。"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Your Bluesky handle."
+msgstr "你的 Bluesky 用户名。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "你的玩家代号，仅此而已，并将其保存在欧盟境内。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "你的玩家代号，方便好友添加你。"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "你的用户名、其账号 ID、显示名称和头像，并将其保存在欧盟境内。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "你的 PSN 在线 ID，仅此而已，并将其保存在欧盟境内。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "你的 PSN 在线 ID，方便好友添加你。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "你的 Spotify 显示名称、头像和个人资料链接，不包括你听什么，并将其保存在欧盟境内。"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your Spotify profile."
+msgstr "你的 Spotify 个人资料。"

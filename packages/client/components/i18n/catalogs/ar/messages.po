@@ -50632,3 +50632,135 @@ msgstr "تكرار علامة التبويب"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Reopen closed tab"
 msgstr "إعادة فتح علامة التبويب المغلقة"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A DNS TXT record named"
+msgstr "سجل DNS من نوع TXT باسم"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "A text file at"
+msgstr "ملف نصي على العنوان"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "في أي مكان من وصف ملفك على Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "لا يمكن ربط Bluesky على هذا السيرفر بعد."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Bluesky handle"
+msgstr "معرّف Bluesky"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Connect Bluesky"
+msgstr "ربط Bluesky"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Drop"
+msgstr "تخلَّ عنه"
+
+#: components/ui/components/features/profiles/ProfileConnections.tsx
+msgid "From {0}"
+msgstr "من {0}"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Gamertag"
+msgstr "Gamertag"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Get code"
+msgstr "احصل على الرمز"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "أوافق على أن ينسخ Zrzur هذا ويعرضه في ملفي، بما في ذلك أي شيء قد يكشفه عني."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Link your {0} account first in Settings, Connections."
+msgstr "اربط حسابك على {0} أولًا من الإعدادات، الاتصالات."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role"
+msgstr "دور مرتبط"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked role service"
+msgstr "خدمة الدور المرتبط"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Linked roles"
+msgstr "الأدوار المرتبطة"
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "يأخذ الأعضاء هذا الدور بأنفسهم بعد ربط حساب على هذه الخدمة، ويفقدونه عند إلغاء الربط. فقط للأدوار التي لا تملك صلاحيات إشراف."
+
+#: components/app/interface/settings/server/roles/LinkedRoleRow.tsx
+msgid "Needs a linked {0} account"
+msgstr "يحتاج حسابًا مرتبطًا على {0}"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "PSN online ID"
+msgstr "معرّف PSN"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "ضع هذا الرمز في أحد هذه الأماكن، ثم اضغط «تحقّق»:"
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "قُرئ مرة واحدة عند الربط. إلغاء الربط يحذفه فورًا ويسحب أي أدوار خوادم منحك إياها."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Spotify profile"
+msgstr "ملف Spotify"
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "لم نجد الرمز لهذا المعرّف بعد. قد تستغرق تغييرات DNS بضع دقائق."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "نقرؤه مرة واحدة عند الربط. اربط مجددًا لتحديثه. لا نحتفظ بأي تسجيل دخول."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "يمكنك إزالة الرمز بعد إتمام الربط."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "تثبت أن المعرّف لك بوضع رمز في مكان لا يصل إليه غيرك. لا يطلب منك Bluesky تسجيل الدخول لذلك."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "Your Bluesky handle."
+msgstr "معرّفك على Bluesky."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "اسمك في Xbox (Gamertag) ولا شيء غيره، ونحفظه داخل الاتحاد الأوروبي."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "اسمك في Xbox، ليضيفك أصدقاؤك."
+
+#: components/app/interface/settings/user/connections/BlueskyCard.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "معرّفك ومعرّف حسابه واسمك المعروض وصورتك، ونحفظها داخل الاتحاد الأوروبي."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "معرّفك على PSN ولا شيء غيره، ونحفظه داخل الاتحاد الأوروبي."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "معرّفك على PSN، ليضيفك أصدقاؤك."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "اسمك المعروض على Spotify وصورتك ورابط ملفك، ولا شيء عمّا تستمع إليه، ونحفظها داخل الاتحاد الأوروبي."
+
+#: components/app/interface/settings/user/connections/ServiceCards.tsx
+msgid "Your Spotify profile."
+msgstr "ملفك على Spotify."

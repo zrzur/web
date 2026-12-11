@@ -3,13 +3,20 @@ import type { Client } from "@zrzur/sdk/solid";
 import type { LinkedRepo } from "@revolt/ui/components/features/profiles/linkedServices";
 
 /**
- * Twitch, GitHub and Battle.net: linked through the service's own sign-in
+* Twitch, GitHub, Battle.net, Spotify, Xbox and PlayStation: linked through the service's own sign-in
  * page. Not in the SDK's API document yet (contract request: stream
  * more-connections), so called through `raw()`, with types that mirror the
  * server's `v0` types.
  */
 
-export const SERVICE_IDS = ["twitch", "github", "battlenet"] as const;
+export const SERVICE_IDS = [
+  "twitch",
+  "github",
+  "battlenet",
+  "spotify",
+  "xbox",
+  "playstation",
+] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
 export function isServiceId(id: string | undefined): id is ServiceId {
@@ -18,7 +25,7 @@ export function isServiceId(id: string | undefined): id is ServiceId {
 
 /** A linked account as its owner sees it in settings */
 export type ServiceAccount = {
-  service: ServiceId;
+  service: ServiceId | "bluesky";
   display_name: string;
   /** Empty for Battle.net */
   profile_url: string;
@@ -60,7 +67,7 @@ export type ServiceConnection = { available: boolean; account?: ServiceAccount }
 /** Repositories a person can show at most */
 export const MAX_SHOWN_REPOS = 6;
 
-const base = (service: ServiceId) => `/users/@me/connections/${service}` as const;
+const base = (service: ServiceId | "bluesky") => `/users/@me/connections/${service}` as const;
 
 export const serviceConnectionsApi = {
   /** The service's own sign-in page, for this app's origin */
@@ -77,15 +84,39 @@ export const serviceConnectionsApi = {
 
   edit: (
     client: Client,
-    service: ServiceId,
+    service: ServiceId | "bluesky",
     change: { shown?: boolean; shown_repos?: number[]; consent?: number },
   ) => client.api.raw<ServiceAccount>("patch", base(service), change),
 
   refresh: (client: Client, service: ServiceId) =>
     client.api.raw<ServiceAccount>("post", `${base(service)}/refresh`),
 
-  disconnect: (client: Client, service: ServiceId) =>
+  disconnect: (client: Client, service: ServiceId | "bluesky") =>
     client.api.raw<void>("delete", base(service)),
+};
+
+/** Where to put the code that proves a Bluesky handle (any one of them) */
+export type BlueskyChallenge = {
+  handle: string;
+  code: string;
+  dns_name: string;
+  file_url: string;
+  profile: boolean;
+};
+
+export const blueskyApi = {
+  start: (client: Client, handle: string) =>
+    client.api.raw<BlueskyChallenge>(
+      "post",
+      "/users/@me/connections/bluesky/start",
+      { handle },
+    ),
+  finish: (client: Client, handle: string) =>
+    client.api.raw<ServiceAccount>(
+      "post",
+      "/users/@me/connections/bluesky/finish",
+      { handle },
+    ),
 };
 
 /**
