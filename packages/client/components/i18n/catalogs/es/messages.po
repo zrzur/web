@@ -49054,3 +49054,51 @@ msgstr "tu nombre visible de Spotify, tu foto y el enlace a tu perfil, nada sobr
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Your Spotify profile."
 msgstr "Tu perfil de Spotify."
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "{0} vuelve al nivel {1}."
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "Volver al nivel integrado"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "integrado: nivel {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "Los países que no aparecen pagan el precio base (nivel 1). El país es la dirección de facturación del último pago del comprador o, si no, el lugar desde el que llega la solicitud."
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "Código de país (dos letras)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "Mover un país"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "Mover un país a otro nivel"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "Los pedidos que se hagan a partir de ahora pagan la parte del nuevo nivel. Los pedidos ya hechos mantienen su precio."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "Precio para {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "Precios por país"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "Nivel (del 1 al 5)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "Nivel {0}"

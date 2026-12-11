@@ -49054,3 +49054,51 @@ msgstr "твоё имя в Spotify, фото и ссылку на профиль
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Your Spotify profile."
 msgstr "Твой профиль Spotify."
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "{0} возвращается в уровень {1}."
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "Вернуть встроенный уровень"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "встроенный: уровень {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "Страны, которых нет в списке, платят базовую цену (уровень 1). Страна берётся из платёжного адреса последней оплаты покупателя, иначе — откуда пришёл запрос."
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "Код страны (две буквы)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "Перенести страну"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "Перенести страну в другой уровень"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "Заказы, созданные с этого момента, платят долю нового уровня. Уже созданные заказы сохраняют свою цену."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "Цена для: {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "Цены по странам"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "Уровень (от 1 до 5)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "Уровень {0}"

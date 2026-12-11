@@ -50896,3 +50896,51 @@ msgstr "اسمك المعروض على Spotify وصورتك ورابط ملفك�
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Your Spotify profile."
 msgstr "ملفك على Spotify."
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "تعود {0} إلى الفئة {1}."
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "العودة إلى الفئة المدمجة"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "المدمجة: الفئة {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "الدول غير المدرجة تدفع السعر الأساسي (الفئة 1). الدولة هي عنوان الفوترة في آخر دفعة للمشتري، وإلا فالمكان الذي يأتي منه الطلب."
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "رمز الدولة (حرفان)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "نقل دولة"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "نقل دولة إلى فئة أخرى"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "الطلبات التي تُنشأ من الآن تدفع حصة الفئة الجديدة. الطلبات القائمة تحتفظ بسعرها."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "السعر في {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "الأسعار حسب الدولة"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "الفئة (من 1 إلى 5)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "الفئة {0}"

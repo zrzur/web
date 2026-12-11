@@ -49054,3 +49054,51 @@ msgstr "ton nom d’affichage Spotify, ta photo et le lien de ton profil, rien s
 #: components/app/interface/settings/user/connections/ServiceCards.tsx
 msgid "Your Spotify profile."
 msgstr "Ton profil Spotify."
+
+#: src/interface/admin/billingView.tsx
+msgid "{0} goes back to tier {1}."
+msgstr "{0} revient au palier {1}."
+
+#: src/interface/admin/billingView.tsx
+msgid "Back to the built-in tier"
+msgstr "Retour au palier intégré"
+
+#: src/interface/admin/billingView.tsx
+msgid "built-in: tier {0}"
+msgstr "intégré : palier {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Countries not listed pay the base price (tier 1). The country is the billing address of the buyer's last payment, else where the request comes from."
+msgstr "Les pays non listés paient le prix de base (palier 1). Le pays est l’adresse de facturation du dernier paiement de l’acheteur, sinon l’endroit d’où vient la requête."
+
+#: src/interface/admin/billingView.tsx
+msgid "Country code (two letters)"
+msgstr "Code pays (deux lettres)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country"
+msgstr "Déplacer un pays"
+
+#: src/interface/admin/billingView.tsx
+msgid "Move a country to another tier"
+msgstr "Déplacer un pays vers un autre palier"
+
+#: src/interface/admin/billingView.tsx
+msgid "Orders made from now on pay the new tier's share. Orders already made keep their price."
+msgstr "Les commandes créées à partir de maintenant paient la part du nouveau palier. Les commandes existantes gardent leur prix."
+
+#: components/app/interface/settings/user/subscriptions/PlusPage.tsx
+msgid "Price for {0}"
+msgstr "Prix pour {0}"
+
+#: src/interface/admin/billingView.tsx
+msgid "Prices by country"
+msgstr "Prix par pays"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier (1 to 5)"
+msgstr "Palier (1 à 5)"
+
+#: src/interface/admin/billingView.tsx
+msgid "Tier {0}"
+msgstr "Palier {0}"
