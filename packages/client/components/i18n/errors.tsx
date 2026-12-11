@@ -764,6 +764,8 @@ export function useError() {
               : t`This picture is too large for a team logo.`;
           case "TeamsDisabled":
             return t`Teams are off at the moment.`;
+          case "LeaguesDisabled":
+            return t`Leagues are off at the moment.`;
           case "TeamNameTaken":
             return t`Another team already has this name or tag.`;
           case "TooManyTeams":

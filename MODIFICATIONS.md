@@ -14,6 +14,7 @@ Size of the change against that commit, before publication cleaning: 6246 files 
 - Camera background in calls (blur, Zrzur's own pictures or the person's own picture), with `@livekit/track-processors` and MediaPipe's selfie segmenter served by the app itself (`packages/client/vendor/mediapipe`).
 - 2026-12-10: Pinned chats and channels (synced setting `pins`, up to 20), scheduled messages (composer menu, list to edit, send now or cancel) and silent messages (`@silent` prefix or "Send silently").
 - 2026-12-11: server stickers (P7-07): Stickers page in server settings, a sticker picker in the message box, stickers drawn in messages (still frame when motion is reduced or data is saved), Manage Stickers permission, strings in seven languages.
+- 2026-12-11: Leagues (proposal 0030): `/leagues` (seasons by state) and `/leagues/<season>` (table, how points work, prizes not yet decided), a league place chip on the team page, and a Leagues link on Discover › Tournaments.
 
 Individual files generally carry no upstream header, so this file is the record of changes.
 Git history was not carried over; this repository starts with a single initial commit.

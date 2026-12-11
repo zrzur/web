@@ -47927,3 +47927,159 @@ msgstr "此服务器已有 {0} 个贴纸。请先移除一个。"
 msgid "This server has no stickers yet"
 msgstr "此服务器还没有贴纸"
 
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# point} other {# points}}"
+msgstr "{0, plural, other {# 分}}"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "{0, plural, one {# team} other {# teams}}"
+msgstr "{0, plural, other {# 支队伍}}"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} · {1} league"
+msgstr "#{0} · {1} 联赛"
+
+#: components/app/interface/teams/TeamPage.tsx
+msgid "#{0} in {1}"
+msgstr "{1} 第 {0} 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "1st place"
+msgstr "第 1 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "2nd place"
+msgstr "第 2 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "3rd and 4th"
+msgstr "第 3–4 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "5th to 8th"
+msgstr "第 5–8 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A team's best {0, plural, one {# result counts} other {# results count}}, at most {1} from one server."
+msgstr "{0, plural, other {计入队伍最好的 # 个成绩}}，同一服务器最多 {1} 个。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "A tournament counts when it is public, of this game and region, and has at least {0} Zrzur teams."
+msgstr "公开、属于本游戏和地区、且至少有 {0} 支 Zrzur 队伍的锦标赛才计入。"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Active"
+msgstr "进行中"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Back to leagues"
+msgstr "返回联赛"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Finished"
+msgstr "已结束"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "How points work"
+msgstr "积分规则"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues"
+msgstr "联赛"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Leagues aren't available here."
+msgstr "此处不提供联赛。"
+
+#: src/interface/tournaments/DiscoverTournaments.tsx
+msgid "Leagues: team rankings by game and season"
+msgstr "联赛：按游戏和赛季的队伍排名"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Level teams are ordered by titles, then by top-4 places."
+msgstr "积分相同时，先比冠军数，再比前四名次数。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season has finished yet."
+msgstr "还没有已结束的赛季。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is planned yet."
+msgstr "还没有计划中的赛季。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No season is running right now."
+msgstr "目前没有进行中的赛季。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "No team has points yet. Points come when a public tournament of this game ends."
+msgstr "还没有队伍获得积分。本游戏的公开锦标赛结束后才会产生积分。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Places 1 to 4"
+msgstr "第 1 至 4 名"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league table"
+msgid "Played"
+msgstr "参赛"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Points"
+msgstr "积分"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes"
+msgstr "奖励"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Prizes are not decided yet. Nothing is paid out for now."
+msgstr "奖励尚未确定，目前不发放任何奖励。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Seasons"
+msgstr "赛季"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Teams earn ranking points from their places in public tournaments. Each season is one game in one region."
+msgstr "队伍根据在公开锦标赛中的名次获得排名积分。每个赛季对应一个地区的一款游戏。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "This season has no prizes."
+msgstr "本赛季没有奖励。"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Titles"
+msgstr "冠军"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "To be announced"
+msgstr "待公布"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Took part"
+msgstr "参赛"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Top 4"
+msgstr "前四"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "Tournaments played this season"
+msgstr "本赛季参加的锦标赛"
+
+#: src/interface/leagues/Leagues.tsx
+msgctxt "league season"
+msgid "Upcoming"
+msgstr "即将开始"
+
+#: src/interface/leagues/Leagues.tsx
+msgid "With fewer than {LEAGUE_FULL_POINTS_ENTRIES} teams, a tournament gives half points."
+msgstr "队伍少于 {LEAGUE_FULL_POINTS_ENTRIES} 支的锦标赛只给一半积分。"
+
+#: components/i18n/errors.tsx
+msgid "Leagues are off at the moment."
+msgstr "联赛目前已关闭。"
+
