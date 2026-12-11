@@ -676,8 +676,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/EncryptionBar.tsx",
-      "sha256": "124064613ffa2d56ad2108ca825b64d404560a201fad1201acddb40f24fdb79c",
-      "bytes": 3110,
+      "sha256": "875351d3d7b212257ff4c66cad67412d0d58bfb9ef399edbe13dae1a65f6be94",
+      "bytes": 3642,
       "category": "product-source-or-build-manifest"
     },
     {
