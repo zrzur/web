@@ -373,12 +373,12 @@ export function MembersScene(props: { style: UserStyle }) {
 
 /**
  * Exactly as wide as a server's member list (MemberSidebar), never wider
- * than the room it has, in the middle of it
+ * than the room it has, at the start under its caption (owner, 2026-12-11:
+ * centred, it left an empty strip beside it)
  */
 export const memberListWidth = css({
   width: "var(--z-member-width, var(--layout-width-member-sidebar, 240px))",
   maxWidth: "100%",
-  marginInline: "auto",
 });
 
 const Blank = styled("span", {
