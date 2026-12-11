@@ -87,7 +87,7 @@ const answer = (chosen: string[], active: string[], used: number) => ({
   chosen,
   active,
   catalog: [
-    { id: "server_tag", wings: 2 },
+    { id: "server_tag", wings: 1 },
     // an old badge pack from an older server: left out
     { id: "badges_flex", wings: 5 },
   ],
@@ -121,7 +121,7 @@ beforeEach(() => {
   nextLevel.mockClear();
   routes = {
     "get /servers/S1/perks": () =>
-      answer(["server_tag", "badges_flex"], ["server_tag", "badges_flex"], 2),
+      answer(["server_tag", "badges_flex"], ["server_tag", "badges_flex"], 1),
   };
 });
 afterEach(() => dispose?.());
@@ -136,14 +136,14 @@ describe("Wings: Perks", () => {
     expect(rows.map((row) => row.getAttribute("data-testid"))).toEqual([
       "perk-server_tag",
     ]);
-    expect(byTest("perk-server_tag")!.textContent).toContain("2 Wings");
+    expect(byTest("perk-server_tag")!.textContent).toContain("1 Wing");
     expect(byTest("perk-server_tag")!.textContent).toContain("Active");
   });
 
   it("counts the level from the Wings the perks do not use", async () => {
     await show();
-    // 7 placed, 2 used by the server tag
-    expect(nextLevel).toHaveBeenCalledWith(5);
+    // 7 placed, 1 used by the server tag
+    expect(nextLevel).toHaveBeenCalledWith(6);
   });
 
   it("turns the tag off and on", async () => {
@@ -174,13 +174,13 @@ describe("Wings: Perks", () => {
   it("says why a perk could not be turned on", async () => {
     routes["get /servers/S1/perks"] = () => answer([], [], 0);
     routes["put /servers/S1/perks/server_tag"] = () => {
-      throw { type: "NotEnoughWings", needed: 2, free: 1 };
+      throw { type: "NotEnoughWings", needed: 1, free: 0 };
     };
     await show();
     byTest("perk-toggle-server_tag")!.click();
     await settle();
     expect(byTest("perks-error")!.textContent).toBe(
-      "This needs 2 Wings. The server has 1 free.",
+      "This needs 1 Wing. The server has 0 free.",
     );
   });
 });
