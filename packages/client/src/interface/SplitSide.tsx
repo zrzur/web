@@ -88,6 +88,11 @@ const Discover = lazy(() =>
 const Designs = lazy(() =>
   import("./Designs").then((m) => ({ default: m.Designs })),
 );
+const LeaguesRoute = lazy(() =>
+  import("./leagues/Leagues").then((m) => ({
+    default: m.LeaguesRoute,
+  })),
+);
 
 const sideRoutes = () => (
   <>
@@ -97,6 +102,7 @@ const sideRoutes = () => (
     <Route path="/events" component={MyEventsPage} />
     <Route path="/teams/:page?" component={TeamsHome} />
     <Route path="/team/:team/:tab?" component={TeamRoute} />
+    <Route path="/leagues/:season?" component={LeaguesRoute} />
     <Route path="/you" component={You} />
     <Route path="/server/:server/*">
       <Route path="/channel/:channel/*" component={ChannelPage} />

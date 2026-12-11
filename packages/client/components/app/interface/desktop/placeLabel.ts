@@ -67,6 +67,8 @@ export function usePlaceLabel() {
     // the Teams pages said "Home" (owner test, 2026-12-08)
     if (/^\/teams?(\/|$)/.test(pathname))
       return { name: t`Teams`, icon: "users-three" };
+    if (pathname.startsWith("/leagues"))
+      return { name: t`Leagues`, icon: "trophy" };
     if (pathname.startsWith("/you"))
       return { name: t`You`, icon: "user-circle" };
     return { name: t`Home`, icon: "house" };
