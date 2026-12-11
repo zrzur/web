@@ -380,6 +380,12 @@ const UserProfileRolesModal = windowPart(() =>
 const ChangelogModal = windowPart(() =>
   import("./modals/Changelog").then((m) => ({ default: m.ChangelogModal })),
 );
+const GiftLinkModal = windowPart(() =>
+  import("./modals/GiftLink").then((m) => ({ default: m.GiftLinkModal })),
+);
+const GiftRedeemModal = windowPart(() =>
+  import("./modals/GiftRedeem").then((m) => ({ default: m.GiftRedeemModal })),
+);
 const GiftPlusModal = windowPart(() =>
   import("./modals/GiftPlus").then((m) => ({ default: m.GiftPlusModal })),
 );
@@ -545,6 +551,10 @@ export function RenderModal(props: ActiveModal & { onClose: () => void }) {
       return <BillingCheckoutStatusModal {...modalProps} />;
     case "gift_plus":
       return <GiftPlusModal {...modalProps} />;
+    case "gift_link":
+      return <GiftLinkModal {...modalProps} />;
+    case "gift_redeem":
+      return <GiftRedeemModal {...modalProps} />;
     case "supercharge_server":
       return <SuperchargeServerModal {...modalProps} />;
     case "supercharge_team":

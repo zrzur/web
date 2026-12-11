@@ -371,7 +371,54 @@ export const billingApi = {
     client.api.get(`/billing/discover/bots/${bot}`).then(withoutNull),
   promotion: (client: Client, server: string) =>
     client.api.get(`/billing/discover/${server}`).then(withoutNull),
+  /** Gift links you bought (P7-14) */
+  gifts: (client: Client) =>
+    raw(client)
+      .get("/billing/gifts")
+      .then((value) => value as GiftCode[]),
+  /** What a gift link gives and whether it can still be redeemed */
+  gift: (client: Client, code: string) =>
+    raw(client)
+      .get(`/billing/gifts/${encodeURIComponent(code)}`)
+      .then((value) => value as GiftCode),
+  redeemGift: (client: Client, code: string) =>
+    raw(client)
+      .post(`/billing/gifts/${encodeURIComponent(code)}/redeem`)
+      .then((value) => value as GiftCode),
 };
+
+/** What a gift link gives (P7-14) */
+export type GiftItem =
+  | { type: "Plus"; months: number }
+  | { type: "Wings"; count: number; months: number };
+
+/** A gift link as the server shows it */
+export type GiftCode = {
+  code: string;
+  item: GiftItem;
+  /** buyer's user id */
+  from: string;
+  note?: string;
+  created_at: string;
+  state: "Open" | "Redeemed" | "Revoked";
+  /** only for the buyer and the one who redeemed it */
+  redeemed_by?: string;
+  redeemed_at?: string;
+  test: boolean;
+  /** the link to share */
+  url: string;
+};
+
+/** A gift code: 16 letters without 0/O/1/I/l (as the server makes them) */
+export const GIFT_CODE = /^[2-9A-HJKMNP-Za-hjkmnp-z]{16}$/;
+
+/** What a gift link costs in minor units: months times the monthly price */
+export function giftPrice(item: GiftItem, plans: BillingPlans | undefined) {
+  if (!plans) return 0;
+  return item.type === "Plus"
+    ? plans.plus_price * item.months
+    : plans.supercharge_price * item.count * item.months;
+}
 
 const [plans, setPlans] = createSignal<BillingPlans>();
 const [overview, setOverview] = createSignal<BillingOverview>();

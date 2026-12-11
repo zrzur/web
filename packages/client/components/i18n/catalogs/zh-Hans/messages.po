@@ -48790,3 +48790,135 @@ msgstr "复制标签页"
 #: components/app/interface/desktop/tabs/TabStrip.tsx
 msgid "Reopen closed tab"
 msgstr "重新打开关闭的标签页"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} Wings, {length}"
+msgstr "{0} 个翅膀，{length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "1 Wing, {length}"
+msgstr "1 个翅膀，{length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Zrzur Feather, {length}"
+msgstr "Zrzur Feather，{length}"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "A gift from {0}"
+msgstr "来自 {0} 的礼物"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Anyone with this link can redeem it once. Send it to the person it is for."
+msgstr "任何拿到此链接的人都可以兑换一次。请把它发给你想送的人。"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy a gift link"
+msgstr "购买礼物链接"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Buy for {0}"
+msgstr "以 {0} 购买"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Feather or Wings, paid once, given by a link. Whoever opens it first redeems it."
+msgstr "Feather 或翅膀，一次付款，通过链接赠送。最先打开的人即可兑换。"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Fewer"
+msgstr "减少"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For a server or a team"
+msgstr "用于服务器或战队"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "For one person"
+msgstr "给一个人"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "From a gift. Ends on {0}, nothing renews."
+msgstr "来自礼物。{0} 结束，不会续订。"
+
+#: components/modal/modals/GiftRedeem.tsx
+msgid "Gift"
+msgstr "礼物"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Gift link"
+msgstr "礼物链接"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Gift links"
+msgstr "礼物链接"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "How many Wings?"
+msgstr "多少个翅膀？"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "No friends to show. Copy the link and share it yourself."
+msgstr "没有可显示的好友。复制链接并自行分享。"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Paid once. You get a link to send; whoever opens it first gets the gift."
+msgstr "一次付款。你会得到一个链接，最先打开的人获得礼物。"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Redeem"
+msgstr "兑换"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Redeemed by {0} on {1}"
+msgstr "{0} 于 {1} 兑换"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Send it to a friend"
+msgstr "发送给好友"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Someone redeemed this gift already."
+msgstr "已有人兑换了此礼物。"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "The gift was paid. Its link is under Subscriptions."
+msgstr "礼物已付款。链接在“订阅”中。"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift link doesn't exist."
+msgstr "此礼物链接不存在。"
+
+#: components/i18n/errors.tsx
+msgid "This gift link was redeemed already, or refunded."
+msgstr "此礼物链接已被兑换或已退款。"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "This gift was refunded."
+msgstr "此礼物已退款。"
+
+#: components/app/interface/settings/user/subscriptions/Subscriptions.tsx
+msgid "Waiting to be redeemed"
+msgstr "等待兑换"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "What is it?"
+msgstr "送什么？"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "You redeemed this gift."
+msgstr "你已兑换此礼物。"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "Your gift link"
+msgstr "你的礼物链接"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "Your gift, waiting to be redeemed"
+msgstr "你的礼物，等待兑换"
+
+#: components/ui/components/features/messaging/elements/GiftLink.tsx
+msgid "{0} months"
+msgstr "{0} 个月"
+
+#: components/modal/modals/GiftLink.tsx
+msgid "{length} months"
+msgstr "{length} 个月"

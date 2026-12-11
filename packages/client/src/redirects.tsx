@@ -200,3 +200,11 @@ export function BotRedirect() {
     return null;
   return <PWARedirect />;
 }
+
+/** A gift link (`/gift/<code>`, P7-14): its card in a window, then home */
+export function GiftRedirect() {
+  const params = useParams();
+  const { openModal } = useModals();
+  if (params.code) openModal({ type: "gift_redeem", code: params.code });
+  return <PWARedirect />;
+}

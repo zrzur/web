@@ -17,7 +17,9 @@ export type OwnLink =
       id?: string;
       share?: string;
       path: string;
-    };
+    }
+  /** A gift link (P7-14): `/gift/{code}` on the app */
+  | { kind: "gift"; code: string; path: string };
 
 export type OwnLinkOptions = {
   /** Short invite origin (VITE_INVITE_ORIGIN); zrzur.cc is always known */
@@ -34,6 +36,9 @@ const APP_ORIGINS = ["https://app.zrzur.com", "https://beta.zrzur.com"];
 
 /** A bot, server or event id: a ULID (Crockford base 32, upper case) */
 const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+
+/** A gift code: 16 letters without 0/O/1/I/l (as the server makes them) */
+const RE_GIFT_CODE = /^[2-9A-HJKMNP-Za-hjkmnp-z]{16}$/;
 
 /**
  * Top-level pages of the app. When the app is its own short origin, these
@@ -55,6 +60,7 @@ const APP_PAGES = new Set([
   "developers",
   "discover",
   "friends",
+  "gift",
   "home",
   "i",
   "invite",
@@ -222,6 +228,9 @@ export function parseOwnLink(
   if (rest.length !== 2) return null;
   if (rest[0] === "e") return eventShareLink(rest[1]);
   if (rest[0] === "invite") return inviteLink(rest[1]);
+  if (rest[0] === "gift" && !trailingSlash && RE_GIFT_CODE.test(rest[1])) {
+    return { kind: "gift", code: rest[1], path: `/gift/${rest[1]}` };
+  }
   if (rest[0] === "bot" || rest[0] === "b") {
     return botLink(rest[1], url.searchParams);
   }

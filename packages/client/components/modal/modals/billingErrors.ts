@@ -53,6 +53,8 @@ export function useBillingError() {
         return t`You can't send a gift to this person.`;
       case "TooManySupercharges":
         return t`You have as many Wings as one member can hold.`;
+      case "GiftCodeUsed":
+        return t`This gift link was redeemed already, or refunded.`;
       case "PromotionSlotsFull":
         return t`Every place is taken and the line is too long right now. Nothing was charged. Try again later.`;
       case "NotOnDiscover":
