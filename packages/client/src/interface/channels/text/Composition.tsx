@@ -1087,12 +1087,6 @@ export function MessageComposition(props: Props) {
                           <IconButton
                             aria-label={t`Open sticker picker`}
                             data-testid="composer-stickers"
-                            use:floating={{
-                              tooltip: {
-                                placement: "top",
-                                content: t`Stickers`,
-                              },
-                            }}
                             onPress={triggerProps.onClickSticker}
                           >
                             <Icon name="image" size={22} />
