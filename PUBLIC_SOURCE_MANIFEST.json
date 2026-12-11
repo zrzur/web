@@ -652,8 +652,8 @@
     },
     {
       "path": "packages/client/components/app/interface/channels/text/DraftMessage.tsx",
-      "sha256": "631aebaa11608442fe8ad8f068156b025cd91bd0b91b8cb0c566ded39c5466fa",
-      "bytes": 9257,
+      "sha256": "f69305b9779ad3fe05d6ce2646f8c8d670e31af58e114b5b256bf35d44fdc016",
+      "bytes": 9352,
       "category": "product-source-or-build-manifest"
     },
     {
