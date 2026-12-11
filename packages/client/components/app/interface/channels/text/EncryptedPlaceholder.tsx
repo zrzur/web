@@ -17,7 +17,9 @@ export function EncryptedPlaceholder(props: { message: Message }) {
   const status = () => e2eeOf(client()).status();
   return (
     <Line data-e2ee={props.message.e2eeState}>
-      <Icon name="lock-simple" size={14} />
+      <LockBox>
+        <Icon name="lock-simple" size={14} />
+      </LockBox>
       <Switch
         fallback={
           <Trans>Encrypted message. Unlock encryption to read it.</Trans>
@@ -36,10 +38,21 @@ export function EncryptedPlaceholder(props: { message: Message }) {
   );
 }
 
-const Line = styled("span", {
+/** The lock, as tall as one line of the text and centred in it */
+const LockBox = styled("span", {
   base: {
     display: "inline-flex",
     alignItems: "center",
+    flexShrink: 0,
+    height: "1lh",
+  },
+});
+
+const Line = styled("span", {
+  base: {
+    display: "inline-flex",
+    // the lock stays beside the first line when the words wrap
+    alignItems: "flex-start",
     gap: "var(--gap-sm)",
     color: "var(--md-sys-color-outline)",
     fontStyle: "italic",
