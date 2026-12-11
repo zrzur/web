@@ -3472,8 +3472,8 @@
     },
     {
       "path": "packages/client/components/app/interface/teams/MyTeams.tsx",
-      "sha256": "09f5f919e7c0ab301a598a874c5150190e1cad5dcc2423a0ef94cedbaca0ad9e",
-      "bytes": 15421,
+      "sha256": "f9f540d552109d12e9c7917a46e65521437c0e5a654b144fa53cf932102814bb",
+      "bytes": 15677,
       "category": "product-source-or-build-manifest"
     },
     {
