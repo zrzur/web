@@ -373,6 +373,10 @@ const PickedTile = styled("button", {
     boxSizing: "border-box",
     gridArea: "tile",
     alignSelf: "start",
+    // its top on the Name field's top, under the field's label line
+    // (owner, 2026-12-11: line up with the boxes beside it)
+    marginTop: "29px",
+    _phone: { marginTop: 0 },
     display: "grid",
     placeItems: "center",
     width: "96px",
