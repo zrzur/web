@@ -330,42 +330,32 @@ export function ChannelPanel(props: { title?: string; children: JSX.Element }) {
   );
 }
 
-/** What a style looks like in a conversation */
+/** What a style looks like in a conversation: your own message, alone
+ *  (owner, 2026-12-11: only you, no other people) */
 export function ChatScene(props: { style: UserStyle }) {
   const { t } = useLingui();
-  const cast = useCast();
   const time = useSampleTime();
   return (
     <ChannelPanel>
-      <ChatLine style={{}} person={cast.omar()} time={time(12)}>
-        {t`Who is up for a match tonight?`}
-      </ChatLine>
       <ChatLine style={props.style} time={time(14)}>
         {t`Count me in. Give me ten minutes.`}
-      </ChatLine>
-      <ChatLine style={{}} person={cast.lina()} time={time(15)}>
-        {t`Nice new look, by the way.`}
       </ChatLine>
     </ChannelPanel>
   );
 }
 
-/** What a style looks like in a member list: your own row, on its own */
+/** What a style looks like in a member list: your own row, alone, in a
+ *  panel the same size as the chat's (owner, 2026-12-11) */
 export function MembersScene(props: { style: UserStyle }) {
   const { t } = useLingui();
-  const cast = useCast();
   return (
-    // the width of a server's member list: the plate is stretched to its
-    // row, so a wider list drew it long and thin (owner, 2026-11-30)
-    <Panel class={memberListWidth}>
+    <Panel>
       <PanelBar>
         <Icon name="users-three" size={16} />
         <span>{t`Online`}</span>
       </PanelBar>
       <Rows>
-        <ListMember style={{}} other={cast.all()[1]} />
         <ListMember style={props.style} />
-        <ListMember style={{}} other={cast.all()[2]} />
       </Rows>
     </Panel>
   );

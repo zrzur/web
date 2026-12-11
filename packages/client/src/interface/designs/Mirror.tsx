@@ -86,7 +86,17 @@ export function Mirror(props: {
 }
 
 const Base = styled("div", {
-  base: { display: "flex", flexDirection: "column", gap: "6px", minWidth: 0 },
+  base: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
+    minWidth: 0,
+    // one column as wide as the profile card (ProfilePreview, 360 px): the
+    // card, the chat and the member list the same size (owner, 2026-12-11)
+    width: "100%",
+    maxWidth: "360px",
+    marginInline: "auto",
+  },
 });
 
 /** the name of a place, small, over its picture */
