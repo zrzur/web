@@ -664,6 +664,13 @@ const Table = styled("table", {
       fontWeight: 700,
     },
     "& tbody tr:last-child > *": { borderBottom: 0 },
+    // on a phone every column fits: tighter cells, no tag beside the name
+    "@media (max-width: 560px)": {
+      "& th, & td": { paddingInline: "6px" },
+      "& [data-rank]": { width: "28px" },
+      "& tbody th": { maxWidth: "128px" },
+      "& tbody th a > span:last-child": { display: "none" },
+    },
   },
 });
 
@@ -710,7 +717,9 @@ const Rules = styled("ul", {
     flexDirection: "column",
     gap: "6px",
     margin: 0,
-    paddingInlineStart: "18px",
+    marginTop: "10px",
+    padding: 0,
+    listStyle: "none",
     fontSize: "13px",
     lineHeight: "18px",
     color: "var(--z-fg-secondary)",
