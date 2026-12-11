@@ -398,3 +398,35 @@ describe("tabs: reopen and duplicate", () => {
     expect(s.tabs[1].id).not.toBe("a");
   });
 });
+
+describe("tabs: saving", () => {
+  it("copies tabs read back from the store into plain objects", () => {
+    const saved: TabsState = {
+      tabs: [
+        { id: "a", history: ["/app", "/friends"], index: 1, pinned: true },
+        { id: "b", history: ["/discover"], index: 0, pinned: false },
+      ],
+      active: "b",
+    };
+    // the tabs come back from the settings store as its proxies (in the
+    // browser; Solid's server build used by the tests has none, so wrap)
+    const proxied = <T extends object>(value: T): T =>
+      new Proxy(value, {
+        get: (target, key) => {
+          const inner = Reflect.get(target, key);
+          return inner && typeof inner === "object" ? proxied(inner) : inner;
+        },
+      });
+    const fromStore = proxied(structuredClone(saved));
+    expect(() => structuredClone(fromStore)).toThrow();
+    const copy = cleanTabs(fromStore)!;
+    expect(() => structuredClone(copy)).not.toThrow();
+    expect(
+      copy.tabs.map((tab) => [tab.id, tab.history, tab.index, tab.pinned]),
+    ).toEqual([
+      ["a", ["/app", "/friends"], 1, true],
+      ["b", ["/discover"], 0, false],
+    ]);
+    expect(copy.active).toBe("b");
+  });
+});
