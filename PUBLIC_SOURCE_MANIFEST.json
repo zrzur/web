@@ -41416,8 +41416,8 @@
     },
     {
       "path": "packages/client/src/interface/tournaments/DiscoverTournaments.tsx",
-      "sha256": "b8a8f9db96d701d0d9381853a1973799f525990e039048f3662afac8383e8124",
-      "bytes": 15490,
+      "sha256": "c316d0353805f69336ba53380db64e331f6313db6d56c73b80f764323eb34069",
+      "bytes": 14097,
       "category": "product-source-or-build-manifest"
     },
     {
