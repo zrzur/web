@@ -54,6 +54,8 @@ export class Tabs extends AbstractStore<"tabs", TypeTabs> {
    * Save tabs (or forget them with null)
    */
   save(value: TabsState | null) {
-    this.set("saved", value === null ? null : structuredClone(value));
+    // a plain copy: the tabs may still hold this store's own objects (read
+    // back from it at start), which structuredClone cannot copy
+    this.set("saved", value === null ? null : (cleanTabs(value) ?? null));
   }
 }
