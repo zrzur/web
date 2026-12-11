@@ -353,6 +353,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
     };
 
     // Add any files if attached
+    let uploadFailure: unknown;
     if (files?.length) {
       // TODO: keep track of % upload progress
       // we could visually show this in chat like
@@ -379,7 +380,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
         const xhr = new XMLHttpRequest();
 
         const [success, response] = await new Promise<
-          [boolean, { id: string }]
+          [boolean, { id?: string; type?: string } | null]
         >((resolve) => {
           xhr.upload.addEventListener("progress", (event) => {
             if (event.lengthComputable) {
@@ -409,7 +410,13 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
           xhr.send(body);
         });
 
-        if (!success) throw "Upload Error";
+        if (!success || !response?.id) {
+          // an answer from the server ({ type }) marks the message failed
+          // with its reason (MediaBlocked, FileTooLarge…); no answer means
+          // the network failed and it waits like any other message
+          uploadFailure = response?.type ? response : "Upload Error";
+          break;
+        }
 
         attachments.push(response.id);
         this.fileCache[fileId].autumnId = response.id;
@@ -423,6 +430,7 @@ export class Draft extends AbstractStore<"draft", TypeDraft> {
 
     // Send the message and clear the draft
     try {
+      if (uploadFailure) throw uploadFailure;
       await channel.sendMessage(data, idempotencyKey);
 
       if (files) {
